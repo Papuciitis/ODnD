@@ -25,6 +25,7 @@ geomancy_decisions:
       No combat bonus or automatic location information is granted.
   questions:
   - Should delivery remain mental as in the source, or use the proposed audible wind-whisper?
+  review: yes, merge, approved.
 - name: Blossom Burst
   status: merge
   decision: Explore a nature-focus burst as an optional mode of a broader druidic staff spell; do not retain a separate
@@ -33,6 +34,7 @@ geomancy_decisions:
   - name: Druidic staff
     group: Mystic spells
     notes: Existing multi-mode Mystic staff enchantment; no new mode is granted.
+  
 - name: Boulder Pugilist
   status: merge
   decision: Fold stone fists into a broader stone-armor transformation and check extra unarmed attacks before setting
@@ -94,7 +96,7 @@ geomancy_decisions:
     casting: 1 hour
     components: Verbal, somatic, material (enough clay to shape a body your size, mixed with powdered silver worth
       500 gold and a drop of your blood; consumed)
-    range: Touch the clay; unlimited control range
+    range: Touch; unlimited control range
     duration: 1 day
     effect: 'Shape the clay into one living likeness of yourself throughout the casting.
 
@@ -213,10 +215,12 @@ geomancy_decisions:
     and no casting above level 3 from any source? Which parts should differ?'
   - Approve the proposed mental command link without shared senses, 3-day and 7-day higher-slot durations, and the
     brief GM clause allowing multiple clay simulacra that are known to conspire?
+  review: Actually, this is much harder to overexploit without heavy assistance, so I approve it. well done. approved.
 - name: Temblor
   status: needs-design
   decision: The earlier AI disposition treated criticism as a rejection. The original author did not give a clear
     final verdict, so this spell remains for attention.
+  review: Just reject it. We dont want this.
 - name: Bloomguard
   status: needs-design
   decision: V. began a new staff-and-plant version, but the latest note ends mid-sentence. Keep the unfinished design
@@ -224,10 +228,19 @@ geomancy_decisions:
   questions:
   - Finish the author note after 'As an action, using a staff, po'.
   - Confirm the plant size, duration, HP, damage reduction and regeneration, plus its magic class and level.
-  final-answer: "try this. I had a conversation with N about it and he described it as follows:\n  You would\
-    \ cause a plant to sprout in a valid tile, growing up to some size, with basically a ton of HP, DR, and regeneration,\
-    \ so that mechanically you can take it down\n  in simple terms, but its a tunnel blocker or a bridge or a pillar/support\
-    \ to use in addition to being hard to break.\n\nMy idea is this:\n  As an action, using a staff, po"
+  final-answer: >-
+    As an action, using a staff, wand, polearm, or stick, tap a piece of dirt, soil, or mud, forcing a fungal or floral strain or microbe to mutate into a rapidly growing large organism. Its growth, size, and direction can be directed by the caster so long as they maintain the focus tool(staff, wand, polearm, or stick) used for this spell.
+      The plant grows up to 3d4 rounds. 
+      Each round plant grows, the caster can use an action to direct the new plant, allowing it to grow up to a 5ft cube worth of mass in an area of the casters choice.
+      The caster may attempt a bonus action to also do it but that should be a DC 17 arcana or nature check.
+      The caster may sacrifice a rest dice to force a 5ft area of the plant into a shape or function.
+      If the caster is preoccupied and does not direct the plants growth, the GM decides (Subject to GM.)
+      The plant has 200HP, AC 0, cannot block, fails all saves, but has resistance to all non-magical damage, regeneration 20, and if a a segment of it is destroyed, it will attempt to regrow and reconnect with itself within 1d3+1 rounds.
+      The plant lasts up to 8 hours, after which it begins to suffer the adverse effects of its accelerated growth, becoming frail and rapidly mutating.
+      Technically, due to its magically altered nature, it is closer to an algae or lychen, though its exact appearance and shape will adapt to the macroscopic world, resembling a weird tree, mushroom, or sponge-like structure.
+
+    Please attempt to reincorporate this into a new spell.
+  review: reevaluate final-answer now that it is fixed.
 - name: Boulder's Dominion
   status: merge
   decision: Consolidate permanent stone shaping with greater geomancy and construction magic; compare permanence
@@ -249,12 +262,27 @@ geomancy_decisions:
     notes: Existing dispersal-transformation comparison; a sand reskin is not automatically distinct.
   questions:
   - What distinguishes sand dispersal from Vermin-form, and should its slot be 4, 5, or 6?
+  revirew: >-
+    after thinking, I approve it as a lvl 3 occult spell with the following effect instead:
+
+      You transform into a whirlwind of sand. You gain a flying speed of 60 feet, and you can 
+      enter and occupy the space of another creature. At the start of each of your rounds, and 
+      at the start of the turns of creatures that occupy the same area as you, you can deal 
+      2d8 + casting bonus slashing damage to any creature whose space you occupy.
+
+      This is a polymorph effect. For the duration of the effet, you are immune to non-magical
+      damage and cannot perform actions other than interacting or carrying an object, moving and
+      dashing, and push. 
+
+      When you transform, you gain 2d8 temporary health. When you lose all temporary health, you
+      are forced out of the transformation and the spell ends.
 - name: Earth's Awakening
   status: needs-design
   decision: Keep in the design queue because the author requests work without specifying acceptable mechanics, category,
     or level.
   questions:
   - Which source functions survive, with what category, slot, and control limits?
+  review: no I meant the idea itself is work I should do myself sometime. It should otherwise be rejected. I should have been more clear.
 - name: Geochemical Golem
   status: needs-design
   decision: Preserve the material-infusion system as a candidate, but redesign summoning and scaling for twelve
@@ -262,6 +290,7 @@ geomancy_decisions:
   questions:
   - Can material-infused creatures remain monster options under a consolidated summon?
   - Which template, commands, costs, and scaling fit character levels 1-12?
+  review: Leave in review for now. this is equivalent to an important project. I wanna tackle it last.
 - name: Geomorpher's Stone Servant
   status: merge
   decision: Consolidate elemental and construct servants with existing summon options rather than add many separate
@@ -289,6 +318,7 @@ geomancy_decisions:
   - What protection beyond advantage against spells should justify this Oath 5 ward?
   - Should the existing hour-long duration require concentration, and is the gemstone consumed or reusable?
   - What benefit, cost, and vulnerability distinguish it from Warding rune and Consecrate?
+  review: reject for now please.
 - name: Rockrise
   status: draft
   decision: Keep the interesting extension of existing stone as a Mystic 3 utility spell, with an explicit size,
@@ -300,15 +330,13 @@ geomancy_decisions:
     casting: 1 action
     components: Verbal, Somatic, Material (an existing stone object or stone surface that is touched)
     range: Touch
-    duration: 1 hour
+    duration: permanent
     effect: Touch a nonmagical stone object or continuous stone surface. Grow one attached extension fitting inside
       a 5-foot cube, such as a step, support, simple barrier, bridge segment or blunt tool. The extension must remain
       attached to the touched stone when formed, must fit in unoccupied space and cannot grow inside a creature
       or object. It cannot create machinery, writing, precious minerals or a magically enhanced weapon. Its AC is
       10 + your casting bonus and its HP is 10 times the sum of your character level and casting bonus, with a minimum
       of 10 HP. Damage affects the extension rather than the original stone unless an effect also reaches that stone.
-      When the spell ends, the added stone crumbles into ordinary dust; the original stone remains. Detached fragments
-      also crumble and cannot be used to produce permanent material.
     higher_levels: Each spell slot level above 3rd adds one adjacent 5-foot cube to the maximum extension and increases
       the extension's total HP by 10. The entire extension must be one connected simple shape.
     design_notes: The review specifies Mystic 3 and favors extending stone structures. Attachment, temporary material,
@@ -323,6 +351,7 @@ geomancy_decisions:
     notes: Existing Arcane 5 shaping works across a larger segment of stone and may be repeated.
   questions:
   - Is temporary magical growth distinct enough from the existing Geomancy options to warrant its own Mystic spell?
+  review: I altered the spells effect to now be approvable. As the text is in this document, it is approved. Approve for mystic.
 - name: Sand's Whirlwind
   status: merge
   decision: Consolidate with broader wind and storm magic rather than another standalone sandstorm.
@@ -360,14 +389,18 @@ geomancy_decisions:
       bonus HP, then regains 1 HP at the start of each of its turns while the spell continues. If you maintain concentration
       for the full 2 minutes, the target regrows any limbs, digits or other ordinary body parts lost before the
       casting. A severed part held against its matching wound instead reattaches when the spell is cast. The spell
-      cannot revive a dead creature, replace a missing soul, or remove a disease or curse. It restores HP rather
-      than Arcane Health or temporary HP.
+      cannot revive a dead creature, replace a missing soul, or remove a disease or curse. 
+
+      If the target creature below half HP and is undead, you may instead force them to make a constitution save, becoming
+      maimed and hobbled for 2d4 + 1 rounds on a failure. The spell also deals 4d6 necrotic damage to the
+      undead on a failure, and half the damage on a success.
     higher_levels: Each spell slot level above 4th adds 1d8 + 5 to the initial healing. A higher-level casting does
       not reduce the time needed to regrow a missing part.
     design_notes: The review specifies Mystic 4. This proposal replaces the source's flat +15 with casting bonus
       and its hour of ongoing healing with a 2-minute treatment; regrowing a full limb remains delayed. The original
       emerald is retained as a reusable material because the source does not consume it. These balance choices require
       V.'s approval.
+    review: modified effect to now be approved. As it is in this document now, here in the conversion, it is approved.
   related_spells:
   - name: Regeneration
     group: Mystic spells
@@ -381,6 +414,7 @@ geomancy_decisions:
     notes: Existing Oath 6 restores missing limbs immediately and has broader restorative effects.
   questions:
   - Should delayed full-limb regrowth remain a distinct Mystic 4 spell, or become a higher-slot option of Regeneration?
+  review: Yes its good. Approved. 
 - name: Crystal Prison
   status: draft
   decision: Draft the requested Arcane 5 prison with defined escape rules instead of importing an indefinite restraint
@@ -400,7 +434,10 @@ geomancy_decisions:
       Destroying it ends the spell without dealing extra damage to the prisoner. The cage permits air and sight
       and does not block spells or attacks that otherwise have a clear path through its gaps. A creature that teleports
       out of the cage escapes and ends the spell. On a successful initial save, no cage forms and the creature takes
-      no damage.'
+      no damage.
+      
+      You may choose to enforce the crystals instead when casting the spell, removing the damage effect, but increasing
+      the DC by 3.'
     higher_levels: When cast using a 6th-level spell slot, the ongoing damage increases to 5d6 piercing damage and
       the cage has 60 HP.
     design_notes: The review specifies Arcane 5. Snared uses the current movement condition rather than assuming
@@ -414,6 +451,7 @@ geomancy_decisions:
       this proposal creates an external breakable cage instead.
   questions:
   - Should the breakable cage target larger creatures when upcast, instead of increasing its damage?
+  review: I made modification to effect text to make it approved. As the conversion text is here now, its approved.
 - name: Highland's Rise
   status: draft
   decision: Recast the source as Mystic 5 earthworking rather than calling a 100-foot landform a mountain, with
@@ -423,7 +461,7 @@ geomancy_decisions:
     magic_class: Mystic
     level: '5'
     casting: 1 minute
-    components: Verbal, Somatic, Material (a piece of mountain rock worth at least 500 gold)
+    components: Verbal, Somatic, Focus (a piece of mountain rock worth at least 500 gold)
     range: 500 feet
     duration: Instantaneous; the resulting landform is permanent
     effect: 'Choose a continuous area of natural earth or stone you can see within range, up to 100 feet across.
@@ -451,12 +489,14 @@ geomancy_decisions:
   questions:
   - Should Mystic 5 be permitted to reshape land supporting existing buildings, with GM-resolved structural consequences,
     or should the natural-site restriction remain?
+  review: approved.
 - name: Geomorph's Transendance
   status: needs-design
   decision: Consolidate the kaiju-transformation concepts before choosing an Occult 5-6 draft and defining its full
     stat and action package.
   questions:
   - Should giant-form ideas be one Occult transformation or a distinct Mystic Gianthood, and which effects survive?
+  review: I will decide this later. For now, reject this. Dont draft new spells, lets just get through the list.
 - name: Peakforce
   status: needs-design
   decision: Evaluate a level 6 Mystic Gianthood concept alongside existing Primordial strength and other giant-form
@@ -472,7 +512,7 @@ geomancy_decisions:
   decision: Retheme the suggested Oath 4 group inspiration as a spoken invocation and retain its brief burst of
     advantage.
   conversion:
-    name: Invocation of Concord
+    name: Brethren unite
     magic_class: Oath
     level: '4'
     casting: 1 action
@@ -496,6 +536,7 @@ geomancy_decisions:
   questions:
   - Is a one-round group burst of advantage a useful alternative to Major blessing, or should this become its upcast
     option?
+  review: changed name, now it should be approved.
 - name: Crystal Mirror
   status: draft
   decision: Draft the tentative Occult 5 reflection as an active held mirror with a reaction cost and slot ceiling,
@@ -509,13 +550,14 @@ geomancy_decisions:
     range: Self
     duration: Concentration, up to 1 minute
     effect: 'Enchant a mirror held in one of your hands. While holding it, you may spend your reaction when a creature
-      you can see casts a spell of 4th level or lower that directly targets only you. Turn the mirror toward the
+      you can see casts a spell of 4th level or lower that directly targets you. Turn the mirror toward the
       caster: you cease to be the target, and the original caster becomes the target instead if it is a legal target
       within that spell''s range measured from you. Resolve the spell using its original caster''s spell DC and
       other casting values. If the caster is not a legal target, the effect against you is negated. This reflection
-      cannot affect an area spell, a spell with multiple targets, a continuing effect already on you, or a spell
-      that has already been reflected. The enchantment ends if you stop holding the mirror, the mirror is destroyed,
-      or you cast this spell again.'
+      cannot affect an area spell, a continuing effect already on you, or a spell that has already been reflected. 
+      The enchantment ends if you stop holding the mirror, the mirror is destroyed, or you cast this spell again.
+      Reflecting a spells sub-effect(by for example, being one of many specific targets of a spell) you may only reflect
+      that sub-effect and not completely recast the entire spell.'
     higher_levels: When cast using a 6th-level spell slot, the mirror may reflect a spell of 5th level or lower.
     design_notes: Occult 5 is a tentative review suggestion. The held focus, reaction cost, single-target trigger
       and exclusion of already reflected effects are proposed limits that replace the source's undefined facing
@@ -527,6 +569,7 @@ geomancy_decisions:
       limit, and lasts longer.
   questions:
   - Does Occult need this narrower reflection spell, or should it remain solely within Arcane Rune of reflection?
+  review: I have altered the conversions effect text to make it approvable. it should be approved now.
 - name: Sandgrip
   status: merge
   decision: Consolidate the sandstorm restraint/damage concept with the storm family; its damage and repeated-trigger
@@ -541,6 +584,7 @@ geomancy_decisions:
     before choosing category or level.
   questions:
   - What setup, trigger, range, and payoff make the combo worthwhile?
+  review: Redo this as a mystic 4 spell, alter the damage to 4d8, with a requirement to have a focus, staff, or polearm.
 - name: Geomantic Ascendancy
   status: draft
   decision: Draft the suggested Mystic 6 earth attunement as one readable paragraph, with explicit damage types
@@ -553,16 +597,19 @@ geomancy_decisions:
     components: Verbal, Somatic, Material (an earth-encrusted diamond worth at least 5,000 gold, which is consumed)
     range: Self
     duration: Concentration, up to 1 hour
-    effect: Attune your body to the earth. For the duration, while touching natural earth or stone, you have resistance
-      to bludgeoning, piercing, slashing, acid, cold, fire and lightning damage; you can move through nonmagical
-      natural earth and stone at a speed of 20 feet without leaving a tunnel; you sense the location of moving creatures
-      touching the same continuous ground within 60 feet, although this sense does not let attacks or spells pass
-      through barriers; and you can speak with and understand earth elementals. You must finish each turn in an
-      unoccupied space outside solid material. If the spell ends while you are inside solid material, you are forced
-      along the shortest route through material this spell permits you to enter to the nearest unoccupied space
-      outside it; resolve equally short routes toward your entry route. Take falling damage as though you had fallen
-      twice the distance you were forced to move. You do not become an elemental, gain immunity to damage, or pass
-      through metal, worked masonry or magical barriers.
+    effect: >-
+      Attune your body to the primordial forces of the earth, transmuting into a half-elemental form. For the duration
+      you gain the following effects:
+      * You can understand and speak with earth and water elementals.
+      * You are immune to non-magical weapon damage.
+      * You gain resistance to physical damage, as well as resistance to non-magical fire, lightning, force, and cold damage.
+      * You are considered an elemental for the purposes of spells.
+      * You gain a swim speed of 60ft, and a burrow speed of 20ft, and you do not leave behind a tunnel when burrowing.
+      * Your burrowing movement does not allow you to pass through solid metal, worked stone, or magical barriers.
+      * You must still breathe, and as such cannot stay burrowed or underwater for longer than your constitution total in rounds.
+      * You gain tremmorsense and aurasight at a range of 60ft.
+      * If the spell ends while you are in a solid space, you are thrown towards the nearest empty space as your form decays, 
+        treating it as though you had taken fall damage and fallen for twice the distance of forced movement.
     design_notes: 'The reviewer suggests Mystic 6 with clearer numbers and likes the single-paragraph form. Concentration,
       resistance instead of immunity, the enumerated damage types, natural-material limits and 20-foot speed are
       proposed balance and clarity decisions. Forced exit follows the existing Varis Ethereal condition convention,
@@ -570,6 +617,7 @@ geomancy_decisions:
       based on twice the forced distance. Unlike Earthwalk, this draft still requires ending each turn outside solid
       material. The costly consumed diamond is retained. No free ritual casting is granted because current slot-free
       ritual rules for this new draft have not been confirmed.'
+    review: I rewrote the effect. Approve the new effect (and correct spelling if there is some trivial mistake) this new version.
   related_spells:
   - name: Geomancy
     group: Arcane spells
@@ -583,6 +631,7 @@ geomancy_decisions:
     has not approved a sand-themed ultimate.
   questions:
   - Which storm, golem, or terrain-control role is essential, and can other parts stay separate options?
+  review: its just not the right theming. Reject it.
 - name: Worldshaper's Command
   status: merge
   decision: Compare landscape alteration with existing greater geomancy, Structure, and Subdomain; consolidate scope
@@ -597,6 +646,7 @@ geomancy_decisions:
   - name: Subdomain
     group: Arcane spells
     notes: Temporary terrain-reforming options.
+  review: reject.
 - name: Genesis
   status: needs-design
   decision: Verify the suspected duplicate before making a design decision. Existing Subdomain is a temporary local
@@ -608,3 +658,4 @@ geomancy_decisions:
   questions:
   - Is a persistent demiplane deliberately excluded, or should it become a distinct high-level ritual? Subdomain
     is temporary and local.
+  review: its too strong, reject.
