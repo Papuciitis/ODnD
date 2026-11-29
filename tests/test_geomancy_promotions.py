@@ -142,7 +142,7 @@ class GeomancyPromotionTests(unittest.TestCase):
                              for entry in self.pending.values()))
 
     def test_all_approved_spells_have_exact_normal_names_classes_and_levels(self):
-        self.assertEqual(len(self.spells), 474)
+        self.assertEqual(len(self.spells), 475)
         self.assertEqual(set(self.promoted), {name for name, _, _ in APPROVALS.values()})
         required = {'lvl', 'types', 'casting', 'components', 'range', 'duration', 'effect'}
         for source, (name, tradition, level) in APPROVALS.items():

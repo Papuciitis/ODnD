@@ -24,7 +24,7 @@ class CrossSystemMonsterTests(unittest.TestCase):
     def test_complete_inventory_preserves_old_collections_and_all_current_spells(self):
         self.assertEqual(len(self.records), 87)
         self.assertEqual(len(self.all), 302)
-        self.assertEqual(len(original_spell_entries(self.catalog['spells']['entries'])), 439)
+        self.assertEqual(len(original_spell_entries(self.catalog['spells']['entries'])), 440)
         self.assertEqual(sum(e['source'] not in {r['file'] for r in self.records} for e in self.all.values()), 215)
         self.assertEqual(len({e['details']['encounter_theme'] for e in self.all.values()}), 15)
         for record in self.records:

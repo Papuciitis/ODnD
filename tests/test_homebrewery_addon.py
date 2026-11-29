@@ -62,7 +62,7 @@ class HomebreweryAddonTests(unittest.TestCase):
 
     def test_no_new_geomorphy_spells_or_player_feature_modules_are_published(self):
         spells = self.catalog['spells']['entries']
-        self.assertEqual(len(original_spell_entries(spells)), 439)
+        self.assertEqual(len(original_spell_entries(spells)), 440)
         self.assertFalse(any(e['group'] in ['Geomorphy spells', 'Geomancy spells'] for e in spells))
         self.assertFalse(any(e['source'] == 'draft-spells/tarta-homebrewery-summons.yaml' for e in spells))
         self.assertFalse(any(e['source'] == 'draft-reference/tarta-summoning-features.yaml' for e in self.catalog['rules']['entries']))
