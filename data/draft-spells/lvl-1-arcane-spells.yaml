@@ -142,27 +142,7 @@ entries:
   effect: |-
     As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.
 
-    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1):
-
-    Type: small undead
-
-    HP: 1d4+1
-    AC: 12, no block
-    Speed: 30 feet, float up to 10 feet.
-
-    PROFICIENCY BONUS: 2
-
-    SAVES: charisma
-
-    STR: 7, DEX: 12, CON: 10, INT: 12, WIS: 10, CHA: 10
-
-    Skills: 1 skill of choice, using the casters arcana bonus for it.
-
-    Perks: Darkvision(60 feet)
-
-    Attacks:
-
-    * Bite (dex) +3 : 1d4 + 3 piercing damage
+    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1)
   higher_levels: Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know.
 - name: Arc lightning
   group: Arcane spells
@@ -191,19 +171,21 @@ entries:
     * Unimportant - Creatures that see the effect must make an intelligence save. On a failure, they will believe ignore you. Lasts for 1d12 rounds, or until you move more than 5 feet while they observe you, or until you make an attack. Once the duration is over, they will have the urge to check up on where they last saw you. If the creature was not keenly aware of you, and they do not find you, they will forget about you. If you are in a crowd, all creatures have disadvantage.
     * Friendly - Creatures that see the effect must make an intelligence save. On a failure, they will believe you to be friendly. The effect ends once you attack or damage them or their allies, or make hostile demands of them. Lasts 1 hour
   draft_note: The draft specifies a reaction without naming the event that triggers it.
-- name: Call of the banshee
+- name: Banshee visage
   draft_note: The draft specifies a reaction without naming the event that triggers it.
   group: Arcane spells
   lvl: '1'
   types: Enchantment, concentration, Arcane 1
-  casting: reaction
+  casting: action
   components: verbal
   duration: 1d6 rounds.
   range: 30 feet
   effect: |-
-    As a reaction, assume the voice of the banshee. For the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.
+    As an action, assume the voice of the banshee. 
+    
+    For the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.
 
-    For the duration of the spell, whenever you deal sonic damage, you deal an additional 1d4 unblockable sonic damage.
+    For the duration of the spell, whenever you deal sonic damage, increase it by 1d4 (applies to this spell as well.)
   higher_levels: Per spell slot level above 1st, increase the unblockable damage by 1d4.
 - name: Conjure minor wisp
   group: Arcane spells
@@ -232,27 +214,7 @@ entries:
   components: verbal, somatic, material (medium skeleton or decaying corpse)
   range: '15'
   effect: |-
-    As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak. The skeleton has the following stats:
-
-    Type: medium undead, humanoid
-
-    HP: 1d8 + 1
-    AC: 10 + dex
-    Speed: 30 feet.
-
-    PROFICIENCY BONUS: 3
-
-    SAVES: none
-
-    STR: 16, DEX: 14, CON: 10, INT: 8, WIS: 8, CHA: 5
-
-    Skills: Skeletons are proficient with simple weapons, light armor, light shields, and perception.
-
-    Perks: Darkvision(120), cold resistance, piercing resistance
-
-    Attacks:
-
-    * Bony claws (dex) +5 1d4+3
+    As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak.
   higher_levels: |-
     Per spell slot level above 1st, create an additional skeleton (requires an extra corpse or skeleton.)
 

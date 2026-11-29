@@ -111,3 +111,32 @@ entries:
     * Leave a message wisp - A wisp of your own mind/being remains dormant and invisible there. It will relay the message and communicate as you would choose to any target of your choice and will vanish afterwards. You must know or know of the target. You can leave one small item to the message wisp. No more than one message wisp can be left at a time. A message wisp can be dismissed only while you are at walking on the worldtree plane.
     * Sense denizence - Meditate for a minute to determine the planar location (with rough approximation; subject to the GM) of a creature or structure you seek.
     * Reach down - You may spend an hour descending the roots to find where you touched the worldtree. This location innately calls out to you and can be achieved by anyone using this spell. When you do so, you may take an item from your person in the original plane, or give an item given by another to your original form in your original plane. Giving the single item to your original plane will immediately require a concentration check.
+- name: Mystic seal
+  group: Mystic spells
+  lvl: '5'
+  types: Abjuration, Mystic 5
+  casting: 10 minutes
+  components: Somatic, verbal, material(silver dust worth 50gp, crushed gemstones worth 50gp)
+  duration: permanent
+  range: touch
+  effect: |:
+    Over a 10 minute long ritual, trace our a circular, triangular, or rectangular seal, up to 30ft in diameter.
+    The seal forbids the use of non-mystic magic in its presence once creted, and any attempt to dispell it incurs disadvantage on associated rolls.
+
+    During creation, you may modify the seal in one of the following ways:
+    * The seal will forbid a target creature from leaving. The creature must be present and chosen at some point in the seals creation. Attempts to move, target, or use abilities that would exit the area or brea the seal are instead negated or reverted by means of magic (Subject to GM.)
+    * The seal will conceal any creature or object within it from divination magic, making divination magic ignore them entirely.
+    * Creatures within the seal cannot be targeted by creatures outside the seal.
+    * The DC to dispell the seal is increased by 1.
+    * The caster may siphon off the energies of creatures or object within the seal (Subject to GM) granting the caster one permanent ability from the object or creature surrounded by the seal. Unsecured creatures do not permit this. A caster cannot maintain more than 1 such siphoning seal at a time. Creating a new one with this feature dispells the old one and makes it inert.
+    * The caster may cast one spell on a creature standing on the seal. This spells duration is changed to permanent. If the caster performs such a feat again in combination with this spell, the previous permanent spell is dispelled. Doing so destroys the seal.
+    
+    Other casters who can cast this spell may participate in the seals creation, allowing them to modify the seal in a way of their choosing(from the list.)
+    If a circle is chosen, any DC to dispell or break the seal is increased by 2.
+    If a triangly is chosen, the caster may choose an additional modification.
+    If a square is chosen, the caster may target creatures in the area with spells that have a touch or self range, so long as they have a casting focus and are within 1 mile of the seal.
+  higher_levels: |:
+    If cast using a 6th level spell slot, you may also choose to employ one of the following shapes:
+    * pentagram - If a creature within the seal is slain, it either grants the caster a +1 bonus to maximum rest dice, up to a max of +3. Or it makes any stolen ability or benefit(via the 5th upgrade) permanent. No more than 1 such permanent ability can be gained.
+    * hexagram - If a non-corporeal creature is moved onto or within the seal, it is immediately imprisoned and cannot leave until the seal is destroyed or broken from outside. The seal will burn and melt itself into the nearest solid surface, creating its own molten base if no solid ground is available.
+    
