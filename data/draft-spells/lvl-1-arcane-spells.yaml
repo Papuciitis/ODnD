@@ -300,15 +300,14 @@ entries:
   group: Arcane spells
   lvl: '1'
   types: Enchantment, Arcane 1
-  casting: reaction
+  casting: bonus action
   components: verbal, somatic
   range: 60 feet
   effect: |-
-    As a reaction, cause a creature within range to make an intelligence save. On a failure, they take 2d6 unblockable psychic damage and 1 damage to fatigue.
+    As a bonus action, cause a creature within range to make an intelligence save. On a failure, they take 2d6 unblockable psychic damage and 1 damage to fatigue.
 
     On a critical failure, the target takes an extra 1d8 bleed damage.
   higher_levels: Per spell slot level above 1st, increase the damage by 1d6.
-  draft_note: The draft specifies a reaction without naming the event that triggers it.
 - name: Minor invisibility
   group: Arcane spells
   lvl: '1'

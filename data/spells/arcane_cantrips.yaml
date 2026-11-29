@@ -24,12 +24,10 @@
   casting: "action"
   duration: "1 minute"
   effect: >-
-    As an action, force a creature within 60 ft to make a wisdom save. On a failure, they become the subject of a lesser arcane curse for 1 minute. For the duration of the
+    Force a creature within 30 ft to make a wisdom save. On a failure, they become the subject of a lesser arcane curse for 1 minute. For the duration of the
     spell, your spell attacks and spell DCs are increased by 1 against the target. 
     
     Only one hex can be applied at a time. Casting a new hex dispels the previous hex.
-
-    The range stated in the effect differs from the range in the spell's stat line.
   upgrades: >-
     At 3rd, 7th, and 11th level, choose an upgrade: 
      * The bonus for spell attacks and DCs is increased by 1. Can be taken multiple times
@@ -37,6 +35,7 @@
      * The bonus is increased by 2 for transmutation spells you cast.
      * The bonus is increased by 2 for evocation spells you cast.
      * The bonus is increased by 2 for necromancy spells you cast.
+     * Range is increased by 30ft. Can be taken multiple times.
 
 - name: arcane inscription
   types: ["arcane","divination","illusion"]
@@ -53,7 +52,7 @@
     
     You may have only one such rune at a time. When a new rune is created, the oldest existing rune is dispelled.
   upgrades: >-
-    At 1st, 4th, 7th, and 10th level, choose an upgrade: 
+    At 1st, 4th, 7th, and 10th level, choose an upgrade:
     * You always know the direction towards a rune, so long as there is a possible path. 
     * Allows the maximum size of the inscribed surface to be up to a 5 ft square.
     * You can listen to the surroundings of a rune, regardless of distance. If you are in another plane, listening will require concentration.
