@@ -13,11 +13,12 @@ from compiler import RulesLoader, compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / 'docs/archives/geomancy-review-2026-11-28.json'
+COMPLETION = ROOT / 'docs/archives/geomancy-review-2026-11-29.json'
 APPROVED_SOURCE = 'spells/geomancy-approved.yaml'
 
 # Source identity -> approved name, tradition and spell level. These are author
 # decisions, including rethemes and level changes, rather than source PDF levels.
-APPROVALS = {
+HISTORICAL_APPROVALS = {
     "Gemstone's Glee": ('Votive Gem', 'Oath', 0),
     "Geomorpher's Compass": ('Compass', 'Mystic', 1),
     'Lithoresonance': ('Lithoresonance', 'Mystic', 1),
@@ -43,6 +44,20 @@ APPROVALS = {
     'Rocky Resilience': ('Seal of protection', 'Oath', 5),
     "Stone's Immunity": ('Stoneskin', 'Mystic', 3),
 }
+NEW_APPROVALS = {
+    'Breeze Whisper': ('Breeze Whisper', 'Mystic', 0),
+    'Rockplica': ('Clay Simulacra', 'Occult', 4),
+    'Dunedash': ('Dunedash', 'Occult', 3),
+    'Rockrise': ('Rockrise', 'Mystic', 3),
+    'Bloomheal': ('Bloomheal', 'Mystic', 4),
+    'Crystal Prison': ('Crystal Prison', 'Arcane', 5),
+    "Highland's Rise": ('Raise Highland', 'Mystic', 5),
+    "Stone's Simphony": ('Brethren unite', 'Oath', 4),
+    'Crystal Mirror': ('Malefic Mirror', 'Occult', 5),
+    'Seismic Echo': ('Seismic Echo', 'Mystic', 4),
+    'Geomantic Ascendancy': ('Geomantic Ascendancy', 'Mystic', 6),
+}
+APPROVALS = {**HISTORICAL_APPROVALS, **NEW_APPROVALS}
 
 
 def spell_group(tradition, level):
@@ -60,6 +75,7 @@ class GeomancyPromotionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.archive = json.loads(ARCHIVE.read_text(encoding='utf-8'))
+        cls.completion = json.loads(COMPLETION.read_text(encoding='utf-8'))
         cls.sections = {section['key']: section for section in compile_data(ROOT / 'data')}
         cls.spells = cls.sections['spells']['entries']
         cls.promoted = {entry['name']: entry for entry in cls.spells if entry['source'] == APPROVED_SOURCE}
@@ -82,6 +98,10 @@ class GeomancyPromotionTests(unittest.TestCase):
         self.assertEqual(len(self.archive['original_entries']), 156)
         self.assertEqual(len(self.archive['annotated_entries']), 156)
         self.assertEqual(len(self.archive['decisions']), 140)
+        self.assertEqual(Counter(record['status'] for record in self.archive['outcomes'].values()),
+                         {'approved': 24, 'rejected': 81, 'merged': 2, 'pending': 49})
+        self.assertEqual({name for name, record in self.archive['outcomes'].items()
+                          if record['status'] == 'approved'}, set(HISTORICAL_APPROVALS))
         # Immutable historical records were independently checked against those
         # commits. Hash field values, not JSON formatting or record ordering.
         expected = {
@@ -103,9 +123,9 @@ class GeomancyPromotionTests(unittest.TestCase):
             self.assertTrue(record['_source_file'].endswith('.yaml'))
 
     def test_every_source_has_one_outcome_and_only_pending_sources_remain_in_review(self):
-        outcomes = self.archive['outcomes']
+        outcomes = self.completion['outcomes']
         self.assertEqual(Counter(record['status'] for record in outcomes.values()),
-                         {'approved': 24, 'rejected': 81, 'merged': 2, 'pending': 49})
+                         {'approved': 35, 'rejected': 117, 'merged': 2, 'pending': 2})
         self.assertEqual({name for name, record in outcomes.items() if record['status'] == 'approved'}, set(APPROVALS))
         pending = {name for name, record in outcomes.items() if record['status'] == 'pending'}
         self.assertEqual(set(self.pending), pending)
@@ -117,11 +137,12 @@ class GeomancyPromotionTests(unittest.TestCase):
                 source_names.update(record['name'] for record in records)
             self.assertEqual(source_names, pending, directory)
         self.assertEqual({record['name'] for record in self.decisions},
-                         pending & {record['name'] for record in self.archive['decisions']})
+                         pending & {record['name'] for record in self.completion['author_decisions']})
         self.assertFalse(any(entry['details']['review_status'] in {'approved', 'rejected'}
                              for entry in self.pending.values()))
 
     def test_all_approved_spells_have_exact_normal_names_classes_and_levels(self):
+        self.assertEqual(len(self.spells), 474)
         self.assertEqual(set(self.promoted), {name for name, _, _ in APPROVALS.values()})
         required = {'lvl', 'types', 'casting', 'components', 'range', 'duration', 'effect'}
         for source, (name, tradition, level) in APPROVALS.items():
@@ -134,51 +155,133 @@ class GeomancyPromotionTests(unittest.TestCase):
                 self.assertTrue(required <= entry['details'].keys())
                 self.assertTrue(all(entry['details'][key].strip() for key in required))
                 self.assertFalse(set(entry['details']) - required - {'higher_levels', 'upgrades', 'AC_bonus_stacking'})
-                self.assertEqual(self.archive['outcomes'][source]['spell'], {'name': name, 'group': group})
+                self.assertEqual(self.completion['outcomes'][source]['spell'], {'name': name, 'group': group})
                 self.assertEqual(sum(other['name'] == name and other['group'] == group for other in self.spells), 1)
 
     def test_duplicate_sources_resolve_to_approved_spells_without_extra_variants(self):
         for source, name in (("Earth's Eyes", 'One with the land'), ("Nature's Grasp", 'Grasping Green')):
-            outcome = self.archive['outcomes'][source]
+            outcome = self.completion['outcomes'][source]
             self.assertEqual(outcome['status'], 'merged')
             self.assertEqual(outcome['spell'], {'name': name, 'group': 'Mystic spells'})
             self.assertNotIn(source, self.pending)
             self.assertFalse(any(entry['name'] == source for entry in self.spells))
 
-    def test_unapproved_drafts_and_incomplete_responses_stay_pending_without_spell_grants(self):
-        expected = {
-            'Breeze Whisper': 'Breeze Whisper', 'Rockplica': 'Clay Simulacra', 'Rockrise': 'Rockrise',
-            'Bloomheal': 'Bloomheal', 'Crystal Prison': 'Crystal Prison', "Highland's Rise": 'Raise Highland',
-            "Stone's Simphony": 'Invocation of Concord', 'Crystal Mirror': 'Malefic Mirror',
-            'Geomantic Ascendancy': 'Geomantic Ascendancy',
-        }
+    def test_latest_history_preserves_author_comments_and_all_previous_pending_sources(self):
+        self.assertEqual(self.completion['date'], '2026-11-29')
+        self.assertEqual(self.completion['author_commit'], '9f07ce5a09adb5a2487cc1b5623e6cd4aab6d269')
+        self.assertEqual(self.completion['author_source_git_blob'], '8502d4c81240d449b9393be39b2be0f60c3e8db0')
+        self.assertEqual(len(self.completion['author_decisions']), 33)
+        self.assertEqual(len(self.completion['previous_active_decisions']), 33)
+        self.assertEqual(historical_digest(self.completion['author_decisions']),
+                         '18fc579a30b618f9eea47dab1859eadc914af71a2f5ec26dd6290a82250bb934')
+        self.assertEqual(self.completion['original_index'], self.archive['original_index'])
+        earlier_pending = {name for name, outcome in self.archive['outcomes'].items() if outcome['status'] == 'pending'}
+        for current_key, earlier_key in (('previous_pending_entries', 'original_entries'),
+                                         ('previous_annotated_entries', 'annotated_entries')):
+            records = self.completion[current_key]
+            self.assertEqual(len(records), 49)
+            earlier = {record['name']: record for record in self.archive[earlier_key]}
+            self.assertEqual({record['name'] for record in records}, earlier_pending)
+            for record in records:
+                self.assertEqual(record, earlier[record['name']], (current_key, record['name']))
+        current_pass = self.completion['this_pass']
+        self.assertEqual(set(current_pass['approved']), set(NEW_APPROVALS))
+        self.assertEqual(len(current_pass['rejected']), 36)
+        self.assertEqual(set(current_pass['pending']), {'Bloomguard', 'Geochemical Golem'})
+        self.assertEqual(set().union(*(set(current_pass[key]) for key in ('approved', 'rejected', 'pending'))),
+                         earlier_pending)
+        self.assertEqual(sum(len(current_pass[key]) for key in ('approved', 'rejected', 'pending')), 49)
+
+    def test_new_approval_batch_does_not_rewrite_the_previous_24_normal_spells(self):
+        document = yaml.load((ROOT / 'data' / APPROVED_SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
+        historical_names = {name for name, _, _ in HISTORICAL_APPROVALS.values()}
+        records = [record for record in document['entries'] if record['name'] in historical_names]
+        self.assertEqual(len(records), 24)
+        self.assertEqual(historical_digest(records),
+                         '8a166ace61433dd330d1194acbe5fe4f03a2674aac7971fc98147abbe37b16ef')
+
+    def test_missing_current_reviews_are_rejected_and_never_remain_as_unreviewed_queue_items(self):
+        comments = {'review', 'revirew', 'revidew'}
+        records = {record['name']: record for record in self.completion['author_decisions']}
+        uncommented = {name for name, record in records.items()
+                       if not comments.intersection(record)
+                       and not comments.intersection(record.get('conversion', {}))}
+        previous_sources = {record['name'] for record in self.completion['previous_pending_entries']}
+        never_reviewed = previous_sources - records.keys()
+        self.assertEqual(len(uncommented), 13)
+        self.assertEqual(len(never_reviewed), 16)
+        for name in uncommented | never_reviewed:
+            self.assertEqual(self.completion['outcomes'][name]['status'], 'rejected', name)
+            self.assertIn(name, self.completion['this_pass']['rejected'])
+            self.assertNotIn(name, self.pending)
+        self.assertFalse(any(entry['details']['review_status'] in {'unreviewed', 'source-missing'}
+                             for entry in self.pending.values()))
+        self.assertFalse(any(entry['source'].startswith('geomancy-review') for entry in self.spells))
+
+    def test_only_requested_bloomguard_iteration_and_deferred_golem_project_remain_pending(self):
+        self.assertEqual(set(self.pending), {'Bloomguard', 'Geochemical Golem'})
         drafts = {record['name']: record['conversion']['name'] for record in self.decisions if record['status'] == 'draft'}
-        self.assertEqual(drafts, expected)
-        identities = {(entry['group'], entry['name']) for entry in self.spells}
-        for source, name in expected.items():
-            details = self.pending[source]['details']
-            conversion = details['review_conversion']
-            self.assertEqual(details['review_status'], 'draft')
-            self.assertNotIn((spell_group(conversion['magic_class'], int(conversion['level'])), name), identities)
-        self.assertEqual(self.pending['Bloomguard']['details']['review_status'], 'needs-design')
-        archived = {record['name']: record for record in self.archive['decisions']}
+        self.assertEqual(drafts, {'Bloomguard': 'Bloomguard'})
+        bloomguard = self.pending['Bloomguard']['details']
+        self.assertEqual(bloomguard['review_status'], 'draft')
+        conversion = bloomguard['review_conversion']
+        self.assertEqual(conversion['magic_class'], 'Mystic')
+        self.assertEqual(conversion['level'], '5')
+        self.assertNotIn((spell_group(conversion['magic_class'], int(conversion['level'])), conversion['name']),
+                         {(entry['group'], entry['name']) for entry in self.spells})
+        self.assertEqual(self.pending['Geochemical Golem']['details']['review_status'], 'needs-design')
+        self.assertNotIn('review_conversion', self.pending['Geochemical Golem']['details'])
         current = {record['name']: record for record in self.decisions}
-        for name in ('Bloomguard', 'Rockplica'):
-            record = current[name]
-            expected_response = record.get('final-answer', record.get('author_response'))
-            if expected_response is None:
-                expected_response = record.get('conversion', {}).get('final-answer')
-            response = self.pending[name]['details']['review_author_response']
-            self.assertEqual(response, expected_response)
+        for name, record in current.items():
+            verdict = record.get('review', record.get('revirew', record.get('revidew')))
+            self.assertEqual(self.pending[name]['details']['review_author_verdict'], verdict)
+        response = current['Bloomguard'].get('final-answer', current['Bloomguard'].get('author_response'))
+        self.assertEqual(bloomguard['review_author_response'], response)
+        # The incomplete version remains immutable history; editing active comments
+        # later must not require rewriting that old record or these assertions.
+        archived = {record['name']: record for record in self.archive['decisions']}
         self.assertTrue(archived['Bloomguard']['final-answer'].endswith('using a staff, po'))
         self.assertIn('actually would like an iteration for', archived['Rockplica']['final-answer'])
-        self.assertEqual(self.pending['Temblor']['details']['review_status'], 'needs-design')
-        for name in ("Earth's Guidance", "Stone's Embrace"):
-            self.assertEqual(self.pending[name]['details']['review_status'], 'source-missing')
-        originally_unreviewed = {record['name'] for record in self.archive['original_entries']} - set(archived)
-        self.assertTrue(originally_unreviewed <= self.pending.keys())
-        self.assertEqual(len(originally_unreviewed), 16)
-        self.assertFalse(any(entry['source'].startswith('geomancy-review') for entry in self.spells))
+
+    def test_latest_author_reviews_and_direct_conversion_edits_override_old_ai_notes(self):
+        author = {record['name']: record for record in self.completion['author_decisions']}
+        for source, (name, _, _) in NEW_APPROVALS.items():
+            conversion = author[source].get('conversion')
+            if conversion:
+                for key in ('casting', 'components', 'range', 'duration', 'effect', 'higher_levels', 'upgrades'):
+                    if key in conversion:
+                        expected = conversion[key]
+                        if source == 'Geomantic Ascendancy' and key == 'effect':
+                            expected = expected.replace('tremmorsense', 'tremorsense')
+                        self.assertEqual(self.details(name)[key], expected, (source, key))
+        self.assertIn('revirew', author['Dunedash'])
+        self.assertIn('review', author['Geomantic Ascendancy']['conversion'])
+        self.assertNotIn('review', author['Geomantic Ascendancy'])
+        self.assertEqual(self.details('Rockrise')['duration'], 'permanent')
+        self.assertEqual(self.details('Malefic Mirror')['lvl'], '5')
+        self.assert_text('Malefic Mirror', 'effect', 'only reflect that sub-effect', 'not completely recast the entire spell')
+        self.assert_text('Crystal Prison', 'effect', 'removing the damage effect', 'increasing the DC by 3')
+        self.assert_text('Geomantic Ascendancy', 'effect', 'half-elemental form', 'immune to non-magical weapon damage',
+                         'constitution total in rounds', 'tremorsense and aurasight')
+        # Archived suggestions which V. did not carry into his current conversion
+        # must not be resurrected during publication.
+        self.assertNotIn('2 rounds', self.details('Brethren unite')['higher_levels'])
+        self.assertNotIn('size', self.details('Crystal Prison')['higher_levels'].lower())
+        self.assertNotIn('upgrades', self.details('Breeze Whisper'))
+
+    def test_source_derived_rewrites_apply_only_authored_damage_focus_and_transformation_changes(self):
+        self.assertEqual(self.details('Dunedash')['casting'], '1 bonus action')
+        self.assertEqual(self.details('Dunedash')['duration'], '1 minute')
+        self.assertIn('polymorph', self.details('Dunedash')['types'])
+        self.assert_text('Dunedash', 'effect', 'flying speed of 60 feet', '2d8 + casting bonus slashing damage',
+                         'immune to non-magical damage', '2d8 temporary health', 'forced out of the transformation')
+        self.assert_text('Dunedash', 'higher_levels', '6th level or higher', 'above 5th')
+        self.assertEqual(self.details('Seismic Echo')['range'], '150 feet')
+        self.assertIn('focus, staff, or polearm', self.details('Seismic Echo')['components'])
+        self.assert_text('Seismic Echo', 'effect', '4d8 bludgeoning damage', 'bonus action', 'secondary tremor')
+        self.assertNotIn('8d8', self.details('Seismic Echo')['effect'])
+        self.assertEqual(self.details('Seismic Echo')['higher_levels'],
+                         'When cast at 9th level, the radius, damage, and echo range increase by 50%.')
 
     def test_wind_slash_uses_author_upgrade_levels_and_focus_and_push_options(self):
         details = self.details('Wind Slash')

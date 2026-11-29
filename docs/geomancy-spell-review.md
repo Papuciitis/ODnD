@@ -1,77 +1,115 @@
 # Pending spell reviews
 
-The review section contains only spells that still need V.'s attention. Approved spells are ordinary spell data, and rejected or resolved source entries no longer appear in the review queue.
+Only two entries remain for V.'s attention: **Bloomguard**, now a new provisional Mystic 5 draft, and **Geochemical Golem**, explicitly deferred as a larger project. Approved spells are ordinary spell data. Rejected and resolved sources no longer appear in the review queue.
 
-The completed promotion batch below applies author commit `2e3e332`, merged as `8cf9b66`. A newer follow-up batch was discovered while preparing the push; see **Newer author follow-ups** below before applying further decisions.
+The current decisions come from author commit `9f07ce5`. Its latest `review` comments, including comments inside `conversion` and the `revirew` typo on Dunedash, take precedence over older `final-answer` comments, AI statuses and proposal notes. A comment is interpreted by its text; its presence alone is not approval.
 
 ## Current state
 
-| Outcome | Entries |
+| Outcome across the original inventory | Entries |
 | --- | ---: |
-| Approved and incorporated into normal spells | 24 |
-| Rejected and removed from review | 81 |
+| Approved and incorporated into normal spells | 35 |
+| Rejected and removed from review | 117 |
 | Resolved by an approved spell | 2 |
-| Still pending | 49 |
+| Still pending | 2 |
+| Total original sources | 156 |
 
-The 49 pending entries comprise nine drafts, thirteen merge ideas, eleven design decisions, fourteen entries without an author comment, and two missing source descriptions. Breeze Whisper and the seven higher-level drafts without a new author decision remain pending. The original criticism of Temblor did not give an explicit rejection, so its earlier AI rejection label was not treated as author approval to remove it.
+The latest pass resolved the previous 49-entry queue with eleven approvals, 36 rejections and two entries retained for review. Of those 36 rejections, seven have explicit new rejection comments, thirteen decision records have no current author review, and sixteen original entries never received a review. The current instruction rejects everything still lacking review, so there is no unreviewed or missing-description queue. This includes the index-only **Earth's Guidance** and **Stone's Embrace**. **Temblor** now has an explicit rejection.
 
 ## Approved spells
 
-The current spell catalog contains 463 entries: the previous 439 plus these 24 author approvals. They use the normal Arcane, Oath, Occult and Mystic grouping and appear in normal spell browsing and the character spell picker. Learning or preparing a spell still follows the existing class rules.
+The Spells section contains 474 catalog entries: 439 from the other spell collections plus these 35 author approvals. That total includes 470 spells and hexes and four magic references. The approved spells use the ordinary Arcane, Oath, Occult and Mystic groups, appear in normal spell browsing and the character spell picker, and follow the existing class rules for learning and preparation.
 
-| Original source name | Current spell | Class of magic | Level  Applied author changes |
+| Original source name | Current spell | Class of magic | Level | Applied author changes |
 | --- | --- | --- | --- | --- |
-| Blossom Shield | Thornmantle | Occult | 1  Kept the edited Thornmantle; slot 2 lasts 10 minutes and slot 4 removes concentration. Added the shared spell-AC stacking reminder. |
-| Boulder Blast | Siege Stone | Oath | 3  Kept the approved Siege Stone conversion; a successful block halves damage rather than reducing it to zero. |
-| Crystal Shard | Crystal Shard | Mystic | 3  Added the original shard body as Mystic 3: AC 15, 10 HP, single-target spell redirection into a 15-foot half-effect cone. Retained the source upcasting. |
-| Crystalize | Crystal Blight | Occult | 2  Promoted the approved Crystal Blight conversion. |
-| Drumbeat of the Ancients | Rebuke thy Name | Oath | 1  Renamed to Rebuke thy Name: one hearing target within 30 feet addressed by kind/name, +2 DC for its actual name, extra stun on a roll of 5 or less, and the requested range/target scaling. |
-| Earth's Echo | One with the land | Mystic | 3  Promoted the edited One with the land, including restricted ordinary senses, terrain/cavern sensing and the specified 500/750/1000/5000-foot ranges. |
-| Earth's Grasp | Earthen Bonds | Oath | 1  Promoted Earthen Bonds; slot 3 removes concentration. Release now refers to the spell ending so that upcast use still works. |
-| Gemstone Keenness | Gemstone Keenness | Oath | 1  Retained the consumed 5 gp gem; slot 3 removes concentration, while recasting ends the earlier effect. |
-| Gemstone's Glee | Votive Gem | Oath | Cantrip  Promoted Votive Gem with the added spellcasting-focus use and approved upgrades. Did not add attunement. |
-| Geomantic Pulse | Geomantic Awareness | Mystic | 1  Renamed to Geomantic Awareness; the ritual explicitly consumes its spell slot. |
-| Geomorph's Vision | Landmemory | Mystic | 2  Promoted Landmemory at level 2 with the edited history limits and sixth-slot wording. |
-| Geomorpher's Compass | Compass | Mystic | 1  Renamed to Compass; ranges jump at slots 1, 3 and 5 to 100, 1000 and 5000 miles. No extra intermediate tier was invented. |
-| Granite Gaze | Granite Gaze | Mystic | 1  Promoted the approved conversion with continuous touch required to see through the material. |
-| Greenery's Grasp | Grasping Green | Mystic | 2  Promoted the approved Grasping Green conversion. |
-| Leaf Armor | Barkskin | Mystic | 1  Promoted Barkskin as Mystic rather than Oath; added the shared spell-AC stacking reminder. |
-| Lithoresonance | Lithoresonance | Mystic | 1  Kept the edited Noise stone playback. Crystal resonance now gives its containing/attached structure +1 saves and resistance to damage. |
-| Monolith's Mercy | Bestow Comfort | Oath | 1  Rebuilt as Bestow Comfort: 1d3 + casting bonus temporary HP, allies within 20 feet, at most casting bonus + 1 allies (minimum 2), lasting 10 minutes. Retained unamended source upcasting. |
-| Petrified Smite | Binding Smite | Oath | 2  Promoted Binding Smite with the edited +1d8 damage and +1 minute per higher slot. |
-| Quake Hammer | Quake Hammer | Oath | 2  Moved to Oath 2, with 3d6 + casting bonus damage, one-round loose-ground dust and double structural damage. Higher-slot wording now starts above its new base level. |
-| Rampart of Rubble | Stoneshell | Oath | 2  Promoted Stoneshell with the edited shell-replenishment interaction for larger temporary-health grants. Preserved the authored minimum-dice discrepancy and added the AC stacking reminder. |
-| Rocky Resilience | Seal of protection | Oath | 5  Promoted Seal of protection as Oath 5, retaining +3 AC, +3 temporary Block and the approved highest-spell-AC wording. |
-| Stone's Immunity | Stoneskin | Mystic | 3  Promoted Stoneskin as Mystic 3 with +3 block checks, the edited physical nonmagical attack immunity, movement penalties and authored material component. |
-| Terran Traverse | Earthwalk | Mystic | 3  Promoted Earthwalk, retaining concentration as V. requested. |
-| Wind Slash | Wind Slash | Mystic | Cantrip  Upgrades now occur at character levels 2, 6 and 10. Focus wording specifies staff/wand; the added upgrade pushes an unblocked hit 5 feet. |
+| Bloomheal | Bloomheal | Mystic | 4 | Kept healing and two-minute limb regrowth; added the authored below-half-HP undead alternative: Constitution save, Maimed and Hobbled for 2d4 + 1 rounds and 4d6 necrotic damage on failure, half damage on success. |
+| Blossom Shield | Thornmantle | Occult | 1 | Kept the edited Thornmantle; slot 2 lasts 10 minutes and slot 4 removes concentration. Added the shared spell-AC stacking reminder. |
+| Boulder Blast | Siege Stone | Oath | 3 | Kept the approved Siege Stone conversion; a successful block halves damage rather than reducing it to zero. |
+| Breeze Whisper | Breeze Whisper | Mystic | 0 (cantrip) | Approved the audible air-route message and one reply, up to 25 words each at 120 feet, with known recipient voice and indistinguishable non-delivery. No upgrade schedule was added. |
+| Crystal Mirror | Malefic Mirror | Occult | 5 | Approved reflection of only the directly targeted subeffect, such as one bolt of a multi-target spell. Retained the reaction, area-spell exclusion, original caster values and level ceiling of 4, or 5 with slot 6. |
+| Crystal Prison | Crystal Prison | Arcane | 5 | Approved the breakable Snared cage and escape rules, plus the option to remove damage and increase the DC by 3. Retained the sixth-slot 5d6/60-HP upgrade. |
+| Crystal Shard | Crystal Shard | Mystic | 3 | Added the original shard body as Mystic 3: AC 15, 10 HP, single-target spell redirection into a 15-foot half-effect cone. Retained the source upcasting. |
+| Crystalize | Crystal Blight | Occult | 2 | Promoted the approved Crystal Blight conversion. |
+| Drumbeat of the Ancients | Rebuke thy Name | Oath | 1 | Renamed to Rebuke thy Name: one hearing target within 30 feet addressed by kind/name, +2 DC for its actual name, extra stun on a roll of 5 or less, and the requested range/target scaling. |
+| Dunedash | Dunedash | Occult | 3 | Applied the replacement sand-whirlwind polymorph: 60-foot flight, authored turn/round damage triggers for 2d8 + casting bonus, nonmagical-damage immunity, restricted actions and 2d8 temporary health. Retained the original sixth-slot upcast. |
+| Earth's Echo | One with the land | Mystic | 3 | Promoted the edited One with the land, including restricted ordinary senses, terrain/cavern sensing and the specified 500/750/1000/5000-foot ranges. |
+| Earth's Grasp | Earthen Bonds | Oath | 1 | Promoted Earthen Bonds; slot 3 removes concentration. Release now refers to the spell ending so that upcast use still works. |
+| Gemstone Keenness | Gemstone Keenness | Oath | 1 | Retained the consumed 5 gp gem; slot 3 removes concentration, while recasting ends the earlier effect. |
+| Gemstone's Glee | Votive Gem | Oath | 0 (cantrip) | Promoted Votive Gem with the added spellcasting-focus use and approved upgrades. Did not add attunement. |
+| Geomantic Ascendancy | Geomantic Ascendancy | Mystic | 6 | Approved the rewritten half-elemental effect: earth/water elemental speech, nonmagical-weapon immunity, authored resistances and elemental typing, swim 60/burrow 20, Constitution-total breathing limit, 60-foot tremorsense/aurasight and forced-exit damage. Corrected the permitted spelling typo. |
+| Geomantic Pulse | Geomantic Awareness | Mystic | 1 | Renamed to Geomantic Awareness; the ritual explicitly consumes its spell slot. |
+| Geomorph's Vision | Landmemory | Mystic | 2 | Promoted Landmemory at level 2 with the edited history limits and sixth-slot wording. |
+| Geomorpher's Compass | Compass | Mystic | 1 | Renamed to Compass; ranges jump at slots 1, 3 and 5 to 100, 1000 and 5000 miles. No extra intermediate tier was invented. |
+| Granite Gaze | Granite Gaze | Mystic | 1 | Promoted the approved conversion with continuous touch required to see through the material. |
+| Greenery's Grasp | Grasping Green | Mystic | 2 | Promoted the approved Grasping Green conversion. |
+| Highland's Rise | Raise Highland | Mystic | 5 | Approved natural-land reshaping with safe displacement and the current 500-gold mountain-rock Focus. The sixth slot permits a 200-foot area and height. |
+| Leaf Armor | Barkskin | Mystic | 1 | Promoted Barkskin as Mystic rather than Oath; added the shared spell-AC stacking reminder. |
+| Lithoresonance | Lithoresonance | Mystic | 1 | Kept the edited Noise stone playback. Crystal resonance now gives its containing/attached structure +1 saves and resistance to damage. |
+| Monolith's Mercy | Bestow Comfort | Oath | 1 | Rebuilt as Bestow Comfort: 1d3 + casting bonus temporary HP, allies within 20 feet, at most casting bonus + 1 allies (minimum 2), lasting 10 minutes. Retained unamended source upcasting. |
+| Petrified Smite | Binding Smite | Oath | 2 | Promoted Binding Smite with the edited +1d8 damage and +1 minute per higher slot. |
+| Quake Hammer | Quake Hammer | Oath | 2 | Moved to Oath 2, with 3d6 + casting bonus damage, one-round loose-ground dust and double structural damage. Higher-slot wording now starts above its new base level. |
+| Rampart of Rubble | Stoneshell | Oath | 2 | Promoted Stoneshell with the edited shell-replenishment interaction for larger temporary-health grants. Preserved the authored minimum-dice discrepancy and added the AC stacking reminder. |
+| Rockplica | Clay Simulacra | Occult | 4 | Approved the reviewed iteration: one-third-maximum-health cost, consumed clay and 500-gold silver, half of remaining resource pools, no resource recovery, independent turns, unlimited command range, level-3 spell ceiling and 1/3/7-day durations. |
+| Rockrise | Rockrise | Mystic | 3 | Made the approved attached stone extension permanent. Retained its 5-foot-cube base size, AC 10 + casting bonus, HP 10 times (character level + casting bonus), minimum 10, and adjacent-cube upcasting. |
+| Rocky Resilience | Seal of protection | Oath | 5 | Promoted Seal of protection as Oath 5, retaining +3 AC, +3 temporary Block and the approved highest-spell-AC wording. |
+| Seismic Echo | Seismic Echo | Mystic | 4 | Applied Mystic 4, 4d8 damage and the added focus/staff/polearm requirement. Retained the 500-gold obsidian, 20-foot area, prone/half-damage save, difficult terrain, 600-foot echo and repeatable bonus-action tremor. |
+| Stone's Immunity | Stoneskin | Mystic | 3 | Promoted Stoneskin as Mystic 3 with +3 block checks, the edited physical nonmagical attack immunity, movement penalties and authored material component. |
+| Stone's Simphony | Brethren unite | Oath | 4 | Applied the authored rename; self and five willing hearing companions gain advantage until the end of the next turn, with added radius and targets on higher slots. |
+| Terran Traverse | Earthwalk | Mystic | 3 | Promoted Earthwalk, retaining concentration as V. requested. |
+| Wind Slash | Wind Slash | Mystic | 0 (cantrip) | Upgrades now occur at character levels 2, 6 and 10. Focus wording specifies staff/wand; the added upgrade pushes an unblocked hit 5 feet. |
 
-The authoritative wording is in `data/spells/geomancy-approved.yaml`. It includes V.'s final renames, magic classes, levels, components, effects, targeting and upcasting amendments. Obsolete AI design notes and answered approval questions are not part of the normal spell text.
+The authoritative wording is in [data/spells/geomancy-approved.yaml](../data/spells/geomancy-approved.yaml). It includes the approved renames, classes, levels, components, effects, targeting and upcasting. Obsolete AI design notes and answered approval questions are excluded from normal spell text. **Crystal Prison** is the newly approved Arcane 5 spell; the collection now includes all four traditions.
+
+Current approved conversion text also takes precedence over historical proposed additions. The old follow-up's larger-target Crystal Prison upcast and sixth-slot two-round Brethren unite duration are absent from the currently approved conversions and were not imported.
+
+### Preserved wording
+
+Author approval does not silently settle an incomplete rule. The following wording remains visible in the spell text and is recorded for author follow-up in [ai_data_design_points_of_interest.md](../ai_data_design_points_of_interest.md).
+
+| Spell | Wording retained for review |
+| --- | --- |
+| Stoneshell | The authored temporary-health roll is `3d6 + casting bonus (min 3d8 + 1.)`; its different minimum die size was preserved. |
+| Landmemory | The sixth-slot history limit is increased by 10,000 years without specifying the base to which that increase is added. |
+| Crystal Shard | The redirected spell's effect is halved; attacks, saves, healing and concentration interactions are not fully specified. |
+| Rebuke thy Name | Additional stun on a saving-throw roll of 5 or lower does not specify a natural roll versus final total. |
+| Dunedash | The damage triggers retain “your rounds” and other creatures' turn starts. Its original upcast starts at slot 6 and adds d10 damage; no new slot-4/5 scaling was invented. |
+| Bloomheal | The new undead alternative coexists with the willing-living-creature opening; its willingness and concentration interaction are not further specified. |
+| Crystal Prison | The no-damage option increases “the DC” by 3 without separately identifying the initial save and subsequent escape check. |
+| Malefic Mirror | Targeted subeffects are eligible, but grouping multiple bolts assigned to the same target remains unspecified. |
+| Seismic Echo | The source's only upcast references slot 9, outside the current slot range. It is preserved; no slot-5/6 replacement or separate difficult-terrain lifetime was invented. The added focus does not remove the source obsidian cost. |
+| Rockrise | Permanent duration is approved; no additional ordinary-terrain or dispelling rule was supplied. |
+| Geomantic Ascendancy | The authored damage categories and “constitution total in rounds” breathing limit are preserved. |
 
 ## What remains to review
 
-Open **Magic & equipment > Pending spell reviews**, or follow **Pending spell reviews** from Spells. The page opens all pending entries. Status, proposed magic class, source level, search and display filters combine. Latest author follow-ups are separate from the earlier original review, and proposed drafts remain outside the active spell lists.
+Open **Magic & equipment > Pending spell reviews**, or follow **Pending spell reviews** from Spells. The page opens the two remaining entries. Status, proposed magic class, source level, search and display filters combine. Original source text, author comments, proposed conversions and open questions remain separate.
 
-**Rockplica / Clay Simulacra** has a new Occult 4 iteration following V.'s requested direction. Its health/component costs, resource-copy rules and longer durations are explicitly provisional. It is not an approved spell.
+**Bloomguard** has a completed author description reincorporated into a new draft. **Mystic 5 is provisional**, not an approved class or level. The draft retains the staff/wand/polearm/stick focus, natural substrate, 3d4-round growth, directed 5-foot cubes, DC 17 bonus-action check, rest-die shaping, GM-directed unattended growth, 200 HP, AC 0, failed saves, nonmagical resistance, regeneration 20 and 1d3+1-round reconnection attempt. Its stable period lasts eight hours before deterioration begins; immediate disappearance was not added. Open questions cover its classification, growth limits, control distance, segment HP, regeneration, reconnection, shaped functions and eventual decline. No concentration requirement or upcast progression was invented. It remains outside normal spell lists.
 
-**Bloomguard** retains the unfinished author note ending “As an action, using a staff, po”. No ending, level or plant statistics were invented. **Earth's Guidance** and **Stone's Embrace** remain marked as missing descriptions.
+**Geochemical Golem** remains a design review because V. explicitly said to leave this important project for last. No new Golemancy spell, archetype or monster is approved in this pass. Older reconstruction requests remain history rather than a new outstanding batch.
 
-**Earth's Eyes** was resolved by **One with the land**, and **Nature's Grasp** by **Grasping Green**. These resolved duplicate source entries were removed from review. Other uncertain merge ideas remain for V.
+**Clay Simulacra**, formerly Rockplica, is now approved Occult 4. The latest approval supersedes the old request for an iteration and the old proposal labels. **Earth's Eyes** remains resolved by **One with the land**, and **Nature's Grasp** by **Grasping Green**; neither duplicate returns to the review queue.
 
 ## Source and history
 
-The original inventory contained 156 entries: 154 bodies and two index-only titles. The source was the user-provided `draft2.pdf`; source page references remain attached to pending records.
+The original inventory contained 156 entries: 154 bodies and two index-only titles, from the user-provided `draft2.pdf`. Source page references remain attached to the pending records.
 
-All 156 originals, all 156 annotated snapshots, the 140 pre-migration decision records, all 37 latest author responses and the outcome of every entry are preserved in [the author-review archive](archives/geomancy-review-2026-11-28.json). The archive records author commit `2e3e332` and merge commit `8cf9b66`. It is outside `data/` and is not loaded into the compendium or search.
+| Snapshot | Preserved material |
+| --- | --- |
+| [2026-11-29 author-review archive](archives/geomancy-review-2026-11-29.json) | Author commit `9f07ce5`: the exact author YAML and its 33 decision records, the previous 49 original and annotated pending entries, their index, the previous 24 approved normal spells, this pass's decisions and cumulative outcomes for all 156 sources. |
+| [2026-11-28 author-review archive](archives/geomancy-review-2026-11-28.json) | The first promotion batch: all 156 originals, all 156 annotated snapshots, 140 earlier decisions, 37 author responses and the then-current outcomes, recording author commit `2e3e332` and merge commit `8cf9b66`. |
+| [Archived follow-up `5aaa2bc`](archives/geomancy-review-followup-5aaa2bc.yaml) | An immutable intermediate author file. Its comments and proposed mechanics are historical; newer reviews and approved current conversions determine the active result. |
 
-The YAML under `data/geomancy-review/` and `data/geomancy-review-but-like-reviewed-this-time/` now contains only pending entries. Their `source-index.json` files describe the pending queue; the original complete index is in the archive. The compiler still rejects mismatched original/annotated mechanics and duplicate identities.
+These archives sit outside `data/` and are not loaded into the compendium or search. They preserve earlier requests without reviving superseded approvals, rejections or separate projects.
+
+The YAML under `data/geomancy-review/` and `data/geomancy-review-but-like-reviewed-this-time/` now contains only Bloomguard and Geochemical Golem. Their `source-index.json` files describe those two pending sources; complete earlier inventories remain in the archives. The compiler still validates original/annotated mechanics and duplicate identities.
 
 ## Editing
 
-Update a pending proposal in `data/geomancy-review/decisions.yaml`. V.'s `final-answer` field preserves the latest follow-up for an unfinished entry; it can appear on the decision or inside `conversion`. The older `author_response` spelling is also accepted. A comment's presence never approves a spell automatically; contradictory duplicate comments fail validation. `review` remains the original source comment. Append data edits to `data_tweaks_report.md` and unresolved mechanical wording to `ai_data_design_points_of_interest.md`, then rebuild. Further promotions require an author decision.
+Update a pending proposal in [data/geomancy-review/decisions.yaml](../data/geomancy-review/decisions.yaml). Use a current `review` comment on the decision or inside `conversion` to give the new author verdict. The November 29 import also recognizes Dunedash's misspelled `revirew` as an author comment; use the regular spelling for new work.
 
-V.'s numerical spell-AC stacking rule is recorded in **Traditions of magic** and directly relevant spells. Only the largest applicable numerical spell AC bonus applies, while the spells' other effects remain. Ordinary armor, shields, class rules, base-AC formulas and printed creature statblocks retain their existing calculations.
+An older `final-answer` may describe a previous iteration rather than the latest verdict. Bloomguard's completed `final-answer` supplies its draft mechanics while the newer `review` asks to reevaluate them. A field name, AI status or comment's presence never approves a spell automatically. Keep the exact author comments and distinguish approved wording from proposed choices and unresolved questions. Source-collection comments are the earlier review, separate from these latest decision comments.
 
-## Newer author follow-ups
+Append data edits to `data_tweaks_report.md` and unresolved mechanical wording to `ai_data_design_points_of_interest.md`, then rebuild. Further promotions require an author decision; Geochemical Golem's deferral does not authorize rebuilding its larger project now.
 
-Commit `5aaa2bc` (`further review bits`) arrived after the promotion batch was prepared. The complete author-edited file is preserved in [geomancy-review-followup-5aaa2bc.yaml](archives/geomancy-review-followup-5aaa2bc.yaml), including the finished Bloomguard description, new decisions and changed proposal text. Its author fields and mechanics have not been incorporated into the active catalog or review queue yet. The 24/81/2/49 totals above describe the completed earlier batch. Read this follow-up snapshot before processing the remaining reviews.
+V.'s numerical spell-AC stacking rule remains in **Traditions of magic** and directly relevant spells. Only the largest applicable numerical spell AC bonus applies, while the spells' other effects remain. Ordinary armor, shields, class rules, base-AC formulas and printed creature statblocks retain their existing calculations.

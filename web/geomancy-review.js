@@ -47,6 +47,14 @@
     block.append(body);
     return [block, body];
   }
+  function authorNote(target, value, title, className, el) {
+    if (!value) return;
+    const note = el("aside", className);
+    note.setAttribute("aria-label", title);
+    note.append(el("h3", "geomancy-rule-heading", title));
+    appendCopy(note, value, el);
+    target.append(note);
+  }
   function renderEntry(entry, target, {el, link, renderOriginal}) {
     const data = entry.details || {};
     const wrap = el("div", "geomancy-review-entry");
@@ -57,13 +65,11 @@
     if (status(entry) === "source-missing" && data.draft_note) appendCopy(decision, data.draft_note, el);
     wrap.append(decision);
 
-    if (data.review_author_response) {
-      const response = el("aside", "geomancy-author-response");
-      response.setAttribute("aria-label", "V.'s latest follow-up");
-      response.append(el("h3", "geomancy-rule-heading", "V.'s latest follow-up"));
-      appendCopy(response, data.review_author_response, el);
-      wrap.append(response);
-    }
+    authorNote(wrap, data.review_author_verdict, "V.'s latest review", "geomancy-author-verdict", el);
+    authorNote(wrap, data.review_conversion_verdict, "V.'s conversion review", "geomancy-conversion-verdict", el);
+    authorNote(wrap, data.review_author_response,
+      data.review_author_verdict || data.review_conversion_verdict ? "V.'s supplied wording" : "V.'s latest follow-up",
+      "geomancy-author-response", el);
 
     const draft = conversion(entry);
     if (draft) {

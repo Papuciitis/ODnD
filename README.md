@@ -100,11 +100,11 @@ Open a result to read its stats and expand the features you need. The address of
 
 The YAML is the sole rules source used by the site. The original Git rules take precedence wherever they define the same item, spell, class feature, or condition as the Google Sites draft. A distinct feature can modify a general rule when its text specifies how. Imported references use the current names and mechanics. Entries identify unresolved source gaps where a cost, effect, or other ruling still needs an author decision.
 
-The workbook review adds 20 creature reference drafts and links 11 existing spells to them through 15 summon references. Workbook variants do not replace current spell mechanics or statistics. Existing backgrounds were reconciled without overwriting their YAML definitions. Cantrips remain unchanged.
+The workbook review adds 20 creature reference drafts and links 11 existing spells to them through 15 summon references. Workbook variants do not replace current spell mechanics or statistics. Existing backgrounds were reconciled without overwriting their YAML definitions. That workbook import did not change cantrips.
 
 See [the coverage comparison](COVERAGE.md) for counts and source reconciliation, [rules review decisions](docs/rules-review.md) for unresolved mechanics and balance topics, and [the workbook source review](docs/workbook-source-review.md) for import provenance and variant differences. The original sources are [varisvconsulting/open-dnd at 6a4053a](https://github.com/varisvconsulting/open-dnd/tree/6a4053a7c6bbff82cce60334cab715f8b092682f/data) and the [D&D 5e+ draft](https://sites.google.com/view/dnd5plus/home).
 
-The **Pending spell reviews** section now contains only 49 unresolved entries, including nine proposed rewrites. V.'s 24 approved spells have joined the ordinary class spell lists and character spell picker; 81 rejected entries and two resolved duplicates have left the review queue. Pending drafts retain their original spell, reviewer comments, latest `final-answer`, design notes and author questions. The complete earlier material is preserved in an archive outside the active catalog. See [spell review and editing](docs/geomancy-spell-review.md).
+The Spells section contains 474 entries, including 35 author-approved review spells in the ordinary Arcane, Oath, Occult and Mystic lists and character spell picker. **Pending spell reviews** now contains only two entries: a new Bloomguard draft with provisional Mystic 5 classification, and Geochemical Golem, which V. explicitly deferred as a larger project. Across the original 156 review entries, 35 are approved, 117 rejected, two resolved duplicates and two pending. Everything still lacking a current author review was rejected; there is no unreviewed or missing-description queue. The latest comments, prior spell text and complete outcome history are preserved outside the active catalog. See [spell review and editing](docs/geomancy-spell-review.md).
 
 ## Edit and rebuild
 
@@ -112,12 +112,13 @@ The **Pending spell reviews** section now contains only 49 unresolved entries, i
 | --- | --- |
 | Occultist and Spellblade | `class_occultist.yaml`, `arch_spellblade.yaml` |
 | Other classes, archetypes, and additional class features | `draft-classes/` |
-| Spells and hexes | `spells/arcane_cantrips.yaml`, `draft-spells/` |
+| Spells and hexes | `spells/arcane_cantrips.yaml`, `spells/geomancy-approved.yaml`, `draft-spells/` |
 | Weapons, properties, and maneuver notation | `weapons.yaml` |
 | Races, feats, and conditions | `races.yml`, `feats.yaml`, `conditions.yaml` |
 | Backgrounds, equipment, additional feats and conditions, core rules | `draft-reference/` |
 | Workbook creature reference drafts and spell-to-creature links | `monsters.yaml`, `summon-links.yaml` |
 | Converted campaign monsters, original snapshots and custom statblocks | `monsters/` |
+| Pending spell drafts and deferred projects | `geomancy-review/`, `geomancy-review-but-like-reviewed-this-time/` |
 | Prototype maneuver design | `maneuver-notes.yaml` |
 
 The `draft-` directory names identify where material came from. Use the compiled entry to look up the current wording.

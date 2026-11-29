@@ -522,3 +522,273 @@ entries:
     an action, ending the spell on itself.
   higher_levels: When cast using a 6th-level spell slot, you may affect two willing creatures touched as part
     of the same casting. Concentration maintains both shells, and either creature may end only its own shell.
+- name: Breeze Whisper
+  group: Mystic cantrips
+  lvl: '0'
+  types: mystic
+  casting: 1 action
+  components: Verbal, somatic
+  range: 120 feet
+  duration: Instantaneous
+  effect: 'Whisper a message of up to twenty-five words to a creature whose voice you know. The creature must be
+    within range, but you do not need to see it. A faint current of air carries your words around corners and through
+    openings to the recipient, which hears them as a whisper. It can immediately whisper one reply of up to twenty-five
+    words along the same route. The spell does not translate either message.
+
+
+    An open route through air must connect you and the recipient. The current cannot pass through a solid barrier
+    or an area that prevents sound. A creature that cannot hear receives no message. If the recipient is absent,
+    out of range, unreachable, or chooses not to reply, you receive no reply and learn no reason for the silence.'
+- name: Clay Simulacra
+  group: Occult spells
+  lvl: '4'
+  types: occult
+  casting: 1 hour
+  components: Verbal, somatic, material (enough clay to shape a body your size, mixed with powdered silver worth
+    500 gold and a drop of your blood; consumed)
+  range: Touch; unlimited control range
+  duration: 1 day
+  effect: 'Shape the clay into one living likeness of yourself throughout the casting.
+
+    On completion, spend the spell slot and lose health equal to one-third of
+
+    your maximum health, rounded up. This cost cannot be reduced, redirected or
+
+    paid with temporary health, and you must have enough current health to pay
+
+    it while retaining at least 1 health. The clay then becomes your simulacrum.
+
+
+    It copies your permanent creature statistics, proficiencies, memories,
+
+    known spells and class features at the completion of casting, before
+
+    temporary modifiers. Its maximum and starting health are one-third of your
+
+    maximum health at that time, rounded up. Choose two different attributes:
+
+    it gains +2 to one and +1 to the other. These bonuses do not change its fixed
+
+    maximum health. Later changes to your statistics do not update the copy.
+
+
+    The simulacrum has its own turn, actions, bonus actions and reactions. It
+
+    can perform the actions available to you when it was created, using its own
+
+    statistics and resources and meeting their normal requirements. You can
+
+    give it mental instructions at any distance, with no control-range limit;
+
+    distance does not end the spell. This command link does not share senses
+
+    or let either of you originate actions or spells from the other''s body.
+
+
+    After you pay this casting''s costs, separately count each remaining class
+
+    resource pool, including each spell-slot level and each rest-die type. The
+
+    simulacrum receives its own pool equal to half that remaining amount,
+
+    rounded down. These are independent resources: its use does not spend
+
+    yours, and yours does not spend its resources. A copied pool''s maximum is
+
+    its starting amount. It copies only spell slots of levels 1 through 3 and
+
+    cannot cast a spell above 3rd level by any means, including a ritual or an
+
+    item. It therefore cannot cast Clay Simulacra itself.
+
+
+    The simulacrum cannot recover or replenish copied class resources or spell
+
+    slots through rests, restoration effects, conversion of other resources,
+
+    or any other means. Its remaining resources cannot be transferred back to
+
+    you. Its health can be restored normally up to its fixed maximum; this
+
+    does not restore any other resource. It learns no new spells or features.
+
+
+    Equipment and magic items are not duplicated. Any apparent clothing or
+
+    belongings formed from its clay are part of its body, have no independent
+
+    value or item function, and cannot supply material components. Provide real
+
+    equipment and components for actions that require them; consumed components
+
+    are consumed normally. Real items given to it remain when the spell ends.
+
+
+    The simulacrum collapses into ordinary clay when reduced to 0 health or
+
+    when the duration ends. More than one of your clay simulacra can exist at
+
+    once, subject to the GM: they are known to conspire.'
+  higher_levels: A 5th-level slot gives a duration of 3 days; a 6th-level slot gives a duration of 7 days. Higher
+    slots do not increase its health, copied resources or maximum spell level, and do not refresh its resources.
+- name: Dunedash
+  group: Occult spells
+  lvl: '3'
+  types: occult, polymorph
+  casting: 1 bonus action
+  components: Verbal, somatic
+  range: Self
+  duration: 1 minute
+  effect: 'You transform into a whirlwind of sand. You gain a flying speed of 60 feet, and you can enter and occupy
+    the space of another creature. At the start of each of your rounds, and at the start of the turns of creatures
+    that occupy the same area as you, you can deal 2d8 + casting bonus slashing damage to any creature whose space
+    you occupy.
+
+
+    This is a polymorph effect. For the duration of the effect, you are immune to non-magical damage and cannot
+    perform actions other than interacting or carrying an object, moving and dashing, and push.
+
+
+    When you transform, you gain 2d8 temporary health. When you lose all temporary health, you are forced out of
+    the transformation and the spell ends.'
+  higher_levels: When you cast this spell using a spell slot of 6th level or higher, the flying speed increases
+    by 10 feet and the damage increases by 1d10 for each slot level above 5th.
+- name: Rockrise
+  group: Mystic spells
+  lvl: '3'
+  types: mystic
+  casting: 1 action
+  components: Verbal, Somatic, Material (an existing stone object or stone surface that is touched)
+  range: Touch
+  duration: permanent
+  effect: Touch a nonmagical stone object or continuous stone surface. Grow one attached extension fitting inside
+    a 5-foot cube, such as a step, support, simple barrier, bridge segment or blunt tool. The extension must remain
+    attached to the touched stone when formed, must fit in unoccupied space and cannot grow inside a creature or
+    object. It cannot create machinery, writing, precious minerals or a magically enhanced weapon. Its AC is 10
+    + your casting bonus and its HP is 10 times the sum of your character level and casting bonus, with a minimum
+    of 10 HP. Damage affects the extension rather than the original stone unless an effect also reaches that stone.
+  higher_levels: Each spell slot level above 3rd adds one adjacent 5-foot cube to the maximum extension and increases
+    the extension's total HP by 10. The entire extension must be one connected simple shape.
+- name: Bloomheal
+  group: Mystic spells
+  lvl: '4'
+  types: mystic, concentration
+  casting: 1 action
+  components: Verbal, Somatic, Material (an emerald worth at least 500 gold, held against the target)
+  range: Touch
+  duration: Concentration, up to 2 minutes
+  effect: 'Touch a willing living creature and stimulate its natural healing. It immediately regains 4d8 + casting
+    bonus HP, then regains 1 HP at the start of each of its turns while the spell continues. If you maintain concentration
+    for the full 2 minutes, the target regrows any limbs, digits or other ordinary body parts lost before the casting.
+    A severed part held against its matching wound instead reattaches when the spell is cast. The spell cannot revive
+    a dead creature, replace a missing soul, or remove a disease or curse.
+
+    If the target creature below half HP and is undead, you may instead force them to make a constitution save,
+    becoming maimed and hobbled for 2d4 + 1 rounds on a failure. The spell also deals 4d6 necrotic damage to the
+    undead on a failure, and half the damage on a success.'
+  higher_levels: Each spell slot level above 4th adds 1d8 + 5 to the initial healing. A higher-level casting does
+    not reduce the time needed to regrow a missing part.
+- name: Crystal Prison
+  group: Arcane spells
+  lvl: '5'
+  types: arcane, concentration
+  casting: 1 action
+  components: Verbal, Somatic
+  range: 60 feet
+  duration: Concentration, up to 1 minute
+  effect: 'Choose one Large or smaller creature you can see within range. It makes a Dexterity save against your
+    spell DC. On a failure, a cage of sharp crystal forms around it: it is Snared, and takes 4d6 piercing damage
+    at the start of each of its turns. It can use an action to attempt a Strength check against your spell DC, breaking
+    the cage and ending the spell on a success. The cage can also be attacked; it has AC 15 and 40 HP. Destroying
+    it ends the spell without dealing extra damage to the prisoner. The cage permits air and sight and does not
+    block spells or attacks that otherwise have a clear path through its gaps. A creature that teleports out of
+    the cage escapes and ends the spell. On a successful initial save, no cage forms and the creature takes no damage.
+
+    You may choose to enforce the crystals instead when casting the spell, removing the damage effect, but increasing
+    the DC by 3.'
+  higher_levels: When cast using a 6th-level spell slot, the ongoing damage increases to 5d6 piercing damage and
+    the cage has 60 HP.
+- name: Raise Highland
+  group: Mystic spells
+  lvl: '5'
+  types: mystic
+  casting: 1 minute
+  components: Verbal, Somatic, Focus (a piece of mountain rock worth at least 500 gold)
+  range: 500 feet
+  duration: Instantaneous; the resulting landform is permanent
+  effect: 'Choose a continuous area of natural earth or stone you can see within range, up to 100 feet across. Reshape
+    its upper surface into one broad hill, ridge, terrace or plateau up to 100 feet higher than its original surface.
+    The new surface must remain attached to and supported by the surrounding ground. Creatures on it are carried
+    with the surface into unoccupied space without falling or taking damage from the reshaping itself; if no such
+    arrangement is possible, that part of the ground is unchanged. The spell cannot be centered inside a constructed
+    building, move manufactured structures, crush buried creatures, or grow through an existing solid barrier. It
+    creates no ore, gems, finished masonry or machinery. Once formed, the landform is ordinary terrain: dispelling
+    does not remove it, and excavation, erosion or later magic can alter it normally.'
+  higher_levels: When cast using a 6th-level spell slot, the chosen area may be up to 200 feet across and its surface
+    may rise up to 200 feet above its original height.
+- name: Brethren unite
+  group: Oath spells
+  lvl: '4'
+  types: oath
+  casting: 1 action
+  components: Verbal, Somatic
+  range: Self (30-foot radius)
+  duration: Until the end of your next turn
+  effect: Speak an invocation that draws nearby companions into common purpose. Choose yourself and up to five other
+    willing creatures within 30 feet that can hear you. Each chosen creature gains advantage on attack rolls, saving
+    throws and ability checks until the end of your next turn. A creature retains the benefit after leaving the
+    radius. Additional castings overlap in duration but grant no further advantage to the same roll.
+  higher_levels: Each spell slot level above 4th increases the initial selection radius by 10 feet and allows two
+    additional creatures to be chosen.
+- name: Malefic Mirror
+  group: Occult spells
+  lvl: '5'
+  types: occult, concentration
+  casting: 1 action
+  components: Verbal, Somatic, Material (a hand-held polished mirror)
+  range: Self
+  duration: Concentration, up to 1 minute
+  effect: 'Enchant a mirror held in one of your hands. While holding it, you may spend your reaction when a creature
+    you can see casts a spell of 4th level or lower that directly targets you. Turn the mirror toward the caster:
+    you cease to be the target, and the original caster becomes the target instead if it is a legal target within
+    that spell''s range measured from you. Resolve the spell using its original caster''s spell DC and other casting
+    values. If the caster is not a legal target, the effect against you is negated. This reflection cannot affect
+    an area spell, a continuing effect already on you, or a spell that has already been reflected. The enchantment
+    ends if you stop holding the mirror, the mirror is destroyed, or you cast this spell again. Reflecting a spells
+    sub-effect(by for example, being one of many specific targets of a spell) you may only reflect that sub-effect
+    and not completely recast the entire spell.'
+  higher_levels: When cast using a 6th-level spell slot, the mirror may reflect a spell of 5th level or lower.
+- name: Seismic Echo
+  group: Mystic spells
+  lvl: '4'
+  types: mystic, concentration
+  casting: 1 action
+  components: Verbal, somatic, material (a shard of obsidian worth at least 500 gold and a focus, staff, or polearm)
+  range: 150 feet
+  duration: Concentration, up to 1 minute
+  effect: 'You create a seismic wave at a point within range. All creatures in a 20-foot radius must make a Dexterity
+    save. On a fail, they take 4d8 bludgeoning damage and are knocked prone, or half damage on a successful save.
+    The ground becomes difficult terrain.
+
+
+    The seismic wave emits a loud echo, audible up to 600 feet away. While concentrating, you can use a bonus action
+    on your turn to cause a secondary tremor, forcing creatures in the area to make the saving throw again.'
+  higher_levels: When cast at 9th level, the radius, damage, and echo range increase by 50%.
+- name: Geomantic Ascendancy
+  group: Mystic spells
+  lvl: '6'
+  types: mystic, concentration
+  casting: 10 minutes
+  components: Verbal, Somatic, Material (an earth-encrusted diamond worth at least 5,000 gold, which is consumed)
+  range: Self
+  duration: Concentration, up to 1 hour
+  effect: "Attune your body to the primordial forces of the earth, transmuting into a half-elemental form. For the\
+    \ duration you gain the following effects: * You can understand and speak with earth and water elementals. *\
+    \ You are immune to non-magical weapon damage. * You gain resistance to physical damage, as well as resistance\
+    \ to non-magical fire, lightning, force, and cold damage. * You are considered an elemental for the purposes\
+    \ of spells. * You gain a swim speed of 60ft, and a burrow speed of 20ft, and you do not leave behind a tunnel\
+    \ when burrowing. * Your burrowing movement does not allow you to pass through solid metal, worked stone, or\
+    \ magical barriers. * You must still breathe, and as such cannot stay burrowed or underwater for longer than\
+    \ your constitution total in rounds. * You gain tremorsense and aurasight at a range of 60ft. * If the spell\
+    \ ends while you are in a solid space, you are thrown towards the nearest empty space as your form decays, \n\
+    \  treating it as though you had taken fall damage and fallen for twice the distance of forced movement."

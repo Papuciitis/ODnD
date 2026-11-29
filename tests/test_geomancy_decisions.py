@@ -156,6 +156,49 @@ class ReviewOverlayTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'conflicting.*author.*response'):
                     apply_geomancy_review(snapshot(), decision(**changes), fixture())
 
+    def test_latest_review_and_earlier_specification_are_distinct_author_comments(self):
+        sections = fixture()
+        original_spells = deepcopy(sections['spells'])
+        document = decision(status='draft', conversion=draft_conversion(),
+                            review='Reevaluate the completed specification.',
+                            **{'final-answer': 'Grow a living bridge with 200 HP and regeneration 20.'})
+        original_document = deepcopy(document)
+        apply_geomancy_review(snapshot(), document, sections)
+        details = sections['geomancy-review']['entries'][0]['details']
+        self.assertEqual(details['review_author_verdict'], document['geomancy_decisions'][0]['review'])
+        self.assertEqual(details['review_author_response'], document['geomancy_decisions'][0]['final-answer'])
+        self.assertEqual(details['review'], 'Keep as a Mystic cantrip.')
+        self.assertEqual(details['review_status'], 'draft')
+        self.assertEqual(sections['spells'], original_spells)
+        self.assertEqual(document, original_document)
+
+    def test_root_and_nested_review_comments_never_approve_or_replace_proposed_rules(self):
+        for key in ('review', 'revirew'):
+            with self.subTest(field=key):
+                sections = fixture()
+                document = decision(status='draft', conversion=draft_conversion(**{key: 'Approved after the changes.'}),
+                                    **{key: 'This draft still needs the latest changes.'})
+                original_document = deepcopy(document)
+                apply_geomancy_review(snapshot(), document, sections)
+                details = sections['geomancy-review']['entries'][0]['details']
+                self.assertEqual(details['review_author_verdict'], 'This draft still needs the latest changes.')
+                self.assertEqual(details['review_conversion_verdict'], 'Approved after the changes.')
+                self.assertEqual(details['review_conversion'], draft_conversion())
+                self.assertEqual(details['review_status'], 'draft')
+                self.assertEqual(len(sections['spells']['entries']), 1)
+                self.assertEqual(document, original_document)
+
+    def test_latest_review_fields_require_nonempty_text_at_both_locations(self):
+        for location in ('root', 'conversion'):
+            for key in ('review', 'revirew'):
+                for invalid in ('', '   ', None, False, []):
+                    with self.subTest(location=location, field=key, value=invalid):
+                        changes = {'status': 'draft', 'conversion': draft_conversion()}
+                        target = changes if location == 'root' else changes['conversion']
+                        target[key] = invalid
+                        with self.assertRaisesRegex(ValueError, key + '.*nonempty text'):
+                            apply_geomancy_review(snapshot(), decision(**changes), fixture())
+
     def test_drafts_require_complete_rules_with_a_supported_magic_class_and_level(self):
         conversion = draft_conversion()
         sections = fixture()
@@ -188,6 +231,7 @@ class GeomancyDecisionCatalogTests(unittest.TestCase):
         cls.catalog = {section["key"]: section for section in cls.sections}
         cls.entries = cls.catalog["geomancy-review"]["entries"]
         cls.archive = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-28.json').read_text(encoding='utf-8'))
+        cls.completion = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-29.json').read_text(encoding='utf-8'))
 
     def test_all_author_comments_survive_and_original_fields_are_preserved(self):
         entries = {entry["name"]: entry for entry in self.entries}
@@ -212,15 +256,15 @@ class GeomancyDecisionCatalogTests(unittest.TestCase):
                         actual = details.get('source_summons', details[key]) if key == 'summons' else details[key]
                         self.assertEqual(actual, value, (record["name"], key))
 
-    def test_reviewed_entries_have_dispositions_and_gaps_remain_explicit(self):
-        pending = {name for name, outcome in self.archive['outcomes'].items() if outcome['status'] == 'pending'}
+    def test_only_explicitly_deferred_review_work_remains(self):
+        pending = {name for name, outcome in self.completion['outcomes'].items() if outcome['status'] == 'pending'}
         self.assertEqual({entry['name'] for entry in self.entries}, pending)
-        self.assertTrue(all(entry['details']['review_status'] not in {'approved', 'rejected'} for entry in self.entries))
+        self.assertEqual(pending, {'Bloomguard', 'Geochemical Golem'})
+        self.assertTrue(all(entry['details']['review_status'] in {'draft', 'needs-design'} for entry in self.entries))
         reviewed = [entry for entry in self.entries if "review" in entry["details"]]
         self.assertTrue(all(entry["details"].get("review_decision") for entry in reviewed))
-        for name in ("Earth's Guidance", "Stone's Embrace"):
-            self.assertEqual(next(entry for entry in self.entries if entry["name"] == name)["details"]["review_status"], "source-missing")
-        self.assertTrue(any(entry["details"]["review_status"] == "unreviewed" for entry in self.entries))
+        self.assertTrue(all(entry['details'].get('review_author_verdict', '').strip() for entry in self.entries))
+        self.assertFalse(any(entry['details']['review_status'] in {'unreviewed', 'source-missing'} for entry in self.entries))
 
     def test_conversions_are_review_only_and_do_not_change_character_metadata(self):
         drafts = [entry for entry in self.entries if entry["details"]["review_status"] == "draft"]

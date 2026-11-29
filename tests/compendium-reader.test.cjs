@@ -816,6 +816,54 @@ test('Geomancy latest incomplete author follow-up is separate from the original 
   assert.equal(JSON.stringify(records),before,'Rendering must not alter the review record');
 });
 
+test('Geomancy latest review coexists with supplied spell wording in page and list views', async () => {
+  const records=geomancyFixture(),bloom=records.find(record=>record.name==='Bloomguard');
+  Object.assign(bloom.details,{
+    review_status:'draft',review_decision:'A complete new draft remains pending author evaluation.',
+    review_author_verdict:'Reevaluate the supplied wording. Keep <img src=x onerror=alert(1)> literal.',
+    review_author_response:'As an action, direct the plant growth.\n\nRetain <strong>the supplied specification</strong>.',
+    review_conversion:{name:'Bloomguard',magic_class:'Mystic',level:'4',casting:'1 action',components:'A staff',range:'Touch',duration:'8 hours',effect:'Proposed complete plant-growth rules.'}
+  });
+  const before=JSON.stringify(records),h=boot({'geomancy-review':records});
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
+    await h.route(route);
+    const wrap=h.reader.querySelectorAll('.geomancy-review-entry').find(node=>node.querySelector('.geomancy-author-verdict'));
+    const verdict=wrap.querySelector('.geomancy-author-verdict'),wording=wrap.querySelector('.geomancy-author-response');
+    assert.equal(verdict.querySelector('h3').textContent,"V.'s latest review");
+    assert.equal(wording.querySelector('h3').textContent,"V.'s supplied wording");
+    assert.equal(verdict.querySelector('p').textContent,bloom.details.review_author_verdict);
+    assert.equal(wording.querySelectorAll('p').length,2);
+    assert.match(wording.textContent,/<strong>the supplied specification<\/strong>/);
+    assert(wrap.children.indexOf(verdict)<wrap.children.indexOf(wording));
+    assert(wrap.children.indexOf(wording)<wrap.children.indexOf(wrap.querySelector('.geomancy-conversion')));
+    assert.equal(wrap.querySelector('.geomancy-author-review').querySelector('p').textContent,bloom.details.review);
+    assert.doesNotMatch(wrap.querySelector('.geomancy-source').textContent,/Reevaluate the supplied|direct the plant growth/);
+    assert.equal(wrap.querySelectorAll('img,script,strong').length,0);
+    assert.match(wrap.querySelector('.geomancy-conversion').textContent,/Proposed complete plant-growth rules/);
+  }
+  assert.equal(JSON.stringify(records),before,'Rendering must preserve all three author text layers');
+});
+
+test('Geomancy conversion verdicts stay separate and approval text cannot grant a current spell', async () => {
+  const source=geomancyFixture()[0];
+  source.details.review_author_verdict='Keep this in review for a later decision.';
+  source.details.review_conversion_verdict='Approved <script>literal verdict</script>.';
+  source.details.review_author_response='Use the supplied bounded compass wording.';
+  const h=boot({'geomancy-review':[source],spells:[entry('Current rule','Mystic spells',{lvl:'1',effect:'Current rules.'})]});
+  await h.route('#section=geomancy-review&entry=Geomorpher+compass&group=Cantrips');
+  const verdict=h.reader.querySelector('.geomancy-conversion-verdict');
+  assert.equal(verdict.querySelector('h3').textContent,"V.'s conversion review");
+  assert.equal(verdict.querySelector('p').textContent,source.details.review_conversion_verdict);
+  assert.equal(verdict.querySelectorAll('script').length,0);
+  assert.equal(h.reader.querySelector('.geomancy-author-verdict').querySelector('p').textContent,source.details.review_author_verdict);
+  assert.doesNotMatch(h.reader.querySelector('.geomancy-conversion').textContent,/Approved|literal verdict/);
+  assert.doesNotMatch(h.reader.querySelector('.geomancy-source').textContent,/Approved|bounded compass wording/);
+  assert.equal(source.details.review_status,'draft');
+  await h.route('#section=spells');
+  assert.deepEqual(names(h),['Current rule']);
+  assert.equal(h.reader.querySelectorAll('.geomancy-conversion,.geomancy-conversion-verdict').length,0);
+});
+
 test('Geomancy page and list share the proposed rules, collapsed source and literal author comments', async () => {
   const records=geomancyFixture(),source=records[0],before=JSON.stringify(records);
   source.details.review='Literal <img src=x onerror=alert(1)> and <strong>review</strong>.\nKeep <placeholder> unchanged.';

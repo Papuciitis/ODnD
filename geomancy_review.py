@@ -7,6 +7,7 @@ SNAPSHOT_DIRECTORY = "geomancy-review-but-like-reviewed-this-time/"
 DECISIONS_PATH = "geomancy-review/decisions.yaml"
 STATUSES = {"draft", "merge", "rejected", "needs-design"}
 MAGIC_CLASSES = {"Arcane", "Oath", "Occult", "Mystic"}
+VERDICT_FIELDS = {"review", "revirew", "revidew"}
 
 
 def apply_geomancy_review(snapshots, decisions, sections):
@@ -66,7 +67,8 @@ def apply_geomancy_review(snapshots, decisions, sections):
         spells = {(entry["group"], entry["name"]) for entry in sections["spells"]["entries"]}
         for record in records:
             if not isinstance(record, dict) or record.keys() - {
-                "name", "status", "decision", "conversion", "related_spells", "questions", "author_response", "final-answer"
+                "name", "status", "decision", "conversion", "related_spells", "questions", "author_response", "final-answer",
+                *VERDICT_FIELDS
             }:
                 raise ValueError("invalid decision fields")
             name, status = record.get("name"), record.get("status")
@@ -104,15 +106,21 @@ def apply_geomancy_review(snapshots, decisions, sections):
             if not isinstance(questions, list) or any(not isinstance(item, str) or not item.strip() for item in questions):
                 raise ValueError("questions must be a list of nonempty text")
             response = latest_author_response(record, conversion)
+            verdict = author_verdict(record)
+            conversion_verdict = author_verdict(conversion or {})
             details.update(review_status=status, review_decision=record["decision"])
             for key in ("related_spells", "questions"):
                 if key in record:
                     details["review_" + key] = deepcopy(record[key])
             if conversion is not None:
                 details["review_conversion"] = deepcopy({key: value for key, value in conversion.items()
-                                                         if key != "final-answer"})
+                                                         if key not in {"final-answer", *VERDICT_FIELDS}})
             if response is not None:
                 details["review_author_response"] = response
+            if verdict is not None:
+                details["review_author_verdict"] = verdict
+            if conversion_verdict is not None:
+                details["review_conversion_verdict"] = conversion_verdict
     except (KeyError, ValueError, TypeError) as exc:
         raise ValueError(f"{DECISIONS_PATH}: {exc}") from exc
 
@@ -131,9 +139,23 @@ def latest_author_response(record, conversion):
     return responses[0] if responses else None
 
 
+def author_verdict(record):
+    """Normalize comment spellings separately from supplied spell specifications."""
+    verdicts = []
+    for key in ("review", "revirew", "revidew"):
+        if key in record:
+            value = record[key]
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{key} must be nonempty text")
+            verdicts.append(value)
+    if len(set(verdicts)) > 1:
+        raise ValueError("conflicting author review aliases; keep one latest review")
+    return verdicts[0] if verdicts else None
+
+
 def validate_conversion(conversion, source_name):
     required = {"name", "magic_class", "level", "casting", "components", "range", "duration", "effect"}
-    optional = {"higher_levels", "upgrades", "design_notes", "final-answer"}
+    optional = {"higher_levels", "upgrades", "design_notes", "final-answer", *VERDICT_FIELDS}
     if not isinstance(conversion, dict) or required - conversion.keys() or conversion.keys() - required - optional:
         raise ValueError(f"incomplete or unknown proposed spell fields for {source_name!r}")
     for key, value in conversion.items():

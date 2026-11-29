@@ -25,6 +25,10 @@ const expected = [
   ['Stoneshell', 'oath', 2], ['Earthwalk', 'mystic', 3], ['Siege Stone', 'oath', 3],
   ['One with the land', 'mystic', 3], ['Grasping Green', 'mystic', 2], ['Crystal Shard', 'mystic', 3],
   ['Quake Hammer', 'oath', 2], ['Seal of protection', 'oath', 5], ['Stoneskin', 'mystic', 3],
+  ['Breeze Whisper', 'mystic', 0], ['Clay Simulacra', 'occult', 4], ['Dunedash', 'occult', 3],
+  ['Rockrise', 'mystic', 3], ['Bloomheal', 'mystic', 4], ['Crystal Prison', 'arcane', 5],
+  ['Raise Highland', 'mystic', 5], ['Brethren unite', 'oath', 4], ['Malefic Mirror', 'occult', 5],
+  ['Seismic Echo', 'mystic', 4], ['Geomantic Ascendancy', 'mystic', 6],
 ];
 
 function setup(className, level = 11, maxSlotLevel = 6) {
@@ -46,7 +50,8 @@ function setup(className, level = 11, maxSlotLevel = 6) {
     selection: Casting.spellSelection(character, derived, catalog)};
 }
 
-test('the built catalog exposes all 24 approvals as normal spell identities and levels', () => {
+test('the built catalog exposes all 35 approvals as normal spell identities and levels', () => {
+  assert.equal(spells.length, 474);
   assert.equal(promoted.length, expected.length);
   assert.deepEqual(promoted.map(entry => entry.name).sort(), expected.map(([name]) => name).sort());
   const {Casting} = setup('Druid');
@@ -63,7 +68,7 @@ test('the built catalog exposes all 24 approvals as normal spell identities and 
 });
 
 test('class spell discovery includes approvals for the right tradition without automatically learning them', () => {
-  for (const [className, tradition] of [['Druid', 'mystic'], ['Cleric', 'oath'], ['Occultist', 'occult']]) {
+  for (const [className, tradition] of [['Druid', 'mystic'], ['Cleric', 'oath'], ['Occultist', 'occult'], ['Wizard', 'arcane']]) {
     const {character, rules, Casting, selection, State} = setup(className);
     const eligible = new Set(Array.from(selection.eligible, entry => Casting.spellId(entry)));
     for (const [name, school] of expected) {
@@ -75,8 +80,6 @@ test('class spell discovery includes approvals for the right tradition without a
     const reopened = rules.reconcile(State.importCharacter(State.exportCharacter(character)));
     assert.equal(reopened.spells.length, 0, `${className}: save/reopen must retain explicit learning choices`);
   }
-  const wizard = setup('Wizard');
-  assert.ok(!wizard.selection.eligible.some(entry => promoted.includes(entry)));
 });
 
 test('normal level gates apply to the promoted Barkskin, Quake Hammer and Seal of protection', () => {
@@ -97,10 +100,11 @@ test('normal level gates apply to the promoted Barkskin, Quake Hammer and Seal o
 
 test('pending conversions remain in review and cannot enter character spell discovery', () => {
   assert.match(review.title, /pending/i);
-  assert.equal(review.entries.length, 49);
+  assert.equal(review.entries.length, 2);
+  assert.deepEqual(review.entries.map(entry => entry.name).sort(), ['Bloomguard', 'Geochemical Golem']);
   assert.ok(review.entries.every(entry => !['approved', 'rejected'].includes(entry.details.review_status)));
   const proposals = review.entries.filter(entry => entry.details.review_conversion);
-  assert.equal(proposals.length, 9);
+  assert.equal(proposals.length, 1);
   for (const entry of proposals) {
     assert.ok(!spells.some(spell => spell.name === entry.details.review_conversion.name), entry.name);
   }
@@ -110,12 +114,21 @@ test('pending conversions remain in review and cannot enter character spell disc
     assert.ok(selection.eligible.every(entry => !review.entries.includes(entry)));
   }
   const bloomguard = review.entries.find(entry => entry.name === 'Bloomguard');
-  assert.equal(bloomguard.details.review_status, 'needs-design');
+  assert.equal(bloomguard.details.review_status, 'draft');
+  assert.equal(bloomguard.details.review_conversion.name, 'Bloomguard');
+  assert.equal(bloomguard.details.review_conversion.magic_class, 'Mystic');
+  assert.equal(bloomguard.details.review_conversion.level, '5');
   assert.match(bloomguard.details.review_author_response, /\S/);
-  const clay = review.entries.find(entry => entry.name === 'Rockplica');
-  assert.equal(clay.details.review_status, 'draft');
-  assert.equal(clay.details.review_conversion.name, 'Clay Simulacra');
-  assert.match(clay.details.review_author_response, /\S/);
+  assert.match(bloomguard.details.review_author_verdict, /\S/);
+  const golem = review.entries.find(entry => entry.name === 'Geochemical Golem');
+  assert.equal(golem.details.review_status, 'needs-design');
+  assert.ok(!golem.details.review_conversion);
+  assert.match(golem.details.review_author_verdict, /\S/);
   assert.deepEqual(plain(review.entries.filter(entry => entry.details.review_status === 'source-missing').map(entry => entry.name)).sort(),
-    ["Earth's Guidance", "Stone's Embrace"].sort());
+    []);
+});
+
+test('the newly approved utility cantrip receives no invented upgrade schedule', () => {
+  assert.ok(!metadata.spellProgressions.some(profile => profile.name === 'Breeze Whisper'));
+  assert.deepEqual(metadata.spellProgressions.find(profile => profile.name === 'Wind Slash').levels, [2, 6, 10]);
 });
