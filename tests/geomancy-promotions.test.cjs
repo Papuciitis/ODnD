@@ -51,7 +51,7 @@ function setup(className, level = 11, maxSlotLevel = 6) {
 }
 
 test('the built catalog exposes all 35 approvals as normal spell identities and levels', () => {
-  assert.equal(spells.length, 474);
+  assert.equal(spells.length, 475);
   assert.equal(promoted.length, expected.length);
   assert.deepEqual(promoted.map(entry => entry.name).sort(), expected.map(([name]) => name).sort());
   const {Casting} = setup('Druid');
