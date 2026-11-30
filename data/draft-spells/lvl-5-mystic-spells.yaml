@@ -139,4 +139,21 @@ entries:
     If cast using a 6th level spell slot, you may also choose to employ one of the following shapes:
     * pentagram - If a creature within the seal is slain, it either grants the caster a +1 bonus to maximum rest dice, up to a max of +3. Or it makes any stolen ability or benefit(via the 5th upgrade) permanent. No more than 1 such permanent ability can be gained.
     * hexagram - If a non-corporeal creature is moved onto or within the seal, it is immediately imprisoned and cannot leave until the seal is destroyed or broken from outside. The seal will burn and melt itself into the nearest solid surface, creating its own molten base if no solid ground is available.
-    
+
+- name: Soul strike
+  group: Mystic spells
+  lvl: '5'
+  types: Evocation, Divination
+  casting: free action
+  components: verbal, weapon, 1d4 HP
+  duration: instant
+  range: attack
+  effect: |-
+    When making an attack with a weapon, you may cast this spell as a free action by sacrificing 1d4 HP, enhancing the attack and granting it the following properties:
+    * It cannot critically fail. A critical failure is instead treated as a critical strike.
+    * The attack adds your casting bonus to hit.
+    * If it hits, it deals an additional 5d8 radiant damage, even if it is blocked. The damage is multiplied on a critical hit.
+
+    If this slays the creature, the spell slot used to cast it(or resources) are restored.
+  higher_levels: |-
+    If cast using a 6th level spell slot, the damage is increased to 7d8 radiant damage, and the attack cannot be blocked.
