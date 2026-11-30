@@ -1,13 +1,32 @@
 """Complete default creatures and safe cross-creature naming."""
 from copy import deepcopy
+from collections import Counter
 from pathlib import Path
 import re
+import tempfile
 import unittest
 
 from compiler import compile_data
+from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
 from monster_names import apply_monster_reference_names
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class CatalogInventoryTests(unittest.TestCase):
+    def test_new_source_files_and_renamed_profiles_need_no_catalog_total(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / 'creatures').mkdir()
+            (data / 'creatures/new.yaml').write_text(
+                'section: monsters\nentries:\n- name: Original\n  group: Example\n', encoding='utf-8')
+            (data / 'rules.yaml').write_text(
+                'section: rules\nentries:\n- name: Not a monster\n', encoding='utf-8')
+            identity = ('creatures/new.yaml', 'Example', 'Original')
+            self.assertEqual(authored_monster_inventory(data), Counter({identity: 1}))
+            renamed = {'name': 'Renamed', 'group': 'New group', 'source': 'creatures/new.yaml',
+                       'monster_target': dict(zip(('source', 'group', 'name'), identity))}
+            self.assertEqual(compiled_monster_inventory([renamed]), authored_monster_inventory(data))
 
 
 class CreatureContentTests(unittest.TestCase):
@@ -17,7 +36,8 @@ class CreatureContentTests(unittest.TestCase):
         cls.monsters = {e['name']: e['details'] for e in cls.catalog['monsters']['entries']}
 
     def test_every_creature_has_a_numeric_challenge_and_templates_have_usable_defaults(self):
-        self.assertEqual(len(self.monsters), 302)
+        self.assertEqual(compiled_monster_inventory(self.catalog['monsters']['entries']),
+                         authored_monster_inventory(ROOT / 'data'))
         for name, details in self.monsters.items():
             self.assertRegex(details['cr'], r'^\d+(?:/\d+)?$', name)
         self.assertEqual(self.monsters['Infernal Portal']['cr'], '12')
@@ -55,7 +75,7 @@ class CreatureContentTests(unittest.TestCase):
     def test_reference_categories_use_neutral_profile_descriptions(self):
         allowed = ('legacy d20', 'level-based d20', 'six-score', 'eight-attribute')
         imported = [d for d in self.monsters.values() if 'source_system' in d]
-        self.assertEqual(len(imported), 87)
+        self.assertTrue(imported)
         for details in imported:
             self.assertTrue(details['source_system'].lower().startswith(allowed), details['source_system'])
 

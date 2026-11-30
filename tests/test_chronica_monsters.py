@@ -23,10 +23,8 @@ class ChronicaMonstersTests(unittest.TestCase):
         cls.fills = json.loads(IMPORTER.FILLS.read_text(encoding="utf-8"))
 
     def test_every_entity_in_every_campaign_creature_folder_is_retained(self):
-        self.assertEqual(len(self.entries), 66)
         self.assertEqual({entry["id"] for entry in self.entries},
                          {f"chronica-{row['id']}" for row in self.source["monsters"]})
-        self.assertEqual(len({row["folder"] for row in self.source["monsters"]}), 14)
         self.assertEqual(len(self.by_name), len(self.entries))
 
     def test_numeric_scores_preserve_every_recorded_modifier(self):

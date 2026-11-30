@@ -104,7 +104,11 @@ The workbook review adds 20 creature reference drafts and links 11 existing spel
 
 See [the coverage comparison](COVERAGE.md) for counts and source reconciliation, [rules review decisions](docs/rules-review.md) for unresolved mechanics and balance topics, and [the workbook source review](docs/workbook-source-review.md) for import provenance and variant differences. The original sources are [varisvconsulting/open-dnd at 6a4053a](https://github.com/varisvconsulting/open-dnd/tree/6a4053a7c6bbff82cce60334cab715f8b092682f/data) and the [D&D 5e+ draft](https://sites.google.com/view/dnd5plus/home).
 
-The Spells section contains 474 entries, including 35 author-approved review spells in the ordinary Arcane, Oath, Occult and Mystic lists and character spell picker. **Pending spell reviews** now contains only two entries: a new Bloomguard draft with provisional Mystic 5 classification, and Geochemical Golem, which V. explicitly deferred as a larger project. Across the original 156 review entries, 35 are approved, 117 rejected, two resolved duplicates and two pending. Everything still lacking a current author review was rejected; there is no unreviewed or missing-description queue. The latest comments, prior spell text and complete outcome history are preserved outside the active catalog. See [spell review and editing](docs/geomancy-spell-review.md).
+The Spells section contains 476 entries: 472 spells and hexes and four magic references. The normal Arcane, Oath, Occult and Mystic lists and character spell picker include 35 author-approved review spells. **Pending spell reviews** now contains only two entries: a new Bloomguard draft with provisional Mystic 5 classification, and Geochemical Golem, restored for V.'s renewed full review. Across the original 156 review entries, 35 are approved, 117 rejected, two resolved duplicates and two pending. Everything still lacking a current author review was rejected; there is no unreviewed or missing-description queue. Historical comments, prior spell text and complete outcome history are preserved outside the active catalog. Current verdicts, proposed wording and recovered source references are maintained in `data/geomancy-review/decisions.yaml`; annotated source copies are no longer required. See [spell review and editing](docs/geomancy-spell-review.md).
+
+The November 30 author update (`995991b`) adds **Mystic seal** and **Soul strike**, renames **Call of the banshee** to **Banshee visage** with action casting and revised sonic effects, and removes duplicated statblocks from **Animate skull** and **Create skeleton** while retaining their canonical monster links. The 35 approvals and two-entry pending queue are unchanged.
+
+For the restored golem review, open **Magic & equipment > Pending spell reviews** and search **Geochemical Golem** or its **Alchemical Golem** alias. The expanded reference contains the complete original spell, statblock, mixing rules and all twelve material effects, prices and appearance descriptions from PDF pages 61-62. Legacy source rules and the separate converted creature comparison are labeled; the source's minimum-cost and material-price ambiguity is preserved for V. to resolve. Restoring this reference does not add a spell to the normal lists.
 
 ## Edit and rebuild
 
@@ -118,7 +122,7 @@ The Spells section contains 474 entries, including 35 author-approved review spe
 | Backgrounds, equipment, additional feats and conditions, core rules | `draft-reference/` |
 | Workbook creature reference drafts and spell-to-creature links | `monsters.yaml`, `summon-links.yaml` |
 | Converted campaign monsters, original snapshots and custom statblocks | `monsters/` |
-| Pending spell drafts and deferred projects | `geomancy-review/`, `geomancy-review-but-like-reviewed-this-time/` |
+| Pending spell sources, current review decisions, proposed conversions and recovered references | `geomancy-review/` |
 | Prototype maneuver design | `maneuver-notes.yaml` |
 
 The `draft-` directory names identify where material came from. Use the compiled entry to look up the current wording.
@@ -162,7 +166,9 @@ git diff --check
 git diff
 ```
 
-The JavaScript checks use Node 24 and read the built catalog, so build before running them. Add the specific source files you changed with `git add`, commit them with `git commit -m "Describe the change"`, and publish your branch with `git push -u origin HEAD`. Open a pull request for review. Generated `site/` and character backups do not belong in commits.
+The JavaScript checks use Node 24 and read the built catalog, so build before running them. Catalog inventory tests should derive expected membership and totals from the current YAML sources; centralize any unavoidable shared inventory values rather than repeating fixed whole-catalog spell or monster counts in individual tests. Documentation counts describe the current snapshot and are not a test contract.
+
+Add the specific source files you changed with `git add`, commit them with `git commit -m "Describe the change"`, and publish your branch with `git push -u origin HEAD`. Open a pull request for review. Generated `site/` and character backups do not belong in commits.
 
 ## GitHub Pages
 

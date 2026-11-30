@@ -1,9 +1,12 @@
 """Keep the remaining source spell review separate from current character rules."""
 import json
 from pathlib import Path
+import re
 import unittest
 
-from compiler import compile_data
+import yaml
+
+from compiler import RulesLoader, compile_data
 from character_rules import compile_character_rules
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,11 +21,13 @@ class GeomancyReviewTests(unittest.TestCase):
         cls.index = json.loads((ROOT / 'data/geomancy-review/source-index.json').read_text(encoding='utf-8'))
         cls.archive = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-28.json').read_text(encoding='utf-8'))
         cls.completion = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-29.json').read_text(encoding='utf-8'))
+        cls.decisions = yaml.load((ROOT / 'data/geomancy-review/decisions.yaml').read_text(encoding='utf-8'),
+                                  Loader=RulesLoader)['geomancy_decisions']
 
     def test_every_index_title_and_extra_printed_body_is_accounted_for(self):
         aliases = self.index['body_title_aliases']
         names = {entry['name']: entry for entry in self.entries}
-        pending = {name for name, outcome in self.completion['outcomes'].items() if outcome['status'] == 'pending'}
+        pending = {record['name'] for record in self.decisions}
         self.assertEqual(set(names), pending)
         self.assertEqual(pending, {'Bloomguard', 'Geochemical Golem'})
         self.assertEqual(len(names), len(self.entries))
@@ -71,6 +76,85 @@ class GeomancyReviewTests(unittest.TestCase):
             self.assertEqual(entry['details']['summon_label'], 'Related monster option (converted)')
             for related in entry['details']['summons']:
                 self.assertIn(related['monster'], monsters)
+
+    def test_golem_review_exposes_the_complete_original_materials_and_creature(self):
+        golem = next(entry for entry in self.entries if entry['name'] == 'Geochemical Golem')
+        details = golem['details']
+        self.assertEqual(details['review_status'], 'needs-design')
+        self.assertNotIn('review_conversion', details)
+        main_names = {entry['name'] for entry in self.catalog['spells']['entries']}
+        self.assertNotIn(golem['name'], main_names)
+        self.assertNotIn('Alchemical Golem', main_names)
+        reference = details['review_reference']
+        self.assertIn('Alchemical Golem', reference['title'])
+
+        def normalized(value):
+            text = re.sub(r'(?<=\w)-\s+(?=\w)', '-', str(value))
+            return ' '.join(text.split()).casefold().rstrip('.')
+
+        def compact(value):
+            return re.sub(r'\s+', '', normalized(value))
+
+        def material_rows(*text_columns):
+            result = {}
+            for table in reference['tables']:
+                columns = [normalized(column).split('(', 1)[0].strip() for column in table['columns']]
+                text_column = next((column for column in text_columns if column in columns), None)
+                name_column = next((column for column in ('name', 'material', 'element') if column in columns), None)
+                if text_column is None or name_column is None:
+                    continue
+                for values in table['rows']:
+                    row = dict(zip(columns, values))
+                    name = normalized(row[name_column])
+                    self.assertNotIn(name, result, (table['title'], name))
+                    result[name] = {**row, 'text': row[text_column]}
+            return result
+
+        materials = yaml.load((ROOT / 'data/draft-reference/tarta-materials.yaml').read_text(encoding='utf-8'),
+                              Loader=RulesLoader)['entries']
+        expected = {normalized(row['name']): row['source_original']['golem_infusion'] for row in materials
+                    if 'golem_infusion' in row.get('source_original', {})}
+        self.assertTrue(expected, 'The source material inventory must not be empty')
+        effects = material_rows('effect')
+        appearances = material_rows('variation', 'appearance')
+        self.assertEqual(set(effects), set(expected))
+        self.assertEqual(set(appearances), set(expected))
+        for name, infusion in expected.items():
+            with self.subTest(material=name):
+                price = effects[name].get('cost', effects[name].get('price', ''))
+                self.assertEqual(compact(price).replace(',', ''), compact(infusion['cost_gp']).replace(',', '') + 'gp')
+                self.assertEqual(normalized(effects[name]['text']), normalized(infusion['effect']))
+                self.assertTrue(appearances[name]['text'].strip(), 'Each material needs its visual variation')
+
+        creatures = yaml.load((ROOT / 'data/monsters/tarta-summons.yaml').read_text(encoding='utf-8'),
+                              Loader=RulesLoader)['entries']
+        original = next(row['original_5e'] for row in creatures
+                        if row.get('original_5e', {}).get('name') == golem['name'])
+        properties = {normalized(row[0]): row[1] for table in reference['tables']
+                      if list(map(normalized, table['columns'])) == ['property', 'original value']
+                      for row in table['rows']}
+        stat_fields = {
+            'meta': 'size, type and alignment', 'ac': 'armor class', 'hp': 'hit points', 'speed': 'speed',
+            'damage_resistances': 'damage resistances', 'damage_immunities': 'damage immunities',
+            'condition_immunities': 'condition immunities', 'senses': 'senses', 'languages': 'languages',
+        }
+        for source_field, label in stat_fields.items():
+            with self.subTest(original_stat=source_field):
+                self.assertEqual(compact(properties[label]), compact(original[source_field]))
+        self.assertEqual(compact(properties['challenge']), compact(f"{original['cr']} ({original['xp']} XP)"))
+        ability_tables = [table for table in reference['tables']
+                          if set(original['abilities']) <= set(map(normalized, table['columns']))]
+        ability_rows = [dict(zip(map(normalized, table['columns']), values))
+                        for table in ability_tables for values in table['rows']]
+        self.assertTrue(any(all(re.match(rf"{re.escape(str(score))}(?:\D|$)", row[ability].strip())
+                                for ability, score in original['abilities'].items()) for row in ability_rows),
+                        'The reference must contain all original ability scores')
+        blocks = normalized('\n'.join(block['text'] for block in reference['blocks']))
+        for kind in ('traits', 'actions'):
+            for feature in original[kind]:
+                with self.subTest(original_feature=feature['name']):
+                    self.assertIn(normalized(feature['name']), blocks)
+                    self.assertIn(normalized(feature['description']), blocks)
 
 
 if __name__ == '__main__':

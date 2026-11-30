@@ -68,7 +68,7 @@ def apply_geomancy_review(snapshots, decisions, sections):
         for record in records:
             if not isinstance(record, dict) or record.keys() - {
                 "name", "status", "decision", "conversion", "related_spells", "questions", "author_response", "final-answer",
-                *VERDICT_FIELDS
+                "reference", *VERDICT_FIELDS
             }:
                 raise ValueError("invalid decision fields")
             name, status = record.get("name"), record.get("status")
@@ -78,8 +78,6 @@ def apply_geomancy_review(snapshots, decisions, sections):
                 raise ValueError(f"duplicate decision for {name!r}")
             seen.add(name)
             details = names[name]["details"]
-            if "review" not in details:
-                raise ValueError(f"decision for {name!r} has no author review")
             if status not in STATUSES:
                 raise ValueError(f"invalid review status {status!r}")
             if not isinstance(record.get("decision"), str) or not record["decision"].strip():
@@ -108,8 +106,14 @@ def apply_geomancy_review(snapshots, decisions, sections):
             response = latest_author_response(record, conversion)
             verdict = author_verdict(record)
             conversion_verdict = author_verdict(conversion or {})
+            if "reference" in record:
+                validate_reference(record["reference"])
+            source_review = details.get("review")
+            if not ((isinstance(source_review, str) and source_review.strip())
+                    or response is not None or verdict is not None or conversion_verdict is not None):
+                raise ValueError(f"decision for {name!r} has no author review")
             details.update(review_status=status, review_decision=record["decision"])
-            for key in ("related_spells", "questions"):
+            for key in ("related_spells", "questions", "reference"):
                 if key in record:
                     details["review_" + key] = deepcopy(record[key])
             if conversion is not None:
@@ -151,6 +155,41 @@ def author_verdict(record):
     if len(set(verdicts)) > 1:
         raise ValueError("conflicting author review aliases; keep one latest review")
     return verdicts[0] if verdicts else None
+
+
+def validate_reference(reference):
+    """Check editorial source material without assigning it gameplay effects."""
+    required = {"title", "source_ref"}
+    allowed = required | {"blocks", "tables"}
+    if not isinstance(reference, dict) or required - reference.keys() or reference.keys() - allowed:
+        raise ValueError("reference requires title and source_ref, with only blocks and tables as optional fields")
+    for key in required:
+        if not isinstance(reference[key], str) or not reference[key].strip():
+            raise ValueError(f"reference {key} must be nonempty text")
+    blocks, tables = reference.get("blocks", []), reference.get("tables", [])
+    if not isinstance(blocks, list) or not isinstance(tables, list):
+        raise ValueError("reference blocks and tables must be lists")
+    if not blocks and not tables:
+        raise ValueError("reference must contain at least one block or table")
+    for block in blocks:
+        if not isinstance(block, dict) or block.keys() != {"title", "text"}:
+            raise ValueError("reference blocks require only title and text")
+        for key in ("title", "text"):
+            if not isinstance(block[key], str) or not block[key].strip():
+                raise ValueError(f"reference block {key} must be nonempty text")
+    for table in tables:
+        if not isinstance(table, dict) or table.keys() != {"title", "columns", "rows"}:
+            raise ValueError("reference tables require only title, columns and rows")
+        if not isinstance(table["title"], str) or not table["title"].strip():
+            raise ValueError("reference table title must be nonempty text")
+        columns, rows = table["columns"], table["rows"]
+        if (not isinstance(columns, list) or not columns
+                or any(not isinstance(value, str) or not value.strip() for value in columns)):
+            raise ValueError("reference table columns must be a nonempty list of nonempty text")
+        if not isinstance(rows, list) or any(
+                not isinstance(row, list) or len(row) != len(columns)
+                or any(not isinstance(value, str) for value in row) for row in rows):
+            raise ValueError("reference table rows must contain text cells matching the column count")
 
 
 def validate_conversion(conversion, source_name):

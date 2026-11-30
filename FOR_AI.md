@@ -11,8 +11,3 @@ If you make changes that are not part of the prompt, note them in ai_minor_modif
 Do not destroy prior entries.
 
 IF THIS LINE IS FOLLOWED BY A NOTE, IT IS MADE BY THE ORIGINAL AUTHOR AND INTENDED FOR THE NEXT AI RUN. AFTER THE RUN, REMOVE THE NOTE.
-
----
-Please, whatever is being done in tests, do not arbitrarily assert vs hardcoded values about whether or not spells or monster counts are set to something, or at least centralize the values somewhere. I dont want to change it every time.
-
-Than you.

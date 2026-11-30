@@ -55,6 +55,44 @@
     appendCopy(note, value, el);
     target.append(note);
   }
+  function referenceSection(reference, el) {
+    const section = el("section", "geomancy-reference");
+    section.setAttribute("aria-label", reference.title);
+    section.append(el("p", "geomancy-eyebrow", "Reference for review"),
+      el("h2", "geomancy-reference-title", reference.title),
+      el("p", "geomancy-reference-source", reference.source_ref));
+    for (const block of reference.blocks || []) {
+      const body = el("section", "geomancy-reference-block");
+      body.append(el("h3", "geomancy-rule-heading", block.title));
+      appendCopy(body, block.text, el);
+      section.append(body);
+    }
+    for (const source of reference.tables || []) {
+      const scroll = el("div", "geomancy-reference-scroll");
+      scroll.setAttribute("tabindex", "0");
+      scroll.setAttribute("role", "region");
+      scroll.setAttribute("aria-label", source.title);
+      const table = el("table", "geomancy-reference-table");
+      table.append(el("caption", "geomancy-reference-caption", source.title));
+      const head = el("thead"), headings = el("tr");
+      for (const column of source.columns) {
+        const cell = el("th", "", column);
+        cell.setAttribute("scope", "col");
+        headings.append(cell);
+      }
+      head.append(headings);
+      const body = el("tbody");
+      for (const values of source.rows) {
+        const row = el("tr");
+        for (const value of values) row.append(el("td", "", value));
+        body.append(row);
+      }
+      table.append(head, body);
+      scroll.append(table);
+      section.append(scroll);
+    }
+    return section;
+  }
   function renderEntry(entry, target, {el, link, renderOriginal}) {
     const data = entry.details || {};
     const wrap = el("div", "geomancy-review-entry");
@@ -99,6 +137,7 @@
       }
       wrap.append(proposal);
     }
+    if (data.review_reference) wrap.append(referenceSection(data.review_reference, el));
     if (data.review_questions?.length) {
       const questions = el("aside", "geomancy-questions");
       questions.append(el("h3", "", "For V. to decide"));

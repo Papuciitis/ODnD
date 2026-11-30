@@ -107,9 +107,226 @@ geomancy_decisions:
     \ a weird tree, mushroom, or sponge-like structure.\n\nPlease attempt to reincorporate this into a new spell."
 - name: Geochemical Golem
   status: needs-design
-  decision: V. explicitly wants to leave this important golemancy project in review and tackle it last. Preserve
-    the source and open questions; no new spell, archetype or monster is approved here.
+  decision: Restore the complete Geochemical Golem (Alchemical Golem) source spell and its material-infusion system
+    for a full renewed review, at V.'s request relayed by Nauris on 30 November 2026. The original spell, golem
+    statistics, combination rules, material effects, costs and appearances are included below. Keep this as a review
+    project; it is not an approved player spell or a replacement for the converted monster.
   questions:
   - Can material-infused creatures remain monster options under a consolidated summon?
   - Which template, commands, costs, and scaling fit character levels 1-12?
-  review: Leave in review for now. this is equivalent to an important project. I wanna tackle it last.
+  review: '30 November 2026 - request from V., relayed by Nauris: bring the alchemical golem spell back into review
+    with all its properties and the system for adding materials, for another full review.'
+  reference:
+    title: 'Geochemical Golem / Alchemical Golem: complete original spell and infusion system'
+    source_ref: draft2.pdf / PDF pages 61-62
+    blocks:
+    - title: Original source for review
+      text: Geochemical Golem is the original source name; Alchemical Golem is a search alias for this review. The
+        spell, creature properties, material prices, infusion effects and appearance variations below are recovered
+        from the original PDF pages 61-62. This is the original fifth-level Geomorphy spell for review, not a newly
+        approved spell or a replacement with the separately converted creature rules.
+    - title: Original spell description
+      text: 'You draw upon the surrounding earth and rare earth elements, shaping and infusing them with arcane
+        energy to create a Geochemical Golem. This golem acts as an ally and follows your commands, fighting on
+        your behalf.
+
+
+        The Geochemical Golem is designed for combat and possesses unique abilities derived from the rare earth
+        elements used in its creation. It can attack, defend, and perform complex tasks as directed.
+
+
+        The Geochemical Golem remains in this form for the duration of the spell or until it drops to 0 hit points,
+        at which point it crumbles back into the earth. If the golem is ever more than 100 feet away from you, it
+        continues to follow the last command you gave it.'
+    - title: At Higher Levels (original spell)
+      text: 'When you cast this spell using a spell slot of 6th level, the duration is 8 hours. When you cast this
+        spell using a 7th-level spell slot, the duration is 1 day.
+
+
+        When you cast this spell using an 8th-level spell slot, the duration is 15 days.
+
+
+        When you cast this spell using a 9th-level spell slot, the duration is a month and a day.
+
+
+        You don''t need to concentrate on this spell after 1 hour, when you cast it at higher levels.'
+    - title: Original golem traits
+      text: 'Elemental Infusion. The golem can be imbued with specific elemental properties, granting additional
+        abilities such as leaving a trail of difficult terrain, emitting a noxious cloud, or radiating intense heat.
+        The specific abilities are determined by the rare earth elements used in the casting.
+
+
+        Earth Glide. The golem can burrow through nonmagical, unworked earth and stone without disturbing the material
+        it moves through.'
+    - title: Original golem actions
+      text: 'Slam. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 2d8 + 4 bludgeoning damage.
+
+
+        Geochemical Blast. Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 3d6 acid or fire damage.'
+    - title: Original Elemental Infusion and combination rules
+      text: 'Elemental Infusion
+
+        You can customize the golem''s abilities based on the situation and your preference. You need to have atleast
+        full worth of one element, to gain the effect. You can combine and mix the elements, if you want to.
+
+
+        Basic combination
+
+        You can combine up to two different elements for the base casting cost of the spell. The total cost would
+        be the sum of the individual elements chosen.
+
+
+        Advanced combination
+
+        For additional element beyond two, you can add a third element for an additional 400 gp, the forth element
+        for an additional 2000 gp.'
+    - title: Unresolved original cost wording
+      text: The spell consumes a mixture worth at least 1,000 gp. The material page separately says the total cost
+        is the sum of the individual elements chosen, with an additional 400 gp for a third element and an additional
+        2,000 gp for a fourth. The source does not explain the relationship between that minimum and those summed
+        prices. Both original statements are retained here without selecting a new cost formula.
+    - title: Original properties and remaining source gaps
+      text: The following material table contains the original golem effects only. Weapon-infusion and Bastion effects
+        belong to separate source features. The original does not supply a numerical burrow speed for Earth Glide,
+        an activation or saving throw for every infusion, a duplicate-material stacking rule, or all effect durations.
+        The appearance table describes visual variations and adds no separate mechanics. These omissions remain
+        open review points.
+    - title: Earlier author project note (29 November 2026)
+      text: Leave in review for now. this is equivalent to an important project. I wanna tackle it last.
+    tables:
+    - title: Original spell properties (PDF page 61)
+      columns:
+      - Property
+      - Original value
+      rows:
+      - - Name
+        - Geochemical Golem
+      - - Level and school
+        - 5th Level geomorphy
+      - - Casting Time
+        - 10 minutes (Ritual)
+      - - Range
+        - 30 feet
+      - - Components
+        - V, S, M (a mixture of rare earth elements worth at least 1,000 gp, which the spell consumes)
+      - - Duration
+        - Concentration, up to 1 hour
+      - - Classes
+        - Artificer, Wizard
+    - title: Original Geochemical Golem statistics (PDF page 61)
+      columns:
+      - Property
+      - Original value
+      rows:
+      - - Size, type and alignment
+        - Large elemental, unaligned
+      - - Armor Class
+        - 16 (natural armor)
+      - - Hit Points
+        - 80 (10d10 + 30)
+      - - Speed
+        - 30 ft.
+      - - Damage Resistances
+        - bludgeoning, piercing and slashing from nonmagical attacks
+      - - Damage Immunities
+        - poison
+      - - Condition Immunities
+        - exhaustion, paralyzed, petrified, poisoned
+      - - Senses
+        - darkvision 60 ft., passive Perception 10
+      - - Languages
+        - understands the languages of its creator but cannot speak
+      - - Challenge
+        - 5 (1,800 XP)
+    - title: Original golem ability scores (PDF page 61)
+      columns:
+      - STR
+      - DEX
+      - CON
+      - INT
+      - WIS
+      - CHA
+      rows:
+      - - 18 (+4)
+        - 10 (+0)
+        - 16 (+3)
+        - 6 (-2)
+        - 10 (+0)
+        - 5 (-3)
+    - title: 'Known Rare Elements: original material additions (PDF page 62)'
+      columns:
+      - Name
+      - Cost
+      - Effect
+      rows:
+      - - Neodrakite
+        - 300 gp
+        - Allows the Golem to pull or push metallic objects within a 10-foot radius
+      - - Cerithal Stone
+        - 200 gp
+        - Leaves a trail of difficult terrain.
+      - - Lanthara Crystal
+        - 400 gp
+        - Enhances the golem's density, increasing its Armor Class by 2.
+      - - Samarkium Ore
+        - 250 gp
+        - Emits a noxious cloud, dealing 1d6 poison Damage to creatures in 5 feet radius.
+      - - Euralite Gem
+        - 150 gp
+        - Grants the golem the ability to emit bright light in a 20-foot radius and dim light for an additional
+          20 feet.
+      - - Gadolix Shard
+        - 350 gp
+        - Radiates intense heat, dealing extra 1d8 fire damage with Slam attack.
+      - - Ytriun Metal
+        - 300 gp
+        - Grants the golem the ability to radiate heat, dealing 1d6 fire damage to creatures within 5 feet at the
+          start of each of the golem's turns.
+      - - Erbion Essence
+        - 450 gp
+        - Enhances the golem's healing capabilities, allowing it to heal itself or an ally within touch range for
+          1d8 hit points once per turn.
+      - - Thulmara Dust
+        - 200 gp
+        - Grants the golem the ability to emit a chilling aura, slowing enemies within 10 feet by 10 feet of movement
+          until the start of the golem's next turn.
+      - - Holmara Rock
+        - 400 gp
+        - Enhances the golem's physical strength, adding +2 to its melee attack and damage rolls.
+      - - Dyspraxium Salt
+        - 350 gp
+        - Grants the golem the ability to temporarily become incorporeal, allowing it to move through other creatures
+          and objects as if they were difficult terrain.
+      - - Terbithal Resin
+        - 300 gp
+        - Enhances the golem's Geochemical Blast, adding a blinding effect on a failed Constitution saving throw.
+    - title: Geochemical Golem Appearance Variations (PDF page 62)
+      columns:
+      - Element
+      - Variation
+      rows:
+      - - Neodrakite
+        - Metallic veins run through its body, and its hands have a magnetic pull, attracting nearby metal objects.
+      - - Cerithal Stone
+        - Its feet leave a trail of jagged rocks and rough terrain, making the ground behind it difficult to traverse.
+      - - Lanthara Crystal
+        - The golem’s outer layer is denser and more reflective, giving it a polished, armored appearance.
+      - - Samarkium Ore
+        - Pockets of noxious gas are visible within its body, occasionally seeping out in a poisonous cloud.
+      - - Euralite Gem
+        - Bright, multicolored lights emanate from within the golem, casting a radiant glow around it.
+      - - Gadolix Shard
+        - Parts of its body radiate intense heat, glowing red-hot and scorching the air around it.
+      - - Ytriun Metal
+        - The golem’s surface seems to ripple with heat, and creatures close to it can feel the warmth emanating
+          from it.
+      - - Erbion Essence
+        - Green, healing energy pulses through its veins, and it has a calming, restorative presence.
+      - - Thulmara Dust
+        - A chilling aura surrounds it, and frost patterns form on its surface.
+      - - Holmara Rock
+        - Its muscles are more pronounced, and it exudes a sense of raw physical strength.
+      - - Dyspraxium Salt
+        - Parts of its body appear translucent or ghostly, hinting at its ability to become incorporeal.
+      - - Terbithal Resin
+        - Its eyes and mouth glow with a blinding light, and its Geochemical Blast is more potent.

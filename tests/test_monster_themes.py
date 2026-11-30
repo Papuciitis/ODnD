@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from compiler import compile_data
+from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
 from monster_themes import apply_monster_themes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +23,9 @@ def fixture():
 class MonsterThemeTests(unittest.TestCase):
     def test_all_current_profiles_have_editorial_themes_across_their_source_collections(self):
         monsters = next(s for s in compile_data(ROOT / 'data') if s['key'] == 'monsters')['entries']
-        self.assertEqual(len(monsters), 302)
-        self.assertEqual(len({e['details']['encounter_theme'] for e in monsters}), 15)
+        self.assertEqual(compiled_monster_inventory(monsters), authored_monster_inventory(ROOT / 'data'))
+        self.assertTrue(all(isinstance(e['details'].get('encounter_theme'), str)
+                            and e['details']['encounter_theme'].strip() for e in monsters))
         by_name = {e['name']: e for e in monsters}
         for name in ('Skeleton', 'animated skeleton', 'Death Titan'):
             self.assertEqual(by_name[name]['details']['encounter_theme'], 'Tombs & restless dead')

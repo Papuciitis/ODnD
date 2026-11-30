@@ -42,6 +42,17 @@ def draft_conversion(**changes):
     return conversion
 
 
+def reference_material(**changes):
+    reference = {
+        'title': 'Original construct reference', 'source_ref': 'Original author draft, pages 10-12',
+        'blocks': [{'title': 'Original spell and statistics', 'text': 'Original complete spell.\n\nOriginal construct statistics.'}],
+        'tables': [{'title': 'Original material properties', 'columns': ['Material', 'Property'],
+                    'rows': [['Quartz', 'Store <literal> energy.'], ['Clay', '']]}],
+    }
+    reference.update(changes)
+    return reference
+
+
 class ReviewOverlayTests(unittest.TestCase):
     def test_review_is_attached_once_without_replacing_source_rules_or_spells(self):
         sections = fixture()
@@ -52,6 +63,147 @@ class ReviewOverlayTests(unittest.TestCase):
         self.assertEqual(details["description"], "Original rules.")
         self.assertEqual(details["review"], "Keep as a Mystic cantrip.")
         self.assertEqual(sections["spells"], original_spells)
+
+    def test_current_decision_reviews_do_not_require_a_historical_snapshot(self):
+        for key in ('review', 'revirew', 'revidew'):
+            with self.subTest(field=key):
+                sections = fixture()
+                original_spells = deepcopy(sections['spells'])
+                document = decision(**{key: 'Leave this project pending until a later review.'})
+                original_document = deepcopy(document)
+                apply_geomancy_review([], document, sections)
+                details = sections['geomancy-review']['entries'][0]['details']
+                self.assertEqual(details['review_author_verdict'], document['geomancy_decisions'][0][key])
+                self.assertEqual(details['review_status'], 'needs-design')
+                self.assertEqual(details['description'], 'Original rules.')
+                self.assertNotIn('review', details, 'A deleted historical comment must not be reconstructed')
+                self.assertNotIn('review_source', details)
+                self.assertEqual(sections['spells'], original_spells)
+                self.assertEqual(document, original_document)
+
+    def test_reference_material_is_preserved_as_editorial_data_without_granting_a_spell(self):
+        sections = fixture()
+        original_spells = deepcopy(sections['spells'])
+        document = decision(review='Keep this project pending.', reference=reference_material())
+        original_document = deepcopy(document)
+        apply_geomancy_review([], document, sections)
+        details = sections['geomancy-review']['entries'][0]['details']
+        self.assertEqual(details['review_reference'], document['geomancy_decisions'][0]['reference'])
+        self.assertEqual(details['review_status'], 'needs-design')
+        self.assertEqual(details['description'], 'Original rules.')
+        self.assertNotIn('review_conversion', details)
+        self.assertEqual(sections['spells'], original_spells)
+        details['review_reference']['blocks'][0]['text'] = 'A separately edited compiled copy.'
+        details['review_reference']['tables'][0]['rows'][0][1] = 'Changed property in the compiled copy.'
+        self.assertEqual(document, original_document, 'Compiled reference data must not mutate the source document')
+
+    def test_references_allow_blocks_or_tables_but_do_not_become_conversion_rules(self):
+        for field in ('blocks', 'tables'):
+            with self.subTest(content=field):
+                reference = reference_material()
+                reference.pop('tables' if field == 'blocks' else 'blocks')
+                sections = fixture()
+                apply_geomancy_review([], decision(status='draft', review='Still a pending draft.',
+                                      conversion=draft_conversion(), reference=reference), sections)
+                details = sections['geomancy-review']['entries'][0]['details']
+                self.assertEqual(details['review_reference'], reference)
+                self.assertEqual(details['review_conversion'], draft_conversion())
+                self.assertEqual(details['review_status'], 'draft')
+                self.assertEqual(sections['spells'], fixture()['spells'])
+        with self.assertRaisesRegex(ValueError, 'has no author review'):
+            apply_geomancy_review([], decision(reference=reference_material(title='Approved.')), fixture())
+
+    def test_reference_schema_rejects_missing_content_unknown_fields_and_invalid_tables(self):
+        reference = reference_material()
+        invalid = [None, [], {**reference, 'unknown': 'Not part of this source shape.'},
+                   {key: value for key, value in reference.items() if key != 'source_ref'},
+                   {**reference, 'title': ''}, {**reference, 'source_ref': '   '},
+                   {'title': 'Empty reference', 'source_ref': 'Original draft'},
+                   {**reference, 'blocks': [], 'tables': []},
+                   {**reference, 'blocks': 'Not a list'}, {**reference, 'tables': None},
+                   {**reference, 'blocks': [{'title': 'Incomplete block'}]},
+                   {**reference, 'blocks': [{'title': 'Block', 'text': 'Rules', 'extra': 'No'}]},
+                   {**reference, 'blocks': [{'title': 'Block', 'text': ''}]}]
+        table = reference['tables'][0]
+        for change in ({'extra': 'No'}, {'title': ''}, {'columns': []}, {'columns': ['Material', '']},
+                       {'columns': 'Material'}, {'rows': 'Not a list'}, {'rows': [['Missing property']]},
+                       {'rows': [['Material', 'Property', 'Too many cells']]}, {'rows': ['Not a row']},
+                       {'rows': [['Material', 5]]}):
+            invalid.append({**reference, 'tables': [{**table, **change}]})
+        for value in invalid:
+            with self.subTest(reference=value), self.assertRaisesRegex(ValueError, 'reference'):
+                apply_geomancy_review([], decision(review='Leave pending.', reference=value), fixture())
+
+    def test_supplied_specifications_remain_author_input_without_a_snapshot(self):
+        for key in ('author_response', 'final-answer', 'conversion.final-answer'):
+            with self.subTest(field=key):
+                sections = fixture()
+                original_spells = deepcopy(sections['spells'])
+                changes = {'status': 'draft', 'conversion': draft_conversion()}
+                response = 'Approved. Use the complete supplied plant-growth specification.'
+                if key == 'conversion.final-answer':
+                    changes['conversion']['final-answer'] = response
+                else:
+                    changes[key] = response
+                document = decision(**changes)
+                original_document = deepcopy(document)
+                apply_geomancy_review([], document, sections)
+                details = sections['geomancy-review']['entries'][0]['details']
+                self.assertEqual(details['review_author_response'], response)
+                self.assertEqual(details['review_conversion'], draft_conversion())
+                self.assertEqual(details['review_status'], 'draft')
+                self.assertEqual(details['description'], 'Original rules.')
+                self.assertNotIn('review', details)
+                self.assertEqual(sections['spells'], original_spells)
+                self.assertEqual(document, original_document)
+
+    def test_nested_conversion_reviews_are_independent_author_input_without_a_snapshot(self):
+        for key in ('review', 'revirew', 'revidew'):
+            with self.subTest(field=key):
+                sections = fixture()
+                original_spells = deepcopy(sections['spells'])
+                document = decision(status='draft', conversion=draft_conversion(**{key: 'Approved after the changes.'}))
+                original_document = deepcopy(document)
+                apply_geomancy_review([], document, sections)
+                details = sections['geomancy-review']['entries'][0]['details']
+                self.assertEqual(details['review_conversion_verdict'], 'Approved after the changes.')
+                self.assertEqual(details['review_conversion'], draft_conversion())
+                self.assertNotIn('review_author_verdict', details)
+                self.assertNotIn('review', details)
+                self.assertEqual(details['review_status'], 'draft')
+                self.assertEqual(sections['spells'], original_spells)
+                self.assertEqual(document, original_document)
+
+    def test_a_current_verdict_and_supplied_wording_stay_distinct_without_a_snapshot(self):
+        sections = fixture()
+        document = decision(status='draft', conversion=draft_conversion(),
+                            review='Reevaluate this completed specification.',
+                            **{'final-answer': 'Grow the plant for eight hours with the supplied statistics.'})
+        apply_geomancy_review([], document, sections)
+        details = sections['geomancy-review']['entries'][0]['details']
+        self.assertEqual(details['review_author_verdict'], 'Reevaluate this completed specification.')
+        self.assertEqual(details['review_author_response'], 'Grow the plant for eight hours with the supplied statistics.')
+        self.assertNotIn('review', details)
+        self.assertEqual(details['description'], 'Original rules.')
+
+    def test_a_decision_or_ai_draft_without_any_author_input_is_rejected(self):
+        for document in (decision(), decision(status='draft', conversion=draft_conversion())):
+            with self.subTest(document=document), self.assertRaisesRegex(ValueError, 'has no author review'):
+                apply_geomancy_review([], document, fixture())
+
+    def test_invalid_or_conflicting_current_comments_are_not_masked_by_missing_snapshots(self):
+        with self.assertRaisesRegex(ValueError, 'review must be nonempty text'):
+            apply_geomancy_review([], decision(review='   '), fixture())
+        with self.assertRaisesRegex(ValueError, 'final-answer.*nonempty text'):
+            apply_geomancy_review([], decision(status='draft', conversion=draft_conversion(**{'final-answer': False})), fixture())
+        with self.assertRaisesRegex(ValueError, 'conflicting author review aliases'):
+            apply_geomancy_review([], decision(review='Keep the concept.', revirew='Reject the concept.'), fixture())
+        with self.assertRaisesRegex(ValueError, 'conflicting.*author.*response'):
+            apply_geomancy_review([], decision(author_response='First specification.', **{'final-answer': 'Another specification.'}), fixture())
+        document = decision(review='Leave pending.')
+        document['geomancy_decisions'].append(deepcopy(document['geomancy_decisions'][0]))
+        with self.assertRaisesRegex(ValueError, 'duplicate decision'):
+            apply_geomancy_review([], document, fixture())
 
     def test_conflicting_source_text_and_repeated_snapshots_are_rejected(self):
         copies = snapshot()
@@ -244,7 +396,9 @@ class GeomancyDecisionCatalogTests(unittest.TestCase):
                     comments[record["name"]] = text
         archived_comments = {record['name'] for record in self.archive['annotated_entries']
                              if {'review', 'revidew'} & record.keys()}
-        self.assertEqual(set(comments), archived_comments & set(entries))
+        # Deleted annotation snapshots are not required to reconstruct historical
+        # comments; only snapshots still present must agree with the archive.
+        self.assertLessEqual(set(comments), archived_comments & set(entries))
         for name, text in comments.items():
             self.assertEqual(entries[name]["details"]["review"], text, name)
         for file in (ROOT / "data/geomancy-review").glob("source-*.yaml"):

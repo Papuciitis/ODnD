@@ -50,8 +50,7 @@ function setup(className, level = 11, maxSlotLevel = 6) {
     selection: Casting.spellSelection(character, derived, catalog)};
 }
 
-test('the built catalog exposes all 35 approvals as normal spell identities and levels', () => {
-  assert.equal(spells.length, 475);
+test('the built catalog exposes the reviewed approvals as normal spell identities and levels', () => {
   assert.equal(promoted.length, expected.length);
   assert.deepEqual(promoted.map(entry => entry.name).sort(), expected.map(([name]) => name).sort());
   const {Casting} = setup('Druid');
@@ -100,11 +99,10 @@ test('normal level gates apply to the promoted Barkskin, Quake Hammer and Seal o
 
 test('pending conversions remain in review and cannot enter character spell discovery', () => {
   assert.match(review.title, /pending/i);
-  assert.equal(review.entries.length, 2);
   assert.deepEqual(review.entries.map(entry => entry.name).sort(), ['Bloomguard', 'Geochemical Golem']);
   assert.ok(review.entries.every(entry => !['approved', 'rejected'].includes(entry.details.review_status)));
   const proposals = review.entries.filter(entry => entry.details.review_conversion);
-  assert.equal(proposals.length, 1);
+  assert.deepEqual(proposals.map(entry => entry.name), ['Bloomguard']);
   for (const entry of proposals) {
     assert.ok(!spells.some(spell => spell.name === entry.details.review_conversion.name), entry.name);
   }

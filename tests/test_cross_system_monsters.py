@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from catalog_expectations import original_spell_entries
+from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
 
 from compiler import compile_data
 
@@ -21,12 +21,13 @@ class CrossSystemMonsterTests(unittest.TestCase):
     def text(self, name, field='actions'):
         return '\n'.join(r['description'] for r in self.new[name].get(field, []))
 
-    def test_complete_inventory_preserves_old_collections_and_all_current_spells(self):
-        self.assertEqual(len(self.records), 87)
-        self.assertEqual(len(self.all), 302)
-        self.assertEqual(len(original_spell_entries(self.catalog['spells']['entries'])), 440)
-        self.assertEqual(sum(e['source'] not in {r['file'] for r in self.records} for e in self.all.values()), 215)
-        self.assertEqual(len({e['details']['encounter_theme'] for e in self.all.values()}), 15)
+    def test_complete_inventory_preserves_every_authored_profile_and_indexed_conversion(self):
+        entries = self.catalog['monsters']['entries']
+        self.assertEqual(compiled_monster_inventory(entries), authored_monster_inventory(ROOT / 'data'))
+        self.assertEqual(len({r['name'] for r in self.records}), len(self.records))
+        sources = {r['file'] for r in self.records}
+        self.assertEqual({(e['source'], e['name']) for e in entries if e['source'] in sources},
+                         {(r['file'], r['name']) for r in self.records})
         for record in self.records:
             entry = self.all[record['name']]
             self.assertEqual(entry['source'], record['file'])
@@ -38,7 +39,6 @@ class CrossSystemMonsterTests(unittest.TestCase):
 
     def test_all_fifty_setting_pages_are_covered_and_two_mycolids_are_independent(self):
         age = [d for d in self.new.values() if d['source_system'].lower().startswith('eight-attribute')]
-        self.assertEqual(len(age), 51)
         self.assertEqual({int(d['original_5e']['page']) for d in age}, set(range(2, 52)))
         self.assertEqual(sum(int(d['original_5e']['page']) == 38 for d in age), 2)
         self.assertIn('Paralytic Spores', str(self.new['Deathcap Fungal Guardian']['actions']))

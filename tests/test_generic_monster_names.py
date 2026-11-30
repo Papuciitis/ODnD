@@ -6,7 +6,7 @@ import unittest
 
 import yaml
 
-from catalog_expectations import original_spell_entries
+from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
 
 from compiler import compile_data, RulesLoader
 
@@ -35,11 +35,11 @@ class GenericMonsterNameTests(unittest.TestCase):
         return next(entry for entry in document['entries'] if entry['name'] == record['from'])
 
     def test_reviewed_generic_titles_replace_records_without_removing_any_monster(self):
-        self.assertEqual(len(self.records), 69)
-        self.assertEqual(len(self.monsters), 302)
-        self.assertEqual(len(self.catalog['monsters']['entries']), 302)
-        self.assertEqual(len(original_spell_entries(self.catalog['spells']['entries'])), 440)
-        self.assertEqual(len({entry['details']['encounter_theme'] for entry in self.monsters.values()}), 15)
+        entries = self.catalog['monsters']['entries']
+        self.assertEqual(compiled_monster_inventory(entries), authored_monster_inventory(ROOT / 'data'))
+        self.assertEqual(len(self.monsters), len(entries), 'Public monster names must remain unique.')
+        self.assertEqual(len({(r['source'], r['group'], r['from']) for r in self.records}), len(self.records))
+        self.assertEqual(len({r['to'] for r in self.records}), len(self.records))
         self.assertFalse(any(re.search(r'\b(?:male|female)\b', name, re.I) for name in self.monsters))
         for record in self.records:
             self.assertIn(record['to'], self.monsters)

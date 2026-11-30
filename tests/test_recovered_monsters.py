@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import unittest
 
-from catalog_expectations import original_spell_entries
+from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
 
 from compiler import compile_data
 
@@ -25,15 +25,14 @@ class RecoveredMonsterTests(unittest.TestCase):
         return next(row['description'] for row in self.recovered[monster][field] if row['name'] == name)
 
     def test_inventory_has_no_missing_duplicate_or_rejected_profiles(self):
-        self.assertEqual(len(self.monsters), 302)
-        self.assertEqual(len(self.recovered), 55)
+        self.assertEqual(compiled_monster_inventory(self.catalog['monsters']['entries']),
+                         authored_monster_inventory(ROOT / 'data'))
         self.assertEqual({e['name'] for e in self.index['entries']}, set(self.recovered))
-        self.assertEqual(len({e['id'] for e in self.index['entries']}), 55)
+        self.assertEqual(len({e['id'] for e in self.index['entries']}), len(self.index['entries']))
         for collection in self.index['collections']:
             self.assertEqual(sum(e['source'] == collection['file'] for e in self.monsters.values()), collection['count'])
         for name in ('Sprig Nip', 'Base Orc', 'Hecat', 'Omari', 'Loki', 'Willow', 'Hands'):
             self.assertNotIn(name, self.recovered)
-        self.assertEqual(len(original_spell_entries(self.catalog['spells']['entries'])), 440)
 
     def test_completed_values_and_source_status_are_present_and_separate(self):
         for name, details in self.recovered.items():

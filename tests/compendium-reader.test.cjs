@@ -864,6 +864,57 @@ test('Geomancy conversion verdicts stay separate and approval text cannot grant 
   assert.equal(h.reader.querySelectorAll('.geomancy-conversion,.geomancy-conversion-verdict').length,0);
 });
 
+test('review references expose all source blocks and material rows in page and list views as literal text', async () => {
+  const reference={title:'Original construct and infusion reference',source_ref:'Original author draft, pages 10-12',
+    blocks:[{title:'Original spell',text:'Complete original casting and duration.\n\nKeep <img src=x onerror=alert(1)> literal.'},
+      {title:'Original creature statistics',text:'Armor, health, traits and every original action.'}],
+    tables:[{title:'Original material properties',columns:['Material','Effect'],
+      rows:[['Quartz','Store <script>literal energy</script>.'],['Clay','Reshape the body.'],['Iron','']]}]};
+  const source=entry('Construct project','5th level',{level:'5',description:'Original source body.',review_status:'needs-design',
+    review_author_verdict:'Leave this project pending.',review_reference:reference,review_questions:['Which material rules should survive?']});
+  const before=JSON.stringify(source),h=boot({'geomancy-review':[source],spells:[entry('Current spell','Mystic spells',{lvl:'1'})]});
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Construct+project&group=5th+level']){
+    await h.route(route);
+    const section=h.reader.querySelector('.geomancy-reference');
+    assert(section);assert.equal(section.localName,'section','The reference must be expanded rather than hidden in a disclosure');
+    assert.equal(section.querySelector('h2').textContent,reference.title);
+    assert.equal(section.querySelector('.geomancy-reference-source').textContent,reference.source_ref);
+    const blocks=section.querySelectorAll('.geomancy-reference-block');
+    assert.deepEqual(blocks.map(block=>block.querySelector('h3').textContent),reference.blocks.map(block=>block.title));
+    assert.deepEqual(blocks.map(block=>block.querySelectorAll('p').map(p=>p.textContent).join('\n\n')),reference.blocks.map(block=>block.text));
+    const table=section.querySelector('table');
+    assert.equal(table.querySelector('caption').textContent,reference.tables[0].title);
+    assert.deepEqual(table.querySelectorAll('th').map(cell=>cell.textContent),reference.tables[0].columns);
+    assert(table.querySelectorAll('th').every(cell=>cell.getAttribute('scope')==='col'));
+    assert.deepEqual(table.querySelector('tbody').querySelectorAll('tr').map(row=>row.querySelectorAll('td').map(cell=>cell.textContent)),reference.tables[0].rows);
+    assert.equal(section.querySelector('.geomancy-reference-scroll').getAttribute('tabindex'),'0');
+    assert.equal(section.querySelectorAll('img,script').length,0);
+    const wrap=section.parentNode;
+    assert(wrap.children.indexOf(section)<wrap.children.indexOf(wrap.querySelector('.geomancy-questions')));
+    assert(wrap.children.indexOf(section)<wrap.children.indexOf(wrap.querySelector('.geomancy-source')));
+    assert.doesNotMatch(wrap.querySelector('.geomancy-source').textContent,/Complete original casting|Store|material properties/);
+    assert.equal(wrap.querySelectorAll('.geomancy-conversion').length,0);
+  }
+  assert.equal(JSON.stringify(source),before,'Reference rendering must preserve source material and manual review status');
+  await h.route('#section=spells');
+  assert.deepEqual(names(h),['Current spell']);
+  assert.equal(h.reader.querySelectorAll('.geomancy-reference').length,0);
+});
+
+test('review references support either narrative blocks or material tables without fixed creature assumptions', async () => {
+  for(const content of [{blocks:[{title:'Notes',text:'A complete source note.'}]},
+    {tables:[{title:'Properties',columns:['Property'],rows:[['A complete source property.']]}]}]){
+    const source=entry('Unrelated review project','1st level',{level:'1',description:'Original source.',review_status:'needs-design',
+      review_reference:{title:'Source reference',source_ref:'Another source',...content}});
+    const h=boot({'geomancy-review':[source]});
+    await h.route('#section=geomancy-review');
+    const section=h.reader.querySelector('.geomancy-reference');
+    assert(section);assert.match(section.textContent,/A complete source/);
+    assert.equal(section.querySelectorAll('.geomancy-reference-block').length,content.blocks?.length||0);
+    assert.equal(section.querySelectorAll('table').length,content.tables?.length||0);
+  }
+});
+
 test('Geomancy page and list share the proposed rules, collapsed source and literal author comments', async () => {
   const records=geomancyFixture(),source=records[0],before=JSON.stringify(records);
   source.details.review='Literal <img src=x onerror=alert(1)> and <strong>review</strong>.\nKeep <placeholder> unchanged.';

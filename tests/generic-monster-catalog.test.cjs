@@ -8,6 +8,8 @@ const catalog=manifest.sections.map(section=>read(section.url));
 const section=catalog.find(section=>section.key==='monsters');
 const records=JSON.parse(fs.readFileSync(path.join(root,'data/monsters/source/generic-name-index.json'),'utf8')).records;
 const copy=value=>JSON.parse(JSON.stringify(value));
+const targetKey=target=>JSON.stringify([target.source,target.group,target.name]);
+const identities=entries=>Array.from(entries,targetKey).sort();
 function boot(saved){
   const context=vm.createContext({localStorage:{getItem:()=>saved||null,setItem:()=>{}}});
   for(const file of ['monster-editor.js','monster-views.js'])vm.runInContext(fs.readFileSync(path.join(root,'web',file),'utf8'),context);
@@ -15,13 +17,16 @@ function boot(saved){
 }
 
 test('built generic profiles remain editable and export all targeted renames without adding creatures',()=>{
-  const context=boot(),data=copy(section);context.MonsterEditor.apply(data);assert.equal(data.entries.length,302);
+  const context=boot(),data=copy(section);context.MonsterEditor.apply(data);
+  assert.deepEqual(identities(data.entries),identities(section.entries));
   for(const record of records){
     const entry=data.entries.find(entry=>entry.name===record.to);assert(entry,record.to);
     assert.doesNotThrow(()=>context.MonsterEditor.validate(entry));assert.equal(entry.details.id,record.id);
     assert.equal(entry.monster_target.name,record.from);assert(entry.details.encounter_theme);
   }
-  const exported=copy(context.MonsterEditor.customCollection());assert.equal(exported.entries.length,0);assert.equal(exported.monster_overrides.length,69);
+  const exported=copy(context.MonsterEditor.customCollection());assert.equal(exported.entries.length,0);
+  assert.deepEqual(exported.monster_overrides.map(row=>targetKey(row.target)).sort(),
+    Array.from(section.entries.filter(entry=>entry.monster_target),entry=>targetKey(entry.monster_target)).sort());
   for(const record of records){const row=exported.monster_overrides.find(row=>row.target.name===record.from);assert.equal(row.entry.name,record.to);assert.equal(row.entry.id,record.id);}
 });
 
