@@ -107,15 +107,15 @@ geomancy_decisions:
     \ a weird tree, mushroom, or sponge-like structure.\n\nPlease attempt to reincorporate this into a new spell."
 - name: Geochemical Golem
   status: needs-design
-  decision: Restore the complete Geochemical Golem (Alchemical Golem) source spell and its material-infusion system
-    for a full renewed review, at V.'s request relayed by Nauris on 30 November 2026. The original spell, golem
-    statistics, combination rules, material effects, costs and appearances are included below. Keep this as a review
-    project; it is not an approved player spell or a replacement for the converted monster.
+  decision: Restore the original interactive material-infusion builder directly in this review, as V. requested
+    via Nauris. Choose and combine the existing materials, inspect their full selected effects and live cost, Armor
+    Class and melee previews. The original spell, statblock and material tables remain available below as background
+    reference. This stays a review project, not an approved player spell.
   questions:
   - Can material-infused creatures remain monster options under a consolidated summon?
   - Which template, commands, costs, and scaling fit character levels 1-12?
-  review: '30 November 2026 - request from V., relayed by Nauris: bring the alchemical golem spell back into review
-    with all its properties and the system for adding materials, for another full review.'
+  review: '30 November 2026 - clarification from V., relayed by Nauris: the actual original clickable golem-building
+    system is required for review, not a list of possible golem properties.'
   reference:
     title: 'Geochemical Golem / Alchemical Golem: complete original spell and infusion system'
     source_ref: draft2.pdf / PDF pages 61-62
@@ -330,3 +330,10 @@ geomancy_decisions:
         - Parts of its body appear translucent or ghostly, hinting at its ability to become incorporeal.
       - - Terbithal Resin
         - Its eyes and mouth glow with a blinding light, and its Geochemical Blast is more potent.
+  builder:
+    kind: monster-infusions
+    title: Geochemical Golem builder
+    target:
+      source: monsters/tarta-summons.yaml
+      group: Tarta Homebrewery - Summons
+      name: Geochemical Golem

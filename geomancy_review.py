@@ -68,7 +68,7 @@ def apply_geomancy_review(snapshots, decisions, sections):
         for record in records:
             if not isinstance(record, dict) or record.keys() - {
                 "name", "status", "decision", "conversion", "related_spells", "questions", "author_response", "final-answer",
-                "reference", *VERDICT_FIELDS
+                "reference", "builder", *VERDICT_FIELDS
             }:
                 raise ValueError("invalid decision fields")
             name, status = record.get("name"), record.get("status")
@@ -108,12 +108,14 @@ def apply_geomancy_review(snapshots, decisions, sections):
             conversion_verdict = author_verdict(conversion or {})
             if "reference" in record:
                 validate_reference(record["reference"])
+            if "builder" in record:
+                validate_review_builder(record["builder"])
             source_review = details.get("review")
             if not ((isinstance(source_review, str) and source_review.strip())
                     or response is not None or verdict is not None or conversion_verdict is not None):
                 raise ValueError(f"decision for {name!r} has no author review")
             details.update(review_status=status, review_decision=record["decision"])
-            for key in ("related_spells", "questions", "reference"):
+            for key in ("related_spells", "questions", "reference", "builder"):
                 if key in record:
                     details["review_" + key] = deepcopy(record[key])
             if conversion is not None:
@@ -155,6 +157,52 @@ def author_verdict(record):
     if len(set(verdicts)) > 1:
         raise ValueError("conflicting author review aliases; keep one latest review")
     return verdicts[0] if verdicts else None
+
+
+def validate_review_builder(builder):
+    """Reference an existing interactive component without redefining its rules."""
+    required = {"kind", "target"}
+    if (not isinstance(builder, dict) or required - builder.keys()
+            or builder.keys() - required - {"title"}):
+        raise ValueError("builder requires kind and target, with only title as an optional field")
+    if builder["kind"] != "monster-infusions":
+        raise ValueError("unknown review builder kind")
+    if "title" in builder and (not isinstance(builder["title"], str) or not builder["title"].strip()):
+        raise ValueError("builder title must be nonempty text")
+    target = builder["target"]
+    if not isinstance(target, dict) or target.keys() != {"source", "group", "name"}:
+        raise ValueError("builder target requires source, group and name")
+    for key in ("source", "group", "name"):
+        if not isinstance(target[key], str) or (key != "group" and not target[key].strip()):
+            raise ValueError(f"builder target {key} must be text")
+
+
+def resolve_review_builders(sections):
+    """Embed final canonical profiles so review controls work without extra fetches."""
+    monsters = sections.get("monsters", {}).get("entries", [])
+    for entry in sections.get("geomancy-review", {}).get("entries", []):
+        builder = entry["details"].get("review_builder")
+        if builder is None:
+            continue
+        try:
+            validate_review_builder({key: value for key, value in builder.items() if key != "entry"})
+            target = builder["target"]
+            identity = tuple(target[key].strip() for key in ("source", "group", "name"))
+            matches = []
+            for monster in monsters:
+                original = monster.get("monster_target", monster)
+                actual = (original.get("source", monster["source"]), original["group"], original["name"])
+                if actual == identity:
+                    matches.append(monster)
+            if len(matches) != 1:
+                raise ValueError(f"builder target must resolve to one monster: {identity!r}")
+            profile = matches[0]
+            options = profile["details"].get("material_options")
+            if not isinstance(options, list) or not any(isinstance(option, dict) and option.get("name") for option in options):
+                raise ValueError(f"builder target has no material infusion options: {identity!r}")
+            builder["entry"] = deepcopy(profile)
+        except (KeyError, ValueError, TypeError) as exc:
+            raise ValueError(f"{DECISIONS_PATH}: builder for {entry['name']!r}: {exc}") from exc
 
 
 def validate_reference(reference):

@@ -67,6 +67,8 @@
     return "#" + query.toString();
   }
   const entryRoute = (section, entry) => ({section: section.key, entry: entry.name, group: entry.group});
+  const hasReviewBuilder = entry => geomancyReview?.isReview(entry)
+    && entry.details?.review_builder?.kind === "monster-infusions" && Boolean(entry.details.review_builder.entry);
   const norm = value => String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’‘]/g, "'").trim();
   function entryLevel(entry) {
     const value = order.level(entry);
@@ -812,7 +814,9 @@
     "price", "base_item", "magic_bonus", "category"]);
   function details(entry, target = reader, original = false) {
     if (!original && geomancyReview?.isReview(entry)) {
-      geomancyReview.renderEntry(entry, target, {el, link, renderOriginal: (source, body) => details(source, body, true)});
+      geomancyReview.renderEntry(entry, target, {el, link,
+        renderOriginal: (source, body) => details(source, body, true),
+        renderBuilder: builder => monsterViews?.statblock ? monsterBlock(builder.entry, 3) : null});
       return;
     }
     const value = entry.details;
@@ -1130,7 +1134,7 @@
     if (section.key === "monsters") reader.append(monsterBlock(entry));
     else details(entry);
     if (itemEditor) reader.append(itemEditor);
-    const summons = summonPicker(entry);
+    const summons = hasReviewBuilder(entry) ? null : summonPicker(entry);
     if (summons) reader.append(summons);
     const footer = el("footer", "entry-footer");
     if (entry.source) {
@@ -1185,7 +1189,7 @@
         if (version !== drawVersion) return false;
       }
       const entry = section && params.entry ? section.entries.find(e => e.name === params.entry && (!params.group || e.group === params.group)) : null;
-      if (!params.q && entry?.details?.summons?.length && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
+      if (!params.q && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
         loading("Loading summoned creatures");
         await loadSection("monsters");
         if (version !== drawVersion) return false;

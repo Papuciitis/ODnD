@@ -93,7 +93,20 @@
     }
     return section;
   }
-  function renderEntry(entry, target, {el, link, renderOriginal}) {
+  function builderSection(builder, {el, renderBuilder}) {
+    if (builder?.kind !== "monster-infusions" || !builder.entry || !renderBuilder) return null;
+    const widget = renderBuilder(builder);
+    if (!widget) return null;
+    const section = el("section", "geomancy-review-builder");
+    const title = builder.title || "Material infusion builder";
+    section.setAttribute("aria-label", title);
+    section.append(el("p", "geomancy-eyebrow", "Interactive builder"), el("h2", "geomancy-builder-title", title));
+    const picker = widget.querySelector(".monster-infusion-picker");
+    if (picker) picker.open = true;
+    section.append(widget);
+    return section;
+  }
+  function renderEntry(entry, target, {el, link, renderOriginal, renderBuilder}) {
     const data = entry.details || {};
     const wrap = el("div", "geomancy-review-entry");
     const decision = el("div", "geomancy-decision");
@@ -102,6 +115,9 @@
     else if (status(entry) === "unreviewed") decision.append(el("p", "geomancy-copy", "No author review has been recorded for this spell yet."));
     if (status(entry) === "source-missing" && data.draft_note) appendCopy(decision, data.draft_note, el);
     wrap.append(decision);
+
+    const builder = builderSection(data.review_builder, {el, renderBuilder});
+    if (builder) wrap.append(builder);
 
     authorNote(wrap, data.review_author_verdict, "V.'s latest review", "geomancy-author-verdict", el);
     authorNote(wrap, data.review_conversion_verdict, "V.'s conversion review", "geomancy-conversion-verdict", el);
@@ -137,7 +153,14 @@
       }
       wrap.append(proposal);
     }
-    if (data.review_reference) wrap.append(referenceSection(data.review_reference, el));
+    if (data.review_reference) {
+      const reference = referenceSection(data.review_reference, el);
+      if (builder) {
+        const [original, body] = disclosure("Original rules and full material reference", "geomancy-builder-reference", el);
+        body.append(reference);
+        wrap.append(original);
+      } else wrap.append(reference);
+    }
     if (data.review_questions?.length) {
       const questions = el("aside", "geomancy-questions");
       questions.append(el("h3", "", "For V. to decide"));

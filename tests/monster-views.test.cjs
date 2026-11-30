@@ -149,7 +149,7 @@ test('theme filters intersect type and CR while overview remains separate from e
 
 test('every built monster appears in exactly one of fifteen encounter themes',()=>{
  const {views}=setup(),entries=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);
- assert.equal(groups.length,15);assert.equal(groups.reduce((total,group)=>total+group.count,0),302);assert.equal(groups.some(group=>group.title==='Other encounters'),false);
+ assert.equal(groups.length,15);assert.equal(groups.reduce((total,group)=>total+group.count,0),entries.length);assert.equal(groups.some(group=>group.title==='Other encounters'),false);
  assert.equal(groups.find(group=>group.title==='Dragons & their lairs').count,20);
  assert.equal(new Set(groups.find(group=>group.title==='Tombs & restless dead').entries.map(entry=>entry.source)).size>1,true);
 });

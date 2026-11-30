@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from geomancy_review import DECISIONS_PATH, SNAPSHOT_DIRECTORY, apply_geomancy_review
+from geomancy_review import DECISIONS_PATH, SNAPSHOT_DIRECTORY, apply_geomancy_review, resolve_review_builders
 from monster_themes import apply_monster_themes
 from monster_names import apply_monster_reference_names
 
@@ -319,4 +319,5 @@ def compile_data(data_dir: Path) -> list[dict]:
     apply_monster_reference_names(sections)
     from character_automation import attach
     attach(sections, automation_document)
+    resolve_review_builders(sections)
     return list(sections.values())

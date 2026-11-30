@@ -33,7 +33,17 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     getAttribute(name) { return this.attributes[name] ?? null; }
     addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
     dispatch(type, extra = {}) { for (const listener of this.listeners[type] || []) listener({target: this, preventDefault() {}, ...extra}); }
-    click() { if (!this.disabled) {if(this.localName==='a'&&this.download)downloads.push({name:this.download,blob:objectUrls.get(this.href)});this.dispatch('click');} }
+    click() {
+      if (this.disabled) return;
+      const checkbox=this.localName==='input'&&this.type==='checkbox';
+      if(checkbox)this.checked=!this.checked;
+      if(this.localName==='a'&&this.download)downloads.push({name:this.download,blob:objectUrls.get(this.href)});
+      this.dispatch('click');
+      if(checkbox){this.dispatch('input');this.dispatch('change');}
+      if(this.localName==='summary'&&this.parentNode?.localName==='details'){
+        this.parentNode.open=!this.parentNode.open;this.parentNode.dispatch('toggle');
+      }
+    }
     focus() { document.activeElement = this; }
     select() {}
     setSelectionRange(start, end) { this.selectionStart = start; this.selectionEnd = end; }
@@ -952,4 +962,145 @@ test('Geomancy missing source text is visible without opening its preserved sour
   const source=h.reader.querySelector('.geomancy-source');
   assert(!source.open);assert.match(source.textContent,/Original description missing/);
   assert.equal(h.reader.querySelectorAll('.geomancy-author-review').length,0);
+});
+
+function golemBuilderFixture() {
+  const catalog=require('./helpers/catalog.cjs')();
+  const reviews=JSON.parse(JSON.stringify(catalog.find(section=>section.key==='geomancy-review').entries));
+  assert.deepEqual(reviews.map(record=>record.name).sort(),['Bloomguard','Geochemical Golem']);
+  const golem=reviews.find(record=>record.name==='Geochemical Golem');
+  const descriptor=golem.details.review_builder;
+  assert.equal(descriptor?.kind,'monster-infusions','The published review must resolve the real builder');
+  const embedded=descriptor.entry;
+  const profile=catalog.find(section=>section.key==='monsters').entries.find(record=>
+    record.source===embedded.source&&record.group===embedded.group&&record.name===embedded.name);
+  assert(profile,'The embedded profile must still identify an actual compendium monster');
+  assert.deepEqual(embedded,profile,'The review reuses the final current monster profile');
+  const normalSpells=catalog.find(section=>section.key==='spells').entries;
+  for(const record of reviews)assert(!normalSpells.some(spell=>spell.name===record.name),'Pending sources remain review-only');
+  // Keep the legacy summon link and a monster-section manifest available. The
+  // embedded builder must not depend on fetching that section or add a second UI.
+  golem.details.summons=[{monster:profile.name}];
+  return {golem,profile,data:{'geomancy-review':reviews,monsters:[profile]}};
+}
+
+function golemInfusionControl(builder,name) {
+  const input=builder.querySelectorAll('.monster-infusion-choice').find(node=>
+    node.getAttribute('aria-label')==='Add '+name+' infusion');
+  assert(input,'Missing material control: '+name);
+  return input;
+}
+
+function assertGolemSelection(builder,profile,selected) {
+  const options=profile.details.material_options;
+  const chosen=options.filter(option=>selected.has(option.name));
+  const cost=Math.max(1000,chosen.reduce((sum,option)=>sum+Number(option.cost_gp),0))
+    +(chosen.length>=3?400:0)+(chosen.length>=4?2000:0);
+  assert.equal(builder.querySelector('.monster-infusion-cost').textContent,
+    'Creation materials: '+cost.toLocaleString('en-US')+' gp');
+  const summary=builder.querySelector('.monster-infusion-configuration');
+  const active=summary.querySelector('.monster-infusion-active');
+  const names=active?active.querySelectorAll('li').map(row=>row.firstElementChild.textContent.replace(/:\s*$/,'')):[];
+  assert.deepEqual(names,chosen.map(option=>option.name));
+  for(const option of chosen)assert(active.textContent.includes(option.effect),option.name+' must show its actual selected effect');
+  for(const option of options){
+    const input=golemInfusionControl(builder,option.name);
+    assert.equal(Boolean(input.checked),selected.has(option.name),option.name);
+    assert.equal(Boolean(input.disabled),chosen.length>=4&&!selected.has(option.name),option.name);
+  }
+}
+
+function exerciseGolemBuilder(h,fixture) {
+  const builder=h.reader.querySelector('.geomancy-review-builder');
+  assert(builder,'The live builder must be available in the reader');
+  const outer=builder.closest('.comparison-entry');
+  if(outer){outer.querySelector('.comparison-heading').click();assert.equal(outer.open,true);}
+  assert.equal(builder.querySelector('.monster-infusion-picker').open,true,'Materials are directly accessible in review');
+  assert.deepEqual(builder.querySelectorAll('.monster-infusion-choice').map(node=>node.getAttribute('aria-label')).sort(),
+    fixture.profile.details.material_options.map(option=>'Add '+option.name+' infusion').sort());
+  const review=builder.closest('.geomancy-review-entry'),order=review.querySelectorAll('*');
+  for(const selector of ['.geomancy-author-verdict','.geomancy-questions','.geomancy-builder-reference']){
+    const background=review.querySelector(selector);
+    if(background)assert(order.indexOf(builder)<order.indexOf(background),'The builder precedes '+selector);
+  }
+  const reference=review.querySelector('.geomancy-builder-reference');
+  assert.equal(reference.localName,'details');
+  assert.equal(Boolean(reference.open),false,'The full original tables are secondary, collapsed background');
+  assert(reference.querySelector('.geomancy-reference'));
+  assert.equal(h.reader.querySelector('.summon-picker'),null);
+  assert.equal(h.reader.querySelector('.summon-card'),null);
+  const baseLead=builder.querySelector('.monster-stat-lead').textContent;
+  const baseDefenses=builder.querySelector('.monster-stat-secondary').textContent;
+  const baseActions=builder.querySelector('.monster-stat-actions').textContent;
+  assert(baseDefenses.includes(fixture.profile.details.damage_resistances));
+  const selected=new Set();
+  const choose=name=>{
+    const input=golemInfusionControl(builder,name);
+    assert.equal(Boolean(input.disabled),false,name+' must be selectable');
+    input.click();
+    if(selected.has(name))selected.delete(name);else selected.add(name);
+    assertGolemSelection(builder,fixture.profile,selected);
+  };
+  assertGolemSelection(builder,fixture.profile,selected);
+  choose('Lanthara Crystal');
+  const baseAC=Number(String(fixture.profile.details.ac).match(/^\s*(\d+)/)[1]);
+  assert.match(builder.querySelector('.monster-infusion-changes').textContent,
+    new RegExp('Configured Armor Class '+(baseAC+2)));
+  choose('Holmara Rock');
+  assert.match(builder.querySelector('.monster-infusion-changes').textContent,/melee attack rolls, Block DCs and damage \+2/);
+  choose('Gadolix Shard');
+  choose('Dyspraxium Salt');
+  const extra=golemInfusionControl(builder,'Euralite Gem');
+  assert.equal(extra.disabled,true);
+  extra.click();
+  assert.equal(extra.checked,false,'A fifth material cannot be selected');
+  assertGolemSelection(builder,fixture.profile,selected);
+  // Existing behavior previews bonuses and the selected source rules while the
+  // displayed base profile and its resistances remain an immutable reference.
+  assert.equal(builder.querySelector('.monster-stat-lead').textContent,baseLead);
+  assert.equal(builder.querySelector('.monster-stat-secondary').textContent,baseDefenses);
+  assert.equal(builder.querySelector('.monster-stat-actions').textContent,baseActions);
+  choose('Lanthara Crystal');
+  assert.match(builder.querySelector('.monster-infusion-changes').textContent,/Armor Class unchanged/);
+  choose('Euralite Gem');
+  for(const name of Array.from(selected))choose(name);
+  assert.match(builder.querySelector('.monster-infusion-summary-title').textContent,/Base golem/);
+  assert.equal(h.calls.includes('monsters'),false,'The embedded builder never fetches the full monster catalog');
+}
+
+for(const layout of ['index','single-entry']){
+  test('the Golem review '+layout+' runs the existing infusion builder through real material clicks',async()=>{
+    const fixture=golemBuilderFixture(),before=JSON.stringify(fixture.data);
+    const h=boot(fixture.data,'',{load:key=>{assert.notEqual(key,'monsters','No separate monster-section fetch is needed');}});
+    const route=layout==='index'?'#section=geomancy-review':'#'+new URLSearchParams({
+      section:'geomancy-review',entry:fixture.golem.name,group:fixture.golem.group});
+    await h.route(route);
+    assert.equal(Boolean(h.reader.querySelector('.comparison-list')),layout==='index');
+    exerciseGolemBuilder(h,fixture);
+    assert.equal(JSON.stringify(fixture.data),before,'Selections must never mutate review or monster source data');
+  });
+}
+
+test('independent review builders do not share selections even when they share one source profile',async()=>{
+  const fixture=golemBuilderFixture(),second=JSON.parse(JSON.stringify(fixture.golem));
+  second.name='Second golem preview';
+  second.details.review_builder.entry=fixture.golem.details.review_builder.entry;
+  fixture.data['geomancy-review'].push(second);
+  const before=JSON.stringify(fixture.data);
+  const h=boot(fixture.data,'',{load:key=>{assert.notEqual(key,'monsters');}});
+  await h.route('#section=geomancy-review');
+  const builders=h.reader.querySelectorAll('.geomancy-review-builder');
+  assert.equal(builders.length,fixture.data['geomancy-review'].filter(record=>record.details.review_builder).length);
+  const firstSelection=new Set(['Lanthara Crystal']),secondSelection=new Set(['Holmara Rock']);
+  golemInfusionControl(builders[0],'Lanthara Crystal').click();
+  assertGolemSelection(builders[0],fixture.profile,firstSelection);
+  assertGolemSelection(builders[1],fixture.profile,new Set());
+  golemInfusionControl(builders[1],'Holmara Rock').click();
+  assertGolemSelection(builders[0],fixture.profile,firstSelection);
+  assertGolemSelection(builders[1],fixture.profile,secondSelection);
+  golemInfusionControl(builders[0],'Lanthara Crystal').click();
+  assertGolemSelection(builders[0],fixture.profile,new Set());
+  assertGolemSelection(builders[1],fixture.profile,secondSelection);
+  assert.equal(h.calls.includes('monsters'),false);
+  assert.equal(JSON.stringify(fixture.data),before);
 });
