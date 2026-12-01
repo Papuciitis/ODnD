@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-01 - Shared passive rules and inherited equipment bonuses
+
+- Moved 137 supported passive sources and 34 simple feats to the existing YAML automation declarations. Fixed bonuses, supported ability/skill choices and repeat limits now follow those declarations while retaining saved choices. Mechanical summaries use the same calculated effects.
+- Preserved Elder blood's additional rest die at Sorcerer level 7, including multiclass builds. Bespoke choices and unsupported conditions retain their established handling.
+- New magic-item copies follow their current source bonus. The builder and saved equipment editor offer Follow source and Use my bonus; explicit zero and negative overrides persist through backups. Existing copies retain their saved values until a mode is chosen, with both values shown when the source differs.
+- Equipment still respects attunement, armor/weapon profiles and shield Bash rules. Published rules need rebuilding and reloading before an open page uses the update.
+
 ## 2026-11-28 - Character mechanics defined in YAML
 
 - Added shared declarations for character choices, prerequisite trees, repeat limits, level scaling, conditional follow-ups, supported sheet effects, proficiencies, spell grants and extra feat/upgrade picks. New content using these operations no longer needs its name added to the character code.

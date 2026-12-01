@@ -695,9 +695,17 @@
     byId("catalog-results").innerHTML = results.slice(0, catalogLimit).map(entry => `<article class="catalog-result"><div><h3>${escape(entry.name)}</h3><p class="list-card-meta">${escape((entry.magicCategoryTitle ? entry.magicCategoryTitle + " · " : "") + (entry.group || entry.sectionTitle))}${Order.level(entry)!==null?' · '+entryLevelLabel(entry):''}</p></div><div class="entry-actions">${button("Read", "catalog-read", `data-entry-id="${escape(entry.entryId)}"`, "button-small")}${button("Add", "add-catalog", `data-entry-id="${escape(entry.entryId)}" aria-label="Add ${escape(entry.name)}"`, "button-primary button-small")}</div></article>`).join("") + (results.length > catalogLimit ? button("Show more", "catalog-more", "", "full-width") : "") + (!results.length ? `<p class="empty-state">No matching rules. Try another name or group.</p>` : "");
   }
 
+  function magicBonusControls(index) {
+    const item=character.inventory[index],entry=entries.get(item.entryId);
+    if(entry?.section!=='magic-items')return numberField('Magic bonus',`inventory.${index}.magicBonus`,{min:-100,max:100});
+    const bonus=globalThis.MagicItems.inventoryBonus(entry,item);
+    const modes=[...(bonus.mode==='legacy'?[['','Keep saved bonus']]:[]),['source','Follow source ('+bonus.sourceBonus+')'],['override','Use my bonus']];
+    return selectField('Bonus setting',`inventory.${index}.magicBonusMode`,modes)
+      +(bonus.mode==='source'?`<label class="field"><span>Magic bonus</span><input type="number" value="${escape(bonus.value)}" disabled></label>`:numberField('Magic bonus',`inventory.${index}.magicBonus`,{min:-100,max:100}));
+  }
   function itemEditor(list, index) {
     const item = character[list][index];
-    const gear = list==='inventory' && values().enabled ? `<div class="form-grid">${selectField("Weapon training",`inventory.${index}.weaponTraining`,[["auto","Use character proficiencies"],["proficient","Proficient"],["untrained","Untrained"]])}${selectField("Attack ability",`inventory.${index}.attackAbility`,[["auto","Automatic"],...Object.entries(abilityNames)])}${selectField("Damage ability",`inventory.${index}.damageAbility`,[["auto","Automatic"],...Object.entries(abilityNames)])}${numberField("Magic bonus",`inventory.${index}.magicBonus`,{min:-100,max:100})}<label class="check-label"><input type="checkbox" data-path="inventory.${index}.twoHanded" ${item.twoHanded?'checked':''}>Wield two-handed</label><label class="check-label"><input type="checkbox" data-path="inventory.${index}.offHand" ${item.offHand?'checked':''}>Off-hand weapon</label></div>`:'';
+    const gear = list==='inventory' && values().enabled ? `<div class="form-grid">${selectField("Weapon training",`inventory.${index}.weaponTraining`,[["auto","Use character proficiencies"],["proficient","Proficient"],["untrained","Untrained"]])}${selectField("Attack ability",`inventory.${index}.attackAbility`,[["auto","Automatic"],...Object.entries(abilityNames)])}${selectField("Damage ability",`inventory.${index}.damageAbility`,[["auto","Automatic"],...Object.entries(abilityNames)])}${magicBonusControls(index)}<label class="check-label"><input type="checkbox" data-path="inventory.${index}.twoHanded" ${item.twoHanded?'checked':''}>Wield two-handed</label><label class="check-label"><input type="checkbox" data-path="inventory.${index}.offHand" ${item.offHand?'checked':''}>Off-hand weapon</label></div>`:'';
     openDialog("Edit " + item.name, `<div class="form-grid">${field("Name", `${list}.${index}.name`)}${list === "inventory" ? numberField("Quantity", `${list}.${index}.quantity`) : ""}${textArea("Notes and custom effects", `${list}.${index}.notes`, 6)}</div>${gear}`, button("Done", "done", "", "button-primary") + button("Remove", "remove", `data-list="${list}" data-index="${index}" data-close="true"`, "button-danger"));
   }
 
@@ -896,6 +904,12 @@
     if (committed && target.type === "number") target.value = value ?? "";
     const previous = getPath(path);
     if (previous === value || (previous == null && value === 0 && path.startsWith("training.skillBonuses."))) return;
+    if(/^inventory\.\d+\.magicBonusMode$/.test(path)) {
+      if(!['source','override'].includes(value))return;
+      const row=character.inventory[Number(path.split('.')[1])],bonus=globalThis.MagicItems.inventoryBonus(entries.get(row.entryId),row);
+      row.magicBonus=value==='source'?bonus.sourceBonus:bonus.value;
+    }
+    if(/^inventory\.\d+\.magicBonus$/.test(path))character.inventory[Number(path.split('.')[1])].magicBonusMode='override';
     setPath(path, value);
     if(character.build?.enabled && /^inventory\.\d+\.equipped$/.test(path))character=globalThis.CharacterEquipment.equip(character,Number(path.split('.')[1]),value,Rules.catalog);
     if(character.build?.enabled){character=Rules.reconcile(character);computed=null;}
@@ -933,6 +947,7 @@
     if (target.dataset.path) {
       applyInput(target, true);
       if(target.dataset.path.startsWith('inventory.') || /^spells\.\d+\.(?:prepared|onBar)$/.test(target.dataset.path) || character.build?.enabled && (target.dataset.path==='level' || /^build\.health\.(?:restMode|restAdjustment|baseRestDice)$/.test(target.dataset.path))) {persist();render();}
+      if(/^inventory\.\d+\.magicBonusMode$/.test(target.dataset.path))itemEditor('inventory',Number(target.dataset.path.split('.')[1]));
     }
   });
   document.addEventListener("click", event => {

@@ -26,6 +26,22 @@ function setup(extraSections = []) {
 }
 const input=(builderPath,value,type='text')=>({dataset:{builderPath},value,type});
 
+test('owned equipment exposes source inheritance and an explicit editable bonus',()=>{
+  const entry={name:'Declared blade',group:'Rare',source:'magic-items/test.yaml',details:{id:'declared-blade',base_item:'Dagger',magic_bonus:3}};
+  const h=setup([{key:'magic-items',entries:[entry]}]),c=h.rules.enable(h.State.createCharacter());
+  c.build.classId='fighter';c.inventory=[{id:'owned',name:entry.name,entryId:h.context.MagicItems.entryId('magic-items',entry),quantity:1,equipped:true,...h.context.MagicItems.inventoryFields(entry)}];
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'4'}});
+  h.builder.handleAction('builder-equipment-view',{dataset:{equipmentView:'inventory'}});
+  assert.match(h.shows.at(-1)[1],/Follow source/);
+  assert.match(h.shows.at(-1)[1],/data-builder-gear="magicBonus"[^>]*disabled/);
+  h.builder.handleChange({dataset:{builderGear:'magicBonusMode',builderIndex:'0'},value:'override'});
+  assert.doesNotMatch(h.shows.at(-1)[1],/data-builder-gear="magicBonus"[^>]*disabled/);
+  h.builder.handleChange({dataset:{builderGear:'magicBonus',builderIndex:'0'},value:'0'});
+  assert.match(h.shows.at(-1)[1],/value="0"[^>]*data-builder-gear="magicBonus"/);
+  h.builder.handleChange({dataset:{builderGear:'magicBonusMode',builderIndex:'0'},value:'source'});
+  assert.match(h.shows.at(-1)[1],/value="3"[^>]*data-builder-gear="magicBonus"[^>]*disabled/);
+});
+
 test('feature and eligible archetype views use unlock levels before names',()=>{
   const {builder,rules,State,shows}=setup();
   rules.metadata.classes[0].features=[{id:'late',name:'A later feature',level:4,details:'Later',choices:[]},{id:'early',name:'Z first feature',level:1,details:'Early',choices:[]}];

@@ -346,6 +346,8 @@
       specs[feat.id]=spec;notes[feat.id]=spec.fields.flatMap(field=>(spec.values[field.key] || []).map(id=>field.label+': '+(field.options.find(item=>item.id===id)?.name || id)));
       if(spec.automation){
         const projected=globalThis.CharacterAutomation.project(feat,spec,specCtx,automationHelpers);
+        const summary=globalThis.CharacterAutomation.effectSummary(projected.effect);
+        spec.notes.push(...summary);notes[feat.id].push(...summary);
         for(const [key,values] of Object.entries(projected.proficiencies))proficiencies[key].push(...values);
         grants.push(...projected.grants);finalLists.push(...projected.extraLists);spells.push(...projected.spells);features.push(...projected.features);
         effects.push({effect:projected.effect,level:feat.level || 1,sourceFeat:feat.id,sourceName:feat.name,classId:feat.classId,automation:true});

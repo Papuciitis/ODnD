@@ -37,6 +37,51 @@ function boot(items) {
   return {browser,catalog,row,derive};
 }
 
+test('owned source bonuses follow later catalog edits without adding the item again',()=>{
+  const blade=magic('Changing blade','changing',{base_item:'Longsword',magic_bonus:1});
+  const {row,derive}=boot([blade]),owned=row(blade);
+  assert.equal(derive([owned]).attacks[0].bonus,7);
+  blade.details.magic_bonus=3;
+  assert.equal(derive([owned]).attacks[0].bonus,9);
+  assert.equal(derive([owned]).attacks[0].damage,'1d8s + 6');
+  delete blade.details.magic_bonus;
+  assert.equal(derive([owned]).attacks[0].bonus,6);
+});
+
+test('explicit zero and negative magic overrides survive source edits',()=>{
+  const blade=magic('Adjusted blade','adjusted',{base_item:'Longsword',magic_bonus:3});
+  const {row,derive}=boot([blade]);
+  for(const bonus of [0,-2]){
+    const owned=row(blade,{magicBonusMode:'override',magicBonus:bonus});
+    assert.equal(derive([owned]).attacks[0].bonus,6+bonus);
+    blade.details.magic_bonus=5;
+    assert.equal(derive([owned]).attacks[0].bonus,6+bonus);
+  }
+});
+
+test('historical bonuses remain saved until the player chooses source inheritance',()=>{
+  const blade=magic('Historical blade','historical',{base_item:'Longsword',magic_bonus:3});
+  const {row,derive}=boot([blade]),owned=row(blade,{magicBonus:1});
+  delete owned.magicBonusMode;
+  assert.equal(derive([owned]).attacks[0].bonus,7);
+  assert.ok(derive([owned]).warnings.some(note=>/saved.*bonus|bonus.*saved/i.test(note)));
+  owned.magicBonusMode='source';
+  assert.equal(derive([owned]).attacks[0].bonus,9);
+});
+
+test('armor and shield bonuses inherit while attunement still gates their enchantment',()=>{
+  const armor=magic('Changing armor','changing-armor',{type:'Armor',base_item:'Leather armor',magic_bonus:1});
+  const ward=magic('Changing shield','changing-shield',{type:'Shield',base_item:'Round shield',magic_bonus:1,attunement:'Yes'});
+  const {row,derive}=boot([armor,ward]),ownedArmor=row(armor),ownedShield=row(ward,{attuned:true});
+  assert.equal(derive([ownedArmor]).armorClass,18);
+  armor.details.magic_bonus=3;
+  assert.equal(derive([ownedArmor]).armorClass,20);
+  ward.details.magic_bonus=4;
+  assert.equal(derive([ownedShield]).armorClass,20);
+  ownedShield.attuned=false;
+  assert.equal(derive([ownedShield]).armorClass,16);
+});
+
 test('custom firearm profiles replace inherited damage, range and training without granting crossbow training',()=>{
   const gun = magic('Converted rifle','rifle',{base_item:'Heavy crossbow',damage:'2d8 force',
     properties:'Range 90/360, Reload II',weapon_type:'martial',weapon_group:'firearms',magic_bonus:'1'});

@@ -260,11 +260,13 @@
       let preview='<p>Choose equipment from the catalog to start your pack.</p>';
       if(picked) {
         const {row,index}=picked,entry=items.find(item=>item.entryId===row.entryId),profile=entry && (globalThis.MagicItems?.equipment(entry,rules.catalog) || entry),weapon=profile?.details?.damage || profile?.details?.["AC bonus"];
+        const inherited=entry?.section==='magic-items' && globalThis.MagicItems?.inventoryBonus(entry,row);
         preview=`<h3>${escape(row.name)}</h3>${grid(
           field('Equipped',`<input type="checkbox" data-builder-gear="equipped" data-builder-index="${index}"${row.equipped?' checked':''}>`)+
           (globalThis.MagicItems?.requiresAttunement(entry)?field('Attuned',`<input type="checkbox" data-builder-gear="attuned" data-builder-index="${index}"${row.attuned?' checked':''}>`):'')+
           field('Quantity',`<input type="number" min="0" value="${escape(row.quantity)}" data-builder-gear="quantity" data-builder-index="${index}">`)+
-          field('Magic bonus',`<input type="number" min="-100" max="100" value="${escape(row.magicBonus || 0)}" data-builder-gear="magicBonus" data-builder-index="${index}">`)+
+          (inherited?field('Bonus setting',`<select data-builder-gear="magicBonusMode" data-builder-index="${index}">${inherited.mode==='legacy'?option('','Keep saved bonus',true):''}${option('source','Follow source ('+inherited.sourceBonus+')',inherited.mode==='source')}${option('override','Use my bonus',inherited.mode==='override')}</select>`):'')+
+          field('Magic bonus',`<input type="number" min="-100" max="100" value="${escape(inherited?inherited.value:row.magicBonus || 0)}" data-builder-gear="magicBonus" data-builder-index="${index}"${inherited?.mode==='source'?' disabled':''}>`)+
           (weapon?field('Weapon or shield training',`<select data-builder-gear="weaponTraining" data-builder-index="${index}">${option('','Use class and chosen groups',!row.weaponTraining)}${option('proficient','Proficient',row.weaponTraining==='proficient')}${option('untrained','Untrained',row.weaponTraining==='untrained')}</select>`)+field('Two-handed grip',`<input type="checkbox" data-builder-gear="twoHanded" data-builder-index="${index}"${row.twoHanded?' checked':''}>`)+field('Off-hand weapon',`<input type="checkbox" data-builder-gear="offHand" data-builder-index="${index}"${row.offHand?' checked':''}>`):'')
         )}<div class="rule-body">${entry?renderRule(entry.details):'<p class="muted">Custom equipment; review its effects on the sheet.</p>'}</div><button type="button" data-action="builder-remove-item" data-builder-index="${index}">Remove equipment</button>`;
       }
@@ -432,7 +434,11 @@
         if (!row) return true;
         if (key === "equipped") draft = globalThis.CharacterEquipment?.equip ? globalThis.CharacterEquipment.equip(draft,Number(data.builderIndex),target.checked,rules.catalog) : draft;
         else if (["twoHanded","offHand","attuned"].includes(key)) row[key] = !!target.checked;
-        else if (["quantity","magicBonus"].includes(key) && Number.isInteger(Number(target.value))) row[key] = Number(target.value);
+        else if(key==='magicBonusMode' && ['source','override'].includes(target.value)){
+          const entry=items.find(item=>item.entryId===row.entryId),bonus=globalThis.MagicItems.inventoryBonus(entry,row);
+          row.magicBonus=target.value==='source'?bonus.sourceBonus:bonus.value;row.magicBonusMode=target.value;
+        }
+        else if (["quantity","magicBonus"].includes(key) && Number.isInteger(Number(target.value))) {row[key] = Number(target.value);if(key==='magicBonus')row.magicBonusMode='override';}
         else if (key === "weaponTraining" && ["","proficient","untrained"].includes(target.value)) row[key] = target.value;
         return true;
       }

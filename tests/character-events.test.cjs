@@ -259,6 +259,22 @@ test('spell picker defaults to level order and supports level filters and A-Z',(
  storage.clear();
 });
 
+test('saved equipment can adopt the source bonus or preserve an explicit override',()=>{
+ storage.clear();const initial=boot(),entry=catalog.find(section=>section.key==='magic-items').entries.find(entry=>entry.details.base_item && Number(entry.details.magic_bonus)>0);assert(entry);
+ const seed=initial.context.CharacterState.normalizeCharacter({id:'bonus-modes',build:{enabled:true},inventory:[{id:'owned',name:entry.name,entryId:initial.context.MagicItems.entryId('magic-items',entry),quantity:1,magicBonus:-1}]});
+ storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));const h=boot();
+ h.q('[data-tab="gear"]').click();h.action('edit-item','[data-list="inventory"][data-index="0"]').click();
+ assert.equal(h.field('inventory.0.magicBonusMode').value,'');
+ h.set(h.field('inventory.0.magicBonusMode'),'source');h.flush();
+ assert.equal(saved().characters[0].inventory[0].magicBonusMode,'source');
+ assert.equal(h.q('#dialog-body').querySelector('input[disabled]').value,String(Number(entry.details.magic_bonus)));
+ h.set(h.field('inventory.0.magicBonusMode'),'override');
+ h.set(h.field('inventory.0.magicBonus'),'0');h.flush();
+ assert.equal(saved().characters[0].inventory[0].magicBonus,0);
+ assert.equal(saved().characters[0].inventory[0].magicBonusMode,'override');
+ storage.clear();
+});
+
 test('inventory magic categories combine with rarity and category search while preserving stable saved identity',()=>{
  storage.clear();const h=boot();h.action('catalog','[data-kind="inventory"]').click();
  const category=h.q('#catalog-magic-category');

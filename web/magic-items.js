@@ -137,8 +137,16 @@
     return {...entry,group,details};
   }
   function inventoryFields(entry) {
+    if(entry?.section!=="magic-items" && !String(entry?.source || "").startsWith("magic-items/"))return {};
     const bonus = Number(entry.details?.magic_bonus);
-    return {...(Number.isFinite(bonus) && bonus ? {magicBonus:bonus} : {}),...(requiresAttunement(entry)?{attuned:false}:{})};
+    return {magicBonusMode:"source",magicBonus:Number.isFinite(bonus)?bonus:0,...(requiresAttunement(entry)?{attuned:false}:{})};
+  }
+  function inventoryBonus(entry, row) {
+    const source=Number(entry?.details?.magic_bonus),saved=Number(row?.magicBonus);
+    const sourceBonus=Number.isFinite(source)?source:0;
+    const mode=row?.magicBonusMode || "legacy";
+    const value=mode==="source"?sourceBonus:Number.isFinite(saved)?saved:0;
+    return {value,sourceBonus,mode,needsReview:mode==="legacy" && value!==sourceBonus};
   }
   function requiresAttunement(entry) {
     const value=String(entry?.details?.attunement || "").trim().toLowerCase();
@@ -257,6 +265,6 @@
     form.append(actions,sourceTools);
     wrap.append(form);return wrap;
   }
-  globalThis.MagicItems={id,entryId,apply,save,reset,backup,importBackup,sourceCollection,equipment,inventoryFields,requiresAttunement,searchable,toolbar,editor,
+  globalThis.MagicItems={id,entryId,apply,save,reset,backup,importBackup,sourceCollection,equipment,inventoryFields,inventoryBonus,requiresAttunement,searchable,toolbar,editor,
     get storageError(){return storageError;}};
 })();

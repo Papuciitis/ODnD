@@ -42,6 +42,10 @@ Open **Item tools** for backup export and import to move browser edits between d
 
 Character equipment uses a converted item's `base_item`, explicit damage and property overrides, and `magic_bonus` for supported attacks, AC, and weapon Block DC. Mark required attunement before its magical statistics apply. Custom weapon type and group preserve the correct training requirements. Shield enhancements improve AC; any special Bash bonuses remain manual.
 
+Newly added magic items use **Follow source** for their bonus. Source bonus edits then affect owned copies after the updated rules are loaded, including weapon attacks and armor/shield AC. Both the builder and saved sheet's equipment editor offer **Use my bonus** for an explicit local override; zero and negative overrides are retained. Switching from source to an override starts with the currently effective source value.
+
+Older inventory records cannot distinguish a copied default from an intentional adjustment. They keep their saved value under **Keep saved bonus**. When that value differs from the current source, the equipment breakdown identifies both values; choose Follow source or Use my bonus explicitly. Backups preserve the choice as `magicBonusMode: source` or `override`, with no mode for untouched historical records. Attunement continues to gate magical bonuses in every mode.
+
 Conditional bonuses, extra damage, charges, summons, curses, and timed powers remain explicit rules to resolve and track manually. Volantes Vitaelum and Pay to Win explicitly use manual attacks because their separate or variable bonuses do not fit the ordinary attack calculation. Read the description before activating a power.
 
 ## Validation

@@ -254,7 +254,9 @@
       const unattuned=entry.section === "magic-items" && globalThis.MagicItems?.requiresAttunement(entry) && !row.attuned;
       const manualAttack = entry.section === "magic-items" && !unattuned
         && /^(?:yes|true)$/i.test(String(entry.details?.manual_attack || "").trim());
-      active.push({entry, row:unattuned?{...row,magicBonus:0}:row, manualAttack});
+      const bonus=entry.section==="magic-items" && globalThis.MagicItems?.inventoryBonus(source,row);
+      if(bonus?.needsReview)warn((row.name || entry.name)+": saved magic bonus "+bonus.value+"; current source bonus "+bonus.sourceBonus+". Choose Follow source or Use my bonus in the equipment editor.");
+      active.push({entry,row:unattuned?{...row,magicBonus:0}:bonus?{...row,magicBonus:bonus.value}:row,manualAttack});
       if(unattuned)warn((row.name || entry.name)+": not attuned; use only the mundane base item's statistics.");
       if(manualAttack)warn((row.name || entry.name) + ": calculate its attack manually from the item rules; no automatic weapon attack is added. Apply its special magic effects manually.");
       else if(entry.section === "magic-items")warn((row.name || entry.name) + ": apply its special magic effects and attunement requirements from the item rules manually. Supported base equipment and the entered magic bonus are automatic.");

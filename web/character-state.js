@@ -101,6 +101,8 @@
         row.quantity = integer(row.quantity, label + " quantity", 1);
         row.equipped = boolean(row.equipped, label + " equipped");
         if(row.attuned !== undefined)row.attuned=boolean(row.attuned,label+" attuned");
+        if(row.magicBonusMode!==undefined && !["source","override"].includes(row.magicBonusMode))throw new Error(label+" magic bonus mode must be source or override.");
+        if(row.magicBonus!==undefined)row.magicBonus=integer(row.magicBonus,label+" magic bonus",0,-limit);
       } else if (kind === "spells") {
         row.prepared = boolean(row.prepared, label + " prepared");
         if(row.classId!==undefined) row.classId=text(row.classId,label+" casting class");

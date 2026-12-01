@@ -5,6 +5,24 @@
 (() => {
   const clone=value=>JSON.parse(JSON.stringify(value));
   const names={str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
+  const effectNames={ac:'AC',block:'maximum Block',combatBlock:'Block at combat start',blockCheck:'Block checks',dexBlock:'Dexterity Block',hpFlat:'maximum HP',hpPerLevel:'HP per level',restDice:'maximum rest dice',speed:'speed (ft)',initiative:'initiative',weaponAttack:'weapon attacks',weaponDamage:'weapon damage',damage:'damage',spellAttack:'spell attacks',spellSave:'spell save DC',deathSaveSlots:'death save slots',deathSaveBonus:'death saves',knownSpells:'known spells',occultSlots:'maximum occult slots',fullSlots:'maximum full slots',eachSlotLevel:'slots per spell level',metamagicMaximum:'maximum Metamagic points',armorBulkReduction:'armor Bulk reduction',armorSlowReduction:'armor Slow reduction'};
+  function effectSummary(effect) {
+    const result=[],signed=value=>(value>0?'+':'')+value;
+    for(const [key,value] of Object.entries(effect || {})){
+      if(typeof value==='number' && value && effectNames[key])result.push(signed(value)+' '+effectNames[key]);
+      else if(Array.isArray(value) && value.length && ['resistances','immunities','languages'].includes(key))result.push(({resistances:'Resistance',immunities:'Immunity',languages:'Languages'})[key]+': '+value.join(', '));
+      else if(value && typeof value==='object' && !Array.isArray(value))for(const [target,amount] of Object.entries(value)){
+        if(!amount)continue;
+        if(key==='skills')result.push((amount>=2?'Expertise':'Proficiency')+': '+target);
+        else if(['abilities','saveBonuses','abilitySkillBonuses'].includes(key))result.push(signed(amount)+' '+(names[target] || target)+(key==='saveBonuses'?' saves':key==='abilitySkillBonuses'?' skill checks':''));
+        else if(key==='skillBonuses')result.push(signed(amount)+' '+target+' checks');
+        else if(key==='slots')result.push(signed(amount)+' level '+target+' spell slots');
+        else if(key==='reductions')result.push(signed(amount)+' '+target+' damage reduction');
+      }
+      else if(key==='offHandAbilityDamage' && value)result.push('Add ability modifier to off-hand damage.');
+    }
+    return result;
+  }
   const indexes=new WeakMap();
   const entryId=(section,entry)=>entry.entryId || JSON.stringify([section.key,entry.group,entry.name]);
   function ruleFor(source,ctx) {
@@ -129,5 +147,5 @@
     const blocked=new Set(edges.filter(edge=>edge.target && reaches(edge.target,edge.item.source)).map(edge=>edge.item));
     return {extraLists:extraLists.filter(item=>!blocked.has(item)),grants:grants.filter(item=>!blocked.has(item)),blocked:[...blocked],warnings:blocked.size?['Circular upgrade grants were ignored. Review the granting rules and selected targets.']:[]};
   }
-  globalThis.CharacterAutomation=Object.freeze({ruleFor,condition,specification,project,safeGrants,prerequisites});
+  globalThis.CharacterAutomation=Object.freeze({ruleFor,condition,specification,project,safeGrants,prerequisites,effectSummary});
 })();

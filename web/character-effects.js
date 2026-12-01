@@ -1,7 +1,8 @@
 "use strict";
 
-// Audited passive effects only. Source prose remains authoritative for conditions,
-// active abilities, dice rolls and choices which need another player decision.
+// Compatibility adapters for undeclared sources. Current migrated passives use
+// character-automation.yaml; CharacterRules skips these adapters for declarations.
+// Source prose remains authoritative for manual conditions and active powers.
 (() => {
   const registry = new Map();
   const normalize = value => String(value ?? "").trim().replace(/\s+/g, " ").replace(/[.]$/, "").toLowerCase();

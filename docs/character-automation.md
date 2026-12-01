@@ -185,6 +185,14 @@ Run `python build.py` before checking the sheet or running JavaScript tests. It 
 
 The initial migration covers eight explicit feat upgrade lists (Dual wielding, Mutant kobold, Rite magic, Herbology, Power source, Sworn, Grimness and Arcane insight), More upgrades, Deep past, New tricks and 27 later-feature list extensions. Existing saves keep their choice and spell IDs.
 
+The December 2026 pass adds declarations for 137 passive race/class/archetype sources and 34 simple feats. It preserves saved selectors and follow-up keys, including `ability` and Skilled's `skills`. Elder blood explicitly declares its additional rest die at source class level 7. Fixed bonuses and supported ability/skill selections now use these declarations; changing a declared amount or count changes the calculation and its displayed mechanical summary without editing a name adapter.
+
+For example, find Dwarf / Dwarven traits / Dwarven fortitude in `data/character-automation.yaml` and change `effects[].add.hpPerLevel` to change the HP contribution. A value of 3 grants 12 HP at character level 4, and the feature summary displays `+3 HP per level`. Maintain narrative wording alongside its mechanical declaration; arbitrary prose is not executable. Published changes reach open sheets after rebuilding and reloading their rules.
+
+The older adapters remain compatibility fallbacks for undeclared sources and older metadata. They are skipped for declared effects, preventing double application. Bespoke decisions, conditional equipment rules, casting profiles, and identity migrations are separate work. An effect-only declaration must not replace a source that still needs a bespoke follow-up picker unless that picker is migrated too.
+
 Older bespoke mechanics still have compatibility adapters. New kinds of action costs, temporary states, resource pools, transformations or combat triggers need interpreter support before they can be declared. Unknown operations fail the build. If a rule must remain manual, declare `automation: {manual: 'Explain what the player must resolve'}` and keep its full readable rules. This is explicit and cannot be mixed with automatic effects for the same source.
 
 Validation for this migration: 182 Python checks, 441 JavaScript checks and the standard modular/portable site build passed. The new engine fixtures use unregistered content names and include twelve-level grant chains, repeated picks, source removal and saved-character round-trips.
+
+Validation for the December migration: the modular/portable build, 222 Python checks and 467 JavaScript checks passed. Regression checks change declared amounts and counts, preserve old decision keys and backup modes, and exercise level removal, multiclassing and source removal.
