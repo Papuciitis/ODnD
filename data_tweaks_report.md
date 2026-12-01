@@ -171,3 +171,13 @@ data/draft-classes/druid.yaml - Druid / Spellcasting and cantrips - At the user'
 - Compatibility: all existing compiled metadata fields and original declarations match the pushed snapshot; 165 equipment scenarios match across all eleven migrated sources at levels 4, 6 and 10, with armor, shield/weapon, unarmored and exhausted-rest-dice states. Source identities and save format are unchanged.
 
 - Final validation: the modular/portable build succeeds. Complete suites passed 239 Python and 505 JavaScript checks; the final startup-version and spell-review registry follow-up passed all 18 affected Python and 87 JavaScript checks. Startup refuses mismatched browser/manifest clients before publishing any catalog. Review filters/validation accept configured traditions without a second list. Own-change whitespace checks pass.
+
+
+## 2026-12-01 - Permanent rule identities and saved-reference compatibility
+
+- Added data/rule-identities.yaml, pinning every existing published entry and compiled feature/choice ID as an opaque permanent token. Historical ID bytes are retained; source text, rule amounts, source/choice keys and character backup version 1 are unchanged. Current source locators may change while their pinned IDs remain fixed.
+- Recorded the existing editor keys for monsters without a native editor ID, preserving local overrides across later source renames/moves. Existing native magic-item and monster IDs are retained. The compiler rejects duplicate IDs, ambiguous aliases and missing active bindings unless explicitly retired.
+- Added explicit alias publication, conservative character-reference normalization and a registration command for new content. Unknown references and user text remain intact. Resource conflicts retain the original records and use conservative spent/exhausted totals rather than restoring uses.
+- Recorded source-qualified monster editor history and legacy native inventory references, including newly registered UUID entries. Alias validation keeps spell-review references within their original section; intermediate editor exports retain their original target history.
+- Pinned 1,929 entry IDs and 2,853 generated feature/choice IDs. Repeating registration leaves the complete registry byte-for-byte unchanged. Every original compiled character metadata field and readable rule matches the pre-migration snapshot after excluding the newly published identity metadata.
+- Final validation: modular and portable builds succeed; all 257 Python and 528 JavaScript tests pass. Rename/reorder, historical bookmark/editor import, repeated-choice, resource recovery and literal-answer regressions pass. Own-change whitespace checks pass; no game-rule values or existing character saves were edited.

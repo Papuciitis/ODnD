@@ -40,21 +40,23 @@
   }
 
   function create(metadata = {}, catalog = []) {
+    const identities=globalThis.RuleIdentity.create(metadata,catalog);
+    const normalizeCharacter=input=>State.normalizeCharacter(identities.normalize(input));
     const races = metadata.races || [], classes = metadata.classes || [], archetypes = metadata.archetypes || [];
-    const catalogOptions = key => catalog.filter(section=>section.key===key).flatMap(section=>(section.entries || []).map(entry=>({id:JSON.stringify([section.key,entry.group,entry.name]),name:entry.name,details:entry.details,automation:entry.automation})));
+    const catalogOptions = key => catalog.filter(section=>section.key===key).flatMap(section=>(section.entries || []).map(entry=>({id:globalThis.RuleIdentity.entryId(section.key,entry),name:entry.canonicalName || entry.name,...(entry.canonicalName?{displayName:entry.name}:{}),details:entry.details,automation:entry.automation})));
     const automated=source=>!!globalThis.CharacterAutomation?.ruleFor(source,{metadata,catalog});
     function enable(input) {
-      const c = State.normalizeCharacter(input);
+      const c = normalizeCharacter(input);
       c.build = {...c.build,enabled:true,raceId:c.build?.raceId || "",classId:c.build?.classId || "",
         backgroundId:c.build?.backgroundId || catalogOptions('backgrounds').find(item=>item.name===c.background)?.id || '',
         archetypes:c.build?.archetypes || [],abilityChoices:c.build?.abilityChoices || {},choices:c.build?.choices || {},
         skills:c.build?.skills || [],raceSkills:c.build?.raceSkills || [],weaponGroups:c.build?.weaponGroups || [],
         adjustments:c.build?.adjustments || {},health:{baseHP:c.resources.hp.max,baseRestDice:c.restDice.max,hpMode:"average",poolOrder:["arcaneHealth","tempHP","hp"],...c.build?.health}};
-      return State.normalizeCharacter(c);
+      return normalizeCharacter(c);
     }
 
     function deriveCore(input,featPlan={}) {
-      const c = State.normalizeCharacter(input), build = c.build || {}, enabled = !!build.enabled;
+      const c = normalizeCharacter(input), build = c.build || {}, enabled = !!build.enabled;
       const race = enabled ? races.find(r=>r.id===build.raceId) : null;
       const cls = enabled ? classes.find(r=>r.id===build.classId) : null;
       const classProgressions=enabled?State.classLevels(c).map(row=>({...row,cls:classes.find(item=>item.id===row.id)})).filter(row=>row.cls):[];
@@ -67,14 +69,14 @@
       const background = enabled ? catalogOptions('backgrounds').find(item=>item.id===build.backgroundId) : null;
       const abilities = {...c.abilities}, abilityBonuses = Object.fromEntries(codes.map(k=>[k,0]));
       const saves = {...c.training.saves}, skillRanks = {...c.training.skills};
-      const warnings = [], features = [], choices = [], effects = [], timedEffects = [];
+      const warnings = [...build.identityWarnings || []], features = [], choices = [], effects = [], timedEffects = [];
       const recordEffect=(effect,level=1,sourceFeat='',classId='')=>{if(effect?.equipmentRules && classId)effect={...effect,equipmentRules:effect.equipmentRules.map(rule=>({...rule,classLevel:classProgressions.find(owner=>owner.id===classId)?.level}))};effects.push(effect);timedEffects.push({effect,level,sourceFeat,classId});};
       const adjustments = build.adjustments || {};
       const proficiency = c.combat.proficiencyOverride ?? State.proficiencyBonus(c.level);
-      const addFeature = (feature,parent,archetypeMinLevel = null,owner = null) => {
+      const addFeature = (feature,parent,archetypeMinLevel = null,owner = null,displayParent = feature.displayParent) => {
         const required=Math.max(feature.level || 1,archetypeMinLevel || 1);
         if(required>(owner?.level ?? c.level))return;
-        const derivedFeature={...feature,parent};
+        const derivedFeature={...feature,parent,...(displayParent && displayParent!==parent?{displayParent}:{})};
         if(owner){derivedFeature.classId=owner.id;derivedFeature.classLevel=owner.level;derivedFeature.classRequiredLevel=required;derivedFeature.requiredLevel=owner.levels[required-1];}
         else if(archetypeMinLevel!==null)derivedFeature.requiredLevel=required;
         features.push(derivedFeature);
@@ -91,7 +93,7 @@
           for (const key of values) abilityBonuses[key] += mode.amount;
           if (values.length<mode.count) warnings.push(`${race.name}: finish ${choice.label}.`);
         }
-        for (const f of race.traits || []) addFeature(f,race.name);
+        for (const f of race.traits || []) addFeature(f,race.name,null,null,globalThis.RuleIdentity.label(race));
       }
       const eligibleArchetypes = [];
       if(background) addFeature({...background,entryId:background.id,level:1,choices:[]},'Background');
@@ -105,14 +107,14 @@
           if(owner.training.skillChoice && validSkills.length<owner.training.skillChoice.count)warnings.push(`${current.name}: choose ${owner.training.skillChoice.count} class skills.`);
           if(owner.training.instrument && !build.classTools?.[owner.id]?.trim())warnings.push(`${current.name}: choose one musical instrument for multiclass training.`);
         }
-        for(const feature of current.features || [])addFeature(feature,current.name,null,owner);
+        for(const feature of current.features || [])addFeature(feature,current.name,null,owner,globalThis.RuleIdentity.label(current));
         const slots=(current.archetypeLevels || []).filter(level=>level<=owner.level),saved=owner.id===build.classId?build.archetypes:build.classArchetypes[owner.id] || [],seen=new Set();
         for(let index=0;index<slots.length;index++){
           const selected=archetypes.find(item=>item.id===saved[index]);
           if(!selected){warnings.push(`${current.name}: choose an archetype for class level ${slots[index]}.`);continue;}
           if(selected.className.toLowerCase()!==current.name.toLowerCase() || selected.minLevel>slots[index] || seen.has(selected.id)){warnings.push(`${selected.name} is not eligible for the ${current.name} level ${slots[index]} archetype slot.`);continue;}
           seen.add(selected.id);eligibleArchetypes.push({...selected,classId:owner.id,classLevel:owner.level,grantedAt:owner.levels[slots[index]-1]});
-          for(const feature of selected.features || [])addFeature(feature,selected.name,slots[index],owner);
+          for(const feature of selected.features || [])addFeature(feature,selected.name,slots[index],owner,globalThis.RuleIdentity.label(selected));
           if(selected.status)warnings.push(`${selected.name}: ${selected.status}`);
         }
       }
@@ -178,7 +180,7 @@
           requiresChoice:{groupId:feature.id+':asi',optionId:feature.id+':feat'}});
         if(parent==='Occultist'){for(const group of groups)if(/^(?:Extra )?(?:Mark|Reward)$/.test(group.label))group.pairedSet=group.optionalSet || feature.id+':mark-reward-pair';for(const group of groups)if(group.kind==='feat'){const source=groups.find(item=>item.id===group.requiresChoice?.groupId);if(source?.pairedSet)group.requiresPairedSet=source.pairedSet;}}
         for (const sourceGroup of groups) {
-          definitions.push({...sourceGroup,parent,featureId:feature.id,featureName:feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level});
+          definitions.push({...sourceGroup,parent,...(feature.displayParent?{displayParent:feature.displayParent}:{}),featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level});
         }
       }
       let resolved = new Map(), grants = new Map(), signature = '';
@@ -355,7 +357,7 @@
       for(const attack of attacks){
         const row=c.inventory.find(row=>row.id===attack.inventoryId);if(!row?.entryId)continue;
         let ref;try{ref=JSON.parse(row.entryId);}catch{continue;}
-        const section=catalog.find(section=>section.key===ref[0]),entry=section?.entries?.find(entry=>ref[0]==='magic-items' && entry.details?.id===ref[2] || entry.name===ref[2] && entry.group===ref[1]);if(!entry)continue;
+        const section=catalog.find(section=>section.key===ref[0]),entry=section?.entries?.find(entry=>globalThis.RuleIdentity.entryId(section.key,entry)===row.entryId);if(!entry)continue;
         const profile=globalThis.MagicItems?.equipment(entry,catalog) || entry,group=String(profile.details?.group || profile.group || '').toLowerCase();
         for(const source of featPlan.sources || [])if(source.name==='Weapon prowess' && (featPlan.specs[source.id]?.values['weapon-groups'] || []).some(selected=>selected.toLowerCase()===group)){attack.bonus++;attack.damage+=' + 1';attack.notes=[attack.notes,'Weapon prowess: +1 attack and damage.'].filter(Boolean).join(' ');}
       }
@@ -414,7 +416,7 @@
           if(tier && !globalThis.CharacterPrerequisites.evaluate({...option,details:{...option.details,requirements:[tier]}},facts).eligible){group.selectedSlots[slot]='';result.warnings.push(option.name+': this repeated feat does not meet its next-tier requirements.');continue;}
           taken.set(id,(taken.get(id) || 0)+1);
           const sourceSlot=group.sourceSlots?.[slot] ?? slot,sourceId=group.id+':'+id+((option.repeatLimit || 1)>1 && sourceSlot>0?':slot:'+sourceSlot:'');
-          features.push({id:sourceId,entryId:id,name:option.name,level:group.level,parent:'Feat',groupId:group.id,slot:sourceSlot,occurrence:group.selectedSlots.slice(0,slot).filter(value=>value===id).length,classId:group.classId,classLevel:group.classLevel,details:option.details,automation:option.automation,choices:[]});
+          features.push({id:sourceId,entryId:id,name:option.name,...(option.displayName?{displayName:option.displayName}:{}),level:group.level,parent:'Feat',groupId:group.id,slot:sourceSlot,occurrence:group.selectedSlots.slice(0,slot).filter(value=>value===id).length,classId:group.classId,classLevel:group.classLevel,details:option.details,automation:option.automation,choices:[]});
         }
         group.selected=group.selectedSlots.filter(Boolean);
         group.options=group.options.map(option=>{if(!group.selected.includes(option.id))return option;const tier=globalThis.CharacterFeats?.tierRequirements(option,taken.get(option.id) || 0,result);if(!tier)return option;const eligibility=globalThis.CharacterPrerequisites.evaluate({...option,details:{...option.details,requirements:[tier]}},facts);return {...option,unavailableReason:eligibility.eligible?option.unavailableReason:eligibility.unmet.join('; ')};});
@@ -441,26 +443,33 @@
     }
 
     function derive(input) {
-      input=State.normalizeCharacter(input);let result=deriveCore(input),signature='';
+      input=normalizeCharacter(input);let result=deriveCore(input),signature='';
       if(!result.enabled || !globalThis.CharacterFeats)return result;
       const declared=[...Object.values(metadata.automation?.sources || {}),...catalog.flatMap(section=>(section.entries || []).map(entry=>entry.automation).filter(Boolean))];
       const limit=Math.min(256,Math.max(8,declared.filter(rule=>rule.featGrants?.length).length+2));
-      const seen=new Set();
-      for(let pass=0;pass<limit;pass++){const plan=globalThis.CharacterFeats.plan(input,result,catalog,metadata);if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;result.warnings.push(...(plan.warnings || []));for(const feat of plan.sources){const spec=plan.specs[feat.id];if(spec?.missing.length)result.warnings.push(feat.name+': finish '+spec.missing.join(', ')+'.');}return result;}if(seen.has(plan.signature))break;seen.add(plan.signature);signature=plan.signature;result=deriveCore(input,plan);}
+      const seen=new Set();let identityPasses=0;
+      for(let pass=0;pass<limit;pass++){const plan=globalThis.CharacterFeats.plan(input,result,catalog,metadata);
+        const normalized=identities.normalize(input,plan.specs);
+        if(JSON.stringify(normalized)!==JSON.stringify(input)){
+          input=State.normalizeCharacter(normalized);result=deriveCore(input);signature='';seen.clear();
+          if(++identityPasses<=64){pass--;continue;}break;
+        }
+if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;result.warnings.push(...(plan.warnings || []));for(const feat of plan.sources){const spec=plan.specs[feat.id];if(spec?.missing.length)result.warnings.push(feat.name+': finish '+spec.missing.join(', ')+'.');}return result;}if(seen.has(plan.signature))break;seen.add(plan.signature);signature=plan.signature;result=deriveCore(input,plan);}
       result.warnings.push('Review feat dependencies: the selected effects did not reach a stable result.');return result;
     }
 
     function reconcile(input) {
-      const c=State.normalizeCharacter(input);if(!c.build?.enabled)return c;
-      const d=derive(c),missingHP=c.resources.hp.max-c.resources.hp.current;
+      let c=normalizeCharacter(input);if(!c.build?.enabled)return c;
+      const d=derive(c);c=State.normalizeCharacter(identities.normalize(c,d.featPlan?.specs));
+      const missingHP=c.resources.hp.max-c.resources.hp.current;
       globalThis.CharacterFeats?.recordUpgradeSources?.(c,d);
       c.resources.hp.max=d.hpMaximum;c.resources.hp.current=Math.max(0,d.hpMaximum-missingHP);
       c.resources.block.max=Math.max(0,d.blockMaximum);c.resources.block.current=Math.min(c.resources.block.current,c.resources.block.max);
       if(d.restPools.length)State.syncRestDice(c,d.restPools);else{c.restDice.max=d.restMaximum;c.restDice.current=Math.min(c.restDice.current,c.restDice.max);}
       c.deathSaves.successes=Math.min(c.deathSaves.successes,d.deathSaveSlots);c.deathSaves.failures=Math.min(c.deathSaves.failures,d.deathSaveSlots);
-      c.ancestry=d.race?.name || c.ancestry;c.className=d.classProgressions.length>1?d.classProgressions.map(owner=>owner.cls.name+' '+owner.level).join(' / '):d.cls?.name || c.className;
-      if(d.background)c.background=d.background.name;
-      c.subclass=d.eligibleArchetypes.map(a=>a.name).join(', ');
+      c.ancestry=globalThis.RuleIdentity.label(d.race) || c.ancestry;c.className=d.classProgressions.length>1?d.classProgressions.map(owner=>globalThis.RuleIdentity.label(owner.cls)+' '+owner.level).join(' / '):globalThis.RuleIdentity.label(d.cls) || c.className;
+      if(d.background)c.background=globalThis.RuleIdentity.label(d.background);
+      c.subclass=d.eligibleArchetypes.map(a=>globalThis.RuleIdentity.label(a)).join(', ');
       const granted=d.featPlan?.spells || [];c.spells=c.spells.filter(row=>!row.featSource || granted.some(item=>item.id===row.id));
       for(const row of granted){const existing=c.spells.find(item=>item.id===row.id);if(existing)Object.assign(existing,{entryId:row.entryId,featSource:row.featSource,castingAbility:row.castingAbility,progressionMode:row.progressionMode,manualUpgrades:row.manualUpgrades});else if(!c.spells.some(item=>item.entryId===row.entryId))c.spells.push({...row});}
       if(!d.restPools.length && d.cls?.hitDie)c.restDice.die=d.cls.hitDie;

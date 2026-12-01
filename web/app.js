@@ -89,7 +89,7 @@
     }
     return "#" + query.toString();
   }
-  const entryRoute = (section, entry) => ({section: section.key, entry: entry.name, group: entry.group});
+  const entryRoute = (section, entry) => ({section: section.key, entry: entry.name, group: entry.group,...(entry.entryId?{entryId:entry.entryId}:{})});
   const hasReviewBuilder = entry => geomancyReview?.isReview(entry)
     && entry.details?.review_builder?.kind === "monster-infusions" && Boolean(entry.details.review_builder.entry);
   const norm = value => String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’‘]/g, "'").trim();
@@ -1214,7 +1214,16 @@
         await Promise.all(required.map(loadSection));
         if (version !== drawVersion) return false;
       }
-      const entry = section && params.entry ? section.entries.find(e => e.name === params.entry && (!params.group || e.group === params.group)) : null;
+      let entry = null;
+      if(section && params.entryId)entry=section.entries.find(record=>globalThis.RuleIdentity.entryId(section.key,record)===params.entryId || record.entryAliases?.includes(params.entryId));
+      else if(section && params.entry){
+        const matches=section.entries.filter(record=>record.name===params.entry && (!params.group || record.group===params.group)
+          || [record.entryId,...record.entryAliases || []].filter(Boolean).some(value=>{
+            try{const ref=JSON.parse(value);return ref[0]===section.key && ref[2]===params.entry && (!params.group || ref[1]===params.group);}catch{return false;}
+          }));
+        const unique=new Map(matches.map(record=>[globalThis.RuleIdentity.entryId(section.key,record),record]));
+        if(unique.size===1)entry=[...unique.values()][0];
+      }
       if (!params.q && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
         loading("Loading summoned creatures");
         await loadSection("monsters");
@@ -1224,7 +1233,7 @@
       reader.className = "";
       byId("announcement").textContent = "";
       if (params.q) globalResults(params);
-      else if (section && params.entry) {
+      else if (section && (params.entry || params.entryId)) {
         if (entry) {
           reader.className = "article";
           showEntry(section, entry);

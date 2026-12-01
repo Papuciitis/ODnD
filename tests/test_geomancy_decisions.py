@@ -424,7 +424,8 @@ class GeomancyDecisionCatalogTests(unittest.TestCase):
         drafts = [entry for entry in self.entries if entry["details"]["review_status"] == "draft"]
         self.assertTrue(drafts)
         self.assertTrue(all(entry["details"]["review_conversion"] for entry in drafts))
-        without_review = [section for section in self.sections if section["key"] != "geomancy-review"]
+        without_review = deepcopy(self.sections)
+        without_review[:] = [section for section in without_review if section["key"] != "geomancy-review"]
         self.assertEqual(compile_character_rules(self.sections), compile_character_rules(without_review))
 
 

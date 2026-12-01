@@ -8,7 +8,7 @@
   const clone=value=>JSON.parse(JSON.stringify(value));
   const prose=value=>typeof value==='string'?value:Array.isArray(value)?value.map(prose).join('\n'):value && typeof value==='object'?Object.values(value).map(prose).join('\n'):'';
   const option=(id,name,details='')=>({id,name,details});
-  const idOf=entry=>entry.entryId || JSON.stringify(['spells',entry.group,entry.name]);
+  const idOf=entry=>entry.entryId || globalThis.RuleIdentity.entryId('spells',entry);
   function fieldSelection(field,saved,locks={}) {
     if(!field)return {slots:[],values:[],inactive:[]};
     const raw=field.locked?[locks[field.key] || '']:saved[field.key] || [],seen=new Map();
@@ -125,7 +125,7 @@
       const counts=new Map();
       for(const [selectedSlot,id] of (group.selectedSlots || group.selected).entries()) {
         if(!id)continue;const slot=group.sourceSlots?.[selectedSlot] ?? selectedSlot,item=group.options.find(item=>item.id===id),occurrence=counts.get(id) || 0;counts.set(id,occurrence+1);
-        if(item)found.push({id:group.id+':'+id+((item.repeatLimit || 1)>1 && slot?':slot:'+slot:occurrence?':occurrence:'+occurrence:''),entryId:id,automationId:item.automationId,name:item.name,parent:'Feature',owner:group.parent,classId:group.classId,classLevel:group.classLevel,choiceModel:item.choiceModel,groupId:group.id,optionId:id,occurrence,slot,occultChoice:group.parent==='Occultist' && /^(?:Extra )?(?:Mark|Reward)$/.test(group.label),level:group.level,details:item.ownDetails ?? item.details});
+        if(item)found.push({id:group.id+':'+id+((item.repeatLimit || 1)>1 && slot?':slot:'+slot:occurrence?':occurrence:'+occurrence:''),entryId:id,automationId:item.automationId,name:item.name,...(item.displayName?{displayName:item.displayName}:{}),parent:'Feature',owner:group.parent,classId:group.classId,classLevel:group.classLevel,choiceModel:item.choiceModel,groupId:group.id,optionId:id,occurrence,slot,occultChoice:group.parent==='Occultist' && /^(?:Extra )?(?:Mark|Reward)$/.test(group.label),level:group.level,details:item.ownDetails ?? item.details});
       }
     }
     return found;
@@ -166,7 +166,7 @@
   function trainedWeapons(ctx) {
     if(ctx.trainedWeapons)return ctx.trainedWeapons;
     ctx.trainedWeapons=ctx.catalog.filter(section=>section.key==='items').flatMap(section=>section.entries || []).filter(entry=>entry.details?.damage).filter(entry=>{
-      const row={id:'feat-probe',entryId:JSON.stringify(['items',entry.group,entry.name]),name:entry.name,quantity:1,equipped:true};
+      const row={id:'feat-probe',entryId:globalThis.RuleIdentity.entryId('items',entry),name:entry.name,quantity:1,equipped:true};
       return globalThis.CharacterEquipment.derive({...ctx.c,inventory:[row]},ctx.catalog,{abilities:ctx.d.abilities,proficiency:ctx.d.proficiency,proficiencies:ctx.d.proficiencies,weaponGroups:ctx.d.weaponGroups || [],raceSize:ctx.d.race?.size || 'medium'}).attacks.some(attack=>attack.trained);
     });return ctx.trainedWeapons;
   }

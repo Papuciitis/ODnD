@@ -564,3 +564,14 @@ test('equipment catalog and owned-item editor stay compact and edit the correct 
 test('spell-level improvements follow the selected casting level rather than character level',()=>{
  storage.clear();const h0=boot(),entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Call order'),c=h0.context.CharacterState.normalizeCharacter({id:'call-order-levels',level:12,spells:[{id:'call',name:entry.name,entryId:JSON.stringify(['spells',entry.group,entry.name]),prepared:true}],spellSlots:[{level:2,current:1,max:1},{level:3,current:1,max:1}]});storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot();h.q('[data-tab="spells"]').click();const card=h.q('[data-spell-card="call"]');assert.equal(card.querySelector('[data-current-upcast]').textContent,'');h.set(card.querySelector('[data-spell-option]'),'manual:3');assert.match(card.querySelector('[data-current-upcast]').textContent,/3rd spell level/);assert.doesNotMatch(card.querySelector('[data-current-upcast]').textContent,/4th spell level/);
 });
+
+
+test('renamed class and feature labels appear in builder controls without changing saved choice IDs',()=>{
+ storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const cls=metadata.classes.find(row=>row.name==='Fighter'),feature=cls.features.find(row=>row.name==='Fighting skills'),group=feature.choices[0],option=group.options.find(row=>row.name==='Armor training');
+ cls.displayName='Vanguard';feature.displayName='Combat disciplines';group.displayLabel='Training choices';option.displayName='Armored poise';
+ const c=seed.context.CharacterState.normalizeCharacter({id:'stable-labels',build:{enabled:true,classId:cls.id,choices:{[group.id]:[option.id]}}});storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Class"]').click();assert.match(h.q('#dialog-body').textContent,/Vanguard/);
+ h.q('[data-builder-step="Features"]').click();assert.match(h.q('#dialog-body').textContent,/Combat disciplines/);assert.match(h.q('#dialog-body').textContent,/Training choices/);h.document.querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===group.id).click();assert.match(h.q('#dialog-body').textContent,/Armored poise/);
+ h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.deepEqual(saved().characters[0].build.choices[group.id],[option.id]);assert.match(h.q('#character-subtitle').textContent,/Vanguard/);
+});

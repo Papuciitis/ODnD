@@ -86,7 +86,7 @@ test('simple feat controls use the existing saved choice keys and declared count
   const h=engine(),entry=h.data.find(row=>row.key==='feats').entries.find(row=>row.name==='Skilled');
   assert.ok(entry.automation,'Skilled must use a declaration');
   const grant=featGrant(h);
-  h.c.build.choices[grant.id]=[JSON.stringify(['feats',entry.group,entry.name])];
+  h.c.build.choices[grant.id]=[h.context.RuleIdentity.entryId('feats',entry)];
   let d=h.rules.derive(h.c),source=d.featPlan.sources.find(row=>row.name==='Skilled');
   h.c.build.featChoices[source.id]={ability:['wis'],skills:['Arcana','Nature','Religion']};
   d=h.rules.derive(h.c);
@@ -105,9 +105,9 @@ test('declared fixed feat effects follow their data after a display rename',()=>
   const h=engine(),entry=h.data.find(row=>row.key==='feats').entries.find(row=>row.name==='Swift');
   assert.ok(entry.automation,'Swift must use a declaration');
   entry.name='Unregistered swift feat';
-  entry.automation.effects.find(row=>row.add?.speed).add.speed=15;
+  h.metadata.automation.sources[h.context.RuleIdentity.entryId('feats',entry)].effects.find(row=>row.add?.speed).add.speed=15;
   const grant=featGrant(h),before=h.rules.derive(h.c);
-  h.c.build.choices[grant.id]=[JSON.stringify(['feats',entry.group,entry.name])];
+  h.c.build.choices[grant.id]=[h.context.RuleIdentity.entryId('feats',entry)];
   const d=h.rules.derive(h.c);
   assert.equal(d.abilities.dex-before.abilities.dex,1);
   assert.equal(d.speed-before.speed,15);

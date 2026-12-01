@@ -25,7 +25,7 @@
     const row=castings[0]?.row;
     const maxSpell=casting?.mode==='leveled'?Math.max(0,...(row?.slots || []).map(slot=>slot.level)):casting?.mode==='full'?character.build?.casting?.maxSlotLevel ?? 0:Math.ceil(level/2);
     const projected=derived.featPlan?.spells,spellRows=[...new Map([...character.spells,...(projected || [])].map(row=>[row.id,row])).values()];
-    const spells=spellRows.filter(saved=>!saved.featSource || (!projected || projected.some(row=>row.id===saved.id)) && (features.some(feature=>feature.id===saved.featSource) || derived.choices.some(group=>group.level<=level && group.kind!=='feat' && group.selected.some(id=>group.id+':'+id===saved.featSource)) || derived.featPlan?.sources?.some(source=>source.id===saved.featSource && source.parent==='Feature' && source.level<=level && derived.choices.some(group=>group.id===source.groupId && group.selected.includes(source.optionId))))).map(saved=>all.find(entry=>entry.section==='spells' && JSON.stringify(['spells',entry.group,entry.name])===saved.entryId)).filter(entry=>entry && (!entry.details?.lvl || Number(entry.details.lvl)<=maxSpell));
+    const spells=spellRows.filter(saved=>!saved.featSource || (!projected || projected.some(row=>row.id===saved.id)) && (features.some(feature=>feature.id===saved.featSource) || derived.choices.some(group=>group.level<=level && group.kind!=='feat' && group.selected.some(id=>group.id+':'+id===saved.featSource)) || derived.featPlan?.sources?.some(source=>source.id===saved.featSource && source.parent==='Feature' && source.level<=level && derived.choices.some(group=>group.id===source.groupId && group.selected.includes(source.optionId))))).map(saved=>all.find(entry=>entry.section==='spells' && globalThis.RuleIdentity.entryId('spells',entry)===saved.entryId)).filter(entry=>entry && (!entry.details?.lvl || Number(entry.details.lvl)<=maxSpell));
     const featureText=feature=>{
       if(typeof feature.details==='string')return feature.details.split(/\n\s*\*/)[0];
       if(feature.parent==='Background')return Object.entries(feature.details || {}).filter(([key])=>key!=='proficiencies').map(([,value])=>typeof value==='string'?value:'').join('\n');
@@ -71,7 +71,7 @@
         return /throwing|thrown/.test(description+' '+String(entry.details.properties));
       });
       const result=candidates.some(entry=>{
-        const probe={...facts.character,inventory:[{id:'prerequisite-probe',entryId:JSON.stringify(['items',entry.group,entry.name]),name:entry.name,quantity:1,equipped:true}]};
+        const probe={...facts.character,inventory:[{id:'prerequisite-probe',entryId:globalThis.RuleIdentity.entryId('items',entry),name:entry.name,quantity:1,equipped:true}]};
         const gear=globalThis.CharacterEquipment.derive(probe,facts.catalog,{abilities:facts.abilities,proficiencies:facts.derived.proficiencies,weaponGroups:facts.derived.weaponGroups || facts.character.build?.weaponGroups || [],proficiency:facts.derived.proficiency,raceSize:facts.derived.race?.size || 'medium'});
         return /shield/.test(value)?gear.blockProficient:gear.attacks.some(attack=>attack.trained);
       });

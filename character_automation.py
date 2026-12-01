@@ -429,6 +429,8 @@ def attach(sections, document=None):
         if isinstance(details, dict) and "automation" in details:
             entry["details"] = {key: value for key, value in details.items() if key != "automation"}
             entry["automation"] = mechanics(details["automation"], f"{entry['source']}: {identity}")
+    from rule_identities import entry_lookup
+    entries = {tuple(json.loads(reference)): entry for reference, (_, entry) in entry_lookup(sections).items()}
     if document is None:
         return
     keys(document, {"version", "rules"}, "character-automation.yaml")
@@ -458,31 +460,36 @@ def attach(sections, document=None):
 
 def apply(metadata, sections):
     """Resolve feature/group references against the complete compiled snapshot."""
-    entries = {json.dumps([section["key"], entry["group"], entry["name"]], ensure_ascii=False, separators=(",", ":")): (section["key"], entry)
+    from rule_identities import entry_id as rule_entry_id, entry_lookup
+    entries = {rule_entry_id(section['key'], entry): (section["key"], entry)
                for section in sections for entry in section["entries"]}
+    references = entry_lookup(sections)
     owners = {owner["entryId"]: owner for key in ("classes", "archetypes", "races") for owner in metadata[key]}
     sources, pending, status = {}, [], []
     def locate(select, default_entry):
-        entry_id = json.dumps(select["entry"], ensure_ascii=False, separators=(",", ":")) if "entry" in select else default_entry
-        if entry_id not in entries:
-            raise ValueError(f"automation: missing target entry {entry_id}")
-        owner = owners.get(entry_id)
+        requested = json.dumps(select["entry"], ensure_ascii=False, separators=(",", ":")) if "entry" in select else default_entry
+        pair = references.get(requested)
+        target_entry_id = rule_entry_id(*pair) if pair else requested
+        if target_entry_id not in entries:
+            raise ValueError(f"automation: missing target entry {requested}")
+        owner = owners.get(target_entry_id)
         candidates = owner.get("features", owner.get("traits", [])) if owner else []
         if "feature" in select:
-            candidates = [feature for feature in candidates if feature["name"] == select["feature"] and ("level" not in select or feature["level"] == select["level"])]
+            candidates = [feature for feature in candidates if select["feature"] in {feature["name"], feature.get("displayName")} and ("level" not in select or feature["level"] == select["level"])]
         elif owner:
             candidates = list(candidates)
         else:
-            candidates = [{"id": entry_id, "name": entries[entry_id][1]["name"], "choices": []}]
+            source_entry = entries[target_entry_id][1]
+            candidates = [{"id": target_entry_id, "name": source_entry.get('canonicalName', source_entry['name']), **({'displayName': source_entry['name']} if 'canonicalName' in source_entry else {}), "choices": []}]
         if "group" in select or "option" in select:
-            groups = [group for feature in candidates for group in feature.get("choices", []) if "group" not in select or group["label"] == select["group"]]
+            groups = [group for feature in candidates for group in feature.get("choices", []) if "group" not in select or select["group"] in {group["label"], group.get("displayLabel")}]
             if "option" in select:
-                candidates = [option for group in groups for option in group["options"] if option["name"] == select["option"]]
+                candidates = [option for group in groups for option in group["options"] if select["option"] in {option["name"], option.get("displayName")}]
             else:
                 candidates = groups
         if len(candidates) != 1:
             raise ValueError(f"automation: target must resolve once, found {len(candidates)} for {select!r}")
-        return candidates[0], entry_id
+        return candidates[0], target_entry_id
     for entry_id, (section, entry) in entries.items():
         declarations = list(entry.get("automationRules", []))
         if "automation" in entry:

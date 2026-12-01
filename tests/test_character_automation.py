@@ -133,13 +133,15 @@ class MigratedAutomationTests(unittest.TestCase):
         self.assertGreaterEqual(len(self.metadata["automation"]["coverage"]), 38)
 
     def test_new_inline_content_compiles_without_name_registration(self):
-        sections = deepcopy(self.sections)
+        sections = deepcopy(list(self.sections))
         definitions = {section["key"]: section for section in sections}
         for section_key, template_name, new_name in [("feats", "Grimness", "Unregistered test feat"), ("backgrounds", None, "Unregistered test background"), ("classes", "Champion", "Unregistered test archetype")]:
             template = next(entry for entry in definitions[section_key]["entries"] if template_name is None or entry["name"] == template_name)
             entry = deepcopy(template)
             entry.pop("automation", None)
             entry.pop("automationRules", None)
+            for field in ("entryId", "entryAliases", "editorId", "canonicalName"):
+                entry.pop(field, None)
             entry["name"] = new_name
             entry["details"]["automation"] = {"choices": [choice()], "effects": [{"add": {"hpFlat": 1}}]}
             definitions[section_key]["entries"].append(entry)

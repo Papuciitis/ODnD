@@ -244,12 +244,15 @@ def apply_summon_links(document, sections):
             details["summon_source"] = name_text(record["source_ref"], "source_ref")
 
 
-def compile_data(data_dir: Path) -> list[dict]:
+def compile_data(data_dir: Path, *, identity_document=None, allow_unregistered=False) -> list[dict]:
     from rules_configuration import CompiledCatalog, decorate_definitions, load_configuration, using
+    from rule_identities import Registry, load_registry, using_registry
     path = data_dir / 'rules-config.yaml'
     selected = load_configuration(path if path.is_file() else None)
-    with using(selected):
+    registry = Registry(identity_document, allow_unregistered) if identity_document is not None else load_registry(data_dir / 'rule-identities.yaml', allow_unregistered)
+    with using(selected), using_registry(registry):
         result = CompiledCatalog(_compile_data(data_dir), selected)
+        result.identities = registry
         decorate_definitions(result, selected)
         return result
 
@@ -277,6 +280,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
             data = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
             if path == 'rules-config.yaml':
                 continue  # Validated before any source/declaration compilation.
+            if path == 'rule-identities.yaml':
+                continue
             if path == "character-automation.yaml":
                 if data is None:
                     raise ValueError("character automation must not be empty")
@@ -335,6 +340,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
             raise ValueError(f"summon-links.yaml: {exc}") from exc
     apply_geomancy_review(geomancy_snapshots, geomancy_decisions, sections)
     apply_monster_reference_names(sections)
+    from rule_identities import current_registry
+    current_registry().attach(sections)
     from character_automation import attach
     attach(sections, automation_document)
     from class_mechanics import attach as attach_class_profiles

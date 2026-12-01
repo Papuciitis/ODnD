@@ -17,7 +17,7 @@
   function entriesFrom(catalog) {
     return (catalog || []).flatMap(section => (section.entries || []).map(entry => ({
       ...entry, section: section.key,
-      entryId: globalThis.MagicItems?.entryId(section.key,entry) || JSON.stringify([section.key, entry.group || "", entry.name])
+      entryId: globalThis.MagicItems?.entryId(section.key,entry) || globalThis.RuleIdentity.entryId(section.key,entry)
     })));
   }
 

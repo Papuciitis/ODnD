@@ -158,7 +158,7 @@ The findings above remain the original review. These are the resulting changes a
 | --- | --- | --- |
 | 1. Passive effects | 137 passive sources and eleven existing equipment-dependent sources use declarations. | New operation types and manual active powers still need explicit support. |
 | 2. Owned magic bonuses | Source inheritance and explicit local overrides are implemented, including conservative handling of older saves. | No further change in this batch. |
-| 3. Persistent IDs | Existing IDs are preserved during these migrations. | Rename-safe author IDs and compatibility mappings remain pending. |
+| 3. Persistent IDs | Main-site entry and generated feature/choice IDs are pinned; aliases, registration, retirement and editor compatibility are implemented. | Source authors retain IDs and update their locators during renames/reordering. Separate tabletop integration remains pending. |
 | 4. Older feat controls | 34 simple feat definitions moved into declarations, alongside the previously declared upgrade/grant engine. | Bespoke controls and spell/resource grants remain. |
 | 5. Casting profiles | All six existing casting systems use validated class profiles and current source tables. | New operation types need interpreter support. |
 | 6. Progression and training | Recurring class counts and twelve classes' reduced multiclass training are declared. | Remaining named starting-feat grants still need migration. |
@@ -167,4 +167,4 @@ The findings above remain the original review. These are the resulting changes a
 | 9. Open-tab updates | Published deployments have bounded stale-link recovery, update notices and deliberate reloads that preserve drafts. | Local editor changes still need cross-tab invalidation. |
 | 10. Tabletop pools and sizes | Existing encounter behavior is untouched. | Shared pool and size definitions remain pending on the separate branch. |
 
-The current batch is described in [Shared rule definitions](shared-rule-definitions.md). Changing arbitrary prose alone does not change calculations: supported mechanics must be declared, and unspecified rules remain explicit.
+The latest batches are described in [Shared rule definitions](shared-rule-definitions.md) and [Stable rule identities](stable-rule-identities.md). Changing arbitrary prose alone does not change calculations: supported mechanics must be declared, and unspecified rules remain explicit.

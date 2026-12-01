@@ -11,8 +11,7 @@
   let storageError = "";
   const id = entry => String(entry.details?.id || JSON.stringify([entry.source || "", entry.group || "", entry.name]));
   function entryId(section, entry) {
-    return JSON.stringify(section === "magic-items" && entry.details?.id
-      ? [section, "", String(entry.details.id)] : [section, entry.group || "", entry.name]);
+    return globalThis.RuleIdentity.entryId(section,entry);
   }
   function validate(entry, expectedId) {
     if (!object(entry) || typeof entry.name !== "string" || !entry.name.trim() || entry.name.length > 300
@@ -42,6 +41,7 @@
     const original=originals.get(expectedId);
     if(original) {
       result.source=original.source;
+      for(const field of ['entryId','entryAliases','editorId','editorAliases','canonicalName']){delete result[field];if(Object.hasOwn(original,field))result[field]=clone(original[field]);}
       // Backups made before categories existed should inherit the current catalog's classification.
       if (!Object.hasOwn(result.details,"category") && Object.hasOwn(original.details || {},"category")) {
         result.details.category=clone(original.details.category);
@@ -121,7 +121,7 @@
   }
   function equipment(entry, catalog, row) {
     if (entry?.section !== "magic-items") return entry;
-    const base = (catalog || []).find(section => section.key === "items")?.entries.find(item => item.name.toLowerCase() === String(entry.details?.base_item || "").toLowerCase());
+    const base = (catalog || []).find(section => section.key === "items")?.entries.find(item => [item.name,item.canonicalName].filter(Boolean).some(name=>name.toLowerCase() === String(entry.details?.base_item || "").toLowerCase()));
     const active=!row || !requiresAttunement(entry) || row.attuned===true;
     const profile=["damage","properties","Base AC","AC bonus","maneuvers"];
     const details = {...entry.details};

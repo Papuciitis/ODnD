@@ -1,5 +1,6 @@
 """Keep the remaining source spell review separate from current character rules."""
 import json
+from copy import deepcopy
 from pathlib import Path
 import re
 import unittest
@@ -65,7 +66,8 @@ class GeomancyReviewTests(unittest.TestCase):
         for name in ("Worldshaper's Command", 'Genesis', 'Sandsoverign'):
             self.assertEqual(self.completion['outcomes'][name]['status'], 'rejected')
             self.assertNotIn(name, {entry['name'] for entry in self.entries})
-        without_review = [section for section in self.sections if section['key'] != 'geomancy-review']
+        without_review = deepcopy(self.sections)
+        without_review[:] = [section for section in without_review if section['key'] != 'geomancy-review']
         self.assertEqual(compile_character_rules(self.sections), compile_character_rules(without_review))
 
     def test_related_creature_links_resolve_without_replacing_monster_identities(self):

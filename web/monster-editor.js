@@ -3,12 +3,13 @@
 // Browser changes and custom.yaml contain additions and targeted overrides.
 (() => {
   const storageKey="vara.monsters.v1",originals=new Map();
+  const identityFields=["entryId","entryAliases","editorId","editorAliases","canonicalName"];
   const clone=value=>JSON.parse(JSON.stringify(value));
   const object=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
   let changes=new Map(),storageError="",fileHandle;
   const targetOf=entry=>clone(entry.monster_target||{source:entry.source||"",group:entry.group||"",name:entry.name});
   const targetKey=target=>JSON.stringify([target.source||"",target.group||"",target.name]);
-  const id=entry=>entry._monsterEditorKey||(entry.details?.id?"id:"+entry.details.id:targetKey(targetOf(entry)));
+  const id=entry=>entry._monsterEditorKey||entry.editorId||(entry.details?.id?"id:"+entry.details.id:targetKey(targetOf(entry)));
   const provenance=key=>/^(?:source_|original_|conversion_|replacement_sources$|fallback_reference$)/.test(key);
   const legacyNames=entry=>[entry.details?.source_naming?.original_name,...(entry.details?.source_naming?.previous_names||[])].filter(Boolean);
   const legacyTitle=(entry,name)=>legacyNames(entry).includes(name);
@@ -16,7 +17,7 @@
   function validate(entry){
     if(!object(entry)||typeof entry.name!=="string"||!entry.name.trim()||entry.name.length>300||typeof entry.group!=="string"||!entry.group.trim()||!object(entry.details))throw new Error("A monster needs a name, a collection, and statblock fields.");
     const result=clone(entry);result.name=result.name.trim();result.group=result.group.trim();
-    if(["name","group","source","section","monster_target","monster_overrides","_monsterEditorKey"].some(key=>Object.hasOwn(result.details,key)))throw new Error("Additional fields cannot contain reserved catalog fields (name, group, source or section).");
+    if(["name","group","source","section","monster_target","monster_overrides","_monsterEditorKey",...identityFields].some(key=>Object.hasOwn(result.details,key)))throw new Error("Additional fields cannot contain reserved catalog fields (name, group, source or section).");
     for(const field of ["traits","actions","bonus_actions","reactions","legendary_actions","mythic_actions","lair_actions","regional_effects"])
       if(result.details[field]!=null&&(!Array.isArray(result.details[field])||result.details[field].some(row=>!object(row)||typeof row.name!=="string"||!row.name.trim()||typeof row.description!=="string")))throw new Error(field.replace(/_/g," ")+" must contain named descriptions.");
     if(result.details.abilities!=null&&!object(result.details.abilities))throw new Error("Ability scores must be a mapping.");
@@ -35,11 +36,17 @@
   function persist(next){changes=next;try{if(!globalThis.localStorage)throw new Error("Storage unavailable");globalThis.localStorage.setItem(storageKey,JSON.stringify({version:1,changes:[...next].map(([key,row])=>({key,...row}))}));storageError="";}catch(_){storageError="This browser could not save your changes. Export custom.yaml before closing the page.";}return !storageError;}
   try{
     const saved=globalThis.localStorage?.getItem(storageKey);
-    if(saved){const parsed=JSON.parse(saved);if(parsed.version!==1||!Array.isArray(parsed.changes))throw new Error("Unsupported save");const next=new Map();for(const row of parsed.changes){if(!object(row)||typeof row.key!=="string"||next.has(row.key)||!["addition","override"].includes(row.mode)||(row.mode==="override"&&!validTarget(row.target)))throw new Error("Invalid save");next.set(row.key,{mode:row.mode,...(row.target?{target:row.target}:{}),entry:validate(row.entry)});}changes=next;}
+    if(saved){const parsed=JSON.parse(saved);if(parsed.version!==1||!Array.isArray(parsed.changes))throw new Error("Unsupported save");const next=new Map();for(const row of parsed.changes){if(!object(row)||typeof row.key!=="string"||next.has(row.key)||!["addition","override"].includes(row.mode)||(row.mode==="override"&&!validTarget(row.target)))throw new Error("Invalid save");next.set(row.key,{mode:row.mode,...(row.target?{target:row.target}:{}),entry:row.mode==="addition"?unbound(validate(row.entry)):validate(row.entry)});}changes=next;}
   }catch(_){storageError="Saved monster edits could not be loaded. Import a custom.yaml backup to recover them.";}
   function cleanEntry(entry){const result=clone(entry);delete result._monsterEditorKey;return result;}
+  function unbound(entry){
+    const result=cleanEntry(entry);for(const field of identityFields)delete result[field];
+    if(result.details?.id)result.entryId=JSON.stringify(['monsters','id',String(result.details.id)]);
+    return result;
+  }
   function keepProvenance(entry,original){
     const result=clone(entry);if(!original)return result;
+    for(const field of identityFields){delete result[field];if(Object.hasOwn(original,field))result[field]=clone(original[field]);}
     if(legacyTitle(original,result.name))result.name=original.name;
     if(!Object.hasOwn(result.details,"encounter_theme")&&original.details.encounter_theme)result.details.encounter_theme=original.details.encounter_theme;
     for(const key of Object.keys(result.details))if(provenance(key))delete result.details[key];
@@ -50,14 +57,14 @@
     if(section?.key!=="monsters")return section;
     for(const entry of section.entries){const key=id(entry);if(!originals.has(key)&&!entry._monsterEditorKey)originals.set(key,cleanEntry(entry));}
     const result=[];
-      for(const [key,original]of originals){const row=changes.get(key),value=clone(row?.entry||original);if(row?.mode==="override"){value.source=original.source;value.monster_target=targetOf(original);if(legacyTitle(original,value.name))value.name=original.name;if(value.group===row.target.group)value.group=original.group;if(!Object.hasOwn(value.details,"encounter_theme")&&original.details.encounter_theme)value.details.encounter_theme=original.details.encounter_theme;for(const field of Object.keys(value.details))if(provenance(field))delete value.details[field];for(const [field,item]of Object.entries(original.details))if(provenance(field))value.details[field]=clone(item);}value._monsterEditorKey=key;result.push(value);}
-    for(const [key,row]of changes)if(row.mode==="addition"&&!originals.has(key))result.push({...clone(row.entry),_monsterEditorKey:key});
+      for(const [key,original]of originals){const row=changes.get(key),value=clone(row?.entry||original);if(row?.mode==="override"){value.source=original.source;value.monster_target=targetOf(original);if(legacyTitle(original,value.name))value.name=original.name;if(value.group===row.target.group)value.group=original.group;if(!Object.hasOwn(value.details,"encounter_theme")&&original.details.encounter_theme)value.details.encounter_theme=original.details.encounter_theme;for(const field of Object.keys(value.details))if(provenance(field))delete value.details[field];for(const [field,item]of Object.entries(original.details))if(provenance(field))value.details[field]=clone(item);}for(const field of identityFields){delete value[field];if(Object.hasOwn(original,field))value[field]=clone(original[field]);}value._monsterEditorKey=key;result.push(value);}
+    for(const [key,row]of changes)if(row.mode==="addition"&&!originals.has(key))result.push({...unbound(row.entry),_monsterEditorKey:key});
     section.entries=result;return section;
   }
   function save(section,original,edited,duplicate=false){
     const entry=validate(edited),next=new Map(changes);let savedKey;
       if(original&&!duplicate){const key=id(original),previous=changes.get(key),target=targetOf(originals.get(key)||original),mode=previous?.mode||(original.source==="monsters/custom.yaml"&&!original.monster_target?"addition":"override");if(original.details?.id&&entry.details.id!==original.details.id)throw new Error("A monster's ID cannot change.");next.set(key,{mode,...(mode==="addition"?{}:{target}),entry:cleanEntry(keepProvenance({...entry,source:original.source},originals.get(key)||original))});savedKey=key;}
-    else{entry.details.id="custom-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));entry.source="monsters/custom.yaml";delete entry.monster_target;delete entry._monsterEditorKey;const key=id(entry);next.set(key,{mode:"addition",entry:cleanEntry(entry)});savedKey=key;}
+    else{entry.details.id="custom-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));entry.source="monsters/custom.yaml";for(const field of identityFields)delete entry[field];delete entry.monster_target;delete entry._monsterEditorKey;entry.entryId=JSON.stringify(["monsters","id",String(entry.details.id)]);const key=id(entry);next.set(key,{mode:"addition",entry:cleanEntry(entry)});savedKey=key;}
     validateIdentities(next);persist(next);apply(section);return section.entries.find(value=>id(value)===savedKey);
   }
   function reset(section,entry){const next=new Map(changes);next.delete(id(entry));persist(next);apply(section);}
@@ -69,11 +76,23 @@
     const result={section:"monsters",entries:[],monster_overrides:[]};for(const row of records.values()){if(row.mode==="addition")result.entries.push(flatten(row.entry));else result.monster_overrides.push({target:clone(row.target),entry:flatten(row.entry)});}return result;
   }
   function sourceCollection(section){return{section:"monsters",entries:section.entries.map(flatten)};}
+  function importedOriginal(row){
+    const entries=[...originals.values()],key=targetKey(row.target);
+    const matches=entries.filter(item=>targetKey(targetOf(item))===key || item.editorId===key || item.editorAliases?.includes(key));
+    if(matches.length>1)throw new Error('The override target has ambiguous historical identities.');
+    if(matches.length===1)return matches[0];
+    if(row.entry?.id){
+      const native=entries.filter(item=>item.details?.id===row.entry.id);
+      if(native.length>1)throw new Error('The override target has an ambiguous native ID.');
+      if(native.length===1)return native[0];
+    }
+    return null;
+  }
   function importCollection(value,section){
     if(!object(value)||value.section!=="monsters"||!Array.isArray(value.entries)||(value.monster_overrides!=null&&!Array.isArray(value.monster_overrides)))throw new Error("Choose a monster YAML collection exported from this editor.");
     const next=new Map(changes),seen=new Set(),unpack=raw=>{if(!object(raw))throw new Error("Every monster must be a mapping.");const{name,group,...details}=clone(raw);return validate({name,group:group||"Custom monsters",source:"monsters/custom.yaml",details});};
-    for(const raw of value.entries){const entry=unpack(raw);if(!entry.details.id)entry.details.id="custom-import-"+JSON.stringify([entry.group,entry.name]);const key=id(entry);if(seen.has(key))throw new Error("The file repeats a monster ID.");seen.add(key);const original=originals.get(key)||[...originals.values()].find(item=>item.name===entry.name&&item.group===entry.group),actualKey=original?id(original):key;if(original&&original.source!=="monsters/custom.yaml")next.set(actualKey,{mode:"override",target:targetOf(original),entry:{...entry,source:original.source,details:{...entry.details,...(original.details.id?{id:original.details.id}:{})}}});else next.set(actualKey,{mode:"addition",entry});}
-      for(const row of value.monster_overrides||[]){if(!object(row)||!validTarget(row.target))throw new Error("An override needs its original source, collection and name.");const original=[...originals.values()].find(item=>targetKey(targetOf(item))===targetKey(row.target))||[...originals.values()].find(item=>item.source==='monsters/setting-creatures.yaml'&&item.details.id&&item.details.id===row.entry?.id&&[item.name,targetOf(item).name,...legacyNames(item)].includes(row.target.name));if(!original)throw new Error("The overridden monster is missing from this catalog: "+row.target.name);const key=id(original);if(seen.has(key))throw new Error("The file repeats an overridden monster.");seen.add(key);const entry=unpack(row.entry);if(original.details.id&&entry.details.id!==original.details.id)throw new Error("A monster's ID cannot change.");if(entry.group===row.target.group)entry.group=original.group;next.set(key,{mode:"override",target:targetOf(original),entry:{...entry,source:original.source}});}
+    for(const raw of value.entries){const entry=unpack(raw);if(!entry.details.id)entry.details.id="custom-import-"+JSON.stringify([entry.group,entry.name]);const key=id(entry);if(seen.has(key))throw new Error("The file repeats a monster ID.");seen.add(key);const original=originals.get(key)||[...originals.values()].find(item=>item.name===entry.name&&item.group===entry.group),actualKey=original?id(original):key;if(original&&original.source!=="monsters/custom.yaml")next.set(actualKey,{mode:"override",target:targetOf(original),entry:{...entry,source:original.source,details:{...entry.details,...(original.details.id?{id:original.details.id}:{})}}});else next.set(actualKey,{mode:"addition",entry:unbound(entry)});}
+      for(const row of value.monster_overrides||[]){if(!object(row)||!validTarget(row.target))throw new Error("An override needs its original source, collection and name.");const original=importedOriginal(row);if(!original)throw new Error("The overridden monster is missing from this catalog: "+row.target.name);const key=id(original);if(seen.has(key))throw new Error("The file repeats an overridden monster.");seen.add(key);const entry=unpack(row.entry);if(original.details.id&&entry.details.id!==original.details.id)throw new Error("A monster's ID cannot change.");if(entry.group===row.target.group)entry.group=original.group;next.set(key,{mode:"override",target:targetOf(original),entry:{...entry,source:original.source}});}
     validateIdentities(next);persist(next);apply(section);return!storageError;
   }
   // Quoted scalars keep dice, dates, colons and multiline descriptions intact.

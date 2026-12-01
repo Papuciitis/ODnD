@@ -1139,3 +1139,20 @@ test('independent review builders do not share selections even when they share o
   assert.equal(h.calls.includes('monsters'),false);
   assert.equal(JSON.stringify(fixture.data),before);
 });
+
+
+test('stable reader URLs and old bookmarked labels resolve the same renamed entry',async()=>{
+  const id='["feats","Old group","Old label"]',record={...entry('New label','New group'),entryId:id};
+  const h=boot({feats:[record]});
+  await h.route('#section=feats&entry=Old+label&group=Old+group');assert.match(h.reader.textContent,/New label/);assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+  await h.route('#section=feats&entry=Older+label&entryId='+encodeURIComponent(id));assert.match(h.reader.textContent,/New label/);
+  await h.route('#section=feats&entry=New+label&entryId=missing');assert.match(h.reader.textContent,/Entry unavailable/);
+});
+
+
+test('group-less legacy bookmarks never pick another current entry ahead of a historical match',async()=>{
+  const first={...entry('Renamed','One'),entryId:'["feats","One","Shared"]'},second={...entry('Shared','Two'),entryId:'["feats","Two","Shared"]'};
+  const h=boot({feats:[first,second]});await h.route('#section=feats&entry=Shared');assert.match(h.reader.textContent,/Entry unavailable/);
+  await h.route('#section=feats&entry=Shared&group=One');assert.match(h.reader.textContent,/Renamed/);
+  await h.route('#section=feats&entry=Shared&group=Two');assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+});

@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-01 - Permanent rule links and saved choices
+
+- Pinned existing entry, feature, choice and upgrade IDs without changing their saved values. Source renames/regrouping can retain these IDs through explicit identity bindings and aliases; strict validation rejects missing or ambiguous bindings.
+- Reader links now include permanent IDs and old bookmarked labels remain supported where unambiguous. Builder/sheet controls display renamed labels while existing compatibility mechanics keep working.
+- Alias handling preserves repeated feat answers, dependent grants, item links and casting/rest-dice spending. Conflicting records stay recoverable, with conservative resource totals and a visible explanation.
+- Item and monster editor backups retain immutable catalog identities. Monster editor keys are pinned where native IDs were absent, and duplicates receive separate identities.
+- Added validated new-content registration and explicit retirement/restoration. See the stable identity authoring guide before renaming or moving source choices.
+
 ## 2026-12-01 - Shared rule definitions and conditional equipment bonuses
 
 - Shared skill/ability definitions, proficiency and ability math, magic traditions and fallback level bounds now come from validated YAML used by the compiler, reader, spell-review filters/validation and character sheet.
