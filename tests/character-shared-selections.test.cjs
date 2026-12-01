@@ -1,0 +1,139 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
+const root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
+function setup(choice={},rules={}){
+ const context=vm.createContext();
+ for(const name of ['character-selections','character-automation','character-feats']){const file=path.join(root,'web',name+'.js');if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context);}
+ const group={groupId:'core-list',featureId:'core-feature',featureName:'Techniques',parent:'Unregistered owner',ownerId:'owner',ownerKind:'archetype',level:4,options:[
+  {id:'ordinary',name:'Ordinary technique'},{id:'extra',name:'Additional technique'},
+  {id:'repeat',name:'Repeatable technique',repeatLimit:2},{id:'advanced',name:'Advanced technique',requires:['ordinary']},
+  {id:'feat-grant',name:'Ancestor gift',grantsFeat:1}]};
+ const definition={choices:[{key:'selection',label:'Additional technique',type:'core-option',count:1,groups:[group],availability:'owned',excludeOwned:true,...choice}],grants:[{from:'selection',count:1,select:true}],...rules};
+ const source={id:'granting-source',name:'Unregistered grant',parent:'Feat',entryId:'granting-entry',automation:definition};
+ const c={level:3,build:{featChoices:{}},conditions:[],spells:[],features:[],combat:{spellAbility:'wis'}};
+ const ctx={c,d:{abilities:{wis:16,str:10},skillRanks:{},features:[],choices:[{...group,id:'core-list',baseCount:1,count:1,selectedSlots:['ordinary'],selected:['ordinary']}],classProgressions:[]},metadata:{automation:{sources:{}}},catalog:[],spells:[],ownedSources:[source],selectedSources:[]};
+ const spec=()=>context.CharacterFeats.specification(source,ctx),project=()=>context.CharacterAutomation.project(source,spec(),ctx,{sources:()=>ctx.ownedSources});
+ const decide=values=>{c.build.featChoices[source.id]={...c.build.featChoices[source.id],...values};};
+ return {context,c,ctx,source,group,definition,spec,project,decide};
+}
+function engineSetup(choice={},rules={}){
+ const h=setup({availability:'catalog',...choice},rules),context=vm.createContext({crypto:require('node:crypto').webcrypto});
+ for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-selections','character-automation','character-feats','character-rules','character-builder']){const file=path.join(root,'web',name+'.js');if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context);}
+ const metadata={classes:[{id:'class',name:'Unregistered class',hitDie:'d8',saves:[],proficiencies:{},archetypeLevels:[],features:[{id:'feat-feature',name:'Gift',level:1,details:'',choices:[],grantsFeat:1}]}],archetypes:[],races:[]};
+ const entry={entryId:'granting-entry',name:'Unregistered grant',group:'Fixtures',details:{requirements:'None',description:'Fixture'},automation:h.definition},catalog=[{key:'feats',entries:[entry]},{key:'items',entries:[]},{key:'spells',entries:[]}];
+ const engine=context.CharacterRules.create(metadata,catalog),c=engine.enable(context.CharacterState.normalizeCharacter({level:3}));c.build.classId='class';c.build.choices['feat-feature:granted-feat']=['granting-entry'];
+ const source=()=>engine.derive(c).featPlan.sources.find(source=>source.entryId==='granting-entry'),decide=values=>{c.build.featChoices[source().id]={...c.build.featChoices[source().id],...values};};
+ return {...h,context,metadata,catalog,engine,c,entry,source,decide};
+}
+
+test('owned core queries exclude ordinary picks and retain a saved reserved nonrepeat selection',()=>{
+ const h=setup();let field=h.spec().fields[0];assert.deepEqual(plain(field.options.map(option=>option.id)),['extra','repeat','advanced']);
+ h.decide({selection:['extra']});h.ctx.d.choices[0].selectedSlots=['extra','ordinary'];h.ctx.d.choices[0].selected=['extra','ordinary'];
+ assert.deepEqual(plain(h.spec().values.selection),['extra']);
+ h.ctx.d.choices=[];assert.deepEqual(plain(h.spec().values.selection),[]);assert.deepEqual(plain(h.spec().inactive.selection),['extra']);
+ assert.deepEqual(h.c.build.featChoices[h.source.id].selection,['extra']);
+});
+
+test('catalog core queries emit a constrained exact selection for an otherwise unowned group',()=>{
+ const h=setup({availability:'catalog'});h.ctx.d.choices=[];h.decide({selection:['extra']});
+ const grant=h.project().grants[0];assert.ok(grant);assert.equal(grant.groupId,'core-list');assert.equal(grant.count,1);assert.deepEqual(plain(grant.allowed),['extra']);assert.equal(grant.autoSelect,'extra');assert.equal(grant.choiceKey,'selection');assert.equal(grant.choiceSlot,0);assert.equal(grant.coreGroup.featureId,'core-feature');
+ assert.equal(h.spec().fields[0].type,'select');
+});
+
+test('a borrowed list cannot authorize an owned-only query after the real owner is removed',()=>{
+ const h=setup();h.decide({selection:['extra']});h.ctx.d.choices[0].borrowed=true;
+ assert.deepEqual(plain(h.spec().values.selection),[]);assert.deepEqual(plain(h.spec().inactive.selection),['extra']);
+ h.definition.choices[0].availability='catalog';assert.deepEqual(plain(h.spec().values.selection),['extra']);
+});
+
+test('core selection prerequisites use the native group rather than the follow-up field',()=>{
+ const h=setup();h.decide({selection:['advanced']});assert.deepEqual(plain(h.spec().values.selection),['advanced']);assert.equal(h.project().grants[0].autoSelect,'advanced');
+ h.ctx.d.choices[0].selectedSlots=['extra'];h.ctx.d.choices[0].selected=['extra'];
+ assert.deepEqual(plain(h.spec().values.selection),[]);assert.deepEqual(plain(h.spec().inactive.selection),['advanced']);assert.equal(h.project().grants.length,0);
+});
+
+test('core query repeats respect the shared native cap and grants retain their exact answer slot',()=>{
+ const h=setup({count:2});h.decide({selection:['repeat','repeat']});
+ assert.deepEqual(plain(h.project().grants.map(grant=>grant.choiceSlot)),[0,1]);
+ h.ctx.d.choices[0].selectedSlots=['repeat'];h.ctx.d.choices[0].selected=['repeat'];
+ assert.deepEqual(plain(h.spec().values.selection),['repeat']);assert.deepEqual(plain(h.spec().inactive.selection),['repeat']);
+});
+
+test('feat-granting options require explicit permission on a core query',()=>{
+ const h=setup();assert.ok(!h.spec().fields[0].options.some(option=>option.id==='feat-grant'));
+ h.definition.choices[0].allowFeatGrants=true;assert.ok(h.spec().fields[0].options.some(option=>option.id==='feat-grant'));
+});
+
+test('default core queries exclude indirect native and declared feat grants',()=>{
+ const h=setup();h.group.options.push({id:'indirect',name:'Indirect feat',choiceGrants:[{groupId:'intermediate-list',count:1}]},{id:'declared',name:'Declared feat',automation:{featGrants:[{key:'bonus',count:1}]}});
+ h.ctx.d.choices.push({id:'intermediate-list',options:[{id:'inner',choiceGrants:[{groupId:'bonus-feat-list',count:1}]}]},{id:'bonus-feat-list',kind:'feat',options:[]});
+ assert.ok(!h.spec().fields[0].options.some(option=>['indirect','declared'].includes(option.id)));
+ h.definition.choices[0].allowFeatGrants=true;assert.ok(h.spec().fields[0].options.some(option=>option.id==='indirect'));assert.ok(h.spec().fields[0].options.some(option=>option.id==='declared'));
+});
+
+test('facet-only declarations leave native mechanics active and project only the requested facet',()=>{
+ const h=setup({project:'blessing',projectWhen:{not:{conditionTerms:['broken','oath']}}},{grants:[]});
+ const blessing={effects:[{add:{abilities:{str:2}}}],contextRules:[{label:'Illusion check',match:{field:'roll.tags',equals:'illusion'},effects:{advantage:true}}],notes:['Only the blessing.']};
+ h.group.options[1].automation={effects:[{add:{skills:{Insight:2}}}],facets:{blessing}};
+ assert.equal(h.context.CharacterAutomation.hasMechanics({facets:{blessing}}),false);
+ h.decide({selection:['extra']});let projection=h.project();assert.deepEqual(plain(projection.effect),{abilities:{str:2}});assert.equal(projection.contextRules.length,1);assert.equal(projection.contextRules[0].source,h.source.id);assert.ok(h.spec().notes.includes('Only the blessing.'));
+ h.c.conditions=['Broken oath'];projection=h.project();assert.deepEqual(plain(projection.effect),{});assert.equal(projection.contextRules.length,0);assert.deepEqual(plain(h.spec().values.selection),['extra']);
+});
+
+test('selected facets use the declared amount from the live ability modifier',()=>{
+ const h=setup({project:'blessing'},{grants:[]});h.group.options[1].automation={facets:{blessing:{effects:[{target:'weaponDamage',amountFrom:{ability:'wis',basis:'modifier'}}]}}};h.decide({selection:['extra']});
+ assert.equal(h.project().effect.weaponDamage,3);h.ctx.d.abilities.wis=8;assert.equal(h.project().effect.weaponDamage,-1);
+ h.group.options[1].automation.facets.blessing.effects[0].amountFrom.ability='str';h.ctx.d.abilities.str=18;assert.equal(h.project().effect.weaponDamage,4);
+});
+
+test('ability-modifier amounts use current scores when acquisition scores are scoped for prerequisites',()=>{
+ const h=setup({project:'blessing'},{grants:[]});h.group.options[1].automation={facets:{blessing:{effects:[{target:'weaponDamage',amountFrom:{ability:'wis',basis:'modifier'}}]}}};h.decide({selection:['extra']});h.ctx.d.abilities.wis=8;h.ctx.d.currentAbilities={wis:18};assert.equal(h.project().effect.weaponDamage,4);
+});
+
+test('core group prerequisite edges reject a feat that would grant its own ancestry feat source',()=>{
+ const h=setup();const sources=[{id:'descendant-feat',groupId:'descendant-feat-list'}],groups=[{id:'descendant-feat-list',requiresChoice:{groupId:'lineage-list',optionId:'descendant'}}],grant={source:'descendant-feat',groupId:'lineage-list',autoSelect:'descendant'};
+ const result=h.context.CharacterAutomation.safeGrants([], [grant],sources,groups);assert.equal(result.grants.length,0);assert.equal(result.warnings.length,1);
+ assert.equal(h.context.CharacterAutomation.safeGrants([], [{...grant,source:'ordinary-feat'}],[{id:'ordinary-feat',groupId:'class-feat-list'}],groups).grants.length,1);
+});
+
+test('a catalog selection materializes only its original list and revokes its native effects with the source',()=>{
+ const h=engineSetup();h.group.options[1].effects={hpFlat:5};const before=h.engine.derive(h.c).hpMaximum;h.decide({selection:['extra']});
+ let d=h.engine.derive(h.c),group=d.choices.find(group=>group.id==='core-list');assert.ok(group);assert.equal(group.baseCount,0);assert.equal(group.count,1);assert.deepEqual(plain(group.selected),['extra']);assert.equal(d.hpMaximum,before+5);
+ const saved=h.context.CharacterState.importCharacter(h.context.CharacterState.exportCharacter(h.engine.reconcile(h.c)));assert.deepEqual(plain(h.engine.derive(saved).choices.find(group=>group.id==='core-list').selected),['extra']);
+ h.c.build.choices['feat-feature:granted-feat']=[];d=h.engine.derive(h.c);assert.ok(!d.choices.some(group=>group.id==='core-list'));assert.equal(d.hpMaximum,before);
+ h.c.build.choices['feat-feature:granted-feat']=['granting-entry'];assert.deepEqual(plain(h.engine.derive(h.c).choices.find(group=>group.id==='core-list').selected),['extra']);
+});
+
+test('removing the second auto-selection clears its own answer without deleting the first',()=>{
+ const h=engineSetup({count:2});h.decide({selection:['extra','ordinary']});let saved;const ui=h.context.CharacterBuilder.create({rules:h.engine,show:()=>{},onFinish:c=>{saved=c;}});ui.start(h.c);
+ ui.handleAction('builder-remove-choice',{dataset:{choiceId:'core-list',choiceSlot:'1'}});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});
+ assert.ok(saved);assert.deepEqual(plain(saved.build.featChoices[h.source().id].selection),['extra','']);assert.deepEqual(plain(h.engine.derive(saved).choices.find(group=>group.id==='core-list').selected),['extra']);
+});
+
+test('a facet-only option record does not disable the native core option effect',()=>{
+ const h=engineSetup();h.group.options[1].effects={hpFlat:5};h.group.options[1].automation={facets:{blessing:{effects:[{add:{hpFlat:99}}]}}};
+ const before=h.engine.derive(h.c).hpMaximum;h.decide({selection:['extra']});assert.equal(h.engine.derive(h.c).hpMaximum,before+5);
+});
+
+test('a lineage-granted feat cannot turn its granting lineage into a self-supporting bonus',()=>{
+ const h=engineSetup({allowFeatGrants:true});h.metadata.classes[0].features.push({id:'core-feature',name:'Techniques',level:1,details:'',choices:[{id:'core-list',label:'Lineage',count:1,options:h.group.options}]});
+ h.c.build.choices['feat-feature:granted-feat']=[];h.c.build.choices['core-list']=['feat-grant'];h.c.build.choices['core-list:feat:feat-grant']=['granting-entry'];h.decide({selection:['feat-grant']});
+ let d=h.engine.derive(h.c);assert.equal(d.featPlan.grants.length,0);assert.equal(d.choices.find(group=>group.id==='core-list').count,1);assert.ok(d.warnings.some(warning=>/Circular upgrade grants/.test(warning)));
+ h.c.build.choices['core-list']=[];d=h.engine.derive(h.c);assert.ok(!d.featPlan.sources.some(source=>source.entryId==='granting-entry'));assert.equal(d.choices.find(group=>group.id==='core-list').selected.length,0);
+});
+
+test('a borrowed native option opens only its referenced downstream list and revokes its saved effect',()=>{
+ const h=engineSetup();h.group.options[1].choiceGrants=[{groupId:'downstream-list',count:1}];h.metadata.classes.push({id:'foreign-class',name:'Foreign class',hitDie:'d8',saves:[],proficiencies:{},archetypeLevels:[],features:[{id:'foreign-feature',name:'Foreign techniques',level:6,details:'',choices:[{id:'downstream-list',label:'Foreign list',count:3,options:[{id:'downstream-option',name:'Foreign option',effects:{hpFlat:7}}]}]},{id:'foreign-unrelated',name:'Unrelated gift',level:1,details:'',effects:{hpFlat:99},choices:[]}]});
+ const before=h.engine.derive(h.c).hpMaximum;h.decide({selection:['extra']});h.c.build.choices['downstream-list']=['downstream-option'];let d=h.engine.derive(h.c),group=d.choices.find(group=>group.id==='downstream-list');
+ assert.ok(group);assert.equal(group.count,1);assert.deepEqual(plain(group.selected),['downstream-option']);assert.equal(d.hpMaximum,before+7);assert.ok(!d.features.some(feature=>feature.id==='foreign-unrelated'));
+ h.c.build.choices['feat-feature:granted-feat']=[];d=h.engine.derive(h.c);assert.ok(!d.choices.some(group=>['core-list','downstream-list'].includes(group.id)));assert.equal(d.hpMaximum,before);assert.equal(h.c.build.choices['downstream-list'][0],'downstream-option');
+ h.c.build.choices['feat-feature:granted-feat']=['granting-entry'];assert.equal(h.engine.derive(h.c).hpMaximum,before+7);
+});
+
+test('a declared lineage feat grant cannot authorize borrowing its own granting lineage',()=>{
+ const h=engineSetup({allowFeatGrants:true});h.group.options[1].automationId='extra';h.metadata.automation={sources:{extra:{choices:[],featGrants:[{key:'bonus',count:1}]}}};
+ h.metadata.classes[0].features.push({id:'core-feature',name:'Techniques',level:1,details:'',choices:[{id:'core-list',label:'Lineage',count:1,options:h.group.options}]});
+ h.c.build.choices['feat-feature:granted-feat']=[];h.c.build.choices['core-list']=['extra'];h.c.build.choices['core-list:extra:feat-grant:bonus:choices']=['granting-entry'];h.decide({selection:['extra']});
+ let d=h.engine.derive(h.c);assert.equal(d.featPlan.grants.length,0);assert.equal(d.choices.find(group=>group.id==='core-list').count,1);assert.deepEqual(plain(d.choices.find(group=>group.id==='core-list').selected),['extra']);assert.ok(d.warnings.some(warning=>/Circular upgrade grants/.test(warning)));
+ h.c.build.choices['core-list']=[];d=h.engine.derive(h.c);assert.ok(!d.featPlan.sources.some(source=>source.entryId==='granting-entry'));assert.equal(d.choices.find(group=>group.id==='core-list').selected.length,0);
+});

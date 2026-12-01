@@ -1,0 +1,77 @@
+# Restricted blessing facets can be borrowed without granting the oath's Sign.
+version: 1
+rules:
+- entry: [classes, Base class, Cleric]
+  feature: Oath
+  level: 1
+  group: Oaths
+  option: Oath of truth
+  mechanics:
+    facets:
+      blessing:
+        contextRules:
+        - label: Detect illusions
+          match: {field: roll.tags, in: [detect-illusions]}
+          effects: {advantage: true}
+        notes:
+        - You gain advantage on checks made to detect illusions. As a bonus action, you may end an enchantment spell affecting you by spending rest dice equal to its level (minimum 1).
+- entry: [classes, Base class, Cleric]
+  feature: Oath
+  level: 1
+  group: Oaths
+  option: Oath of the lore keeper
+  mechanics:
+    facets:
+      blessing:
+        notes:
+        - When using a scroll, you may spend 1 rest die and make a Wisdom check against DC 10 + its level. On success, the scroll is not consumed.
+- entry: [classes, Base class, Cleric]
+  feature: Oath
+  level: 1
+  group: Oaths
+  option: Oath of the Shepherd
+  mechanics:
+    facets:
+      blessing:
+        notes:
+        - Whenever you or someone else spends your rest dice, you are healed for 1d6 health per rest die spent. Resolve this healing when that event occurs.
+- entry: [classes, Base class, Cleric]
+  feature: Oath
+  level: 1
+  group: Oaths
+  option: Oath of justice
+  mechanics:
+    facets:
+      blessing:
+        effects:
+        - {target: weaponDamage, amountFrom: {ability: wis, basis: modifier}}
+- entry: [classes, Base class, Cleric]
+  feature: Oath
+  level: 1
+  group: Oaths
+  option: Oath of redemption
+  mechanics:
+    facets:
+      blessing:
+        notes:
+        - As a free action, spend 1 rest die to stabilize a dying character within 10 feet, or 2 rest dice to raise a character who died this round. Each can be done once per rest.
+- entry: [classes, Base class, Cleric]
+  feature: Oath
+  level: 1
+  group: Oaths
+  option: Oath of courage
+  mechanics:
+    facets:
+      blessing:
+        effects:
+        - {add: {abilities: {str: 2}}}
+- entry: [classes, Base class, Cleric]
+  feature: Oath
+  level: 1
+  group: Oaths
+  option: Oath of vigilance
+  mechanics:
+    facets:
+      blessing:
+        notes:
+        - As a free action, spend 2 rest dice to give yourself or an ally within 30 feet 1 instance of Block. This can only be done once per turn.

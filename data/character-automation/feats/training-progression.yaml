@@ -1,0 +1,45 @@
+version: 1
+rules:
+- entry: [feats, '', Armor proficiency]
+  mechanics:
+    repeatLimit: 100
+    trainingProgressions:
+    - key: armor
+      proficiency: armor
+      rebase: current-class
+      tiers:
+      - {id: light, label: Light armor, matches: [light armor], proficiencies: [light armor], requires: {ability: str, minimum: 12}}
+      - {id: medium, label: Medium armor, matches: [medium armor], proficiencies: [medium armor], requires: {ability: str, minimum: 13}}
+      - {id: heavy, label: Heavy armor, matches: [heavy armor, all armor], proficiencies: [heavy armor], requires: {ability: str, minimum: 14}}
+      terminal:
+        id: block
+        label: +2 Block checks
+        effects: {blockCheck: 2}
+- entry: [feats, '', Shield proficiency]
+  mechanics:
+    trainingProgressions:
+    - key: shields
+      proficiency: armor
+      tiers:
+      - {id: light, label: Light shields, matches: [light shields, light shield, shields, shield], proficiencies: [light shields]}
+      - {id: heavy, label: Heavy shields, matches: [heavy shields, heavy shield, all shields, all armor and shields], proficiencies: [heavy shields]}
+      terminal:
+        id: block
+        label: +2 Block checks while wielding a shield
+        effects:
+          equipmentRules:
+          - {when: shield, effects: {blockCheck: 2}}
+- entry: [classes, Ranger archetypes, Bounty hunter]
+  feature: Experience
+  level: 4
+  group: Choose features
+  option: proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary block at the start of combat
+  mechanics:
+    trainingProgressions:
+    - key: armor
+      proficiency: armor
+      choice: {key: armor, label: Next armor training benefit}
+      tiers:
+      - {id: medium, label: Medium armor, matches: [medium armor], proficiencies: [medium armor]}
+      - {id: heavy, label: Heavy armor and heavy shields, matches: [heavy armor, all armor], proficiencies: [heavy armor and heavy shields]}
+      terminal: {id: block, label: +1 temporary combat block, effects: {combatBlock: 1}}

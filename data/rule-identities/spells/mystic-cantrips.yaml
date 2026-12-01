@@ -1,0 +1,116 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - spells
+  - Mystic cantrips
+  - Adapt
+  id: '["spells","Mystic cantrips","Adapt"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Empower
+  id: '["spells","Mystic cantrips","Empower"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Claws
+  id: '["spells","Mystic cantrips","Claws"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Enchant flask
+  id: '["spells","Mystic cantrips","Enchant flask"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Innervate
+  id: '["spells","Mystic cantrips","Innervate"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Rune of protection
+  id: '["spells","Mystic cantrips","Rune of protection"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Shroud
+  id: '["spells","Mystic cantrips","Shroud"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Steal luck
+  id: '["spells","Mystic cantrips","Steal luck"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Soulfire
+  id: '["spells","Mystic cantrips","Soulfire"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Third eye
+  id: '["spells","Mystic cantrips","Third eye"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Wind dash
+  id: '["spells","Mystic cantrips","Wind dash"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Wind Slash
+  id: '["spells","Mystic cantrips","Wind Slash"]'
+- at:
+  - spells
+  - Mystic cantrips
+  - Breeze Whisper
+  id: '["spells","Mystic cantrips","Breeze Whisper"]'
+nodes:
+- at: '["spells","Mystic cantrips","Claws"]:upgrade:0'
+  id: '["spells","Mystic cantrips","Claws"]:upgrade:0'
+- at: '["spells","Mystic cantrips","Claws"]:upgrade:1'
+  id: '["spells","Mystic cantrips","Claws"]:upgrade:1'
+- at: '["spells","Mystic cantrips","Claws"]:upgrade:2'
+  id: '["spells","Mystic cantrips","Claws"]:upgrade:2'
+- at: '["spells","Mystic cantrips","Claws"]:upgrade:3'
+  id: '["spells","Mystic cantrips","Claws"]:upgrade:3'
+- at: '["spells","Mystic cantrips","Claws"]:upgrades'
+  id: '["spells","Mystic cantrips","Claws"]:upgrades'
+- at: '["spells","Mystic cantrips","Innervate"]:upgrade:0'
+  id: '["spells","Mystic cantrips","Innervate"]:upgrade:0'
+- at: '["spells","Mystic cantrips","Innervate"]:upgrade:1'
+  id: '["spells","Mystic cantrips","Innervate"]:upgrade:1'
+- at: '["spells","Mystic cantrips","Innervate"]:upgrades'
+  id: '["spells","Mystic cantrips","Innervate"]:upgrades'
+- at: '["spells","Mystic cantrips","Rune of protection"]:upgrades'
+  id: '["spells","Mystic cantrips","Rune of protection"]:upgrades'
+- at: '["spells","Mystic cantrips","Soulfire"]:upgrade:0'
+  id: '["spells","Mystic cantrips","Soulfire"]:upgrade:0'
+- at: '["spells","Mystic cantrips","Soulfire"]:upgrade:1'
+  id: '["spells","Mystic cantrips","Soulfire"]:upgrade:1'
+- at: '["spells","Mystic cantrips","Soulfire"]:upgrade:2'
+  id: '["spells","Mystic cantrips","Soulfire"]:upgrade:2'
+- at: '["spells","Mystic cantrips","Soulfire"]:upgrade:3'
+  id: '["spells","Mystic cantrips","Soulfire"]:upgrade:3'
+- at: '["spells","Mystic cantrips","Soulfire"]:upgrades'
+  id: '["spells","Mystic cantrips","Soulfire"]:upgrades'
+- at: '["spells","Mystic cantrips","Third eye"]:upgrades'
+  id: '["spells","Mystic cantrips","Third eye"]:upgrades'
+- at: '["spells","Mystic cantrips","Wind Slash"]:upgrade:0'
+  id: '["spells","Mystic cantrips","Wind Slash"]:upgrade:0'
+- at: '["spells","Mystic cantrips","Wind Slash"]:upgrade:1'
+  id: '["spells","Mystic cantrips","Wind Slash"]:upgrade:1'
+- at: '["spells","Mystic cantrips","Wind Slash"]:upgrade:2'
+  id: '["spells","Mystic cantrips","Wind Slash"]:upgrade:2'
+- at: '["spells","Mystic cantrips","Wind Slash"]:upgrades'
+  id: '["spells","Mystic cantrips","Wind Slash"]:upgrades'
+- at: '["spells","Mystic cantrips","Wind dash"]:upgrade:0'
+  id: '["spells","Mystic cantrips","Wind dash"]:upgrade:0'
+- at: '["spells","Mystic cantrips","Wind dash"]:upgrade:1'
+  id: '["spells","Mystic cantrips","Wind dash"]:upgrade:1'
+- at: '["spells","Mystic cantrips","Wind dash"]:upgrade:2'
+  id: '["spells","Mystic cantrips","Wind dash"]:upgrade:2'
+- at: '["spells","Mystic cantrips","Wind dash"]:upgrades'
+  id: '["spells","Mystic cantrips","Wind dash"]:upgrades'

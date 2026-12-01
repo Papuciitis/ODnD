@@ -260,6 +260,7 @@ def compile_data(data_dir: Path, *, identity_document=None, allow_unregistered=F
 
 def _compile_data(data_dir: Path) -> list[dict]:
     """Build entries in source order, reporting the filename on any invalid record."""
+    from rule_identity_files import is_registry_source
     sections = {key: {"key": key, "title": title, "entries": []} for key, title in SECTIONS.items()}
     seen = set()
     summon_document = None
@@ -277,12 +278,12 @@ def _compile_data(data_dir: Path) -> list[dict]:
         raise ValueError(f"No YAML files in {data_dir}")
     for file in files:
         path = file.relative_to(data_dir).as_posix()
+        if is_registry_source(path):
+            continue  # Validated as one registry before source compilation.
         try:
             data = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
             if path == 'rules-config.yaml':
                 continue  # Validated before any source/declaration compilation.
-            if path == 'rule-identities.yaml':
-                continue
             if is_automation_source(path):
                 automation_documents.append((path, data))
                 continue

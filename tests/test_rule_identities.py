@@ -126,7 +126,8 @@ class RuleIdentityTests(unittest.TestCase):
         for level, name in ((2, 'Earth-claw'), (5, 'Soul strike')):
             document = yaml.safe_load((root / f'data/draft-spells/lvl-{level}-mystic-spells.yaml').read_text(encoding='utf-8'))
             sources.append(next(row for row in document['entries'] if row['name'] == name))
-        registry = yaml.safe_load((root / 'data/rule-identities.yaml').read_text(encoding='utf-8'))
+        from rule_identities import load_registry
+        registry = deepcopy(load_registry(root / 'data/rule-identities.yaml').document)
         locators = [['spells', row['group'], row['name']] for row in sources]
         registry['entries'] = [row for row in registry['entries'] if row['at'] in locators]
         registry['nodes'] = []

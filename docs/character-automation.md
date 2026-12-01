@@ -6,6 +6,8 @@ The declaration is separate from the readable rule. Keep the rule's costs, trigg
 
 Hex bundles, historical sacrifices, owned targets and per-target modifiers are described in [Selected targets and sacrifices](character-selected-targets.md). Advantage, disadvantage, contextual check bonuses and outgoing damage modifiers use [shared context rules](character-context-rules.md). Source-owned uses, paid rolls and shared casting choices use [resources and casting](character-resources-and-casting.md).
 
+References to existing option lists, restricted source facets and sequential proficiency tiers use [shared selections and training](character-shared-selections.md). Their data lives with the source; supported new content needs no name-based registration.
+
 ## Where declarations go
 
 For a new feat or background, add `automation:` beside `description:` in its existing entry. For a class, archetype or race, a root declaration creates an automatic feature at the owner's starting level; `label` names that feature. Use conditions and level counts for later changes.

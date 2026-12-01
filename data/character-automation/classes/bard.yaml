@@ -1,5 +1,4 @@
-# Character mechanics; see docs/character-automation.md.
-# Choice keys and option IDs are persistent save identifiers; do not rename them.
+# Character mechanics; existing source and choice IDs are permanent.
 version: 1
 rules:
 - entry:
@@ -96,3 +95,100 @@ rules:
       groupSource: profile
       weaponTypes:
       - martial
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Bardic traits
+  level: 2
+  group: Choose features
+  option: Expertise
+  mechanics:
+    choices:
+    - key: expertise
+      label: Skill already proficient at this grant
+      type: skill
+      rankAtLeast: 1
+      satisfiedBy:
+      - expert-tool
+    - key: expert-tool
+      label: Or a proficient instrument, game set or tool
+      type: text
+      optional: true
+      when:
+        not:
+          choice: expertise
+          minimumSelected: 1
+    effects:
+    - target: skills
+      choice: expertise
+      amount: 2
+    - target: proficiencies.tools
+      choice: expert-tool
+      suffix: ' (expertise)'
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Bardic traits
+  level: 2
+  group: Choose features
+  option: Magical aptitude
+  mechanics:
+    choices:
+    - key: learn-cantrip
+      label: Granted cantrip
+      type: spell
+      level: 0
+      traditions:
+      - arcane
+      - mystic
+      - oath
+      - occult
+      grantSpell:
+        ability: cha
+        resource: manual
+    effects:
+    - add:
+        skillBonuses:
+          Arcana: 1
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Bardic traits
+  level: 2
+  group: Choose features
+  option: Persona insight
+  mechanics:
+    choices:
+    - key: learn-cantrip
+      label: Mystic cantrip
+      type: spell
+      level: 0
+      traditions:
+      - mystic
+      when:
+        skill: Insight
+        rank: 2
+      grantSpell:
+        ability: cha
+        resource: manual
+    effects:
+    - add:
+        skills:
+          Insight: 1
+      when:
+        not:
+          skill: Insight
+          rank: 1
+    - add:
+        skills:
+          Insight: 2
+      when:
+        all:
+        - skill: Insight
+          rank: 1
+        - not:
+            skill: Insight
+            rank: 2

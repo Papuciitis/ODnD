@@ -41,15 +41,14 @@ test('metadata-only class modifier declarations reach the public sheet modifier 
   assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0])),{attack:1,save:1,notes:[]});
 });
 
-test('target eligibility metadata preserves legacy ability, passive and rest-dice mechanics',()=>{
-  const h=setup();h.entry.name='Mixed elemental descendant';delete h.entry.automation;
-  h.metadata.classes[0].name='Barbarian';const source=h.sources()[0];h.decide(source,'ability','dex');
+test('target eligibility metadata preserves legacy passive and rest-dice mechanics',()=>{
+  const h=setup();delete h.entry.automation;
+  h.metadata.classes[0].name='Barbarian';
   const withoutPassive=h.engine.derive(h.c),passive={id:'legacy-passive',name:'Endurance',level:1,choices:[]};h.metadata.classes[0].features.push(passive);
-  const base=h.engine.derive(h.c);assert.equal(base.abilities.dex,11);assert.ok(base.hpMaximum>withoutPassive.hpMaximum);
+  const base=h.engine.derive(h.c);assert.ok(base.hpMaximum>withoutPassive.hpMaximum);
   h.entry.automation={targetable:false};let d=h.engine.derive(h.c);
   passive.automation={targetable:false};d=h.engine.derive(h.c);
   assert.equal(d.hpMaximum,base.hpMaximum);assert.equal(d.abilities.dex,base.abilities.dex);
-  assert.equal(h.context.CharacterFeats.grantsAbility(h.entry),true);
   h.entry.name='Unregistered rest gift';h.entry.details.description='Your rest dice maximum is increased by 2.';delete h.entry.automation;
   const rest=h.engine.derive(h.c).restMaximum;h.entry.automation={targetable:false};d=h.engine.derive(h.c);
   assert.equal(d.restMaximum,rest);
@@ -59,7 +58,7 @@ test('target eligibility metadata preserves legacy ability, passive and rest-dic
 
 test('migrated feat names alone cannot trigger removed passive adapters',()=>{
   const h=setup();delete h.entry.automation;const base=h.engine.derive(h.c);
-  for(const name of ['Swift','Grit','Farsight','Occultist knowledge']){
+  for(const name of ['Swift','Grit','Farsight','Occultist knowledge','Mixed elemental descendant','Oathbound']){
     h.entry.name=name;const d=h.engine.derive(h.c);
     assert.equal(d.speed,base.speed);assert.deepEqual(plain(d.abilities),plain(base.abilities));assert.deepEqual(plain(d.saveBonuses),plain(base.saveBonuses));
     assert.equal(d.initiative,base.initiative);assert.equal(d.hpMaximum,base.hpMaximum);assert.equal(d.restMaximum,base.restMaximum);

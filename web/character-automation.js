@@ -46,10 +46,11 @@
   }
   function hasMechanics(definition) {
     if(!definition)return false;
-    if(!Object.hasOwn(definition,'targetable'))return true;
-    return Object.entries(definition).some(([key,value])=>!['targetable','label','notes'].includes(key) && (!Array.isArray(value) || value.length));
+    if(!Object.hasOwn(definition,'targetable') && !Object.hasOwn(definition,'facets'))return true;
+    return Object.entries(definition).some(([key,value])=>!['targetable','label','notes','facets'].includes(key) && (!Array.isArray(value) || value.length));
   }
   function ruleFor(source,ctx) {const definition=definitionFor(source,ctx);return hasMechanics(definition)?definition:null;}
+  function facetFor(source,name,ctx) {return definitionFor(source,ctx)?.facets?.[name] || null;}
   const prose=value=>typeof value==='string'?value:Array.isArray(value)?value.map(prose).join('\n'):value && typeof value==='object'?Object.values(value).map(prose).join('\n'):'';
   // Audited capability tests curate owned targets only. They never calculate
   // duration, chance dice, resource costs or other effects from the prose.
@@ -182,6 +183,7 @@
       }
       if(choice.type==='upgrade-target'){field.type='select';field.options=helpers.targets(ctx,source,choice.targetMode || 'upgrades',choice);}
       if(choice.type==='owned-target'){field.type='select';field.options=ownedTargets(source,ctx,choice.scope,choice.filter);}
+      if(choice.type==='core-option'){field.type='select';field.options=globalThis.CharacterSelections?.options(choice,source,ctx,saved) || [];}
       if(['ability','skill','weapon-group','maneuver'].includes(choice.type))field.type='select';
       if(parentSlots){
         field.parentKey=parent.key;field.parentSlots=parentSlots;
@@ -206,7 +208,8 @@
       fields.push(field);values[field.key]=selected.values;slots[field.key]=selected.slots;inactive[field.key]=selected.inactive;
     }
     for(const field of fields)if(!field.optional && values[field.key].length<field.count && !(field.satisfiedBy || []).some(key=>{const alternative=fields.find(item=>item.key===key);return alternative?.count>0 && values[key].length>=alternative.count;}))missing.push(field.label);
-    return {fields,values,slots,inactive,missing,notes:[...(definition.notes || []),...(definition.manual?[definition.manual]:[])],spellModifiers:clone(definition.spellModifiers || []),automation:true};
+    const facets=globalThis.CharacterSelections?.projections({fields,values},source,ctx,facetFor,condition) || [];
+    return {fields,values,slots,inactive,missing,notes:[...(definition.notes || []),...(definition.manual?[definition.manual]:[]),...facets.flatMap(facet=>facet.notes || [])],spellModifiers:clone(definition.spellModifiers || []),automation:true};
   }
   function add(target,addition) {
     for(const [key,value] of Object.entries(addition || {})){
@@ -219,15 +222,17 @@
   function project(source,spec,ctx,helpers) {
     const definition=ruleFor(source,ctx),castingClassId=definition.castingClassId,effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[],contextRules=[],resources=[],actions=[];
     if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,resources,actions,castingClassId};
-    for(const rule of definition.contextRules || [])if(condition(rule.when,source,ctx,spec.values)){
+    const definitions=[definition,...globalThis.CharacterSelections?.projections(spec,source,ctx,facetFor,condition) || []];
+    for(const rule of definitions.flatMap(item=>item.contextRules || []))if(condition(rule.when,source,ctx,spec.values)){
       const {when,...active}=clone(rule);contextRules.push({...active,source:source.id,sourceName:source.name});
     }
     for(const [key,destination,suffix] of [['resources',resources,'resource'],['actions',actions,'action']])for(const rule of definition[key] || [])if(condition(rule.when,source,ctx,spec.values)){
       const {when,...active}=clone(rule);destination.push({...active,id:source.id+':'+suffix+':'+rule.key,source:source.id,sourceName:source.name});
     }
     for(const [key,values] of Object.entries(definition.proficiencies || {}))proficiencies[key].push(...values);
-    for(const item of definition.effects || [])if(condition(item.when,source,ctx,spec.values)){
+    for(const item of definitions.flatMap(item=>item.effects || []))if(condition(item.when,source,ctx,spec.values)){
       if(item.add)add(effect,item.add);
+      else if(item.amountFrom){const score=Number((ctx.d.currentAbilities || ctx.d.abilities)[item.amountFrom.ability]);if(Number.isFinite(score))add(effect,{[item.target]:Math.floor((score-10)/2)});}
       else if(item.countFrom){const count=item.countFrom.basis==='classes'?(ctx.d.classProgressions?.length ?? (ctx.d.cls?1:0)):(ctx.d.eligibleArchetypes || []).length;add(effect,{[item.target]:count*(item.amount ?? 1)});}
       else for(const value of item.slot===undefined?spec.values[item.choice] || []:[spec.slots[item.choice]?.[item.slot]].filter(Boolean)){
         if(item.target.startsWith('proficiencies.'))proficiencies[item.target.slice('proficiencies.'.length)].push(value+(item.suffix || ''));
@@ -242,6 +247,13 @@
       const unit=item.countByLevel?.filter(row=>row.level<=(source.classLevel ?? ctx.c.level)).at(-1)?.count ?? item.count;
       const count=unit*(item.perChoice?(spec.values[item.perChoice.choice] || []).filter(id=>id===item.perChoice.includes).length:1);
       const field=spec.fields.find(field=>field.key===item.from);
+      if(item.select && field?.choiceType==='core-option'){
+        for(const [index,id] of (spec.slots[item.from] || []).entries()){
+          const target=field.options.find(option=>option.id===id);if(!target?.groupId || !count)continue;
+          grants.push({groupId:target.groupId,count,allowed:[id],autoSelect:id,source:source.id,choiceKey:item.from,choiceSlot:field.storageSlots?.[index] ?? index,coreGroup:target.coreGroup});
+        }
+        continue;
+      }
       const targets=item.groupId?[{groupId:item.groupId,id:'group:'+item.groupId,allowed:item.allowed}]:item.targetSource?[...helpers.sources(ctx)].filter(target=>target.automationId===item.targetSource || target.entryId===item.targetSource || target.id===item.targetSource).map(target=>({id:target.parent==='Feat' && item.targetChoice==='upgrade'?'feat:'+target.id:'source:'+target.id+':'+item.targetChoice,targetSource:target.id,targetChoice:item.targetChoice})):field?(spec.slots[item.from] || []).map((id,index)=>({option:field.options.find(option=>option.id===id),index})).filter(row=>row.option).map(row=>({...row.option,selectionSlot:row.index})):[];
       for(const target of targets){
         if(target.groupId)grants.push({groupId:target.groupId,count,allowed:target.allowed,source:source.id});
@@ -269,10 +281,14 @@
     }
     return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,resources,actions,castingClassId};
   }
-  function safeGrants(extraLists,grants,sources) {
+  function safeGrants(extraLists,grants,sources,groups=[]) {
     const graph=new Map(),edges=[...extraLists.map(item=>({item,target:item.targetSource || item.target?.slice(5)})),...grants.map(item=>({item,target:item.groupId}))];
     const link=(from,to)=>{if(!graph.has(from))graph.set(from,new Set());graph.get(from).add(to);};
     for(const source of sources)if(source.groupId)link(source.groupId,source.id);
+    for(const group of groups){
+      if(group.requiresChoice)link(group.requiresChoice.groupId,group.id);
+      if(group.grantedBy)link(group.grantedBy,group.id);
+    }
     for(const edge of edges)if(edge.target)link(edge.item.source,edge.target);
     const reaches=(from,to,seen=new Set())=>{if(from===to)return true;if(seen.has(from))return false;seen.add(from);return [...(graph.get(from) || [])].some(next=>reaches(next,to,seen));};
     const blocked=new Set(edges.filter(edge=>edge.target && reaches(edge.target,edge.item.source)).map(edge=>edge.item));
@@ -285,5 +301,5 @@
     }
     return result;
   }
-  globalThis.CharacterAutomation=Object.freeze({ruleFor,hasMechanics,condition,specification,project,safeGrants,prerequisites,effectSummary,ownedTargets,spellModifiers});
+  globalThis.CharacterAutomation=Object.freeze({ruleFor,facetFor,hasMechanics,condition,specification,project,safeGrants,prerequisites,effectSummary,ownedTargets,spellModifiers});
 })();

@@ -45,10 +45,8 @@
       }
     }
   }
-  const abilityChoices={'Oathbound':codes,'Mixed elemental descendant':codes};
   function grantsAbility(entry) {
     if(entry.automation && (globalThis.CharacterAutomation?.hasMechanics(entry.automation) ?? true)){const rule=entry.automation,positive=changes=>Object.values(changes || {}).some(amount=>amount>0);return rule.abilityIncrease ?? (!!rule.effects?.some(effect=>effect.target==='abilities' && (effect.amount ?? 1)>0 || positive(effect.add?.abilities)) || !!rule.choices?.some(field=>field.options?.some(option=>positive(option.effects?.abilities))));}
-    if(abilityChoices[entry.name])return true;
     const raw=entry.details?.description || '';
     return /(?:increase|gain)[^.\n]*(?:ability score|attribute)[^.\n]*(?:by 1|\+1)|\+\d+ (?:to |bonus to )?(?:strength|dexterity|constitution|intelligence|wisdom|charisma)(?! checks?| saves?| rolls?)\b/i.test(raw);
   }
@@ -58,8 +56,47 @@
   }
   function tierRequirements(entry,taken,derived) {
     if(entry.automation?.repeatRequirements?.length)return entry.automation.repeatRequirements[Math.min(taken,entry.automation.repeatRequirements.length-1)];
-    if(entry.name==='Armor proficiency'){const raw=derived?.baseProficiencies?.armor || derived?.proficiencies?.armor || '',rank=/all armou?r|heavy armou?r/i.test(raw)?3:/medium armou?r/i.test(raw)?2:/light armou?r/i.test(raw)?1:0,target=Math.min(3,rank+taken);return 'Strength '+(target===3?12:12+target);}
-    return '';
+    return (entry.automation?.trainingProgressions || []).map(rule=>globalThis.CharacterTraining?.resolve(rule,derived || {}).requires).filter(Boolean).map(rule=>abilityNames[rule.ability]+' '+rule.minimum).join(' and ');
+  }
+  function trainingSpecification(source,spec,ctx) {
+    const definition=globalThis.CharacterAutomation?.ruleFor(source,ctx);
+    for(const rule of definition?.trainingProgressions || []){
+      const resolved=globalThis.CharacterTraining?.resolve(rule,{proficiencies:ctx.d.proficiencies,abilities:ctx.d.abilities});if(!resolved?.field)continue;
+      const field=resolved.field,selected=fieldSelection(field,ctx.c.build.featChoices?.[source.id] || {});
+      spec.fields.push(field);spec.values[field.key]=selected.values;spec.slots[field.key]=selected.slots;spec.inactive[field.key]=selected.inactive;
+      if(!selected.values.length)spec.missing.push(field.label);
+    }
+    return spec;
+  }
+  function mergeTraining(target,addition) {
+    for(const [key,values] of Object.entries(addition || {}))if(values.length)target[key]=[target[key],...values].filter(Boolean).join('; ');
+  }
+  function applyAbilityEffects(abilities,effect) {
+    for(const code of codes)abilities[code]+=(effect?.abilities?.[code] || 0);
+    for(const grant of effect?.cappedAbilities || [])abilities[grant.ability]+=Math.max(0,Math.min(grant.amount,grant.maximum-abilities[grant.ability]));
+  }
+  function projectTraining(source,spec,ctx,projected) {
+    const definition=globalThis.CharacterAutomation?.ruleFor(source,ctx),acquisition={armor:[],weapons:[],tools:[],languages:[]};
+    const historical={...ctx.d.proficiencies},present={...ctx.d.trainingProjectionProficiencies || historical};
+    for(const rule of definition?.trainingProgressions || []){
+      const acquired=globalThis.CharacterTraining?.resolve(rule,{proficiencies:historical,abilities:ctx.d.abilities});if(!acquired)continue;
+      if(rule.choice && !spec.values[rule.choice.key]?.includes(acquired.id))continue;
+      if(!acquired.eligible)continue;
+      for(const [key,values] of Object.entries(acquired.proficiencies))acquisition[key].push(...values);
+      mergeTraining(historical,acquired.proficiencies);
+      const current={...present};if(rule.rebase==='current-class')mergeTraining(current,ctx.d.trainingBase?.currentClassProficiencies);
+      const benefit=rule.rebase==='current-class'?globalThis.CharacterTraining.resolve(rule,{proficiencies:current,abilities:ctx.d.currentAbilities || ctx.d.abilities}):acquired;
+      for(const [key,values] of Object.entries(benefit.proficiencies))projected.proficiencies[key].push(...values);
+      // The standard effect interpreter merges this validated effect shape.
+      for(const [key,value] of Object.entries(benefit.effect)){
+        if(Array.isArray(value))projected.effect[key]=[...projected.effect[key] || [],...value];
+        else if(value && typeof value==='object'){projected.effect[key] ||= {};for(const [name,amount] of Object.entries(value))projected.effect[key][name]=key==='skills'?Math.max(projected.effect[key][name] || 0,amount):(projected.effect[key][name] || 0)+amount;}
+        else if(typeof value==='number')projected.effect[key]=(projected.effect[key] || 0)+value;
+        else projected.effect[key]=value;
+      }
+      mergeTraining(present,benefit.proficiencies);
+    }
+    return acquisition;
   }
   function upgradeTargets(ctx,exclude='') {
     const targets=[];
@@ -95,7 +132,12 @@
       const counts=new Map();
       for(const [selectedSlot,id] of (group.selectedSlots || group.selected).entries()) {
         if(!id)continue;const slot=group.sourceSlots?.[selectedSlot] ?? selectedSlot,item=group.options.find(item=>item.id===id),occurrence=counts.get(id) || 0;counts.set(id,occurrence+1);
-        if(item)found.push({id:group.id+':'+id+((item.repeatLimit || 1)>1 && slot?':slot:'+slot:occurrence?':occurrence:'+occurrence:''),entryId:id,automationId:item.automationId,name:item.name,...(item.displayName?{displayName:item.displayName}:{}),parent:'Feature',owner:group.parent,classId:group.classId,classLevel:group.classLevel,choiceModel:item.choiceModel,groupId:group.id,optionId:id,occurrence,slot,occultChoice:group.parent==='Occultist' && /^(?:Extra )?(?:Mark|Reward)$/.test(group.label),level:group.level,details:item.ownDetails ?? item.details});
+        if(item){
+          const origin=group.slotOrigins?.[selectedSlot],base=group.id+':'+id,owned=(item.repeatLimit || 1)>1&&origin?.owner;
+          const sourceId=base+(owned?':grant:'+JSON.stringify(origin.owner):(item.repeatLimit || 1)>1&&slot?':slot:'+slot:occurrence?':occurrence:'+occurrence:'');
+          const legacyChoiceId=owned&&group.selected.filter(value=>value===id).length===1?base+':slot:-1':undefined;
+          found.push({id:sourceId,...(legacyChoiceId?{legacyChoiceId}:{}),...(origin?.source?{grantedBy:origin.source}:{}),entryId:id,automationId:item.automationId,name:item.name,...(item.displayName?{displayName:item.displayName}:{}),parent:'Feature',owner:group.parent,classId:group.classId,classLevel:group.classLevel,choiceModel:item.choiceModel,groupId:group.id,optionId:id,occurrence,slot:owned?selectedSlot:slot,occultChoice:group.parent==='Occultist' && /^(?:Extra )?(?:Mark|Reward)$/.test(group.label),level:origin?.level ?? group.level,details:item.ownDetails ?? item.details});
+        }
       }
     }
     return found;
@@ -134,22 +176,10 @@
     return {c,d,catalog,metadata,spells,weapons,weaponGroups,knownSpellRows,selectedSources};
   }
   function specification(feat,ctx) {
-    const declared=globalThis.CharacterAutomation?.specification(feat,ctx,automationHelpers);if(declared)return declared;
+    const declared=globalThis.CharacterAutomation?.specification(feat,ctx,automationHelpers);if(declared)return trainingSpecification(feat,declared,ctx);
     const saved=ctx.c.build.featChoices?.[feat.id] || {},fields=[],notes=[];
     const picks=key=>fieldSelection(fields.find(field=>field.key===key),saved).values,get=key=>picks(key)[0] || '';
     const add=(key,label,options,count=1,type='select')=>fields.push({key,label,options,count,type});
-    const ability=(allowed=abilityChoices[feat.name])=>{if(allowed)add('ability','Ability score +1',allowed.map(code=>option(code,abilityNames[code])));};
-    ability();
-    if(feat.name==='Expanded alchemy'){const groups=ctx.d.choices.filter(group=>group.parent==='Alchemist');for(const [key,label,name] of [['alchemy-tool','Additional alchemical tool','Tool of choice'],['alchemy-method','Additional alchemical method','Alchemy methods']]){const group=groups.find(group=>group.featureName===name);if(group)add(key,label,group.options.filter(item=>item.id===saved[key]?.[0] && (item.repeatLimit || 1)===1 || group.selectedSlots.filter((id,index)=>index<(group.baseCount ?? group.count) && id===item.id).length<(item.repeatLimit || 1)).map(item=>option(item.id,item.name,item.ownDetails ?? item.details)));}}
-    if(feat.name==='Mixed elemental descendant') {
-      const race=ctx.metadata.races.find(item=>item.name==='Ginasi'),group=race?.traits.flatMap(trait=>trait.choices || []).find(group=>group.options.some(item=>item.name==='Distant descendant'));
-      if(group)add('lineage','Additional Ginasi lineage',group.options.filter(item=>item.id===saved.lineage?.[0] || !(ctx.d.choices.find(current=>current.id===group.id)?.selectedSlots || []).some((id,index)=>index<(ctx.d.choices.find(current=>current.id===group.id)?.baseCount ?? group.count) && id===item.id)).map(item=>option(item.id,item.name,item.details)));
-      add('training-kind','Proficiency type',[option('skill','Skill'),option('tool','Tool')]);if(get('training-kind'))add('training','New proficiency',get('training-kind')==='skill'?Object.keys(globalThis.CharacterRules.skillAbilities).map(name=>option(name,name)):[],1,get('training-kind')==='skill'?'select':'text');
-    }
-    if(feat.name==='Oathbound') {
-      const cls=ctx.metadata.classes.find(item=>item.name==='Cleric'),group=cls?.features.flatMap(feature=>feature.choices || []).find(group=>group.options.some(item=>item.name==='Oath of vigilance'));
-      if(group)add('oath','Cleric oath (blessing only)',group.options.map(item=>option(item.id,item.name,item.details)));
-    }
     if(feat.name==='Bolt-stacking') {add('crossbow','Maintained personal crossbow',ctx.c.inventory.filter(row=>/crossbow/i.test(row.name)).map(row=>option(row.id,row.name)));add('bolt-benefit','Crossbow benefit',[option('bolt','Load one extra bolt per reload'),option('capacity','Capacity +3')]);}
     for(const field of fields)if(field.key==='expert-tool')field.optional=true;
     const selection=fieldSelections(fields,saved),{values}=selection,missing=[];
@@ -166,23 +196,16 @@
   }
   const featureNames=new Set(['Arcane intuition','Outcast house descendant','Magical gift','Occult birth','Saved by order','Noble-line','Enchanted birth','cryptic cyphers','Resistance to two types of damage of choice.','All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.','Expertise with a skill that you are proficient with.','-1 to social skill checks (Subject to GM.)','-1 to physical skill checks (Subject to GM.)','-1 to mental skill checks (Subject to GM.)']);
   function featureSpecification(source,ctx) {
-    const declared=globalThis.CharacterAutomation?.specification(source,ctx,automationHelpers);if(declared)return declared;
+    if(source.legacyChoiceId&&!ctx.c.build.featChoices?.[source.id]&&ctx.c.build.featChoices?.[source.legacyChoiceId])ctx={...ctx,c:{...ctx.c,build:{...ctx.c.build,featChoices:{...ctx.c.build.featChoices,[source.id]:ctx.c.build.featChoices[source.legacyChoiceId]}}}};
+    const declared=globalThis.CharacterAutomation?.specification(source,ctx,automationHelpers);if(declared)return trainingSpecification(source,declared,ctx);
     const saved=ctx.c.build.featChoices?.[source.id] || {},fields=[],missing=[],locks=ctx.c.build.choiceLocks?.[source.id] || {},get=key=>fieldSelection(fields.find(field=>field.key===key),saved,locks).values[0] || '';
     const add=(key,label,options,count=1,repeat=false)=>fields.push({key,label,options,count,type:'select',repeat});
     const pick=(key,label,level,traditions=globalThis.RulesConfig.traditionIds,extra=()=>true)=>add(key,label,ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level===level && traditions.includes(info.tradition) && extra(entry);}).map(entry=>option(idOf(entry),entry.name)));
     const name=source.name,model=source.choiceModel,allSkills=Object.keys(globalThis.CharacterRules.skillAbilities),damageTypes=['bludgeoning','piercing','slashing','fire','cold','acid','lightning','sonic','poison','necrotic','radiant','psychic','force'];
     const text=(key,label,count=1)=>fields.push({key,label,options:[],count,type:'text'});
     if(model==='bard:Jack of all trades')add('ability','Ability score +1',codes.map(code=>option(code,abilityNames[code])));
-    if(model==='bard:Expertise'){add('expertise','Skill already proficient at this grant',Object.keys(ctx.d.skillRanks).filter(name=>ctx.d.skillRanks[name]>=1).map(name=>option(name,name)));fields.at(-1).optional=true;text('expert-tool','Or a proficient instrument, game set or tool');fields.at(-1).optional=true;}
     if(model==='bard:Extra proficiencies')for(let n=0;n<2;n++){add('training-kind-'+n,'Proficiency type '+(n+1),['skill','language','instrument','tool'].map(name=>option(name,name)));if(get('training-kind-'+n)==='skill')add('training-'+n,'Skill '+(n+1),allSkills.filter(name=>!ctx.d.skillRanks[name]).map(name=>option(name,name)));else if(get('training-kind-'+n))text('training-'+n,'New proficiency '+(n+1));}
-    if(model==='bard:Martial skill' || model==='experience:2'){const groups=model==='bard:Martial skill'?[...new Set(ctx.weapons.filter(entry=>/martial/i.test(entry.details.type)).map(entry=>entry.details.group || entry.group))]:ctx.weaponGroups;add('weapon-groups','Weapon group',groups.map(name=>option(name,name)));}
-    if(model==='experience:0'){add('skills','Skill proficiency',allSkills.filter(name=>!ctx.d.skillRanks[name]).map(name=>option(name,name)));text('language','Language');}
-    if(model==='experience:1'){const armor=ctx.d.proficiencies.armor || '',next=/heavy armor|all armor/i.test(armor)?'block':/medium armor/i.test(armor)?'heavy':'medium';add('armor','Next armor training benefit',[option(next,{medium:'Medium armor',heavy:'Heavy armor and heavy shields',block:'+1 temporary combat block'}[next])]);}
-    if(model==='experience:3')text('tool','Tool proficiency and +1 to its checks');
     if(model==='experience:4'){const counts=['arcane','mystic','oath','occult'].map(kind=>[kind,ctx.knownSpellRows.filter(row=>{const grant=ctx.selectedSources.find(item=>item.id===row.featSource);if(row.featSource===source.id || grant?.groupId===source.groupId && grant.slot>=source.slot)return false;const entry=ctx.spells.find(entry=>idOf(entry)===row.entryId),info=globalThis.CharacterCasting.spellInfo(entry);return info.cantrip && info.tradition===kind;}).length]),minimum=Math.min(...counts.map(row=>row[1])),traditions=counts.filter(row=>row[1]===minimum).map(row=>row[0]);add('learning','Learn', [option('cantrip','Cantrip from a least-known tradition'),...(traditions.length===4?[option('hex','Major hex')]:[])]);if(get('learning')==='cantrip')pick('learn-cantrip','Cantrip',0,traditions);if(get('learning')==='hex')add('learn-hex','Major hex',ctx.spells.filter(entry=>entry.group==='Major hexes').map(entry=>option(idOf(entry),entry.name)));}
-    if(model==='bard:Magical aptitude')pick('learn-cantrip','Granted cantrip',0);
-    if(model==='sorcerer:Arcane intuition')add('learn-cantrip','Extra arcane cantrip',ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.cantrip && info.tradition==='arcane';}).map(entry=>option(idOf(entry),entry.name)),(source.classLevel ?? ctx.c.level)>=6?2:1);
-    if(model==='bard:Persona insight' && ctx.d.skillRanks.Insight>=2)pick('learn-cantrip','Mystic cantrip',0,['mystic']);
     if(model==='cantrip-mastery')add('cantrip','Owned arcane cantrip',ctx.spells.filter(entry=>ctx.knownSpellRows.some(row=>row.entryId===idOf(entry)) && globalThis.CharacterCasting.spellInfo(entry).cantrip && globalThis.CharacterCasting.spellInfo(entry).tradition==='arcane').map(entry=>option(idOf(entry),entry.name)));
     if(model==='parody'){
       pick('learn-cantrip','Parody cantrip',0);const entry=ctx.spells.find(entry=>idOf(entry)===get('learn-cantrip')),tradition=globalThis.CharacterCasting.spellInfo(entry).tradition;
@@ -204,8 +227,6 @@
     if(name==='Enchanted birth'){pick('learn-first','First 1st-level spell',1);if(ctx.c.level>=3)pick('learn-third','Extra 1st-level spell at level 3',1);if(ctx.c.level>=5)pick('learn-fifth','2nd-level spell at level 5',2);if(ctx.c.level>=7)pick('learn-seventh','3rd-level spell at level 7',3);}
     const selection=fieldSelections(fields,saved,locks),{values}=selection;
     for(const field of fields)if(!field.optional && values[field.key].length<field.count)missing.push(field.label);
-    if(model==='bard:Expertise' && !values.expertise?.length && !values['expert-tool']?.length)missing.push('Expertise choice');
-    if(model==='bard:Expertise' && values.expertise?.length){values['expert-tool']=[];selection.slots['expert-tool']=[''];}
     if(model==='bard:Extra proficiencies' && values['training-kind-0']?.[0]===values['training-kind-1']?.[0] && values['training-0']?.[0]?.toLowerCase()===values['training-1']?.[0]?.toLowerCase() && values['training-1']?.length){values['training-1']=[];selection.slots['training-1']=[''];missing.push('A different second proficiency');}
     return {fields,...selection,missing,notes:['These choices belong to this feature. Its spell costs and conditions remain governed by the source text.']};
   }
@@ -214,34 +235,43 @@
     const feats=(d.features || []).filter(feature=>feature.parent==='Feat'),sources=[...feats];
     sources.push(...d.features.filter(feature=>feature.parent!=='Feat' && (feature.choiceModel || globalThis.CharacterAutomation?.ruleFor(feature,ctx))).map(feature=>({...feature,owner:feature.parent,parent:feature.parent==='Background'?'Background':'Feature',level:feature.requiredLevel ?? feature.level})));
     sources.push(...choiceSources(d).filter(source=>source.choiceModel || featureNames.has(source.name) || globalThis.CharacterAutomation?.ruleFor(source,ctx)));
+    const acquisitionSources=new Map(sources.map(source=>[source.id,source])),originalOrder=new Map(sources.map((source,index)=>[source.id,index]));
+    const acquisitionOwner=source=>{const visited=new Set();while(source.grantedBy&&acquisitionSources.has(source.grantedBy)&&!visited.has(source.id)){visited.add(source.id);source=acquisitionSources.get(source.grantedBy);}return source;};
+    sources.sort((a,b)=>{const ownerA=acquisitionOwner(a),ownerB=acquisitionOwner(b);return (a.level ?? 1)-(b.level ?? 1)||Number(ownerA.parent==='Feat')-Number(ownerB.parent==='Feat')||originalOrder.get(ownerA.id)-originalOrder.get(ownerB.id)||originalOrder.get(a.id)-originalOrder.get(b.id);});
+    const sourceOrder=new Map(sources.map((source,index)=>[source.id,index]));
+    // Unsourced saved answer arrays predate chronological projection. Allocate
+    // their bonus slots in the historical source order before recording owners.
+    const allocationOrder=items=>items.slice().sort((a,b)=>(originalOrder.get(a.source) ?? Infinity)-(originalOrder.get(b.source) ?? Infinity));
     ctx.ownedSources=sources;ctx.extraLists=d.featPlan?.extraLists || [];
     const preliminary=sources.filter(source=>globalThis.CharacterAutomation?.ruleFor(source,ctx)).map(source=>globalThis.CharacterAutomation.project(source,globalThis.CharacterAutomation.specification(source,ctx,automationHelpers),ctx,automationHelpers));
-    const proposedLists=preliminary.flatMap(item=>item.extraLists),proposedGrants=preliminary.flatMap(item=>item.grants);
-    let safe=globalThis.CharacterAutomation?.safeGrants(proposedLists,proposedGrants,sources) || {extraLists:[],warnings:[],blocked:[]};
+    const proposedLists=allocationOrder(preliminary.flatMap(item=>item.extraLists)),proposedGrants=allocationOrder(preliminary.flatMap(item=>item.grants));
+    let safe=globalThis.CharacterAutomation?.safeGrants(proposedLists,proposedGrants,sources,d.choices) || {extraLists:[],warnings:[],blocked:[]};
     const blocked=new Set(),grantKey=grant=>JSON.stringify([grant.source,grant.targetSource || grant.groupId,grant.targetChoice || '']);
     const grantWarnings=new Set(safe.warnings);
     for(let pass=0;pass<=sources.length;pass++){
       for(const grant of safe.blocked || [])blocked.add(grantKey(grant));
       ctx.extraLists=safe.extraLists;
       const projected=sources.filter(source=>globalThis.CharacterAutomation?.ruleFor(source,ctx)).map(source=>globalThis.CharacterAutomation.project(source,globalThis.CharacterAutomation.specification(source,ctx,automationHelpers),ctx,automationHelpers));
-      const next=globalThis.CharacterAutomation?.safeGrants(projected.flatMap(item=>item.extraLists).filter(grant=>!blocked.has(grantKey(grant))),projected.flatMap(item=>item.grants).filter(grant=>!blocked.has(grantKey(grant))),sources) || safe;
+      const next=globalThis.CharacterAutomation?.safeGrants(allocationOrder(projected.flatMap(item=>item.extraLists).filter(grant=>!blocked.has(grantKey(grant)))),allocationOrder(projected.flatMap(item=>item.grants).filter(grant=>!blocked.has(grantKey(grant)))),sources,d.choices) || safe;
       for(const warning of next.warnings)grantWarnings.add(warning);
       const stable=JSON.stringify(next.extraLists)===JSON.stringify(safe.extraLists);safe=next;if(stable)break;
     }
     const extraLists=safe.extraLists,moreTargets=extraLists.map(grant=>grant.target);ctx.moreTargets=moreTargets;ctx.extraLists=extraLists;
     const listSlots=new Map();for(const grant of extraLists){const target=sources.find(source=>source.id===grant.targetSource),definition=target && globalThis.CharacterAutomation.ruleFor(target,ctx),field=definition?.choices.find(field=>field.key===grant.targetChoice),base=field?.countByLevel?.filter(row=>row.level<=(target.classLevel ?? c.level)).at(-1)?.count ?? field?.count ?? 1;grant.slot=base+(listSlots.get(grant.target) || 0);listSlots.set(grant.target,(listSlots.get(grant.target) || 0)+1);}
     const finalLists=[];
-    const armorText=d.baseProficiencies?.armor || d.proficiencies.armor || '';let armorRank=/all armou?r|heavy armou?r/i.test(armorText)?3:/medium armou?r/i.test(armorText)?2:/light armou?r/i.test(armorText)?1:0,shieldRank=/all.*shield|heavy shield/i.test(armorText)?2:/light shield|shield/i.test(armorText)?1:0;
     for(const feat of sources) {
       const trainingBase=d.trainingBase?.levels?.filter(row=>row.level<=(feat.level ?? 1)).at(-1);
-      const scopedSkills={...(trainingBase?.skills || d.trainingBase?.skills || d.skillRanks)},scopedProficiencies={...(trainingBase?.proficiencies || d.baseProficiencies || d.proficiencies)},scopedGroups=[...(c.build.weaponGroups || [])];
-      for(const item of d.trainingBase?.effects || [])if(item.level<=feat.level && item.sourceFeat!==feat.id)for(const [skill,rank] of Object.entries(item.effect.skills || {}))scopedSkills[skill]=Math.max(scopedSkills[skill] || 0,rank);
-      for(const item of training.filter(item=>item.level<=feat.level)){for(const [key,values] of Object.entries(item.proficiencies))if(values.length)scopedProficiencies[key]=[scopedProficiencies[key],...values].filter(Boolean).join('; ');scopedGroups.push(...item.weaponGroups);for(const skill of item.removedSkills)scopedSkills[skill]=0;}
-      const specCtx={...ctx,d:{...d,skillRanks:scopedSkills,proficiencies:scopedProficiencies,weaponGroups:scopedGroups}},before={groups:weaponGroups.length,removed:removedSkills.length,profs:Object.fromEntries(Object.entries(proficiencies).map(([key,values])=>[key,values.length]))};
+      const scopedSkills={...(trainingBase?.skills || d.trainingBase?.skills || d.skillRanks)},scopedProficiencies={...(trainingBase?.proficiencies || d.baseProficiencies || d.proficiencies)},projectionProficiencies={...scopedProficiencies},scopedGroups=[...(c.build.weaponGroups || [])],scopedAbilities={...d.trainingBase?.abilities || c.abilities};
+      for(const item of d.trainingBase?.effects || [])if(item.level<=(feat.level ?? 1) && !item.projected && item.sourceFeat!==feat.id && (!sourceOrder.has(item.sourceFeat) || sourceOrder.get(item.sourceFeat)<sourceOrder.get(feat.id))){for(const [skill,rank] of Object.entries(item.effect.skills || {}))scopedSkills[skill]=Math.max(scopedSkills[skill] || 0,rank);applyAbilityEffects(scopedAbilities,item.effect);}
+      for(const item of effects)if(item.level<=(feat.level ?? 1)){for(const [skill,rank] of Object.entries(item.effect.skills || {}))scopedSkills[skill]=Math.max(scopedSkills[skill] || 0,rank);applyAbilityEffects(scopedAbilities,item.effect);}
+      for(const item of training.filter(item=>item.level<=(feat.level ?? 1))){mergeTraining(scopedProficiencies,item.acquisitionProficiencies || item.proficiencies);mergeTraining(projectionProficiencies,item.proficiencies);scopedGroups.push(...item.weaponGroups);for(const skill of item.removedSkills)scopedSkills[skill]=0;}
+      const specCtx={...ctx,d:{...d,currentAbilities:d.abilities,abilities:scopedAbilities,skillRanks:scopedSkills,proficiencies:scopedProficiencies,trainingProjectionProficiencies:projectionProficiencies,weaponGroups:scopedGroups}},before={groups:weaponGroups.length,removed:removedSkills.length,profs:Object.fromEntries(Object.entries(proficiencies).map(([key,values])=>[key,values.length]))};
       const spec=feat.parent==='Feat'?specification(feat,specCtx):featureSpecification(feat,specCtx),value=key=>spec.values[key]?.[0] || '',effect={};
       specs[feat.id]=spec;notes[feat.id]=spec.fields.flatMap(field=>(spec.values[field.key] || []).map(id=>field.label+': '+(field.options.find(item=>item.id===id)?.name || id)));
       if(spec.automation){
         const projected=globalThis.CharacterAutomation.project(feat,spec,specCtx,automationHelpers);
+        const acquisitionProficiencies=clone(projected.proficiencies),progressionTraining=projectTraining(feat,spec,specCtx,projected);
+        for(const [key,values] of Object.entries(progressionTraining))acquisitionProficiencies[key].push(...values);
         const summary=globalThis.CharacterAutomation.effectSummary(projected.effect);
         spec.notes.push(...summary);notes[feat.id].push(...summary);
         for(const [key,values] of Object.entries(projected.proficiencies))proficiencies[key].push(...values);
@@ -249,26 +279,14 @@
         sacrificedSpells.push(...projected.sacrificedSpells);contextRules.push(...projected.contextRules || []);resources.push(...projected.resources || []);actions.push(...projected.actions || []);
         grants.push(...projected.grants);finalLists.push(...projected.extraLists);spells.push(...projected.spells);features.push(...projected.features);
         effects.push({effect:projected.effect,level:feat.level || 1,sourceFeat:feat.id,sourceName:feat.name,classId:feat.classId,...(projected.castingClassId?{castingClassId:projected.castingClassId}:{}),automation:true});
-        training.push({source:feat.id,level:feat.level || 1,proficiencies:projected.proficiencies,weaponGroups:projected.weaponGroups,removedSkills:projected.removedSkills});
+        training.push({source:feat.id,level:feat.level || 1,proficiencies:projected.proficiencies,acquisitionProficiencies,weaponGroups:projected.weaponGroups,removedSkills:projected.removedSkills});
         continue;
       }
       if(value('ability'))effect.abilities={...effect.abilities,[value('ability')]:(effect.abilities?.[value('ability')] || 0)+1};
       const addSkills=(names,n=1)=>{effect.skillBonuses ||= {};for(const name of names)effect.skillBonuses[name]=(effect.skillBonuses[name] || 0)+n;};
-      if(feat.name==='Armor proficiency'){if(armorRank<3 && d.abilities.str>=12+armorRank){armorRank++;proficiencies.armor.push(['','light armor','medium armor','heavy armor'][armorRank]);}else if(armorRank===3)effect.blockCheck=2;}
-      if(feat.name==='Shield proficiency'){if(shieldRank<2){shieldRank++;proficiencies.armor.push(shieldRank===1?'light shields':'heavy shields');}else if(d.gear.shield)effect.blockCheck=2;}
-      if(feat.choiceModel==='bard:Expertise'){if(value('expertise'))effect.skills={[value('expertise')]:2};if(value('expert-tool'))proficiencies.tools.push(value('expert-tool')+' (expertise)');}
       if(feat.choiceModel==='bard:Jack of all trades')addSkills(Object.keys(globalThis.CharacterRules.skillAbilities).filter(name=>!scopedSkills[name]));
-      if(feat.choiceModel==='bard:Magical aptitude')addSkills(['Arcana']);
-      if(feat.choiceModel==='bard:Persona insight' && scopedSkills.Insight<2)effect.skills={Insight:(scopedSkills.Insight || 0)+1};
-      if(['bard:Martial skill','experience:2'].includes(feat.choiceModel))weaponGroups.push(...spec.values['weapon-groups'] || []);
       if(feat.choiceModel==='bard:Extra proficiencies')for(let n=0;n<2;n++){const kind=value('training-kind-'+n),name=value('training-'+n);if(!name)continue;if(kind==='skill')effect.skills={...effect.skills,[name]:1};else proficiencies[kind==='language'?'languages':'tools'].push(name);}
-      if(feat.choiceModel==='experience:0'){if(value('skills'))effect.skills={[value('skills')]:1};if(value('language'))proficiencies.languages.push(value('language'));}
-      if(feat.choiceModel==='experience:1' && value('armor')){if(value('armor')==='block')effect.combatBlock=1;else proficiencies.armor.push(value('armor')==='medium'?'medium armor':'heavy armor and heavy shields');}
-      if(feat.choiceModel==='experience:3' && value('tool'))proficiencies.tools.push(value('tool')+' (+1 to checks)');
-      if(feat.name==='Mixed elemental descendant' && value('training')){const kind=value('training-kind');if(kind==='skill')effect.skills={...effect.skills,[value('training')]:1};else if(kind==='weapon')weaponGroups.push(value('training'));else if(kind==='language')proficiencies.languages.push(value('training'));else proficiencies.tools.push(value('training'));}
       if(feat.occultChoice){if(spec.values.resistances?.length)effect.resistances=spec.values.resistances;if(value('expertise'))effect.skills={[value('expertise')]:2};if(value('damage-type'))effect.extraDamage=[{dice:'1d4',type:value('damage-type')}];if(value('skill-scope')){const category=/social/.test(feat.name)?['cha']:/physical/.test(feat.name)?physical:mental,affected=value('skill-scope')==='standard'?Object.keys(globalThis.CharacterRules.skillAbilities).filter(skill=>category.includes(globalThis.CharacterRules.skillAbilities[skill])):value('mark-skills').split(',').map(name=>Object.keys(globalThis.CharacterRules.skillAbilities).find(skill=>skill.toLowerCase()===name.trim().toLowerCase())).filter(Boolean);addSkills(affected,-1);}}
-      if(feat.name==='Expanded alchemy')for(const [key,name] of [['alchemy-tool','Tool of choice'],['alchemy-method','Alchemy methods']]){const group=d.choices.find(group=>group.parent==='Alchemist' && group.featureName===name),selected=value(key);if(group && selected)grants.push({groupId:group.id,count:1,allowed:[selected],autoSelect:selected,source:feat.id,choiceKey:key});}
-      if(feat.name==='Mixed elemental descendant' && value('lineage')){const group=d.choices.find(group=>group.options.some(option=>option.id===value('lineage')));if(group)grants.push({groupId:group.id,count:1,allowed:[value('lineage')],autoSelect:value('lineage'),source:feat.id,choiceKey:'lineage'});}
       if(['parody','cantrip-mastery'].includes(feat.choiceModel)){
         const profile=metadata.spellProgressions.find(profile=>profile.entryId===(value('cantrip') || value('learn-cantrip'))),featureId=feat.choiceModel==='parody'?feat.id:d.choices.find(group=>group.id===feat.groupId)?.featureId;
         const count=(feat.choiceModel==='cantrip-mastery'?2:0)+d.choices.filter(group=>group.featureId===featureId && (feat.choiceModel==='parody' || group.requiresChoice?.optionId===feat.optionId)).reduce((total,group)=>total+group.selected.filter(id=>/upgrade the cantrip an additional time/i.test(group.options.find(option=>option.id===id)?.name || '')).length,0);
@@ -281,10 +299,10 @@
       training.push({source:feat.id,level:feat.level || 1,proficiencies:Object.fromEntries(Object.entries(proficiencies).map(([key,values])=>[key,values.slice(before.profs[key])])),weaponGroups:weaponGroups.slice(before.groups),removedSkills:removedSkills.slice(before.removed)});
       effects.push({effect,level:feat.level || 1,sourceFeat:feat.id,classId:feat.classId});
     }
-    const finalSafe=globalThis.CharacterAutomation?.safeGrants(finalLists.filter(grant=>!blocked.has(grantKey(grant))),grants.filter(grant=>!blocked.has(grantKey(grant))),sources) || {extraLists,grants,warnings:[]};
+    const finalSafe=globalThis.CharacterAutomation?.safeGrants(allocationOrder(finalLists.filter(grant=>!blocked.has(grantKey(grant)))),allocationOrder(grants.filter(grant=>!blocked.has(grantKey(grant)))),sources,d.choices) || {extraLists,grants,warnings:[]};
     const finalSlots=new Map();for(const grant of finalSafe.extraLists){grant.slot=(specs[grant.targetSource]?.fields.find(field=>field.key===grant.targetChoice)?.baseCount ?? 1)+(finalSlots.get(grant.target) || 0);finalSlots.set(grant.target,(finalSlots.get(grant.target) || 0)+1);}
     const result={effects,grants:finalSafe.grants,proficiencies,weaponGroups,removedSkills,notes,spells,specs,moreTargets,extraLists:finalSafe.extraLists,sources,sacrificedSpells,training,features,contextRules,resources,actions,warnings:[...new Set([...grantWarnings,...finalSafe.warnings])]};
-    result.signature=JSON.stringify({effects,grants:result.grants,proficiencies,weaponGroups,removedSkills,notes,spells,sacrificedSpells,extraLists:result.extraLists,features,contextRules,resources,actions,warnings:result.warnings});return result;
+    result.signature=JSON.stringify({effects,grants:result.grants,proficiencies,training,weaponGroups,removedSkills,notes,spells,sacrificedSpells,extraLists:result.extraLists,features,contextRules,resources,actions,warnings:result.warnings});return result;
   }
   function spellModifiers(c,d,entry) {
     const entryId=idOf(entry),result={attack:0,save:0,notes:[]},modifierContext={c,d,spells:[entry],knownSpellRows:[...c.spells,...(d.featPlan?.spells || [])],metadata:{},catalog:[]};

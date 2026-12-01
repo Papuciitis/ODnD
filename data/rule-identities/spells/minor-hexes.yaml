@@ -1,0 +1,133 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - spells
+  - Minor hexes
+  - Disruption
+  id: '["spells","Minor hexes","Disruption"]'
+- at:
+  - spells
+  - Minor hexes
+  - Frenzy
+  id: '["spells","Minor hexes","Frenzy"]'
+- at:
+  - spells
+  - Minor hexes
+  - Hex of distraction
+  id: '["spells","Minor hexes","Hex of distraction"]'
+- at:
+  - spells
+  - Minor hexes
+  - Hex of negation
+  id: '["spells","Minor hexes","Hex of negation"]'
+- at:
+  - spells
+  - Minor hexes
+  - Hex of Noth
+  id: '["spells","Minor hexes","Hex of Noth"]'
+- at:
+  - spells
+  - Minor hexes
+  - Hex of Syndr
+  id: '["spells","Minor hexes","Hex of Syndr"]'
+- at:
+  - spells
+  - Minor hexes
+  - Hex of Wotan
+  id: '["spells","Minor hexes","Hex of Wotan"]'
+- at:
+  - spells
+  - Minor hexes
+  - Light
+  id: '["spells","Minor hexes","Light"]'
+- at:
+  - spells
+  - Minor hexes
+  - Sanguine blade
+  id: '["spells","Minor hexes","Sanguine blade"]'
+- at:
+  - spells
+  - Minor hexes
+  - Shielding rune
+  id: '["spells","Minor hexes","Shielding rune"]'
+- at:
+  - spells
+  - Minor hexes
+  - Strength rune
+  id: '["spells","Minor hexes","Strength rune"]'
+- at:
+  - spells
+  - Minor hexes
+  - Vanish
+  id: '["spells","Minor hexes","Vanish"]'
+nodes:
+- at: '["spells","Minor hexes","Disruption"]:upgrade:0'
+  id: '["spells","Minor hexes","Disruption"]:upgrade:0'
+- at: '["spells","Minor hexes","Disruption"]:upgrade:1'
+  id: '["spells","Minor hexes","Disruption"]:upgrade:1'
+- at: '["spells","Minor hexes","Disruption"]:upgrades'
+  id: '["spells","Minor hexes","Disruption"]:upgrades'
+- at: '["spells","Minor hexes","Frenzy"]:upgrade:0'
+  id: '["spells","Minor hexes","Frenzy"]:upgrade:0'
+- at: '["spells","Minor hexes","Frenzy"]:upgrade:1'
+  id: '["spells","Minor hexes","Frenzy"]:upgrade:1'
+- at: '["spells","Minor hexes","Frenzy"]:upgrade:2'
+  id: '["spells","Minor hexes","Frenzy"]:upgrade:2'
+- at: '["spells","Minor hexes","Frenzy"]:upgrades'
+  id: '["spells","Minor hexes","Frenzy"]:upgrades'
+- at: '["spells","Minor hexes","Hex of Noth"]:upgrade:0'
+  id: '["spells","Minor hexes","Hex of Noth"]:upgrade:0'
+- at: '["spells","Minor hexes","Hex of Noth"]:upgrade:1'
+  id: '["spells","Minor hexes","Hex of Noth"]:upgrade:1'
+- at: '["spells","Minor hexes","Hex of Noth"]:upgrades'
+  id: '["spells","Minor hexes","Hex of Noth"]:upgrades'
+- at: '["spells","Minor hexes","Hex of Syndr"]:upgrade:0'
+  id: '["spells","Minor hexes","Hex of Syndr"]:upgrade:0'
+- at: '["spells","Minor hexes","Hex of Syndr"]:upgrade:1'
+  id: '["spells","Minor hexes","Hex of Syndr"]:upgrade:1'
+- at: '["spells","Minor hexes","Hex of Syndr"]:upgrade:2'
+  id: '["spells","Minor hexes","Hex of Syndr"]:upgrade:2'
+- at: '["spells","Minor hexes","Hex of Syndr"]:upgrade:3'
+  id: '["spells","Minor hexes","Hex of Syndr"]:upgrade:3'
+- at: '["spells","Minor hexes","Hex of Syndr"]:upgrades'
+  id: '["spells","Minor hexes","Hex of Syndr"]:upgrades'
+- at: '["spells","Minor hexes","Hex of Wotan"]:upgrade:0'
+  id: '["spells","Minor hexes","Hex of Wotan"]:upgrade:0'
+- at: '["spells","Minor hexes","Hex of Wotan"]:upgrades'
+  id: '["spells","Minor hexes","Hex of Wotan"]:upgrades'
+- at: '["spells","Minor hexes","Hex of distraction"]:upgrade:0'
+  id: '["spells","Minor hexes","Hex of distraction"]:upgrade:0'
+- at: '["spells","Minor hexes","Hex of distraction"]:upgrades'
+  id: '["spells","Minor hexes","Hex of distraction"]:upgrades'
+- at: '["spells","Minor hexes","Hex of negation"]:upgrade:0'
+  id: '["spells","Minor hexes","Hex of negation"]:upgrade:0'
+- at: '["spells","Minor hexes","Hex of negation"]:upgrades'
+  id: '["spells","Minor hexes","Hex of negation"]:upgrades'
+- at: '["spells","Minor hexes","Light"]:upgrade:0'
+  id: '["spells","Minor hexes","Light"]:upgrade:0'
+- at: '["spells","Minor hexes","Light"]:upgrade:1'
+  id: '["spells","Minor hexes","Light"]:upgrade:1'
+- at: '["spells","Minor hexes","Light"]:upgrades'
+  id: '["spells","Minor hexes","Light"]:upgrades'
+- at: '["spells","Minor hexes","Sanguine blade"]:upgrade:0'
+  id: '["spells","Minor hexes","Sanguine blade"]:upgrade:0'
+- at: '["spells","Minor hexes","Sanguine blade"]:upgrades'
+  id: '["spells","Minor hexes","Sanguine blade"]:upgrades'
+- at: '["spells","Minor hexes","Shielding rune"]:upgrade:0'
+  id: '["spells","Minor hexes","Shielding rune"]:upgrade:0'
+- at: '["spells","Minor hexes","Shielding rune"]:upgrade:1'
+  id: '["spells","Minor hexes","Shielding rune"]:upgrade:1'
+- at: '["spells","Minor hexes","Shielding rune"]:upgrade:2'
+  id: '["spells","Minor hexes","Shielding rune"]:upgrade:2'
+- at: '["spells","Minor hexes","Shielding rune"]:upgrades'
+  id: '["spells","Minor hexes","Shielding rune"]:upgrades'
+- at: '["spells","Minor hexes","Strength rune"]:upgrade:0'
+  id: '["spells","Minor hexes","Strength rune"]:upgrade:0'
+- at: '["spells","Minor hexes","Strength rune"]:upgrades'
+  id: '["spells","Minor hexes","Strength rune"]:upgrades'
+- at: '["spells","Minor hexes","Vanish"]:upgrade:0'
+  id: '["spells","Minor hexes","Vanish"]:upgrade:0'
+- at: '["spells","Minor hexes","Vanish"]:upgrades'
+  id: '["spells","Minor hexes","Vanish"]:upgrades'

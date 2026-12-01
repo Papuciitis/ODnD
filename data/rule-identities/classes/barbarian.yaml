@@ -1,0 +1,1449 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Base class
+  - Barbarian
+  id: '["classes","Base class","Barbarian"]'
+- at:
+  - classes
+  - Barbarian archetypes
+  - Berserker
+  id: '["classes","Barbarian archetypes","Berserker"]'
+- at:
+  - classes
+  - Barbarian archetypes
+  - Raider
+  id: '["classes","Barbarian archetypes","Raider"]'
+- at:
+  - classes
+  - Barbarian archetypes
+  - Savage
+  id: '["classes","Barbarian archetypes","Savage"]'
+- at:
+  - classes
+  - Barbarian archetypes
+  - Shaman
+  id: '["classes","Barbarian archetypes","Shaman"]'
+- at:
+  - classes
+  - Barbarian archetypes
+  - Warlord
+  id: '["classes","Barbarian archetypes","Warlord"]'
+- at:
+  - classes
+  - Barbarian archetypes
+  - Fury
+  id: '["classes","Barbarian archetypes","Fury"]'
+- at:
+  - classes
+  - Barbarian archetypes
+  - Warg
+  id: '["classes","Barbarian archetypes","Warg"]'
+- at:
+  - classes
+  - Barbarian archetypes
+  - Stormblade
+  id: '["classes","Barbarian archetypes","Stormblade"]'
+nodes:
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker path\",0,8]","choice","Choose features"]'
+  - Beast
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker path\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Beast",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker path\",0,8]","choice","Choose features"]'
+  - Juggernaut
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker path\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Juggernaut",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker path\",0,8]","choice","Choose features"]'
+  - Painless
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker path\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Painless",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker path\",0,8]","choice","Choose features"]'
+  - Scourge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker path\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Scourge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker path\",0,8]","choice","Choose features"]'
+  - Warlord
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker path\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Warlord",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker tactic\",0,6]","choice","Choose features"]'
+  - Brawling
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker tactic\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Brawling",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker tactic\",0,6]","choice","Choose features"]'
+  - Channel fury
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker tactic\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Channel fury",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker tactic\",0,6]","choice","Choose features"]'
+  - Eye for an eye
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker tactic\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Eye for an eye",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker tactic\",0,6]","choice","Choose features"]'
+  - Mad rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker tactic\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Mad rage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker tactic\",0,6]","choice","Choose features"]'
+  - Mushroom brew
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker tactic\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Mushroom brew",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker tactic\",0,6]","choice","Choose features"]'
+  - War taunt
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Berserker\\\\\\\"]\\\",\\\"feature\\\",\\\"Berserker tactic\\\",0,6]\",\"choice\",\"Choose
+    features\"]","War taunt",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Greater fury trait\",0,11]","choice","Choose features"]'
+  - Eternal brawl
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater fury trait\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Eternal brawl",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Greater fury trait\",0,11]","choice","Choose features"]'
+  - Fueled by rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater fury trait\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Fueled by rage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Greater fury trait\",0,11]","choice","Choose features"]'
+  - Hatred III
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater fury trait\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Hatred III",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Greater fury trait\",0,11]","choice","Choose features"]'
+  - Leaping fury
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater fury trait\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Leaping fury",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Lesser fury traits\",0,9]","choice","Choose features"]'
+  - Battle fury
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Lesser fury traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Battle fury",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Lesser fury traits\",0,9]","choice","Choose features"]'
+  - Bloodshot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Lesser fury traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Bloodshot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Lesser fury traits\",0,9]","choice","Choose features"]'
+  - Carnage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Lesser fury traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Carnage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Lesser fury traits\",0,9]","choice","Choose features"]'
+  - Incensate rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Lesser fury traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Incensate rage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Lesser fury traits\",0,9]","choice","Choose features"]'
+  - Indomitable rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Lesser fury traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Indomitable rage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Lesser fury traits\",0,9]","choice","Choose features"]'
+  - Lethal rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Fury\\\\\\\"]\\\",\\\"feature\\\",\\\"Lesser fury traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Lethal rage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Adder's child
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Adder''s child",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Fire-branded
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Fire-branded",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Iron-born
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Iron-born",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Lost clan
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Lost clan",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Mana-burned
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Mana-burned",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Outcast
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Outcast",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Red hooks
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Red hooks",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Ringed sabers
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Ringed sabers",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+  - Rune-skins
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Clan trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Rune-skins",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Raider''s totem\",0,8]","choice","Choose features"]'
+  - Mark of the badger
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Raider''s totem\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Mark of the badger",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Raider''s totem\",0,8]","choice","Choose features"]'
+  - Mark of the bear
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Raider''s totem\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Mark of the bear",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Raider''s totem\",0,8]","choice","Choose features"]'
+  - Mark of the cat
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Raider''s totem\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Mark of the cat",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Raider''s totem\",0,8]","choice","Choose features"]'
+  - Mark of the owl
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Raider''s totem\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Mark of the owl",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Raider''s totem\",0,8]","choice","Choose features"]'
+  - Mark of the raven
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Raider''s totem\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Mark of the raven",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Raider''s totem\",0,8]","choice","Choose features"]'
+  - Mark of the snake
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Raider''s totem\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Mark of the snake",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Raider''s totem\",0,8]","choice","Choose features"]'
+  - Mark of the wolf
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Raider\\\\\\\"]\\\",\\\"feature\\\",\\\"Raider''s totem\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Mark of the wolf",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Savage\\\"]\",\"feature\",\"Savage trait\",0,5]","choice","Choose features"]'
+  - Cannibalism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Savage\\\\\\\"]\\\",\\\"feature\\\",\\\"Savage trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Cannibalism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Savage\\\"]\",\"feature\",\"Savage trait\",0,5]","choice","Choose features"]'
+  - Hungry for battle
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Savage\\\\\\\"]\\\",\\\"feature\\\",\\\"Savage trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Hungry for battle",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Savage\\\"]\",\"feature\",\"Savage trait\",0,5]","choice","Choose features"]'
+  - Natural perfection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Savage\\\\\\\"]\\\",\\\"feature\\\",\\\"Savage trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Natural perfection",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Savage\\\"]\",\"feature\",\"Savage trait\",0,5]","choice","Choose features"]'
+  - Primal fury
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Savage\\\\\\\"]\\\",\\\"feature\\\",\\\"Savage trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Primal fury",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Savage\\\"]\",\"feature\",\"Savage trait\",0,5]","choice","Choose features"]'
+  - Skull collector
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Savage\\\\\\\"]\\\",\\\"feature\\\",\\\"Savage trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Skull collector",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Savage\\\"]\",\"feature\",\"Savage trait\",0,5]","choice","Choose features"]'
+  - Stupid tough
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Savage\\\\\\\"]\\\",\\\"feature\\\",\\\"Savage trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Stupid tough",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic gift\",0,5]","choice","Choose features"]'
+  - Dark rune interpreter
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic gift\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Dark rune interpreter",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic gift\",0,5]","choice","Choose features"]'
+  - Drakeblood affinity
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic gift\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Drakeblood affinity",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic gift\",0,5]","choice","Choose features"]'
+  - Elixir mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic gift\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Elixir mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic gift\",0,5]","choice","Choose features"]'
+  - Elixirs of strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic gift\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Elixirs of strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic gift\",0,5]","choice","Choose features"]'
+  - Shamanic magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic gift\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Shamanic magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic gift\",0,5]","choice","Choose features"]'
+  - Shamanic visions
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic gift\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Shamanic visions",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic gift\",0,5]","choice","Choose features"]'
+  - Shamans hex
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic gift\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Shamans hex",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic tradition\",0,6]","choice","Choose features"]'
+  - Battle shamanism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic tradition\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Battle shamanism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic tradition\",0,6]","choice","Choose features"]'
+  - Death rites
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic tradition\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Death rites",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic tradition\",0,6]","choice","Choose features"]'
+  - Mixologist
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic tradition\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Mixologist",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic tradition\",0,6]","choice","Choose features"]'
+  - Shamanic insights
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic tradition\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Shamanic insights",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic tradition\",0,6]","choice","Choose features"]'
+  - Spirit seer
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Shaman\\\\\\\"]\\\",\\\"feature\\\",\\\"Shamanic tradition\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Spirit seer",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Breath resonance art
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Breath resonance art",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Dragonsage method
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Dragonsage method",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Enchanted stormblade
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Enchanted stormblade",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Eye of the storm
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Eye of the storm",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Greater war invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Greater war invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Greater weapon invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Greater weapon invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Meteor crush
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Meteor crush",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Sage gesture mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Sage gesture mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Soulstorm mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Soulstorm mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Storm breath mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Storm breath mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Storm mark
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Storm mark",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Storm striker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Storm striker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Stormrage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Stormrage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Summon storm totem
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Summon storm totem",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Thrown shout
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Thrown shout",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - True voice method
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","True voice method",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Voice over reality
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Voice over reality",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+  - Warrior of the storm
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater invocations\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Warrior of the storm",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Power word: Storm\",0,12]","choice","Choose features"]'
+  - Blizzard aspect, Direfrost caller
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Power word: Storm\\\",0,12]\",\"choice\",\"Choose
+    features\"]","Blizzard aspect, Direfrost caller",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Power word: Storm\",0,12]","choice","Choose features"]'
+  - Fire aspect, Call comet
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Power word: Storm\\\",0,12]\",\"choice\",\"Choose
+    features\"]","Fire aspect, Call comet",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Power word: Storm\",0,12]","choice","Choose features"]'
+  - Lightning aspect, Call lightning bolt
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Power word: Storm\\\",0,12]\",\"choice\",\"Choose
+    features\"]","Lightning aspect, Call lightning bolt",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Power word: Storm\",0,12]","choice","Choose features"]'
+  - Thunder aspect, True storm speaking
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Power word: Storm\\\",0,12]\",\"choice\",\"Choose
+    features\"]","Thunder aspect, True storm speaking",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect invocation\",0,9]","choice","Choose features"]'
+  - Breath invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect invocation\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Breath invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect invocation\",0,9]","choice","Choose features"]'
+  - Sage gesture invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect invocation\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Sage gesture invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect invocation\",0,9]","choice","Choose features"]'
+  - Shout invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect invocation\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Shout invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect invocation\",0,9]","choice","Choose features"]'
+  - Soulstorm invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect invocation\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Soulstorm invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect invocation\",0,9]","choice","Choose features"]'
+  - War invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect invocation\\\",0,9]\",\"choice\",\"Choose
+    features\"]","War invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect invocation\",0,9]","choice","Choose features"]'
+  - Weapon invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect invocation\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Weapon invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect\",0,9]","choice","Choose features"]'
+  - Blizzard aspect
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Blizzard aspect",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect\",0,9]","choice","Choose features"]'
+  - Fire aspect
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Fire aspect",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect\",0,9]","choice","Choose features"]'
+  - Lightning aspect
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Lightning aspect",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect\",0,9]","choice","Choose features"]'
+  - Thunder aspect
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Storm aspect\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Thunder aspect",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Stormblade traits\",0,10]","choice","Choose features"]'
+  - Greater storm magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Stormblade traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Greater storm magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Stormblade traits\",0,10]","choice","Choose features"]'
+  - Powerful invocations
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Stormblade traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Powerful invocations",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Stormblade traits\",0,10]","choice","Choose features"]'
+  - Stormcaller
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Stormblade\\\\\\\"]\\\",\\\"feature\\\",\\\"Stormblade traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Stormcaller",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Bestial speed
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Bestial speed",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Bestial strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Bestial strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Clawed beast
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Clawed beast",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Dark conduit
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Dark conduit",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Eyes of a hunter
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Eyes of a hunter",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - False deer cult
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","False deer cult",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Horned warrior
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Horned warrior",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Primal fangs
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Primal fangs",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Primal speech
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Primal speech",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Superenhanced senses
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Superenhanced senses",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+  - Swamp creature
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warg\\\\\\\"]\\\",\\\"feature\\\",\\\"Primal traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Swamp creature",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Battle hardened
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Battle hardened",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Beast king
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Beast king",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Belligerent combat
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Belligerent combat",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Blood oath of battle
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Blood oath of battle",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Booming command
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Booming command",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Cruelty
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Cruelty",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Fiendish bargaining
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Fiendish bargaining",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Heretic lord
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Heretic lord",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Iron lord
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Iron lord",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Mad battle
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Mad battle",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Raging howl
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Raging howl",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Reaper of war
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Reaper of war",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Reaver king
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Reaver king",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Smoking Tark
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Smoking Tark",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+  - Ultimate vigilance
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Barbarian archetypes\\\\\\\",\\\\\\\"Warlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Warlord traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Ultimate vigilance",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,11]","choice","Physical ability bonus"]'
+  - constitution
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,11]\",\"choice\",\"Physical
+    ability bonus\"]","constitution",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,11]","choice","Physical ability bonus"]'
+  - dexterity
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,11]\",\"choice\",\"Physical
+    ability bonus\"]","dexterity",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,11]","choice","Physical ability bonus"]'
+  - strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,11]\",\"choice\",\"Physical
+    ability bonus\"]","strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,3]","choice","Physical ability bonus"]'
+  - constitution
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,3]\",\"choice\",\"Physical
+    ability bonus\"]","constitution",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,3]","choice","Physical ability bonus"]'
+  - dexterity
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,3]\",\"choice\",\"Physical
+    ability bonus\"]","dexterity",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,3]","choice","Physical ability bonus"]'
+  - strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,3]\",\"choice\",\"Physical
+    ability bonus\"]","strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Physical ability bonus"]'
+  - constitution
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Physical
+    ability bonus\"]","constitution",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Physical ability bonus"]'
+  - dexterity
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Physical
+    ability bonus\"]","dexterity",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Physical ability bonus"]'
+  - strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Physical
+    ability bonus\"]","strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,8]","choice","Physical ability bonus"]'
+  - constitution
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,8]\",\"choice\",\"Physical
+    ability bonus\"]","constitution",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,8]","choice","Physical ability bonus"]'
+  - dexterity
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,8]\",\"choice\",\"Physical
+    ability bonus\"]","dexterity",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,8]","choice","Physical ability bonus"]'
+  - strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,8]\",\"choice\",\"Physical
+    ability bonus\"]","strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Adrenaline rush
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Adrenaline rush",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Barbarian king
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Barbarian king",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Bloodshot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Bloodshot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Crippling punch
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Crippling punch",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Eagle eyes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Eagle eyes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Extended rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Extended rage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Extra rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Extra rage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Feel no pain
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Feel no pain",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Lethal edge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Lethal edge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Oh yeah??
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Oh yeah??",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Physique
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Physique",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Power throw
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Power throw",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Rage against death
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Rage against death",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Reckless combat
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Reckless combat",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Rip and tear
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Rip and tear",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Stamina
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Stamina",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Stare down
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Stare down",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Sustained rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Sustained rage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Tough hide
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Tough hide",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+  - Unhinged defense
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Barbarian\\\\\\\"]\\\",\\\"feature\\\",\\\"Barbarian traits\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Unhinged defense",0]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Berserker\"]","feature","Berserker path",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker path\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Berserker\"]","feature","Berserker tactic",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Berserker\\\"]\",\"feature\",\"Berserker tactic\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Fury\"]","feature","Greater fury trait",0,11]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Greater fury trait\",0,11]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Fury\"]","feature","Lesser fury traits",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Fury\\\"]\",\"feature\",\"Lesser fury traits\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Raider\"]","feature","Clan trait",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Clan trait\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Raider\"]","feature","Raider''s totem",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Raider\\\"]\",\"feature\",\"Raider''s totem\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Savage\"]","feature","Savage trait",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Savage\\\"]\",\"feature\",\"Savage trait\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Shaman\"]","feature","Shamanic gift",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic gift\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Shaman\"]","feature","Shamanic tradition",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Shaman\\\"]\",\"feature\",\"Shamanic tradition\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Greater invocations",0,11]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Greater invocations\",0,11]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Power word: Storm",0,12]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Power word: Storm\",0,12]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Storm aspect invocation",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect invocation\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Storm aspect",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Storm aspect\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Stormblade traits",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Stormblade\\\"]\",\"feature\",\"Stormblade traits\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Warg\"]","feature","Primal traits",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warg\\\"]\",\"feature\",\"Primal traits\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","Warlord traits",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Barbarian archetypes\\\",\\\"Warlord\\\"]\",\"feature\",\"Warlord traits\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Ability score improvement",0,11]'
+  - choice
+  - Physical ability bonus
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,11]","choice","Physical ability bonus"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Ability score improvement",0,3]'
+  - choice
+  - Physical ability bonus
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,3]","choice","Physical ability bonus"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Ability score improvement",0,6]'
+  - choice
+  - Physical ability bonus
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Physical ability bonus"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Ability score improvement",0,8]'
+  - choice
+  - Physical ability bonus
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Ability score improvement\",0,8]","choice","Physical ability bonus"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Barbarian traits",0,2]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Barbarian\\\"]\",\"feature\",\"Barbarian traits\",0,2]","choice","Choose features"]'
+- at:
+  - '["classes","Barbarian archetypes","Berserker"]'
+  - feature
+  - Berserker path
+  - 0
+  - 8
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Berserker\"]","feature","Berserker path",0,8]'
+- at:
+  - '["classes","Barbarian archetypes","Berserker"]'
+  - feature
+  - Berserker tactic
+  - 0
+  - 6
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Berserker\"]","feature","Berserker tactic",0,6]'
+- at:
+  - '["classes","Barbarian archetypes","Berserker"]'
+  - feature
+  - Frenzy
+  - 0
+  - 5
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Berserker\"]","feature","Frenzy",0,5]'
+- at:
+  - '["classes","Barbarian archetypes","Berserker"]'
+  - feature
+  - Perform the rite of fire
+  - 0
+  - 7
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Berserker\"]","feature","Perform the rite of fire",0,7]'
+- at:
+  - '["classes","Barbarian archetypes","Fury"]'
+  - feature
+  - Eternal fury
+  - 0
+  - 12
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Fury\"]","feature","Eternal fury",0,12]'
+- at:
+  - '["classes","Barbarian archetypes","Fury"]'
+  - feature
+  - Greater fury trait
+  - 0
+  - 11
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Fury\"]","feature","Greater fury trait",0,11]'
+- at:
+  - '["classes","Barbarian archetypes","Fury"]'
+  - feature
+  - Hatred II
+  - 0
+  - 10
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Fury\"]","feature","Hatred II",0,10]'
+- at:
+  - '["classes","Barbarian archetypes","Fury"]'
+  - feature
+  - Hatred
+  - 0
+  - 9
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Fury\"]","feature","Hatred",0,9]'
+- at:
+  - '["classes","Barbarian archetypes","Fury"]'
+  - feature
+  - Lesser fury traits
+  - 0
+  - 9
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Fury\"]","feature","Lesser fury traits",0,9]'
+- at:
+  - '["classes","Barbarian archetypes","Fury"]'
+  - feature
+  - Strife
+  - 0
+  - 5
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Fury\"]","feature","Strife",0,5]'
+- at:
+  - '["classes","Barbarian archetypes","Raider"]'
+  - feature
+  - Battle revelry
+  - 0
+  - 5
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Raider\"]","feature","Battle revelry",0,5]'
+- at:
+  - '["classes","Barbarian archetypes","Raider"]'
+  - feature
+  - Clan trait
+  - 0
+  - 5
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Raider\"]","feature","Clan trait",0,5]'
+- at:
+  - '["classes","Barbarian archetypes","Raider"]'
+  - feature
+  - Raider's totem
+  - 0
+  - 8
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Raider\"]","feature","Raider''s totem",0,8]'
+- at:
+  - '["classes","Barbarian archetypes","Raider"]'
+  - feature
+  - Runes of battle
+  - 0
+  - 7
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Raider\"]","feature","Runes of battle",0,7]'
+- at:
+  - '["classes","Barbarian archetypes","Raider"]'
+  - feature
+  - Show of strength
+  - 0
+  - 6
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Raider\"]","feature","Show of strength",0,6]'
+- at:
+  - '["classes","Barbarian archetypes","Savage"]'
+  - feature
+  - Barbaric defense
+  - 0
+  - 5
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Savage\"]","feature","Barbaric defense",0,5]'
+- at:
+  - '["classes","Barbarian archetypes","Savage"]'
+  - feature
+  - Great unhinged one
+  - 0
+  - 8
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Savage\"]","feature","Great unhinged one",0,8]'
+- at:
+  - '["classes","Barbarian archetypes","Savage"]'
+  - feature
+  - Raw power
+  - 0
+  - 6
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Savage\"]","feature","Raw power",0,6]'
+- at:
+  - '["classes","Barbarian archetypes","Savage"]'
+  - feature
+  - Savage onslaught
+  - 0
+  - 7
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Savage\"]","feature","Savage onslaught",0,7]'
+- at:
+  - '["classes","Barbarian archetypes","Savage"]'
+  - feature
+  - Savage trait
+  - 0
+  - 5
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Savage\"]","feature","Savage trait",0,5]'
+- at:
+  - '["classes","Barbarian archetypes","Shaman"]'
+  - feature
+  - Shadow banishment
+  - 0
+  - 7
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Shaman\"]","feature","Shadow banishment",0,7]'
+- at:
+  - '["classes","Barbarian archetypes","Shaman"]'
+  - feature
+  - Shamanic elixir
+  - 0
+  - 5
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Shaman\"]","feature","Shamanic elixir",0,5]'
+- at:
+  - '["classes","Barbarian archetypes","Shaman"]'
+  - feature
+  - Shamanic gift
+  - 0
+  - 5
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Shaman\"]","feature","Shamanic gift",0,5]'
+- at:
+  - '["classes","Barbarian archetypes","Shaman"]'
+  - feature
+  - Shamanic tradition
+  - 0
+  - 6
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Shaman\"]","feature","Shamanic tradition",0,6]'
+- at:
+  - '["classes","Barbarian archetypes","Shaman"]'
+  - feature
+  - Spirit journey
+  - 0
+  - 6
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Shaman\"]","feature","Spirit journey",0,6]'
+- at:
+  - '["classes","Barbarian archetypes","Shaman"]'
+  - feature
+  - Spirit rage
+  - 0
+  - 8
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Shaman\"]","feature","Spirit rage",0,8]'
+- at:
+  - '["classes","Barbarian archetypes","Stormblade"]'
+  - feature
+  - Greater invocations
+  - 0
+  - 11
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Greater invocations",0,11]'
+- at:
+  - '["classes","Barbarian archetypes","Stormblade"]'
+  - feature
+  - 'Power word: Storm'
+  - 0
+  - 12
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Power word: Storm",0,12]'
+- at:
+  - '["classes","Barbarian archetypes","Stormblade"]'
+  - feature
+  - Storm aspect invocation
+  - 0
+  - 9
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Storm aspect invocation",0,9]'
+- at:
+  - '["classes","Barbarian archetypes","Stormblade"]'
+  - feature
+  - Storm aspect
+  - 0
+  - 9
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Storm aspect",0,9]'
+- at:
+  - '["classes","Barbarian archetypes","Stormblade"]'
+  - feature
+  - Storm magic
+  - 0
+  - 10
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Storm magic",0,10]'
+- at:
+  - '["classes","Barbarian archetypes","Stormblade"]'
+  - feature
+  - Stormblade traits
+  - 0
+  - 10
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Stormblade\"]","feature","Stormblade traits",0,10]'
+- at:
+  - '["classes","Barbarian archetypes","Warg"]'
+  - feature
+  - Lycanthropic nature
+  - 0
+  - 12
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warg\"]","feature","Lycanthropic nature",0,12]'
+- at:
+  - '["classes","Barbarian archetypes","Warg"]'
+  - feature
+  - Primal traits II
+  - 0
+  - 11
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warg\"]","feature","Primal traits II",0,11]'
+- at:
+  - '["classes","Barbarian archetypes","Warg"]'
+  - feature
+  - Primal traits III
+  - 0
+  - 12
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warg\"]","feature","Primal traits III",0,12]'
+- at:
+  - '["classes","Barbarian archetypes","Warg"]'
+  - feature
+  - Primal traits
+  - 0
+  - 10
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warg\"]","feature","Primal traits",0,10]'
+- at:
+  - '["classes","Barbarian archetypes","Warg"]'
+  - feature
+  - Rapid transformation II
+  - 0
+  - 12
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warg\"]","feature","Rapid transformation II",0,12]'
+- at:
+  - '["classes","Barbarian archetypes","Warg"]'
+  - feature
+  - Rapid transformation
+  - 0
+  - 11
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warg\"]","feature","Rapid transformation",0,11]'
+- at:
+  - '["classes","Barbarian archetypes","Warg"]'
+  - feature
+  - Warg transformation
+  - 0
+  - 9
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warg\"]","feature","Warg transformation",0,9]'
+- at:
+  - '["classes","Barbarian archetypes","Warlord"]'
+  - feature
+  - A worthy death
+  - 0
+  - 11
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","A worthy death",0,11]'
+- at:
+  - '["classes","Barbarian archetypes","Warlord"]'
+  - feature
+  - Anointed weapon of war
+  - 0
+  - 11
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","Anointed weapon of war",0,11]'
+- at:
+  - '["classes","Barbarian archetypes","Warlord"]'
+  - feature
+  - Contender
+  - 0
+  - 9
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","Contender",0,9]'
+- at:
+  - '["classes","Barbarian archetypes","Warlord"]'
+  - feature
+  - Wage war
+  - 0
+  - 12
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","Wage war",0,12]'
+- at:
+  - '["classes","Barbarian archetypes","Warlord"]'
+  - feature
+  - Warlord traits II
+  - 0
+  - 11
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","Warlord traits II",0,11]'
+- at:
+  - '["classes","Barbarian archetypes","Warlord"]'
+  - feature
+  - Warlord traits III
+  - 0
+  - 12
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","Warlord traits III",0,12]'
+- at:
+  - '["classes","Barbarian archetypes","Warlord"]'
+  - feature
+  - Warlord traits
+  - 0
+  - 10
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","Warlord traits",0,10]'
+- at:
+  - '["classes","Barbarian archetypes","Warlord"]'
+  - feature
+  - Weapon of war
+  - 0
+  - 9
+  id: '["[\"classes\",\"Barbarian archetypes\",\"Warlord\"]","feature","Weapon of war",0,9]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - 1st archetype
+  - 0
+  - 5
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","1st archetype",0,5]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - 2nd archetype
+  - 0
+  - 9
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","2nd archetype",0,9]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 11
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Ability score improvement",0,11]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Ability score improvement",0,3]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 6
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Ability score improvement",0,6]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 8
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Ability score improvement",0,8]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Barbarian traits
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Barbarian traits",0,2]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Battle dice
+  - 0
+  - 4
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Battle dice",0,4]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Endurance
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Endurance",0,1]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Rage
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Rage",0,1]'
+- at:
+  - '["classes","Base class","Barbarian"]'
+  - feature
+  - Used to trouble
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Barbarian\"]","feature","Used to trouble",0,2]'

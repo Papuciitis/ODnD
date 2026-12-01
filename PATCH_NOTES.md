@@ -1,5 +1,14 @@
 # Patch notes
 
+## 2026-12-01 - Shared source selections, training and visible creature options
+
+- Added reusable core-list selections and exact grants, including explicitly borrowed lists and their native follow-ups. Expanded alchemy includes base tools/methods and printed archetype upgrade lists; Mixed elemental descendant retains its original lineage and training choices.
+- Added restricted blessing facets for Oathbound. Supported blessings apply without granting Signs; recorded broken oaths suspend them. Current Wisdom supplies Justice's weapon damage bonus.
+- Declared armor/shield progression and Bounty armor training, respecting earlier declared training and acquisition-time requirements. Armor's printed later-class exception updates its current benefit. Migrated seven more ordinary class follow-ups and removed their named controls and obsolete model tags.
+- Actual Geochemical Golem statblocks show all twelve material options and full effects. Configured selections survive editor save/export; supported numeric bonuses come from option data.
+- Split the 28,328-line permanent identity registry into 54 automatically discovered domain files and a six-line root. The largest file is 1,799 lines. All existing records and mappings are unchanged; registration preserves the layout and rolls back a failed write.
+- Validation: modular/portable build, all 352 Python tests and all 769 JavaScript tests passed. Independent source, chronology, ownership, creature and registry reviews are resolved with regression coverage; historical bonus-slot ownership remains intact.
+
 ## 2026-12-01 - Source-owned resources, paid rolls and casting choices
 
 - Added declared use pools, explicit rest recovery and atomic paid-roll benefits, including bonus dice. Costs share existing rest-die balances; cancelled, stale, unaffordable or unresolved rolls spend nothing. Removing a source preserves spent history.

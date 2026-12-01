@@ -5,14 +5,13 @@ import json
 from pathlib import Path
 import sys
 import uuid
-import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from compiler import compile_data
 from character_rules import compile_character_rules
 from rule_identities import encoded, entry_id, identity_nodes, load_registry, legacy_entry_id, monster_editor_id, monster_editor_target
-from build import write_page
+from rule_identity_files import write_registry
 
 
 def register(data_dir):
@@ -56,7 +55,7 @@ def register(data_dir):
     document['strict'] = True
     sections = compile_data(data_dir, identity_document=document)
     compile_character_rules(sections)
-    write_page(path, '# Permanent IDs: change source labels and at locators together; never edit an existing id.\n# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.\n' + yaml.safe_dump(document, allow_unicode=True, sort_keys=False, width=160))
+    write_registry(path, document)
     return len(document['entries']), len(document['nodes'])
 
 

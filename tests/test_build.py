@@ -154,6 +154,17 @@ class BuildTests(unittest.TestCase):
         self.assertLess(portable.index('globalThis.CharacterChecks='), portable.index('globalThis.CharacterActions='))
         self.assertLess(portable.index('globalThis.CharacterActions='), portable.index('const ActionRules = globalThis.CharacterActions;'))
 
+    def test_shared_selections_and_training_precede_their_consumers(self):
+        html = (self.output / 'character.html').read_text(encoding='utf-8')
+        assets = Assets(html).external
+        for module in ('character-selections', 'character-training'):
+            source = next(index for index, asset in enumerate(assets) if module + '.' in asset)
+            consumer = next(index for index, asset in enumerate(assets) if 'character-automation.' in asset)
+            self.assertLess(source, consumer)
+        portable = (self.output / 'offline/character.html').read_text(encoding='utf-8')
+        self.assertLess(portable.index('globalThis.CharacterSelections='), portable.index('globalThis.CharacterAutomation='))
+        self.assertLess(portable.index('globalThis.CharacterTraining='), portable.index('globalThis.CharacterFeats='))
+
 
 if __name__ == "__main__":
     unittest.main()

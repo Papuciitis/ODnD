@@ -1,0 +1,55 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - races
+  - ''
+  - Firbolg
+  id: '["races","","Firbolg"]'
+nodes:
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Firbolg\\\"]\",\"trait\",\"Firbolg traits\",0]","choice","minitrait_list"]'
+  - Homebuilder
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Firbolg\\\\\\\"]\\\",\\\"trait\\\",\\\"Firbolg traits\\\",0]\",\"choice\",\"minitrait_list\"]","Homebuilder",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Firbolg\\\"]\",\"trait\",\"Firbolg traits\",0]","choice","minitrait_list"]'
+  - Know other
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Firbolg\\\\\\\"]\\\",\\\"trait\\\",\\\"Firbolg traits\\\",0]\",\"choice\",\"minitrait_list\"]","Know
+    other",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Firbolg\\\"]\",\"trait\",\"Firbolg traits\",0]","choice","minitrait_list"]'
+  - Lumbering giant
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Firbolg\\\\\\\"]\\\",\\\"trait\\\",\\\"Firbolg traits\\\",0]\",\"choice\",\"minitrait_list\"]","Lumbering
+    giant",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Firbolg\\\"]\",\"trait\",\"Firbolg traits\",0]","choice","minitrait_list"]'
+  - Very hearty
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Firbolg\\\\\\\"]\\\",\\\"trait\\\",\\\"Firbolg traits\\\",0]\",\"choice\",\"minitrait_list\"]","Very
+    hearty",0]'
+- at:
+  - '["[\"races\",\"\",\"Firbolg\"]","trait","Firbolg traits",0]'
+  - choice
+  - minitrait_list
+  id: '["[\"[\\\"races\\\",\\\"\\\",\\\"Firbolg\\\"]\",\"trait\",\"Firbolg traits\",0]","choice","minitrait_list"]'
+- at:
+  - '["races","","Firbolg"]'
+  - ability
+  - 2
+  id: '["[\"races\",\"\",\"Firbolg\"]","ability",2]'
+- at:
+  - '["races","","Firbolg"]'
+  - trait
+  - Firbolg traits
+  - 0
+  id: '["[\"races\",\"\",\"Firbolg\"]","trait","Firbolg traits",0]'
+- at:
+  - '["races","","Firbolg"]'
+  - trait
+  - Gentle giant
+  - 0
+  id: '["[\"races\",\"\",\"Firbolg\"]","trait","Gentle giant",0]'

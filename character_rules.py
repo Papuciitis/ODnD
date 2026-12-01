@@ -98,6 +98,10 @@ def _choice_count(text):
         match = re.search(r"\b(?:modify|in)\b[^.\n]*?\bin\s+(" + COUNT_PATTERN + r")\s+of the following ways", text, re.I)
     if not match:
         match = re.search(r"\blearn\s+(" + COUNT_PATTERN + r")\s+special metamagics from the list", text, re.I)
+    if not match:
+        match = re.search(r"\blearn\s+(" + COUNT_PATTERN + r")\s+(?:[\w-]+\s+){0,3}(?:upgrades?|abilities|discover(?:y|ies)|methods?|recipes?)\b", text, re.I)
+    if not match:
+        match = re.search(r"\blearn\s+(" + COUNT_PATTERN + r")\s+of the following\b", text, re.I)
     if not match and re.search(r"\bchoose once ability\b", text, re.I):
         return 1
     return _number(match.group(1)) if match else None
@@ -232,6 +236,11 @@ def _tree_options(group_id, text):
 def _choices(feature_id, details, allow_plain=False):
     intro = _text(details)
     count = _choice_count(intro)
+    catalog_menu = count is None and bool(re.search(r"\bthe following upgrades are available\s*:", intro, re.I))
+    if catalog_menu:
+        # A printed menu is queryable without inventing its ordinary allowance.
+        # Capacity formulas and item construction still follow the source text.
+        count = 0
     if count is None:
         return []
     groups = []
@@ -245,13 +254,16 @@ def _choices(feature_id, details, allow_plain=False):
     elif isinstance(details, str):
         options = _bullet_options(details, allow_plain) or _heading_options(details)
         if options:
-            groups.append(("Choose features", options))
+            alternative = re.search(r"\beither\b[^.\n]*\bor\s+learn\b", re.split(r"(?m)^\s*\*\s", details)[0], re.I)
+            groups.append(("Upgrade list" if alternative else "Choose features", options))
     result = []
     for label, options in groups:
         group_id = _id(feature_id, "choice", label)
         tree = isinstance(details, str) and re.search(r"\btree\b", re.split(r"(?m)^\s*\*\s", details)[0], re.I)
         result.append({"id": group_id, **named(group_id, label, 'label'), "count": count,
                        "options": _tree_options(group_id, details) if tree else _named_options(group_id, options)})
+        if catalog_menu:
+            result[-1]["optional"] = True
         if re.search(r"(?:take|choose|select) the same (?:one|option|upgrade) multiple times", intro.split("\n*", 1)[0], re.I):
             for option in result[-1]["options"]:
                 option["repeatLimit"] = 100
@@ -675,10 +687,9 @@ def _upgrade_choice_links(result):
             for group in source["choices"]:
                 for index, option in enumerate(group["options"]):
                     if owner == "Bard" and option["name"] in {
-                        "Deep past", "Expertise", "Extra proficiencies", "Jack of all trades",
-                        "Magical aptitude", "Martial skill", "Persona insight"}:
+                        "Deep past", "Extra proficiencies", "Jack of all trades"}:
                         option["choiceModel"] = "bard:" + option["name"]
-                    elif owner == "Bounty hunter":
+                    elif owner == "Bounty hunter" and index == 4:
                         option["choiceModel"] = "experience:" + str(index)
     source = feature("Seeker", "Special training")
     if source:
@@ -686,12 +697,6 @@ def _upgrade_choice_links(result):
             for option in group["options"]:
                 if option["name"] == "New tricks":
                     option["choiceModel"] = "new-tricks"
-    source = feature("Sorcerer", "Innate magic")
-    if source:
-        for group in source["choices"]:
-            for option in group["options"]:
-                if option["name"] == "Arcane intuition":
-                    option["choiceModel"] = "sorcerer:Arcane intuition"
     for owner, name, option_name in (("Wildshaper", "Beast pact", "Pure form"),
                                     ("Outrider", "Outrider experience", "Personal training"),
                                     ("Brigand", "Brigand traits", "Hardened criminal")):

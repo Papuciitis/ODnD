@@ -1099,7 +1099,8 @@ function exerciseGolemBuilder(h,fixture) {
   assert.match(builder.querySelector('.monster-infusion-changes').textContent,/Armor Class unchanged/);
   choose('Euralite Gem');
   for(const name of Array.from(selected))choose(name);
-  assert.match(builder.querySelector('.monster-infusion-summary-title').textContent,/Base golem/);
+  assert.match(builder.querySelector('.monster-infusion-summary-title').textContent,/no infusions selected/);
+  assert.equal(builder.querySelector('.monster-infusion-active'),null);
   assert.equal(h.calls.includes('monsters'),false,'The embedded builder never fetches the full monster catalog');
 }
 

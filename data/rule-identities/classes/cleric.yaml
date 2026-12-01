@@ -1,0 +1,1228 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Base class
+  - Cleric
+  id: '["classes","Base class","Cleric"]'
+- at:
+  - classes
+  - Cleric archetypes
+  - Templar
+  id: '["classes","Cleric archetypes","Templar"]'
+- at:
+  - classes
+  - Cleric archetypes
+  - Healer
+  id: '["classes","Cleric archetypes","Healer"]'
+- at:
+  - classes
+  - Cleric archetypes
+  - Pilgrim
+  id: '["classes","Cleric archetypes","Pilgrim"]'
+- at:
+  - classes
+  - Cleric archetypes
+  - Oathspeaker
+  id: '["classes","Cleric archetypes","Oathspeaker"]'
+- at:
+  - classes
+  - Cleric archetypes
+  - Paladin
+  id: '["classes","Cleric archetypes","Paladin"]'
+- at:
+  - classes
+  - Cleric archetypes
+  - White priest
+  id: '["classes","Cleric archetypes","White priest"]'
+- at:
+  - classes
+  - Cleric archetypes
+  - Black priest
+  id: '["classes","Cleric archetypes","Black priest"]'
+nodes:
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Cleric\\\"]\",\"feature\",\"Oath\",0,1]","choice","Oaths"]'
+  - Oath of courage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Cleric\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath\\\",0,1]\",\"choice\",\"Oaths\"]","Oath
+    of courage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Cleric\\\"]\",\"feature\",\"Oath\",0,1]","choice","Oaths"]'
+  - Oath of justice
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Cleric\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath\\\",0,1]\",\"choice\",\"Oaths\"]","Oath
+    of justice",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Cleric\\\"]\",\"feature\",\"Oath\",0,1]","choice","Oaths"]'
+  - Oath of redemption
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Cleric\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath\\\",0,1]\",\"choice\",\"Oaths\"]","Oath
+    of redemption",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Cleric\\\"]\",\"feature\",\"Oath\",0,1]","choice","Oaths"]'
+  - Oath of the Shepherd
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Cleric\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath\\\",0,1]\",\"choice\",\"Oaths\"]","Oath
+    of the Shepherd",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Cleric\\\"]\",\"feature\",\"Oath\",0,1]","choice","Oaths"]'
+  - Oath of the lore keeper
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Cleric\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath\\\",0,1]\",\"choice\",\"Oaths\"]","Oath
+    of the lore keeper",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Cleric\\\"]\",\"feature\",\"Oath\",0,1]","choice","Oaths"]'
+  - Oath of truth
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Cleric\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath\\\",0,1]\",\"choice\",\"Oaths\"]","Oath
+    of truth",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Cleric\\\"]\",\"feature\",\"Oath\",0,1]","choice","Oaths"]'
+  - Oath of vigilance
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Cleric\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath\\\",0,1]\",\"choice\",\"Oaths\"]","Oath
+    of vigilance",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Dark enlightenment\",0,7]","choice","Choose features"]'
+  - Crypt priest
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark enlightenment\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Crypt priest",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Dark enlightenment\",0,7]","choice","Choose features"]'
+  - Death priest
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark enlightenment\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Death priest",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Dark enlightenment\",0,7]","choice","Choose features"]'
+  - Penitent priest
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark enlightenment\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Penitent priest",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Dark enlightenment\",0,7]","choice","Choose features"]'
+  - Shadow priest
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark enlightenment\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Shadow priest",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Dark enlightenment\",0,7]","choice","Choose features"]'
+  - War prophet
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark enlightenment\\\",0,7]\",\"choice\",\"Choose
+    features\"]","War prophet",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Gaze into the abyss\",0,12]","choice","Choose features"]'
+  - This can be done a number of times per rest equal to your wisdom bonus
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Gaze into the abyss\\\",0,12]\",\"choice\",\"Choose
+    features\"]","This can be done a number of times per rest equal to your wisdom bonus",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Knowledge of the spheres\",0,9]","choice","Choose features"]'
+  - Afterlife economics
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Knowledge of the spheres\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Afterlife economics",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Knowledge of the spheres\",0,9]","choice","Choose features"]'
+  - Dark lotus invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Knowledge of the spheres\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Dark lotus invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Knowledge of the spheres\",0,9]","choice","Choose features"]'
+  - Forbidden life teaching
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Knowledge of the spheres\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Forbidden life teaching",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Knowledge of the spheres\",0,9]","choice","Choose features"]'
+  - Knowledge of stillborn gods
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Black priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Knowledge of the spheres\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Knowledge of stillborn gods",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Aura of life
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Aura of life",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Bless health
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Bless health",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Critical help
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Critical help",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Dire healing touch
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Dire healing touch",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Lay on hands
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Lay on hands",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Life-force
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Life-force",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Life-saver
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Life-saver",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Lucky heal
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Lucky heal",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Powerful heal
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Powerful heal",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+  - Pure heart
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Pure heart",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Aura of life
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Aura of life",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Bless health
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Bless health",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Critical help
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Critical help",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Dire healing touch
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Dire healing touch",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Lay on hands
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Lay on hands",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Life-force
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Life-force",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Life-saver
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Life-saver",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Lucky heal
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Lucky heal",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Powerful heal
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Powerful heal",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+  - Pure heart
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Pure heart",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Aura of life
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Aura of life",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Bless health
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Bless health",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Critical help
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Critical help",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Dire healing touch
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Dire healing touch",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Lay on hands
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Lay on hands",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Life-force
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Life-force",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Life-saver
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Life-saver",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Lucky heal
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Lucky heal",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Powerful heal
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Powerful heal",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+  - Pure heart
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Gifts of life\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Pure heart",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Power of light\",0,3]","choice","Choose features"]'
+  - You gain a +3 bonus on checks made to appease, calm, or pacify a creature, entity, or group
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Power of light\\\",0,3]\",\"choice\",\"Choose
+    features\"]","You gain a +3 bonus on checks made to appease, calm, or pacify a creature, entity, or group",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Power of light\",0,3]","choice","Choose features"]'
+  - You gain a +4 bonus on death saves
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Power of light\\\",0,3]\",\"choice\",\"Choose
+    features\"]","You gain a +4 bonus on death saves",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Power of light\",0,3]","choice","Choose features"]'
+  - You gain advantage on checks made to identify and study diseases and curses
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Healer\\\\\\\"]\\\",\\\"feature\\\",\\\"Power of light\\\",0,3]\",\"choice\",\"Choose
+    features\"]","You gain advantage on checks made to identify and study diseases and curses",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Oathspeaker\\\"]\",\"feature\",\"Sacred power\",0,4]","choice","Choose features"]'
+  - Fire speaker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Oathspeaker\\\\\\\"]\\\",\\\"feature\\\",\\\"Sacred power\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Fire speaker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Oathspeaker\\\"]\",\"feature\",\"Sacred power\",0,4]","choice","Choose features"]'
+  - Light wielder
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Oathspeaker\\\\\\\"]\\\",\\\"feature\\\",\\\"Sacred power\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Light wielder",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Oathspeaker\\\"]\",\"feature\",\"Sacred power\",0,4]","choice","Choose features"]'
+  - Mountain walker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Oathspeaker\\\\\\\"]\\\",\\\"feature\\\",\\\"Sacred power\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Mountain walker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Oathspeaker\\\"]\",\"feature\",\"Sacred power\",0,4]","choice","Choose features"]'
+  - Oathseal scribe
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Oathspeaker\\\\\\\"]\\\",\\\"feature\\\",\\\"Sacred power\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Oathseal scribe",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Oathspeaker\\\"]\",\"feature\",\"Sacred power\",0,4]","choice","Choose features"]'
+  - Radiant one
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Oathspeaker\\\\\\\"]\\\",\\\"feature\\\",\\\"Sacred power\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Radiant one",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Oathspeaker\\\"]\",\"feature\",\"Sacred power\",0,4]","choice","Choose features"]'
+  - Thunder caller
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Oathspeaker\\\\\\\"]\\\",\\\"feature\\\",\\\"Sacred power\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Thunder caller",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin power\",0,7]","choice","Choose features"]'
+  - Banish
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin power\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Banish",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin power\",0,7]","choice","Choose features"]'
+  - Bless
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin power\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Bless",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin power\",0,7]","choice","Choose features"]'
+  - Cleanse
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin power\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Cleanse",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin power\",0,7]","choice","Choose features"]'
+  - Smite
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin power\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Smite",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin power\",0,7]","choice","Choose features"]'
+  - Ward
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin power\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Ward",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Aura
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Aura",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Devotee of fire
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Devotee of fire",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Devotee of justice
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Devotee of justice",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Devotee of light
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Devotee of light",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Devotee of order
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Devotee of order",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Devotee of strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Devotee of strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Devotee of war
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Devotee of war",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Greater bless
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Greater bless",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Greater cleanse
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Greater cleanse",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Greater smite
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Greater smite",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Greater ward
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Greater ward",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Lasting power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Lasting power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Purity
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Purity",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+  - Shield of faith
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Paladin\\\\\\\"]\\\",\\\"feature\\\",\\\"Paladin traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Shield of faith",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Abundance of enchantment
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Abundance of enchantment",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Bless scroll
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bless scroll",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Bless the runes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bless the runes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Bless wand
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bless wand",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Blessed wards
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Blessed wards",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Enchanted map
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Enchanted map",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Greater armor blessing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Greater armor blessing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Greater pendant blessing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Greater pendant blessing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Greater ring blessing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Greater ring blessing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Greater shield blessing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Greater shield blessing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+  - Greater weapon blessing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Pilgrim\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater blessings\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Greater weapon blessing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Oath-bearer\",0,6]","choice","Choose features"]'
+  - Burning might
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath-bearer\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Burning might",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Oath-bearer\",0,6]","choice","Choose features"]'
+  - Exemplar
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath-bearer\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Exemplar",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Oath-bearer\",0,6]","choice","Choose features"]'
+  - Vessel
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath-bearer\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Vessel",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar blessing\",0,4]","choice","Choose features"]'
+  - Aura
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar blessing\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Aura",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar blessing\",0,4]","choice","Choose features"]'
+  - Blessed health
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar blessing\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Blessed health",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar blessing\",0,4]","choice","Choose features"]'
+  - Counter magics
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar blessing\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Counter magics",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar blessing\",0,4]","choice","Choose features"]'
+  - Evil slayer
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar blessing\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Evil slayer",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar blessing\",0,4]","choice","Choose features"]'
+  - Innate power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar blessing\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Innate power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar blessing\",0,4]","choice","Choose features"]'
+  - Inspiring call
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar blessing\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Inspiring call",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar blessing\",0,4]","choice","Choose features"]'
+  - Will to power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar blessing\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Will to power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar traits\",0,5]","choice","Choose features"]'
+  - Final stand
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Final stand",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar traits\",0,5]","choice","Choose features"]'
+  - Great power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Great power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar traits\",0,5]","choice","Choose features"]'
+  - Oathkeeper
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Oathkeeper",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar traits\",0,5]","choice","Choose features"]'
+  - Rune power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Rune power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar traits\",0,5]","choice","Choose features"]'
+  - Scroll wisdom
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Scroll wisdom",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar traits\",0,5]","choice","Choose features"]'
+  - Shield of faith
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Shield of faith",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar traits\",0,5]","choice","Choose features"]'
+  - Truly blessed
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"Templar\\\\\\\"]\\\",\\\"feature\\\",\\\"Templar traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Truly blessed",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"White priest\\\"]\",\"feature\",\"Traits of light\",0,8]","choice","Choose features"]'
+  - Anointed one
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"White priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Traits of light\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Anointed one",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"White priest\\\"]\",\"feature\",\"Traits of light\",0,8]","choice","Choose features"]'
+  - At peace
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"White priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Traits of light\\\",0,8]\",\"choice\",\"Choose
+    features\"]","At peace",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"White priest\\\"]\",\"feature\",\"Traits of light\",0,8]","choice","Choose features"]'
+  - Saving spirit
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"White priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Traits of light\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Saving spirit",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"White priest\\\"]\",\"feature\",\"Traits of light\",0,8]","choice","Choose features"]'
+  - Shield-priest
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"White priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Traits of light\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Shield-priest",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"White priest\\\"]\",\"feature\",\"Traits of light\",0,8]","choice","Choose features"]'
+  - Wise one
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Cleric archetypes\\\\\\\",\\\\\\\"White priest\\\\\\\"]\\\",\\\"feature\\\",\\\"Traits of light\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Wise one",0]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Cleric\"]","feature","Oath",0,1]'
+  - choice
+  - Oaths
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Cleric\\\"]\",\"feature\",\"Oath\",0,1]","choice","Oaths"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Dark enlightenment",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Dark enlightenment\",0,7]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Gaze into the abyss",0,12]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Gaze into the abyss\",0,12]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Knowledge of the spheres",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Black priest\\\"]\",\"feature\",\"Knowledge of the spheres\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Gifts of life",0,2]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,2]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Gifts of life",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Gifts of life",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Gifts of life\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Power of light",0,3]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Healer\\\"]\",\"feature\",\"Power of light\",0,3]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Oathspeaker\"]","feature","Sacred power",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Oathspeaker\\\"]\",\"feature\",\"Sacred power\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin power",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin power\",0,7]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin traits",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Paladin\\\"]\",\"feature\",\"Paladin traits\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Pilgrim\"]","feature","Greater blessings",0,1]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Pilgrim\\\"]\",\"feature\",\"Greater blessings\",0,1]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Oath-bearer",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Oath-bearer\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Templar blessing",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar blessing\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Templar traits",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"Templar\\\"]\",\"feature\",\"Templar traits\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","Traits of light",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Cleric archetypes\\\",\\\"White priest\\\"]\",\"feature\",\"Traits of light\",0,8]","choice","Choose features"]'
+- at:
+  - '["classes","Base class","Cleric"]'
+  - feature
+  - 1st Archetype
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Cleric\"]","feature","1st Archetype",0,1]'
+- at:
+  - '["classes","Base class","Cleric"]'
+  - feature
+  - 2nd Archetype
+  - 0
+  - 7
+  id: '["[\"classes\",\"Base class\",\"Cleric\"]","feature","2nd Archetype",0,7]'
+- at:
+  - '["classes","Base class","Cleric"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 11
+  id: '["[\"classes\",\"Base class\",\"Cleric\"]","feature","Ability score improvement",0,11]'
+- at:
+  - '["classes","Base class","Cleric"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Cleric\"]","feature","Ability score improvement",0,3]'
+- at:
+  - '["classes","Base class","Cleric"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 5
+  id: '["[\"classes\",\"Base class\",\"Cleric\"]","feature","Ability score improvement",0,5]'
+- at:
+  - '["classes","Base class","Cleric"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 9
+  id: '["[\"classes\",\"Base class\",\"Cleric\"]","feature","Ability score improvement",0,9]'
+- at:
+  - '["classes","Base class","Cleric"]'
+  - feature
+  - Oath
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Cleric\"]","feature","Oath",0,1]'
+- at:
+  - '["classes","Base class","Cleric"]'
+  - feature
+  - Spellcasting
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Cleric\"]","feature","Spellcasting",0,1]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Accuse
+  - 0
+  - 8
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Accuse",0,8]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Dark enlightenment
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Dark enlightenment",0,7]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Gaze into the abyss
+  - 0
+  - 12
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Gaze into the abyss",0,12]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Knowledge of the spheres II
+  - 0
+  - 10
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Knowledge of the spheres II",0,10]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Knowledge of the spheres III
+  - 0
+  - 11
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Knowledge of the spheres III",0,11]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Knowledge of the spheres IV
+  - 0
+  - 12
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Knowledge of the spheres IV",0,12]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Knowledge of the spheres
+  - 0
+  - 9
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Knowledge of the spheres",0,9]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Tonal throat singing
+  - 0
+  - 10
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Tonal throat singing",0,10]'
+- at:
+  - '["classes","Cleric archetypes","Black priest"]'
+  - feature
+  - Turn undead
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"Black priest\"]","feature","Turn undead",0,7]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Breath of life
+  - 0
+  - 6
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Breath of life",0,6]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Critical heal
+  - 0
+  - 1
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Critical heal",0,1]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Diligence
+  - 0
+  - 5
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Diligence",0,5]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Gifts of life
+  - 0
+  - 2
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Gifts of life",0,2]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Gifts of life
+  - 0
+  - 4
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Gifts of life",0,4]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Gifts of life
+  - 0
+  - 6
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Gifts of life",0,6]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Healing touch
+  - 0
+  - 1
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Healing touch",0,1]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Hope
+  - 0
+  - 4
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Hope",0,4]'
+- at:
+  - '["classes","Cleric archetypes","Healer"]'
+  - feature
+  - Power of light
+  - 0
+  - 3
+  id: '["[\"classes\",\"Cleric archetypes\",\"Healer\"]","feature","Power of light",0,3]'
+- at:
+  - '["classes","Cleric archetypes","Oathspeaker"]'
+  - feature
+  - Aspect of the oaths
+  - 0
+  - 6
+  id: '["[\"classes\",\"Cleric archetypes\",\"Oathspeaker\"]","feature","Aspect of the oaths",0,6]'
+- at:
+  - '["classes","Cleric archetypes","Oathspeaker"]'
+  - feature
+  - Banish
+  - 0
+  - 3
+  id: '["[\"classes\",\"Cleric archetypes\",\"Oathspeaker\"]","feature","Banish",0,3]'
+- at:
+  - '["classes","Cleric archetypes","Oathspeaker"]'
+  - feature
+  - Extra spell slot
+  - 0
+  - 2
+  id: '["[\"classes\",\"Cleric archetypes\",\"Oathspeaker\"]","feature","Extra spell slot",0,2]'
+- at:
+  - '["classes","Cleric archetypes","Oathspeaker"]'
+  - feature
+  - Knowledge of the oaths
+  - 0
+  - 1
+  id: '["[\"classes\",\"Cleric archetypes\",\"Oathspeaker\"]","feature","Knowledge of the oaths",0,1]'
+- at:
+  - '["classes","Cleric archetypes","Oathspeaker"]'
+  - feature
+  - Oppose
+  - 0
+  - 6
+  id: '["[\"classes\",\"Cleric archetypes\",\"Oathspeaker\"]","feature","Oppose",0,6]'
+- at:
+  - '["classes","Cleric archetypes","Oathspeaker"]'
+  - feature
+  - Read the lore
+  - 0
+  - 5
+  id: '["[\"classes\",\"Cleric archetypes\",\"Oathspeaker\"]","feature","Read the lore",0,5]'
+- at:
+  - '["classes","Cleric archetypes","Oathspeaker"]'
+  - feature
+  - Sacred power
+  - 0
+  - 4
+  id: '["[\"classes\",\"Cleric archetypes\",\"Oathspeaker\"]","feature","Sacred power",0,4]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Divine power
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Divine power",0,7]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Divine protection
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Divine protection",0,7]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Paladin oath
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin oath",0,7]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Paladin power II
+  - 0
+  - 9
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin power II",0,9]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Paladin power III
+  - 0
+  - 11
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin power III",0,11]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Paladin power
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin power",0,7]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Paladin traits II
+  - 0
+  - 10
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin traits II",0,10]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Paladin traits III
+  - 0
+  - 11
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin traits III",0,11]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Paladin traits
+  - 0
+  - 8
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Paladin traits",0,8]'
+- at:
+  - '["classes","Cleric archetypes","Paladin"]'
+  - feature
+  - Slay evil
+  - 0
+  - 12
+  id: '["[\"classes\",\"Cleric archetypes\",\"Paladin\"]","feature","Slay evil",0,12]'
+- at:
+  - '["classes","Cleric archetypes","Pilgrim"]'
+  - feature
+  - Blessed tools
+  - 0
+  - 2
+  id: '["[\"classes\",\"Cleric archetypes\",\"Pilgrim\"]","feature","Blessed tools",0,2]'
+- at:
+  - '["classes","Cleric archetypes","Pilgrim"]'
+  - feature
+  - Circle of runes
+  - 0
+  - 4
+  id: '["[\"classes\",\"Cleric archetypes\",\"Pilgrim\"]","feature","Circle of runes",0,4]'
+- at:
+  - '["classes","Cleric archetypes","Pilgrim"]'
+  - feature
+  - Extra rest dice
+  - 0
+  - 1
+  id: '["[\"classes\",\"Cleric archetypes\",\"Pilgrim\"]","feature","Extra rest dice",0,1]'
+- at:
+  - '["classes","Cleric archetypes","Pilgrim"]'
+  - feature
+  - Greater blessings
+  - 0
+  - 1
+  id: '["[\"classes\",\"Cleric archetypes\",\"Pilgrim\"]","feature","Greater blessings",0,1]'
+- at:
+  - '["classes","Cleric archetypes","Pilgrim"]'
+  - feature
+  - In search of
+  - 0
+  - 1
+  id: '["[\"classes\",\"Cleric archetypes\",\"Pilgrim\"]","feature","In search of",0,1]'
+- at:
+  - '["classes","Cleric archetypes","Pilgrim"]'
+  - feature
+  - The lost runes
+  - 0
+  - 6
+  id: '["[\"classes\",\"Cleric archetypes\",\"Pilgrim\"]","feature","The lost runes",0,6]'
+- at:
+  - '["classes","Cleric archetypes","Pilgrim"]'
+  - feature
+  - Ward of protection
+  - 0
+  - 3
+  id: '["[\"classes\",\"Cleric archetypes\",\"Pilgrim\"]","feature","Ward of protection",0,3]'
+- at:
+  - '["classes","Cleric archetypes","Templar"]'
+  - feature
+  - Favored spells
+  - 0
+  - 3
+  id: '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Favored spells",0,3]'
+- at:
+  - '["classes","Cleric archetypes","Templar"]'
+  - feature
+  - Martial training
+  - 0
+  - 1
+  id: '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Martial training",0,1]'
+- at:
+  - '["classes","Cleric archetypes","Templar"]'
+  - feature
+  - Might
+  - 0
+  - 2
+  id: '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Might",0,2]'
+- at:
+  - '["classes","Cleric archetypes","Templar"]'
+  - feature
+  - Oath-bearer
+  - 0
+  - 6
+  id: '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Oath-bearer",0,6]'
+- at:
+  - '["classes","Cleric archetypes","Templar"]'
+  - feature
+  - Templar blessing
+  - 0
+  - 4
+  id: '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Templar blessing",0,4]'
+- at:
+  - '["classes","Cleric archetypes","Templar"]'
+  - feature
+  - Templar traits
+  - 0
+  - 5
+  id: '["[\"classes\",\"Cleric archetypes\",\"Templar\"]","feature","Templar traits",0,5]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - Aura of light
+  - 0
+  - 12
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","Aura of light",0,12]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - Channel divinity
+  - 0
+  - 9
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","Channel divinity",0,9]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - Expanded white arcana
+  - 0
+  - 11
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","Expanded white arcana",0,11]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - Extra spells known
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","Extra spells known",0,7]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - Light mana
+  - 0
+  - 8
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","Light mana",0,8]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - Sacred power
+  - 0
+  - 10
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","Sacred power",0,10]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - Traits of light
+  - 0
+  - 8
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","Traits of light",0,8]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - White arcana spell slots
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","White arcana spell slots",0,7]'
+- at:
+  - '["classes","Cleric archetypes","White priest"]'
+  - feature
+  - White arcana
+  - 0
+  - 7
+  id: '["[\"classes\",\"Cleric archetypes\",\"White priest\"]","feature","White arcana",0,7]'

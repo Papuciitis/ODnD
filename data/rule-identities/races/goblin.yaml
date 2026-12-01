@@ -1,0 +1,81 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - races
+  - ''
+  - Goblin
+  id: '["races","","Goblin"]'
+nodes:
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Beyond reason
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Beyond
+    reason",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Big eyes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Big
+    eyes",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Civilized
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Civilized",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Clawed
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Clawed",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Punching bag
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Punching
+    bag",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Tag along
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Tag
+    along",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Tantrum
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Tantrum",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Twitchy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Twitchy",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+  - Underling
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Goblin\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor goblin traits\\\",0]\",\"choice\",\"minitrait_list\"]","Underling",0]'
+- at:
+  - '["[\"races\",\"\",\"Goblin\"]","trait","Minor goblin traits",0]'
+  - choice
+  - minitrait_list
+  id: '["[\"[\\\"races\\\",\\\"\\\",\\\"Goblin\\\"]\",\"trait\",\"Minor goblin traits\",0]","choice","minitrait_list"]'
+- at:
+  - '["races","","Goblin"]'
+  - ability
+  - 0
+  id: '["[\"races\",\"\",\"Goblin\"]","ability",0]'
+- at:
+  - '["races","","Goblin"]'
+  - trait
+  - Hopeless
+  - 0
+  id: '["[\"races\",\"\",\"Goblin\"]","trait","Hopeless",0]'
+- at:
+  - '["races","","Goblin"]'
+  - trait
+  - Minor goblin traits
+  - 0
+  id: '["[\"races\",\"\",\"Goblin\"]","trait","Minor goblin traits",0]'

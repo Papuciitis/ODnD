@@ -1,0 +1,75 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - spells
+  - Oath cantrips
+  - Bless
+  id: '["spells","Oath cantrips","Bless"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Bolster
+  id: '["spells","Oath cantrips","Bolster"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Chant
+  id: '["spells","Oath cantrips","Chant"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Cleanse
+  id: '["spells","Oath cantrips","Cleanse"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Condemn
+  id: '["spells","Oath cantrips","Condemn"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Guidance
+  id: '["spells","Oath cantrips","Guidance"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Strike true
+  id: '["spells","Oath cantrips","Strike true"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Purifying fire
+  id: '["spells","Oath cantrips","Purifying fire"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Saving grace
+  id: '["spells","Oath cantrips","Saving grace"]'
+- at:
+  - spells
+  - Oath cantrips
+  - Votive Gem
+  id: '["spells","Oath cantrips","Votive Gem"]'
+nodes:
+- at: '["spells","Oath cantrips","Bolster"]:upgrades'
+  id: '["spells","Oath cantrips","Bolster"]:upgrades'
+- at: '["spells","Oath cantrips","Chant"]:upgrades'
+  id: '["spells","Oath cantrips","Chant"]:upgrades'
+- at: '["spells","Oath cantrips","Condemn"]:upgrade:0'
+  id: '["spells","Oath cantrips","Condemn"]:upgrade:0'
+- at: '["spells","Oath cantrips","Condemn"]:upgrade:1'
+  id: '["spells","Oath cantrips","Condemn"]:upgrade:1'
+- at: '["spells","Oath cantrips","Condemn"]:upgrade:2'
+  id: '["spells","Oath cantrips","Condemn"]:upgrade:2'
+- at: '["spells","Oath cantrips","Condemn"]:upgrade:3'
+  id: '["spells","Oath cantrips","Condemn"]:upgrade:3'
+- at: '["spells","Oath cantrips","Condemn"]:upgrades'
+  id: '["spells","Oath cantrips","Condemn"]:upgrades'
+- at: '["spells","Oath cantrips","Purifying fire"]:upgrades'
+  id: '["spells","Oath cantrips","Purifying fire"]:upgrades'
+- at: '["spells","Oath cantrips","Strike true"]:upgrades'
+  id: '["spells","Oath cantrips","Strike true"]:upgrades'
+- at: '["spells","Oath cantrips","Votive Gem"]:upgrades'
+  id: '["spells","Oath cantrips","Votive Gem"]:upgrades'

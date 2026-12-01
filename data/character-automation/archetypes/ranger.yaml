@@ -1,5 +1,4 @@
-# Character mechanics; see docs/character-automation.md.
-# Choice keys and option IDs are persistent save identifiers; do not rename them.
+# Character mechanics; existing source and choice IDs are permanent.
 version: 1
 rules:
 - entry:
@@ -96,3 +95,59 @@ rules:
           - crumbling-environment
       effects:
         rollBonus: 2
+- entry:
+  - classes
+  - Ranger archetypes
+  - Bounty hunter
+  feature: Experience
+  level: 4
+  group: Choose features
+  option: proficiency with skill of choice and 1 language of choice
+  mechanics:
+    choices:
+    - key: skills
+      label: Skill proficiency
+      type: skill
+      rankBelow: 1
+    - key: language
+      label: Language
+      type: text
+    effects:
+    - target: skills
+      choice: skills
+      amount: 1
+    - target: proficiencies.languages
+      choice: language
+- entry:
+  - classes
+  - Ranger archetypes
+  - Bounty hunter
+  feature: Experience
+  level: 4
+  group: Choose features
+  option: proficiency with 1 weapon group of choice
+  mechanics:
+    choices:
+    - key: weapon-groups
+      label: Weapon group
+      type: weapon-group
+    effects:
+    - target: weaponGroups
+      choice: weapon-groups
+- entry:
+  - classes
+  - Ranger archetypes
+  - Bounty hunter
+  feature: Experience
+  level: 4
+  group: Choose features
+  option: proficiency with 1 tool of choice and a +1 bonus to that tools checks
+  mechanics:
+    choices:
+    - key: tool
+      label: Tool proficiency and +1 to its checks
+      type: text
+    effects:
+    - target: proficiencies.tools
+      choice: tool
+      suffix: ' (+1 to checks)'

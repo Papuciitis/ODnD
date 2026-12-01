@@ -290,7 +290,6 @@
   add("Rogue", "Cunning", "Daring fool", {abilities: {wis: -1}});
   add("Rogue", "Cunning", "Play dumb", {abilities: {int: 1}});
   add("Rogue", "Cunning", "Swift on your feet", {speed: 5});
-  add("Sorcerer", "Innate magic", "Arcane intuition", {abilities: {str: -1}, skillBonuses: {Arcana: 1}});
   add("Sorcerer", "Innate magic", "Blood-infused", {abilities: {con: 1}, skillBonuses: {Medicine: 1}, initiative: 1});
   add("Sorcerer", "Innate magic", "Determination", {hpFlat: -2});
   add("Sorcerer", "Innate magic", "Elder blood", {restDice: 1});

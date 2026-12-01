@@ -1,0 +1,10 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Additional class features
+  - Occultist ritual options
+  id: '["classes","Additional class features","Occultist ritual options"]'
+nodes: []

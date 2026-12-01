@@ -1,0 +1,1379 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Base class
+  - Monk
+  id: '["classes","Base class","Monk"]'
+- at:
+  - classes
+  - Monk archetypes
+  - Martial artist
+  id: '["classes","Monk archetypes","Martial artist"]'
+- at:
+  - classes
+  - Monk archetypes
+  - Disciple
+  id: '["classes","Monk archetypes","Disciple"]'
+- at:
+  - classes
+  - Monk archetypes
+  - Brawler
+  id: '["classes","Monk archetypes","Brawler"]'
+- at:
+  - classes
+  - Monk archetypes
+  - Hex warrior
+  id: '["classes","Monk archetypes","Hex warrior"]'
+- at:
+  - classes
+  - Monk archetypes
+  - Ki channeler
+  id: '["classes","Monk archetypes","Ki channeler"]'
+- at:
+  - classes
+  - Monk archetypes
+  - Ascendant
+  id: '["classes","Monk archetypes","Ascendant"]'
+- at:
+  - classes
+  - Monk archetypes
+  - Sensei
+  id: '["classes","Monk archetypes","Sensei"]'
+- at:
+  - classes
+  - Monk archetypes
+  - Adversary
+  id: '["classes","Monk archetypes","Adversary"]'
+nodes:
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+  - Armor training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Monk training\\\",0,3]\",\"choice\",\"Choose features\"]","Armor
+    training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+  - Empty vessel method
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Monk training\\\",0,3]\",\"choice\",\"Choose features\"]","Empty
+    vessel method",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+  - Esoteric knowledge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Monk training\\\",0,3]\",\"choice\",\"Choose features\"]","Esoteric
+    knowledge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+  - Martial training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Monk training\\\",0,3]\",\"choice\",\"Choose features\"]","Martial
+    training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+  - Shifting step discipline
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Monk training\\\",0,3]\",\"choice\",\"Choose features\"]","Shifting
+    step discipline",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+  - Strength training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Monk training\\\",0,3]\",\"choice\",\"Choose features\"]","Strength
+    training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+  - Tempered endurance
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Monk training\\\",0,3]\",\"choice\",\"Choose features\"]","Tempered
+    endurance",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+  - Twin fangs training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Monk training\\\",0,3]\",\"choice\",\"Choose features\"]","Twin
+    fangs training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Blind oracle
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Blind oracle",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Crossroads watcher
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Crossroads watcher",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Dark teachings
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Dark teachings",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Devotion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Devotion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Eternal pupil
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Eternal pupil",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Healers gift
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Healers gift",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Hex discipline
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Hex discipline",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Moon worship
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Moon worship",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Mystic warrior
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Mystic warrior",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Sun worship
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Sun worship",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Thunder-father worship
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Thunder-father worship",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Tonal arts
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Tonal arts",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Trained fist
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Trained fist",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Warding aura
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Warding aura",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Way of combat
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Way of combat",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Way of fire
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Way of fire",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Way of iron
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Way of iron",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Way of the mountain
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Way of the mountain",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+  - Way of wind
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Monk\\\\\\\"]\\\",\\\"feature\\\",\\\"Pursuant of the ways\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Way of wind",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Dark flurry\",0,9]","choice","Choose features"]'
+  - Blinking flurry
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark flurry\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Blinking flurry",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Dark flurry\",0,9]","choice","Choose features"]'
+  - Destructive resonance
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark flurry\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Destructive resonance",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Dark flurry\",0,9]","choice","Choose features"]'
+  - Explosive fists
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark flurry\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Explosive fists",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Dark flurry\",0,9]","choice","Choose features"]'
+  - Thunderous onslaught method
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Dark flurry\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Thunderous onslaught method",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Delve further\",0,11]","choice","Upgrade list"]'
+  - '1 extra: Monk training'
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Delve further\\\",0,11]\",\"choice\",\"Upgrade
+    list\"]","1 extra: Monk training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Delve further\",0,11]","choice","Upgrade list"]'
+  - '1 extra: Pursuant of the ways'
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Delve further\\\",0,11]\",\"choice\",\"Upgrade
+    list\"]","1 extra: Pursuant of the ways",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Forbidden art\",0,8]","choice","Choose features"]'
+  - Dimworld access
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Forbidden art\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Dimworld access",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Forbidden art\",0,8]","choice","Choose features"]'
+  - Eldritch communion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Forbidden art\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Eldritch communion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Forbidden art\",0,8]","choice","Choose features"]'
+  - False time witness
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Forbidden art\\\",0,8]\",\"choice\",\"Choose
+    features\"]","False time witness",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Forbidden art\",0,8]","choice","Choose features"]'
+  - Hemomantic transgression
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Forbidden art\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Hemomantic transgression",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Forbidden art\",0,8]","choice","Choose features"]'
+  - Ley line parasitism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Adversary\\\\\\\"]\\\",\\\"feature\\\",\\\"Forbidden art\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Ley line parasitism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Chosen method\",0,9]","choice","Choose features"]'
+  - Chosen element
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Chosen method\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Chosen element",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Chosen method\",0,9]","choice","Choose features"]'
+  - Chosen magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Chosen method\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Chosen magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Chosen method\",0,9]","choice","Choose features"]'
+  - Chosen weapon
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Chosen method\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Chosen weapon",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Finished path\",0,10]","choice","Choose features"]'
+  - Aether-step -> Aether-walk
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Finished path\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Aether-step -> Aether-walk",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Finished path\",0,10]","choice","Choose features"]'
+  - Ascended form -> Perfected form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Finished path\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Ascended form -> Perfected form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Finished path\",0,10]","choice","Choose features"]'
+  - Awakened to magic -> Magical lucidity
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Finished path\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Awakened to magic -> Magical lucidity",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Finished path\",0,10]","choice","Choose features"]'
+  - Immense soul -> Greater soul
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Finished path\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Immense soul -> Greater soul",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Finished path\",0,10]","choice","Choose features"]'
+  - Mastered flow -> Perfected flow
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Finished path\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Mastered flow -> Perfected flow",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Finished path\",0,10]","choice","Choose features"]'
+  - Psychic aura -> Psychic domain
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Finished path\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Psychic aura -> Psychic domain",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Higher path\",0,7]","choice","Choose features"]'
+  - Aether-step
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Higher path\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Aether-step",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Higher path\",0,7]","choice","Choose features"]'
+  - Ascended form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Higher path\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Ascended form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Higher path\",0,7]","choice","Choose features"]'
+  - Awakened to magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Higher path\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Awakened to magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Higher path\",0,7]","choice","Choose features"]'
+  - Immense soul
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Higher path\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Immense soul",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Higher path\",0,7]","choice","Choose features"]'
+  - Mastered flow
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Higher path\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Mastered flow",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Higher path\",0,7]","choice","Choose features"]'
+  - Psychic aura
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ascendant\\\\\\\"]\\\",\\\"feature\\\",\\\"Higher path\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Psychic aura",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+  - Armored brawler
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Brawler\\\\\\\"]\\\",\\\"feature\\\",\\\"Brawler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Armored brawler",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+  - Catch projectile
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Brawler\\\\\\\"]\\\",\\\"feature\\\",\\\"Brawler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Catch projectile",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+  - Critical power attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Brawler\\\\\\\"]\\\",\\\"feature\\\",\\\"Brawler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Critical power attack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+  - Fists of steel
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Brawler\\\\\\\"]\\\",\\\"feature\\\",\\\"Brawler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Fists of steel",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+  - Hardened
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Brawler\\\\\\\"]\\\",\\\"feature\\\",\\\"Brawler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Hardened",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+  - Leaping power attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Brawler\\\\\\\"]\\\",\\\"feature\\\",\\\"Brawler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Leaping power attack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+  - Musclebound
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Brawler\\\\\\\"]\\\",\\\"feature\\\",\\\"Brawler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Musclebound",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+  - Raw power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Brawler\\\\\\\"]\\\",\\\"feature\\\",\\\"Brawler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Raw power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Disciple\\\"]\",\"feature\",\"Disciple insights\",0,6]","choice","Choose features"]'
+  - Calm mind
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Disciple\\\\\\\"]\\\",\\\"feature\\\",\\\"Disciple insights\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Calm mind",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Disciple\\\"]\",\"feature\",\"Disciple insights\",0,6]","choice","Choose features"]'
+  - Cantrip secrets
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Disciple\\\\\\\"]\\\",\\\"feature\\\",\\\"Disciple insights\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Cantrip secrets",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Disciple\\\"]\",\"feature\",\"Disciple insights\",0,6]","choice","Choose features"]'
+  - Fists of power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Disciple\\\\\\\"]\\\",\\\"feature\\\",\\\"Disciple insights\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Fists of power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Disciple\\\"]\",\"feature\",\"Disciple insights\",0,6]","choice","Choose features"]'
+  - Listen to ley lines
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Disciple\\\\\\\"]\\\",\\\"feature\\\",\\\"Disciple insights\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Listen to ley lines",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Disciple\\\"]\",\"feature\",\"Disciple insights\",0,6]","choice","Choose features"]'
+  - Mystical magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Disciple\\\\\\\"]\\\",\\\"feature\\\",\\\"Disciple insights\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Mystical magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Disciple\\\"]\",\"feature\",\"Disciple insights\",0,6]","choice","Choose features"]'
+  - Oath magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Disciple\\\\\\\"]\\\",\\\"feature\\\",\\\"Disciple insights\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Oath magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Disciple\\\"]\",\"feature\",\"Disciple insights\",0,6]","choice","Choose features"]'
+  - Rites of the dead
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Disciple\\\\\\\"]\\\",\\\"feature\\\",\\\"Disciple insights\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Rites of the dead",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Channel Ether II
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Channel Ether II",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Channel Ether
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Channel Ether",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Elemental Ki
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Elemental Ki",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Empowered awareness
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Empowered awareness",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ether binding
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ether binding",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ether walker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ether walker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Force etherjump
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Force etherjump",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Greater Ki transmutation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Greater Ki transmutation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Harmonious strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Harmonious strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Hypersonic fist
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Hypersonic fist",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Indomitable hands
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Indomitable hands",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki acceleration
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki acceleration",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki attunement
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki attunement",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki blast
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki blast",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki blocking
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki blocking",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki circulation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki circulation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki enchantment
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki enchantment",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki enervation teaching
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki enervation teaching",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki fist
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki fist",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki flurry
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki flurry",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki projection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki projection",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki push
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki push",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki redirection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki redirection",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki reserves
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki reserves",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki restoration
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki restoration",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki rune
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki rune",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki saturation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki saturation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki shielding
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki shielding",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki vitality
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki vitality",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Ki-link
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Ki-link",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Manifesting
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Manifesting",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Siphon auras
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Siphon auras",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Spirit archer
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Spirit archer",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Transformed eyes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Transformed eyes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+  - Transmute Ki
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"KI powers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Transmute Ki",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki powers II\",0,5]","choice","Choose features"]'
+  - Enhanced meditation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"Ki powers II\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Enhanced meditation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki powers II\",0,5]","choice","Choose features"]'
+  - Extra ki points
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"Ki powers II\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Extra ki points",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki powers II\",0,5]","choice","Choose features"]'
+  - Ki master
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"Ki powers II\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Ki master",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki secrets\",0,6]","choice","Choose features"]'
+  - Harmonic speed
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"Ki secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Harmonic speed",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki secrets\",0,6]","choice","Choose features"]'
+  - Ki boost
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"Ki secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Ki boost",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki secrets\",0,6]","choice","Choose features"]'
+  - Ki magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"Ki secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Ki magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki secrets\",0,6]","choice","Choose features"]'
+  - Supernatural lifeforce
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Ki channeler\\\\\\\"]\\\",\\\"feature\\\",\\\"Ki secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Supernatural lifeforce",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Art of the knee
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Art of the knee",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Blade dance
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Blade dance",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Block mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Block mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Cleansing method
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Cleansing method",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Defensive mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Defensive mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Endurance training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Endurance training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Instinctive combat
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Instinctive combat",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Leaping strikes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Leaping strikes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Lightning strikes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Lightning strikes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Robed warrior
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Robed warrior",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Salvo attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Salvo attack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Tool weapon mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Tool weapon mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Wall-runner
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Wall-runner",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Way of the fist
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Way of the fist",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Weapon art
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Weapon art",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+  - Wind-walker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Martial artist\\\\\\\"]\\\",\\\"feature\\\",\\\"Martial techniques\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Wind-walker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master defence\",0,10]","choice","Choose features"]'
+  - Armored sensei
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master defence\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Armored sensei",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master defence\",0,10]","choice","Choose features"]'
+  - Master duelist
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master defence\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Master duelist",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master defence\",0,10]","choice","Choose features"]'
+  - Warded trick
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master defence\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Warded trick",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+  - Blademaster
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master of an art\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Blademaster",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+  - Dagger-whisperer
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master of an art\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Dagger-whisperer",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+  - Dragon sage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master of an art\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Dragon sage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+  - Leaping lord
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master of an art\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Leaping lord",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+  - Sage-teacher
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master of an art\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Sage-teacher",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+  - Sanguine Sage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master of an art\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Sanguine Sage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+  - Tonal master
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master of an art\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Tonal master",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+  - Unarmed teacher
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Monk archetypes\\\\\\\",\\\\\\\"Sensei\\\\\\\"]\\\",\\\"feature\\\",\\\"Master of an art\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Unarmed teacher",0]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Monk\"]","feature","Monk training",0,3]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Monk training\",0,3]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Monk\"]","feature","Pursuant of the ways",0,1]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Monk\\\"]\",\"feature\",\"Pursuant of the ways\",0,1]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Dark flurry",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Dark flurry\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Delve further",0,11]'
+  - choice
+  - Upgrade list
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Delve further\",0,11]","choice","Upgrade list"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Forbidden art",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Adversary\\\"]\",\"feature\",\"Forbidden art\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Chosen method",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Chosen method\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Finished path",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Finished path\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Higher path",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ascendant\\\"]\",\"feature\",\"Higher path\",0,7]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Brawler\"]","feature","Brawler traits",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Brawler\\\"]\",\"feature\",\"Brawler traits\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Disciple\"]","feature","Disciple insights",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Disciple\\\"]\",\"feature\",\"Disciple insights\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Ki channeler\"]","feature","KI powers",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"KI powers\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Ki channeler\"]","feature","Ki powers II",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki powers II\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Ki channeler\"]","feature","Ki secrets",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Ki channeler\\\"]\",\"feature\",\"Ki secrets\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Martial artist\"]","feature","Martial techniques",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Martial artist\\\"]\",\"feature\",\"Martial techniques\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Master defence",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master defence\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Master of an art",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Monk archetypes\\\",\\\"Sensei\\\"]\",\"feature\",\"Master of an art\",0,7]","choice","Choose features"]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 11
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Ability score improvement",0,11]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 12
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Ability score improvement",0,12]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Ability score improvement",0,2]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 5
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Ability score improvement",0,5]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 6
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Ability score improvement",0,6]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 8
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Ability score improvement",0,8]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 9
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Ability score improvement",0,9]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Enlightenment
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Enlightenment",0,3]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Extra rest dice
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Extra rest dice",0,1]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Flow
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Flow",0,2]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Flurry
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Flurry",0,1]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Major archetype
+  - 0
+  - 7
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Major archetype",0,7]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Meditation
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Meditation",0,2]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Minor archetype
+  - 0
+  - 4
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Minor archetype",0,4]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Monk training
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Monk training",0,3]'
+- at:
+  - '["classes","Base class","Monk"]'
+  - feature
+  - Pursuant of the ways
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Monk\"]","feature","Pursuant of the ways",0,1]'
+- at:
+  - '["classes","Monk archetypes","Adversary"]'
+  - feature
+  - Dark flurry
+  - 0
+  - 9
+  id: '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Dark flurry",0,9]'
+- at:
+  - '["classes","Monk archetypes","Adversary"]'
+  - feature
+  - Darkened path
+  - 0
+  - 7
+  id: '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Darkened path",0,7]'
+- at:
+  - '["classes","Monk archetypes","Adversary"]'
+  - feature
+  - Delve further
+  - 0
+  - 11
+  id: '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Delve further",0,11]'
+- at:
+  - '["classes","Monk archetypes","Adversary"]'
+  - feature
+  - Flurry unlocked
+  - 0
+  - 9
+  id: '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Flurry unlocked",0,9]'
+- at:
+  - '["classes","Monk archetypes","Adversary"]'
+  - feature
+  - Forbidden art
+  - 0
+  - 8
+  id: '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Forbidden art",0,8]'
+- at:
+  - '["classes","Monk archetypes","Adversary"]'
+  - feature
+  - Forsake enlightenment
+  - 0
+  - 10
+  id: '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Forsake enlightenment",0,10]'
+- at:
+  - '["classes","Monk archetypes","Adversary"]'
+  - feature
+  - Immortal master
+  - 0
+  - 12
+  id: '["[\"classes\",\"Monk archetypes\",\"Adversary\"]","feature","Immortal master",0,12]'
+- at:
+  - '["classes","Monk archetypes","Ascendant"]'
+  - feature
+  - Chosen method
+  - 0
+  - 9
+  id: '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Chosen method",0,9]'
+- at:
+  - '["classes","Monk archetypes","Ascendant"]'
+  - feature
+  - Clear spirit
+  - 0
+  - 11
+  id: '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Clear spirit",0,11]'
+- at:
+  - '["classes","Monk archetypes","Ascendant"]'
+  - feature
+  - Final teaching
+  - 0
+  - 12
+  id: '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Final teaching",0,12]'
+- at:
+  - '["classes","Monk archetypes","Ascendant"]'
+  - feature
+  - Finished path
+  - 0
+  - 10
+  id: '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Finished path",0,10]'
+- at:
+  - '["classes","Monk archetypes","Ascendant"]'
+  - feature
+  - Higher form
+  - 0
+  - 8
+  id: '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Higher form",0,8]'
+- at:
+  - '["classes","Monk archetypes","Ascendant"]'
+  - feature
+  - Higher path
+  - 0
+  - 7
+  id: '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","Higher path",0,7]'
+- at:
+  - '["classes","Monk archetypes","Ascendant"]'
+  - feature
+  - True Enlightenment
+  - 0
+  - 7
+  id: '["[\"classes\",\"Monk archetypes\",\"Ascendant\"]","feature","True Enlightenment",0,7]'
+- at:
+  - '["classes","Monk archetypes","Brawler"]'
+  - feature
+  - Brawler traits
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Brawler\"]","feature","Brawler traits",0,5]'
+- at:
+  - '["classes","Monk archetypes","Brawler"]'
+  - feature
+  - Brawlers strength
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Brawler\"]","feature","Brawlers strength",0,6]'
+- at:
+  - '["classes","Monk archetypes","Brawler"]'
+  - feature
+  - Critical flurry
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Brawler\"]","feature","Critical flurry",0,5]'
+- at:
+  - '["classes","Monk archetypes","Brawler"]'
+  - feature
+  - Extra brawler trait
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Brawler\"]","feature","Extra brawler trait",0,6]'
+- at:
+  - '["classes","Monk archetypes","Brawler"]'
+  - feature
+  - Power attack
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Brawler\"]","feature","Power attack",0,5]'
+- at:
+  - '["classes","Monk archetypes","Brawler"]'
+  - feature
+  - Raw flurry
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Brawler\"]","feature","Raw flurry",0,6]'
+- at:
+  - '["classes","Monk archetypes","Disciple"]'
+  - feature
+  - Disciple cantrip
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Disciple\"]","feature","Disciple cantrip",0,5]'
+- at:
+  - '["classes","Monk archetypes","Disciple"]'
+  - feature
+  - Disciple insights
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Disciple\"]","feature","Disciple insights",0,6]'
+- at:
+  - '["classes","Monk archetypes","Disciple"]'
+  - feature
+  - Inner strength
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Disciple\"]","feature","Inner strength",0,5]'
+- at:
+  - '["classes","Monk archetypes","Disciple"]'
+  - feature
+  - Sense aura
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Disciple\"]","feature","Sense aura",0,5]'
+- at:
+  - '["classes","Monk archetypes","Disciple"]'
+  - feature
+  - Unlock chakras
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Disciple\"]","feature","Unlock chakras",0,6]'
+- at:
+  - '["classes","Monk archetypes","Hex warrior"]'
+  - feature
+  - Extra feat
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Hex warrior\"]","feature","Extra feat",0,5]'
+- at:
+  - '["classes","Monk archetypes","Hex warrior"]'
+  - feature
+  - Hex secrets
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Hex warrior\"]","feature","Hex secrets",0,6]'
+- at:
+  - '["classes","Monk archetypes","Hex warrior"]'
+  - feature
+  - Hex warrior I
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Hex warrior\"]","feature","Hex warrior I",0,5]'
+- at:
+  - '["classes","Monk archetypes","Hex warrior"]'
+  - feature
+  - Hex warrior II
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Hex warrior\"]","feature","Hex warrior II",0,6]'
+- at:
+  - '["classes","Monk archetypes","Ki channeler"]'
+  - feature
+  - Channel KI
+  - 0
+  - 4
+  id: '["[\"classes\",\"Monk archetypes\",\"Ki channeler\"]","feature","Channel KI",0,4]'
+- at:
+  - '["classes","Monk archetypes","Ki channeler"]'
+  - feature
+  - KI powers
+  - 0
+  - 4
+  id: '["[\"classes\",\"Monk archetypes\",\"Ki channeler\"]","feature","KI powers",0,4]'
+- at:
+  - '["classes","Monk archetypes","Ki channeler"]'
+  - feature
+  - Ki powers II
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Ki channeler\"]","feature","Ki powers II",0,5]'
+- at:
+  - '["classes","Monk archetypes","Ki channeler"]'
+  - feature
+  - Ki powers III
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Ki channeler\"]","feature","Ki powers III",0,6]'
+- at:
+  - '["classes","Monk archetypes","Ki channeler"]'
+  - feature
+  - Ki secrets
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Ki channeler\"]","feature","Ki secrets",0,6]'
+- at:
+  - '["classes","Monk archetypes","Martial artist"]'
+  - feature
+  - Expanded martial arts
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Martial artist\"]","feature","Expanded martial arts",0,6]'
+- at:
+  - '["classes","Monk archetypes","Martial artist"]'
+  - feature
+  - Greater flurry
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Martial artist\"]","feature","Greater flurry",0,5]'
+- at:
+  - '["classes","Monk archetypes","Martial artist"]'
+  - feature
+  - Martial techniques
+  - 0
+  - 5
+  id: '["[\"classes\",\"Monk archetypes\",\"Martial artist\"]","feature","Martial techniques",0,5]'
+- at:
+  - '["classes","Monk archetypes","Martial artist"]'
+  - feature
+  - Mastered form
+  - 0
+  - 6
+  id: '["[\"classes\",\"Monk archetypes\",\"Martial artist\"]","feature","Mastered form",0,6]'
+- at:
+  - '["classes","Monk archetypes","Sensei"]'
+  - feature
+  - Extra rest dice
+  - 0
+  - 8
+  id: '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Extra rest dice",0,8]'
+- at:
+  - '["classes","Monk archetypes","Sensei"]'
+  - feature
+  - Heightened senses
+  - 0
+  - 7
+  id: '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Heightened senses",0,7]'
+- at:
+  - '["classes","Monk archetypes","Sensei"]'
+  - feature
+  - Master defence
+  - 0
+  - 10
+  id: '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Master defence",0,10]'
+- at:
+  - '["classes","Monk archetypes","Sensei"]'
+  - feature
+  - Master of 2 arts
+  - 0
+  - 9
+  id: '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Master of 2 arts",0,9]'
+- at:
+  - '["classes","Monk archetypes","Sensei"]'
+  - feature
+  - Master of an art
+  - 0
+  - 7
+  id: '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Master of an art",0,7]'
+- at:
+  - '["classes","Monk archetypes","Sensei"]'
+  - feature
+  - Perfected art II
+  - 0
+  - 12
+  id: '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Perfected art II",0,12]'
+- at:
+  - '["classes","Monk archetypes","Sensei"]'
+  - feature
+  - Perfected art
+  - 0
+  - 11
+  id: '["[\"classes\",\"Monk archetypes\",\"Sensei\"]","feature","Perfected art",0,11]'

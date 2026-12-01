@@ -1,0 +1,867 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Base class
+  - Druid
+  id: '["classes","Base class","Druid"]'
+- at:
+  - classes
+  - Druid archetypes
+  - Pyromancer
+  id: '["classes","Druid archetypes","Pyromancer"]'
+- at:
+  - classes
+  - Druid archetypes
+  - Seer
+  id: '["classes","Druid archetypes","Seer"]'
+- at:
+  - classes
+  - Druid archetypes
+  - Wildshaper
+  id: '["classes","Druid archetypes","Wildshaper"]'
+nodes:
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+  - Gain darkvision at a range of 120 feet or extend it by 120 feet
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Gain darkvision at a range of 120 feet or extend it by 120 feet",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+  - Gain enhanced scent, your checks involving smell gain advantage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Gain enhanced scent, your checks involving smell gain advantage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+  - Gain proficiency with Arcana
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with Arcana",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+  - Gain proficiency with Religion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with Religion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+  - Gain proficiency with a weapon of choice
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with a weapon of choice",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+  - Gain proficiency with light armor
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with light armor",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+  - Increase the number of uses of Bestow insight by 1
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Increase the number of uses of Bestow insight by 1",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+  - Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+  - Gain darkvision at a range of 120 feet or extend it by 120 feet
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Gain darkvision at a range of 120 feet or extend it by 120 feet",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+  - Gain enhanced scent, your checks involving smell gain advantage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Gain enhanced scent, your checks involving smell gain advantage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+  - Gain proficiency with Arcana
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with Arcana",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+  - Gain proficiency with Religion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with Religion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+  - Gain proficiency with a weapon of choice
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with a weapon of choice",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+  - Gain proficiency with light armor
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with light armor",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+  - Increase the number of uses of Bestow insight by 1
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Increase the number of uses of Bestow insight by 1",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+  - Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+  - Gain darkvision at a range of 120 feet or extend it by 120 feet
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Gain darkvision at a range of 120 feet or extend it by 120 feet",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+  - Gain enhanced scent, your checks involving smell gain advantage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Gain enhanced scent, your checks involving smell gain advantage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+  - Gain proficiency with Arcana
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with Arcana",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+  - Gain proficiency with Religion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with Religion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+  - Gain proficiency with a weapon of choice
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with a weapon of choice",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+  - Gain proficiency with light armor
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Gain proficiency with light armor",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+  - Increase the number of uses of Bestow insight by 1
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Increase the number of uses of Bestow insight by 1",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+  - Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Ability score improvement\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Fox
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Fox",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Lotus
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Lotus",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Moth
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Moth",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Mushroom
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Mushroom",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Owl
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Owl",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Raven
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Raven",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Serpent
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Serpent",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Toad
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Toad",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Wolf
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Wolf",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+  - The Worm
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Druid\\\\\\\"]\\\",\\\"feature\\\",\\\"Druid circle\\\",0,4]\",\"choice\",\"Choose features\"]","The
+    Worm",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Pyromancer\\\"]\",\"feature\",\"The great pyromancy secrets\",0,8]","choice","Choose features"]'
+  - Channel chaos fire
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Pyromancer\\\\\\\"]\\\",\\\"feature\\\",\\\"The great pyromancy secrets\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Channel chaos fire",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Pyromancer\\\"]\",\"feature\",\"The great pyromancy secrets\",0,8]","choice","Choose features"]'
+  - The blackflame heresy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Pyromancer\\\\\\\"]\\\",\\\"feature\\\",\\\"The great pyromancy secrets\\\",0,8]\",\"choice\",\"Choose
+    features\"]","The blackflame heresy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Pyromancer\\\"]\",\"feature\",\"The great pyromancy secrets\",0,8]","choice","Choose features"]'
+  - The dragonflame heresy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Pyromancer\\\\\\\"]\\\",\\\"feature\\\",\\\"The great pyromancy secrets\\\",0,8]\",\"choice\",\"Choose
+    features\"]","The dragonflame heresy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Pyromancer\\\"]\",\"feature\",\"The great pyromancy secrets\",0,8]","choice","Choose features"]'
+  - The healing flame invocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Pyromancer\\\\\\\"]\\\",\\\"feature\\\",\\\"The great pyromancy secrets\\\",0,8]\",\"choice\",\"Choose
+    features\"]","The healing flame invocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Seer\\\"]\",\"feature\",\"Seer traits\",0,6]","choice","Choose features"]'
+  - Fate's intent
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Seer\\\\\\\"]\\\",\\\"feature\\\",\\\"Seer traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Fate''s intent",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Seer\\\"]\",\"feature\",\"Seer traits\",0,6]","choice","Choose features"]'
+  - Forced vision
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Seer\\\\\\\"]\\\",\\\"feature\\\",\\\"Seer traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Forced vision",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Seer\\\"]\",\"feature\",\"Seer traits\",0,6]","choice","Choose features"]'
+  - Forewarned
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Seer\\\\\\\"]\\\",\\\"feature\\\",\\\"Seer traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Forewarned",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Seer\\\"]\",\"feature\",\"Seer traits\",0,6]","choice","Choose features"]'
+  - Quander
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Seer\\\\\\\"]\\\",\\\"feature\\\",\\\"Seer traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Quander",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Seer\\\"]\",\"feature\",\"Seer traits\",0,6]","choice","Choose features"]'
+  - Seers curse/blessing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Seer\\\\\\\"]\\\",\\\"feature\\\",\\\"Seer traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Seers curse/blessing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Seer\\\"]\",\"feature\",\"Seer traits\",0,6]","choice","Choose features"]'
+  - The fated number
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Seer\\\\\\\"]\\\",\\\"feature\\\",\\\"Seer traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","The fated number",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Beast pact\",0,8]","choice","Choose features"]'
+  - Elder form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Beast pact\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Elder form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Beast pact\",0,8]","choice","Choose features"]'
+  - Elemental form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Beast pact\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Elemental form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Beast pact\",0,8]","choice","Choose features"]'
+  - Hybrid form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Beast pact\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Hybrid form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Beast pact\",0,8]","choice","Choose features"]'
+  - Pure form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Beast pact\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Pure form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Apex wildshaper
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Apex wildshaper",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Beast of many burdens
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Beast of many burdens",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Blood sucker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Blood sucker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Bloody claws
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Bloody claws",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Camouflage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Camouflage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Cat's eyes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Cat''s eyes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Charging beast
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Charging beast",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Constrictor
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Constrictor",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Draconic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Draconic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Echolocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Echolocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Electrogenesis
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Electrogenesis",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Empowered form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Empowered form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Frenzy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Frenzy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Glider
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Glider",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Great strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Great strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Heavy fur
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Heavy fur",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Hyper scent
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Hyper scent",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Hypnotic stare
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Hypnotic stare",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Increased mobility
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Increased mobility",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Jackalope
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Jackalope",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Long tail
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Long tail",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Mad bouncing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Mad bouncing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Mimicry
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Mimicry",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Moonkin wildshape
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Moonkin wildshape",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Opposable thumbs
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Opposable thumbs",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Partial shift
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Partial shift",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Poison bite
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Poison bite",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Primal scream
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Primal scream",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Prolonged wildshape
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Prolonged wildshape",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Psychotoxin
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Psychotoxin",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Quickened shift
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Quickened shift",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Quiet stalk
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Quiet stalk",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Razorback
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Razorback",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Scurrying
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Scurrying",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Slime coating
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Slime coating",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Soaring fighter
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Soaring fighter",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Tough as nails
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Tough as nails",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Tough hide
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Tough hide",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+  - Wildshape casting
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Druid archetypes\\\\\\\",\\\\\\\"Wildshaper\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildshape traits\\\",0,5]\",\"choice\",\"Wildshape
+    traits\"]","Wildshape casting",0]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Druid\"]","feature","Ability score improvement",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Druid\"]","feature","Ability score improvement",0,2]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,2]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Druid\"]","feature","Ability score improvement",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Ability score improvement\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Druid\"]","feature","Druid circle",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Druid\\\"]\",\"feature\",\"Druid circle\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","The great pyromancy secrets",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Pyromancer\\\"]\",\"feature\",\"The great pyromancy secrets\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Druid archetypes\",\"Seer\"]","feature","Seer traits",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Seer\\\"]\",\"feature\",\"Seer traits\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Beast pact",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Beast pact\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Wildshape traits",0,5]'
+  - choice
+  - Wildshape traits
+  id: '["[\"[\\\"classes\\\",\\\"Druid archetypes\\\",\\\"Wildshaper\\\"]\",\"feature\",\"Wildshape traits\",0,5]","choice","Wildshape traits"]'
+- at:
+  - '["classes","Base class","Druid"]'
+  - feature
+  - 1st druid archetype
+  - 0
+  - 5
+  id: '["[\"classes\",\"Base class\",\"Druid\"]","feature","1st druid archetype",0,5]'
+- at:
+  - '["classes","Base class","Druid"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 10
+  id: '["[\"classes\",\"Base class\",\"Druid\"]","feature","Ability score improvement",0,10]'
+- at:
+  - '["classes","Base class","Druid"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Druid\"]","feature","Ability score improvement",0,2]'
+- at:
+  - '["classes","Base class","Druid"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 6
+  id: '["[\"classes\",\"Base class\",\"Druid\"]","feature","Ability score improvement",0,6]'
+- at:
+  - '["classes","Base class","Druid"]'
+  - feature
+  - Bestow insight
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Druid\"]","feature","Bestow insight",0,1]'
+- at:
+  - '["classes","Base class","Druid"]'
+  - feature
+  - Druid circle
+  - 0
+  - 4
+  id: '["[\"classes\",\"Base class\",\"Druid\"]","feature","Druid circle",0,4]'
+- at:
+  - '["classes","Base class","Druid"]'
+  - feature
+  - Mysticism
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Druid\"]","feature","Mysticism",0,3]'
+- at:
+  - '["classes","Base class","Druid"]'
+  - feature
+  - Spellcasting and cantrips
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Druid\"]","feature","Spellcasting and cantrips",0,1]'
+- at:
+  - '["classes","Druid archetypes","Pyromancer"]'
+  - feature
+  - Flame mysticism
+  - 0
+  - 7
+  id: '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","Flame mysticism",0,7]'
+- at:
+  - '["classes","Druid archetypes","Pyromancer"]'
+  - feature
+  - Invoke Pyromancy
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","Invoke Pyromancy",0,5]'
+- at:
+  - '["classes","Druid archetypes","Pyromancer"]'
+  - feature
+  - Order of pyromancy
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","Order of pyromancy",0,5]'
+- at:
+  - '["classes","Druid archetypes","Pyromancer"]'
+  - feature
+  - Pyromancer knowledge I
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","Pyromancer knowledge I",0,5]'
+- at:
+  - '["classes","Druid archetypes","Pyromancer"]'
+  - feature
+  - Pyromancer knowledge II
+  - 0
+  - 6
+  id: '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","Pyromancer knowledge II",0,6]'
+- at:
+  - '["classes","Druid archetypes","Pyromancer"]'
+  - feature
+  - Pyromancer knowledge III
+  - 0
+  - 7
+  id: '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","Pyromancer knowledge III",0,7]'
+- at:
+  - '["classes","Druid archetypes","Pyromancer"]'
+  - feature
+  - Pyromancer knowledge IV
+  - 0
+  - 8
+  id: '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","Pyromancer knowledge IV",0,8]'
+- at:
+  - '["classes","Druid archetypes","Pyromancer"]'
+  - feature
+  - The great pyromancy secrets
+  - 0
+  - 8
+  id: '["[\"classes\",\"Druid archetypes\",\"Pyromancer\"]","feature","The great pyromancy secrets",0,8]'
+- at:
+  - '["classes","Druid archetypes","Seer"]'
+  - feature
+  - Awaken the third eye
+  - 0
+  - 7
+  id: '["[\"classes\",\"Druid archetypes\",\"Seer\"]","feature","Awaken the third eye",0,7]'
+- at:
+  - '["classes","Druid archetypes","Seer"]'
+  - feature
+  - Extra seer trait
+  - 0
+  - 8
+  id: '["[\"classes\",\"Druid archetypes\",\"Seer\"]","feature","Extra seer trait",0,8]'
+- at:
+  - '["classes","Druid archetypes","Seer"]'
+  - feature
+  - Foretelling
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Seer\"]","feature","Foretelling",0,5]'
+- at:
+  - '["classes","Druid archetypes","Seer"]'
+  - feature
+  - Observer of fate
+  - 0
+  - 8
+  id: '["[\"classes\",\"Druid archetypes\",\"Seer\"]","feature","Observer of fate",0,8]'
+- at:
+  - '["classes","Druid archetypes","Seer"]'
+  - feature
+  - Seer mysticism
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Seer\"]","feature","Seer mysticism",0,5]'
+- at:
+  - '["classes","Druid archetypes","Seer"]'
+  - feature
+  - Seer traits
+  - 0
+  - 6
+  id: '["[\"classes\",\"Druid archetypes\",\"Seer\"]","feature","Seer traits",0,6]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Amphibian
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Amphibian",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Avian
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Avian",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Beast pact
+  - 0
+  - 8
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Beast pact",0,8]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Canid
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Canid",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Dire form
+  - 0
+  - 7
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Dire form",0,7]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Felid
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Felid",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Mustelid
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Mustelid",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Reptilian
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Reptilian",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Rodent
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Rodent",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Serpent
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Serpent",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Suid
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Suid",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Ursid
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Ursid",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - 'Wildshape Trait list:'
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Wildshape Trait list:",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Wildshape traits II
+  - 0
+  - 6
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Wildshape traits II",0,6]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Wildshape traits III
+  - 0
+  - 7
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Wildshape traits III",0,7]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Wildshape traits IV
+  - 0
+  - 8
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Wildshape traits IV",0,8]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Wildshape traits
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Wildshape traits",0,5]'
+- at:
+  - '["classes","Druid archetypes","Wildshaper"]'
+  - feature
+  - Wildshape
+  - 0
+  - 5
+  id: '["[\"classes\",\"Druid archetypes\",\"Wildshaper\"]","feature","Wildshape",0,5]'

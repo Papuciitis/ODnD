@@ -1,0 +1,1799 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Base class
+  - Fighter
+  id: '["classes","Base class","Fighter"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Marksman
+  id: '["classes","Fighter archetypes","Marksman"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Shield bearer
+  id: '["classes","Fighter archetypes","Shield bearer"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Duelist
+  id: '["classes","Fighter archetypes","Duelist"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Mercenary
+  id: '["classes","Fighter archetypes","Mercenary"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Knight
+  id: '["classes","Fighter archetypes","Knight"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Weapon master
+  id: '["classes","Fighter archetypes","Weapon master"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Guardian
+  id: '["classes","Fighter archetypes","Guardian"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Bannerlord
+  id: '["classes","Fighter archetypes","Bannerlord"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Champion
+  id: '["classes","Fighter archetypes","Champion"]'
+- at:
+  - classes
+  - Fighter archetypes
+  - Slayer
+  id: '["classes","Fighter archetypes","Slayer"]'
+nodes:
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Agile armor training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Agile armor training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Alchemical insight
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Alchemical insight",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Alchemy bolt training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Alchemy bolt training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Ambush training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Ambush training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Anatomical aim
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Anatomical aim",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Armor absorption
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Armor absorption",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Armor heft
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Armor heft",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Armor training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Armor training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Armored sprint
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Armored sprint",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Arson tactics
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Arson tactics",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Attack art
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Attack art",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Attack mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Attack mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Bag and capture
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bag and capture",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Battle engineering
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Battle engineering",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Battle focus
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Battle focus",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Blood infusion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Blood infusion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Bodyguard
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bodyguard",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Bolt preparation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bolt preparation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Bomb tinkering
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bomb tinkering",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Bracing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bracing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Brawl tactics
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Brawl tactics",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Brutal tactics
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Brutal tactics",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Calculated throw
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Calculated throw",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Cantrip training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Cantrip training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Charge tactics
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Charge tactics",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Combat roll
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Combat roll",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Conditioning
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Conditioning",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Counter
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Counter",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Critical mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Critical mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Crude counterspell
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Crude counterspell",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Custom fittings
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Custom fittings",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Defensive training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Defensive training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Dire attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Dire attack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Dodge roll
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Dodge roll",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Edge strike
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Edge strike",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Evasive maneuvers
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Evasive maneuvers",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Execution
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Execution",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Expert cleave
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Expert cleave",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Expert counter
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Expert counter",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Expert throw
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Expert throw",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Explosives expertise
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Explosives expertise",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Extended conditioning
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Extended conditioning",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Extensive training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Extensive training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Extra weapon proficiency
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Extra weapon proficiency",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Flanking presence
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Flanking presence",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Footwork
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Footwork",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Fortified will
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Fortified will",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Grenadier
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Grenadier",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Grip
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Grip",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Guard training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Guard training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Heavy armor training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Heavy armor training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Hex training II
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Hex training II",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Hex training III
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Hex training III",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Hex training III
+  - 1
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Hex training III",1]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Hex training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Hex training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Igniting critical
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Igniting critical",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Ignore pain
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Ignore pain",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Improved snipe
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Improved snipe",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Improved surprise attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Improved surprise attack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Improved vital strike
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Improved vital strike",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Improved volley
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Improved volley",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Juggernaut
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Juggernaut",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Make do
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Make do",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Marching orders
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Marching orders",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Mechanical training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Mechanical training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Modify constraints
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Modify constraints",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Opportunism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Opportunism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Overpower
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Overpower",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Pack mule
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Pack mule",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Pain tolerance
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Pain tolerance",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Parry
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Parry",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Pinning throw
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Pinning throw",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Point blank shot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Point blank shot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Poison preparation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Poison preparation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Power cleave
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Power cleave",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Power striking
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Power striking",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Rallying call
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Rallying call",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Rapid reload II
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Rapid reload II",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Rapid reload III
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Rapid reload III",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Rapid reload
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Rapid reload",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Reach straps
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Reach straps",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Rudimentary arcane ward training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Rudimentary arcane ward training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Self defense training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Self defense training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Sharpshooting
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Sharpshooting",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Shield bracing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Shield bracing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Shield training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Shield training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Siege engineering
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Siege engineering",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Sigil training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Sigil training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Situational awareness
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Situational awareness",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Smoke powder
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Smoke powder",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Snipe
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Snipe",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Surge of strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Surge of strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Surprise attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Surprise attack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Survival training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Survival training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Tactical preparation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Tactical preparation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Tactical training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Tactical training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Tool training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Tool training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Toxin preparation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Toxin preparation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Twin maneuvers
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Twin maneuvers",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Two weapon fighting
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Two weapon fighting",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Unarmed combat
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Unarmed combat",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Vital strike
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Vital strike",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Volley
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Volley",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Weapon expertise
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Weapon expertise",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Weapon modification
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Weapon modification",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+  - Weight shifting
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Fighter\\\\\\\"]\\\",\\\"feature\\\",\\\"Fighting skills\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Weight shifting",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - High lord
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","High lord",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - Ledger of war
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Ledger of war",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - Raid leader
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Raid leader",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - Redmane
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Redmane",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - Route marcher
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Route marcher",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - Runic shield
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Runic shield",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - Siegemaster
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Siegemaster",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - Veteran
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Veteran",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - War master
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","War master",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+  - Weapon of conquest
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Bannerlord\\\\\\\"]\\\",\\\"feature\\\",\\\"Commanding traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Weapon of conquest",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Belligerence
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Belligerence",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Expert cleave
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Expert cleave",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Footwork
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Footwork",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Momentum
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Momentum",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Overpowering
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Overpowering",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Perfect form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Perfect form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Power strikes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Power strikes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Pursue mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Pursue mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Stamina reserves
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Stamina reserves",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+  - Wind strikes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Duelist\\\\\\\"]\\\",\\\"feature\\\",\\\"Dueling tactics\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Wind strikes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+  - Band of heroes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Guardian traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Band of heroes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+  - Band of shields
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Guardian traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Band of shields",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+  - Band of sword
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Guardian traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Band of sword",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+  - Iron brother
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Guardian traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Iron brother",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+  - Peak agility
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Guardian traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Peak agility",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+  - Peak strength
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Guardian traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Peak strength",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+  - Peak vitality
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Guardian traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Peak vitality",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+  - Security
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Guardian traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Security",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Not on my watch!\",0,9]","choice","Choose features"]'
+  - Ally
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Not on my watch!\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Ally",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Not on my watch!\",0,9]","choice","Choose features"]'
+  - Enemy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Guardian\\\\\\\"]\\\",\\\"feature\\\",\\\"Not on my watch!\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Enemy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+  - Black knight
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Knight\\\\\\\"]\\\",\\\"feature\\\",\\\"Knightly circles\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Black knight",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+  - Circle of the rose
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Knight\\\\\\\"]\\\",\\\"feature\\\",\\\"Knightly circles\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Circle of the rose",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+  - Elite guard
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Knight\\\\\\\"]\\\",\\\"feature\\\",\\\"Knightly circles\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Elite guard",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+  - Emerald knight
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Knight\\\\\\\"]\\\",\\\"feature\\\",\\\"Knightly circles\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Emerald knight",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+  - Iron vanguard
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Knight\\\\\\\"]\\\",\\\"feature\\\",\\\"Knightly circles\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Iron vanguard",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+  - Knight errant
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Knight\\\\\\\"]\\\",\\\"feature\\\",\\\"Knightly circles\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Knight errant",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+  - Shield brother
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Knight\\\\\\\"]\\\",\\\"feature\\\",\\\"Knightly circles\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Shield brother",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+  - Steel lancer
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Knight\\\\\\\"]\\\",\\\"feature\\\",\\\"Knightly circles\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Steel lancer",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Advanced combat style\",0,6]","choice","Choose features"]'
+  - Arrow rain
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced combat style\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Arrow rain",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Advanced combat style\",0,6]","choice","Choose features"]'
+  - Barrage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced combat style\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Barrage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Advanced combat style\",0,6]","choice","Choose features"]'
+  - Crossbow mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced combat style\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Crossbow mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Advanced combat style\",0,6]","choice","Choose features"]'
+  - Eagle eyes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced combat style\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Eagle eyes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Marksman training\",0,5]","choice","Choose features"]'
+  - Ammunition expert
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Marksman training\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Ammunition expert",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Marksman training\",0,5]","choice","Choose features"]'
+  - Arrow stab
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Marksman training\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Arrow stab",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Marksman training\",0,5]","choice","Choose features"]'
+  - Dexterous routine
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Marksman training\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Dexterous routine",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Marksman training\",0,5]","choice","Choose features"]'
+  - Keen eye
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Marksman training\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Keen eye",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Marksman training\",0,5]","choice","Choose features"]'
+  - Power draw
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Marksman training\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Power draw",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Cone of arrows
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Cone of arrows",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Distracting shot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Distracting shot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Focused shot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Focused shot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Hobbling shot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Hobbling shot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Intercept
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Intercept",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Multi shot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Multi shot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Pincushion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Pincushion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Powershot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Powershot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+  - Skyshot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Marksman\\\\\\\"]\\\",\\\"feature\\\",\\\"Ranged maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Skyshot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Battle planning
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Battle planning",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Defense tactician
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Defense tactician",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Greater tactical dice
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Greater tactical dice",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Ironclad
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Ironclad",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Keen eye
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Keen eye",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Personalized equipment
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Personalized equipment",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Pragmatism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Pragmatism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Seasoned talker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Seasoned talker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Strike first
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Strike first",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Trusty Equipment
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Trusty Equipment",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Wandering swordsmith
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Wandering swordsmith",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+  - Warmasters shout
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Mercenary trait\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Warmasters shout",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Oath of war\",0,6]","choice","Choose features"]'
+  - Bloodlust
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath of war\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Bloodlust",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Oath of war\",0,6]","choice","Choose features"]'
+  - Command
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath of war\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Command",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Oath of war\",0,6]","choice","Choose features"]'
+  - Duty
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath of war\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Duty",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Oath of war\",0,6]","choice","Choose features"]'
+  - Glory
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath of war\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Glory",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Oath of war\",0,6]","choice","Choose features"]'
+  - Prestige
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Oath of war\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Prestige",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Warband signature\",0,6]","choice","Choose features"]'
+  - Clutch / free-handed attack upgrade
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Warband signature\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Clutch / free-handed attack upgrade",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Warband signature\",0,6]","choice","Choose features"]'
+  - Serrated edge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Mercenary\\\\\\\"]\\\",\\\"feature\\\",\\\"Warband signature\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Serrated edge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Shield bearer\\\"]\",\"feature\",\"Defense style\",0,5]","choice","Choose features"]'
+  - Disruptive
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Shield bearer\\\\\\\"]\\\",\\\"feature\\\",\\\"Defense style\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Disruptive",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Shield bearer\\\"]\",\"feature\",\"Defense style\",0,5]","choice","Choose features"]'
+  - Iron mountain
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Shield bearer\\\\\\\"]\\\",\\\"feature\\\",\\\"Defense style\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Iron mountain",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Shield bearer\\\"]\",\"feature\",\"Defense style\",0,5]","choice","Choose features"]'
+  - Shield taunt
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Shield bearer\\\\\\\"]\\\",\\\"feature\\\",\\\"Defense style\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Shield taunt",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Shield bearer\\\"]\",\"feature\",\"Defense style\",0,5]","choice","Choose features"]'
+  - Vigor
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Shield bearer\\\\\\\"]\\\",\\\"feature\\\",\\\"Defense style\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Vigor",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Final slayer trait\",0,12]","choice","Upgrade list"]'
+  - '1 extra: Greater adrenaline surge'
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Final slayer trait\\\",0,12]\",\"choice\",\"Upgrade
+    list\"]","1 extra: Greater adrenaline surge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Final slayer trait\",0,12]","choice","Upgrade list"]'
+  - '1 extra: Slayer traits'
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Final slayer trait\\\",0,12]\",\"choice\",\"Upgrade
+    list\"]","1 extra: Slayer traits",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Greater adrenaline surge\",0,11]","choice","Choose features"]'
+  - Death surge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater adrenaline surge\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Death surge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Greater adrenaline surge\",0,11]","choice","Choose features"]'
+  - Deathless
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater adrenaline surge\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Deathless",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Greater adrenaline surge\",0,11]","choice","Choose features"]'
+  - Lasting adrenaline
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater adrenaline surge\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Lasting adrenaline",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Greater adrenaline surge\",0,11]","choice","Choose features"]'
+  - Surge of power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater adrenaline surge\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Surge of power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Greater adrenaline surge\",0,11]","choice","Choose features"]'
+  - Surge of speed
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Greater adrenaline surge\\\",0,11]\",\"choice\",\"Choose
+    features\"]","Surge of speed",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Bloodletter
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Bloodletter",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Bruiser
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Bruiser",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Crusher
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Crusher",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Cunning
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Cunning",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Impaler
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Impaler",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Overpowered
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Overpowered",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Reaper
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Reaper",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Reveler slayer
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Reveler slayer",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Skull-splitter
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Skull-splitter",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Slasher
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Slasher",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Slicer
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Slicer",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+  - Specialized
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Slayer\\\\\\\"]\\\",\\\"feature\\\",\\\"Slayer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Specialized",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Ambidextrous
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Ambidextrous",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Bonded weapon
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Bonded weapon",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Diversion master
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Diversion master",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Dozen strikes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Dozen strikes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Immediate action surge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Immediate action surge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Master of arms
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Master of arms",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Perfected motion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Perfected motion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Strike projectile
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Strike projectile",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Symphony of combat
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Symphony of combat",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Untouchable master
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Untouchable master",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+  - Wind-strike
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Fighter archetypes\\\\\\\",\\\\\\\"Weapon master\\\\\\\"]\\\",\\\"feature\\\",\\\"Master arts of the arms\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Wind-strike",0]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Fighting skills",0,1]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Fighter\\\"]\",\"feature\",\"Fighting skills\",0,1]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Bannerlord\"]","feature","Commanding traits",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Bannerlord\\\"]\",\"feature\",\"Commanding traits\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Duelist\"]","feature","Dueling tactics",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Duelist\\\"]\",\"feature\",\"Dueling tactics\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Guardian\"]","feature","Guardian traits",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Guardian traits\",0,7]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Guardian\"]","feature","Not on my watch!",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Guardian\\\"]\",\"feature\",\"Not on my watch!\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Knight\"]","feature","Knightly circles",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Knight\\\"]\",\"feature\",\"Knightly circles\",0,7]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Marksman\"]","feature","Advanced combat style",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Advanced combat style\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Marksman\"]","feature","Marksman training",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Marksman training\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Marksman\"]","feature","Ranged maneuvers",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Marksman\\\"]\",\"feature\",\"Ranged maneuvers\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Mercenary trait",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Mercenary trait\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Oath of war",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Oath of war\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Warband signature",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Mercenary\\\"]\",\"feature\",\"Warband signature\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Shield bearer\"]","feature","Defense style",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Shield bearer\\\"]\",\"feature\",\"Defense style\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Final slayer trait",0,12]'
+  - choice
+  - Upgrade list
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Final slayer trait\",0,12]","choice","Upgrade list"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Greater adrenaline surge",0,11]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Greater adrenaline surge\",0,11]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Slayer traits",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Slayer\\\"]\",\"feature\",\"Slayer traits\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Fighter archetypes\",\"Weapon master\"]","feature","Master arts of the arms",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Fighter archetypes\\\",\\\"Weapon master\\\"]\",\"feature\",\"Master arts of the arms\",0,8]","choice","Choose features"]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 11
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Ability score improvement",0,11]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Ability score improvement",0,2]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 5
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Ability score improvement",0,5]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 8
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Ability score improvement",0,8]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Elite archetype
+  - 0
+  - 10
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Elite archetype",0,10]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Exert
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Exert",0,2]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Extra attack
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Extra attack",0,3]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Fighting skills
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Fighting skills",0,1]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Martial archetype
+  - 0
+  - 4
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Martial archetype",0,4]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Second wind
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Second wind",0,1]'
+- at:
+  - '["classes","Base class","Fighter"]'
+  - feature
+  - Veteran archetype
+  - 0
+  - 7
+  id: '["[\"classes\",\"Base class\",\"Fighter\"]","feature","Veteran archetype",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Bannerlord"]'
+  - feature
+  - Commanding traits
+  - 0
+  - 10
+  id: '["[\"classes\",\"Fighter archetypes\",\"Bannerlord\"]","feature","Commanding traits",0,10]'
+- at:
+  - '["classes","Fighter archetypes","Bannerlord"]'
+  - feature
+  - Lead into battle
+  - 0
+  - 12
+  id: '["[\"classes\",\"Fighter archetypes\",\"Bannerlord\"]","feature","Lead into battle",0,12]'
+- at:
+  - '["classes","Fighter archetypes","Bannerlord"]'
+  - feature
+  - Lord of war
+  - 0
+  - 11
+  id: '["[\"classes\",\"Fighter archetypes\",\"Bannerlord\"]","feature","Lord of war",0,11]'
+- at:
+  - '["classes","Fighter archetypes","Bannerlord"]'
+  - feature
+  - To arms!
+  - 0
+  - 10
+  id: '["[\"classes\",\"Fighter archetypes\",\"Bannerlord\"]","feature","To arms!",0,10]'
+- at:
+  - '["classes","Fighter archetypes","Bannerlord"]'
+  - feature
+  - You! To arms!
+  - 0
+  - 12
+  id: '["[\"classes\",\"Fighter archetypes\",\"Bannerlord\"]","feature","You! To arms!",0,12]'
+- at:
+  - '["classes","Fighter archetypes","Champion"]'
+  - feature
+  - Critical skill
+  - 0
+  - 10
+  id: '["[\"classes\",\"Fighter archetypes\",\"Champion\"]","feature","Critical skill",0,10]'
+- at:
+  - '["classes","Fighter archetypes","Champion"]'
+  - feature
+  - Inner strength
+  - 0
+  - 11
+  id: '["[\"classes\",\"Fighter archetypes\",\"Champion\"]","feature","Inner strength",0,11]'
+- at:
+  - '["classes","Fighter archetypes","Champion"]'
+  - feature
+  - Seize the day!
+  - 0
+  - 12
+  id: '["[\"classes\",\"Fighter archetypes\",\"Champion\"]","feature","Seize the day!",0,12]'
+- at:
+  - '["classes","Fighter archetypes","Champion"]'
+  - feature
+  - Skills of a champion
+  - 0
+  - 10
+  id: '["[\"classes\",\"Fighter archetypes\",\"Champion\"]","feature","Skills of a champion",0,10]'
+- at:
+  - '["classes","Fighter archetypes","Duelist"]'
+  - feature
+  - Counter attack
+  - 0
+  - 4
+  id: '["[\"classes\",\"Fighter archetypes\",\"Duelist\"]","feature","Counter attack",0,4]'
+- at:
+  - '["classes","Fighter archetypes","Duelist"]'
+  - feature
+  - Dueling tactics
+  - 0
+  - 5
+  id: '["[\"classes\",\"Fighter archetypes\",\"Duelist\"]","feature","Dueling tactics",0,5]'
+- at:
+  - '["classes","Fighter archetypes","Duelist"]'
+  - feature
+  - Duelist training
+  - 0
+  - 4
+  id: '["[\"classes\",\"Fighter archetypes\",\"Duelist\"]","feature","Duelist training",0,4]'
+- at:
+  - '["classes","Fighter archetypes","Duelist"]'
+  - feature
+  - Extra reaction
+  - 0
+  - 6
+  id: '["[\"classes\",\"Fighter archetypes\",\"Duelist\"]","feature","Extra reaction",0,6]'
+- at:
+  - '["classes","Fighter archetypes","Duelist"]'
+  - feature
+  - Overcome adversity
+  - 0
+  - 6
+  id: '["[\"classes\",\"Fighter archetypes\",\"Duelist\"]","feature","Overcome adversity",0,6]'
+- at:
+  - '["classes","Fighter archetypes","Guardian"]'
+  - feature
+  - Downtime habits
+  - 0
+  - 8
+  id: '["[\"classes\",\"Fighter archetypes\",\"Guardian\"]","feature","Downtime habits",0,8]'
+- at:
+  - '["classes","Fighter archetypes","Guardian"]'
+  - feature
+  - Enduring
+  - 0
+  - 7
+  id: '["[\"classes\",\"Fighter archetypes\",\"Guardian\"]","feature","Enduring",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Guardian"]'
+  - feature
+  - Guardian traits
+  - 0
+  - 7
+  id: '["[\"classes\",\"Fighter archetypes\",\"Guardian\"]","feature","Guardian traits",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Guardian"]'
+  - feature
+  - Not on my watch!
+  - 0
+  - 9
+  id: '["[\"classes\",\"Fighter archetypes\",\"Guardian\"]","feature","Not on my watch!",0,9]'
+- at:
+  - '["classes","Fighter archetypes","Guardian"]'
+  - feature
+  - Stand your ground!
+  - 0
+  - 7
+  id: '["[\"classes\",\"Fighter archetypes\",\"Guardian\"]","feature","Stand your ground!",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Knight"]'
+  - feature
+  - Knight commander
+  - 0
+  - 9
+  id: '["[\"classes\",\"Fighter archetypes\",\"Knight\"]","feature","Knight commander",0,9]'
+- at:
+  - '["classes","Fighter archetypes","Knight"]'
+  - feature
+  - Knightly circles
+  - 0
+  - 7
+  id: '["[\"classes\",\"Fighter archetypes\",\"Knight\"]","feature","Knightly circles",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Knight"]'
+  - feature
+  - Shining armor
+  - 0
+  - 7
+  id: '["[\"classes\",\"Fighter archetypes\",\"Knight\"]","feature","Shining armor",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Knight"]'
+  - feature
+  - Wield power
+  - 0
+  - 8
+  id: '["[\"classes\",\"Fighter archetypes\",\"Knight\"]","feature","Wield power",0,8]'
+- at:
+  - '["classes","Fighter archetypes","Marksman"]'
+  - feature
+  - Advanced combat style
+  - 0
+  - 6
+  id: '["[\"classes\",\"Fighter archetypes\",\"Marksman\"]","feature","Advanced combat style",0,6]'
+- at:
+  - '["classes","Fighter archetypes","Marksman"]'
+  - feature
+  - Deadly accuracy
+  - 0
+  - 6
+  id: '["[\"classes\",\"Fighter archetypes\",\"Marksman\"]","feature","Deadly accuracy",0,6]'
+- at:
+  - '["classes","Fighter archetypes","Marksman"]'
+  - feature
+  - Marksman training
+  - 0
+  - 5
+  id: '["[\"classes\",\"Fighter archetypes\",\"Marksman\"]","feature","Marksman training",0,5]'
+- at:
+  - '["classes","Fighter archetypes","Marksman"]'
+  - feature
+  - Ranged maneuvers
+  - 0
+  - 4
+  id: '["[\"classes\",\"Fighter archetypes\",\"Marksman\"]","feature","Ranged maneuvers",0,4]'
+- at:
+  - '["classes","Fighter archetypes","Marksman"]'
+  - feature
+  - Specialization
+  - 0
+  - 4
+  id: '["[\"classes\",\"Fighter archetypes\",\"Marksman\"]","feature","Specialization",0,4]'
+- at:
+  - '["classes","Fighter archetypes","Mercenary"]'
+  - feature
+  - 'Battle tactics:'
+  - 0
+  - 5
+  id: '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Battle tactics:",0,5]'
+- at:
+  - '["classes","Fighter archetypes","Mercenary"]'
+  - feature
+  - Battle training
+  - 0
+  - 4
+  id: '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Battle training",0,4]'
+- at:
+  - '["classes","Fighter archetypes","Mercenary"]'
+  - feature
+  - Get a grip
+  - 0
+  - 5
+  id: '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Get a grip",0,5]'
+- at:
+  - '["classes","Fighter archetypes","Mercenary"]'
+  - feature
+  - Mercenary trait
+  - 0
+  - 5
+  id: '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Mercenary trait",0,5]'
+- at:
+  - '["classes","Fighter archetypes","Mercenary"]'
+  - feature
+  - Oath of war
+  - 0
+  - 6
+  id: '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Oath of war",0,6]'
+- at:
+  - '["classes","Fighter archetypes","Mercenary"]'
+  - feature
+  - Tactical dice
+  - 0
+  - 4
+  id: '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Tactical dice",0,4]'
+- at:
+  - '["classes","Fighter archetypes","Mercenary"]'
+  - feature
+  - Warband signature
+  - 0
+  - 6
+  id: '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Warband signature",0,6]'
+- at:
+  - '["classes","Fighter archetypes","Mercenary"]'
+  - feature
+  - Weapon training
+  - 0
+  - 4
+  id: '["[\"classes\",\"Fighter archetypes\",\"Mercenary\"]","feature","Weapon training",0,4]'
+- at:
+  - '["classes","Fighter archetypes","Shield bearer"]'
+  - feature
+  - Bulwark
+  - 0
+  - 4
+  id: '["[\"classes\",\"Fighter archetypes\",\"Shield bearer\"]","feature","Bulwark",0,4]'
+- at:
+  - '["classes","Fighter archetypes","Shield bearer"]'
+  - feature
+  - Defense style
+  - 0
+  - 5
+  id: '["[\"classes\",\"Fighter archetypes\",\"Shield bearer\"]","feature","Defense style",0,5]'
+- at:
+  - '["classes","Fighter archetypes","Shield bearer"]'
+  - feature
+  - Improved shield bash
+  - 0
+  - 5
+  id: '["[\"classes\",\"Fighter archetypes\",\"Shield bearer\"]","feature","Improved shield bash",0,5]'
+- at:
+  - '["classes","Fighter archetypes","Shield bearer"]'
+  - feature
+  - Ironclad
+  - 0
+  - 6
+  id: '["[\"classes\",\"Fighter archetypes\",\"Shield bearer\"]","feature","Ironclad",0,6]'
+- at:
+  - '["classes","Fighter archetypes","Shield bearer"]'
+  - feature
+  - Stand resolute
+  - 0
+  - 6
+  id: '["[\"classes\",\"Fighter archetypes\",\"Shield bearer\"]","feature","Stand resolute",0,6]'

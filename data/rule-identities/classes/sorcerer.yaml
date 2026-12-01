@@ -1,0 +1,1350 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Base class
+  - Sorcerer
+  id: '["classes","Base class","Sorcerer"]'
+- at:
+  - classes
+  - Sorcerer archetypes
+  - Arcanist
+  id: '["classes","Sorcerer archetypes","Arcanist"]'
+- at:
+  - classes
+  - Sorcerer archetypes
+  - Warmage
+  id: '["classes","Sorcerer archetypes","Warmage"]'
+- at:
+  - classes
+  - Sorcerer archetypes
+  - Graymage
+  id: '["classes","Sorcerer archetypes","Graymage"]'
+- at:
+  - classes
+  - Sorcerer archetypes
+  - Wildmage
+  id: '["classes","Sorcerer archetypes","Wildmage"]'
+- at:
+  - classes
+  - Sorcerer archetypes
+  - Evoker
+  id: '["classes","Sorcerer archetypes","Evoker"]'
+- at:
+  - classes
+  - Sorcerer archetypes
+  - Ascended sorcerer
+  id: '["classes","Sorcerer archetypes","Ascended sorcerer"]'
+nodes:
+- at:
+  - '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Ascended sorcerer\\\\\\\\\\\\\\\"]\\\\\\\",\\\\\\\"feature\\\\\\\",\\\\\\\"Elite
+    sorcerer traits\\\\\\\",0,10]\\\",\\\"choice\\\",\\\"Choose features\\\"]\",\"Cantrip mastery\",0]","choice","Special cantrip upgrades"]'
+  - If it affects a number of tiles, double the number
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"[\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Ascended
+    sorcerer\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"]\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"feature\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Elite sorcerer traits\\\\\\\\\\\\\\\",0,10]\\\\\\\",\\\\\\\"choice\\\\\\\",\\\\\\\"Choose
+    features\\\\\\\"]\\\",\\\"Cantrip mastery\\\",0]\",\"choice\",\"Special cantrip upgrades\"]","If it affects a number of tiles, double the number",0]'
+- at:
+  - '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Ascended sorcerer\\\\\\\\\\\\\\\"]\\\\\\\",\\\\\\\"feature\\\\\\\",\\\\\\\"Elite
+    sorcerer traits\\\\\\\",0,10]\\\",\\\"choice\\\",\\\"Choose features\\\"]\",\"Cantrip mastery\",0]","choice","Special cantrip upgrades"]'
+  - If it has a casting time of 1 action or 1 bonus action, reduce it to 1 bonus action or 1 move action respectively
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"[\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Ascended
+    sorcerer\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"]\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"feature\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Elite sorcerer traits\\\\\\\\\\\\\\\",0,10]\\\\\\\",\\\\\\\"choice\\\\\\\",\\\\\\\"Choose
+    features\\\\\\\"]\\\",\\\"Cantrip mastery\\\",0]\",\"choice\",\"Special cantrip upgrades\"]","If it has a casting time of 1 action or 1 bonus action, reduce it
+    to 1 bonus action or 1 move action respectively",0]'
+- at:
+  - '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Ascended sorcerer\\\\\\\\\\\\\\\"]\\\\\\\",\\\\\\\"feature\\\\\\\",\\\\\\\"Elite
+    sorcerer traits\\\\\\\",0,10]\\\",\\\"choice\\\",\\\"Choose features\\\"]\",\"Cantrip mastery\",0]","choice","Special cantrip upgrades"]'
+  - If it has a concentration component, you may now cast and maintain 2 of the same spell (cantrip) and it will not break concentration (until cast a third time,
+    thus dispelling the oldest effect.)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"[\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Ascended
+    sorcerer\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"]\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"feature\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Elite sorcerer traits\\\\\\\\\\\\\\\",0,10]\\\\\\\",\\\\\\\"choice\\\\\\\",\\\\\\\"Choose
+    features\\\\\\\"]\\\",\\\"Cantrip mastery\\\",0]\",\"choice\",\"Special cantrip upgrades\"]","If it has a concentration component, you may now cast and maintain
+    2 of the same spell (cantrip) and it will not break concentration (until cast a third time, thus dispelling the oldest effect.)",0]'
+- at:
+  - '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Ascended sorcerer\\\\\\\\\\\\\\\"]\\\\\\\",\\\\\\\"feature\\\\\\\",\\\\\\\"Elite
+    sorcerer traits\\\\\\\",0,10]\\\",\\\"choice\\\",\\\"Choose features\\\"]\",\"Cantrip mastery\",0]","choice","Special cantrip upgrades"]'
+  - If it has a further innate mechanic that can be used as an action or bonus action, then they can now allow using bonus actions or move actions, respectively
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"[\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Ascended
+    sorcerer\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"]\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"feature\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Elite sorcerer traits\\\\\\\\\\\\\\\",0,10]\\\\\\\",\\\\\\\"choice\\\\\\\",\\\\\\\"Choose
+    features\\\\\\\"]\\\",\\\"Cantrip mastery\\\",0]\",\"choice\",\"Special cantrip upgrades\"]","If it has a further innate mechanic that can be used as an action
+    or bonus action, then they can now allow using bonus actions or move actions, respectively",0]'
+- at:
+  - '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Ascended sorcerer\\\\\\\\\\\\\\\"]\\\\\\\",\\\\\\\"feature\\\\\\\",\\\\\\\"Elite
+    sorcerer traits\\\\\\\",0,10]\\\",\\\"choice\\\",\\\"Choose features\\\"]\",\"Cantrip mastery\",0]","choice","Special cantrip upgrades"]'
+  - If it has a range of self or touch, allow it to target creatures within 30 ft as a spell attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"[\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Ascended
+    sorcerer\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"]\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"feature\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Elite sorcerer traits\\\\\\\\\\\\\\\",0,10]\\\\\\\",\\\\\\\"choice\\\\\\\",\\\\\\\"Choose
+    features\\\\\\\"]\\\",\\\"Cantrip mastery\\\",0]\",\"choice\",\"Special cantrip upgrades\"]","If it has a range of self or touch, allow it to target creatures
+    within 30 ft as a spell attack",0]'
+- at:
+  - '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Ascended sorcerer\\\\\\\\\\\\\\\"]\\\\\\\",\\\\\\\"feature\\\\\\\",\\\\\\\"Elite
+    sorcerer traits\\\\\\\",0,10]\\\",\\\"choice\\\",\\\"Choose features\\\"]\",\"Cantrip mastery\",0]","choice","Special cantrip upgrades"]'
+  - Upgrade the cantrip an additional time
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"[\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"Ascended
+    sorcerer\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"]\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"feature\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Elite sorcerer traits\\\\\\\\\\\\\\\",0,10]\\\\\\\",\\\\\\\"choice\\\\\\\",\\\\\\\"Choose
+    features\\\\\\\"]\\\",\\\"Cantrip mastery\\\",0]\",\"choice\",\"Special cantrip upgrades\"]","Upgrade the cantrip an additional time",0]'
+- at:
+  - '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Cantrip mastery",0]'
+  - choice
+  - Special cantrip upgrades
+  id: '["[\"[\\\"[\\\\\\\"[\\\\\\\\\\\\\\\"classes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Sorcerer archetypes\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"Ascended sorcerer\\\\\\\\\\\\\\\"]\\\\\\\",\\\\\\\"feature\\\\\\\",\\\\\\\"Elite
+    sorcerer traits\\\\\\\",0,10]\\\",\\\"choice\\\",\\\"Choose features\\\"]\",\"Cantrip mastery\",0]","choice","Special cantrip upgrades"]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Arcane ascension
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Arcane ascension",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Arcane dreams
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Arcane dreams",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Arcane intuition
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Arcane intuition",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Blood-infused
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Blood-infused",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Determination
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Determination",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Elder blood
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Elder blood",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Elemental soul
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Elemental soul",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Mana-symbiosis
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Mana-symbiosis",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Odd aura
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Odd aura",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+  - Serpentine blood
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Innate magic\\\",0,2]\",\"choice\",\"Choose
+    features\"]","Serpentine blood",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - Ally spell manipulation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Ally spell manipulation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - Arcana disruption
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Arcana disruption",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - Arcane overcharge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Arcane overcharge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - Blood sorcery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Blood sorcery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - Cantrip manipulation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Cantrip manipulation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - Forced spell manipulation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Forced spell manipulation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - MP enervation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","MP enervation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - Mastered metamagic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Mastered metamagic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+  - Metacast arcana
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Arcanist traits\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Metacast arcana",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+  - Horde spell (4)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret metamagics\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Horde spell (4)",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+  - Power spell (3)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret metamagics\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Power spell (3)",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+  - Ring of wrath (3)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret metamagics\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Ring of wrath (3)",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+  - Sniper spell (2)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret metamagics\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Sniper spell (2)",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+  - Twin spell (4)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret metamagics\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Twin spell (4)",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+  - stable spell (4)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret metamagics\\\",0,8]\",\"choice\",\"Choose
+    features\"]","stable spell (4)",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+  - upgraded cantrip (1)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret metamagics\\\",0,8]\",\"choice\",\"Choose
+    features\"]","upgraded cantrip (1)",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+  - willed spell (2)
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Arcanist\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret metamagics\\\",0,8]\",\"choice\",\"Choose
+    features\"]","willed spell (2)",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Cantrip mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Cantrip mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Draconic blood manifestation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Draconic blood manifestation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Eldritch blood manifestation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Eldritch blood manifestation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Faeblood manifestation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Faeblood manifestation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Magical knowledge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Magical knowledge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Magical manipulation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Magical manipulation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Moonkyne blood manifestation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Moonkyne blood manifestation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Ogz blood manifestation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Ogz blood manifestation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Paleblood manifestation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Paleblood manifestation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Serpentine blood manifestation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Serpentine blood manifestation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Sorcerer line
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Sorcerer line",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Spell Signature
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Spell Signature",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - Sword and sorcery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Sword and sorcery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+  - True erudition
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Elite sorcerer traits\\\",0,10]\",\"choice\",\"Choose
+    features\"]","True erudition",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Arcane ascension
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Arcane ascension",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Arcane dreams
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Arcane dreams",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Arcane intuition
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Arcane intuition",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Blood-infused
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Blood-infused",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Determination
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Determination",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Elder blood
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Elder blood",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Elemental soul
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Elemental soul",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Mana-symbiosis
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Mana-symbiosis",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Odd aura
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Odd aura",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+  - Serpentine blood
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Ascended sorcerer\\\\\\\"]\\\",\\\"feature\\\",\\\"Maturated sorcerer traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Serpentine blood",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Animated by the power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Animated by the power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Attuned to the source
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Attuned to the source",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Creature of energy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Creature of energy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Deep reserves
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Deep reserves",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Evocation savant
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Evocation savant",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Feed on the source
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Feed on the source",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Fragment of the power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Fragment of the power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Knowledge of the power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Knowledge of the power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Limit break
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Limit break",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Overpowering evocation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Overpowering evocation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Power mastery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Power mastery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Power principle
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Power principle",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Supercasting
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Supercasting",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Unlocked frost
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Unlocked frost",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Unlocked inferno
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Unlocked inferno",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Unlocked lightning
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Unlocked lightning",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+  - Unlocked telekinesis
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Evoker traits\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Unlocked telekinesis",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Powerful Arts\",0,10]","choice","Choose features"]'
+  - Arcane overload
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Powerful Arts\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Arcane overload",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Powerful Arts\",0,10]","choice","Choose features"]'
+  - Infused touch
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Powerful Arts\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Infused touch",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Powerful Arts\",0,10]","choice","Choose features"]'
+  - Ley line vampirism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Powerful Arts\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Ley line vampirism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Powerful Arts\",0,10]","choice","Choose features"]'
+  - Master evoker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Powerful Arts\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Master evoker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Powerful Arts\",0,10]","choice","Choose features"]'
+  - Resonant domain
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Powerful Arts\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Resonant domain",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Powerful Arts\",0,10]","choice","Choose features"]'
+  - Soul furnace
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Powerful Arts\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Soul furnace",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Powerful Arts\",0,10]","choice","Choose features"]'
+  - Twin-sourced scion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Evoker\\\\\\\"]\\\",\\\"feature\\\",\\\"Powerful Arts\\\",0,10]\",\"choice\",\"Choose
+    features\"]","Twin-sourced scion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Arcane discipline
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Arcane discipline",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Awakened form
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Awakened form",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Blink-walker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Blink-walker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Cursed insight
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Cursed insight",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Graymage staff
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Graymage staff",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Healing runes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Healing runes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Metamagic interface
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Metamagic interface",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Secrets of arcane infusion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Secrets of arcane infusion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+  - Spellmaster
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Graymage\\\\\\\"]\\\",\\\"feature\\\",\\\"Graymage trait\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Spellmaster",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Arcane Armor+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Arcane Armor+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Arcane blade+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Arcane blade+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Arcane blink+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Arcane blink+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Arcane constitution conditioning+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Arcane constitution conditioning+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Arcane shield+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Arcane shield+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Aura-consumption+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Aura-consumption+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Battle arcana+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Battle arcana+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Dispel energy+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Dispel energy+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Force counterspell+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Force counterspell+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Magebow+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Magebow+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Mana-burn+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Mana-burn+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Runes of protection+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Runes of protection+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Smith-mage+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Smith-mage+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Spellsword casting+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Spellsword casting+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+  - Warmage channeling+
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Improved warmage method\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Warmage channeling+",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Arcane armor
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Arcane armor",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Arcane blade
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Arcane blade",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Arcane blink
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Arcane blink",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Arcane constitution conditioning
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Arcane constitution conditioning",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Arcane shield
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Arcane shield",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Aura-consumption
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Aura-consumption",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Battle arcana
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Battle arcana",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Dispel energy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Dispel energy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Force counterspell
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Force counterspell",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Magebow
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Magebow",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Mana-burn
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Mana-burn",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Runes of protection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Runes of protection",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Smith-mage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Smith-mage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Spellsword casting
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Spellsword casting",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+  - Warmage channeling
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Warmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Warmage method\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Warmage channeling",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild magic shroud\",0,8]","choice","Choose features"]'
+  - BLINK
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild magic shroud\\\",0,8]\",\"choice\",\"Choose
+    features\"]","BLINK",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild magic shroud\",0,8]","choice","Choose features"]'
+  - BOLT
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild magic shroud\\\",0,8]\",\"choice\",\"Choose
+    features\"]","BOLT",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild magic shroud\",0,8]","choice","Choose features"]'
+  - HARM
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild magic shroud\\\",0,8]\",\"choice\",\"Choose
+    features\"]","HARM",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild magic shroud\",0,8]","choice","Choose features"]'
+  - HEAL
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild magic shroud\\\",0,8]\",\"choice\",\"Choose
+    features\"]","HEAL",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Binding beads
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Binding beads",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Chaos magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Chaos magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Discordant soul
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Discordant soul",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Elemental soul
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Elemental soul",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Overloaded
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Overloaded",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Spatial anomaly
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Spatial anomaly",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Wild soul
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Wild soul",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Wildmagic battery
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Wildmagic battery",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+  - Wildmana infection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wild traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Wildmana infection",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wildmage traits III\",0,8]","choice","Choose features"]'
+  - '1 extra: Wild traits'
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildmage traits III\\\",0,8]\",\"choice\",\"Choose
+    features\"]","1 extra: Wild traits",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wildmage traits III\",0,8]","choice","Choose features"]'
+  - Chaos spark
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildmage traits III\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Chaos spark",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wildmage traits III\",0,8]","choice","Choose features"]'
+  - Wild-reconstruction
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildmage traits III\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Wild-reconstruction",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wildmage traits III\",0,8]","choice","Choose features"]'
+  - Wyrd arcana
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Sorcerer archetypes\\\\\\\",\\\\\\\"Wildmage\\\\\\\"]\\\",\\\"feature\\\",\\\"Wildmage traits III\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Wyrd arcana",0]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Innate magic",0,2]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Sorcerer\\\"]\",\"feature\",\"Innate magic\",0,2]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]","feature","Arcanist traits",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Arcanist traits\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]","feature","Secret metamagics",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Arcanist\\\"]\",\"feature\",\"Secret metamagics\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Ascended sorcerer\"]","feature","Elite sorcerer traits",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Elite sorcerer traits\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Ascended sorcerer\"]","feature","Maturated sorcerer traits",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Ascended sorcerer\\\"]\",\"feature\",\"Maturated sorcerer traits\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Evoker traits",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Evoker traits\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Powerful Arts",0,10]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Evoker\\\"]\",\"feature\",\"Powerful Arts\",0,10]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Graymage trait",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Graymage\\\"]\",\"feature\",\"Graymage trait\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Improved warmage method",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Improved warmage method\",0,7]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Warmage method",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Warmage\\\"]\",\"feature\",\"Warmage method\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wild magic shroud",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild magic shroud\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wild traits",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wild traits\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wildmage traits III",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Sorcerer archetypes\\\",\\\"Wildmage\\\"]\",\"feature\",\"Wildmage traits III\",0,8]","choice","Choose features"]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - 1st Archetype
+  - 0
+  - 5
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","1st Archetype",0,5]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - 2nd Archetype
+  - 0
+  - 9
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","2nd Archetype",0,9]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 11
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Ability score improvement",0,11]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Ability score improvement",0,3]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 7
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Ability score improvement",0,7]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - Cantrips
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Cantrips",0,1]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - Innate magic
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Innate magic",0,2]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - Metamagic
+  - 0
+  - 4
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Metamagic",0,4]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - Overcharge
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Overcharge",0,1]'
+- at:
+  - '["classes","Base class","Sorcerer"]'
+  - feature
+  - Spellcasting
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Sorcerer\"]","feature","Spellcasting",0,1]'
+- at:
+  - '["classes","Sorcerer archetypes","Arcanist"]'
+  - feature
+  - Arcanist traits
+  - 0
+  - 6
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]","feature","Arcanist traits",0,6]'
+- at:
+  - '["classes","Sorcerer archetypes","Arcanist"]'
+  - feature
+  - Expanded metamagic
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]","feature","Expanded metamagic",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Arcanist"]'
+  - feature
+  - Extra metamagic points
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]","feature","Extra metamagic points",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Arcanist"]'
+  - feature
+  - Overcharge metamagic
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]","feature","Overcharge metamagic",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Arcanist"]'
+  - feature
+  - Secret metamagics
+  - 0
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]","feature","Secret metamagics",0,8]'
+- at:
+  - '["classes","Sorcerer archetypes","Arcanist"]'
+  - feature
+  - Spell-catalyst
+  - 0
+  - 7
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]","feature","Spell-catalyst",0,7]'
+- at:
+  - '["classes","Sorcerer archetypes","Ascended sorcerer"]'
+  - feature
+  - Elite sorcerer traits II
+  - 0
+  - 11
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Ascended sorcerer\"]","feature","Elite sorcerer traits II",0,11]'
+- at:
+  - '["classes","Sorcerer archetypes","Ascended sorcerer"]'
+  - feature
+  - Elite sorcerer traits III
+  - 0
+  - 12
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Ascended sorcerer\"]","feature","Elite sorcerer traits III",0,12]'
+- at:
+  - '["classes","Sorcerer archetypes","Ascended sorcerer"]'
+  - feature
+  - Elite sorcerer traits
+  - 0
+  - 10
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Ascended sorcerer\"]","feature","Elite sorcerer traits",0,10]'
+- at:
+  - '["classes","Sorcerer archetypes","Ascended sorcerer"]'
+  - feature
+  - Maturated sorcerer traits
+  - 0
+  - 9
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Ascended sorcerer\"]","feature","Maturated sorcerer traits",0,9]'
+- at:
+  - '["classes","Sorcerer archetypes","Ascended sorcerer"]'
+  - feature
+  - Sorcerer Prince
+  - 0
+  - 12
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Ascended sorcerer\"]","feature","Sorcerer Prince",0,12]'
+- at:
+  - '["classes","Sorcerer archetypes","Ascended sorcerer"]'
+  - feature
+  - The power to overcome
+  - 0
+  - 9
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Ascended sorcerer\"]","feature","The power to overcome",0,9]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Access the source
+  - 0
+  - 12
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Access the source",0,12]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Evoker dice
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Evoker dice",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Evoker traits II
+  - 0
+  - 10
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Evoker traits II",0,10]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Evoker traits III
+  - 0
+  - 11
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Evoker traits III",0,11]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Evoker traits IV
+  - 0
+  - 12
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Evoker traits IV",0,12]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Evoker traits
+  - 0
+  - 9
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Evoker traits",0,9]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Power of choice
+  - 0
+  - 9
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Power of choice",0,9]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Powerful Arts
+  - 0
+  - 10
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Powerful Arts",0,10]'
+- at:
+  - '["classes","Sorcerer archetypes","Evoker"]'
+  - feature
+  - Powerful arts II
+  - 0
+  - 11
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Evoker\"]","feature","Powerful arts II",0,11]'
+- at:
+  - '["classes","Sorcerer archetypes","Graymage"]'
+  - feature
+  - Arcane secrets
+  - 0
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Arcane secrets",0,8]'
+- at:
+  - '["classes","Sorcerer archetypes","Graymage"]'
+  - feature
+  - Extra graymage trait
+  - 0
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Extra graymage trait",0,8]'
+- at:
+  - '["classes","Sorcerer archetypes","Graymage"]'
+  - feature
+  - Graymage trait
+  - 0
+  - 6
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Graymage trait",0,6]'
+- at:
+  - '["classes","Sorcerer archetypes","Graymage"]'
+  - feature
+  - Knowledge of the inner arcane
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Knowledge of the inner arcane",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Graymage"]'
+  - feature
+  - Mend trait
+  - 0
+  - 6
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Mend trait",0,6]'
+- at:
+  - '["classes","Sorcerer archetypes","Graymage"]'
+  - feature
+  - Mend trait
+  - 1
+  - 7
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Mend trait",1,7]'
+- at:
+  - '["classes","Sorcerer archetypes","Graymage"]'
+  - feature
+  - Mend trait
+  - 2
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Mend trait",2,8]'
+- at:
+  - '["classes","Sorcerer archetypes","Graymage"]'
+  - feature
+  - Unlock magic
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Graymage\"]","feature","Unlock magic",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Warmage"]'
+  - feature
+  - Arcane combat training
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Arcane combat training",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Warmage"]'
+  - feature
+  - Improved warmage method
+  - 0
+  - 7
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Improved warmage method",0,7]'
+- at:
+  - '["classes","Sorcerer archetypes","Warmage"]'
+  - feature
+  - Power casting
+  - 0
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Power casting",0,8]'
+- at:
+  - '["classes","Sorcerer archetypes","Warmage"]'
+  - feature
+  - Power training
+  - 0
+  - 6
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Power training",0,6]'
+- at:
+  - '["classes","Sorcerer archetypes","Warmage"]'
+  - feature
+  - Siphon arcana
+  - 0
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Siphon arcana",0,8]'
+- at:
+  - '["classes","Sorcerer archetypes","Warmage"]'
+  - feature
+  - Warmage armaments
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Warmage armaments",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Warmage"]'
+  - feature
+  - Warmage method
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Warmage\"]","feature","Warmage method",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Chaotic overcharge
+  - 0
+  - 7
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Chaotic overcharge",0,7]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Raw power I
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Raw power I",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Raw power II
+  - 0
+  - 6
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Raw power II",0,6]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Raw power III
+  - 0
+  - 7
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Raw power III",0,7]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Raw power IV
+  - 0
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Raw power IV",0,8]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Wild magic list
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wild magic list",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Wild magic shroud
+  - 0
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wild magic shroud",0,8]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Wild magic
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wild magic",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Wild traits II
+  - 0
+  - 6
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wild traits II",0,6]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Wild traits
+  - 0
+  - 5
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wild traits",0,5]'
+- at:
+  - '["classes","Sorcerer archetypes","Wildmage"]'
+  - feature
+  - Wildmage traits III
+  - 0
+  - 8
+  id: '["[\"classes\",\"Sorcerer archetypes\",\"Wildmage\"]","feature","Wildmage traits III",0,8]'

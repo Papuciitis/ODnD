@@ -1,0 +1,89 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries: []
+nodes:
+- at:
+  - '["classes","Fighter archetypes","Slayer"]'
+  - feature
+  - Adrenaline surge
+  - 0
+  - 10
+  id: '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Adrenaline surge",0,10]'
+- at:
+  - '["classes","Fighter archetypes","Slayer"]'
+  - feature
+  - Extra slayer trait
+  - 0
+  - 11
+  id: '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Extra slayer trait",0,11]'
+- at:
+  - '["classes","Fighter archetypes","Slayer"]'
+  - feature
+  - Final slayer trait
+  - 0
+  - 12
+  id: '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Final slayer trait",0,12]'
+- at:
+  - '["classes","Fighter archetypes","Slayer"]'
+  - feature
+  - Greater adrenaline surge
+  - 0
+  - 11
+  id: '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Greater adrenaline surge",0,11]'
+- at:
+  - '["classes","Fighter archetypes","Slayer"]'
+  - feature
+  - Put it to rest
+  - 0
+  - 12
+  id: '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Put it to rest",0,12]'
+- at:
+  - '["classes","Fighter archetypes","Slayer"]'
+  - feature
+  - Slay the weak
+  - 0
+  - 12
+  id: '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Slay the weak",0,12]'
+- at:
+  - '["classes","Fighter archetypes","Slayer"]'
+  - feature
+  - Slayer traits
+  - 0
+  - 10
+  id: '["[\"classes\",\"Fighter archetypes\",\"Slayer\"]","feature","Slayer traits",0,10]'
+- at:
+  - '["classes","Fighter archetypes","Weapon master"]'
+  - feature
+  - Action surge
+  - 0
+  - 7
+  id: '["[\"classes\",\"Fighter archetypes\",\"Weapon master\"]","feature","Action surge",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Weapon master"]'
+  - feature
+  - Arms of choice
+  - 0
+  - 7
+  id: '["[\"classes\",\"Fighter archetypes\",\"Weapon master\"]","feature","Arms of choice",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Weapon master"]'
+  - feature
+  - Lifetime of training
+  - 0
+  - 7
+  id: '["[\"classes\",\"Fighter archetypes\",\"Weapon master\"]","feature","Lifetime of training",0,7]'
+- at:
+  - '["classes","Fighter archetypes","Weapon master"]'
+  - feature
+  - Master arts of the arms
+  - 0
+  - 8
+  id: '["[\"classes\",\"Fighter archetypes\",\"Weapon master\"]","feature","Master arts of the arms",0,8]'
+- at:
+  - '["classes","Fighter archetypes","Weapon master"]'
+  - feature
+  - Master strike
+  - 0
+  - 9
+  id: '["[\"classes\",\"Fighter archetypes\",\"Weapon master\"]","feature","Master strike",0,9]'

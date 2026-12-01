@@ -70,7 +70,7 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Eviscerate | No permanent follow-up choice |
 | Exert + | No permanent follow-up choice |
 | Expanded metamagic | Additional metamagic effects (use the base Sorcerer list) |
-| Expanded alchemy | No permanent follow-up choice |
+| Expanded alchemy | Additional alchemical tool or archetype upgrade; Additional alchemical method |
 | Extra battle dice | No permanent follow-up choice |
 | Extra combat art | Ability score +1 |
 | Extra fighting skills | Ability score +1 |

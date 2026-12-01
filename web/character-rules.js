@@ -70,7 +70,7 @@
       const abilities = {...c.abilities}, abilityBonuses = Object.fromEntries(codes.map(k=>[k,0]));
       const saves = {...c.training.saves}, skillRanks = {...c.training.skills};
       const warnings = [...build.identityWarnings || []], features = [], choices = [], effects = [], timedEffects = [];
-      const recordEffect=(effect,level=1,sourceFeat='',classId='',castingClassId='')=>{if(effect?.equipmentRules && classId)effect={...effect,equipmentRules:effect.equipmentRules.map(rule=>({...rule,classLevel:classProgressions.find(owner=>owner.id===classId)?.level}))};effects.push(effect);timedEffects.push({effect,level,sourceFeat,classId,castingClassId});};
+      const recordEffect=(effect,level=1,sourceFeat='',classId='',castingClassId='',projected=false)=>{if(effect?.equipmentRules && classId)effect={...effect,equipmentRules:effect.equipmentRules.map(rule=>({...rule,classLevel:classProgressions.find(owner=>owner.id===classId)?.level}))};effects.push(effect);timedEffects.push({effect,level,sourceFeat,classId,castingClassId,projected});};
       const adjustments = build.adjustments || {};
       const proficiency = c.combat.proficiencyOverride ?? State.proficiencyBonus(c.level);
       const addFeature = (feature,parent,archetypeMinLevel = null,owner = null,displayParent = feature.displayParent) => {
@@ -180,10 +180,28 @@
           requiresChoice:{groupId:feature.id+':asi',optionId:feature.id+':feat'}});
         if(parent==='Occultist'){for(const group of groups)if(/^(?:Extra )?(?:Mark|Reward)$/.test(group.label))group.pairedSet=group.optionalSet || feature.id+':mark-reward-pair';for(const group of groups)if(group.kind==='feat'){const source=groups.find(item=>item.id===group.requiresChoice?.groupId);if(source?.pairedSet)group.requiresPairedSet=source.pairedSet;}}
         for (const sourceGroup of groups) {
-          definitions.push({...sourceGroup,parent,...(feature.displayParent?{displayParent:feature.displayParent}:{}),featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level});
+          definitions.push({...sourceGroup,parent,...(feature.displayParent?{displayParent:feature.displayParent}:{}),featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level,...(feature.grantedBy?{grantedBy:feature.grantedBy}:{})});
         }
       }
-      let resolved = new Map(), grants = new Map(), signature = '';
+      // Borrowed selections retain the native group's identity and mechanics,
+      // without granting the rest of that class or ancestry's feature package.
+      const coreGrants=(featPlan.grants || []).filter(grant=>grant.coreGroup);
+      if(coreGrants.length){
+        const nativeGroups=new Map();
+        for(const [kind,owners] of [['class',classes],['archetype',archetypes],['race',races]])for(const owner of owners)for(const feature of owner.features || owner.traits || [])for(const group of feature.choices || [])nativeGroups.set(group.id,{...group,parent:owner.name,featureId:feature.id,featureName:feature.name,ownerId:owner.id,ownerKind:kind,level:feature.level || 1,details:feature.details});
+        const borrowGroup=(definition,id,level)=>{
+          const existing=definitions.find(group=>group.id===id);if(existing){if(existing.borrowed)existing.level=Math.min(existing.level,level);return;}
+          const {countByLevel,additionalGrants,automatic,grantsFeat,...borrowed}=definition;
+          definitions.push({...borrowed,id,count:0,optional:true,borrowed:true,level});
+          // Native upgrade nodes can grant another specific list. Only that
+          // reachable list is seeded, and its own ordinary allowance stays zero.
+          for(const option of definition.options || [])for(const grant of option.choiceGrants || []){
+            const target=nativeGroups.get(grant.groupId);if(target)borrowGroup(target,grant.groupId,level);
+          }
+        };
+        for(const grant of coreGrants)borrowGroup(grant.coreGroup,grant.groupId,(featPlan.effects || []).find(item=>item.sourceFeat===grant.source)?.level || 1);
+      }
+      let resolved = new Map(), grants = new Map(), grantOrigins = new Map(), signature = '';
       // Choices may grant slots in an earlier feature. Resolve the dependencies
       // before applying effects, so an inactive branch never grants extra slots.
       for(let pass=0;pass<=definitions.length;pass++) {
@@ -246,16 +264,28 @@
           const selected = selectedSlots.filter(Boolean);
           const origins=new Map();for(const [index,id] of saved.entries()){const indices=origins.get(id) || [];indices.push(index);origins.set(id,indices);}
           const sourceSlots=selectedSlots.map(id=>id?origins.get(id)?.shift() ?? -1:-1);
+          const nativeCount=baseCount-(grants.get(group.id) || 0),inherited=grantOrigins.get(group.id) || [];
+          const slotOrigins=selectedSlots.map((id,index)=>{
+            if(index<nativeCount)return {level:group.level,source:''};
+            if(index<baseCount){const origin=inherited[index-nativeCount] || {level:group.level,source:''};return {...origin,level:Math.max(group.borrowed?1:group.level,origin.level)};}
+            const limit=limits[index-baseCount],source=limit?.source || '',level=(featPlan.effects || []).find(item=>item.sourceFeat===source)?.level || 1;
+            return {level:limit?.coreGroup?level:Math.max(group.level,level),source,...(limit?.autoSelect===id&&sourceSlots[index]<0?{owner:[source,limit.choiceKey || '',limit.choiceSlot ?? 0]}:{})};
+          });
           const options=group.options.map(option=>({...option,unavailableReason:[...(option.requires || []).filter(id=>!selected.includes(id)).map(id=>'Requires '+(group.options.find(item=>item.id===id)?.name || 'an earlier choice')),...(option.requiresChoice && !resolved.get(option.requiresChoice.groupId)?.selected.includes(option.requiresChoice.optionId)?['Requires '+(definitions.find(group=>group.id===option.requiresChoice.groupId)?.options.find(item=>item.id===option.requiresChoice.optionId)?.name || 'an earlier choice')]:[]),...(!group.automatic && limits.some(limit=>limit.allowed) && selected.length<count && !placeChoice({...group,selectedSlots},option.id)?['This extra selection must be an upgrade from its chosen list.']:[])].join('; ')}));
-          next.set(group.id,{...group,options,selected,selectedSlots,sourceSlots,invalid:stored.some((id,index)=>id && !sourceSlots.includes(index))});
+          next.set(group.id,{...group,options,selected,selectedSlots,sourceSlots,slotOrigins,invalid:stored.some((id,index)=>id && !sourceSlots.includes(index))});
         }
-        const nextSignature=JSON.stringify([...next].map(([id,group])=>[id,group.count,group.selectedSlots]));
+        const nextSignature=JSON.stringify([...next].map(([id,group])=>[id,group.count,group.selectedSlots,group.slotOrigins]));
         resolved=next;
         if(nextSignature===signature) break;
         signature=nextSignature;
-        grants=new Map();
-        for(const group of resolved.values()) for(const id of group.selected) {
-          for(const grant of group.options.find(option=>option.id===id).choiceGrants || []) grants.set(grant.groupId,(grants.get(grant.groupId) || 0)+(grant.countByLevel?.filter(row=>row.level<=(group.classLevel ?? c.level)).at(-1)?.count ?? grant.count));
+        grants=new Map();grantOrigins=new Map();
+        for(const group of resolved.values()) for(const [slot,id] of group.selectedSlots.entries()) {
+          if(!id)continue;
+          for(const grant of group.options.find(option=>option.id===id).choiceGrants || []){
+            const count=grant.countByLevel?.filter(row=>row.level<=(group.classLevel ?? c.level)).at(-1)?.count ?? grant.count;
+            grants.set(grant.groupId,(grants.get(grant.groupId) || 0)+count);
+            grantOrigins.set(grant.groupId,[...grantOrigins.get(grant.groupId) || [],...Array.from({length:count},()=>group.slotOrigins[slot])]);
+          }
         }
       }
       for(const group of resolved.values())if(group.pairedSet)group.pairComplete=[...resolved.values()].filter(other=>other.pairedSet===group.pairedSet).every(other=>other.selected.length>=other.count);
@@ -266,7 +296,7 @@
           const siblings=group.optionalSet ? [...resolved.values()].filter(item=>item.optionalSet===group.optionalSet) : [];
           if(group.pairComplete===false || siblings.some(item=>item.selected.length<item.count)) continue;
           for (const [slot,id] of group.selectedSlots.entries()) {
-            if(!id)continue;const source=slot>=group.baseCount?group.bonusSlots[slot-group.baseCount]?.source:'',level=Math.max(group.level || 1,(featPlan.effects || []).find(item=>item.sourceFeat===source)?.level || 1);
+            if(!id)continue;const {source='',level=group.level || 1}=group.slotOrigins?.[slot] || {};
             const option = group.options.find(o=>o.id===id);
             if(group.kind!=='feat' && !automated(option)) {
               recordEffect(globalThis.CharacterEffects.lookup(group.parent,group.effectFeature || group.featureName,option.name),level,source,group.classId);
@@ -278,7 +308,7 @@
       const mpBonus=(raw,sourceLevel=c.level)=>{if(typeof raw!=='string')return 0;let amount=0;for(const match of raw.matchAll(/\b(?:your )?(?:MP maximum|maximum MP)(?: and maximum rest dice)?(?: is| are)?(?: further)? increased by (\d+)/gi)){const prefix=raw.slice(0,match.index).split(/[.!?]\s+|\n/).at(-1),level=prefix.match(/at (\d+)(?:st|nd|rd|th)? level/i);if(/\b(?:if|while|unless|may)\b/i.test(prefix) || level && sourceLevel<Number(level[1]))continue;amount+=Number(match[1]);}return amount;};
       for(const feature of features){const amount=mpBonus(typeof feature.details==='string'?feature.details.split(/\n\s*\*/)[0]:'',feature.classLevel ?? c.level);if(amount)recordEffect({metamagicMaximum:amount},feature.requiredLevel ?? feature.level ?? 1,'',feature.classId);}
       for(const group of choices.filter(group=>group.kind!=='feat'))for(const option of group.options.filter(option=>group.selected.includes(option.id))){const amount=mpBonus(option.ownDetails ?? option.details,group.classLevel ?? c.level);if(amount)recordEffect({metamagicMaximum:amount},group.level,'',group.classId);}
-      for(const item of featPlan.effects || [])recordEffect(item.effect,item.level,item.sourceFeat,item.classId,item.castingClassId);
+      for(const item of featPlan.effects || [])recordEffect(item.effect,item.level,item.sourceFeat,item.classId,item.castingClassId,true);
       const combined = {abilities:{},skillBonuses:{},saveBonuses:{},skills:{},saves:{},reductions:{},abilitySkillBonuses:{},resistances:[],immunities:[],languages:[]};
       for (const effect of effects) {
         for (const [key,value] of Object.entries(effect || {})) {
@@ -399,34 +429,66 @@
         return skills;
       };
       const trainingSkills=trainingSkillsAt(c.level),trainingLevels=unique([1,...trainingClasses.map(owner=>owner.levels[0])]).sort((a,b)=>a-b).map(level=>({level,skills:trainingSkillsAt(level),proficiencies:startingProficienciesAt(level)}));
-      result.trainingBase={skills:trainingSkills,effects:timedEffects,levels:trainingLevels};
+      result.trainingBase={skills:trainingSkills,effects:timedEffects,levels:trainingLevels,abilities:Object.fromEntries(codes.map(code=>[code,c.abilities[code]+ancestryBonuses[code]])),currentClassProficiencies:Object.fromEntries(['armor','weapons','tools','languages'].map(key=>[key,trainingClasses.map(owner=>owner.training.proficiencies?.[key]).filter(Boolean)]))};
       const taken=new Map();
-      for(const group of choices.filter(group=>group.kind==='feat').sort((a,b)=>a.level-b.level)) {
+      const featGroups=choices.filter(group=>group.kind==='feat').sort((a,b)=>a.level-b.level),groupOrder=new Map(featGroups.map((group,index)=>[group.id,index])),sourceById=new Map((featPlan.sources || []).map(source=>[source.id,source]));
+      const acquisitionOwner=source=>{let owner=sourceById.get(source);const seen=new Set();while(owner?.grantedBy&&sourceById.has(owner.grantedBy)&&!seen.has(owner.id)){seen.add(owner.id);owner=sourceById.get(owner.grantedBy);}return owner;};
+      const beforeGroup=(level,source,group)=>{
+        if(level>group.level || source?.startsWith(group.id+':'))return false;
+        const owner=acquisitionOwner(source);
+        if(owner?.id.startsWith(group.id+':'))return false;
+        return level<group.level || !owner || owner.parent!=='Feat' || (groupOrder.get(owner.groupId) ?? -1)<groupOrder.get(group.id);
+      };
+      for(const group of featGroups) {
         const scores=Object.fromEntries(codes.map(code=>[code,c.abilities[code]+ancestryBonuses[code]]));
-        for(const {effect,level,sourceFeat} of timedEffects) if(level<=group.level && !sourceFeat?.startsWith(group.id+':')) {
+        for(const {effect,level,sourceFeat} of timedEffects) if(beforeGroup(level,sourceFeat,group)) {
           for(const code of codes)scores[code]+=numeric(effect?.abilities?.[code]);
           for(const grant of effect?.cappedAbilities || [])scores[grant.ability]+=Math.max(0,Math.min(grant.amount,grant.maximum-scores[grant.ability]));
         }
         const scopedSkills=trainingSkillsAt(group.level),scopedProficiencies=startingProficienciesAt(group.level),scopedGroups=[...(build.weaponGroups || [])];
-        for(const item of timedEffects)if(item.level<=group.level && !item.sourceFeat?.startsWith(group.id+':'))for(const [skill,rank] of Object.entries(item.effect.skills || {}))scopedSkills[skill]=Math.max(scopedSkills[skill] || 0,rank);
-        for(const item of (featPlan.training || []).filter(item=>item.level<=group.level && !item.source.startsWith(group.id+':'))){for(const [key,values] of Object.entries(item.proficiencies))if(values.length)scopedProficiencies[key]=[scopedProficiencies[key],...values].filter(Boolean).join('; ');scopedGroups.push(...item.weaponGroups);for(const skill of item.removedSkills)scopedSkills[skill]=0;}
-        const facts=globalThis.CharacterPrerequisites?.context(c,{...result,skillRanks:scopedSkills,proficiencies:scopedProficiencies,weaponGroups:scopedGroups},catalog,Math.min(c.level,group.level),scores);
-        const evaluated=group.options.map(option=>{const tier=globalThis.CharacterFeats?.tierRequirements(option,taken.get(option.id) || 0,result),entry=tier?{...option,details:{...option.details,requirements:[...globalThis.CharacterPrerequisites.requirements(option),tier]}}:option;return {...option,eligibility:facts?(()=>{const legacy=globalThis.CharacterPrerequisites.evaluate(entry,facts),declared=globalThis.CharacterAutomation?.prerequisites(entry,facts);return declared?{eligible:legacy.eligible && declared.eligible,requirements:[...legacy.requirements,...declared.requirements],unmet:[...legacy.unmet,...declared.unmet],unresolved:legacy.unresolved}:legacy;})():{eligible:false,unmet:['Prerequisite rules are unavailable.']}};});
-        group.options=evaluated.filter(option=>option.eligibility.eligible && (taken.get(option.id) || 0)<(option.repeatLimit || 1)).sort((a,b)=>a.name.localeCompare(b.name));
-        group.unavailableSelected=(build.choices[group.id] || []).filter(id=>id && !group.options.some(option=>option.id===id)).map(id=>evaluated.find(option=>option.id===id)).filter(Boolean);
-        group.selectedSlots=group.selectedSlots.map(id=>group.options.some(option=>option.id===id)?id:'');group.selected=group.selectedSlots.filter(Boolean);
-        if(group.selected.length<group.count && !result.warnings.includes(`${group.parent}: choose ${group.count} for ${group.label}.`))result.warnings.push(`${group.parent}: choose ${group.count} for ${group.label}.`);
-        for(const option of group.unavailableSelected)result.warnings.push(`${option.name}: prerequisites are not met; choose another feat.`);
+        for(const item of timedEffects)if(beforeGroup(item.level,item.sourceFeat,group))for(const [skill,rank] of Object.entries(item.effect.skills || {}))scopedSkills[skill]=Math.max(scopedSkills[skill] || 0,rank);
+        for(const item of (featPlan.training || []).filter(item=>beforeGroup(item.level,item.source,group))){for(const [key,values] of Object.entries(item.acquisitionProficiencies || item.proficiencies))if(values.length)scopedProficiencies[key]=[scopedProficiencies[key],...values].filter(Boolean).join('; ');scopedGroups.push(...item.weaponGroups);for(const skill of item.removedSkills)scopedSkills[skill]=0;}
+        const trainingContext={...result,abilities:scores,proficiencies:scopedProficiencies};
+        const makeFacts=()=>globalThis.CharacterPrerequisites?.context(c,{...result,skillRanks:scopedSkills,proficiencies:scopedProficiencies,weaponGroups:scopedGroups},catalog,Math.min(c.level,group.level),scores);
+        let facts=makeFacts();
+        const candidates=group.options,evaluate=option=>{
+          const tier=globalThis.CharacterFeats?.tierRequirements(option,taken.get(option.id) || 0,trainingContext),entry=tier?{...option,details:{...option.details,requirements:[...globalThis.CharacterPrerequisites.requirements(option),tier]}}:option;
+          const legacy=facts?globalThis.CharacterPrerequisites.evaluate(entry,facts):{eligible:false,requirements:[],unmet:['Prerequisite rules are unavailable.'],unresolved:[]},declared=facts&&globalThis.CharacterAutomation?.prerequisites(entry,facts);
+          return {...option,eligibility:declared?{eligible:legacy.eligible&&declared.eligible,requirements:[...legacy.requirements,...declared.requirements],unmet:[...legacy.unmet,...declared.unmet],unresolved:legacy.unresolved}:legacy};
+        };
+        group.unavailableSelected=[];
         for(const [slot,id] of group.selectedSlots.entries()) {
           if(!id)continue;
-          const option=group.options.find(option=>option.id===id),tier=globalThis.CharacterFeats?.tierRequirements(option,taken.get(id) || 0,result);
-          if(tier && !globalThis.CharacterPrerequisites.evaluate({...option,details:{...option.details,requirements:[tier]}},facts).eligible){group.selectedSlots[slot]='';result.warnings.push(option.name+': this repeated feat does not meet its next-tier requirements.');continue;}
+          const candidate=candidates.find(option=>option.id===id),option=candidate&&evaluate(candidate);
+          if(!option?.eligibility.eligible || (taken.get(id) || 0)>=(option.repeatLimit || 1)){
+            group.selectedSlots[slot]='';if(option){group.unavailableSelected.push(option);result.warnings.push(`${option.name}: prerequisites are not met; choose another feat.`);}continue;
+          }
           taken.set(id,(taken.get(id) || 0)+1);
           const sourceSlot=group.sourceSlots?.[slot] ?? slot,sourceId=group.id+':'+id+((option.repeatLimit || 1)>1 && sourceSlot>0?':slot:'+sourceSlot:'');
           features.push({id:sourceId,entryId:id,name:option.name,...(option.displayName?{displayName:option.displayName}:{}),level:group.level,parent:'Feat',groupId:group.id,slot:sourceSlot,occurrence:group.selectedSlots.slice(0,slot).filter(value=>value===id).length,classId:group.classId,classLevel:group.classLevel,details:option.details,automation:option.automation,choices:[]});
+          // Repeated slots in one native group are acquisitions in slot order.
+          // Their next-tier gate must see earlier slots, never their own benefit.
+          for(const rule of option.automation?.trainingProgressions || []){
+            const resolved=globalThis.CharacterTraining?.resolve(rule,trainingContext);
+            if(resolved?.eligible && (!rule.choice || c.build.featChoices[sourceId]?.[rule.choice.key]?.includes(resolved.id)))for(const [key,values] of Object.entries(resolved.proficiencies))if(values.length)scopedProficiencies[key]=[scopedProficiencies[key],...values].filter(Boolean).join('; ');
+          }
+          const descendants=source=>source===sourceId||acquisitionOwner(source)?.id===sourceId;
+          for(const previous of (featPlan.training || []).filter(item=>descendants(item.source))){
+            if(!option.automation?.trainingProgressions?.length)for(const [key,values] of Object.entries(previous.acquisitionProficiencies || previous.proficiencies))if(values.length)scopedProficiencies[key]=[scopedProficiencies[key],...values].filter(Boolean).join('; ');
+            scopedGroups.push(...previous.weaponGroups);for(const skill of previous.removedSkills)scopedSkills[skill]=0;
+          }
+          for(const item of timedEffects.filter(item=>descendants(item.sourceFeat))){
+            for(const code of codes)scores[code]+=numeric(item.effect?.abilities?.[code]);
+            for(const grant of item.effect?.cappedAbilities || [])scores[grant.ability]+=Math.max(0,Math.min(grant.amount,grant.maximum-scores[grant.ability]));
+            for(const [skill,rank] of Object.entries(item.effect?.skills || {}))scopedSkills[skill]=Math.max(scopedSkills[skill] || 0,rank);
+          }
+          facts=makeFacts();
         }
         group.selected=group.selectedSlots.filter(Boolean);
-        group.options=group.options.map(option=>{if(!group.selected.includes(option.id))return option;const tier=globalThis.CharacterFeats?.tierRequirements(option,taken.get(option.id) || 0,result);if(!tier)return option;const eligibility=globalThis.CharacterPrerequisites.evaluate({...option,details:{...option.details,requirements:[tier]}},facts);return {...option,unavailableReason:eligibility.eligible?option.unavailableReason:eligibility.unmet.join('; ')};});
+        const evaluated=candidates.map(evaluate);
+        group.options=evaluated.filter(option=>group.selected.includes(option.id)||option.eligibility.eligible&&(taken.get(option.id) || 0)<(option.repeatLimit || 1)).map(option=>({...option,unavailableReason:option.eligibility.eligible?option.unavailableReason:option.eligibility.unmet.join('; ')})).sort((a,b)=>a.name.localeCompare(b.name));
+        for(const id of (build.choices[group.id] || []).filter(id=>id&&!group.selected.includes(id)&&!group.unavailableSelected.some(option=>option.id===id))){const option=evaluated.find(option=>option.id===id);if(option)group.unavailableSelected.push(option);}
+        if(group.selected.length<group.count && !result.warnings.includes(`${group.parent}: choose ${group.count} for ${group.label}.`))result.warnings.push(`${group.parent}: choose ${group.count} for ${group.label}.`);
       }
       const rest=globalThis.CharacterEffects.restDice(c,result);
       result.restMaximum=rest.maximum;result.restBreakdown=rest.breakdown;

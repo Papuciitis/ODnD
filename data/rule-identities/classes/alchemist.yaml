@@ -1,0 +1,1403 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Base class
+  - Alchemist
+  id: '["classes","Base class","Alchemist"]'
+- at:
+  - classes
+  - Alchemist archetypes
+  - Brewer
+  id: '["classes","Alchemist archetypes","Brewer"]'
+- at:
+  - classes
+  - Alchemist archetypes
+  - Powder-keeper
+  id: '["classes","Alchemist archetypes","Powder-keeper"]'
+- at:
+  - classes
+  - Alchemist archetypes
+  - Experimenter
+  id: '["classes","Alchemist archetypes","Experimenter"]'
+- at:
+  - classes
+  - Alchemist archetypes
+  - Mycologist
+  id: '["classes","Alchemist archetypes","Mycologist"]'
+- at:
+  - classes
+  - Alchemist archetypes
+  - Smuggler
+  id: '["classes","Alchemist archetypes","Smuggler"]'
+- at:
+  - classes
+  - Alchemist archetypes
+  - Soulstone alchemist
+  id: '["classes","Alchemist archetypes","Soulstone alchemist"]'
+- at:
+  - classes
+  - Alchemist archetypes
+  - Engineer
+  id: '["classes","Alchemist archetypes","Engineer"]'
+nodes:
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Chug chug chug!
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Chug chug chug!",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Dilute product
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Dilute product",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Distilled to perfection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Distilled to perfection",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Extra potion recipe
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Extra potion recipe",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Fermentation chamber
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Fermentation chamber",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Fire breathing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Fire breathing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Improved extraction cask
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Improved extraction cask",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Invigorating alchemy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Invigorating alchemy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Refining chamber
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Refining chamber",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+  - Siphon chamber
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Brewer techniques\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Siphon chamber",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Distilled spirits flask
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Distilled spirits flask",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Energy potion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Energy potion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Greater healing potion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Greater healing potion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Minor healing potions
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Minor healing potions",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Physical attribute potion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Physical attribute potion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Power potion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Power potion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Resistance potion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Resistance potion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Speed potion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Speed potion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+  - Vitality potion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Potion alchemy\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Vitality potion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Secret brewing technique\",0,6]","choice","Choose features"]'
+  - Berserker elixir
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret brewing technique\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Berserker elixir",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Secret brewing technique\",0,6]","choice","Choose features"]'
+  - Clarity elixir
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret brewing technique\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Clarity elixir",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Secret brewing technique\",0,6]","choice","Choose features"]'
+  - Life elixir
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret brewing technique\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Life elixir",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Secret brewing technique\",0,6]","choice","Choose features"]'
+  - Mana potion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret brewing technique\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Mana potion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Secret brewing technique\",0,6]","choice","Choose features"]'
+  - Regeneration elixir
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Brewer\\\\\\\"]\\\",\\\"feature\\\",\\\"Secret brewing technique\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Regeneration elixir",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Personal gear\",0,5]","choice","Choose features"]'
+  - Aegis
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Personal gear\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Aegis",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Personal gear\",0,5]","choice","Choose features"]'
+  - Firing-mechanisms
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Personal gear\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Firing-mechanisms",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Personal gear\",0,5]","choice","Choose features"]'
+  - Slag torch
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Personal gear\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Slag torch",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Personal gear\",0,5]","choice","Choose features"]'
+  - Tuning coils
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Personal gear\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Tuning coils",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Aegis field
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Aegis field",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Arc zap
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Arc zap",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Charge manipulation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Charge manipulation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Command-word fuses
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Command-word fuses",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Emergency cannister
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Emergency cannister",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Expanded study
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Expanded study",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Extra charges
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Extra charges",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Gear damage improvement
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Gear damage improvement",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Grappling hook
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Grappling hook",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Improved firing mechanism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Improved firing mechanism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Overtune
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Overtune",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+  - Torch pole
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Engineer\\\\\\\"]\\\",\\\"feature\\\",\\\"Upgrade\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Torch pole",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Method of study\",0,4]","choice","Choose features"]'
+  - Combat study
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Method of study\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Combat study",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Method of study\",0,4]","choice","Choose features"]'
+  - Study design
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Method of study\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Study design",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Method of study\",0,4]","choice","Choose features"]'
+  - Study nature
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Method of study\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Study nature",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Method of study\",0,4]","choice","Choose features"]'
+  - Study the body
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Method of study\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Study the body",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Method of study\",0,4]","choice","Choose features"]'
+  - Study transitions
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Method of study\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Study transitions",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Alchemist extraordinaire
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Alchemist extraordinaire",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Arcane normalization theory
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Arcane normalization theory",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Collection and study
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Collection and study",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Compare notes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Compare notes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Council of peers
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Council of peers",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Electromantic knowledge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Electromantic knowledge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Midal shortcut alchemy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Midal shortcut alchemy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Unstable alchemy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Unstable alchemy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+  - Utility pack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Special interest\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Utility pack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Advanced fungal alchemy\",0,5]","choice","Choose features"]'
+  - Improved extract creation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced fungal alchemy\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Improved extract creation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Advanced fungal alchemy\",0,5]","choice","Choose features"]'
+  - Improved fungal growth
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced fungal alchemy\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Improved fungal growth",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Advanced fungal alchemy\",0,5]","choice","Choose features"]'
+  - Improved fungal medicine
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced fungal alchemy\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Improved fungal medicine",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Advanced fungal alchemy\",0,5]","choice","Choose features"]'
+  - Improved mycologists kit
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced fungal alchemy\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Improved mycologists kit",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Advanced fungal alchemy\",0,5]","choice","Choose features"]'
+  - Panacea-spores
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Advanced fungal alchemy\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Panacea-spores",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Creepy fungus separation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Creepy fungus separation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Fungal poisons
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Fungal poisons",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Healing moss salve
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Healing moss salve",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Long-term exposure
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Long-term exposure",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Lurkbloom selection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Lurkbloom selection",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Magestool brew
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Magestool brew",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Necrotic spore pod bombs
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Necrotic spore pod bombs",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Puffball expertise
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Puffball expertise",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Puffball selection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Puffball selection",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Redcap seance insight
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Redcap seance insight",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+  - Refined gluespore culture
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Fungal methods\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Refined gluespore culture",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Great powder secret\",0,6]","choice","Choose features"]'
+  - Alchemists flame
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Great powder secret\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Alchemists flame",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Great powder secret\",0,6]","choice","Choose features"]'
+  - Black power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Great powder secret\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Black power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Great powder secret\",0,6]","choice","Choose features"]'
+  - Explosion sigil
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Great powder secret\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Explosion sigil",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Arms manufacture
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Arms manufacture",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Duck for cover
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Duck for cover",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Explosives expertise
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Explosives expertise",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Fragmentation explosive creation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Fragmentation explosive creation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Perfected angle
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Perfected angle",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Perfected powder mixture
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Perfected powder mixture",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Powder packing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Powder packing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Powder-singe
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Powder-singe",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Produce munitions
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Produce munitions",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Special admixture
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Special admixture",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Specialist gear
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Specialist gear",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Sulphur extraction
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Sulphur extraction",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Weapons of alchemy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Weapons of alchemy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+  - Whiteflame secrets
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Powder-keeper\\\\\\\"]\\\",\\\"feature\\\",\\\"Powder alchemist traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Whiteflame secrets",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Smuggler\\\"]\",\"feature\",\"Smuggler traits\",0,5]","choice","Choose features"]'
+  - Always a plan B
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Smuggler\\\\\\\"]\\\",\\\"feature\\\",\\\"Smuggler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Always a plan B",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Smuggler\\\"]\",\"feature\",\"Smuggler traits\",0,5]","choice","Choose features"]'
+  - Attentive
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Smuggler\\\\\\\"]\\\",\\\"feature\\\",\\\"Smuggler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Attentive",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Smuggler\\\"]\",\"feature\",\"Smuggler traits\",0,5]","choice","Choose features"]'
+  - Dangerous
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Smuggler\\\\\\\"]\\\",\\\"feature\\\",\\\"Smuggler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Dangerous",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Smuggler\\\"]\",\"feature\",\"Smuggler traits\",0,5]","choice","Choose features"]'
+  - It's a people thing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Smuggler\\\\\\\"]\\\",\\\"feature\\\",\\\"Smuggler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","It''s a people thing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Smuggler\\\"]\",\"feature\",\"Smuggler traits\",0,5]","choice","Choose features"]'
+  - Secrecy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Smuggler\\\\\\\"]\\\",\\\"feature\\\",\\\"Smuggler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Secrecy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Smuggler\\\"]\",\"feature\",\"Smuggler traits\",0,5]","choice","Choose features"]'
+  - Substance abuse
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Smuggler\\\\\\\"]\\\",\\\"feature\\\",\\\"Smuggler traits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Substance abuse",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets II\",0,6]","choice","Upgrade list"]'
+  - '1 extra: Soulgem secrets'
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem secrets II\\\",0,6]\",\"choice\",\"Upgrade
+    list\"]","1 extra: Soulgem secrets",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets\",0,5]","choice","Choose features"]'
+  - Manifest material
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem secrets\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Manifest material",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets\",0,5]","choice","Choose features"]'
+  - Shielding power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem secrets\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Shielding power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets\",0,5]","choice","Choose features"]'
+  - Soul boost
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem secrets\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Soul boost",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets\",0,5]","choice","Choose features"]'
+  - Soulgem casting
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem secrets\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Soulgem casting",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem use\",0,4]","choice","Choose features"]'
+  - Alchemical enhancement
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem use\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Alchemical enhancement",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem use\",0,4]","choice","Choose features"]'
+  - Alchemical multiplication
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem use\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Alchemical multiplication",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem use\",0,4]","choice","Choose features"]'
+  - Enhanced magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem use\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Enhanced magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem use\",0,4]","choice","Choose features"]'
+  - Greater weapon enhancement
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem use\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Greater weapon enhancement",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem use\",0,4]","choice","Choose features"]'
+  - Learn soulgem magic
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem use\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Learn soulgem magic",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem use\",0,4]","choice","Choose features"]'
+  - Swap powers
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem use\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Swap powers",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem use\",0,4]","choice","Choose features"]'
+  - Temporary weapon enhancement
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem use\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Temporary weapon enhancement",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Alchemic necromancy fundamentals
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Alchemic necromancy fundamentals",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Alchemical bolt improvement
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Alchemical bolt improvement",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Alchemical dust improvement
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Alchemical dust improvement",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Auto-still modification
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Auto-still modification",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Bombmaker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Bombmaker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Calculated angle
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Calculated angle",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Educated approach
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Educated approach",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Elixir infusion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Elixir infusion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Experience with explosions
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Experience with explosions",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Extra recipe
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Extra recipe",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Liquid preparation
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Liquid preparation",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Mule
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Mule",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Protective gear
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Protective gear",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Rapid craft
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Rapid craft",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Scavenging
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Scavenging",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Secret Alchemical Item recipes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Secret Alchemical Item recipes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Secret Alchemical Refining recipes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Secret Alchemical Refining recipes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+  - Specialization
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemy methods\\\",0,1]\",\"choice\",\"Choose
+    features\"]","Specialization",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Tool of choice\",0,3]","choice","Choose features"]'
+  - Explosives
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Tool of choice\\\",0,3]\",\"choice\",\"Choose
+    features\"]","Explosives",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Tool of choice\",0,3]","choice","Choose features"]'
+  - Fire
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Tool of choice\\\",0,3]\",\"choice\",\"Choose
+    features\"]","Fire",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Tool of choice\",0,3]","choice","Choose features"]'
+  - Flasks
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Tool of choice\\\",0,3]\",\"choice\",\"Choose
+    features\"]","Flasks",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Tool of choice\",0,3]","choice","Choose features"]'
+  - Launchers
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Tool of choice\\\",0,3]\",\"choice\",\"Choose
+    features\"]","Launchers",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Tool of choice\",0,3]","choice","Choose features"]'
+  - Shovel
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Tool of choice\\\",0,3]\",\"choice\",\"Choose
+    features\"]","Shovel",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Tool of choice\",0,3]","choice","Choose features"]'
+  - Special ammunition
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Tool of choice\\\",0,3]\",\"choice\",\"Choose
+    features\"]","Special ammunition",0]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Brewer\"]","feature","Brewer techniques",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Brewer techniques\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Brewer\"]","feature","Potion alchemy",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Potion alchemy\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Brewer\"]","feature","Secret brewing technique",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Brewer\\\"]\",\"feature\",\"Secret brewing technique\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Engineer\"]","feature","Personal gear",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Personal gear\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Engineer\"]","feature","Upgrade",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Engineer\\\"]\",\"feature\",\"Upgrade\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Method of study",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Method of study\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Special interest",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Special interest\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Advanced fungal alchemy",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Advanced fungal alchemy\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Fungal methods",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Fungal methods\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Powder-keeper\"]","feature","Great powder secret",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Great powder secret\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Powder-keeper\"]","feature","Powder alchemist traits",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Powder-keeper\\\"]\",\"feature\",\"Powder alchemist traits\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Smuggler\"]","feature","Smuggler traits",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Smuggler\\\"]\",\"feature\",\"Smuggler traits\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem secrets II",0,6]'
+  - choice
+  - Upgrade list
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets II\",0,6]","choice","Upgrade list"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem secrets",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem use",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem use\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Alchemy methods",0,1]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Alchemy methods\",0,1]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Tool of choice",0,3]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Alchemist\\\"]\",\"feature\",\"Tool of choice\",0,3]","choice","Choose features"]'
+- at:
+  - '["classes","Alchemist archetypes","Brewer"]'
+  - feature
+  - Brewer techniques
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Brewer\"]","feature","Brewer techniques",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Brewer"]'
+  - feature
+  - Extraction cask
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Brewer\"]","feature","Extraction cask",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Brewer"]'
+  - feature
+  - Potion alchemy
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Brewer\"]","feature","Potion alchemy",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Brewer"]'
+  - feature
+  - Secret brewing technique
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Brewer\"]","feature","Secret brewing technique",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Engineer"]'
+  - feature
+  - Armor training
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Engineer\"]","feature","Armor training",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Engineer"]'
+  - feature
+  - Charge core creation
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Engineer\"]","feature","Charge core creation",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Engineer"]'
+  - feature
+  - Engineering expertise
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Engineer\"]","feature","Engineering expertise",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Engineer"]'
+  - feature
+  - Personal gear
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Engineer\"]","feature","Personal gear",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Engineer"]'
+  - feature
+  - Personal projects
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Engineer\"]","feature","Personal projects",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Engineer"]'
+  - feature
+  - Upgrade
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Engineer\"]","feature","Upgrade",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Experimenter"]'
+  - feature
+  - Alchemical discoveries
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Alchemical discoveries",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Experimenter"]'
+  - feature
+  - Experiment
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Experiment",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Experimenter"]'
+  - feature
+  - Field notes
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Field notes",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Experimenter"]'
+  - feature
+  - Method of study
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Method of study",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Experimenter"]'
+  - feature
+  - Scribble notes
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Scribble notes",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Experimenter"]'
+  - feature
+  - Special interest
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Special interest",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Experimenter"]'
+  - feature
+  - Special interests II
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Special interests II",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Mycologist"]'
+  - feature
+  - Advanced fungal alchemy
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Advanced fungal alchemy",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Mycologist"]'
+  - feature
+  - Extra fungal methods
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Extra fungal methods",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Mycologist"]'
+  - feature
+  - Fungal alchemy
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Fungal alchemy",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Mycologist"]'
+  - feature
+  - Fungal essence
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Fungal essence",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Mycologist"]'
+  - feature
+  - Fungal methods
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Fungal methods",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Mycologist"]'
+  - feature
+  - Mycologist knowledge
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Mycologist knowledge",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Mycologist"]'
+  - feature
+  - Mycologists kit
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Mycologists kit",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Mycologist"]'
+  - feature
+  - Specialized mycologists kit
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Specialized mycologists kit",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Powder-keeper"]'
+  - feature
+  - Blasting powder secrets
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Powder-keeper\"]","feature","Blasting powder secrets",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Powder-keeper"]'
+  - feature
+  - Bombmaking
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Powder-keeper\"]","feature","Bombmaking",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Powder-keeper"]'
+  - feature
+  - Explosive alchemy
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Powder-keeper\"]","feature","Explosive alchemy",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Powder-keeper"]'
+  - feature
+  - Great powder secret
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Powder-keeper\"]","feature","Great powder secret",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Powder-keeper"]'
+  - feature
+  - Powder alchemist traits
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Powder-keeper\"]","feature","Powder alchemist traits",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Smuggler"]'
+  - feature
+  - Rare potions and powders
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Smuggler\"]","feature","Rare potions and powders",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Smuggler"]'
+  - feature
+  - Skilled
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Smuggler\"]","feature","Skilled",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Smuggler"]'
+  - feature
+  - Smuggler traits
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Smuggler\"]","feature","Smuggler traits",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Smuggler"]'
+  - feature
+  - Special stash
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Smuggler\"]","feature","Special stash",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - Black soulgem creation
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Black soulgem creation",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - Magical training
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Magical training",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - Soulgem creation
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem creation",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - Soulgem secrets II
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem secrets II",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - Soulgem secrets
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem secrets",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - Soulgem use II
+  - 0
+  - 5
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem use II",0,5]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - Soulgem use III
+  - 0
+  - 6
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem use III",0,6]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - Soulgem use
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","Soulgem use",0,4]'
+- at:
+  - '["classes","Alchemist archetypes","Soulstone alchemist"]'
+  - feature
+  - The cost of knowledge
+  - 0
+  - 4
+  id: '["[\"classes\",\"Alchemist archetypes\",\"Soulstone alchemist\"]","feature","The cost of knowledge",0,4]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - 1st archetype
+  - 0
+  - 4
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","1st archetype",0,4]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - 2nd archetype
+  - 0
+  - 7
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","2nd archetype",0,7]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - 3rd archetype
+  - 0
+  - 10
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","3rd archetype",0,10]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 11
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Ability score improvement",0,11]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Ability score improvement",0,2]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 5
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Ability score improvement",0,5]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 8
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Ability score improvement",0,8]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Alchemical extraction
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Alchemical extraction",0,1]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Alchemical items
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Alchemical items",0,1]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Alchemical refinement
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Alchemical refinement",0,1]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Alchemy methods
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Alchemy methods",0,1]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Art of Alchemy
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Art of Alchemy",0,1]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Extra rest dice
+  - 0
+  - 6
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Extra rest dice",0,6]'
+- at:
+  - '["classes","Base class","Alchemist"]'
+  - feature
+  - Tool of choice
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Alchemist\"]","feature","Tool of choice",0,3]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Alchemical discoveries\",0,6]","choice","Choose features"]'
+  - Calculating criticality
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemical discoveries\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Calculating criticality",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Alchemical discoveries\",0,6]","choice","Choose features"]'
+  - Ethermantic knowledge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemical discoveries\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Ethermantic knowledge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Alchemical discoveries\",0,6]","choice","Choose features"]'
+  - Perfected manufacture
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemical discoveries\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Perfected manufacture",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Alchemical discoveries\",0,6]","choice","Choose features"]'
+  - Power launcher
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemical discoveries\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Power launcher",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Alchemical discoveries\",0,6]","choice","Choose features"]'
+  - Resonance staff construction
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemical discoveries\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Resonance staff construction",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Alchemical discoveries\",0,6]","choice","Choose features"]'
+  - Spectral-goggles
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Experimenter\\\\\\\"]\\\",\\\"feature\\\",\\\"Alchemical discoveries\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Spectral-goggles",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Specialized mycologists kit\",0,6]","choice","Choose features"]'
+  - Extraction kit
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialized mycologists kit\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Extraction kit",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Specialized mycologists kit\",0,6]","choice","Choose features"]'
+  - Infusion chamber
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialized mycologists kit\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Infusion chamber",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Specialized mycologists kit\",0,6]","choice","Choose features"]'
+  - Lychwarden bulb
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialized mycologists kit\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Lychwarden bulb",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Specialized mycologists kit\",0,6]","choice","Choose features"]'
+  - Optimized starter jars
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialized mycologists kit\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Optimized starter jars",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Specialized mycologists kit\",0,6]","choice","Choose features"]'
+  - Sealing compartment
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialized mycologists kit\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Sealing compartment",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Specialized mycologists kit\",0,6]","choice","Choose features"]'
+  - isolation chamber
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Mycologist\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialized mycologists kit\\\",0,6]\",\"choice\",\"Choose
+    features\"]","isolation chamber",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets II\",0,6]","choice","Upgrade list"]'
+  - Profane bomb
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem secrets II\\\",0,6]\",\"choice\",\"Upgrade
+    list\"]","Profane bomb",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets II\",0,6]","choice","Upgrade list"]'
+  - Soul dust
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem secrets II\\\",0,6]\",\"choice\",\"Upgrade
+    list\"]","Soul dust",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Soulstone alchemist\\\"]\",\"feature\",\"Soulgem secrets II\",0,6]","choice","Upgrade list"]'
+  - Soul serum
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Alchemist archetypes\\\\\\\",\\\\\\\"Soulstone alchemist\\\\\\\"]\\\",\\\"feature\\\",\\\"Soulgem secrets II\\\",0,6]\",\"choice\",\"Upgrade
+    list\"]","Soul serum",0]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Experimenter\"]","feature","Alchemical discoveries",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Experimenter\\\"]\",\"feature\",\"Alchemical discoveries\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Alchemist archetypes\",\"Mycologist\"]","feature","Specialized mycologists kit",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Alchemist archetypes\\\",\\\"Mycologist\\\"]\",\"feature\",\"Specialized mycologists kit\",0,6]","choice","Choose features"]'

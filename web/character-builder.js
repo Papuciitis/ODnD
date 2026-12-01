@@ -518,7 +518,7 @@
         const d=rules.derive(draft),group=d.choices.find(group=>group.id===target.dataset.choiceId),slot=Number(target.dataset.choiceSlot);
         if(group && Number.isInteger(slot) && slot>=0 && slot<group.count){
           const limit=slot>=group.baseCount?group.bonusSlots[slot-group.baseCount]:null;
-          if(limit?.choiceKey && limit.autoSelect===group.selectedSlots[slot]){const saved=draft.build.featChoices[limit.source] ||= {};setSlot(saved[limit.choiceKey] ||= [],0,'');}
+          if(limit?.choiceKey && limit.autoSelect===group.selectedSlots[slot]){const saved=draft.build.featChoices[limit.source] ||= {};setSlot(saved[limit.choiceKey] ||= [],limit.choiceSlot ?? 0,'');}
           const origin=group.sourceSlots?.[slot] ?? slot;if(origin>=0 && draft.build.choices[group.id])draft.build.choices[group.id][origin]='';
         }
       }

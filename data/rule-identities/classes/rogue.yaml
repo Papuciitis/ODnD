@@ -1,0 +1,1068 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - classes
+  - Base class
+  - Rogue
+  id: '["classes","Base class","Rogue"]'
+- at:
+  - classes
+  - Rogue archetypes
+  - Assassin
+  id: '["classes","Rogue archetypes","Assassin"]'
+- at:
+  - classes
+  - Rogue archetypes
+  - Scoundrel
+  id: '["classes","Rogue archetypes","Scoundrel"]'
+- at:
+  - classes
+  - Rogue archetypes
+  - Shadow
+  id: '["classes","Rogue archetypes","Shadow"]'
+- at:
+  - classes
+  - Rogue archetypes
+  - Thief
+  id: '["classes","Rogue archetypes","Thief"]'
+- at:
+  - classes
+  - Rogue archetypes
+  - Hexer
+  id: '["classes","Rogue archetypes","Hexer"]'
+- at:
+  - classes
+  - Rogue archetypes
+  - Brigand
+  id: '["classes","Rogue archetypes","Brigand"]'
+- at:
+  - classes
+  - Rogue archetypes
+  - Swashbuckler
+  id: '["classes","Rogue archetypes","Swashbuckler"]'
+nodes:
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Burglar
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Burglar",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Chug
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Chug",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Daring fool
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Daring
+    fool",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Defenestration
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Defenestration",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Emergency supply
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Emergency
+    supply",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Evasion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Evasion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Expanded repertoire
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Expanded
+    repertoire",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Hold on for life
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Hold
+    on for life",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Improved sneak attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Improved
+    sneak attack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Kick and shove
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Kick
+    and shove",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Play dumb
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Play
+    dumb",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Quick reflexes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Quick
+    reflexes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Rapid dash
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Rapid
+    dash",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Rogue toolkit
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Rogue
+    toolkit",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Scavenger
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Scavenger",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Skulk
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Skulk",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Spool key use
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Spool
+    key use",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Swift on your feet
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Swift
+    on your feet",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Takes one to know one
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Takes
+    one to know one",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - The devils advocate
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","The
+    devils advocate",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Two weapon combat
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Two
+    weapon combat",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+  - Venom alchemy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Base class\\\\\\\",\\\\\\\"Rogue\\\\\\\"]\\\",\\\"feature\\\",\\\"Cunning\\\",0,3]\",\"choice\",\"Choose features\"]","Venom
+    alchemy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Assassin skills\",0,4]","choice","Choose features"]'
+  - Bloodseeker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Assassin skills\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Bloodseeker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Assassin skills\",0,4]","choice","Choose features"]'
+  - Essence eater
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Assassin skills\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Essence eater",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Assassin skills\",0,4]","choice","Choose features"]'
+  - Lethal edge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Assassin skills\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Lethal edge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Assassin skills\",0,4]","choice","Choose features"]'
+  - Proper assassination
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Assassin skills\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Proper assassination",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Assassin skills\",0,4]","choice","Choose features"]'
+  - Reflexes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Assassin skills\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Reflexes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Assassin skills\",0,4]","choice","Choose features"]'
+  - Stalker
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Assassin skills\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Stalker",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Assassin skills\",0,4]","choice","Choose features"]'
+  - Versatility
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Assassin skills\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Versatility",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Master assassin\",0,6]","choice","Choose features"]'
+  - Arcane insight
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Master assassin\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Arcane insight",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Master assassin\",0,6]","choice","Choose features"]'
+  - Combat training
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Master assassin\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Combat training",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Master assassin\",0,6]","choice","Choose features"]'
+  - Exerted Assassination
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Master assassin\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Exerted Assassination",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Master assassin\",0,6]","choice","Choose features"]'
+  - Greater sneak attack
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Master assassin\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Greater sneak attack",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - Dependency
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Dependency",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - Formality
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Formality",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - Jittery nature
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Jittery nature",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - Minor necromancy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Minor necromancy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - Night person
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Night person",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - Sadism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Sadism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - The list
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","The list",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - Thorough
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Thorough",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+  - Workaholism
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Assassin\\\\\\\"]\\\",\\\"feature\\\",\\\"Odd habits\\\",0,5]\",\"choice\",\"Choose
+    features\"]","Workaholism",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Brigand\\\"]\",\"feature\",\"Brigand traits\",0,7]","choice","Choose features"]'
+  - Clobbering time
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Brigand\\\\\\\"]\\\",\\\"feature\\\",\\\"Brigand traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Clobbering time",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Brigand\\\"]\",\"feature\",\"Brigand traits\",0,7]","choice","Choose features"]'
+  - Cruel strikes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Brigand\\\\\\\"]\\\",\\\"feature\\\",\\\"Brigand traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Cruel strikes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Brigand\\\"]\",\"feature\",\"Brigand traits\",0,7]","choice","Choose features"]'
+  - Fascination with fire
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Brigand\\\\\\\"]\\\",\\\"feature\\\",\\\"Brigand traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Fascination with fire",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Brigand\\\"]\",\"feature\",\"Brigand traits\",0,7]","choice","Choose features"]'
+  - Good aim
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Brigand\\\\\\\"]\\\",\\\"feature\\\",\\\"Brigand traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Good aim",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Brigand\\\"]\",\"feature\",\"Brigand traits\",0,7]","choice","Choose features"]'
+  - Hardened criminal
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Brigand\\\\\\\"]\\\",\\\"feature\\\",\\\"Brigand traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Hardened criminal",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Brigand\\\"]\",\"feature\",\"Brigand traits\",0,7]","choice","Choose features"]'
+  - Intense brawl
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Brigand\\\\\\\"]\\\",\\\"feature\\\",\\\"Brigand traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Intense brawl",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Brigand\\\"]\",\"feature\",\"Brigand traits\",0,7]","choice","Choose features"]'
+  - Tough bastard
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Brigand\\\\\\\"]\\\",\\\"feature\\\",\\\"Brigand traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Tough bastard",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hexer traits\",0,8]","choice","Choose features"]'
+  - Duskstep
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hexer traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Duskstep",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hexer traits\",0,8]","choice","Choose features"]'
+  - Facestealer
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hexer traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Facestealer",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hexer traits\",0,8]","choice","Choose features"]'
+  - Hex power
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hexer traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Hex power",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hexer traits\",0,8]","choice","Choose features"]'
+  - Hexer knowledge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hexer traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Hexer knowledge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hexer traits\",0,8]","choice","Choose features"]'
+  - Hexmage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hexer traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Hexmage",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hexer traits\",0,8]","choice","Choose features"]'
+  - Mojo lore
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hexer traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Mojo lore",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hexer traits\",0,8]","choice","Choose features"]'
+  - Warrior of shadow
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hexer traits\\\",0,8]\",\"choice\",\"Choose
+    features\"]","Warrior of shadow",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hidden art\",0,9]","choice","Choose features"]'
+  - Feed
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hidden art\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Feed",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hidden art\",0,9]","choice","Choose features"]'
+  - Hex master
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hidden art\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Hex master",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hidden art\",0,9]","choice","Choose features"]'
+  - Shadow ward
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hidden art\\\",0,9]\",\"choice\",\"Choose
+    features\"]","Shadow ward",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hidden art\",0,9]","choice","Choose features"]'
+  - True shadowling
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Hexer\\\\\\\"]\\\",\\\"feature\\\",\\\"Hidden art\\\",0,9]\",\"choice\",\"Choose
+    features\"]","True shadowling",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+  - Bruiser
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialty\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Bruiser",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+  - Generalist
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialty\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Generalist",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+  - Night owl
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialty\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Night owl",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+  - Professional brawler
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialty\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Professional brawler",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+  - Smooth talking
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialty\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Smooth talking",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+  - Superstitious markings
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialty\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Superstitious markings",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+  - Tattoo markings
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialty\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Tattoo markings",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+  - Trap-savvy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Specialty\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Trap-savvy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Shadow casting\",0,4]","choice","Choose features"]'
+  - Adopted methods
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Shadow casting\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Adopted methods",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Shadow casting\",0,4]","choice","Choose features"]'
+  - Many hexes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Shadow casting\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Many hexes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Shadow casting\",0,4]","choice","Choose features"]'
+  - Specialized hexes
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Shadow casting\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Specialized hexes",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Special hex secrets\",0,6]","choice","Choose features"]'
+  - Greater hex
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Special hex secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Greater hex",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Special hex secrets\",0,6]","choice","Choose features"]'
+  - Personal hex
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Special hex secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Personal hex",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Special hex secrets\",0,6]","choice","Choose features"]'
+  - Rapid hex
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Special hex secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Rapid hex",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Special hex secrets\",0,6]","choice","Choose features"]'
+  - Signature greater hex
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Special hex secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Signature greater hex",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Special hex secrets\",0,6]","choice","Choose features"]'
+  - Sneak attack hex
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Special hex secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Sneak attack hex",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Special hex secrets\",0,6]","choice","Choose features"]'
+  - Special darkness
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Shadow\\\\\\\"]\\\",\\\"feature\\\",\\\"Special hex secrets\\\",0,6]\",\"choice\",\"Choose
+    features\"]","Special darkness",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Extra trait\",0,8]","choice","Upgrade list"]'
+  - '1 extra: Swashbuckler traits'
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Extra trait\\\",0,8]\",\"choice\",\"Upgrade
+    list\"]","1 extra: Swashbuckler traits",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Extra trait\",0,8]","choice","Upgrade list"]'
+  - '2 extra: Cunning'
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Extra trait\\\",0,8]\",\"choice\",\"Upgrade
+    list\"]","2 extra: Cunning",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+  - Bravado
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Swashbuckler traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Bravado",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+  - Cunning
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Swashbuckler traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Cunning",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+  - Daring
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Swashbuckler traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Daring",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+  - Dashing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Swashbuckler traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Dashing",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+  - Moxy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Swashbuckler traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Moxy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+  - Panache
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Swashbuckler traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Panache",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+  - Savvy
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Swashbuckler traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Savvy",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+  - Slyness
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Swashbuckler\\\\\\\"]\\\",\\\"feature\\\",\\\"Swashbuckler traits\\\",0,7]\",\"choice\",\"Choose
+    features\"]","Slyness",0]'
+- at:
+  - '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Cunning",0,3]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Base class\\\",\\\"Rogue\\\"]\",\"feature\",\"Cunning\",0,3]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Assassin\"]","feature","Assassin skills",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Assassin skills\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Assassin\"]","feature","Master assassin",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Master assassin\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Assassin\"]","feature","Odd habits",0,5]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Assassin\\\"]\",\"feature\",\"Odd habits\",0,5]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Brigand\"]","feature","Brigand traits",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Brigand\\\"]\",\"feature\",\"Brigand traits\",0,7]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Hexer\"]","feature","Hexer traits",0,8]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hexer traits\",0,8]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Hexer\"]","feature","Hidden art",0,9]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Hexer\\\"]\",\"feature\",\"Hidden art\",0,9]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Scoundrel\"]","feature","Specialty",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Specialty\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Shadow\"]","feature","Shadow casting",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Shadow casting\",0,4]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Shadow\"]","feature","Special hex secrets",0,6]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Shadow\\\"]\",\"feature\",\"Special hex secrets\",0,6]","choice","Choose features"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Swashbuckler\"]","feature","Extra trait",0,8]'
+  - choice
+  - Upgrade list
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Extra trait\",0,8]","choice","Upgrade list"]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Swashbuckler\"]","feature","Swashbuckler traits",0,7]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Swashbuckler\\\"]\",\"feature\",\"Swashbuckler traits\",0,7]","choice","Choose features"]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - 1st Archetype
+  - 0
+  - 4
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","1st Archetype",0,4]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - 2nd Archetype
+  - 0
+  - 7
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","2nd Archetype",0,7]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - 3rd Archetype
+  - 0
+  - 10
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","3rd Archetype",0,10]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 11
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Ability score improvement",0,11]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 2
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Ability score improvement",0,2]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 5
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Ability score improvement",0,5]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Ability score improvement
+  - 0
+  - 8
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Ability score improvement",0,8]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Cunning
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Cunning",0,3]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Dodge
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Dodge",0,1]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Expertise
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Expertise",0,1]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Extra bonus action
+  - 0
+  - 3
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Extra bonus action",0,3]'
+- at:
+  - '["classes","Base class","Rogue"]'
+  - feature
+  - Sneak attack
+  - 0
+  - 1
+  id: '["[\"classes\",\"Base class\",\"Rogue\"]","feature","Sneak attack",0,1]'
+- at:
+  - '["classes","Rogue archetypes","Assassin"]'
+  - feature
+  - Assassin skills
+  - 0
+  - 4
+  id: '["[\"classes\",\"Rogue archetypes\",\"Assassin\"]","feature","Assassin skills",0,4]'
+- at:
+  - '["classes","Rogue archetypes","Assassin"]'
+  - feature
+  - Assassinate
+  - 0
+  - 4
+  id: '["[\"classes\",\"Rogue archetypes\",\"Assassin\"]","feature","Assassinate",0,4]'
+- at:
+  - '["classes","Rogue archetypes","Assassin"]'
+  - feature
+  - Death dance
+  - 0
+  - 6
+  id: '["[\"classes\",\"Rogue archetypes\",\"Assassin\"]","feature","Death dance",0,6]'
+- at:
+  - '["classes","Rogue archetypes","Assassin"]'
+  - feature
+  - Master assassin
+  - 0
+  - 6
+  id: '["[\"classes\",\"Rogue archetypes\",\"Assassin\"]","feature","Master assassin",0,6]'
+- at:
+  - '["classes","Rogue archetypes","Assassin"]'
+  - feature
+  - Odd habits
+  - 0
+  - 5
+  id: '["[\"classes\",\"Rogue archetypes\",\"Assassin\"]","feature","Odd habits",0,5]'
+- at:
+  - '["classes","Rogue archetypes","Brigand"]'
+  - feature
+  - Brigand traits II
+  - 0
+  - 9
+  id: '["[\"classes\",\"Rogue archetypes\",\"Brigand\"]","feature","Brigand traits II",0,9]'
+- at:
+  - '["classes","Rogue archetypes","Brigand"]'
+  - feature
+  - Brigand traits
+  - 0
+  - 7
+  id: '["[\"classes\",\"Rogue archetypes\",\"Brigand\"]","feature","Brigand traits",0,7]'
+- at:
+  - '["classes","Rogue archetypes","Brigand"]'
+  - feature
+  - Looter
+  - 0
+  - 8
+  id: '["[\"classes\",\"Rogue archetypes\",\"Brigand\"]","feature","Looter",0,8]'
+- at:
+  - '["classes","Rogue archetypes","Brigand"]'
+  - feature
+  - Nasty tactics
+  - 0
+  - 8
+  id: '["[\"classes\",\"Rogue archetypes\",\"Brigand\"]","feature","Nasty tactics",0,8]'
+- at:
+  - '["classes","Rogue archetypes","Brigand"]'
+  - feature
+  - Notoriety
+  - 0
+  - 9
+  id: '["[\"classes\",\"Rogue archetypes\",\"Brigand\"]","feature","Notoriety",0,9]'
+- at:
+  - '["classes","Rogue archetypes","Brigand"]'
+  - feature
+  - Outlaw
+  - 0
+  - 9
+  id: '["[\"classes\",\"Rogue archetypes\",\"Brigand\"]","feature","Outlaw",0,9]'
+- at:
+  - '["classes","Rogue archetypes","Brigand"]'
+  - feature
+  - Wild criminality
+  - 0
+  - 7
+  id: '["[\"classes\",\"Rogue archetypes\",\"Brigand\"]","feature","Wild criminality",0,7]'
+- at:
+  - '["classes","Rogue archetypes","Hexer"]'
+  - feature
+  - Extra trait.
+  - 0
+  - 9
+  id: '["[\"classes\",\"Rogue archetypes\",\"Hexer\"]","feature","Extra trait.",0,9]'
+- at:
+  - '["classes","Rogue archetypes","Hexer"]'
+  - feature
+  - For the hex of it
+  - 0
+  - 9
+  id: '["[\"classes\",\"Rogue archetypes\",\"Hexer\"]","feature","For the hex of it",0,9]'
+- at:
+  - '["classes","Rogue archetypes","Hexer"]'
+  - feature
+  - Hex dice
+  - 0
+  - 7
+  id: '["[\"classes\",\"Rogue archetypes\",\"Hexer\"]","feature","Hex dice",0,7]'
+- at:
+  - '["classes","Rogue archetypes","Hexer"]'
+  - feature
+  - Hex magic
+  - 0
+  - 7
+  id: '["[\"classes\",\"Rogue archetypes\",\"Hexer\"]","feature","Hex magic",0,7]'
+- at:
+  - '["classes","Rogue archetypes","Hexer"]'
+  - feature
+  - Hexer traits
+  - 0
+  - 8
+  id: '["[\"classes\",\"Rogue archetypes\",\"Hexer\"]","feature","Hexer traits",0,8]'
+- at:
+  - '["classes","Rogue archetypes","Hexer"]'
+  - feature
+  - Hidden art
+  - 0
+  - 9
+  id: '["[\"classes\",\"Rogue archetypes\",\"Hexer\"]","feature","Hidden art",0,9]'
+- at:
+  - '["classes","Rogue archetypes","Scoundrel"]'
+  - feature
+  - Extra maneuvers
+  - 0
+  - 6
+  id: '["[\"classes\",\"Rogue archetypes\",\"Scoundrel\"]","feature","Extra maneuvers",0,6]'
+- at:
+  - '["classes","Rogue archetypes","Scoundrel"]'
+  - feature
+  - 'Improved maneuvers:'
+  - 0
+  - 5
+  id: '["[\"classes\",\"Rogue archetypes\",\"Scoundrel\"]","feature","Improved maneuvers:",0,5]'
+- at:
+  - '["classes","Rogue archetypes","Scoundrel"]'
+  - feature
+  - Scoundrel maneuvers
+  - 0
+  - 4
+  id: '["[\"classes\",\"Rogue archetypes\",\"Scoundrel\"]","feature","Scoundrel maneuvers",0,4]'
+- at:
+  - '["classes","Rogue archetypes","Scoundrel"]'
+  - feature
+  - Specialty
+  - 0
+  - 6
+  id: '["[\"classes\",\"Rogue archetypes\",\"Scoundrel\"]","feature","Specialty",0,6]'
+- at:
+  - '["classes","Rogue archetypes","Scoundrel"]'
+  - feature
+  - Street smarts
+  - 0
+  - 4
+  id: '["[\"classes\",\"Rogue archetypes\",\"Scoundrel\"]","feature","Street smarts",0,4]'
+- at:
+  - '["classes","Rogue archetypes","Shadow"]'
+  - feature
+  - Hex expertise
+  - 0
+  - 5
+  id: '["[\"classes\",\"Rogue archetypes\",\"Shadow\"]","feature","Hex expertise",0,5]'
+- at:
+  - '["classes","Rogue archetypes","Shadow"]'
+  - feature
+  - Hex expertise
+  - 1
+  - 6
+  id: '["[\"classes\",\"Rogue archetypes\",\"Shadow\"]","feature","Hex expertise",1,6]'
+- at:
+  - '["classes","Rogue archetypes","Shadow"]'
+  - feature
+  - Hex practice
+  - 0
+  - 4
+  id: '["[\"classes\",\"Rogue archetypes\",\"Shadow\"]","feature","Hex practice",0,4]'
+- at:
+  - '["classes","Rogue archetypes","Shadow"]'
+  - feature
+  - Shadow casting
+  - 0
+  - 4
+  id: '["[\"classes\",\"Rogue archetypes\",\"Shadow\"]","feature","Shadow casting",0,4]'
+- at:
+  - '["classes","Rogue archetypes","Shadow"]'
+  - feature
+  - Shadow step
+  - 0
+  - 5
+  id: '["[\"classes\",\"Rogue archetypes\",\"Shadow\"]","feature","Shadow step",0,5]'
+- at:
+  - '["classes","Rogue archetypes","Shadow"]'
+  - feature
+  - Special hex secrets
+  - 0
+  - 6
+  id: '["[\"classes\",\"Rogue archetypes\",\"Shadow\"]","feature","Special hex secrets",0,6]'
+- at:
+  - '["classes","Rogue archetypes","Swashbuckler"]'
+  - feature
+  - Extra trait
+  - 0
+  - 8
+  id: '["[\"classes\",\"Rogue archetypes\",\"Swashbuckler\"]","feature","Extra trait",0,8]'
+- at:
+  - '["classes","Rogue archetypes","Swashbuckler"]'
+  - feature
+  - Go to sleep +
+  - 0
+  - 8
+  id: '["[\"classes\",\"Rogue archetypes\",\"Swashbuckler\"]","feature","Go to sleep +",0,8]'
+- at:
+  - '["classes","Rogue archetypes","Swashbuckler"]'
+  - feature
+  - Go to sleep
+  - 0
+  - 7
+  id: '["[\"classes\",\"Rogue archetypes\",\"Swashbuckler\"]","feature","Go to sleep",0,7]'
+- at:
+  - '["classes","Rogue archetypes","Swashbuckler"]'
+  - feature
+  - Merry blade wielder
+  - 0
+  - 7
+  id: '["[\"classes\",\"Rogue archetypes\",\"Swashbuckler\"]","feature","Merry blade wielder",0,7]'
+- at:
+  - '["classes","Rogue archetypes","Swashbuckler"]'
+  - feature
+  - Swashbuckler traits
+  - 0
+  - 7
+  id: '["[\"classes\",\"Rogue archetypes\",\"Swashbuckler\"]","feature","Swashbuckler traits",0,7]'
+- at:
+  - '["classes","Rogue archetypes","Swashbuckler"]'
+  - feature
+  - Swashbucklers skill
+  - 0
+  - 8
+  id: '["[\"classes\",\"Rogue archetypes\",\"Swashbuckler\"]","feature","Swashbucklers skill",0,8]'
+- at:
+  - '["classes","Rogue archetypes","Thief"]'
+  - feature
+  - Knack
+  - 0
+  - 4
+  id: '["[\"classes\",\"Rogue archetypes\",\"Thief\"]","feature","Knack",0,4]'
+- at:
+  - '["classes","Rogue archetypes","Thief"]'
+  - feature
+  - Light step
+  - 0
+  - 5
+  id: '["[\"classes\",\"Rogue archetypes\",\"Thief\"]","feature","Light step",0,5]'
+- at:
+  - '["classes","Rogue archetypes","Thief"]'
+  - feature
+  - Run for it
+  - 0
+  - 5
+  id: '["[\"classes\",\"Rogue archetypes\",\"Thief\"]","feature","Run for it",0,5]'
+- at:
+  - '["classes","Rogue archetypes","Thief"]'
+  - feature
+  - Thief skills
+  - 0
+  - 4
+  id: '["[\"classes\",\"Rogue archetypes\",\"Thief\"]","feature","Thief skills",0,4]'
+- at:
+  - '["classes","Rogue archetypes","Thief"]'
+  - feature
+  - Work experience
+  - 0
+  - 6
+  id: '["[\"classes\",\"Rogue archetypes\",\"Thief\"]","feature","Work experience",0,6]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Coup-de-grace
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Coup-de-grace",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Dirty strike
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Dirty strike",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Dive strike
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Dive strike",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Draw-shot
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Draw-shot",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Driven edge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Driven edge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Engarde
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Engarde",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Feinting leap
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Feinting leap",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Improved dodge
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Improved dodge",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Overtake
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Overtake",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Pincushion
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Pincushion",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Quick leap
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Quick leap",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Regards
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Regards",0]'
+- at:
+  - '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'
+  - Thorn leap
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"classes\\\\\\\",\\\\\\\"Rogue archetypes\\\\\\\",\\\\\\\"Scoundrel\\\\\\\"]\\\",\\\"feature\\\",\\\"Scoundrel maneuvers\\\",0,4]\",\"choice\",\"Choose
+    features\"]","Thorn leap",0]'
+- at:
+  - '["[\"classes\",\"Rogue archetypes\",\"Scoundrel\"]","feature","Scoundrel maneuvers",0,4]'
+  - choice
+  - Choose features
+  id: '["[\"[\\\"classes\\\",\\\"Rogue archetypes\\\",\\\"Scoundrel\\\"]\",\"feature\",\"Scoundrel maneuvers\",0,4]","choice","Choose features"]'

@@ -1,13 +1,26 @@
 # Stable rule identities
 
-`data/rule-identities.yaml` separates a rule's permanent identity from its current source label. The compiler publishes those IDs to the reader and character sheet. Existing IDs were pinned byte for byte: their old names are now opaque tokens, not instructions to regenerate them.
+The identity registry separates a rule's permanent identity from its current source label. The compiler publishes those IDs to the reader and character sheet. Existing IDs were pinned byte for byte: their old names are now opaque tokens, not instructions to regenerate them.
+
+`data/rule-identities.yaml` is the small policy root:
+
+```yaml
+version: 1
+strict: true
+entries: []
+nodes: []
+```
+
+Its records live under `data/rule-identities/`. Every nested `.yaml` and `.yml` file is discovered automatically; there is no manifest. Each shard has `version: 1`, `entries` and `nodes`. Omit `strict` in shards: the root controls coverage, and a conflicting shard flag is rejected. All files share one namespace, so duplicate IDs, locators, aliases and editor keys are validated together, with filenames included in errors. Shards without the policy root are rejected. A single-file registry remains supported for older fixtures and other data directories.
+
+Class files group base classes with their archetype owners and nested choices, race files group each ancestry with its traits, and spell files follow tradition groups. Other domains have section files. Large groups continue in numbered files such as `classes/fighter-02.yaml` or `monsters-02.yaml`; new files target at most about 1,800 lines. This organization changes file locations only: permanent IDs, source locators, aliases, editor history and retirement flags retain their values.
 
 ## Editing existing content
 
 For an entry rename or move between groups within the same section:
 
 1. Change its name/group in the original source YAML.
-2. Find its record under `entries` in `data/rule-identities.yaml` and update `at: [section, group, name]` to the new location.
+2. Find its record under `entries` in the relevant `data/rule-identities/` shard and update `at: [section, group, name]` to the new location.
 3. Keep `id`, existing `aliases`, `editorId` and `editorAliases` unchanged. Add an intermediate historical JSON reference to `aliases` if it has been used outside stable reader links.
 4. Run `python scripts/manage_rule_ids.py --register-new` to record the current aliases/history, then rebuild with `python build.py`.
 
@@ -46,7 +59,7 @@ python scripts/manage_rule_ids.py --register-new
 python build.py
 ```
 
-Registration creates UUID-based entry references for new entries and pins new generated feature/choice IDs. Existing native magic-item inventory references are retained as aliases. Monster editor keys and source-qualified editor history are recorded too. Existing records, aliases and retired IDs are preserved. The command compiles and validates a candidate before atomically replacing the registry. It refuses to guess that a missing old label was renamed: update that record's `at` yourself. Run registration before building new source content when strict coverage reports an unregistered identity.
+Registration creates UUID-based entry references for new entries and pins new generated feature/choice IDs. Existing native magic-item inventory references are retained as aliases. Monster editor keys and source-qualified editor history are recorded too. Existing records, aliases and retired IDs are preserved. The command compiles and validates the complete candidate before atomically replacing each changed file. If a file operation fails, it restores the prior registry files and removes shards created by that save. Existing records keep their shard filenames; new records enter the appropriate domain shard or numbered continuation. Repeating registration without source changes leaves every registry file unchanged. The command retains the policy root and shards instead of recreating a monolithic file. It refuses to guess that a missing old label was renamed: update that record's `at` yourself. Run registration before building new source content when strict coverage reports an unregistered identity.
 
 The initial registry intentionally uses historical IDs for compatibility. Newly registered entry references use `[section,"id",uuid]`; both formats are opaque. Do not copy identity fields when creating a different rule from an existing template. A cloned rule needs its own registration.
 

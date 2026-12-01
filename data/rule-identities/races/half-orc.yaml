@@ -1,0 +1,100 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - races
+  - ''
+  - Half-orc
+  id: '["races","","Half-orc"]'
+nodes:
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Civilized clan
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Civilized
+    clan",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Dark sight
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Dark
+    sight",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Fearless
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Fearless",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Fighting spirit
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Fighting
+    spirit",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Half-orc fortitude
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Half-orc
+    fortitude",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Nocturnal
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Nocturnal",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Ogblood descendant
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Ogblood
+    descendant",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Runebreaker rage
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Runebreaker
+    rage",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Snout
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Snout",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Stubborn
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Stubborn",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Tough hide
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Tough
+    hide",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Wandering clan
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Wandering
+    clan",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+  - Warrior clan
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Half-orc\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor Half-Orc traits\\\",0]\",\"choice\",\"minitrait_list\"]","Warrior
+    clan",0]'
+- at:
+  - '["[\"races\",\"\",\"Half-orc\"]","trait","Minor Half-Orc traits",0]'
+  - choice
+  - minitrait_list
+  id: '["[\"[\\\"races\\\",\\\"\\\",\\\"Half-orc\\\"]\",\"trait\",\"Minor Half-Orc traits\",0]","choice","minitrait_list"]'
+- at:
+  - '["races","","Half-orc"]'
+  - ability
+  - 1
+  id: '["[\"races\",\"\",\"Half-orc\"]","ability",1]'
+- at:
+  - '["races","","Half-orc"]'
+  - trait
+  - Minor Half-Orc traits
+  - 0
+  id: '["[\"races\",\"\",\"Half-orc\"]","trait","Minor Half-Orc traits",0]'

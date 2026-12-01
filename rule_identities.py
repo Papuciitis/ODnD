@@ -5,6 +5,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import yaml
+from rule_identity_files import IdentityLoader, read_registry
 
 _active = ContextVar('vara_rule_identities', default=None)
 SECTIONS = {'rules','classes','items','magic-items','weapon-rules','feats','races','spells','geomancy-review','conditions','backgrounds','monsters','design-notes'}
@@ -74,14 +75,6 @@ def identity_nodes(metadata):
                 visit(child)
     visit(metadata)
     return found
-
-
-class IdentityLoader(yaml.SafeLoader):
-    def construct_mapping(self, node, deep=False):
-        value = super().construct_mapping(node, deep=deep)
-        if len(value) != len(node.value):
-            raise ValueError('duplicate identity YAML field')
-        return value
 
 
 def _text(value):
@@ -307,15 +300,14 @@ class Registry:
 
 
 def load_registry(path=None, allow_unregistered=False):
-    if path is None or not Path(path).is_file():
+    if path is None:
         return Registry(allow_unregistered=allow_unregistered)
+    value, sources = read_registry(path)
     try:
-        value = yaml.load(Path(path).read_text(encoding='utf-8-sig'), Loader=IdentityLoader)
-        if value is None:
-            raise ValueError('identity document must not be empty')
         return Registry(value, allow_unregistered)
     except (ValueError, TypeError, yaml.YAMLError) as exc:
-        raise ValueError(f'{Path(path).name}: {exc}') from exc
+        names = ', '.join(file.relative_to(Path(path).parent).as_posix() for file in sources)
+        raise ValueError(f'{names}: {exc}') from exc
 
 
 @contextmanager

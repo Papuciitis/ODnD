@@ -116,18 +116,51 @@
     return d;
   }
   // Optional infusion choices describe a local configuration; source stats remain intact.
-  function materialConfiguration(options,selected=[]){
-    const wanted=new Set(Array.from(selected,normalize)),seen=new Set();
-    const chosen=(Array.isArray(options)?options:[]).filter(option=>{
-      const key=normalize(option?.name);if(!key||seen.has(key)||!wanted.has(key))return false;seen.add(key);return true;
-    }).slice(0,4);
-    const costs=chosen.map(option=>Number(option.cost_gp??String(option.cost??"0").replace(/[^0-9.]/g,"")));
+  const materialEffectFields=Object.freeze(['ac','meleeAttack','meleeBlockDC','meleeDamage']);
+  const materialId=option=>typeof option.id==='string'&&option.id.trim()?option.id:String(option.name||'').trim();
+  function materialPolicyNumber(raw){
+    const number=typeof raw==='number'?raw:typeof raw==='string'&&/^(?:0|[1-9]\d*)(?:\.\d+)?$/.test(raw.trim())?Number(raw.trim()):NaN;
+    return Number.isFinite(number)&&number>=0?number:NaN;
+  }
+  function materialCost(option){
+    const raw=option.cost_gp??option.cost;
+    if(typeof raw==='number')return Number.isFinite(raw)&&raw>=0?raw:NaN;
+    if(typeof raw!=='string'||!/^\s*\d+(?:,\d{3})*(?:\.\d+)?\s*(?:gp|gold)?\s*$/i.test(raw))return NaN;
+    return Number(raw.replace(/\s*(?:gp|gold)\s*$/i,'').replace(/,/g,'').trim());
+  }
+  function materialConfiguration(options,selected=[],policy={}){
+    const available=(Array.isArray(options)?options:[]).filter(option=>object(option)&&present(option.name)),identities=new Map(),aliases=new Map();
+    for(const option of available)if(typeof option.id==='string'&&option.id.trim())identities.set(option.id,option);
+    for(const option of available)for(const value of [option.name,...(Array.isArray(option.aliases)?option.aliases:[])]){
+      const key=normalize(value);if(!key)continue;
+      aliases.set(key,aliases.has(key)&&aliases.get(key)!==option?null:option);
+    }
+    const canonical=[],seen=new Set();
+    for(const token of Array.from(selected || [])){
+      const exact=String(token),key=normalize(exact);if(!key)continue;
+      const option=identities.get(exact)||aliases.get(key),value=option?materialId(option):exact;
+      if(seen.has(value))continue;seen.add(value);canonical.push(value);
+    }
+    const maximum=materialPolicyNumber(policy?.maxChoices),maxChoices=Number.isSafeInteger(maximum)?maximum:null,wanted=new Set(canonical),chosen=[],chosenIds=new Set();
+    for(const option of available){const key=materialId(option);if(!wanted.has(key)||chosenIds.has(key)||chosen.length>=(maxChoices??Infinity))continue;chosen.push(option);chosenIds.add(key);}
+    const inactive=canonical.filter(token=>!chosenIds.has(token)),selection=[...chosen.map(materialId),...inactive];
+    const costs=chosen.map(materialCost);
     const knownCosts=costs.every(cost=>Number.isFinite(cost)&&cost>=0);
     const subtotal=costs.reduce((sum,cost)=>sum+(Number.isFinite(cost)?cost:0),0);
-    const surcharge=(chosen.length>=3?400:0)+(chosen.length>=4?2000:0);
-    return{chosen,subtotal,cost:Math.max(1000,subtotal)+surcharge,knownCosts,
-      armorBonus:chosen.some(option=>normalize(option.name)==="lanthara crystal")?2:0,
-      meleeBonus:chosen.some(option=>normalize(option.name)==="holmara rock")?2:0};
+    const minimum=materialPolicyNumber(policy?.minimumCostGp),minimumCostGp=Number.isFinite(minimum)?minimum:0;
+    const surcharge=(Array.isArray(policy?.surcharges)?policy.surcharges:[]).map(row=>({count:materialPolicyNumber(row?.count),gp:materialPolicyNumber(row?.gp)})).filter(row=>Number.isSafeInteger(row.count)&&row.count>=1&&Number.isFinite(row.gp)&&chosen.length>=row.count).reduce((sum,row)=>sum+row.gp,0);
+    const effects=Object.fromEntries(materialEffectFields.map(key=>[key,0]));
+    for(const option of chosen)for(const key of materialEffectFields){
+      const raw=option.effects?.[key],amount=typeof raw==='number'||typeof raw==='string'&&/^[+-]?\d+$/.test(raw.trim())?Number(raw):NaN;
+      if(Number.isSafeInteger(amount))effects[key]+=amount;
+    }
+    return{chosen,selection,inactive,maxChoices,subtotal,cost:knownCosts?Math.max(minimumCostGp,subtotal)+surcharge:null,knownCosts,effects,
+      armorBonus:effects.ac,meleeBonus:effects.meleeAttack};
+  }
+  function configuredEntry(entry,selected=entry?.details?.material_selection || []){
+    const result=JSON.parse(JSON.stringify(entry));result.details ||= {};
+    result.details.material_selection=materialConfiguration(result.details.material_options,selected,result.details.material_configuration).selection;
+    return result;
   }
   function statblock(entry,helpers={}){
     const el=helpers.el||((tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=String(text);return node;});
@@ -140,7 +173,7 @@
     function fold(parent,title,value,className="monster-stat-note"){
       if(!present(value))return;const disclosure=el("details",className);disclosure.append(el("summary","",title),renderValue(value,title));parent.append(disclosure);
     }
-    const d=presentation(entry.details),meta=metadata(entry),known=new Set(["id","name","group","encounter_theme","meta","size","type","alignment","abilities","ability_modifiers","ability_score_status","notes","description","desc","source_ref","spell_references","status","cr","challenge","challenge_rating","xp","height","weight","hp_max_variant","spellcasting","spell_slots","limited_spell_uses","metamagic","material_options","material_rules","summoned_by"]);
+    const d=presentation(entry.details),meta=metadata(entry),known=new Set(["id","name","group","encounter_theme","meta","size","type","alignment","abilities","ability_modifiers","ability_score_status","notes","description","desc","source_ref","spell_references","status","cr","challenge","challenge_rating","xp","height","weight","hp_max_variant","spellcasting","spell_slots","limited_spell_uses","metamagic","material_options","material_selection","material_configuration","material_rules","summoned_by"]);
     const block=el("article","stat-block monster-parchment");block.setAttribute("aria-label",entry.name+" statblock");
     const header=el("header","monster-stat-header");if(helpers.showTitle!==false)header.append(el(heading(depth),"monster-stat-name",cap(entry.name)));if(meta.summary)header.append(el("p","monster-stat-meta",meta.summary));if(d.status)header.append(el("p","monster-stat-status",d.status));block.append(header);
     const body=el("div","monster-stat-body"),lead=el("div","monster-stat-lead");
@@ -212,33 +245,38 @@
       const options=d.material_options.filter(option=>object(option)&&present(option.name));
       const section=el("section","monster-stat-section monster-material-infusions");
       section.append(el(heading(depth+1),"monster-section-heading","Material Infusions"));
-      section.append(el("p","monster-infusion-intro","Choose the materials used to create this golem. The configuration lists changes to its base statistics."));
+      section.append(el("p","monster-infusion-intro","Choose this creature’s material infusions. Only selected effects apply to its base statistics."));
       const summary=el("div","monster-infusion-configuration");summary.setAttribute("aria-live","polite");summary.setAttribute("aria-atomic","true");
-      const picker=el("details","monster-infusion-picker");picker.append(el("summary","","Choose up to four materials"));
-      const fieldset=el("fieldset","monster-infusion-options");fieldset.append(el("legend","sr-only","Golem material infusions"));
-      const selected=new Set(),controls=[];
+      const policy=d.material_configuration || {},limit=materialConfiguration(options,[],policy).maxChoices;
+      const picker=el("details","monster-infusion-picker");picker.open=true;picker.append(el("summary","",limit===null?"Choose materials":"Choose up to "+limit+" materials"));
+      const fieldset=el("fieldset","monster-infusion-options");fieldset.append(el("legend","sr-only","Material infusions"));
+      const initial=Array.isArray(d.material_selection)?d.material_selection:[],selected=new Set(materialConfiguration(options,initial,policy).selection),controls=[];
       function replace(parent,...nodes){if(parent.replaceChildren)parent.replaceChildren(...nodes);else{parent.children=[];parent.append(...nodes);}}
       function redraw(){
-        const config=materialConfiguration(options,selected),content=[];
-        content.push(el("strong","monster-infusion-summary-title",config.chosen.length?"Selected configuration":"Base golem — no infusions selected"));
+        const config=materialConfiguration(options,selected,policy),content=[];
+        content.push(el("strong","monster-infusion-summary-title",config.chosen.length?"Selected configuration":"Base creature — no infusions selected"));
         content.push(el("p","monster-infusion-cost","Creation materials: "+(config.knownCosts?config.cost.toLocaleString("en-US")+" gp":"cost needs review")));
         if(config.chosen.length){
           const changes=el("p","monster-infusion-changes"),baseAC=String(d.ac??"").match(/^\s*(\d+)/)?.[1];
           changes.append(el("span","",config.armorBonus?"Configured Armor Class "+(baseAC?Number(baseAC)+config.armorBonus:"base + "+config.armorBonus)+"; ":"Armor Class unchanged; "));
-          changes.append(el("span","",config.meleeBonus?"melee attack rolls, Block DCs and damage +"+config.meleeBonus+".":"melee attacks unchanged."));
+          const melee=config.effects,signed=value=>(value>=0?'+':'')+value;
+          const meleeChanges=melee.meleeAttack===melee.meleeBlockDC&&melee.meleeAttack===melee.meleeDamage?(melee.meleeAttack?'melee attack rolls, Block DCs and damage '+signed(melee.meleeAttack):'melee attacks unchanged'):[['meleeAttack','melee attack rolls'],['meleeBlockDC','melee Block DCs'],['meleeDamage','melee damage']].filter(([key])=>melee[key]).map(([key,title])=>title+' '+signed(melee[key])).join('; ');
+          changes.append(el("span","",meleeChanges+"."));
           content.push(changes);
           const active=el("ul","monster-infusion-active");for(const option of config.chosen){const row=el("li");row.append(el("strong","",option.name+": "),el("span","",option.effect||"See the material rules."));active.append(row);}content.push(active);
         }
+        if(config.inactive.length)content.push(el("p","monster-infusion-inactive","Saved material choices not applied: "+config.inactive.join(', ')+'.'));
         replace(summary,...content);
-        for(const {input,key}of controls){input.checked=selected.has(key);input.disabled=selected.size>=4&&!input.checked;}
+        const active=new Set(config.chosen.map(materialId));
+        for(const {input,key}of controls){input.checked=active.has(key);input.disabled=config.chosen.length>=(config.maxChoices??Infinity)&&!input.checked;}
       }
       for(const option of options){
-        const row=el("div","monster-infusion-option"),top=el("div","monster-infusion-option-heading"),input=el("input","monster-infusion-choice"),key=normalize(option.name);
+        const row=el("div","monster-infusion-option"),top=el("div","monster-infusion-option-heading"),input=el("input","monster-infusion-choice"),key=materialId(option);
         input.type="checkbox";input.setAttribute("aria-label","Add "+option.name+" infusion");
-        controls.push({input,key});input.addEventListener("change",()=>{if(input.checked){if(selected.size<4)selected.add(key);else input.checked=false;}else selected.delete(key);redraw();});
+        controls.push({input,key});input.addEventListener("change",()=>{const wasSelected=selected.has(key),config=materialConfiguration(options,selected,policy);if(input.checked){if(config.chosen.length<(config.maxChoices??Infinity))selected.add(key);else input.checked=false;}else selected.delete(key);redraw();if(wasSelected!==selected.has(key))helpers.onConfigurationChange?.(configuredEntry(entry,selected));});
         const name=helpers.link?helpers.link(option.name,{section:"rules",entry:option.name,group:option.group||"Tarta Homebrewery - Materials"},"monster-material-link"):el("strong","",option.name);
         const price=option.cost_gp!=null?Number(option.cost_gp).toLocaleString("en-US")+" gp":option.cost||"Cost not recorded";
-        const toggle=el("label","monster-infusion-toggle");toggle.append(input);top.append(toggle,name,el("span","monster-infusion-price",price));row.append(top,el("p","monster-infusion-effect",String(option.effect||"See the material rules.").split(/(?<=\.)\s+/)[0]));fieldset.append(row);
+        const toggle=el("label","monster-infusion-toggle");toggle.append(input);top.append(toggle,name,el("span","monster-infusion-price",price));row.append(top,el("p","monster-infusion-effect",String(option.effect||"See the material rules.")));fieldset.append(row);
       }
       picker.append(fieldset);section.append(summary,picker);
       if(present(d.material_rules))fold(section,"Infusion costs and limits",d.material_rules,"monster-infusion-rules");
@@ -280,5 +318,5 @@
       item.addEventListener("toggle",()=>{if(item.open){expanded.add(key);render();}else expanded.delete(key);});item.append(summary,body);if(expanded.has(key)){item.open=true;render();}list.append(item);
     }return list;
   }
-  globalThis.MonsterViews=Object.freeze({presentation,materialConfiguration,types,titles,metadata,matches,challenge,ability,statblock,expandableList,theme,themesFor,themeDirectory,isThemeOverview});
+  globalThis.MonsterViews=Object.freeze({presentation,materialConfiguration,configuredEntry,types,titles,metadata,matches,challenge,ability,statblock,expandableList,theme,themesFor,themeDirectory,isThemeOverview});
 })();

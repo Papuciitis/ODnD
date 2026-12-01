@@ -1,0 +1,30 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - design-notes
+  - Design principles
+  - About D&D 5e+
+  id: '["design-notes","Design principles","About D&D 5e+"]'
+- at:
+  - design-notes
+  - Design principles
+  - Subject to the GM
+  id: '["design-notes","Design principles","Subject to the GM"]'
+- at:
+  - design-notes
+  - Design principles
+  - Blocking attacks
+  id: '["design-notes","Design principles","Blocking attacks"]'
+- at:
+  - design-notes
+  - Proposals
+  - Proposed skill list
+  id: '["design-notes","Proposals","Proposed skill list"]'
+- at:
+  - design-notes
+  - Prototype
+  - Maneuver design notes
+  id: '["design-notes","Prototype","Maneuver design notes"]'
+nodes: []

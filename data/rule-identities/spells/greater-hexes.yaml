@@ -1,0 +1,121 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - spells
+  - Greater hexes
+  - Blink hex
+  id: '["spells","Greater hexes","Blink hex"]'
+- at:
+  - spells
+  - Greater hexes
+  - Bullet hex
+  id: '["spells","Greater hexes","Bullet hex"]'
+- at:
+  - spells
+  - Greater hexes
+  - Decoy hex
+  id: '["spells","Greater hexes","Decoy hex"]'
+- at:
+  - spells
+  - Greater hexes
+  - Hex of death
+  id: '["spells","Greater hexes","Hex of death"]'
+- at:
+  - spells
+  - Greater hexes
+  - Greater rune of Yjs
+  id: '["spells","Greater hexes","Greater rune of Yjs"]'
+- at:
+  - spells
+  - Greater hexes
+  - Greater rune of Wotan
+  id: '["spells","Greater hexes","Greater rune of Wotan"]'
+- at:
+  - spells
+  - Greater hexes
+  - Greater rune of Chaos
+  id: '["spells","Greater hexes","Greater rune of Chaos"]'
+- at:
+  - spells
+  - Greater hexes
+  - Hex of paralysis
+  id: '["spells","Greater hexes","Hex of paralysis"]'
+- at:
+  - spells
+  - Greater hexes
+  - Rune of Savat
+  id: '["spells","Greater hexes","Rune of Savat"]'
+- at:
+  - spells
+  - Greater hexes
+  - Ward hex
+  id: '["spells","Greater hexes","Ward hex"]'
+nodes:
+- at: '["spells","Greater hexes","Blink hex"]:upgrade:0'
+  id: '["spells","Greater hexes","Blink hex"]:upgrade:0'
+- at: '["spells","Greater hexes","Blink hex"]:upgrade:1'
+  id: '["spells","Greater hexes","Blink hex"]:upgrade:1'
+- at: '["spells","Greater hexes","Blink hex"]:upgrades'
+  id: '["spells","Greater hexes","Blink hex"]:upgrades'
+- at: '["spells","Greater hexes","Bullet hex"]:upgrade:0'
+  id: '["spells","Greater hexes","Bullet hex"]:upgrade:0'
+- at: '["spells","Greater hexes","Bullet hex"]:upgrade:1'
+  id: '["spells","Greater hexes","Bullet hex"]:upgrade:1'
+- at: '["spells","Greater hexes","Bullet hex"]:upgrade:2'
+  id: '["spells","Greater hexes","Bullet hex"]:upgrade:2'
+- at: '["spells","Greater hexes","Bullet hex"]:upgrades'
+  id: '["spells","Greater hexes","Bullet hex"]:upgrades'
+- at: '["spells","Greater hexes","Decoy hex"]:upgrade:0'
+  id: '["spells","Greater hexes","Decoy hex"]:upgrade:0'
+- at: '["spells","Greater hexes","Decoy hex"]:upgrade:1'
+  id: '["spells","Greater hexes","Decoy hex"]:upgrade:1'
+- at: '["spells","Greater hexes","Decoy hex"]:upgrade:2'
+  id: '["spells","Greater hexes","Decoy hex"]:upgrade:2'
+- at: '["spells","Greater hexes","Decoy hex"]:upgrades'
+  id: '["spells","Greater hexes","Decoy hex"]:upgrades'
+- at: '["spells","Greater hexes","Greater rune of Chaos"]:upgrade:0'
+  id: '["spells","Greater hexes","Greater rune of Chaos"]:upgrade:0'
+- at: '["spells","Greater hexes","Greater rune of Chaos"]:upgrade:1'
+  id: '["spells","Greater hexes","Greater rune of Chaos"]:upgrade:1'
+- at: '["spells","Greater hexes","Greater rune of Chaos"]:upgrade:2'
+  id: '["spells","Greater hexes","Greater rune of Chaos"]:upgrade:2'
+- at: '["spells","Greater hexes","Greater rune of Chaos"]:upgrades'
+  id: '["spells","Greater hexes","Greater rune of Chaos"]:upgrades'
+- at: '["spells","Greater hexes","Greater rune of Wotan"]:upgrade:0'
+  id: '["spells","Greater hexes","Greater rune of Wotan"]:upgrade:0'
+- at: '["spells","Greater hexes","Greater rune of Wotan"]:upgrade:1'
+  id: '["spells","Greater hexes","Greater rune of Wotan"]:upgrade:1'
+- at: '["spells","Greater hexes","Greater rune of Wotan"]:upgrade:2'
+  id: '["spells","Greater hexes","Greater rune of Wotan"]:upgrade:2'
+- at: '["spells","Greater hexes","Greater rune of Wotan"]:upgrade:3'
+  id: '["spells","Greater hexes","Greater rune of Wotan"]:upgrade:3'
+- at: '["spells","Greater hexes","Greater rune of Wotan"]:upgrades'
+  id: '["spells","Greater hexes","Greater rune of Wotan"]:upgrades'
+- at: '["spells","Greater hexes","Greater rune of Yjs"]:upgrade:0'
+  id: '["spells","Greater hexes","Greater rune of Yjs"]:upgrade:0'
+- at: '["spells","Greater hexes","Greater rune of Yjs"]:upgrades'
+  id: '["spells","Greater hexes","Greater rune of Yjs"]:upgrades'
+- at: '["spells","Greater hexes","Hex of death"]:upgrade:0'
+  id: '["spells","Greater hexes","Hex of death"]:upgrade:0'
+- at: '["spells","Greater hexes","Hex of death"]:upgrade:1'
+  id: '["spells","Greater hexes","Hex of death"]:upgrade:1'
+- at: '["spells","Greater hexes","Hex of death"]:upgrade:2'
+  id: '["spells","Greater hexes","Hex of death"]:upgrade:2'
+- at: '["spells","Greater hexes","Hex of death"]:upgrade:3'
+  id: '["spells","Greater hexes","Hex of death"]:upgrade:3'
+- at: '["spells","Greater hexes","Hex of death"]:upgrade:4'
+  id: '["spells","Greater hexes","Hex of death"]:upgrade:4'
+- at: '["spells","Greater hexes","Hex of death"]:upgrades'
+  id: '["spells","Greater hexes","Hex of death"]:upgrades'
+- at: '["spells","Greater hexes","Rune of Savat"]:upgrade:0'
+  id: '["spells","Greater hexes","Rune of Savat"]:upgrade:0'
+- at: '["spells","Greater hexes","Rune of Savat"]:upgrades'
+  id: '["spells","Greater hexes","Rune of Savat"]:upgrades'
+- at: '["spells","Greater hexes","Ward hex"]:upgrade:0'
+  id: '["spells","Greater hexes","Ward hex"]:upgrade:0'
+- at: '["spells","Greater hexes","Ward hex"]:upgrade:1'
+  id: '["spells","Greater hexes","Ward hex"]:upgrade:1'
+- at: '["spells","Greater hexes","Ward hex"]:upgrades'
+  id: '["spells","Greater hexes","Ward hex"]:upgrades'

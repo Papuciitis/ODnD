@@ -1,0 +1,128 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - spells
+  - Major hexes
+  - Hex of doom
+  id: '["spells","Major hexes","Hex of doom"]'
+- at:
+  - spells
+  - Major hexes
+  - Hex of force
+  id: '["spells","Major hexes","Hex of force"]'
+- at:
+  - spells
+  - Major hexes
+  - Lifesight
+  id: '["spells","Major hexes","Lifesight"]'
+- at:
+  - spells
+  - Major hexes
+  - Momentum force
+  id: '["spells","Major hexes","Momentum force"]'
+- at:
+  - spells
+  - Major hexes
+  - Rune of dispelling
+  id: '["spells","Major hexes","Rune of dispelling"]'
+- at:
+  - spells
+  - Major hexes
+  - Rune of Njorn
+  id: '["spells","Major hexes","Rune of Njorn"]'
+- at:
+  - spells
+  - Major hexes
+  - Rune of the snare
+  id: '["spells","Major hexes","Rune of the snare"]'
+- at:
+  - spells
+  - Major hexes
+  - Rune of Yjs
+  id: '["spells","Major hexes","Rune of Yjs"]'
+- at:
+  - spells
+  - Major hexes
+  - Warping circle
+  id: '["spells","Major hexes","Warping circle"]'
+nodes:
+- at: '["spells","Major hexes","Hex of doom"]:upgrade:0'
+  id: '["spells","Major hexes","Hex of doom"]:upgrade:0'
+- at: '["spells","Major hexes","Hex of doom"]:upgrade:1'
+  id: '["spells","Major hexes","Hex of doom"]:upgrade:1'
+- at: '["spells","Major hexes","Hex of doom"]:upgrades'
+  id: '["spells","Major hexes","Hex of doom"]:upgrades'
+- at: '["spells","Major hexes","Hex of force"]:upgrade:0'
+  id: '["spells","Major hexes","Hex of force"]:upgrade:0'
+- at: '["spells","Major hexes","Hex of force"]:upgrade:1'
+  id: '["spells","Major hexes","Hex of force"]:upgrade:1'
+- at: '["spells","Major hexes","Hex of force"]:upgrades'
+  id: '["spells","Major hexes","Hex of force"]:upgrades'
+- at: '["spells","Major hexes","Lifesight"]:upgrade:0'
+  id: '["spells","Major hexes","Lifesight"]:upgrade:0'
+- at: '["spells","Major hexes","Lifesight"]:upgrade:1'
+  id: '["spells","Major hexes","Lifesight"]:upgrade:1'
+- at: '["spells","Major hexes","Lifesight"]:upgrade:2'
+  id: '["spells","Major hexes","Lifesight"]:upgrade:2'
+- at: '["spells","Major hexes","Lifesight"]:upgrades'
+  id: '["spells","Major hexes","Lifesight"]:upgrades'
+- at: '["spells","Major hexes","Momentum force"]:upgrade:0'
+  id: '["spells","Major hexes","Momentum force"]:upgrade:0'
+- at: '["spells","Major hexes","Momentum force"]:upgrade:1'
+  id: '["spells","Major hexes","Momentum force"]:upgrade:1'
+- at: '["spells","Major hexes","Momentum force"]:upgrade:2'
+  id: '["spells","Major hexes","Momentum force"]:upgrade:2'
+- at: '["spells","Major hexes","Momentum force"]:upgrades'
+  id: '["spells","Major hexes","Momentum force"]:upgrades'
+- at: '["spells","Major hexes","Rune of Njorn"]:upgrade:0'
+  id: '["spells","Major hexes","Rune of Njorn"]:upgrade:0'
+- at: '["spells","Major hexes","Rune of Njorn"]:upgrade:1'
+  id: '["spells","Major hexes","Rune of Njorn"]:upgrade:1'
+- at: '["spells","Major hexes","Rune of Njorn"]:upgrade:2'
+  id: '["spells","Major hexes","Rune of Njorn"]:upgrade:2'
+- at: '["spells","Major hexes","Rune of Njorn"]:upgrade:3'
+  id: '["spells","Major hexes","Rune of Njorn"]:upgrade:3'
+- at: '["spells","Major hexes","Rune of Njorn"]:upgrades'
+  id: '["spells","Major hexes","Rune of Njorn"]:upgrades'
+- at: '["spells","Major hexes","Rune of Yjs"]:upgrade:0'
+  id: '["spells","Major hexes","Rune of Yjs"]:upgrade:0'
+- at: '["spells","Major hexes","Rune of Yjs"]:upgrade:1'
+  id: '["spells","Major hexes","Rune of Yjs"]:upgrade:1'
+- at: '["spells","Major hexes","Rune of Yjs"]:upgrade:2'
+  id: '["spells","Major hexes","Rune of Yjs"]:upgrade:2'
+- at: '["spells","Major hexes","Rune of Yjs"]:upgrades'
+  id: '["spells","Major hexes","Rune of Yjs"]:upgrades'
+- at: '["spells","Major hexes","Rune of dispelling"]:upgrade:0'
+  id: '["spells","Major hexes","Rune of dispelling"]:upgrade:0'
+- at: '["spells","Major hexes","Rune of dispelling"]:upgrade:1'
+  id: '["spells","Major hexes","Rune of dispelling"]:upgrade:1'
+- at: '["spells","Major hexes","Rune of dispelling"]:upgrade:2'
+  id: '["spells","Major hexes","Rune of dispelling"]:upgrade:2'
+- at: '["spells","Major hexes","Rune of dispelling"]:upgrade:3'
+  id: '["spells","Major hexes","Rune of dispelling"]:upgrade:3'
+- at: '["spells","Major hexes","Rune of dispelling"]:upgrade:4'
+  id: '["spells","Major hexes","Rune of dispelling"]:upgrade:4'
+- at: '["spells","Major hexes","Rune of dispelling"]:upgrades'
+  id: '["spells","Major hexes","Rune of dispelling"]:upgrades'
+- at: '["spells","Major hexes","Rune of the snare"]:upgrade:0'
+  id: '["spells","Major hexes","Rune of the snare"]:upgrade:0'
+- at: '["spells","Major hexes","Rune of the snare"]:upgrade:1'
+  id: '["spells","Major hexes","Rune of the snare"]:upgrade:1'
+- at: '["spells","Major hexes","Rune of the snare"]:upgrade:2'
+  id: '["spells","Major hexes","Rune of the snare"]:upgrade:2'
+- at: '["spells","Major hexes","Rune of the snare"]:upgrade:3'
+  id: '["spells","Major hexes","Rune of the snare"]:upgrade:3'
+- at: '["spells","Major hexes","Rune of the snare"]:upgrade:4'
+  id: '["spells","Major hexes","Rune of the snare"]:upgrade:4'
+- at: '["spells","Major hexes","Rune of the snare"]:upgrades'
+  id: '["spells","Major hexes","Rune of the snare"]:upgrades'
+- at: '["spells","Major hexes","Warping circle"]:upgrade:0'
+  id: '["spells","Major hexes","Warping circle"]:upgrade:0'
+- at: '["spells","Major hexes","Warping circle"]:upgrade:1'
+  id: '["spells","Major hexes","Warping circle"]:upgrade:1'
+- at: '["spells","Major hexes","Warping circle"]:upgrade:2'
+  id: '["spells","Major hexes","Warping circle"]:upgrade:2'
+- at: '["spells","Major hexes","Warping circle"]:upgrades'
+  id: '["spells","Major hexes","Warping circle"]:upgrades'

@@ -425,8 +425,18 @@ entries:
   languages: understands the languages of its creator but cannot speak
   xp: 1,800
   condition_immunities: Fatigue; Paralyzed; Petrified; Poisoned
+  material_configuration:
+    maxChoices: 4
+    minimumCostGp: 1000
+    surcharges:
+    - count: 3
+      gp: 400
+    - count: 4
+      gp: 2000
   material_options:
   - name: Neodrakite
+    id: tarta-material:neodrakite
+    aliases: [Neodrakite]
     group: Tarta Homebrewery - Materials
     cost_gp: 300
     effect: As an action, the golem creates a magnetic pulse affecting metallic objects within 10 feet. It
@@ -436,55 +446,81 @@ entries:
       objects weighing at most 50 pounds each may be moved; anchored objects, structures and worn armor are
       unaffected. A held weapon uses the printed disarm save.
   - name: Cerithal Stone
+    id: tarta-material:cerithal-stone
+    aliases: [Cerithal Stone]
     group: Tarta Homebrewery - Materials
     cost_gp: 200
     effect: Each ground space the golem leaves while moving becomes difficult terrain until the start of its
       next turn. The trail occupies the spaces the golem occupied; overlapping trail spaces do not multiply
       movement costs. It affects creatures on the ground, not flying creatures.
   - name: Lanthara Crystal
+    id: tarta-material:lanthara-crystal
+    aliases: [Lanthara Crystal]
     group: Tarta Homebrewery - Materials
     cost_gp: 400
+    effects:
+      ac: 2
     effect: Increase the golem's Armor Class by 2 while this infusion is present. The ordinary Geochemical
       Golem AC 16 becomes AC 18. This does not add Block, armor training or damage reduction.
   - name: Samarkium Ore
+    id: tarta-material:samarkium-ore
+    aliases: [Samarkium Ore]
     group: Tarta Homebrewery - Materials
     cost_gp: 250
     effect: At the start of the golem's turn, each other creature within 5 feet takes 1d6 poison damage. This
       automatic cloud affects allies as well as enemies, permits no save, does not itself apply Poisoned, and
       cannot be Blocked.
   - name: Euralite Gem
+    id: tarta-material:euralite-gem
+    aliases: [Euralite Gem]
     group: Tarta Homebrewery - Materials
     cost_gp: 150
     effect: The golem sheds bright light in a 20-foot radius and dim light for another 20 feet. It causes no
       damage.
   - name: Gadolix Shard
+    id: tarta-material:gadolix-shard
+    aliases: [Gadolix Shard]
     group: Tarta Homebrewery - Materials
     cost_gp: 350
     effect: Each unblocked Slam strike by the golem deals an additional 1d8 fire damage. The fire is part of
       the blockable attack, so a successful Block negates this rider with the Slam.
   - name: Ytriun Metal
+    id: tarta-material:ytriun-metal
+    aliases: [Ytriun Metal]
     group: Tarta Homebrewery - Materials
     cost_gp: 300
     effect: At the start of the golem's turn, each other creature within 5 feet takes 1d6 fire damage. This
       automatic heat affects allies and enemies, permits no save, and cannot be Blocked.
   - name: Erbion Essence
+    id: tarta-material:erbion-essence
+    aliases: [Erbion Essence]
     group: Tarta Homebrewery - Materials
     cost_gp: 450
     effect: As an action once on its turn, the golem touches itself or an ally and restores 1d8 HP to that
       creature, up to its maximum HP. It cannot use this action more than once during the same turn.
   - name: Thulmara Dust
+    id: tarta-material:thulmara-dust
+    aliases: [Thulmara Dust]
     group: Tarta Homebrewery - Materials
     cost_gp: 200
     effect: At the start of the golem's turn, enemies within 10 feet have their movement speeds reduced by
       10 feet, to a minimum of 0, until the start of the golem's next turn. This speed reduction does not stack
       with itself. It is not the old slow spell and does not grant a saving throw or a separate condition.
   - name: Holmara Rock
+    id: tarta-material:holmara-rock
+    aliases: [Holmara Rock]
     group: Tarta Homebrewery - Materials
     cost_gp: 400
+    effects:
+      meleeAttack: 2
+      meleeBlockDC: 2
+      meleeDamage: 2
     effect: Add +2 to the golem's melee attack rolls and melee damage rolls. Its ordinary Slam becomes +9 to
       hit, Block DC 17, and 2d8 + 6 bludgeoning damage. This does not improve ranged attacks, saving-throw
       DCs, Armor Class or Block checks.
   - name: Dyspraxium Salt
+    id: tarta-material:dyspraxium-salt
+    aliases: [Dyspraxium Salt]
     group: Tarta Homebrewery - Materials
     cost_gp: 350
     effect: As a bonus action once on its turn, the golem becomes incorporeal until the end of that turn. During
@@ -493,6 +529,8 @@ entries:
       and moves to the nearest unoccupied space outside that matter. This does not otherwise grant damage resistance
       or immunity.
   - name: Terbithal Resin
+    id: tarta-material:terbithal-resin
+    aliases: [Terbithal Resin]
     group: Tarta Homebrewery - Materials
     cost_gp: 300
     effect: After an unblocked Geochemical Blast strike, its target makes a DC 14 Constitution save. On failure,

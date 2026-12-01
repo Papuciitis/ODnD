@@ -115,7 +115,7 @@ test('Bard die-size repeats stop at the printed ceiling while preserving inactiv
 });
 
 test('Sorcerer Arcane intuition uses its own level-six grant and not elf ancestry upgrades',()=>{
- const h=setup('Sorcerer','Human',2);choose(h,'Arcane intuition');let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.choiceModel==='sorcerer:Arcane intuition'),spec=d.featPlan.specs[source.id];assert.equal(spec.fields.find(field=>field.key==='learn-cantrip').count,1);assert.ok(!spec.fields.some(field=>field.key==='racial-upgrades'));h.c.level=6;d=h.rules.derive(h.c);assert.equal(d.featPlan.specs[source.id].fields.find(field=>field.key==='learn-cantrip').count,2);
+ const h=setup('Sorcerer','Human',2),group=choose(h,'Arcane intuition');let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.groupId===group.id && source.name==='Arcane intuition'),spec=d.featPlan.specs[source.id];assert.ok(spec.automation);assert.equal(spec.fields.find(field=>field.key==='learn-cantrip').count,1);assert.ok(!spec.fields.some(field=>field.key==='racial-upgrades'));h.c.level=6;d=h.rules.derive(h.c);assert.equal(d.featPlan.specs[source.id].fields.find(field=>field.key==='learn-cantrip').count,2);
 });
 
 test('More upgrades recognizes gain/pick upgrade lists and literal choose-one lists, excluding abilities',()=>{

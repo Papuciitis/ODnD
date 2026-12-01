@@ -1,0 +1,115 @@
+# Permanent IDs: change source labels and at locators together; never edit an existing id.
+# See docs/stable-rule-identities.md and scripts/manage_rule_ids.py.
+version: 1
+entries:
+- at:
+  - races
+  - ''
+  - Gnome
+  id: '["races","","Gnome"]'
+nodes:
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Aura
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Aura",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Bound wisp
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Bound
+    wisp",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Changeling
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Changeling",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Discorporate
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Discorporate",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Dream tracing
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Dream
+    tracing",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Elder gnome descendant
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Elder
+    gnome descendant",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Jynx
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Jynx",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Lifegiver
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Lifegiver",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Lucky
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Lucky",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Magical gift
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Magical
+    gift",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Normalized
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Normalized",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Partial nondetection
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Partial
+    nondetection",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Paternal gift-rune
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Paternal
+    gift-rune",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Small and swift
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Small
+    and swift",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Strange attunement
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Strange
+    attunement",0]'
+- at:
+  - '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+  - Strange senses
+  - 0
+  id: '["[\"[\\\"[\\\\\\\"races\\\\\\\",\\\\\\\"\\\\\\\",\\\\\\\"Gnome\\\\\\\"]\\\",\\\"trait\\\",\\\"Minor gnome traits\\\",0]\",\"choice\",\"minitrait_list\"]","Strange
+    senses",0]'
+- at:
+  - '["[\"races\",\"\",\"Gnome\"]","trait","Minor gnome traits",0]'
+  - choice
+  - minitrait_list
+  id: '["[\"[\\\"races\\\",\\\"\\\",\\\"Gnome\\\"]\",\"trait\",\"Minor gnome traits\",0]","choice","minitrait_list"]'
+- at:
+  - '["races","","Gnome"]'
+  - ability
+  - 0
+  id: '["[\"races\",\"\",\"Gnome\"]","ability",0]'
+- at:
+  - '["races","","Gnome"]'
+  - trait
+  - Minor gnome traits
+  - 0
+  id: '["[\"races\",\"\",\"Gnome\"]","trait","Minor gnome traits",0]'

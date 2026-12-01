@@ -8,7 +8,7 @@ Class casting profiles, recurring choice counts and reduced multiclass training 
 
 Shared skills, ability math, magic traditions, default progression bounds, existing condition calculations and equipment parameters come from `data/rules-config.yaml`. Eleven equipment-dependent feature bonuses are also declared in YAML. See [Shared rule definitions](docs/shared-rule-definitions.md) for supported fields, save compatibility and remaining manual rules.
 
-Entries and generated feature/choice IDs are now pinned in `data/rule-identities.yaml`. Keep permanent IDs when renaming or regrouping content; update their source locators, and register new content with `python scripts/manage_rule_ids.py --register-new`. See [Stable rule identities](docs/stable-rule-identities.md) for aliases, retirement and existing-save compatibility.
+Entries and generated feature/choice IDs are pinned in the automatically discovered domain files under `data/rule-identities/`; `data/rule-identities.yaml` is the compatibility root. Keep permanent IDs when renaming or regrouping content; update their source locators, and register new content with `python scripts/manage_rule_ids.py --register-new`. See [Stable rule identities](docs/stable-rule-identities.md) for aliases, retirement and existing-save compatibility.
 
 ## Open locally on Windows
 

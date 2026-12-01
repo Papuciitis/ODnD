@@ -23,6 +23,7 @@
     if(result.details.abilities!=null&&!object(result.details.abilities))throw new Error("Ability scores must be a mapping.");
     for(const field of ["ac","hp","speed","block","cr"])if(result.details[field]!=null&&typeof result.details[field]==="object")throw new Error(field.toUpperCase()+" must be text or a number.");
     if(result.details.encounter_theme!=null&&(typeof result.details.encounter_theme!=="string"||!result.details.encounter_theme.trim()))throw new Error("Theme / setting must be nonempty text.");
+    if(Array.isArray(result.details.material_selection)&&globalThis.MonsterViews)result.details.material_selection=globalThis.MonsterViews.configuredEntry(result).details.material_selection;
     return result;
   }
   function validateIdentities(next){
@@ -68,7 +69,7 @@
     validateIdentities(next);persist(next);apply(section);return section.entries.find(value=>id(value)===savedKey);
   }
   function reset(section,entry){const next=new Map(changes);next.delete(id(entry));persist(next);apply(section);}
-  const flatten=entry=>({name:entry.name,group:entry.group,...clone(entry.details)});
+  const flatten=entry=>({name:entry.name,group:entry.group,...clone(Array.isArray(entry.details?.material_selection)&&globalThis.MonsterViews?globalThis.MonsterViews.configuredEntry(entry).details:entry.details)});
   function customCollection(){
     const records=new Map();
     for(const [key,entry]of originals){if(entry.monster_target)records.set(key,{mode:"override",target:targetOf(entry),entry});else if(entry.source==="monsters/custom.yaml")records.set(key,{mode:"addition",entry});}
@@ -146,8 +147,8 @@
     ["encounter_theme","Theme / setting","e.g. Seas & coasts"]
   ];
   const actionFields=[["traits","Traits"],["actions","Actions"],["bonus_actions","Bonus actions"],["reactions","Reactions"],["legendary_actions","Legendary actions"],["mythic_actions","Mythic actions"],["lair_actions","Lair actions"],["regional_effects","Regional effects"]];
-  function preview(entry){
-    if(globalThis.MonsterViews){const block=globalThis.MonsterViews.statblock(entry);block.classList.add("monster-editor-preview");return block;}
+  function preview(entry,helpers={}){
+    if(globalThis.MonsterViews){const block=globalThis.MonsterViews.statblock(entry,helpers);block.classList.add("monster-editor-preview");return block;}
     const wrap=node("article",undefined,"monster-editor-preview stat-block"),d=entry.details||{};wrap.append(node("h2",entry.name||"Your monster"));if(d.meta)wrap.append(node("p",d.meta,"monster-meta"));const stats=node("dl",undefined,"stats monster-stats");
     for(const[key,title]of[["ac","Armor class"],["hp","Hit points"],["block","Block"],["speed","Speed"],["cr","Challenge"]])if(d[key]!=null&&d[key]!==""){const field=node("div");field.append(node("dt",title),node("dd",String(d[key])));stats.append(field);}wrap.append(stats);
     if(d.abilities){const scores=node("dl",undefined,"stats monster-abilities");for(const[key,value]of Object.entries(d.abilities)){const field=node("div");field.append(node("dt",key.toUpperCase()),node("dd",String(value)));scores.append(field);}wrap.append(scores);}
@@ -178,7 +179,7 @@
     const advanced=node("details");advanced.append(node("summary","Additional fields (JSON)"));field(advanced,"extras","Preserved source fields and additional statistics",JSON.stringify(extras,null,2),"",true);fields.get("extras").rows=8;form.append(advanced);
     const message=node("p","","monster-editor-message");message.setAttribute("role","status");const footer=node("footer",undefined,"monster-editor-footer"),actions=node("div",undefined,"monster-editor-actions"),submit=node("button","Save monster","monster-primary");submit.type="submit";submit.setAttribute("form",form.id);actions.append(submit,button("Cancel",()=>dialog.close()));footer.append(message,actions);body.append(form,previewHost);dialog.append(body,footer);
     function collect(){let details;try{details=JSON.parse(fields.get("extras").value||"{}");}catch(_){throw new Error("Additional fields must contain valid JSON.");}if(!object(details))throw new Error("Additional fields must be a JSON object.");for(const[key]of scalarFields)if(fields.has(key)){const value=fields.get(key).value.trim();if(value)details[key]=value;else delete details[key];}const description=fields.get("description").value.trim();if(description)details.description=description;details.abilities={};for(const key of globalThis.RulesConfig.abilityCodes){const value=fields.get("ability_"+key).value.trim();if(value)details.abilities[key]=value;}for(const[key,list]of rowLists){const rows=list.map(row=>{const result={...clone(row.seed),name:row.name.value.trim(),description:row.description.value.trim()};if(row.block.value.trim())result.block_dc=row.block.value.trim();else delete result.block_dc;return result;});if(rows.length)details[key]=rows;else delete details[key];}return{...seed,name:fields.get("name").value,group:fields.get("group").value,details};}
-    function update(){if(!fields.has("extras"))return;try{previewHost.replaceChildren(preview(collect()));message.textContent="";}catch(error){message.textContent=error.message;}}
+    function update(){if(!fields.has("extras"))return;try{previewHost.replaceChildren(preview(collect(),{onConfigurationChange:configured=>{const extra=JSON.parse(fields.get("extras").value||"{}");extra.material_selection=configured.details.material_selection;fields.get("extras").value=JSON.stringify(extra,null,2);}}));message.textContent="";}catch(error){message.textContent=error.message;}}
     form.addEventListener("input",update);form.addEventListener("invalid",()=>setView("edit"),true);form.addEventListener("submit",event=>{event.preventDefault();try{const result=save(section,original,collect(),duplicate);dialog.close();changed(result);}catch(error){message.textContent=error.message;}});for(const fieldset of form.querySelectorAll("fieldset"))fieldset._populate?.();update();dialog.addEventListener("close",()=>dialog.remove());document.body.append(dialog);dialog.showModal();fields.get("name").focus();
   }
   globalThis.MonsterEditor={apply,save,reset,validate,id,toolbar,editor,open,searchable,customCollection,sourceCollection,importCollection,stringifyYaml,parseYaml,preview,get storageError(){return storageError;}};
