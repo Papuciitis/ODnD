@@ -4,20 +4,18 @@
 (() => {
   const collate = new Intl.Collator("en", {numeric:true, sensitivity:"base"});
   const normalizeGroup = value => String(value ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  const magicClasses = Object.freeze(["Arcane", "Oath", "Occult", "Mystic"]);
+  const magicClasses = globalThis.RulesConfig.magicClasses;
   function magicClass(entry) {
     const candidates = typeof entry === "string" ? [entry] : [entry?.group, entry?.tradition, entry?.details?.tradition];
     for (const value of candidates) {
-      const group = normalizeGroup(value).replace(/\s+/g, " ");
-      const name = group.match(/^(arcane|oath|occult|mystic)(?: (?:cantrips?|spells?))?$/)?.[1];
-      if (name) return magicClasses.find(item => normalizeGroup(item) === name);
+      const name = globalThis.RulesConfig.traditionName(value, true);
+      if (name) return name;
     }
     // Hex magic is explicitly separate from the four classes in the source rules.
     return "";
   }
   const spellGroupOrder = new Map([
-    "Arcane cantrips", "Arcane spells", "Mystic cantrips", "Mystic spells",
-    "Oath cantrips", "Oath spells", "Occult cantrips", "Occult spells",
+    ...globalThis.RulesConfig.values.magicTraditions.flatMap(row => [row.name + " cantrips", row.name + " spells"]),
     "Minor hexes", "Major hexes", "Greater hexes"
   ].map((name, index) => [normalizeGroup(name), index]));
   function compareGroups(section, a, b) {

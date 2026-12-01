@@ -4,7 +4,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const vm=require('node:vm');
+const vm=require('./helpers/context.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
 const context=vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-categories.js'),'utf8'),context);

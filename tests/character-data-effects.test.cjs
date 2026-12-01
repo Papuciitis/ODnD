@@ -1,7 +1,7 @@
 'use strict';
 
 const test=require('node:test'),assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
 const current=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
@@ -28,6 +28,21 @@ function featGrant(h){
   h.c.build.choices[improvement.id]=[improvement.options.find(row=>row.name==='Take a feat').id];
   return h.rules.derive(h.c).choices.find(row=>row.kind==='feat');
 }
+
+test('declared equipment conditions follow their current values and deactivate when armor is removed',()=>{
+  const h=engine(),group=h.rules.derive(h.c).choices.find(group=>group.featureName==='Fighting skills'),option=group.options.find(option=>option.name==='Armor training');
+  const rule=h.metadata.automation.sources[option.automationId];assert.ok(rule,'Armor training must be declared');
+  const armor={name:'Test armor',group:'Light armor',details:{'Base AC':12,properties:''}};
+  h.data.find(section=>section.key==='items').entries.push(armor);
+  h.c.inventory.push({id:'test-armor',name:armor.name,entryId:JSON.stringify(['items',armor.group,armor.name]),equipped:true,quantity:1});
+  const base=h.rules.derive(h.c).armorClass;h.c.build.choices[group.id]=[option.id];
+  assert.equal(h.rules.derive(h.c).armorClass,base+1);
+  rule.effects[0].add.equipmentRules[0].effects.ac=4;option.name='Unregistered armor gift';
+  const d=h.rules.derive(h.c);assert.equal(d.armorClass,base+4);
+  assert.ok(d.featPlan.notes[d.featPlan.sources.find(source=>source.optionId===option.id).id].some(note=>/\+4 AC while wearing armor/.test(note)));
+  h.c.inventory[0].equipped=false;assert.equal(h.rules.derive(h.c).armorClass,12);
+  const restored=h.State.importCharacter(h.State.exportCharacter(h.c));assert.deepEqual(clone(restored.build.choices[group.id]),[option.id]);
+});
 
 test('changing the declared HP value changes the sheet and its mechanical summary',()=>{
   const h=engine(),{group,option,rule}=fortitude(h),base=h.rules.derive(h.c).hpMaximum;

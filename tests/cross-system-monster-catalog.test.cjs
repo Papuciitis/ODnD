@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),copy=value=>JSON.parse(JSON.stringify(value));
 const records=JSON.parse(fs.readFileSync(path.join(root,'data/monsters/source/cross-system-index.json'),'utf8')).records;
 const names=new Set(records.map(r=>r.name));

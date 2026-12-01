@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('./helpers/context.cjs');
 function setup(){const c=vm.createContext({Intl});vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../web/entry-order.js'),'utf8'),c);return c.EntryOrder;}
 test('numeric level ordering handles cantrips, 2 before 10, name ties and unknowns last in either direction',()=>{
  const order=setup(),rows=[{name:'Unknown',details:{}},{name:'Ten',details:{lvl:'10'}},{name:'Beta',details:{lvl:'2'}},{name:'Alpha',details:{lvl:'2'}},{name:'Zero',group:'Arcane cantrips',details:{}}];

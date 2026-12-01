@@ -4,7 +4,7 @@
   const version = 1;
   const format = "vara-character-sheet";
   const defaultRules = "6a4053a + D&D 5e+ draft (2026-11-19)";
-  const abilities = ["str", "dex", "con", "int", "wis", "cha"];
+  const abilities = globalThis.RulesConfig.abilityCodes;
   const pools = ["hp", "arcaneHealth", "block", "tempBlock", "tempHP"];
   const limit = 1000000;
 
@@ -149,7 +149,7 @@
       source.training.skillBonuses[key] = integer(source.training.skillBonuses[key], key + " skill bonus", 0, -limit);
     }
     for (const key of abilities) {
-      source.abilities[key] = integer(source.abilities[key], key + " score", 10);
+      source.abilities[key] = integer(source.abilities[key], key + " score", globalThis.RulesConfig.values.abilityModifiers.base);
       source.training.saves[key] = boolean(source.training.saves[key], key + " save training");
       source.training.saveBonuses[key] = integer(source.training.saveBonuses[key], key + " save bonus", 0, -limit);
     }
@@ -244,7 +244,7 @@
       health.firstLevelHP = integer(health.firstLevelHP, "First-level HP", health.baseHP);
       health.perLevelHP = integer(health.perLevelHP, "HP per added level");
       health.conPerLevel = boolean(health.conPerLevel, "CON per level");
-      health.fatigue = integer(health.fatigue, "Fatigue", 0, 0, 10);
+      health.fatigue = integer(health.fatigue, "Fatigue", 0, 0, 100);
       health.poolOrder = array(health.poolOrder, "Damage pool order").map(value => {
         if (!["tempHP", "arcaneHealth", "hp"].includes(value)) throw new Error("Invalid damage pool order.");
         return value;
@@ -288,11 +288,11 @@
   }
 
   function abilityModifier(score) {
-    return Math.floor((integer(score, "Ability score", 10) - 10) / 2);
+    return globalThis.RulesConfig.abilityModifier(integer(score, "Ability score", globalThis.RulesConfig.values.abilityModifiers.base));
   }
 
   function proficiencyBonus(level) {
-    return 2 + Math.floor((integer(level, "Character level", 1, 1, 100) - 1) / 3);
+    return globalThis.RulesConfig.proficiencyBonus(integer(level, "Character level", 1, 1, 100));
   }
 
   function classHistory(character) {

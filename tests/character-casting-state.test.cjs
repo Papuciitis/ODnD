@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('./helpers/context.cjs'),path=require('node:path');
 const context=vm.createContext({crypto:require('node:crypto').webcrypto});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/character-state.js'),'utf8'),context);
 const State=context.CharacterState,plain=v=>JSON.parse(JSON.stringify(v));

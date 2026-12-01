@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
 const creature=(name='Guard',group='Humanoids')=>({name,group,source:'monsters/converted.yaml',details:{id:'guard',meta:'Medium humanoid',ac:'12',hp:'20 (3d8 + 6)',block:'2 / +3',speed:'30 ft.',abilities:{str:'12–13 (modifier +1; score not recorded)'},actions:[{name:'Spear',description:'Melee attack +3; 1d6 + 1 piercing damage.',block_dc:'11'}],original_5e:{hp:20},source_ref:'Imported source',conversion_notes:['Converted block rules']}});
 function boot(storage=new Map(),throws=false){const context=vm.createContext({localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>{if(throws)throw new Error('Quota');storage.set(key,value);}}});vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-editor.js'),'utf8'),context);return context.MonsterEditor;}

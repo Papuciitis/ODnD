@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));
 const identity=(section,name)=>JSON.stringify([section,'Test fixtures',name]);
 const pick=(key='paths',count=1)=>({key,label:'Choose a path',type:'select',count,upgradeable:true,options:[{id:'first',name:'First path',effects:{restDice:1}},{id:'second',name:'Second path',requires:['first'],repeatLimit:3,effects:{restDice:2}}]});

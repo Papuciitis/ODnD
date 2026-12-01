@@ -1,0 +1,88 @@
+# Shared compiler, compendium and sheet defaults. See docs/shared-rule-definitions.md.
+version: 1
+abilities:
+  str: Strength
+  dex: Dexterity
+  con: Constitution
+  int: Intelligence
+  wis: Wisdom
+  cha: Charisma
+skills:
+  Athletics: str
+  Stamina: str
+  Acrobatics: dex
+  Sleight of Hand: dex
+  Stealth: dex
+  Instinct: con
+  Arcana: int
+  History: int
+  Investigation: int
+  Nature: int
+  Religion: int
+  Mechanism: int
+  Animal Handling: wis
+  Insight: wis
+  Medicine: wis
+  Perception: wis
+  Survival: wis
+  Deception: cha
+  Intimidation: cha
+  Performance: cha
+  Persuasion: cha
+magicTraditions:
+  - {id: arcane, name: Arcane}
+  - {id: mystic, name: Mystic}
+  - {id: oath, name: Oath}
+  - {id: occult, name: Occult}
+magicSortOrder: [arcane, oath, occult, mystic]
+levels:
+  defaultMaximum: 12
+proficiency:
+  base: 2
+  levelsPerIncrease: 3
+abilityModifiers:
+  base: 10
+  pointsPerModifier: 2
+conditions:
+  healing:
+    - {name: Diseased, numerator: 1, divisor: 2, rounding: down}
+  fatigue:
+    name: Fatigue
+    maximum: 10
+    penalties:
+      '1': {flat: 1}
+      '2': {die: 2}
+      '3': {die: 3}
+      '4': {die: 4}
+      '5': {die: 6}
+      '8': {die: 8}
+      '9': {die: 10}
+      '10': {die: 12}
+    shortRest: {ability: con, minimum: 1}
+    longRestClears: true
+equipment:
+  attunementLimit: 3
+  armor:
+    bulkName: Bulk
+    slowName: Slow
+    bulkDexterityPerPoint: 1
+    bulkStrengthPerPoint: 1
+    minimumAC: 8
+    unarmoredBaseAC: 10
+    slowFeetPerPoint: 5
+  weapons:
+    agileName: Agile
+    balancedName: Balanced
+    effortName: Effort
+    overdrawName: Overdraw
+    reachName: Reach
+    meleeAbility: str
+    rangedAbility: dex
+    agileAbility: dex
+    balancedAbilities: [str, dex]
+    effortAbility: con
+    overdrawAbility: str
+    shieldAbility: str
+    baseReach: 5
+    reachTiers: {I: 5, II: 10, III: 15}
+    blockDCBase: 8

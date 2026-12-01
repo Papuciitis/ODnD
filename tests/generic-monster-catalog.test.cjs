@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..');
 const output=process.env.VARA_MONSTER_TEST_OUTPUT||path.join(root,'site');
 const read=file=>JSON.parse(fs.readFileSync(path.join(output,file),'utf8'));

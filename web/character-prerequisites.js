@@ -3,7 +3,8 @@
 // Evaluate the literal feat requirements against the character. Unknown or
 // story-dependent requirements remain unavailable until their facts are known.
 (() => {
-  const names={strength:'str',dexterity:'dex',constitution:'con',intelligence:'int',wisdom:'wis',charisma:'cha'};
+  const names=Object.fromEntries(Object.entries(globalThis.RulesConfig.abilityNames).map(([code,name])=>[name.toLowerCase(),code]));
+  const abilityPattern=Object.keys(names).map(globalThis.RulesConfig.escapePattern).join('|');
   const normalize=value=>String(value ?? '').toLowerCase().replace(/[’']/g,'').replace(/[-_]/g,' ').replace(/\s+/g,' ').trim().replace(/[.,;:]$/,'');
   const words=value=>normalize(value).replace(/s$/,'');
   const contains=(text,name)=>(' '+normalize(text)+' ').includes(' '+normalize(name)+' ');
@@ -90,9 +91,9 @@
     if(match)return known(Object.values(facts.abilities).every(score=>score>=Number(match[1])));
     match=text.match(/^(\d+) (?:in a )?mental (?:ability score|stat)$/);
     if(match)return known(['int','wis','cha'].some(code=>facts.abilities[code]>=Number(match[1])));
-    match=text.match(/^(\d+)(?:\/\d+)* (strength|dexterity|constitution|intelligence|wisdom|charisma)(?: or (strength|dexterity|constitution|intelligence|wisdom|charisma))?$/);
+    match=text.match(new RegExp('^(\\d+)(?:/\\d+)* ('+abilityPattern+')(?: or ('+abilityPattern+'))?$'));
     if(match)return known([match[2],match[3]].filter(Boolean).some(name=>facts.abilities[names[name]]>=Number(match[1])));
-    match=text.match(/^(strength|dexterity|constitution|intelligence|wisdom|charisma) (\d+)(?:\/\d+)*$/);
+    match=text.match(new RegExp('^('+abilityPattern+') (\\d+)(?:/\\d+)*$'));
     if(match)return known(facts.abilities[names[match[1]]]>=Number(match[2]));
     match=text.match(/^(?:lvl|level) (\d+)$/);
     if(match)return known(facts.level>=Number(match[1]));
@@ -101,7 +102,7 @@
     match=text.match(/^(.+?)\s*\((\w+)\s*(?:level )?(\d+)(?: feature)?\)$/);
     if(match)return known((facts.classLevels.get(match[2]) || 0)>=Number(match[3]) && facts.featureNames.has(words(match[1])));
     match=text.match(/^(.+?) (\d+)$/);
-    if(match && /^(?:alchemist|barbarian|bard|cleric|druid|fighter|monk|occultist|ranger|rogue|sorcerer|wizard)$/.test(match[1]))return known((facts.classLevels.get(match[1]) || 0)>=Number(match[2]));
+    if(match && facts.classLevels.has(match[1]))return known((facts.classLevels.get(match[1]) || 0)>=Number(match[2]));
     if(/^proficiency with | proficiency$/.test(text)) {
       const value=text.replace(/^proficiency with /,'').replace(/ proficiency$/,'');
       const shields=value.match(/^(light|heavy) or (light|heavy) shields?$/);
@@ -110,7 +111,7 @@
       return results.some(value=>value===true)?known(true):results.every(value=>value!==null)?known(false):unknown();
     }
     if(/^ability to cast /.test(text)) {
-      const value=text.slice(16),traditions=['arcane','mystic','oath','occult'].filter(name=>contains(value,name));
+      const value=text.slice(16),traditions=globalThis.RulesConfig.traditionIds.filter(name=>contains(value,name));
       const cantrips=/cantrip/.test(value),spells=/\bspell/.test(value)||!cantrips;
       let pattern=null;
       if(/cold damage/.test(value))pattern=/cold.*damage|damage.*cold/i;
@@ -120,7 +121,7 @@
       else if(/attack or save/.test(value))pattern=/spell attack|sav(?:e|ing throw)/i;
       else if(/deals damage/.test(value))pattern=/\bdamage\b/i;
       else if(/duration|concentration/.test(value))pattern=/duration|concentration/i;
-      const allowedTraditions=/non occult/.test(value)?['arcane','oath','mystic']:traditions;
+      const allowedTraditions=/non occult/.test(value)?globalThis.RulesConfig.traditionIds.filter(id=>id!=='occult'):traditions;
       return known(hasSpell(facts,{traditions:allowedTraditions,cantrips,spells,pattern}));
     }
     if(/^ability to summon|^ability to summon or conjure|^ability to summon or bind/.test(text))return known(facts.spells.some(spell=>/summon|conjure|bind/i.test(spell.name+' '+String(spell.details.effect))) || /summon|conjure|bind/i.test(facts.ruleText));

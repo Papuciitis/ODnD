@@ -245,6 +245,16 @@ def apply_summon_links(document, sections):
 
 
 def compile_data(data_dir: Path) -> list[dict]:
+    from rules_configuration import CompiledCatalog, decorate_definitions, load_configuration, using
+    path = data_dir / 'rules-config.yaml'
+    selected = load_configuration(path if path.is_file() else None)
+    with using(selected):
+        result = CompiledCatalog(_compile_data(data_dir), selected)
+        decorate_definitions(result, selected)
+        return result
+
+
+def _compile_data(data_dir: Path) -> list[dict]:
     """Build entries in source order, reporting the filename on any invalid record."""
     sections = {key: {"key": key, "title": title, "entries": []} for key, title in SECTIONS.items()}
     seen = set()
@@ -265,6 +275,8 @@ def compile_data(data_dir: Path) -> list[dict]:
         path = file.relative_to(data_dir).as_posix()
         try:
             data = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
+            if path == 'rules-config.yaml':
+                continue  # Validated before any source/declaration compilation.
             if path == "character-automation.yaml":
                 if data is None:
                     raise ValueError("character automation must not be empty")

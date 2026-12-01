@@ -1,12 +1,12 @@
 """Attach pending author annotations and drafts; approved spells live in normal data."""
 
 from copy import deepcopy
+from rules_configuration import configuration
 
 
 SNAPSHOT_DIRECTORY = "geomancy-review-but-like-reviewed-this-time/"
 DECISIONS_PATH = "geomancy-review/decisions.yaml"
 STATUSES = {"draft", "merge", "rejected", "needs-design"}
-MAGIC_CLASSES = {"Arcane", "Oath", "Occult", "Mystic"}
 VERDICT_FIELDS = {"review", "revirew", "revidew"}
 
 
@@ -248,7 +248,7 @@ def validate_conversion(conversion, source_name):
     for key, value in conversion.items():
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"proposed {key} must be nonempty text for {source_name!r}")
-    if conversion["magic_class"] not in MAGIC_CLASSES:
+    if conversion["magic_class"] not in {row['name'] for row in configuration()['magicTraditions']}:
         raise ValueError(f"unknown proposed magic class for {source_name!r}")
     if conversion["level"] not in {str(level) for level in range(7)}:
         raise ValueError(f"proposed spell level must be 0-6 for {source_name!r}")

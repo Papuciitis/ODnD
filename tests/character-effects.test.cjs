@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 
 const effectPath = path.join(__dirname, '..', 'web', 'character-effects.js');
 const context = vm.createContext({});

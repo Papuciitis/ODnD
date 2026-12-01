@@ -6,10 +6,10 @@ The character compiler resolves their references after creating stable source ID
 
 from copy import deepcopy
 import json
+from rules_configuration import ability_codes, tradition_ids
 
 
-ABILITIES = {"str", "dex", "con", "int", "wis", "cha"}
-TRADITIONS = {"arcane", "mystic", "oath", "occult"}
+ABILITIES = set(ability_codes())
 NUMERIC_EFFECTS = {
     "ac", "block", "combatBlock", "blockCheck", "dexBlock", "hpFlat", "hpPerLevel",
     "restDice", "speed", "initiative", "weaponAttack", "weaponDamage", "damage",
@@ -19,7 +19,9 @@ NUMERIC_EFFECTS = {
 }
 MAP_EFFECTS = {"abilities", "skills", "skillBonuses", "saveBonuses", "abilitySkillBonuses", "slots", "reductions"}
 LIST_EFFECTS = {"resistances", "immunities", "languages"}
-BOOLEAN_EFFECTS = {"offHandAbilityDamage"}
+BOOLEAN_EFFECTS = {"offHandAbilityDamage", "ignoreArmorSlow"}
+EQUIPMENT_PREDICATES = {'armor', 'no-armor', 'light-or-no-armor', 'medium-or-heavy-armor', 'heavy-armor', 'shield', 'no-weapons-or-shield', 'weapons-or-shield', 'armor-and-rest-dice'}
+EQUIPMENT_BONUSES = {'ac', 'armorBlock', 'combatBlock', 'blockCheck', 'speed', 'strSave', 'dexSave'}
 PROFICIENCIES = {"armor", "weapons", "tools", "languages"}
 CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "upgrade-target"}
 
@@ -123,7 +125,27 @@ def per_choice(value, label):
 def effects(value, label):
     result = {}
     for key, raw in obj(value, label).items():
-        if key in NUMERIC_EFFECTS:
+        if key == 'equipmentRules':
+            result[key] = []
+            for rule in items(raw, label):
+                keys(rule, {'source', 'when', 'effects', 'upgrades'}, label)
+                if rule.get('when') not in EQUIPMENT_PREDICATES:
+                    raise ValueError(f'{label}: unsupported equipment predicate')
+                row = {'when': rule['when'], 'effects': equipment_effects(rule.get('effects'), label)}
+                if 'source' in rule:
+                    row['source'] = text(rule['source'], label)
+                if 'upgrades' in rule:
+                    row['upgrades'] = []
+                    previous = 0
+                    for upgrade in items(rule['upgrades'], label):
+                        keys(upgrade, {'level', 'effects'}, label)
+                        level = number(upgrade.get('level'), label, 1, 100)
+                        if level <= previous:
+                            raise ValueError(f'{label}: equipment upgrade levels must be ascending and unique')
+                        previous = level
+                        row['upgrades'].append({'level': level, 'effects': equipment_effects(upgrade.get('effects'), label)})
+                result[key].append(row)
+        elif key in NUMERIC_EFFECTS:
             result[key] = number(raw, label + "." + key)
         elif key in MAP_EFFECTS:
             result[key] = {text(name, label): number(amount, label) for name, amount in obj(raw, label).items()}
@@ -133,11 +155,18 @@ def effects(value, label):
             result[key] = [text(item, label) for item in items(raw, label)]
         elif key in BOOLEAN_EFFECTS:
             result[key] = flag(raw, label)
-        elif key == "castingTradition" and raw in TRADITIONS | {"any"}:
+        elif key == "castingTradition" and raw in set(tradition_ids()) | {"any"}:
             result[key] = raw
         else:
             raise ValueError(f"{label}: unsupported effect {key!r}")
     return result
+
+
+def equipment_effects(value, label):
+    keys(value, EQUIPMENT_BONUSES, label)
+    if not value:
+        raise ValueError(f'{label}: equipment bonus must not be empty')
+    return {key: number(amount, label) for key, amount in value.items()}
 
 
 def selector(value, label):
@@ -257,8 +286,8 @@ def mechanics(value, label):
             row["rankBelow"] = number(row["rankBelow"], label, 1, 3)
         if row["type"] == "spell":
             row["level"] = number(row.get("level"), label, 0, 20)
-            row["traditions"] = items(row.get("traditions", sorted(TRADITIONS)), label)
-            if set(row["traditions"]) - TRADITIONS:
+            row["traditions"] = items(row.get("traditions", sorted(tradition_ids())), label)
+            if set(row["traditions"]) - set(tradition_ids()):
                 raise ValueError(f"{label}: unknown spell tradition")
             if "grantSpell" in row:
                 grant = row["grantSpell"]

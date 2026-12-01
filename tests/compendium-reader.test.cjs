@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 const source = fs.readFileSync(path.join(__dirname, '../web/app.js'), 'utf8');
 const orderSource = fs.readFileSync(path.join(__dirname, '../web/entry-order.js'), 'utf8');
 const settle = () => new Promise(resolve => setImmediate(resolve));
@@ -87,7 +87,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     async loadSection(key) { calls.push(key); if (options.load) await options.load(key); const section = sections.find(s => s.key === key); section.entries = data[key]; loaded.add(key); return section; },
     async loadAll() { await Promise.all(sections.filter(s => !loaded.has(s.key)).map(s => loader.loadSection(s.key))); return sections; }
   };
-  const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, DndCatalog: loader,
+  const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, DndCatalog: loader,DND_RULES_CONFIG:options.configuration,
     showSaveFilePicker: options.showSaveFilePicker,
     Blob,setTimeout:fn=>fn(),URL:{createObjectURL(blob){const url='blob:test-'+objectUrls.size;objectUrls.set(url,blob);return url;},revokeObjectURL(url){objectUrls.delete(url);}},
     localStorage: {getItem:key=>options.storage?.get(key) || null,setItem:(key,value)=>{if(options.storageFailure)throw new Error('Storage unavailable');if(options.storage)options.storage.set(key,value);}},
@@ -577,6 +577,15 @@ test('ordinary reader search and filters do not block an explicit rules reload',
   const form=h.document.createElement('form'),input=h.document.createElement('input');form.className='filters';form.append(input);h.reader.append(form);
   h.document.dispatch('input',{target:input});h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
   h.document.getElementById('rules-update').querySelector('button').click();assert.equal(h.context.location.reloads,1);
+});
+
+test('condition and property summaries follow the shared mechanical values',async()=>{
+  const disease={...entry('Diseased','Conditions'),ruleMechanics:{kind:'healing',name:'Diseased'}};
+  const h=boot({conditions:[disease]});await h.route('#section=conditions&entry=Diseased');assert.match(h.reader.textContent,/Healing × 1\/2/);
+  const config=JSON.parse(JSON.stringify(h.context.RulesConfig.values));config.conditions.healing[0].divisor=4;
+  const changed=boot({conditions:[disease]},'',{configuration:config});await changed.route('#section=conditions&entry=Diseased');assert.match(changed.reader.textContent,/Healing × 1\/4/);
+  const slow={...entry('Slow X','Armor properties'),ruleMechanics:{kind:'equipment',property:'slow'}};config.equipment.armor.slowFeetPerPoint=9;
+  const armor=boot({rules:[slow]},'',{configuration:config});await armor.route('#section=rules&entry=Slow+X');assert.match(armor.reader.textContent,/speed by 9 feet/);
 });
 
 test('summon picker reads canonical monsters on demand and navigates cards', async () => {

@@ -2,8 +2,8 @@
 
 (() => {
   const State = globalThis.CharacterState;
-  const codes = ["str", "dex", "con", "int", "wis", "cha"];
-  const skillAbilities = {Athletics:"str",Stamina:"str",Acrobatics:"dex","Sleight of Hand":"dex",Stealth:"dex",Instinct:"con",Arcana:"int",History:"int",Investigation:"int",Nature:"int",Religion:"int",Mechanism:"int","Animal Handling":"wis",Insight:"wis",Medicine:"wis",Perception:"wis",Survival:"wis",Deception:"cha",Intimidation:"cha",Performance:"cha",Persuasion:"cha"};
+  const codes = globalThis.RulesConfig.abilityCodes;
+  const skillAbilities = globalThis.RulesConfig.skillAbilities;
   const unique = values => [...new Set(values)];
   const mod = value => State.abilityModifier(value);
   const numeric = value => typeof value === "number" && Number.isFinite(value) ? value : 0;
@@ -152,7 +152,7 @@
         if(feature.grantsFeat) groups.push({id:feature.id+':granted-feat',label:'Bonus feat',kind:'feat',count:feature.grantsFeat,options:featOptions});
         for(const group of [...groups]) for(const option of group.options) if(option.grantsFeat)groups.push({id:group.id+':feat:'+option.id,label:'Bonus feat',kind:'feat',count:option.grantsFeat,options:option.featRestriction==='no-ability-increase'?featOptions.filter(entry=>!globalThis.CharacterFeats?.grantsAbility(entry)):featOptions,requiresChoice:{groupId:group.id,optionId:option.id}});
         if(/ability.score.improvement/i.test(feature.name) && !groups.some(group=>group.label==='Ability score improvement')) {
-          const names={str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
+          const names=globalThis.RulesConfig.abilityNames;
           const options=codes.map(key=>({id:feature.id+':'+key,name:'+2 '+names[key],details:'Increase the base score through this feature.',effects:{abilities:{[key]:2}}}));
           for(let i=0;i<codes.length;i++)for(let j=i+1;j<codes.length;j++)options.push({id:feature.id+':'+codes[i]+':'+codes[j],name:'+1 '+names[codes[i]]+' / +1 '+names[codes[j]],details:'Increase two different scores.',effects:{abilities:{[codes[i]]:1,[codes[j]]:1}}});
           options.push({id:feature.id+':feat',name:'Take a feat',details:'Choose a feat from the list below. Read its requirements and rules before saving.'});
@@ -291,6 +291,7 @@
               else combined[key][stat]=numeric(combined[key][stat])+numeric(amount);
             }
           } else if (typeof value==='number') combined[key]=numeric(combined[key])+value;
+          else if (typeof value==='boolean') combined[key]=!!combined[key] || value;
         }
       }
       for (const effect of effects) {
@@ -380,7 +381,7 @@
       };
       const {casting,castings}=deriveCastings(combined,restMaximum);
       if (casting) warnings.push(...casting.warnings);
-      if(c.level>12 && enabled) warnings.push('The current Varis progression ends at level 12.');
+      if(c.level>globalThis.RulesConfig.defaultMaximum && enabled) warnings.push('The current Varis progression ends at level '+globalThis.RulesConfig.defaultMaximum+'.');
       const result={enabled,race,cls,classProgressions,trainingClasses,background,eligibleArchetypes,abilities,abilityBonuses,saves,skillRanks,skillBonuses,saveBonuses,proficiencies,proficiency,armorClass,speed,blockMaximum,blockCheck,combatFloor:gear.armorBlock+gear.shieldBlock+numeric(combined.combatBlock)+numeric(gear.combatBlockBonus),hpMaximum,hpExplanation,restMaximum,deathSaveSlots:Math.max(1,3+numeric(combined.deathSaveSlots)),castingAbility,castingAbilityOverride:c.combat.spellAbility,casting,castings,initiative:mod(abilities.dex)+c.combat.initiativeBonus+numeric(combined.initiative),features,choices,attacks,raceSkillCount,raceSkillOptions,reductions,resistances:unique([...gear.resistances,...combined.resistances]),immunities:combined.immunities,warnings:unique(warnings),gear,effects:combined};
       result.baseProficiencies=baseProficiencies;result.weaponGroups=weaponGroups;result.featPlan=featPlan;
       const trainingSkillsAt=at=>{
@@ -489,13 +490,12 @@
     function heal(input,amount,pool='hp') {
       if(!Number.isSafeInteger(amount)||amount<0)throw new Error('Enter a nonnegative whole healing amount.');
       const c=reconcile(input);if(!['hp','tempHP','arcaneHealth'].includes(pool))throw new Error('Choose a health pool.');
-      const diseased=c.conditions.some(s=>/^diseased\b/i.test(s));
-      return State.resourceDelta(c,pool,diseased?Math.floor(amount/2):amount);
+      return State.resourceDelta(c,pool,globalThis.RulesConfig.healingAmount(amount,c.conditions));
     }
 
     function rest(input,kind) {
       const c=reconcile(input),d=derive(c);c.resources.block.current=c.resources.block.max;
-      if(c.build?.enabled)c.build.health.fatigue=kind==='long'?0:Math.max(0,c.build.health.fatigue-Math.max(1,mod(d.abilities.con)));
+      if(c.build?.enabled)c.build.health.fatigue=globalThis.RulesConfig.recoverFatigue(c.build.health.fatigue,kind,d.abilities);
       return (d.castings?.length?d.castings:d.casting?[d.casting]:[]).reduce((saved,casting)=>globalThis.CharacterCasting.rest(saved,casting,kind),c);
     }
 
@@ -512,8 +512,7 @@
       c.build.combatActive=false;c.build.combatFloor=0;return c;
     }
     function fatiguePenalty(input,rollDie=sides=>Math.floor(Math.random()*sides)+1) {
-      const level=input.build?.health?.fatigue || 0,sides={2:2,3:3,4:4,5:6,8:8,9:10,10:12}[level];
-      return {amount:level===1?1:sides?rollDie(sides):0,notation:level===1?'1':sides?'1d'+sides:'',unresolved:level===6||level===7};
+      return globalThis.RulesConfig.fatiguePenalty(input.build?.health?.fatigue || 0,rollDie);
     }
     return Object.freeze({metadata,catalog,derive,enable,reconcile,damage,heal,rest,startCombat,endCombat,fatiguePenalty,placeChoice});
   }

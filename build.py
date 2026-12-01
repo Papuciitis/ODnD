@@ -65,9 +65,11 @@ def hashed_file(output_dir, folder, stem, suffix, content):
     return relative
 
 
-def browser_version(web):
+def browser_version(web, configuration=None):
     sources = ''.join(path.name + '\0' + path.read_text(encoding='utf-8')
                       for path in sorted(web.iterdir()) if path.suffix in {'.js', '.html'})
+    if configuration is not None:
+        sources += json_text(configuration)
     return 'client-' + hashlib.sha256(sources.encode('utf-8')).hexdigest()[:12]
 
 
@@ -96,6 +98,8 @@ def patch_notes_html():
 
 def build(output_dir):
     sections = compile_data(ROOT / "data")
+    configuration = sections.configuration
+    config_payload = json_text(configuration).replace('<', r'\u003c').replace('\u2028', r'\u2028').replace('\u2029', r'\u2029')
     metadata = compile_character_rules(sections)
     # Reuse explicit author levels, without guessing from spell costs or prose.
     archetype_levels = {(item["className"].casefold(), item["name"].casefold()): item["minLevel"]
@@ -114,10 +118,15 @@ def build(output_dir):
     mechanics = mechanics.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     effects = "".join((ROOT / "web" / name).read_text(encoding="utf-8") for name in
                       ("character-effects.js", "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-automation.js", "character-feats.js", "character-rules.js"))
-    client_version = browser_version(ROOT / 'web')
+    client_version = browser_version(ROOT / 'web', configuration)
+    config_source = ('globalThis.DND_CLIENT_VERSION=' + json_text(client_version) + ';\n'
+                     + 'globalThis.DND_RULES_CONFIG ??= ' + config_payload + ';\n'
+                     + (ROOT / 'web/rules-config.js').read_text(encoding='utf-8'))
     rules_version = "catalog-" + hashlib.sha256((payload + mechanics + effects + client_version).encode("utf-8")).hexdigest()[:12]
     catalog_script = (
-        f"<script>globalThis.DND_CATALOG={payload};\n"
+        f"<script>globalThis.DND_CLIENT_VERSION={json_text(client_version)};\n"
+        f"globalThis.DND_RULES_CONFIG ??= {config_payload};\n"
+        f"globalThis.DND_CATALOG={payload};\n"
         f"globalThis.DND_RULES_VERSION='{rules_version}';\n"
         f"globalThis.DND_CHARACTER_RULES={mechanics};</script>"
     )
@@ -126,15 +135,17 @@ def build(output_dir):
     write_page(output_dir / "data/portable-catalog.js", catalog_script.removeprefix("<script>").removesuffix("</script>"))
     manifest = {"version": rules_version, "clientVersion": client_version, "sections": [], "builder": hashed_file(
         output_dir, "data", "character-rules", "json", mechanics)}
+    manifest['configuration'] = hashed_file(output_dir, 'assets', 'rules-config', 'js', config_source)
+    manifest['definitions'] = hashed_file(output_dir, 'data', 'rules-definitions', 'json', json_text(configuration))
     for section in sections:
         manifest["sections"].append({"key": section["key"], "title": section["title"],
             "count": len(section["entries"]), "url": hashed_file(
                 output_dir, "data", section["key"], "json", json_text(section))})
     write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
-    pages = (("index.html", "styles.css", ("entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "app.js")),
-             ("character.html", "character.css", ("entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "character-state.js", "character-effects.js",
+    pages = (("index.html", "styles.css", ("rules-config.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "app.js")),
+             ("character.html", "character.css", ("rules-config.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "character-state.js", "character-effects.js",
               "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-builder.js", "character.js")))
-    assets = {}
+    assets = {'rules-config.js': manifest['configuration']}
     for page, stylesheet, scripts in pages:
         normal = (ROOT / "web" / page).read_text(encoding="utf-8")
         for name in (stylesheet, "catalog-loader.js", *scripts):

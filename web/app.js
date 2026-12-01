@@ -836,6 +836,7 @@
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
     "price", "base_item", "magic_bonus", "category"]);
   function details(entry, target = reader, original = false) {
+    if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
       geomancyReview.renderEntry(entry, target, {el, link,
         renderOriginal: (source, body) => details(source, body, true),
@@ -992,7 +993,7 @@
     }
     if (stats.childElementCount) block.append(stats);
     const abilities = el("dl", "stats monster-abilities");
-    for (const [key, title] of Object.entries({str:"Strength", dex:"Dexterity", con:"Constitution", int:"Intelligence", wis:"Wisdom", cha:"Charisma"})) {
+    for (const [key, title] of Object.entries(globalThis.RulesConfig.abilityNames)) {
       if (value.abilities?.[key] == null) continue;
       const item = el("div");
       const score = el("dd");

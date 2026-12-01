@@ -5,7 +5,7 @@ const crypto = require('node:crypto').webcrypto;
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 
 const context = vm.createContext({crypto, DND_RULES_VERSION: 'catalog-test-fingerprint'});
 const statePath = path.join(__dirname, '..', 'web', 'character-state.js');

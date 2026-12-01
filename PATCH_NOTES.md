@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-01 - Shared rule definitions and conditional equipment bonuses
+
+- Shared skill/ability definitions, proficiency and ability math, magic traditions and fallback level bounds now come from validated YAML used by the compiler, reader, spell-review filters/validation and character sheet.
+- Existing Diseased healing, fatigue penalties/recovery, armor Bulk/Slow, supported weapon-property parameters and the attunement warning use shared declarations. Relevant reader entries show their calculated sheet behavior. Unspecified fatigue levels 6 and 7 still require a GM ruling.
+- Moved eleven equipment-dependent race/class/archetype bonuses into declarations, preserving source and choice IDs, class-level scaling and equipment/removal behavior. Original item text and manual powers remain intact.
+- Both normal and portable pages publish the same definitions. Configuration changes require reloading current rules so open characters keep a consistent calculation until the update is chosen. Startup also checks the browser version before loading a manifest, preventing cached page code from mixing configurations across a deployment.
+
 ## 2026-12-01 - Recover stale rule links and preserve open work
 
 - Missing old section or builder files now trigger one fresh catalog lookup and a bounded retry when the loaded rules and browser code remain compatible. This addresses pending spell reviews failing after a deployment while Try again kept using the old URL.

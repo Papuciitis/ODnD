@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const names = {str:"Strength",dex:"Dexterity",con:"Constitution",int:"Intelligence",wis:"Wisdom",cha:"Charisma"};
+  const names = globalThis.RulesConfig.abilityNames;
   const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const copy = value => JSON.parse(JSON.stringify(value));
   const signed = value => Number(value) >= 0 ? "+" + value : String(value);

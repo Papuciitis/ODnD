@@ -73,7 +73,7 @@
     const raw=entry?.details?.abilities?.[key],value=object(raw)?raw.score??raw.value:raw;
     if(!present(value))return{score:"—",modifier:"—",text:"—",title:"Ability score not recorded"};
     const text=String(value).trim(),numeric=/^\d+$/.test(text)?Number(text):null;
-    if(numeric!==null&&Number.isSafeInteger(numeric)){const modifier=Math.floor((numeric-10)/2),signed=modifier>=0?"+"+modifier:String(modifier);return{score:text,modifier:signed,text:text+" ("+signed+")",title:"Score "+text+", modifier "+signed};}
+    if(numeric!==null&&Number.isSafeInteger(numeric)){const modifier=globalThis.RulesConfig.abilityModifier(numeric),signed=modifier>=0?"+"+modifier:String(modifier);return{score:text,modifier:signed,text:text+" ("+signed+")",title:"Score "+text+", modifier "+signed};}
     const explicit=object(raw)?raw.modifier:entry?.details?.ability_modifiers?.[key];
     const printed=present(explicit)?String(explicit).trim():text.match(/([+-]\d+)\s*(?:modifier|\)?\s*;?\s*score not recorded)/i)?.[1]||text.match(/modifier\s*([+-]\d+)/i)?.[1];
     if(printed){const signed=/^-/.test(printed)?printed:"+"+printed.replace(/^\+/,"");const score=text.match(/^\d+\s*[–-]\s*\d+/)?.[0]||"—";return{score,modifier:signed,text:score+" ("+signed+")",title:"Exact score not recorded; modifier "+signed};}
@@ -146,7 +146,7 @@
     const body=el("div","monster-stat-body"),lead=el("div","monster-stat-lead");
     for(const key of ["ac","hp","block","speed"]){known.add(key);if(present(d[key]))compact(lead,label(key),d[key]);}body.append(lead);
     const scores=el("dl","monster-score-grid");scores.setAttribute("aria-label","Ability scores and modifiers");
-    for(const key of ["str","dex","con","int","wis","cha"]){const item=el("div","monster-score"),value=ability(entry,key);item.setAttribute("title",value.title);item.append(el("dt","",key.toUpperCase()),el("dd","",value.text));scores.append(item);}if(!meta.types.includes("object")||Object.keys(d.abilities||{}).length)body.append(scores);
+    for(const key of globalThis.RulesConfig.abilityCodes){const item=el("div","monster-score"),value=ability(entry,key);item.setAttribute("title",value.title);item.append(el("dt","",key.toUpperCase()),el("dd","",value.text));scores.append(item);}if(!meta.types.includes("object")||Object.keys(d.abilities||{}).length)body.append(scores);
     if(normalize(d.ability_score_status)==="reconstructed"){const badge=el("span","monster-score-status","Reconstructed scores");badge.setAttribute("title",d.source_ability_scores?.note||"Scores reconstructed from the source modifiers. Original modifiers are preserved in source notes.");body.append(badge);}
     const secondary=el("div","monster-stat-secondary");
     for(const key of Object.keys(fieldLabels).filter(key=>!["ac","hp","block","speed","cr"].includes(key))){known.add(key);if(present(d[key]))compact(secondary,label(key),d[key]);}

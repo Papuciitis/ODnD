@@ -2,7 +2,7 @@
 
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.join(__dirname,'..');
 const copy=value=>JSON.parse(JSON.stringify(value));
 const magic=(name,id,details={})=>({name,group:'Rare',source:'magic-items/rare.yaml',details:{id,type:'Weapon',rarity:'Rare',desc:'Gain the stated effect.',original_5e:'Obsolete spell slot rule.',...details}});

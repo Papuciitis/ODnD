@@ -3,7 +3,7 @@
 (() => {
   const clone = value => JSON.parse(JSON.stringify(value));
   const finite = value => typeof value === "number" && Number.isFinite(value) ? value : 0;
-  const abilityModifier = value => Math.floor(((Number.isFinite(value) ? value : 10) - 10) / 2);
+  const abilityModifier = value => globalThis.RulesConfig.abilityModifier(value);
   const whole = (value, label, minimum = 0) => {
     if (!Number.isSafeInteger(value) || value < minimum) throw new Error(label + " must be a whole number of at least " + minimum + ".");
     return value;
@@ -31,7 +31,7 @@
     return {...pool, spent, current: pool.max === null ? null : exhausted ? 0 : Math.max(0, pool.max - spent)};
   }
 
-  function levelBy(rule, character, classLevel, maximum = 12) {
+  function levelBy(rule, character, classLevel, maximum = globalThis.RulesConfig.defaultMaximum) {
     if (!rule) return null;
     const level = Math.min(maximum, rule.basis === "classLevel" ? classLevel : character.level);
     const quotient = level / (rule.divisor || 1);
@@ -63,7 +63,7 @@
       return result;
     }
     if (classLevel > progression.at(-1).level) result.warnings.push("Casting progression is supplied only through level " + progression.at(-1).level + "; the last supported capacity is shown.");
-    if (character.level > (profile.maxLevel ?? 12) && (profile.slotLevelRule || profile.maxCastLevelRule)) result.warnings.push("Casting-level rules are supported only through character level "+(profile.maxLevel ?? 12)+".");
+    if (character.level > (profile.maxLevel ?? globalThis.RulesConfig.defaultMaximum) && (profile.slotLevelRule || profile.maxCastLevelRule)) result.warnings.push("Casting-level rules are supported only through character level "+(profile.maxLevel ?? globalThis.RulesConfig.defaultMaximum)+".");
     result.knownSpells = row.knownSpells==null?null:row.knownSpells+finite(context.effects?.knownSpells);
     result.cantrips = row.cantrips ?? null;
     const scores = context.abilities || character.abilities || {};
@@ -118,7 +118,7 @@
       if (classLevel < (resource.minLevel || 1)) continue;
       const capacity = resource.capacity || {};
       const max = Math.max(0, finite(capacity.base) + (capacity.ability ? abilityModifier(scores[capacity.ability]) : 0)
-        + finite(effects[capacity.effect]) + (capacity.proficiency ? context.proficiency ?? 2 + Math.floor((character.level - 1) / 3) : 0));
+        + finite(effects[capacity.effect]) + (capacity.proficiency ? context.proficiency ?? globalThis.RulesConfig.proficiencyBonus(character.level) : 0));
       addPool({id: prefix + ":points:" + resource.id, label: resource.name, kind: "points", level: null, max,
         recoverOn: resource.restoreOn ?? null});
       result.recovery.push(...clone(resource.recovery || []));
@@ -241,7 +241,7 @@
     const raw=globalThis.EntryOrder?.level(entry) ?? Number.parseInt(details.lvl,10);
     const hexLevel=/greater/i.test(group)?3:/major/i.test(group)?2:1;
     const level=hex ? tradition==='any'?hexLevel:null : cantrip?0:Number.isInteger(raw)&&raw>0?raw:null;
-    const school=['arcane','occult','mystic','oath'].find(name=>new RegExp('\\b'+name+'\\b','i').test(group)) || '';
+    const school=globalThis.RulesConfig.traditionId(group);
     const effect=typeof details.effect==='string'?details.effect:'';
     const area=/\b(?:radius|sphere|cone|cylinder|wall|all creatures|each creature|multiple targets)\b/i.test([details.range,details.target,effect].join(' '));
     const simple=!area && !/\n\s*\*/.test(effect) && (/\bspell attack\b/i.test(effect) || /\b(?:a|one|the) (?:target|creature)\b.*\b(?:damage|takes?)\b/i.test(effect));
@@ -288,7 +288,7 @@
     const book=derived.casting.profile.startingSpellbook;
     if(book && access.info.level>book.spellLevel) {
       const laterSpells=selection.spells.filter(row=>spellInfo(selection.eligible.find(entry=>spellId(entry)===row.entryId)).level>book.spellLevel).length;
-      const allowance=(book.perAdditionalClassLevel || 0)*Math.max(0,Math.min(derived.casting.profile.maxLevel ?? 12,derived.casting.classLevel ?? character.level)-1);
+      const allowance=(book.perAdditionalClassLevel || 0)*Math.max(0,Math.min(derived.casting.profile.maxLevel ?? globalThis.RulesConfig.defaultMaximum,derived.casting.classLevel ?? character.level)-1);
       if(laterSpells>=allowance)return 'The starting '+derived.casting.className+' spellbook choices must be level '+book.spellLevel+'; later class levels grant '+book.perAdditionalClassLevel+' additional spells each.';
     }
     return '';

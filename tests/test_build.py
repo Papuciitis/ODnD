@@ -56,12 +56,15 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Character creation and spellcasting", portable)
 
     def test_normal_pages_use_small_relative_assets_and_no_embedded_rules(self):
+        manifest = json.loads((self.output / 'data/catalog-manifest.json').read_text(encoding='utf-8'))
         for page in ("index.html", "character.html"):
             html = (self.output / page).read_text(encoding="utf-8")
             self.assertLess(len(html.encode("utf-8")), 18000)
             self.assertNotIn("globalThis.DND_CATALOG=", html)
             self.assertNotIn("globalThis.DND_CHARACTER_RULES=", html)
             assets = Assets(html).external
+            self.assertEqual(next(asset for asset in assets if asset.endswith('.js')), manifest['configuration'],
+                             'Shared definitions must load before every browser consumer')
             self.assertGreater(len(assets), 2)
             for asset in assets:
                 self.assertFalse(asset.startswith(("/", "http")))
@@ -71,6 +74,10 @@ class BuildTests(unittest.TestCase):
         manifest = json.loads((self.output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
         self.assertRegex(manifest["version"], r"^catalog-[a-f0-9]{12}$")
         self.assertRegex(manifest["clientVersion"], r"^client-[a-f0-9]{12}$")
+        from rules_configuration import load_configuration
+        self.assertEqual(json.loads((self.output / manifest['definitions']).read_text(encoding='utf-8')), load_configuration())
+        self.assertIn('rules-config.', manifest['configuration'])
+        self.assertIn('globalThis.DND_CLIENT_VERSION=' + json.dumps(manifest['clientVersion']), (self.output / manifest['configuration']).read_text(encoding='utf-8'))
         self.assertLess((self.output / "data/catalog-manifest.json").stat().st_size, 5000)
         self.assertIn("monsters", [s["key"] for s in manifest["sections"]])
         for summary in manifest["sections"]:
@@ -104,6 +111,10 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(old, builder.browser_version(web))
             script.write_text('new browser code', encoding='utf-8')
             self.assertNotEqual(old, builder.browser_version(web))
+            config = {'skills': {'Nature': 'int'}}
+            before = builder.browser_version(web, config)
+            config['skills']['Nature'] = 'wis'
+            self.assertNotEqual(before, builder.browser_version(web, config), 'configuration changes require the same reload boundary as browser code')
 
     def test_portable_pages_are_self_contained_and_share_the_rules_fingerprint(self):
         versions = []
@@ -114,6 +125,8 @@ class BuildTests(unittest.TestCase):
                 html = path.read_text(encoding="utf-8")
                 self.assertEqual(Assets(html).external, [], "Opening from disk must not require external scripts or CSS")
                 self.assertIn("globalThis.DND_CATALOG=", html)
+                self.assertLess(html.index('globalThis.DND_RULES_CONFIG ??='), html.index('const values = freeze(globalThis.DND_RULES_CONFIG)'))
+                self.assertLess(html.index('const values = freeze(globalThis.DND_RULES_CONFIG)'), html.index('globalThis.RulesConfig.magicClasses'))
                 version = re.search(r"globalThis\.DND_RULES_VERSION='(catalog-[a-f0-9]{12})'", html)
                 self.assertIsNotNone(version, "Backups need the compiled rules fingerprint")
                 versions.append(version.group(1))

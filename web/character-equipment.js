@@ -1,12 +1,14 @@
 "use strict";
 
 (() => {
-  const abilities = ["str", "dex", "con", "int", "wis", "cha"];
+  const abilities = globalThis.RulesConfig.abilityCodes;
+  const armorRules = globalThis.RulesConfig.values.equipment.armor;
+  const weaponRules = globalThis.RulesConfig.values.equipment.weapons;
   const clone = value => JSON.parse(JSON.stringify(value));
   const lower = value => String(value ?? "").toLowerCase().trim();
   const singular = value => lower(value).replace(/s$/, "");
   const number = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
-  const modifier = score => Math.floor((number(score, 10) - 10) / 2);
+  const modifier = score => globalThis.RulesConfig.abilityModifier(number(score, globalThis.RulesConfig.values.abilityModifiers.base));
   const properties = entry => Array.isArray(entry.details?.properties)
     ? entry.details.properties.join(", ") : String(entry.details?.properties || "");
   const has = (text, word) => new RegExp("\\b" + word + "\\b", "i").test(text);
@@ -107,11 +109,11 @@
 
   function armorCalculation(gear, mods, effects = {}) {
     const props = properties(gear.entry);
-    const bulk = Math.max(0, rating(props, "bulk") - number(effects.armorBulkReduction));
-    const base = number(gear.entry.details["Base AC"], 10);
-    const dexterity = Math.max(0, mods.dex - bulk);
-    const strengthPenalty = bulk > 0 ? Math.max(0, bulk - mods.str) : 0;
-    const floor = Math.max(0, 8 - (base + dexterity - strengthPenalty));
+    const bulk = Math.max(0, rating(props, armorRules.bulkName) - number(effects.armorBulkReduction));
+    const base = number(gear.entry.details["Base AC"], armorRules.unarmoredBaseAC);
+    const dexterity = Math.max(0, mods.dex - bulk * armorRules.bulkDexterityPerPoint);
+    const strengthPenalty = bulk > 0 ? Math.max(0, bulk - mods.str) * armorRules.bulkStrengthPerPoint : 0;
+    const floor = Math.max(0, armorRules.minimumAC - (base + dexterity - strengthPenalty));
     const magic = number(gear.row.magicBonus);
     return {base, bulk, dexterity, strengthModifier: mods.str, dexterityModifier: mods.dex,
       strengthPenalty, floor, magic, total: base + dexterity - strengthPenalty + floor + magic};
@@ -134,7 +136,7 @@
       for (const upgrade of rule.upgrades || []) if (number(rule.classLevel ?? character.level, 1) >= upgrade.level) {
         for (const [key, value] of Object.entries(upgrade.effects)) effects[key] = number(effects[key]) + value;
       }
-      return {source: rule.source, effects};
+      return {source: rule.source || "Equipment bonus", effects};
     });
   }
 
@@ -145,9 +147,9 @@
   function selectedAbility(row, entry, mods) {
     if (abilities.includes(row.attackAbility)) return row.attackAbility;
     const props = properties(entry);
-    if (has(props, "agile")) return "dex";
-    if (has(props, "balanced")) return mods.dex > mods.str ? "dex" : "str";
-    return /\brange\s+\d/i.test(props) ? "dex" : "str";
+    if (has(props, weaponRules.agileName)) return weaponRules.agileAbility;
+    if (has(props, weaponRules.balancedName)) return weaponRules.balancedAbilities.reduce((best, ability) => mods[ability] > mods[best] ? ability : best);
+    return /\brange\s+\d/i.test(props) ? weaponRules.rangedAbility : weaponRules.meleeAbility;
   }
 
   function damageText(base, flat) {
@@ -164,11 +166,11 @@
     const magic = number(row.magicBonus);
     const proficiency = trained ? number(context.proficiency) : 0;
     const attackMod = trained ? mods[ability] : 0;
-    const effort = trained && has(props, "effort") ? mods.con : 0;
-    const overdraw = has(props, "overdraw");
-    const damageAbility = abilities.includes(row.damageAbility) ? row.damageAbility : overdraw ? "str" : ability;
+    const effort = trained && has(props, weaponRules.effortName) ? mods[weaponRules.effortAbility] : 0;
+    const overdraw = has(props, weaponRules.overdrawName);
+    const damageAbility = abilities.includes(row.damageAbility) ? row.damageAbility : overdraw ? weaponRules.overdrawAbility : ability;
     const baseDamageMod = trained && (!row.offHand || context.offHandAbilityDamage) ? mods[damageAbility] : 0;
-    if (overdraw) warn(entry.name + ": Overdraw uses Strength for damage here; its interaction with normal ability damage is unresolved. Choose a damage ability to override it.");
+    if (overdraw) warn(entry.name + ": " + weaponRules.overdrawName + " uses " + globalThis.RulesConfig.abilityNames[weaponRules.overdrawAbility] + " for damage here; its interaction with normal ability damage is unresolved. Choose a damage ability to override it.");
     let damage = String(entry.details.damage || "-");
     const versatile = props.match(/\bversatile\s+(\d+d\d+)(\s+(?:bludgeoning|piercing|slashing|acid|cold|fire|force|lightning|necrotic|poison|psychic|radiant|thunder)\b|[bps]\b)?/i);
     if (row.twoHanded && versatile) {
@@ -181,8 +183,8 @@
     const range = props.match(/\brange\s+(\d+(?:\s*\/\s*\d+)?)/i)?.[1];
     if (range) notes.push("Range " + range + " ft.");
     else {
-      const reach = props.match(/\breach\s+(III|II|I)\b/i)?.[1]?.toUpperCase();
-      notes.push("Melee reach " + (5 + ({I: 5, II: 10, III: 15}[reach] || 0)) + " ft.");
+      const reach = props.match(new RegExp("\\b" + weaponRules.reachName + "\\s+(" + Object.keys(weaponRules.reachTiers).sort((a,b)=>b.length-a.length).join("|") + ")\\b", "i"))?.[1]?.toUpperCase();
+      notes.push("Melee reach " + (weaponRules.baseReach + (weaponRules.reachTiers[reach] || 0)) + " ft.");
     }
     if (row.offHand) {
       notes.push("Off-hand bonus-action attack against the same target.");
@@ -198,7 +200,7 @@
       name: row.name || entry.name,
       bonus: proficiency + attackMod + magic,
       damage: damageText(damage, baseDamageMod + effort + magic),
-      blockDC: 8 + proficiency + attackMod + effort + magic + dcBonus,
+      blockDC: weaponRules.blockDCBase + proficiency + attackMod + effort + magic + dcBonus,
       properties: props,
       notes: notes.join(" "),
       maneuvers: clone(entry.details.maneuvers || []),
@@ -220,7 +222,7 @@
     const bash = props.match(/\bbash\s+(\d+d\d+[bps]?)/i)?.[1];
     if (!bash) return null;
     const trained = row.weaponTraining === "proficient" || (row.weaponTraining !== "untrained" && defenseTrained(entry, context));
-    const ability = abilities.includes(row.attackAbility) ? row.attackAbility : "str";
+    const ability = abilities.includes(row.attackAbility) ? row.attackAbility : weaponRules.shieldAbility;
     const damageAbility = abilities.includes(row.damageAbility) ? row.damageAbility : ability;
     // Converted shield enchantments improve AC; printed special Bash boosts remain manual.
     const magic = entry.section === "magic-items" ? 0 : number(row.magicBonus);
@@ -228,7 +230,7 @@
     return {
       name: (row.name || entry.name) + " bash", bonus,
       damage: damageText(bash, (trained ? mods[damageAbility] : 0) + magic),
-      blockDC: 8 + bonus, properties: props,
+      blockDC: weaponRules.blockDCBase + bonus, properties: props,
       notes: "Reaction after a melee attack misses you or is blocked. " + (row.notes || ""),
       maneuvers: [], inventoryId: row.id, entryId: entry.entryId, ability, trained
     };
@@ -241,7 +243,7 @@
     const warn = note => { if (!warnings.includes(note)) warnings.push(note); };
     const entries = new Map(entriesFrom(catalog).filter(entry => ["items","magic-items"].includes(entry.section))
       .map(entry => [entry.entryId,entry]));
-    if((character.inventory || []).filter(row=>row.attuned && number(row.quantity,1)>0 && globalThis.MagicItems?.requiresAttunement(entries.get(row.entryId))).length>3)warn("More than three magic items are marked attuned. Check your limit: the default is three, and a specific item can increase it.");
+    if((character.inventory || []).filter(row=>row.attuned && number(row.quantity,1)>0 && globalThis.MagicItems?.requiresAttunement(entries.get(row.entryId))).length>globalThis.RulesConfig.values.equipment.attunementLimit)warn("More than "+globalThis.RulesConfig.values.equipment.attunementLimit+" magic items are marked attuned. Check your limit; a specific item can increase it.");
     const active = [];
     for (const row of character.inventory || []) {
       if (!row.equipped || number(row.quantity, 1) <= 0) continue;
@@ -274,13 +276,13 @@
     const conditionalBonuses = equipmentBonuses(effects.equipmentRules, armor, shield, armed, character);
     const bonus = key => conditionalBonuses.reduce((sum, rule) => sum + number(rule.effects[key]), 0);
     const calculation = armor ? armorCalculation(armor, mods, effects) : null;
-    const slow = Math.max(0, rating(armorProps, "slow") - number(effects.armorSlowReduction));
-    const speedPenalty = !effects.ignoreArmorSlow && slow > 0 ? 5 * Math.max(0, slow - mods.str) : 0;
+    const slow = Math.max(0, rating(armorProps, armorRules.slowName) - number(effects.armorSlowReduction));
+    const speedPenalty = !effects.ignoreArmorSlow && slow > 0 ? armorRules.slowFeetPerPoint * Math.max(0, slow - mods.str) : 0;
     const shieldAC = shield ? number(shield.entry.details["AC bonus"]) + number(shield.row.magicBonus) : 0;
-    const acBreakdown = [{label: armor?.entry.name || "Unarmored base", amount: calculation?.base ?? 10},
+    const acBreakdown = [{label: armor?.entry.name || "Unarmored base", amount: calculation?.base ?? armorRules.unarmoredBaseAC},
       {label: calculation?.bulk ? "Dexterity after Bulk " + calculation.bulk : "Dexterity", amount: calculation?.dexterity ?? Math.max(0, mods.dex)}];
     if (calculation?.strengthPenalty) acBreakdown.push({label: "Bulk exceeds Strength modifier", amount: -calculation.strengthPenalty});
-    if (calculation?.floor) acBreakdown.push({label: "Minimum armor AC 8", amount: calculation.floor});
+    if (calculation?.floor) acBreakdown.push({label: "Minimum armor AC " + armorRules.minimumAC, amount: calculation.floor});
     if (calculation?.magic) acBreakdown.push({label: "Armor magic bonus", amount: calculation.magic});
     if (shield) acBreakdown.push({label: shield.entry.name, amount: shieldAC});
     for (const rule of conditionalBonuses) if (rule.effects.ac) acBreakdown.push({label: rule.source, amount: rule.effects.ac});
@@ -309,7 +311,7 @@
       if (/\b(?:brace|repel)\b/i.test(shieldProps)) warn(shield.entry.name + ": Brace or Repel has no defined rule in this compendium.");
     }
     return {
-      armorClass: (calculation?.total ?? 10 + Math.max(0, mods.dex)) + shieldAC + bonus("ac"),
+      armorClass: (calculation?.total ?? armorRules.unarmoredBaseAC + Math.max(0, mods.dex)) + shieldAC + bonus("ac"),
       speedPenalty, speedBonus: bonus("speed"), blockCheckBonus: bonus("blockCheck"),
       saveBonuses: {str: bonus("strSave"), dex: bonus("dexSave")},
       combatBlockBonus: bonus("combatBlock"), conditionalBonuses, acBreakdown, armorCalculation: calculation, armed,
@@ -333,9 +335,9 @@
     const notes = [], calculation = gear.armorCalculation;
     const equation = calculation ? "Armor AC: " + calculation.base + " base + " + calculation.dexterity + " Dexterity"
       + (calculation.strengthPenalty ? " - " + calculation.strengthPenalty + " Bulk" : "")
-      + (calculation.floor ? " + " + calculation.floor + " (minimum AC 8)" : "")
+      + (calculation.floor ? " + " + calculation.floor + " (minimum AC " + armorRules.minimumAC + ")" : "")
       + (calculation.magic ? (calculation.magic > 0 ? " + " : " - ") + Math.abs(calculation.magic) + " magic" : "")
-      + " = " + calculation.total + " before shields and character bonuses." : "Unarmored AC: 10 + Dexterity (minimum 0), before shields and character bonuses.";
+      + " = " + calculation.total + " before shields and character bonuses." : "Unarmored AC: " + armorRules.unarmoredBaseAC + " + Dexterity (minimum 0), before shields and character bonuses.";
     let penalty = "";
     if (calculation?.bulk) {
       const lostDexterity = Math.max(0, calculation.dexterityModifier) - calculation.dexterity;
@@ -343,12 +345,12 @@
       if (lostDexterity || calculation.strengthPenalty) penalty = "Bulk " + calculation.bulk + ": "
         + (lostDexterity ? "removes " + lostDexterity + " Dexterity AC" : "Dexterity adds " + sign(calculation.dexterity) + " AC")
         + (calculation.strengthPenalty ? "; Strength modifier " + sign(calculation.strengthModifier) + " leaves a further -" + calculation.strengthPenalty + " AC penalty" : "; Strength covers the Bulk penalty")
-        + (calculation.floor ? ". The minimum armor AC of 8 applies" : "") + ".";
+        + (calculation.floor ? ". The minimum armor AC of " + armorRules.minimumAC + " applies" : "") + ".";
     }
     if (gear.armor) {
       notes.push("Armor properties: " + (gear.armorProperties || "No special properties."));
-      if (has(gear.armorProperties, "bulk")) notes.push("Effective Bulk " + gear.bulk + ". Bulk reduces the Dexterity contribution and also penalizes AC when it exceeds your Strength modifier.");
-      if (has(gear.armorProperties, "slow")) notes.push("Armor movement penalty: " + gear.speedPenalty + " ft after Strength and active features.");
+      if (has(gear.armorProperties, armorRules.bulkName)) notes.push("Effective Bulk " + gear.bulk + ". Bulk reduces the Dexterity contribution and also penalizes AC when it exceeds your Strength modifier.");
+      if (has(gear.armorProperties, armorRules.slowName)) notes.push("Armor movement penalty: " + gear.speedPenalty + " ft after Strength and active features.");
     }
     if (gear.shield) {
       notes.push("Shield properties: " + (gear.shieldProperties || "No special properties."));

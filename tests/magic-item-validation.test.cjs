@@ -4,7 +4,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const vm=require('node:vm');
+const vm=require('./helpers/context.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
 const source=fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8');
 const item=(name,id)=>({name,group:'Rare',source:'magic-items/rare.yaml',details:{id,desc:'Converted rules.',magic_bonus:'1'}});

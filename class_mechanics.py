@@ -3,7 +3,8 @@ from copy import deepcopy
 import json
 import re
 
-from character_automation import ABILITIES, NUMERIC_EFFECTS, TRADITIONS, flag, items, keys, number, obj, selector, text
+from character_automation import ABILITIES, NUMERIC_EFFECTS, flag, items, keys, number, obj, selector, text
+from rules_configuration import default_maximum, tradition_ids
 
 
 def strings(value, label):
@@ -56,7 +57,7 @@ def casting(value, label):
                  'startingSpellbook', 'pointResources', 'modifiers', 'recovery', 'sourceHeadings', 'warnings',
                  'preparationRequired', 'saveAbilityMinimum', 'restoreOn', 'restDicePerLevel'}, label)
     result = deepcopy(value)
-    if result.get('mode') not in {'leveled', 'occult', 'full', 'rest-dice'} or result.get('tradition') not in TRADITIONS | {'any'}:
+    if result.get('mode') not in {'leveled', 'occult', 'full', 'rest-dice'} or result.get('tradition') not in set(tradition_ids()) | {'any'}:
         raise ValueError(f'{label}: unsupported casting model or tradition')
     result['abilities'] = strings(value.get('abilities', []), label)
     if not result['abilities'] or set(result['abilities']) - ABILITIES or len(set(result['abilities'])) != len(result['abilities']):
@@ -245,7 +246,7 @@ def compile_casting(config, sections, progression, features):
             raise ValueError(f'{label}: missing quantity-granting feature {field["feature"]!r}')
     levels = sorted({level for _, rows in referenced.values() for level in rows})
     if not levels:
-        levels = [row['level'] for row in progression] or list(range(1, config.get('maxLevel', 12) + 1))
+        levels = [row['level'] for row in progression] or list(range(1, config.get('maxLevel', default_maximum()) + 1))
     if config.get('maxLevel'):
         levels = [level for level in levels if level <= config['maxLevel']]
     if not levels:
@@ -292,7 +293,7 @@ def compile_casting(config, sections, progression, features):
 
 
 def apply_recurring(config, features, progression):
-    maximum = max((row['level'] for row in progression), default=12)
+    maximum = max((row['level'] for row in progression), default=default_maximum())
     for rule in config.get('recurringChoices', []):
         candidates = [feature for feature in features if feature['name'] == rule['feature'] and ('level' not in rule or feature['level'] == rule['level'])]
         if len(candidates) != 1:

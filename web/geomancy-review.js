@@ -10,7 +10,7 @@
     ["unreviewed", "Not reviewed", "Not reviewed"],
     ["source-missing", "Missing source text", "Missing source text"]
   ]);
-  const classes = Object.freeze(["Arcane", "Oath", "Occult", "Mystic"]);
+  const classes = globalThis.RulesConfig.magicClasses;
   const status = entry => statuses.some(([key]) => key === entry.details?.review_status)
     ? entry.details.review_status : "unreviewed";
   const title = entry => statuses.find(([key]) => key === status(entry))[2];

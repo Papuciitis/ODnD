@@ -168,3 +168,9 @@ Entries still requiring a complete design decision:
 
 - The review now restores the existing converted configurator that V. requested, including its unchanged preview calculation max(1,000 gp, selected material subtotal), then the existing third/fourth infusion surcharges. This is the same working review prototype, not a new interpretation of the original source's unresolved cost relationship. The complete original wording remains in the folded reference for comparison.
 - The original widget intentionally retains the base statblock and shows selected AC/melee changes and full material properties in its live configuration summary. No new damage, resistance, resource, timing or stat-derivation engine was introduced. The Golem still requires V.'s review and approval before any player spell conversion is incorporated.
+
+
+## 2026-12-01 - Shared condition and property declarations
+
+- Fatigue's source provides penalties at levels 1-5 and 8-10 but omits levels 6 and 7. Preserved that gap in the new shared declarations and reader/sheet explanations; an author ruling is still needed for those levels.
+- Overdraw's interaction with normal ability damage remains unresolved. The existing Strength-based sheet fallback and manual override are retained and labeled; moving its ability parameter into data does not resolve the underlying stacking question. Other condition effects such as Chilled's physical-check modifier still require a supported operation before automation.

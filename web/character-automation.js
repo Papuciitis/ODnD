@@ -4,12 +4,19 @@
 // or guesses mechanical effects from an entry's description.
 (() => {
   const clone=value=>JSON.parse(JSON.stringify(value));
-  const names={str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
+  const names=globalThis.RulesConfig.abilityNames;
   const effectNames={ac:'AC',block:'maximum Block',combatBlock:'Block at combat start',blockCheck:'Block checks',dexBlock:'Dexterity Block',hpFlat:'maximum HP',hpPerLevel:'HP per level',restDice:'maximum rest dice',speed:'speed (ft)',initiative:'initiative',weaponAttack:'weapon attacks',weaponDamage:'weapon damage',damage:'damage',spellAttack:'spell attacks',spellSave:'spell save DC',deathSaveSlots:'death save slots',deathSaveBonus:'death saves',knownSpells:'known spells',occultSlots:'maximum occult slots',fullSlots:'maximum full slots',eachSlotLevel:'slots per spell level',metamagicMaximum:'maximum Metamagic points',armorBulkReduction:'armor Bulk reduction',armorSlowReduction:'armor Slow reduction'};
+  Object.assign(effectNames,{armorBlock:'armor Block',strSave:names.str+' saves',dexSave:names.dex+' saves'});
+  const equipmentNames={armor:'wearing armor','no-armor':'unarmored','light-or-no-armor':'wearing light or no armor','medium-or-heavy-armor':'wearing medium or heavy armor','heavy-armor':'wearing heavy armor',shield:'wielding a shield','no-weapons-or-shield':'without weapons or a shield','weapons-or-shield':'wielding a weapon or shield','armor-and-rest-dice':'wearing armor with rest dice remaining'};
   function effectSummary(effect) {
     const result=[],signed=value=>(value>0?'+':'')+value;
     for(const [key,value] of Object.entries(effect || {})){
       if(typeof value==='number' && value && effectNames[key])result.push(signed(value)+' '+effectNames[key]);
+      else if(key==='equipmentRules' && Array.isArray(value))for(const rule of value){
+        const condition=equipmentNames[rule.when];
+        result.push(...effectSummary(rule.effects).map(note=>note+' while '+condition));
+        for(const upgrade of rule.upgrades || [])result.push(...effectSummary(upgrade.effects).map(note=>note+' at level '+upgrade.level+' while '+condition));
+      }
       else if(Array.isArray(value) && value.length && ['resistances','immunities','languages'].includes(key))result.push(({resistances:'Resistance',immunities:'Immunity',languages:'Languages'})[key]+': '+value.join(', '));
       else if(value && typeof value==='object' && !Array.isArray(value))for(const [target,amount] of Object.entries(value)){
         if(!amount)continue;
@@ -20,6 +27,7 @@
         else if(key==='reductions')result.push(signed(amount)+' '+target+' damage reduction');
       }
       else if(key==='offHandAbilityDamage' && value)result.push('Add ability modifier to off-hand damage.');
+      else if(key==='ignoreArmorSlow' && value)result.push('Ignore armor Slow.');
     }
     return result;
   }

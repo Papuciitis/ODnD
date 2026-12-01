@@ -47,6 +47,18 @@ function changingSite(environment={}) {
 }
 const count=(site,url)=>site.requests.filter(request=>request.url===url).length;
 
+test('initial manifests must match the browser client before any rules are published',async()=>{
+  for(const actual of ['client-a','client-b',undefined]){
+    const h=changingSite({DND_CLIENT_VERSION:'client-a'});h.old.clientVersion=actual;
+    if(actual==='client-a'){await h.loader.ready;assert.equal(h.loader.version,'old');}
+    else{
+      await assert.rejects(h.loader.ready,error=>error.code==='RULES_UPDATED');
+      assert.equal(h.context.DND_CATALOG,undefined);assert.equal(h.loader.version,'');
+      assert.equal(h.loader.updateAvailable.requiresReload,true);assert.equal(h.requests.length,1);
+    }
+  }
+});
+
 test('a stale unloaded review URL refreshes the manifest once and adopts its current count',async()=>{
   const h=changingSite(),sections=await h.loader.ready,classes=await h.loader.loadSection('classes'),reviews=sections[1],entries=reviews.entries;
   classes.entries.push({name:'Local saved edit'});h.deploy();

@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 
 const root = path.join(__dirname, '..');
 const copy = value => JSON.parse(JSON.stringify(value));

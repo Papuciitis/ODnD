@@ -3,7 +3,7 @@
 // Audited feat choices. This module records source-defined decisions; it never
 // rewrites catalog rules or assumes a situational trigger has happened.
 (() => {
-  const abilityNames={str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
+  const abilityNames=globalThis.RulesConfig.abilityNames;
   const codes=Object.keys(abilityNames),mental=['int','wis','cha'],physical=['str','dex','con'];
   const clone=value=>JSON.parse(JSON.stringify(value));
   const prose=value=>typeof value==='string'?value:Array.isArray(value)?value.map(prose).join('\n'):value && typeof value==='object'?Object.values(value).map(prose).join('\n'):'';
@@ -176,7 +176,7 @@
     const picks=key=>fieldSelection(fields.find(field=>field.key===key),saved).values,get=key=>picks(key)[0] || '';
     const add=(key,label,options,count=1,type='select')=>fields.push({key,label,options,count,type});
     const ability=(allowed=abilityChoices[feat.name])=>{if(allowed)add('ability','Ability score +1',allowed.map(code=>option(code,abilityNames[code])));};
-    const pickSpell=(key,label,level,traditions=['arcane','mystic','oath','occult'],count=1,extra=()=>true)=>add(key,label,ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level===level && traditions.includes(info.tradition) && extra(entry);}).map(entry=>option(idOf(entry),entry.name,prose(entry.details))).sort((a,b)=>a.name.localeCompare(b.name)),count);
+    const pickSpell=(key,label,level,traditions=globalThis.RulesConfig.traditionIds,count=1,extra=()=>true)=>add(key,label,ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level===level && traditions.includes(info.tradition) && extra(entry);}).map(entry=>option(idOf(entry),entry.name,prose(entry.details))).sort((a,b)=>a.name.localeCompare(b.name)),count);
     const knownSpells=ctx.spells.filter(entry=>ctx.knownSpellRows.some(row=>row.entryId===idOf(entry)));
     const ownSources=sources(ctx,feat.id);
     if(feat.name==='Hex casting') {
@@ -272,7 +272,7 @@
     const declared=globalThis.CharacterAutomation?.specification(source,ctx,automationHelpers);if(declared)return declared;
     const saved=ctx.c.build.featChoices?.[source.id] || {},fields=[],missing=[],locks=ctx.c.build.choiceLocks?.[source.id] || {},get=key=>fieldSelection(fields.find(field=>field.key===key),saved,locks).values[0] || '';
     const add=(key,label,options,count=1,repeat=false)=>fields.push({key,label,options,count,type:'select',repeat});
-    const pick=(key,label,level,traditions=['arcane','mystic','oath','occult'],extra=()=>true)=>add(key,label,ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level===level && traditions.includes(info.tradition) && extra(entry);}).map(entry=>option(idOf(entry),entry.name)));
+    const pick=(key,label,level,traditions=globalThis.RulesConfig.traditionIds,extra=()=>true)=>add(key,label,ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level===level && traditions.includes(info.tradition) && extra(entry);}).map(entry=>option(idOf(entry),entry.name)));
     const name=source.name,model=source.choiceModel,allSkills=Object.keys(globalThis.CharacterRules.skillAbilities),damageTypes=['bludgeoning','piercing','slashing','fire','cold','acid','lightning','sonic','poison','necrotic','radiant','psychic','force'];
     const text=(key,label,count=1)=>fields.push({key,label,options:[],count,type:'text'});
     if(model==='bard:Jack of all trades')add('ability','Ability score +1',codes.map(code=>option(code,abilityNames[code])));
@@ -302,7 +302,7 @@
     if(!source.occultChoice && name==='cryptic cyphers')add('insights','Cypher insights obtained',Array.from({length:61},(_,n)=>option(String(n),String(n))));
     if(!source.occultChoice && name==='Magical gift')add('gift-kind','Magical gift',[option('cantrip','Cantrip'),option('hex','Minor hex')]);
     if(!source.occultChoice && (name==='Outcast house descendant' || name==='Magical gift' && get('gift-kind')==='hex'))add('learn-hex','Granted minor hex',ctx.spells.filter(entry=>entry.group==='Minor hexes').map(entry=>option(idOf(entry),entry.name)));
-    else if(!model && !source.occultChoice && (name!=='Magical gift' || get('gift-kind')) && (name!=='cryptic cyphers' || Number(get('insights'))>=3))pick('learn-cantrip','Granted cantrip',0,name==='Arcane intuition'?['arcane']:['Tiefling','cryptic cyphers'].includes(name)?['occult']:name==='Occult birth'?['mystic','occult']:name==='Saved by order'?['oath']:['arcane','mystic','oath','occult'],entry=>name!=='Noble-line' || /divination|illusion|enchantment/i.test(prose(entry.details.types)));
+    else if(!model && !source.occultChoice && (name!=='Magical gift' || get('gift-kind')) && (name!=='cryptic cyphers' || Number(get('insights'))>=3))pick('learn-cantrip','Granted cantrip',0,name==='Arcane intuition'?['arcane']:['Tiefling','cryptic cyphers'].includes(name)?['occult']:name==='Occult birth'?['mystic','occult']:name==='Saved by order'?['oath']:globalThis.RulesConfig.traditionIds,entry=>name!=='Noble-line' || /divination|illusion|enchantment/i.test(prose(entry.details.types)));
     if(name==='Tiefling')add('casting-ability','Cantrip casting ability',['int','cha'].map(code=>option(code,abilityNames[code])));
     if(name==='Arcane intuition' && !model)add('racial-upgrades','Ancestry upgrade at levels 1 / 5 / 9',[option('duration','Associated duration +1 turn'),option('save','Associated save DC +1'),option('attack','Associated attacks +1'),option('own','Upgrade from the cantrip’s own list')],[1,5,9].filter(level=>level<=ctx.c.level).length,true);
     if(name==='Tiefling')add('racial-upgrades','Tiefling cantrip upgrade',[option('damage','Damage +1d4, if it deals damage'),option('action','Action becomes bonus action'),option('bonus','Bonus action becomes move action'),option('range','Double range')],2,true);

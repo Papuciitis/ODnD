@@ -6,6 +6,8 @@ New character choices, upgrade trees, prerequisites, follow-ups, grants and supp
 
 Class casting profiles, recurring choice counts and reduced multiclass training are also declared in YAML. See [Authoring class mechanics](docs/character-class-profiles.md); referenced slot and spell-count tables feed both the builder and saved sheet.
 
+Shared skills, ability math, magic traditions, default progression bounds, existing condition calculations and equipment parameters come from `data/rules-config.yaml`. Eleven equipment-dependent feature bonuses are also declared in YAML. See [Shared rule definitions](docs/shared-rule-definitions.md) for supported fields, save compatibility and remaining manual rules.
+
 ## Open locally on Windows
 
 Double-click **Open-Vara-DnD.cmd** in the repository folder. It builds the site and opens `site/character.html` in your default browser, preserving the existing local page location and its saves. Use **Rules compendium** in the sheet to read the rules, or open `site/index.html` directly. Keep the generated folders together. Run the launcher again after editing source files, then refresh any other open tabs.

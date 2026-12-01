@@ -39,6 +39,10 @@
       sections: data.sections.map(({key, title, count, url}) => ({key, title, count, url}))};
   }
   function install(data) {
+    if (globalThis.DND_CLIENT_VERSION && globalThis.DND_CLIENT_VERSION !== data.clientVersion) {
+      announce(data);
+      throw updateError();
+    }
     for (const definition of data.sections) {
       const current = sections.find(section => section.key === definition.key);
       if (current) {

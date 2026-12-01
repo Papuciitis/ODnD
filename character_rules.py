@@ -6,17 +6,13 @@ structure and explicit selections; it does not guess numerical effects from pros
 
 import json
 import re
+from rules_configuration import ability_codes, ability_names, skill_names, using
 
 
-ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
-ABILITY_NAMES = dict(zip(ABILITIES, ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")))
-ABILITY_PATTERN = re.compile(r"\b(?:" + "|".join((*ABILITIES, *ABILITY_NAMES.values())) + r")\b", re.I)
+ABILITIES = ability_codes()
 COUNTS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "a": 1, "an": 1}
 COUNT_PATTERN = r"(?:\d+|one|two|three|four|five|six|an?)"
 OPTION_SEPARATOR = r"\s+[-\u2013\u2014]\s+"
-SKILLS = ("Athletics", "Stamina", "Acrobatics", "Sleight of Hand", "Stealth", "Instinct", "Arcana", "History",
-          "Investigation", "Nature", "Religion", "Mechanism", "Animal Handling", "Insight", "Medicine", "Perception",
-          "Survival", "Deception", "Intimidation", "Performance", "Persuasion")
 
 
 def _id(*parts):
@@ -29,9 +25,11 @@ def _number(text):
 
 def _abilities(text):
     found = []
-    for match in ABILITY_PATTERN.finditer(text):
+    names = ability_names()
+    pattern = r"\b(?:" + "|".join(re.escape(name) for name in (*ABILITIES, *names.values())) + r")\b"
+    for match in re.finditer(pattern, text, re.I):
         word = match.group().lower()
-        code = next((code for code, name in ABILITY_NAMES.items() if word in (code, name)), None)
+        code = next((code for code, name in names.items() if word in (code, name)), None)
         if code not in found:
             found.append(code)
     return found
@@ -369,9 +367,9 @@ def _profile(details):
         die = re.search(r"d\d+\b", fields.get("hit dice", fields.get("hit die", "")), re.I)
     skills = fields.get("skills", "")
     count = re.search(r"\b(" + COUNT_PATTERN + r")\b", skills, re.I)
-    available = [skill for skill in SKILLS if re.search(r"\b" + re.escape(skill) + r"\b", skills, re.I)]
+    available = [skill for skill in skill_names() if re.search(r"\b" + re.escape(skill) + r"\b", skills, re.I)]
     if re.search(r"choose any", skills, re.I):
-        available = list(SKILLS)
+        available = list(skill_names())
     return {"hitDie": die.group().lower() if die else "", "saves": _abilities(fields.get("saving throws", "")),
             "proficiencies": {"armor": fields.get("armor", fields.get("armor proficiencies", "")),
                               "weapons": fields.get("weapons", ""), "tools": fields.get("tools", "")},
@@ -510,6 +508,11 @@ def _spell_progressions(sections):
 
 
 def compile_character_rules(sections):
+    with using(getattr(sections, 'configuration', None)):
+        return _compile_character_rules(sections)
+
+
+def _compile_character_rules(sections):
     """Return portable, deterministic metadata using compendium entry identities."""
     result = {"races": [], "classes": [], "archetypes": []}
     archetypes = []
@@ -781,7 +784,7 @@ def _extra_choice_grants(result):
                         "options": [{"id": _id(group_id, name, 0), "name": "+1 " + name,
                                      "details": "Increase this physical ability score by 1, up to 24.",
                                      "effects": {"cappedAbilities": [{"ability": code, "amount": 1, "maximum": 24}]}}
-                                    for code, name in ABILITY_NAMES.items() if code in ("str", "dex", "con")]})
+                                    for code, name in ability_names().items() if code in ("str", "dex", "con")]})
         if owner["name"] == "Shadow mage":
             for group in features.get("Shadow mage upgrade tree", {}).get("choices", []):
                 group["countByLevel"] = [{"level": level, "count": level - 7} for level in range(9, 13)]

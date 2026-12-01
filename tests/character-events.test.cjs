@@ -2,7 +2,7 @@
 
 // Delegated-event DOM simulation. This does not replace real-browser or layout QA.
 const test = require('node:test');
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs'),assert=require('node:assert/strict');
 const crypto=require('node:crypto').webcrypto;
 const root=path.resolve(__dirname,'..');
 const web=path.join(root,'web');
@@ -19,7 +19,7 @@ function boot(options={}){
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
   clearTimeout(id){timers.delete(id);},
   localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
-  DND_CATALOG:catalog,DND_CHARACTER_RULES:options.metadata||{},DND_RULES_VERSION:'test-rules'};
+  DND_CATALOG:catalog,DND_CHARACTER_RULES:options.metadata||{},DND_RULES_VERSION:'test-rules',DND_RULES_CONFIG:options.configuration};
  function fire(target,type,extra={}){const e={target,type,preventDefault(){},...extra};for(let n=target;n;n=n.parent)for(const l of n.listeners?.[type]||[])l(e);}
  function camel(s){return s.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());}
  class E{
@@ -95,6 +95,23 @@ test('rules reload is blocked when a pending character edit cannot be stored',as
  h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});h.action('reload-rules').click();
  assert.equal(h.context.location.reloads,0);assert.equal(storage.get(key),before);assert.equal(h.field('name').value,'Retain this unsaved character');
  assert.match(h.q('#toast').textContent,/backup/i);
+});
+
+test('configured skills, ability labels and condition recovery appear in the actual sheet controls',()=>{
+ storage.clear();const seed=boot(),config=JSON.parse(JSON.stringify(seed.context.RulesConfig.values));
+ config.skills.Astronomy='int';config.skills.Nature='wis';config.abilities.int='Intellect';config.proficiency={base:5,levelsPerIncrease:2};config.conditions.fatigue={...config.conditions.fatigue,name:'Weariness',maximum:11,longRestClears:false};
+ storage.clear();const h=boot({configuration:config});assert.match(h.q('#pane-sheet').textContent,/Astronomy/);assert.match(h.q('#pane-sheet').textContent,/Intellect/);
+ h.set(h.field('training.skills.Astronomy'),'1');h.flush();assert.equal(saved().characters[0].training.skills.Astronomy,1);
+ assert.equal(h.context.CharacterRules.skillAbilities.Nature,'wis');assert.equal(h.context.CharacterState.proficiencyBonus(3),6);
+ const character=seed.context.CharacterState.normalizeCharacter({id:'configured-recovery',build:{enabled:true,health:{fatigue:3}}});storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
+ const active=boot({configuration:config});assert.equal(active.field('build.health.fatigue').max,'11');assert.match(active.q('#pane-sheet').textContent,/Weariness/);
+ active.action('long-rest').click();assert.equal(active.field('build.health.fatigue').value,'3');assert.match(active.q('#toast').textContent,/Weariness retained/);
+});
+
+test('configured display labels remain literal text in every ability control',()=>{
+ storage.clear();const seed=boot(),config=JSON.parse(JSON.stringify(seed.context.RulesConfig.values));config.abilities.int='<img src=x onerror=alert(1)>';
+ storage.clear();const h=boot({configuration:config});assert.match(h.q('#pane-sheet').textContent,/<img src=x onerror=alert\(1\)>/);
+ assert.equal(h.q('#pane-sheet').querySelectorAll('img').length,0);
 });
 
 test('breastplate AC and its visible Bulk explanation update on equip, ability changes and reload',()=>{
