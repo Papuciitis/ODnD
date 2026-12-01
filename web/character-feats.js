@@ -15,7 +15,7 @@
     const active=new Map(),slots=Array.from({length:field.count},(_,index)=>{
       const storage=field.storageSlots?.[index] ?? index,value=raw[storage] || '';
       const item=field.options?.find(item=>item.id===value),limit=item?.repeatLimit ?? (field.repeat?100:1);
-      if(!value || field.excludedValues?.includes(value) || (field.type==='text'?!value.trim():!item) || (seen.get(value) || 0)>=limit)return '';
+      if(!value || field.excludedValues?.includes(value) || field.includedValues!==undefined && !field.includedValues.includes(value) || (field.type==='text'?!value.trim():!item) || (seen.get(value) || 0)>=limit)return '';
       seen.set(value,(seen.get(value) || 0)+1);active.set(storage,value);return value;
     });
     let changed;do{changed=false;for(const [index,value] of slots.entries())if(value && !(field.options?.find(item=>item.id===value)?.requires || []).every(required=>slots.includes(required))){active.delete(field.storageSlots?.[index] ?? index);slots[index]='';changed=true;}}while(changed);
@@ -59,7 +59,7 @@
   function grantsAbility(entry) {
     if(entry.automation && (globalThis.CharacterAutomation?.hasMechanics(entry.automation) ?? true)){const rule=entry.automation,positive=changes=>Object.values(changes || {}).some(amount=>amount>0);return rule.abilityIncrease ?? (!!rule.effects?.some(effect=>effect.target==='abilities' && (effect.amount ?? 1)>0 || positive(effect.add?.abilities)) || !!rule.choices?.some(field=>field.options?.some(option=>positive(option.effects?.abilities))));}
     if(entry.name==='Bowmanship')return false;
-    if(abilityChoices[entry.name] || fixedAbilities[entry.name] || ['Symbiosis','Retrain'].includes(entry.name))return true;
+    if(abilityChoices[entry.name] || fixedAbilities[entry.name])return true;
     const raw=entry.details?.description || '';
     return /(?:increase|gain)[^.\n]*(?:ability score|attribute)[^.\n]*(?:by 1|\+1)|\+\d+ (?:to |bonus to )?(?:strength|dexterity|constitution|intelligence|wisdom|charisma)(?! checks?| saves?| rolls?)\b/i.test(raw);
   }
@@ -147,13 +147,6 @@
     const selectedSources=choiceSources(d),activeSource=id=>d.features.some(feature=>feature.id===id) || selectedSources.some(source=>source.id===id);const knownSpellRows=[...new Map([...c.spells,...(d.featPlan?.spells || [])].map(row=>[row.id,row])).values()].filter(row=>(!row.classId || (d.classProgressions?d.classProgressions.some(owner=>owner.id===row.classId):row.classId===d.cls?.id)) && (!row.featSource || activeSource(row.featSource) && (!d.featPlan?.spells || d.featPlan.spells.some(grant=>grant.id===row.id))));
     return {c,d,catalog,metadata,spells,weapons,weaponGroups,knownSpellRows,selectedSources};
   }
-  function trainedWeapons(ctx) {
-    if(ctx.trainedWeapons)return ctx.trainedWeapons;
-    ctx.trainedWeapons=ctx.catalog.filter(section=>section.key==='items').flatMap(section=>section.entries || []).filter(entry=>entry.details?.damage).filter(entry=>{
-      const row={id:'feat-probe',entryId:globalThis.RuleIdentity.entryId('items',entry),name:entry.name,quantity:1,equipped:true};
-      return globalThis.CharacterEquipment.derive({...ctx.c,inventory:[row]},ctx.catalog,{abilities:ctx.d.abilities,proficiency:ctx.d.proficiency,proficiencies:ctx.d.proficiencies,weaponGroups:ctx.d.weaponGroups || [],raceSize:ctx.d.race?.size || 'medium'}).attacks.some(attack=>attack.trained);
-    });return ctx.trainedWeapons;
-  }
   function specification(feat,ctx) {
     const declared=globalThis.CharacterAutomation?.specification(feat,ctx,automationHelpers);if(declared)return declared;
     const saved=ctx.c.build.featChoices?.[feat.id] || {},fields=[],notes=[];
@@ -169,8 +162,6 @@
       notes.push('Choose the extra upgrade on Spells → Cantrip & hex upgrades after choosing its cantrip.');
     }
     if(feat.name==='Skilled')add('skills','Two skill proficiencies',Object.keys(globalThis.CharacterRules.skillAbilities).map(name=>option(name,name)),2);
-    if(['Dwarven veteran','Weapon prowess'].includes(feat.name)){let groups=ctx.weaponGroups;if(feat.name==='Weapon prowess')groups=[...new Set(trainedWeapons(ctx).filter(entry=>/martial/i.test(entry.details.type)).map(entry=>entry.details.group || entry.group))];if(feat.name==='Dwarven veteran')groups=groups.filter(group=>!/bow|firearm|launcher/i.test(group) || /crossbow/i.test(group));add('weapon-groups','Weapon group',groups.map(name=>option(name,name)));}
-    if(['Mastered maneuver','Weapon technique'].includes(feat.name)){const names=new Map();for(const entry of trainedWeapons(ctx))for(const row of entry.details.maneuvers || [])for(const [name,description] of Object.entries(row))if(!names.has(name.toLowerCase()))names.set(name.toLowerCase(),option(name.toLowerCase(),name,description));add('maneuvers','Named maneuver'+(feat.name==='Weapon technique'?'s':''),[...names.values()],feat.name==='Weapon technique'?2:1);}
     if(feat.name==='Expanded metamagic')add('metamagic','Additional metamagic effects (use the base Sorcerer list)',[],2,'text');
     if(feat.name==='Expanded alchemy'){const groups=ctx.d.choices.filter(group=>group.parent==='Alchemist');for(const [key,label,name] of [['alchemy-tool','Additional alchemical tool','Tool of choice'],['alchemy-method','Additional alchemical method','Alchemy methods']]){const group=groups.find(group=>group.featureName===name);if(group)add(key,label,group.options.filter(item=>item.id===saved[key]?.[0] && (item.repeatLimit || 1)===1 || group.selectedSlots.filter((id,index)=>index<(group.baseCount ?? group.count) && id===item.id).length<(item.repeatLimit || 1)).map(item=>option(item.id,item.name,item.ownDetails ?? item.details)));}}
     if(feat.name==='Mixed elemental descendant') {
@@ -190,9 +181,6 @@
     if(feat.name==='Latent power') {pickSpell('learn-cantrip','Mystic cantrip',0,['mystic']);add('learn-latent','Granted spell',ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return ['mystic','occult','arcane'].includes(info.tradition) && info.level>0 && info.level<=max;}).map(entry=>option(idOf(entry),entry.name)));add('casting-method','Casting method',[option('rest','One rest die per spell level'),option('fatigue','Fatigue per half spell level, rounded up'),option('psychic','d4 psychic damage per spell level (non-healing spell)')]);}
     if(feat.name==='Bolt-stacking') {add('crossbow','Maintained personal crossbow',ctx.c.inventory.filter(row=>/crossbow/i.test(row.name)).map(row=>option(row.id,row.name)));add('bolt-benefit','Crossbow benefit',[option('bolt','Load one extra bolt per reload'),option('capacity','Capacity +3')]);}
     if(feat.name==='Elemental sigils')add('element','Element',['lightning','fire','cold'].map(name=>option(name,name)));
-    if(feat.name==='Symbiosis') {add('adaptations','Three ability scores',codes.map(code=>option(code,abilityNames[code])),3);add('active','Active adaptation',codes.filter(code=>picks('adaptations').includes(code)).map(code=>option(code,abilityNames[code])));}
-    if(feat.name==='Retrain') {add('from','Move +1 from',codes.map(code=>option(code,abilityNames[code])));add('to','Move +1 to',codes.filter(code=>code!==get('from')).map(code=>option(code,abilityNames[code])));add('bonus','Additional +1 to a different score',codes.filter(code=>code!==get('to')).map(code=>option(code,abilityNames[code])));add('training-kind','Proficiency type',['skill','tool','language','weapon','instrument'].map(name=>option(name,name)));if(get('training-kind'))add('training','New proficiency',get('training-kind')==='skill'?Object.keys(globalThis.CharacterRules.skillAbilities).map(name=>option(name,name)):get('training-kind')==='weapon'?ctx.weaponGroups.map(name=>option(name,name)):[],1,['skill','weapon'].includes(get('training-kind'))?'select':'text');}
-    if(feat.name==='Warpath') {add('warpath-mode','Benefit',[option('strength','+1 Strength'),option('training','Weapon and shield proficiency')]);if(get('warpath-mode')==='training')add('training','Weapon and shield groups',[],2,'text');}
     if(feat.name==='Battle scars')add('scars','Qualifying battles already recorded',Array.from({length:21},(_,n)=>option(String(n),String(n))));
     if(feat.name==='Grudgebearer')add('grudge','Current grudge (optional)',[],1,'text');
     for(const field of fields)if((field.key==='expert-tool' || feat.name==='Grudgebearer'))field.optional=true;
@@ -323,7 +311,6 @@
       if(feat.name==='Shield proficiency'){if(shieldRank<2){shieldRank++;proficiencies.armor.push(shieldRank===1?'light shields':'heavy shields');}else if(d.gear.shield)effect.blockCheck=2;}
       if(feat.name==='Hand to hand combat' && !d.gear.armed && !d.gear.shield)effect.ac=1;
       if(feat.name==='Shield-brother' && d.gear.shield)effect.ac=1;
-      if(feat.name==='Dwarven veteran')effect.armorBulkReduction=1;
       if(feat.name==='Iron will')effect.saveBonuses={int:1,wis:1,cha:1};
       if(feat.name==='Farsight')effect.saveBonuses={dex:1,int:1};
       if(feat.name==='Skilled')effect.skills=Object.fromEntries((spec.values.skills || []).map(name=>[name,1]));
@@ -336,10 +323,7 @@
       if(feat.choiceModel==='experience:0'){if(value('skills'))effect.skills={[value('skills')]:1};if(value('language'))proficiencies.languages.push(value('language'));}
       if(feat.choiceModel==='experience:1' && value('armor')){if(value('armor')==='block')effect.combatBlock=1;else proficiencies.armor.push(value('armor')==='medium'?'medium armor':'heavy armor and heavy shields');}
       if(feat.choiceModel==='experience:3' && value('tool'))proficiencies.tools.push(value('tool')+' (+1 to checks)');
-      if(['Retrain','Mixed elemental descendant'].includes(feat.name) && value('training')){const kind=value('training-kind');if(kind==='skill')effect.skills={...effect.skills,[value('training')]:1};else if(kind==='weapon')weaponGroups.push(value('training'));else if(kind==='language')proficiencies.languages.push(value('training'));else proficiencies.tools.push(value('training'));}
-      if(feat.name==='Retrain' && value('from') && value('to')) {addAbility(value('from'),-1);addAbility(value('to'),1);if(value('bonus'))addAbility(value('bonus'),1);}
-      if(feat.name==='Warpath' && value('warpath-mode')==='strength')addAbility('str',1);
-      if(feat.name==='Symbiosis' && (spec.values.adaptations || []).includes(value('active')))addAbility(value('active'),1);
+      if(feat.name==='Mixed elemental descendant' && value('training')){const kind=value('training-kind');if(kind==='skill')effect.skills={...effect.skills,[value('training')]:1};else if(kind==='weapon')weaponGroups.push(value('training'));else if(kind==='language')proficiencies.languages.push(value('training'));else proficiencies.tools.push(value('training'));}
       if(feat.occultChoice){if(spec.values.resistances?.length)effect.resistances=spec.values.resistances;if(value('expertise'))effect.skills={[value('expertise')]:2};if(value('damage-type'))effect.extraDamage=[{dice:'1d4',type:value('damage-type')}];if(value('skill-scope')){const category=/social/.test(feat.name)?['cha']:/physical/.test(feat.name)?physical:mental,affected=value('skill-scope')==='standard'?Object.keys(globalThis.CharacterRules.skillAbilities).filter(skill=>category.includes(globalThis.CharacterRules.skillAbilities[skill])):value('mark-skills').split(',').map(name=>Object.keys(globalThis.CharacterRules.skillAbilities).find(skill=>skill.toLowerCase()===name.trim().toLowerCase())).filter(Boolean);addSkills(affected,-1);}}
       const extra={'Extra fighting skills':['Fighter','Fighting skills',2],'Extra Ranger training':['Ranger','Ranger training',2]};
       if(extra[feat.name]) {const [parent,feature,count]=extra[feat.name],group=d.choices.find(group=>group.parent===parent && group.featureName===feature);if(group)grants.push({groupId:group.id,count,source:feat.id});}

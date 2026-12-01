@@ -74,12 +74,15 @@ automation:
 | --- | --- |
 | `key` | Permanent storage key within the granting source. |
 | `label` | Player-facing prompt. |
-| `type` | `select`, `text`, `ability`, `skill`, `spell`, `hex`, `owned-target`, `upgrade-target`, `weapon-group`, or `derived-count`. |
+| `type` | `select`, `text`, `ability`, `skill`, `spell`, `hex`, `owned-target`, `upgrade-target`, `weapon-group`, `maneuver`, or `derived-count`. |
 | `count` | Base picks; defaults to 1. Zero allows a list unlocked by another grant. |
 | `countByLevel` | Ascending `{level, count}` steps that replace the base count. |
 | `countFrom` | Uses a `derived-count` key or a recorded numeric selection expression instead of a separate count; see the selected-target guide. |
 | `countByChoice` | Reads a fixed single selection through `{choice, counts, default}`; see the selected-target guide. |
 | `excludeChoices` | Excludes active answers from the named fields; dependencies are sorted before selection. |
+| `includeChoices` | Allows only the union of active answers from the named fields. An empty union permits no answers. |
+| `typeByChoice` | On a `text` field, chooses `text`, `skill` or `weapon-group` from a fixed single select; see below. |
+| `slotLabels` | One label per position in a fixed-count field. Cannot be combined with changing counts or extra picks. |
 | `satisfiedBy` | A fully answered named alternative can satisfy this field's completion requirement. |
 | `levelBasis` | `source` (default: owning class level for class/archetype features) or `character`. |
 | `when` | Condition controlling whether the field is active. |
@@ -89,6 +92,12 @@ automation:
 | `repeat` | Allows repeated field answers; option-specific `repeatLimit` overrides it. |
 
 `select` options have `id`, `name`, optional `details`, `requires`, `repeatLimit`, and `effects`. Details are shown with the selected answer. `ability` can restrict `abilities` to `str/dex/con/int/wis/cha`. `skill` can use `rankBelow` or `rankAtLeast` to limit training choices. `rankAtLeast` also applies to historical answers, so removing the training source deactivates an expertise answer without erasing it. `text` records a free-form answer. `weapon-group` uses the catalog's existing weapon group strings as saved answers.
+
+A field can keep one historical answer while its input follows another choice. For example, Retrain's `training` field declares `type: text` and `typeByChoice: {choice: training-kind, types: {skill: skill, weapon: weapon-group, tool: text, language: text, instrument: text}}`. The controller must be a fixed single `select`. An inactive or unmapped controller hides the dependent field; changing mode preserves the raw answer at the same key. These answers remain literal values, rather than being treated as rule references.
+
+Weapon selectors can use `groupSource: catalog` (the default, preserving the catalog group string) or `groupSource: profile` (the weapon's canonical `details.group`, with catalog group fallback). `weaponTypes: [martial]` filters the base weapons considered. `trainedOnly: true` limits candidates to weapons the character can use at this source's progression point; later training cannot authorize an earlier answer. `excludeGroupTerms` and `allowGroupTerms` contain case-insensitive literal substrings. An allowed term overrides an exclusion, as in Dwarven veteran's crossbow exception. These controls preserve existing mixed groups rather than splitting them.
+
+A `maneuver` field offers named maneuvers from base-catalog weapons. It also supports `trainedOnly: true`. Saved IDs are lowercase maneuver names; duplicate names share the first eligible catalog description. Selecting a maneuver records it; action replacement, fatigue and rest-die waivers still follow the source's full manual rules.
 
 For a count derived from proficiency, declare a `derived-count` field with `basis: proficiency`, a positive integer `divisor`, and `rounding: choice`. Reference its key through `countFrom` on the following choice. A whole result supplies the count without showing a ruling control; a fraction asks for its numeric floor or ceiling. Saved numbers remain literal numbers across proficiency changes, and an answer outside the current permitted numbers becomes inactive. Counts stay within the existing supported 0-100 choice bounds. Do not combine `countFrom` with a separate count, level count, per-choice expansion or upgradeable field, or use a dynamic ability choice as a spell's single casting attribute.
 
@@ -140,7 +149,9 @@ proficiencies:
 
 Supported fixed scalar effects are `ac`, `block`, `combatBlock`, `blockCheck`, `dexBlock`, `hpFlat`, `hpPerLevel`, `restDice`, `speed`, `initiative`, `weaponAttack`, `weaponDamage`, `damage`, `spellAttack`, `spellSave`, `deathSaveSlots`, `deathSaveBonus`, `knownSpells`, `occultSlots`, `fullSlots`, `eachSlotLevel`, `metamagicMaximum`, `armorBulkReduction`, and `armorSlowReduction`.
 
-Supported maps are `abilities`, `skills` (rank), `skillBonuses`, `saveBonuses`, `abilitySkillBonuses`, `slots`, and `reductions`. Supported lists are `resistances`, `immunities`, and `languages`. `offHandAbilityDamage` is boolean; `castingTradition` is a tradition name or `any`. Selected-answer effects support those maps and `proficiencies.armor/weapons/tools/languages`. Static `proficiencies` supports the same four training categories.
+Supported maps are `abilities`, `skills` (rank), `skillBonuses`, `saveBonuses`, `abilitySkillBonuses`, `slots`, `reductions`, `weaponGroupAttack`, and `weaponGroupDamage`. The weapon maps match canonical resolved equipment groups and modify generated inventory attacks, including inherited magic weapons, thrown attacks and off-hand attacks. Supported lists are `resistances`, `immunities`, and `languages`. `offHandAbilityDamage` is boolean; `castingTradition` is a tradition name or `any`. Selected-answer effects support those maps and `proficiencies.armor/weapons/tools/languages`. Static `proficiencies` supports the same four training categories.
+
+A selected effect can specify a zero-based `slot`. It reads that position, including gaps, rather than the compacted list of answered values. Warpath uses a two-answer text field with `slotLabels: [Weapon group, Shield group]`, then maps `slot: 0` to `weaponGroups` and `slot: 1` to `proficiencies.armor`. A shield answer cannot move into the weapon position when the first slot is blank. Enter complete group names; arbitrary historical shorthand is preserved without inferring a group.
 
 Selected `weaponGroups` and `removedSkills` targets grant weapon-group proficiency or remove selected skill training. They also feed the chronological training ledger used by later feat prerequisites. Selected proficiency effects can append a literal `suffix`, such as ` (expertise)` for a tool; suffixes cannot modify numerical effects. Tool checks and language availability remain manual. Expertise's alternative tool answer satisfies completion without changing historical skill/tool answer storage or existing positive-rank eligibility.
 
@@ -198,6 +209,8 @@ For an existing core feature or option whose historical feat picker must retain 
 Human Extra Feat, Ginasi Distant descendant, Shadowling descendant and all four Occultist feat rewards use these declarations. Innate magic, Invoke dark powers, Veil-magic, Waeld-soul and Forbidden magic now use complete spell declarations, preserving their historical choice keys and spell record IDs. Veil-magic follows its printed highest mental ability, and Forbidden magic defaults to Intelligence with its source-permitted casting alternatives.
 
 Expertise, Extreme training, weapon proficiency and Worldly also use declarations. More oath/occult/mystic spells known declare their half-proficiency count, table ruling, tradition cap and casting ability. Their `rounding`, `learn-more` and `casting-ability` keys retain existing answers and spell identities. Mystic's unusual printed Occult-casting prerequisite remains literal; no rounding rule or automatic slot-spending path was invented.
+
+Retrain, Symbiosis, Warpath, Dwarven veteran, Weapon prowess, Mastered maneuver and Weapon technique now declare their controls and supported effects. Retrain's ability exchange requires valid donor and recipient answers; its additional bonus excludes the recipient but may return to the donor. Symbiosis permits an empty active adaptation for its printed hidden state. Warpath applies its selected weapon/shield training. Temporary-health timing, disguise penalties, critical ranges and maneuver spending remain manual.
 
 ## Save compatibility and validation
 

@@ -358,8 +358,14 @@
         const row=c.inventory.find(row=>row.id===attack.inventoryId);if(!row?.entryId)continue;
         let ref;try{ref=JSON.parse(row.entryId);}catch{continue;}
         const section=catalog.find(section=>section.key===ref[0]),entry=section?.entries?.find(entry=>globalThis.RuleIdentity.entryId(section.key,entry)===row.entryId);if(!entry)continue;
-        const profile=globalThis.MagicItems?.equipment(entry,catalog) || entry,group=String(profile.details?.group || profile.group || '').toLowerCase();
-        for(const source of featPlan.sources || [])if(source.name==='Weapon prowess' && (featPlan.specs[source.id]?.values['weapon-groups'] || []).some(selected=>selected.toLowerCase()===group)){attack.bonus++;attack.damage+=' + 1';attack.notes=[attack.notes,'Weapon prowess: +1 attack and damage.'].filter(Boolean).join(' ');}
+        const profile=globalThis.MagicItems?.equipment({...entry,section:section.key},catalog,row) || entry;
+        const base=section.key==='magic-items'?catalog.find(section=>section.key==='items')?.entries.find(item=>[item.name,item.canonicalName].filter(Boolean).some(name=>name.toLowerCase()===String(entry.details?.base_item || '').toLowerCase())):null;
+        const group=String(profile.details?.group || base?.details?.group || profile.group || '').toLowerCase();
+        const modifier=key=>Object.entries(combined[key] || {}).filter(([selected])=>selected.toLowerCase()===group).reduce((sum,[,amount])=>sum+numeric(amount),0);
+        const bonus=modifier('weaponGroupAttack'),damage=modifier('weaponGroupDamage');
+        attack.bonus+=bonus;if(damage)attack.damage+=(damage>0?' + ':' - ')+Math.abs(damage);
+        const changes=[bonus?(bonus>0?'+':'')+bonus+' attack':'',damage?(damage>0?'+':'')+damage+' damage':''].filter(Boolean);
+        if(changes.length)attack.notes=[attack.notes,'Weapon group bonuses: '+changes.join(', ')+'.'].filter(Boolean).join(' ');
       }
 
       const skillBonuses={...c.training.skillBonuses},saveBonuses={...c.training.saveBonuses};

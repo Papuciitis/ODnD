@@ -23,6 +23,7 @@
         if(key==='skills')result.push((amount>=2?'Expertise':'Proficiency')+': '+target);
         else if(['abilities','saveBonuses','abilitySkillBonuses'].includes(key))result.push(signed(amount)+' '+(names[target] || target)+(key==='saveBonuses'?' saves':key==='abilitySkillBonuses'?' skill checks':''));
         else if(key==='skillBonuses')result.push(signed(amount)+' '+target+' checks');
+        else if(key==='weaponGroupAttack' || key==='weaponGroupDamage')result.push(signed(amount)+' '+target+' weapon '+(key==='weaponGroupAttack'?'attacks':'damage'));
         else if(key==='slots')result.push(signed(amount)+' level '+target+' spell slots');
         else if(key==='reductions')result.push(signed(amount)+' '+target+' damage reduction');
       }
@@ -109,12 +110,27 @@
     const label=describe(test),eligible=condition(test,{},ctx);
     return {eligible,requirements:[label],unmet:eligible?[]:[label],unresolved:[]};
   }
+  function candidateWeapons(ctx,choice) {
+    const weapons=ctx.weapons || (ctx.catalog || []).filter(section=>section.key==='items').flatMap(section=>section.entries || []).filter(entry=>entry.details?.damage);
+    return weapons.filter(entry=>(!choice.weaponTypes?.length || choice.weaponTypes.includes(String(entry.details?.type || '').toLowerCase())) && (!choice.trainedOnly || globalThis.CharacterEquipment.weaponTrained(entry,{},ctx.d)));
+  }
+  function weaponGroupOptions(ctx,choice) {
+    const weapons=candidateWeapons(ctx,choice),catalogGroups=new Set(weapons.map(entry=>entry.group));
+    const groups=choice.groupSource==='profile'?[...new Set(weapons.map(entry=>entry.details?.group || entry.group))]:(ctx.weaponGroups || [...catalogGroups].sort()).filter(group=>catalogGroups.has(group));
+    return groups.filter(group=>{
+      const value=group.toLowerCase(),matches=terms=>(terms || []).some(term=>value.includes(term.toLowerCase()));
+      return !matches(choice.excludeGroupTerms) || matches(choice.allowGroupTerms);
+    }).map(id=>({id,name:id}));
+  }
   function specification(source,ctx,helpers) {
     const definition=ruleFor(source,ctx),saved=ctx.c.build.featChoices[source.id] || {},fields=[],values={},slots={},inactive={},missing=[];
     if(!definition)return null;
     if(!condition(definition.prerequisites,source,ctx))return {fields,values,slots,inactive,missing,notes:['This feature’s declared prerequisites are not met.'],automation:true,blocked:true};
     const boundedCount=value=>Number.isFinite(Number(value))?Math.max(0,Math.min(100,Math.trunc(Number(value)))):0;
-    for(const choice of definition.choices || []){
+    for(const rawChoice of definition.choices || []){
+      const typeRule=rawChoice.typeByChoice,typeKey=typeRule && values[typeRule.choice]?.[0],selectedType=typeRule && Object.hasOwn(typeRule.types,typeKey)?typeRule.types[typeKey]:undefined;
+      if(typeRule && !selectedType)continue;
+      const choice=typeRule?{...rawChoice,type:selectedType}:rawChoice;
       if(!condition(choice.when,source,ctx,values))continue;
       const quotient=choice.type==='derived-count'?Number(ctx.d[choice.basis])/Number(choice.divisor):null;
       const derivedCount=Number.isFinite(quotient)?quotient:0;
@@ -130,7 +146,7 @@
       const parent=choice.perChoice && fields.find(field=>field.key===choice.perChoice.choice),parentSlots=parent?(slots[parent.key] || []).flatMap((id,index)=>id===choice.perChoice.includes?Array(unit).fill(index):[]):null;
       const base=parentSlots?parentSlots.length:unit;
       const extra=(ctx.extraLists || []).filter(grant=>grant.targetSource===source.id && grant.targetChoice===choice.key || grant.target==='feat:'+source.id && choice.key==='upgrade');
-      const field={...choice,baseCount:base,count:base+extra.length,options:clone(choice.options || [])};
+      const field={...choice,choiceType:choice.type,baseCount:base,count:base+extra.length,options:clone(choice.options || [])};
       if(choice.countFrom || mappedCount)field.count=boundedCount(field.count);
       if(choice.type==='derived-count'){
         field.type='select';field.options=[...new Set([Math.floor(derivedCount),Math.ceil(derivedCount)].map(boundedCount))].map(value=>({id:String(value),name:String(value)}));
@@ -141,7 +157,12 @@
         field.options=(allowed.length?allowed:choice.fallbackAbilities || []).map(id=>({id,name:names[id]}));
       }
       if(choice.type==='skill')field.options=Object.keys(globalThis.CharacterRules.skillAbilities).filter(name=>(choice.rankAtLeast===undefined || (ctx.d.skillRanks[name] || 0)>=choice.rankAtLeast) && (choice.rankBelow===undefined || (ctx.d.skillRanks[name] || 0)<choice.rankBelow || (saved[choice.key] || []).includes(name))).map(name=>({id:name,name}));
-      if(choice.type==='weapon-group')field.options=ctx.weaponGroups.map(id=>({id,name:id}));
+      if(choice.type==='weapon-group')field.options=weaponGroupOptions(ctx,choice);
+      if(choice.type==='maneuver'){
+        const maneuvers=new Map();
+        for(const entry of candidateWeapons(ctx,choice))for(const row of entry.details.maneuvers || [])for(const [name,details] of Object.entries(row))if(!maneuvers.has(name.toLowerCase()))maneuvers.set(name.toLowerCase(),{id:name.toLowerCase(),name,details});
+        field.options=[...maneuvers.values()];
+      }
       if(choice.type==='spell'){
         const castingBound=choice.maximumLevel,castings=ctx.d.castings || [ctx.d.casting];
         const maximum=castingBound==='casting'?Math.max(1,...castings.map(item=>item?.maxCastLevel || 0)):castingBound && typeof castingBound==='object'?Math.max(castingBound.fallback,...castings.filter(item=>[castingBound.castingTradition,'any'].includes(item?.profile?.tradition)).map(item=>item?.maxCastLevel || 0)):castingBound ?? choice.level;
@@ -153,7 +174,7 @@
       }
       if(choice.type==='upgrade-target'){field.type='select';field.options=helpers.targets(ctx,source,choice.targetMode || 'upgrades',choice);}
       if(choice.type==='owned-target'){field.type='select';field.options=ownedTargets(source,ctx,choice.scope,choice.filter);}
-      if(['ability','skill','weapon-group'].includes(choice.type))field.type='select';
+      if(['ability','skill','weapon-group','maneuver'].includes(choice.type))field.type='select';
       if(parentSlots){
         field.parentKey=parent.key;field.parentSlots=parentSlots;
         field.slotSources=parentSlots.map((slot,index)=>'parent:'+parent.key+':'+(parent.slotSources?.[slot] || slot)+':'+index%unit);
@@ -170,7 +191,8 @@
       if(choice.perChoice)field.conditionChoices.push(choice.perChoice);
       const upgradeParent=field.conditionChoices.find(item=>item.choice==='upgrade');if(upgradeParent)field.requiresUpgrade=upgradeParent.includes;
       field.excludedValues=(choice.excludeChoices || []).flatMap(key=>values[key] || []);
-      field.options=field.options.filter(item=>!field.excludedValues.includes(item.id) && condition(item.when,source,ctx,values));
+      if(choice.includeChoices)field.includedValues=(choice.includeChoices || []).flatMap(key=>values[key] || []);
+      field.options=field.options.filter(item=>!field.excludedValues.includes(item.id) && (field.includedValues===undefined || field.includedValues.includes(item.id)) && condition(item.when,source,ctx,values));
       const selected=helpers.selection(field,saved);
       field.options=field.options.map(item=>({...item,unavailableReason:(item.requires || []).filter(id=>!selected.values.includes(id)).map(id=>'Requires '+(field.options.find(option=>option.id===id)?.name || id)).join('; ')}));
       fields.push(field);values[field.key]=selected.values;slots[field.key]=selected.slots;inactive[field.key]=selected.inactive;
@@ -192,7 +214,7 @@
     for(const [key,values] of Object.entries(definition.proficiencies || {}))proficiencies[key].push(...values);
     for(const item of definition.effects || [])if(condition(item.when,source,ctx,spec.values)){
       if(item.add)add(effect,item.add);
-      else for(const value of spec.values[item.choice] || []){
+      else for(const value of item.slot===undefined?spec.values[item.choice] || []:[spec.slots[item.choice]?.[item.slot]].filter(Boolean)){
         if(item.target.startsWith('proficiencies.'))proficiencies[item.target.slice('proficiencies.'.length)].push(value+(item.suffix || ''));
         else if(item.target==='weaponGroups')weaponGroups.push(value);
         else if(item.target==='removedSkills')removedSkills.push(value);

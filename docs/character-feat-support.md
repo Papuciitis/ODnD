@@ -6,6 +6,8 @@ Reviewed all 156 current feats against the compiled Git rules. This is the imple
 
 ## Applied changes
 
+Retrain, Symbiosis, Warpath, Dwarven veteran, Weapon prowess, Mastered maneuver and Weapon technique now use declarations. Existing answer keys, group names and lowercase maneuver IDs remain compatible. Retrain switches its one proficiency answer between text and eligible skill/weapon controls; Symbiosis can have no active adaptation while hidden. Warpath now applies its saved weapon and shield training to the correct positions. Weapon prowess bonuses follow resolved inventory weapon groups, including inherited magic weapons. Critical ranges, temporary-health timing, disguise checks and maneuver costs/uses remain manual.
+
 Hex casting, Mana-refusal and nine targeted feat controls now use declarations. Saved bundle, sacrifice, target and modifier keys remain unchanged. Hex casting offers its printed Dexterity/Wisdom attribute choice with Wisdom fallback; its costs and shared every-feat upgrade timing remain manual. Great warrior's rest-die-cost targets and printed two free extra uses are recorded correctly. Target-only metadata preserves legacy mechanics, and targeted numerical bonuses affect only active selected spells.
 
 Expertise, Extreme training, weapon proficiency and Worldly now declare their controls and supported effects. Training changes feed both the current sheet and the level-by-level eligibility history. The three More … spells known feats declare their half-proficiency allowance and numeric rounding ruling; their spell caps now follow the printed tradition instead of another class's higher casting level. Saved answers, spell records and manual costs remain compatible. Tool rolls and access to chosen languages remain manual.

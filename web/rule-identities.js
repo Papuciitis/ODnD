@@ -107,13 +107,14 @@
         };
         return mapKeys(values,(value,key)=>{
           const ledger=key.endsWith('-sources'),field=byKey.get(ledger?key.slice(0,-8):key);
-          if(!field || field.type==='text' || ['ability','skill'].includes(field.type))return value;
+          const fieldType=field?.choiceType || field?.type;
+          if(!field || field.typeByChoice || ['text','ability','skill','weapon-group','maneuver'].includes(fieldType))return value;
           const one=item=>{
             if(typeof item!=='string')return item;
-            if(field.type==='owned-target' && item.startsWith('custom:'))return item;
+            if(fieldType==='owned-target' && item.startsWith('custom:'))return item;
             const next=reference(item);
             if(ledger)return field.slotSources?.includes(next)?next:item;
-            return ['spell','hex','owned-target','upgrade-target'].includes(field.type) || field.options?.some(option=>option.id===next)?next:item;
+            return ['spell','hex','owned-target','upgrade-target'].includes(fieldType) || field.options?.some(option=>option.id===next)?next:item;
           };
           return Array.isArray(value)?value.map(one):one(value);
         },'follow-up choices',false,fieldKey);

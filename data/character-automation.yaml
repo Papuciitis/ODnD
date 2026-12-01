@@ -2,6 +2,180 @@
 # Choice keys and option IDs are persistent save identifiers; do not rename them.
 version: 1
 rules:
+- entry: [feats, '', Retrain]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: from
+      label: Move +1 from
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+    - key: to
+      label: Move +1 to
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+      excludeChoices: [from]
+    - key: bonus
+      label: Additional +1 to a different score
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+      excludeChoices: [to]
+    - key: training-kind
+      label: Proficiency type
+      type: select
+      count: 1
+      options:
+      - {id: skill, name: skill}
+      - {id: tool, name: tool}
+      - {id: language, name: language}
+      - {id: weapon, name: weapon}
+      - {id: instrument, name: instrument}
+    - key: training
+      label: New proficiency
+      type: text
+      count: 1
+      typeByChoice:
+        choice: training-kind
+        types: {skill: skill, weapon: weapon-group, tool: text, language: text, instrument: text}
+    effects:
+    - target: abilities
+      choice: from
+      amount: -1
+      when:
+        all:
+        - {choice: from, minimumSelected: 1}
+        - {choice: to, minimumSelected: 1}
+    - target: abilities
+      choice: to
+      amount: 1
+      when:
+        all:
+        - {choice: from, minimumSelected: 1}
+        - {choice: to, minimumSelected: 1}
+    - target: abilities
+      choice: bonus
+      amount: 1
+      when:
+        all:
+        - {choice: from, minimumSelected: 1}
+        - {choice: to, minimumSelected: 1}
+    - target: skills
+      choice: training
+      amount: 1
+      when: {choice: training-kind, includes: skill}
+    - target: weaponGroups
+      choice: training
+      when: {choice: training-kind, includes: weapon}
+    - target: proficiencies.languages
+      choice: training
+      when: {choice: training-kind, includes: language}
+    - target: proficiencies.tools
+      choice: training
+      when:
+        any:
+        - {choice: training-kind, includes: tool}
+        - {choice: training-kind, includes: instrument}
+- entry: [feats, '', Symbiosis]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: adaptations
+      label: Three ability scores
+      type: ability
+      count: 3
+      abilities: [str, dex, con, int, wis, cha]
+    - key: active
+      label: Active adaptation
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+      includeChoices: [adaptations]
+      optional: true
+    effects:
+    - target: abilities
+      choice: active
+      amount: 1
+    notes:
+    - Leave the active adaptation empty while hidden; no ability bonus applies. Changing or hiding an adaptation takes an action. Resolve the printed disguise-check penalty when it applies.
+- entry: [feats, '', Warpath]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: warpath-mode
+      label: Benefit
+      type: select
+      count: 1
+      options:
+      - {id: strength, name: +1 Strength}
+      - {id: training, name: Weapon and shield proficiency}
+    - key: training
+      label: Weapon and shield groups
+      type: text
+      count: 2
+      slotLabels: [Weapon group, Shield group]
+      when: {choice: warpath-mode, includes: training}
+    effects:
+    - add: {abilities: {str: 1}}
+      when: {choice: warpath-mode, includes: strength}
+    - target: weaponGroups
+      choice: training
+      slot: 0
+      when: {choice: warpath-mode, includes: training}
+    - target: proficiencies.armor
+      choice: training
+      slot: 1
+      when: {choice: warpath-mode, includes: training}
+    notes:
+    - Enter complete weapon and shield group names. Resolve the printed temporary-health timing and defeated-enemy count manually.
+- entry: [feats, '', Dwarven veteran]
+  mechanics:
+    choices:
+    - key: weapon-groups
+      label: Weapon group
+      type: weapon-group
+      groupSource: catalog
+      excludeGroupTerms: [bow, firearm, launcher]
+      allowGroupTerms: [crossbow]
+    effects:
+    - add: {armorBulkReduction: 1}
+    notes:
+    - Expand the chosen group's critical range by 1; resolve critical hits manually.
+- entry: [feats, '', Weapon prowess]
+  mechanics:
+    choices:
+    - key: weapon-groups
+      label: Weapon group
+      type: weapon-group
+      groupSource: profile
+      trainedOnly: true
+      weaponTypes: [martial]
+    effects:
+    - {target: weaponGroupAttack, choice: weapon-groups, amount: 1}
+    - {target: weaponGroupDamage, choice: weapon-groups, amount: 1}
+    notes:
+    - Perform one maneuver with the chosen group without an action or rest-dice cost, up to three times per combat; track these uses manually.
+- entry: [feats, '', Mastered maneuver]
+  mechanics:
+    choices:
+    - key: maneuvers
+      label: Named maneuver
+      type: maneuver
+      trainedOnly: true
+    notes:
+    - The chosen maneuver has no bonus-action, move-action, rest-dice or fatigue cost; resolve the maneuver using its full rules.
+- entry: [feats, Character feats, Weapon technique]
+  mechanics:
+    choices:
+    - key: maneuvers
+      label: Named maneuvers
+      type: maneuver
+      trainedOnly: true
+      count: 2
+    notes:
+    - When replacing an attack with either chosen maneuver, you may spend one rest die instead of its usual bonus-action or move-action cost; resolve this alternative manually.
 - entry: [feats, Character feats, Hex casting]
   mechanics:
     repeatLimit: 100

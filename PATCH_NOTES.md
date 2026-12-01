@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-01 - Declared exchanges, weapon groups and maneuvers
+
+- Migrated Retrain, Symbiosis, Warpath, Dwarven veteran, Weapon prowess, Mastered maneuver and Weapon technique into validated declarations, preserving saved answer keys, group/maneuver identities and backups.
+- Added dependent proficiency controls, active-answer filters, labeled positional answers and trained weapon/maneuver selectors. Earlier choices cannot borrow later training.
+- Warpath now applies its weapon and shield training. Symbiosis supports its hidden state without an ability bonus. Group attack/damage bonuses now include inherited magic weapons and honor resolved equipment overrides.
+- Preserved published rule prose and manual critical ranges, disguise checks, temporary-health timing and maneuver costs/uses.
+- Validation: modular/portable build, 290 Python tests and 619 JavaScript tests passed. Independent review found no unresolved production issues.
+
 ## 2026-12-01 - Declared hex, sacrifice and targeted feat controls
 
 - Migrated Hex casting, Mana-refusal and nine targeted feat controls into validated declarations, retaining historical fields, repeated-source ownership, target/spell IDs, backups and resource spending.

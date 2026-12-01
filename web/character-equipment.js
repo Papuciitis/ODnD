@@ -367,5 +367,5 @@
     return {equipment: [gear.armor?.name || "No armor", gear.shield?.name || "No shield"].join(" / "), calculation: equation, penalty, ac, notes, warnings: gear.warnings};
   }
 
-  globalThis.CharacterEquipment = {derive, equip, defenseSummary};
+  globalThis.CharacterEquipment = {derive, equip, defenseSummary, weaponTrained};
 })();
