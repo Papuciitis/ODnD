@@ -1,0 +1,35 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry: [races, '', Ginasi]
+  feature: Ginasi lineage
+  group: minitrait_list
+  option: Distant descendant
+  mechanics:
+    grantsFeat: 1
+- entry:
+  - races
+  - ''
+  - Ginasi
+  feature: Ginasi lineage
+  level: 1
+  group: minitrait_list
+  option: Pactborn
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - races
+  - ''
+  - Ginasi
+  feature: Ginasi lineage
+  level: 1
+  group: minitrait_list
+  option: Stoneborn
+  mechanics:
+    effects:
+    - add:
+        hpFlat: 5
+        combatBlock: 1

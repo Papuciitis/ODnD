@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-01 - Shared contextual mechanics and modular authoring
+
+- Replaced the 4,143-line migration sidecar with automatically discovered domain files. The split preserved all 257 original declarations and produced identical compiled catalog/character data before new migrations. New supported content can keep prose and automation together; no content-name code registration is needed.
+- Added one shared typed resolver for advantage/disadvantage, contextual roll bonuses, typed outgoing damage additions and explicit total-damage multipliers. Actual sheet rolls and generated-attack damage controls consume it. Unknown facts and conflicting rules require explicit context/rulings.
+- Declared contextual portions of 26 existing sources across feats, backgrounds, ancestry traits, conditions and Demolisher. Item benefits bind to the right inventory instance and honor equipment/attunement; inherited mundane base rules survive inactive magic powers. Door-basher exists only as a regression fixture.
+- Migrated 13 further basic feat controls and restored Bard Martial skill's suppressed weapon-group training picker. Preserved published prose, source/save identities, historical fields, backups, fatigue, overrides and spending.
+- Validation: modular/portable build, all 308 Python tests and all 658 JavaScript tests passed. Two independent reviews report no unresolved findings after regression-backed fixes.
+
 ## 2026-12-01 - Declared exchanges, weapon groups and maneuvers
 
 - Migrated Retrain, Symbiosis, Warpath, Dwarven veteran, Weapon prowess, Mastered maneuver and Weapon technique into validated declarations, preserving saved answer keys, group/maneuver identities and backups.

@@ -13,13 +13,14 @@ const storage=new Map();const key='vara.character-sheets.v1';const saved=()=>JSO
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const voids=new Set('img br hr input area base col embed link meta param source track wbr'.split(' '));
 function boot(options={}){
+ const fixtureCatalog=options.catalog || catalog;
  let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document;
  const context={console,crypto,URLSearchParams,Blob,Date,Uint32Array,
   URL:{createObjectURL(blob){const u='blob:'+crypto.randomUUID();blobData.set(u,blob);return u;},revokeObjectURL(u){blobData.delete(u);}},
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
   clearTimeout(id){timers.delete(id);},
   localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
-  DND_CATALOG:catalog,DND_CHARACTER_RULES:options.metadata||{},DND_RULES_VERSION:'test-rules',DND_RULES_CONFIG:options.configuration};
+  DND_CATALOG:fixtureCatalog,DND_CHARACTER_RULES:options.metadata||{},DND_RULES_VERSION:'test-rules',DND_RULES_CONFIG:options.configuration};
  function fire(target,type,extra={}){const e={target,type,preventDefault(){},...extra};for(let n=target;n;n=n.parent)for(const l of n.listeners?.[type]||[])l(e);}
  function camel(s){return s.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());}
  class E{
@@ -62,7 +63,7 @@ function boot(options={}){
    async loadSection(key){return catalog.find(section=>section.key===key);},
    async loadBuilder(){return options.metadata||{};},pinVersion(){this.pinned=true;},onUpdate(listener){this.announceUpdate=listener;}};
  }
- const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
+ const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
  const q=(selector)=>{const n=document.querySelector(selector);assert(n,'missing control '+selector);return n;};
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
@@ -77,6 +78,90 @@ test('rules updates pin the sheet and save ordinary pending edits before an expl
  h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
  assert.equal(h.q('#rules-update').hidden,false);assert.equal(h.context.location.reloads,0);
  h.action('reload-rules').click();assert.equal(h.context.location.reloads,1);assert.equal(saved().characters[0].name,'Saved before rule update');
+});
+
+function contextualSheet(contextRules,character={}){
+ storage.clear();const seed=boot(),condition={entryId:'test-context-condition',name:'Unfamiliar circumstance',group:'Test',details:{desc:'Fixture rules.'},automation:{contextRules}};
+ const fixtureCatalog=JSON.parse(JSON.stringify(catalog)),section=fixtureCatalog.find(section=>section.key==='conditions');section.entries.push(condition);
+ const c=seed.context.CharacterState.normalizeCharacter({id:'context-sheet',conditions:[condition.name],...character});
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ metadata.automation.sources[condition.entryId]=condition.automation;
+ return boot({catalog:fixtureCatalog,metadata});
+}
+
+test('real skill rolls resolve owned contextual advantage and retain fatigue',()=>{
+ const h=contextualSheet([{label:'Unfamiliar skill rule',match:{field:'roll.kind',equals:'skill'},effects:{advantage:true,rollBonus:3}}],{build:{health:{fatigue:1}}});
+ h.q('[data-skill-roll="Athletics"]').click();
+ assert.match(h.q('#toast').textContent,/advantage.*d20.*,/i);
+ assert.match(h.q('#toast').textContent,/Unfamiliar skill rule/);
+ assert.match(h.q('#toast').textContent,/− 1 Fatigue/);
+ assert.equal(h.q('#editor-dialog').open,false,'fully known rules do not open a context form');
+});
+
+test('a roll gathers only unresolved relevant facts and distinguishes unknown from nonmagical',()=>{
+ const h=contextualSheet([{label:'Object check',match:{all:[{field:'roll.kind',equals:'ability'},{field:'target.kind',equals:'object'},{field:'target.magical',equals:false}]},effects:{advantage:true}}]);
+ h.q('[data-ability-roll="str"]').click();
+ assert.equal(h.q('#editor-dialog').open,true);
+ assert.ok(h.q('[data-check-field="target.kind"]'));assert.ok(h.q('[data-check-field="target.magical"]'));
+ assert.equal(h.q('#dialog-body').querySelector('[data-check-field="target.attended"]'),null);
+ assert.match(h.q('#dialog-body').textContent,/Unresolved.*Object check/);
+ h.set(h.q('[data-check-field="target.kind"]'),'object');h.set(h.q('[data-check-field="target.magical"]'),'false');
+ h.action('resolve-check').click();assert.match(h.q('#toast').textContent,/advantage/);
+});
+
+test('opposing roll modes require a table ruling and plain rolls retain compact controls',()=>{
+ const h=contextualSheet([{label:'Advantage source',match:{field:'roll.kind',equals:'save'},effects:{advantage:true}},{label:'Disadvantage source',match:{field:'roll.kind',equals:'save'},effects:{disadvantage:true}}]);
+ h.q('[data-save-roll="dex"]').click();assert.equal(h.q('#editor-dialog').open,true);
+ h.action('resolve-check').click();assert.match(h.q('#dialog-message').textContent,/ruling|choose/i);
+ h.set(h.q('#check-mode'),'normal');h.action('resolve-check').click();assert.match(h.q('#toast').textContent,/normal/);
+ h.q('[data-ability-roll="str"]').click();assert.equal(h.q('#editor-dialog').open,false);
+ h.action('roll-options').click();h.q('[data-ability-roll="str"]').click();assert.equal(h.q('#editor-dialog').open,true);
+ assert.equal(h.q('#dialog-body').querySelectorAll('[data-check-field]').length,0);
+});
+
+test('block and death save rolls carry their types through the real controls',()=>{
+ const h=contextualSheet([{label:'Block circumstance',match:{field:'roll.kind',equals:'block'},effects:{rollBonus:2}},{label:'Death circumstance',match:{field:'roll.kind',equals:'death-save'},effects:{rollBonus:3}}]);
+ h.q('[data-roll-kind="block"]').click();assert.match(h.q('#toast').textContent,/Applied:.*Block circumstance/);assert.doesNotMatch(h.q('#toast').textContent,/Death circumstance/);
+ h.q('[data-roll-kind="death-save"]').click();assert.match(h.q('#toast').textContent,/Applied:.*Death circumstance/);assert.doesNotMatch(h.q('#toast').textContent,/Block circumstance/);
+});
+
+test('generated attack damage resolves typed bonuses and object multipliers without changing health',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const entry=catalog.find(section=>section.key==='items').entries.find(entry=>entry.details.damage && /hammer/i.test(entry.name));assert.ok(entry);
+ const h=contextualSheet([{label:'Unfamiliar damage rule',match:{all:[{field:'roll.kind',equals:'attack'},{field:'target.kind',equals:'object'},{field:'target.magical',equals:false}]},effects:{damageBonus:{amount:2,type:'force'},damageMultiplier:{factor:2,scope:'total'}}}],{resources:{hp:{current:9,max:9}},build:{enabled:true,classId:metadata.classes.find(cls=>cls.name==='Fighter').id},inventory:[{id:'hammer-fixture',name:entry.name,entryId:entry.entryId,quantity:1,equipped:true}]});
+ const before=saved().characters[0].resources.hp.current;
+ h.action('resolve-attack-damage').click();h.set(h.q('#check-damage'),'10');h.set(h.q('[data-check-field="target.kind"]'),'object');h.set(h.q('[data-check-field="target.magical"]'),'false');h.action('resolve-check').click();
+ assert.match(h.q('#toast').textContent,/force.*12 × 2 = 24 before target reductions/);assert.equal(saved().characters[0].resources.hp.current,before);
+});
+
+test('newly matched multiple damage multipliers expose an explicit ruling',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const entry=catalog.find(section=>section.key==='items').entries.find(entry=>entry.details.damage && /hammer/i.test(entry.name));
+ const h=contextualSheet([2,3].map(factor=>({label:'Multiplier '+factor,match:{field:'target.kind',equals:'object'},effects:{damageMultiplier:{factor,scope:'total'}}})),{build:{enabled:true,classId:metadata.classes.find(cls=>cls.name==='Fighter').id},inventory:[{id:'hammer-fixture',name:entry.name,entryId:entry.entryId,quantity:1,equipped:true}]});
+ h.action('resolve-attack-damage').click();h.set(h.q('#check-damage'),'10');h.set(h.q('[data-check-field="target.kind"]'),'object');
+ h.action('resolve-check').click();assert.match(h.q('#dialog-message').textContent,/multiplier ruling/i);
+ h.set(h.q('#check-multiplier'),'3');h.action('resolve-check').click();assert.match(h.q('#toast').textContent,/10 × 3 = 30/);
+});
+
+test('contextual spell attack rolls keep manual attack overrides and spend the chosen slot',()=>{
+ const seed=boot(),Casting=seed.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(entry=>Casting.spellInfo(entry).level===1 && Casting.spellInfo(entry).simpleAttack && /\bspell attack\b/i.test(entry.details.effect || ''));assert.ok(entry);
+ const h=contextualSheet([{label:'Spell-only circumstance',match:{all:[{field:'roll.kind',equals:'attack'},{field:'attack.mode',equals:'spell'}]},effects:{rollBonus:3}}],{combat:{spellAttackOverride:7},spells:[{id:'context-spell',entryId:entry.entryId,name:entry.name,prepared:true}],spellSlots:[{level:1,current:2,max:2}]});
+ h.action('cast-known-spell').click();assert.match(h.q('#toast').textContent,/\+ 10.*Spell-only circumstance/);assert.equal(saved().characters[0].spellSlots[0].current,1);
+});
+
+test('saved condition names load their mechanics before the sheet accepts rolls',async()=>{
+ storage.clear();const seed=boot(),c=seed.context.CharacterState.normalizeCharacter({id:'lazy-condition',conditions:['Poisoned']});storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const h=boot({lazy:true});await delay(0);assert.ok(h.requests.includes('conditions'));
+});
+
+test('context tags offer choices from matching rules and explicit none remains a known empty list',()=>{
+ const h=contextualSheet([{label:'Circumstance rule',match:{all:[{field:'roll.kind',equals:'ability'},{field:'roll.tags',equals:'break-object'}]},effects:{advantage:true}}]);
+ h.q('[data-ability-roll="str"]').click();
+ const suggestions=h.q('[data-check-suggestion="roll.tags"]');assert.match(suggestions.textContent,/Break object/);
+ h.set(suggestions,'break-object');h.action('resolve-check').click();assert.match(h.q('#toast').textContent,/advantage/);
+ h.q('[data-ability-roll="str"]').click();h.set(h.q('[data-check-field="roll.tags"]'),'none');h.action('resolve-check').click();
+ assert.match(h.q('#toast').textContent,/normal/);assert.doesNotMatch(h.q('#toast').textContent,/Unresolved/);
 });
 
 test('an announced rules update keeps an unfinished builder draft open until saved or cancelled',async()=>{

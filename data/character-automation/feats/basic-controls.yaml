@@ -1,0 +1,269 @@
+# Shared mechanics; no content-name runtime handlers.
+version: 1
+rules:
+- entry:
+  - feats
+  - Character feats
+  - Expanded metamagic
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: metamagic
+      label: Additional metamagic effects (use the base Sorcerer list)
+      type: text
+      count: 2
+    effects:
+    - add:
+        metamagicMaximum: 1
+    notes:
+    - Learn two extra metamagic effects from the base Sorcerer list. Record the effects here and resolve their printed
+      effects during play.
+    - Regain one additional Metamagic point every rest.
+- entry:
+  - feats
+  - ''
+  - Grudgebearer
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: grudge
+      label: Current grudge (optional)
+      type: text
+      count: 1
+      optional: true
+    notes:
+    - Hold one grudge against a creature that outperforms, humiliates, or harms you. Apply the printed +1d4 to checks,
+      saves, and attacks against it, to destroy its creations, or to trick it during play.
+    - Make at most one new grudge per rest. It lasts until replaced by a new grudge.
+- entry:
+  - feats
+  - Character feats
+  - Extra fighting skills
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    grants:
+    - target:
+        entry:
+        - classes
+        - Base class
+        - Fighter
+        feature: Fighting skills
+        level: 1
+        group: Choose features
+      count: 2
+    notes:
+    - Choose two additional fighting skills from your Fighter fighting-skills list.
+- entry:
+  - feats
+  - Character feats
+  - Extra Ranger training
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    grants:
+    - target:
+        entry:
+        - classes
+        - Base class
+        - Ranger
+        feature: Ranger training
+        level: 3
+        group: Choose features
+      count: 2
+    notes:
+    - Choose two additional options from your Ranger training list.
+- entry:
+  - feats
+  - ''
+  - Hand to hand combat
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    - add:
+        equipmentRules:
+        - source: Hand to hand combat
+          when: no-weapons-or-shield
+          effects:
+            ac: 1
+    notes:
+    - Your unarmed attacks deal an additional 1d4 bludgeoning damage; apply this damage during play.
+- entry:
+  - feats
+  - ''
+  - Shield-brother
+  mechanics:
+    repeatLimit: 1
+    effects:
+    - add:
+        equipmentRules:
+        - source: Shield-brother
+          when: shield
+          effects:
+            ac: 1
+    notes:
+    - While wielding a shield, gain a further +1 AC if adjacent to an ally with a shield. Adjacent allies benefit
+      as printed; resolve adjacency during play. Multiple adjacent creatures with this feat cannot grant more than
+      +2 AC from it.
+- entry:
+  - feats
+  - ''
+  - Great determination
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    notes:
+    - You can use determination two additional times per rest; track those uses during play.
+- entry:
+  - feats
+  - ''
+  - Heavy wielding
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - con
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    notes:
+    - Treat agile weapons as light for off-hand wielding. Treat two-handed weapons as versatile; when wielded one-handed,
+      decrease their damage dice by one size category. Resolve these weapon-property changes during play.
+- entry:
+  - feats
+  - ''
+  - High metabolism
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - cha
+      - con
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    notes:
+    - Healing potions heal you for two additional HP, and you heal 1d3 additional HP each rest. Apply these healing
+      bonuses during play.
+- entry:
+  - feats
+  - ''
+  - Pilgrims cantrip
+  mechanics:
+    repeatLimit: 1
+    effects:
+    - add:
+        abilities:
+          wis: 1
+    notes:
+    - You learn the unique oath cantrip Sojourn printed in this feat. Resolve its bonus-action casting, two-round
+      duration, +1d3 skill-check or cantrip benefit, and GM-dependent properties from the source text.
+- entry:
+  - feats
+  - ''
+  - Bowmanship
+  mechanics:
+    repeatLimit: 3
+    repeatRequirements:
+    - Dexterity 14
+    - Dexterity 18
+    - Dexterity 22
+    abilityIncrease: false
+    notes:
+    - Apply the printed +2 bow attack bonus only against targets within the second range increment. Bow critical
+      hits deal an additional 1d4 damage, and all bows gain the printed aimed-shot maneuver.
+    - Each additional copy increases the critical-hit and aimed-shot bonus damage dice by one size category. Resolve
+      range, critical hits, and maneuvers during play.
+- entry:
+  - feats
+  - Character feats
+  - Eviscerate
+  mechanics:
+    repeatLimit: 2
+    repeatRequirements:
+    - Dexterity 16
+    - Dexterity 18
+    abilityIncrease: false
+    notes:
+    - When wielding two Swift weapons, make one additional off-hand attack as part of your Swift bonus-action attack,
+      once per round. Resolve these conditional attacks during play.
+    - A second copy also allows a move action to attack with a Swift weapon.
+- entry:
+  - feats
+  - ''
+  - Improved sneak attack
+  mechanics:
+    repeatLimit: 2
+    abilityIncrease: false
+    notes:
+    - The first copy increases your sneak-attack damage dice by one size category. A second copy adds one sneak-attack
+      damage die. Resolve sneak-attack damage during play.

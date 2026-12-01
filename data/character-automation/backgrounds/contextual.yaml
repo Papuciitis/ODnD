@@ -1,0 +1,107 @@
+# Shared mechanics; no content-name runtime handlers.
+version: 1
+rules:
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Doomsayer
+  mechanics:
+    contextRules:
+    - label: 'Doomsayer: fear save'
+      match:
+        all:
+        - field: roll.kind
+          equals: save
+        - field: roll.tags
+          in:
+          - fear
+      effects:
+        advantage: true
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Arcane experiment
+  mechanics:
+    contextRules:
+    - label: 'Arcane signature: scrying and detection'
+      match:
+        field: roll.tags
+        in:
+        - scrying-spell
+        - detection-spell
+      effects:
+        disadvantage: true
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Outlander sage
+  mechanics:
+    contextRules:
+    - label: 'Old-world remedies: disease save'
+      match:
+        all:
+        - field: roll.kind
+          equals: save
+        - field: roll.tags
+          in:
+          - disease
+      effects:
+        advantage: true
+    - label: 'Protective symbols: otherworldly mental save'
+      match:
+        all:
+        - field: roll.kind
+          equals: save
+        - field: roll.ability
+          in:
+          - int
+          - wis
+          - cha
+        - field: roll.tags
+          in:
+          - otherworldly
+          - cosmic
+          - eldritch
+      effects:
+        rollBonus: 1
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Scribe
+  mechanics:
+    contextRules:
+    - label: 'Truth-seeker: lore from texts and myths'
+      match:
+        all:
+        - field: roll.kind
+          in:
+          - ability
+          - skill
+        - field: roll.tags
+          in:
+          - lore-from-texts-or-myths
+      effects:
+        advantage: true
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Sewer rat
+  mechanics:
+    contextRules:
+    - label: 'Sewer rat: disease save'
+      match:
+        all:
+        - field: roll.kind
+          equals: save
+        - field: roll.tags
+          in:
+          - disease
+      effects:
+        advantage: true
+    effects:
+    - add:
+        hpFlat: -1
+        abilities:
+          con: -1
+        resistances:
+        - poison

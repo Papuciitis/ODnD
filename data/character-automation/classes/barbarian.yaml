@@ -1,0 +1,61 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - classes
+  - Base class
+  - Barbarian
+  feature: Endurance
+  level: 1
+  mechanics:
+    effects:
+    - add:
+        hpPerLevel: 1
+- entry:
+  - classes
+  - Base class
+  - Barbarian
+  feature: Barbarian traits
+  level: 2
+  group: Choose features
+  option: Stamina
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - classes
+  - Base class
+  - Barbarian
+  feature: Barbarian traits
+  level: 2
+  group: Choose features
+  option: Tough hide
+  mechanics:
+    effects:
+    - add:
+        hpFlat: 9
+- entry:
+  - classes
+  - Base class
+  - Barbarian
+  feature: Barbarian traits
+  level: 2
+  group: Choose features
+  option: Barbarian king
+  mechanics:
+    effects:
+    - add:
+        equipmentRules:
+        - source: Barbarian king
+          when: light-or-no-armor
+          effects:
+            ac: 1
+          upgrades:
+          - level: 5
+            effects:
+              ac: 1
+          - level: 9
+            effects:
+              ac: 1

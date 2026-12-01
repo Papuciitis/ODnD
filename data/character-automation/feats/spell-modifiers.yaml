@@ -1,0 +1,357 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry: [feats, '', Mana-refusal]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: sacrificed-cantrip
+      label: Permanently sacrificed cantrip
+      type: spell
+      count: 1
+      level: 0
+      traditions: [arcane, occult]
+      knownOnly: true
+    - key: sacrificed-upgrades
+      label: Upgrades the cantrip had when sacrificed
+      type: select
+      count: 1
+      options:
+      - {id: '0', name: '0'}
+      - {id: '1', name: '1'}
+      - {id: '2', name: '2'}
+      - {id: '3', name: '3'}
+      - {id: '4', name: '4'}
+      - {id: '5', name: '5'}
+      - {id: '6', name: '6'}
+      - {id: '7', name: '7'}
+      - {id: '8', name: '8'}
+      - {id: '9', name: '9'}
+      - {id: '10', name: '10'}
+      - {id: '11', name: '11'}
+      - {id: '12', name: '12'}
+      - {id: '13', name: '13'}
+      - {id: '14', name: '14'}
+      - {id: '15', name: '15'}
+      - {id: '16', name: '16'}
+      - {id: '17', name: '17'}
+      - {id: '18', name: '18'}
+      - {id: '19', name: '19'}
+      - {id: '20', name: '20'}
+    - key: mana-upgrades
+      label: Mana-refusal upgrades
+      type: select
+      countFrom: {choice: sacrificed-upgrades, offset: 1, minimum: 1, maximum: 4}
+      options:
+      - id: ally-save
+        name: Save in place of an ally (once per long rest)
+      - id: defensive-rest
+        name: -2 maximum HP, +1 death-save slot, +1 rest die
+      - id: saves
+        name: +1 to saves against spells
+      - id: spell-sacrifice
+        name: Sacrifice a level-1 spell for +2 rest dice
+    - key: sacrificed-spell
+      label: Permanently sacrificed level-1 spell
+      type: spell
+      count: 1
+      level: 1
+      traditions: [arcane, occult, oath, mystic]
+      knownOnly: true
+      when: {choice: mana-upgrades, includes: spell-sacrifice}
+    effects:
+    - target: sacrificedSpells
+      choice: sacrificed-cantrip
+      when:
+        all:
+        - {choice: sacrificed-cantrip, minimumSelected: 1}
+        - {choice: sacrificed-upgrades, minimumSelected: 1}
+    - add: {hpFlat: -2, deathSaveSlots: 1, restDice: 1}
+      when:
+        all:
+        - {choice: sacrificed-cantrip, minimumSelected: 1}
+        - {choice: sacrificed-upgrades, minimumSelected: 1}
+        - {choice: mana-upgrades, includes: defensive-rest}
+    - target: sacrificedSpells
+      choice: sacrificed-spell
+      when:
+        all:
+        - {choice: sacrificed-cantrip, minimumSelected: 1}
+        - {choice: sacrificed-upgrades, minimumSelected: 1}
+        - {choice: mana-upgrades, includes: spell-sacrifice}
+    - add: {restDice: 2}
+      when:
+        all:
+        - {choice: sacrificed-cantrip, minimumSelected: 1}
+        - {choice: sacrificed-upgrades, minimumSelected: 1}
+        - {choice: mana-upgrades, includes: spell-sacrifice}
+        - {choice: sacrificed-spell, minimumSelected: 1}
+    notes:
+    - Record the historical upgrade count at sacrifice; this allowance does not grow when you later level up. The sacrificed spells stay recorded and cannot be cast.
+    - Resolve the selected ally-save reaction and bonus to saves against spells from the printed rule.
+- entry: [feats, Character feats, 'Meta-break: Longer']
+  mechanics:
+    targetable: false
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities: [str, dex, con, int, wis, cha]
+    - key: target
+      label: Affected ability or spell
+      type: owned-target
+      scope: sources
+      filter: duration
+    effects:
+    - {target: abilities, choice: ability, amount: 1}
+    spellModifiers:
+    - targetChoice: target
+      notes: ['Meta-break: Longer: +1d3 duration units.']
+    notes:
+    - The recorded modifier applies only to the chosen target. Resolve duration dice, chance thresholds and limited uses from its rules; failure chance must remain above zero.
+- entry: [feats, Character feats, 'Meta-break: More uses']
+  mechanics:
+    targetable: false
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities: [str, dex, con, int, wis, cha]
+    - key: target
+      label: Affected ability or spell
+      type: owned-target
+      scope: sources
+      filter: limited-uses
+    effects:
+    - {target: abilities, choice: ability, amount: 1}
+    spellModifiers:
+    - targetChoice: target
+      notes: ['Meta-break: More uses: +1 use per rest/long rest.']
+    notes:
+    - The recorded modifier applies only to the chosen target. Resolve duration dice, chance thresholds and limited uses from its rules; failure chance must remain above zero.
+- entry: [feats, Character feats, 'Meta-break: Greater chance']
+  mechanics:
+    targetable: false
+    repeatLimit: 100
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities: [str, dex, con, int, wis, cha]
+    - key: target
+      label: Affected ability or spell
+      type: owned-target
+      scope: sources
+      filter: chance
+    - key: chance-mode
+      label: Chance improvement
+      type: select
+      options:
+      - {id: size, name: Change chance die by one size}
+      - {id: success, name: Improve success threshold by one}
+    effects:
+    - {target: abilities, choice: ability, amount: 1}
+    spellModifiers:
+    - targetChoice: target
+      when: {choice: chance-mode, includes: size}
+      notes: ['Meta-break: Greater chance: change the chance die by one size; failure chance must remain above zero.']
+    - targetChoice: target
+      when: {choice: chance-mode, includes: success}
+      notes: ['Meta-break: Greater chance: improve the success threshold by one; failure chance must remain above zero.']
+    notes:
+    - The recorded modifier applies only to the chosen target. Resolve duration dice, chance thresholds and limited uses from its rules; failure chance must remain above zero.
+- entry: [feats, Character feats, Offensive magic]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities: []
+      includeCastingAbilities: true
+      includeCombatAbility: true
+      fallbackAbilities: [int, wis, cha]
+    - key: spell-target
+      label: Spell or cantrip
+      type: owned-target
+      scope: spells
+      filter: {any: [spell-attack, save]}
+    - key: spell-mode
+      label: Improve
+      type: select
+      options:
+      - id: attack
+        name: Spell attack +1
+        when: {targetMatches: {choice: spell-target, capability: spell-attack}}
+      - id: save
+        name: Save DC +1
+        when: {targetMatches: {choice: spell-target, capability: save}}
+      - id: both
+        name: Spell attack and save DC +1
+        when:
+          all:
+          - targetMatches: {choice: spell-target, capability: spell-attack}
+          - targetMatches: {choice: spell-target, capability: save}
+    effects:
+    - {target: abilities, choice: ability, amount: 1}
+    spellModifiers:
+    - targetChoice: spell-target
+      when: {any: [{choice: spell-mode, includes: attack}, {choice: spell-mode, includes: both}]}
+      attack: 1
+    - targetChoice: spell-target
+      when: {any: [{choice: spell-mode, includes: save}, {choice: spell-mode, includes: both}]}
+      save: 1
+- entry: [feats, Character feats, Stable magic]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: spell-target
+      label: Spell or cantrip
+      type: owned-target
+      scope: spells
+      filter: duration
+    spellModifiers:
+    - targetChoice: spell-target
+      notes: ['Stable magic: +2 turns; remove the concentration check. A concentration duration can continue indefinitely while you remain within 60 feet of the target.']
+    notes:
+    - Resolve the duration, concentration and distance conditions from the chosen spell and this feat's rules.
+- entry: [feats, Character feats, Violent magic]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: spell-target
+      label: Spell or cantrip
+      type: owned-target
+      scope: spells
+      filter: damage
+    - key: component
+      label: Remove component
+      type: select
+      options:
+      - {id: verbal, name: Verbal}
+      - {id: somatic, name: Somatic}
+    spellModifiers:
+    - targetChoice: spell-target
+      when: {choice: component, includes: verbal}
+      notes: ['Violent magic: +1d4 damage; remove verbal component.']
+    - targetChoice: spell-target
+      when: {choice: component, includes: somatic}
+      notes: ['Violent magic: +1d4 damage; remove somatic component.']
+    notes:
+    - Resolve the extra damage and removed component from the chosen spell and this feat's rules.
+- entry: [feats, Character feats, Toxomancy]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: spell-target
+      label: Spell or cantrip
+      type: owned-target
+      scope: spells
+      filter: damage
+    spellModifiers:
+    - targetChoice: spell-target
+      notes: ['Toxomancy: +1d4 poison damage.']
+    notes:
+    - You may alter your spells and cantrips to deal acid damage instead of poison damage. Resolve the conversion and the chosen spell's extra poison damage from the source rules.
+- entry: [feats, '', Extra cantrip upgrade]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities: [str, dex, con, int, wis, cha]
+    - key: cantrip
+      label: Cantrip to upgrade
+      type: owned-target
+      scope: spells
+      filter: upgradeable-cantrip
+    effects:
+    - {target: abilities, choice: ability, amount: 1}
+    grants:
+    - {from: cantrip, count: 1}
+    notes:
+    - Choose the extra upgrade on Spells → Cantrip & hex upgrades after choosing its cantrip.
+- entry:
+  - feats
+  - ''
+  - Power source
+  mechanics:
+    choices:
+    - key: upgrade
+      label: Choose an upgrade
+      type: select
+      count: 1
+      upgradeable: true
+      options:
+      - id: engine
+        name: Arcane engine
+      - id: give
+        name: Give power
+      - id: polarity
+        name: Polarity
+    effects: []
+- entry:
+  - feats
+  - ''
+  - More upgrades
+  mechanics:
+    targetable: false
+    choices:
+    - key: targets
+      label: Two different upgrade lists
+      type: upgrade-target
+      targetMode: upgrades
+      count: 2
+    effects: []
+    grants:
+    - from: targets
+      count: 1
+      ownerKey: source
+    notes:
+    - Only upgrade lists qualify. Extra feature slots are restricted to the chosen list; this feat cannot grant
+      another feat.
+- entry:
+  - feats
+  - Character feats
+  - Hermeticism
+  mechanics:
+    choices: []
+    effects:
+    - add:
+        skillBonuses:
+          Investigation: 1
+    repeatLimit: 1
+- entry:
+  - feats
+  - Character feats
+  - Ice magic
+  mechanics:
+    choices: []
+    effects:
+    - add:
+        reductions:
+          fire: 2
+          cold: 2
+    repeatLimit: 1
+- entry:
+  - feats
+  - Character feats
+  - Wand training
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - int
+      - dex
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    repeatLimit: 1

@@ -1,0 +1,71 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - races
+  - ''
+  - Griphir
+  feature: Griphir host
+  level: 1
+  group: minitrait_list
+  option: The griphon lord
+  mechanics:
+    effects:
+    - add:
+        hpPerLevel: 1
+        restDice: 1
+- entry:
+  - races
+  - ''
+  - Griphir
+  feature: Griphir host
+  level: 1
+  group: minitrait_list
+  option: The crowfather
+  mechanics:
+    effects:
+    - add:
+        skillBonuses:
+          Arcana: 1
+          Investigation: 1
+          Insight: 1
+- entry:
+  - races
+  - ''
+  - Griphir
+  feature: Griphir host
+  level: 1
+  group: minitrait_list
+  option: The serpent-slayer
+  mechanics:
+    effects:
+    - add:
+        combatBlock: 1
+- entry:
+  - races
+  - ''
+  - Griphir
+  feature: Griphir host
+  level: 1
+  group: minitrait_list
+  option: The songbird
+  mechanics:
+    effects:
+    - add:
+        abilities:
+          cha: 1
+          dex: 1
+- entry:
+  - races
+  - ''
+  - Griphir
+  feature: Griphir host
+  level: 1
+  group: minitrait_list
+  option: The Stargazer
+  mechanics:
+    effects:
+    - add:
+        abilities:
+          wis: 1

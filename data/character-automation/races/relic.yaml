@@ -1,0 +1,112 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - races
+  - ''
+  - Relic
+  feature: Relic traits
+  level: 1
+  mechanics:
+    effects:
+    - add:
+        hpFlat: 13
+        hpPerLevel: 1
+        resistances:
+        - cold
+        - psychic
+        immunities:
+        - poison
+        - bleed
+        - sleep
+        - paralysis
+        - disease
+        - necromancy
+- entry:
+  - races
+  - ''
+  - Relic
+  feature: Relic downside
+  level: 1
+  group: minitrait_list
+  option: extensive wear
+  mechanics:
+    effects:
+    - add:
+        saveBonuses:
+          str: -1
+          dex: -1
+          con: -1
+        hpFlat: -8
+- entry:
+  - races
+  - ''
+  - Relic
+  feature: Relic downside
+  level: 1
+  group: minitrait_list
+  option: cracked core
+  mechanics:
+    effects:
+    - add:
+        restDice: -1
+        abilitySkillBonuses:
+          wis: -1
+          cha: -1
+- entry:
+  - races
+  - ''
+  - Relic
+  feature: Relic downside
+  level: 1
+  group: minitrait_list
+  option: heavy frame
+  mechanics:
+    effects:
+    - add:
+        speed: -5
+- entry:
+  - races
+  - ''
+  - Relic
+  feature: Relic aspect
+  level: 1
+  group: minitrait_list
+  option: Golemancy shell
+  mechanics:
+    effects:
+    - add:
+        speed: -5
+        abilities:
+          str: 2
+          con: 2
+- entry:
+  - races
+  - ''
+  - Relic
+  feature: Relic aspect
+  level: 1
+  group: minitrait_list
+  option: Submariner
+  mechanics:
+    effects:
+    - add:
+        speed: -5
+        abilities:
+          int: 2
+          wis: 2
+- entry:
+  - races
+  - ''
+  - Relic
+  feature: Relic aspect
+  level: 1
+  group: minitrait_list
+  option: Entombed soul
+  mechanics:
+    effects:
+    - add:
+        abilities:
+          cha: 2
+        restDice: 1

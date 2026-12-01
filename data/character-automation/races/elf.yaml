@@ -1,0 +1,64 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - races
+  - ''
+  - elf
+  feature: Tracing
+  level: 1
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - races
+  - ''
+  - elf
+  feature: Elven traits
+  level: 1
+  group: minitrait_list
+  option: Eladrii descendant
+  mechanics:
+    effects:
+    - add:
+        abilities:
+          str: 1
+- entry:
+  - races
+  - ''
+  - elf
+  feature: Elven traits
+  level: 1
+  group: minitrait_list
+  option: Fae-blooded
+  mechanics:
+    effects:
+    - add:
+        abilities:
+          cha: 2
+- entry:
+  - races
+  - ''
+  - elf
+  feature: Elven traits
+  level: 1
+  group: minitrait_list
+  option: Moon-blooded
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - races
+  - ''
+  - elf
+  feature: Elven traits
+  level: 1
+  group: minitrait_list
+  option: Sun-blooded
+  mechanics:
+    effects:
+    - add:
+        hpFlat: 4

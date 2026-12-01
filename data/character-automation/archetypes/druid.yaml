@@ -1,0 +1,27 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - classes
+  - Druid archetypes
+  - Seer
+  feature: Extra seer trait
+  level: 8
+  mechanics:
+    baseGrants:
+    - target:
+        feature: Seer traits
+        level: 6
+        group: Choose features
+      count: 1
+- entry:
+  - classes
+  - Druid archetypes
+  - Seer
+  feature: Seer mysticism
+  level: 5
+  mechanics:
+    effects:
+    - add:
+        restDice: 1

@@ -1,0 +1,418 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry: [feats, Character feats, Hex casting]
+  mechanics:
+    repeatLimit: 100
+    choices:
+    - key: bundle
+      label: Hex grant
+      type: select
+      options:
+      - id: minor2
+        name: Two minor hexes
+      - id: minor-ability
+        name: One minor hex and +1 ability
+      - id: major-minor
+        name: One major and one minor hex
+        when:
+          knownCountDifference: {left: {hexTier: minor}, right: {hexTier: major}, minimum: 2, excludeSource: true}
+      - id: major-ability
+        name: One major hex and +1 ability
+        when:
+          knownCountDifference: {left: {hexTier: minor}, right: {hexTier: major}, minimum: 2, excludeSource: true}
+      - id: greater-minor2
+        name: One greater and two minor hexes
+        when:
+          knownCountDifference: {left: {hexTier: major}, right: {hexTier: greater}, minimum: 2, excludeSource: true}
+      - id: greater-major
+        name: One greater and one major hex
+        when:
+          knownCountDifference: {left: {hexTier: major}, right: {hexTier: greater}, minimum: 2, excludeSource: true}
+      - id: greater-ability
+        name: One greater hex and +1 ability
+        when:
+          knownCountDifference: {left: {hexTier: major}, right: {hexTier: greater}, minimum: 2, excludeSource: true}
+    - key: casting-ability
+      label: Hex casting ability (defaults to Wisdom)
+      type: ability
+      abilities: [dex, wis]
+      optional: true
+    - key: hex-Minor
+      label: Learn minor hexes
+      type: hex
+      tier: minor
+      when:
+        any:
+        - {choice: bundle, includes: minor2}
+        - {choice: bundle, includes: minor-ability}
+        - {choice: bundle, includes: major-minor}
+        - {choice: bundle, includes: greater-minor2}
+      countByChoice:
+        choice: bundle
+        counts: {minor2: 2, minor-ability: 1, major-minor: 1, greater-minor2: 2}
+        default: 0
+      grantSpell: {ability: wis, abilityChoice: casting-ability, resource: manual}
+    - key: hex-Major
+      label: Learn major hexes
+      type: hex
+      tier: major
+      when:
+        any:
+        - {choice: bundle, includes: major-minor}
+        - {choice: bundle, includes: major-ability}
+        - {choice: bundle, includes: greater-major}
+      countByChoice:
+        choice: bundle
+        counts: {major-minor: 1, major-ability: 1, greater-major: 1}
+        default: 0
+      grantSpell: {ability: wis, abilityChoice: casting-ability, resource: manual}
+    - key: hex-Greater
+      label: Learn greater hexes
+      type: hex
+      tier: greater
+      when:
+        any:
+        - {choice: bundle, includes: greater-minor2}
+        - {choice: bundle, includes: greater-major}
+        - {choice: bundle, includes: greater-ability}
+      countByChoice:
+        choice: bundle
+        counts: {greater-minor2: 1, greater-major: 1, greater-ability: 1}
+        default: 0
+      grantSpell: {ability: wis, abilityChoice: casting-ability, resource: manual}
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities: [str, dex, con, int, wis, cha]
+      when:
+        any:
+        - {choice: bundle, includes: minor-ability}
+        - {choice: bundle, includes: major-ability}
+        - {choice: bundle, includes: greater-ability}
+    effects:
+    - {target: abilities, choice: ability, amount: 1}
+    notes:
+    - Resolve each hex's costs, cooldowns and components using its full rules.
+    - The shared rule upgrading known hexes when a feat is gained remains manual because acquisition history and same-event timing are not recorded.
+- entry: [feats, Character feats, More oath spells known]
+  mechanics:
+    choices:
+    - key: rounding
+      label: 'Table ruling: number of extra spells'
+      type: derived-count
+      basis: proficiency
+      divisor: 2
+      rounding: choice
+    - key: learn-more
+      label: Extra oath spells
+      type: spell
+      countFrom: rounding
+      level: 1
+      maximumLevel: {castingTradition: oath, fallback: 1}
+      traditions: [oath]
+      grantSpell:
+        ability: wis
+        resource: manual
+- entry: [feats, Character feats, More occult spells known]
+  mechanics:
+    choices:
+    - key: rounding
+      label: 'Table ruling: number of extra spells'
+      type: derived-count
+      basis: proficiency
+      divisor: 2
+      rounding: choice
+    - key: casting-ability
+      label: Casting ability
+      type: ability
+      abilities: [int, cha]
+    - key: learn-more
+      label: Extra occult spells
+      type: spell
+      countFrom: rounding
+      level: 1
+      maximumLevel: {castingTradition: occult, fallback: 1}
+      traditions: [occult]
+      grantSpell:
+        abilityChoice: casting-ability
+        resource: manual
+- entry: [feats, Character feats, More mystic spells known]
+  mechanics:
+    choices:
+    - key: rounding
+      label: 'Table ruling: number of extra spells'
+      type: derived-count
+      basis: proficiency
+      divisor: 2
+      rounding: choice
+    - key: casting-ability
+      label: Casting ability
+      type: ability
+      abilities: [wis, cha]
+    - key: learn-more
+      label: Extra mystic spells
+      type: spell
+      countFrom: rounding
+      level: 1
+      maximumLevel: {castingTradition: mystic, fallback: 1}
+      traditions: [mystic]
+      grantSpell:
+        abilityChoice: casting-ability
+        resource: manual
+- entry: [feats, '', Innate magic]
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities: [int, wis, cha]
+    - key: casting-ability
+      label: Cantrip casting ability
+      type: ability
+      abilities: [int, wis, cha, con]
+    - key: learn-cantrip
+      label: Granted cantrip
+      type: spell
+      level: 0
+      traditions: [arcane, mystic, oath, occult]
+      grantSpell:
+        abilityChoice: casting-ability
+        resource: free
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+- entry: [feats, Character feats, Invoke dark powers]
+  mechanics:
+    choices:
+    - key: learn-cantrip
+      label: Granted cantrip
+      type: spell
+      level: 0
+      traditions: [arcane, mystic, oath, occult]
+      grantSpell:
+        ability: con
+        resource: manual
+        notes: Take 1 psychic damage when casting; this cannot be reduced to zero. The cantrip has no component cost.
+    effects:
+    - add:
+        hpFlat: -3
+    notes:
+    - Gain +2 on checks to consult forces beyond the mortal plane; apply this situational bonus manually.
+- entry: [feats, '', Veil-magic]
+  mechanics:
+    choices:
+    - key: learn-cantrip
+      label: Cantrip
+      type: spell
+      level: 0
+      traditions: [oath, mystic, arcane]
+      grantSpell:
+        abilityMaximum: [int, wis, cha]
+        resource: free
+    - key: learn-first
+      label: 1st-level spells
+      type: spell
+      count: 2
+      level: 1
+      traditions: [oath, mystic, arcane]
+      grantSpell:
+        abilityMaximum: [int, wis, cha]
+        resource: manual
+    - key: learn-third
+      label: 3rd-level spell
+      type: spell
+      level: 3
+      traditions: [oath, mystic, arcane]
+      grantSpell:
+        abilityMaximum: [int, wis, cha]
+        resource: manual
+    notes:
+    - Spend 1d3 HP per spell level and 1 rest die to cast a spell; resolve its casting level and costs from the source rule.
+- entry: [feats, '', Waeld-soul]
+  mechanics:
+    choices:
+    - key: learn-second
+      label: 2nd-level mystic or oath spells
+      type: spell
+      count: 2
+      level: 2
+      traditions: [mystic, oath]
+      grantSpell:
+        ability: wis
+        resource: restDice
+    notes:
+    - Alternatively spend 1 rest die and take 2 fatigue damage; resolve that alternative manually.
+- entry: [feats, '', Forbidden magic]
+  mechanics:
+    choices:
+    - key: casting-ability
+      label: Casting ability (defaults to Intelligence)
+      type: ability
+      abilities: [int]
+      includeCastingAbilities: true
+      optional: true
+    - key: learn-forbidden
+      label: Occult spell
+      type: spell
+      level: 1
+      maximumLevel: casting
+      traditions: [occult]
+      grantSpell:
+        ability: int
+        abilityChoice: casting-ability
+        resource: restDice
+    notes:
+    - Alternatively spend a spell slot as described in the granting rule; resolve that alternative manually.
+- entry:
+  - feats
+  - ''
+  - Rite magic
+  mechanics:
+    choices:
+    - key: upgrade
+      label: Choose an upgrade
+      type: select
+      count: 1
+      upgradeable: true
+      options:
+      - id: spell
+        name: Rite spell
+      - id: slot
+        name: Rite slot
+      - id: cantrips
+        name: Minor rites
+      - id: die
+        name: Rite dice
+    - key: learn-rite
+      label: 2nd-level oath spell
+      type: spell
+      count: 1
+      level: 2
+      traditions:
+      - oath
+      grantSpell:
+        ability: wis
+        resource: manual
+      when:
+        choice: upgrade
+        includes: spell
+    - key: learn-rites
+      label: Cantrips (cannot be upgraded)
+      type: spell
+      count: 2
+      level: 0
+      traditions:
+      - oath
+      - mystic
+      grantSpell:
+        ability: wis
+        resource: free
+      when:
+        choice: upgrade
+        includes: cantrips
+    effects:
+    - add:
+        hpFlat: -1
+- entry:
+  - feats
+  - ''
+  - Arcane insight
+  mechanics:
+    choices:
+    - key: upgrade
+      label: Choose an upgrade
+      type: select
+      count: 1
+      upgradeable: true
+      options:
+      - id: cost
+        name: Reduce psychic damage to d6
+      - id: spell
+        name: Learn a level 2 arcane spell
+      - id: int
+        name: +1 Intelligence
+      - id: arcana
+        name: +3 Arcana
+    - key: learn-cantrip
+      label: Arcane cantrip
+      type: spell
+      count: 1
+      level: 0
+      traditions:
+      - arcane
+      grantSpell:
+        ability: int
+        resource: free
+    - key: learn-first
+      label: 1st-level arcane spell
+      type: spell
+      count: 1
+      level: 1
+      traditions:
+      - arcane
+      grantSpell:
+        ability: int
+        resource: restDice
+    - key: learn-second
+      label: 2nd-level arcane spell
+      type: spell
+      count: 1
+      level: 2
+      traditions:
+      - arcane
+      grantSpell:
+        ability: int
+        resource: restDice
+      when:
+        choice: upgrade
+        includes: spell
+    effects:
+    - add:
+        abilities:
+          int: 1
+      when:
+        choice: upgrade
+        includes: int
+    - add:
+        skillBonuses:
+          Arcana: 3
+      when:
+        choice: upgrade
+        includes: arcana
+- entry:
+  - feats
+  - Character feats
+  - Extra talent spell
+  mechanics:
+    choices: []
+    effects:
+    - add:
+        knownSpells: 1
+        castingTradition: any
+        skillBonuses:
+          Arcana: 1
+    repeatLimit: 1
+- entry:
+  - feats
+  - ''
+  - Elven power
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - add:
+        restDice: 1
+    - target: abilities
+      choice: ability
+      amount: 1
+    repeatLimit: 1

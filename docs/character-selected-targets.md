@@ -1,6 +1,6 @@
 # Hexes, sacrifices and selected targets
 
-These operations extend [character automation](character-automation.md). The supported controls for Hex casting, Mana-refusal, the three Meta-break feats, Great warrior, Offensive magic, Stable magic, Violent magic, Toxomancy and Extra cantrip upgrade are declared in `data/character-automation.yaml`.
+These operations extend [character automation](character-automation.md). The supported controls for Hex casting, Mana-refusal, the three Meta-break feats, Great warrior, Offensive magic, Stable magic, Violent magic, Toxomancy and Extra cantrip upgrade are declared under `data/character-automation/feats/`.
 
 ## Hex bundles and conditional choices
 

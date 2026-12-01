@@ -1,0 +1,442 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry: [feats, '', Retrain]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: from
+      label: Move +1 from
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+    - key: to
+      label: Move +1 to
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+      excludeChoices: [from]
+    - key: bonus
+      label: Additional +1 to a different score
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+      excludeChoices: [to]
+    - key: training-kind
+      label: Proficiency type
+      type: select
+      count: 1
+      options:
+      - {id: skill, name: skill}
+      - {id: tool, name: tool}
+      - {id: language, name: language}
+      - {id: weapon, name: weapon}
+      - {id: instrument, name: instrument}
+    - key: training
+      label: New proficiency
+      type: text
+      count: 1
+      typeByChoice:
+        choice: training-kind
+        types: {skill: skill, weapon: weapon-group, tool: text, language: text, instrument: text}
+    effects:
+    - target: abilities
+      choice: from
+      amount: -1
+      when:
+        all:
+        - {choice: from, minimumSelected: 1}
+        - {choice: to, minimumSelected: 1}
+    - target: abilities
+      choice: to
+      amount: 1
+      when:
+        all:
+        - {choice: from, minimumSelected: 1}
+        - {choice: to, minimumSelected: 1}
+    - target: abilities
+      choice: bonus
+      amount: 1
+      when:
+        all:
+        - {choice: from, minimumSelected: 1}
+        - {choice: to, minimumSelected: 1}
+    - target: skills
+      choice: training
+      amount: 1
+      when: {choice: training-kind, includes: skill}
+    - target: weaponGroups
+      choice: training
+      when: {choice: training-kind, includes: weapon}
+    - target: proficiencies.languages
+      choice: training
+      when: {choice: training-kind, includes: language}
+    - target: proficiencies.tools
+      choice: training
+      when:
+        any:
+        - {choice: training-kind, includes: tool}
+        - {choice: training-kind, includes: instrument}
+- entry: [feats, '', Dwarven veteran]
+  mechanics:
+    choices:
+    - key: weapon-groups
+      label: Weapon group
+      type: weapon-group
+      groupSource: catalog
+      excludeGroupTerms: [bow, firearm, launcher]
+      allowGroupTerms: [crossbow]
+    effects:
+    - add: {armorBulkReduction: 1}
+    notes:
+    - Expand the chosen group's critical range by 1; resolve critical hits manually.
+- entry: [feats, '', Weapon prowess]
+  mechanics:
+    choices:
+    - key: weapon-groups
+      label: Weapon group
+      type: weapon-group
+      groupSource: profile
+      trainedOnly: true
+      weaponTypes: [martial]
+    effects:
+    - {target: weaponGroupAttack, choice: weapon-groups, amount: 1}
+    - {target: weaponGroupDamage, choice: weapon-groups, amount: 1}
+    notes:
+    - Perform one maneuver with the chosen group without an action or rest-dice cost, up to three times per combat; track these uses manually.
+- entry: [feats, '', Mastered maneuver]
+  mechanics:
+    choices:
+    - key: maneuvers
+      label: Named maneuver
+      type: maneuver
+      trainedOnly: true
+    notes:
+    - The chosen maneuver has no bonus-action, move-action, rest-dice or fatigue cost; resolve the maneuver using its full rules.
+- entry: [feats, Character feats, Weapon technique]
+  mechanics:
+    choices:
+    - key: maneuvers
+      label: Named maneuvers
+      type: maneuver
+      trainedOnly: true
+      count: 2
+    notes:
+    - When replacing an attack with either chosen maneuver, you may spend one rest die instead of its usual bonus-action or move-action cost; resolve this alternative manually.
+- entry: [feats, '', Expertise]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: expertise
+      label: Skill to improve to expertise
+      type: skill
+      count: 1
+      rankAtLeast: 1
+      satisfiedBy: [expert-tool]
+    - key: expert-tool
+      label: Tool expertise (optional)
+      type: text
+      count: 1
+      optional: true
+    effects:
+    - target: skills
+      choice: expertise
+      amount: 2
+    - target: skillBonuses
+      choice: expertise
+      amount: 1
+    - target: proficiencies.tools
+      choice: expert-tool
+      suffix: ' (expertise)'
+    notes:
+    - For tool expertise, record the tool under Tool expertise instead of selecting a skill.
+- entry: [feats, Character feats, Extreme training]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+    - key: lose-skill
+      label: Lose a skill proficiency
+      type: skill
+      count: 1
+      rankAtLeast: 1
+    - key: expertise
+      label: Skill to improve to expertise
+      type: skill
+      count: 1
+      rankAtLeast: 1
+      excludeChoices: [lose-skill]
+      satisfiedBy: [expert-tool]
+    - key: expert-tool
+      label: Tool expertise (optional)
+      type: text
+      count: 1
+      optional: true
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    - target: removedSkills
+      choice: lose-skill
+    - target: skills
+      choice: expertise
+      amount: 2
+    - target: proficiencies.tools
+      choice: expert-tool
+      suffix: ' (expertise)'
+    notes:
+    - For tool expertise, record the tool under Tool expertise instead of selecting a skill.
+- entry: [feats, '', weapon proficiency]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      count: 1
+      abilities: [str, dex, con]
+    - key: weapon-groups
+      label: Two weapon groups
+      type: weapon-group
+      count: 2
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    - target: weaponGroups
+      choice: weapon-groups
+- entry: [feats, '', Worldly]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: languages
+      label: Three languages
+      type: text
+      count: 3
+    - key: worldly-skills
+      label: Two skills for +1
+      type: select
+      count: 2
+      options:
+      - {id: History, name: History}
+      - {id: Insight, name: Insight}
+      - {id: Religion, name: Religion}
+      - {id: Arcana, name: Arcana}
+      - {id: Nature, name: Nature}
+      - {id: Persuasion, name: Persuasion}
+      - {id: Deception, name: Deception}
+      - {id: Medicine, name: Medicine}
+    effects:
+    - target: proficiencies.languages
+      choice: languages
+    - target: skillBonuses
+      choice: worldly-skills
+      amount: 1
+- entry:
+  - feats
+  - ''
+  - Dual wielding
+  mechanics:
+    choices:
+    - key: upgrade
+      label: Choose an upgrade
+      type: select
+      count: 1
+      upgradeable: true
+      options:
+      - id: trained
+        name: Trained hand
+      - id: quick
+        name: Quick strikes
+      - id: defense
+        name: Agile defense
+      - id: reaction
+        name: Hasty reactions
+      - id: swift
+        name: Swift combat
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - dex
+      - str
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    - add:
+        offHandAbilityDamage: true
+      when:
+        choice: upgrade
+        includes: trained
+    repeatLimit: 3
+    repeatRequirements:
+    - Dexterity 13
+    - Dexterity 15
+    - Dexterity 17
+    abilityIncrease: true
+- entry:
+  - feats
+  - ''
+  - Skilled
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    - key: skills
+      label: Two skill proficiencies
+      type: skill
+      count: 2
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    - target: skills
+      choice: skills
+      amount: 1
+    repeatLimit: 1
+- entry:
+  - feats
+  - Character feats
+  - Lunge
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    repeatLimit: 1
+- entry:
+  - feats
+  - Character feats
+  - Extra combat art
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    repeatLimit: 1
+- entry:
+  - feats
+  - Character feats
+  - Extra insight
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    repeatLimit: 1
+- entry:
+  - feats
+  - Character feats
+  - Extra tricks of the trade
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    repeatLimit: 1
+- entry:
+  - feats
+  - Character feats
+  - Seize the day
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    repeatLimit: 1
+- entry:
+  - feats
+  - Character feats
+  - Second wind +
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+      count: 1
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    repeatLimit: 1
+
+# Conditional equipment bonuses; current source and choice IDs are retained.

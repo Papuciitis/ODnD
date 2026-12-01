@@ -4,13 +4,13 @@ New feats, backgrounds, ancestry traits, classes and archetypes can declare supp
 
 The declaration is separate from the readable rule. Keep the rule's costs, triggers, exceptions and examples in its description. A declaration automates only the supported operations it explicitly lists; it does not infer mechanics from new prose.
 
-Hex bundles, historical sacrifices, owned targets and per-target modifiers are described in [Selected targets and sacrifices](character-selected-targets.md).
+Hex bundles, historical sacrifices, owned targets and per-target modifiers are described in [Selected targets and sacrifices](character-selected-targets.md). Advantage, disadvantage, contextual check bonuses and outgoing damage modifiers use [shared context rules](character-context-rules.md).
 
 ## Where declarations go
 
 For a new feat or background, add `automation:` beside `description:` in its existing entry. For a class, archetype or race, a root declaration creates an automatic feature at the owner's starting level; `label` names that feature. Use conditions and level counts for later changes.
 
-To attach mechanics to an existing feature or selected option without changing its readable source, add a record to `data/character-automation.yaml`:
+To attach mechanics to an existing feature or selected option without changing its readable source, add a record under `data/character-automation/`. Files are grouped by feats, ancestries, classes and archetypes; nested `.yaml` and `.yml` files are discovered automatically. A new file needs no manifest or Python/JavaScript registration. The six-line top-level `data/character-automation.yaml` remains an optional compatibility input for older catalogs.
 
 ```yaml
 version: 1
@@ -222,7 +222,7 @@ The initial migration covers eight explicit feat upgrade lists (Dual wielding, M
 
 The December 2026 pass adds declarations for 137 passive race/class/archetype sources and 34 simple feats. It preserves saved selectors and follow-up keys, including `ability` and Skilled's `skills`. Elder blood explicitly declares its additional rest die at source class level 7. Fixed bonuses and supported ability/skill selections now use these declarations; changing a declared amount or count changes the calculation and its displayed mechanical summary without editing a name adapter.
 
-For example, find Dwarf / Dwarven traits / Dwarven fortitude in `data/character-automation.yaml` and change `effects[].add.hpPerLevel` to change the HP contribution. A value of 3 grants 12 HP at character level 4, and the feature summary displays `+3 HP per level`. Maintain narrative wording alongside its mechanical declaration; arbitrary prose is not executable. Published changes reach open sheets after rebuilding and reloading their rules.
+For example, find Dwarf / Dwarven traits / Dwarven fortitude in `data/character-automation/races/dwarf.yaml` and change `effects[].add.hpPerLevel` to change the HP contribution. A value of 3 grants 12 HP at character level 4, and the feature summary displays `+3 HP per level`. Maintain narrative wording alongside its mechanical declaration; arbitrary prose is not executable. Published changes reach open sheets after rebuilding and reloading their rules.
 
 The older effect adapters remain compatibility fallbacks for undeclared sources and older metadata. They are skipped for declared effects, preventing double application. Eleven existing conditional equipment sources now declare their predicates, numeric bonuses and level upgrades through `equipmentRules`; see [Shared rule definitions](shared-rule-definitions.md). Bespoke decisions and identity migrations remain separate work. Class casting profiles, recurring class counts and reduced multiclass training have their own [class mechanics declarations](character-class-profiles.md). An effect-only declaration must not replace a source that still needs a bespoke follow-up picker unless that picker is migrated too.
 

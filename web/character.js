@@ -32,6 +32,7 @@
   const abilityNames = globalThis.RulesConfig.abilityNames;
   const skills = globalThis.RulesConfig.skillAbilities;
   const fatigueRules = globalThis.RulesConfig.values.conditions.fatigue;
+  const Checks = globalThis.CharacterChecks;
   const resourceNames = {hp: "Hit points", arcaneHealth: "Arcane Health", tempHP: "Temporary HP", block: "Block", tempBlock: "Temp Block"};
   let catalog;
   let dialogGeneration = 0;
@@ -64,6 +65,7 @@
   }
   function referenceSections(characters) {
     const keys = new Set();
+    if(characters.some(sheet=>sheet.conditions?.length))keys.add('conditions');
     for (const sheet of characters) for (const list of [sheet.spells, sheet.features, sheet.inventory]) {
       for (const item of list || []) {
         try { const key = JSON.parse(item.entryId)[0]; if (globalThis.DND_CATALOG.some(section => section.key === key)) keys.add(key); } catch {}
@@ -93,6 +95,8 @@
   let gearQuery = "";
   const catalogPreferences = {spells:{sort:"level-asc",level:""},inventory:{sort:"name",level:""},features:{sort:"name",level:""}};
   const healthAdjustment = {pool: "hp", amount: 1};
+  let nextRollOptions = false;
+  let activeCheck = null;
   const expanded = new Set();
   const baselines = new Map();
   let computed;
@@ -313,6 +317,8 @@
     const totals = {armorClass:d.armorClass, initiative:signed(d.initiative), speed:d.speed + " ft", proficiency:signed(proficiency()),passivePerception:passivePerception()};
     document.querySelectorAll("[data-combat-value]").forEach(node => { node.textContent = totals[node.dataset.combatValue]; });
     document.querySelectorAll("[data-block-check]").forEach(node=>{node.textContent=signed(d.blockCheck);});
+    document.querySelectorAll('[data-roll-kind="block"]').forEach(node=>{node.dataset.bonus=String(d.blockCheck || 0);if(d.gear.blockCheckAbility)node.dataset.rollAbility=d.gear.blockCheckAbility;else delete node.dataset.rollAbility;});
+    document.querySelectorAll('[data-roll-kind="death-save"]').forEach(node=>{node.dataset.bonus=String(d.deathSaveBonus || 0);});
     document.querySelectorAll("[data-block-ability]").forEach(node=>{node.textContent=d.gear.blockCheckAbility?.toUpperCase();});
     document.querySelectorAll("[data-effective-score]").forEach(node=>{node.textContent=d.abilities[node.dataset.effectiveScore];});
     document.querySelectorAll("[data-pool-maximum]").forEach(node=>{node.textContent=character.resources[node.dataset.poolMaximum].max;});
@@ -381,7 +387,7 @@
   }
 
   function derivedAttacks() {
-    return values().attacks.map(attack=>`<article class="list-card"><div class="attack-row"><div><h3 class="attack-name">${escape(ruleName(attack))}</h3><p class="attack-damage">${escape(attack.damage)}</p></div>${button(signed(attack.bonus),"roll",`data-label="${escape(ruleName(attack))} attack" data-bonus="${attack.bonus}" aria-label="Roll ${escape(ruleName(attack))} attack"`)}</div><p class="list-card-meta">From equipped gear · ${escape(attack.ability?.toUpperCase() || '')} · ${attack.trained?'Proficient':'Untrained'} · Block DC ${attack.blockDC}</p><p>${escape(attack.properties)}</p>${attack.notes?`<p class="section-note">${escape(attack.notes)}</p>`:''}${attack.maneuvers?`<details class="detail-section"><summary>Weapon manoeuvres</summary>${ruleContent(attack.maneuvers)}</details>`:''}</article>`).join('');
+    return values().attacks.map((attack,index)=>`<article class="list-card"><div class="attack-row"><div><h3 class="attack-name">${escape(ruleName(attack))}</h3><p class="attack-damage">${escape(attack.damage)}</p></div>${button(signed(attack.bonus),"roll",`data-attack-index="${index}" data-label="${escape(ruleName(attack))} attack" data-bonus="${attack.bonus}" aria-label="Roll ${escape(ruleName(attack))} attack"`)}</div><p class="list-card-meta">From equipped gear · ${escape(attack.ability?.toUpperCase() || '')} · ${attack.trained?'Proficient':'Untrained'} · Block DC ${attack.blockDC}</p><p>${escape(attack.properties)}</p>${button('Resolve damage','resolve-attack-damage',`data-attack-index="${index}"`,'button-small')}${attack.notes?`<p class="section-note">${escape(attack.notes)}</p>`:''}${attack.maneuvers?`<details class="detail-section"><summary>Weapon manoeuvres</summary>${ruleContent(attack.maneuvers)}</details>`:''}</article>`).join('');
   }
 
   function spellUseControls(item, index) {
@@ -441,11 +447,12 @@
     const temporaryBlock=character.resources.tempBlock.current||character.resources.tempBlock.max;
     const blocks = `<div class="defence-pools">${resourceCard("block")}${temporaryBlock?resourceCard("tempBlock"):''}</div><div class="entry-actions defence-actions">${button("Use Block", "resource", 'data-key="block" data-delta="-1"', "button-primary")}${button("Use 2", "resource", 'data-key="block" data-delta="-2"')}${button("Grant Temp Block", "grant-temp", "", "button-quiet")}</div><details class="quiet-disclosure" data-expanded="block-settings" ${expanded.has("block-settings")?'open':''}><summary>Pool adjustments</summary>${temporaryBlock?'':`<div class="defence-pools">${resourceCard("tempBlock")}</div>`}${poolSettings(["block","tempBlock"])}</details>`;
     const rest = `<div class="form-grid">${field("Rest die size", "restDice.die", "text", {placeholder: "d6",...(d.enabled?{readonly:"readonly"}:{})})}${numberField("Rest dice available", "restDice.current")}${numberField("Rest dice maximum","restDice.max",d.enabled?{readonly:'readonly'}:{})}</div>${character.restDice.pools?.length>1?`<label class="field"><span>Rest dice to spend first</span><select data-rest-dice-pool>${character.restDice.pools.map(pool=>`<option value="${escape(pool.id)}" ${pool.id===character.restDice.selectedPool?'selected':''}>${escape(pool.label)} · ${pool.die}</option>`).join('')}</select></label><div class="rest-dice-pools">${character.restDice.pools.map(pool=>`<article class="list-card"><strong>${escape(pool.label)} · ${escape(pool.die)}</strong><p>${pool.current} / ${pool.max} available</p>${button('Spend 1','resource',`data-key="rest-pool:${escape(pool.id)}" data-delta="-1" ${pool.current?'':'disabled'}`,'button-small')}${button('Recover 1','resource',`data-key="rest-pool:${escape(pool.id)}" data-delta="1" ${pool.current===pool.max?'disabled':''}`,'button-small')}</article>`).join('')}</div>`:''}${d.enabled?`<ul class="rest-dice-breakdown">${d.restBreakdown.map(item=>`<li>${escape(item.label)}: ${signed(item.amount)}</li>`).join('')}</ul>${d.restWarnings.map(warning=>`<p class="section-note">${escape(warning)}</p>`).join('')}<details class="quiet-disclosure"><summary>Table adjustments</summary>${selectField('Rest dice base','build.health.restMode',[['level','One per character level'],['manual','Manual base override']])}${character.build.health.restMode==='manual'?numberField('Manual base rest dice','build.health.baseRestDice'):''}${numberField('Additional rest dice adjustment','build.health.restAdjustment',{min:-1000000,max:1000000})}</details>`:''}<div class="entry-actions">${button("Spend 1 rest die", "resource", 'data-key="restDice" data-delta="-1"')}${button("Recover 1 rest die", "resource", 'data-key="restDice" data-delta="1"')}</div>`;
-    const deathSaves = `<div class="death-save-tracks">${[['successes','Successes'],['failures','Failures']].map(([key,label])=>`<div class="death-save-track"><span>${label}</span><div class="death-save-dots" role="group" aria-label="Death save ${key}">${Array.from({length:d.deathSaveSlots},(_,index)=>`<button type="button" class="death-save-dot ${key==='failures'?'failure':''}" data-action="death-save-dot" data-save-kind="${key}" data-save-count="${index+1}" aria-label="${label}: ${index+1} of ${d.deathSaveSlots}" aria-pressed="${character.deathSaves[key]>index}"></button>`).join('')}</div></div>`).join('')}</div>${d.deathSaveBonus?`<p class="section-note">Death saving throw bonus ${signed(d.deathSaveBonus)}</p>`:''}`;
+    const deathSaves = `<div class="death-save-tracks">${[['successes','Successes'],['failures','Failures']].map(([key,label])=>`<div class="death-save-track"><span>${label}</span><div class="death-save-dots" role="group" aria-label="Death save ${key}">${Array.from({length:d.deathSaveSlots},(_,index)=>`<button type="button" class="death-save-dot ${key==='failures'?'failure':''}" data-action="death-save-dot" data-save-kind="${key}" data-save-count="${index+1}" aria-label="${label}: ${index+1} of ${d.deathSaveSlots}" aria-pressed="${character.deathSaves[key]>index}"></button>`).join('')}</div></div>`).join('')}</div>${d.deathSaveBonus?`<p class="section-note">Death saving throw bonus ${signed(d.deathSaveBonus)}</p>`:''}${button('Roll death save','roll',`data-roll-kind="death-save" data-label="Death saving throw" data-bonus="${d.deathSaveBonus || 0}"`,'button-small')}`;
     const conditionChips = character.conditions.length ? `<div class="condition-chips">${character.conditions.map((condition, index) => `<span class="pill">${escape(condition)}${button("×", "remove-condition", `data-index="${index}" aria-label="Remove ${escape(condition)}"`, "button-quiet button-small")}</span>`).join("")}</div>` : `<p class="section-note">No conditions recorded.</p>`;
     const defence = `<div id="armor-defence">${armorDefense(d)}</div>` + blocks + (d.enabled?`<p class="block-check">Block check <strong data-block-check>${signed(d.blockCheck)}</strong><span data-block-ability>${escape(d.gear.blockCheckAbility?.toUpperCase())}</span></p><div class="entry-actions combat-actions">${button("Start combat","start-combat",'aria-label="Roll initiative and start combat"')}${button("End combat","end-combat")}</div>`:"") + `<details class="quiet-disclosure rules-hint" data-expanded="recovery" ${expanded.has("recovery")?'open':''}><summary>Rest & recovery</summary>${d.enabled?`<div class="entry-actions rest-actions">${button("Short rest","short-rest")}${button("Long rest","long-rest")}</div>`:''}<p class="section-note">Each Block attempt is spent even if its defence check fails. Temp Block is spent before regular Block; keep the higher grant and track its expiry. Adjust Arcane Health according to the effect's rules.</p>${d.enabled?`<p class="section-note">${escape(d.hpExplanation)}. Rests recover Block and ${escape(ruleName(fatigueRules))} according to the current rules; apply other recovery from the relevant feature.</p>${numberField(fatigueRules.name, "build.health.fatigue", {max:fatigueRules.maximum})}`:""}</details>`;
     const secondary = renderQuickSpells() + `<div class="overview-secondary"><details class="panel disclosure" data-expanded="death-saves" ${expanded.has("death-saves")?'open':''}><summary>Death saves</summary>${deathSaves}</details><details class="panel disclosure" data-expanded="rest-dice" ${expanded.has("rest-dice")?'open':''}><summary>Rest dice</summary>${rest}</details></div>`;
-    byId("pane-sheet").innerHTML = `<div class="sheet-layout"><div class="main-panel">${combatStrip}<div class="vital-layout">${panel("Health", resources + quickHealth + wards, "", "health-panel")}${panel("Block & defence", defence, button("Adjust", "combat", "", "button-quiet button-small"), "defence-panel")}</div>${panel("Attacks & actions", `<div class="list" id="derived-attacks">${derivedAttacks()}</div>` + renderAttacks() + `<details class="quiet-disclosure"><summary>Known manoeuvres</summary>${textArea("Known manoeuvres", "maneuvers")}</details>`, character.attacks.length ? button("Add attack", "add-attack", "", "button-small") : "", "attacks-panel")}${secondary}${panel("Class resources", renderCustomResources(), button("Add resource", "add-resource", "", "button-small"))}${panel("Conditions", conditionChips, button("Add condition", "condition", "", "button-small"))}</div>${abilityPanel()}</div>`;
+    const blockRoll=button('Roll Block','roll',`data-roll-kind="block" ${d.gear.blockCheckAbility?`data-roll-ability="${d.gear.blockCheckAbility}"`:''} data-label="Block check" data-bonus="${d.blockCheck || 0}"`,'button-small');
+    byId("pane-sheet").innerHTML = `<div class="sheet-layout"><div class="main-panel">${combatStrip}<div class="vital-layout">${panel("Health", resources + quickHealth + wards, "", "health-panel")}${panel("Block & defence", defence+blockRoll, button("Adjust", "combat", "", "button-quiet button-small"), "defence-panel")}</div>${panel("Attacks & actions", `<div class="list" id="derived-attacks">${derivedAttacks()}</div>` + renderAttacks() + `<details class="quiet-disclosure"><summary>Known manoeuvres</summary>${textArea("Known manoeuvres", "maneuvers")}</details>`, character.attacks.length ? button("Add attack", "add-attack", "", "button-small") : "", "attacks-panel")}${secondary}${panel("Class resources", renderCustomResources(), button("Add resource", "add-resource", "", "button-small"))}${panel("Conditions", conditionChips, button("Add condition", "condition", "", "button-small"))}</div>${abilityPanel()}</div>`;
   }
 
   function referenceActions(item, list, index) {
@@ -762,15 +769,95 @@
     }
   }
 
-  function roll(label, bonus) {
+  function randomD20() {
     const random = new Uint32Array(1);
-    let face;
     if (globalThis.crypto?.getRandomValues) {
       do { crypto.getRandomValues(random); } while (random[0] >= 4294967280);
-      face = random[0] % 20 + 1;
-    } else face = Math.floor(Math.random() * 20) + 1;
-    const fatigue=Rules.fatiguePenalty(character);
-    notify(`${label} · d20 ${face} ${bonus < 0 ? "− " + Math.abs(bonus) : "+ " + bonus}${fatigue.amount?' − '+fatigue.amount+' '+fatigueRules.name:''} = ${face + bonus-fatigue.amount}${fatigue.unresolved?' · This '+fatigueRules.name+' level has no supplied penalty; apply a GM ruling.':''}`);
+      return random[0] % 20 + 1;
+    }
+    return Math.floor(Math.random() * 20) + 1;
+  }
+
+  function checkContext(context) {
+    return {...context,actor:{level:character.level,abilities:{...values().abilities}}};
+  }
+  function attackContext(attack) {
+    const entry=entries.get(attack.entryId),mode=/\(thrown\)$/.test(attack.name)?'thrown':/\brange\s+\d/i.test(attack.properties || '')?'ranged':'melee';
+    return {roll:{kind:'attack',...(attack.ability?{ability:attack.ability}:{})},attack:{mode,...(attack.inventoryId?{inventoryId:attack.inventoryId}:{}),...(entry?{entryId:attack.entryId}:{})}};
+  }
+  function contextForControl(target) {
+    if(target.dataset.abilityRoll)return {roll:{kind:'ability',ability:target.dataset.abilityRoll}};
+    if(target.dataset.saveRoll)return {roll:{kind:'save',ability:target.dataset.saveRoll}};
+    if(target.dataset.skillRoll)return {roll:{kind:'skill',skill:target.dataset.skillRoll,ability:skills[target.dataset.skillRoll]}};
+    if(target.dataset.attackIndex!==undefined)return attackContext(values().attacks[Number(target.dataset.attackIndex)]);
+    if(target.dataset.rollKind)return {roll:{kind:target.dataset.rollKind,...(target.dataset.rollAbility?{ability:target.dataset.rollAbility}:{})}};
+    return {roll:{kind:'attack'}};
+  }
+  function rulesForCheck(kind,context) {
+    const keys=kind==='damage'?['damageBonus','damageMultiplier']:['advantage','disadvantage','rollBonus'];
+    return Checks.rulesFor(character,values(),globalThis.DND_CATALOG,globalThis.DND_CHARACTER_RULES).filter(rule=>rule.scope!=='item' || !!context?.attack?.inventoryId).map(rule=>({...rule,effects:Object.fromEntries(Object.entries(rule.effects || {}).filter(([key])=>keys.includes(key)))})).filter(rule=>Object.keys(rule.effects).length);
+  }
+  function checkSources(result) {
+    const applied=result.applied.map(row=>[row.source,row.label].filter(Boolean).join(': '));
+    const pending=result.pending.map(row=>[row.source,row.label].filter(Boolean).join(': ')+' (needs '+row.fields.map(field=>Checks.fields[field]?.label || field).join(', ')+')');
+    return (applied.length?' · Applied: '+[...new Set(applied)].join('; '):'')+(pending.length?' · Unresolved: '+pending.join('; '):'');
+  }
+  function finishRoll(request,mode) {
+    const result=Checks.resolve(request.rules,request.context),rolled=Checks.d20(result,{bonus:request.bonus,mode:mode || undefined,randomFace:randomD20}),fatigue=Rules.fatiguePenalty(character);
+    const bonus=request.bonus+result.bonus;
+    const message=`${request.label} · ${rolled.mode} · d20 ${rolled.faces.join(', ')}${rolled.faces.length>1?' → '+rolled.face:''} ${bonus < 0 ? '− '+Math.abs(bonus) : '+ '+bonus}${fatigue.amount?' − '+fatigue.amount+' '+fatigueRules.name:''} = ${rolled.total-fatigue.amount}${checkSources(result)}${fatigue.unresolved?' · This '+fatigueRules.name+' level has no supplied penalty; apply a GM ruling.':''}`;
+    if(byId('editor-dialog').open)closeDialog();
+    activeCheck=null;notify(message);
+  }
+  function contextField(field,context) {
+    const definition=Checks.fields[field],value=field.split('.').reduce((value,key)=>value?.[key],context),attribute=`data-check-field="${escape(field)}"`;
+    const choices=definition.type==='boolean'?['true','false']:definition.options;
+    const suggested=[],collect=test=>{if(!test)return;if(test.field===field)suggested.push(...(Object.hasOwn(test,'equals')?[test.equals]:test.in || []));for(const child of test.all || test.any || [])collect(child);if(test.not)collect(test.not);};
+    for(const rule of activeCheck.rules)collect(rule.match);
+    const suggestions=[...new Set(suggested.filter(value=>typeof value==='string'))],inputId='check-field-'+field.replaceAll('.','-');
+    let control,extra='';
+    if(choices)control=`<select ${attribute}><option value="">Unknown</option>${choices.map(option=>`<option value="${escape(option)}" ${String(value)===String(option)?'selected':''}>${escape(definition.type==='boolean'?(option==='true'?'Yes':'No'):labelize(option))}</option>`).join('')}</select>`;
+    else {
+      control=`<input id="${inputId}" ${attribute} type="${definition.type==='number'?'number':'text'}" ${definition.type==='number'?'min="0" step="1"':''} value="${escape(Array.isArray(value)?value.length?value.join(', '):'none':value ?? '')}" placeholder="${definition.type==='string[]'?'Comma-separated, or none':'Unknown'}" ${suggestions.length && definition.type==='string'?`list="${inputId}-options"`:''}>`;
+      if(suggestions.length && definition.type==='string')extra=`<datalist id="${inputId}-options">${suggestions.map(value=>`<option value="${escape(value)}"></option>`).join('')}</datalist>`;
+      if(definition.type==='string[]')extra=`<label class="field"><span>Add ${escape((definition.label || field).toLowerCase())}</span><select data-check-suggestion="${escape(field)}"><option value="">Choose a circumstance</option>${suggestions.map(value=>`<option value="${escape(value)}">${escape(labelize(value.replaceAll('-',' ')))}</option>`).join('')}<option value="__none__">None apply</option></select></label>`;
+    }
+    return `<label class="field"><span>${escape(definition.label || field)}</span>${control}</label>${extra}`;
+  }
+  function showCheckDialog() {
+    const request=activeCheck,result=Checks.resolve(request.rules,request.context);
+    request.fields=[...new Set([...(request.fields || []),...result.fields])];
+    const mode=request.mode || '',multiplier=request.multiplier ?? '';
+    const inputs=request.fields.map(field=>contextField(field,request.context)).join('');
+    const ruling=request.kind==='roll'?`<label class="field"><span>Table ruling: roll mode</span><select id="check-mode"><option value="">Use applicable rules</option>${['normal','advantage','disadvantage'].map(value=>`<option value="${value}" ${value===mode?'selected':''}>${labelize(value)}</option>`).join('')}</select></label>`:`<label class="field"><span>Normal damage total</span><input id="check-damage" type="number" min="0" step="1" value="${request.amount ?? ''}" placeholder="Enter rolled damage and normal modifiers"></label>${result.multipliers.length>1?`<label class="field"><span>Table ruling: total multiplier</span><input id="check-multiplier" type="number" min="0" step="0.5" value="${multiplier}" placeholder="Choose the combined multiplier"></label>`:''}`;
+    openDialog(request.kind==='roll'?'Roll context: '+request.label:'Resolve damage: '+request.label,`<p class="section-note">${request.kind==='damage'?'Enter the normal damage total. The result applies before the target’s damage reductions and resistances.':'Record the relevant facts. Unknown facts remain unresolved.'}</p><div class="form-grid">${inputs}${ruling}</div><p id="check-summary" class="section-note">${escape((result.mode==='conflict'?'Opposing roll modes need a table ruling. ':'')+checkSources(result))}</p><p id="dialog-message" role="status"></p>`,button(request.kind==='roll'?(result.pending.length?'Roll with known facts':'Roll'):'Resolve damage','resolve-check','','button-primary'));
+  }
+  function updateCheckField(target) {
+    if(!activeCheck)return;
+    if(target.dataset.checkSuggestion){
+      if(!target.value)return;
+      const field=target.dataset.checkSuggestion,input=byId('check-field-'+field.replaceAll('.','-')),old=input.value.trim();
+      input.value=target.value==='__none__'?'none':[...new Set([...(old && old.toLowerCase()!=='none'?old.split(',').map(value=>value.trim()).filter(Boolean):[]),target.value])].join(', ');
+      target.value='';return updateCheckField(input);
+    }
+    if(target.dataset.checkField){
+      const field=target.dataset.checkField,definition=Checks.fields[field],parts=field.split('.'),key=parts.pop();let owner=activeCheck.context;
+      for(const part of parts)owner=owner[part] ||= {};
+      const raw=target.value.trim();
+      if(!raw)delete owner[key];
+      else owner[key]=definition.type==='boolean'?raw==='true':definition.type==='number'?Number(raw):definition.type==='string[]'?raw.toLowerCase()==='none'?[]:raw.split(',').map(value=>value.trim()).filter(Boolean):raw;
+    }else if(target.id==='check-mode')activeCheck.mode=target.value;
+    else if(target.id==='check-damage')activeCheck.amount=target.value;
+    else if(target.id==='check-multiplier')activeCheck.multiplier=target.value;
+    const result=Checks.resolve(activeCheck.rules,activeCheck.context);
+    if(result.fields.some(field=>!activeCheck.fields.includes(field)) || activeCheck.kind==='damage' && result.multipliers.length>1 && !byId('check-multiplier'))return showCheckDialog();
+    byId('check-summary').textContent=(result.mode==='conflict'?'Opposing roll modes need a table ruling. ':'')+checkSources(result);
+  }
+  function roll(label,bonus,context={roll:{kind:'ability'}}) {
+    const request={kind:'roll',label,bonus,context:checkContext(context),rules:rulesForCheck('roll',context)};
+    const result=Checks.resolve(request.rules,request.context),options=nextRollOptions;nextRollOptions=false;
+    if(result.pending.length || result.mode==='conflict' || options){activeCheck=request;showCheckDialog();}
+    else finishRoll(request);
   }
 
   function changeResource(key, delta) {
@@ -784,6 +871,24 @@
   }
 
   const actions = {
+    "roll-options"(){nextRollOptions=true;notify('Choose a roll on the sheet to set its context or roll mode.');},
+    "resolve-attack-damage"(target){
+      const attack=values().attacks[Number(target.dataset.attackIndex)];if(!attack)return;
+      const context=checkContext(attackContext(attack));activeCheck={kind:'damage',label:ruleName(attack),context,rules:rulesForCheck('damage',context)};showCheckDialog();
+    },
+    "resolve-check"(){
+      if(!activeCheck)return;
+      try{
+        if(activeCheck.kind==='roll')return finishRoll(activeCheck,activeCheck.mode);
+        const amount=Number(activeCheck.amount);
+        if(activeCheck.amount===undefined || activeCheck.amount==='' || !Number.isSafeInteger(amount) || amount<0)throw new Error('Enter a nonnegative whole normal damage total.');
+        const result=Checks.resolve(activeCheck.rules,activeCheck.context),ruling=activeCheck.multiplier;
+        const damage=Checks.damage(amount,result,ruling===undefined || ruling===''?{}:{multiplier:Number(ruling)});
+        const bonuses=damage.bonuses.map(row=>signed(row.amount)+(row.type?' '+row.type:'')).join(', ');
+        const message=`${activeCheck.label} damage · ${damage.amount}${bonuses?' + bonuses ('+bonuses+')':''} = ${damage.subtotal} × ${damage.factor} = ${damage.total} before target reductions and resistances${checkSources(result)}`;
+        activeCheck=null;closeDialog();notify(message);
+      }catch(error){notify(error.message);}
+    },
     "reload-rules"() {
       if (Wizard?.isOpen() || byId("editor-dialog").open) return notify("Finish or cancel the open editor before reloading the rules.");
       flushAndPersist();
@@ -804,7 +909,7 @@
         character=result.character;commit();render();
         const label=`${result.name}${result.level?' — level '+result.level:' — cantrip'}`;
         const row=character.spells.find(row=>row.id===target.dataset.spellId),castingAbility=globalThis.CharacterCasting.spellAbility(values(),row),modifications=globalThis.CharacterFeats?.spellModifiers(character,values(),result.entry) || {attack:0};
-        if(globalThis.CharacterCasting.spellInfo(result.entry).simpleAttack && /\bspell attack\b/i.test(result.entry.details.effect || '')) roll(label+' attack; '+result.cost,(character.combat.spellAttackOverride ?? proficiency()+State.abilityModifier(values().abilities[castingAbility] ?? 10)+character.combat.spellAttackBonus+(values().effects.spellAttack || 0))+modifications.attack);
+        if(globalThis.CharacterCasting.spellInfo(result.entry).simpleAttack && /\bspell attack\b/i.test(result.entry.details.effect || '')) roll(label+' attack; '+result.cost,(character.combat.spellAttackOverride ?? proficiency()+State.abilityModifier(values().abilities[castingAbility] ?? 10)+character.combat.spellAttackBonus+(values().effects.spellAttack || 0))+modifications.attack,{roll:{kind:'attack',...(castingAbility?{ability:castingAbility}:{})},attack:{mode:'spell',entryId:row.entryId}});
         else notify(label+' cast. '+result.cost+'. Resolve its effects from the spell rules.');
       }catch(error){notify(error.message);}
     },
@@ -839,7 +944,7 @@
       commit(); render();
       notify(key==='auto'?`Damage: ${damageResult.changes.map(c=>`${resourceNames[c.pool]} −${c.amount}`).join(', ') || 'no health lost'}.${damageResult.unabsorbed?` ${damageResult.unabsorbed} damage remains after reaching 0 HP; resolve its effects.`:''}`:resourceNames[key] + (delta < 0 ? " reduced by " : " healed by ") + actual + ".");
     },
-    "start-combat"(){character=Rules.startCombat(character);commit();render();roll('Initiative',values().initiative);},
+    "start-combat"(){character=Rules.startCombat(character);commit();render();roll('Initiative',values().initiative,{roll:{kind:'initiative',ability:'dex'}});},
     "end-combat"(){character=Rules.endCombat(character);commit();render();notify('Combat-only Block removed. Check temporary effects for their own expiry.');},
     "short-rest"(){character=Rules.rest(character,'short');commit();render();notify('Short rest: Block recovered and '+fatigueRules.name+' recovery applied. Apply feature-specific healing and recovery.');},
     "long-rest"(){character=Rules.rest(character,'long');commit();render();notify('Long rest: Block recovered and '+fatigueRules.name+(fatigueRules.longRestClears?' cleared.':' retained.')+' Apply feature-specific healing and recovery.');},
@@ -888,7 +993,7 @@
       commit(); render();
       notify(entry.name + " added to your character.");
     },
-    roll(target) { roll(target.dataset.label, Number(target.dataset.bonus)); }
+    roll(target) { roll(target.dataset.label, Number(target.dataset.bonus),contextForControl(target)); }
   };
 
   function applyInput(target, committed = false) {
@@ -938,6 +1043,7 @@
   }
 
   document.addEventListener("input", event => {
+    if(event.target.dataset.checkField!==undefined || event.target.dataset.checkSuggestion!==undefined || ['check-mode','check-damage','check-multiplier'].includes(event.target.id)){updateCheckField(event.target);return;}
     if(Wizard?.handleInput(event.target))return;
     if (event.target.id === "catalog-query") { catalogLimit = 30; renderCatalogResults(); return; }
     if (event.target.id === "health-amount") { healthAdjustment.amount = event.target.value; return; }
@@ -945,6 +1051,7 @@
     applyInput(event.target);
   });
   document.addEventListener("change", event => {
+    if(event.target.dataset.checkField!==undefined || event.target.dataset.checkSuggestion!==undefined || ['check-mode','check-damage','check-multiplier'].includes(event.target.id)){updateCheckField(event.target);return;}
     if(event.target.matches('[data-rest-dice-pool]')){const pool=character.restDice.pools.find(pool=>pool.id===event.target.value);if(pool){character.restDice.selectedPool=pool.id;character.restDice.die=pool.die;commit();render();}return;}
     if(event.target.matches('[data-casting-class]')){if(values().castings.some(item=>item.classId===event.target.value)){(character.build.casting ||= {}).classId=event.target.value;commit();render();}return;}
     const target = event.target;

@@ -4,6 +4,7 @@ from pathlib import Path
 
 import yaml
 
+from automation_sources import is_automation_source, merge_automation_sources
 from geomancy_review import DECISIONS_PATH, SNAPSHOT_DIRECTORY, apply_geomancy_review, resolve_review_builders
 from monster_themes import apply_monster_themes
 from monster_names import apply_monster_reference_names
@@ -268,7 +269,7 @@ def _compile_data(data_dir: Path) -> list[dict]:
     has_monster_themes = False
     geomancy_snapshots = []
     geomancy_decisions = None
-    automation_document = None
+    automation_documents = []
     class_document = None
     files = sorted(path for path in data_dir.rglob("*")
                    if path.is_file() and path.suffix.lower() in (".yml", ".yaml"))
@@ -282,10 +283,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
                 continue  # Validated before any source/declaration compilation.
             if path == 'rule-identities.yaml':
                 continue
-            if path == "character-automation.yaml":
-                if data is None:
-                    raise ValueError("character automation must not be empty")
-                automation_document = data
+            if is_automation_source(path):
+                automation_documents.append((path, data))
                 continue
             if path == "character-classes.yaml":
                 if data is None:
@@ -343,7 +342,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
     from rule_identities import current_registry
     current_registry().attach(sections)
     from character_automation import attach
-    attach(sections, automation_document)
+    automation_document, rule_labels = merge_automation_sources(automation_documents)
+    attach(sections, automation_document, rule_labels=rule_labels)
     from class_mechanics import attach as attach_class_profiles
     attach_class_profiles(sections, class_document)
     resolve_review_builders(sections)

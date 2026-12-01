@@ -1,0 +1,42 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - races
+  - ''
+  - Goblin
+  feature: Hopeless
+  level: 1
+  mechanics:
+    effects:
+    - add:
+        skillBonuses:
+          Intimidation: -1
+          Persuasion: -1
+          Insight: -1
+- entry:
+  - races
+  - ''
+  - Goblin
+  feature: Minor goblin traits
+  level: 1
+  group: minitrait_list
+  option: Tag along
+  mechanics:
+    effects:
+    - add:
+        skillBonuses:
+          Deception: 1
+- entry:
+  - races
+  - ''
+  - Goblin
+  feature: Minor goblin traits
+  level: 1
+  group: minitrait_list
+  option: Underling
+  mechanics:
+    effects:
+    - add:
+        restDice: 1

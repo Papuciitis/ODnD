@@ -1,0 +1,53 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - races
+  - ''
+  - Dragonborn
+  feature: Large lizard
+  level: 1
+  mechanics:
+    effects:
+    - add:
+        ac: -1
+        block: -1
+- entry:
+  - races
+  - ''
+  - Dragonborn
+  feature: Minor dragonborn traits
+  level: 1
+  group: minitrait_list
+  option: Scaled beast
+  mechanics:
+    effects:
+    - add:
+        reductions:
+          all: 1
+- entry:
+  - races
+  - ''
+  - Dragonborn
+  feature: Minor dragonborn traits
+  level: 1
+  group: minitrait_list
+  option: Dragon heart
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - races
+  - ''
+  - Dragonborn
+  feature: Minor dragonborn traits
+  level: 1
+  group: minitrait_list
+  option: Serpent eyes
+  mechanics:
+    effects:
+    - add:
+        skillBonuses:
+          Perception: 2

@@ -209,8 +209,11 @@
     }
   }
   function project(source,spec,ctx,helpers) {
-    const definition=ruleFor(source,ctx),effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[];
-    if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features};
+    const definition=ruleFor(source,ctx),effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[],contextRules=[];
+    if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules};
+    for(const rule of definition.contextRules || [])if(condition(rule.when,source,ctx,spec.values)){
+      const {when,...active}=clone(rule);contextRules.push({...active,source:source.id,sourceName:source.name});
+    }
     for(const [key,values] of Object.entries(definition.proficiencies || {}))proficiencies[key].push(...values);
     for(const item of definition.effects || [])if(condition(item.when,source,ctx,spec.values)){
       if(item.add)add(effect,item.add);
@@ -246,7 +249,7 @@
       const options=ctx.catalog.filter(section=>section.key==='feats').flatMap(section=>(section.entries || []).map(entry=>({id:entryId(section,entry),name:entry.name,details:entry.details,automation:entry.automation}))).filter(entry=>!item.noAbilityIncrease || !globalThis.CharacterFeats.grantsAbility(entry)).map(entry=>({...entry,repeatLimit:globalThis.CharacterFeats.repeatLimit(entry)}));
       features.push({id,name:item.label || 'Bonus feat from '+source.name,parent:source.name,classId:source.classId,classLevel:source.classLevel,level:source.level || 1,requiredLevel:source.level || 1,details:'',grantedBy:source.id,choices:[{id:groupId,label:item.label || 'Bonus feat',kind:'feat',count,options}]});
     }
-    return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features};
+    return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules};
   }
   function safeGrants(extraLists,grants,sources) {
     const graph=new Map(),edges=[...extraLists.map(item=>({item,target:item.targetSource || item.target?.slice(5)})),...grants.map(item=>({item,target:item.groupId}))];

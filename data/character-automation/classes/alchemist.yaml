@@ -1,0 +1,14 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - classes
+  - Base class
+  - Alchemist
+  feature: Extra rest dice
+  level: 6
+  mechanics:
+    effects:
+    - add:
+        restDice: 2

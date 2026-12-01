@@ -1,0 +1,43 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - races
+  - ''
+  - Gnome
+  feature: Minor gnome traits
+  level: 1
+  group: minitrait_list
+  option: Normalized
+  mechanics:
+    effects:
+    - add:
+        resistances:
+        - psychic
+- entry:
+  - races
+  - ''
+  - Gnome
+  feature: Minor gnome traits
+  level: 1
+  group: minitrait_list
+  option: Small and swift
+  mechanics:
+    effects:
+    - add:
+        ac: 1
+        speed: 5
+- entry:
+  - races
+  - ''
+  - Gnome
+  feature: Minor gnome traits
+  level: 1
+  group: minitrait_list
+  option: Strange senses
+  mechanics:
+    effects:
+    - add:
+        skillBonuses:
+          Perception: 1

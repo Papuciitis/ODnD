@@ -1,0 +1,109 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - classes
+  - Base class
+  - Monk
+  feature: Extra rest dice
+  level: 1
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - classes
+  - Base class
+  - Monk
+  feature: Pursuant of the ways
+  level: 1
+  group: Choose features
+  option: Dark teachings
+  mechanics:
+    effects:
+    - add:
+        reductions:
+          psychic: 1
+          necrotic: 1
+- entry:
+  - classes
+  - Base class
+  - Monk
+  feature: Pursuant of the ways
+  level: 1
+  group: Choose features
+  option: Devotion
+  mechanics:
+    effects:
+    - add:
+        abilities:
+          con: 2
+- entry:
+  - classes
+  - Base class
+  - Monk
+  feature: Pursuant of the ways
+  level: 1
+  group: Choose features
+  option: Tonal arts
+  mechanics:
+    effects:
+    - add:
+        reductions:
+          sonic: 1
+- entry:
+  - classes
+  - Base class
+  - Monk
+  feature: Pursuant of the ways
+  level: 1
+  group: Choose features
+  option: Way of wind
+  mechanics:
+    effects:
+    - add:
+        speed: 10
+- entry:
+  - classes
+  - Base class
+  - Monk
+  feature: Pursuant of the ways
+  level: 1
+  group: Choose features
+  option: Way of the mountain
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - classes
+  - Base class
+  - Monk
+  feature: Monk training
+  level: 3
+  group: Choose features
+  option: Tempered endurance
+  mechanics:
+    effects:
+    - add:
+        restDice: 2
+        hpFlat: 4
+- entry:
+  - classes
+  - Base class
+  - Monk
+  feature: Monk training
+  level: 3
+  group: Choose features
+  option: Shifting step discipline
+  mechanics:
+    effects:
+    - add:
+        equipmentRules:
+        - source: Shifting step discipline
+          when: no-armor
+          effects:
+            ac: 1
+            speed: 10
+          upgrades: []

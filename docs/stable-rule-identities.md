@@ -35,7 +35,7 @@ When renaming a feature or option, update the corresponding label in `at` and re
 
 Unique named options keep their IDs when reordered. Duplicate labels include an occurrence number: when rearranging those duplicates, update the occurrence locators to identify the intended option. Positional spell upgrades similarly need their current index locators updated after reordering. The system cannot infer which of two indistinguishable prose options an author intended to move.
 
-Explicit choice keys and option IDs already authored in `character-automation.yaml` remain permanent local identifiers. Change their labels/descriptions while keeping those keys/IDs. They do not need a second registry entry merely to repeat an existing explicit identifier.
+Explicit choice keys and option IDs authored inline or under `data/character-automation/` remain permanent local identifiers. Change their labels/descriptions while keeping those keys/IDs. They do not need a second registry entry merely to repeat an existing explicit identifier.
 
 ## Adding new content
 

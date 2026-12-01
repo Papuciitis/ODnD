@@ -252,7 +252,7 @@ def selector(value, label):
 
 
 def mechanics(value, label):
-    keys(value, {"label", "choices", "effects", "spellModifiers", "targetable", "grants", "baseGrants", "featGrants", "grantsFeat", "featRestriction", "notes", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites", "abilityIncrease", "manual"}, label)
+    keys(value, {"label", "choices", "effects", "contextRules", "spellModifiers", "targetable", "grants", "baseGrants", "featGrants", "grantsFeat", "featRestriction", "notes", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites", "abilityIncrease", "manual"}, label)
     result = deepcopy(value)
     if "manual" in result:
         text(result["manual"], label + ".manual")
@@ -586,6 +586,18 @@ def mechanics(value, label):
                 raise ValueError(f"{label}: effect references a missing condition choice")
         declared.append(row)
     result["effects"] = declared
+    from check_rules import context_rule
+    contextual = []
+    for raw in items(result.get("contextRules", []), label + ".contextRules"):
+        obj(raw, label + ".contextRule")
+        row = context_rule({key: value for key, value in raw.items() if key != "when"}, label + ".contextRule")
+        if "when" in raw:
+            row["when"] = condition(raw["when"], label + ".contextRule.when")
+            if uses_known_counts(row["when"]):
+                raise ValueError(f"{label}: known-entry counts are supported on selection controls, not context rules")
+            check_condition(row["when"])
+        contextual.append(row)
+    result["contextRules"] = contextual
     modifiers = []
     for raw in items(result.get("spellModifiers", []), label + ".spellModifiers"):
         keys(raw, {"targetChoice", "when", "attack", "save", "notes"}, label + ".spellModifier")
@@ -667,7 +679,7 @@ def mechanics(value, label):
     return result
 
 
-def attach(sections, document=None):
+def attach(sections, document=None, *, rule_labels=None):
     """Move mechanics out of readable details; attach validated sidecar declarations."""
     entries = {(section["key"], entry["group"], entry["name"]): entry
                for section in sections.values() for entry in section["entries"]}
@@ -685,7 +697,7 @@ def attach(sections, document=None):
         raise ValueError("unsupported automation version")
     seen = set()
     for index, raw in enumerate(items(document.get("rules"), "automation rules")):
-        label = f"character-automation.yaml rule {index + 1}"
+        label = rule_labels[index] if rule_labels is not None else f"character-automation.yaml rule {index + 1}"
         keys(raw, {"entry", "feature", "level", "group", "option", "mechanics"}, label)
         select = selector({key: value for key, value in raw.items() if key != "mechanics"}, label)
         identity = tuple(select.get("entry", []))
@@ -746,7 +758,7 @@ def apply(metadata, sections):
         declarations = list(entry.get("automationRules", []))
         if "automation" in entry:
             definition = entry["automation"]
-            if section in {"feats", "backgrounds"}:
+            if section in {"feats", "backgrounds", "conditions", "items", "magic-items"}:
                 declarations.insert(0, {"select": {"entry": json.loads(entry_id)}, "mechanics": definition})
             elif entry_id in owners:
                 owner = owners[entry_id]
@@ -759,6 +771,10 @@ def apply(metadata, sections):
         for declaration in declarations:
             source, _ = (declaration["resolved"], entry_id) if "resolved" in declaration else locate(declaration["select"], entry_id)
             definition = deepcopy(declaration["mechanics"])
+            if section in {"conditions", "items", "magic-items"}:
+                unsupported = {key for key, value in definition.items() if value and key not in {"contextRules", "label", "notes", "prerequisites", "targetable"}}
+                if unsupported:
+                    raise ValueError(f"automation: {section} sources currently support context rules only: {', '.join(sorted(unsupported))}")
             if "grantsFeat" in definition:
                 if source["id"] not in feature_ids | option_ids:
                     raise ValueError("automation: an existing-picker feat grant must target a feature or option")
@@ -768,7 +784,7 @@ def apply(metadata, sections):
                 raise ValueError(f"automation: duplicate declaration for {source['id']}")
             seen_sources.add(source["id"])
             pending.append((source, entry_id, definition))
-            if any(definition.get(key) for key in ("choices", "effects", "spellModifiers", "grants", "featGrants", "manual", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites")):
+            if any(definition.get(key) for key in ("choices", "effects", "contextRules", "spellModifiers", "grants", "featGrants", "manual", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites")):
                 source["automationId"] = source["id"]
                 sources[source["id"]] = definition
             status.append({"source": source["id"], "name": source["name"], "status": "manual" if definition.get("manual") else "declared"})

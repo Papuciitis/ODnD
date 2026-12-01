@@ -1,0 +1,66 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - classes
+  - Fighter archetypes
+  - Slayer
+  feature: Extra slayer trait
+  level: 11
+  mechanics:
+    baseGrants:
+    - target:
+        feature: Slayer traits
+        level: 10
+        group: Choose features
+      count: 1
+- entry:
+  - classes
+  - Fighter archetypes
+  - Guardian
+  feature: Enduring
+  level: 7
+  mechanics:
+    effects:
+    - add:
+        hpPerLevel: 3
+- entry:
+  - classes
+  - Fighter archetypes
+  - Bannerlord
+  feature: Lead into battle
+  level: 12
+  mechanics:
+    effects:
+    - add:
+        initiative: 5
+- entry:
+  - classes
+  - Fighter archetypes
+  - Champion
+  feature: Inner strength
+  level: 11
+  mechanics:
+    effects:
+    - add:
+        restDice: 3
+        hpFlat: 12
+- entry:
+  - classes
+  - Fighter archetypes
+  - Shield bearer
+  feature: Bulwark
+  level: 4
+  mechanics:
+    effects:
+    - add:
+        combatBlock: 1
+        equipmentRules:
+        - source: Bulwark
+          when: shield
+          effects:
+            ac: 1
+            strSave: 1
+            dexSave: 1
+          upgrades: []

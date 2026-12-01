@@ -1,0 +1,206 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Weight shifting
+  mechanics:
+    effects:
+    - add:
+        armorBulkReduction: 1
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Armored sprint
+  mechanics:
+    effects:
+    - add:
+        armorSlowReduction: 1
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Survival training
+  mechanics:
+    effects:
+    - add:
+        skillBonuses:
+          Nature: 1
+          Survival: 1
+          Stealth: 1
+          Perception: 1
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Conditioning
+  mechanics:
+    effects:
+    - add:
+        saveBonuses:
+          str: 1
+          dex: 1
+          con: 1
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Fortified will
+  mechanics:
+    effects:
+    - add:
+        saveBonuses:
+          wis: 2
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Pain tolerance
+  mechanics:
+    effects:
+    - add:
+        reductions:
+          all: 1
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Pack mule
+  mechanics:
+    effects:
+    - add:
+        armorBulkReduction: 1
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Charge tactics
+  mechanics:
+    effects:
+    - add:
+        speed: 10
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Sigil training
+  mechanics:
+    effects:
+    - add:
+        skillBonuses:
+          Arcana: 1
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Tactical preparation
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Armor training
+  mechanics:
+    effects:
+    - add:
+        equipmentRules:
+        - source: Armor training
+          when: armor
+          effects:
+            ac: 1
+          upgrades: []
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Heavy armor training
+  mechanics:
+    effects:
+    - add:
+        equipmentRules:
+        - source: Heavy armor training
+          when: medium-or-heavy-armor
+          effects:
+            armorBlock: 1
+          upgrades: []
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Defensive training
+  mechanics:
+    effects:
+    - add:
+        equipmentRules:
+        - source: Defensive training
+          when: shield
+          effects:
+            blockCheck: 2
+          upgrades: []
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  feature: Fighting skills
+  level: 1
+  group: Choose features
+  option: Self defense training
+  mechanics:
+    effects:
+    - add:
+        equipmentRules:
+        - source: Self defense training
+          when: no-weapons-or-shield
+          effects:
+            ac: 1
+            blockCheck: 1
+        - source: Self defense training
+          when: weapons-or-shield
+          effects:
+            combatBlock: 1

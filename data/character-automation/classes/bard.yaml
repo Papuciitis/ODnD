@@ -1,0 +1,98 @@
+# Character mechanics; see docs/character-automation.md.
+# Choice keys and option IDs are persistent save identifiers; do not rename them.
+version: 1
+rules:
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Bardic traits
+  level: 2
+  group: Choose features
+  option: Deep past
+  mechanics:
+    choices:
+    - key: targets
+      label: Owned list to extend
+      type: upgrade-target
+      count: 1
+      targetMode: ancestry-or-feat
+    grants:
+    - from: targets
+      count: 1
+      ownerKey: source
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Extra bardic trait
+  level: 3
+  mechanics:
+    baseGrants:
+    - target:
+        feature: Bardic traits
+        level: 2
+        group: Choose features
+      count: 1
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Bardic traits
+  level: 2
+  group: Choose features
+  option: Presence
+  mechanics:
+    effects:
+    - add:
+        restDice: 1
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Bardic traits
+  level: 2
+  group: Choose features
+  option: The unbearable weight of massive talent
+  mechanics:
+    effects:
+    - add:
+        hpFlat: -1
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Bardic traits
+  level: 2
+  group: Choose features
+  option: Will eat anything
+  mechanics:
+    effects:
+    - add:
+        hpFlat: 2
+- entry:
+  - classes
+  - Base class
+  - Bard
+  feature: Bardic traits
+  level: 2
+  group: Choose features
+  option: Martial skill
+  mechanics:
+    effects:
+    - add:
+        equipmentRules:
+        - source: Martial skill
+          when: light-or-no-armor
+          effects:
+            combatBlock: 1
+          upgrades: []
+    - target: weaponGroups
+      choice: weapon-groups
+    choices:
+    - key: weapon-groups
+      label: Weapon group
+      type: weapon-group
+      groupSource: profile
+      weaponTypes:
+      - martial

@@ -1,0 +1,180 @@
+# Shared mechanics; no content-name runtime handlers.
+version: 1
+rules:
+- entry:
+  - conditions
+  - disadvantage conditions
+  - Weakened
+  mechanics:
+    contextRules:
+    - label: 'Weakened: disadvantage'
+      match:
+        field: roll.kind
+        equals: attack
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - disadvantage conditions
+  - Off-balance
+  mechanics:
+    contextRules:
+    - label: 'Off-balance: disadvantage'
+      match:
+        field: roll.kind
+        equals: block
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - disadvantage conditions
+  - Disoriented
+  mechanics:
+    contextRules:
+    - label: 'Disoriented: disadvantage'
+      match:
+        field: roll.kind
+        in:
+        - attack
+        - block
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - disadvantage conditions
+  - Sickened
+  mechanics:
+    contextRules:
+    - label: 'Sickened: disadvantage'
+      match:
+        all:
+        - field: roll.kind
+          in:
+          - skill
+          - save
+        - field: roll.ability
+          in:
+          - str
+          - dex
+          - con
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - disadvantage conditions
+  - Confused
+  mechanics:
+    contextRules:
+    - label: 'Confused: disadvantage'
+      match:
+        all:
+        - field: roll.kind
+          in:
+          - skill
+          - save
+        - &id001
+          field: roll.ability
+          in:
+          - int
+          - wis
+          - cha
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - disadvantage conditions
+  - Poisoned
+  mechanics:
+    contextRules:
+    - label: 'Poisoned: disadvantage'
+      match:
+        field: roll.kind
+        in:
+        - skill
+        - save
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - disadvantage conditions
+  - Intoxicated
+  mechanics:
+    contextRules:
+    - label: 'Intoxicated: disadvantage'
+      match:
+        field: roll.kind
+        in:
+        - ability
+        - skill
+        - save
+        - attack
+        - initiative
+        - block
+        - death-save
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - combat conditions
+  - distracted
+  mechanics:
+    contextRules:
+    - label: 'distracted: disadvantage'
+      match:
+        all:
+        - field: roll.kind
+          in:
+          - skill
+          - save
+        - *id001
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - other conditions
+  - Prone
+  mechanics:
+    contextRules:
+    - label: 'Prone: disadvantage'
+      match:
+        all:
+        - field: roll.kind
+          equals: attack
+        - field: attack.mode
+          equals: melee
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - other conditions
+  - Soaked
+  mechanics:
+    contextRules:
+    - label: 'Soaked: disadvantage'
+      match:
+        all:
+        - field: roll.kind
+          equals: save
+        - field: roll.tags
+          in:
+          - cold-damage-effect
+          - lightning-damage-effect
+      effects:
+        disadvantage: true
+- entry:
+  - conditions
+  - enchantment effect conditions
+  - clarity
+  mechanics:
+    contextRules:
+    - label: 'Clarity: mental saves and Block'
+      match:
+        any:
+        - field: roll.kind
+          equals: block
+        - all:
+          - field: roll.kind
+            equals: save
+          - *id001
+      effects:
+        advantage: true

@@ -142,6 +142,15 @@ class BuildTests(unittest.TestCase):
         self.assertIn("index.html", Assets(sheet.read_text(encoding="utf-8")).links)
         self.assertTrue((self.output / ".nojekyll").exists())
 
+    def test_context_resolver_precedes_sheet_in_modular_and_portable_entry_points(self):
+        html = (self.output / 'character.html').read_text(encoding='utf-8')
+        assets = Assets(html).external
+        checks = next(index for index, asset in enumerate(assets) if 'character-checks.' in asset)
+        sheet = next(index for index, asset in enumerate(assets) if re.search(r'/character\.[a-f0-9]+\.js$', asset))
+        self.assertLess(checks, sheet)
+        portable = (self.output / 'offline/character.html').read_text(encoding='utf-8')
+        self.assertLess(portable.index('globalThis.CharacterChecks='), portable.index('const Checks = globalThis.CharacterChecks;'))
+
 
 if __name__ == "__main__":
     unittest.main()
