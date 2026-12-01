@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-01 - Recover stale rule links and preserve open work
+
+- Missing old section or builder files now trigger one fresh catalog lookup and a bounded retry when the loaded rules and browser code remain compatible. This addresses pending spell reviews failing after a deployment while Try again kept using the old URL.
+- When a reload is required, the reader and sheet show Reload latest rules. Existing definitions, local editor overrides and character spending stay in place until the update is chosen. Open builder/editor drafts remain open; ordinary sheet edits are saved before reloading, and failed device saves require a backup.
+- Hosted tabs check for updates when revisited, at most once per minute. The sheet also offers More → Check for rule updates. Portable pages keep their bundled rules without update requests. Browser-code-only deployments now change the catalog fingerprint too.
+
 ## 2026-12-01 - Class casting and training defined in YAML
 
 - Moved the six existing casting systems and all twelve base classes' reduced multiclass training into validated profiles. Slot and spell counts reference their current source tables; extending those tables updates supported casting levels.

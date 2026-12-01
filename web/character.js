@@ -11,11 +11,13 @@
       const [metadata] = await Promise.all([loader.loadBuilder(), ...["classes", "races", "items", "feats", "backgrounds"].map(key => loader.loadSection(key))]);
       globalThis.DND_CHARACTER_RULES = metadata;
       globalThis.DND_RULES_VERSION = loader.version;
+      loader.pinVersion?.();
     } catch (error) {
       const main = document.querySelector(".sheet-shell");
       main.inert = false;
-      main.innerHTML = '<section class="panel"><h1>Character rules could not load</h1><p id="load-error"></p><p><a class="button" href="character.html">Retry</a> <a class="button" href="offline/character.html">Open portable copy</a></p></section>';
+      main.innerHTML = '<section class="panel"><h1>Character rules could not load</h1><p id="load-error"></p><p><a id="retry-rules" class="button" href="character.html">Retry</a> <a class="button" href="offline/character.html">Open portable copy</a></p></section>';
       document.getElementById("load-error").textContent = error.message;
+      if (error.code === "RULES_UPDATED") document.getElementById("retry-rules").textContent = "Reload latest rules";
       return;
     }
     document.getElementById("save-status").textContent = "Autosaves on this device";
@@ -61,7 +63,7 @@
       refreshCatalog();
       notify("Rules loaded.");
       if (!dialogRequest || generation === dialogGeneration) return continuation();
-    }).catch(error => notify(error.message + " Try the action again to retry."));
+    }).catch(error => notify(error.message + (error.code === "RULES_UPDATED" ? " Use Reload latest rules when ready." : " Try the action again to retry.")));
   }
   function referenceSections(characters) {
     const keys = new Set();
@@ -105,6 +107,10 @@
       if(isNew)library.push(character);
       healthAdjustment.pool="auto";commit();byId("editor-dialog").close();render();
     }});
+  loader?.onUpdate?.(() => {
+    const notice = byId("rules-update");
+    if (notice) notice.hidden = false;
+  });
 
   function notify(message) {
     byId("toast").textContent = message;
@@ -781,6 +787,17 @@
   }
 
   const actions = {
+    "reload-rules"() {
+      if (Wizard?.isOpen() || byId("editor-dialog").open) return notify("Finish or cancel the open editor before reloading the rules.");
+      flushAndPersist();
+      if (dirty || !storageAvailable) return notify("Save a backup of your character before reloading; device saving is unavailable.");
+      location.reload();
+    },
+    async "check-rules"() {
+      if (!loader?.checkForUpdates || loader.portable) return notify("These rules are bundled with this page. Rebuild or open the published site for updates.");
+      try { if (!await loader.checkForUpdates()) notify("These rules are up to date."); }
+      catch { notify("Could not check for rule updates. Check your connection and try again."); }
+    },
     "death-save-dot"(target){const key=target.dataset.saveKind,count=Number(target.dataset.saveCount);if(['successes','failures'].includes(key)&&Number.isInteger(count)&&count>=1&&count<=values().deathSaveSlots){character.deathSaves[key]=character.deathSaves[key]===count?count-1:count;commit();render();}},
     "cast-known-spell"(target){
       try {

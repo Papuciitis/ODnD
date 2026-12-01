@@ -6,7 +6,9 @@ import json
 import re
 import tempfile
 import unittest
+from unittest.mock import patch
 
+import build as builder
 from build import build
 
 
@@ -68,6 +70,7 @@ class BuildTests(unittest.TestCase):
     def test_manifest_sections_are_separate_and_builder_metadata_is_not_a_section(self):
         manifest = json.loads((self.output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
         self.assertRegex(manifest["version"], r"^catalog-[a-f0-9]{12}$")
+        self.assertRegex(manifest["clientVersion"], r"^client-[a-f0-9]{12}$")
         self.assertLess((self.output / "data/catalog-manifest.json").stat().st_size, 5000)
         self.assertIn("monsters", [s["key"] for s in manifest["sections"]])
         for summary in manifest["sections"]:
@@ -79,6 +82,28 @@ class BuildTests(unittest.TestCase):
         portable = (self.output / "data/portable-catalog.js").read_text(encoding="utf-8")
         self.assertIn("globalThis.DND_CATALOG=", portable)
         self.assertNotIn("<script>", portable)
+
+    def test_browser_only_changes_update_the_catalog_fingerprint_without_changing_rules_payloads(self):
+        original = json.loads((self.output / 'data/catalog-manifest.json').read_text(encoding='utf-8'))
+        output = self.output / 'changed-client'
+        with patch('build.browser_version', return_value='client-changed'):
+            build(output)
+        changed = json.loads((output / 'data/catalog-manifest.json').read_text(encoding='utf-8'))
+        self.assertNotEqual(original['version'], changed['version'])
+        self.assertEqual(changed['clientVersion'], 'client-changed')
+        self.assertEqual(original['builder'], changed['builder'])
+        self.assertEqual(original['sections'], changed['sections'])
+
+    def test_client_fingerprint_follows_browser_sources_and_ignores_non_runtime_notes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            web = Path(directory)
+            script = web / 'catalog-loader.js'
+            script.write_text('old browser code', encoding='utf-8')
+            old = builder.browser_version(web)
+            (web / 'notes.md').write_text('editorial note', encoding='utf-8')
+            self.assertEqual(old, builder.browser_version(web))
+            script.write_text('new browser code', encoding='utf-8')
+            self.assertNotEqual(old, builder.browser_version(web))
 
     def test_portable_pages_are_self_contained_and_share_the_rules_fingerprint(self):
         versions = []

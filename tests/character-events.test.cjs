@@ -56,6 +56,12 @@ function boot(options={}){
    async loadBuilder(){requests.push('builder');return {};},
    async loadSection(key){requests.push(key);if(options.delay)await options.delay(key);const section=sections.find(item=>item.key===key);section.entries=catalog.find(item=>item.key===key).entries;loaded.add(key);return section;}};
  }
+ if(options.updates){
+  context.location={reloads:0,reload(){this.reloads++;}};
+  context.DndCatalog={ready:Promise.resolve(catalog),version:'test-rules',isLoaded:()=>true,
+   async loadSection(key){return catalog.find(section=>section.key===key);},
+   async loadBuilder(){return options.metadata||{};},pinVersion(){this.pinned=true;},onUpdate(listener){this.announceUpdate=listener;}};
+ }
  const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
  const q=(selector)=>{const n=document.querySelector(selector);assert(n,'missing control '+selector);return n;};
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
@@ -63,6 +69,33 @@ function boot(options={}){
  function flush(){for(const [k,t] of [...timers])if(t.ms<=500){timers.delete(k);t.fn();}}
  return {q,field,action,fire,set,flush,downloads,document,context,requests};
 }
+
+test('rules updates pin the sheet and save ordinary pending edits before an explicit reload',async()=>{
+ storage.clear();const h=boot({updates:true});await delay(0);
+ assert.equal(h.context.DndCatalog.pinned,true);
+ h.set(h.field('name'),'Saved before rule update',false);
+ h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
+ assert.equal(h.q('#rules-update').hidden,false);assert.equal(h.context.location.reloads,0);
+ h.action('reload-rules').click();assert.equal(h.context.location.reloads,1);assert.equal(saved().characters[0].name,'Saved before rule update');
+});
+
+test('an announced rules update keeps an unfinished builder draft open until saved or cancelled',async()=>{
+ storage.clear();const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
+ const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),h=boot({updates:true,metadata});await delay(0);
+ h.action('new').click();h.set(h.q('[data-builder-path="name"]'),'Unfinished builder draft',false);
+ const before=storage.get(key);h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});h.action('reload-rules').click();
+ assert.equal(h.context.location.reloads,0);assert.equal(h.q('#editor-dialog').open,true);assert.equal(h.q('[data-builder-path="name"]').value,'Unfinished builder draft');
+ assert.equal(storage.get(key),before);assert.match(h.q('#toast').textContent,/finish|save|cancel|close/i);
+ h.action('builder-cancel').click();h.action('reload-rules').click();assert.equal(h.context.location.reloads,1);
+});
+
+test('rules reload is blocked when a pending character edit cannot be stored',async()=>{
+ storage.clear();const h=boot({updates:true});await delay(0);const before=storage.get(key);
+ h.set(h.field('name'),'Retain this unsaved character',false);h.context.localStorage.setItem=()=>{throw new Error('Quota exceeded');};
+ h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});h.action('reload-rules').click();
+ assert.equal(h.context.location.reloads,0);assert.equal(storage.get(key),before);assert.equal(h.field('name').value,'Retain this unsaved character');
+ assert.match(h.q('#toast').textContent,/backup/i);
+});
 
 test('breastplate AC and its visible Bulk explanation update on equip, ability changes and reload',()=>{
  storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);

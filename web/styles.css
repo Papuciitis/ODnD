@@ -667,3 +667,18 @@ td p + p { margin-top: .4rem !important; }
 }
 
 .site-records { padding-block: 1rem; font-size: .9rem; }
+
+/* Keep rule updates visible without replacing the open page or its editors. */
+.rules-update {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .8rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+}
+.rules-update p { margin: 0; }
+.rules-update[hidden] { display: none; }

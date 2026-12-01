@@ -36,6 +36,29 @@
   ];
   let initialized = false;
   let initializing;
+  const dirtyForms = new Set();
+  document.addEventListener("input", event => {
+    for (const form of dirtyForms) if (!form.isConnected) dirtyForms.delete(form);
+    const form = event.target.closest("form");
+    if (form && form.id !== "search-form" && !form.matches(".filters")) dirtyForms.add(form);
+  });
+  function reloadRules(message) {
+    if ([...dirtyForms].some(form => form.isConnected && (!form.closest("details") || form.closest("details").open))) {
+      if (message) message.textContent = "Save your editor changes or close the editor before reloading the rules.";
+      return;
+    }
+    location.reload();
+  }
+  catalog.onUpdate?.(() => {
+    const host = byId("rules-update");
+    if (!host) return;
+    const message = el("p", "", "New rules are available. Reload when you are ready to use them.");
+    const reload = el("button", "button-link", "Reload latest rules");
+    reload.type = "button";
+    reload.addEventListener("click", () => reloadRules(message));
+    host.replaceChildren(message, reload);
+    host.hidden = false;
+  });
 
   function el(tag, className, content) {
     const node = document.createElement(tag);
@@ -1152,14 +1175,16 @@
     crumbs([]);
     reader.append(heading(title), el("p", "state-message", "Loading rules…"));
   }
-  function loadError(section) {
+  function loadError(section, error) {
     reader.replaceChildren();
     reader.className = "";
     crumbs([]);
-    reader.append(heading("Rules unavailable"), el("p", "state-message", "We could not load " + (section?.title || "the compendium") + ". Check your connection and try again."));
-    const retry = el("button", "button-link", initialized ? "Try again" : "Reload compendium");
+    const updated = error?.code === "RULES_UPDATED";
+    const message = el("p", "state-message", updated ? "New rules are available. Reload to use the latest compendium." : "We could not load " + (section?.title || "the compendium") + ". Check your connection and try again.");
+    reader.append(heading(updated ? "Rules updated" : "Rules unavailable"), message);
+    const retry = el("button", "button-link", updated ? "Reload latest rules" : initialized ? "Try again" : "Reload compendium");
     retry.type = "button";
-    retry.addEventListener("click", () => initialized ? draw() : location.reload());
+    retry.addEventListener("click", () => updated ? reloadRules(message) : initialized ? draw() : location.reload());
     reader.append(retry);
     if (location.protocol === "file:") {
       const message = el("p", "state-message", "For browsing downloaded files, use the ");
@@ -1217,7 +1242,7 @@
       }
     } catch (error) {
       if (version !== drawVersion) return false;
-      loadError(section);
+      loadError(section, error);
     } finally {
       if (version === drawVersion) reader.setAttribute("aria-busy", "false");
     }

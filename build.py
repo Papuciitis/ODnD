@@ -65,6 +65,12 @@ def hashed_file(output_dir, folder, stem, suffix, content):
     return relative
 
 
+def browser_version(web):
+    sources = ''.join(path.name + '\0' + path.read_text(encoding='utf-8')
+                      for path in sorted(web.iterdir()) if path.suffix in {'.js', '.html'})
+    return 'client-' + hashlib.sha256(sources.encode('utf-8')).hexdigest()[:12]
+
+
 def patch_notes_html():
     """Render the project's headings, paragraphs and flat release-note lists."""
     result, in_list = [], False
@@ -108,7 +114,8 @@ def build(output_dir):
     mechanics = mechanics.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     effects = "".join((ROOT / "web" / name).read_text(encoding="utf-8") for name in
                       ("character-effects.js", "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-automation.js", "character-feats.js", "character-rules.js"))
-    rules_version = "catalog-" + hashlib.sha256((payload + mechanics + effects).encode("utf-8")).hexdigest()[:12]
+    client_version = browser_version(ROOT / 'web')
+    rules_version = "catalog-" + hashlib.sha256((payload + mechanics + effects + client_version).encode("utf-8")).hexdigest()[:12]
     catalog_script = (
         f"<script>globalThis.DND_CATALOG={payload};\n"
         f"globalThis.DND_RULES_VERSION='{rules_version}';\n"
@@ -117,7 +124,7 @@ def build(output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     # Loaded only on file: URLs, keeping old localStorage locations usable.
     write_page(output_dir / "data/portable-catalog.js", catalog_script.removeprefix("<script>").removesuffix("</script>"))
-    manifest = {"version": rules_version, "sections": [], "builder": hashed_file(
+    manifest = {"version": rules_version, "clientVersion": client_version, "sections": [], "builder": hashed_file(
         output_dir, "data", "character-rules", "json", mechanics)}
     for section in sections:
         manifest["sections"].append({"key": section["key"], "title": section["title"],

@@ -38,12 +38,17 @@
             <button class="button button-quiet button-small" type="button" data-action="new">New character</button>
             <button class="button button-small" type="button" data-action="export">Save backup</button>
             <button class="button button-small" type="button" data-action="import">Load backup</button>
+            <button class="button button-small" type="button" data-action="check-rules">Check for rule updates</button>
           </div>
         </details>
       </div>
     </div>
   </header>
   <main class="sheet-shell">
+    <aside id="rules-update" class="rules-update" role="status" hidden>
+      <p>New rules are available. Your current character and open edits have been kept.</p>
+      <button class="button button-small" type="button" data-action="reload-rules">Reload latest rules</button>
+    </aside>
     <header class="character-banner">
       <div class="character-title">
         <label class="sr-only" for="character-name">Character name</label>

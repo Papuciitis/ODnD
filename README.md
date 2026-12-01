@@ -12,6 +12,8 @@ Double-click **Open-Vara-DnD.cmd** in the repository folder. It builds the site 
 
 The root pages work both on a website and directly from disk. Over HTTP they request external assets and JSON data by section. On a local file URL, the loader includes `site/data/portable-catalog.js` instead, without fetching JSON or moving the page. Optional standalone copies at `site/offline/index.html` and `site/offline/character.html` embed their rules and assets; keep those two pages together when sharing them separately.
 
+Hosted pages recover stale section URLs after deployment when their loaded rules remain compatible. Otherwise they offer **Reload latest rules**, preserving open work until you choose to update. The sheet saves pending edits first and keeps unfinished builders open. See [Catalog updates](docs/catalog-updates.md) for recovery limits and portable-page behavior.
+
 The launcher reuses the repository's `.venv` when available. On the first run it creates that environment with Python 3.12 or newer and installs the pinned dependencies in `requirements.txt`; dependency installation needs internet access. It tries the Python launcher (`py -3.12`, then `py -3` for a newer version), then Python on PATH, then the Codex bundled Python runtime under your user profile. Microsoft Store `WindowsApps` aliases are skipped. If Python is missing, install it from [python.org](https://www.python.org/downloads/windows/) with the Python launcher or PATH option enabled, then retry. An error leaves the launcher window open with the reason.
 
 To validate a build without opening a browser, run from PowerShell:

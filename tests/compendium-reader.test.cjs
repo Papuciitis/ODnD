@@ -69,7 +69,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
   }
   document = new Node('document');
-  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['search-form','form'], ['skip','a']]) { const node = new Node(tag); node.id = id; document.append(node); }
+  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a']]) { const node = new Node(tag); node.id = id; document.append(node); }
   document.getElementById = id => document.querySelector('#' + id);
   document.createElement = tag => new Node(tag);
   document.createDocumentFragment = () => new Node('#fragment');
@@ -77,11 +77,12 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   document.activeElement = document;
   document.body = document;
   const window = new Node('window'); window.scrollTo = () => {};
-  const location = {hash: initial};
+  const location = {hash: initial,reloads:0,reload(){this.reloads++;}};
   const sections = Object.entries(data).map(([key, entries]) => ({key, title: key[0].toUpperCase() + key.slice(1), count: entries.length, entries: []}));
   const calls = [];
   const loaded = new Set();
   const loader = {
+    onUpdate(listener){this.announceUpdate=listener;},
     ready: options.ready ? options.ready.then(() => sections) : Promise.resolve(sections),
     async loadSection(key) { calls.push(key); if (options.load) await options.load(key); const section = sections.find(s => s.key === key); section.entries = data[key]; loaded.add(key); return section; },
     async loadAll() { await Promise.all(sections.filter(s => !loaded.has(s.key)).map(s => loader.loadSection(s.key))); return sections; }
@@ -102,7 +103,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
   vm.runInContext(source, context, {filename: 'app.js'});
   const reader = document.getElementById('reader');
-  return {document, reader, calls, sections, downloads, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
+  return {context, document, reader, calls, sections, downloads, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
@@ -551,6 +552,31 @@ test('failed section requests show retry and retry the current route', async () 
   const retry = h.reader.querySelector('button'); assert(retry); assert.match(retry.textContent, /retry|try again/i);
   fail = false; retry.click(); await settle();
   assert.equal(h.reader.querySelectorAll('.result-name').length, 12);
+});
+
+test('a stale version offers reload instead of repeating an obsolete section request',async()=>{
+  const error=Object.assign(new Error('New rules are available.'),{code:'RULES_UPDATED'});
+  const h=boot({classes:classData},'#section=classes',{load:()=>{throw error;}});await settle();
+  assert.match(h.reader.textContent,/new rules|updated/i);
+  const reload=h.reader.querySelector('button');assert.match(reload.textContent,/reload.*rules/i);
+  reload.click();assert.equal(h.context.location.reloads,1);assert.equal(h.calls.length,1);
+});
+
+test('an update notice preserves an editor draft and requires it to be saved or closed before reload',async()=>{
+  const h=boot({classes:classData});await h.route('#section=classes');
+  const editor=h.document.createElement('details'),form=h.document.createElement('form'),input=h.document.createElement('input');editor.open=true;form.append(input);editor.append(form);h.reader.append(editor);input.value='Unfinished edit';
+  h.document.dispatch('input',{target:input});
+  h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
+  const notice=h.document.getElementById('rules-update');assert.equal(notice.hidden,false);assert.equal(input.value,'Unfinished edit');
+  notice.querySelector('button').click();assert.equal(h.context.location.reloads,0);assert.match(notice.textContent,/save|cancel|close/i);
+  editor.open=false;notice.querySelector('button').click();assert.equal(h.context.location.reloads,1);
+});
+
+test('ordinary reader search and filters do not block an explicit rules reload',async()=>{
+  const h=boot({classes:classData});await h.route('#section=classes');
+  const form=h.document.createElement('form'),input=h.document.createElement('input');form.className='filters';form.append(input);h.reader.append(form);
+  h.document.dispatch('input',{target:input});h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
+  h.document.getElementById('rules-update').querySelector('button').click();assert.equal(h.context.location.reloads,1);
 });
 
 test('summon picker reads canonical monsters on demand and navigates cards', async () => {
