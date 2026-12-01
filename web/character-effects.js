@@ -324,8 +324,6 @@
   always("Brigand", "Notoriety", {skillBonuses: {Deception: -1, Intimidation: 1, "Sleight of Hand": 1, Athletics: 1, Stealth: 1}});
   always("Warmage", "Power training", {restDice: 1});
 
-  function benefitOptions() { return null; }
-
   function restDice(character,derived) {
     if(!derived.enabled)return {maximum:character.restDice.max,breakdown:[{label:'Manual maximum',amount:character.restDice.max}],deathSaveDelta:0,hpDelta:0,occultExtra:0,deathSaveBonus:0};
     const health=character.build.health,base=health.restMode==='manual'?health.baseRestDice:character.level;
@@ -390,7 +388,7 @@
   }
 
   globalThis.CharacterEffects = Object.freeze({
-    restDice,benefitOptions,
+    restDice,
     lookup(parentName, featureName, optionName = "") {
       const result = registry.get(key(parentName, featureName, optionName));
       return result ? JSON.parse(JSON.stringify(result)) : {};

@@ -164,6 +164,194 @@ entries:
   - heading: 3rd archetype
     body: At 10th level, choose your 3rd archetype
 # https://sites.google.com/view/dnd5plus/home/classes/bard-x/fool
+  automation_rules:
+  - feature: Bardic traits
+    level: 2
+    group: Choose features
+    option: Deep past
+    mechanics:
+      choices:
+      - key: additional-ability
+        label: Owned source list and additional ability
+        type: text
+        optional: true
+      notes:
+      - Record the corresponding source you possess and the additional list ability, or keep this decision
+        in your own notes. Resolve its benefits from the printed rules.
+  - feature: Extra bardic trait
+    level: 3
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Bardic traits
+          level: 2
+          group: Choose features
+        count: 1
+  - feature: Bardic traits
+    level: 2
+    group: Choose features
+    option: Presence
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Bardic traits
+    level: 2
+    group: Choose features
+    option: The unbearable weight of massive talent
+    mechanics:
+      effects:
+      - add:
+          hpFlat: -1
+  - feature: Bardic traits
+    level: 2
+    group: Choose features
+    option: Will eat anything
+    mechanics:
+      effects:
+      - add:
+          hpFlat: 2
+  - feature: Bardic traits
+    level: 2
+    group: Choose features
+    option: Martial skill
+    mechanics:
+      effects:
+      - add:
+          equipmentRules:
+          - source: Martial skill
+            when: light-or-no-armor
+            effects:
+              combatBlock: 1
+            upgrades: []
+      - target: weaponGroups
+        choice: weapon-groups
+      choices:
+      - key: weapon-groups
+        label: Weapon group
+        type: weapon-group
+        groupSource: profile
+        weaponTypes:
+        - martial
+  - feature: Bardic traits
+    level: 2
+    group: Choose features
+    option: Expertise
+    mechanics:
+      choices:
+      - key: expertise
+        label: Skill already proficient at this grant
+        type: skill
+        rankAtLeast: 1
+        satisfiedBy:
+        - expert-tool
+      - key: expert-tool
+        label: Or a proficient instrument, game set or tool
+        type: text
+        optional: true
+        when:
+          not:
+            choice: expertise
+            minimumSelected: 1
+      effects:
+      - target: skills
+        choice: expertise
+        amount: 2
+      - target: proficiencies.tools
+        choice: expert-tool
+        suffix: ' (expertise)'
+  - feature: Bardic traits
+    level: 2
+    group: Choose features
+    option: Magical aptitude
+    mechanics:
+      choices:
+      - key: learn-cantrip
+        label: Granted cantrip
+        type: spell
+        level: 0
+        traditions:
+        - arcane
+        - mystic
+        - oath
+        - occult
+        grantSpell:
+          ability: cha
+          resource: manual
+      effects:
+      - add:
+          skillBonuses:
+            Arcana: 1
+  - feature: Bardic traits
+    level: 2
+    group: Choose features
+    option: Persona insight
+    mechanics:
+      choices:
+      - key: learn-cantrip
+        label: Mystic cantrip
+        type: spell
+        level: 0
+        traditions:
+        - mystic
+        when:
+          skill: Insight
+          rank: 2
+        grantSpell:
+          ability: cha
+          resource: manual
+      effects:
+      - add:
+          skills:
+            Insight: 1
+        when:
+          not:
+            skill: Insight
+            rank: 1
+      - add:
+          skills:
+            Insight: 2
+        when:
+          all:
+          - skill: Insight
+            rank: 1
+          - not:
+              skill: Insight
+              rank: 2
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor
+      skills: 1
+      instrument: true
+      skillOptions: all
+    recurringChoices:
+    - feature: Inspiration dice upgrade
+      perLevel: 0
+      improvementFeature: Ability score improvement
+    casting:
+      mode: rest-dice
+      tradition: any
+      sourceHeadings:
+      - Class progression
+      - Magical talent
+      warnings:
+      - Feature and archetype casting reserves and increases to talent spells known require manual tracking.
+      abilities:
+      - cha
+      recovery: []
+      maxCastLevelRule:
+        basis: characterLevel
+        divisor: 2
+        rounding: up
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      progressionTable: Class progression
+      knownSpells:
+        table: Class progression
+        column: Talent spells
+      restDicePerLevel: 1
 - name: Fool
   group: Bard archetypes
   sections:
@@ -386,6 +574,16 @@ entries:
       of bardic inspiration a benefit of your choice that you could get yourself by exhausting the impression of that memory
       mark.
 # https://sites.google.com/view/dnd5plus/home/classes/bard-x/muse-whisperer
+  automation_rules:
+  - feature: Extra empath trait
+    level: 9
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Empath traits
+          level: 4
+          group: Choose features
+        count: 1
 - name: Muse caller
   group: Bard archetypes
   also_known_as: Muse-whisperer

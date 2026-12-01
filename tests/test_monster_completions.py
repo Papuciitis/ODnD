@@ -4,6 +4,7 @@ import hashlib
 import json
 import unittest
 import yaml
+from catalog_expectations import authored_monster_records
 
 ROOT=Path(__file__).resolve().parents[1]
 ORIGINAL_HASHES={'raised undead': '87fb05023c26b54c0110254f75b2e347ad4d6a8457101d475af27de8c1863f80', 'undead warrior': '4e5a5d6bd3ac968c7d1a8ac6ba961f917f75cc881118f2e88ba5fa054b157d23', 'False wisp': '9779627e082032dcf3c53c46d3016ed28d50034487b53b10c3431f1451abb413', 'greater wind elemental': 'c46cdf91a99b849aef78d7926e511d212b59b106b17174877a43afe4be22f255'}
@@ -11,11 +12,14 @@ ORIGINAL_HASHES={'raised undead': '87fb05023c26b54c0110254f75b2e347ad4d6a8457101
 class MonsterCompletionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.document=yaml.safe_load((ROOT/'data/monsters.yaml').read_text(encoding='utf-8'))
-        cls.by_name={entry['name']:entry for entry in cls.document['entries']}
+        cls.entries=[entry for source,entry in authored_monster_records(ROOT/'data')
+                     if entry['group']=='Workbook reference creatures'
+                     and entry.get('source_ref','').startswith('dnd spreadsheet.xlsx / creatures!')]
+        cls.by_name={entry['name']:entry for entry in cls.entries}
 
     def test_filled_fields_preserve_all_preexisting_values_and_source_identities(self):
-        self.assertEqual(len(self.document['entries']),20)
+        self.assertEqual(len(self.entries),20)
+        self.assertEqual(len(self.by_name),len(self.entries))
         for name,expected in ORIGINAL_HASHES.items():
             entry=dict(self.by_name[name])
             completion=entry.pop('source_completion')

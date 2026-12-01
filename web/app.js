@@ -834,7 +834,7 @@
   const statKeys = new Set(["damage", "type", "types", "size", "speed", "lvl", "level", "casting", "casting_time",
     "range", "duration", "components", "cooldown", "target", "weight", "cost", "attribute_bonuses", "tradition", "school", "status",
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
-    "price", "base_item", "magic_bonus", "category"]);
+    "price", "base_item", "magic_bonus", "category", "bulk", "block", "slow", "protection", "bolster"]);
   function details(entry, target = reader, original = false) {
     if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
@@ -1215,12 +1215,9 @@
         if (version !== drawVersion) return false;
       }
       let entry = null;
-      if(section && params.entryId)entry=section.entries.find(record=>globalThis.RuleIdentity.entryId(section.key,record)===params.entryId || record.entryAliases?.includes(params.entryId));
+      if(section && params.entryId)entry=section.entries.find(record=>globalThis.RuleIdentity.entryId(section.key,record)===params.entryId);
       else if(section && params.entry){
-        const matches=section.entries.filter(record=>record.name===params.entry && (!params.group || record.group===params.group)
-          || [record.entryId,...record.entryAliases || []].filter(Boolean).some(value=>{
-            try{const ref=JSON.parse(value);return ref[0]===section.key && ref[2]===params.entry && (!params.group || ref[1]===params.group);}catch{return false;}
-          }));
+        const matches=section.entries.filter(record=>record.name===params.entry && (!params.group || record.group===params.group));
         const unique=new Map(matches.map(record=>[globalThis.RuleIdentity.entryId(section.key,record),record]));
         if(unique.size===1)entry=[...unique.values()][0];
       }

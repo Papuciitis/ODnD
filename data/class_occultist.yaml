@@ -109,4 +109,342 @@ Occultist:
   lvl 9:
     2nd archetype: >-
       At 9th level, pick your second occultist archetype.
+  automation_rules:
+  - feature: Mark & reward
+    level: 1
+    group: Reward
+    option: Gain a feat that does not grant an increase to ability scores.
+    mechanics:
+      grantsFeat: 1
+      featRestriction: no-ability-increase
+  - feature: Ability Score Improvement
+    level: 3
+    group: Extra Reward
+    option: Gain a feat that does not grant an increase to ability scores.
+    mechanics:
+      grantsFeat: 1
+      featRestriction: no-ability-increase
+  - feature: Ability Score Improvement
+    level: 7
+    group: Extra Reward
+    option: Gain a feat that does not grant an increase to ability scores.
+    mechanics:
+      grantsFeat: 1
+      featRestriction: no-ability-increase
+  - feature: Ability Score Improvement
+    level: 11
+    group: Extra Reward
+    option: Gain a feat that does not grant an increase to ability scores.
+    mechanics:
+      grantsFeat: 1
+      featRestriction: no-ability-increase
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -5 ft movement speed
+    mechanics:
+      effects:
+      - add:
+          speed: -5
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -1 to weapon attack rolls
+    mechanics:
+      effects:
+      - add:
+          weaponAttack: -1
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -1 to spell attack rolls
+    mechanics:
+      effects:
+      - add:
+          spellAttack: -1
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -1 to AC
+    mechanics:
+      effects:
+      - add:
+          ac: -1
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -1 to physical saves
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            str: -1
+            dex: -1
+            con: -1
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -1 to mental saves
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            int: -1
+            wis: -1
+            cha: -1
+  - feature: Mark & reward
+    level: 1
+    group: Reward
+    option: Your rest dice maximum is increased by 2.
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+  - feature: Ability Score Improvement
+    level: 3
+    group: Extra Mark
+    option: -5 ft movement speed
+    mechanics:
+      effects:
+      - add:
+          speed: -5
+  - feature: Ability Score Improvement
+    level: 3
+    group: Extra Mark
+    option: -1 to weapon attack rolls
+    mechanics:
+      effects:
+      - add:
+          weaponAttack: -1
+  - feature: Ability Score Improvement
+    level: 3
+    group: Extra Mark
+    option: -1 to spell attack rolls
+    mechanics:
+      effects:
+      - add:
+          spellAttack: -1
+  - feature: Ability Score Improvement
+    level: 3
+    group: Extra Mark
+    option: -1 to AC
+    mechanics:
+      effects:
+      - add:
+          ac: -1
+  - feature: Ability Score Improvement
+    level: 3
+    group: Extra Mark
+    option: -1 to physical saves
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            str: -1
+            dex: -1
+            con: -1
+  - feature: Ability Score Improvement
+    level: 3
+    group: Extra Mark
+    option: -1 to mental saves
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            int: -1
+            wis: -1
+            cha: -1
+  - feature: Ability Score Improvement
+    level: 3
+    group: Extra Reward
+    option: Your rest dice maximum is increased by 2.
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+  - feature: Ability Score Improvement
+    level: 7
+    group: Extra Mark
+    option: -5 ft movement speed
+    mechanics:
+      effects:
+      - add:
+          speed: -5
+  - feature: Ability Score Improvement
+    level: 7
+    group: Extra Mark
+    option: -1 to weapon attack rolls
+    mechanics:
+      effects:
+      - add:
+          weaponAttack: -1
+  - feature: Ability Score Improvement
+    level: 7
+    group: Extra Mark
+    option: -1 to spell attack rolls
+    mechanics:
+      effects:
+      - add:
+          spellAttack: -1
+  - feature: Ability Score Improvement
+    level: 7
+    group: Extra Mark
+    option: -1 to AC
+    mechanics:
+      effects:
+      - add:
+          ac: -1
+  - feature: Ability Score Improvement
+    level: 7
+    group: Extra Mark
+    option: -1 to physical saves
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            str: -1
+            dex: -1
+            con: -1
+  - feature: Ability Score Improvement
+    level: 7
+    group: Extra Mark
+    option: -1 to mental saves
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            int: -1
+            wis: -1
+            cha: -1
+  - feature: Ability Score Improvement
+    level: 7
+    group: Extra Reward
+    option: Your rest dice maximum is increased by 2.
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+  - feature: Ability Score Improvement
+    level: 11
+    group: Extra Mark
+    option: -5 ft movement speed
+    mechanics:
+      effects:
+      - add:
+          speed: -5
+  - feature: Ability Score Improvement
+    level: 11
+    group: Extra Mark
+    option: -1 to weapon attack rolls
+    mechanics:
+      effects:
+      - add:
+          weaponAttack: -1
+  - feature: Ability Score Improvement
+    level: 11
+    group: Extra Mark
+    option: -1 to spell attack rolls
+    mechanics:
+      effects:
+      - add:
+          spellAttack: -1
+  - feature: Ability Score Improvement
+    level: 11
+    group: Extra Mark
+    option: -1 to AC
+    mechanics:
+      effects:
+      - add:
+          ac: -1
+  - feature: Ability Score Improvement
+    level: 11
+    group: Extra Mark
+    option: -1 to physical saves
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            str: -1
+            dex: -1
+            con: -1
+  - feature: Ability Score Improvement
+    level: 11
+    group: Extra Mark
+    option: -1 to mental saves
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            int: -1
+            wis: -1
+            cha: -1
+  - feature: Ability Score Improvement
+    level: 11
+    group: Extra Reward
+    option: Your rest dice maximum is increased by 2.
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor
+      weapons: simple weapons
+    casting:
+      mode: occult
+      tradition: occult
+      sourceHeadings:
+      - lvl 1 / Spellcasting
+      - lvl 1 / Cantrips
+      - Spellcasting
+      - Dark ritual
+      warnings:
+      - Other archetype casting reserves and pending slot costs require manual tracking unless listed as
+        modifiers.
+      abilities:
+      - int
+      - cha
+      recovery:
+      - Spellcasting
+      - Dark ritual
+      slotLevelRule:
+        basis: characterLevel
+        divisor: 2
+        rounding: up
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      slotCount:
+        base: 2
+        increases:
+        - level: 3
+          amount: 1
+        - level: 5
+          amount: 1
+        - level: 7
+          amount: 1
+        - level: 9
+          amount: 1
+        - level: 11
+          amount: 1
+      cantrips:
+        base: 1
+        increases:
+        - level: 5
+          amount: 1
+        - level: 9
+          amount: 1
+      knownSpells:
+        base: 2
+        perLevel: 1
+      restoreOn: long
+      modifiers:
+      - source:
+          feature: Mark & reward
+          level: 1
+          group: Reward
+          option: +2 max occult slots.
+        resource: occultSlots
+        amount: 2
         

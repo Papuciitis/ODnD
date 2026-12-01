@@ -8,9 +8,25 @@ import unittest
 import yaml
 
 from compiler import RulesLoader, compile_data
+from catalog_expectations import authored_review_records
 from character_rules import compile_character_rules
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class PendingSummonOwnershipTests(unittest.TestCase):
+    def test_pending_summon_spell_owns_its_complete_creature_block(self):
+        for filename, spell, monster in [
+            ('source-55-60.yaml', 'Bloomguard', 'Resilient Plant'),
+            ('source-61-67.yaml', 'Geochemical Golem', 'Geochemical Golem'),
+        ]:
+            document = yaml.load((ROOT / 'data/geomancy-review' / filename).read_text(encoding='utf-8'), Loader=RulesLoader)
+            entry = next(row for row in document['entries'] if row['name'] == spell)
+            block = entry['summons'][0]['monster']
+            self.assertIsInstance(block, dict)
+            self.assertEqual(block['name'], monster)
+            self.assertTrue(block['hp'])
+            self.assertTrue(block['actions'])
 
 
 class GeomancyReviewTests(unittest.TestCase):
@@ -22,8 +38,7 @@ class GeomancyReviewTests(unittest.TestCase):
         cls.index = json.loads((ROOT / 'data/geomancy-review/source-index.json').read_text(encoding='utf-8'))
         cls.archive = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-28.json').read_text(encoding='utf-8'))
         cls.completion = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-29.json').read_text(encoding='utf-8'))
-        cls.decisions = yaml.load((ROOT / 'data/geomancy-review/decisions.yaml').read_text(encoding='utf-8'),
-                                  Loader=RulesLoader)['geomancy_decisions']
+        cls.decisions = authored_review_records(ROOT / 'data')
 
     def test_every_index_title_and_extra_printed_body_is_accounted_for(self):
         aliases = self.index['body_title_aliases']
@@ -128,10 +143,8 @@ class GeomancyReviewTests(unittest.TestCase):
                 self.assertEqual(normalized(effects[name]['text']), normalized(infusion['effect']))
                 self.assertTrue(appearances[name]['text'].strip(), 'Each material needs its visual variation')
 
-        creatures = yaml.load((ROOT / 'data/monsters/tarta-summons.yaml').read_text(encoding='utf-8'),
-                              Loader=RulesLoader)['entries']
-        original = next(row['original_5e'] for row in creatures
-                        if row.get('original_5e', {}).get('name') == golem['name'])
+        source = yaml.load((ROOT / 'data' / golem['source']).read_text(encoding='utf-8'), Loader=RulesLoader)
+        original = source['entries'][0]['summons'][0]['monster']['original_5e']
         properties = {normalized(row[0]): row[1] for table in reference['tables']
                       if list(map(normalized, table['columns'])) == ['property', 'original value']
                       for row in table['rows']}

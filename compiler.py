@@ -4,8 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from automation_sources import is_automation_source, merge_automation_sources
-from geomancy_review import DECISIONS_PATH, SNAPSHOT_DIRECTORY, apply_geomancy_review, resolve_review_builders
+from geomancy_review import SNAPSHOT_DIRECTORY, apply_geomancy_review, resolve_review_builders
 from monster_themes import apply_monster_themes
 from monster_names import apply_monster_reference_names
 
@@ -195,114 +194,103 @@ def apply_monster_overrides(documents, sections):
                 names[alias] = index
 
 
-def apply_summon_links(document, sections):
-    """Attach references only; imported creatures never replace a spell's mechanics."""
-    if mapping(document, "summon links document").keys() != {"summon_links"}:
-        raise ValueError("expected only summon_links")
-    spells = {(entry["group"], entry["name"]): entry for entry in sections["spells"]["entries"]}
+def extract_embedded_summons(sections):
+    """Publish spell-owned statblocks through the ordinary monster catalog."""
+    monsters = sections["monsters"]["entries"]
+    names = {entry["name"].casefold() for entry in monsters}
+    for section in sections.values():
+        for entry in list(section["entries"]):
+            details = entry["details"]
+            if not isinstance(details, dict) or "summons" not in details:
+                continue
+            try:
+                for reference in sequence(details["summons"], "summons"):
+                    reference = mapping(reference, "summon")
+                    if reference.keys() - {"monster", "label", "notes"}:
+                        raise ValueError("unknown summon fields")
+                    if not isinstance(reference.get("monster"), dict):
+                        continue
+                    fields = reference["monster"].copy()
+                    name = name_text(fields.pop("name", None), "summon name")
+                    group = fields.pop("group", "Summoned creatures")
+                    if not isinstance(group, str):
+                        raise ValueError("summon group must be text")
+                    if name.casefold() in names:
+                        raise ValueError(f"duplicate embedded monster {name!r}")
+                    names.add(name.casefold())
+                    monsters.append({"name": name, "group": group.strip(), "details": fields, "source": entry["source"]})
+                    reference["monster"] = name
+            except (KeyError, ValueError, TypeError) as exc:
+                raise ValueError(f"{entry['source']}: {entry['name']}: {exc}") from exc
+
+
+def resolve_summon_references(sections):
+    """Validate local and shared references after monster overrides have resolved."""
     monsters = {}
     for entry in sections["monsters"]["entries"]:
-        aliases = {entry["name"]}
-        if entry.get("monster_target"):
-            aliases.add(entry["monster_target"]["name"])
-        for alias in aliases:
-            if alias in monsters:
-                raise ValueError(f"ambiguous monster name {alias!r}")
-            monsters[alias] = entry
-    seen = set()
-    for record in sequence(document["summon_links"], "summon_links"):
-        record = mapping(record, "summon link")
-        if record.keys() - {"spell", "group", "summons", "source_ref"}:
-            raise ValueError("unknown summon link fields")
-        identity = (record.get("group", ""), name_text(record.get("spell"), "spell"))
-        if identity not in spells:
-            raise ValueError(f"Unknown spell {identity!r}")
-        if identity in seen:
-            raise ValueError(f"duplicate summon link for {identity!r}")
-        seen.add(identity)
-        summons = sequence(record.get("summons"), "summons")
-        if not summons:
-            raise ValueError("summons must not be empty")
-        linked = set()
-        resolved_summons = []
-        for summon in summons:
-            summon = mapping(summon, "summon")
-            if summon.keys() - {"monster", "label", "notes"}:
-                raise ValueError("unknown summon fields")
-            monster = name_text(summon.get("monster"), "monster")
-            if monster not in monsters:
-                raise ValueError(f"Unknown monster {monster!r}")
-            resolved = monsters[monster]["name"]
-            if resolved in linked:
-                raise ValueError(f"duplicate monster {resolved!r}")
-            linked.add(resolved)
-            resolved_summons.append(dict(summon, monster=resolved))
-        details = mapping(spells[identity]["details"], "spell details")
-        if "summons" in details:
-            raise ValueError(f"spell {identity!r} already defines summons")
-        details["summons"] = resolved_summons
-        if record.get("source_ref"):
-            details["summon_source"] = name_text(record["source_ref"], "source_ref")
+        names = {entry["name"], entry.get("monster_target", {}).get("name")}
+        naming = entry["details"].get("source_naming", {})
+        names.update([naming.get("original_name"), *naming.get("previous_names", [])])
+        for name in names - {None}:
+            matches = monsters.setdefault(name.casefold(), [])
+            if entry not in matches:
+                matches.append(entry)
+    for section in sections.values():
+        for entry in section["entries"]:
+            details = entry["details"]
+            if not isinstance(details, dict) or "summons" not in details:
+                continue
+            try:
+                seen = set()
+                for reference in sequence(details["summons"], "summons"):
+                    monster = name_text(reference.get("monster"), "monster")
+                    matches = monsters.get(monster.casefold(), [])
+                    if not matches:
+                        raise ValueError(f"Unknown monster {monster!r}")
+                    if len(matches) != 1:
+                        raise ValueError(f"ambiguous monster {monster!r}; referenced creatures require unique names")
+                    current = matches[0]["name"]
+                    if current in seen:
+                        raise ValueError(f"duplicate monster {current!r}")
+                    seen.add(current)
+                    reference["monster"] = current
+            except (KeyError, ValueError, TypeError) as exc:
+                raise ValueError(f"{entry['source']}: {entry['name']}: {exc}") from exc
 
 
-def compile_data(data_dir: Path, *, identity_document=None, allow_unregistered=False) -> list[dict]:
+def compile_data(data_dir: Path) -> list[dict]:
     from rules_configuration import CompiledCatalog, decorate_definitions, load_configuration, using
-    from rule_identities import Registry, load_registry, using_registry
+    from rule_identities import References, using_references
     path = data_dir / 'rules-config.yaml'
     selected = load_configuration(path if path.is_file() else None)
-    registry = Registry(identity_document, allow_unregistered) if identity_document is not None else load_registry(data_dir / 'rule-identities.yaml', allow_unregistered)
-    with using(selected), using_registry(registry):
+    references = References()
+    with using(selected), using_references(references):
         result = CompiledCatalog(_compile_data(data_dir), selected)
-        result.identities = registry
+        result.references = references
         decorate_definitions(result, selected)
         return result
 
 
 def _compile_data(data_dir: Path) -> list[dict]:
     """Build entries in source order, reporting the filename on any invalid record."""
-    from rule_identity_files import is_registry_source
     sections = {key: {"key": key, "title": title, "entries": []} for key, title in SECTIONS.items()}
     seen = set()
-    summon_document = None
-    has_summon_document = False
     monster_overrides = []
     monster_theme_document = None
     has_monster_themes = False
     geomancy_snapshots = []
-    geomancy_decisions = None
-    automation_documents = []
-    class_document = None
     files = sorted(path for path in data_dir.rglob("*")
                    if path.is_file() and path.suffix.lower() in (".yml", ".yaml"))
     if not files:
         raise ValueError(f"No YAML files in {data_dir}")
     for file in files:
         path = file.relative_to(data_dir).as_posix()
-        if is_registry_source(path):
-            continue  # Validated as one registry before source compilation.
         try:
             data = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
             if path == 'rules-config.yaml':
                 continue  # Validated before any source/declaration compilation.
-            if is_automation_source(path):
-                automation_documents.append((path, data))
-                continue
-            if path == "character-classes.yaml":
-                if data is None:
-                    raise ValueError("class profiles must not be empty")
-                class_document = data
-                continue
             if path.startswith(SNAPSHOT_DIRECTORY):
                 geomancy_snapshots.append((path, data))
-                continue
-            if path == DECISIONS_PATH:
-                if data is None:
-                    raise ValueError("review decisions document must not be empty")
-                geomancy_decisions = data
-                continue
-            if path == "summon-links.yaml":
-                summon_document = data
-                has_summon_document = True
                 continue
             if path == "monster-themes.yaml":
                 monster_theme_document = data
@@ -326,6 +314,7 @@ def _compile_data(data_dir: Path) -> list[dict]:
                 monster_overrides.append((path, data["monster_overrides"]))
         except (KeyError, ValueError, TypeError, yaml.YAMLError) as exc:
             raise ValueError(f"{path}: {exc}") from exc
+    extract_embedded_summons(sections)
     apply_monster_overrides(monster_overrides, sections)
     if has_monster_themes:
         try:
@@ -333,19 +322,14 @@ def _compile_data(data_dir: Path) -> list[dict]:
         except (KeyError, ValueError, TypeError) as exc:
             raise ValueError(f"monster-themes.yaml: {exc}") from exc
     sections["classes"]["entries"].sort(key=lambda entry: entry["group"] != "Base class")
-    if has_summon_document:
-        try:
-            apply_summon_links(summon_document, sections)
-        except (KeyError, ValueError, TypeError) as exc:
-            raise ValueError(f"summon-links.yaml: {exc}") from exc
-    apply_geomancy_review(geomancy_snapshots, geomancy_decisions, sections)
+    apply_geomancy_review(geomancy_snapshots, None, sections)
     apply_monster_reference_names(sections)
-    from rule_identities import current_registry
-    current_registry().attach(sections)
+    resolve_summon_references(sections)
+    from rule_identities import current_references
+    current_references().attach(sections)
     from character_automation import attach
-    automation_document, rule_labels = merge_automation_sources(automation_documents)
-    attach(sections, automation_document, rule_labels=rule_labels)
+    attach(sections)
     from class_mechanics import attach as attach_class_profiles
-    attach_class_profiles(sections, class_document)
+    attach_class_profiles(sections)
     resolve_review_builders(sections)
     return list(sections.values())

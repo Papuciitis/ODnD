@@ -60,7 +60,7 @@ test('typed damage additions precede the total multiplier and keep provenance',(
 });
 test('source collection tracks condition identity and equipped attuned items without mutation',()=>{
  const context=setup(),C=context.CharacterChecks,conditionRule={contextRules:[rule(target('roll.kind','attack'),{disadvantage:true})]},itemRule={contextRules:[rule(target('target.kind','object'),{damageMultiplier:{factor:2,scope:'total'}})]};
- const catalog=[{key:'conditions',entries:[{name:'Canonical condition',displayName:'Shown condition',group:'State',automation:conditionRule}]},{key:'magic-items',entries:[{name:'Unregistered tool',group:'Test',details:{attunement:'Yes'},automation:itemRule}]}];
+ const catalog=[{key:'conditions',entries:[{name:'Shown condition',group:'State',automation:conditionRule}]},{key:'magic-items',entries:[{name:'Unregistered tool',group:'Test',details:{attunement:'Yes'},automation:itemRule}]}];
  const itemId=JSON.stringify(['magic-items','Test','Unregistered tool']),c={level:5,conditions:['Shown condition','Canonical condition plus free text'],inventory:[{id:'row',entryId:itemId,equipped:true,attuned:false,quantity:1}],build:{featChoices:{}}},derived={featPlan:{contextRules:[rule(target('roll.kind','skill'),{rollBonus:2},'Projected source')]}};
  const before=JSON.stringify(c);let rules=C.rulesFor(c,derived,catalog,{});assert.equal(rules.length,2);assert.equal(JSON.stringify(c),before);
  c.inventory[0].attuned=true;rules=C.rulesFor(c,derived,catalog,{});assert.equal(rules.length,3);
@@ -75,8 +75,8 @@ test('item-scoped rules bind one inventory instance and disappear without that b
  assert.equal(C.resolve(rules,{roll:{kind:'attack'},attack:{inventoryId:'hammer-a'},target:{kind:'object'}}).bonus,0);
  c.inventory[0].quantity=0;assert.equal(C.rulesFor(c,d,[{key:'magic-items',entries:[item]}],{}).length,0);
 });
-test('condition metadata follows canonical identities and duplicates do not multiply effects',()=>{
- const C=setup().CharacterChecks,id='stable-condition',catalog=[{key:'conditions',entries:[{entryId:id,name:'Changed name',canonicalName:'Old name',displayName:'Shown name',group:'Test'}]}],metadata={automation:{sources:{[id]:{contextRules:[{match:target('roll.kind','attack'),effects:{rollBonus:2}}]}}}},c={conditions:['Old name','Shown name','stable-condition','Shown name for 3 turns'],inventory:[]};
+test('condition names and current references resolve once without multiplying effects',()=>{
+ const C=setup().CharacterChecks,id='condition-reference',catalog=[{key:'conditions',entries:[{entryId:id,name:'Local condition',group:'Test'}]}],metadata={automation:{sources:{[id]:{contextRules:[{match:target('roll.kind','attack'),effects:{rollBonus:2}}]}}}},c={conditions:['Local condition','condition-reference','Local condition for 3 turns'],inventory:[]};
  const rules=C.rulesFor(c,{},catalog,metadata);assert.equal(rules.length,1);assert.equal(C.resolve(rules,{roll:{kind:'attack'}}).bonus,2);
 });
 test('inherited properties cannot supply context facts and empty lists are known facts',()=>{
@@ -102,7 +102,7 @@ test('magic equipment inherits its mundane base context on the same inventory bi
  c.inventory[0].equipped=true;c.inventory[0].quantity=0;assert.equal(resolve('hammer').bonus,0);
 });
 test('ordinary equipment collects its own base rule once without acquiring a magic variant power',()=>{
- const C=setup().CharacterChecks,match=target('roll.kind','attack'),base={entryId:'base-weapon',name:'Renamed hammer',canonicalName:'Base hammer',group:'Hammers',details:{damage:'1d6 b'}},magic={entryId:'magic-weapon',name:'Magic hammer',group:'Rare',details:{base_item:'Base hammer',attunement:'No'}},catalog=[{key:'items',entries:[base]},{key:'magic-items',entries:[magic]}],metadata={automation:{sources:{'base-weapon':{contextRules:[{scope:'item',match,effects:{rollBonus:4}}]},'magic-weapon':{contextRules:[{scope:'item',match,effects:{rollBonus:7}}]}}}},c={conditions:[],inventory:[{id:'ordinary',entryId:'base-weapon',equipped:true,quantity:1}]};
+ const C=setup().CharacterChecks,match=target('roll.kind','attack'),base={entryId:'base-weapon',name:'Base hammer',group:'Hammers',details:{damage:'1d6 b'}},magic={entryId:'magic-weapon',name:'Magic hammer',group:'Rare',details:{base_item:'Base hammer',attunement:'No'}},catalog=[{key:'items',entries:[base]},{key:'magic-items',entries:[magic]}],metadata={automation:{sources:{'base-weapon':{contextRules:[{scope:'item',match,effects:{rollBonus:4}}]},'magic-weapon':{contextRules:[{scope:'item',match,effects:{rollBonus:7}}]}}}},c={conditions:[],inventory:[{id:'ordinary',entryId:'base-weapon',equipped:true,quantity:1}]};
  let rules=C.rulesFor(c,{},catalog,metadata);assert.equal(rules.length,1);assert.equal(C.resolve(rules,{roll:{kind:'attack'},attack:{inventoryId:'ordinary'}}).bonus,4);
  c.inventory.push({id:'enchanted',entryId:'magic-weapon',equipped:true,quantity:1});rules=C.rulesFor(c,{},catalog,metadata);
  assert.equal(rules.length,3);assert.equal(C.resolve(rules,{roll:{kind:'attack'},attack:{inventoryId:'ordinary'}}).bonus,4);assert.equal(C.resolve(rules,{roll:{kind:'attack'},attack:{inventoryId:'enchanted'}}).bonus,11);

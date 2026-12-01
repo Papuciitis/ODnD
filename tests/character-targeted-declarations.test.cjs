@@ -98,12 +98,12 @@ test('repeated declarations keep independent answers and add only modifiers for 
 });
 
 test('owned source filters retain feature, option, spell and custom identifiers and honor declared exclusions',()=>{
-  const h=setup({choices:[target('target','sources',{any:['duration','limited-uses','chance','rest-dice-cost']})]}),source=h.sources()[0],spec=h.engine.derive(h.c).featPlan.specs[source.id],ids=spec.fields[0].options.map(item=>item.id);
-  for(const id of ['breath','chance','option-original','spell-both','spell-quiet','custom:handwritten'])assert.ok(ids.includes(id),id);
+  const h=setup({choices:[target('target','sources',{any:['duration','damage','rest-dice-cost']})]}),source=h.sources()[0],spec=h.engine.derive(h.c).featPlan.specs[source.id],ids=spec.fields[0].options.map(item=>item.id);
+  for(const id of ['breath','option-original','spell-both','spell-quiet','custom:handwritten'])assert.ok(ids.includes(id),id);
   for(const id of ['hidden','opaque','container',source.id])assert.ok(!ids.includes(id),id);
   h.metadata.classes[0].features.find(feature=>feature.id==='breath').details='By spending one rest die, deal 1d8 damage.';
-  h.entry.automation.choices[0].filter={all:['damage',{any:['limited-uses','rest-dice-cost']}]};
-  const warriors=h.engine.derive(h.c).featPlan.specs[source.id].fields[0].options.map(item=>item.id);assert.ok(warriors.includes('breath'));assert.ok(warriors.includes('option-original'));assert.ok(!warriors.includes('chance'));
+  h.entry.automation.choices[0].filter={all:['damage','rest-dice-cost']};
+  const warriors=h.engine.derive(h.c).featPlan.specs[source.id].fields[0].options.map(item=>item.id);assert.ok(warriors.includes('breath'));assert.ok(!warriors.includes('option-original'));assert.ok(!warriors.includes('chance'));
 });
 
 test('casting ability choices use casting and combat answers with a fallback only when no valid ability exists',()=>{
@@ -136,9 +136,9 @@ for(const name of publishedNames)test('published '+name+' applies its declaratio
   const catalog=require('./helpers/catalog.cjs')(),entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);assert.ok(entry?.automation,name+' must be declared');
   const h=setup(plain(entry.automation)),source=h.sources()[0];
   if(name.startsWith('Meta-break:') || name==='Extra cantrip upgrade')h.decide(source,'ability','wis');
-  if(name==='Meta-break: Longer')h.decide(source,'target','spell-quiet');
-  if(name==='Meta-break: More uses'){h.spells[1].details.effect='Deal damage once per rest.';h.decide(source,'target','spell-attack');}
-  if(name==='Meta-break: Greater chance'){h.spells[1].details.effect='Deal damage; roll a chance die to recharge.';h.decide(source,'target','spell-attack');h.decide(source,'chance-mode','success');}
+  if(name==='Meta-break: Longer')h.decide(source,'target','Unmodeled source: +1d3 duration instances');
+  if(name==='Meta-break: More uses')h.decide(source,'target','Unmodeled source: one more use per rest');
+  if(name==='Meta-break: Greater chance'){h.decide(source,'target','Unmodeled source: success on 2 or higher');h.decide(source,'chance-mode','success');}
   if(name==='Great warrior'){h.spells[1].details.effect='Spend one rest die to deal damage.';h.decide(source,'target','spell-attack');}
   if(name==='Offensive magic'){h.decide(source,'ability','int');h.decide(source,'spell-target','spell-both');h.decide(source,'spell-mode','both');}
   if(name==='Stable magic')h.decide(source,'spell-target','spell-quiet');
@@ -150,9 +150,7 @@ for(const name of publishedNames)test('published '+name+' applies its declaratio
   const d=h.engine.derive(h.c),spec=d.featPlan.specs[source.id],modifications=h.spells.map(spell=>plain(h.context.CharacterFeats.spellModifiers(h.c,d,spell)));assert.deepEqual(plain(spec.missing),[]);
   if(name==='Offensive magic'){assert.deepEqual(modifications[0],{attack:1,save:1,notes:[]});assert.equal(modifications[1].attack,0);assert.equal(d.abilities.int,11);}
   if(name.startsWith('Meta-break:') || name==='Extra cantrip upgrade')assert.equal(d.abilities.wis,11);
-  if(name==='Meta-break: Longer')assert.match(modifications[2].notes.join(' '),/1d3 duration/);
-  if(name==='Meta-break: More uses')assert.match(modifications[1].notes.join(' '),/\+1 use/);
-  if(name==='Meta-break: Greater chance')assert.match(modifications[1].notes.join(' '),/success threshold by one/);
+  if(name.startsWith('Meta-break:')){assert.ok(d.featPlan.notes[source.id].some(note=>/Unmodeled source/.test(note)));assert.ok(modifications.every(modifier=>modifier.attack===0 && modifier.save===0 && modifier.notes.length===0));}
   if(name==='Great warrior'){assert.match(modifications[1].notes.join(' '),/extra 2 times per rest at no rest dice cost/);assert.doesNotMatch(modifications[1].notes.join(' '),/undefined/);}
   if(name==='Stable magic')assert.match(modifications[2].notes.join(' '),/\+2 turns.*60 feet/);
   if(name==='Violent magic')assert.match(modifications[1].notes.join(' '),/\+1d4 damage.*somatic/);

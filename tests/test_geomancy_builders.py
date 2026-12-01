@@ -94,12 +94,8 @@ class ReviewBuilderTests(unittest.TestCase):
             profile['name'] = 'Renamed interactive construct'
             profile['details']['ac'] = '123'
 
-        from rule_identities import load_registry
-        identities = deepcopy(load_registry(ROOT / 'data/rule-identities.yaml').document)
-        binding = next(row for row in identities['entries'] if row['at'][0] == 'monsters' and row['at'][2] == 'Geochemical Golem')
-        binding['at'][2] = 'Renamed interactive construct'
         with patch.object(compiler, 'apply_monster_reference_names', finish_profile):
-            sections = {section['key']: section for section in compiler.compile_data(ROOT / 'data', identity_document=identities)}
+            sections = {section['key']: section for section in compiler.compile_data(ROOT / 'data')}
         pending = next(entry for entry in sections['geomancy-review']['entries'] if entry['name'] == 'Geochemical Golem')
         profile = next(entry for entry in sections['monsters']['entries'] if entry['name'] == 'Renamed interactive construct')
         self.assertEqual(pending['details']['review_builder']['entry'], profile)

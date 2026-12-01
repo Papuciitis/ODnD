@@ -1,7 +1,7 @@
 """Validate declarative character mechanics without interpreting rule prose.
 
-Declarations may be inline on a compendium entry or in character-automation.yaml.
-The character compiler resolves their references after creating stable source IDs.
+Declarations live on their compendium entry as automation or automation_rules.
+The character compiler resolves local selectors after creating source IDs.
 """
 
 from copy import deepcopy
@@ -24,10 +24,9 @@ BOOLEAN_EFFECTS = {"offHandAbilityDamage", "ignoreArmorSlow"}
 EQUIPMENT_PREDICATES = {'armor', 'no-armor', 'light-or-no-armor', 'medium-or-heavy-armor', 'heavy-armor', 'shield', 'no-weapons-or-shield', 'weapons-or-shield', 'armor-and-rest-dice'}
 EQUIPMENT_BONUSES = {'ac', 'armorBlock', 'combatBlock', 'blockCheck', 'speed', 'strSave', 'dexSave'}
 PROFICIENCIES = {"armor", "weapons", "tools", "languages"}
-CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "hex", "owned-target", "upgrade-target", "weapon-group", "maneuver", "derived-count", "core-option"}
+CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "hex", "owned-target", "weapon-group", "maneuver", "derived-count", "core-option"}
 HEX_TIERS = {"minor", "major", "greater"}
-TARGET_CAPABILITIES = {"duration", "limited-uses", "chance", "damage", "spell-attack", "save", "upgradeable-cantrip", "rest-dice-cost"}
-LEGACY_BENEFITS = {"spell", "occult-slot", "death-bonus", "rest-die", "learning-sacrifice", "cantrip-sacrifice", "defensive-rest", "spell-sacrifice"}
+TARGET_CAPABILITIES = {"duration", "limited-uses", "damage", "spell-attack", "save", "upgradeable-cantrip", "rest-dice-cost"}
 SPELL_RESOURCES = {"manual", "restDice", "free", "classSlots"}
 
 
@@ -311,7 +310,7 @@ def mechanics(value, label):
         result["proficiencies"] = {key: [text(item, label) for item in items(values, label)] for key, values in result["proficiencies"].items()}
     choices = []
     for raw in items(result.get("choices", []), label + ".choices"):
-        keys(raw, {"key", "label", "type", "storage", "typeByChoice", "count", "countByLevel", "countFrom", "countByChoice", "includeChoices", "excludeChoices", "satisfiedBy", "slotLabels", "levelBasis", "options", "abilities", "includeCastingAbilities", "includeCombatAbility", "fallbackAbilities", "rankBelow", "rankAtLeast", "basis", "divisor", "rounding", "when", "perChoice", "optional", "upgradeable", "repeat", "level", "levelByChoice", "maximumLevel", "traditions", "excludeSchools", "knownOnly", "tier", "scope", "filter", "groupSource", "trainedOnly", "weaponTypes", "excludeGroupTerms", "allowGroupTerms", "grantSpell", "targetMode", "baseFeature"} | character_selections.CHOICE_FIELDS, label + ".choice")
+        keys(raw, {"key", "label", "type", "typeByChoice", "count", "countByLevel", "countFrom", "countByChoice", "includeChoices", "excludeChoices", "satisfiedBy", "slotLabels", "levelBasis", "options", "abilities", "includeCastingAbilities", "includeCombatAbility", "fallbackAbilities", "rankBelow", "rankAtLeast", "basis", "divisor", "rounding", "when", "perChoice", "optional", "upgradeable", "repeat", "level", "levelByChoice", "maximumLevel", "traditions", "excludeSchools", "knownOnly", "tier", "scope", "filter", "groupSource", "trainedOnly", "weaponTypes", "excludeGroupTerms", "allowGroupTerms", "grantSpell"} | character_selections.CHOICE_FIELDS, label + ".choice")
         row = deepcopy(raw)
         text(row.get("key"), label + ".choice.key")
         if not row["key"].replace("-", "").replace("_", "").isalnum() or row["key"].endswith("-sources"):
@@ -321,7 +320,7 @@ def mechanics(value, label):
         if not isinstance(row["type"], str) or row["type"] not in CHOICE_TYPES:
             raise ValueError(f"{label}: unsupported choice type {row['type']!r}")
         common = {"key", "label", "type", "count", "countByLevel", "countFrom", "countByChoice", "includeChoices", "excludeChoices", "satisfiedBy", "slotLabels", "levelBasis", "when", "perChoice", "optional", "upgradeable", "repeat"}
-        specific = {"select": {"options", "storage", "includeCastingAbilities"}, "text": {"typeByChoice"}, "ability": {"abilities", "includeCastingAbilities", "includeCombatAbility", "fallbackAbilities"}, "skill": {"rankBelow", "rankAtLeast"}, "spell": {"level", "levelByChoice", "maximumLevel", "traditions", "excludeSchools", "knownOnly", "grantSpell"}, "hex": {"tier", "grantSpell"}, "owned-target": {"scope", "filter"}, "upgrade-target": {"targetMode", "baseFeature"}, "weapon-group": {"groupSource", "trainedOnly", "weaponTypes", "excludeGroupTerms", "allowGroupTerms"}, "maneuver": {"trainedOnly"}, "derived-count": {"basis", "divisor", "rounding"}}
+        specific = {"select": {"options", "includeCastingAbilities"}, "text": {"typeByChoice"}, "ability": {"abilities", "includeCastingAbilities", "includeCombatAbility", "fallbackAbilities"}, "skill": {"rankBelow", "rankAtLeast"}, "spell": {"level", "levelByChoice", "maximumLevel", "traditions", "excludeSchools", "knownOnly", "grantSpell"}, "hex": {"tier", "grantSpell"}, "owned-target": {"scope", "filter"}, "weapon-group": {"groupSource", "trainedOnly", "weaponTypes", "excludeGroupTerms", "allowGroupTerms"}, "maneuver": {"trainedOnly"}, "derived-count": {"basis", "divisor", "rounding"}}
         specific["core-option"] = character_selections.CHOICE_FIELDS
         unexpected = row.keys() - common - specific[row["type"]]
         if unexpected:
@@ -522,23 +521,10 @@ def mechanics(value, label):
                     grant["poolKinds"] = pools
                 elif "classSlots" in resources:
                     raise ValueError(f"{label}: classSlots must declare permitted poolKinds")
-        if row["type"] == "upgrade-target":
-            mode = row.get("targetMode", "upgrades")
-            if mode not in {"upgrades", "ancestry-or-feat", "earlier-archetype"}:
-                raise ValueError(f"{label}: unknown target selector")
-            row["targetMode"] = mode
-            if "baseFeature" in row:
-                text(row["baseFeature"], label + ".baseFeature")
         choices.append(row)
     by_key = {row["key"]: row for row in choices}
     if len(by_key) != len(choices):
         raise ValueError(f"{label}: duplicate choice key")
-    stored = [field for field in choices if "storage" in field]
-    if len(stored) > 1:
-        raise ValueError(f"{label}: only one legacy benefit field can bind a source")
-    for field in stored:
-        if field["storage"] != "featBenefits" or any(field.get(key) for key in ("countFrom", "countByChoice", "countByLevel", "perChoice", "upgradeable", "repeat", "includeCastingAbilities")) or any(option["id"] not in LEGACY_BENEFITS for option in field["options"]):
-            raise ValueError(f"{label}: featBenefits storage requires a fixed legacy select field")
     ordered, visiting = [], set()
     def visit(key):
         if key in visiting:
@@ -779,8 +765,8 @@ def mechanics(value, label):
             else:
                 target = by_key.get(row["from"], {})
                 cantrip_target = target.get("type") == "owned-target" and target.get("scope") == "spells" and filter_requires(target["filter"], "upgradeable-cantrip")
-                if target.get("type") != "upgrade-target" and not cantrip_target and not (target.get("type") == "core-option" and row.get("select")):
-                    raise ValueError(f"{label}: grant must reference an upgrade-target or upgradeable-cantrip choice")
+                if not cantrip_target and not (target.get("type") == "core-option" and row.get("select")):
+                    raise ValueError(f"{label}: grant must reference an upgradeable-cantrip or exact core-option choice")
             if key == "baseGrants" and ("from" in row or "when" in row or "perChoice" in row):
                 raise ValueError(f"{label}: base grants must be unconditional static targets")
             if "when" in row:
@@ -796,42 +782,30 @@ def mechanics(value, label):
     return result
 
 
-def attach(sections, document=None, *, rule_labels=None):
-    """Move mechanics out of readable details; attach validated sidecar declarations."""
-    entries = {(section["key"], entry["group"], entry["name"]): entry
-               for section in sections.values() for entry in section["entries"]}
-    for identity, entry in entries.items():
-        details = entry["details"]
-        if isinstance(details, dict) and "automation" in details:
-            entry["details"] = {key: value for key, value in details.items() if key != "automation"}
-            entry["automation"] = mechanics(details["automation"], f"{entry['source']}: {identity}")
-    from rule_identities import entry_lookup
-    entries = {tuple(json.loads(reference)): entry for reference, (_, entry) in entry_lookup(sections).items()}
-    if document is None:
-        return
-    keys(document, {"version", "rules"}, "character-automation.yaml")
-    if number(document.get("version"), "automation version", 1, 1) != 1:
-        raise ValueError("unsupported automation version")
-    seen = set()
-    for index, raw in enumerate(items(document.get("rules"), "automation rules")):
-        label = rule_labels[index] if rule_labels is not None else f"character-automation.yaml rule {index + 1}"
-        keys(raw, {"entry", "feature", "level", "group", "option", "mechanics"}, label)
-        select = selector({key: value for key, value in raw.items() if key != "mechanics"}, label)
-        identity = tuple(select.get("entry", []))
-        if identity not in entries:
-            raise ValueError(f"{label}: missing entry {identity!r}")
-        signature = json.dumps(select, sort_keys=True)
-        if signature in seen:
-            raise ValueError(f"{label}: duplicate source selector")
-        seen.add(signature)
-        entry = entries[identity]
-        definition = mechanics(raw.get("mechanics"), label)
-        if not (select.keys() - {"entry"}):
-            if "automation" in entry:
-                raise ValueError(f"{label}: source already has inline automation")
-            entry["automation"] = definition
-        else:
-            entry.setdefault("automationRules", []).append({"select": select, "mechanics": definition})
+def attach(sections):
+    """Extract entry mechanics and relative feature rules from their owning source."""
+    for section in sections.values():
+        for entry in section["entries"]:
+            details = entry["details"]
+            if not isinstance(details, dict):
+                continue
+            label = f"{entry['source']}: {entry['name']}"
+            if "automation" in details:
+                entry["automation"] = mechanics(details.pop("automation"), label + ".automation")
+            if "automation_rules" not in details:
+                continue
+            seen = set()
+            for index, raw in enumerate(items(details.pop("automation_rules"), label + ".automation_rules")):
+                location = f"{label}.automation_rules[{index + 1}]"
+                keys(raw, {"feature", "level", "group", "option", "mechanics"}, location)
+                select = selector({key: value for key, value in raw.items() if key != "mechanics"}, location)
+                if not select:
+                    raise ValueError(f"{location}: entry mechanics belong in automation")
+                signature = json.dumps(select, sort_keys=True)
+                if signature in seen:
+                    raise ValueError(f"{location}: duplicate source selector")
+                seen.add(signature)
+                entry.setdefault("automationRules", []).append({"select": select, "mechanics": mechanics(raw.get("mechanics"), location)})
 
 
 def apply(metadata, sections):
@@ -856,16 +830,16 @@ def apply(metadata, sections):
         owner = owners.get(target_entry_id)
         candidates = owner.get("features", owner.get("traits", [])) if owner else []
         if "feature" in select:
-            candidates = [feature for feature in candidates if select["feature"] in {feature["name"], feature.get("displayName")} and ("level" not in select or feature["level"] == select["level"])]
+            candidates = [feature for feature in candidates if select["feature"] == feature["name"] and ("level" not in select or feature["level"] == select["level"])]
         elif owner:
             candidates = list(candidates)
         else:
             source_entry = entries[target_entry_id][1]
-            candidates = [{"id": target_entry_id, "name": source_entry.get('canonicalName', source_entry['name']), **({'displayName': source_entry['name']} if 'canonicalName' in source_entry else {}), "choices": []}]
+            candidates = [{"id": target_entry_id, "name": source_entry["name"], "choices": []}]
         if "group" in select or "option" in select:
-            groups = [group for feature in candidates for group in feature.get("choices", []) if "group" not in select or select["group"] in {group["label"], group.get("displayLabel")}]
+            groups = [group for feature in candidates for group in feature.get("choices", []) if "group" not in select or select["group"] == group["label"]]
             if "option" in select:
-                candidates = [option for group in groups for option in group["options"] if select["option"] in {option["name"], option.get("displayName")}]
+                candidates = [option for group in groups for option in group["options"] if select["option"] == option["name"]]
             else:
                 candidates = groups
         if len(candidates) != 1:

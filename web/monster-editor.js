@@ -3,13 +3,13 @@
 // Browser changes and custom.yaml contain additions and targeted overrides.
 (() => {
   const storageKey="vara.monsters.v1",originals=new Map();
-  const identityFields=["entryId","entryAliases","editorId","editorAliases","canonicalName"];
+  const identityFields=["entryId"];
   const clone=value=>JSON.parse(JSON.stringify(value));
   const object=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
   let changes=new Map(),storageError="",fileHandle;
   const targetOf=entry=>clone(entry.monster_target||{source:entry.source||"",group:entry.group||"",name:entry.name});
   const targetKey=target=>JSON.stringify([target.source||"",target.group||"",target.name]);
-  const id=entry=>entry._monsterEditorKey||entry.editorId||(entry.details?.id?"id:"+entry.details.id:targetKey(targetOf(entry)));
+  const id=entry=>entry._monsterEditorKey||(entry.details?.id?"id:"+entry.details.id:targetKey(targetOf(entry)));
   const provenance=key=>/^(?:source_|original_|conversion_|replacement_sources$|fallback_reference$)/.test(key);
   const legacyNames=entry=>[entry.details?.source_naming?.original_name,...(entry.details?.source_naming?.previous_names||[])].filter(Boolean);
   const legacyTitle=(entry,name)=>legacyNames(entry).includes(name);
@@ -79,8 +79,8 @@
   function sourceCollection(section){return{section:"monsters",entries:section.entries.map(flatten)};}
   function importedOriginal(row){
     const entries=[...originals.values()],key=targetKey(row.target);
-    const matches=entries.filter(item=>targetKey(targetOf(item))===key || item.editorId===key || item.editorAliases?.includes(key));
-    if(matches.length>1)throw new Error('The override target has ambiguous historical identities.');
+    const matches=entries.filter(item=>targetKey(targetOf(item))===key);
+    if(matches.length>1)throw new Error('The override target is ambiguous.');
     if(matches.length===1)return matches[0];
     if(row.entry?.id){
       const native=entries.filter(item=>item.details?.id===row.entry.id);

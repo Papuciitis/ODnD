@@ -56,7 +56,7 @@ test('generic conditional spell sacrifice grants two rest dice only after a vali
 test('generic sacrifices block every casting row and cantrip upgrades without deleting known spell records',()=>{
   const h=setup();choose(h);h.c.spells.push({...h.c.spells[0],id:'second-copy'});const d=h.engine.derive(h.c);
   assert.equal(h.context.CharacterCasting.castOptions(h.c,d,h.cantrip,h.c.spells[0]).length,0);assert.equal(h.context.CharacterCasting.castOptions(h.c,d,h.cantrip,h.c.spells[2]).length,0);assert.ok(!d.choices.some(group=>group.spellEntryId===h.cantrip.entryId));
-  const targets=h.context.CharacterFeats.upgradeTargets(h.context.CharacterFeats.context(h.c,d,h.data,h.metadata));assert.ok(!targets.some(target=>target.id==='spell:'+h.cantrip.entryId));assert.ok(h.engine.reconcile(h.c).spells.some(row=>row.id==='class-spell-0'));assert.ok(!d.warnings.some(warning=>/stable result/.test(warning)));
+  assert.ok(h.engine.reconcile(h.c).spells.some(row=>row.id==='class-spell-0'));assert.ok(!d.warnings.some(warning=>/stable result/.test(warning)));
 });
 
 test('generic sacrifice backups and source restoration retain choices and spent resources',()=>{
@@ -69,5 +69,5 @@ test('generic sacrifice backups and source restoration retain choices and spent 
 
 test('published Mana-refusal retains every historical field and replaces passive adapters without duplicate effects',()=>{
   const h=setup(true);choose(h,'1',['defensive-rest','spell-sacrifice']);h.decide('sacrificed-spell',h.first.entryId);const d=h.engine.derive(h.c),spec=d.featPlan.specs[h.sourceId];assert.ok(spec.automation);assert.equal(spec.missing.length,0);assert.equal(d.restMaximum,6);assert.equal(d.deathSaveSlots,4);assert.equal(d.effects.hpFlat,-2);assert.deepEqual(plain(d.featPlan.sacrificedSpells),[h.cantrip.entryId,h.first.entryId]);
-  assert.equal(h.context.CharacterEffects.benefitOptions(h.main),null);assert.deepEqual(Object.keys(h.c.build.featChoices[h.sourceId]),['sacrificed-cantrip','sacrificed-upgrades','mana-upgrades','sacrificed-spell']);
+  assert.deepEqual(Object.keys(h.c.build.featChoices[h.sourceId]),['sacrificed-cantrip','sacrificed-upgrades','mana-upgrades','sacrificed-spell']);
 });

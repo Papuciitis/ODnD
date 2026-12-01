@@ -98,34 +98,6 @@
     }
     return acquisition;
   }
-  function upgradeTargets(ctx,exclude='') {
-    const targets=[];
-    function grantsFeat(item,seen=new Set()) {
-      if(item.grantsFeat || ['bard:Deep past','new-tricks'].includes(item.choiceModel))return true;
-      return (item.choiceGrants || []).some(grant=>{if(seen.has(grant.groupId))return false;const next=new Set(seen).add(grant.groupId),group=ctx.d.choices.find(group=>group.id===grant.groupId);return !group || group.kind==='feat' || group.options.some(option=>grantsFeat(option,next));});
-    }
-    for(const group of ctx.d.choices || []) {
-      if(group.kind==='feat' || group.automatic || group.spellEntryId || /ability.score.improvement|mark.*reward/i.test(group.featureName))continue;
-      for(const root of group.options.filter(item=>group.selected.includes(item.id))) {
-        const descendants=group.options.filter(item=>!grantsFeat(item) && item.id!==root.id && (item.requires || []).includes(root.id));
-        if(descendants.length)targets.push({...option('tree:'+root.id,group.parent+': '+root.name,root.ownDetails ?? ''),groupId:group.id,allowed:descendants.map(item=>item.id)});
-      }
-      const feature=ctx.d.features.find(feature=>feature.id===group.featureId),prefix=prose(feature?.details).split(/\n\s*\*/)[0];
-      if(/\b(?:choose|pick|gain|learn) (?:any )?(?:\d+|one|two|three|four|five|six|an?) (?:[\w-]+ ){0,3}upgrades?\b|upgrade from (?:the|this) list|\bchoose (?:one|1)\s*(?:[:.]|$|from (?:the|this) list)/i.test(prefix) && !/\b(?:choose|pick)[^.\n]*abilit(?:y|ies)\b/i.test(prefix)) {
-        // The list defines eligibility, not its currently unused options. Removing
-        // a chosen option here would revoke the very bonus slot that selected it.
-        const allowed=group.options.filter(item=>!grantsFeat(item)).map(item=>item.id);
-        if(allowed.length)targets.push({...option('group:'+group.id,group.parent+': '+group.featureName,prefix),groupId:group.id,allowed});
-      }
-    }
-    for(const row of new Map((ctx.knownSpellRows || ctx.c.spells || []).map(row=>[row.entryId,row])).values()) {
-      if(ctx.d.featPlan?.sacrificedSpells?.includes(row.entryId))continue;
-      const entry=ctx.spells.find(entry=>idOf(entry)===row.entryId);
-      if(globalThis.CharacterCasting.spellInfo(entry).cantrip && ctx.metadata.spellProgressions?.some(profile=>profile.entryId===row.entryId && profile.options.length))targets.push({...option('spell:'+row.entryId,'Cantrip: '+entry.name),spell:entry});
-    }
-    targets.push(...declaredTargets(ctx,exclude));
-    return targets;
-  }
   function choiceSources(d) {
     const found=[];
     for(const group of d.choices.filter(group=>group.kind!=='feat' && group.pairComplete!==false)) {
@@ -135,39 +107,13 @@
         if(item){
           const origin=group.slotOrigins?.[selectedSlot],base=group.id+':'+id,owned=(item.repeatLimit || 1)>1&&origin?.owner;
           const sourceId=base+(owned?':grant:'+JSON.stringify(origin.owner):(item.repeatLimit || 1)>1&&slot?':slot:'+slot:occurrence?':occurrence:'+occurrence:'');
-          const legacyChoiceId=owned&&group.selected.filter(value=>value===id).length===1?base+':slot:-1':undefined;
-          found.push({id:sourceId,...(legacyChoiceId?{legacyChoiceId}:{}),...(origin?.source?{grantedBy:origin.source}:{}),entryId:id,automationId:item.automationId,name:item.name,...(item.displayName?{displayName:item.displayName}:{}),parent:'Feature',owner:group.parent,classId:group.classId,classLevel:group.classLevel,choiceModel:item.choiceModel,groupId:group.id,optionId:id,occurrence,slot:owned?selectedSlot:slot,occultChoice:group.parent==='Occultist' && /^(?:Extra )?(?:Mark|Reward)$/.test(group.label),level:origin?.level ?? group.level,details:item.ownDetails ?? item.details});
+          found.push({id:sourceId,...(origin?.source?{grantedBy:origin.source}:{}),entryId:id,automationId:item.automationId,name:item.name,...(item.displayName?{displayName:item.displayName}:{}),parent:'Feature',owner:group.parent,classId:group.classId,classLevel:group.classLevel,choiceModel:item.choiceModel,groupId:group.id,optionId:id,occurrence,slot:owned?selectedSlot:slot,occultChoice:group.parent==='Occultist' && /^(?:Extra )?(?:Mark|Reward)$/.test(group.label),level:origin?.level ?? group.level,details:item.ownDetails ?? item.details});
         }
       }
     }
     return found;
   }
-  function declaredTargets(ctx,exclude='') {
-    const targets=[];
-    for(const source of ctx.ownedSources || [...ctx.d.features,...ctx.selectedSources]){
-      if(source.id===exclude)continue;
-      const definition=globalThis.CharacterAutomation?.ruleFor(source,ctx);if(!definition)continue;
-      for(const field of definition.choices || [])if(field.upgradeable && globalThis.CharacterAutomation.condition(field.when,source,ctx,ctx.c.build.featChoices[source.id] || {})){
-        const id=source.parent==='Feat' && field.key==='upgrade'?'feat:'+source.id:'source:'+source.id+':'+field.key;
-        targets.push({...option(id,(source.parent==='Feat'?'Feat: ':'')+source.name+(field.key==='upgrade'?'':' — '+field.label)),featId:source.parent==='Feat'?source.id:undefined,targetSource:source.id,targetChoice:field.key});
-      }
-    }
-    return targets;
-  }
-  function abilityTargets(ctx,source,mode=source.choiceModel==='new-tricks'?'earlier-archetype':'ancestry-or-feat',baseFeature='Ranger training') {
-    const targets=[];
-    for(const group of ctx.d.choices) {
-      if(group.kind==='feat' || group.automatic || group.spellEntryId || group.id===source.groupId || /ability.score.improvement|mark.*reward/i.test(group.featureName))continue;
-      const sourceOwner=ctx.d.eligibleArchetypes.find(owner=>owner.name===source.owner),sourceClass=ctx.metadata.classes.find(owner=>owner.id===source.classId);
-      if(mode==='earlier-archetype' && !(group.parent===sourceClass?.name && group.featureName===baseFeature || ctx.d.eligibleArchetypes.some(owner=>owner.name===group.parent && owner.minLevel<(sourceOwner?.minLevel || source.level))))continue;
-      if(mode==='ancestry-or-feat' && group.parent===sourceClass?.name)continue;
-      const allowed=group.options.filter(item=>!item.choiceGrants?.some(grant=>grant.groupId===source.groupId) && !['bard:Deep past','new-tricks'].includes(item.choiceModel)).map(item=>item.id);
-      if(allowed.length)targets.push({...option('group:'+group.id,group.parent+': '+group.featureName),groupId:group.id,allowed});
-    }
-    if(mode==='ancestry-or-feat')targets.push(...declaredTargets(ctx,source.id).filter(target=>target.featId));
-    return targets;
-  }
-  const automationHelpers={selection:fieldSelection,storage:upgradeStorage,sources:ctx=>ctx.ownedSources || [],targets:(ctx,source,mode,field)=>mode==='upgrades'?upgradeTargets(ctx,source.id):abilityTargets(ctx,source,mode,field?.baseFeature)};
+  const automationHelpers={selection:fieldSelection,storage:upgradeStorage,sources:ctx=>ctx.ownedSources || []};
   function context(c,d,catalog,metadata) {
     const spells=catalog.filter(section=>section.key==='spells').flatMap(section=>section.entries || []);
     const weapons=catalog.filter(section=>section.key==='items').flatMap(section=>section.entries || []).filter(entry=>entry.details?.damage);
@@ -196,7 +142,6 @@
   }
   const featureNames=new Set(['Arcane intuition','Outcast house descendant','Magical gift','Occult birth','Saved by order','Noble-line','Enchanted birth','cryptic cyphers','Resistance to two types of damage of choice.','All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.','Expertise with a skill that you are proficient with.','-1 to social skill checks (Subject to GM.)','-1 to physical skill checks (Subject to GM.)','-1 to mental skill checks (Subject to GM.)']);
   function featureSpecification(source,ctx) {
-    if(source.legacyChoiceId&&!ctx.c.build.featChoices?.[source.id]&&ctx.c.build.featChoices?.[source.legacyChoiceId])ctx={...ctx,c:{...ctx.c,build:{...ctx.c.build,featChoices:{...ctx.c.build.featChoices,[source.id]:ctx.c.build.featChoices[source.legacyChoiceId]}}}};
     const declared=globalThis.CharacterAutomation?.specification(source,ctx,automationHelpers);if(declared)return trainingSpecification(source,declared,ctx);
     const saved=ctx.c.build.featChoices?.[source.id] || {},fields=[],missing=[],locks=ctx.c.build.choiceLocks?.[source.id] || {},get=key=>fieldSelection(fields.find(field=>field.key===key),saved,locks).values[0] || '';
     const add=(key,label,options,count=1,repeat=false)=>fields.push({key,label,options,count,type:'select',repeat});
@@ -239,12 +184,9 @@
     const acquisitionOwner=source=>{const visited=new Set();while(source.grantedBy&&acquisitionSources.has(source.grantedBy)&&!visited.has(source.id)){visited.add(source.id);source=acquisitionSources.get(source.grantedBy);}return source;};
     sources.sort((a,b)=>{const ownerA=acquisitionOwner(a),ownerB=acquisitionOwner(b);return (a.level ?? 1)-(b.level ?? 1)||Number(ownerA.parent==='Feat')-Number(ownerB.parent==='Feat')||originalOrder.get(ownerA.id)-originalOrder.get(ownerB.id)||originalOrder.get(a.id)-originalOrder.get(b.id);});
     const sourceOrder=new Map(sources.map((source,index)=>[source.id,index]));
-    // Unsourced saved answer arrays predate chronological projection. Allocate
-    // their bonus slots in the historical source order before recording owners.
-    const allocationOrder=items=>items.slice().sort((a,b)=>(originalOrder.get(a.source) ?? Infinity)-(originalOrder.get(b.source) ?? Infinity));
     ctx.ownedSources=sources;ctx.extraLists=d.featPlan?.extraLists || [];
     const preliminary=sources.filter(source=>globalThis.CharacterAutomation?.ruleFor(source,ctx)).map(source=>globalThis.CharacterAutomation.project(source,globalThis.CharacterAutomation.specification(source,ctx,automationHelpers),ctx,automationHelpers));
-    const proposedLists=allocationOrder(preliminary.flatMap(item=>item.extraLists)),proposedGrants=allocationOrder(preliminary.flatMap(item=>item.grants));
+    const proposedLists=preliminary.flatMap(item=>item.extraLists),proposedGrants=preliminary.flatMap(item=>item.grants);
     let safe=globalThis.CharacterAutomation?.safeGrants(proposedLists,proposedGrants,sources,d.choices) || {extraLists:[],warnings:[],blocked:[]};
     const blocked=new Set(),grantKey=grant=>JSON.stringify([grant.source,grant.targetSource || grant.groupId,grant.targetChoice || '']);
     const grantWarnings=new Set(safe.warnings);
@@ -252,11 +194,11 @@
       for(const grant of safe.blocked || [])blocked.add(grantKey(grant));
       ctx.extraLists=safe.extraLists;
       const projected=sources.filter(source=>globalThis.CharacterAutomation?.ruleFor(source,ctx)).map(source=>globalThis.CharacterAutomation.project(source,globalThis.CharacterAutomation.specification(source,ctx,automationHelpers),ctx,automationHelpers));
-      const next=globalThis.CharacterAutomation?.safeGrants(allocationOrder(projected.flatMap(item=>item.extraLists).filter(grant=>!blocked.has(grantKey(grant)))),allocationOrder(projected.flatMap(item=>item.grants).filter(grant=>!blocked.has(grantKey(grant)))),sources,d.choices) || safe;
+      const next=globalThis.CharacterAutomation?.safeGrants(projected.flatMap(item=>item.extraLists).filter(grant=>!blocked.has(grantKey(grant))),projected.flatMap(item=>item.grants).filter(grant=>!blocked.has(grantKey(grant))),sources,d.choices) || safe;
       for(const warning of next.warnings)grantWarnings.add(warning);
       const stable=JSON.stringify(next.extraLists)===JSON.stringify(safe.extraLists);safe=next;if(stable)break;
     }
-    const extraLists=safe.extraLists,moreTargets=extraLists.map(grant=>grant.target);ctx.moreTargets=moreTargets;ctx.extraLists=extraLists;
+    const extraLists=safe.extraLists;ctx.extraLists=extraLists;
     const listSlots=new Map();for(const grant of extraLists){const target=sources.find(source=>source.id===grant.targetSource),definition=target && globalThis.CharacterAutomation.ruleFor(target,ctx),field=definition?.choices.find(field=>field.key===grant.targetChoice),base=field?.countByLevel?.filter(row=>row.level<=(target.classLevel ?? c.level)).at(-1)?.count ?? field?.count ?? 1;grant.slot=base+(listSlots.get(grant.target) || 0);listSlots.set(grant.target,(listSlots.get(grant.target) || 0)+1);}
     const finalLists=[];
     for(const feat of sources) {
@@ -299,9 +241,9 @@
       training.push({source:feat.id,level:feat.level || 1,proficiencies:Object.fromEntries(Object.entries(proficiencies).map(([key,values])=>[key,values.slice(before.profs[key])])),weaponGroups:weaponGroups.slice(before.groups),removedSkills:removedSkills.slice(before.removed)});
       effects.push({effect,level:feat.level || 1,sourceFeat:feat.id,classId:feat.classId});
     }
-    const finalSafe=globalThis.CharacterAutomation?.safeGrants(allocationOrder(finalLists.filter(grant=>!blocked.has(grantKey(grant)))),allocationOrder(grants.filter(grant=>!blocked.has(grantKey(grant)))),sources,d.choices) || {extraLists,grants,warnings:[]};
+    const finalSafe=globalThis.CharacterAutomation?.safeGrants(finalLists.filter(grant=>!blocked.has(grantKey(grant))),grants.filter(grant=>!blocked.has(grantKey(grant))),sources,d.choices) || {extraLists,grants,warnings:[]};
     const finalSlots=new Map();for(const grant of finalSafe.extraLists){grant.slot=(specs[grant.targetSource]?.fields.find(field=>field.key===grant.targetChoice)?.baseCount ?? 1)+(finalSlots.get(grant.target) || 0);finalSlots.set(grant.target,(finalSlots.get(grant.target) || 0)+1);}
-    const result={effects,grants:finalSafe.grants,proficiencies,weaponGroups,removedSkills,notes,spells,specs,moreTargets,extraLists:finalSafe.extraLists,sources,sacrificedSpells,training,features,contextRules,resources,actions,warnings:[...new Set([...grantWarnings,...finalSafe.warnings])]};
+    const result={effects,grants:finalSafe.grants,proficiencies,weaponGroups,removedSkills,notes,spells,specs,extraLists:finalSafe.extraLists,sources,sacrificedSpells,training,features,contextRules,resources,actions,warnings:[...new Set([...grantWarnings,...finalSafe.warnings])]};
     result.signature=JSON.stringify({effects,grants:result.grants,proficiencies,training,weaponGroups,removedSkills,notes,spells,sacrificedSpells,extraLists:result.extraLists,features,contextRules,resources,actions,warnings:result.warnings});return result;
   }
   function spellModifiers(c,d,entry) {
@@ -314,5 +256,5 @@
     }
     return result;
   }
-  globalThis.CharacterFeats=Object.freeze({context,specification,plan,repeatLimit,tierRequirements,upgradeTargets,spellModifiers,grantsAbility,recordUpgradeSources});
+  globalThis.CharacterFeats=Object.freeze({context,specification,plan,repeatLimit,tierRequirements,spellModifiers,grantsAbility,recordUpgradeSources});
 })();

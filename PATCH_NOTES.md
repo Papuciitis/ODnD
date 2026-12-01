@@ -1,5 +1,14 @@
 # Patch notes
 
+## 2026-12-01 - Authoring-first tabletop content
+
+- Colocated optional client mechanics and class profiles with their owning rules. Spell-specific summons are full blocks in their spell/review YAML; the build generates the browser's monster index. Geochemical Golem's rule, creature, materials and review notes are together.
+- Removed the separate identity registry, registration command and pre-version-1 reference/save migrations. Current references are generated automatically, with readable nested paths.
+- More upgrades, Deep past, New tricks and Meta-break targets now use optional player records. Their printed rules remain unchanged; straightforward bonuses still apply where supported.
+- Armor/shield Bulk, Block, Slow, Protection and Bolster are direct YAML fields. Existing calculations, magic-item inheritance and visible reader stats remain supported.
+- Workbook creature imports now stage editorial files outside published data. Active authoring guides and FOR_AI.md record the tabletop-first policy.
+- Validation: modular/portable build succeeded; all 325 Python tests and 748 JavaScript tests passed. Catalog comparison preserves all 1,930 entries and their readable rules; all 30 armor/shield calculations are unchanged.
+
 ## 2026-12-01 - Shared source selections, training and visible creature options
 
 - Added reusable core-list selections and exact grants, including explicitly borrowed lists and their native follow-ups. Expanded alchemy includes base tools/methods and printed archetype upgrade lists; Mixed elemental descendant retains its original lineage and training choices.

@@ -2,39 +2,34 @@
 
 New feats, backgrounds, ancestry traits, classes and archetypes can declare supported character mechanics in YAML. The compiler validates them and the character sheet uses one shared interpreter. No JavaScript registration by the new content's name is needed.
 
-The declaration is separate from the readable rule. Keep the rule's costs, triggers, exceptions and examples in its description. A declaration automates only the supported operations it explicitly lists; it does not infer mechanics from new prose.
+The optional client declaration lives beside the readable rule. Keep the rule's costs, triggers, exceptions and examples in its description. A declaration automates only the supported operations it explicitly lists; it does not infer mechanics from new prose.
 
 Hex bundles, historical sacrifices, owned targets and per-target modifiers are described in [Selected targets and sacrifices](character-selected-targets.md). Advantage, disadvantage, contextual check bonuses and outgoing damage modifiers use [shared context rules](character-context-rules.md). Source-owned uses, paid rolls and shared casting choices use [resources and casting](character-resources-and-casting.md).
 
 References to existing option lists, restricted source facets and sequential proficiency tiers use [shared selections and training](character-shared-selections.md). Their data lives with the source; supported new content needs no name-based registration.
 
-## Where declarations go
+## Where client fields go
 
-For a new feat or background, add `automation:` beside `description:` in its existing entry. For a class, archetype or race, a root declaration creates an automatic feature at the owner's starting level; `label` names that feature. Use conditions and level counts for later changes.
+Start with [Authoring tabletop content](content-authoring.md). Add `automation:` beside the rule in its original YAML entry when a supported calculation or choice is useful.
 
-To attach mechanics to an existing feature or selected option without changing its readable source, add a record under `data/character-automation/`. Files are grouped by feats, ancestries, classes and archetypes; nested `.yaml` and `.yml` files are discovered automatically. A new file needs no manifest or Python/JavaScript registration. The six-line top-level `data/character-automation.yaml` remains an optional compatibility input for older catalogs.
+For a class/race feature or option, keep a relative `automation_rules:` record inside that same class/race entry. The owning entry is implicit:
 
 ```yaml
-version: 1
-rules:
-  - entry: [classes, Base class, Bard]
-    feature: Bardic traits
+name: Example class
+group: Base class
+sections:
+  # The readable features and tables live here.
+automation_rules:
+  - feature: A feature heading
     level: 2
     group: Choose features
-    option: Deep past
+    option: An option name
     mechanics:
-      choices:
-        - key: targets
-          label: Owned list to extend
-          type: upgrade-target
-          targetMode: ancestry-or-feat
-      grants:
-        - from: targets
-          count: 1
-          ownerKey: source
+      effects:
+        - add: {hpFlat: 2}
 ```
 
-The selector must resolve to exactly one source. `entry` is `[section, group, name]`; `feature`, its `level`, the choice `group` label and an `option` name narrow it down. Do not declare the same source both inline and in the sidecar.
+This is a format example, not a game rule. Simple values can also be ordinary source fields, such as an armor's `bulk: 2`. No separate automation directory, identity registry or registration command is required.
 
 ## Example: a new upgrade list
 
@@ -76,7 +71,7 @@ automation:
 | --- | --- |
 | `key` | Permanent storage key within the granting source. |
 | `label` | Player-facing prompt. |
-| `type` | `select`, `text`, `ability`, `skill`, `spell`, `hex`, `owned-target`, `upgrade-target`, `weapon-group`, `maneuver`, or `derived-count`. |
+| `type` | `select`, `text`, `ability`, `skill`, `spell`, `hex`, `owned-target`, `core-option`, `weapon-group`, `maneuver`, or `derived-count`. |
 | `count` | Base picks; defaults to 1. Zero allows a list unlocked by another grant. |
 | `countByLevel` | Ascending `{level, count}` steps that replace the base count. |
 | `countFrom` | Uses a `derived-count` key or a recorded numeric selection expression instead of a separate count; see the selected-target guide. |
@@ -85,7 +80,6 @@ automation:
 | `includeChoices` | Allows only the union of active answers from the named fields. An empty union permits no answers. |
 | `typeByChoice` | On a `text` field, chooses `text`, `skill` or `weapon-group` from a fixed single select; see below. |
 | `levelByChoice` | On a spell field, `{choice, levels}` selects an exact level from one fixed single select. Unmapped/inactive controllers hide the field. |
-| `storage` | `featBenefits` binds one fixed select to its historical benefit array; new content normally uses default per-source storage. |
 | `slotLabels` | One label per position in a fixed-count field. Cannot be combined with changing counts or extra picks. |
 | `satisfiedBy` | A fully answered named alternative can satisfy this field's completion requirement. |
 | `levelBasis` | `source` (default: owning class level for class/archetype features) or `character`. |
@@ -171,35 +165,23 @@ Selected `weaponGroups` and `removedSkills` targets grant weapon-group proficien
 
 Class/archetype rest-dice effects follow their owning class's die pool. Other sources use the normal default pool. Declared effects replace the old name/prose adapter for that source, preventing double application. An unconditional `baseGrants`-only migration retains its existing passive adapter.
 
-## Grants, including grants on grants
+## Fixed grants
 
-An `upgrade-target` choice offers owned lists. `targetMode: upgrades` includes declared upgradeable fields, existing supported class upgrade lists and known cantrip upgrade lists. The compatibility modes `ancestry-or-feat` and `earlier-archetype` implement Deep past and New tricks; the latter can name its base-class training feature with `baseFeature`.
-
-```yaml
-choices:
-  - key: targets
-    label: Lists to extend
-    type: upgrade-target
-    targetMode: upgrades
-    count: 2
-grants:
-  - from: targets
-    count: 1
-```
-
-For a fixed target, replace `from` with a `target` selector. A core group target uses `entry/feature/level/group`. A declared field target uses a source selector plus `choice: field-key`, for example:
+Use a fixed grant for a straightforward, named source list whose count the client already supports:
 
 ```yaml
 grants:
   - target:
-      entry: [feats, '', A feat name]
-      choice: upgrades
-    count: 1
+      entry: [classes, Base class, Fighter]
+      feature: Fighting skills
+      level: 1
+      group: Choose features
+    count: 2
 ```
 
-Grants can use `when`, `perChoice`, and `countByLevel`. They do not manufacture ownership of the target feature. If the target disappears, its choices and benefits stop applying.
+This example illustrates a fixed list reference. `when`, `perChoice`, and `countByLevel` support ordinary conditional counts. `baseGrants` adds a later feature's allowance to an existing group. See [shared selections](character-shared-selections.md) for explicitly selecting an option from a known source list.
 
-`baseGrants` adds an unconditional later feature's allowance to an existing core group. It supports fixed counts and level counts, keeps the earlier group's saved IDs, and cannot have `when`, `perChoice`, or source prerequisites. Use `grants` for conditional mechanics.
+For **open-ended exceptions**, use optional `text` choices. More upgrades, Deep past, New tricks and Meta-break targets are player records. The player or GM applies their printed restrictions and benefits; the client does not infer a complete target model.
 
 To deliberately grant feats, use `featGrants` rather than treating a feat picker as an upgrade list:
 
@@ -226,22 +208,10 @@ Expertise, Extreme training, weapon proficiency and Worldly also use declaration
 
 Retrain, Symbiosis, Warpath, Dwarven veteran, Weapon prowess, Mastered maneuver and Weapon technique now declare their controls and supported effects. Retrain's ability exchange requires valid donor and recipient answers; its additional bonus excludes the recipient but may return to the donor. Symbiosis permits an empty active adaptation for its printed hidden state. Warpath applies its selected weapon/shield training. Temporary-health timing, disguise penalties, critical ranges and maneuver spending remain manual.
 
-## Save compatibility and validation
+## Validation and editing
 
-Choice `key`s, option `id`s, feat-grant `key`s and compiled source IDs are persistent identifiers. Keep them stable when editing labels or descriptions. Historical name-based source IDs are now pinned as permanent tokens in `data/rule-identities.yaml`. Update the source label and its identity locator together; retain the permanent ID. See [Stable rule identities](stable-rule-identities.md) for aliases, retirement, reordering and registration. Do not use choice keys ending in `-sources`; those store the ownership ledger. Each independent grant retains its own answer positions. `ownerKey: source` is a compatibility setting used for migrated More upgrades/Deep past saves; new declarations should use the default grant ownership.
+Run `python build.py` after editing and refresh the sheet. The build catches malformed supported fields, duplicate current entries, missing explicit references and invalid fixed choice relationships.
 
-Run `python build.py` before checking the sheet or running JavaScript tests. It rejects unsupported operations, malformed values, duplicate IDs, missing references, cyclic choice prerequisites and fixed upgrade-grant cycles. The generated character metadata contains `automation.coverage` with `declared`, `manual` and `legacy` records for auditing. The coverage list is an implementation inventory, not a promise that every printed active power is simulated.
+Choice keys distinguish controls within the current rule. Before version 1 they are not a save-compatibility contract. Renaming or reorganizing content may reset prior selections; no alias, retirement or migration files are required.
 
-The initial migration covers eight explicit feat upgrade lists (Dual wielding, Mutant kobold, Rite magic, Herbology, Power source, Sworn, Grimness and Arcane insight), More upgrades, Deep past, New tricks and 27 later-feature list extensions. Existing saves keep their choice and spell IDs.
-
-The December 2026 pass adds declarations for 137 passive race/class/archetype sources and 34 simple feats. It preserves saved selectors and follow-up keys, including `ability` and Skilled's `skills`. Elder blood explicitly declares its additional rest die at source class level 7. Fixed bonuses and supported ability/skill selections now use these declarations; changing a declared amount or count changes the calculation and its displayed mechanical summary without editing a name adapter.
-
-For example, find Dwarf / Dwarven traits / Dwarven fortitude in `data/character-automation/races/dwarf.yaml` and change `effects[].add.hpPerLevel` to change the HP contribution. A value of 3 grants 12 HP at character level 4, and the feature summary displays `+3 HP per level`. Maintain narrative wording alongside its mechanical declaration; arbitrary prose is not executable. Published changes reach open sheets after rebuilding and reloading their rules.
-
-The older effect adapters remain compatibility fallbacks for undeclared sources and older metadata. They are skipped for declared effects, preventing double application. Eleven existing conditional equipment sources now declare their predicates, numeric bonuses and level upgrades through `equipmentRules`; see [Shared rule definitions](shared-rule-definitions.md). Bespoke decisions and identity migrations remain separate work. Class casting profiles, recurring class counts and reduced multiclass training have their own [class mechanics declarations](character-class-profiles.md). An effect-only declaration must not replace a source that still needs a bespoke follow-up picker unless that picker is migrated too.
-
-Older bespoke mechanics still have compatibility adapters. New kinds of action costs, temporary states, resource pools, transformations or combat triggers need interpreter support before they can be declared. Unknown operations fail the build. If a rule must remain manual, declare `automation: {manual: 'Explain what the player must resolve'}` and keep its full readable rules. This is explicit and cannot be mixed with automatic effects for the same source.
-
-Validation for this migration: 182 Python checks, 441 JavaScript checks and the standard modular/portable site build passed. The new engine fixtures use unregistered content names and include twelve-level grant chains, repeated picks, source removal and saved-character round-trips.
-
-Validation for the December migration: the modular/portable build, 222 Python checks and 467 JavaScript checks passed. Regression checks change declared amounts and counts, preserve old decision keys and backup modes, and exercise level removal, multiclassing and source removal.
+For example, Dwarven fortitude's client effect now lives in the Dwarf entry's `automation_rules` in `data/races.yml`. Editing its declared `hpPerLevel` changes that supported calculation. Keep its readable rule wording consistent. Full costs, timing, exceptions and interpretations remain part of the tabletop rule, even when the client does not calculate them.

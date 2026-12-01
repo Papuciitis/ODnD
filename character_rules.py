@@ -4,10 +4,9 @@ Rule prose remains attached to every feature. This module recognizes source
 structure and explicit selections; it does not guess numerical effects from prose.
 """
 
-import json
 import re
 from rules_configuration import ability_codes, ability_names, skill_names, using
-from rule_identities import entry_id as rule_entry_id, named, resolve_id, source_name, using_registry
+from rule_identities import entry_id as rule_entry_id, node_id, using_references
 
 
 ABILITIES = ability_codes()
@@ -17,7 +16,7 @@ OPTION_SEPARATOR = r"\s+[-\u2013\u2014]\s+"
 
 
 def _id(*parts):
-    return resolve_id(json.dumps(list(parts), ensure_ascii=False, separators=(",", ":")))
+    return node_id(*parts)
 
 
 def _number(text):
@@ -145,7 +144,7 @@ def _named_options(group_id, options):
         occurrence = occurrences.get(name, 0)
         occurrences[name] = occurrence + 1
         option_id = _id(group_id, name, occurrence)
-        option = {"id": option_id, **named(option_id, name), "details": value}
+        option = {"id": option_id, "name": name, "details": value}
         intro = re.split(r"(?m)^\s*\*\s", _text(value), maxsplit=1)[0]
         repeat = _repeat_limit(intro)
         if repeat > 1:
@@ -260,7 +259,7 @@ def _choices(feature_id, details, allow_plain=False):
     for label, options in groups:
         group_id = _id(feature_id, "choice", label)
         tree = isinstance(details, str) and re.search(r"\btree\b", re.split(r"(?m)^\s*\*\s", details)[0], re.I)
-        result.append({"id": group_id, **named(group_id, label, 'label'), "count": count,
+        result.append({"id": group_id, "label": label, "count": count,
                        "options": _tree_options(group_id, details) if tree else _named_options(group_id, options)})
         if catalog_menu:
             result[-1]["optional"] = True
@@ -335,33 +334,25 @@ def _features(entry_id, details, progression=(), default_level=1):
             continue
         occurrence = occurrences.get(name, 0)
         occurrences[name] = occurrence + 1
-        semantic_name = source_name(entry_id, 'feature', name, occurrence)
-        explicit = _explicit_levels(semantic_name, body)
+        explicit = _explicit_levels(name, body)
         if nested_level is not None:
             # A lvl N container grants the initial feature even when its prose
             # mentions only later upgrades (for example Occultist cantrips).
             explicit = sorted({nested_level, *explicit})
-        table_levels = _progression_levels(semantic_name, progression) or _progression_levels(name, progression)
+        table_levels = _progression_levels(name, progression)
         # Repeated level identities make each explicitly recurring grant selectable.
         levels = explicit or table_levels or [default_level]
         for level in levels:
             feature_id = _id(entry_id, "feature", name, occurrence, level)
-            feature_names = named(feature_id, name)
-            canonical_name = feature_names['name']
-            allow_plain = canonical_name.lower() == "ability score improvement" or canonical_name in {
+            allow_plain = name.lower() == "ability score improvement" or name in {
                 "Inspiration dice upgrade", "Stormblade traits", "Power of light", "Experience",
                 "Elite sorcerer traits", "Spell book project", "Parody", "Secret metamagics", "Enemy of choice"}
             choices = _choices(feature_id, body, allow_plain)
-            if canonical_name.lower() == "oath" and _choice_count(_text(body)):
+            if name.lower() == "oath" and _choice_count(_text(body)):
                 oaths = []
-                choice_id = _id(feature_id, "choice", "Oaths")
-                child_occurrences = {}
                 for child_index in range(index + 1, len(sections)):
                     child_name, child_body, _ = sections[child_index]
-                    child_occurrence = child_occurrences.get(child_name, 0)
-                    child_occurrences[child_name] = child_occurrence + 1
-                    child_id = _id(choice_id, child_name, child_occurrence)
-                    if not named(child_id, child_name)['name'].lower().startswith("oath of "):
+                    if not child_name.lower().startswith("oath of "):
                         break
                     grouped.add(child_index)
                     oaths.append((child_name, child_body))
@@ -369,7 +360,7 @@ def _features(entry_id, details, progression=(), default_level=1):
                     choice_id = _id(feature_id, "choice", "Oaths")
                     choices.append({"id": choice_id, "label": "Oaths", "count": 1,
                                     "options": _named_options(choice_id, oaths)})
-            features.append({"id": feature_id, **feature_names, "level": level, "details": body,
+            features.append({"id": feature_id, "name": name, "level": level, "details": body,
                              "choices": choices,
                              "levelSource": "explicit" if explicit else "progression" if table_levels else "fallback"})
     return features
@@ -439,7 +430,7 @@ def _class(entry_id, entry):
                  and feature["levelSource"] == "explicit"]
         if table and prose and table != prose:
             warnings.append("Ability score improvement levels differ between progression table and feature prose; review the source.")
-    return {"id": entry_id, "entryId": entry_id, **named(entry_id, entry["name"]), **_profile(details),
+    return {"id": entry_id, "entryId": entry_id, "name": entry["name"], **_profile(details),
             "castingAbilities": settings["casting"]["abilities"] if "casting" in settings else _casting(features),
             "casting": _casting_metadata(details, progression, features, settings),
             "multiclassTraining": settings.get("multiclassTraining"),
@@ -458,10 +449,10 @@ def _race(entry_id, entry):
         occurrence = occurrences.get(name, 0)
         occurrences[name] = occurrence + 1
         feature_id = _id(entry_id, "trait", name, occurrence)
-        traits.append({"id": feature_id, **named(feature_id, name), "level": 1, "details": trait,
+        traits.append({"id": feature_id, "name": name, "level": 1, "details": trait,
                        "choices": _choices(feature_id, trait)})
     speed = re.search(r"\d+(?:\.\d+)?", str(details.get("speed", "")))
-    return {"id": entry_id, "entryId": entry_id, **named(entry_id, entry["name"]), "description": details.get("description", ""),
+    return {"id": entry_id, "entryId": entry_id, "name": entry["name"], "description": details.get("description", ""),
             "speed": float(speed.group()) if speed else None, "size": str(details.get("size", "")).lower(),
             "abilityBonuses": fixed, "abilityChoices": choices, "traits": traits,
             "proficiencies": details.get("proficiencies", []), "notes": _notes(details)}
@@ -504,11 +495,11 @@ def _spell_progressions(sections):
                 for index, chunk in enumerate(chunks):
                     own = chunk.strip()
                     repeat = _repeat_limit(own)
-                    if entry.get("canonicalName", entry["name"]) == "Hex of Wotan" and "maximum cooldown dice of 1d12" in own:
+                    if entry['name'] == "Hex of Wotan" and "maximum cooldown dice of 1d12" in own:
                         repeat = 5  # Source cooldown starts at d3: d4, d6, d8, d10, d12.
-                    elif entry.get("canonicalName", entry["name"]) == "Shielding rune" and "1d8 max" in own:
+                    elif entry['name'] == "Shielding rune" and "1d8 max" in own:
                         repeat = 2  # Source bonus starts at d4.
-                    choices.append({"id": resolve_id(entry_id + ":upgrade:" + str(index)), "name": own,
+                    choices.append({"id": node_id(entry_id, 'upgrade', index), "name": own,
                                     "details": own, "ownDetails": own, "repeatLimit": repeat})
             choice_clause = re.search(r"[^.\n]*(?:choose|pick)[^.\n]*upgrade[^.\n]*|[^.\n]*improved in one of two ways[^.\n]*", prefix, re.I)
             levels = []
@@ -523,17 +514,15 @@ def _spell_progressions(sections):
                 schedule = sorted({int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", paragraph)})
                 if paragraph.strip():
                     automatic.append({"levels": schedule or [1], "text": paragraph.strip()})
-            profiles.append({"id": resolve_id(entry_id + ":upgrades"), "entryId": entry_id, **named(entry_id, entry["name"]),
+            profiles.append({"id": node_id(entry_id, 'upgrades'), "entryId": entry_id, "name": entry["name"],
                              "kind": "hex" if "hexes" in entry["group"].lower() else "cantrip",
                              "levels": levels, "options": choices, "automatic": automatic, "source": raw})
     return profiles
 
 
 def compile_character_rules(sections):
-    with using(getattr(sections, 'configuration', None)), using_registry(getattr(sections, 'identities', None)) as registry:
-        result = _compile_character_rules(sections)
-        registry.finish(result)
-        return result
+    with using(getattr(sections, 'configuration', None)), using_references(getattr(sections, 'references', None)):
+        return _compile_character_rules(sections)
 
 
 def _compile_character_rules(sections):
@@ -550,7 +539,7 @@ def _compile_character_rules(sections):
                     result["classes"].append(_class(source_id, entry))
                 elif re.search(r" archetypes?$", entry["group"], re.I):
                     archetypes.append((source_id, entry))
-    classes = {name.lower(): item for item in result["classes"] for name in {item["name"], item.get('displayName', item['name'])}}
+    classes = {item['name'].lower(): item for item in result['classes']}
     for entry_id, entry in archetypes:
         parent_name = re.sub(r" archetypes?$", "", entry["group"], flags=re.I)
         parent = classes.get(parent_name.lower())
@@ -561,7 +550,7 @@ def _compile_character_rules(sections):
         features = _features(entry_id, details, default_level=fallback)
         explicit = [feature["level"] for feature in features if feature["levelSource"] == "explicit"]
         notes = _notes(details)
-        result["archetypes"].append({"id": entry_id, "entryId": entry_id, **named(entry_id, entry["name"]),
+        result["archetypes"].append({"id": entry_id, "entryId": entry_id, "name": entry["name"],
                                      "className": parent["name"], "minLevel": min(explicit) if explicit else fallback,
                                      "minLevelSource": "explicit" if explicit else "parent fallback", "features": features,
                                      "status": str(details.get("status", "")), "notes": notes,

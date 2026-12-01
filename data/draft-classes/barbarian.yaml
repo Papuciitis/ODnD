@@ -159,6 +159,52 @@ entries:
       * Warlord
       * Fury
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/berzerker
+  automation_rules:
+  - feature: Endurance
+    level: 1
+    mechanics:
+      effects:
+      - add:
+          hpPerLevel: 1
+  - feature: Barbarian traits
+    level: 2
+    group: Choose features
+    option: Stamina
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Barbarian traits
+    level: 2
+    group: Choose features
+    option: Tough hide
+    mechanics:
+      effects:
+      - add:
+          hpFlat: 9
+  - feature: Barbarian traits
+    level: 2
+    group: Choose features
+    option: Barbarian king
+    mechanics:
+      effects:
+      - add:
+          equipmentRules:
+          - source: Barbarian king
+            when: light-or-no-armor
+            effects:
+              ac: 1
+            upgrades:
+            - level: 5
+              effects:
+                ac: 1
+            - level: 9
+              effects:
+                ac: 1
+  class_mechanics:
+    multiclassTraining:
+      armor: shields
+      weapons: simple weapons, martial weapons
 - name: Berserker
   group: Barbarian archetypes
   sections:
@@ -363,6 +409,25 @@ entries:
     body: At 12th barbarian level, when you are the one to start combat, you gain an extra turn immediately at the start
       of combat.
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/fury
+  automation_rules:
+  - feature: Warlord traits II
+    level: 11
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Warlord traits
+          level: 10
+          group: Choose features
+        count: 1
+  - feature: Warlord traits III
+    level: 12
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Warlord traits
+          level: 10
+          group: Choose features
+        count: 1
 - name: Fury
   group: Barbarian archetypes
   sections:
@@ -437,6 +502,25 @@ entries:
     body: At 12th barbarian level, you gain 3d8 arcane health whenever you transform, and your regeneration while transformed
       is increased by 2.
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/stormblade
+  automation_rules:
+  - feature: Primal traits II
+    level: 11
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Primal traits
+          level: 10
+          group: Choose features
+        count: 1
+  - feature: Primal traits III
+    level: 12
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Primal traits
+          level: 10
+          group: Choose features
+        count: 1
 - name: Stormblade
   group: Barbarian archetypes
   sections:

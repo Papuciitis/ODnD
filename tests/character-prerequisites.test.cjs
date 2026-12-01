@@ -137,7 +137,7 @@ test('choice-dependent feat resources apply only to selected benefits of an elig
  const h=setup('Occultist');h.c.abilities.int=15;
  const group=h.rules.derive(h.c).choices.find(group=>group.kind==='feat'),feat=takeFeat(h,'Occult gnosis',group);
  assert.equal(h.rules.derive(h.c).restMaximum,1);
- h.c.build.featBenefits[feat.id]=['rest-die','occult-slot','death-bonus'];
+ const source=h.rules.derive(h.c).featPlan.sources.find(source=>source.entryId===feat.id);h.c.build.featChoices[source.id]={benefits:['rest-die','occult-slot','death-bonus']};
  let d=h.rules.derive(h.c);assert.equal(d.restMaximum,2);assert.equal(d.deathSaveSlots,2);assert.equal(d.casting.pools[0].max,3);assert.equal(d.deathSaveBonus,0,'only two benefits are granted');
  h.c.abilities.int=14;d=h.rules.derive(h.c);assert.equal(d.restMaximum,1);assert.equal(d.deathSaveSlots,3);assert.equal(d.casting.pools[0].max,2);
 });

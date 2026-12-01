@@ -56,4 +56,483 @@ entries:
     mixture and summed material prices is not clarified in the original.
   summon_label: Related monster option (converted)
   summons:
-  - monster: Geochemical Golem
+  - monster:
+      name: Geochemical Golem
+      group: Tarta Homebrewery - Summons
+      id: homebrewery-geochemical-golem
+      meta: Large elemental, unaligned
+      size: Large
+      type: elemental
+      alignment: unaligned
+      cr: '5'
+      ac: 16 (natural armor)
+      hp: '80'
+      speed: 30 ft., burrow 30 ft.
+      abilities:
+        str: '18'
+        dex: '10'
+        con: '16'
+        int: '6'
+        wis: '10'
+        cha: '5'
+      traits:
+      - name: Optional controlled companion
+        description: When an existing effect or the GM assigns it a controller, that effect or the GM sets
+          its duration, active limit and command rules. If command timing is not supplied, it shares the
+          controller's initiative, acts immediately afterward and receives a free verbal command on the
+          controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without
+          an assigned controller, it acts independently on its own turn. Its listed restrictions still apply.
+          Instructions grant no extra action, bonus action or reaction. This statblock grants no ability
+          to create or summon it.
+      - name: Elemental Infusion
+        description: The golem can be configured with specific elemental properties, granting additional
+          abilities such as leaving a trail of difficult terrain, emitting a noxious cloud, or radiating
+          intense heat. Apply only the selected material options; an unconfigured golem has none of these
+          infusions.
+      - name: Earth Glide
+        description: The golem can burrow through nonmagical, unworked earth and stone without disturbing
+          the material it moves through.
+      actions:
+      - name: Slam
+        description: 'Melee attack +7; reach 5 ft.; one target; Block DC 15. Unblocked strike: 2d8 + 4 bludgeoning
+          damage, plus only the damage increases granted by its selected materials.'
+      - name: Geochemical Blast
+        description: 'Ranged spell attack +6; range 60 ft.; one target; Block DC 14. Unblocked strike: 3d6
+          acid or fire damage (choose when attacking), plus any selected-material rider. Material riders
+          attached to this attack require an unblocked strike.'
+      source_ref: draft2.pdf / PDF page 61
+      original_5e:
+        name: Geochemical Golem
+        page: 61
+        meta: Large elemental, unaligned
+        ac: 16 (natural armor)
+        hp: 80 (10d10 + 30)
+        speed: 30 ft.
+        abilities:
+          str: '18'
+          dex: '10'
+          con: '16'
+          int: '6'
+          wis: '10'
+          cha: '5'
+        damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
+        damage_immunities: poison
+        condition_immunities: exhaustion, paralyzed, petrified, poisoned
+        senses: darkvision 60 ft., passive Perception 10
+        languages: understands the languages of its creator but cannot speak
+        cr: '5'
+        xp: 1,800
+        traits:
+        - name: Elemental Infusion
+          description: The golem can be imbued with specific elemental properties, granting additional abilities
+            such as leaving a trail of difficult terrain, emitting a noxious cloud, or radiating intense
+            heat. The specific abilities are determined by the rare earth elements used in the casting.
+        - name: Earth Glide
+          description: The golem can burrow through nonmagical, unworked earth and stone without disturbing
+            the material it moves through.
+        actions:
+        - name: Slam
+          description: 'Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 2d8 + 4 bludgeoning
+            damage.'
+        - name: Geochemical Blast
+          description: 'Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 3d6 acid or fire
+            damage.'
+      conversion_notes:
+      - Converted from the user's Homebrewery export draft2.pdf. Original stat fields and ability text are
+        preserved below. Numerical source HP, AC, attack bonuses and damage expressions remain fixed monster
+        values unless explicitly controller-scaled.
+      - Use the current Dexterity-derived Block pool and check. Natural armor grants no equipment training
+        or extra Block. Ordinary attack Block DC is attack bonus plus 8. Damage and on-strike riders require
+        an unblocked strike; saving-throw-only and automatic effects cannot be Blocked.
+      - Published as a separate optional monster, not a new spell or class feature. Original creation text
+        is archived only as source context. When used as a controlled companion, an existing effect or the
+        GM supplies its duration, active limit and control rules; this statblock grants no casting or creation
+        ability. Independent creatures act normally.
+      - Earth Glide is given burrow 30 ft. to match its printed walking speed; the source omitted a burrow
+        number.
+      - Apply only the materials chosen for this optional monster configuration. Its twelve material options
+        retain source prices and combination limits as a component estimate, not a published player spell
+        or automatic crafting rule. Infusions modify this one base creature; they do not create additional
+        creatures or actions.
+      - Natural Block remains the base Dexterity value even when a material raises AC. Material increases
+        to melee attack bonus also raise that attack's Block DC by the same amount.
+      block: 0 pool / +0 check
+      damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
+      damage_immunities: poison
+      senses: darkvision 60 ft., passive Perception 10
+      languages: understands the languages of its creator but cannot speak
+      xp: 1,800
+      condition_immunities: Fatigue; Paralyzed; Petrified; Poisoned
+      material_configuration:
+        maxChoices: 4
+        minimumCostGp: 1000
+        surcharges:
+        - count: 3
+          gp: 400
+        - count: 4
+          gp: 2000
+      material_options:
+      - name: Neodrakite
+        id: tarta-material:neodrakite
+        aliases:
+        - Neodrakite
+        group: Tarta Homebrewery - Materials
+        cost_gp: 300
+        effect: As an action, the golem creates a magnetic pulse affecting metallic objects within 10 feet.
+          It may move unattended metal objects up to 10 feet toward or away from itself. A creature holding
+          a targeted metal item makes a DC 14 Strength save; on failure, it drops one such item in its space.
+          The pulse does not move or damage the creature. This saving-throw-only effect cannot be Blocked.
+          Only loose handheld objects weighing at most 50 pounds each may be moved; anchored objects, structures
+          and worn armor are unaffected. A held weapon uses the printed disarm save.
+      - name: Cerithal Stone
+        id: tarta-material:cerithal-stone
+        aliases:
+        - Cerithal Stone
+        group: Tarta Homebrewery - Materials
+        cost_gp: 200
+        effect: Each ground space the golem leaves while moving becomes difficult terrain until the start
+          of its next turn. The trail occupies the spaces the golem occupied; overlapping trail spaces do
+          not multiply movement costs. It affects creatures on the ground, not flying creatures.
+      - name: Lanthara Crystal
+        id: tarta-material:lanthara-crystal
+        aliases:
+        - Lanthara Crystal
+        group: Tarta Homebrewery - Materials
+        cost_gp: 400
+        effects:
+          ac: 2
+        effect: Increase the golem's Armor Class by 2 while this infusion is present. The ordinary Geochemical
+          Golem AC 16 becomes AC 18. This does not add Block, armor training or damage reduction.
+      - name: Samarkium Ore
+        id: tarta-material:samarkium-ore
+        aliases:
+        - Samarkium Ore
+        group: Tarta Homebrewery - Materials
+        cost_gp: 250
+        effect: At the start of the golem's turn, each other creature within 5 feet takes 1d6 poison damage.
+          This automatic cloud affects allies as well as enemies, permits no save, does not itself apply
+          Poisoned, and cannot be Blocked.
+      - name: Euralite Gem
+        id: tarta-material:euralite-gem
+        aliases:
+        - Euralite Gem
+        group: Tarta Homebrewery - Materials
+        cost_gp: 150
+        effect: The golem sheds bright light in a 20-foot radius and dim light for another 20 feet. It causes
+          no damage.
+      - name: Gadolix Shard
+        id: tarta-material:gadolix-shard
+        aliases:
+        - Gadolix Shard
+        group: Tarta Homebrewery - Materials
+        cost_gp: 350
+        effect: Each unblocked Slam strike by the golem deals an additional 1d8 fire damage. The fire is
+          part of the blockable attack, so a successful Block negates this rider with the Slam.
+      - name: Ytriun Metal
+        id: tarta-material:ytriun-metal
+        aliases:
+        - Ytriun Metal
+        group: Tarta Homebrewery - Materials
+        cost_gp: 300
+        effect: At the start of the golem's turn, each other creature within 5 feet takes 1d6 fire damage.
+          This automatic heat affects allies and enemies, permits no save, and cannot be Blocked.
+      - name: Erbion Essence
+        id: tarta-material:erbion-essence
+        aliases:
+        - Erbion Essence
+        group: Tarta Homebrewery - Materials
+        cost_gp: 450
+        effect: As an action once on its turn, the golem touches itself or an ally and restores 1d8 HP to
+          that creature, up to its maximum HP. It cannot use this action more than once during the same
+          turn.
+      - name: Thulmara Dust
+        id: tarta-material:thulmara-dust
+        aliases:
+        - Thulmara Dust
+        group: Tarta Homebrewery - Materials
+        cost_gp: 200
+        effect: At the start of the golem's turn, enemies within 10 feet have their movement speeds reduced
+          by 10 feet, to a minimum of 0, until the start of the golem's next turn. This speed reduction
+          does not stack with itself. It is not the old slow spell and does not grant a saving throw or
+          a separate condition.
+      - name: Holmara Rock
+        id: tarta-material:holmara-rock
+        aliases:
+        - Holmara Rock
+        group: Tarta Homebrewery - Materials
+        cost_gp: 400
+        effects:
+          meleeAttack: 2
+          meleeBlockDC: 2
+          meleeDamage: 2
+        effect: Add +2 to the golem's melee attack rolls and melee damage rolls. Its ordinary Slam becomes
+          +9 to hit, Block DC 17, and 2d8 + 6 bludgeoning damage. This does not improve ranged attacks,
+          saving-throw DCs, Armor Class or Block checks.
+      - name: Dyspraxium Salt
+        id: tarta-material:dyspraxium-salt
+        aliases:
+        - Dyspraxium Salt
+        group: Tarta Homebrewery - Materials
+        cost_gp: 350
+        effect: As a bonus action once on its turn, the golem becomes incorporeal until the end of that
+          turn. During its movement, it may pass through creatures and objects as difficult terrain. It
+          must finish in an unoccupied space outside solid matter. If it ends inside solid matter, it takes
+          5 force damage that cannot be Blocked and moves to the nearest unoccupied space outside that matter.
+          This does not otherwise grant damage resistance or immunity.
+      - name: Terbithal Resin
+        id: tarta-material:terbithal-resin
+        aliases:
+        - Terbithal Resin
+        group: Tarta Homebrewery - Materials
+        cost_gp: 300
+        effect: After an unblocked Geochemical Blast strike, its target makes a DC 14 Constitution save.
+          On failure, the target is Blinded until the end of its next turn; on success, it is not Blinded.
+          The Blast's ordinary damage is unchanged. A successful Block against the Blast prevents both its
+          damage and this rider.
+      material_rules: Base statistics below have no infusions. When configuring or creating a golem, choose
+        one to four distinct materials. The optional source component estimate is at least 1,000 gp or the
+        material subtotal, whichever is greater, plus 400 gp for a third material and a further 2,000 gp
+        for a fourth. This estimate grants no crafting or spellcasting ability; an existing effect or the
+        GM determines how a golem can be obtained. Only selected effects apply; the same material never
+        stacks with itself. The configuration panel previews these optional changes.
+  review:
+    status: needs-design
+    decision: Restore the original interactive material-infusion builder directly in this review, as V.
+      requested via Nauris. Choose and combine the existing materials, inspect their full selected effects
+      and live cost, Armor Class and melee previews. The original spell, statblock and material tables remain
+      available below as background reference. This stays a review project, not an approved player spell.
+    questions:
+    - Can material-infused creatures remain monster options under a consolidated summon?
+    - Which template, commands, costs, and scaling fit character levels 1-12?
+    review: '30 November 2026 - clarification from V., relayed by Nauris: the actual original clickable
+      golem-building system is required for review, not a list of possible golem properties.'
+    reference:
+      title: 'Geochemical Golem / Alchemical Golem: complete original spell and infusion system'
+      source_ref: draft2.pdf / PDF pages 61-62
+      blocks:
+      - title: Original source for review
+        text: Geochemical Golem is the original source name; Alchemical Golem is a search alias for this
+          review. The spell, creature properties, material prices, infusion effects and appearance variations
+          below are recovered from the original PDF pages 61-62. This is the original fifth-level Geomorphy
+          spell for review, not a newly approved spell or a replacement with the separately converted creature
+          rules.
+      - title: Original spell description
+        text: 'You draw upon the surrounding earth and rare earth elements, shaping and infusing them with
+          arcane energy to create a Geochemical Golem. This golem acts as an ally and follows your commands,
+          fighting on your behalf.
+
+
+          The Geochemical Golem is designed for combat and possesses unique abilities derived from the rare
+          earth elements used in its creation. It can attack, defend, and perform complex tasks as directed.
+
+
+          The Geochemical Golem remains in this form for the duration of the spell or until it drops to
+          0 hit points, at which point it crumbles back into the earth. If the golem is ever more than 100
+          feet away from you, it continues to follow the last command you gave it.'
+      - title: At Higher Levels (original spell)
+        text: 'When you cast this spell using a spell slot of 6th level, the duration is 8 hours. When you
+          cast this spell using a 7th-level spell slot, the duration is 1 day.
+
+
+          When you cast this spell using an 8th-level spell slot, the duration is 15 days.
+
+
+          When you cast this spell using a 9th-level spell slot, the duration is a month and a day.
+
+
+          You don''t need to concentrate on this spell after 1 hour, when you cast it at higher levels.'
+      - title: Original golem traits
+        text: 'Elemental Infusion. The golem can be imbued with specific elemental properties, granting
+          additional abilities such as leaving a trail of difficult terrain, emitting a noxious cloud, or
+          radiating intense heat. The specific abilities are determined by the rare earth elements used
+          in the casting.
+
+
+          Earth Glide. The golem can burrow through nonmagical, unworked earth and stone without disturbing
+          the material it moves through.'
+      - title: Original golem actions
+        text: 'Slam. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 2d8 + 4 bludgeoning damage.
+
+
+          Geochemical Blast. Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 3d6 acid or
+          fire damage.'
+      - title: Original Elemental Infusion and combination rules
+        text: 'Elemental Infusion
+
+          You can customize the golem''s abilities based on the situation and your preference. You need
+          to have atleast full worth of one element, to gain the effect. You can combine and mix the elements,
+          if you want to.
+
+
+          Basic combination
+
+          You can combine up to two different elements for the base casting cost of the spell. The total
+          cost would be the sum of the individual elements chosen.
+
+
+          Advanced combination
+
+          For additional element beyond two, you can add a third element for an additional 400 gp, the forth
+          element for an additional 2000 gp.'
+      - title: Unresolved original cost wording
+        text: The spell consumes a mixture worth at least 1,000 gp. The material page separately says the
+          total cost is the sum of the individual elements chosen, with an additional 400 gp for a third
+          element and an additional 2,000 gp for a fourth. The source does not explain the relationship
+          between that minimum and those summed prices. Both original statements are retained here without
+          selecting a new cost formula.
+      - title: Original properties and remaining source gaps
+        text: The following material table contains the original golem effects only. Weapon-infusion and
+          Bastion effects belong to separate source features. The original does not supply a numerical burrow
+          speed for Earth Glide, an activation or saving throw for every infusion, a duplicate-material
+          stacking rule, or all effect durations. The appearance table describes visual variations and adds
+          no separate mechanics. These omissions remain open review points.
+      - title: Earlier author project note (29 November 2026)
+        text: Leave in review for now. this is equivalent to an important project. I wanna tackle it last.
+      tables:
+      - title: Original spell properties (PDF page 61)
+        columns:
+        - Property
+        - Original value
+        rows:
+        - - Name
+          - Geochemical Golem
+        - - Level and school
+          - 5th Level geomorphy
+        - - Casting Time
+          - 10 minutes (Ritual)
+        - - Range
+          - 30 feet
+        - - Components
+          - V, S, M (a mixture of rare earth elements worth at least 1,000 gp, which the spell consumes)
+        - - Duration
+          - Concentration, up to 1 hour
+        - - Classes
+          - Artificer, Wizard
+      - title: Original Geochemical Golem statistics (PDF page 61)
+        columns:
+        - Property
+        - Original value
+        rows:
+        - - Size, type and alignment
+          - Large elemental, unaligned
+        - - Armor Class
+          - 16 (natural armor)
+        - - Hit Points
+          - 80 (10d10 + 30)
+        - - Speed
+          - 30 ft.
+        - - Damage Resistances
+          - bludgeoning, piercing and slashing from nonmagical attacks
+        - - Damage Immunities
+          - poison
+        - - Condition Immunities
+          - exhaustion, paralyzed, petrified, poisoned
+        - - Senses
+          - darkvision 60 ft., passive Perception 10
+        - - Languages
+          - understands the languages of its creator but cannot speak
+        - - Challenge
+          - 5 (1,800 XP)
+      - title: Original golem ability scores (PDF page 61)
+        columns:
+        - STR
+        - DEX
+        - CON
+        - INT
+        - WIS
+        - CHA
+        rows:
+        - - 18 (+4)
+          - 10 (+0)
+          - 16 (+3)
+          - 6 (-2)
+          - 10 (+0)
+          - 5 (-3)
+      - title: 'Known Rare Elements: original material additions (PDF page 62)'
+        columns:
+        - Name
+        - Cost
+        - Effect
+        rows:
+        - - Neodrakite
+          - 300 gp
+          - Allows the Golem to pull or push metallic objects within a 10-foot radius
+        - - Cerithal Stone
+          - 200 gp
+          - Leaves a trail of difficult terrain.
+        - - Lanthara Crystal
+          - 400 gp
+          - Enhances the golem's density, increasing its Armor Class by 2.
+        - - Samarkium Ore
+          - 250 gp
+          - Emits a noxious cloud, dealing 1d6 poison Damage to creatures in 5 feet radius.
+        - - Euralite Gem
+          - 150 gp
+          - Grants the golem the ability to emit bright light in a 20-foot radius and dim light for an additional
+            20 feet.
+        - - Gadolix Shard
+          - 350 gp
+          - Radiates intense heat, dealing extra 1d8 fire damage with Slam attack.
+        - - Ytriun Metal
+          - 300 gp
+          - Grants the golem the ability to radiate heat, dealing 1d6 fire damage to creatures within 5
+            feet at the start of each of the golem's turns.
+        - - Erbion Essence
+          - 450 gp
+          - Enhances the golem's healing capabilities, allowing it to heal itself or an ally within touch
+            range for 1d8 hit points once per turn.
+        - - Thulmara Dust
+          - 200 gp
+          - Grants the golem the ability to emit a chilling aura, slowing enemies within 10 feet by 10 feet
+            of movement until the start of the golem's next turn.
+        - - Holmara Rock
+          - 400 gp
+          - Enhances the golem's physical strength, adding +2 to its melee attack and damage rolls.
+        - - Dyspraxium Salt
+          - 350 gp
+          - Grants the golem the ability to temporarily become incorporeal, allowing it to move through
+            other creatures and objects as if they were difficult terrain.
+        - - Terbithal Resin
+          - 300 gp
+          - Enhances the golem's Geochemical Blast, adding a blinding effect on a failed Constitution saving
+            throw.
+      - title: Geochemical Golem Appearance Variations (PDF page 62)
+        columns:
+        - Element
+        - Variation
+        rows:
+        - - Neodrakite
+          - Metallic veins run through its body, and its hands have a magnetic pull, attracting nearby metal
+            objects.
+        - - Cerithal Stone
+          - Its feet leave a trail of jagged rocks and rough terrain, making the ground behind it difficult
+            to traverse.
+        - - Lanthara Crystal
+          - The golem’s outer layer is denser and more reflective, giving it a polished, armored appearance.
+        - - Samarkium Ore
+          - Pockets of noxious gas are visible within its body, occasionally seeping out in a poisonous
+            cloud.
+        - - Euralite Gem
+          - Bright, multicolored lights emanate from within the golem, casting a radiant glow around it.
+        - - Gadolix Shard
+          - Parts of its body radiate intense heat, glowing red-hot and scorching the air around it.
+        - - Ytriun Metal
+          - The golem’s surface seems to ripple with heat, and creatures close to it can feel the warmth
+            emanating from it.
+        - - Erbion Essence
+          - Green, healing energy pulses through its veins, and it has a calming, restorative presence.
+        - - Thulmara Dust
+          - A chilling aura surrounds it, and frost patterns form on its surface.
+        - - Holmara Rock
+          - Its muscles are more pronounced, and it exudes a sense of raw physical strength.
+        - - Dyspraxium Salt
+          - Parts of its body appear translucent or ghostly, hinting at its ability to become incorporeal.
+        - - Terbithal Resin
+          - Its eyes and mouth glow with a blinding light, and its Geochemical Blast is more potent.
+    builder:
+      kind: monster-infusions
+      title: Geochemical Golem builder
+      target:
+        source: geomancy-review/source-61-67.yaml
+        group: Tarta Homebrewery - Summons
+        name: Geochemical Golem

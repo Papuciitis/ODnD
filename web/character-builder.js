@@ -118,9 +118,7 @@
     function featBenefits(option,task,derived) {
       if(!task.selected.includes(option.id) && !derived.featPlan?.sources.some(source=>source.id===task.featureId))return '';
       const sources=(derived.featPlan?.sources || []).filter(source=>task.kind==='feat'?source.parent==='Feat' && source.entryId===option.id && source.id.startsWith(task.id+':'):source.groupId===task.id && source.optionId===option.id || source.id===task.featureId);
-      const declared=(globalThis.CharacterAutomation?.hasMechanics(option.automation) ?? !!option.automation) || sources.some(source=>derived.featPlan.specs[source.id]?.automation);
-      const specification=task.kind==='feat' && !declared?globalThis.CharacterEffects.benefitOptions(option):null,selected=draft.build.featBenefits[option.id] || [];
-      let html=specification?`<fieldset class="builder-feat-benefits"><legend>Feat benefits${specification.count===2?' · choose two':''}</legend>${specification.note?`<p class="muted">${escape(specification.note)}</p>`:''}${specification.options.map(([key,label])=>`<label class="check-label"><input type="checkbox" data-builder-feat-benefit="${key}" data-feat-id="${escape(option.id)}" ${selected.includes(key)?'checked':''} ${!selected.includes(key)&&selected.length>=specification.count?'disabled':''}>${escape(label)}</label>`).join('')}</fieldset>`:'';
+      let html='';
       for(const feat of sources){const spec=derived.featPlan.specs[feat.id];
         html+=sourceControls(feat,spec,(task.kind==='feat'?'Finish this feat':'Feature choices')+(sources.length>1?' · Pick '+((feat.occurrence || 0)+1):''));
         html+=linkedControls(feat,derived);
@@ -385,21 +383,10 @@
         const d=rules.derive(draft),spec=d.featPlan?.specs[data.featId],choice=spec?.fields.find(field=>field.key===data.choiceKey),slot=Number(data.choiceSlot);
         if(choice && !choice.locked && Number.isInteger(slot) && slot>=0 && slot<choice.count && (choice.type==='text' || !target.value || choice.options.some(item=>item.id===target.value))){
           const storage=choice.storageSlots?.[slot] ?? slot;
-          if(choice.storage==='featBenefits'){
-            if(choice.storageEntryId)setSlot(draft.build.featBenefits[choice.storageEntryId] ||= [],storage,String(target.value || ''));
-          }else{
-            globalThis.CharacterFeats?.recordUpgradeSources?.(draft,d);
-            const decisions=draft.build.featChoices[data.featId] ||= {};
-            setSlot(decisions[data.choiceKey] ||= [],storage,String(target.value || ''));
-            if(choice.slotSources)setSlot(decisions[data.choiceKey+'-sources'] ||= [],storage,choice.slotSources[slot]);
-          }
-        }return true;
-      }
-      if(data.builderFeatBenefit!==undefined) {
-        const feature=rules.derive(draft).features.find(feature=>feature.parent==='Feat' && feature.entryId===data.featId),specification=feature && globalThis.CharacterEffects.benefitOptions(feature);
-        if(specification?.options.some(([key])=>key===data.builderFeatBenefit)) {
-          const previous=draft.build.featBenefits[data.featId] || [],values=previous.filter(value=>value!==data.builderFeatBenefit);
-          if(!target.checked || values.length<specification.count)draft.build.featBenefits[data.featId]=[...values,...(target.checked?[data.builderFeatBenefit]:[])];
+          globalThis.CharacterFeats?.recordUpgradeSources?.(draft,d);
+          const decisions=draft.build.featChoices[data.featId] ||= {};
+          setSlot(decisions[data.choiceKey] ||= [],storage,String(target.value || ''));
+          if(choice.slotSources)setSlot(decisions[data.choiceKey+'-sources'] ||= [],storage,choice.slotSources[slot]);
         }return true;
       }
       if(data.builderSpellQuery!==undefined) {spellQuery=String(target.value || '');return true;}

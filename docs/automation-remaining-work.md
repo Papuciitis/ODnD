@@ -1,15 +1,12 @@
-# Remaining automation work
+# Remaining authoring and client work
 
-The objective is reusable mechanics authored with content, without JavaScript/Python name registration. Shared contextual rolls, resources, paid benefits, combined casting, core-list selection, restricted facets and sequential training are now available.
+Current priority: human-readable, self-contained tabletop content. Optional client assistance should reduce work at the table without requiring a complete simulator or compatibility with pre-version-1 saves.
 
-1. **Remaining class follow-ups.** Five live models remain: Bard Jack of all trades and Extra proficiencies, Bounty hunter's least-known-tradition cantrip choice, Fool Parody and Cantrip mastery. Add shared untrained-skill projection, dependent duplicate exclusions, known-tradition counts, component restrictions and repeated selected-spell upgrades. The 31 passive-upgrade records are source links rather than 31 missing controls.
-2. **Source operation stragglers.** Extend the common operations for remaining ancestry spells, Bolt-stacking's inventory selector, AP recovery, oath blessing events and crafting-time choices. Core-list borrowing and progression now cover Expanded alchemy, Mixed elemental descendant, Oathbound, Armor proficiency, Shield proficiency and Bounty armor training; do not reintroduce named adapters.
-3. **General creature composition.** The golem's choices are visible in actual statblocks, with configured-copy storage and declared effects. Build a broader base-monster composer on structured option definitions, persistent IDs and explicit rules. Model additional effect/timing types before applying them numerically; retain full source text for other clauses.
-4. **Rerolls and events.** Keep an explicit roll record before automating Fae luck, Jynx, Rhetoric, Commoner and Survivor rerolls. Then add source-owned use limits/formulas, immediate resource changes, known cost alternatives, outcome-triggered refunds, durations and expiry. Do not equate every multiplier with a separate damage instance.
-5. **Editor updates.** Magic/monster editors need merge-or-conflict handling against the latest stored map before cross-tab notifications. Refresh dependent catalog indexes/calculations while preserving open builder/editor drafts.
-6. **Tabletop consumers.** Integrate settled main contracts into the separate clean prototype clone at `.task-tools/tabletop-prototype`, branch `codex/tabletop-prototype` (audit baseline `8e4074f`). Main-site changes do not automatically update that clone.
-7. **Source stragglers and cleanup.** Resolve author questions and remove superseded compatibility code once declarations cover it. Organize the remaining large monster data collections while retaining source-qualified editor history. Continue source/rename/save mutation checks.
+1. Keep useful ordinary mechanics with their source entry. Remove remaining name-based adapters when a simple field or ordinary choice replaces them; use notes for exceptional rules.
+2. Review remaining class follow-ups as authoring/interaction problems. A player record or unrestricted choice can be a complete solution; a new abstract operation is justified only when it keeps common rules simpler.
+3. Keep spell-specific creatures in spell YAML. Shared independently authored creatures can be referenced by name. Creature configuration can remain explicit options and full effect text, with straightforward numeric fields where useful.
+4. Improve current editor/draft usability as needed. Protect current edits and validate malformed files without adding old-save migration systems.
+5. Resolve source questions with the authors: Oath of power's embedded heading, Bounty armor's “and/or” wording, and other unclear rules. Preserve the printed rule until clarified.
+6. Integrate the separate tabletop prototype only when requested, using the same readable sources and ordinary fields.
 
-Current source questions include Oath of power embedded inside Oath of vigilance's body in the Cleric source, unknown old hex acquisition order, printed direct-damage/healing eligibility and partial resource costs that still require manual resolution. Structural fixes must retain existing permanent IDs and must not invent a game rule.
-
-Manual prose is not proof of a broken calculation; a clause becomes automatic only when its required facts, cost, timing and operation are represented and tested. Keep remaining boundaries explicit while expanding these shared operations.
+The earlier December automation plans and audit are historical. They do not require completing a videogame-style model of every reroll, event, duration, target type or history rule.

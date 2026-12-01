@@ -9,8 +9,16 @@
   const singular = value => lower(value).replace(/s$/, "");
   const number = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
   const modifier = score => globalThis.RulesConfig.abilityModifier(number(score, globalThis.RulesConfig.values.abilityModifiers.base));
-  const properties = entry => Array.isArray(entry.details?.properties)
-    ? entry.details.properties.join(", ") : String(entry.details?.properties || "");
+  const properties = entry => {
+    let text=Array.isArray(entry.details?.properties)?entry.details.properties.join(", "):String(entry.details?.properties || "");
+    for(const [field,label] of [['bulk',armorRules.bulkName],['slow',armorRules.slowName],['block','block'],['protection','protection'],['bolster','bolster']]){
+      const raw=entry.details?.[field],amount=Number(raw);
+      if(raw===undefined || raw===null || typeof raw==='boolean' || !Number.isInteger(amount) || amount<0)continue;
+      text=text.replace(new RegExp('\\b'+label+'\\s+\\d+\\b','gi'),'');
+      text+=', '+label+' '+amount;
+    }
+    return text;
+  };
   const has = (text, word) => new RegExp("\\b" + word + "\\b", "i").test(text);
   const rating = (text, word) => number(text.match(new RegExp("\\b" + word + "\\s+(\\d+)\\b", "i"))?.[1]);
 

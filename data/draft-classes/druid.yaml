@@ -279,6 +279,36 @@ entries:
 
       * Seer
 # https://sites.google.com/view/dnd5plus/home/classes/druid-x/pyromancer
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+    casting:
+      mode: leveled
+      tradition: mystic
+      sourceHeadings:
+      - Class progression
+      - Spell slots and spells known
+      - Spellcasting and cantrips
+      warnings:
+      - Additional circle and archetype casting pools are not included in the base slot table.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset
+        on long rest.
+      abilities:
+      - wis
+      recovery:
+      - Spellcasting and cantrips
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      slotsTable: Spell slots and spells known
+      progressionTable: Class progression
+      knownSpells:
+        table: Spell slots and spells known
+        column: Spells known
+      cantrips:
+        table: Spell slots and spells known
+        column: Cantrips
 - name: Pyromancer
   group: Druid archetypes
   description: The true pyromancers invoke the first flame, having come to the realization that fire was in fact at the
@@ -361,6 +391,22 @@ entries:
   - heading: Observer of fate
     body: At 8th druid level, whenever you gain advantage or disadvantage on a meaningful d20 roll, restore 1 HP.
 # https://sites.google.com/view/dnd5plus/home/classes/druid-x/wildshaper
+  automation_rules:
+  - feature: Extra seer trait
+    level: 8
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Seer traits
+          level: 6
+          group: Choose features
+        count: 1
+  - feature: Seer mysticism
+    level: 5
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Wildshaper
   group: Druid archetypes
   sections:

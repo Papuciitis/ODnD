@@ -15,15 +15,11 @@ class ResourceCastingSchemaTests(unittest.TestCase):
     def rule(self, choices=(), **extra):
         return mechanics({"choices": list(choices), **extra}, "shared rule")
 
-    def test_legacy_backend_is_one_fixed_select_with_supported_tokens(self):
-        rule = self.rule([select("benefits", ["spell", "occult-slot"], storage="featBenefits", count=2)])
-        self.assertEqual(rule["choices"][0]["storage"], "featBenefits")
-        for choices in ([select("a", ["spell"], storage="unknown")],
-                        [select("a", ["invented"], storage="featBenefits")],
-                        [select("a", ["spell"], storage="featBenefits", upgradeable=True)],
-                        [select("a", ["spell"], storage="featBenefits"), select("b", ["rest-die"], storage="featBenefits")]):
-            with self.subTest(choices=choices), self.assertRaises(ValueError):
-                self.rule(choices)
+    def test_choices_use_source_answers_instead_of_a_legacy_storage_backend(self):
+        rule = self.rule([select("benefits", ["first", "second"], count=2)])
+        self.assertNotIn("storage", rule["choices"][0])
+        with self.assertRaisesRegex(ValueError, "storage"):
+            self.rule([select("benefits", ["spell"], storage="featBenefits")])
 
     def test_dependent_spell_level_skill_and_resources_validate_and_sort(self):
         rule = self.rule([spell(levelByChoice={"choice": "mode", "levels": {"cantrip": 0, "spell": 1}}, excludeSchools=["necromancy"],

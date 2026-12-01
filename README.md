@@ -2,13 +2,13 @@
 
 A rules reference and editable character sheet for the Varis DnD table. One YAML catalog builds both a hosted website that loads rules by section and portable pages that work directly from disk.
 
-New character choices, upgrade trees, prerequisites, follow-ups, grants and supported effects can be authored in YAML. See [Authoring character automation](docs/character-automation.md) for the schema, save identifiers, validation and remaining manual mechanics.
+Start with [Authoring tabletop content](docs/content-authoring.md). Keep readable rules, straightforward stat fields and spell-specific summons together in the owning YAML entry. The build generates browser indexes and character metadata.
 
-Class casting profiles, recurring choice counts and reduced multiclass training are also declared in YAML. See [Authoring class mechanics](docs/character-class-profiles.md); referenced slot and spell-count tables feed both the builder and saved sheet.
+Optional client choices and effects use `automation:` or entry-local `automation_rules:`. Base-class casting and progression use `class_mechanics:` beside that class's sections. Open-ended exceptions can use player records and table adjustments. See [client fields](docs/character-automation.md) and [class fields](docs/character-class-profiles.md).
 
-Shared skills, ability math, magic traditions, default progression bounds, existing condition calculations and equipment parameters come from `data/rules-config.yaml`. Eleven equipment-dependent feature bonuses are also declared in YAML. See [Shared rule definitions](docs/shared-rule-definitions.md) for supported fields, save compatibility and remaining manual rules.
+Shared skills, ability math, magic traditions and ordinary calculation parameters come from `data/rules-config.yaml`. Item-specific numbers belong on the item. See [Shared rule definitions](docs/shared-rule-definitions.md).
 
-Entries and generated feature/choice IDs are pinned in the automatically discovered domain files under `data/rule-identities/`; `data/rule-identities.yaml` is the compatibility root. Keep permanent IDs when renaming or regrouping content; update their source locators, and register new content with `python scripts/manage_rule_ids.py --register-new`. See [Stable rule identities](docs/stable-rule-identities.md) for aliases, retirement and existing-save compatibility.
+Before version 1, preserving older saves and renamed references is not a requirement. References are generated from current content; authors maintain no separate identity files or registration step. See [Current content references](docs/stable-rule-identities.md).
 
 ## Open locally on Windows
 
@@ -28,13 +28,15 @@ To validate a build without opening a browser, run from PowerShell:
 
 ## One working copy
 
+Workbook creature imports are staging material: `python scripts/import_monsters.py "path/to/dnd spreadsheet.xlsx"` writes `monster-import/workbook/monsters.yaml` and `summon-references.json` for review. Copy a spell-specific statblock into the owning spell's `summons` list. Importing does not update the published YAML by default.
+
 On this machine, **Documents\Vara-DnD** is the canonical Git repository. The Codex app folder **Documents\ChatGPT\Vara DnD** is a Windows directory junction pointing to that same repository. Editing either path edits the same files. The junction is a machine-local arrangement; Git does not store it, and another computer only needs an ordinary clone.
 
 The tracked sources are `data/` for the rules, `web/` for the interface, and `build.py` / `compiler.py` / `character_rules.py` for the build and character metadata. Generated `site/`, local `.venv/`, and Python caches are ignored by Git. Edit the sources rather than `site/`, because rebuilding replaces the generated pages and data. Character saves live in the browser, outside this repository.
 
 ## How rules reach the pages
 
-1. **YAML:** `data/` holds the authoritative rule text, tables, creature references, and summon links.
+1. **YAML:** `data/` holds the authoritative rule text, tables, ordinary stat fields and embedded spell summons.
 2. **Compiler:** `compiler.py` validates and combines the collections. `character_rules.py` derives builder metadata from that same catalog; `character_automation.py` and `class_mechanics.py` validate declarations and resolve their source entries, choices and tables.
 3. **Build:** `build.py` writes `site/data/catalog-manifest.json`, a versioned JSON file for each section, and a separate builder metadata JSON file. Styles, scripts, and JSON payloads have content hashes in their filenames.
 4. **Reader and builder:** the hosted reader requests a section when it is needed; **Search all rules** loads the full catalog. The character sheet loads its builder metadata separately. Direct disk use of the root pages loads the generated portable catalog script, which supplies the same catalog and metadata. The optional standalone pages embed the catalog, metadata, styles, and scripts.
@@ -112,7 +114,7 @@ The workbook review adds 20 creature reference drafts and links 11 existing spel
 
 See [the coverage comparison](COVERAGE.md) for counts and source reconciliation, [rules review decisions](docs/rules-review.md) for unresolved mechanics and balance topics, and [the workbook source review](docs/workbook-source-review.md) for import provenance and variant differences. The original sources are [varisvconsulting/open-dnd at 6a4053a](https://github.com/varisvconsulting/open-dnd/tree/6a4053a7c6bbff82cce60334cab715f8b092682f/data) and the [D&D 5e+ draft](https://sites.google.com/view/dnd5plus/home).
 
-The Spells section contains 476 entries: 472 spells and hexes and four magic references. The normal Arcane, Oath, Occult and Mystic lists and character spell picker include 35 author-approved review spells. **Pending spell reviews** now contains only two entries: a new Bloomguard draft with provisional Mystic 5 classification, and Geochemical Golem, restored for V.'s renewed full review. Across the original 156 review entries, 35 are approved, 117 rejected, two resolved duplicates and two pending. Everything still lacking a current author review was rejected; there is no unreviewed or missing-description queue. Historical comments, prior spell text and complete outcome history are preserved outside the active catalog. Current verdicts, proposed wording and recovered source references are maintained in `data/geomancy-review/decisions.yaml`; annotated source copies are no longer required. See [spell review and editing](docs/geomancy-spell-review.md).
+The Spells section contains 477 entries, including 35 author-approved review spells. The normal Arcane, Oath, Occult and Mystic lists and character spell picker include those approvals. **Pending spell reviews** contains only two entries: a new Bloomguard draft with provisional Mystic 5 classification, and Geochemical Golem, restored for V.'s renewed full review. Across the original 156 review entries, 35 are approved, 117 rejected, two resolved duplicates and two pending. Everything still lacking a current author review was rejected; there is no unreviewed or missing-description queue. Historical comments, prior spell text and complete outcome history are preserved outside the active catalog. Current verdicts, proposed wording, creature blocks and recovered source references live with the pending spell in its `data/geomancy-review/source-*.yaml` file. See [spell review and editing](docs/geomancy-spell-review.md).
 
 The November 30 author update (`995991b`) adds **Mystic seal** and **Soul strike**, renames **Call of the banshee** to **Banshee visage** with action casting and revised sonic effects, and removes duplicated statblocks from **Animate skull** and **Create skeleton** while retaining their canonical monster links. The 35 approvals and two-entry pending queue are unchanged.
 
@@ -128,7 +130,7 @@ For the restored golem review, open **Magic & equipment > Pending spell reviews*
 | Weapons, properties, and maneuver notation | `weapons.yaml` |
 | Races, feats, and conditions | `races.yml`, `feats.yaml`, `conditions.yaml` |
 | Backgrounds, equipment, additional feats and conditions, core rules | `draft-reference/` |
-| Workbook creature reference drafts and spell-to-creature links | `monsters.yaml`, `summon-links.yaml` |
+| Spell-specific summoned creatures | The owning spell's `summons` list |
 | Converted campaign monsters, original snapshots and custom statblocks | `monsters/` |
 | Pending spell sources, current review decisions, proposed conversions and recovered references | `geomancy-review/` |
 | Prototype maneuver design | `maneuver-notes.yaml` |
@@ -148,7 +150,7 @@ python -m pip install -r requirements.txt
 python build.py
 ```
 
-Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file anywhere under `data/`. Give it a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats, and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `compiler.py`. Duplicate YAML keys or duplicate entries within the same section and group fail the build. `summon-links.yaml` is a separate validated link collection; follow its existing schema when adding a relation. Feature and option names also identify saved builder choices and passive effects, so review compatibility before renaming them.
+Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file under `data/` with a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `compiler.py`. Keep an entry's optional client fields and spell-specific summons in that entry. Build directly after editing; pre-version-1 references may change when content is renamed or reorganized.
 
 ## Update and contribute with Git
 

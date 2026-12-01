@@ -1,6 +1,15 @@
 # FOR AI 
 # IMPORTANT
 
+## Authoring priorities before version 1
+
+- This is a tabletop RPG compendium with a useful character client. Human-readable rules and authoring take priority over exhaustive simulation.
+- Keep an entry's rules, straightforward mechanical fields, choices and spell-specific summons together in its source YAML. Generate indexes and client metadata during the build instead of maintaining duplicate authoring registries.
+- Simple stat effects such as AC, Block and Bulk belong with the rule or item that provides them.
+- Open-ended exceptions may use player-selected options, free text, notes and table adjustments. Do not build a universal rules engine to enforce every interpretation.
+- Preserving pre-version-1 saves, historical IDs, aliases and migrations is not a requirement. Do not add compatibility machinery for them.
+- Preserve authored game rules and numeric values while reorganizing data or simplifying the client. Record ambiguous rules rather than inventing a ruling.
+
 If modifying the data in /data, you must note your changes in data_tweaks_report.md
 The modification must not delete previous entries.
 

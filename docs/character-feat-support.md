@@ -1,63 +1,12 @@
 # Character feat and progression support
 
-New content can use [declarative character automation](character-automation.md) for shared choices, prerequisites, repeated upgrades, follow-ups, grants and supported effects. Eight existing feat upgrade lists and More upgrades now use those declarations. Deep past, New tricks and 27 later-feature list extensions were migrated too. The remaining audit below includes older compatibility adapters and manual active powers; the migration does not claim to simulate every printed rule.
+The full tabletop rules remain authoritative. Optional client fields are now beside the owning feat/class/race in source YAML; see [Authoring tabletop content](content-authoring.md).
 
-Reviewed all 156 current feats against the compiled Git rules. This is the implementation audit for the character creator; full rules remain in the compendium. Conditional controls appear after their parent choice, so the table lists the initial controls.
+Straightforward bonuses and ordinary known-list choices can use the sheet's existing calculations. More upgrades, Deep past, New tricks and Meta-break targets use optional player records. Players apply their printed restrictions and resolve the selected benefit during play, or record it outside the client. A simple accompanying ability bonus still applies automatically.
 
-## Applied changes
+Ordinary fixed grants such as Extra fighting skills and class milestone picks still extend their specified lists. Occult gnosis and Madness magick use normal source choices, without an older-save benefit backend.
 
-Tiefling and the six combined casting/capacity feats now use shared skill/resource/class-pool declarations. Exact-spell confirmations preserve semantic eligibility without prose guessing, and old Gnosis/Madness benefit arrays stay their storage backend. Source-owned resources and paid roll benefits use the same [resource/action system](character-resources-and-casting.md), including bonus dice and explicit recovery. Battle scars, Madness magick, Combat experience and Oaths of might also use declarations. Superseded named feat passive maps and casting/benefit handlers were removed.
-
-Shared contextual rules now drive actual advantage/disadvantage rolls, situational check bonuses and outgoing damage resolution. Farsight, Shielded mind, Righteousness and Elemental sigils use the same operations available to new content. The resolver also handles declared backgrounds, ancestry traits, conditions and equipped items; [context-rule authoring](character-context-rules.md) lists its facts, operations and manual boundaries.
-
-Thirteen additional feats declare their saved decisions, ability effects, conditional AC, fixed class-list grants and repeat metadata: Expanded metamagic, Grudgebearer, Extra fighting skills, Extra Ranger training, Hand to hand combat, Shield-brother, Great determination, Heavy wielding, High metabolism, Pilgrims cantrip, Bowmanship, Eviscerate and Improved sneak attack. Their other printed active powers remain manual. Bard Martial skill's complete declaration restores its missing weapon training picker while retaining its existing combat Block effect.
-
-Retrain, Symbiosis, Warpath, Dwarven veteran, Weapon prowess, Mastered maneuver and Weapon technique now use declarations. Existing answer keys, group names and lowercase maneuver IDs remain compatible. Retrain switches its one proficiency answer between text and eligible skill/weapon controls; Symbiosis can have no active adaptation while hidden. Warpath now applies its saved weapon and shield training to the correct positions. Weapon prowess bonuses follow resolved inventory weapon groups, including inherited magic weapons. Critical ranges, temporary-health timing, disguise checks and maneuver costs/uses remain manual.
-
-Hex casting, Mana-refusal and nine targeted feat controls now use declarations. Saved bundle, sacrifice, target and modifier keys remain unchanged. Hex casting offers its printed Dexterity/Wisdom attribute choice with Wisdom fallback; its costs and shared every-feat upgrade timing remain manual. Great warrior's rest-die-cost targets and printed two free extra uses are recorded correctly. Target-only metadata preserves legacy mechanics, and targeted numerical bonuses affect only active selected spells.
-
-Expertise, Extreme training, weapon proficiency and Worldly now declare their controls and supported effects. Training changes feed both the current sheet and the level-by-level eligibility history. The three More … spells known feats declare their half-proficiency allowance and numeric rounding ruling; their spell caps now follow the printed tradition instead of another class's higher casting level. Saved answers, spell records and manual costs remain compatible. Tool rolls and access to chosen languages remain manual.
-
-Earlier expertise choices use skill and proficiency snapshots from their granting level. Removing later multiclass training deactivates dependent answers without deleting them; moving the expertise grant after the training makes the same saved answer eligible.
-
-Starting feats and Occultist's restricted feat rewards now come from declarations while keeping their existing saved picker IDs. Innate magic, Invoke dark powers, Veil-magic, Waeld-soul and Forbidden magic declare their spell choices, casting abilities and supported costs. Veil-magic uses its printed highest mental ability; Forbidden magic defaults to Intelligence and offers its permitted casting alternatives. Manual cantrip costs remain manual, including Invoke dark powers' psychic damage.
-
-The builder stores choices per feat grant, applies supported ability/skill/proficiency, HP, rest-dice, save-slot, initiative, speed and casting-capacity changes, and expands the supported class-choice lists. Repeatable feats retain separate decisions and later-tier requirements. Removing a grant deactivates its effects without deleting its stored choices.
-
-Extra spell-list upgrades share the same pool as level-granted upgrades and obey each option's repeat limit. Explicit permanent class/feature upgrades can target known cantrips or hexes; temporary, ritual, equipment-bound and custom-effect changes remain conditional source rules.
-
-Named feat/ancestry spells remain separate from the class learning allowance and retain their casting ability. Automatic casting is limited to a supported, explicit resource path; a declared manual alternative is labelled to resolve the granting rule's costs and limits. Random HP/fatigue costs, unmigrated once-per-rest limits, special transformations, summoned creatures, per-round changes, potion effects, and combat triggers still need the player to resolve their rule text. Declared use pools automate their explicit limits and recovery. The app does not simulate every feat's active power. Existing manual AP, Ki, battle-dice and similar counters remain manual.
-
-Mana-refusal records the actual sacrificed spells and the historical cantrip-upgrade count; level-ups do not enlarge that sacrifice's allowance. The selected spells are retained for provenance and cannot be cast. Meta-break decisions are attached to their chosen target; chance and duration rolls follow the printed rule rather than being applied globally.
-
-## Level progression
-
-The source metadata separates automatic cantrip improvements from selectable upgrades and records their individual level schedules. Level-down deactivates later choices; restoring the level restores valid saved picks. Learned hexes receive upgrade choices only from an explicit granting rule. Class slots, known-spell/cantrip counts, HP, proficiency, supported recurring feature grants, ancestry milestones, selected rest-dice and Metamagic-capacity improvements continue to follow their own sources. Explicit level-dependent clauses are also available on Review.
-
-Spell level and character level are distinct. Call order's explicit spell-level improvements follow the casting selector. Other spell dice, areas, durations and upcast effects remain governed by the full spell rules.
-
-## Permanent upgrade lists
-
-Upgrade eligibility comes from the owned list, not the set of unused options. Selecting an upgrade cannot revoke the bonus slot which selected it. Feat and class grants work between the list's normal level milestones; all picks use the same prerequisite and repeat checks.
-
-Base and bonus feat upgrades retain their own positions and granting sources. Removing Deep past or More upgrades deactivates the corresponding pick, its follow-up fields, and its spell grants immediately. Empty base fields do not inherit a bonus selection. Inactive answers remain stored for restoring the same source; another active source keeps its own pick.
-
-Deep past and More upgrades display a linked feat's bonus upgrade directly in their details, including spell choices opened by that upgrade. The Feats stage still shows the complete current feat choices. Bard's normal trait counter remains separate: from level 3 its three trait picks are the two starting traits plus Extra bardic trait.
-
-Removing an automatically provided Expanded alchemy or Mixed elemental descendant pick clears the feat's corresponding selection. Ordinary picks remain selected. If removing another grant shifts a surviving constrained bonus slot, legal saved picks can move into its current allowance; prerequisites and repeat limits still apply.
-
-| Source | Selection behavior |
-| --- | --- |
-| Bard inspiration | Starting and improvement-level picks, Truly Inspiring, Poet and Aspirant grants share one list. Die-size picks honor the current d12 ceiling. |
-| Bard traits | Follow-ups record expertise, mixed proficiencies, a chosen attribute, weapon training and granted cantrips. Deep past extends an owned eligible list; it cannot create an unowned class. Source-defined feat grants keep their own prerequisites. |
-| Fool | Minor traits belong to their selected top-level ability and require no other top-level ability. Parody learns its cantrip, records its casting ability and opens six special modifications. Its normal extra upgrade uses the spell's pool. |
-| Bounty hunter Experience | Three picks permit repetition. Each copy retains its own skill, language, tool, weapon, armor progression or spell choices, even when an earlier copy is removed. |
-| Stormblade / Scholar | Greater invocations and school secrets are gated by known invocations and the selected school. Category headings do not cost upgrade picks. |
-| Warmage / Ascendant / Ascended sorcerer | The printed automatic improvements follow each original owned ability. They are displayed as current upgrades, not independent ability purchases. |
-| Ascended sorcerer Cantrip mastery | Select an owned arcane cantrip, receive two ordinary upgrades and choose two special modifications. The repeatable additional-upgrade modification grants additional picks in the same canonical spell pool. |
-| Other reviewed permanent grants | Brewer, Experimenter, Warlord, Wildshaper, Knight, Outrider, Seeker, Assassin, Brigand and Monster slayer grants extend their source lists. Explicit later milestones remain conditional on owning the granting trait. |
-
-Finite repeat limits are recognized for both spell and class lists. Permission to repeat an action is not permission to select its upgrade repeatedly. Repeated selections remain visible on the sheet; numerical effects with conditional targets, created items, transformations or custom spell behavior still follow the printed rule. A lowered capacity deactivates excess saved selections without deleting them.
+During pre-version-1 development, old saved references and choice layouts are not compatibility requirements. This table describes available controls, not a promise that every active power, duration, conditional benefit or interpretation is simulated.
 
 ## Feat audit
 
@@ -91,9 +40,9 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Inspirational | No permanent follow-up choice |
 | Invoke dark powers | Granted cantrip |
 | Lunge | Ability score +1 |
-| Meta-break: Longer | Ability score +1; Affected ability or spell |
-| Meta-break: More uses | Ability score +1; Affected ability or spell |
-| Meta-break: Greater chance | Ability score +1; Affected ability or spell; Chance improvement |
+| Meta-break: Longer | Ability score +1; optional affected source/duration record |
+| Meta-break: More uses | Ability score +1; optional affected source/use record |
+| Meta-break: Greater chance | Ability score +1; optional affected source record; Chance improvement |
 | More oath spells known | Table ruling: number of extra spells |
 | More occult spells known | Table ruling: number of extra spells; Casting ability |
 | More mystic spells known | Table ruling: number of extra spells; Casting ability |
@@ -161,7 +110,7 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Mana-refusal | Permanently sacrificed cantrip; Upgrades the cantrip had when sacrificed; Mana-refusal upgrades |
 | Mastered maneuver | Named maneuver |
 | Moon-blood | No permanent follow-up choice |
-| More upgrades | Two different upgrade lists |
+| More upgrades | Two optional source/upgrade records |
 | Mind palace | No permanent follow-up choice |
 | Mixed elemental descendant | Ability score +1; Additional Ginasi lineage; Proficiency type |
 | Mutant kobold | Choose an upgrade |

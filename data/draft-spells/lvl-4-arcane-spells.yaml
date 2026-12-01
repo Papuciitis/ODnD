@@ -365,3 +365,36 @@ entries:
 
     * Melee claw attack +4 - 1d6 + 3 piercing damage, DC 15 to block. grapple if not blocked.
     * Bite grappled target +6 - 1d6 + 3 piercing, DC 16 to block, inflicts bleed if not blocked.
+  summons:
+  - monster:
+      name: shambling undead
+      group: Workbook reference creatures
+      meta: medium undead, humanoid
+      cr: '2'
+      ac: '10'
+      block: '-'
+      hp: 2d6
+      speed: 20ft
+      abilities:
+        str: '10'
+        dex: '10'
+        con: '10'
+        int: '6'
+        wis: '6'
+        cha: '6'
+      traits:
+      - name: Traits
+        description: undead immunities, keen scent, piercing damage resistance
+      properties: 'Cannibalism: Can consume a corpse to extend lifetime by 1 day and restore 1d8 health.|
+        Unnatural life: When reaching 0HP while receiving less than 12 damage, the undead has a 1 in 4 chance
+        to remain at 3HP.'
+      actions:
+      - name: Claw +1
+        description: 1d6 slashing, deadly, lethal.
+      notes:
+      - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+        where they differ.
+      source_ref: dnd spreadsheet.xlsx / creatures!A8:P8
+    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take
+      priority where they differ.
+  summon_source: dnd spreadsheet.xlsx / spells!M98

@@ -9,11 +9,11 @@ function trainingRule(){return {choices:[
   {target:'weaponGroups',choice:'training',amount:1,when:{choice:'training-kind',includes:'weapon'}},
   {target:'proficiencies.languages',choice:'training',amount:1,when:{choice:'training-kind',includes:'language'}},
   {target:'proficiencies.tools',choice:'training',amount:1,when:{any:[{choice:'training-kind',includes:'tool'},{choice:'training-kind',includes:'instrument'}]}}]};}
-function setup(rule=trainingRule(),aliases={}){
+function setup(rule=trainingRule()){
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});
   for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules','character-builder'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);
   const entry={entryId:'fixture-dependent',name:'Unregistered decisions',group:'Fixtures',details:{requirements:'none',description:'Fixture'},automation:rule};
-  const metadata={identities:{aliases},automation:{sources:{[entry.entryId]:rule}},races:[],classes:[{id:'class',name:'Fixture class',hitDie:'d8',saves:[],proficiencies:{},castingAbilities:[],archetypeLevels:[],features:[{id:'gift',name:'Gift',level:1,details:'',choices:[],grantsFeat:1}]}],archetypes:[]};
+  const metadata={automation:{sources:{[entry.entryId]:rule}},races:[],classes:[{id:'class',name:'Fixture class',hitDie:'d8',saves:[],proficiencies:{},castingAbilities:[],archetypeLevels:[],features:[{id:'gift',name:'Gift',level:1,details:'',choices:[],grantsFeat:1}]}],archetypes:[]};
   const item={entryId:'fixture-blade',name:'Fixture blade',group:'new-group',details:{type:'simple',damage:'1d4',maneuvers:[{'new-maneuver':'Perform the named maneuver.'}]}},catalog=[{key:'items',entries:[item]},{key:'feats',entries:[entry]}],State=context.CharacterState,engine=context.CharacterRules.create(metadata,catalog);
   const c=engine.enable(State.normalizeCharacter({level:1,proficiencies:{weapons:'all weapons'}}));c.build.classId='class';c.build.choices['gift:granted-feat']=[entry.entryId];
   const source=()=>engine.derive(c).featPlan.sources.find(source=>source.entryId===entry.entryId),decide=(key,value)=>{(c.build.featChoices[source().id] ||= {})[key]=Array.isArray(value)?value:[value];};
@@ -21,7 +21,7 @@ function setup(rule=trainingRule(),aliases={}){
 }
 function builder(h){const shown=[],ui=h.context.CharacterBuilder.create({rules:h.engine,show:(...args)=>shown.push(args),onFinish:saved=>{h.saved=saved;}});return {ui,html:()=>shown.at(-1)?.[1] || '',change:(key,value,slot=0)=>ui.handleChange({dataset:{builderFeatChoice:'',featId:h.source().id,choiceKey:key,choiceSlot:String(slot)},value})};}
 
-test('one historical training field switches between skill, weapon and free text without replacing stored answers',()=>{
+test('one training field switches between skill, weapon and free text without replacing stored answers',()=>{
   const h=setup();h.decide('training-kind','skill');h.decide('training','Arcana');let d=h.engine.derive(h.c),spec=d.featPlan.specs[h.source().id];
   assert.equal(spec.fields.find(field=>field.key==='training').type,'select');assert.equal(d.skillRanks.Arcana,1);
   h.decide('training-kind','tool');d=h.engine.derive(h.c);assert.match(d.proficiencies.tools,/Arcana/);assert.equal(d.skillRanks.Arcana || 0,0);
@@ -70,16 +70,16 @@ test('builder switches the same training key between input and select, restores 
   h.saved=h.State.importCharacter(h.State.exportCharacter(h.saved));h.saved.build.featChoices[source.id]['training-kind']=['tool'];assert.deepEqual(plain(h.engine.derive(h.saved).featPlan.specs[source.id].values.training),['Smith tools']);
 });
 
-test('dynamic training answers remain literal across mode changes, identity aliases and backups',()=>{
-  const h=setup(trainingRule(),{'old-group':'new-group'});h.decide('training-kind','tool');h.decide('training','old-group');const source=h.source();
+test('dynamic training answers remain literal across mode changes and exports',()=>{
+  const h=setup();h.decide('training-kind','tool');h.decide('training','old-group');const source=h.source();
   let saved=h.engine.reconcile(h.c);assert.deepEqual(plain(saved.build.featChoices[source.id].training),['old-group']);
   saved.build.featChoices[source.id]['training-kind']=['weapon'];saved=h.engine.reconcile(saved);assert.deepEqual(plain(saved.build.featChoices[source.id].training),['old-group']);assert.deepEqual(plain(h.engine.derive(saved).featPlan.specs[source.id].values.training),[]);
   saved=h.State.importCharacter(h.State.exportCharacter(saved));saved.build.featChoices[source.id]['training-kind']=['instrument'];assert.deepEqual(plain(h.engine.derive(saved).featPlan.specs[source.id].values.training),['old-group']);
   saved.build.choices['gift:granted-feat']=[];saved=h.engine.reconcile(saved);assert.deepEqual(plain(saved.build.featChoices[source.id].training),['old-group']);saved.build.choices['gift:granted-feat']=[h.entry.entryId];saved=h.engine.reconcile(saved);assert.match(h.engine.derive(saved).proficiencies.tools,/old-group/);
 });
 
-for(const kind of ['weapon-group','maneuver'])test(kind+' answers remain literal when an identity alias collides with an offered option',()=>{
-  const alias=kind==='weapon-group'?'old-group':'old-maneuver',canonical=kind==='weapon-group'?'new-group':'new-maneuver',h=setup({choices:[{key:'literal',label:'Literal value',type:kind,count:1}]},{[alias]:canonical});
-  h.decide('literal',alias);const source=h.source(),d=h.engine.derive(h.c);assert.ok(d.featPlan.specs[source.id].fields[0].options.some(option=>option.id===canonical));
-  const saved=h.engine.reconcile(h.c);assert.deepEqual(plain(saved.build.featChoices[source.id].literal),[alias]);assert.deepEqual(plain(h.engine.derive(saved).featPlan.specs[source.id].values.literal),[]);
+for(const kind of ['weapon-group','maneuver'])test(kind+' answers remain recorded when they are outside the offered options',()=>{
+  const unavailable=kind==='weapon-group'?'unlisted-group':'unlisted-maneuver',offered=kind==='weapon-group'?'new-group':'new-maneuver',h=setup({choices:[{key:'literal',label:'Literal value',type:kind,count:1}]});
+  h.decide('literal',unavailable);const source=h.source(),d=h.engine.derive(h.c);assert.ok(d.featPlan.specs[source.id].fields[0].options.some(option=>option.id===offered));
+  const saved=h.engine.reconcile(h.c);assert.deepEqual(plain(saved.build.featChoices[source.id].literal),[unavailable]);assert.deepEqual(plain(h.engine.derive(saved).featPlan.specs[source.id].values.literal),[]);
 });

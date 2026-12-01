@@ -67,7 +67,8 @@ class HomebreweryAddonTests(unittest.TestCase):
         options = next(e for e in self.catalog['rules']['entries'] if e['name'] == 'Tarta creature options')
         names = {reference['monster'] for reference in options['details']['summons']}
         expected = {e['name'] for e in self.monsters.values() if e['source'] in [
-            'monsters/tarta-elementals-low.yaml', 'monsters/tarta-elementals-high.yaml', 'monsters/tarta-summons.yaml']}
+            'monsters/tarta-elementals-low.yaml', 'monsters/tarta-elementals-high.yaml', 'monsters/tarta-summons.yaml',
+            'geomancy-review/source-55-60.yaml', 'geomancy-review/source-61-67.yaml']}
         self.assertEqual(names, expected)
         self.assertEqual(options['details']['summon_label'], 'Creature options')
         for name in expected:

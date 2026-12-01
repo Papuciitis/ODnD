@@ -18,7 +18,7 @@ The latest pass resolved the previous 49-entry queue with eleven approvals, 36 r
 
 ## Approved spells
 
-The Spells section contains 476 catalog entries: 441 from the other spell collections plus these 35 author approvals. That total includes 472 spells and hexes and four magic references. The approved spells use the ordinary Arcane, Oath, Occult and Mystic groups, appear in normal spell browsing and the character spell picker, and follow the existing class rules for learning and preparation. The two additional November 30 spells, Mystic seal and Soul strike, belong to the regular Mystic collection and do not change the Geomancy approval history below.
+The Spells section contains 477 catalog entries, including these 35 author approvals. The approved spells use the ordinary Arcane, Oath, Occult and Mystic groups, appear in normal spell browsing and the character spell picker, and follow the existing class rules for learning and preparation. The two additional November 30 spells, Mystic seal and Soul strike, belong to the regular Mystic collection and do not change the Geomancy approval history below.
 
 | Original source name | Current spell | Class of magic | Level | Applied author changes |
 | --- | --- | --- | --- | --- |
@@ -107,13 +107,13 @@ The original inventory contained 156 entries: 154 bodies and two index-only titl
 
 These archives sit outside `data/` and are not loaded into the compendium or search. They preserve earlier requests without reviving superseded approvals, rejections or separate projects.
 
-The YAML under `data/geomancy-review/` now contains only the two pending source records and their current decisions, proposed specifications, recovered references and builder targets. Its `source-index.json` describes Bloomguard and Geochemical Golem; complete earlier inventories and historical review comments remain in the immutable November 28 and 29 archives. The annotated source folder was deleted by the November 30 author cleanup and is no longer loaded or required. The compiler applies the current review verdict, specification, optional `reference` and canonical builder target from `decisions.yaml` directly to the matching pending source, while retaining identity and schema validation.
+The YAML under `data/geomancy-review/` contains the two pending source records, each with its creature block in `summons` and its current decisions, proposed specifications, recovered references and builder target in `review`. Its `source-index.json` describes Bloomguard and Geochemical Golem; complete earlier inventories and historical review comments remain in the immutable November 28 and 29 archives. The annotated source folder was deleted by the November 30 author cleanup and is no longer loaded or required. The compiler derives the browser's review metadata and monster index from these owning entries. There is no separate decisions file to maintain.
 
 ## Editing
 
-Update a pending proposal in [data/geomancy-review/decisions.yaml](../data/geomancy-review/decisions.yaml). Use a current `review` comment on the decision or inside `conversion` to give the new author verdict. The November 29 import also recognizes Dunedash's misspelled `revirew` as an author comment; use the regular spelling for new work.
+Edit [Bloomguard](../data/geomancy-review/source-55-60.yaml) or [Geochemical Golem](../data/geomancy-review/source-61-67.yaml) directly. The entry's `review` mapping holds `status`, `decision`, `conversion`, reference evidence and optional builder configuration. A current author comment uses the `review` field inside that mapping or its `conversion`; this preserves the existing verdict format. The November 29 import also recognizes Dunedash's misspelled `revirew` as an author comment; use the regular spelling for new work.
 
-The Golem's `builder` uses `kind: monster-infusions` and targets the existing Geochemical Golem in `monsters/tarta-summons.yaml` by source, group and name. Each build supplies its final canonical profile to the review builder; do not copy its statistics or material options into the decision record. Change `builder.target` only when intentionally choosing a different existing creature for the comparison.
+The Golem's `review.builder` uses `kind: monster-infusions` and targets its own embedded Geochemical Golem by source, group and name. Edit the full creature and its twelve material options in that entry's `summons` block. Each build supplies the derived monster profile to both readers; no second monster definition is needed. Change `builder.target` only when intentionally choosing a different creature for the comparison.
 
 An older `final-answer` may describe a previous iteration rather than the latest verdict. Bloomguard's completed `final-answer` supplies its draft mechanics while the newer `review` asks to reevaluate them. A field name, AI status or comment's presence never approves a spell automatically. Keep the exact author comments and distinguish approved wording from proposed choices and unresolved questions. Historical source-collection comments remain in the archives; a current decision no longer depends on a separate annotated snapshot.
 

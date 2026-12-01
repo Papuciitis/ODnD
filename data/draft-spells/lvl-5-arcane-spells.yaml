@@ -424,6 +424,44 @@ entries:
     * Skeletal assassin - Gains two light skeletal weapons of choice that it is proficient with. Gains a +4 bonus to stealth, has +10 movement speed, and has crit range increased by 1.
     * Skeletal swordsman - Gains an arcane martial medium or heavy blade that it is proficient with. Gains 1 block at the start of combat and has a +1 to block checks. +3d12 max HP
     * Skeletal priest - Conjures a horn that the skeletal servant can use as an action to either deal 1d12 psychic damage to a creature within 40 ft, or grant an ally within 40 ft 1d12 temporary health, or heal an undead within range for 1d12 health. Grant it a cantrip that you can cast. It has a +3 as the casting modifier.
+  summons:
+  - monster:
+      name: skeleton servant
+      group: Workbook reference creatures
+      meta: medium undead, humanoid
+      cr: '4'
+      ac: '16'
+      block: 2 / +5
+      hp: 4d8 + 8
+      speed: 30ft
+      abilities:
+        str: '14'
+        dex: '14'
+        con: '14'
+        int: '9'
+        wis: '9'
+        cha: '9'
+      traits:
+      - name: Traits
+        description: skeletal immunities, darkvision 300ft
+      properties: 'Skeletal reconstitution: when destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore
+        1 block.'
+      actions:
+      - name: Claw +5
+        description: 1d4+3 s.
+      - name: Blade +5
+        description: 1d8+3 s, bleeding critical.
+      - name: Spear +5
+        description: 1d6+3 p, reach / stab
+      - name: Short bow +5
+        description: 1d4 + 3 p, swift.
+      notes:
+      - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+        where they differ.
+      source_ref: dnd spreadsheet.xlsx / creatures!A9:P9
+    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take
+      priority where they differ.
+  summon_source: dnd spreadsheet.xlsx / spells!M117
 - name: Yterpolate
   group: Arcane spells
   lvl: '5'

@@ -40,10 +40,9 @@
   }
 
   function create(metadata = {}, catalog = []) {
-    const identities=globalThis.RuleIdentity.create(metadata,catalog);
-    const normalizeCharacter=input=>State.normalizeCharacter(identities.normalize(input));
+    const normalizeCharacter=input=>State.normalizeCharacter(input);
     const races = metadata.races || [], classes = metadata.classes || [], archetypes = metadata.archetypes || [];
-    const catalogOptions = key => catalog.filter(section=>section.key===key).flatMap(section=>(section.entries || []).map(entry=>({id:globalThis.RuleIdentity.entryId(section.key,entry),name:entry.canonicalName || entry.name,...(entry.canonicalName?{displayName:entry.name}:{}),details:entry.details,automation:entry.automation})));
+    const catalogOptions = key => catalog.filter(section=>section.key===key).flatMap(section=>(section.entries || []).map(entry=>({id:globalThis.RuleIdentity.entryId(section.key,entry),name:entry.name,details:entry.details,automation:entry.automation})));
     const automated=source=>!!globalThis.CharacterAutomation?.ruleFor(source,{metadata,catalog});
     function enable(input) {
       const c = normalizeCharacter(input);
@@ -69,7 +68,7 @@
       const background = enabled ? catalogOptions('backgrounds').find(item=>item.id===build.backgroundId) : null;
       const abilities = {...c.abilities}, abilityBonuses = Object.fromEntries(codes.map(k=>[k,0]));
       const saves = {...c.training.saves}, skillRanks = {...c.training.skills};
-      const warnings = [...build.identityWarnings || []], features = [], choices = [], effects = [], timedEffects = [];
+      const warnings = [], features = [], choices = [], effects = [], timedEffects = [];
       const recordEffect=(effect,level=1,sourceFeat='',classId='',castingClassId='',projected=false)=>{if(effect?.equipmentRules && classId)effect={...effect,equipmentRules:effect.equipmentRules.map(rule=>({...rule,classLevel:classProgressions.find(owner=>owner.id===classId)?.level}))};effects.push(effect);timedEffects.push({effect,level,sourceFeat,classId,castingClassId,projected});};
       const adjustments = build.adjustments || {};
       const proficiency = c.combat.proficiencyOverride ?? State.proficiencyBonus(c.level);
@@ -389,7 +388,7 @@
         let ref;try{ref=JSON.parse(row.entryId);}catch{continue;}
         const section=catalog.find(section=>section.key===ref[0]),entry=section?.entries?.find(entry=>globalThis.RuleIdentity.entryId(section.key,entry)===row.entryId);if(!entry)continue;
         const profile=globalThis.MagicItems?.equipment({...entry,section:section.key},catalog,row) || entry;
-        const base=section.key==='magic-items'?catalog.find(section=>section.key==='items')?.entries.find(item=>[item.name,item.canonicalName].filter(Boolean).some(name=>name.toLowerCase()===String(entry.details?.base_item || '').toLowerCase())):null;
+        const base=section.key==='magic-items'?catalog.find(section=>section.key==='items')?.entries.find(item=>item.name.toLowerCase()===String(entry.details?.base_item || '').toLowerCase()):null;
         const group=String(profile.details?.group || base?.details?.group || profile.group || '').toLowerCase();
         const modifier=key=>Object.entries(combined[key] || {}).filter(([selected])=>selected.toLowerCase()===group).reduce((sum,[,amount])=>sum+numeric(amount),0);
         const bonus=modifier('weaponGroupAttack'),damage=modifier('weaponGroupDamage');
@@ -516,20 +515,15 @@
       if(!result.enabled || !globalThis.CharacterFeats)return result;
       const declared=[...Object.values(metadata.automation?.sources || {}),...catalog.flatMap(section=>(section.entries || []).map(entry=>entry.automation).filter(Boolean))];
       const limit=Math.min(256,Math.max(8,declared.filter(rule=>rule.featGrants?.length).length+2));
-      const seen=new Set();let identityPasses=0;
+      const seen=new Set();
       for(let pass=0;pass<limit;pass++){const plan=globalThis.CharacterFeats.plan(input,result,catalog,metadata);
-        const normalized=identities.normalize(input,plan.specs);
-        if(JSON.stringify(normalized)!==JSON.stringify(input)){
-          input=State.normalizeCharacter(normalized);result=deriveCore(input);signature='';seen.clear();
-          if(++identityPasses<=64){pass--;continue;}break;
-        }
 if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;result.warnings.push(...(plan.warnings || []));for(const feat of plan.sources){const spec=plan.specs[feat.id];if(spec?.missing.length)result.warnings.push(feat.name+': finish '+spec.missing.join(', ')+'.');}return result;}if(seen.has(plan.signature))break;seen.add(plan.signature);signature=plan.signature;result=deriveCore(input,plan);}
       result.warnings.push('Review feat dependencies: the selected effects did not reach a stable result.');return result;
     }
 
     function reconcile(input) {
       let c=normalizeCharacter(input);if(!c.build?.enabled)return c;
-      const d=derive(c);c=State.normalizeCharacter(identities.normalize(c,d.featPlan?.specs));
+      const d=derive(c);
       const missingHP=c.resources.hp.max-c.resources.hp.current;
       globalThis.CharacterFeats?.recordUpgradeSources?.(c,d);
       c.resources.hp.max=d.hpMaximum;c.resources.hp.current=Math.max(0,d.hpMaximum-missingHP);

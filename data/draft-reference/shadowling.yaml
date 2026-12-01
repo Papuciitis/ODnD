@@ -52,3 +52,160 @@ entries:
             You have sunlight sensitivity.
           Wraith-blooded: Take −1 on d20 rolls during the day and gain +1 at night. Apply Uncursed to saves
             against enchantment and divination spells too.
+    automation_rules:
+    - feature: Shadowling origin
+      group: minitrait_list
+      option: Shadowling descendant
+      mechanics:
+        grantsFeat: 1
+    - feature: Shadowling mark
+      level: 1
+      mechanics:
+        effects:
+        - add:
+            hpFlat: -2
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Curse-born
+      mechanics:
+        effects:
+        - add:
+            deathSaveSlots: -1
+            restDice: 2
+            skillBonuses:
+              Arcana: 1
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Frozen heart
+      mechanics:
+        effects:
+        - add:
+            resistances:
+            - cold
+            ac: 1
+            skillBonuses:
+              Persuasion: -1
+              Insight: -1
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Hex experiment survivor
+      mechanics:
+        effects:
+        - add:
+            restDice: 1
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Mana contamination
+      mechanics:
+        effects:
+        - add:
+            restDice: 1
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Necrotic contamination
+      mechanics:
+        effects:
+        - add:
+            resistances:
+            - necrotic
+            - poison
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Rescued by alchemy
+      mechanics:
+        effects:
+        - add:
+            resistances:
+            - poison
+            - acid
+            hpFlat: -1
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Soulblight survivor
+      mechanics:
+        effects:
+        - add:
+            resistances:
+            - psychic
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Vampirism rejection
+      mechanics:
+        effects:
+        - add:
+            abilities:
+              dex: 2
+        contextRules:
+        - label: 'Vampirism rejection: hearing'
+          match:
+            all:
+            - field: roll.kind
+              in:
+              - ability
+              - skill
+            - field: roll.tags
+              in:
+              - hearing
+          effects:
+            advantage: true
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Lycanthropy rejection
+      mechanics:
+        contextRules:
+        - label: 'Lycanthropy rejection: consumables'
+          match:
+            all:
+            - field: roll.kind
+              equals: save
+            - field: roll.tags
+              in:
+              - consumable
+          effects:
+            advantage: true
+        - label: 'Lycanthropy rejection: scent'
+          match:
+            all:
+            - &id001
+              field: roll.kind
+              in:
+              - ability
+              - skill
+            - field: roll.tags
+              in:
+              - smell
+          effects:
+            advantage: true
+        - label: 'Lycanthropy rejection: tracking or pursuit'
+          match:
+            all:
+            - *id001
+            - field: roll.tags
+              in:
+              - tracking
+              - pursuit
+          effects:
+            rollBonus: 3
+        - label: 'Lycanthropy rejection: full moon'
+          match:
+            all:
+            - *id001
+            - field: roll.ability
+              in:
+              - int
+              - wis
+              - cha
+            - field: roll.tags
+              in:
+              - full-moon
+          effects:
+            rollBonus: -1

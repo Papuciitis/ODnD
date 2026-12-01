@@ -15,6 +15,14 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
+test('ordinary armor numbers remain visible together with its basic stats',async()=>{
+  const h=boot({items:[entry('Local plate','Heavy armor',{'Base AC':18,bulk:9,block:2,slow:4,protection:3,properties:'physical reduction 2.'})]});
+  await h.route('#section=items&entry=Local+plate&group=Heavy+armor');
+  const stats=h.reader.querySelector('.stats');assert.ok(stats);
+  for(const label of ['Bulk','Block','Slow','Protection'])assert.ok(stats.textContent.includes(label),label);
+  assert.equal(h.document.getElementById('chapter-picker'),null);
+});
+
 function boot(data = {classes: classData}, initial = '', options = {}) {
   let document;
   const downloads=[],objectUrls=new Map();
@@ -1142,18 +1150,24 @@ test('independent review builders do not share selections even when they share o
 });
 
 
-test('stable reader URLs and old bookmarked labels resolve the same renamed entry',async()=>{
-  const id='["feats","Old group","Old label"]',record={...entry('New label','New group'),entryId:id};
-  const h=boot({feats:[record]});
-  await h.route('#section=feats&entry=Old+label&group=Old+group');assert.match(h.reader.textContent,/New label/);assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
-  await h.route('#section=feats&entry=Older+label&entryId='+encodeURIComponent(id));assert.match(h.reader.textContent,/New label/);
-  await h.route('#section=feats&entry=New+label&entryId=missing');assert.match(h.reader.textContent,/Entry unavailable/);
+test('current reader tokens and optional authored IDs resolve their own entries',async()=>{
+  const regular={...entry('Local feat','Local group'),entryId:'["feats","Local group","Local feat"]'};
+  const authored={...entry('Authored feat','Local group',{id:'local-feat',description:'Authored feat rules'}),entryId:'["feats","id","local-feat"]'};
+  const h=boot({feats:[regular,authored]});
+  for(const record of [regular,authored]){
+    await h.route('#'+new URLSearchParams({section:'feats',entryId:record.entryId}));
+    assert.match(h.reader.textContent,new RegExp(record.name));assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+    await h.route('#'+new URLSearchParams({section:'feats',entry:record.name,group:record.group}));
+    assert.match(h.reader.textContent,new RegExp(record.name));assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+  }
+  await h.route('#section=feats&entry=Local+feat&entryId=missing');assert.match(h.reader.textContent,/Entry unavailable/);
 });
 
 
-test('group-less legacy bookmarks never pick another current entry ahead of a historical match',async()=>{
-  const first={...entry('Renamed','One'),entryId:'["feats","One","Shared"]'},second={...entry('Shared','Two'),entryId:'["feats","Two","Shared"]'};
+test('duplicate current labels need a group or a unique current token',async()=>{
+  const first={...entry('Shared','One',{description:'First collection rules'}),entryId:'["feats","One","Shared"]'},second={...entry('Shared','Two',{description:'Second collection rules'}),entryId:'["feats","Two","Shared"]'};
   const h=boot({feats:[first,second]});await h.route('#section=feats&entry=Shared');assert.match(h.reader.textContent,/Entry unavailable/);
-  await h.route('#section=feats&entry=Shared&group=One');assert.match(h.reader.textContent,/Renamed/);
-  await h.route('#section=feats&entry=Shared&group=Two');assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+  await h.route('#section=feats&entry=Shared&group=One');assert.match(h.reader.textContent,/First collection rules/);assert.doesNotMatch(h.reader.textContent,/Second collection rules/);
+  await h.route('#section=feats&entry=Shared&group=Two');assert.match(h.reader.textContent,/Second collection rules/);assert.doesNotMatch(h.reader.textContent,/First collection rules/);
+  await h.route('#'+new URLSearchParams({section:'feats',entryId:second.entryId}));assert.match(h.reader.textContent,/Second collection rules/);assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
 });

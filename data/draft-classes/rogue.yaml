@@ -143,6 +143,39 @@ entries:
   - heading: 3rd Archetype
     body: At 10th level, choose your third archetype
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/assassin
+  automation_rules:
+  - feature: Cunning
+    level: 3
+    group: Choose features
+    option: Daring fool
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            wis: -1
+  - feature: Cunning
+    level: 3
+    group: Choose features
+    option: Play dumb
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            int: 1
+  - feature: Cunning
+    level: 3
+    group: Choose features
+    option: Swift on your feet
+    mechanics:
+      effects:
+      - add:
+          speed: 5
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor
+      tools: thieves' tools
+      skills: 1
+      skillOptions: class
 - name: Assassin
   group: Rogue archetypes
   sections:
@@ -273,6 +306,13 @@ entries:
       * Sneak attack hex - You can apply sneak attack to hex or cantrip damage, so long as it involves spell attacks that have advantage, or if the effect has a save and the targets have disadvantage. In case of multiple targets, each takes 1 dice of sneak attack damage. Can only trigger once per turn.
       * Rapid hex - When you cast a cooldown hex, immediately roll the cooldown cast once upon casting.
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/thief
+  automation_rules:
+  - feature: Shadow step
+    level: 5
+    mechanics:
+      effects:
+      - add:
+          speed: 5
 - name: Thief
   group: Rogue archetypes
   sections:
@@ -366,6 +406,16 @@ entries:
       * True shadowling - you can spend 1 rest die or 1 hex dice to become ethereal for 1d3 rounds. Your movement speed is doubled while ethereal, and you have an extra attack while ethereal or while in the ethereal plane.
       * Hex master - you learn a minor, major, and greater hex. Upgrade every hex you know twice. Your maximum amount of hex dice is increased by 1.
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/briggand
+  automation_rules:
+  - feature: Extra trait.
+    level: 9
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Hexer traits
+          level: 8
+          group: Choose features
+        count: 1
 - name: Brigand
   group: Rogue archetypes
   sections:
@@ -395,6 +445,44 @@ entries:
     body: At 9th rogue level, you gain a +2 bonus to all ability scores while in a settlement or location where you are
       wanted (there is a reward, order, decree, or blood feud against you by the residents or group in charge)
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/swashbuckler
+  automation_rules:
+  - feature: Brigand traits II
+    level: 9
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Brigand traits
+          level: 7
+          group: Choose features
+        count: 1
+  - feature: Wild criminality
+    level: 7
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Intimidation: 2
+            Sleight of Hand: 2
+            Athletics: 2
+            Stealth: 2
+  - feature: Looter
+    level: 8
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Investigation: 1
+  - feature: Notoriety
+    level: 9
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Deception: -1
+            Intimidation: 1
+            Sleight of Hand: 1
+            Athletics: 1
+            Stealth: 1
 - name: Swashbuckler
   group: Rogue archetypes
   sections:

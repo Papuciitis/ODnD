@@ -1,7 +1,11 @@
 """Workbook imports must preserve rule text without changing existing spells."""
 
 from io import BytesIO
+import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from xml.sax.saxutils import escape
@@ -164,8 +168,29 @@ class MonsterImportTests(unittest.TestCase):
             }), encoding="utf-8")
             self.assertEqual(importer.main([str(source), "--output-dir", str(output),
                                             "--catalog-dir", str(catalog)]), 0)
-            links = yaml.safe_load((output / "summon-links.yaml").read_text(encoding="utf-8"))
+            links = json.loads((output / "summon-references.json").read_text(encoding="utf-8"))
             self.assertEqual(links["summon_links"][0]["spell"], "Animate skull")
+            self.assertTrue(links["source_sha256"])
+            self.assertFalse((output / "summon-links.yaml").exists())
+
+    def test_default_export_stages_files_without_writing_published_sources(self):
+        importer = self.importer()
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            script = directory / "scripts" / "import_monsters.py"
+            script.parent.mkdir()
+            shutil.copyfile(importer.__file__, script)
+            published = directory / "data"
+            published.mkdir()
+            (published / "spells.yaml").write_text("section: spells\nentries: []\n", encoding="utf-8")
+            source = directory / "source.xlsx"
+            source.write_bytes(workbook_bytes([(1, {"A": "name"}), (2, {"A": "Imported creature"})]))
+            result = subprocess.run([sys.executable, str(script), str(source)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            staging = directory / "monster-import" / "workbook"
+            self.assertTrue((staging / "monsters.yaml").exists())
+            self.assertTrue((staging / "summon-references.json").exists())
+            self.assertEqual({path.name for path in published.iterdir()}, {"spells.yaml"})
 
     def test_check_mode_detects_drift_without_writing_or_changing_source(self):
         importer = self.importer()

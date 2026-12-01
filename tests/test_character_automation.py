@@ -73,19 +73,21 @@ class AutomationSchemaTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manual rule"):
             self.validate({"manual": "Resolve with the GM", "effects": []})
 
+    def test_exceptional_upgrade_selectors_are_replaced_by_optional_records(self):
+        record = {"key": "additional-upgrades", "label": "Source list and additional upgrade", "type": "text", "count": 2, "optional": True}
+        self.assertEqual(self.validate({"choices": [record]})["choices"][0], record)
+        with self.assertRaisesRegex(ValueError, "unsupported choice type"):
+            self.validate({"choices": [{"key": "targets", "label": "Lists", "type": "upgrade-target"}]})
+        for capability in ("chance",):
+            with self.subTest(capability=capability), self.assertRaisesRegex(ValueError, "capability"):
+                self.validate({"choices": [{"key": "target", "label": "Target", "type": "owned-target", "scope": "sources", "filter": capability}]})
+
     def test_inline_mechanics_are_kept_out_of_reader_details(self):
         sections = {"backgrounds": {"key": "backgrounds", "entries": [{"name": "New background", "group": "", "source": "test.yaml", "details": {"description": "Rules", "automation": {"effects": [{"add": {"restDice": 1}}]}}}]}}
         attach(sections)
         entry = sections["backgrounds"]["entries"][0]
         self.assertEqual(entry["details"], {"description": "Rules"})
         self.assertEqual(entry["automation"]["effects"][0]["add"], {"restDice": 1})
-
-    def test_sidecar_missing_entries_and_duplicate_sources_fail(self):
-        sections = {"feats": {"key": "feats", "entries": [{"name": "New feat", "group": "", "source": "test.yaml", "details": {}}]}}
-        rule = {"entry": ["feats", "", "New feat"], "mechanics": {"choices": [choice()]}}
-        for rules in ([{**rule, "entry": ["feats", "", "Missing"]}], [rule, rule]):
-            with self.subTest(rules=rules), self.assertRaises(ValueError):
-                attach(deepcopy(sections), {"version": 1, "rules": rules})
 
     def test_static_field_grants_reject_missing_targets_and_cycles(self):
         def fixture(target):
@@ -188,7 +190,7 @@ class MigratedAutomationTests(unittest.TestCase):
             entry = deepcopy(template)
             entry.pop("automation", None)
             entry.pop("automationRules", None)
-            for field in ("entryId", "entryAliases", "editorId", "canonicalName"):
+            for field in ("entryId",):
                 entry.pop(field, None)
             entry["name"] = new_name
             entry["details"]["automation"] = {"choices": [choice()], "effects": [{"add": {"hpFlat": 1}}]}

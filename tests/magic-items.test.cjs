@@ -1,5 +1,6 @@
 'use strict';
 
+
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
@@ -11,6 +12,17 @@ function boot(storage=new Map()){
   for(const name of ['magic-items.js','character-equipment.js'])vm.runInContext(fs.readFileSync(path.join(root,'web',name),'utf8'),context);
   return context;
 }
+
+test('magic armor inherits explicit source numbers and attunement gates only its overrides',()=>{
+  const context=boot();
+  const base={name:'Local plate',group:'Heavy armor',details:{'Base AC':'18',bulk:9,block:2,slow:4,protection:3}};
+  const enchanted={name:'Local enchantment',section:'magic-items',group:'Rare',details:{base_item:'Local plate',attunement:'Yes',bulk:1,block:5}};
+  const catalog=[{key:'items',entries:[base]}];
+  let profile=context.MagicItems.equipment(enchanted,catalog,{attuned:false});
+  assert.equal(profile.details.bulk,9);assert.equal(profile.details.block,2);assert.equal(profile.details.slow,4);assert.equal(profile.details.protection,3);
+  profile=context.MagicItems.equipment(enchanted,catalog,{attuned:true});assert.equal(profile.details.bulk,1);assert.equal(profile.details.block,5);assert.equal(profile.details.slow,4);
+  base.details.bulk=7;assert.equal(context.MagicItems.equipment(enchanted,catalog,{attuned:false}).details.bulk,7);
+});
 
 test('magic edits persist by stable ID through renames and restore the compiled original',()=>{
   const storage=new Map(),first=boot(storage),source=magic('Old name','mi-rare-2');

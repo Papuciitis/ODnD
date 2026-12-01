@@ -54,6 +54,22 @@ def reference_material(**changes):
 
 
 class ReviewOverlayTests(unittest.TestCase):
+    def test_inline_review_metadata_uses_existing_validation_without_publishing_a_spell(self):
+        sections = fixture()
+        owner = sections['geomancy-review']['entries'][0]
+        owner['details']['review'] = {
+            'status': 'needs-design', 'decision': 'Keep the pending source together.',
+            'review': 'Await an author ruling.', 'reference': reference_material(),
+        }
+        apply_geomancy_review([], None, sections)
+        details = owner['details']
+        self.assertEqual(details['description'], 'Original rules.')
+        self.assertEqual(details['review_status'], 'needs-design')
+        self.assertEqual(details['review_author_verdict'], 'Await an author ruling.')
+        self.assertEqual(details['review_reference'], reference_material())
+        self.assertNotIn('review', details)
+        self.assertEqual(len(sections['spells']['entries']), 1)
+
     def test_review_is_attached_once_without_replacing_source_rules_or_spells(self):
         sections = fixture()
         original_spells = deepcopy(sections["spells"])
@@ -221,14 +237,11 @@ class ReviewOverlayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "notes must be nonempty text"):
             apply_geomancy_review(snapshot(), decision(related_spells=[{"group": "Mystic spells", "name": "Current spell", "notes": []}]), fixture())
 
-    def test_present_but_empty_decisions_file_is_an_error(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            target = root / "geomancy-review" / "decisions.yaml"
-            target.parent.mkdir()
-            target.write_text("", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "review decisions document must not be empty"):
-                compile_data(root)
+    def test_inline_review_requires_a_status_and_decision(self):
+        sections = fixture()
+        sections['geomancy-review']['entries'][0]['details']['review'] = {}
+        with self.assertRaisesRegex(ValueError, "invalid review status"):
+            apply_geomancy_review([], None, sections)
 
     def test_an_unfinished_author_response_is_preserved_without_promoting_the_spell(self):
         sections = fixture()
@@ -406,7 +419,9 @@ class GeomancyDecisionCatalogTests(unittest.TestCase):
             for record in source["entries"]:
                 details = entries[record["name"]]["details"]
                 for key, value in record.items():
-                    if key not in {"name", "group"}:
+                    if key not in {"name", "group", "review"}:
+                        if key == 'summons':
+                            value = [{**reference, 'monster': reference['monster']['name'] if isinstance(reference['monster'], dict) else reference['monster']} for reference in value]
                         actual = details.get('source_summons', details[key]) if key == 'summons' else details[key]
                         self.assertEqual(actual, value, (record["name"], key))
 

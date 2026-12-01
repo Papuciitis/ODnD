@@ -241,6 +241,161 @@ entries:
     body: At 10th level, choose a martial archetype to follow. This archetype grants a feature at 10th level, as well as
       a powerful capstone feature at 12th level.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/1-marksman
+  automation_rules:
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Weight shifting
+    mechanics:
+      effects:
+      - add:
+          armorBulkReduction: 1
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Armored sprint
+    mechanics:
+      effects:
+      - add:
+          armorSlowReduction: 1
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Survival training
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Nature: 1
+            Survival: 1
+            Stealth: 1
+            Perception: 1
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Conditioning
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            str: 1
+            dex: 1
+            con: 1
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Fortified will
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            wis: 2
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Pain tolerance
+    mechanics:
+      effects:
+      - add:
+          reductions:
+            all: 1
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Pack mule
+    mechanics:
+      effects:
+      - add:
+          armorBulkReduction: 1
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Charge tactics
+    mechanics:
+      effects:
+      - add:
+          speed: 10
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Sigil training
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Arcana: 1
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Tactical preparation
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Armor training
+    mechanics:
+      effects:
+      - add:
+          equipmentRules:
+          - source: Armor training
+            when: armor
+            effects:
+              ac: 1
+            upgrades: []
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Heavy armor training
+    mechanics:
+      effects:
+      - add:
+          equipmentRules:
+          - source: Heavy armor training
+            when: medium-or-heavy-armor
+            effects:
+              armorBlock: 1
+            upgrades: []
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Defensive training
+    mechanics:
+      effects:
+      - add:
+          equipmentRules:
+          - source: Defensive training
+            when: shield
+            effects:
+              blockCheck: 2
+            upgrades: []
+  - feature: Fighting skills
+    level: 1
+    group: Choose features
+    option: Self defense training
+    mechanics:
+      effects:
+      - add:
+          equipmentRules:
+          - source: Self defense training
+            when: no-weapons-or-shield
+            effects:
+              ac: 1
+              blockCheck: 1
+          - source: Self defense training
+            when: weapons-or-shield
+            effects:
+              combatBlock: 1
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      weapons: simple weapons, martial weapons
+    recurringChoices:
+    - feature: Fighting skills
+      perLevel: 1
+      improvementFeature: Ability score improvement
 - name: Marksman
   group: Fighter archetypes
   sections:
@@ -317,6 +472,21 @@ entries:
     body: At 6th level, If you are wielding a shield, or are wearing medium or heavy armor, you gain advantage instead of
       disadvantage to checks made to block a critical hit.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/1-duelist
+  automation_rules:
+  - feature: Bulwark
+    level: 4
+    mechanics:
+      effects:
+      - add:
+          combatBlock: 1
+          equipmentRules:
+          - source: Bulwark
+            when: shield
+            effects:
+              ac: 1
+              strSave: 1
+              dexSave: 1
+            upgrades: []
 - name: Duelist
   group: Fighter archetypes
   sections:
@@ -559,6 +729,13 @@ entries:
 
       You can have an ally and enemy benefit active at the same time, but you cannot target more than one ally or more than one enemy simultaneously.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-bannerlord
+  automation_rules:
+  - feature: Enduring
+    level: 7
+    mechanics:
+      effects:
+      - add:
+          hpPerLevel: 3
 - name: Bannerlord
   group: Fighter archetypes
   sections:
@@ -602,6 +779,13 @@ entries:
     body: At 12th fighter level, you gain a +5 bonus to initiative checks. While first in initiative order, you gain a +1
       bonus to all d20 rolls.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-champion
+  automation_rules:
+  - feature: Lead into battle
+    level: 12
+    mechanics:
+      effects:
+      - add:
+          initiative: 5
 - name: Champion
   group: Fighter archetypes
   sections:
@@ -620,6 +804,14 @@ entries:
 
       This has a cooldown chance of 1d4 > 3.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-slayer
+  automation_rules:
+  - feature: Inner strength
+    level: 11
+    mechanics:
+      effects:
+      - add:
+          restDice: 3
+          hpFlat: 12
 - name: Slayer
   group: Fighter archetypes
   sections:
@@ -672,3 +864,13 @@ entries:
       At 12th fighter level, your attacks ignore regeneration, undead fortitude, or similar "ignore dropping to 0 HP" effects.
 
       If at 12th fighter level you slay a creature with an attuned weapon, and the weapon is a +3, the slain creature must make a charisma check vs a DC of 20 + your insight bonus. On a failure, it is slain and all prepared revivification spells, resurrection effects, or similar magic is severed from the target, and its remains are consecrated with the same DC, preventing them for any use with necromancy or bio-alchemical forms of necromantic effects.
+  automation_rules:
+  - feature: Extra slayer trait
+    level: 11
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Slayer traits
+          level: 10
+          group: Choose features
+        count: 1

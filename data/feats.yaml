@@ -21,6 +21,46 @@
       Can be taken multiple times, each time upgrading proficiency further, or granting a block bonus. 
       Gaining armor proficiency from class features may alter the feat, upgrading it 1 step further.
 
+    automation:
+      repeatLimit: 100
+      trainingProgressions:
+      - key: armor
+        proficiency: armor
+        rebase: current-class
+        tiers:
+        - id: light
+          label: Light armor
+          matches:
+          - light armor
+          proficiencies:
+          - light armor
+          requires:
+            ability: str
+            minimum: 12
+        - id: medium
+          label: Medium armor
+          matches:
+          - medium armor
+          proficiencies:
+          - medium armor
+          requires:
+            ability: str
+            minimum: 13
+        - id: heavy
+          label: Heavy armor
+          matches:
+          - heavy armor
+          - all armor
+          proficiencies:
+          - heavy armor
+          requires:
+            ability: str
+            minimum: 14
+        terminal:
+          id: block
+          label: +2 Block checks
+          effects:
+            blockCheck: 2
   "Blood-memories":
     "requirements":
       - "half-elf or half-orc"
@@ -46,6 +86,18 @@
 
       This feat can be taken 2 more times, increasing the critical hit bonus and aimed shot bonus damage by 1 die size category, but at a +4 dexterity requirement.
 
+    automation:
+      repeatLimit: 3
+      repeatRequirements:
+      - Dexterity 14
+      - Dexterity 18
+      - Dexterity 22
+      abilityIncrease: false
+      notes:
+      - Apply the printed +2 bow attack bonus only against targets within the second range increment. Bow
+        critical hits deal an additional 1d4 damage, and all bows gain the printed aimed-shot maneuver.
+      - Each additional copy increases the critical-hit and aimed-shot bonus damage dice by one size category.
+        Resolve range, critical hits, and maneuvers during play.
   "Child of Og":
     "requirements":
       - "half-orc or orc"
@@ -58,6 +110,18 @@
       - "none"
     "description": "All damage you deal is increased by 1 and is increased by 1 per archetype or class that you possess. "
 
+    automation:
+      effects:
+      - add:
+          damage: 1
+      - target: damage
+        countFrom:
+          basis: classes
+        amount: 1
+      - target: damage
+        countFrom:
+          basis: archetypes
+        amount: 1
   "Craftsmanship":
     "requirements": 
       - "ability to create or procure items during rest"
@@ -110,6 +174,23 @@
       Choose 1 melee or crossbow weapon group of choice. Expand their critical range by 1.
       Reduce bulk from armor by 1.
 
+    automation:
+      choices:
+      - key: weapon-groups
+        label: Weapon group
+        type: weapon-group
+        groupSource: catalog
+        excludeGroupTerms:
+        - bow
+        - firearm
+        - launcher
+        allowGroupTerms:
+        - crossbow
+      effects:
+      - add:
+          armorBulkReduction: 1
+      notes:
+      - Expand the chosen group's critical range by 1; resolve critical hits manually.
   "Improved sneak attack":
     "requirements":
       - "rogue"
@@ -117,6 +198,12 @@
       Your sneak attack dice damage is increased by 1 die size category.
       Can be taken an additional time to increase it by 1 die.
 
+    automation:
+      repeatLimit: 2
+      abilityIncrease: false
+      notes:
+      - The first copy increases your sneak-attack damage dice by one size category. A second copy adds one
+        sneak-attack damage die. Resolve sneak-attack damage during play.
   "Dual wielding":
     "requirements": 
       - "13/15/17 dexterity"
@@ -130,6 +217,45 @@
       * Hasty reactions: While dual wielding two light or agile weapons, you gain an extra reaction (+1 reaction per round.)
       * Swift combat: While dual wielding two light weapons, you gain an extra attack (+1 attack when taking the attack action. The extra attack must be made with the off-hand weapon.)
 
+    automation:
+      choices:
+      - key: upgrade
+        label: Choose an upgrade
+        type: select
+        count: 1
+        upgradeable: true
+        options:
+        - id: trained
+          name: Trained hand
+        - id: quick
+          name: Quick strikes
+        - id: defense
+          name: Agile defense
+        - id: reaction
+          name: Hasty reactions
+        - id: swift
+          name: Swift combat
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - dex
+        - str
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      - add:
+          offHandAbilityDamage: true
+        when:
+          choice: upgrade
+          includes: trained
+      repeatLimit: 3
+      repeatRequirements:
+      - Dexterity 13
+      - Dexterity 15
+      - Dexterity 17
+      abilityIncrease: true
   "Elven power":
     "requirements": 
       - "elf"
@@ -137,6 +263,23 @@
       Your rest dice maximum is increased by 1.
       +1 to a mental ability score.
 
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - add:
+          restDice: 1
+      - target: abilities
+        choice: ability
+        amount: 1
+      repeatLimit: 1
   "Expertise":
     "requirements": 
       - "11 intelligence"
@@ -144,6 +287,33 @@
       Upgrade a skill or tool proficiency from proficient to expert.
       Gain a +1 bonus to it.
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: expertise
+        label: Skill to improve to expertise
+        type: skill
+        count: 1
+        rankAtLeast: 1
+        satisfiedBy:
+        - expert-tool
+      - key: expert-tool
+        label: Tool expertise (optional)
+        type: text
+        count: 1
+        optional: true
+      effects:
+      - target: skills
+        choice: expertise
+        amount: 2
+      - target: skillBonuses
+        choice: expertise
+        amount: 1
+      - target: proficiencies.tools
+        choice: expert-tool
+        suffix: ' (expertise)'
+      notes:
+      - For tool expertise, record the tool under Tool expertise instead of selecting a skill.
   "Extra cantrip upgrade":
     "requirements": 
       - "upgradeable cantrip"
@@ -151,6 +321,33 @@
       Gain 1 extra upgrade to a cantrip you have learned to cast. 
       +1 to an attribute of choice.
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+      - key: cantrip
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      grants:
+      - from: cantrip
+        count: 1
+      notes:
+      - Choose the extra upgrade on Spells → Cantrip & hex upgrades after choosing its cantrip.
   "Extreme critical":
     "requirements": 
       - "18 strength or 18 dexterity"
@@ -174,6 +371,78 @@
       
       Use your performance or insight bonus as the casting attribute modifier for either (DC = 8 + prof + modifier.)
 
+    automation:
+      choices:
+      - key: song-mode
+        label: Spiritsong grant
+        type: select
+        options:
+        - id: cantrip
+          name: Cantrip
+        - id: spell
+          name: 1st-level spell
+      - key: song-casting
+        label: Casting skill
+        type: select
+        options:
+        - id: Performance
+          name: Performance
+        - id: Insight
+          name: Insight
+      - key: learn-song
+        label: Spiritsong spell
+        type: spell
+        level: 0
+        levelByChoice:
+          choice: song-mode
+          levels:
+            cantrip: 0
+            spell: 1
+        traditions:
+        - oath
+        - mystic
+        - occult
+        excludeSchools:
+        - necromancy
+        when:
+          choice: song-mode
+          minimumSelected: 1
+        grantSpell:
+          skillChoice: song-casting
+          resourceByChoice:
+            choice: song-mode
+            resources:
+              cantrip: free
+              spell: restDice
+          when:
+            choice: song-eligibility
+            minimumSelected: 1
+      - key: song-eligibility
+        label: Confirm this chosen spell does not deal damage directly
+        type: spell
+        level: 0
+        levelByChoice:
+          choice: song-mode
+          levels:
+            cantrip: 0
+            spell: 1
+        traditions:
+        - oath
+        - mystic
+        - occult
+        excludeSchools:
+        - necromancy
+        includeChoices:
+        - learn-song
+        when:
+          choice: learn-song
+          minimumSelected: 1
+      notes:
+      - Select a non-necromancy, non-arcane cantrip or 1st-level spell that does not deal damage directly,
+        and confirm its eligibility. Changing the spell deactivates the old confirmation without deleting
+        it.
+      - Use the full selected Performance or Insight bonus as the casting modifier. The printed save DC is
+        8 + proficiency + that modifier.
   "Flight feathers":
     "requirements":
       - "griphir"
@@ -195,6 +464,73 @@
 
       Also, upgrade the cantrip upgraded by your tiefling trait an additional time.
 
+    automation:
+      choices:
+      - key: learn-1
+        label: Occult spell, level 1
+        type: spell
+        level: 1
+        traditions:
+        - occult
+        grantSpell:
+          abilityMaximum:
+          - int
+          - str
+          - dex
+          - con
+          - wis
+          - cha
+          resource: restDice
+          manualAlternative: true
+      - key: learn-2
+        label: Occult spell, level 2
+        type: spell
+        level: 2
+        traditions:
+        - occult
+        grantSpell:
+          abilityMaximum:
+          - int
+          - str
+          - dex
+          - con
+          - wis
+          - cha
+          resource: restDice
+          manualAlternative: true
+      - key: learn-3
+        label: Occult spell, level 3
+        type: spell
+        level: 3
+        traditions:
+        - occult
+        grantSpell:
+          abilityMaximum:
+          - int
+          - str
+          - dex
+          - con
+          - wis
+          - cha
+          resource: restDice
+          manualAlternative: true
+      grants:
+      - target:
+          entry:
+          - races
+          - ''
+          - elf
+          feature: Elven traits
+          level: 1
+          group: minitrait_list
+          option: Tiefling
+          choice: racial-upgrades
+        count: 1
+      notes:
+      - Alternatively spend 1d4 HP or take 1 fatigue damage per spell level; resolve these alternative costs
+        manually. Use your highest attribute as the casting modifier.
+      - Choose the additional upgrade on the cantrip granted by your Tiefling trait. An old arbitrary cantrip
+        answer remains saved but does not authorize upgrading a different cantrip.
   "Forbidden magic":
     "requirements": 
       - "ability to cast non-occult spells."
@@ -204,6 +540,29 @@
       You can spend any spell slot or an amount of rest dice equal to the spell's level to cast it.
       You can use intelligence, or any other casting attribute you have (from other spell lists you have) as the casting attribute for it.
 
+    automation:
+      choices:
+      - key: casting-ability
+        label: Casting ability (defaults to Intelligence)
+        type: ability
+        abilities:
+        - int
+        includeCastingAbilities: true
+        optional: true
+      - key: learn-forbidden
+        label: Occult spell
+        type: spell
+        level: 1
+        maximumLevel: casting
+        traditions:
+        - occult
+        grantSpell:
+          ability: int
+          abilityChoice: casting-ability
+          resource: restDice
+          manualAlternative: true
+      notes:
+      - Alternatively spend a spell slot as described in the granting rule; resolve that alternative manually.
   "Great determination":
     "requirements": 
       - "human"
@@ -212,6 +571,26 @@
       You can use determination two extra times per rest. 
       +1 to an ability score of choice.
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      notes:
+      - You can use determination two additional times per rest; track those uses during play.
   "Grit":
     "requirements": 
       - "16 constitution"
@@ -221,6 +600,14 @@
       Your max HP is increased by 4.
       You do not fall unconscious when reduced to 0 HP.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          hpFlat: 4
+          deathSaveSlots: 1
+          deathSaveBonus: 2
+      repeatLimit: 1
   "Grudgebearer":
     "requirements":
       - "goblin or dwarf"
@@ -229,6 +616,18 @@
       gaining a +1d4 bonus to checks, saves, and attacks made against it, to destroy its creations, or to trick it. 
       A grudge lasts until a new one is made, and only one such grudge per rest can be made. 
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: grudge
+        label: Current grudge (optional)
+        type: text
+        count: 1
+        optional: true
+      notes:
+      - Hold one grudge against a creature that outperforms, humiliates, or harms you. Apply the printed +1d4
+        to checks, saves, and attacks against it, to destroy its creations, or to trick it during play.
+      - Make at most one new grudge per rest. It lasts until replaced by a new grudge.
   "Guts of steel":
     "requirements": 
       - "18 constitution"
@@ -239,6 +638,14 @@
       gain resistance to poison damage.
       +6 max HP.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          hpFlat: 6
+          resistances:
+          - poison
+      repeatLimit: 1
   "Hand to hand combat":
     "requirements": 
       - "none"
@@ -247,6 +654,29 @@
       Your unarmed attacks deal an extra 1d4 bludgeoning damage.
       +1 to strength, constitution, or dexterity.
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      - add:
+          equipmentRules:
+          - source: Hand to hand combat
+            when: no-weapons-or-shield
+            effects:
+              ac: 1
+      notes:
+      - Your unarmed attacks deal an additional 1d4 bludgeoning damage; apply this damage during play.
   "Rite magic":
     "requirements":
       - "coven outcast, cult initiate, curse-bearer, disciple, exile, follower, heretic, madman, or mystic pupil background."
@@ -268,6 +698,52 @@
         skill you are proficient with, or to modify a spell you know and increase one of its property or effect values by the result 
         (if range or area, 5 ft per bonus.) The bonus lasts for 1 day.
 
+    automation:
+      choices:
+      - key: upgrade
+        label: Choose an upgrade
+        type: select
+        count: 1
+        upgradeable: true
+        options:
+        - id: spell
+          name: Rite spell
+        - id: slot
+          name: Rite slot
+        - id: cantrips
+          name: Minor rites
+        - id: die
+          name: Rite dice
+      - key: learn-rite
+        label: 2nd-level oath spell
+        type: spell
+        count: 1
+        level: 2
+        traditions:
+        - oath
+        grantSpell:
+          ability: wis
+          resource: manual
+        when:
+          choice: upgrade
+          includes: spell
+      - key: learn-rites
+        label: Cantrips (cannot be upgraded)
+        type: spell
+        count: 2
+        level: 0
+        traditions:
+        - oath
+        - mystic
+        grantSpell:
+          ability: wis
+          resource: free
+        when:
+          choice: upgrade
+          includes: cantrips
+      effects:
+      - add:
+          hpFlat: -1
   "Herbology":
     "requirements":
       - "apprentice alchemist, brewers apprentice, hermit, physician, or woodsman background, or ranger or alchemist"
@@ -283,6 +759,23 @@
       * herbal vigor potion - When consumed, reduce duration of ongoing shocked, dazed, disoriented, sickened, poisoned, weakened, confused 
       and hobbled conditions by 1d4 rounds. 
 
+    automation:
+      choices:
+      - key: upgrade
+        label: Choose an upgrade
+        type: select
+        count: 1
+        upgradeable: true
+        options:
+        - id: healing
+          name: Herbal healing potion
+        - id: endurance
+          name: Herbal endurance potion
+        - id: antidote
+          name: Herbal antidote potion
+        - id: vigor
+          name: Herbal vigor potion
+      effects: []
   "Rune circle":
     "requirements": 
       - "Ability to cast oath or occult spells."
@@ -319,6 +812,13 @@
       Gain a +1 bonus to AC. 
       Gain 1 block at the start of combat.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          ac: 1
+          combatBlock: 1
+      repeatLimit: 1
   "Heavy wielding":
     "requirements": 
       - "strength 14"
@@ -328,6 +828,24 @@
 
       +1 to strength or constitution
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - con
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      notes:
+      - Treat agile weapons as light for off-hand wielding. Treat two-handed weapons as versatile; when wielded
+        one-handed, decrease their damage dice by one size category. Resolve these weapon-property changes
+        during play.
   "Innate magic":
     "requirements": 
       - "12 wisdom"
@@ -338,6 +856,39 @@
       
       +1 to a mental attribute of choice.
 
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - int
+        - wis
+        - cha
+      - key: casting-ability
+        label: Cantrip casting ability
+        type: ability
+        abilities:
+        - int
+        - wis
+        - cha
+        - con
+      - key: learn-cantrip
+        label: Granted cantrip
+        type: spell
+        level: 0
+        traditions:
+        - arcane
+        - mystic
+        - oath
+        - occult
+        grantSpell:
+          abilityChoice: casting-ability
+          resource: free
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
   "Improved cleave":
     "requirements": 
       - "13 strength"
@@ -347,6 +898,13 @@
       
       +1 strength.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            str: 1
+      repeatLimit: 1
   "Iron will":
     "requirements": 
       - "16 wisdom"
@@ -354,6 +912,15 @@
       You gain a +1 bonus to mental saves.
       Ignore the first instance of fatigue you receive per rest.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          saveBonuses:
+            int: 1
+            wis: 1
+            cha: 1
+      repeatLimit: 1
   "Lifeforce":
     "requirements": 
       - "16 constitution."
@@ -361,6 +928,13 @@
       +7 max HP.
       +1 death save slot.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          hpFlat: 7
+          deathSaveSlots: 1
+      repeatLimit: 1
   "Madness magick":
     "requirements":
       - "goblin or half-orc or orc"
@@ -373,6 +947,20 @@
       You cannot increase a spell's level beyond 1/2 your total level + 1 (rounded down.)
       The next new spell or cantrip you learn is lost, and instead your rest dice maximum is increased by 2.
 
+    automation:
+      choices:
+      - key: benefits
+        label: Recorded learning sacrifice
+        type: select
+        optional: true
+        options:
+        - id: learning-sacrifice
+          name: Next spell/cantrip learning sacrificed (+2 maximum rest dice)
+          effects:
+            restDice: 2
+      notes:
+      - Confirm this only after the next new spell or cantrip learning has been lost, as the feat requires.
+        Paid upcasting, psychic damage, maximum level and uses still follow the printed rule.
   "Farsight":
     "requirements":
       - "elf"
@@ -386,6 +974,23 @@
 
       You have advantage on initiative checks.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            wis: 1
+          saveBonuses:
+            dex: 1
+            int: 1
+      repeatLimit: 1
+      contextRules:
+      - label: 'Farsight: initiative'
+        match:
+          field: roll.kind
+          equals: initiative
+        effects:
+          advantage: true
   "Cave explorer":
     "requirements":
       - "dwarf, kobold, or goblin. Or if you have the cave dweller, delver, lurker, mountain dweller, or underdark traveler background."
@@ -405,6 +1010,143 @@
       * You gain a +1 bonus to saves vs spells.
       * You may lose the ability to cast a lvl 1 spell permanently, increasing rest dice maximum by 2.
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: sacrificed-cantrip
+        label: Permanently sacrificed cantrip
+        type: spell
+        count: 1
+        level: 0
+        traditions:
+        - arcane
+        - occult
+        knownOnly: true
+      - key: sacrificed-upgrades
+        label: Upgrades the cantrip had when sacrificed
+        type: select
+        count: 1
+        options:
+        - id: '0'
+          name: '0'
+        - id: '1'
+          name: '1'
+        - id: '2'
+          name: '2'
+        - id: '3'
+          name: '3'
+        - id: '4'
+          name: '4'
+        - id: '5'
+          name: '5'
+        - id: '6'
+          name: '6'
+        - id: '7'
+          name: '7'
+        - id: '8'
+          name: '8'
+        - id: '9'
+          name: '9'
+        - id: '10'
+          name: '10'
+        - id: '11'
+          name: '11'
+        - id: '12'
+          name: '12'
+        - id: '13'
+          name: '13'
+        - id: '14'
+          name: '14'
+        - id: '15'
+          name: '15'
+        - id: '16'
+          name: '16'
+        - id: '17'
+          name: '17'
+        - id: '18'
+          name: '18'
+        - id: '19'
+          name: '19'
+        - id: '20'
+          name: '20'
+      - key: mana-upgrades
+        label: Mana-refusal upgrades
+        type: select
+        countFrom:
+          choice: sacrificed-upgrades
+          offset: 1
+          minimum: 1
+          maximum: 4
+        options:
+        - id: ally-save
+          name: Save in place of an ally (once per long rest)
+        - id: defensive-rest
+          name: -2 maximum HP, +1 death-save slot, +1 rest die
+        - id: saves
+          name: +1 to saves against spells
+        - id: spell-sacrifice
+          name: Sacrifice a level-1 spell for +2 rest dice
+      - key: sacrificed-spell
+        label: Permanently sacrificed level-1 spell
+        type: spell
+        count: 1
+        level: 1
+        traditions:
+        - arcane
+        - occult
+        - oath
+        - mystic
+        knownOnly: true
+        when:
+          choice: mana-upgrades
+          includes: spell-sacrifice
+      effects:
+      - target: sacrificedSpells
+        choice: sacrificed-cantrip
+        when:
+          all:
+          - choice: sacrificed-cantrip
+            minimumSelected: 1
+          - choice: sacrificed-upgrades
+            minimumSelected: 1
+      - add:
+          hpFlat: -2
+          deathSaveSlots: 1
+          restDice: 1
+        when:
+          all:
+          - choice: sacrificed-cantrip
+            minimumSelected: 1
+          - choice: sacrificed-upgrades
+            minimumSelected: 1
+          - choice: mana-upgrades
+            includes: defensive-rest
+      - target: sacrificedSpells
+        choice: sacrificed-spell
+        when:
+          all:
+          - choice: sacrificed-cantrip
+            minimumSelected: 1
+          - choice: sacrificed-upgrades
+            minimumSelected: 1
+          - choice: mana-upgrades
+            includes: spell-sacrifice
+      - add:
+          restDice: 2
+        when:
+          all:
+          - choice: sacrificed-cantrip
+            minimumSelected: 1
+          - choice: sacrificed-upgrades
+            minimumSelected: 1
+          - choice: mana-upgrades
+            includes: spell-sacrifice
+          - choice: sacrificed-spell
+            minimumSelected: 1
+      notes:
+      - Record the historical upgrade count at sacrifice; this allowance does not grow when you later level
+        up. The sacrificed spells stay recorded and cannot be cast.
+      - Resolve the selected ally-save reaction and bonus to saves against spells from the printed rule.
   "Mastered maneuver":
     "requirements":
       - "14 strength"
@@ -412,6 +1154,15 @@
     "description": >-
       Pick a maneuver (by name, such as "chop", "cleave", "poke", etc.) from a weapon you are proficient with. You may perform this maneuver free of cost (no bonus or move action, or rest dice/fatigue.)
 
+    automation:
+      choices:
+      - key: maneuvers
+        label: Named maneuver
+        type: maneuver
+        trainedOnly: true
+      notes:
+      - The chosen maneuver has no bonus-action, move-action, rest-dice or fatigue cost; resolve the maneuver
+        using its full rules.
   "Moon-blood":
     "requirements":
       - "shadowling"
@@ -421,6 +1172,12 @@
       Every long rest, you gain 3 temporary rest dice which last until the next long rest. 
       They can only be used at night.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          hpFlat: -1
+      repeatLimit: 1
   "More upgrades":
     "requirements":
       - "At least 10 in all ability scores."
@@ -432,6 +1189,17 @@
       This only applies to "upgrades", not abilities or other features.
       This cannot result in granting additional feats.
 
+    automation:
+      choices:
+      - key: additional-upgrades
+        label: Source list and additional upgrade
+        type: text
+        count: 2
+        optional: true
+      notes:
+      - Record the two different qualifying source lists and the additional upgrade chosen from each, or keep
+        these decisions in your own notes. Apply the printed restrictions and resolve their benefits during
+        play.
   "Mind palace":
     "requirements":
       - "18 intelligence"
@@ -449,6 +1217,58 @@
       +1 to an ability score of choice.
       Gain proficiency with a skill or tool of choice.
 
+    automation:
+      choices:
+      - key: lineage
+        label: Additional Ginasi lineage
+        type: core-option
+        availability: owned
+        excludeOwned: true
+        allowFeatGrants: true
+        query:
+        - entry:
+          - races
+          - ''
+          - Ginasi
+          feature: Ginasi lineage
+          group: minitrait_list
+      - key: ability
+        label: Ability score +1
+        type: ability
+      - key: training-kind
+        label: Proficiency type
+        type: select
+        options:
+        - id: skill
+          name: Skill
+        - id: tool
+          name: Tool
+      - key: training
+        label: New proficiency
+        type: text
+        typeByChoice:
+          choice: training-kind
+          types:
+            skill: skill
+            tool: text
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      - target: skills
+        choice: training
+        amount: 1
+        when:
+          choice: training-kind
+          includes: skill
+      - target: proficiencies.tools
+        choice: training
+        when:
+          choice: training-kind
+          includes: tool
+      grants:
+      - from: lineage
+        select: true
   "Mutant kobold":
     "requirements":
       - "kobold"
@@ -475,6 +1295,73 @@
       * Kobolisk - Gain a -5 ft penalty to movement speed. Gain resistance to acid and slashing damage, and adding 1d3 poison damage
       to unarmed and bite attacks. You may spend 2 rest dice during a rest to produce 4 vials worth of basic poison.
 
+    automation:
+      choices:
+      - key: upgrade
+        label: Choose an upgrade
+        type: select
+        count: 1
+        upgradeable: true
+        options:
+        - id: troglodyte
+          name: Troglodyte
+        - id: drakeling
+          name: Drakeling
+        - id: cavebold
+          name: Cavebold
+        - id: rokold
+          name: Rokold
+        - id: goldling
+          name: Goldling
+        - id: kobolid
+          name: Kobolid
+        - id: kobolisk
+          name: Kobolisk
+      effects:
+      - add:
+          abilities:
+            int: -2
+        when:
+          choice: upgrade
+          includes: troglodyte
+      - add:
+          abilities:
+            wis: -2
+        when:
+          choice: upgrade
+          includes: drakeling
+      - add:
+          abilities:
+            cha: -2
+          resistances:
+          - cold
+          - fire
+        when:
+          choice: upgrade
+          includes: cavebold
+      - add:
+          abilities:
+            con: -2
+        when:
+          choice: upgrade
+          includes: rokold
+      - add:
+          abilities:
+            int: 3
+          deathSaveBonus: -2
+          ac: -1
+        when:
+          choice: upgrade
+          includes: goldling
+      - add:
+          speed: -5
+          resistances:
+          - acid
+          - slashing
+        when:
+          choice: upgrade
+          includes: kobolisk
+      abilityIncrease: true
   "Overpower":
     "requirements":
       - "16 strength"
@@ -529,6 +1416,16 @@
         within the next 2 rounds by granting it a +1d3 bonus to a property of choice.
         (5 ft of range per bonus, duration, damage, number of creatures affected, etc. Subject to GM.)
 
+    automation:
+      repeatLimit: 1
+      effects:
+      - add:
+          abilities:
+            wis: 1
+      notes:
+      - You learn the unique oath cantrip Sojourn printed in this feat. Resolve its bonus-action casting,
+        two-round duration, +1d3 skill-check or cantrip benefit, and GM-dependent properties from the source
+        text.
   "High metabolism":
     "requirements":
       - "14 constitution"
@@ -538,6 +1435,24 @@
       
       +1 to strength, charisma, or constitution.
   
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - cha
+        - con
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      notes:
+      - Healing potions heal you for two additional HP, and you heal 1d3 additional HP each rest. Apply these
+        healing bonuses during play.
   "Veil-magic":
     "requirements":
       - "has died"
@@ -547,6 +1462,54 @@
       The cantrip and spells use your highest mental attribute as the casting modifier.
       The spells may be cast up to 3rd spell lvl, or up to the maximum level that you can cast spells.
   
+    automation:
+      choices:
+      - key: learn-cantrip
+        label: Cantrip
+        type: spell
+        level: 0
+        traditions:
+        - oath
+        - mystic
+        - arcane
+        grantSpell:
+          abilityMaximum:
+          - int
+          - wis
+          - cha
+          resource: free
+      - key: learn-first
+        label: 1st-level spells
+        type: spell
+        count: 2
+        level: 1
+        traditions:
+        - oath
+        - mystic
+        - arcane
+        grantSpell:
+          abilityMaximum:
+          - int
+          - wis
+          - cha
+          resource: manual
+      - key: learn-third
+        label: 3rd-level spell
+        type: spell
+        level: 3
+        traditions:
+        - oath
+        - mystic
+        - arcane
+        grantSpell:
+          abilityMaximum:
+          - int
+          - wis
+          - cha
+          resource: manual
+      notes:
+      - Spend 1d3 HP per spell level and 1 rest die to cast a spell; resolve its casting level and costs from
+        the source rule.
   "Thick skull":
     "requirements": 
       - "16 constitution or 16 strength"
@@ -588,6 +1551,13 @@
 
       dexterity +1.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            dex: 1
+      repeatLimit: 100
   "Resolve":
     "requirements":
       - "12 wisdom"
@@ -604,6 +1574,125 @@
 
       Gain proficiency with a skill, tool, language, weapon group, or instrument of choice.
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: from
+        label: Move +1 from
+        type: ability
+        count: 1
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+      - key: to
+        label: Move +1 to
+        type: ability
+        count: 1
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        excludeChoices:
+        - from
+      - key: bonus
+        label: Additional +1 to a different score
+        type: ability
+        count: 1
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        excludeChoices:
+        - to
+      - key: training-kind
+        label: Proficiency type
+        type: select
+        count: 1
+        options:
+        - id: skill
+          name: skill
+        - id: tool
+          name: tool
+        - id: language
+          name: language
+        - id: weapon
+          name: weapon
+        - id: instrument
+          name: instrument
+      - key: training
+        label: New proficiency
+        type: text
+        count: 1
+        typeByChoice:
+          choice: training-kind
+          types:
+            skill: skill
+            weapon: weapon-group
+            tool: text
+            language: text
+            instrument: text
+      effects:
+      - target: abilities
+        choice: from
+        amount: -1
+        when:
+          all:
+          - choice: from
+            minimumSelected: 1
+          - choice: to
+            minimumSelected: 1
+      - target: abilities
+        choice: to
+        amount: 1
+        when:
+          all:
+          - choice: from
+            minimumSelected: 1
+          - choice: to
+            minimumSelected: 1
+      - target: abilities
+        choice: bonus
+        amount: 1
+        when:
+          all:
+          - choice: from
+            minimumSelected: 1
+          - choice: to
+            minimumSelected: 1
+      - target: skills
+        choice: training
+        amount: 1
+        when:
+          choice: training-kind
+          includes: skill
+      - target: weaponGroups
+        choice: training
+        when:
+          choice: training-kind
+          includes: weapon
+      - target: proficiencies.languages
+        choice: training
+        when:
+          choice: training-kind
+          includes: language
+      - target: proficiencies.tools
+        choice: training
+        when:
+          any:
+          - choice: training-kind
+            includes: tool
+          - choice: training-kind
+            includes: instrument
   "Shield proficiency":
     "requirements":
       - "none"
@@ -614,6 +1703,37 @@
       If you are wielding a shield while having to make a dexterity save, you can choose to expend 1 block to gain advantage on the save. 
       Also applies to saves made against ray, blast, and cone area effects that require a physical saving throw.
 
+    automation:
+      trainingProgressions:
+      - key: shields
+        proficiency: armor
+        tiers:
+        - id: light
+          label: Light shields
+          matches:
+          - light shields
+          - light shield
+          - shields
+          - shield
+          proficiencies:
+          - light shields
+        - id: heavy
+          label: Heavy shields
+          matches:
+          - heavy shields
+          - heavy shield
+          - all shields
+          - all armor and shields
+          proficiencies:
+          - heavy shields
+        terminal:
+          id: block
+          label: +2 Block checks while wielding a shield
+          effects:
+            equipmentRules:
+            - when: shield
+              effects:
+                blockCheck: 2
   "Elemental sigils":
     "requirements":
       - "ginasi or ability to cast arcane, mystic, or occult spells."
@@ -625,6 +1745,63 @@
       Once per long rest you may invoke the runes as an action to force a creature within 15 ft to make a dexterity save vs a DC of 8 + your arcana bonus.
       The target takes 1d6 damage of your chosen element per character level on a failure, and half as much on a success.
 
+    automation:
+      contextRules:
+      - label: 'Elemental sigils: lightning'
+        match:
+          all:
+          - field: roll.kind
+            equals: attack
+          - field: attack.mode
+            equals: melee
+        effects:
+          damageBonus:
+            amount: 1
+            type: lightning
+        when:
+          choice: element
+          includes: lightning
+      - label: 'Elemental sigils: fire'
+        match:
+          all:
+          - field: roll.kind
+            equals: attack
+          - field: attack.mode
+            equals: melee
+        effects:
+          damageBonus:
+            amount: 1
+            type: fire
+        when:
+          choice: element
+          includes: fire
+      - label: 'Elemental sigils: cold'
+        match:
+          all:
+          - field: roll.kind
+            equals: attack
+          - field: attack.mode
+            equals: melee
+        effects:
+          damageBonus:
+            amount: 1
+            type: cold
+        when:
+          choice: element
+          includes: cold
+      choices:
+      - key: element
+        label: Element
+        type: select
+        options:
+        - id: lightning
+          name: lightning
+        - id: fire
+          name: fire
+        - id: cold
+          name: cold
+      notes:
+      - The once-per-long-rest rune invocation, saving throw and level-scaled damage follow the printed rule.
   "Skilled":
     "requirements":
       - "none"
@@ -632,6 +1809,31 @@
       Gain proficiency with two skills of your choice.
       +1 to one attribute of choice.
 
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      - key: skills
+        label: Two skill proficiencies
+        type: skill
+        count: 2
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      - target: skills
+        choice: skills
+        amount: 1
+      repeatLimit: 1
   "Swift":
     "requirements":
       - "12 dexterity"
@@ -640,6 +1842,15 @@
       
       +1 to dexterity.
   
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            dex: 1
+          initiative: 3
+          speed: 5
+      repeatLimit: 1
   "Symbiosis":
     "requirements":
       - "shadowling"
@@ -648,6 +1859,41 @@
       (You may switch between a +1 bonus to either of the three ability scores as an action)
       Using the adaptation grants a -2 penalty to disguise checks while active, and may be hidden as an action (no bonus.)
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: adaptations
+        label: Three ability scores
+        type: ability
+        count: 3
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+      - key: active
+        label: Active adaptation
+        type: ability
+        count: 1
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        includeChoices:
+        - adaptations
+        optional: true
+      effects:
+      - target: abilities
+        choice: active
+        amount: 1
+      notes:
+      - Leave the active adaptation empty while hidden; no ability bonus applies. Changing or hiding an adaptation
+        takes an action. Resolve the printed disguise-check penalty when it applies.
   "Tough":
     "requirements":
       - "13 strength"
@@ -657,6 +1903,12 @@
 
       +8 max HP.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          hpFlat: 8
+      repeatLimit: 1
   "Twitch reflexes":
     "requirements":
       - "13 dexterity"
@@ -665,6 +1917,13 @@
 
       +1 dexterity.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            dex: 1
+      repeatLimit: 1
   "Sprint":
     "requirements":
       - "16 dexterity"
@@ -688,6 +1947,27 @@
       Choose two weapon groups to gain proficiency with. 
       +1 to a physical attribute.
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        count: 1
+        abilities:
+        - str
+        - dex
+        - con
+      - key: weapon-groups
+        label: Two weapon groups
+        type: weapon-group
+        count: 2
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      - target: weaponGroups
+        choice: weapon-groups
   "Wildspeech":
     "requirements":
       - "gnome"
@@ -707,6 +1987,22 @@
       The first such spell cast during midnight/a storm/full moon/an eclipse has its level increased by 1/2/3/4, respectively.
       The spell level increase can only occur once per rest.
 
+    automation:
+      choices:
+      - key: learn-second
+        label: 2nd-level mystic or oath spells
+        type: spell
+        count: 2
+        level: 2
+        traditions:
+        - mystic
+        - oath
+        grantSpell:
+          ability: wis
+          resource: restDice
+          manualAlternative: true
+      notes:
+      - Alternatively spend 1 rest die and take 2 fatigue damage; resolve that alternative manually.
   "Tiny frenzy":
     "requirements": 
       - "goblin or kobold"
@@ -739,6 +2035,19 @@
       Allies adjacent to you benefit from this bonus as well. 
       Multiple adjacent creatures with this feat cannot gain more than +2 to AC from it.
 
+    automation:
+      repeatLimit: 1
+      effects:
+      - add:
+          equipmentRules:
+          - source: Shield-brother
+            when: shield
+            effects:
+              ac: 1
+      notes:
+      - While wielding a shield, gain a further +1 AC if adjacent to an ally with a shield. Adjacent allies
+        benefit as printed; resolve adjacency during play. Multiple adjacent creatures with this feat cannot
+        grant more than +2 AC from it.
   "Combat dice":
     "requirements":
       - "proficiency with a martial weapon group"
@@ -757,6 +2066,17 @@
       +2 to deception, persuasion, and intimidation checks.
       Once per rest, you may reroll a verbal social interaction check.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            cha: 1
+          skillBonuses:
+            Deception: 2
+            Persuasion: 2
+            Intimidation: 2
+      repeatLimit: 1
   "Battle scars":
     "requirements":
       - "arena fighter, champion, errant knight, guard, mercenary, raider, renegade, veteran, or warrior background."
@@ -764,6 +2084,102 @@
       +1 constitution.
       After every battle where you are reduced to 3 or less HP, increase maximum HP by 1, up to a max of +20.
 
+    automation:
+      choices:
+      - key: scars
+        label: Qualifying battles already recorded
+        type: select
+        options:
+        - id: '0'
+          name: '0'
+          effects:
+            hpFlat: 0
+        - id: '1'
+          name: '1'
+          effects:
+            hpFlat: 1
+        - id: '2'
+          name: '2'
+          effects:
+            hpFlat: 2
+        - id: '3'
+          name: '3'
+          effects:
+            hpFlat: 3
+        - id: '4'
+          name: '4'
+          effects:
+            hpFlat: 4
+        - id: '5'
+          name: '5'
+          effects:
+            hpFlat: 5
+        - id: '6'
+          name: '6'
+          effects:
+            hpFlat: 6
+        - id: '7'
+          name: '7'
+          effects:
+            hpFlat: 7
+        - id: '8'
+          name: '8'
+          effects:
+            hpFlat: 8
+        - id: '9'
+          name: '9'
+          effects:
+            hpFlat: 9
+        - id: '10'
+          name: '10'
+          effects:
+            hpFlat: 10
+        - id: '11'
+          name: '11'
+          effects:
+            hpFlat: 11
+        - id: '12'
+          name: '12'
+          effects:
+            hpFlat: 12
+        - id: '13'
+          name: '13'
+          effects:
+            hpFlat: 13
+        - id: '14'
+          name: '14'
+          effects:
+            hpFlat: 14
+        - id: '15'
+          name: '15'
+          effects:
+            hpFlat: 15
+        - id: '16'
+          name: '16'
+          effects:
+            hpFlat: 16
+        - id: '17'
+          name: '17'
+          effects:
+            hpFlat: 17
+        - id: '18'
+          name: '18'
+          effects:
+            hpFlat: 18
+        - id: '19'
+          name: '19'
+          effects:
+            hpFlat: 19
+        - id: '20'
+          name: '20'
+          effects:
+            hpFlat: 20
+      effects:
+      - add:
+          abilities:
+            con: 1
+      notes:
+      - Record only battles satisfying the printed health threshold. The sheet does not infer a battle history.
   "Odd bloodtype":
     "requirements":
       - "shadowling or has the arcane experiment, mutant, sorcerers child, or test subject background."
@@ -773,6 +2189,13 @@
 
       +1 constitution.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            con: 1
+      repeatLimit: 1
   "Righteousness":
     "requirements":
       - "has slain a murderous vampire, fae, or sentient aberration or undead."
@@ -781,6 +2204,44 @@
       +1 to death saves.
       You gain a +1 bonus to weapon attack, damage rolls, and block checks vs undead, aberrations, and fae.
       
+    automation:
+      choices: []
+      effects:
+      - add:
+          deathSaveBonus: 1
+      repeatLimit: 1
+      contextRules:
+      - label: 'Righteousness: weapon attack and damage'
+        match:
+          all:
+          - &id001
+            all:
+            - field: target.kind
+              equals: creature
+            - field: target.creatureTypes
+              in:
+              - undead
+              - aberration
+              - fae
+          - field: roll.kind
+            equals: attack
+          - field: attack.mode
+            in:
+            - melee
+            - ranged
+            - thrown
+        effects:
+          rollBonus: 1
+          damageBonus:
+            amount: 1
+      - label: 'Righteousness: Block check'
+        match:
+          all:
+          - *id001
+          - field: roll.kind
+            equals: block
+        effects:
+          rollBonus: 1
   "Weapon prowess":
     "requirements":
       - proficiency with a martial weapon group
@@ -788,6 +2249,25 @@
       Choose a martial weapon group you are proficient with. Attack rolls and damage with those weapons are increased by 1.
       You may perform 1 maneuver with the chosen weapon group free of any action or rest dice cost, up to 3 times per combat.
 
+    automation:
+      choices:
+      - key: weapon-groups
+        label: Weapon group
+        type: weapon-group
+        groupSource: profile
+        trainedOnly: true
+        weaponTypes:
+        - martial
+      effects:
+      - target: weaponGroupAttack
+        choice: weapon-groups
+        amount: 1
+      - target: weaponGroupDamage
+        choice: weapon-groups
+        amount: 1
+      notes:
+      - Perform one maneuver with the chosen group without an action or rest-dice cost, up to three times
+        per combat; track these uses manually.
   "Power attack":
     "requirements":
       - "15 strength"
@@ -798,6 +2278,13 @@
 
       +1 strength.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            str: 1
+      repeatLimit: 1
   "Self-modification":
     "requirements":
       - "17 intelligence"
@@ -839,6 +2326,21 @@
         which has charges. 
         Polarity - When taking more than 20 lightning damage, restore 1 rest die.
   
+    automation:
+      choices:
+      - key: upgrade
+        label: Choose an upgrade
+        type: select
+        count: 1
+        upgradeable: true
+        options:
+        - id: engine
+          name: Arcane engine
+        - id: give
+          name: Give power
+        - id: polarity
+          name: Polarity
+      effects: []
   "Small infiltrator":
     "requirements": >-
       - "dwarf, gnome, goblin, or kobold"
@@ -850,6 +2352,13 @@
 
       +1 dexterity.
   
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            dex: 1
+      repeatLimit: 1
   "Warpath":
     "requirements": >-
       - "Orc or half-orc"
@@ -859,6 +2368,50 @@
       Either gain proficiency with a weapon and shield group of choice, 
       or gain a +1 bonus to strength.
   
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: warpath-mode
+        label: Benefit
+        type: select
+        count: 1
+        options:
+        - id: strength
+          name: +1 Strength
+        - id: training
+          name: Weapon and shield proficiency
+      - key: training
+        label: Weapon and shield groups
+        type: text
+        count: 2
+        slotLabels:
+        - Weapon group
+        - Shield group
+        when:
+          choice: warpath-mode
+          includes: training
+      effects:
+      - add:
+          abilities:
+            str: 1
+        when:
+          choice: warpath-mode
+          includes: strength
+      - target: weaponGroups
+        choice: training
+        slot: 0
+        when:
+          choice: warpath-mode
+          includes: training
+      - target: proficiencies.armor
+        choice: training
+        slot: 1
+        when:
+          choice: warpath-mode
+          includes: training
+      notes:
+      - Enter complete weapon and shield group names. Resolve the printed temporary-health timing and defeated-enemy
+        count manually.
   "Will to power":
     "requirements": >-
       - "16 intelligence"
@@ -867,6 +2420,26 @@
       You may spend 3 rest dice as a free action to gain advantage on a mental skill check.
       
   
+    automation:
+      actions:
+      - key: will-to-power
+        label: Will to power
+        costs:
+        - resource:
+            kind: restDice
+          amount: 3
+        roll:
+          match:
+            all:
+            - field: roll.kind
+              equals: skill
+            - field: roll.ability
+              in:
+              - int
+              - wis
+              - cha
+          effects:
+            advantage: true
   "Latent power":
     "requirements": >-
       - "has either arcane experiment, conduit, eldritch witness, gifted soul, latent prophet, mutant, occult seer, psion, sorcerers child, or warlock devotee background"
@@ -880,6 +2453,77 @@
         gain 1 fatigue per 1/2 the level of the spell (rounded up.)
         may take 1d4 psychic damage per level of the spell. The spell cannot be a healing spell.
 
+    automation:
+      choices:
+      - key: learn-cantrip
+        label: Mystic cantrip
+        type: spell
+        level: 0
+        traditions:
+        - mystic
+        grantSpell:
+          ability: wis
+          resource: free
+      - key: learn-latent
+        label: Granted spell
+        type: spell
+        level: 1
+        maximumLevel: casting
+        traditions:
+        - mystic
+        - occult
+        - arcane
+        grantSpell:
+          ability: wis
+          resourceByChoice:
+            choice: casting-method
+            resources:
+              rest: restDice
+              fatigue: manual
+              psychic: manual
+          when:
+            any:
+            - choice: casting-method
+              includes: rest
+            - choice: casting-method
+              includes: fatigue
+            - all:
+              - choice: casting-method
+                includes: psychic
+              - choice: psychic-eligibility
+                minimumSelected: 1
+      - key: casting-method
+        label: Casting method
+        type: select
+        options:
+        - id: rest
+          name: One rest die per spell level
+        - id: fatigue
+          name: Fatigue per half spell level, rounded up
+        - id: psychic
+          name: d4 psychic damage per spell level (non-healing spell)
+      - key: psychic-eligibility
+        label: Confirm this chosen spell is not a healing spell
+        type: spell
+        level: 1
+        maximumLevel: casting
+        traditions:
+        - mystic
+        - occult
+        - arcane
+        includeChoices:
+        - learn-latent
+        when:
+          all:
+          - choice: casting-method
+            includes: psychic
+          - choice: learn-latent
+            minimumSelected: 1
+      notes:
+      - Wisdom is the casting modifier. The psychic method requires confirming the selected spell is not a
+        healing spell; changing the spell deactivates the old confirmation without deleting it.
+      - Resolve fatigue or psychic damage manually using the selected method and the printed rounding and
+        damage rules.
   "Worldly":
     "requirements": >-
       - "18 intelligence or bookworm, diplomat, merchant, minstrel, noble, savant, servant, or underdark traveler background."
@@ -888,6 +2532,40 @@
       
       Add a +1 bonus to 2 skills from: history, insight, religion, arcana, nature, persuasion, deception, or medicine.
 
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: languages
+        label: Three languages
+        type: text
+        count: 3
+      - key: worldly-skills
+        label: Two skills for +1
+        type: select
+        count: 2
+        options:
+        - id: History
+          name: History
+        - id: Insight
+          name: Insight
+        - id: Religion
+          name: Religion
+        - id: Arcana
+          name: Arcana
+        - id: Nature
+          name: Nature
+        - id: Persuasion
+          name: Persuasion
+        - id: Deception
+          name: Deception
+        - id: Medicine
+          name: Medicine
+      effects:
+      - target: proficiencies.languages
+        choice: languages
+      - target: skillBonuses
+        choice: worldly-skills
+        amount: 1
   "Mastery":
     "requirements": >-
       - "Any 'apprentice' background."
@@ -910,6 +2588,84 @@
         * Also learn an oath cantrip.
         * Forfeit your previously gained lvl 2 oath spell and learn a lvl 4 oath spell.
 
+    automation:
+      choices:
+      - key: upgrade
+        label: Choose an upgrade
+        type: select
+        count: 1
+        upgradeable: true
+        options:
+        - id: third
+          name: Learn a level 3 oath spell
+        - id: cantrip
+          name: Learn an oath cantrip
+        - id: fourth
+          name: Forfeit the level 2 spell for a level 4 oath spell
+      - key: learn-first
+        label: 1st-level oath spell
+        type: spell
+        count: 1
+        level: 1
+        traditions:
+        - oath
+        grantSpell:
+          ability: wis
+          resource: manual
+      - key: learn-second
+        label: 2nd-level oath spell
+        type: spell
+        count: 1
+        level: 2
+        traditions:
+        - oath
+        grantSpell:
+          ability: wis
+          resource: manual
+        when:
+          not:
+            choice: upgrade
+            includes: fourth
+      - key: learn-third
+        label: 3rd-level oath spell
+        type: spell
+        count: 1
+        level: 3
+        traditions:
+        - oath
+        grantSpell:
+          ability: wis
+          resource: manual
+        when:
+          choice: upgrade
+          includes: third
+      - key: learn-cantrip
+        label: Oath cantrip
+        type: spell
+        count: 1
+        level: 0
+        traditions:
+        - oath
+        grantSpell:
+          ability: wis
+          resource: free
+        when:
+          choice: upgrade
+          includes: cantrip
+      - key: learn-fourth
+        label: 4th-level oath spell
+        type: spell
+        count: 1
+        level: 4
+        traditions:
+        - oath
+        grantSpell:
+          ability: wis
+          resource: manual
+        when:
+          choice: upgrade
+          includes: fourth
+      effects: []
   "Grimness":
     "requirements":
       - "barbarian, rogue, or occultist"
@@ -923,6 +2679,41 @@
         * +2 to stealth checks.
         * +1 to charisma saves.        
 
+    automation:
+      choices:
+      - key: upgrade
+        label: Choose an upgrade
+        type: select
+        count: 1
+        upgradeable: true
+        options:
+        - id: social
+          name: +1 Deception, Intimidation and Disguise
+        - id: stealth
+          name: +2 Stealth
+        - id: charisma
+          name: +1 Charisma saves
+      effects:
+      - add:
+          skillBonuses:
+            Deception: 1
+            Intimidation: 1
+            Disguise: 1
+        when:
+          choice: upgrade
+          includes: social
+      - add:
+          skillBonuses:
+            Stealth: 2
+        when:
+          choice: upgrade
+          includes: stealth
+      - add:
+          saveBonuses:
+            cha: 1
+        when:
+          choice: upgrade
+          includes: charisma
   "Calculated angle":
     "requirements": >-
       - "13 intelligence"
@@ -939,6 +2730,13 @@
 
       +1 strength.
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            str: 1
+      repeatLimit: 1
   "Arcane insight":
     "requirements":
       - "15 intelligence"
@@ -953,6 +2751,70 @@
         * Gain a +1 bonus to intelligence.
         * Gain a +3 bonus to arcana checks.
 
+    automation:
+      choices:
+      - key: upgrade
+        label: Choose an upgrade
+        type: select
+        count: 1
+        upgradeable: true
+        options:
+        - id: cost
+          name: Reduce psychic damage to d6
+        - id: spell
+          name: Learn a level 2 arcane spell
+        - id: int
+          name: +1 Intelligence
+        - id: arcana
+          name: +3 Arcana
+      - key: learn-cantrip
+        label: Arcane cantrip
+        type: spell
+        count: 1
+        level: 0
+        traditions:
+        - arcane
+        grantSpell:
+          ability: int
+          resource: free
+      - key: learn-first
+        label: 1st-level arcane spell
+        type: spell
+        count: 1
+        level: 1
+        traditions:
+        - arcane
+        grantSpell:
+          ability: int
+          resource: restDice
+          manualAlternative: true
+      - key: learn-second
+        label: 2nd-level arcane spell
+        type: spell
+        count: 1
+        level: 2
+        traditions:
+        - arcane
+        grantSpell:
+          ability: int
+          resource: restDice
+          manualAlternative: true
+        when:
+          choice: upgrade
+          includes: spell
+      effects:
+      - add:
+          abilities:
+            int: 1
+        when:
+          choice: upgrade
+          includes: int
+      - add:
+          skillBonuses:
+            Arcana: 3
+        when:
+          choice: upgrade
+          includes: arcana
   "Summoner specialization":
     "requirements": 
       - "15 intelligence"
@@ -976,6 +2838,38 @@
       Gain resistance to psychic damage.
       Gain advantage on saves vs effects that would reduce mental ability scores (int, wis, cha.)
 
+    automation:
+      choices: []
+      effects:
+      - add:
+          resistances:
+          - psychic
+      repeatLimit: 1
+      contextRules:
+      - label: 'Shielded mind: listed mental conditions'
+        match:
+          all:
+          - field: roll.kind
+            equals: save
+          - field: roll.tags
+            in:
+            - mad
+            - terrified
+            - charmed
+            - hypnotized
+            - compelled
+        effects:
+          rollBonus: 3
+      - label: 'Shielded mind: mental ability reduction'
+        match:
+          all:
+          - field: roll.kind
+            equals: save
+          - field: roll.tags
+            in:
+            - mental-ability-reduction
+        effects:
+          advantage: true
   "Moment of glory":
     "requirements":
       - "barbarian, fighter, or ranger"

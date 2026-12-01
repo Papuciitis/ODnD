@@ -24,14 +24,10 @@ test('a new feat uses prerequisite trees, per-option repeats and effects without
  h.decide(source,'paths',['first','first','second','second']);d=h.rules.derive(h.c);assert.deepEqual(plain(d.featPlan.specs[source.id].slots.paths),['first','','second','second']);assert.equal(d.restMaximum,8);
 });
 
-test('new background grants two independent upgrades to the same arbitrary choice field',()=>{
- const h=setup({feats:[['Unregistered craft',{choices:[pick()]}]],background:['Unregistered origin',{choices:[{key:'extras',label:'Extend lists',type:'upgrade-target',targetMode:'upgrades',count:2,repeat:true}],grants:[{from:'extras',count:1}],effects:[{add:{restDice:1}}]}]}),target=h.source('Unregistered craft'),origin=h.source('Unregistered origin');
- const field=h.rules.derive(h.c).featPlan.specs[origin.id].fields[0],id=field.options.find(option=>option.targetSource===target.id).id;
- h.decide(origin,'extras',[id,id]);h.decide(target,'paths',['first','second','second']);let d=h.rules.derive(h.c);
- assert.equal(d.restMaximum,9);const paths=d.featPlan.specs[target.id].fields[0];assert.equal(paths.count,3);assert.equal(new Set(paths.slotSources).size,3);
- let saved=h.rules.reconcile(h.c);saved=h.State.importCharacter(h.State.exportCharacter(saved));assert.equal(h.rules.derive(saved).restMaximum,9);
- saved.build.featChoices[origin.id].extras=['',id];d=h.rules.derive(saved);assert.equal(d.restMaximum,7);assert.equal(d.featPlan.specs[target.id].fields[0].count,2);assert.deepEqual(plain(d.featPlan.specs[target.id].slots.paths),['first','second']);
- saved.build.backgroundId='';d=h.rules.derive(saved);assert.equal(d.restMaximum,4);assert.deepEqual(plain(d.featPlan.specs[target.id].values.paths),['first']);assert.equal(d.featPlan.specs[target.id].inactive.paths.length,2);
+test('fixed source grants preserve independent upgrades to the same arbitrary choice field',()=>{
+ const h=setup({feats:[['Unregistered craft',{choices:[pick()]}]],background:['Unregistered origin',{choices:[{key:'extras',label:'Extra picks',type:'select',count:2,options:[{id:'first',name:'First'},{id:'second',name:'Second'}]}],grants:['first','second'].map(id=>({targetSource:identity('feats','Unregistered craft'),targetChoice:'paths',count:1,when:{choice:'extras',includes:id}})),effects:[{add:{restDice:1}}]}]}),target=h.source('Unregistered craft'),origin=h.source('Unregistered origin');
+ h.decide(origin,'extras',['first','second']);h.decide(target,'paths',['first','second','second']);let d=h.rules.derive(h.c);assert.equal(d.restMaximum,9);const paths=d.featPlan.specs[target.id].fields[0];assert.equal(paths.count,3);assert.equal(new Set(paths.slotSources).size,3);
+ let saved=h.rules.reconcile(h.c);saved=h.State.importCharacter(h.State.exportCharacter(saved));assert.equal(h.rules.derive(saved).restMaximum,9);saved.build.featChoices[origin.id].extras=['','second'];d=h.rules.derive(saved);assert.equal(d.restMaximum,7);assert.equal(d.featPlan.specs[target.id].fields[0].count,2);assert.deepEqual(plain(d.featPlan.specs[target.id].slots.paths),['first','second']);saved.build.backgroundId='';d=h.rules.derive(saved);assert.equal(d.restMaximum,4);assert.deepEqual(plain(d.featPlan.specs[target.id].values.paths),['first']);assert.equal(d.featPlan.specs[target.id].inactive.paths.length,2);
 });
 
 test('a new background can grant a feat which grants another feat and cleans up its descendants',()=>{
@@ -80,9 +76,9 @@ test('the builder exposes a new background choice as its own feature task',()=>{
 
 test('repeating an upgrade adds independent followups and preserves the surviving grant’s spell',()=>{
  const rule={choices:[{key:'paths',label:'Spell upgrades',type:'select',count:1,upgradeable:true,options:[{id:'spell',name:'Learn a spell',repeatLimit:3}]},{key:'learn',label:'Granted spell',type:'spell',count:1,level:1,traditions:['arcane'],perChoice:{choice:'paths',includes:'spell'},grantSpell:{ability:'int',resource:'manual'}}]};
- const h=setup({feats:[['Unregistered repeated gift',rule]],background:['Unregistered origin',{choices:[{key:'targets',label:'Extra picks',type:'upgrade-target',targetMode:'upgrades',count:2,repeat:true}],grants:[{from:'targets',count:1}]}]}),gift=h.source('Unregistered repeated gift'),origin=h.source('Unregistered origin');
- let d=h.rules.derive(h.c),target=d.featPlan.specs[origin.id].fields[0].options.find(option=>option.targetSource===gift.id).id;h.decide(origin,'targets',[target,target]);h.decide(gift,'paths',['spell','spell','spell']);d=h.rules.derive(h.c);const field=d.featPlan.specs[gift.id].fields.find(field=>field.key==='learn'),spells=field.options.slice(0,3).map(option=>option.id);assert.equal(field.count,3);h.decide(gift,'learn',spells);
- let c=h.rules.reconcile(h.c);c.build.featChoices[origin.id].targets=['',target];d=h.rules.derive(c);assert.deepEqual(plain(d.featPlan.specs[gift.id].values.learn),[spells[0],spells[2]]);assert.equal(d.featPlan.spells.some(row=>row.entryId===spells[1]),false);
+ const h=setup({feats:[['Unregistered repeated gift',rule]],background:['Unregistered origin',{choices:[{key:'targets',label:'Extra picks',type:'select',count:2,options:[{id:'first',name:'First'},{id:'second',name:'Second'}]}],grants:['first','second'].map(id=>({targetSource:identity('feats','Unregistered repeated gift'),targetChoice:'paths',count:1,when:{choice:'targets',includes:id}}))}]}),gift=h.source('Unregistered repeated gift'),origin=h.source('Unregistered origin');
+ let d=h.rules.derive(h.c);h.decide(origin,'targets',['first','second']);h.decide(gift,'paths',['spell','spell','spell']);d=h.rules.derive(h.c);const field=d.featPlan.specs[gift.id].fields.find(field=>field.key==='learn'),spells=field.options.slice(0,3).map(option=>option.id);assert.equal(field.count,3);h.decide(gift,'learn',spells);
+ let c=h.rules.reconcile(h.c);c.build.featChoices[origin.id].targets=['','second'];d=h.rules.derive(c);assert.deepEqual(plain(d.featPlan.specs[gift.id].values.learn),[spells[0],spells[2]]);assert.equal(d.featPlan.spells.some(row=>row.entryId===spells[1]),false);
  c.build.backgroundId='';d=h.rules.derive(c);assert.deepEqual(plain(d.featPlan.specs[gift.id].values.learn),[spells[0]]);
 });
 
@@ -117,4 +113,10 @@ test('feat grants nested beyond eight levels resolve without increasing the lega
 
 test('ability boosts in a new upgrade list participate in no-ability-increase feat restrictions',()=>{
  const h=setup();assert.equal(h.context.CharacterFeats.grantsAbility({name:'Unknown feat',automation:{choices:[{options:[{effects:{abilities:{wis:1}}}]}]}}),true);assert.equal(h.context.CharacterFeats.grantsAbility({name:'Unknown feat',automation:{choices:[{options:[{effects:{abilities:{wis:-1}}}]}]}}),false);
+});
+
+test('optional manual records stay source-owned through builder editing and backups without projecting effects',()=>{
+ const h=setup({background:['Unregistered origin',{choices:[{key:'decisions',label:'Source and additional upgrade',type:'text',count:2,optional:true}]}]}),origin=h.source('Unregistered origin'),before=h.rules.derive(h.c),shows=[];let saved;assert.deepEqual(plain(before.featPlan.specs[origin.id].missing),[]);
+ const ui=h.context.CharacterBuilder.create({rules:h.rules,show:(...args)=>shows.push(args),onFinish:c=>{saved=c;}});ui.start(h.c);ui.handleAction('builder-step',{dataset:{builderStep:'Features'}});ui.handleAction('builder-task',{dataset:{taskId:'source:'+origin.id}});assert.match(shows.at(-1)[1],/type="text"/);
+ for(const [index,value] of ['Custom race: patient practice','Unmodeled cantrip: chosen upgrade'].entries())ui.handleChange({dataset:{builderFeatChoice:'',featId:origin.id,choiceKey:'decisions',choiceSlot:String(index)},value});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});const d=h.rules.derive(saved),spec=d.featPlan.specs[origin.id];assert.deepEqual(plain(spec.values.decisions),['Custom race: patient practice','Unmodeled cantrip: chosen upgrade']);assert.ok(d.featPlan.notes[origin.id].some(note=>note.includes('Custom race')));assert.equal(d.restMaximum,before.restMaximum);assert.equal(d.featPlan.grants.length,0);assert.equal(d.featPlan.extraLists.length,0);assert.deepEqual(plain(h.State.importCharacter(h.State.exportCharacter(saved)).build.featChoices[origin.id]),plain(saved.build.featChoices[origin.id]));
 });

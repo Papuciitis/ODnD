@@ -8,11 +8,11 @@ function fixture(automation){
   c.build.classId='one';c.build.choices['gift:granted-feat']=[feat.entryId];const source='gift:granted-feat:'+feat.entryId;
   return {b,feat,metadata,catalog,rules,c,source};
 }
-test('declared legacy benefit fields read historical answers without moving or truncating them',()=>{
-  const h=fixture({choices:[{key:'benefits',label:'Benefits',type:'select',count:2,storage:'featBenefits',options:[{id:'rest-die',name:'Rest die',effects:{restDice:1}},{id:'death-bonus',name:'Death bonus',effects:{deathSaveBonus:2}},{id:'occult-slot',name:'Occult slot',effects:{occultSlots:1}}]}]});
-  h.c.build.featBenefits[h.feat.entryId]=['rest-die','death-bonus','occult-slot'];const d=h.rules.derive(h.c),spec=d.featPlan.specs[h.source];
-  assert.deepEqual(plain(spec.values.benefits),['rest-die','death-bonus']);assert.deepEqual(plain(spec.inactive.benefits),['occult-slot']);assert.equal(spec.fields[0].storageEntryId,h.feat.entryId);assert.equal(d.effects.deathSaveBonus,2);
-  const saved=h.b.CharacterState.importCharacter(h.b.CharacterState.exportCharacter(h.c));assert.deepEqual(plain(saved.build.featBenefits[h.feat.entryId]),['rest-die','death-bonus','occult-slot']);assert.ok(!saved.build.featChoices[h.source]?.benefits);
+test('declared benefit fields keep source-owned answers and bounded inactive positions',()=>{
+  const h=fixture({choices:[{key:'benefits',label:'Benefits',type:'select',count:2,options:[{id:'rest-die',name:'Rest die',effects:{restDice:1}},{id:'death-bonus',name:'Death bonus',effects:{deathSaveBonus:2}},{id:'occult-slot',name:'Occult slot',effects:{occultSlots:1}}]}]});
+  h.c.build.featChoices[h.source]={benefits:['rest-die','death-bonus','occult-slot']};const d=h.rules.derive(h.c),spec=d.featPlan.specs[h.source];
+  assert.deepEqual(plain(spec.values.benefits),['rest-die','death-bonus']);assert.deepEqual(plain(spec.inactive.benefits),['occult-slot']);assert.equal(d.effects.deathSaveBonus,2);
+  const saved=h.b.CharacterState.importCharacter(h.b.CharacterState.exportCharacter(h.c));assert.deepEqual(plain(saved.build.featChoices[h.source].benefits),['rest-die','death-bonus','occult-slot']);assert.deepEqual(plain(saved.build.featBenefits),{});
 });
 test('shared scalar counts use every active class and eligible owned archetype',()=>{
   const h=fixture({effects:[{add:{damage:1}},{target:'damage',countFrom:{basis:'classes'},amount:1},{target:'damage',countFrom:{basis:'archetypes'},amount:1}]});

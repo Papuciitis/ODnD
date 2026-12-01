@@ -202,6 +202,48 @@ entries:
   - heading: Specialization Archetype
     body: At 7th level, choose a specialization archetype
 # https://sites.google.com/view/dnd5plus/home/classes/wizard-x/court-mage
+  class_mechanics:
+    multiclassTraining: {}
+    casting:
+      mode: leveled
+      tradition: arcane
+      sourceHeadings:
+      - Class progression
+      - Spell slots by level
+      - Spellcasting
+      - Cantrips
+      - Arcane recovery
+      warnings:
+      - The Wizard source references a prepared-spell count but supplies no prepared-count column.
+      - Other archetype pools, including arcane focus points and arcane essence dice, require separate tracking.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset
+        on long rest.
+      abilities:
+      - int
+      recovery:
+      - Arcane recovery
+      startingSpellbook:
+        base: 2
+        ability: int
+        spellLevel: 1
+        perAdditionalClassLevel: 1
+      slotsTable: Spell slots by level
+      progressionTable: Class progression
+      cantrips:
+        table: Class progression
+        column: Cantrips known
+      preparationRequired: true
+      saveAbilityMinimum: 0
+      modifiers:
+      - source:
+          entry:
+          - classes
+          - Wizard archetypes
+          - Court mage
+          feature: Extra spell slots
+          level: 3
+        resource: eachSlotLevel
+        amount: 1
 - name: Court mage
   group: Wizard archetypes
   sections:

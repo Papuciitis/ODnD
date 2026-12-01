@@ -97,7 +97,7 @@
     const normalized=value=>String(value || '').normalize('NFC').trim().toLowerCase();
     const append=(entry,binding)=>{
       const definition=sources[entry.automationId] || sources[entry.entryId] || entry.automation;if(!definition)return;
-      const source={id:binding?.id || entry.entryId,entryId:entry.entryId,name:entry.canonicalName || entry.name,level:1},ctx={c:character,d:derived,catalog,metadata,spells:entries.filter(item=>item.section==='spells'),knownSpellRows:character.spells || []};
+      const source={id:binding?.id || entry.entryId,entryId:entry.entryId,name:entry.name,level:1},ctx={c:character,d:derived,catalog,metadata,spells:entries.filter(item=>item.section==='spells'),knownSpellRows:character.spells || []};
       const active=test=>!test || !!globalThis.CharacterAutomation?.condition(test,source,ctx,character.build?.featChoices?.[source.id] || {});
       if(!active(definition.prerequisites))return;
       for(const rule of definition.contextRules || []){
@@ -107,14 +107,14 @@
       }
     };
     for(const condition of character.conditions || []){
-      const entry=entries.find(item=>item.section==='conditions' && [item.entryId,item.name,item.canonicalName,item.displayName].filter(Boolean).some(value=>normalized(value)===normalized(condition)));
+      const entry=entries.find(item=>item.section==='conditions' && [item.entryId,item.name].filter(Boolean).some(value=>normalized(value)===normalized(condition)));
       if(entry && !seen.has(entry.entryId)){seen.add(entry.entryId);append(entry);}
     }
     for(const row of character.inventory || []){
       if(!row.equipped || !(Number(row.quantity ?? 1)>0))continue;
       const entry=entries.find(item=>['items','magic-items'].includes(item.section) && item.entryId===row.entryId);if(!entry)continue;
       if(entry.section==='magic-items'){
-        const base=entries.find(item=>item.section==='items' && [item.name,item.canonicalName].filter(Boolean).some(name=>normalized(name)===normalized(entry.details?.base_item)));
+        const base=entries.find(item=>item.section==='items' && normalized(item.name)===normalized(entry.details?.base_item));
         if(base)append(base,row);
         if(!globalThis.MagicItems?.requiresAttunement || globalThis.MagicItems.requiresAttunement(entry) && row.attuned!==true)continue;
       }

@@ -193,6 +193,127 @@ entries:
   - heading: 2nd Archetype
     body: At 7th level, choose your second archetype
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-templar
+  automation_rules:
+  - feature: Oath
+    level: 1
+    group: Oaths
+    option: Oath of truth
+    mechanics:
+      facets:
+        blessing:
+          contextRules:
+          - label: Detect illusions
+            match:
+              field: roll.tags
+              in:
+              - detect-illusions
+            effects:
+              advantage: true
+          notes:
+          - You gain advantage on checks made to detect illusions. As a bonus action, you may end an enchantment
+            spell affecting you by spending rest dice equal to its level (minimum 1).
+  - feature: Oath
+    level: 1
+    group: Oaths
+    option: Oath of the lore keeper
+    mechanics:
+      facets:
+        blessing:
+          notes:
+          - When using a scroll, you may spend 1 rest die and make a Wisdom check against DC 10 + its level.
+            On success, the scroll is not consumed.
+  - feature: Oath
+    level: 1
+    group: Oaths
+    option: Oath of the Shepherd
+    mechanics:
+      facets:
+        blessing:
+          notes:
+          - Whenever you or someone else spends your rest dice, you are healed for 1d6 health per rest die
+            spent. Resolve this healing when that event occurs.
+  - feature: Oath
+    level: 1
+    group: Oaths
+    option: Oath of justice
+    mechanics:
+      facets:
+        blessing:
+          effects:
+          - target: weaponDamage
+            amountFrom:
+              ability: wis
+              basis: modifier
+  - feature: Oath
+    level: 1
+    group: Oaths
+    option: Oath of redemption
+    mechanics:
+      facets:
+        blessing:
+          notes:
+          - As a free action, spend 1 rest die to stabilize a dying character within 10 feet, or 2 rest
+            dice to raise a character who died this round. Each can be done once per rest.
+  - feature: Oath
+    level: 1
+    group: Oaths
+    option: Oath of courage
+    mechanics:
+      facets:
+        blessing:
+          effects:
+          - add:
+              abilities:
+                str: 2
+  - feature: Oath
+    level: 1
+    group: Oaths
+    option: Oath of vigilance
+    mechanics:
+      facets:
+        blessing:
+          notes:
+          - As a free action, spend 2 rest dice to give yourself or an ally within 30 feet 1 instance of
+            Block. This can only be done once per turn.
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+    casting:
+      mode: full
+      tradition: oath
+      sourceHeadings:
+      - Class progression
+      - Spellcasting
+      warnings:
+      - Cleric full-slot counts are specified, but their numeric maximum slot level is not; set it manually
+        from your table's ruling.
+      - Other archetype casting points, extra spells known and capacity reductions require manual tracking
+        unless listed as modifiers.
+      abilities:
+      - wis
+      recovery:
+      - Spellcasting
+      progressionTable: Class progression
+      knownSpells:
+        table: Class progression
+        column: Spells known
+      cantrips:
+        table: Class progression
+        column: Cantrips known
+      slotCount:
+        table: Class progression
+        column: Full Spell slots
+      restoreOn: long
+      modifiers:
+      - source:
+          entry:
+          - classes
+          - Cleric archetypes
+          - Oathspeaker
+          feature: Extra spell slot
+          level: 2
+        resource: fullSlots
+        amount: 1
 - name: Templar
   group: Cleric archetypes
   sections:
@@ -286,6 +407,13 @@ entries:
 
       The DC is equal to the level of the creature + 8 + number of rounds it has been dead. On a success, the creature is restored to life with one remaining death save, unconsciousness, and 0 hp.
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-pilgrim
+  automation_rules:
+  - feature: Hope
+    level: 4
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Pilgrim
   group: Cleric archetypes
   sections:
@@ -334,6 +462,22 @@ entries:
 
       An elder rune can modify a spell or cantrip being cast, an item being created or enchanted, a creature being summoned, or a magical ability being used. Anywhere within the description of the effect, either insert a 1d4 or increase a value by 1d4. This cannot modify the number of creatures being created or summoned.
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-oathspeaker
+  automation_rules:
+  - feature: In search of
+    level: 1
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            History: 2
+            Religion: 2
+            Insight: 2
+  - feature: Extra rest dice
+    level: 1
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Oathspeaker
   group: Cleric archetypes
   sections:
@@ -374,6 +518,17 @@ entries:
   - heading: Oppose
     body: At 6th cleric level, banish can also target creatures that oppose or go against your 1st level cleric oath.
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/2-paladin
+  automation_rules:
+  - feature: Read the lore
+    level: 5
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            History: 1
+            Religion: 1
+            Arcana: 1
+            Medicine: 1
 - name: Paladin
   group: Cleric archetypes
   sections:
@@ -430,6 +585,25 @@ entries:
   - heading: Slay evil
     body: At 12th paladin level, you have advantage on attacks against opponents of your oath (Subject to GM.)
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/2-white-priest
+  automation_rules:
+  - feature: Paladin traits II
+    level: 10
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Paladin traits
+          level: 8
+          group: Choose features
+        count: 1
+  - feature: Paladin traits III
+    level: 11
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Paladin traits
+          level: 8
+          group: Choose features
+        count: 1
 - name: White priest
   group: Cleric archetypes
   sections:
@@ -479,6 +653,13 @@ entries:
     body: At 12th cleric level, the range of all your spells is overridden to instead also allow bypassing their range,
       instead having a range of "creatures exposed to light that you have created, cast, invoked, or summoned."
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/2-black-priest
+  automation_rules:
+  - feature: Sacred power
+    level: 10
+    mechanics:
+      effects:
+      - add:
+          restDice: 3
 - name: Black priest
   group: Cleric archetypes
   sections:

@@ -334,6 +334,191 @@ entries:
 
       * Evoker
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/arcanist
+  automation_rules:
+  - feature: Innate magic
+    level: 2
+    group: Choose features
+    option: Blood-infused
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            con: 1
+          skillBonuses:
+            Medicine: 1
+          initiative: 1
+  - feature: Innate magic
+    level: 2
+    group: Choose features
+    option: Determination
+    mechanics:
+      effects:
+      - add:
+          hpFlat: -2
+  - feature: Innate magic
+    level: 2
+    group: Choose features
+    option: Elder blood
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+      - add:
+          restDice: 1
+        when:
+          level: 7
+  - feature: Innate magic
+    level: 2
+    group: Choose features
+    option: Elemental soul
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            wis: -1
+          reductions:
+            fire: 1
+            cold: 1
+            lightning: 1
+            acid: 1
+            sonic: 1
+  - feature: Innate magic
+    level: 2
+    group: Choose features
+    option: Odd aura
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Animal Handling: -3
+  - feature: Innate magic
+    level: 2
+    group: Choose features
+    option: Serpentine blood
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            dex: 1
+          skillBonuses:
+            Persuasion: -1
+  - feature: Innate magic
+    level: 2
+    group: Choose features
+    option: Arcane ascension
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            con: -1
+  - feature: Innate magic
+    level: 2
+    group: Choose features
+    option: Arcane intuition
+    mechanics:
+      choices:
+      - key: learn-cantrip
+        label: Extra arcane cantrip
+        type: spell
+        level: 0
+        traditions:
+        - arcane
+        countByLevel:
+        - level: 2
+          count: 1
+        - level: 6
+          count: 2
+        grantSpell:
+          ability: cha
+          resource: manual
+      effects:
+      - add:
+          abilities:
+            str: -1
+          skillBonuses:
+            Arcana: 1
+  class_mechanics:
+    multiclassTraining: {}
+    casting:
+      mode: leveled
+      tradition: arcane
+      sourceHeadings:
+      - Class progression
+      - Spell slots by level
+      - Cantrips
+      - Ability score improvement
+      - Metamagic
+      - Spellcasting
+      warnings:
+      - Separate archetype and innate-magic reserves, including Graymage, Evoker and dream spell slots,
+        require manual tracking; only listed base-slot modifiers are included.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset
+        on long rest.
+      abilities:
+      - cha
+      recovery:
+      - Spellcasting
+      slotsTable: Spell slots by level
+      progressionTable: Class progression
+      knownSpells:
+        table: Spell slots by level
+        column: Spells known
+      cantrips:
+        base: 2
+        feature: Ability score improvement
+        amount: 1
+      pointResources:
+      - id: metamagic
+        name: Metamagic points
+        minLevel: 4
+        capacity:
+          ability: cha
+          proficiency: true
+          effect: metamagicMaximum
+        restoreOn: long
+        recovery:
+        - Metamagic
+      modifiers:
+      - source:
+          entry:
+          - classes
+          - Sorcerer archetypes
+          - Wildmage
+          feature: Raw power I
+          level: 5
+        resource: slot
+        amount: 1
+        level: 1
+      - source:
+          entry:
+          - classes
+          - Sorcerer archetypes
+          - Wildmage
+          feature: Raw power II
+          level: 6
+        resource: slot
+        amount: 1
+        level: 2
+      - source:
+          entry:
+          - classes
+          - Sorcerer archetypes
+          - Wildmage
+          feature: Raw power III
+          level: 7
+        resource: slot
+        amount: 1
+        level: 3
+      - source:
+          entry:
+          - classes
+          - Sorcerer archetypes
+          - Wildmage
+          feature: Raw power IV
+          level: 8
+        resource: slot
+        amount: 1
+        level: 4
 - name: Arcanist
   group: Sorcerer archetypes
   description: An arcanist is a sorcerer that becomes versed in metamagic, an in doing so becomes a master of spell manipulation.
@@ -451,6 +636,13 @@ entries:
   - heading: Siphon arcana
     body: At 8th sorcerer level you can spend MP to use overcharge, spending 3MP per rest dice cost.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/graymage
+  automation_rules:
+  - feature: Power training
+    level: 6
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Graymage
   group: Sorcerer archetypes
   description: A graymage is a sorcerer that has learned to master their arcane gift through meditation, learning to access
@@ -508,6 +700,16 @@ entries:
       * Your graymage spell slot maximum is increased by 1.
       * Your number of graymage spells known is increased by 1.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/wildmage
+  automation_rules:
+  - feature: Extra graymage trait
+    level: 8
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Graymage trait
+          level: 6
+          group: Choose features
+        count: 1
 - name: Wildmage
   group: Sorcerer archetypes
   description: A wildmage is a sorcerer that is either untrained, completely intuited, or has by some manner remained untamed
@@ -677,6 +879,16 @@ entries:
       * BLINK - Blink to a stable location of choice within 40 ft.
       * BOLT - Cause a lightning bolt to arc from you to a target creature within 60 ft, forcing them to make a (DC 12 + prof + your charisma bonus) dex save, taking 6d6 lightning damage on a failure, and half on a success, while also being stunned for one round on a critical failure.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/evoker
+  automation_rules:
+  - feature: Wild traits II
+    level: 6
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Wild traits
+          level: 5
+          group: Choose features
+        count: 1
 - name: Evoker
   group: Sorcerer archetypes
   description: An evoker is a sorcerer that has understood that their innate nature comes from a deep source beyond the
@@ -780,6 +992,43 @@ entries:
       * 1d4 fatigue.
       * An action and either bonus action or move action.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/ascended-sorcerer
+  automation_rules:
+  - feature: Evoker traits II
+    level: 10
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Evoker traits
+          level: 9
+          group: Choose features
+        count: 1
+  - feature: Evoker traits III
+    level: 11
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Evoker traits
+          level: 9
+          group: Choose features
+        count: 1
+  - feature: Evoker traits IV
+    level: 12
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Evoker traits
+          level: 9
+          group: Choose features
+        count: 1
+  - feature: Powerful arts II
+    level: 11
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Powerful Arts
+          level: 10
+          group: Choose features
+        count: 1
 - name: Ascended sorcerer
   group: Sorcerer archetypes
   description: Some sorcerers a made by being exposed or derived from one who was exposed to some profound magical power.

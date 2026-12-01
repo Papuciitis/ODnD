@@ -55,10 +55,9 @@
   // Audited capability tests curate owned targets only. They never calculate
   // duration, chance dice, resource costs or other effects from the prose.
   function targetCapability(target,capability,ctx) {
+    if(capability==='limited-uses')return /per (?:long )?rest|once.*rest|twice.*rest|times.*rest|uses/i.test(prose(target.details));
     const raw=prose(target.details),details=target.spell?.details || {};
     if(capability==='duration')return target.scope==='spells'?/duration|concentration/i.test(raw) || !!details.duration:/duration|\brounds?\b|\bturns?\b|minutes?|hours?|days?/i.test(raw);
-    if(capability==='limited-uses')return /per (?:long )?rest|once.*rest|twice.*rest|times.*rest|uses/i.test(raw);
-    if(capability==='chance')return /chance (?:die|dice)|cooldown|recharge|1d\d+\s*[<>]/i.test(raw);
     if(capability==='damage')return /damage/i.test(raw);
     if(capability==='spell-attack')return /spell attack/i.test(raw);
     if(capability==='save')return !!details.save || /sav(?:e|ing throw)/i.test(raw);
@@ -135,7 +134,6 @@
       if(typeRule && !selectedType)continue;
       const choice=typeRule?{...rawChoice,type:selectedType}:rawChoice;
       if(!condition(choice.when,source,ctx,values))continue;
-      if(choice.storage==='featBenefits')saved[choice.key]=ctx.c.build.featBenefits?.[source.entryId] || [];
       const levelRule=choice.levelByChoice,levelKey=levelRule && values[levelRule.choice]?.[0];
       if(levelRule && !Object.hasOwn(levelRule.levels,levelKey))continue;
       const spellLevel=levelRule?levelRule.levels[levelKey]:choice.level;
@@ -154,7 +152,6 @@
       const base=parentSlots?parentSlots.length:unit;
       const extra=(ctx.extraLists || []).filter(grant=>grant.targetSource===source.id && grant.targetChoice===choice.key || grant.target==='feat:'+source.id && choice.key==='upgrade');
       const field={...choice,choiceType:choice.type,baseCount:base,count:base+extra.length,options:clone(choice.options || [])};
-      if(choice.storage==='featBenefits')field.storageEntryId=source.entryId;
       if(choice.countFrom || mappedCount)field.count=boundedCount(field.count);
       if(choice.type==='derived-count'){
         field.type='select';field.options=[...new Set([Math.floor(derivedCount),Math.ceil(derivedCount)].map(boundedCount))].map(value=>({id:String(value),name:String(value)}));
@@ -181,7 +178,6 @@
       if(choice.type==='hex'){
         field.type='select';field.options=ctx.spells.filter(entry=>hexTier(entry)===choice.tier).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
       }
-      if(choice.type==='upgrade-target'){field.type='select';field.options=helpers.targets(ctx,source,choice.targetMode || 'upgrades',choice);}
       if(choice.type==='owned-target'){field.type='select';field.options=ownedTargets(source,ctx,choice.scope,choice.filter);}
       if(choice.type==='core-option'){field.type='select';field.options=globalThis.CharacterSelections?.options(choice,source,ctx,saved) || [];}
       if(['ability','skill','weapon-group','maneuver'].includes(choice.type))field.type='select';

@@ -1,3 +1,5 @@
+> Historical audit. Current work follows [human-readable content authoring](content-authoring.md); preserving pre-version-1 saves and exhaustively modelling exceptional rules are not current goals.
+
 # Review: rules that could update from shared data
 
 Date: 30 November 2026. Review only; no application, game-rule, or deployment changes.

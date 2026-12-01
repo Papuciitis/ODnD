@@ -14,6 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CatalogInventoryTests(unittest.TestCase):
+    def test_spell_owned_statblocks_count_as_authored_creatures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / 'spells.yaml').write_text(
+                'section: spells\nentries:\n- name: Summon\n  summons:\n  - monster:\n      name: Servant\n      group: Spell servants\n      hp: 10\n', encoding='utf-8')
+            self.assertEqual(authored_monster_inventory(data),
+                             Counter({('spells.yaml', 'Spell servants', 'Servant'): 1}))
+
     def test_new_source_files_and_renamed_profiles_need_no_catalog_total(self):
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)

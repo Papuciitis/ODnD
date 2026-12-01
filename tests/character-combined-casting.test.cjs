@@ -199,13 +199,13 @@ test('Latent power source method controls costs and its psychic confirmation fol
  const saved=h.State.importCharacter(h.State.exportCharacter(h.c));assert.deepEqual(plain(saved.build.featChoices[h.source.id]),plain(h.saved));
 });
 
-test('Occult gnosis reads the original benefits array and grants only occult-slot casting',()=>{
- const h=declared('Occult gnosis');h.c.build.featBenefits[h.source.entryId]=['spell','occult-slot','rest-die'];
+test('Occult gnosis records source choices and grants only occult-slot casting',()=>{
+ const h=declared('Occult gnosis');h.saved.benefits=['spell','occult-slot','rest-die'];
  h.saved['learn-gnosis']=[h.options('learn-gnosis')[0].id];
  const projected=h.project();assert.equal(projected.effect.deathSaveSlots,-1);assert.equal(projected.effect.occultSlots,1);assert.equal(projected.effect.restDice,undefined);
  assert.deepEqual(plain(projected.spells[0].ruleCasting),{resource:'classSlots',poolKinds:['occult']});
  assert.deepEqual(plain(h.spec().inactive.benefits),['rest-die']);
- assert.deepEqual(plain(h.c.build.featBenefits[h.source.entryId]),['spell','occult-slot','rest-die']);
+ assert.deepEqual(plain(h.saved.benefits),['spell','occult-slot','rest-die']);
 });
 
 test('Extra occult casting source recognizes a secondary Occultist level',()=>{
@@ -254,7 +254,7 @@ for(const [name,knownBonus] of [['Occult gnosis',0],['Occultist knowledge',1],['
   let d=rules.derive(c),group=d.choices.find(group=>group.kind==='feat' && group.featureId===asi.featureId),option=group?.options.find(option=>option.name===name);assert.ok(option,name+' is eligible after the secondary Occultist level');
   c.build.choices[group.id]=[option.id];
   const source=rules.derive(c).featPlan.sources.find(source=>source.parent==='Feat' && source.entryId===option.id);assert.equal(source.classId,wizard.id);
-  if(name==='Occult gnosis')c.build.featBenefits[source.entryId]=['occult-slot','rest-die'];
+  if(name==='Occult gnosis')c.build.featChoices[source.id]={benefits:['occult-slot','rest-die']};
   if(name==='Occultist knowledge')c.build.featChoices[source.id]={'occult-benefit':['slot']};
   if(name==='Extra occult casting')c.build.featChoices[source.id]={ability:['con']};
   c=rules.reconcile(c);d=rules.derive(c);

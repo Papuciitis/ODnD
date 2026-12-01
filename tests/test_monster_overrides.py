@@ -40,12 +40,9 @@ class MonsterOverrideTests(unittest.TestCase):
 
     def summon(self, names):
         self.write("spells.yaml", {"section": "spells", "entries": [
-            {"name": "Summon imp", "group": "Occult", "effect": "Keep this spell"},
+            {"name": "Summon imp", "group": "Occult", "effect": "Keep this spell",
+             "summons": [{"monster": name, "notes": "Original note"} for name in names]},
         ]})
-        self.write("summon-links.yaml", {"summon_links": [{
-            "spell": "Summon imp", "group": "Occult",
-            "summons": [{"monster": name, "notes": "Original note"} for name in names],
-        }]})
 
     def test_export_adds_new_monsters_and_replaces_source_after_all_files_load(self):
         original = (self.root / "z-source.yaml").read_bytes()
@@ -86,7 +83,7 @@ class MonsterOverrideTests(unittest.TestCase):
     def test_summon_link_cannot_reference_same_monster_through_both_aliases(self):
         self.export([self.override()])
         self.summon(["Imp", "Ash imp"])
-        with self.assertRaisesRegex(ValueError, r"summon-links.yaml:.*duplicate"):
+        with self.assertRaisesRegex(ValueError, r"spells.yaml:.*duplicate"):
             self.sections()
 
     def test_target_requires_matching_original_source_group_and_name(self):

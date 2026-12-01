@@ -28,12 +28,12 @@ class CoreChoiceListTests(unittest.TestCase):
         for text in ('You may learn one special discovery from another character.', 'The following upgrades are available:\n* Gain health.\n* Restore a point.'):
             self.assertEqual(_choices('unregistered-prose', text), [])
 
-    def test_either_earlier_upgrade_or_new_method_preserves_the_upgrade_list_identity(self):
+    def test_either_earlier_upgrade_or_new_method_creates_one_owned_upgrade_list(self):
         body = 'At 6th level, either gain another old upgrade, or learn one secret method from this list:\n\n* First method - First rules.\n* Second method - Second rules.'
         groups = _choices('unregistered-alternative', body)
         self.assertEqual(len(groups), 1)
         self.assertEqual(groups[0]['label'], 'Upgrade list')
-        self.assertEqual(groups[0]['id'], '["unregistered-alternative","choice","Upgrade list"]')
+        self.assertTrue(groups[0]['id'].startswith('unregistered-alternative/'))
         self.assertEqual(groups[0]['count'], 1)
 
     def test_published_alchemist_menus_retain_all_clear_printed_options(self):
@@ -58,7 +58,7 @@ class CoreChoiceListTests(unittest.TestCase):
         self.assertEqual(len(secrets), 1)
         self.assertEqual(secrets[0]['label'], 'Upgrade list')
         self.assertEqual([option['name'] for option in secrets[0]['options']], ['Soul dust', 'Soul serum', 'Profane bomb', '1 extra: Soulgem secrets'])
-        self.assertEqual(json.loads(secrets[0]['options'][-1]['id'])[0], secrets[0]['id'])
+        self.assertTrue(secrets[0]['options'][-1]['id'].startswith(secrets[0]['id'] + '/'))
 
 
 if __name__ == '__main__':

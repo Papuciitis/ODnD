@@ -107,13 +107,6 @@ test('declared borrowed effects follow their granting slot and cannot qualify an
   h.c.build.choices['many:granted-feat']=['borrow','upgrade'];d=h.engine.derive(h.c);assert.match(d.proficiencies.armor,/light armor/);
 });
 
-test('a single legacy auto followup stays readable while ambiguous legacy repeated answers remain inactive',()=>{
-  const core={groupId:'foreign-list',featureId:'foreign-feature',featureName:'Foreign choice',parent:'Foreign',ownerId:'foreign',ownerKind:'class',level:6,options:[{id:'repeat',name:'Repeatable tools',repeatLimit:2,automationId:'repeat'}]};
-  const borrow={choices:[{key:'pick',label:'Borrowed choice',type:'core-option',count:2,groups:[core],availability:'catalog'}],grants:[{from:'pick',count:1,select:true}]};
-  const h=setup({rules:{borrow},features:[feat('early',1)]});h.metadata.automation={sources:{repeat:{choices:[{key:'tool',label:'Tool',type:'text',count:1}],effects:[{target:'proficiencies.tools',choice:'tool'}]}}};h.grant('early','borrow');h.decide('early:granted-feat:borrow','pick',['repeat']);h.decide('foreign-list:repeat:slot:-1','tool','Old tool');
-  let d=h.engine.derive(h.c);assert.match(d.proficiencies.tools,/Old tool/);h.decide('early:granted-feat:borrow','pick',['repeat','repeat']);d=h.engine.derive(h.c);assert.doesNotMatch(d.proficiencies.tools,/Old tool/);assert.equal(new Set(d.featPlan.sources.filter(source=>source.optionId==='repeat').map(source=>source.id)).size,2);assert.deepEqual(plain(h.c.build.featChoices['foreign-list:repeat:slot:-1'].tool),['Old tool']);
-});
-
 test('ordinary future native picks and borrowed picks keep separate acquisition dates in the same list',()=>{
   const options=[{id:'boost',name:'Strength training',repeatLimit:2,effects:{abilities:{str:1}}}],core={groupId:'native-list',featureId:'native-feature',featureName:'Native choice',parent:'Fixture class',ownerId:'class',ownerKind:'class',level:6,options};
   const borrow={choices:[{key:'pick',label:'Borrowed choice',type:'core-option',count:1,groups:[core],availability:'catalog'}],grants:[{from:'pick',count:1,select:true}]};

@@ -7,6 +7,17 @@ conditions:
         range have disadvantage. Melee attacks against them have advantage. A prone character's melee attacks have disadvantage. You can
         spend a bonus action to stand up and end the condition.
 
+      automation:
+        contextRules:
+        - label: 'Prone: disadvantage'
+          match:
+            all:
+            - field: roll.kind
+              equals: attack
+            - field: attack.mode
+              equals: melee
+          effects:
+            disadvantage: true
     Fatigue:
       desc: >
         When an ability makes a character gain fatigue, record the damage as a condition with levels from 1 to 10, with 10 the highest.
@@ -83,6 +94,19 @@ conditions:
 
         You have disadvantage on saves against spells and abilities that deal lightning or cold damage.
 
+      automation:
+        contextRules:
+        - label: 'Soaked: disadvantage'
+          match:
+            all:
+            - field: roll.kind
+              equals: save
+            - field: roll.tags
+              in:
+              - cold-damage-effect
+              - lightning-damage-effect
+          effects:
+            disadvantage: true
     Maimed:
       desc: >-
         A maimed creature has loss of function significant enough to not permit using an action and
@@ -187,27 +211,110 @@ conditions:
     Weakened: 
       desc: Your attacks have disadvantage.
 
+      automation:
+        contextRules:
+        - label: 'Weakened: disadvantage'
+          match:
+            field: roll.kind
+            equals: attack
+          effects:
+            disadvantage: true
     Off-balance:
       desc: Your block checks have disadvantage.
 
+      automation:
+        contextRules:
+        - label: 'Off-balance: disadvantage'
+          match:
+            field: roll.kind
+            equals: block
+          effects:
+            disadvantage: true
     Disoriented: 
       desc: Your attack and block checks have disadvantage. You cannot target creatures further than 15 ft away.
 
+      automation:
+        contextRules:
+        - label: 'Disoriented: disadvantage'
+          match:
+            field: roll.kind
+            in:
+            - attack
+            - block
+          effects:
+            disadvantage: true
     Sickened: 
       desc: Your physical skill checks and saves have disadvantage.
       special: You must make a DC 14 constitution save when consuming a potion in order to keep it down and benefit from its effect.
 
+      automation:
+        contextRules:
+        - label: 'Sickened: disadvantage'
+          match:
+            all:
+            - field: roll.kind
+              in:
+              - skill
+              - save
+            - field: roll.ability
+              in:
+              - str
+              - dex
+              - con
+          effects:
+            disadvantage: true
     Confused: 
       desc: Your mental skill checks and saves have disadvantage. You cannot make reactions or maintain concentration.
       special: If below 10 intelligence, you cannot read or cast spells with verbal or somatic components.
 
+      automation:
+        contextRules:
+        - label: 'Confused: disadvantage'
+          match:
+            all:
+            - field: roll.kind
+              in:
+              - skill
+              - save
+            - field: roll.ability
+              in:
+              - int
+              - wis
+              - cha
+          effects:
+            disadvantage: true
     Poisoned: 
       desc: Your saves and skill checks have disadvantage.
 
+      automation:
+        contextRules:
+        - label: 'Poisoned: disadvantage'
+          match:
+            field: roll.kind
+            in:
+            - skill
+            - save
+          effects:
+            disadvantage: true
     Intoxicated: 
       desc: Your d20 rolls have disadvantage.
 
   
+      automation:
+        contextRules:
+        - label: 'Intoxicated: disadvantage'
+          match:
+            field: roll.kind
+            in:
+            - ability
+            - skill
+            - save
+            - attack
+            - initiative
+            - block
+            - death-save
+          effects:
+            disadvantage: true
   combat conditions:
 
     exposed:
@@ -222,6 +329,22 @@ conditions:
       desc: Your mental skill checks and saves have disadvantage. You cannot take reactions or maintain concentration.
 
 
+      automation:
+        contextRules:
+        - label: 'distracted: disadvantage'
+          match:
+            all:
+            - field: roll.kind
+              in:
+              - skill
+              - save
+            - field: roll.ability
+              in:
+              - int
+              - wis
+              - cha
+          effects:
+            disadvantage: true
   fear effect conditions:
 
     shaken:
@@ -287,4 +410,21 @@ conditions:
     
 
 
+      automation:
+        contextRules:
+        - label: 'Clarity: mental saves and Block'
+          match:
+            any:
+            - field: roll.kind
+              equals: block
+            - all:
+              - field: roll.kind
+                equals: save
+              - field: roll.ability
+                in:
+                - int
+                - wis
+                - cha
+          effects:
+            advantage: true
      

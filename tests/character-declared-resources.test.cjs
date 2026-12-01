@@ -7,9 +7,9 @@ test('ten published powers share declared actions and stable resource keys',()=>
   for(const name of ['Striving Nature','Know other','Will to power','Authoritarian','Gambler','Merchant','Laborer','Eladrii descendant','Talented','Diplomat'])assert.ok(source(name).rule.actions.length,name);
   const talented=source('Talented');assert.equal(talented.rule.resources.length,3);assert.deepEqual(plain(talented.rule.actions.map(row=>row.roll.effects.rollDice[0].sides)),[3,4,6]);
 });
-test('published battle history and sacrifice fields preserve their historical storage',()=>{
+test('published battle history and sacrifice fields use ordinary source choices',()=>{
   const scars=source('Battle scars').rule;assert.equal(scars.choices[0].key,'scars');assert.equal(scars.choices[0].options.length,21);assert.equal(scars.choices[0].options[20].effects.hpFlat,20);assert.equal(scars.effects[0].add.abilities.con,1);
-  const madness=source('Madness magick').rule;assert.equal(madness.choices[0].storage,'featBenefits');assert.equal(madness.choices[0].options[0].id,'learning-sacrifice');assert.equal(madness.choices[0].options[0].effects.restDice,2);
+  const madness=source('Madness magick').rule;assert.equal(madness.choices[0].storage,undefined);assert.equal(madness.choices[0].options[0].id,'learning-sacrifice');assert.equal(madness.choices[0].options[0].effects.restDice,2);
 });
 test('published Combat experience counts both active classes without changing source text',()=>{
   const b=browser(),found=source('Combat experience'),c=b.CharacterState.normalizeCharacter({level:4,build:{enabled:true}}),src={id:'owned-count',name:'Renamed combat training',automation:found.rule},ctx={c,d:{classProgressions:[{id:'one'},{id:'two'}],eligibleArchetypes:[{id:'arch'}]},metadata:{},catalog:[]};

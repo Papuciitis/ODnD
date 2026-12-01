@@ -1,6 +1,6 @@
 # Hexes, sacrifices and selected targets
 
-These operations extend [character automation](character-automation.md). The supported controls for Hex casting, Mana-refusal, the three Meta-break feats, Great warrior, Offensive magic, Stable magic, Violent magic, Toxomancy and Extra cantrip upgrade are declared under `data/character-automation/feats/`.
+These operations extend [character automation](character-automation.md). The supported controls for Hex casting, Mana-refusal, the three Meta-break feats, Great warrior, Offensive magic, Stable magic, Violent magic, Toxomancy and Extra cantrip upgrade are declared beside their owning feat rules. Meta-break targets are optional player records.
 
 ## Hex bundles and conditional choices
 
@@ -54,7 +54,7 @@ Source targets retain historical feature IDs, selected option IDs, spell entry I
 
 `spellModifiers` rows name `targetChoice`, optional `when`, numeric `attack`/`save`, and literal `notes` strings. They apply only to active selected targets. Validated modifier rows travel with the derived specification, including metadata-only class/option definitions. Known-entry count predicates require the full planning context and cannot be used in sheet modifier conditions or feat prerequisites.
 
-Extra cantrip upgrade uses an owned spell target filtered to `upgradeable-cantrip` and an ordinary `grants` row. Only filters guaranteeing that capability may supply a cantrip upgrade grant. Meta-break and More upgrades explicitly declare themselves ineligible as target sources.
+Extra cantrip upgrade uses an owned spell target filtered to `upgradeable-cantrip` and an ordinary `grants` row. Only filters guaranteeing that capability may supply a cantrip upgrade grant. Open-ended Meta-break and More upgrades decisions are recorded as text instead of entering this automatic target system.
 
 Casting-attribute choices can combine `includeCastingAbilities`, explicit `includeCombatAbility`, and `fallbackAbilities`. The fallback applies only when the permitted casting-attribute set is empty.
 

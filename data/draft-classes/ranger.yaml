@@ -137,6 +137,27 @@ entries:
   - heading: 3rd ranger archetype
     body: At 10th level, choose your 3rd ranger archetype
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/huntsman
+  automation_rules:
+  - feature: Ranger training
+    level: 3
+    group: Choose features
+    option: Keen will
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            wis: 1
+      - add:
+          restDice: 1
+        when:
+          skill: Insight
+          rank: 2
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      weapons: simple weapons, martial weapons
+      skills: 1
+      skillOptions: class
 - name: Huntsman
   group: Ranger archetypes
   sections:
@@ -280,6 +301,13 @@ entries:
 
       This must be declared before the target makes the block check.
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/bounty-hunter
+  automation_rules:
+  - feature: Brisk
+    level: 4
+    mechanics:
+      effects:
+      - add:
+          speed: 10
 - name: Bounty hunter
   group: Ranger archetypes
   sections:
@@ -337,6 +365,125 @@ entries:
 
       Gain a +1 bonus to checks made to examine maps, charts, and diagrams.
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/monster-slayer
+  automation_rules:
+  - feature: Loose ends, rumors, and connections
+    level: 6
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Insight: 1
+            Perception: 1
+            Investigation: 1
+  - feature: Bounty hunter traits
+    level: 5
+    group: Choose features
+    option: Barrier-breaker
+    mechanics:
+      contextRules:
+      - label: 'Barrier-breaker: break or dismantle'
+        match:
+          all:
+          - field: roll.kind
+            in:
+            - ability
+            - skill
+          - field: roll.tags
+            in:
+            - break-or-dismantle
+          - field: target.tags
+            in:
+            - chain
+            - restraint
+            - door
+            - portal
+        effects:
+          advantage: true
+      - label: 'Barrier-breaker: crumbling environment'
+        match:
+          all:
+          - field: roll.kind
+            equals: save
+          - field: roll.tags
+            in:
+            - crumbling-environment
+        effects:
+          rollBonus: 2
+  - feature: Experience
+    level: 4
+    group: Choose features
+    option: proficiency with skill of choice and 1 language of choice
+    mechanics:
+      choices:
+      - key: skills
+        label: Skill proficiency
+        type: skill
+        rankBelow: 1
+      - key: language
+        label: Language
+        type: text
+      effects:
+      - target: skills
+        choice: skills
+        amount: 1
+      - target: proficiencies.languages
+        choice: language
+  - feature: Experience
+    level: 4
+    group: Choose features
+    option: proficiency with 1 weapon group of choice
+    mechanics:
+      choices:
+      - key: weapon-groups
+        label: Weapon group
+        type: weapon-group
+      effects:
+      - target: weaponGroups
+        choice: weapon-groups
+  - feature: Experience
+    level: 4
+    group: Choose features
+    option: proficiency with 1 tool of choice and a +1 bonus to that tools checks
+    mechanics:
+      choices:
+      - key: tool
+        label: Tool proficiency and +1 to its checks
+        type: text
+      effects:
+      - target: proficiencies.tools
+        choice: tool
+        suffix: ' (+1 to checks)'
+  - feature: Experience
+    level: 4
+    group: Choose features
+    option: proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary
+      block at the start of combat
+    mechanics:
+      trainingProgressions:
+      - key: armor
+        proficiency: armor
+        choice:
+          key: armor
+          label: Next armor training benefit
+        tiers:
+        - id: medium
+          label: Medium armor
+          matches:
+          - medium armor
+          proficiencies:
+          - medium armor
+        - id: heavy
+          label: Heavy armor and heavy shields
+          matches:
+          - heavy armor
+          - all armor
+          proficiencies:
+          - heavy armor and heavy shields
+        terminal:
+          id: block
+          label: +1 temporary combat block
+          effects:
+            combatBlock: 1
 - name: Monster slayer
   group: Ranger archetypes
   sections:
@@ -496,3 +643,26 @@ entries:
       * Occult focus - Learn a level 5 occult spell. You can cast it once per long rest while in focus. Uses wisdom or dexterity as the casting modifier, and the casting modifier is increased by 1. The spell is cast at 1/2 your character level (rounded up.)
       * Ki mysticism - +1 max Ki. Learn either an arcane, occult, or mystic cantrip and upgrade it twice. It can be cast while you have at least 1 Ki.
       * Expanded magic awareness - Learn a level 1, level 2, level 3, and level 4 spell. Each spell must be of a different class of magic. Gain a +1 bonus to arcana checks.
+  automation_rules:
+  - feature: Special training
+    level: 8
+    group: Choose features
+    option: New tricks
+    mechanics:
+      choices:
+      - key: additional-upgrade
+        label: Ranger training or previous archetype list and additional upgrade
+        type: text
+        optional: true
+      notes:
+      - Record the qualifying list and additional upgrade, or keep this decision in your own notes. Resolve
+        its benefits from the printed rules.
+  - feature: Extra special training
+    level: 9
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Special training
+          level: 8
+          group: Choose features
+        count: 1

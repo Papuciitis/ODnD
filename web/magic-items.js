@@ -41,8 +41,7 @@
     const original=originals.get(expectedId);
     if(original) {
       result.source=original.source;
-      for(const field of ['entryId','entryAliases','editorId','editorAliases','canonicalName']){delete result[field];if(Object.hasOwn(original,field))result[field]=clone(original[field]);}
-      // Backups made before categories existed should inherit the current catalog's classification.
+      delete result.entryId;if(Object.hasOwn(original,'entryId'))result.entryId=original.entryId;
       if (!Object.hasOwn(result.details,"category") && Object.hasOwn(original.details || {},"category")) {
         result.details.category=clone(original.details.category);
       }
@@ -121,9 +120,9 @@
   }
   function equipment(entry, catalog, row) {
     if (entry?.section !== "magic-items") return entry;
-    const base = (catalog || []).find(section => section.key === "items")?.entries.find(item => [item.name,item.canonicalName].filter(Boolean).some(name=>name.toLowerCase() === String(entry.details?.base_item || "").toLowerCase()));
+    const base = (catalog || []).find(section => section.key === "items")?.entries.find(item => item.name.toLowerCase() === String(entry.details?.base_item || "").toLowerCase());
     const active=!row || !requiresAttunement(entry) || row.attuned===true;
-    const profile=["damage","properties","Base AC","AC bonus","maneuvers"];
+    const profile=["damage","properties","Base AC","AC bonus","maneuvers","bulk","block","slow","protection","bolster"];
     const details = {...entry.details};
     for (const key of profile) {
       if(base?.details?.[key]!==undefined)details[key]=clone(base.details[key]);

@@ -71,8 +71,9 @@ test('monster names and literal mechanics remain text, including markup-looking 
 
 test('all recovered profiles render complete combat blocks with source aliases kept in collapsed notes',()=>{
   const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
-  const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>entry.source.startsWith('monsters/recovered-'));
+  const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>entry.details.source_recovery);
   assert.equal(entries.length,55);
+  assert.ok(entries.some(entry=>entry.name==='Mud Servant'&&entry.source==='draft-spells/lvl-1-occult-spells.yaml'));
   for(const source of entries){
     const block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],notes=block.byClass('monster-stat-notes')[0];
     assert.equal(block.byClass('monster-score').length,6,source.name);

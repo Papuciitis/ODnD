@@ -52,11 +52,11 @@ Declared pool cards show current/maximum uses and manual Spend/Recover controls.
 
 Class-specific capacity effects can declare a `castingClass` entry reference. The three Occult capacity feats target the owned Occultist caster, including when a Wizard or another class supplied the feat picker. This affects casting capacity/learning budgets without moving other passive bonuses between class resource pools.
 
-## Older saves and source coverage
+## Current source choices
 
-`storage: featBenefits` is a narrow compatibility backend for one fixed select field. Occult gnosis and Madness magick retain `build.featBenefits[entryId]`, including blank positions and excess inactive answers. Editing that control writes back to the same array; it does not copy values into ordinary per-source choices. New content should normally use the default storage.
+Occult gnosis and Madness magick use ordinary source choices. Their optional client fields live beside their printed rules; no historical benefit-storage backend is needed.
 
-Tiefling retains `learn-cantrip`, `casting-ability` and `racial-upgrades`. Infernal magic extends that owned trait list through a resolved grant, so its obsolete arbitrary `cantrip` answer stays saved but cannot upgrade an unrelated cantrip. Latent power, Firbolg spiritsong, Occult gnosis, Occultist knowledge and Extra occult casting retain their original keys and spell identities.
+Tiefling retains `learn-cantrip`, `casting-ability` and `racial-upgrades`. Infernal magic extends its owned Tiefling trait list through a fixed grant. Latent power, Firbolg spiritsong, Occult gnosis, Occultist knowledge and Extra occult casting retain their original keys and spell identities.
 
 The paid-roll migration includes Human Striving Nature, Firbolg Know other, Will to power, Authoritarian, Gambler, Merchant, Laborer, Eladrii descendant, Half-elf Talented and Diplomat. Talented has three separate d3/d4/d6 counters. Only the declared check benefit executes; other clauses still follow their full source text.
 

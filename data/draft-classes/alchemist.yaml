@@ -228,6 +228,21 @@ entries:
     body: The progression table lists this choice at level 10. The draft feature text gives level 9 and supplies no choices.
       Confirm the level and available archetypes before making this selection.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/brewer
+  automation_rules:
+  - feature: Extra rest dice
+    level: 6
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      tools: thieves' tools, tinker's tools
+    recurringChoices:
+    - feature: Alchemy methods
+      perLevel: 0
+      improvementFeature: Ability score improvement
 - name: Brewer
   group: Alchemist archetypes
   sections:
@@ -436,6 +451,16 @@ entries:
         * Wielder can sacrifice a volatile or warping essence as a bonus action to grant the next attack within this turn a +1 bonus to hit, a 1 die increase to all damage (base, bonus, and ability)
         * increase the damage/effect/duration dice of thrown alchemical items by 1 size category.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/mycologist
+  automation_rules:
+  - feature: Special interests II
+    level: 5
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Special interest
+          level: 4
+          group: Choose features
+        count: 1
 - name: Mycologist
   group: Alchemist archetypes
   sections:
@@ -510,6 +535,16 @@ entries:
       * Optimized starter jars - Every rest, you gain 2 extra AP points that can only be spent on mycologist items or abilities.
       * Sealing compartment - You can spend 2 AP and an alchemical flask or powder during a rest to create 1d4+1 alchemical spore bombs. They can be thrown at half range. Both if not blocked, and on each of the targets next 1d4 turns, apply the flask surface contact or powder exposure effect of the consumed alchemical item to the target.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/a2-smuggler
+  automation_rules:
+  - feature: Extra fungal methods
+    level: 6
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Fungal methods
+          level: 5
+          group: Choose features
+        count: 1
 - name: Smuggler
   group: Alchemist archetypes
   sections:
@@ -609,6 +644,32 @@ entries:
       * Soul serum - you can sacrifice a +2 or higher soulgem and spend 1 AP during a rest to create a soul serum - potion. Grants the consumer an extra day of natural lifespan, increasing to year at +3, and decade at +4, as well as 1d8 arcane health per soulgem bonus.
       * Profane bomb - you can sacrifice a soulgem during a rest by spending 1 AP to modify a bomb (any alchemical item you can create with the word "bomb" in its name) transforming it from a ranged attack to a dexterity save, increasing the DC by 2, and in case of no AOE, applying the bombs effect in a 10 ft radius per soulgem bonus, or otherwise increasing its area affected by 10 ft per soulgem bonus. All damage dealt is changed to necrotic. Cannot be applied more than once to a bomb.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/a2-engineer
+  automation_rules:
+  - feature: Soulgem use II
+    level: 5
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Soulgem use
+          level: 4
+          group: Choose features
+        count: 1
+  - feature: Soulgem use III
+    level: 6
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Soulgem use
+          level: 4
+          group: Choose features
+        count: 1
+  - feature: The cost of knowledge
+    level: 4
+    mechanics:
+      effects:
+      - add:
+          hpFlat: -1
+          deathSaveSlots: -1
 - name: Engineer
   group: Alchemist archetypes
   sections:

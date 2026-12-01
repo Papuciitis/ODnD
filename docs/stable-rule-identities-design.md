@@ -1,3 +1,5 @@
+> Historical design, superseded by the pre-version-1 authoring priorities in FOR_AI.md and [current content references](stable-rule-identities.md). The registry and save-migration system described below were removed.
+
 # Stable rule identity contract
 
 The approved next audit batch gives entries, features, choice groups and options permanent IDs while keeping existing saved references valid. Renaming or regrouping content must preserve character ownership, repeated and dependent choices, spell grants, equipment links and resource spending.

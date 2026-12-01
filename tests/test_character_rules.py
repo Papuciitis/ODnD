@@ -160,7 +160,7 @@ class CharacterRulesTests(unittest.TestCase):
         weight = next(item for item in choice["options"] if item["name"] == "Weight shifting")
         self.assertEqual(heavy["requires"], [armor["id"]])
         self.assertEqual(weight["requires"], [heavy["id"]])
-        self.assertEqual(json.loads(armor["id"]), [choice["id"], "Armor training", 0])
+        self.assertTrue(armor['id'].startswith(choice['id'] + '/'))
         self.assertEqual([item["name"] for item in choice["options"] if not item["requires"]],
                          ["Armor training", "Weapon expertise", "Battle engineering", "Survival training", "Tactical training"])
         self.assertNotIn("Alchemists kit", [item["name"] for item in choice["options"]])
