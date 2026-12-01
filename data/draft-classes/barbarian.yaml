@@ -159,6 +159,19 @@ entries:
       * Warlord
       * Fury
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/berzerker
+  choice_layouts:
+  - feature: Ability score improvement
+    allLevels: true
+    groups:
+    - label: Physical ability bonus
+      count: 1
+      options:
+      - name: +1 strength
+        cappedAbility: {ability: str, amount: 1, maximum: 24}
+      - name: +1 dexterity
+        cappedAbility: {ability: dex, amount: 1, maximum: 24}
+      - name: +1 constitution
+        cappedAbility: {ability: con, amount: 1, maximum: 24}
   automation_rules:
   - feature: Endurance
     level: 1
@@ -573,6 +586,22 @@ entries:
         count: 1
 - name: Stormblade
   group: Barbarian archetypes
+  choice_layouts:
+  - feature: Storm aspect
+    groups:
+    - label: Choose features
+      count: 1
+      bullets: true
+  - feature: Storm aspect invocation
+    groups:
+    - label: Choose features
+      count: 2
+      bullets: true
+  - feature: Greater invocations
+    groups:
+    - label: Choose features
+      count: 3
+      branchesFrom: {feature: Storm aspect invocation, group: Choose features}
   sections:
   - heading: Storm aspect
     body: |-

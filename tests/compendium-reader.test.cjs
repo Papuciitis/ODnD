@@ -1178,3 +1178,27 @@ test('duplicate current labels need a group or a unique current token',async()=>
   await h.route('#section=feats&entry=Shared&group=Two');assert.match(h.reader.textContent,/Second collection rules/);assert.doesNotMatch(h.reader.textContent,/First collection rules/);
   await h.route('#'+new URLSearchParams({section:'feats',entryId:second.entryId}));assert.match(h.reader.textContent,/Second collection rules/);assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
 });
+
+test('renamed related entries link in both directions using the resolved section and group', async () => {
+  const source = {...entry('Travel charter', 'Base class'), entryId:'travel-charter'};
+  const target = {...entry('Field guide', 'Guides'), entryId:'field-guide'};
+  source.relatedEntries = [{section:'design-notes', group:target.group, name:target.name, entryId:target.entryId}];
+  target.relatedEntries = [{section:'classes', group:source.group, name:source.name, entryId:source.entryId}];
+  const h = boot({classes:[source], 'design-notes':[entry(target.name, 'Logs'), target]});
+
+  await h.route('#section=classes&entry=Travel+charter&group=Base+class');
+  const guideLink = h.reader.querySelector('.related-link');
+  assert.equal(guideLink?.textContent, 'Field guide');
+  const guideRoute = new URLSearchParams(guideLink.href.slice(1));
+  assert.equal(guideRoute.get('section'), 'design-notes');
+  assert.equal(guideRoute.get('group'), 'Guides');
+  assert.equal(guideRoute.get('entryId'), 'field-guide');
+
+  await h.route(guideLink.href);
+  assert.match(h.reader.textContent, /Field guide rules/);
+  const charterLink = h.reader.querySelector('.related-link');
+  assert.equal(charterLink?.textContent, 'Travel charter');
+  assert.equal(new URLSearchParams(charterLink.href.slice(1)).get('entryId'), 'travel-charter');
+  await h.route(charterLink.href);
+  assert.match(h.reader.textContent, /Travel charter rules/);
+});

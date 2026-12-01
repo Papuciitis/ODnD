@@ -118,67 +118,62 @@ entries:
 
       You regain your slots at the end of a long rest.
   - heading: Oath
-    body: |-
-      At 1st level, you must choose an oath. An oath represents an ideal that a cleric embodies. Each oath comes with a blessing, and a sign, which will grant you abilities depending on your oath. If an oath is broken, you will lose the ability to cast Oath spells, and will lose the benefit of your blessing (but not the sign). A character can spend a long rest to attempt to atone for breaking their oath, but the method in which they must atone is up to the GM.
+    body:
+      desc: |-
+        At 1st level, you must choose an oath. An oath represents an ideal that a cleric embodies. Each oath comes with a blessing, and a sign, which will grant you abilities depending on your oath. If an oath is broken, you will lose the ability to cast Oath spells, and will lose the benefit of your blessing (but not the sign). A character can spend a long rest to attempt to atone for breaking their oath, but the method in which they must atone is up to the GM.
 
-      Choose one of the following oaths:
-  - heading: Oath of truth
-    body: |-
-      "Pursue truth"
+        Choose one of the following oaths:
+      Oaths:
+        Oath of truth: |-
+          "Pursue truth"
 
-      Sign - You gain proficiency with insight. If you already had proficiency with insight, you gain expertise instead. If you already had expertise, gain proficiency with a skill of choice.
+          Sign - You gain proficiency with insight. If you already had proficiency with insight, you gain expertise instead. If you already had expertise, gain proficiency with a skill of choice.
 
-      Blessing - You gain advantage on all checks made to detect illusions. You can end any enchantment spell affecting you as a bonus action by spending a number of rest dice equal to its level (minimum of 1.)
-  - heading: Oath of the lore keeper
-    body: |-
-      "Pursue knowledge, preserve the lore, understand."
+          Blessing - You gain advantage on all checks made to detect illusions. You can end any enchantment spell affecting you as a bonus action by spending a number of rest dice equal to its level (minimum of 1.)
+        Oath of the lore keeper: |-
+          "Pursue knowledge, preserve the lore, understand."
 
-      Sign - You gain use of 2 languages of your choice. You gain proficiency with history. If you already had proficiency with history, gain expertise instead.
+          Sign - You gain use of 2 languages of your choice. You gain proficiency with history. If you already had proficiency with history, gain expertise instead.
 
-      Blessing - When using a scroll, you can spend 1 rest die to make a wisdom check. The DC is equal to 10 + the level of the scroll. On a success, the scroll is not consumed.
-  - heading: Oath of the Shepherd
-    body: |-
-      "Go forth and bless the ones on the path."
+          Blessing - When using a scroll, you can spend 1 rest die to make a wisdom check. The DC is equal to 10 + the level of the scroll. On a success, the scroll is not consumed.
+        Oath of the Shepherd: |-
+          "Go forth and bless the ones on the path."
 
-      Sign - You can allow others within 30 ft to use your rest dice for actions. A maximum amount of rest dice equal to your wisdom modifier (min 1) can be used in this way per round.
+          Sign - You can allow others within 30 ft to use your rest dice for actions. A maximum amount of rest dice equal to your wisdom modifier (min 1) can be used in this way per round.
 
-      Blessing - Whenever you or someone else spends any of your rest dice, you are healed for 1d6 health per rest die spent.
-  - heading: Oath of justice
-    body: |-
-      "Let no Evil persist"
+          Blessing - Whenever you or someone else spends any of your rest dice, you are healed for 1d6 health per rest die spent.
+        Oath of justice: |-
+          "Let no Evil persist"
 
-      Sign - You gain proficiency with 3 weapon groups of choice, and 1 of: medium armor, heavy shields, or an extra weapon group of choice.
+          Sign - You gain proficiency with 3 weapon groups of choice, and 1 of: medium armor, heavy shields, or an extra weapon group of choice.
 
-      Blessing - Your weapon attacks deal an additional amount of damage equal to you wisdom modifier.
-  - heading: Oath of redemption
-    body: |-
-      "Light illuminates darkness"
+          Blessing - Your weapon attacks deal an additional amount of damage equal to you wisdom modifier.
+        Oath of redemption: |-
+          "Light illuminates darkness"
 
-      Sign - You can forego advantage on an attack, saving throw, or skill check during combat to regain a rest die. This can only be done once per rest.
+          Sign - You can forego advantage on an attack, saving throw, or skill check during combat to regain a rest die. This can only be done once per rest.
 
-      Blessing - You can spend 1 rest die as a free action to automatically stabilize a dying character within 10 feet. You can spend 2 rest dice to raise a character that has died this round. Both can only be done once per rest.
-  - heading: Oath of courage
-    body: |-
-      "Strength is necessary"
+          Blessing - You can spend 1 rest die as a free action to automatically stabilize a dying character within 10 feet. You can spend 2 rest dice to raise a character that has died this round. Both can only be done once per rest.
+        Oath of courage: |-
+          "Strength is necessary"
 
-      Sign - You are immune to fear effects.
+          Sign - You are immune to fear effects.
 
-      Blessing - Your Strength score is increased by 2.
-  - heading: Oath of vigilance
-    body: |-
-      "I shall be ready for the great battle"
+          Blessing - Your Strength score is increased by 2.
+        Oath of vigilance: |-
+          "I shall be ready for the great battle"
 
-      Sign - Your maximum rest dice count is increased by half your wisdom modifier - 1 (min 1.) You gain proficiency with either investigation, or perception.
+          Sign - Your maximum rest dice count is increased by half your wisdom modifier - 1 (min 1.) You gain proficiency with either investigation, or perception.
 
-      Blessing - You can spend 2 rest dice as a free action to grant a yourself or an ally within 30 feet 1 instance of block. This can only be done once per turn.
+          Blessing - You can spend 2 rest dice as a free action to grant a yourself or an ally within 30 feet 1 instance of block. This can only be done once per turn.
 
-      Oath of power
+          Oath of power
 
-      "The gods will it."
+          "The gods will it."
 
-      Sign - Learn a minor hex
+          Sign - Learn a minor hex
 
-      Blessing - Learn a major hex.
+          Blessing - Learn a major hex.
   - heading: 1st Archetype
     body: |-
       At 1st level, choose your first archetype:
@@ -431,6 +426,12 @@ entries:
 
       The DC is equal to the level of the creature + 8 + number of rounds it has been dead. On a success, the creature is restored to life with one remaining death save, unconsciousness, and 0 hp.
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-pilgrim
+  choice_layouts:
+  - feature: Power of light
+    groups:
+    - label: Choose features
+      count: 1
+      bullets: true
   automation_rules:
   - feature: Hope
     level: 4

@@ -47,6 +47,31 @@ test('a borrowed list cannot authorize an owned-only query after the real owner 
  h.definition.choices[0].availability='catalog';assert.deepEqual(plain(h.spec().values.selection),['extra']);
 });
 
+test('a catalog query preserves a borrowed nested list’s group gate', () => {
+ const h=engineSetup();
+ h.group.requiresChoice={groupId:'local-path',optionId:'opening',onlyChoice:true};
+ h.group.options[1].effects={hpFlat:5};
+ const pathChoice={id:'local-path',label:'Local path',count:2,options:[
+  {id:'opening',name:'Open the path'},{id:'closed',name:'Take a different path'}]};
+ h.metadata.classes[0].features.push({id:'available-path',name:'Pick a path',level:1,choices:[pathChoice]});
+ const spec=()=>h.engine.derive(h.c).featPlan.specs[h.source().id];
+ assert.deepEqual(plain(spec().fields[0].options),[]);
+ h.c.build.choices['local-path']=['opening'];
+ assert.ok(spec().fields[0].options.some(option=>option.id==='extra'));
+ h.decide({selection:['extra']});
+ const withGate=h.engine.derive(h.c);
+ assert.deepEqual(plain(withGate.choices.find(group=>group.id==='core-list').selected),['extra']);
+ h.c.build.choices['local-path'].push('closed');
+ const inactive=h.engine.derive(h.c);
+ assert.ok(!inactive.choices.some(group=>group.id==='core-list'));
+ assert.equal(inactive.hpMaximum,withGate.hpMaximum-5);
+ assert.deepEqual(plain(spec().inactive.selection),['extra']);
+ h.c.build.choices['local-path']=['opening'];
+ const restored=h.engine.derive(h.c);
+ assert.deepEqual(plain(restored.choices.find(group=>group.id==='core-list').selected),['extra']);
+ assert.equal(restored.hpMaximum,withGate.hpMaximum);
+});
+
 test('core selection prerequisites use the native group rather than the follow-up field',()=>{
  const h=setup();h.decide({selection:['advanced']});assert.deepEqual(plain(h.spec().values.selection),['advanced']);assert.equal(h.project().grants[0].autoSelect,'advanced');
  h.ctx.d.choices[0].selectedSlots=['extra'];h.ctx.d.choices[0].selected=['extra'];
@@ -129,6 +154,89 @@ test('a borrowed native option opens only its referenced downstream list and rev
  assert.ok(group);assert.equal(group.count,1);assert.deepEqual(plain(group.selected),['downstream-option']);assert.equal(d.hpMaximum,before+7);assert.ok(!d.features.some(feature=>feature.id==='foreign-unrelated'));
  h.c.build.choices['feat-feature:granted-feat']=[];d=h.engine.derive(h.c);assert.ok(!d.choices.some(group=>['core-list','downstream-list'].includes(group.id)));assert.equal(d.hpMaximum,before);assert.equal(h.c.build.choices['downstream-list'][0],'downstream-option');
  h.c.build.choices['feat-feature:granted-feat']=['granting-entry'];assert.equal(h.engine.derive(h.c).hpMaximum,before+7);
+});
+
+test('a borrowed route retains its downstream pick when its auto-choice has a raw slot', () => {
+ const h=engineSetup();
+ h.group.options[1].choiceGrants=[{groupId:'followup',count:1}];
+ h.metadata.classes.push({id:'foreign',name:'Keeper',hitDie:'d8',saves:[],proficiencies:{},archetypeLevels:[],
+  features:[{id:'foreign-feature',name:'Foreign training',level:5,details:'',choices:[{
+   id:'followup',label:'Follow-up',count:1,options:[{id:'grant-effect',name:'Finish training',effects:{hpFlat:5}}]
+  }]}]});
+ const baseline=h.engine.derive(h.c).hpMaximum;
+ h.decide({selection:['extra']});
+ h.c.build.choices.followup=['grant-effect'];
+ const saved=h.engine.reconcile(h.c);
+ const check=()=>{
+  const d=h.engine.derive(saved),group=d.choices.find(group=>group.id==='followup');
+  assert.deepEqual(plain(group.selected),['grant-effect']);
+  assert.equal(group.slotOrigins[0].source,h.source().id);
+  assert.equal(d.hpMaximum,baseline+5);
+ };
+ check();
+ saved.build.choices['core-list']=['extra'];
+ check();
+});
+
+test('a borrowed paired list needs an actual selection on both sides', () => {
+ const h=engineSetup({count:2});
+ h.metadata.classes.push({id:'foreign',name:'Keeper',hitDie:'d8',saves:[],proficiencies:{},archetypeLevels:[],
+  features:[{id:'pact',name:'Covenant',level:2,details:'Choose one of each.',choices:[
+   {id:'pledges',label:'Pledges',pairedSet:'pact',count:1,options:[{id:'pledge',name:'Pledge',effects:{speed:-5}}]},
+   {id:'gifts',label:'Gifts',pairedSet:'pact',count:1,options:[{id:'gift',name:'Gift',effects:{hpFlat:5}}]}
+  ]}]});
+ h.group.options[0].choiceGrants=[{groupId:'pledges',count:1}];
+ h.group.options[1].choiceGrants=[{groupId:'gifts',count:1}];
+ const base=h.engine.derive(h.c);
+ h.decide({selection:['extra']});
+ h.c.build.choices.gifts=['gift'];
+ const partial=h.engine.derive(h.c);
+ assert.equal(partial.choices.find(group=>group.id==='pledges').count,0);
+ assert.equal(partial.hpMaximum,base.hpMaximum);
+ h.decide({selection:['extra','ordinary']});
+ h.c.build.choices.pledges=['pledge'];
+ const complete=h.engine.derive(h.c);
+ assert.equal(complete.hpMaximum,base.hpMaximum+5);
+ assert.equal(complete.speed,base.speed-5);
+});
+
+test('withdrawn route picks stay dormant beside a constrained borrowed pick', () => {
+ const h=engineSetup();
+ h.metadata.classes[0].features.push({id:'core-feature',name:'Techniques',level:1,details:'',choices:[
+  {id:'core-list',label:'Techniques',count:1,options:h.group.options}]});
+ for(const [id,level] of [['first',2],['second',3]]){
+  h.metadata.classes[0].features.push({id:id+'-feature',name:id+' route',level,choices:[{
+   id:id+'-route',label:'Route',count:1,options:[{id:id+'-option',name:'Add a technique',choiceGrants:[{groupId:'core-list',count:1}]}]
+  }]});
+  h.c.build.choices[id+'-route']=[id+'-option'];
+ }
+ h.decide({selection:['extra']});
+ h.c.build.choices['core-list']=['ordinary','repeat','advanced'];
+ const saved=h.engine.reconcile(h.c);
+ saved.build.choices['first-route']=[];
+ const group=()=>h.engine.derive(saved).choices.find(item=>item.id==='core-list');
+ assert.deepEqual(plain(group().selected),['ordinary','advanced','extra']);
+ assert.equal(group().slotOrigins[1].level,3);
+ saved.build.choices['first-route']=['first-option'];
+ assert.deepEqual(plain(group().selected),['ordinary','repeat','advanced','extra']);
+});
+
+test('a constrained bonus may move an ordinary pick without moving a route pick', () => {
+ const h=engineSetup();
+ h.entry.automation.choices=[];
+ h.entry.automation.grants=[{groupId:'core-list',count:1,allowed:['repeat']}];
+ h.metadata.classes[0].features.push({id:'core-feature',name:'Techniques',level:1,details:'',choices:[
+  {id:'core-list',label:'Techniques',count:1,options:h.group.options}]},
+ {id:'route-feature',name:'Route',level:2,choices:[{
+  id:'route',label:'Route',count:1,options:[{id:'add',name:'Add a technique',choiceGrants:[{groupId:'core-list',count:1}]}]
+ }]});
+ h.c.build.choices.route=['add'];
+ h.c.build.choices['core-list']=['ordinary','repeat'];
+ const saved=h.engine.reconcile(h.c);
+ const group=()=>h.engine.derive(saved).choices.find(item=>item.id==='core-list');
+ assert.equal(h.engine.placeChoice(group(),'extra'),null);
+ h.entry.automation.grants[0].allowed=['ordinary'];
+ assert.deepEqual(plain(h.engine.placeChoice(group(),'extra')),['extra','repeat','ordinary']);
 });
 
 test('a renamed inline allowance reaches the native list and the same borrowed follow-up',()=>{

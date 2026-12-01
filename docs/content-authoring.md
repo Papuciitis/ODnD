@@ -82,6 +82,10 @@ upgrades:
 
 This is a format excerpt, not a new game rule. Options can also carry supported `effects` using the same fixed bonuses and level conditions as other source declarations. Put caveats and notes in the option's readable `description`; there is no separate hidden notes annotation. The build supplies the ordinary readable upgrade text and browser metadata. No separate spell registry is needed. Wotan, Shielding rune and Ward provide existing examples; special targeting, dice transformations, components and action changes can remain printed player decisions.
 
+## Describe a class list locally
+
+Use optional `choice_layouts:` beside the class or archetype's rules for printed lists that need explicit counts, earlier-choice gates, nested picks or a small repeat limit. It references the existing option text rather than copying all the rules. Ordinary grants and effects still use `automation_rules:`. See [class-list examples and fields](character-choice-layouts.md); exceptional transformations can remain player records.
+
 ## Rebuild
 
 ```powershell

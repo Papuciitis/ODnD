@@ -934,11 +934,6 @@ def apply(metadata, sections, *, inherited_options=()):
             source["grantsFeat"] = definition["grantsFeat"]
             if "featRestriction" in definition:
                 source["featRestriction"] = definition["featRestriction"]
-    # Generated options keep their own selection identity and reuse the source rule.
-    for original, copy in inherited_options:
-        for field in ("automationId", "grantsFeat", "featRestriction", "targetable"):
-            if field in original:
-                copy[field] = original[field]
     for source, entry_id, definition in pending:
         for key in ("grants", "baseGrants"):
             for grant in definition[key]:
@@ -970,6 +965,11 @@ def apply(metadata, sections, *, inherited_options=()):
                     else:
                         addition["featureId"] = source["id"]
                         target.setdefault("additionalGrants", []).append(addition)
+    # Generated options keep their own selection identity and reuse the source rule.
+    for original, copy in inherited_options:
+        for field in ("automationId", "grantsFeat", "featRestriction", "targetable", "choiceGrants"):
+            if field in original:
+                copy[field] = deepcopy(original[field])
     # Borrowed option queries snapshot metadata, including downstream option grants.
     for _, entry_id, definition in pending:
         for field in definition["choices"]:

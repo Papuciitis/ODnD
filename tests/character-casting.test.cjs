@@ -184,12 +184,14 @@ test('Occultist activation migrates a single matching-level row and flags ambigu
   assert.equal(Object.keys(pending.build.casting.spent).length, 0);
 });
 
-test('Cleric activation keeps aggregated manual allocation separate and explains the required review', () => {
-  const c = character(4, {spellSlots: [{level: 2, current: 1, max: 3}]});
-  const activated = casting().activate(c, derive(c, cleric));
-  assert.ok(derive(activated, cleric).warnings.some(w => /cleric.*allocation|allocation.*cleric/i.test(w)));
-  assert.deepEqual(plain(activated.spellSlots), plain(c.spellSlots));
-  assert.deepEqual(plain(activated.build.casting.spent), {});
+test('full-slot activation keeps aggregated manual allocation separate and explains the required review', () => {
+  for (const cls of [cleric, {...plain(cleric), id: 'unregistered-full', name: 'Unregistered full caster'}]) {
+    const c = character(4, {spellSlots: [{level: 2, current: 1, max: 3}]});
+    const activated = casting().activate(c, derive(c, cls));
+    assert.ok(derive(activated, cls).warnings.some(w => /full.slot allocation manually/i.test(w)));
+    assert.deepEqual(plain(activated.spellSlots), plain(c.spellSlots));
+    assert.deepEqual(plain(activated.build.casting.spent), {});
+  }
 });
 
 test('spending stays spent through repeated reconciliation and unrelated manual resources remain untouched', () => {

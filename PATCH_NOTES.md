@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-02 - Class lists in their owning YAML
+
+- Replaced the remaining named class-list constructors with local counts, prerequisites, automatic correspondences, nested options and alternatives. Existing option text is reused, including Occultist's independently chosen pairs. Earlier-list routes use ordinary declared grants.
+- Moved the seven Cleric oaths under their owning list and made Mycologist's level explicit, preserving their printed rules. Reader supplement links are source owned and generated in both directions. Preparation labels now follow the casting profile.
+- Corrected Warmage method's missing ordinary picks: cumulative 1/3/4/5 at Sorcerer levels 5/6/7/8. Ambiguous upgrade wording and exceptional transformations remain table decisions.
+- Removing one class-list grant preserves other grants' selected options and effects. Borrowed pairs require an actual choice on both sides before either benefit applies.
+- Validation: modular/portable build succeeds; all 346 Python tests and 806 JavaScript tests pass. Independent review is clear, and comparison preserves all 1,930 entries' readable rules, source evidence, names and original values.
+
 ## 2026-12-01 - Remaining choices and values in their rules
 
 - Replaced the remaining named feat/trait choice fallbacks, 212-row duplicate effect table, and rest-die/Metamagic prose scanners with fields in the owning YAML. Generated Occultist choices share their original mechanics instead of repeating 24 declarations.

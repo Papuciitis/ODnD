@@ -647,6 +647,19 @@ entries:
       * Hybrid form - Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
       * Elder form - Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
       * Elemental form - Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.
+  choice_layouts:
+  - feature: Wildshape traits
+    groups:
+    - label: Wildshape traits
+      count: 1
+      bullets: true
+      section: 'Wildshape Trait list:'
+      countByLevel:
+      - {level: 5, count: 1}
+      - {level: 6, count: 2}
+      - {level: 7, count: 3}
+      - {level: 8, count: 4}
+      bonusAlternative: parentClass
   automation_rules:
   - feature: Beast pact
     group: Choose features

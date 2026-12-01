@@ -170,7 +170,7 @@
         else warn("Review Occult slot spending manually: the existing slot rows do not unambiguously identify its single shared pool.");
       }
     } else if (derived.mode === "full" && manual.length) {
-      warn("Review Cleric slot allocation manually: aggregate manual rows do not identify each individual slot's remaining levels.");
+      warn("Review full-slot allocation manually: aggregate manual rows do not identify each individual slot's remaining levels.");
     }
     if (character.customResources?.length) warn("Existing custom resources remain manual; review any overlap with automatic class casting resources.");
     return result;

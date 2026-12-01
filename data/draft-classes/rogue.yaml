@@ -641,7 +641,36 @@ entries:
       At 8th rogue level, choose 4 specific weapons that are any of the following: light blades, daggers & knives, medium blades, or a piercing damage weapon you are proficient with. You can perform one maneuver per round at no bonus action cost with said weapons.
 
       You have an extra attack while wielding one of the chosen weapons.
+  choice_layouts:
+  - feature: Extra trait
+    groups:
+    - label: Upgrade list
+      count: 1
+      options:
+      - name: '1 extra: Swashbuckler traits'
+      - name: '2 extra: Cunning'
   automation_rules:
+  - feature: Extra trait
+    level: 8
+    group: Upgrade list
+    option: '1 extra: Swashbuckler traits'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Swashbuckler traits
+          group: Choose features
+        count: 1
+  - feature: Extra trait
+    level: 8
+    group: Upgrade list
+    option: '2 extra: Cunning'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Cunning
+          group: Choose features
+          entry: [classes, Base class, Rogue]
+        count: 2
   - feature: Swashbuckler traits
     level: 7
     option: Moxy

@@ -431,6 +431,15 @@ entries:
 - name: Shadow mage
   group: Occultist archetypes
   description: Shadow no jutsu
+  choice_layouts:
+  - feature: Shadow mage upgrade tree
+    groups:
+    - label: Choose features
+      countByLevel:
+      - {level: 9, count: 2}
+      - {level: 10, count: 3}
+      - {level: 11, count: 4}
+      - {level: 12, count: 5}
   sections:
   - heading: Shadow magic points
     body: |-

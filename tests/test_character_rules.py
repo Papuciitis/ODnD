@@ -560,7 +560,14 @@ entries:
         reward = next(option for feature in occultist["features"] if feature["name"] == "Mark & reward"
                       for group in feature["choices"] if group["label"] == "Reward"
                       for option in group["options"] if option["name"] == "+2 max occult slots.")
-        self.assertEqual(casting["modifiers"], [{"optionId": reward["id"], "resource": "occultSlots", "amount": 2}])
+        rewards = [option for feature in occultist["features"] for group in feature["choices"]
+                   if group["label"] in {"Reward", "Extra Reward"}
+                   for option in group["options"] if option["name"] == "+2 max occult slots."]
+        self.assertEqual(len(rewards), 4)
+        self.assertIn(reward["id"], [option["id"] for option in rewards])
+        self.assertEqual(casting["modifiers"],
+                         [{"optionId": option["id"], "resource": "occultSlots", "amount": 2}
+                          for option in rewards])
 
     def test_cleric_full_slot_counts_do_not_invent_a_maximum_slot_level(self):
         casting = self.entry("classes", "Cleric").get("casting")

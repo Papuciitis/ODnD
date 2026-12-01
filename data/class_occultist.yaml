@@ -109,6 +109,29 @@ Occultist:
   lvl 9:
     2nd archetype: >-
       At 9th level, pick your second occultist archetype.
+  related_entries: [[classes, Additional class features, Occultist ritual options]]
+  choice_layouts:
+  - feature: Mark & reward
+    groups:
+    - label: Mark
+      paired: true
+    - label: Reward
+      paired: true
+  - feature: Ability Score Improvement
+    allLevels: true
+    optionalPair:
+      label: Extra mark and reward (optional)
+      option: Take an extra mark and reward
+      details: Choose both a mark and a reward. The mark applies along with its reward.
+    groups:
+    - label: Extra Mark
+      count: 1
+      copyFrom: {feature: Mark & reward, group: Mark}
+      paired: true
+    - label: Extra Reward
+      count: 1
+      copyFrom: {feature: Mark & reward, group: Reward}
+      paired: true
   automation_rules:
   - feature: Mark & reward
     level: 1

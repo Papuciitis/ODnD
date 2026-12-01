@@ -68,6 +68,46 @@ test('Bard learning uses Bard levels while its explicit upcasting cap uses chara
  const h=setup([['Fighter',8],['Bard',3]]),d=h.rules.derive(h.c);assert.equal(d.casting.className,'Bard');assert.equal(d.casting.maxLearnLevel,2);assert.equal(d.casting.maxCastLevel,6);assert.equal(d.casting.knownSpells,h.cls('Bard').casting.progression.find(row=>row.level===3).knownSpells);
 });
 
+test('Warmage method pick counts follow secondary Sorcerer levels', () => {
+ const h=setup([['Wizard',2],['Sorcerer',8]]),sorcerer=h.cls('Sorcerer');
+ const warmage=metadata.archetypes.find(item=>item.name==='Warmage');
+ h.c.build.classArchetypes[sorcerer.id]=[warmage.id];
+ const methods=()=>h.rules.derive(h.c).choices.find(group=>group.featureName==='Warmage method');
+ h.c.level=6;
+ assert.equal(methods(),undefined,'Sorcerer 4 has no Warmage methods');
+ for(const [characterLevel,count] of [[7,1],[8,3],[9,4],[10,5]]){
+  h.c.level=characterLevel;
+  assert.equal(methods()?.count,count,`Sorcerer ${characterLevel-2}`);
+ }
+});
+
+test('Wildshaper keeps separate level 6 and 10 bonus trait choices', () => {
+ const h=setup([['Druid',12]]),wildshaper=metadata.archetypes.find(item=>item.name==='Wildshaper');
+ h.c.build.archetypes[0]=wildshaper.id;
+ const traits=()=>h.rules.derive(h.c).choices.find(group=>group.label==='Wildshape traits');
+ const group=traits();
+ const bonus=h.rules.derive(h.c).choices.filter(item=>[6,10].includes(item.classRequiredLevel) &&
+  item.options.some(option=>option.choiceGrants?.some(grant=>grant.groupId===group.id)));
+ assert.deepEqual(Array.from(bonus,group=>group.classRequiredLevel),[6,10]);
+ for(const source of bonus){
+  const option=source.options.find(option=>option.choiceGrants?.some(grant=>grant.groupId===group.id));
+  h.c.build.choices[source.id]=[option.id];
+ }
+ h.c.build.choices[group.id]=Array.from(group.options.slice(0,6),option=>option.id);
+ h.c=h.rules.reconcile(h.c);
+ const byLevel=()=>{
+  const current=traits();
+  return Array.from(current.selectedSlots,(id,index)=>[current.options.find(option=>option.id===id).name,
+   current.slotOrigins[index].level]).slice(4);
+ };
+ assert.deepEqual(byLevel(),[["Cat's eyes",6],['Constrictor',10]]);
+ const earlier=h.c.build.choices[bonus[0].id];
+ h.c.build.choices[bonus[0].id]=[];
+ assert.deepEqual(byLevel(),[['Constrictor',10]]);
+ h.c.build.choices[bonus[0].id]=earlier;
+ assert.deepEqual(byLevel(),[["Cat's eyes",6],['Constrictor',10]]);
+});
+
 test('Occultist and Druid spell learning use their own class levels',()=>{
  const occultist=setup([['Fighter',8],['Occultist',1]]),o=occultist.rules.derive(occultist.c).casting;assert.equal(o.maxLearnLevel,1);assert.equal(o.maxCastLevel,5);
  const druid=setup([['Fighter',8],['Druid',1]]),d=druid.rules.derive(druid.c).casting;assert.equal(d.maxLearnLevel,1);assert.equal(d.maxCastLevel,1);

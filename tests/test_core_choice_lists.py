@@ -1,10 +1,9 @@
 """Explicit source menus compile without inventing their numerical capacity."""
-import json
 from pathlib import Path
 import unittest
-import yaml
 
-from character_rules import _choices, _extra_choice_grants, _features
+from character_rules import _choices, compile_character_rules
+from compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,12 +36,8 @@ class CoreChoiceListTests(unittest.TestCase):
         self.assertEqual(groups[0]['count'], 1)
 
     def test_published_alchemist_menus_retain_all_clear_printed_options(self):
-        entries = yaml.safe_load((ROOT / 'data/draft-classes/alchemist.yaml').read_text(encoding='utf-8'))['entries']
-        owners = {}
-        for entry in entries:
-            if entry['name'] in {'Experimenter', 'Mycologist', 'Soulstone alchemist'}:
-                identity = json.dumps(['classes', entry['group'], entry['name']], separators=(',', ':'))
-                owners[entry['name']] = {'name': entry['name'], 'features': _features(identity, {'sections': entry['sections']}, default_level=4)}
+        metadata = compile_character_rules(compile_data(ROOT / 'data'))
+        owners = {owner['name']: owner for owner in metadata['archetypes']}
         def feature(owner, name):
             return next(item for item in owners[owner]['features'] if item['name'] == name)
         discoveries = feature('Experimenter', 'Alchemical discoveries')['choices']
@@ -52,12 +47,13 @@ class CoreChoiceListTests(unittest.TestCase):
         self.assertEqual(len(kit), 1)
         self.assertEqual(kit[0]['count'], 0)
         self.assertEqual(len(kit[0]['options']), 6)
-        metadata = {'classes': [], 'archetypes': list(owners.values())}
-        _extra_choice_grants(metadata)
         secrets = feature('Soulstone alchemist', 'Soulgem secrets II')['choices']
         self.assertEqual(len(secrets), 1)
         self.assertEqual(secrets[0]['label'], 'Upgrade list')
-        self.assertEqual([option['name'] for option in secrets[0]['options']], ['Soul dust', 'Soul serum', 'Profane bomb', '1 extra: Soulgem secrets'])
+        self.assertEqual([option['name'] for option in secrets[0]['options'][:3]], ['Soul dust', 'Soul serum', 'Profane bomb'])
+        self.assertEqual(len(secrets[0]['options']), 4)
+        earlier = feature('Soulstone alchemist', 'Soulgem secrets')['choices'][0]
+        self.assertEqual(secrets[0]['options'][-1]['choiceGrants'], [{'groupId': earlier['id'], 'count': 1}])
         self.assertTrue(secrets[0]['options'][-1]['id'].startswith(secrets[0]['id'] + '/'))
 
 

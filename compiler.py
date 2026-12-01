@@ -363,6 +363,10 @@ def _compile_data(data_dir: Path) -> list[dict]:
     resolve_summon_references(sections)
     from rule_identities import current_references
     current_references().attach(sections)
+    from related_content import attach as attach_related_entries
+    attach_related_entries(sections)
+    from class_list_layouts import attach as attach_class_layouts
+    attach_class_layouts(sections)
     from character_automation import attach
     attach(sections)
     from class_mechanics import attach as attach_class_profiles

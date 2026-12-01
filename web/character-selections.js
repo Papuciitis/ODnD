@@ -7,6 +7,12 @@
   function options(choice,source,ctx,saved={}) {
     const result=[],seen=new Set(),active=ctx.d.choices || [];
     const groups=new Map([...['classes','archetypes','races'].flatMap(key=>(ctx.metadata[key] || []).flatMap(owner=>(owner.features || owner.traits || []).flatMap(feature=>feature.choices || []))),...(choice.groups || []).map(group=>({...group,id:group.groupId || group.id})),...active].map(group=>[group.id,group]));
+    const meetsChoice = requirement => {
+      if (!requirement) return true;
+      const selected = active.find(group => group.id === requirement.groupId)?.selected || [];
+      const matching = selected.filter(id => id === requirement.optionId).length;
+      return matching > (requirement.occurrence || 0) && (!requirement.onlyChoice || matching === selected.length);
+    };
     const grantsFeat=(item,visited=new Set())=>{
       const rule=globalThis.CharacterAutomation?.ruleFor(item,ctx);
       if(item.grantsFeat || rule?.grantsFeat || rule?.featGrants?.length)return true;
@@ -19,11 +25,12 @@
     for(const definition of choice.groups || []){
       const groupId=definition.groupId || definition.id,current=active.find(group=>group.id===groupId);
       if(choice.availability!=='catalog' && (!current || current.borrowed))continue;
+      if(!meetsChoice(definition.requiresChoice))continue;
       const coreGroup={...definition,groupId},native=current?.options || definition.options || [];
       for(const item of native){
         if(seen.has(item.id) || !choice.allowFeatGrants && grantsFeat(item))continue;
         if(!(item.requires || []).every(id=>current?.selected?.includes(id)))continue;
-        if(item.requiresChoice && !active.find(group=>group.id===item.requiresChoice.groupId)?.selected?.includes(item.requiresChoice.optionId))continue;
+        if(!meetsChoice(item.requiresChoice))continue;
         const maximum=item.repeatLimit ?? 1,ordinary=choice.excludeOwned?(current?.selectedSlots || current?.selected || []).filter((id,index)=>index<(current?.baseCount ?? current?.count ?? 0) && id===item.id).length:0;
         const preserved=maximum===1 && (saved[choice.key] || []).includes(item.id);
         if(ordinary>=maximum && !preserved)continue;

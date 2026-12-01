@@ -295,7 +295,7 @@ def apply_recurring(config, features, progression):
             group['countByLevel'] = [{'level': level, 'count': group['count'] + rule['perLevel'] * (level - feature['level']) + rule['improvementAmount'] * sum(grant <= level for grant in improvements)} for level in range(feature['level'], maximum + 1)]
 
 
-def resolve_modifiers(metadata):
+def resolve_modifiers(metadata, inherited_options=()):
     owners = {owner['entryId']: owner for key in ('classes', 'archetypes', 'races') for owner in metadata[key]}
     for cls in metadata['classes']:
         profile = cls.get('casting')
@@ -313,4 +313,8 @@ def resolve_modifiers(metadata):
             if len(candidates) != 1:
                 raise ValueError(f'casting modifier: source must resolve once: {select!r}')
             modifiers.append({('optionId' if 'option' in select else 'featureId'): candidates[0]['id'], **{key: value for key, value in row.items() if key != 'source'}})
+        # Each copy is an independent selected option for the same casting modifier.
+        for original, copy in inherited_options:
+            modifiers.extend([{**row, 'optionId': copy['id']} for row in modifiers
+                              if row.get('optionId') == original['id']])
         profile['modifiers'] = modifiers

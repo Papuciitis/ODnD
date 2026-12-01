@@ -164,6 +164,17 @@ entries:
   - heading: 3rd archetype
     body: At 10th level, choose your 3rd archetype
 # https://sites.google.com/view/dnd5plus/home/classes/bard-x/fool
+  choice_layouts:
+  - feature: Inspiration dice upgrade
+    groups:
+    - label: Choose features
+      count: 1
+      bullets: true
+      repeatLimitByOption:
+        The inspiration dice is increased by 1 size category:
+        - {level: 1, count: 4}
+        - {level: 5, count: 3}
+        - {level: 9, count: 2}
   automation_rules:
   - feature: Bardic traits
     group: Choose features
@@ -473,6 +484,27 @@ entries:
       * The area of the cantrip is doubled.
       * If the cantrip critically strikes the target on a spell attack, every target of the cantrip critically failed their saving throw, or the target was unaware of you during the casting of the cantrip, you can use mockery on the target as a free action if within range of the ability.
       * The cantrip can target one additional creature within range that has inspiration dice.
+  choice_layouts:
+  - feature: Attributes of the fool
+    groups:
+    - label: Choose features
+    - label: Mocking tongue minor trait
+      count: 1
+      nestedUnder: {group: Choose features, option: Mocking tongue}
+      onlyChoice: true
+    - label: Comic relief minor trait
+      count: 1
+      nestedUnder: {group: Choose features, option: Comic relief}
+      onlyChoice: true
+    - label: Inspiring wit minor trait
+      count: 1
+      nestedUnder: {group: Choose features, option: Inspiring wit}
+      onlyChoice: true
+  - feature: Parody
+    groups:
+    - label: Choose features
+      count: 6
+      bullets: true
   automation_rules:
   - feature: Parody
     level: 6

@@ -661,7 +661,7 @@ entries:
       * Arcane constitution conditioning+ - Your maximum HP is further increased by 1, and you can ignore 1 damage to fatigue TWICE per rest now.
       * Arcane shield+ - After using Arcane shield, grant it a +1 bonus for the 1 minute duration.
       * Battle arcana+ - You can now spend up to 4 MP for battle arcana, and you regain 1 extra MP every short rest.
-      * Dispel energy+ -Can be cast as a reaction or action for 1 extra MP or rest dice to expand the area to up to a 60 ft sphere originating from the caster. The caster can do so to stabilize collapsing structures, soften cave-ins, and prevent all fire damage in the area until the start of the casters turn. During the casters turn, the caster can choose to continue the effect by paying the MP or rest dice cost again.
+      * Dispel energy+ - Can be cast as a reaction or action for 1 extra MP or rest dice to expand the area to up to a 60 ft sphere originating from the caster. The caster can do so to stabilize collapsing structures, soften cave-ins, and prevent all fire damage in the area until the start of the casters turn. During the casters turn, the caster can choose to continue the effect by paying the MP or rest dice cost again.
       * Force counterspell+ - Reduce the MP cost of force counterspell by 1, and gain a +1 bonus to arcana checks.
       * Magebow+ - The enhanced attack also gains a +1 bonus that remains on the item for the following minute. The range increments of the attack are doubled.
       * Mana-burn+ - You can spend 1 MP, 1 rest die, 1d2 fatigue, or 1 mana potion to immediately take an action. You can do so once per rest safely. Further attempts have a DC 18 constitution save with a +2 to dc per attempt. Failure results in losing 1d10 HP instead. DC reduced by 2 if using mana potion.
@@ -676,6 +676,38 @@ entries:
   - heading: Siphon arcana
     body: At 8th sorcerer level you can spend MP to use overcharge, spending 3MP per rest dice cost.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/graymage
+  choice_layouts:
+  - feature: Warmage method
+    groups:
+    - label: Choose features
+      countByLevel:
+      - {level: 5, count: 1}
+      - {level: 6, count: 3}
+      - {level: 7, count: 4}
+      - {level: 8, count: 5}
+  - feature: Improved warmage method
+    groups:
+    - label: Current upgrades
+      bullets: true
+      automaticFrom:
+        feature: Warmage method
+        group: Choose features
+      matches:
+        Aura-consumption+: Aura-consumption
+        Arcane Armor+: Arcane armor
+        Arcane blade+: Arcane blade
+        Arcane blink+: Arcane blink
+        Arcane constitution conditioning+: Arcane constitution conditioning
+        Arcane shield+: Arcane shield
+        Battle arcana+: Battle arcana
+        Dispel energy+: Dispel energy
+        Force counterspell+: Force counterspell
+        Magebow+: Magebow
+        Mana-burn+: Mana-burn
+        Runes of protection+: Runes of protection
+        Spellsword casting+: Spellsword casting
+        Warmage channeling+: Warmage channeling
+        Smith-mage+: Smith-mage
   automation_rules:
   - feature: Power training
     level: 6
@@ -967,7 +999,24 @@ entries:
       * BLINK - Blink to a stable location of choice within 40 ft.
       * BOLT - Cause a lightning bolt to arc from you to a target creature within 60 ft, forcing them to make a (DC 12 + prof + your charisma bonus) dex save, taking 6d6 lightning damage on a failure, and half on a success, while also being stunned for one round on a critical failure.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/evoker
+  choice_layouts:
+  - feature: Wildmage traits III
+    groups:
+    - label: Choose features
+      count: 1
+      options:
+      - name: '1 extra: Wild traits'
   automation_rules:
+  - feature: Wildmage traits III
+    level: 8
+    group: Choose features
+    option: '1 extra: Wild traits'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Wild traits
+          group: Choose features
+        count: 1
   - feature: Wild traits II
     level: 6
     mechanics:
@@ -1207,6 +1256,34 @@ entries:
   - heading: Sorcerer Prince
     body: At 12th sorcerer level, your spells no longer require concentration. If a spell’s duration depends solely
       on you maintaining concentration, then they become indefinite until you choose to dispel them.
+  choice_layouts:
+  - feature: Maturated sorcerer traits
+    groups:
+    - label: Current upgrades
+      bullets: true
+      automaticFrom:
+        feature: Innate magic
+        group: Choose features
+        entry: [classes, Base class, Sorcerer]
+      matches:
+        Arcane dreams: Arcane dreams
+        Arcane intuition: Arcane intuition
+        Blood-infused: Blood-infused
+        Determination: Determination
+        Elder blood: Elder blood
+        Elemental soul: Elemental soul
+        Mana-symbiosis: Mana-symbiosis
+        Odd aura: Odd aura
+        Serpentine blood: Serpentine blood
+        Arcane ascension: Arcane ascension
+  - feature: Elite sorcerer traits
+    groups:
+    - label: Choose features
+      count: 1
+      bullets: true
+    - label: Special cantrip upgrades
+      count: 2
+      nestedUnder: {group: Choose features, option: Cantrip mastery}
   automation_rules:
   - feature: Maturated sorcerer traits
     level: 9

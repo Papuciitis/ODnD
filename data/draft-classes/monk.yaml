@@ -578,6 +578,11 @@ entries:
       * Harmonic speed - You can spend 2 Ki to gain an extra turn, either as a free action if done at the end of your turn, or as a reaction if done outside your turn order. This can only be done once per round.
       * Ki boost - You can spend 2 Ki to double the damage of an attack or ability you use.
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/ascendant
+  choice_layouts:
+  - feature: KI powers
+    groups:
+    - label: Choose features
+      asiAlternative: 2
   automation_rules:
   - feature: Ki powers II
     level: 5
@@ -654,6 +659,21 @@ entries:
       * If it has an area effect, that area is doubled.
       * Increase its duration or a duration within the spell by 1 unit (turn, round, minute, hour, day, or year.)
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/sensei
+  choice_layouts:
+  - feature: Finished path
+    groups:
+    - label: Current upgrades
+      bullets: true
+      automaticFrom:
+        feature: Higher path
+        group: Choose features
+      matches:
+        Aether-step -> Aether-walk: Aether-step
+        Ascended form -> Perfected form: Ascended form
+        Awakened to magic -> Magical lucidity: Awakened to magic
+        Mastered flow -> Perfected flow: Mastered flow
+        Immense soul -> Greater soul: Immense soul
+        Psychic aura -> Psychic domain: Psychic aura
   automation_rules:
   - feature: Higher form
     level: 8
@@ -900,7 +920,37 @@ entries:
       Your maximum rest dice are increased by 2.
 
       Your maximum death save slots are increased by 3.
+  choice_layouts:
+  - feature: Delve further
+    groups:
+    - label: Upgrade list
+      count: 1
+      options:
+      - name: '1 extra: Pursuant of the ways'
+      - name: '1 extra: Monk training'
   automation_rules:
+  - feature: Delve further
+    level: 11
+    group: Upgrade list
+    option: '1 extra: Pursuant of the ways'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Pursuant of the ways
+          group: Choose features
+          entry: [classes, Base class, Monk]
+        count: 1
+  - feature: Delve further
+    level: 11
+    group: Upgrade list
+    option: '1 extra: Monk training'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Monk training
+          group: Choose features
+          entry: [classes, Base class, Monk]
+        count: 1
   - feature: Immortal master
     level: 12
     mechanics:

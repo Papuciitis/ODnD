@@ -55,6 +55,7 @@ def compile_groups(field, own_entry, locate, owners):
                        "ownerKind": "archetype" if owner.get("className") else "class" if "features" in owner else "race",
                        "level": feature.get("level", 1), "options": deepcopy(group["options"]),
                        "details": feature.get("details", ""),
+                       **{key: deepcopy(group[key]) for key in ("requiresChoice", "pairedSet") if key in group},
                        **({"classId": owner["id"]} if "features" in owner and not owner.get("className") else {}),
                        **({"className": owner["className"]} if owner.get("className") else {})})
     field["groups"] = result

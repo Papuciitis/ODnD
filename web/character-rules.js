@@ -7,6 +7,10 @@
   const unique = values => [...new Set(values)];
   const mod = value => State.abilityModifier(value);
   const numeric = value => typeof value === "number" && Number.isFinite(value) ? value : 0;
+  const pairComplete = (groups, set) => {
+    const pair = [...groups.values()].filter(group => group.pairedSet === set);
+    return pair.length === 2 && pair.every(group => group.selected.length > 0 && group.selected.length >= group.count);
+  };
 
   // Allocate constrained bonus picks independently of click order. When a level
   // adds an ordinary slot, an existing eligible pick can move into its bonus slot.
@@ -18,21 +22,32 @@
     function place(id,visited) {
       const available=slots.map((_,index)=>index).filter(index=>!visited.has(index) && permits(id,index));
       for(const index of available)if(!slots[index]){slots[index]=id;return true;}
-      for(const index of available){visited.add(index);if(place(slots[index],visited)){slots[index]=id;return true;}}
+      for(const index of available){
+        if(group.slotSources?.[index]?.startsWith('route:'))continue;
+        visited.add(index);
+        if(place(slots[index],visited)){slots[index]=id;return true;}
+      }
       return false;
     }
     return place(optionId,new Set())?slots:null;
   }
 
-  function rememberSpellChoices(choices,group,slots=group.selectedSlots) {
-    if(!group.storageSlots || !slots.some(Boolean))return;
-    const values=choices[group.id] ||= [],owners=choices[group.id+'-sources'] ||= [];
+  function rememberChoiceSlots(choices,group,slots=group.selectedSlots) {
+    if(!slots.some(Boolean))return;
+    const values=choices[group.id] ||= [];
+    const owners=group.storageSlots ? (choices[group.id+'-sources'] ||= []) : null;
+    if(owners)for(const [index, previous] of group.sourceSlots.entries()){
+      if(previous>=0 && previous!==group.storageSlots[index])values[previous]='';
+    }
     for(const [index,id] of slots.entries())if(id){
-      const storage=group.storageSlots[index];
+      if(owners && group.bonusSlots[index-group.baseCount]?.autoSelect===id)continue;
+      const storage=group.storageSlots?.[index] ?? index;
       while(values.length<=storage)values.push('');
-      while(owners.length<=storage)owners.push('');
       values[storage]=id;
-      owners[storage]=group.slotSources[index];
+      if(owners){
+        while(owners.length<=storage)owners.push('');
+        owners[storage]=group.slotSources[index];
+      }
     }
   }
 
@@ -131,38 +146,40 @@
       const ancestryBonuses = {...abilityBonuses};
       const definitions = [];
       const asiAlternatives = features.flatMap(feature=>(feature.choices || []).filter(group=>group.asiAlternative).map(group=>({feature,group})));
-      const bonusAlternatives = features.flatMap(feature=>(feature.choices || []).filter(group=>classProgressions.some(owner=>group.bonusAlternative===owner.cls.name)).map(group=>({feature,group})));
+      const bonusAlternatives = features.flatMap(feature=>(feature.choices || []).filter(group=>classProgressions.some(owner=>owner.id===feature.classId && group.bonusAlternative===owner.cls.name)).map(group=>({feature,group})));
+      const appliesAt = (alternative, feature) => feature.classId && alternative.feature.classId===feature.classId &&
+        (alternative.feature.classRequiredLevel ?? alternative.feature.level)<=(feature.classRequiredLevel ?? feature.level);
       for (const feature of [...features]) {
         const parent = feature.parent;
+        const isAsi = /ability.score.improvement/i.test(feature.name);
         let groups=[...(feature.choices || [])];
         if(feature.grantsFeat) groups.push({id:feature.id+':granted-feat',label:'Bonus feat',kind:'feat',count:feature.grantsFeat,options:featOptions});
-        for(const group of [...groups]) for(const option of group.options) if(option.grantsFeat)groups.push({id:group.id+':feat:'+option.id,label:'Bonus feat',kind:'feat',count:option.grantsFeat,options:option.featRestriction==='no-ability-increase'?featOptions.filter(entry=>!globalThis.CharacterFeats?.grantsAbility(entry)):featOptions,requiresChoice:{groupId:group.id,optionId:option.id}});
-        if(/ability.score.improvement/i.test(feature.name) && !groups.some(group=>group.label==='Ability score improvement')) {
+        for(const group of [...groups]) for(const option of group.options) if(option.grantsFeat)groups.push({id:group.id+':feat:'+option.id,label:'Bonus feat',kind:'feat',count:option.grantsFeat,options:option.featRestriction==='no-ability-increase'?featOptions.filter(entry=>!globalThis.CharacterFeats?.grantsAbility(entry)):featOptions,requiresChoice:{groupId:group.id,optionId:option.id},...(group.pairedSet?{requiresPairedSet:group.pairedSet}:{})});
+        if(isAsi && !groups.some(group=>group.label==='Ability score improvement')) {
           const names=globalThis.RulesConfig.abilityNames;
           const options=codes.map(key=>({id:feature.id+':'+key,name:'+2 '+names[key],details:'Increase the base score through this feature.',effects:{abilities:{[key]:2}}}));
           for(let i=0;i<codes.length;i++)for(let j=i+1;j<codes.length;j++)options.push({id:feature.id+':'+codes[i]+':'+codes[j],name:'+1 '+names[codes[i]]+' / +1 '+names[codes[j]],details:'Increase two different scores.',effects:{abilities:{[codes[i]]:1,[codes[j]]:1}}});
           options.push({id:feature.id+':feat',name:'Take a feat',details:'Choose a feat from the list below. Read its requirements and rules before saving.'});
-          for(const alternative of asiAlternatives) if((!alternative.feature.classId || alternative.feature.classId===feature.classId) && (alternative.feature.requiredLevel ?? alternative.feature.level)<=(feature.requiredLevel ?? feature.level)) {
+          for(const alternative of asiAlternatives.filter(item=>appliesAt(item,feature))) {
             options.push({id:feature.id+':instead:'+alternative.group.id,name:`Take ${alternative.group.asiAlternative} ${alternative.feature.name} upgrades`,details:alternative.feature.details,
               choiceGrants:[{groupId:alternative.group.id,count:alternative.group.asiAlternative}]});
           }
           groups=[{id:feature.id+':asi',label:'Ability score improvement',count:1,options},...groups];
         }
-        const optionalSets = unique(groups.map(group=>group.optionalSet).filter(Boolean));
-        if(/ability.score.improvement/i.test(feature.name)) groups=groups.map(group=>{
-          if(group.id===feature.id+':asi' || group.optionalSet) return group;
-          const alternatives=bonusAlternatives.filter(item=>(!item.feature.classId || item.feature.classId===feature.classId) && (item.feature.requiredLevel ?? item.feature.level)<=(feature.requiredLevel ?? feature.level));
+        const optionalSets = new Map(groups.filter(group=>group.optionalSet).map(group=>[group.optionalSet,group.optionalGate]));
+        if(isAsi) groups=groups.map(group=>{
+          if(group.label==='Ability score improvement' || group.kind==='feat' || group.pairedSet) return group;
+          const alternatives=bonusAlternatives.filter(item=>appliesAt(item,feature));
           return {...group,options:[...group.options,...alternatives.map(item=>({id:group.id+':instead:'+item.group.id,name:'Take an extra '+item.feature.name+' upgrade',details:item.feature.details,choiceGrants:[{groupId:item.group.id,count:1}]}))]};
         });
-        for(const set of optionalSets) {
+        for(const [set, {label, option, details}] of optionalSets) {
           const gate={groupId:set+':optional',optionId:set+':accept'};
           groups=groups.map(group=>group.optionalSet===set ? {...group,requiresChoice:gate} : group);
-          groups.unshift({id:gate.groupId,label:'Extra mark and reward (optional)',count:1,optional:true,
-            options:[{id:gate.optionId,name:'Take an extra mark and reward',details:'Choose both a mark and a reward. The mark applies along with its reward.'}]});
+          groups.unshift({id:gate.groupId,label,count:1,optional:true,
+            options:[{id:gate.optionId,name:option,details}]});
         }
         if(groups.some(group=>group.id===feature.id+':asi')) groups.push({id:feature.id+':feat-choice',label:'Feat',kind:'feat',count:1,options:featOptions,
           requiresChoice:{groupId:feature.id+':asi',optionId:feature.id+':feat'}});
-        if(parent==='Occultist'){for(const group of groups)if(/^(?:Extra )?(?:Mark|Reward)$/.test(group.label))group.pairedSet=group.optionalSet || feature.id+':mark-reward-pair';for(const group of groups)if(group.kind==='feat'){const source=groups.find(item=>item.id===group.requiresChoice?.groupId);if(source?.pairedSet)group.requiresPairedSet=source.pairedSet;}}
         for (const sourceGroup of groups) {
           definitions.push({...sourceGroup,parent,...(feature.displayParent?{displayParent:feature.displayParent}:{}),featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level,...(feature.grantedBy?{grantedBy:feature.grantedBy}:{})});
         }
@@ -185,7 +202,7 @@
         };
         for(const grant of coreGrants)borrowGroup(grant.coreGroup,grant.groupId,(featPlan.effects || []).find(item=>item.sourceFeat===grant.source)?.level || 1);
       }
-      let resolved = new Map(), grants = new Map(), grantOrigins = new Map(), signature = '';
+      let resolved = new Map(), grantOrigins = new Map(), signature = '';
       // Choices may grant slots in an earlier feature. Resolve the dependencies
       // before applying effects, so an inactive branch never grants extra slots.
       for(let pass=0;pass<=definitions.length;pass++) {
@@ -194,32 +211,38 @@
           const requirement=sourceGroup.requiresChoice;
           if(requirement && (resolved.get(requirement.groupId)?.selected.filter(id=>id===requirement.optionId).length || 0)<=(requirement.occurrence || 0)) continue;
           if(requirement?.onlyChoice && resolved.get(requirement.groupId)?.selected.some(id=>id!==requirement.optionId))continue;
-          if(sourceGroup.requiresPairedSet){const pair=[...resolved.values()].filter(group=>group.pairedSet===sourceGroup.requiresPairedSet);if(pair.length<2 || pair.some(group=>group.selected.length<group.count))continue;}
-          const baseCount = (sourceGroup.countByLevel?.filter(row=>row.level<=(sourceGroup.classLevel ?? c.level)).at(-1)?.count ?? sourceGroup.count)
-            + (sourceGroup.additionalGrants || []).filter(grant=>grant.requiresChoice?(resolved.get(grant.requiresChoice.groupId)?.selected.filter(id=>id===grant.requiresChoice.optionId).length || 0)>(grant.requiresChoice.occurrence || 0):activeFeatures.has(grant.featureId)).reduce((total,grant)=>total+(grant.countByLevel?.filter(row=>row.level<=(sourceGroup.classLevel ?? c.level)).at(-1)?.count ?? grant.count),0)
-            + (grants.get(sourceGroup.id) || 0);
+          if(sourceGroup.requiresPairedSet && !pairComplete(resolved,sourceGroup.requiresPairedSet))continue;
+          const inherited = grantOrigins.get(sourceGroup.id) || [];
+          const nativeCount = (sourceGroup.countByLevel?.filter(row=>row.level<=(sourceGroup.classLevel ?? c.level)).at(-1)?.count ?? sourceGroup.count)
+            + (sourceGroup.additionalGrants || []).filter(grant=>grant.requiresChoice?(resolved.get(grant.requiresChoice.groupId)?.selected.filter(id=>id===grant.requiresChoice.optionId).length || 0)>(grant.requiresChoice.occurrence || 0):activeFeatures.has(grant.featureId)).reduce((total,grant)=>total+(grant.countByLevel?.filter(row=>row.level<=(sourceGroup.classLevel ?? c.level)).at(-1)?.count ?? grant.count),0);
+          const baseCount = nativeCount + inherited.length;
           const extra=(featPlan.grants || []).filter(grant=>grant.groupId===sourceGroup.id),limits=extra.flatMap(grant=>Array.from({length:grant.count},()=>grant));
           const gated=sourceGroup.requiresChoice && resolved.get(sourceGroup.requiresChoice.groupId),gateIndex=gated?.selectedSlots.indexOf(sourceGroup.requiresChoice.optionId),gateSource=gateIndex>=gated?.baseCount?gated.bonusSlots[gateIndex-gated.baseCount]?.source:'',gateLevel=(featPlan.effects || []).find(item=>item.sourceFeat===gateSource)?.level || 1;
           const automatic=sourceGroup.automatic?sourceGroup.options.filter(option=>!option.requiresChoice || resolved.get(option.requiresChoice.groupId)?.selected.includes(option.requiresChoice.optionId)).map(option=>option.id):null;
           const count=automatic?.length ?? Math.min(sourceGroup.maxCount ?? Infinity,baseCount+limits.length),group={...sourceGroup,level:Math.max(sourceGroup.level || 1,gateLevel),count,bonusSlots:limits,baseCount,options:sourceGroup.options.map(option=>({...option,repeatLimit:option.repeatLimitByLevel?.filter(row=>row.level<=(sourceGroup.classLevel ?? c.level)).at(-1)?.count ?? option.repeatLimit}))};
-          const nativeCount=baseCount-(grants.get(group.id) || 0),inherited=grantOrigins.get(group.id) || [];
           const originAt=(index,id,storage)=>{
             if(index<nativeCount)return {level:group.slotLevels?.[index] ?? group.level,source:''};
-            if(index<baseCount){const origin=inherited[index-nativeCount] || {level:group.level,source:''};return {...origin,level:Math.max(group.borrowed?1:group.level,origin.level)};}
+            if(index<baseCount){const {origin}=inherited[index-nativeCount];return {...origin,level:Math.max(group.borrowed?1:group.level,origin.level)};}
             const limit=limits[index-baseCount],source=limit?.source || '',level=(featPlan.effects || []).find(item=>item.sourceFeat===source)?.level || 1;
             return {level:limit?.coreGroup?level:Math.max(group.level,level),source,...(limit?.autoSelect===id&&storage<0?{owner:[source,limit.choiceKey || '',limit.choiceSlot ?? 0]}:{})};
           };
-          // Unrestricted spell picks stay with their milestone or granting slot.
+          // Key route picks by the current granting selection so another grant
+          // cannot use them when their own source closes.
+          const keyedSpells=group.spellEntryId && limits.every(limit=>!limit.allowed && !limit.autoSelect);
+          const keyedRoutes=!automatic && !group.spellEntryId && (inherited.length || build.choices[group.id+'-sources']?.some(Boolean));
           const occurrences=new Map();
-          const spellSlots=group.spellEntryId && limits.every(limit=>!limit.allowed && !limit.autoSelect)
-            ? Array.from({length:count},(_,index)=>{
-              const origin=originAt(index);
-              const owner=index<nativeCount?'level:'+origin.level:'grant:'+(limits[index-baseCount]?.slotOwner || origin.source);
-              const occurrence=occurrences.get(owner) || 0;
-              occurrences.set(owner,occurrence+1);
-              return {origin,key:owner+':'+occurrence};
-            }).sort((a,b)=>a.origin.level-b.origin.level) : null;
-          const slotSources=spellSlots?.map(slot=>slot.key);
+          const keyedSlots=keyedSpells || keyedRoutes ? Array.from({length:count},(_,index)=>{
+            const origin=originAt(index), limit=limits[index-baseCount];
+            let owner;
+            if(index<nativeCount)owner=keyedSpells?'level:'+origin.level:'native:'+index;
+            else if(index<baseCount)owner='route:'+inherited[index-nativeCount].key;
+            else owner='grant:'+(limit.slotOwner || (keyedSpells ? origin.source : JSON.stringify([origin.source,limit.choiceKey,limit.choiceSlot])));
+            const occurrence=occurrences.get(owner) || 0;
+            occurrences.set(owner,occurrence+1);
+            return {origin,key:owner+':'+occurrence};
+          }) : null;
+          if(keyedSpells)keyedSlots.sort((a,b)=>a.origin.level-b.origin.level);
+          const slotSources=keyedSlots?.map(slot=>slot.key);
           const storageSlots=slotSources && State.choiceStorage(build.choices || {},slotSources,group.id);
           const saved=automatic || build.choices?.[group.id] || [];
           const stored=storageSlots?storageSlots.map(index=>saved[index] || ''):saved.slice(0,count),counts=new Map();
@@ -244,7 +267,7 @@
             if(selectedSlots[slot])misplaced.push(selectedSlots[slot]);
             selectedSlots[slot]=option.id;reserved.add(slot);
           }
-          for(const id of misplaced){const option=group.options.find(option=>option.id===id);if(selectedSlots.filter(value=>value===id).length>=(option.repeatLimit || 1))continue;const placed=placeChoice({...group,selectedSlots},id);if(placed)selectedSlots=placed;}
+          for(const id of misplaced){const option=group.options.find(option=>option.id===id);if(selectedSlots.filter(value=>value===id).length>=(option.repeatLimit || 1))continue;const placed=placeChoice({...group,selectedSlots,slotSources},id);if(placed)selectedSlots=placed;}
           // A tree can be chosen in either slot order, but every selected node
           // must retain its entire prerequisite chain. Imported saves use this
           // same validation, without deleting choices which are now inactive.
@@ -266,36 +289,53 @@
             }
           } while(restored);
           const selected = selectedSlots.filter(Boolean);
-          const origins=new Map();
-          if(!storageSlots)for(const [index,id] of saved.entries()){const indices=origins.get(id) || [];indices.push(index);origins.set(id,indices);}
-          const sourceSlots=selectedSlots.map((id,index)=>id?storageSlots?.[index] ?? origins.get(id)?.shift() ?? -1:-1);
-          const slotOrigins=spellSlots ? spellSlots.map(slot=>slot.origin) : selectedSlots.map((id,index)=>originAt(index,id,sourceSlots[index]));
-          const options=group.options.map(option=>({...option,unavailableReason:[...(option.requires || []).filter(id=>!selected.includes(id)).map(id=>'Requires '+(group.options.find(item=>item.id===id)?.name || 'an earlier choice')),...(option.requiresChoice && !resolved.get(option.requiresChoice.groupId)?.selected.includes(option.requiresChoice.optionId)?['Requires '+(definitions.find(group=>group.id===option.requiresChoice.groupId)?.options.find(item=>item.id===option.requiresChoice.optionId)?.name || 'an earlier choice')]:[]),...(!group.automatic && limits.some(limit=>limit.allowed) && selected.length<count && !placeChoice({...group,selectedSlots},option.id)?['This extra selection must be an upgrade from its chosen list.']:[])].join('; ')}));
+          const sourceSlots=selectedSlots.map((id,index)=>id && storageSlots && saved[storageSlots[index]]===id ? storageSlots[index] : -1);
+          const usedStorage=new Set(sourceSlots), origins=new Map();
+          for(const index of storageSlots || saved.keys()){
+            const id=saved[index];
+            if(!id || usedStorage.has(index))continue;
+            const indices=origins.get(id) || [];
+            indices.push(index);origins.set(id,indices);
+          }
+          for(const [index,id] of selectedSlots.entries()){
+            if(!id || sourceSlots[index]>=0 || storageSlots && limits[index-baseCount]?.autoSelect===id)continue;
+            sourceSlots[index]=origins.get(id)?.shift() ?? -1;
+          }
+          const slotOrigins=keyedSpells ? keyedSlots.map(slot=>slot.origin) : selectedSlots.map((id,index)=>originAt(index,id,sourceSlots[index]));
+          const options=group.options.map(option=>({...option,unavailableReason:[...(option.requires || []).filter(id=>!selected.includes(id)).map(id=>'Requires '+(group.options.find(item=>item.id===id)?.name || 'an earlier choice')),...(option.requiresChoice && !resolved.get(option.requiresChoice.groupId)?.selected.includes(option.requiresChoice.optionId)?['Requires '+(definitions.find(group=>group.id===option.requiresChoice.groupId)?.options.find(item=>item.id===option.requiresChoice.optionId)?.name || 'an earlier choice')]:[]),...(!group.automatic && limits.some(limit=>limit.allowed) && selected.length<count && !placeChoice({...group,selectedSlots,slotSources},option.id)?['This extra selection must be an upgrade from its chosen list.']:[])].join('; ')}));
           next.set(group.id,{...group,options,selected,selectedSlots,sourceSlots,slotOrigins,
             ...(storageSlots?{slotSources,storageSlots}:{}),
             invalid:stored.some((id,index)=>id && !sourceSlots.includes(storageSlots?.[index] ?? index))});
         }
-        const nextSignature=JSON.stringify([...next].map(([id,group])=>[id,group.count,group.selectedSlots,group.slotOrigins]));
+        const nextSignature=JSON.stringify([...next].map(([id,group])=>[id,group.count,group.selectedSlots,group.slotOrigins,group.slotSources]));
         resolved=next;
         if(nextSignature===signature) break;
         signature=nextSignature;
-        grants=new Map();grantOrigins=new Map();
-        for(const group of resolved.values()) for(const [slot,id] of group.selectedSlots.entries()) {
-          if(!id)continue;
-          for(const grant of group.options.find(option=>option.id===id).choiceGrants || []){
-            const count=grant.countByLevel?.filter(row=>row.level<=(group.classLevel ?? c.level)).at(-1)?.count ?? grant.count;
-            grants.set(grant.groupId,(grants.get(grant.groupId) || 0)+count);
-            grantOrigins.set(grant.groupId,[...grantOrigins.get(grant.groupId) || [],...Array.from({length:count},()=>group.slotOrigins[slot])]);
+        grantOrigins=new Map();
+        for(const group of resolved.values()) {
+          if(group.pairedSet && !pairComplete(resolved,group.pairedSet))continue;
+          for(const [slot,id] of group.selectedSlots.entries()) {
+            if(!id)continue;
+            for(const grant of group.options.find(option=>option.id===id).choiceGrants || []){
+              const count=grant.countByLevel?.filter(row=>row.level<=(group.classLevel ?? c.level)).at(-1)?.count ?? grant.count;
+              const {level, source}=group.slotOrigins[slot];
+              const limit=group.bonusSlots[slot-group.baseCount];
+              const coordinate=limit?.autoSelect===id
+                ? JSON.stringify([limit.source, limit.choiceKey || '', limit.choiceSlot ?? 0])
+                : group.slotSources?.[slot] ?? (group.automatic ? 0 : group.sourceSlots[slot]);
+              const key=JSON.stringify([group.id,id])+':'+coordinate;
+              const origin={level,source};
+              grantOrigins.set(grant.groupId,[...grantOrigins.get(grant.groupId) || [],...Array.from({length:count},()=>({origin,key}))]);
+            }
           }
         }
       }
-      for(const group of resolved.values())if(group.pairedSet)group.pairComplete=[...resolved.values()].filter(other=>other.pairedSet===group.pairedSet).every(other=>other.selected.length>=other.count);
+      for(const group of resolved.values())if(group.pairedSet)group.pairComplete=pairComplete(resolved,group.pairedSet);
       for(const group of resolved.values()) {
           choices.push(group);
           if (!group.optional && group.selected.length<group.count) warnings.push(`${group.parent}: choose ${group.count} for ${group.label}.`);
           if(group.invalid) warnings.push(`${group.parent}: review unavailable or repeated selections for ${group.label}.`);
-          const siblings=group.optionalSet ? [...resolved.values()].filter(item=>item.optionalSet===group.optionalSet) : [];
-          if(group.pairComplete===false || siblings.some(item=>item.selected.length<item.count)) continue;
+          if(group.pairComplete===false) continue;
           for (const [slot,id] of group.selectedSlots.entries()) {
             if(!id)continue;const {source='',level=group.level || 1}=group.slotOrigins?.[slot] || {};
             const option = group.options.find(o=>o.id===id);
@@ -488,7 +528,7 @@
       result.spellProgressions=(metadata.spellProgressions || []).filter(profile=>features.some(feature=>feature.spellEntryId===profile.entryId)).map(profile=>({...profile,count:choices.find(group=>group.spellEntryId===profile.entryId)?.count || 0,selected:choices.find(group=>group.spellEntryId===profile.entryId)?.selected || [],active:profile.automatic.map(rule=>({...rule,activeLevels:rule.levels.filter(level=>level<=c.level)})).filter(rule=>rule.activeLevels.length)}));
       result.progressionNotes=[];
       for(const feature of features)for(const note of feature.levelNotes || [])if(note.levels.some(level=>level<=(feature.classLevel ?? c.level)))result.progressionNotes.push({name:feature.parent+': '+feature.name,...note});
-      for(const group of choices.filter(group=>group.kind!=='feat'))for(const option of group.options.filter(option=>group.selected.includes(option.id)))for(const note of option.levelNotes || [])if(note.levels.some(level=>level<=(group.classLevel ?? c.level)))result.progressionNotes.push({name:group.parent+': '+option.name,...note});
+      for(const group of choices.filter(group=>group.kind!=='feat' && group.pairComplete!==false))for(const option of group.options.filter(option=>group.selected.includes(option.id)))for(const note of option.levelNotes || [])if(note.levels.some(level=>level<=(group.classLevel ?? c.level)))result.progressionNotes.push({name:group.parent+': '+option.name,...note});
       return result;
     }
 
@@ -508,7 +548,7 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
       const d=derive(c);
       const missingHP=c.resources.hp.max-c.resources.hp.current;
       globalThis.CharacterFeats?.recordUpgradeSources?.(c,d);
-      for(const group of d.choices)rememberSpellChoices(c.build.choices,group);
+      for(const group of d.choices)if(group.storageSlots)rememberChoiceSlots(c.build.choices,group);
       c.resources.hp.max=d.hpMaximum;c.resources.hp.current=Math.max(0,d.hpMaximum-missingHP);
       c.resources.block.max=Math.max(0,d.blockMaximum);c.resources.block.current=Math.min(c.resources.block.current,c.resources.block.max);
       if(d.restPools.length)State.syncRestDice(c,d.restPools);else{c.restDice.max=d.restMaximum;c.restDice.current=Math.min(c.restDice.current,c.restDice.max);}
@@ -572,7 +612,7 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
     function fatiguePenalty(input,rollDie=sides=>Math.floor(Math.random()*sides)+1) {
       return globalThis.RulesConfig.fatiguePenalty(input.build?.health?.fatigue || 0,rollDie);
     }
-    return Object.freeze({metadata,catalog,derive,enable,reconcile,damage,heal,rest,startCombat,endCombat,fatiguePenalty,placeChoice,rememberSpellChoices});
+    return Object.freeze({metadata,catalog,derive,enable,reconcile,damage,heal,rest,startCombat,endCombat,fatiguePenalty,placeChoice,rememberChoiceSlots});
   }
   globalThis.CharacterRules=Object.freeze({create,skillAbilities,placeChoice});
 })();

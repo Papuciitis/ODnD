@@ -26,6 +26,8 @@ class_mechanics:
 
 This is a format example. Referenced headings must match the class's source tables. No `character-classes.yaml` or registration step is needed.
 
+For native list counts, prerequisites, nested options and optional pairs, use the local [class-list layout fields](character-choice-layouts.md). Those annotations work on base classes and archetypes without a separate class profile or name handler.
+
 ## Archetype starting level
 
 An archetype can declare `minimum_level` directly in its entry when its starting level differs from its first feature. Martial artist, for example, has `minimum_level: 4` because Monk offers it at level 4; Martial techniques still unlocks at Monk 5. This field controls eligibility, not feature timing. Without it, the compiler uses the earliest explicit feature level or the parent class's earliest archetype slot.
