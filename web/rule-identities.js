@@ -110,9 +110,10 @@
           if(!field || field.type==='text' || ['ability','skill'].includes(field.type))return value;
           const one=item=>{
             if(typeof item!=='string')return item;
+            if(field.type==='owned-target' && item.startsWith('custom:'))return item;
             const next=reference(item);
             if(ledger)return field.slotSources?.includes(next)?next:item;
-            return ['spell','upgrade-target'].includes(field.type) || field.options?.some(option=>option.id===next)?next:item;
+            return ['spell','hex','owned-target','upgrade-target'].includes(field.type) || field.options?.some(option=>option.id===next)?next:item;
           };
           return Array.isArray(value)?value.map(one):one(value);
         },'follow-up choices',false,fieldKey);

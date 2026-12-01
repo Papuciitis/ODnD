@@ -174,3 +174,10 @@ Entries still requiring a complete design decision:
 
 - Fatigue's source provides penalties at levels 1-5 and 8-10 but omits levels 6 and 7. Preserved that gap in the new shared declarations and reader/sheet explanations; an author ruling is still needed for those levels.
 - Overdraw's interaction with normal ability damage remains unresolved. The existing Strength-based sheet fallback and manual override are retained and labeled; moving its ability parameter into data does not resolve the underlying stacking question. Other condition effects such as Chilled's physical-check modifier still require a supported operation before automation.
+
+## 2026-12-01 - Hex upgrade history and targeted feat boundaries
+
+- The shared hex rule upgrades known hexes whenever a feat is gained, but old class/manual spell saves do not consistently record acquisition history. It also does not specify whether hexes learned through that same feat receive its upgrade. Keep this entitlement manual rather than multiplying current feat and hex counts. A future automatic policy needs same-event timing and explicit ownership for unknown historical entitlements.
+- Hex tier gates currently use the non-chronological known-spell view. Mutually dependent imported tier picks can remain inactive with the existing stability warning. Resolving earlier/later or same-level learning order requires acquisition provenance; no retroactive ordering was invented in this migration.
+- Offensive magic begins by allowing a spell or cantrip, while its effect sentences refer to a cantrip. Preserve the existing spell-and-cantrip scope until the author confirms whether leveled spells qualify.
+- Toxomancy's extra-damage sentence says one known spell or cantrip, while the existing control offers damaging targets. The migration preserves that narrower control; the author should clarify whether a non-damaging spell can acquire this damage effect. Its broader poison-to-acid conversion remains manual.

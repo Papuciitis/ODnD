@@ -127,6 +127,17 @@ test('unknown and inactive feat answers and locks remain literal even when they 
   assert.deepEqual(plain(output.build.featChoices.unknown.grudge),[alias]);assert.deepEqual(plain(output.build.featChoices.unknown.removed),[alias]);assert.equal(output.build.choiceLocks.unknown.grudge,alias);
 });
 
+test('inactive declared hex and owned-target answers resolve aliases while custom and literal answers stay intact',()=>{
+  const c=boot(),oldHex='["spells","Minor hexes","Old hex"]',hex='["spells","Minor hexes","New hex"]',oldOption='["old-feature-option"]',option='["new-feature-option"]';
+  const metadata={identities:{aliases:{[oldHex]:hex,[oldOption]:option}},automation:{sources:{inactive:{choices:[
+    {key:'hex-Minor',type:'hex'},{key:'target',type:'owned-target'},{key:'custom',type:'owned-target'},
+    {key:'journal',type:'text'},{key:'history',type:'select',options:[{id:'0',name:'Zero'}]}]}}}};
+  const saved={build:{featChoices:{inactive:{'hex-Minor':[oldHex],target:[oldOption],custom:['custom:'+oldOption],journal:[oldHex],history:[oldHex]}}}};
+  const values=c.RuleIdentity.create(metadata,[]).normalize(saved).build.featChoices.inactive;
+  assert.deepEqual(plain(values['hex-Minor']),[hex]);assert.deepEqual(plain(values.target),[option]);
+  assert.deepEqual(plain(values.custom),['custom:'+oldOption]);assert.deepEqual(plain(values.journal),[oldHex]);assert.deepEqual(plain(values.history),[oldHex]);
+});
+
 test('runtime field specifications normalize known legacy spell picks while preserving unknown text',()=>{
   const c=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
   const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),data=require('./helpers/catalog.cjs')();

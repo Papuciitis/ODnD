@@ -4,6 +4,8 @@ New feats, backgrounds, ancestry traits, classes and archetypes can declare supp
 
 The declaration is separate from the readable rule. Keep the rule's costs, triggers, exceptions and examples in its description. A declaration automates only the supported operations it explicitly lists; it does not infer mechanics from new prose.
 
+Hex bundles, historical sacrifices, owned targets and per-target modifiers are described in [Selected targets and sacrifices](character-selected-targets.md).
+
 ## Where declarations go
 
 For a new feat or background, add `automation:` beside `description:` in its existing entry. For a class, archetype or race, a root declaration creates an automatic feature at the owner's starting level; `label` names that feature. Use conditions and level counts for later changes.
@@ -72,10 +74,11 @@ automation:
 | --- | --- |
 | `key` | Permanent storage key within the granting source. |
 | `label` | Player-facing prompt. |
-| `type` | `select`, `text`, `ability`, `skill`, `spell`, `upgrade-target`, `weapon-group`, or `derived-count`. |
+| `type` | `select`, `text`, `ability`, `skill`, `spell`, `hex`, `owned-target`, `upgrade-target`, `weapon-group`, or `derived-count`. |
 | `count` | Base picks; defaults to 1. Zero allows a list unlocked by another grant. |
 | `countByLevel` | Ascending `{level, count}` steps that replace the base count. |
-| `countFrom` | Uses the active numeric value of a `derived-count` field instead of a separate count. |
+| `countFrom` | Uses a `derived-count` key or a recorded numeric selection expression instead of a separate count; see the selected-target guide. |
+| `countByChoice` | Reads a fixed single selection through `{choice, counts, default}`; see the selected-target guide. |
 | `excludeChoices` | Excludes active answers from the named fields; dependencies are sorted before selection. |
 | `satisfiedBy` | A fully answered named alternative can satisfy this field's completion requirement. |
 | `levelBasis` | `source` (default: owning class level for class/archetype features) or `character`. |
@@ -113,7 +116,7 @@ Casting abilities can use a fixed `ability: int`, `abilityMaximum: [int, wis, ch
 
 ## Conditions and prerequisites
 
-Conditions support `all`, `any`, `not`, `{choice, includes}`, `{level, basis}`, `{ability, minimum}`, `{skill, rank}`, and `{class, level}`. A choice condition only reads active selections. Unknown parent keys and explicit option IDs fail validation. Field dependencies are ordered automatically; circular dependencies are rejected.
+Conditions support `all`, `any`, `not`, `{choice, includes}`, `{choice, minimumSelected}`, `{level, basis}`, `{ability, minimum}`, `{skill, rank}`, and `{class, level}`. Owned-target predicates and known-hex count differences are described in the selected-target guide. Select options can have their own `when`. A choice condition only reads active selections. Unknown parent keys and explicit option IDs fail validation. Field dependencies are ordered automatically; circular dependencies are rejected.
 
 `prerequisites` uses the same condition format, except it cannot depend on the source's own answers. Feat prerequisites are checked at the level the feat was granted, using the existing chronological ability and training checks. Existing prose `requirements` also apply. Other automated sources with unmet prerequisites do not apply their declared effects or grants. For repeatable feat tiers, `repeatRequirements` retains the existing supported textual prerequisite syntax.
 

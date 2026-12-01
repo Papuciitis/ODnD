@@ -47,9 +47,9 @@
   }
   const abilityChoices={
     'Extra combat art':codes,'Extra fighting skills':codes,'Extra insight':codes,'Extra occult casting':codes,'Extra Ranger training':codes,'Extra tricks of the trade':codes,
-    'Hex casting':codes,'Lunge':physical,'Meta-break: Longer':codes,'Meta-break: More uses':codes,'Meta-break: Greater chance':codes,
-    'Oathbound':codes,'Offensive magic':mental,'Second wind +':codes,'Seize the day':codes,'Wand training':['int','dex'],
-    'Elven power':mental,'Extra cantrip upgrade':codes,'Great determination':codes,'Hand to hand combat':physical,'Heavy wielding':['str','con'],
+    'Lunge':physical,
+    'Oathbound':codes,'Second wind +':codes,'Seize the day':codes,'Wand training':['int','dex'],
+    'Elven power':mental,'Great determination':codes,'Hand to hand combat':physical,'Heavy wielding':['str','con'],
     'Mixed elemental descendant':codes,'High metabolism':['str','cha','con'],'Skilled':codes
   };
   const fixedAbilities={
@@ -57,7 +57,7 @@
     'Swift':{dex:1},'Twitch reflexes':{dex:1},'Rhetoric':{cha:1},'Battle scars':{con:1},'Odd bloodtype':{con:1},'Power attack':{str:1},'Brute force':{str:1},'Small infiltrator':{dex:1},'Farsight':{wis:1}
   };
   function grantsAbility(entry) {
-    if(entry.automation){const rule=entry.automation,positive=changes=>Object.values(changes || {}).some(amount=>amount>0);return rule.abilityIncrease ?? (!!rule.effects?.some(effect=>effect.target==='abilities' && (effect.amount ?? 1)>0 || positive(effect.add?.abilities)) || !!rule.choices?.some(field=>field.options?.some(option=>positive(option.effects?.abilities))));}
+    if(entry.automation && (globalThis.CharacterAutomation?.hasMechanics(entry.automation) ?? true)){const rule=entry.automation,positive=changes=>Object.values(changes || {}).some(amount=>amount>0);return rule.abilityIncrease ?? (!!rule.effects?.some(effect=>effect.target==='abilities' && (effect.amount ?? 1)>0 || positive(effect.add?.abilities)) || !!rule.choices?.some(field=>field.options?.some(option=>positive(option.effects?.abilities))));}
     if(entry.name==='Bowmanship')return false;
     if(abilityChoices[entry.name] || fixedAbilities[entry.name] || ['Symbiosis','Retrain'].includes(entry.name))return true;
     const raw=entry.details?.description || '';
@@ -74,22 +74,6 @@
     if(entry.name==='Armor proficiency'){const raw=derived?.baseProficiencies?.armor || derived?.proficiencies?.armor || '',rank=/all armou?r|heavy armou?r/i.test(raw)?3:/medium armou?r/i.test(raw)?2:/light armou?r/i.test(raw)?1:0,target=Math.min(3,rank+taken);return 'Strength '+(target===3?12:12+target);}
     const thresholds={'Bowmanship':[14,18,22],'Eviscerate':[16,18]};
     return thresholds[entry.name]?'Dexterity '+thresholds[entry.name][Math.min(taken,thresholds[entry.name].length-1)]:'';
-  }
-  function sources(ctx,exclude='') {
-    const found=[];
-    for(const feature of ctx.d.features || []) {
-      if(feature.id===exclude)continue;
-      if(feature.parent==='Feat' && /Meta-break:|More upgrades/.test(feature.name))continue;
-      if(!(ctx.d.choices || []).some(group=>group.kind!=='feat' && group.featureId===feature.id))found.push(option(feature.id,feature.parent+': '+feature.name,prose(feature.details)));
-    }
-    for(const group of ctx.d.choices || [])if(group.kind!=='feat')for(const id of group.selected) {
-      const item=group.options.find(item=>item.id===id);if(item)found.push(option(item.id,group.parent+': '+item.name,prose(item.ownDetails ?? item.details)));
-    }
-    for(const row of ctx.knownSpellRows || ctx.c.spells || []) {
-      const entry=ctx.spells.find(entry=>idOf(entry)===row.entryId);if(entry)found.push(option(row.entryId,'Spell: '+entry.name,prose(entry.details)));
-    }
-    for(const item of ctx.c.features || [])found.push(option('custom:'+item.id,item.name,prose(item.notes || item.details)));
-    return found;
   }
   function upgradeTargets(ctx,exclude='') {
     const targets=[];
@@ -178,33 +162,11 @@
     const ability=(allowed=abilityChoices[feat.name])=>{if(allowed)add('ability','Ability score +1',allowed.map(code=>option(code,abilityNames[code])));};
     const pickSpell=(key,label,level,traditions=globalThis.RulesConfig.traditionIds,count=1,extra=()=>true)=>add(key,label,ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level===level && traditions.includes(info.tradition) && extra(entry);}).map(entry=>option(idOf(entry),entry.name,prose(entry.details))).sort((a,b)=>a.name.localeCompare(b.name)),count);
     const knownSpells=ctx.spells.filter(entry=>ctx.knownSpellRows.some(row=>row.entryId===idOf(entry)));
-    const ownSources=sources(ctx,feat.id);
-    if(feat.name==='Hex casting') {
-      const info=knownSpells.filter(entry=>!ctx.knownSpellRows.some(row=>row.entryId===idOf(entry) && row.featSource===feat.id)).map(entry=>entry.group),minor=info.filter(group=>group==='Minor hexes').length,major=info.filter(group=>group==='Major hexes').length,greater=info.filter(group=>group==='Greater hexes').length;
-      const bundles=[['minor2','Two minor hexes'],['minor-ability','One minor hex and +1 ability']];
-      if(minor-major>=2)bundles.push(['major-minor','One major and one minor hex'],['major-ability','One major hex and +1 ability']);
-      if(major-greater>=2)bundles.push(['greater-minor2','One greater and two minor hexes'],['greater-major','One greater and one major hex'],['greater-ability','One greater hex and +1 ability']);
-      add('bundle','Hex grant',bundles.map(([key,name])=>option(key,name)));
-      for(const [tier,count] of [['Minor',get('bundle').includes('minor2')?2:get('bundle').includes('minor')?1:0],['Major',get('bundle').startsWith('major')||get('bundle')==='greater-major'?1:0],['Greater',get('bundle').startsWith('greater')?1:0]])if(count)add('hex-'+tier,'Learn '+tier.toLowerCase()+' hexes',ctx.spells.filter(entry=>entry.group===tier+' hexes').map(entry=>option(idOf(entry),entry.name)),count);
-      if(get('bundle').includes('ability'))ability();
-    } else if(feat.name==='Offensive magic'){const allowed=[...new Set([...(ctx.d.cls?.castingAbilities || []),ctx.c.combat.spellAbility,...ctx.knownSpellRows.map(row=>row.castingAbility)].filter(code=>codes.includes(code)))];ability(allowed.length?allowed:mental);}else ability();
-    if(feat.name.startsWith('Meta-break:') || feat.name==='Great warrior') {
-      const pattern=feat.name.endsWith('Longer')?/duration|\brounds?\b|\bturns?\b|minutes?|hours?|days?/i:feat.name.endsWith('Greater chance')?/chance (?:die|dice)|cooldown|recharge|1d\d+\s*[<>]/i:/per (?:long )?rest|once.*rest|twice.*rest|times.*rest|uses/i;
-      const targets=ownSources.filter(item=>pattern.test(item.details) && (feat.name!=='Great warrior' || /damage/i.test(item.details)));
-      add('target','Affected ability or spell',targets);
-      if(feat.name.endsWith('Greater chance'))add('chance-mode','Chance improvement',[option('size','Change chance die by one size'),option('success','Improve success threshold by one')]);
-      notes.push('The recorded modifier applies only to the chosen target. Resolve duration dice, chance thresholds and limited uses from its rules; failure chance must remain above zero.');
-    }
-    if(['Extra cantrip upgrade','Infernal magic'].includes(feat.name)) {
+    ability();
+    if(feat.name==='Infernal magic') {
       const options=knownSpells.filter(entry=>ctx.metadata.spellProgressions?.some(profile=>profile.entryId===idOf(entry) && profile.options.length) && globalThis.CharacterCasting.spellInfo(entry).cantrip).map(entry=>option(idOf(entry),entry.name));
       add('cantrip','Cantrip to upgrade',options);const entry=ctx.spells.find(entry=>idOf(entry)===get('cantrip'));
       notes.push('Choose the extra upgrade on Spells → Cantrip & hex upgrades after choosing its cantrip.');
-    }
-    if(['Offensive magic','Stable magic','Violent magic','Toxomancy'].includes(feat.name)) {
-      const pattern=feat.name==='Offensive magic'?/spell attack|sav(?:e|ing throw)/i:feat.name==='Stable magic'?/duration|concentration/i:/damage/i;
-      add('spell-target','Spell or cantrip',knownSpells.filter(entry=>pattern.test(prose(entry.details)) || feat.name==='Stable magic' && !!entry.details.duration || feat.name==='Offensive magic' && !!entry.details.save).map(entry=>option(idOf(entry),entry.name)));
-      if(feat.name==='Offensive magic'){const target=knownSpells.find(entry=>idOf(entry)===get('spell-target')),raw=prose(target?.details),attack=/spell attack/i.test(raw),save=!!target?.details?.save || /sav(?:e|ing throw)/i.test(raw);add('spell-mode','Improve',[...(attack?[option('attack','Spell attack +1')]:[]),...(save?[option('save','Save DC +1')]:[]),...(attack&&save?[option('both','Spell attack and save DC +1')]:[])]);}
-      if(feat.name==='Violent magic')add('component','Remove component',[option('verbal','Verbal'),option('somatic','Somatic')]);
     }
     if(feat.name==='Skilled')add('skills','Two skill proficiencies',Object.keys(globalThis.CharacterRules.skillAbilities).map(name=>option(name,name)),2);
     if(['Dwarven veteran','Weapon prowess'].includes(feat.name)){let groups=ctx.weaponGroups;if(feat.name==='Weapon prowess')groups=[...new Set(trainedWeapons(ctx).filter(entry=>/martial/i.test(entry.details.type)).map(entry=>entry.details.group || entry.group))];if(feat.name==='Dwarven veteran')groups=groups.filter(group=>!/bow|firearm|launcher/i.test(group) || /crossbow/i.test(group));add('weapon-groups','Weapon group',groups.map(name=>option(name,name)));}
@@ -220,7 +182,6 @@
       const cls=ctx.metadata.classes.find(item=>item.name==='Cleric'),group=cls?.features.flatMap(feature=>feature.choices || []).find(group=>group.options.some(item=>item.name==='Oath of vigilance'));
       if(group)add('oath','Cleric oath (blessing only)',group.options.map(item=>option(item.id,item.name,item.details)));
     }
-    if(feat.name==='Mana-refusal'){add('sacrificed-cantrip','Permanently sacrificed cantrip',knownSpells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.cantrip && ['arcane','occult'].includes(info.tradition);}).map(entry=>option(idOf(entry),entry.name)));add('sacrificed-upgrades','Upgrades the cantrip had when sacrificed',Array.from({length:21},(_,n)=>option(String(n),String(n))));const allowance=Math.min(4,Number(get('sacrificed-upgrades') || 0)+1);add('mana-upgrades','Mana-refusal upgrades',[option('ally-save','Save in place of an ally (once per long rest)'),option('defensive-rest','-2 maximum HP, +1 death-save slot, +1 rest die'),option('saves','+1 to saves against spells'),option('spell-sacrifice','Sacrifice a level-1 spell for +2 rest dice')],allowance);if(picks('mana-upgrades').includes('spell-sacrifice'))add('sacrificed-spell','Permanently sacrificed level-1 spell',knownSpells.filter(entry=>globalThis.CharacterCasting.spellInfo(entry).level===1).map(entry=>option(idOf(entry),entry.name)));notes.push('Record the historical upgrade count at sacrifice; this allowance does not grow when you later level up. The sacrificed spells stay recorded and cannot be cast.');}
     if(feat.name==='Occultist knowledge')add('occult-benefit','Additional benefit',[option('slot','+1 maximum occult slot'),...['int','cha'].map(code=>option(code,'+1 '+abilityNames[code]))]);
     if(feat.name==='Occult gnosis' && (ctx.c.build.featBenefits?.[feat.entryId] || []).includes('spell'))pickSpell('learn-gnosis','Granted 1st-level spell',1,['oath','arcane']);
     const max=Math.max(1,...(ctx.d.castings || [ctx.d.casting]).map(item=>item?.maxCastLevel || 0));
@@ -331,6 +292,7 @@
         spec.notes.push(...summary);notes[feat.id].push(...summary);
         for(const [key,values] of Object.entries(projected.proficiencies))proficiencies[key].push(...values);
         weaponGroups.push(...projected.weaponGroups);removedSkills.push(...projected.removedSkills);
+        sacrificedSpells.push(...projected.sacrificedSpells);
         grants.push(...projected.grants);finalLists.push(...projected.extraLists);spells.push(...projected.spells);features.push(...projected.features);
         effects.push({effect:projected.effect,level:feat.level || 1,sourceFeat:feat.id,sourceName:feat.name,classId:feat.classId,automation:true});
         training.push({source:feat.id,level:feat.level || 1,proficiencies:projected.proficiencies,weaponGroups:projected.weaponGroups,removedSkills:projected.removedSkills});
@@ -379,12 +341,11 @@
       if(feat.name==='Warpath' && value('warpath-mode')==='strength')addAbility('str',1);
       if(feat.name==='Symbiosis' && (spec.values.adaptations || []).includes(value('active')))addAbility(value('active'),1);
       if(feat.occultChoice){if(spec.values.resistances?.length)effect.resistances=spec.values.resistances;if(value('expertise'))effect.skills={[value('expertise')]:2};if(value('damage-type'))effect.extraDamage=[{dice:'1d4',type:value('damage-type')}];if(value('skill-scope')){const category=/social/.test(feat.name)?['cha']:/physical/.test(feat.name)?physical:mental,affected=value('skill-scope')==='standard'?Object.keys(globalThis.CharacterRules.skillAbilities).filter(skill=>category.includes(globalThis.CharacterRules.skillAbilities[skill])):value('mark-skills').split(',').map(name=>Object.keys(globalThis.CharacterRules.skillAbilities).find(skill=>skill.toLowerCase()===name.trim().toLowerCase())).filter(Boolean);addSkills(affected,-1);}}
-      if(feat.name==='Mana-refusal' && value('sacrificed-cantrip') && value('sacrificed-upgrades')!==''){sacrificedSpells.push(value('sacrificed-cantrip'));if((spec.values['mana-upgrades'] || []).includes('spell-sacrifice') && value('sacrificed-spell'))sacrificedSpells.push(value('sacrificed-spell'));}
       const extra={'Extra fighting skills':['Fighter','Fighting skills',2],'Extra Ranger training':['Ranger','Ranger training',2]};
       if(extra[feat.name]) {const [parent,feature,count]=extra[feat.name],group=d.choices.find(group=>group.parent===parent && group.featureName===feature);if(group)grants.push({groupId:group.id,count,source:feat.id});}
       if(feat.name==='Expanded alchemy')for(const [key,name] of [['alchemy-tool','Tool of choice'],['alchemy-method','Alchemy methods']]){const group=d.choices.find(group=>group.parent==='Alchemist' && group.featureName===name),selected=value(key);if(group && selected)grants.push({groupId:group.id,count:1,allowed:[selected],autoSelect:selected,source:feat.id,choiceKey:key});}
       if(feat.name==='Mixed elemental descendant' && value('lineage')){const group=d.choices.find(group=>group.options.some(option=>option.id===value('lineage')));if(group)grants.push({groupId:group.id,count:1,allowed:[value('lineage')],autoSelect:value('lineage'),source:feat.id,choiceKey:'lineage'});}
-      if(['Extra cantrip upgrade','Infernal magic'].includes(feat.name) && value('cantrip')){const profile=metadata.spellProgressions.find(profile=>profile.entryId===value('cantrip'));if(profile)grants.push({groupId:profile.id,count:1,source:feat.id});}
+      if(feat.name==='Infernal magic' && value('cantrip')){const profile=metadata.spellProgressions.find(profile=>profile.entryId===value('cantrip'));if(profile)grants.push({groupId:profile.id,count:1,source:feat.id});}
       if(['parody','cantrip-mastery'].includes(feat.choiceModel)){
         const profile=metadata.spellProgressions.find(profile=>profile.entryId===(value('cantrip') || value('learn-cantrip'))),featureId=feat.choiceModel==='parody'?feat.id:d.choices.find(group=>group.id===feat.groupId)?.featureId;
         const count=(feat.choiceModel==='cantrip-mastery'?2:0)+d.choices.filter(group=>group.featureId===featureId && (feat.choiceModel==='parody' || group.requiresChoice?.optionId===feat.optionId)).reduce((total,group)=>total+group.selected.filter(id=>/upgrade the cantrip an additional time/i.test(group.options.find(option=>option.id===id)?.name || '')).length,0);
@@ -403,17 +364,11 @@
     result.signature=JSON.stringify({effects,grants:result.grants,proficiencies,weaponGroups,removedSkills,notes,spells,sacrificedSpells,extraLists:result.extraLists,features,warnings:result.warnings});return result;
   }
   function spellModifiers(c,d,entry) {
-    const entryId=idOf(entry),result={attack:0,save:0,notes:[]};
+    const entryId=idOf(entry),result={attack:0,save:0,notes:[]},modifierContext={c,d,spells:[entry],knownSpellRows:[...c.spells,...(d.featPlan?.spells || [])],metadata:{},catalog:[]};
     for(const feat of d.featPlan?.sources || d.features.filter(item=>item.parent==='Feat')) {
       const spec=d.featPlan?.specs[feat.id];if(!spec)continue;const value=key=>spec.values[key]?.[0];
+      const declared=globalThis.CharacterAutomation?.spellModifiers(feat,spec,modifierContext,entryId);if(declared){result.attack+=declared.attack;result.save+=declared.save;result.notes.push(...declared.notes);}
       if(value('learn-cantrip')===entryId && feat.parent==='Feature'){const upgrades=spec.values['racial-upgrades'] || [];result.attack+=upgrades.filter(key=>key==='attack').length;result.save+=upgrades.filter(key=>key==='save').length;if(feat.name==='Saved by order'){result.attack++;result.save++;}for(const key of upgrades)if(!['attack','save','own'].includes(key))result.notes.push(feat.name+': '+(spec.fields.find(field=>field.key==='racial-upgrades').options.find(item=>item.id===key)?.name || key));for(const field of spec.fields.filter(field=>field.key.startsWith('racial-own')))for(const id of spec.values[field.key] || [])result.notes.push(feat.name+': '+(field.options.find(item=>item.id===id)?.name || id));}
-      if(value('spell-target')===entryId) {
-        if(feat.name==='Offensive magic'){if(['attack','both'].includes(value('spell-mode')))result.attack++;if(['save','both'].includes(value('spell-mode')))result.save++;}
-        if(feat.name==='Stable magic')result.notes.push('Stable magic: +2 turns; apply its concentration and distance rules.');
-        if(feat.name==='Violent magic')result.notes.push('Violent magic: +1d4 damage; remove '+(value('component') || 'the chosen')+' component.');
-        if(feat.name==='Toxomancy')result.notes.push('Toxomancy: +1d4 poison damage.');
-      }
-      if(value('target')===entryId)result.notes.push(feat.name+': '+(feat.name.endsWith('Longer')?'+1d3 duration units':feat.name.endsWith('More uses')?'+1 use per rest/long rest':'apply '+value('chance-mode')+' improvement'));
       for(const key of ['cantrip-upgrade','extra:spell:'+entryId])if((key==='cantrip-upgrade' && value('cantrip')===entryId) || key!=='cantrip-upgrade')for(const id of spec.values[key] || []) {const field=spec.fields.find(field=>field.key===key),item=field?.options.find(item=>item.id===id);if(item)result.notes.push(feat.name+': '+item.name);}
     }
     return result;

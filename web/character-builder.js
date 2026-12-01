@@ -117,9 +117,10 @@
     }
     function featBenefits(option,task,derived) {
       if(!task.selected.includes(option.id) && !derived.featPlan?.sources.some(source=>source.id===task.featureId))return '';
-      const specification=task.kind==='feat' && option.name!=='Mana-refusal'?globalThis.CharacterEffects.benefitOptions(option):null,selected=draft.build.featBenefits[option.id] || [];
-      let html=specification?`<fieldset class="builder-feat-benefits"><legend>Feat benefits${specification.count===2?' · choose two':''}</legend>${specification.note?`<p class="muted">${escape(specification.note)}</p>`:''}${specification.options.map(([key,label])=>`<label class="check-label"><input type="checkbox" data-builder-feat-benefit="${key}" data-feat-id="${escape(option.id)}" ${selected.includes(key)?'checked':''} ${!selected.includes(key)&&selected.length>=specification.count?'disabled':''}>${escape(label)}</label>`).join('')}</fieldset>`:'';
       const sources=(derived.featPlan?.sources || []).filter(source=>task.kind==='feat'?source.parent==='Feat' && source.entryId===option.id && source.id.startsWith(task.id+':'):source.groupId===task.id && source.optionId===option.id || source.id===task.featureId);
+      const declared=(globalThis.CharacterAutomation?.hasMechanics(option.automation) ?? !!option.automation) || sources.some(source=>derived.featPlan.specs[source.id]?.automation);
+      const specification=task.kind==='feat' && !declared?globalThis.CharacterEffects.benefitOptions(option):null,selected=draft.build.featBenefits[option.id] || [];
+      let html=specification?`<fieldset class="builder-feat-benefits"><legend>Feat benefits${specification.count===2?' · choose two':''}</legend>${specification.note?`<p class="muted">${escape(specification.note)}</p>`:''}${specification.options.map(([key,label])=>`<label class="check-label"><input type="checkbox" data-builder-feat-benefit="${key}" data-feat-id="${escape(option.id)}" ${selected.includes(key)?'checked':''} ${!selected.includes(key)&&selected.length>=specification.count?'disabled':''}>${escape(label)}</label>`).join('')}</fieldset>`:'';
       for(const feat of sources){const spec=derived.featPlan.specs[feat.id];
         html+=sourceControls(feat,spec,(task.kind==='feat'?'Finish this feat':'Feature choices')+(sources.length>1?' · Pick '+((feat.occurrence || 0)+1):''));
         html+=linkedControls(feat,derived);

@@ -328,7 +328,6 @@
   function benefitOptions(entry) {
     if(entry.name==='Occult gnosis')return {count:2,options:[['spell','Learn a 1st-level oath or arcane spell'],['occult-slot','One extra maximum occult slot'],['death-bonus','+2 to death saving throws'],['rest-die','One extra maximum rest die']]};
     if(entry.name==='Madness magick')return {count:1,note:'Confirm this after the next new spell or cantrip has been lost as the feat requires.',options:[['learning-sacrifice','Next spell/cantrip learning sacrificed (+2 maximum rest dice)']]};
-    if(entry.name==='Mana-refusal')return {count:3,note:'Record these after resolving the cantrip sacrifice and the feat’s upgrade allowance. The defensive option also costs 2 maximum HP.',options:[['cantrip-sacrifice','Required arcane/occult cantrip permanently sacrificed'],['defensive-rest','Defensive upgrade: −2 HP, extra death-save slot, +1 rest die'],['spell-sacrifice','Level-1 spell permanently sacrificed for +2 rest dice']]};
     return null;
   }
 
@@ -355,12 +354,11 @@
       if(/cannot reduce.*below 1/i.test(own))minimum=1;
     }
     for(const feature of derived.features) {
-      if(feature.automation || feature.automationId || derived.featPlan?.specs?.[feature.id]?.automation)continue;
+      if((globalThis.CharacterAutomation?.hasMechanics(feature.automation) ?? !!feature.automation) || feature.automationId || derived.featPlan?.specs?.[feature.id]?.automation)continue;
       if(feature.parent==='Feat') {
         const specification=benefitOptions(feature),benefits=new Set((character.build.featBenefits?.[feature.entryId] || []).filter(key=>specification?.options.some(([value])=>value===key)).slice(0,specification?.count || 0));
         if(feature.name==='Occult gnosis') {deathSaveDelta--;if(benefits.has('rest-die'))breakdown.push({label:'Feat: Occult gnosis',amount:1});if(benefits.has('occult-slot'))occultExtra++;if(benefits.has('death-bonus'))deathSaveBonus+=2;continue;}
         if(feature.name==='Madness magick') {if(benefits.has('learning-sacrifice'))breakdown.push({label:'Feat: Madness magick sacrifice',amount:2});continue;}
-        if(feature.name==='Mana-refusal') {const spec=derived.featPlan?.specs?.[feature.id],values=spec?.values,upgrades=values?.['mana-upgrades'] || [];if(values?.['sacrificed-cantrip']?.length && values?.['sacrificed-upgrades']?.length){if(upgrades.includes('defensive-rest')){breakdown.push({label:'Feat: Mana-refusal defensive upgrade',amount:1});deathSaveDelta++;hpDelta-=2;}if(upgrades.includes('spell-sacrifice') && values['sacrificed-spell']?.length)breakdown.push({label:'Feat: Mana-refusal spell sacrifice',amount:2});}continue;}
         if(feature.name==='Oaths of might') {
           const oath=derived.choices.find(group=>group.featureName==='Oath');
           if(oath?.selected.length && !character.conditions.some(condition=>/broken.*oath|oath.*broken/i.test(condition)))addRule('Feat: '+feature.name,feature.details,0,true);

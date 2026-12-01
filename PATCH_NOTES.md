@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-01 - Declared hex, sacrifice and targeted feat controls
+
+- Migrated Hex casting, Mana-refusal and nine targeted feat controls into validated declarations, retaining historical fields, repeated-source ownership, target/spell IDs, backups and resource spending.
+- Hex tier gates count unique independently known entries without dropping an external copy because the same hex is also granted by the current source. Added the printed Dexterity/Wisdom casting choice with Wisdom fallback. Shared feat-event hex upgrades remain manual pending acquisition-history and timing decisions.
+- Mana-refusal uses its saved historical sacrifice count, including zero, and valid active sacrifice answers. Casting and upgrade controls honor declared sacrifices without deleting spell rows or introducing an irreversible ledger.
+- Targeted attack/save bonuses and manual notes follow active selected targets. Great warrior includes explicit rest-die-cost abilities and records its printed two free extra uses instead of the broken undefined-improvement note.
+- Target-only eligibility metadata preserves legacy effects. Metadata-only class/option modifiers now reach the sheet, and inactive hex/target aliases normalize without changing custom IDs or literal answers.
+
 ## 2026-12-01 - Declared training and extra-spell choices
 
 - Migrated Expertise, Extreme training, weapon proficiency and Worldly into validated declarations, retaining historical field keys and free-text answers. Declared weapon training and skill losses also update chronological eligibility.

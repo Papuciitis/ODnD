@@ -33,7 +33,7 @@
   }
   const indexes=new WeakMap();
   const entryId=(section,entry)=>entry.entryId || JSON.stringify([section.key,entry.group,entry.name]);
-  function ruleFor(source,ctx) {
+  function definitionFor(source,ctx) {
     const ids=[source.automationId,source.optionId,source.entryId,source.id].filter(Boolean),declared=ctx.metadata.automation?.sources || {};
     for(const id of ids)if(declared[id])return declared[id];
     if(source.automation)return source.automation;
@@ -43,16 +43,63 @@
     }
     return null;
   }
+  function hasMechanics(definition) {
+    if(!definition)return false;
+    if(!Object.hasOwn(definition,'targetable'))return true;
+    return Object.entries(definition).some(([key,value])=>!['targetable','label','notes'].includes(key) && (!Array.isArray(value) || value.length));
+  }
+  function ruleFor(source,ctx) {const definition=definitionFor(source,ctx);return hasMechanics(definition)?definition:null;}
+  const prose=value=>typeof value==='string'?value:Array.isArray(value)?value.map(prose).join('\n'):value && typeof value==='object'?Object.values(value).map(prose).join('\n'):'';
+  // Audited capability tests curate owned targets only. They never calculate
+  // duration, chance dice, resource costs or other effects from the prose.
+  function targetCapability(target,capability,ctx) {
+    const raw=prose(target.details),details=target.spell?.details || {};
+    if(capability==='duration')return target.scope==='spells'?/duration|concentration/i.test(raw) || !!details.duration:/duration|\brounds?\b|\bturns?\b|minutes?|hours?|days?/i.test(raw);
+    if(capability==='limited-uses')return /per (?:long )?rest|once.*rest|twice.*rest|times.*rest|uses/i.test(raw);
+    if(capability==='chance')return /chance (?:die|dice)|cooldown|recharge|1d\d+\s*[<>]/i.test(raw);
+    if(capability==='damage')return /damage/i.test(raw);
+    if(capability==='spell-attack')return /spell attack/i.test(raw);
+    if(capability==='save')return !!details.save || /sav(?:e|ing throw)/i.test(raw);
+    if(capability==='rest-dice-cost')return /\b(?:spend(?:s|ing)?|costs?|us(?:e|es|ing))\b[^.\n]{0,80}\brest[ -]di(?:e|ce)\b|\brest[ -]di(?:e|ce)\b[^.\n]{0,30}\bcost/i.test(raw);
+    if(capability==='upgradeable-cantrip')return target.upgradeableCantrip ?? (!!target.spell && globalThis.CharacterCasting.spellInfo(target.spell).cantrip && !!ctx.metadata.spellProgressions?.some(profile=>profile.entryId===target.id && profile.options.length));
+    return false;
+  }
+  function targetFilter(target,filter,ctx) {
+    if(!filter)return true;
+    if(typeof filter==='string')return targetCapability(target,filter,ctx);
+    if(filter.all)return filter.all.every(child=>targetFilter(target,child,ctx));
+    if(filter.any)return filter.any.some(child=>targetFilter(target,child,ctx));
+    return false;
+  }
+  function ownedTargets(source,ctx,scope='sources',filter) {
+    const found=[],allowed=item=>item.id!==source.id && item.targetable!==false && definitionFor(item,ctx)?.targetable!==false;
+    if(scope==='sources'){
+      for(const feature of ctx.d.features || [])if(allowed(feature) && !(ctx.d.choices || []).some(group=>group.kind!=='feat' && group.featureId===feature.id))found.push({id:feature.id,name:feature.parent+': '+feature.name,details:prose(feature.details),scope});
+      for(const group of ctx.d.choices || [])if(group.kind!=='feat')for(const id of group.selected || []){const item=group.options.find(item=>item.id===id);if(item && allowed(item))found.push({id:item.id,name:group.parent+': '+item.name,details:prose(item.ownDetails ?? item.details),scope});}
+    }
+    const known=new Set((ctx.knownSpellRows || ctx.c.spells || []).map(row=>row.entryId));
+    for(const entry of ctx.spells || []){const id=globalThis.CharacterCasting.spellId(entry);if(known.has(id) && allowed({...entry,id}))found.push({id,name:(scope==='sources'?'Spell: ':'')+entry.name,details:prose(entry.details),spell:entry,scope,upgradeableCantrip:globalThis.CharacterCasting.spellInfo(entry).cantrip && !!ctx.metadata.spellProgressions?.some(profile=>profile.entryId===id && profile.options.length)});}
+    if(scope==='sources')for(const item of ctx.c.features || [])if(allowed({...item,id:'custom:'+item.id}))found.push({id:'custom:'+item.id,name:item.name,details:prose(item.notes || item.details),scope});
+    return found.filter(target=>targetFilter(target,filter,ctx));
+  }
+  const hexTier=entry=>String(entry?.group || '').trim().match(/^(minor|major|greater) hexes$/i)?.[1]?.toLowerCase() || '';
   function condition(test,source,ctx,values={}) {
     if(!test)return true;
     if(test.all)return test.all.every(item=>condition(item,source,ctx,values));
     if(test.any)return test.any.some(item=>condition(item,source,ctx,values));
     if(test.not)return !condition(test.not,source,ctx,values);
+    if(test.choice && test.minimumSelected!==undefined)return (values[test.choice] || []).length>=test.minimumSelected;
     if(test.choice)return (values[test.choice] || []).includes(test.includes);
+    if(test.targetMatches){const choice=ruleFor(source,ctx)?.choices?.find(field=>field.key===test.targetMatches.choice),candidates=ctx.targetFields?.find(field=>field.key===test.targetMatches.choice)?.options || ownedTargets(source,ctx,choice?.scope);return candidates.some(item=>(values[test.targetMatches.choice] || []).includes(item.id) && targetCapability(item,test.targetMatches.capability,ctx));}
     if(test.class)return (ctx.d.classProgressions || []).some(owner=>owner.cls.name.toLowerCase()===test.class.toLowerCase() && owner.level>=test.level);
     if(test.level)return (test.basis==='character'?ctx.c.level:source.classLevel ?? ctx.c.level)>=test.level;
     if(test.ability)return (ctx.d.abilities[test.ability] || 0)>=test.minimum;
     if(test.skill)return (ctx.d.skillRanks[test.skill] || 0)>=test.rank;
+    if(test.knownCountDifference){
+      const rule=test.knownCountDifference,known=new Set((ctx.knownSpellRows || ctx.c.spells || []).filter(row=>!rule.excludeSource || row.featSource!==source.id).map(row=>row.entryId));
+      const count=filter=>new Set((ctx.spells || []).filter(entry=>hexTier(entry)===filter.hexTier && known.has(globalThis.CharacterCasting.spellId(entry))).map(entry=>globalThis.CharacterCasting.spellId(entry))).size;
+      return count(rule.left)-count(rule.right)>=rule.minimum;
+    }
     return false;
   }
   function prerequisites(entry,facts) {
@@ -76,27 +123,36 @@
         continue;
       }
       const level=choice.levelBasis==='character'?ctx.c.level:source.classLevel ?? ctx.c.level;
-      const unit=choice.countFrom?boundedCount(values[choice.countFrom]?.[0]):choice.countByLevel?.filter(row=>row.level<=level).at(-1)?.count ?? choice.count ?? 1;
+      const mappedCount=choice.countByChoice;
+      const countSource=choice.countFrom,numericSource=countSource && typeof countSource==='object'?Number(values[countSource.choice]?.[0] ?? 0):0;
+      const selectedCount=countSource && typeof countSource==='object'?Math.max(countSource.minimum ?? 0,Math.min(countSource.maximum ?? 100,(Number.isFinite(numericSource)?numericSource:0)+(countSource.offset ?? 0))):values[countSource]?.[0];
+      const unit=mappedCount?boundedCount(mappedCount.counts[values[mappedCount.choice]?.[0]] ?? mappedCount.default ?? 0):countSource?boundedCount(selectedCount):choice.countByLevel?.filter(row=>row.level<=level).at(-1)?.count ?? choice.count ?? 1;
       const parent=choice.perChoice && fields.find(field=>field.key===choice.perChoice.choice),parentSlots=parent?(slots[parent.key] || []).flatMap((id,index)=>id===choice.perChoice.includes?Array(unit).fill(index):[]):null;
       const base=parentSlots?parentSlots.length:unit;
       const extra=(ctx.extraLists || []).filter(grant=>grant.targetSource===source.id && grant.targetChoice===choice.key || grant.target==='feat:'+source.id && choice.key==='upgrade');
       const field={...choice,baseCount:base,count:base+extra.length,options:clone(choice.options || [])};
-      if(choice.countFrom)field.count=boundedCount(field.count);
+      if(choice.countFrom || mappedCount)field.count=boundedCount(field.count);
       if(choice.type==='derived-count'){
         field.type='select';field.options=[...new Set([Math.floor(derivedCount),Math.ceil(derivedCount)].map(boundedCount))].map(value=>({id:String(value),name:String(value)}));
       }
       if(choice.type==='ability'){
         const casting=choice.includeCastingAbilities?[...(ctx.d.classProgressions || []).filter(owner=>owner.cls.casting).flatMap(owner=>owner.cls.castingAbilities || []),...(ctx.knownSpellRows || []).filter(row=>row.featSource!==source.id).map(row=>row.castingAbility)]:[];
-        field.options=[...new Set([...(choice.abilities || Object.keys(names)),...casting])].filter(id=>names[id]).map(id=>({id,name:names[id]}));
+        const allowed=[...new Set([...(choice.abilities || Object.keys(names)),...casting,...(choice.includeCombatAbility?[ctx.c.combat.spellAbility]:[])])].filter(id=>names[id]);
+        field.options=(allowed.length?allowed:choice.fallbackAbilities || []).map(id=>({id,name:names[id]}));
       }
       if(choice.type==='skill')field.options=Object.keys(globalThis.CharacterRules.skillAbilities).filter(name=>(choice.rankAtLeast===undefined || (ctx.d.skillRanks[name] || 0)>=choice.rankAtLeast) && (choice.rankBelow===undefined || (ctx.d.skillRanks[name] || 0)<choice.rankBelow || (saved[choice.key] || []).includes(name))).map(name=>({id:name,name}));
       if(choice.type==='weapon-group')field.options=ctx.weaponGroups.map(id=>({id,name:id}));
       if(choice.type==='spell'){
         const castingBound=choice.maximumLevel,castings=ctx.d.castings || [ctx.d.casting];
         const maximum=castingBound==='casting'?Math.max(1,...castings.map(item=>item?.maxCastLevel || 0)):castingBound && typeof castingBound==='object'?Math.max(castingBound.fallback,...castings.filter(item=>[castingBound.castingTradition,'any'].includes(item?.profile?.tradition)).map(item=>item?.maxCastLevel || 0)):castingBound ?? choice.level;
-        field.type='select';field.options=ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level!==null && info.level>=choice.level && info.level<=maximum && choice.traditions.includes(info.tradition);}).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
+        const knownIds=new Set((ctx.knownSpellRows || []).map(row=>row.entryId));
+        field.type='select';field.options=ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level!==null && info.level>=choice.level && info.level<=maximum && choice.traditions.includes(info.tradition) && (!choice.knownOnly || knownIds.has(globalThis.CharacterCasting.spellId(entry)));}).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
+      }
+      if(choice.type==='hex'){
+        field.type='select';field.options=ctx.spells.filter(entry=>hexTier(entry)===choice.tier).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
       }
       if(choice.type==='upgrade-target'){field.type='select';field.options=helpers.targets(ctx,source,choice.targetMode || 'upgrades',choice);}
+      if(choice.type==='owned-target'){field.type='select';field.options=ownedTargets(source,ctx,choice.scope,choice.filter);}
       if(['ability','skill','weapon-group'].includes(choice.type))field.type='select';
       if(parentSlots){
         field.parentKey=parent.key;field.parentSlots=parentSlots;
@@ -114,13 +170,13 @@
       if(choice.perChoice)field.conditionChoices.push(choice.perChoice);
       const upgradeParent=field.conditionChoices.find(item=>item.choice==='upgrade');if(upgradeParent)field.requiresUpgrade=upgradeParent.includes;
       field.excludedValues=(choice.excludeChoices || []).flatMap(key=>values[key] || []);
-      field.options=field.options.filter(item=>!field.excludedValues.includes(item.id));
+      field.options=field.options.filter(item=>!field.excludedValues.includes(item.id) && condition(item.when,source,ctx,values));
       const selected=helpers.selection(field,saved);
       field.options=field.options.map(item=>({...item,unavailableReason:(item.requires || []).filter(id=>!selected.values.includes(id)).map(id=>'Requires '+(field.options.find(option=>option.id===id)?.name || id)).join('; ')}));
       fields.push(field);values[field.key]=selected.values;slots[field.key]=selected.slots;inactive[field.key]=selected.inactive;
     }
     for(const field of fields)if(!field.optional && values[field.key].length<field.count && !(field.satisfiedBy || []).some(key=>{const alternative=fields.find(item=>item.key===key);return alternative?.count>0 && values[key].length>=alternative.count;}))missing.push(field.label);
-    return {fields,values,slots,inactive,missing,notes:[...(definition.notes || []),...(definition.manual?[definition.manual]:[])],automation:true};
+    return {fields,values,slots,inactive,missing,notes:[...(definition.notes || []),...(definition.manual?[definition.manual]:[])],spellModifiers:clone(definition.spellModifiers || []),automation:true};
   }
   function add(target,addition) {
     for(const [key,value] of Object.entries(addition || {})){
@@ -131,8 +187,8 @@
     }
   }
   function project(source,spec,ctx,helpers) {
-    const definition=ruleFor(source,ctx),effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],grants=[],extraLists=[],spells=[],features=[];
-    if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,grants,extraLists,spells,features};
+    const definition=ruleFor(source,ctx),effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[];
+    if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features};
     for(const [key,values] of Object.entries(definition.proficiencies || {}))proficiencies[key].push(...values);
     for(const item of definition.effects || [])if(condition(item.when,source,ctx,spec.values)){
       if(item.add)add(effect,item.add);
@@ -140,6 +196,7 @@
         if(item.target.startsWith('proficiencies.'))proficiencies[item.target.slice('proficiencies.'.length)].push(value+(item.suffix || ''));
         else if(item.target==='weaponGroups')weaponGroups.push(value);
         else if(item.target==='removedSkills')removedSkills.push(value);
+        else if(item.target==='sacrificedSpells')sacrificedSpells.push(value);
         else add(effect,{[item.target]:{[value]:item.amount}});
       }
     }
@@ -167,7 +224,7 @@
       const options=ctx.catalog.filter(section=>section.key==='feats').flatMap(section=>(section.entries || []).map(entry=>({id:entryId(section,entry),name:entry.name,details:entry.details,automation:entry.automation}))).filter(entry=>!item.noAbilityIncrease || !globalThis.CharacterFeats.grantsAbility(entry)).map(entry=>({...entry,repeatLimit:globalThis.CharacterFeats.repeatLimit(entry)}));
       features.push({id,name:item.label || 'Bonus feat from '+source.name,parent:source.name,classId:source.classId,classLevel:source.classLevel,level:source.level || 1,requiredLevel:source.level || 1,details:'',grantedBy:source.id,choices:[{id:groupId,label:item.label || 'Bonus feat',kind:'feat',count,options}]});
     }
-    return {effect,proficiencies,weaponGroups,removedSkills,grants,extraLists,spells,features};
+    return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features};
   }
   function safeGrants(extraLists,grants,sources) {
     const graph=new Map(),edges=[...extraLists.map(item=>({item,target:item.targetSource || item.target?.slice(5)})),...grants.map(item=>({item,target:item.groupId}))];
@@ -178,5 +235,12 @@
     const blocked=new Set(edges.filter(edge=>edge.target && reaches(edge.target,edge.item.source)).map(edge=>edge.item));
     return {extraLists:extraLists.filter(item=>!blocked.has(item)),grants:grants.filter(item=>!blocked.has(item)),blocked:[...blocked],warnings:blocked.size?['Circular upgrade grants were ignored. Review the granting rules and selected targets.']:[]};
   }
-  globalThis.CharacterAutomation=Object.freeze({ruleFor,condition,specification,project,safeGrants,prerequisites,effectSummary});
+  function spellModifiers(source,spec,ctx,targetId) {
+    const result={attack:0,save:0,notes:[]};if(spec.blocked)return result;
+    for(const row of spec.spellModifiers ?? (ruleFor(source,ctx)?.spellModifiers || []))if((spec.values[row.targetChoice] || []).includes(targetId) && condition(row.when,source,{...ctx,targetFields:spec.fields},spec.values)){
+      result.attack+=row.attack || 0;result.save+=row.save || 0;result.notes.push(...row.notes || []);
+    }
+    return result;
+  }
+  globalThis.CharacterAutomation=Object.freeze({ruleFor,hasMechanics,condition,specification,project,safeGrants,prerequisites,effectSummary,ownedTargets,spellModifiers});
 })();
