@@ -72,9 +72,12 @@ automation:
 | --- | --- |
 | `key` | Permanent storage key within the granting source. |
 | `label` | Player-facing prompt. |
-| `type` | `select`, `text`, `ability`, `skill`, `spell`, or `upgrade-target`. |
+| `type` | `select`, `text`, `ability`, `skill`, `spell`, `upgrade-target`, `weapon-group`, or `derived-count`. |
 | `count` | Base picks; defaults to 1. Zero allows a list unlocked by another grant. |
 | `countByLevel` | Ascending `{level, count}` steps that replace the base count. |
+| `countFrom` | Uses the active numeric value of a `derived-count` field instead of a separate count. |
+| `excludeChoices` | Excludes active answers from the named fields; dependencies are sorted before selection. |
+| `satisfiedBy` | A fully answered named alternative can satisfy this field's completion requirement. |
 | `levelBasis` | `source` (default: owning class level for class/archetype features) or `character`. |
 | `when` | Condition controlling whether the field is active. |
 | `perChoice` | `{choice: parent-key, includes: option-id}` grants the base count for each active occurrence of that parent option. |
@@ -82,7 +85,9 @@ automation:
 | `optional` | Does not block completion when empty. |
 | `repeat` | Allows repeated field answers; option-specific `repeatLimit` overrides it. |
 
-`select` options have `id`, `name`, optional `details`, `requires`, `repeatLimit`, and `effects`. Details are shown with the selected answer. `ability` can restrict `abilities` to `str/dex/con/int/wis/cha`. `skill` can use `rankBelow` to limit training choices. `text` records a free-form answer.
+`select` options have `id`, `name`, optional `details`, `requires`, `repeatLimit`, and `effects`. Details are shown with the selected answer. `ability` can restrict `abilities` to `str/dex/con/int/wis/cha`. `skill` can use `rankBelow` or `rankAtLeast` to limit training choices. `rankAtLeast` also applies to historical answers, so removing the training source deactivates an expertise answer without erasing it. `text` records a free-form answer. `weapon-group` uses the catalog's existing weapon group strings as saved answers.
+
+For a count derived from proficiency, declare a `derived-count` field with `basis: proficiency`, a positive integer `divisor`, and `rounding: choice`. Reference its key through `countFrom` on the following choice. A whole result supplies the count without showing a ruling control; a fraction asks for its numeric floor or ceiling. Saved numbers remain literal numbers across proficiency changes, and an answer outside the current permitted numbers becomes inactive. Counts stay within the existing supported 0-100 choice bounds. Do not combine `countFrom` with a separate count, level count, per-choice expansion or upgradeable field, or use a dynamic ability choice as a spell's single casting attribute.
 
 Use `perChoice` when taking the same upgrade twice should produce two follow-ups, rather than one shared answer. Follow-ups inherit their parent pick's ownership, so removing the first extra pick keeps the second extra pick's answer attached to its own source.
 
@@ -99,6 +104,8 @@ Use `perChoice` when taking the same upgrade twice should produce two follow-ups
 ```
 
 The parent list must actually contain the `spell` option. `spell` choices filter by exact spell level (`0` for cantrips) and `arcane/mystic/oath/occult` tradition. Add `maximumLevel: 3` for an inclusive range starting at `level`, or `maximumLevel: casting` for the current maximum casting level across active classes (retaining the existing level-one fallback when capacity is unspecified). Lowering capacity deactivates an out-of-range answer without deleting it.
+
+Use `maximumLevel: {castingTradition: oath, fallback: 1}` when the cap belongs to one tradition. Only that tradition's casting profiles, and profiles allowing any tradition, contribute to the maximum. This does not let a higher-level unrelated caster unlock more powerful spells of that tradition.
 
 `grantSpell` adds the chosen spell separately from the class learning budget. Its resource can be `manual`, `free`, or `restDice` (one die per spell level, with the existing manual alternative). Explicit `manual` costs also apply to cantrips; they do not offer a free cast. Use `manual` for other costs, material damage, special limits or once-per-rest rules; those are not inferred.
 
@@ -131,6 +138,8 @@ proficiencies:
 Supported fixed scalar effects are `ac`, `block`, `combatBlock`, `blockCheck`, `dexBlock`, `hpFlat`, `hpPerLevel`, `restDice`, `speed`, `initiative`, `weaponAttack`, `weaponDamage`, `damage`, `spellAttack`, `spellSave`, `deathSaveSlots`, `deathSaveBonus`, `knownSpells`, `occultSlots`, `fullSlots`, `eachSlotLevel`, `metamagicMaximum`, `armorBulkReduction`, and `armorSlowReduction`.
 
 Supported maps are `abilities`, `skills` (rank), `skillBonuses`, `saveBonuses`, `abilitySkillBonuses`, `slots`, and `reductions`. Supported lists are `resistances`, `immunities`, and `languages`. `offHandAbilityDamage` is boolean; `castingTradition` is a tradition name or `any`. Selected-answer effects support those maps and `proficiencies.armor/weapons/tools/languages`. Static `proficiencies` supports the same four training categories.
+
+Selected `weaponGroups` and `removedSkills` targets grant weapon-group proficiency or remove selected skill training. They also feed the chronological training ledger used by later feat prerequisites. Selected proficiency effects can append a literal `suffix`, such as ` (expertise)` for a tool; suffixes cannot modify numerical effects. Tool checks and language availability remain manual. Expertise's alternative tool answer satisfies completion without changing historical skill/tool answer storage or existing positive-rank eligibility.
 
 Class/archetype rest-dice effects follow their owning class's die pool. Other sources use the normal default pool. Declared effects replace the old name/prose adapter for that source, preventing double application. An unconditional `baseGrants`-only migration retains its existing passive adapter.
 
@@ -184,6 +193,8 @@ Older duplicate feat copies within one picker shared a single answer record. The
 For an existing core feature or option whose historical feat picker must retain its identity, declare `grantsFeat: 1` in its mechanics. This positive integer supports counts through 100. An option can also declare `featRestriction: no-ability-increase`. These fields compile directly into the existing picker metadata; they do not create an extra runtime feature or suppress legacy passive effects. They cannot have source `prerequisites`; use runtime `featGrants` for conditional grants. Do not mix declarations targeting the same source, even through different selectors.
 
 Human Extra Feat, Ginasi Distant descendant, Shadowling descendant and all four Occultist feat rewards use these declarations. Innate magic, Invoke dark powers, Veil-magic, Waeld-soul and Forbidden magic now use complete spell declarations, preserving their historical choice keys and spell record IDs. Veil-magic follows its printed highest mental ability, and Forbidden magic defaults to Intelligence with its source-permitted casting alternatives.
+
+Expertise, Extreme training, weapon proficiency and Worldly also use declarations. More oath/occult/mystic spells known declare their half-proficiency count, table ruling, tradition cap and casting ability. Their `rounding`, `learn-more` and `casting-ability` keys retain existing answers and spell identities. Mystic's unusual printed Occult-casting prerequisite remains literal; no rounding rule or automatic slot-spending path was invented.
 
 ## Save compatibility and validation
 

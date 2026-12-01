@@ -23,7 +23,7 @@ BOOLEAN_EFFECTS = {"offHandAbilityDamage", "ignoreArmorSlow"}
 EQUIPMENT_PREDICATES = {'armor', 'no-armor', 'light-or-no-armor', 'medium-or-heavy-armor', 'heavy-armor', 'shield', 'no-weapons-or-shield', 'weapons-or-shield', 'armor-and-rest-dice'}
 EQUIPMENT_BONUSES = {'ac', 'armorBlock', 'combatBlock', 'blockCheck', 'speed', 'strSave', 'dexSave'}
 PROFICIENCIES = {"armor", "weapons", "tools", "languages"}
-CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "upgrade-target"}
+CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "upgrade-target", "weapon-group", "derived-count"}
 
 
 def obj(value, label):
@@ -217,7 +217,7 @@ def mechanics(value, label):
         result["proficiencies"] = {key: [text(item, label) for item in items(values, label)] for key, values in result["proficiencies"].items()}
     choices = []
     for raw in items(result.get("choices", []), label + ".choices"):
-        keys(raw, {"key", "label", "type", "count", "countByLevel", "levelBasis", "options", "abilities", "includeCastingAbilities", "rankBelow", "when", "perChoice", "optional", "upgradeable", "repeat", "level", "maximumLevel", "traditions", "grantSpell", "targetMode", "baseFeature"}, label + ".choice")
+        keys(raw, {"key", "label", "type", "count", "countByLevel", "countFrom", "excludeChoices", "satisfiedBy", "levelBasis", "options", "abilities", "includeCastingAbilities", "rankBelow", "rankAtLeast", "basis", "divisor", "rounding", "when", "perChoice", "optional", "upgradeable", "repeat", "level", "maximumLevel", "traditions", "grantSpell", "targetMode", "baseFeature"}, label + ".choice")
         row = deepcopy(raw)
         text(row.get("key"), label + ".choice.key")
         if not row["key"].replace("-", "").replace("_", "").isalnum() or row["key"].endswith("-sources"):
@@ -226,14 +226,23 @@ def mechanics(value, label):
         row["type"] = row.get("type", "select")
         if row["type"] not in CHOICE_TYPES:
             raise ValueError(f"{label}: unsupported choice type {row['type']!r}")
-        common = {"key", "label", "type", "count", "countByLevel", "levelBasis", "when", "perChoice", "optional", "upgradeable", "repeat"}
-        specific = {"select": {"options"}, "text": set(), "ability": {"abilities", "includeCastingAbilities"}, "skill": {"rankBelow"}, "spell": {"level", "maximumLevel", "traditions", "grantSpell"}, "upgrade-target": {"targetMode", "baseFeature"}}
+        common = {"key", "label", "type", "count", "countByLevel", "countFrom", "excludeChoices", "satisfiedBy", "levelBasis", "when", "perChoice", "optional", "upgradeable", "repeat"}
+        specific = {"select": {"options"}, "text": set(), "ability": {"abilities", "includeCastingAbilities"}, "skill": {"rankBelow", "rankAtLeast"}, "spell": {"level", "maximumLevel", "traditions", "grantSpell"}, "upgrade-target": {"targetMode", "baseFeature"}, "weapon-group": set(), "derived-count": {"basis", "divisor", "rounding"}}
         unexpected = row.keys() - common - specific[row["type"]]
         if unexpected:
             raise ValueError(f"{label}: unsupported fields for {row['type']}: {', '.join(sorted(unexpected))}")
         if row["key"] in {"__proto__", "constructor", "prototype"}:
             raise ValueError(f"{label}: reserved choice key")
         row["count"] = number(row.get("count", 1), label, 0, 100)
+        for key in ("excludeChoices", "satisfiedBy"):
+            if key in row:
+                row[key] = [text(value, label + "." + key) for value in items(row[key], label)]
+                if len(row[key]) != len(set(row[key])) or row["key"] in row[key]:
+                    raise ValueError(f"{label}: duplicate or self-referencing {key}")
+        if "countFrom" in row:
+            text(row["countFrom"], label + ".countFrom")
+            if any(key in raw for key in ("count", "countByLevel", "perChoice")) or flag(row.get("upgradeable", False), label):
+                raise ValueError(f"{label}: countFrom cannot also expand or declare a count")
         for key in ("optional", "upgradeable", "repeat"):
             if key in row:
                 row[key] = flag(row[key], label)
@@ -293,9 +302,26 @@ def mechanics(value, label):
                 row["includeCastingAbilities"] = flag(row["includeCastingAbilities"], label)
         if "rankBelow" in row:
             row["rankBelow"] = number(row["rankBelow"], label, 1, 3)
+        if "rankAtLeast" in row:
+            row["rankAtLeast"] = number(row["rankAtLeast"], label, 1, 3)
+            if "rankBelow" in row and row["rankAtLeast"] >= row["rankBelow"]:
+                raise ValueError(f"{label}: skill rank range is empty")
+        if row["type"] == "derived-count":
+            if row.get("basis") != "proficiency" or row.get("rounding", "choice") != "choice":
+                raise ValueError(f"{label}: unsupported derived count basis or rounding")
+            row["divisor"] = number(row.get("divisor"), label + ".divisor", 1, 100)
+            row["rounding"] = "choice"
+            if row["count"] != 1 or any(key in raw for key in ("countFrom", "countByLevel", "perChoice")) or row.get("upgradeable") or row.get("repeat"):
+                raise ValueError(f"{label}: a derived count cannot expand")
         if row["type"] == "spell":
             row["level"] = number(row.get("level"), label, 0, 20)
-            if "maximumLevel" in row and row["maximumLevel"] != "casting":
+            if isinstance(row.get("maximumLevel"), dict):
+                maximum = row["maximumLevel"]
+                keys(maximum, {"castingTradition", "fallback"}, label + ".maximumLevel")
+                if maximum.get("castingTradition") not in tradition_ids():
+                    raise ValueError(f"{label}: unknown maximum casting tradition")
+                maximum["fallback"] = number(maximum.get("fallback", 1), label + ".fallback", 0, 20)
+            elif "maximumLevel" in row and row["maximumLevel"] != "casting":
                 row["maximumLevel"] = number(row["maximumLevel"], label + ".maximumLevel", row["level"], 20)
             row["traditions"] = items(row.get("traditions", sorted(tradition_ids())), label)
             if set(row["traditions"]) - set(tradition_ids()):
@@ -338,14 +364,19 @@ def mechanics(value, label):
             raise ValueError(f"{label}: missing choice {key!r}")
         visiting.add(key)
         field = by_key[key]
+        count_from = field.get("countFrom")
+        if count_from and (count_from not in by_key or by_key[count_from]["type"] != "derived-count"):
+            raise ValueError(f"{label}: countFrom must reference a derived-count choice")
+        if set(field.get("satisfiedBy", [])) - by_key.keys():
+            raise ValueError(f"{label}: satisfiedBy references a missing choice")
         ability_choice = field.get("grantSpell", {}).get("abilityChoice")
         if ability_choice:
             target = by_key.get(ability_choice, {})
-            if target.get("type") != "ability" or target.get("count") != 1 or target.get("perChoice") or target.get("upgradeable") or any(row["count"] != 1 for row in target.get("countByLevel", [])):
+            if target.get("type") != "ability" or target.get("count") != 1 or target.get("countFrom") or target.get("perChoice") or target.get("upgradeable") or any(row["count"] != 1 for row in target.get("countByLevel", [])):
                 raise ValueError(f"{label}: spellcasting ability must reference a single ability choice")
         if ability_choice and "ability" in field["grantSpell"] and field["grantSpell"]["ability"] not in by_key[ability_choice]["abilities"]:
             raise ValueError(f"{label}: default spellcasting ability is not an allowed choice")
-        for dependency in dependencies(field.get("when")) | dependencies(field.get("perChoice")) | ({ability_choice} if ability_choice else set()):
+        for dependency in dependencies(field.get("when")) | dependencies(field.get("perChoice")) | set(field.get("excludeChoices", [])) | ({count_from} if count_from else set()) | ({ability_choice} if ability_choice else set()):
             visit(dependency)
         visiting.remove(key)
         ordered.append(by_key[key])
@@ -372,18 +403,24 @@ def mechanics(value, label):
         check_condition(field.get("perChoice"))
     declared = []
     for raw in items(result.get("effects", []), label + ".effects"):
-        keys(raw, {"add", "target", "choice", "amount", "when"}, label + ".effect")
+        keys(raw, {"add", "target", "choice", "amount", "when", "suffix"}, label + ".effect")
         row = deepcopy(raw)
         if "add" in row:
             if row.keys() - {"add", "when"}:
                 raise ValueError(f"{label}: fixed and selected effects cannot be mixed")
             row["add"] = effects(row["add"], label)
         else:
-            if row.get("target") not in MAP_EFFECTS | {"proficiencies." + name for name in PROFICIENCIES}:
+            if row.get("target") not in MAP_EFFECTS | {"proficiencies." + name for name in PROFICIENCIES} | {"weaponGroups", "removedSkills"}:
                 raise ValueError(f"{label}: unsupported selected effect target")
             if row.get("choice") not in by_key:
                 raise ValueError(f"{label}: selected effect references a missing choice")
             row["amount"] = number(row.get("amount", 1), label)
+            if row["target"] in {"weaponGroups", "removedSkills"} and row["amount"] != 1:
+                raise ValueError(f"{label}: selected training effects do not support a numeric amount")
+            if "suffix" in row:
+                if not row["target"].startswith("proficiencies."):
+                    raise ValueError(f"{label}: suffix requires a selected proficiency target")
+                text(row["suffix"], label + ".suffix")
         if "when" in row:
             row["when"] = condition(row["when"], label)
             check_condition(row["when"])

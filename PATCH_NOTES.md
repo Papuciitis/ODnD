@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-01 - Declared training and extra-spell choices
+
+- Migrated Expertise, Extreme training, weapon proficiency and Worldly into validated declarations, retaining historical field keys and free-text answers. Declared weapon training and skill losses also update chronological eligibility.
+- Earlier choices now use training available at their granting level; a skill or proficiency learned from later multiclass training cannot qualify an earlier expertise choice.
+- Migrated More oath/occult/mystic spells known to declared proficiency-based counts, casting choices and spell grants. Odd proficiency retains the table's numeric ruling; saved answers are not converted into rounding directions.
+- Corrected these extra-spell caps to use their printed magic tradition, including classes that allow any tradition. A higher-level unrelated casting class no longer opens higher-level spells of another tradition.
+- Saved inactive choices and spell IDs survive removal/restoration and backups. Tool checks, language access, casting costs and the unusual Mystic prerequisite retain their existing manual/source boundaries.
+
 ## 2026-12-01 - Declared feat grants and latest spell compatibility
 
 - Registered Earth-claw's permanent identity, fixing fresh builds after its addition and preserving the authored Earth-claw, Soul strike and Prone rules.

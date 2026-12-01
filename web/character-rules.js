@@ -392,7 +392,8 @@
         for(const skill of (build.raceSkills || []).filter(skill=>raceSkillOptions.includes(skill)).slice(0,raceSkillCount))skills[skill]=Math.max(skills[skill] || 0,raceSkillRank);
         return skills;
       };
-      const trainingSkills=trainingSkillsAt(c.level);result.trainingBase={skills:trainingSkills,effects:timedEffects};
+      const trainingSkills=trainingSkillsAt(c.level),trainingLevels=unique([1,...trainingClasses.map(owner=>owner.levels[0])]).sort((a,b)=>a-b).map(level=>({level,skills:trainingSkillsAt(level),proficiencies:startingProficienciesAt(level)}));
+      result.trainingBase={skills:trainingSkills,effects:timedEffects,levels:trainingLevels};
       const taken=new Map();
       for(const group of choices.filter(group=>group.kind==='feat').sort((a,b)=>a.level-b.level)) {
         const scores=Object.fromEntries(codes.map(code=>[code,c.abilities[code]+ancestryBonuses[code]]));

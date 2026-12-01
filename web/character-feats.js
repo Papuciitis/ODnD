@@ -15,7 +15,7 @@
     const active=new Map(),slots=Array.from({length:field.count},(_,index)=>{
       const storage=field.storageSlots?.[index] ?? index,value=raw[storage] || '';
       const item=field.options?.find(item=>item.id===value),limit=item?.repeatLimit ?? (field.repeat?100:1);
-      if(!value || (field.type==='text'?!value.trim():!item) || (seen.get(value) || 0)>=limit)return '';
+      if(!value || field.excludedValues?.includes(value) || (field.type==='text'?!value.trim():!item) || (seen.get(value) || 0)>=limit)return '';
       seen.set(value,(seen.get(value) || 0)+1);active.set(storage,value);return value;
     });
     let changed;do{changed=false;for(const [index,value] of slots.entries())if(value && !(field.options?.find(item=>item.id===value)?.requires || []).every(required=>slots.includes(required))){active.delete(field.storageSlots?.[index] ?? index);slots[index]='';changed=true;}}while(changed);
@@ -47,10 +47,10 @@
   }
   const abilityChoices={
     'Extra combat art':codes,'Extra fighting skills':codes,'Extra insight':codes,'Extra occult casting':codes,'Extra Ranger training':codes,'Extra tricks of the trade':codes,
-    'Extreme training':codes,'Hex casting':codes,'Lunge':physical,'Meta-break: Longer':codes,'Meta-break: More uses':codes,'Meta-break: Greater chance':codes,
+    'Hex casting':codes,'Lunge':physical,'Meta-break: Longer':codes,'Meta-break: More uses':codes,'Meta-break: Greater chance':codes,
     'Oathbound':codes,'Offensive magic':mental,'Second wind +':codes,'Seize the day':codes,'Wand training':['int','dex'],
     'Elven power':mental,'Extra cantrip upgrade':codes,'Great determination':codes,'Hand to hand combat':physical,'Heavy wielding':['str','con'],
-    'Mixed elemental descendant':codes,'High metabolism':['str','cha','con'],'Skilled':codes,'weapon proficiency':physical
+    'Mixed elemental descendant':codes,'High metabolism':['str','cha','con'],'Skilled':codes
   };
   const fixedAbilities={
     'Quick throw':{dex:1},'Trigger happy':{dex:1},'Scavenger':{int:1},'Improved cleave':{str:1},'Pilgrims cantrip':{wis:1},'Rapid reload':{dex:1},
@@ -207,13 +207,7 @@
       if(feat.name==='Violent magic')add('component','Remove component',[option('verbal','Verbal'),option('somatic','Somatic')]);
     }
     if(feat.name==='Skilled')add('skills','Two skill proficiencies',Object.keys(globalThis.CharacterRules.skillAbilities).map(name=>option(name,name)),2);
-    if(['Expertise','Extreme training'].includes(feat.name)) {
-      const trained=Object.keys(ctx.d.skillRanks).filter(name=>ctx.d.skillRanks[name]>0);
-      if(feat.name==='Extreme training')add('lose-skill','Lose a skill proficiency',trained.map(name=>option(name,name)));
-      add('expertise','Skill to improve to expertise',trained.filter(name=>name!==get('lose-skill')).map(name=>option(name,name)));
-      notes.push('For tool expertise, record the tool under Tool expertise instead of selecting a skill.');add('expert-tool','Tool expertise (optional)',[],1,'text');
-    }
-    if(['weapon proficiency','Dwarven veteran','Weapon prowess'].includes(feat.name)){let groups=ctx.weaponGroups;if(feat.name==='Weapon prowess')groups=[...new Set(trainedWeapons(ctx).filter(entry=>/martial/i.test(entry.details.type)).map(entry=>entry.details.group || entry.group))];if(feat.name==='Dwarven veteran')groups=groups.filter(group=>!/bow|firearm|launcher/i.test(group) || /crossbow/i.test(group));add('weapon-groups',feat.name==='weapon proficiency'?'Two weapon groups':'Weapon group',groups.map(name=>option(name,name)),feat.name==='weapon proficiency'?2:1);}
+    if(['Dwarven veteran','Weapon prowess'].includes(feat.name)){let groups=ctx.weaponGroups;if(feat.name==='Weapon prowess')groups=[...new Set(trainedWeapons(ctx).filter(entry=>/martial/i.test(entry.details.type)).map(entry=>entry.details.group || entry.group))];if(feat.name==='Dwarven veteran')groups=groups.filter(group=>!/bow|firearm|launcher/i.test(group) || /crossbow/i.test(group));add('weapon-groups','Weapon group',groups.map(name=>option(name,name)));}
     if(['Mastered maneuver','Weapon technique'].includes(feat.name)){const names=new Map();for(const entry of trainedWeapons(ctx))for(const row of entry.details.maneuvers || [])for(const [name,description] of Object.entries(row))if(!names.has(name.toLowerCase()))names.set(name.toLowerCase(),option(name.toLowerCase(),name,description));add('maneuvers','Named maneuver'+(feat.name==='Weapon technique'?'s':''),[...names.values()],feat.name==='Weapon technique'?2:1);}
     if(feat.name==='Expanded metamagic')add('metamagic','Additional metamagic effects (use the base Sorcerer list)',[],2,'text');
     if(feat.name==='Expanded alchemy'){const groups=ctx.d.choices.filter(group=>group.parent==='Alchemist');for(const [key,label,name] of [['alchemy-tool','Additional alchemical tool','Tool of choice'],['alchemy-method','Additional alchemical method','Alchemy methods']]){const group=groups.find(group=>group.featureName===name);if(group)add(key,label,group.options.filter(item=>item.id===saved[key]?.[0] && (item.repeatLimit || 1)===1 || group.selectedSlots.filter((id,index)=>index<(group.baseCount ?? group.count) && id===item.id).length<(item.repeatLimit || 1)).map(item=>option(item.id,item.name,item.ownDetails ?? item.details)));}}
@@ -233,20 +227,11 @@
     if(feat.name==='Infernal magic')for(const level of [1,2,3])pickSpell('learn-'+level,'Occult spell, level '+level,level,['occult']);
     if(feat.name==='Firbolg spiritsong') {add('song-mode','Spiritsong grant',[option('cantrip','Cantrip'),option('spell','1st-level spell')]);add('song-casting','Casting skill',[option('Performance','Performance'),option('Insight','Insight')]);if(get('song-mode'))pickSpell('learn-song','Spiritsong spell',get('song-mode')==='cantrip'?0:1,['oath','mystic','occult'],1,entry=>!/necromancy|damage/i.test(prose(entry.details)));}
     if(feat.name==='Latent power') {pickSpell('learn-cantrip','Mystic cantrip',0,['mystic']);add('learn-latent','Granted spell',ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return ['mystic','occult','arcane'].includes(info.tradition) && info.level>0 && info.level<=max;}).map(entry=>option(idOf(entry),entry.name)));add('casting-method','Casting method',[option('rest','One rest die per spell level'),option('fatigue','Fatigue per half spell level, rounded up'),option('psychic','d4 psychic damage per spell level (non-healing spell)')]);}
-    if(/^More (?:oath|occult|mystic) spells known$/.test(feat.name)) {
-      const tradition=feat.name.split(' ')[1],n=ctx.d.proficiency/2;
-      if(!Number.isInteger(n))add('rounding','Table ruling: number of extra spells',[...new Set([Math.floor(n),Math.ceil(n)])].map(n=>option(String(n),String(n))));
-      const count=Number.isInteger(n)?n:Number(get('rounding'));
-      if(count)add('learn-more','Extra '+tradition+' spells',ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.tradition===tradition && info.level>0 && info.level<=max;}).map(entry=>option(idOf(entry),entry.name)),count);
-      if(tradition==='occult')add('casting-ability','Casting ability',['int','cha'].map(code=>option(code,abilityNames[code])));
-      if(tradition==='mystic')add('casting-ability','Casting ability',['wis','cha'].map(code=>option(code,abilityNames[code])));
-    }
     if(feat.name==='Bolt-stacking') {add('crossbow','Maintained personal crossbow',ctx.c.inventory.filter(row=>/crossbow/i.test(row.name)).map(row=>option(row.id,row.name)));add('bolt-benefit','Crossbow benefit',[option('bolt','Load one extra bolt per reload'),option('capacity','Capacity +3')]);}
     if(feat.name==='Elemental sigils')add('element','Element',['lightning','fire','cold'].map(name=>option(name,name)));
     if(feat.name==='Symbiosis') {add('adaptations','Three ability scores',codes.map(code=>option(code,abilityNames[code])),3);add('active','Active adaptation',codes.filter(code=>picks('adaptations').includes(code)).map(code=>option(code,abilityNames[code])));}
     if(feat.name==='Retrain') {add('from','Move +1 from',codes.map(code=>option(code,abilityNames[code])));add('to','Move +1 to',codes.filter(code=>code!==get('from')).map(code=>option(code,abilityNames[code])));add('bonus','Additional +1 to a different score',codes.filter(code=>code!==get('to')).map(code=>option(code,abilityNames[code])));add('training-kind','Proficiency type',['skill','tool','language','weapon','instrument'].map(name=>option(name,name)));if(get('training-kind'))add('training','New proficiency',get('training-kind')==='skill'?Object.keys(globalThis.CharacterRules.skillAbilities).map(name=>option(name,name)):get('training-kind')==='weapon'?ctx.weaponGroups.map(name=>option(name,name)):[],1,['skill','weapon'].includes(get('training-kind'))?'select':'text');}
     if(feat.name==='Warpath') {add('warpath-mode','Benefit',[option('strength','+1 Strength'),option('training','Weapon and shield proficiency')]);if(get('warpath-mode')==='training')add('training','Weapon and shield groups',[],2,'text');}
-    if(feat.name==='Worldly') {add('languages','Three languages',[],3,'text');add('worldly-skills','Two skills for +1',['History','Insight','Religion','Arcana','Nature','Persuasion','Deception','Medicine'].map(name=>option(name,name)),2);}
     if(feat.name==='Battle scars')add('scars','Qualifying battles already recorded',Array.from({length:21},(_,n)=>option(String(n),String(n))));
     if(feat.name==='Grudgebearer')add('grudge','Current grudge (optional)',[],1,'text');
     for(const field of fields)if((field.key==='expert-tool' || feat.name==='Grudgebearer'))field.optional=true;
@@ -333,7 +318,8 @@
     const finalLists=[];
     const armorText=d.baseProficiencies?.armor || d.proficiencies.armor || '';let armorRank=/all armou?r|heavy armou?r/i.test(armorText)?3:/medium armou?r/i.test(armorText)?2:/light armou?r/i.test(armorText)?1:0,shieldRank=/all.*shield|heavy shield/i.test(armorText)?2:/light shield|shield/i.test(armorText)?1:0;
     for(const feat of sources) {
-      const scopedSkills={...(d.trainingBase?.skills || d.skillRanks)},scopedProficiencies={...(d.baseProficiencies || d.proficiencies)},scopedGroups=[...(c.build.weaponGroups || [])];
+      const trainingBase=d.trainingBase?.levels?.filter(row=>row.level<=(feat.level ?? 1)).at(-1);
+      const scopedSkills={...(trainingBase?.skills || d.trainingBase?.skills || d.skillRanks)},scopedProficiencies={...(trainingBase?.proficiencies || d.baseProficiencies || d.proficiencies)},scopedGroups=[...(c.build.weaponGroups || [])];
       for(const item of d.trainingBase?.effects || [])if(item.level<=feat.level && item.sourceFeat!==feat.id)for(const [skill,rank] of Object.entries(item.effect.skills || {}))scopedSkills[skill]=Math.max(scopedSkills[skill] || 0,rank);
       for(const item of training.filter(item=>item.level<=feat.level)){for(const [key,values] of Object.entries(item.proficiencies))if(values.length)scopedProficiencies[key]=[scopedProficiencies[key],...values].filter(Boolean).join('; ');scopedGroups.push(...item.weaponGroups);for(const skill of item.removedSkills)scopedSkills[skill]=0;}
       const specCtx={...ctx,d:{...d,skillRanks:scopedSkills,proficiencies:scopedProficiencies,weaponGroups:scopedGroups}},before={groups:weaponGroups.length,removed:removedSkills.length,profs:Object.fromEntries(Object.entries(proficiencies).map(([key,values])=>[key,values.length]))};
@@ -344,9 +330,10 @@
         const summary=globalThis.CharacterAutomation.effectSummary(projected.effect);
         spec.notes.push(...summary);notes[feat.id].push(...summary);
         for(const [key,values] of Object.entries(projected.proficiencies))proficiencies[key].push(...values);
+        weaponGroups.push(...projected.weaponGroups);removedSkills.push(...projected.removedSkills);
         grants.push(...projected.grants);finalLists.push(...projected.extraLists);spells.push(...projected.spells);features.push(...projected.features);
         effects.push({effect:projected.effect,level:feat.level || 1,sourceFeat:feat.id,sourceName:feat.name,classId:feat.classId,automation:true});
-        training.push({source:feat.id,level:feat.level || 1,proficiencies:projected.proficiencies,weaponGroups:[],removedSkills:[]});
+        training.push({source:feat.id,level:feat.level || 1,proficiencies:projected.proficiencies,weaponGroups:projected.weaponGroups,removedSkills:projected.removedSkills});
         continue;
       }
       if(value('ability'))effect.abilities={...effect.abilities,[value('ability')]:(effect.abilities?.[value('ability')] || 0)+1};
@@ -378,7 +365,6 @@
       if(feat.name==='Iron will')effect.saveBonuses={int:1,wis:1,cha:1};
       if(feat.name==='Farsight')effect.saveBonuses={dex:1,int:1};
       if(feat.name==='Skilled')effect.skills=Object.fromEntries((spec.values.skills || []).map(name=>[name,1]));
-      if(feat.parent==='Feat' && ['Expertise','Extreme training'].includes(feat.name)) {if(value('expertise')){effect.skills={[value('expertise')]:2};if(feat.name==='Expertise')addSkills([value('expertise')]);}if(value('expert-tool'))proficiencies.tools.push(value('expert-tool')+' (expertise)');if(value('lose-skill'))removedSkills.push(value('lose-skill'));}
       if(feat.choiceModel==='bard:Expertise'){if(value('expertise'))effect.skills={[value('expertise')]:2};if(value('expert-tool'))proficiencies.tools.push(value('expert-tool')+' (expertise)');}
       if(feat.choiceModel==='bard:Jack of all trades')addSkills(Object.keys(globalThis.CharacterRules.skillAbilities).filter(name=>!scopedSkills[name]));
       if(feat.choiceModel==='bard:Magical aptitude')addSkills(['Arcana']);
@@ -388,9 +374,7 @@
       if(feat.choiceModel==='experience:0'){if(value('skills'))effect.skills={[value('skills')]:1};if(value('language'))proficiencies.languages.push(value('language'));}
       if(feat.choiceModel==='experience:1' && value('armor')){if(value('armor')==='block')effect.combatBlock=1;else proficiencies.armor.push(value('armor')==='medium'?'medium armor':'heavy armor and heavy shields');}
       if(feat.choiceModel==='experience:3' && value('tool'))proficiencies.tools.push(value('tool')+' (+1 to checks)');
-      if(feat.name==='weapon proficiency')weaponGroups.push(...spec.values['weapon-groups'] || []);
       if(['Retrain','Mixed elemental descendant'].includes(feat.name) && value('training')){const kind=value('training-kind');if(kind==='skill')effect.skills={...effect.skills,[value('training')]:1};else if(kind==='weapon')weaponGroups.push(value('training'));else if(kind==='language')proficiencies.languages.push(value('training'));else proficiencies.tools.push(value('training'));}
-      if(feat.name==='Worldly') {addSkills(spec.values['worldly-skills'] || []);proficiencies.languages.push(...spec.values.languages || []);}
       if(feat.name==='Retrain' && value('from') && value('to')) {addAbility(value('from'),-1);addAbility(value('to'),1);if(value('bonus'))addAbility(value('bonus'),1);}
       if(feat.name==='Warpath' && value('warpath-mode')==='strength')addAbility('str',1);
       if(feat.name==='Symbiosis' && (spec.values.adaptations || []).includes(value('active')))addAbility(value('active'),1);

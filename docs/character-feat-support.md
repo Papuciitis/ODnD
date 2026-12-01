@@ -6,6 +6,10 @@ Reviewed all 156 current feats against the compiled Git rules. This is the imple
 
 ## Applied changes
 
+Expertise, Extreme training, weapon proficiency and Worldly now declare their controls and supported effects. Training changes feed both the current sheet and the level-by-level eligibility history. The three More … spells known feats declare their half-proficiency allowance and numeric rounding ruling; their spell caps now follow the printed tradition instead of another class's higher casting level. Saved answers, spell records and manual costs remain compatible. Tool rolls and access to chosen languages remain manual.
+
+Earlier expertise choices use skill and proficiency snapshots from their granting level. Removing later multiclass training deactivates dependent answers without deleting them; moving the expertise grant after the training makes the same saved answer eligible.
+
 Starting feats and Occultist's restricted feat rewards now come from declarations while keeping their existing saved picker IDs. Innate magic, Invoke dark powers, Veil-magic, Waeld-soul and Forbidden magic declare their spell choices, casting abilities and supported costs. Veil-magic uses its printed highest mental ability; Forbidden magic defaults to Intelligence and offers its permitted casting alternatives. Manual cantrip costs remain manual, including Invoke dark powers' psychic damage.
 
 The builder stores choices per feat grant, applies supported ability/skill/proficiency, HP, rest-dice, save-slot, initiative, speed and casting-capacity changes, and expands the supported class-choice lists. Repeatable feats retain separate decisions and later-tier requirements. Removing a grant deactivates its effects without deleting its stored choices.

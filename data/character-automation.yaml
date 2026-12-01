@@ -2,6 +2,184 @@
 # Choice keys and option IDs are persistent save identifiers; do not rename them.
 version: 1
 rules:
+- entry: [feats, '', Expertise]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: expertise
+      label: Skill to improve to expertise
+      type: skill
+      count: 1
+      rankAtLeast: 1
+      satisfiedBy: [expert-tool]
+    - key: expert-tool
+      label: Tool expertise (optional)
+      type: text
+      count: 1
+      optional: true
+    effects:
+    - target: skills
+      choice: expertise
+      amount: 2
+    - target: skillBonuses
+      choice: expertise
+      amount: 1
+    - target: proficiencies.tools
+      choice: expert-tool
+      suffix: ' (expertise)'
+    notes:
+    - For tool expertise, record the tool under Tool expertise instead of selecting a skill.
+- entry: [feats, Character feats, Extreme training]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      count: 1
+      abilities: [str, dex, con, int, wis, cha]
+    - key: lose-skill
+      label: Lose a skill proficiency
+      type: skill
+      count: 1
+      rankAtLeast: 1
+    - key: expertise
+      label: Skill to improve to expertise
+      type: skill
+      count: 1
+      rankAtLeast: 1
+      excludeChoices: [lose-skill]
+      satisfiedBy: [expert-tool]
+    - key: expert-tool
+      label: Tool expertise (optional)
+      type: text
+      count: 1
+      optional: true
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    - target: removedSkills
+      choice: lose-skill
+    - target: skills
+      choice: expertise
+      amount: 2
+    - target: proficiencies.tools
+      choice: expert-tool
+      suffix: ' (expertise)'
+    notes:
+    - For tool expertise, record the tool under Tool expertise instead of selecting a skill.
+- entry: [feats, '', weapon proficiency]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      count: 1
+      abilities: [str, dex, con]
+    - key: weapon-groups
+      label: Two weapon groups
+      type: weapon-group
+      count: 2
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    - target: weaponGroups
+      choice: weapon-groups
+- entry: [feats, '', Worldly]
+  mechanics:
+    repeatLimit: 1
+    choices:
+    - key: languages
+      label: Three languages
+      type: text
+      count: 3
+    - key: worldly-skills
+      label: Two skills for +1
+      type: select
+      count: 2
+      options:
+      - {id: History, name: History}
+      - {id: Insight, name: Insight}
+      - {id: Religion, name: Religion}
+      - {id: Arcana, name: Arcana}
+      - {id: Nature, name: Nature}
+      - {id: Persuasion, name: Persuasion}
+      - {id: Deception, name: Deception}
+      - {id: Medicine, name: Medicine}
+    effects:
+    - target: proficiencies.languages
+      choice: languages
+    - target: skillBonuses
+      choice: worldly-skills
+      amount: 1
+- entry: [feats, Character feats, More oath spells known]
+  mechanics:
+    choices:
+    - key: rounding
+      label: 'Table ruling: number of extra spells'
+      type: derived-count
+      basis: proficiency
+      divisor: 2
+      rounding: choice
+    - key: learn-more
+      label: Extra oath spells
+      type: spell
+      countFrom: rounding
+      level: 1
+      maximumLevel: {castingTradition: oath, fallback: 1}
+      traditions: [oath]
+      grantSpell:
+        ability: wis
+        resource: manual
+- entry: [feats, Character feats, More occult spells known]
+  mechanics:
+    choices:
+    - key: rounding
+      label: 'Table ruling: number of extra spells'
+      type: derived-count
+      basis: proficiency
+      divisor: 2
+      rounding: choice
+    - key: casting-ability
+      label: Casting ability
+      type: ability
+      abilities: [int, cha]
+    - key: learn-more
+      label: Extra occult spells
+      type: spell
+      countFrom: rounding
+      level: 1
+      maximumLevel: {castingTradition: occult, fallback: 1}
+      traditions: [occult]
+      grantSpell:
+        abilityChoice: casting-ability
+        resource: manual
+- entry: [feats, Character feats, More mystic spells known]
+  mechanics:
+    choices:
+    - key: rounding
+      label: 'Table ruling: number of extra spells'
+      type: derived-count
+      basis: proficiency
+      divisor: 2
+      rounding: choice
+    - key: casting-ability
+      label: Casting ability
+      type: ability
+      abilities: [wis, cha]
+    - key: learn-more
+      label: Extra mystic spells
+      type: spell
+      countFrom: rounding
+      level: 1
+      maximumLevel: {castingTradition: mystic, fallback: 1}
+      traditions: [mystic]
+      grantSpell:
+        abilityChoice: casting-ability
+        resource: manual
 - entry: [feats, '', Innate magic]
   mechanics:
     choices:
