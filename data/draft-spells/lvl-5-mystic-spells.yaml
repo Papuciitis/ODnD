@@ -143,9 +143,9 @@ entries:
 - name: Soul strike
   group: Mystic spells
   lvl: '5'
-  types: Evocation, Divination
+  types: Evocation, Divination, Mystic 5
   casting: free action
-  components: verbal, weapon, 1d4 HP
+  components: verbal, weapon attack, 1d4 HP
   duration: instant
   range: attack
   effect: |-
@@ -154,6 +154,10 @@ entries:
     * The attack adds your casting bonus to hit.
     * If it hits, it deals an additional 5d8 radiant damage, even if it is blocked. The damage is multiplied on a critical hit.
 
-    If this slays the creature, the spell slot used to cast it(or resources) are restored.
+    You may spend 4 rest dice instead of paying a spell slot to cast this spell.
   higher_levels: |-
     If cast using a 6th level spell slot, the damage is increased to 7d8 radiant damage, and the attack cannot be blocked.
+
+
+  
+  

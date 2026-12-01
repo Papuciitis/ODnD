@@ -292,3 +292,27 @@ entries:
     1d6 necrotic damage, and 1d6 acid damage.
   higher_levels: At 3rd, also deal 1d6 fire damage. At 4th, also deal 1d6 lightning damage, At 5th, also
     deal 1d6 psychic damage. At 6th, also deal 1d6 radiant damage.
+
+- name: Earth-claw
+  group: Mystic spells
+  lvl: '2'
+  types: Transmutation, Evocation, Mystic 2
+  casting: action
+  components: somatic, focus(staff, fist weapon, wand, or polearm weapon)
+  duration: instant
+  range: 50ft
+  effect: |-
+    As an action, point your focus at a point of non-worked stone, causing a 10ft radius area centered on the point to move 20ft in a direction of choice.
+    The movement is the earth itself being shifter as claw-like structures quickly emerge and disolve after moving. Creatures caught in the area must make a
+    dexterity save vs the spell, being moved the full distance on a failure, and only half on a success.
+
+    You may choose to make the moved area difficult terrain to your liking after casting the spell. 
+
+    Creatures that are forced to move or collide with a solid wall, object, or other creatures, must make a constitution save, taking 3d10 bludgeoning damage
+    on a failure, and half as much on a success.
+
+    This movement can only be along solid ground, but it can push creatures over ledges or into pits.
+    
+  higher_levels: |-
+    When cast using a 3rd level or higher spell slot, the range is increased by 10ft, the distance moved by 5ft, and the collision damage by 1d10 per slot lvl above 2nd.
+    When cast using a 4th level or higher spell slot, the spell can target stone and worked stone.
