@@ -169,12 +169,12 @@ During pre-version-1 development, old saved references and choice layouts are no
 | Shielded mind | No permanent follow-up choice |
 | Moment of glory | No permanent follow-up choice |
 
-- Cryptic cyphers is an explicit exception to normal cantrip leveling. The feature records insights, unlocks its occult cantrip at three, grants one upgrade per three additional insights and caps that pool at five. It does not receive character-level choices or automatic level improvements. Manually added legacy spells have no provenance; choose the cantrip under this feature to bind that record to the insight progression.
+- Cryptic cyphers uses player records for insights, its occult cantrip and chosen upgrades. Its printed rule teaches the cantrip at three insights and permits one upgrade per three further insights, up to five. The client does not create or level a spell row for this record; the player applies that exceptional progression.
 
 
 ## Occultist Mark & Reward
 
-Both the level-one pair and optional later pairs must be complete before their mechanical effects activate. The resistance reward asks for two types; the damage reward records its permanent type; expertise offers already proficient skills; and the feat reward opens the eligible feat picker with ability-increasing feats excluded. Spell-attack penalties are reflected in casting. Subject-to-GM skill marks record their affected classification. The healing mark keeps its source text pending clarification of who receives or performs the reduced healing.
+Both the level-one pair and optional later pairs must be complete before their mechanical effects activate. The resistance reward asks for two types; expertise offers already proficient skills; and the feat reward opens the eligible feat picker with ability-increasing feats excluded. Spell-attack penalties are reflected in casting. The damage reward records its permanent type, with the printed extra 1d4 applied at the table. Subject-to-GM skill marks record the affected checks and their printed penalty is applied manually. The healing mark keeps its source text pending clarification of who receives or performs the reduced healing.
 
 
 ## Multiclass ownership

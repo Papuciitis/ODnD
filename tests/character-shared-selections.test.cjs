@@ -1,5 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
+const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
 function setup(choice={},rules={}){
  const context=vm.createContext();
@@ -128,6 +129,100 @@ test('a borrowed native option opens only its referenced downstream list and rev
  assert.ok(group);assert.equal(group.count,1);assert.deepEqual(plain(group.selected),['downstream-option']);assert.equal(d.hpMaximum,before+7);assert.ok(!d.features.some(feature=>feature.id==='foreign-unrelated'));
  h.c.build.choices['feat-feature:granted-feat']=[];d=h.engine.derive(h.c);assert.ok(!d.choices.some(group=>['core-list','downstream-list'].includes(group.id)));assert.equal(d.hpMaximum,before);assert.equal(h.c.build.choices['downstream-list'][0],'downstream-option');
  h.c.build.choices['feat-feature:granted-feat']=['granting-entry'];assert.equal(h.engine.derive(h.c).hpMaximum,before+7);
+});
+
+test('a renamed inline allowance reaches the native list and the same borrowed follow-up',()=>{
+ const interpreters=['.venv/Scripts/python.exe','.venv/bin/python'].map(file=>path.join(root,file));
+ const python=process.env.VARA_TEST_PYTHON || interpreters.find(file=>fs.existsSync(file)) || 'python3';
+ const script=`
+import json
+from character_automation import apply, attach
+
+foreign = ["classes", "Base class", "Renamed host"]
+source = {"feature": "Renamed entry", "group": "Preparations"}
+target = {"feature": "Renamed follow-up", "group": "Finishing choices"}
+borrow = {"name": "Borrowing feat", "source": "fixture", "group": "Fixtures", "details": {
+    "requirements": "None", "description": "Fixture",
+    "automation": {"choices": [{"key": "pick", "label": "Pick", "type": "core-option",
+        "availability": "catalog", "query": [{"entry": foreign, **source}]}],
+        "grants": [{"from": "pick", "select": True}]}}}
+host = {"name": foreign[2], "group": foreign[1], "source": "fixture", "details": {
+    "automation_rules": [{**source, "option": "Retitled option", "mechanics": {
+        "baseGrants": [{"target": target, "count": 2}]}}]}}
+sections = [{"key": "feats", "entries": [borrow]}, {"key": "classes", "entries": [host]}]
+metadata = {"classes": [{"id": "borrower", "name": "Borrowing class", "hitDie": "d8",
+    "saves": [], "proficiencies": {}, "archetypeLevels": [], "features": [
+        {"id": "gift", "name": "Gift", "level": 1, "choices": [], "grantsFeat": 1}]},
+    {"id": "host", "entryId": json.dumps(foreign, separators=(",", ":")), "name": host["name"],
+        "hitDie": "d8", "saves": [], "proficiencies": {}, "archetypeLevels": [], "features": [
+        {"id": "source", "name": source["feature"], "level": 4, "choices": [
+            {"id": "source-list", "label": source["group"], "count": 1, "options": [
+                {"id": "retitled", "name": "Retitled option"}]}]},
+        {"id": "target", "name": target["feature"], "level": 4, "choices": [
+            {"id": "target-list", "label": target["group"], "count": 3, "options": [
+                {"id": "retained", "name": "Retained choice"}]}]}]}], "archetypes": [], "races": []}
+metadata["classes"][0]["entryId"] = '["classes","Base class","Borrowing class"]'
+sections[1]["entries"].append({"name": "Borrowing class", "source": "fixture", "group": "Base class", "details": {}})
+attach({section["key"]: section for section in sections})
+apply(metadata, sections)
+print(json.dumps([metadata, sections]))
+ `;
+ const [metadata,catalog]=JSON.parse(execFileSync(python,['-c',script],{cwd:root,encoding:'utf8'}));
+ const {context}=engineSetup(),rules=context.CharacterRules.create(metadata,catalog);
+ const setupCharacter=(classId,level)=>{
+  const c=rules.enable(context.CharacterState.normalizeCharacter({level}));
+  c.build.classId=classId;
+  return c;
+ };
+ const native=setupCharacter('host',4),count=c=>rules.derive(c).choices.find(group=>group.id==='target-list')?.count;
+ assert.equal(count(native),3);
+ native.build.choices['source-list']=['retitled'];
+ assert.equal(count(native),5);
+ native.build.choices['source-list']=[];
+ assert.equal(count(native),3);
+
+ const borrowed=setupCharacter('borrower',1),featId=JSON.stringify(['feats','Fixtures','Borrowing feat']);
+ borrowed.build.choices['gift:granted-feat']=[featId];
+ const feat=rules.derive(borrowed).featPlan.sources.find(source=>source.entryId===featId);
+ assert.ok(feat);
+ borrowed.build.featChoices[feat.id]={pick:['retitled']};
+ borrowed.build.choices['target-list']=['retained'];
+ let followup=rules.derive(borrowed).choices.find(group=>group.id==='target-list');
+ assert.equal(followup?.count,2);
+ assert.deepEqual(plain(followup.selected),['retained']);
+ assert.equal(followup.slotOrigins[0].level,1);
+ borrowed.build.choices['gift:granted-feat']=[];
+ assert.equal(count(borrowed),undefined);
+ assert.deepEqual(plain(borrowed.build.choices['target-list']),['retained']);
+ borrowed.build.choices['gift:granted-feat']=[featId];
+ followup=rules.derive(borrowed).choices.find(group=>group.id==='target-list');
+ assert.deepEqual(plain(followup.selected),['retained']);
+});
+
+const publishedBorrowing=[
+ ['classes','Bard','Bardic traits','Truly Inspiring','classes','Bard','Inspiration dice upgrade'],
+ ['archetypes','Knight','Knightly circles','Circle of the rose','classes','Fighter','Fighting skills'],
+ ['archetypes','Outrider','Outrider experience','Skirmish+','archetypes','Outrider','Skirmish'],
+];
+for(const [kind,ownerName,featureName,optionName,targetKind,targetOwnerName,targetName] of publishedBorrowing)test(`borrowing ${optionName} exposes its declared ${targetName} allowance`,()=>{
+ const output=path.resolve(process.env.VARA_MONSTER_TEST_OUTPUT || path.join(root,'site'));
+ const manifest=JSON.parse(fs.readFileSync(path.join(output,'data/catalog-manifest.json'),'utf8'));
+ const published=JSON.parse(fs.readFileSync(path.join(output,manifest.builder),'utf8'));
+ const owner=published[kind].find(entry=>entry.name===ownerName),feature=owner.features.find(row=>row.name===featureName);
+ const source=feature.choices.find(group=>group.options.some(row=>row.name===optionName));
+ const option=source.options.find(row=>row.name===optionName);
+ const targetOwner=published[targetKind].find(entry=>entry.name===targetOwnerName);
+ const target=targetOwner.features.find(row=>row.name===targetName).choices[0];
+ const h=engineSetup({groups:[{groupId:source.id,featureId:feature.id,featureName,parent:ownerName,
+  ownerId:owner.id,ownerKind:kind==='classes'?'class':'archetype',level:feature.level,options:source.options}]});
+ h.metadata[kind].push(owner);
+ if(targetOwner!==owner)h.metadata[targetKind].push(targetOwner);
+ h.decide({selection:[option.id]});
+ const followup=()=>h.engine.derive(h.c).choices.find(group=>group.id===target.id);
+ assert.equal(followup()?.count,1);
+ assert.equal(followup()?.borrowed,true);
+ h.decide({selection:[]});
+ assert.equal(followup(),undefined);
 });
 
 test('a declared lineage feat grant cannot authorize borrowing its own granting lineage',()=>{

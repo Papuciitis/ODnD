@@ -275,6 +275,15 @@ entries:
           notes:
           - As a free action, spend 2 rest dice to give yourself or an ally within 30 feet 1 instance of
             Block. This can only be done once per turn.
+      choices:
+      - key: agreed-rest-dice
+        type: text
+        label: Agreed rest dice bonus
+        optional: true
+      notes:
+      - Record the bonus agreed with your GM. If the printed formula gives a fraction, agree
+        how to handle it at your table. Enter the agreed bonus under Table adjustments for rest
+        dice. Remove that adjustment if this oath no longer applies.
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields
@@ -361,6 +370,21 @@ entries:
       * Exemplar - Gain an extra templar blessing and trait. Gain +1 to an ability score of your choice.
       * Un-flinching- Your insight, perception, investigation, and religion checks gain a +2 bonus. You gain 5 save rerolls per long rest.
       * Vessel — Regain 2 favor points whenever you finish a rest. Your rest dice maximum increases by 1.
+  automation_rules:
+  - feature: Templar blessing
+    level: 4
+    option: Will to power
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Oath-bearer
+    level: 6
+    option: Vessel
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-healer
 - name: Healer
   group: Cleric archetypes
@@ -529,6 +553,13 @@ entries:
             Religion: 1
             Arcana: 1
             Medicine: 1
+  - feature: Sacred power
+    level: 4
+    option: Radiant one
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Paladin
   group: Cleric archetypes
   sections:
@@ -604,6 +635,27 @@ entries:
           level: 8
           group: Choose features
         count: 1
+  - feature: Paladin traits
+    level: 8
+    option: Devotee of order
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+  - feature: Divine power
+    level: 7
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+      - add:
+          restDice: 1
+        when:
+          level: 9
+      - add:
+          restDice: 1
+        when:
+          level: 11
 - name: White priest
   group: Cleric archetypes
   sections:
@@ -660,6 +712,13 @@ entries:
       effects:
       - add:
           restDice: 3
+  - feature: Traits of light
+    level: 8
+    option: Wise one
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Black priest
   group: Cleric archetypes
   sections:

@@ -831,7 +831,7 @@
     }
     return output;
   }
-  const statKeys = new Set(["damage", "type", "types", "size", "speed", "lvl", "level", "casting", "casting_time",
+  const statKeys = new Set(["damage", "type", "types", "size", "speed", "lvl", "level", "minimum_level", "casting", "casting_time",
     "range", "duration", "components", "cooldown", "target", "weight", "cost", "attribute_bonuses", "tradition", "school", "status",
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
     "price", "base_item", "magic_bonus", "category", "bulk", "block", "slow", "protection", "bolster"]);
@@ -858,7 +858,10 @@
       const rank = key => { const position = statPriority.indexOf(key); return position < 0 ? statPriority.length : position; };
       return rank(a) - rank(b);
     });
-    for (const [key, item] of orderedFields) {
+    for (const [key, raw] of orderedFields) {
+      const item = /^(?:requirements|requires)$/i.test(key) && Array.isArray(raw)
+        ? raw.map(clause => clause && typeof clause.confirm === "string" ? clause.confirm : clause)
+        : raw;
       if ((key === "name" && item === entry.name) || (key === "group" && item === entry.group)) continue;
       if (key === "id") continue;
       if ((entry.source?.startsWith("magic-items/") || /(?:^|\/)tarta-/.test(entry.source || "")) && /^(?:original_|source_|conversion_notes$)/.test(key)) {

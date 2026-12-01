@@ -1,5 +1,15 @@
 # Patch notes
 
+## 2026-12-01 - Remaining choices and values in their rules
+
+- Replaced the remaining named feat/trait choice fallbacks, 212-row duplicate effect table, and rest-die/Metamagic prose scanners with fields in the owning YAML. Generated Occultist choices share their original mechanics instead of repeating 24 declarations.
+- Feat story/capability prerequisites now use readable player confirmations. Parody, Cantrip mastery, cypher upgrades, GM skill marks, universal spell alterations and agreed routines use player records where full enforcement would add complexity.
+- Ordinary fixed list/spell grants, training, passive values and class-owned resources remain supported. Native upgrade text can carry a finite repeat cap or supported fixed effect; Ward, Wotan and Shielding rune supply examples.
+- Corrected six list-wide level allowances that required the final option, four Monk archetypes whose printed level-four selection was blocked, and an Arcanist casting-time option that incorrectly granted a permanent upgrade. Printed game rules and values are preserved.
+- Bard's new proficiencies must be distinct and untrained; Spirit journey applies its printed Religion training alternatives. Normal spell upgrades apply from their available level when checking earlier feat prerequisites.
+- Removing a bonus spell-upgrade grant removes its own effect and preserves normal upgrades and other grants' selections.
+- Validation: modular/portable build succeeds; all 333 Python tests and 794 JavaScript tests pass. Independent review is clear, and comparison preserves all 1,930 entries' readable rules, names, source evidence and original values. Remaining irregular class-list adapters are inventoried in `docs/automation-remaining-work.md`.
+
 ## 2026-12-01 - Authoring-first tabletop content
 
 - Colocated optional client mechanics and class profiles with their owning rules. Spell-specific summons are full blocks in their spell/review YAML; the build generates the browser's monster index. Geochemical Golem's rule, creature, materials and review notes are together.

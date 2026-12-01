@@ -24,6 +24,20 @@ test('Expanded alchemy preserves ordinary methods when its constrained method an
  h.c.build.choices[source.groupId]=[];group=h.derive().choices.find(group=>group.featureName==='Alchemy methods');assert.deepEqual(plain(group.selected),ordinary);assert.equal(h.c.build.featChoices[source.id]['alchemy-method'][0],extra.id);
 });
 
+test('Expanded alchemy retains the borrowed Brewer option’s Alchemy methods allowance',()=>{
+ const h=setup('Alchemist','Human',2),source=h.feat('Expanded alchemy');
+ const methods=()=>h.derive().choices.find(group=>group.featureName==='Alchemy methods');
+ const base=methods().count;
+ h.pick(source,'alchemy-tool','Extra potion recipe');
+ const d=h.derive(),brewer=d.choices.find(group=>group.featureName==='Brewer techniques');
+ assert.equal(brewer?.borrowed,true);
+ assert.equal(brewer.selected.length,1);
+ assert.equal(methods().count,base+1);
+ h.c.build.choices[source.groupId]=[];
+ assert.equal(methods().count,base);
+ assert.ok(!h.derive().choices.some(group=>group.id===brewer.id));
+});
+
 test('Mixed elemental descendant retains lineage, ability and training through backup and source removal',()=>{
  const h=setup('Fighter','Ginasi',3);let group=h.derive().choices.find(group=>group.featureName==='Ginasi lineage'),pact=group.options.find(option=>option.name==='Pactborn');h.c.build.choices[group.id]=[pact.id];const source=h.feat('Mixed elemental descendant');assert.equal(h.derive().featPlan.specs[source.id].automation,true);
  const before=h.derive(),extra=h.pick(source,'lineage','Stoneborn');h.decide(source,{ability:'dex','training-kind':'skill',training:'Arcana'});let d=h.derive();assert.equal(d.abilities.dex,before.abilities.dex+1);assert.equal(d.hpMaximum,before.hpMaximum+5);assert.equal(d.skillRanks.Arcana,1);assert.ok(d.choices.find(current=>current.id===group.id).selected.includes(extra.id));

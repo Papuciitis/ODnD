@@ -279,6 +279,14 @@ entries:
 
       * Seer
 # https://sites.google.com/view/dnd5plus/home/classes/druid-x/pyromancer
+  automation_rules:
+  - feature: Druid circle
+    level: 4
+    option: The Toad
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields
@@ -639,3 +647,13 @@ entries:
       * Hybrid form - Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
       * Elder form - Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
       * Elemental form - Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.
+  automation_rules:
+  - feature: Beast pact
+    group: Choose features
+    option: Pure form
+    mechanics:
+      grantsFeat: 1
+      baseGrants:
+      - target:
+          feature: Wildshape traits
+          group: Wildshape traits

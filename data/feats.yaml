@@ -124,7 +124,7 @@
         amount: 1
   "Craftsmanship":
     "requirements": 
-      - "ability to create or procure items during rest"
+      - confirm: ability to create or procure items during rest
     "description": >-
       Once per long rest when creating or procuring an item as part of a class ability, spell, or similar effect, you can create 1 extra.
       Once per long rest when creating an item with a cost (rest dice, alchemy points, etc.) reduce the cost by 1.
@@ -455,7 +455,8 @@
 
   "Infernal magic":
     "requirements":
-      - "elf, with tiefling elven trait"
+      - "elf"
+      - confirm: with tiefling elven trait
       - "ability to cast spells"
       - "lvl 4"
     "description": >-
@@ -1455,7 +1456,7 @@
         healing bonuses during play.
   "Veil-magic":
     "requirements":
-      - "has died"
+      - confirm: has died
     "description": >-
       Learn an oath, mystic, or arcane cantrip, two lvl 1 spells, and a lvl 3 spell.
       You may spend 1d3 HP per spell level and 1 rest die to cast the spell.
@@ -2198,7 +2199,7 @@
       repeatLimit: 1
   "Righteousness":
     "requirements":
-      - "has slain a murderous vampire, fae, or sentient aberration or undead."
+      - confirm: has slain a murderous vampire, fae, or sentient aberration or undead.
       - "human, fetchling, dwarf, or half-orc"
     "description":
       +1 to death saves.
@@ -2567,8 +2568,8 @@
         choice: worldly-skills
         amount: 1
   "Mastery":
-    "requirements": >-
-      - "Any 'apprentice' background."
+    "requirements":
+      - confirm: Any 'apprentice' background.
       - "lvl 6"
     "description": >-
       Gain an extra attack

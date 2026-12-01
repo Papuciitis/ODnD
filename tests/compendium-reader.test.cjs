@@ -474,6 +474,13 @@ test('free-text feat requirements and class progression never become guessed dir
   await h.route('#section=classes'); assert.deepEqual(names(h), baseNames);
 });
 
+test('a story confirmation reads as ordinary feat requirement text', async () => {
+  const h=boot({feats:[entry('Charter bearer','Feats',{requirements:[{confirm:'Paid the keeper’s toll.'},'13 Strength.']})]});
+  await h.route('#section=feats&group=Feats&entry=Charter+bearer');
+  assert.match(h.reader.textContent,/RequirementsPaid the keeper’s toll\., 13 Strength\./);
+  assert.doesNotMatch(h.reader.textContent,/ConfirmPaid|\[object Object\]/);
+});
+
 test('archetype links and group lists use only explicitly supplied unlock levels', async () => {
   const classes = [entry('Fighter','Base class'),Object.assign(entry('A advanced','Fighter archetype'),{requiredLevel:7,levelSource:'explicit'}),Object.assign(entry('Z early','Fighter archetype'),{requiredLevel:2,levelSource:'explicit'}),entry('B unknown','Fighter archetype',{description:'At level 1 you may choose this option.'})];
   const h = boot({classes}); await h.route('#section=classes&entry=Fighter&group=Base+class');

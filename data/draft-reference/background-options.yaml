@@ -61,6 +61,10 @@ entries:
     Withstand misery: Gain a +1 bonus to mental saves.
     Tough life: Your rest dice maximum is increased by 1.
     Ashlung: -1 to max HP.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - name: Authoritarian
     group: Backgrounds
     proficiencies: Intimidation, 1 weapon.
@@ -155,6 +159,10 @@ entries:
       Each ally partaking in the ritual is restored 1 rest die, except you. You instead gain 1d10 arcane health
       for each rest die restored. Everyone participating may make a DC 20 insight check. If there are at least
       two successes, 1 member partaking in the ritual is granted inspiration.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - name: Courtier
     group: Backgrounds
     proficiencies: 2 skills of choice and 1 tool or languages of choice.
@@ -469,6 +477,11 @@ entries:
       can regain 1 rest die. You can do so a number of times equal to your Constitution bonus + your Charisma
       bonus, but the threshold for the ability to trigger is increased by 1 die every time. This threshold
       is reset after a rest.
+    automation:
+      effects:
+      - add:
+          restDice: -1
+          restDiceMinimum: 1
   - name: Marsh dweller
     group: Backgrounds
     proficiencies: Survival, nature.
@@ -834,6 +847,10 @@ entries:
     Success: Your rest dice maximum is increased by 1. You gain darkvision out to 60 feet, or increase it further
       by that distance.
     Unstable: -1 to Constitution.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - name: The hero
     group: Backgrounds
     proficiencies: Expertise with one skill, tool, instrument, and game set of choice, and proficiency with

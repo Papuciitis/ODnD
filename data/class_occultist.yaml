@@ -117,27 +117,6 @@ Occultist:
     mechanics:
       grantsFeat: 1
       featRestriction: no-ability-increase
-  - feature: Ability Score Improvement
-    level: 3
-    group: Extra Reward
-    option: Gain a feat that does not grant an increase to ability scores.
-    mechanics:
-      grantsFeat: 1
-      featRestriction: no-ability-increase
-  - feature: Ability Score Improvement
-    level: 7
-    group: Extra Reward
-    option: Gain a feat that does not grant an increase to ability scores.
-    mechanics:
-      grantsFeat: 1
-      featRestriction: no-ability-increase
-  - feature: Ability Score Improvement
-    level: 11
-    group: Extra Reward
-    option: Gain a feat that does not grant an increase to ability scores.
-    mechanics:
-      grantsFeat: 1
-      featRestriction: no-ability-increase
   - feature: Mark & reward
     level: 1
     group: Mark
@@ -200,192 +179,148 @@ Occultist:
       effects:
       - add:
           restDice: 2
-  - feature: Ability Score Improvement
-    level: 3
-    group: Extra Mark
-    option: -5 ft movement speed
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -1 to social skill checks (Subject to GM.)
     mechanics:
-      effects:
-      - add:
-          speed: -5
-  - feature: Ability Score Improvement
-    level: 3
-    group: Extra Mark
-    option: -1 to weapon attack rolls
+      choices:
+      - key: mark-skills
+        label: Social skills subject to the GM’s −1 mark
+        type: text
+        optional: true
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -1 to physical skill checks (Subject to GM.)
     mechanics:
-      effects:
-      - add:
-          weaponAttack: -1
-  - feature: Ability Score Improvement
-    level: 3
-    group: Extra Mark
-    option: -1 to spell attack rolls
+      choices:
+      - key: mark-skills
+        label: Physical skills subject to the GM’s −1 mark
+        type: text
+        optional: true
+  - feature: Mark & reward
+    level: 1
+    group: Mark
+    option: -1 to mental skill checks (Subject to GM.)
     mechanics:
-      effects:
-      - add:
-          spellAttack: -1
-  - feature: Ability Score Improvement
-    level: 3
-    group: Extra Mark
-    option: -1 to AC
+      choices:
+      - key: mark-skills
+        label: Mental skills subject to the GM’s −1 mark
+        type: text
+        optional: true
+  - feature: Mark & reward
+    level: 1
+    group: Reward
+    option: Resistance to two types of damage of choice.
     mechanics:
-      effects:
-      - add:
-          ac: -1
-  - feature: Ability Score Improvement
-    level: 3
-    group: Extra Mark
-    option: -1 to physical saves
+      choices:
+      - key: resistances
+        label: Damage resistances
+        type: select
+        count: 2
+        options:
+        - id: bludgeoning
+          name: Bludgeoning
+          effects:
+            resistances: [bludgeoning]
+        - id: piercing
+          name: Piercing
+          effects:
+            resistances: [piercing]
+        - id: slashing
+          name: Slashing
+          effects:
+            resistances: [slashing]
+        - id: fire
+          name: Fire
+          effects:
+            resistances: [fire]
+        - id: cold
+          name: Cold
+          effects:
+            resistances: [cold]
+        - id: acid
+          name: Acid
+          effects:
+            resistances: [acid]
+        - id: lightning
+          name: Lightning
+          effects:
+            resistances: [lightning]
+        - id: sonic
+          name: Sonic
+          effects:
+            resistances: [sonic]
+        - id: poison
+          name: Poison
+          effects:
+            resistances: [poison]
+        - id: necrotic
+          name: Necrotic
+          effects:
+            resistances: [necrotic]
+        - id: radiant
+          name: Radiant
+          effects:
+            resistances: [radiant]
+        - id: psychic
+          name: Psychic
+          effects:
+            resistances: [psychic]
+        - id: force
+          name: Force
+          effects:
+            resistances: [force]
+  - feature: Mark & reward
+    level: 1
+    group: Reward
+    option: Expertise with a skill that you are proficient with.
     mechanics:
+      choices:
+      - key: expertise
+        label: Skill already proficient at this grant
+        type: skill
+        rankAtLeast: 1
       effects:
-      - add:
-          saveBonuses:
-            str: -1
-            dex: -1
-            con: -1
-  - feature: Ability Score Improvement
-    level: 3
-    group: Extra Mark
-    option: -1 to mental saves
+      - choice: expertise
+        target: skills
+        amount: 2
+  - feature: Mark & reward
+    level: 1
+    group: Reward
+    option: All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.
     mechanics:
-      effects:
-      - add:
-          saveBonuses:
-            int: -1
-            wis: -1
-            cha: -1
-  - feature: Ability Score Improvement
-    level: 3
-    group: Extra Reward
-    option: Your rest dice maximum is increased by 2.
+      choices:
+      - key: damage-type
+        label: Permanent damage type for the extra 1d4
+        type: text
+      notes:
+      - Apply the extra 1d4 with the recorded damage type when resolving damage. Follow the printed permanent choice.
+  - feature: Improved Dark Ritual
+    level: 4
+    group: dark ritual upgrades
+    option: cryptic cyphers
     mechanics:
-      effects:
-      - add:
-          restDice: 2
-  - feature: Ability Score Improvement
-    level: 7
-    group: Extra Mark
-    option: -5 ft movement speed
-    mechanics:
-      effects:
-      - add:
-          speed: -5
-  - feature: Ability Score Improvement
-    level: 7
-    group: Extra Mark
-    option: -1 to weapon attack rolls
-    mechanics:
-      effects:
-      - add:
-          weaponAttack: -1
-  - feature: Ability Score Improvement
-    level: 7
-    group: Extra Mark
-    option: -1 to spell attack rolls
-    mechanics:
-      effects:
-      - add:
-          spellAttack: -1
-  - feature: Ability Score Improvement
-    level: 7
-    group: Extra Mark
-    option: -1 to AC
-    mechanics:
-      effects:
-      - add:
-          ac: -1
-  - feature: Ability Score Improvement
-    level: 7
-    group: Extra Mark
-    option: -1 to physical saves
-    mechanics:
-      effects:
-      - add:
-          saveBonuses:
-            str: -1
-            dex: -1
-            con: -1
-  - feature: Ability Score Improvement
-    level: 7
-    group: Extra Mark
-    option: -1 to mental saves
-    mechanics:
-      effects:
-      - add:
-          saveBonuses:
-            int: -1
-            wis: -1
-            cha: -1
-  - feature: Ability Score Improvement
-    level: 7
-    group: Extra Reward
-    option: Your rest dice maximum is increased by 2.
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
-  - feature: Ability Score Improvement
-    level: 11
-    group: Extra Mark
-    option: -5 ft movement speed
-    mechanics:
-      effects:
-      - add:
-          speed: -5
-  - feature: Ability Score Improvement
-    level: 11
-    group: Extra Mark
-    option: -1 to weapon attack rolls
-    mechanics:
-      effects:
-      - add:
-          weaponAttack: -1
-  - feature: Ability Score Improvement
-    level: 11
-    group: Extra Mark
-    option: -1 to spell attack rolls
-    mechanics:
-      effects:
-      - add:
-          spellAttack: -1
-  - feature: Ability Score Improvement
-    level: 11
-    group: Extra Mark
-    option: -1 to AC
-    mechanics:
-      effects:
-      - add:
-          ac: -1
-  - feature: Ability Score Improvement
-    level: 11
-    group: Extra Mark
-    option: -1 to physical saves
-    mechanics:
-      effects:
-      - add:
-          saveBonuses:
-            str: -1
-            dex: -1
-            con: -1
-  - feature: Ability Score Improvement
-    level: 11
-    group: Extra Mark
-    option: -1 to mental saves
-    mechanics:
-      effects:
-      - add:
-          saveBonuses:
-            int: -1
-            wis: -1
-            cha: -1
-  - feature: Ability Score Improvement
-    level: 11
-    group: Extra Reward
-    option: Your rest dice maximum is increased by 2.
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
+      choices:
+      - key: insights
+        label: Cypher insights obtained
+        type: text
+        optional: true
+      - key: learn-cantrip
+        label: Occult cantrip learned with three insights
+        type: spell
+        level: 0
+        traditions: [occult]
+        optional: true
+      - key: cypher-upgrades
+        label: Cypher upgrade earned for three additional insights
+        type: text
+        count: 5
+        repeat: true
+        optional: true
+      notes:
+      - Record cypher learning and upgrades here. The cantrip gains up to five upgrades from insights instead of normal level progression.
   class_mechanics:
     multiclassTraining:
       armor: light armor

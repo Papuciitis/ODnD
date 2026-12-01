@@ -308,6 +308,13 @@ entries:
       effects:
       - add:
           speed: 10
+  - feature: Just a weary traveler...
+    level: 6
+    option: With a sharp look
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Bounty hunter
   group: Ranger archetypes
   sections:
@@ -409,6 +416,32 @@ entries:
             - crumbling-environment
         effects:
           rollBonus: 2
+  - feature: Experience
+    level: 4
+    group: Choose features
+    option: learn a cantrip of a class of magic that you know the least cantrips from
+    mechanics:
+      choices:
+      - key: learning
+        label: Choose a qualifying spell
+        type: select
+        options:
+        - id: cantrip
+          name: Cantrip from a least-known tradition
+        - id: hex
+          name: Major hex if all cantrip tradition counts are equal
+      - key: learn-cantrip
+        label: Cantrip from a least-known tradition
+        type: spell
+        level: 0
+        when: {choice: learning, includes: cantrip}
+        grantSpell: {ability: wis, resource: manual}
+      - key: learn-hex
+        label: Major hex if all cantrip tradition counts are equal
+        type: hex
+        tier: major
+        when: {choice: learning, includes: hex}
+        grantSpell: {ability: wis, resource: manual}
   - feature: Experience
     level: 4
     group: Choose features
@@ -550,6 +583,55 @@ entries:
         * Your max AP is increased by 1.
         * Your rest dice maximum is increased by 1.
         * Gain a +1 bonus to nature checks.
+  automation_rules:
+  - feature: Extra ranger training
+    level: 8
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Ranger
+          feature: Ranger training
+          group: Choose features
+  - feature: Monster slayer speciality
+    group: Choose features
+    option: Veteran monster slayer
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Monster slayer lodge
+          group: Choose features
+      - target:
+          feature: 'Monster slayer traits:'
+          group: Choose features
+      - target:
+          feature: Enemy of choice
+          group: Choose features
+  - feature: Monster slayer lodge
+    level: 7
+    option: Owlseye
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+      effects:
+      - add:
+          restDice: 1
+  - feature: Monster slayer speciality
+    level: 9
+    option: Rare materials expert
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/outrider
 - name: Outrider
   group: Ranger archetypes
@@ -586,6 +668,28 @@ entries:
       * Personal training - Gain an extra feat, gain an extra ranger training (range 3) upgrade.
   - heading: Seize the moment
     body: At 9th ranger level, you can spend 3 turns of focus to immediately take an action while outside your turn.
+  automation_rules:
+  - feature: Outrider experience
+    group: Choose features
+    option: Skirmish+
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Skirmish
+          group: Choose features
+  - feature: Outrider experience
+    group: Choose features
+    option: Personal training
+    mechanics:
+      grantsFeat: 1
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Ranger
+          feature: Ranger training
+          group: Choose features
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/seeker
 - name: Seeker
   group: Ranger archetypes
@@ -644,6 +748,47 @@ entries:
       * Ki mysticism - +1 max Ki. Learn either an arcane, occult, or mystic cantrip and upgrade it twice. It can be cast while you have at least 1 Ki.
       * Expanded magic awareness - Learn a level 1, level 2, level 3, and level 4 spell. Each spell must be of a different class of magic. Gain a +1 bonus to arcana checks.
   automation_rules:
+  - feature: Special training
+    level: 8
+    option: Greater hex
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+        count: 2
+        repeat: true
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Focus magic
+    level: 7
+    option: Hex insight
+    mechanics:
+      choices:
+      - key: chosen-upgrades
+        label: Hexes, cantrips and chosen upgrades
+        type: text
+        optional: true
+  - feature: Secret art
+    level: 9
+    option: Hex mysteries
+    mechanics:
+      choices:
+      - key: chosen-upgrades
+        label: Hexes and chosen upgrades
+        type: text
+        optional: true
+  - feature: Special training
+    group: Choose features
+    option: Extra minor focus
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Minor focus magic
+          group: Choose features
   - feature: Special training
     level: 8
     group: Choose features

@@ -215,6 +215,20 @@ entries:
       * Combat training - Gain proficiency with two other weapon groups of your choice and increase the block DC of all your attacks by 2.
       * Greater sneak attack - Gain +1 sneak attack dice.
       * Arcane insight - Learn an arcane cantrip.
+  automation_rules:
+  - feature: Assassin skills
+    group: Choose features
+    option: Versatility
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Rogue
+          feature: Cunning
+          group: Choose features
+        count: 2
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/scoundrel
 - name: Scoundrel
   group: Rogue archetypes
@@ -307,6 +321,42 @@ entries:
       * Rapid hex - When you cast a cooldown hex, immediately roll the cooldown cast once upon casting.
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/thief
   automation_rules:
+  - feature: Shadow casting
+    level: 4
+    option: Specialized hexes
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+        repeat: true
+        countByLevel:
+        - level: 4
+          count: 1
+        - level: 5
+          count: 2
+        - level: 6
+          count: 3
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Special hex secrets
+    level: 6
+    option: Special darkness
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+        count: 2
+        repeat: true
+      grants:
+      - from: spell-upgrade-target
+        count: 1
   - feature: Shadow step
     level: 5
     mechanics:
@@ -407,6 +457,62 @@ entries:
       * Hex master - you learn a minor, major, and greater hex. Upgrade every hex you know twice. Your maximum amount of hex dice is increased by 1.
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/briggand
   automation_rules:
+  - feature: Hex magic
+    level: 7
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Hexer traits
+    level: 8
+    option: Hex power
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 3
+  - feature: Hexer traits
+    level: 8
+    option: Hexmage
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip or hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-spell
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Hexer traits
+    level: 8
+    option: Hexer knowledge
+    mechanics:
+      choices:
+      - key: chosen-upgrades
+        label: Hexes and chosen upgrades
+        type: text
+        optional: true
+  - feature: Hidden art
+    level: 9
+    option: Hex master
+    mechanics:
+      choices:
+      - key: chosen-upgrades
+        label: Hexes and chosen upgrades
+        type: text
+        optional: true
   - feature: Extra trait.
     level: 9
     mechanics:
@@ -446,6 +552,20 @@ entries:
       wanted (there is a reward, order, decree, or blood feud against you by the residents or group in charge)
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/swashbuckler
   automation_rules:
+  - feature: Brigand traits
+    group: Choose features
+    option: Hardened criminal
+    mechanics:
+      grantsFeat: 1
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Rogue
+          feature: Cunning
+          group: Choose features
+        count: 2
   - feature: Brigand traits II
     level: 9
     mechanics:
@@ -521,3 +641,11 @@ entries:
       At 8th rogue level, choose 4 specific weapons that are any of the following: light blades, daggers & knives, medium blades, or a piercing damage weapon you are proficient with. You can perform one maneuver per round at no bonus action cost with said weapons.
 
       You have an extra attack while wielding one of the chosen weapons.
+  automation_rules:
+  - feature: Swashbuckler traits
+    level: 7
+    option: Moxy
+    mechanics:
+      effects:
+      - add:
+          restDice: 1

@@ -41,16 +41,15 @@ test('metadata-only class modifier declarations reach the public sheet modifier 
   assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0])),{attack:1,save:1,notes:[]});
 });
 
-test('target eligibility metadata preserves legacy passive and rest-dice mechanics',()=>{
+test('target eligibility metadata preserves native passive and declared rest-dice effects',()=>{
   const h=setup();delete h.entry.automation;
-  h.metadata.classes[0].name='Barbarian';
-  const withoutPassive=h.engine.derive(h.c),passive={id:'legacy-passive',name:'Endurance',level:1,choices:[]};h.metadata.classes[0].features.push(passive);
-  const base=h.engine.derive(h.c);assert.ok(base.hpMaximum>withoutPassive.hpMaximum);
-  h.entry.automation={targetable:false};let d=h.engine.derive(h.c);
-  passive.automation={targetable:false};d=h.engine.derive(h.c);
-  assert.equal(d.hpMaximum,base.hpMaximum);assert.equal(d.abilities.dex,base.abilities.dex);
-  h.entry.name='Unregistered rest gift';h.entry.details.description='Your rest dice maximum is increased by 2.';delete h.entry.automation;
-  const rest=h.engine.derive(h.c).restMaximum;h.entry.automation={targetable:false};d=h.engine.derive(h.c);
+  const withoutPassive=h.engine.derive(h.c),passive=h.metadata.classes[0].features.find(feature=>feature.id==='container').choices[0].options[0];passive.name='Unregistered endurance';passive.effects={hpFlat:2};
+  const base=h.engine.derive(h.c);assert.equal(base.hpMaximum,withoutPassive.hpMaximum+2);
+  h.entry.details.description='Damage per rest.';h.entry.automation={effects:[{add:{restDice:2,abilities:{dex:1}}}]};
+  const granted=h.engine.derive(h.c);assert.equal(granted.restMaximum,base.restMaximum+2);assert.equal(granted.abilities.dex,base.abilities.dex+1);
+  passive.automation={targetable:false};h.entry.automation.targetable=false;
+  const d=h.engine.derive(h.c);assert.equal(d.hpMaximum,granted.hpMaximum);assert.equal(d.abilities.dex,granted.abilities.dex);
+  const rest=granted.restMaximum;
   assert.equal(d.restMaximum,rest);
   const candidates=h.context.CharacterAutomation.ownedTargets({id:'other'},{c:h.c,d,catalog:h.catalog,spells:h.spells,knownSpellRows:h.c.spells,metadata:h.metadata},'sources');
   assert.ok(!candidates.some(item=>item.id===d.featPlan.sources[0].id));
@@ -123,6 +122,25 @@ test('conditional target notes are literal declarations and remain scoped to act
 test('owned upgradeable cantrips use the existing spell progression grant path',()=>{
   const h=setup({choices:[target('cantrip','spells','upgradeable-cantrip')],grants:[{from:'cantrip',count:1}]}),source=h.sources()[0];h.metadata.spellProgressions=[{id:'progression',entryId:'spell-both',name:'Both attacks',kind:'cantrip',source:'Fixture upgrade',levels:[],automatic:[],options:[{id:'upgrade',name:'Upgrade'}]}];
   h.decide(source,'cantrip','spell-both');const d=h.engine.derive(h.c);assert.ok(d.featPlan.grants.some(grant=>grant.groupId==='progression'&&grant.count===1));assert.deepEqual(plain(d.featPlan.specs[source.id].values.cantrip),['spell-both']);
+});
+
+test('a mixed native target accepts cantrips and hexes and enforces each hex option cap',()=>{
+  const h=setup({choices:[{...target('spell','spells','upgradeable-spell'),count:2}],grants:[{from:'spell',count:6}]}),source=h.sources()[0];
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
+  const built=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+  h.metadata.spellProgressions=['ward','Hex of Wotan','Shielding rune'].map((name,index)=>({
+    ...built.spellProgressions.find(profile=>profile.name===name),entryId:h.spells[index].entryId
+  }));
+  h.decide(source,'spell',h.spells.slice(1).map(spell=>spell.entryId));
+  let d=h.engine.derive(h.c);
+  assert.deepEqual(plain(d.featPlan.specs[source.id].fields[0].options.map(option=>option.id)),h.spells.map(spell=>spell.entryId));
+  for(const entry of h.spells.slice(1)){
+    const group=d.choices.find(group=>group.spellEntryId===entry.entryId);
+    assert.equal(group.count,6);
+    h.c.build.choices[group.id]=Array(6).fill(group.options[0].id);
+  }
+  d=h.engine.derive(h.c);
+  assert.deepEqual(plain(h.spells.slice(1).map(entry=>d.choices.find(group=>group.spellEntryId===entry.entryId).selected.length)),[5,2]);
 });
 
 const publishedNames=['Meta-break: Longer','Meta-break: More uses','Meta-break: Greater chance','Great warrior','Offensive magic','Stable magic','Violent magic','Toxomancy','Extra cantrip upgrade'];

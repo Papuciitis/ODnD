@@ -244,6 +244,34 @@ entries:
   automation_rules:
   - feature: Fighting skills
     level: 1
+    option: Hex training III
+    occurrence: 1
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Fighting skills
+    level: 1
+    option: Hex training III
+    occurrence: 2
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Fighting skills
+    level: 1
     group: Choose features
     option: Weight shifting
     mechanics:
@@ -653,6 +681,31 @@ entries:
       * Steel lancer
         * Breakthrough - Gain an extra reaction. You can make an attack against creatures entering your reach as a reaction. Gain a +1 bonus to either strength or dexterity. You can move 5 ft towards an enemy whenever you make an attack.
         * Mailbreaker - You ignore physical resistances and 3 points of physical DR when attacking with your steel lancer chosen weapon. Gain 2 fighting skill tree upgrades.
+  automation_rules:
+  - feature: Knightly circles
+    group: Choose features
+    option: Circle of the rose
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Fighter
+          feature: Fighting skills
+          group: Choose features
+  - feature: Knightly circles
+    group: Choose features
+    option: Steel lancer
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Fighter
+          feature: Fighting skills
+          group: Choose features
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/2-weapon-master
 - name: Weapon master
   group: Fighter archetypes
@@ -691,6 +744,37 @@ entries:
     body: At 9th fighter level, you can spend 2 rest dice when making an attack or maneuver to allow it to ignore resistances,
       ethereal effects, illusory dodge or miss effects, and damage immunities. When doing so, increase the attacks damage
       by 3d6 of any damage the weapon would deal.
+  automation_rules:
+  - feature: Lifetime of training
+    level: 7
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Fighter
+          feature: Fighting skills
+          group: Choose features
+        countByLevel:
+        - level: 7
+          count: 1
+        - level: 8
+          count: 2
+        - level: 9
+          count: 3
+  - feature: Master arts of the arms
+    level: 8
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Master arts of the arms
+          group: Choose features
+        countByLevel:
+        - level: 8
+          count: 0
+        - level: 9
+          count: 1
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/2-guardian
 - name: Guardian
   group: Fighter archetypes
@@ -730,6 +814,20 @@ entries:
       You can have an ally and enemy benefit active at the same time, but you cannot target more than one ally or more than one enemy simultaneously.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-bannerlord
   automation_rules:
+  - feature: Guardian traits
+    level: 7
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Guardian traits
+          group: Choose features
+        countByLevel:
+        - level: 7
+          count: 0
+        - level: 8
+          count: 1
+        - level: 9
+          count: 2
   - feature: Enduring
     level: 7
     mechanics:
@@ -780,12 +878,31 @@ entries:
       bonus to all d20 rolls.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-champion
   automation_rules:
+  - feature: Commanding traits
+    level: 10
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Commanding traits
+          group: Choose features
+        countByLevel:
+        - level: 10
+          count: 0
+        - level: 12
+          count: 1
   - feature: Lead into battle
     level: 12
     mechanics:
       effects:
       - add:
           initiative: 5
+  - feature: Commanding traits
+    level: 10
+    option: Veteran
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Champion
   group: Fighter archetypes
   sections:
@@ -805,6 +922,25 @@ entries:
       This has a cooldown chance of 1d4 > 3.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-slayer
   automation_rules:
+  - feature: Skills of a champion
+    level: 10
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Fighter
+          feature: Fighting skills
+          group: Choose features
+        count: 7
+        countByLevel:
+        - level: 10
+          count: 7
+        - level: 11
+          count: 8
+        - level: 12
+          count: 9
   - feature: Inner strength
     level: 11
     mechanics:

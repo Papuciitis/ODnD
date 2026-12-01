@@ -59,6 +59,28 @@ test('generic sacrifices block every casting row and cantrip upgrades without de
   assert.ok(h.engine.reconcile(h.c).spells.some(row=>row.id==='class-spell-0'));assert.ok(!d.warnings.some(warning=>/stable result/.test(warning)));
 });
 
+test('native upgrade controls withdraw a sacrificed spell without dropping it from other owned targets',()=>{
+  const h=setup(),sourceId='upgrade-fixture',targetKey='upgrade-target';
+  h.metadata.classes[0].features.push({id:sourceId,automationId:sourceId,name:'Upgrade fixture',level:1,choices:[]});
+  h.metadata.automation={sources:{[sourceId]:{choices:[
+    {key:targetKey,label:'Upgrade',type:'owned-target',scope:'spells',filter:'upgradeable-spell',count:1},
+    {key:'other-target',label:'Attack',type:'owned-target',scope:'spells',filter:'spell-attack',count:1,optional:true}
+  ],grants:[{from:targetKey,count:1}]}}};
+  h.c.spells.push({id:'other-known',entryId:h.giftCantrip.entryId,name:h.giftCantrip.name,prepared:true});
+  h.c.build.featChoices[sourceId]={[targetKey]:[h.cantrip.entryId]};
+  let d=h.engine.derive(h.c);
+  assert.equal(d.choices.find(group=>group.spellEntryId===h.cantrip.entryId).count,1);
+  choose(h);
+  d=h.engine.derive(h.c);
+  const spec=d.featPlan.specs[sourceId];
+  assert.deepEqual(plain(spec.fields.find(field=>field.key===targetKey).options.map(option=>option.id)),[h.giftCantrip.entryId]);
+  assert.ok(spec.fields.find(field=>field.key==='other-target').options.some(option=>option.id===h.cantrip.entryId));
+  assert.deepEqual(plain(spec.values[targetKey]),[]);
+  assert.deepEqual(plain(spec.inactive[targetKey]),[h.cantrip.entryId]);
+  assert.ok(!d.featPlan.grants.some(grant=>grant.source===sourceId));
+  assert.ok(!d.choices.some(group=>group.spellEntryId===h.cantrip.entryId));
+});
+
 test('generic sacrifice backups and source restoration retain choices and spent resources',()=>{
   const h=setup();choose(h,'1',['defensive-rest','spell-sacrifice']);h.decide('sacrificed-spell',h.first.entryId);
   let c=h.engine.reconcile(h.c);c=h.State.resourceDelta(c,'restDice',-1);const spent=c.restDice.max-c.restDice.current,answers=plain(c.build.featChoices[h.sourceId]);c=h.State.importCharacter(h.State.exportCharacter(c));

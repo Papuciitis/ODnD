@@ -5,22 +5,24 @@
 (() => {
   const clone=value=>JSON.parse(JSON.stringify(value));
   const names=globalThis.RulesConfig.abilityNames;
-  const effectNames={ac:'AC',block:'maximum Block',combatBlock:'Block at combat start',blockCheck:'Block checks',dexBlock:'Dexterity Block',hpFlat:'maximum HP',hpPerLevel:'HP per level',restDice:'maximum rest dice',speed:'speed (ft)',initiative:'initiative',weaponAttack:'weapon attacks',weaponDamage:'weapon damage',damage:'damage',spellAttack:'spell attacks',spellSave:'spell save DC',deathSaveSlots:'death save slots',deathSaveBonus:'death saves',knownSpells:'known spells',occultSlots:'maximum occult slots',fullSlots:'maximum full slots',eachSlotLevel:'slots per spell level',metamagicMaximum:'maximum Metamagic points',armorBulkReduction:'armor Bulk reduction',armorSlowReduction:'armor Slow reduction'};
-  Object.assign(effectNames,{armorBlock:'armor Block',strSave:names.str+' saves',dexSave:names.dex+' saves'});
+  const effectNames={ac:'AC',block:'maximum Block',combatBlock:'Block at combat start',combatTempBlock:'temporary Block at combat start',blockCheck:'Block checks',dexBlock:'Dexterity Block',hpFlat:'maximum HP',hpPerLevel:'HP per level',restDice:'maximum rest dice',speed:'speed (ft)',initiative:'initiative',weaponAttack:'weapon attacks',weaponDamage:'weapon damage',damage:'damage',spellAttack:'spell attacks',spellSave:'spell save DC',deathSaveSlots:'death save slots',deathSaveBonus:'death saves',knownSpells:'known spells',occultSlots:'maximum occult slots',fullSlots:'maximum full slots',eachSlotLevel:'slots per spell level',metamagicMaximum:'maximum Metamagic points',armorBulkReduction:'armor Bulk reduction',armorSlowReduction:'armor Slow reduction'};
+  Object.assign(effectNames,{armorBlock:'armor Block',strSave:names.str+' saves',dexSave:names.dex+' saves',untrainedSkillBonus:'untrained skill checks'});
   const equipmentNames={armor:'wearing armor','no-armor':'unarmored','light-or-no-armor':'wearing light or no armor','medium-or-heavy-armor':'wearing medium or heavy armor','heavy-armor':'wearing heavy armor',shield:'wielding a shield','no-weapons-or-shield':'without weapons or a shield','weapons-or-shield':'wielding a weapon or shield','armor-and-rest-dice':'wearing armor with rest dice remaining'};
   function effectSummary(effect) {
     const result=[],signed=value=>(value>0?'+':'')+value;
     for(const [key,value] of Object.entries(effect || {})){
-      if(typeof value==='number' && value && effectNames[key])result.push(signed(value)+' '+effectNames[key]);
+      if(key==='restDiceMinimum')result.push('Minimum rest dice: '+value);
+      else if(typeof value==='number' && value && effectNames[key])result.push(signed(value)+' '+effectNames[key]);
       else if(key==='equipmentRules' && Array.isArray(value))for(const rule of value){
         const condition=equipmentNames[rule.when];
         result.push(...effectSummary(rule.effects).map(note=>note+' while '+condition));
         for(const upgrade of rule.upgrades || [])result.push(...effectSummary(upgrade.effects).map(note=>note+' at level '+upgrade.level+' while '+condition));
       }
-      else if(Array.isArray(value) && value.length && ['resistances','immunities','languages'].includes(key))result.push(({resistances:'Resistance',immunities:'Immunity',languages:'Languages'})[key]+': '+value.join(', '));
+      else if(Array.isArray(value) && value.length && ['resistances','immunities','removeResistances','removeImmunities','languages'].includes(key))result.push(({resistances:'Resistance',immunities:'Immunity',removeResistances:'Lose resistance to',removeImmunities:'Lose immunity to',languages:'Languages'})[key]+': '+value.join(', '));
       else if(value && typeof value==='object' && !Array.isArray(value))for(const [target,amount] of Object.entries(value)){
         if(!amount)continue;
         if(key==='skills')result.push((amount>=2?'Expertise':'Proficiency')+': '+target);
+        else if(key==='saves')result.push('Proficiency: '+names[target]+' saves');
         else if(['abilities','saveBonuses','abilitySkillBonuses'].includes(key))result.push(signed(amount)+' '+(names[target] || target)+(key==='saveBonuses'?' saves':key==='abilitySkillBonuses'?' skill checks':''));
         else if(key==='skillBonuses')result.push(signed(amount)+' '+target+' checks');
         else if(key==='weaponGroupAttack' || key==='weaponGroupDamage')result.push(signed(amount)+' '+target+' weapon '+(key==='weaponGroupAttack'?'attacks':'damage'));
@@ -52,9 +54,14 @@
   function ruleFor(source,ctx) {const definition=definitionFor(source,ctx);return hasMechanics(definition)?definition:null;}
   function facetFor(source,name,ctx) {return definitionFor(source,ctx)?.facets?.[name] || null;}
   const prose=value=>typeof value==='string'?value:Array.isArray(value)?value.map(prose).join('\n'):value && typeof value==='object'?Object.values(value).map(prose).join('\n'):'';
+  const nativeUpgradeKinds={'upgradeable-cantrip':['cantrip'],'upgradeable-hex':['hex'],'upgradeable-spell':['cantrip','hex']};
   // Audited capability tests curate owned targets only. They never calculate
   // duration, chance dice, resource costs or other effects from the prose.
   function targetCapability(target,capability,ctx) {
+    if(Object.hasOwn(nativeUpgradeKinds,capability)){
+      return !!target.spell && !ctx.d.featPlan?.sacrificedSpells?.includes(target.id) &&
+        !!ctx.metadata.spellProgressions?.some(profile=>profile.entryId===target.id && profile.options.length && nativeUpgradeKinds[capability].includes(profile.kind));
+    }
     if(capability==='limited-uses')return /per (?:long )?rest|once.*rest|twice.*rest|times.*rest|uses/i.test(prose(target.details));
     const raw=prose(target.details),details=target.spell?.details || {};
     if(capability==='duration')return target.scope==='spells'?/duration|concentration/i.test(raw) || !!details.duration:/duration|\brounds?\b|\bturns?\b|minutes?|hours?|days?/i.test(raw);
@@ -62,7 +69,6 @@
     if(capability==='spell-attack')return /spell attack/i.test(raw);
     if(capability==='save')return !!details.save || /sav(?:e|ing throw)/i.test(raw);
     if(capability==='rest-dice-cost')return /\b(?:spend(?:s|ing)?|costs?|us(?:e|es|ing))\b[^.\n]{0,80}\brest[ -]di(?:e|ce)\b|\brest[ -]di(?:e|ce)\b[^.\n]{0,30}\bcost/i.test(raw);
-    if(capability==='upgradeable-cantrip')return target.upgradeableCantrip ?? (!!target.spell && globalThis.CharacterCasting.spellInfo(target.spell).cantrip && !!ctx.metadata.spellProgressions?.some(profile=>profile.entryId===target.id && profile.options.length));
     return false;
   }
   function targetFilter(target,filter,ctx) {
@@ -79,7 +85,7 @@
       for(const group of ctx.d.choices || [])if(group.kind!=='feat')for(const id of group.selected || []){const item=group.options.find(item=>item.id===id);if(item && allowed(item))found.push({id:item.id,name:group.parent+': '+item.name,details:prose(item.ownDetails ?? item.details),scope});}
     }
     const known=new Set((ctx.knownSpellRows || ctx.c.spells || []).map(row=>row.entryId));
-    for(const entry of ctx.spells || []){const id=globalThis.CharacterCasting.spellId(entry);if(known.has(id) && allowed({...entry,id}))found.push({id,name:(scope==='sources'?'Spell: ':'')+entry.name,details:prose(entry.details),spell:entry,scope,upgradeableCantrip:globalThis.CharacterCasting.spellInfo(entry).cantrip && !!ctx.metadata.spellProgressions?.some(profile=>profile.entryId===id && profile.options.length)});}
+    for(const entry of ctx.spells || []){const id=globalThis.CharacterCasting.spellId(entry);if(known.has(id) && allowed({...entry,id}))found.push({id,name:(scope==='sources'?'Spell: ':'')+entry.name,details:prose(entry.details),spell:entry,scope});}
     if(scope==='sources')for(const item of ctx.c.features || [])if(allowed({...item,id:'custom:'+item.id}))found.push({id:'custom:'+item.id,name:item.name,details:prose(item.notes || item.details),scope});
     return found.filter(target=>targetFilter(target,filter,ctx));
   }
@@ -162,7 +168,10 @@
         const allowed=[...new Set([...(choice.abilities || Object.keys(names)),...casting,...(choice.includeCombatAbility?[ctx.c.combat.spellAbility]:[])])].filter(id=>names[id]);
         field.options=(allowed.length?allowed:choice.fallbackAbilities || []).map(id=>({id,name:names[id]}));
       }
-      if(choice.type==='skill')field.options=Object.keys(globalThis.CharacterRules.skillAbilities).filter(name=>(choice.rankAtLeast===undefined || (ctx.d.skillRanks[name] || 0)>=choice.rankAtLeast) && (choice.rankBelow===undefined || (ctx.d.skillRanks[name] || 0)<choice.rankBelow || (saved[choice.key] || []).includes(name))).map(name=>({id:name,name}));
+      if(choice.type==='skill')field.options=Object.keys(globalThis.CharacterRules.skillAbilities).filter(name=>{
+        const rank=ctx.d.skillRanks[name] || 0;
+        return (choice.rankAtLeast===undefined || rank>=choice.rankAtLeast) && (choice.rankBelow===undefined || rank<choice.rankBelow);
+      }).map(name=>({id:name,name}));
       if(choice.type==='weapon-group')field.options=weaponGroupOptions(ctx,choice);
       if(choice.type==='maneuver'){
         const maneuvers=new Map();
@@ -178,7 +187,10 @@
       if(choice.type==='hex'){
         field.type='select';field.options=ctx.spells.filter(entry=>hexTier(entry)===choice.tier).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
       }
-      if(choice.type==='owned-target'){field.type='select';field.options=ownedTargets(source,ctx,choice.scope,choice.filter);}
+      if(choice.type==='owned-target'){
+        field.type='select';field.options=ownedTargets(source,ctx,choice.scope,choice.filter);
+        if(!field.options.length && definition.grants?.some(grant=>grant.from===choice.key))continue;
+      }
       if(choice.type==='core-option'){field.type='select';field.options=globalThis.CharacterSelections?.options(choice,source,ctx,saved) || [];}
       if(['ability','skill','weapon-group','maneuver'].includes(choice.type))field.type='select';
       if(parentSlots){
@@ -210,8 +222,8 @@
   function add(target,addition) {
     for(const [key,value] of Object.entries(addition || {})){
       if(Array.isArray(value))target[key]=[...new Set([...(target[key] || []),...value])];
-      else if(value && typeof value==='object'){target[key] ||= {};for(const [name,amount] of Object.entries(value))target[key][name]=key==='skills'?Math.max(target[key][name] || 0,amount):(target[key][name] || 0)+amount;}
-      else if(typeof value==='number')target[key]=(target[key] || 0)+value;
+      else if(value && typeof value==='object'){target[key] ||= {};for(const [name,amount] of Object.entries(value))target[key][name]=key==='skills'?Math.max(target[key][name] || 0,amount):key==='saves'?!!(target[key][name] || amount):(target[key][name] || 0)+amount;}
+      else if(typeof value==='number')target[key]=key==='restDiceMinimum'?Math.max(target[key] || 0,value):(target[key] || 0)+value;
       else target[key]=value;
     }
   }
@@ -253,7 +265,11 @@
       const targets=item.groupId?[{groupId:item.groupId,id:'group:'+item.groupId,allowed:item.allowed}]:item.targetSource?[...helpers.sources(ctx)].filter(target=>target.automationId===item.targetSource || target.entryId===item.targetSource || target.id===item.targetSource).map(target=>({id:target.parent==='Feat' && item.targetChoice==='upgrade'?'feat:'+target.id:'source:'+target.id+':'+item.targetChoice,targetSource:target.id,targetChoice:item.targetChoice})):field?(spec.slots[item.from] || []).map((id,index)=>({option:field.options.find(option=>option.id===id),index})).filter(row=>row.option).map(row=>({...row.option,selectionSlot:row.index})):[];
       for(const target of targets){
         if(target.groupId)grants.push({groupId:target.groupId,count,allowed:target.allowed,source:source.id});
-        else if(target.spell){const profile=ctx.metadata.spellProgressions.find(profile=>profile.entryId===globalThis.CharacterCasting.spellId(target.spell));if(profile)grants.push({groupId:profile.id,count,source:source.id});}
+        else if(target.spell){
+          const profile=ctx.metadata.spellProgressions.find(profile=>profile.entryId===globalThis.CharacterCasting.spellId(target.spell));
+          const slot=field.storageSlots?.[target.selectionSlot] ?? target.selectionSlot;
+          if(profile)grants.push({groupId:profile.id,count,source:source.id,slotOwner:JSON.stringify([source.id,grantIndex,slot])});
+        }
         if(target.targetSource || target.id?.startsWith('feat:'))for(let index=0;index<count;index++)extraLists.push({target:target.id,targetSource:target.targetSource || target.id.slice(5),targetChoice:target.targetChoice || 'upgrade',source:source.id,sourceName:source.name,ownerKey:item.ownerKey==='source'?(index?source.id+':extra:'+index:source.id):source.id+':grant:'+grantIndex+':'+(target.selectionSlot || 0)+':'+index});
       }
     }
@@ -267,7 +283,7 @@
       if(casting.skillChoice?!Object.hasOwn(globalThis.RulesConfig.skillAbilities,skill):!ability)continue;
       if(!resource)continue;
       const ruleCasting={resource,...(casting.poolKinds?{poolKinds:clone(casting.poolKinds)}:{}),...(skill?{skill}:{}),...(casting.manualAlternative===true?{manualAlternative:true}:{})};
-      spells.push({id:'feat-spell:'+source.id+':'+field.key+':'+id,entryId:id,name:entry.name,prepared:true,classId:'',featSource:source.id,progressionMode:'level',castingAbility:ability,ruleCasting,notes:casting.notes || 'Granted by '+source.name+'. Use the granting rule’s costs and limits.'});
+      spells.push({id:'feat-spell:'+source.id+':'+field.key+':'+id,entryId:id,name:entry.name,prepared:true,classId:'',featSource:source.id,castingAbility:ability,ruleCasting,notes:casting.notes || 'Granted by '+source.name+'. Use the granting rule’s costs and limits.'});
     }
     for(const item of definition.featGrants || [])if(condition(item.when,source,ctx,spec.values)){
       const count=item.count*(item.perChoice?(spec.values[item.perChoice.choice] || []).filter(id=>id===item.perChoice.includes).length:1);if(!count)continue;

@@ -21,7 +21,7 @@ automation:
       select: true
 ```
 
-This example references an existing group. The compiler resolves its permanent group and option IDs; later label edits use the same identities. Adding another supported feat needs its own YAML entry, not another handler.
+This example references an existing group. The compiler resolves its current group and option references during the build. Adding another supported feat needs its own YAML entry, not another handler. Renames can change current references before version 1; no identity registration or migration is required.
 
 `availability: owned` is the default and requires the actual group to be owned. `catalog` explicitly permits borrowing an option before its original feature is available. The grant creates only its constrained bonus allowance, not the original feature's ordinary picks or other class benefits. Native follow-up grants remain subject to normal selection and ownership rules.
 

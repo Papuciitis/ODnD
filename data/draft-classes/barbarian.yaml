@@ -282,6 +282,14 @@ entries:
       * Mark of the wolf - You can spend 1 battle die to gain it as a bonus to a tracking or perception check.
       * Mark of the raven - You can spend 1 battle die to gain a bonus to deception and stealth checks.
       * Mark of the bear - When spending battle dice to deal additional damage, you may spend a rest die to add it as well.
+  automation_rules:
+  - feature: Clan trait
+    level: 5
+    option: Mana-burned
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/savage
 - name: Savage
   group: Barbarian archetypes
@@ -356,6 +364,28 @@ entries:
       always increased by an amount equal to your battle dice roll.
   - heading: Spirit rage
     body: At 8th barbarian level, you gain advantage to saves vs spells and magic while raging.
+  automation_rules:
+  - feature: Spirit journey
+    level: 6
+    mechanics:
+      effects:
+      - add:
+          skills:
+            Religion: 1
+        when:
+          not: {skill: Religion, rank: 1}
+      - add:
+          skills:
+            Religion: 2
+        when:
+          all:
+          - {skill: Religion, rank: 1}
+          - not: {skill: Religion, rank: 2}
+      - add:
+          restDice: 1
+        when:
+          skill: Religion
+          rank: 2
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/warlord
 - name: Warlord
   group: Barbarian archetypes
@@ -410,6 +440,19 @@ entries:
       of combat.
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/fury
   automation_rules:
+  - feature: Warlord traits
+    group: Choose features
+    option: Battle hardened
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Barbarian
+          feature: Barbarian traits
+          group: Choose features
+        count: 2
   - feature: Warlord traits II
     level: 11
     mechanics:
@@ -428,6 +471,13 @@ entries:
           level: 10
           group: Choose features
         count: 1
+  - feature: Warlord traits
+    level: 10
+    option: Blood oath of battle
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Fury
   group: Barbarian archetypes
   sections:

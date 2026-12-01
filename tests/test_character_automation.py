@@ -218,11 +218,41 @@ class MigratedAutomationTests(unittest.TestCase):
             self.assertEqual(len(sources), 4 if owner_name == "Occultist" else 1)
             for source in sources:
                 self.assertEqual(source["grantsFeat"], 1)
-                self.assertTrue(any(row["source"] == source["id"] and row["status"] == "declared" for row in coverage))
                 self.assertNotIn(source["id"], self.metadata["automation"]["sources"])
                 self.assertNotIn("automationId", source)
                 if owner_name == "Occultist":
                     self.assertEqual(source["featRestriction"], "no-ability-increase")
+            declared = {row["source"] for row in coverage if row["status"] == "declared"}
+            self.assertEqual([source["id"] for source in sources if source["id"] in declared],
+                             [sources[0]["id"]])
+
+    def test_occultist_further_mark_and_reward_options_share_the_original_declarations(self):
+        occultist = next(owner for owner in self.metadata["classes"] if owner["name"] == "Occultist")
+        base = next(feature for feature in occultist["features"] if feature["name"] == "Mark & reward")
+        definitions = self.metadata["automation"]["sources"]
+        expected = {
+            "Mark": {"-1 to social skill checks (Subject to GM.)": "mark-skills",
+                     "-1 to physical skill checks (Subject to GM.)": "mark-skills",
+                     "-1 to mental skill checks (Subject to GM.)": "mark-skills"},
+            "Reward": {"Resistance to two types of damage of choice.": "resistances",
+                       "Expertise with a skill that you are proficient with.": "expertise",
+                       "All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.": "damage-type"},
+        }
+        for original in base["choices"]:
+            authored = {option["name"]: option for option in original["options"] if "automationId" in option}
+            for name, key in expected[original["label"]].items():
+                with self.subTest(group=original["label"], option=name):
+                    self.assertIn(name, authored)
+                    self.assertIn(key, [choice["key"] for choice in definitions[authored[name]["automationId"]]["choices"]])
+            for level in (3, 7, 11):
+                feature = next(feature for feature in occultist["features"]
+                               if feature["level"] == level and feature["name"] == "Ability Score Improvement")
+                group = next(group for group in feature["choices"] if group["label"] == "Extra " + original["label"])
+                for option in group["options"]:
+                    if option["name"] in authored:
+                        with self.subTest(level=level, option=option["name"]):
+                            self.assertEqual(option.get("automationId"), authored[option["name"]]["automationId"])
+                            self.assertNotIn(option["id"], definitions)
 
 
 if __name__ == "__main__":

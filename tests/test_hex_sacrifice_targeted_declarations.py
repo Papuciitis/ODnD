@@ -1,6 +1,6 @@
 """Build-time contracts for hex, sacrifice and selected-target mechanics."""
 import unittest
-from character_automation import apply, condition, mechanics
+from character_automation import apply, condition, mechanics, selector
 
 
 def choice(key, kind="select", **changes):
@@ -52,13 +52,44 @@ class HexSacrificeTargetSchemaTests(unittest.TestCase):
         self.assertIs(rule["choices"][0]["knownOnly"], True)
         self.assertEqual(rule["effects"][0]["target"], "sacrificedSpells")
 
-    def test_only_owned_upgradeable_cantrip_targets_can_supply_upgrade_grants(self):
-        field = choice("cantrip", "owned-target", scope="spells", filter="upgradeable-cantrip")
-        rule = self.validate([field], grants=[{"from": "cantrip", "count": 1}])
-        self.assertEqual(rule["grants"][0]["from"], "cantrip")
-        for filter_value in ("damage", {"any": ["upgradeable-cantrip", "damage"]}):
+    def test_upgrade_grants_require_owned_spells_with_guaranteed_native_options(self):
+        field = choice("spell", "owned-target", scope="spells", filter="upgradeable-cantrip")
+        for filter_value in ("upgradeable-cantrip", "upgradeable-hex", "upgradeable-spell",
+                             {"any": ["upgradeable-cantrip", {"all": ["damage", "upgradeable-hex"]}]},
+                             {"all": ["upgradeable-spell", {"any": ["damage", "save"]}]}):
+            with self.subTest(filter=filter_value):
+                rule = self.validate([{**field, "filter": filter_value}], grants=[{"from": "spell", "count": 1}])
+                self.assertEqual(rule["grants"][0]["from"], "spell")
+        for filter_value in ("damage", {"any": ["upgradeable-cantrip", "damage"]},
+                             {"all": [{"any": ["upgradeable-hex", "damage"]}, "save"]}):
             with self.subTest(filter=filter_value), self.assertRaises(ValueError):
-                self.validate([{**field, "filter": filter_value}], grants=[{"from": "cantrip"}])
+                self.validate([{**field, "filter": filter_value}], grants=[{"from": "spell"}])
+        with self.assertRaises(ValueError):
+            self.validate([{**field, "scope": "sources"}], grants=[{"from": "spell"}])
+
+    def test_local_option_occurrence_disambiguates_in_source_order(self):
+        entry_id = '["races","","Example"]'
+        first, second = ({"id": identity, "name": "Same name"} for identity in ("first", "second"))
+        row = {"id": "trait", "name": "Example trait", "choices": [{"label": "Choose", "options": [first, second]}]}
+        entry = {"entryId": entry_id, "name": "Example", "group": "", "details": {}, "automationRules": []}
+        definition = mechanics({"effects": [{"add": {"ac": 1}}]}, "test")
+        metadata = {"races": [{"entryId": entry_id, "traits": [row]}], "classes": [], "archetypes": []}
+        for occurrence in (None, 0, "two", True, 1.5):
+            with self.subTest(occurrence=occurrence), self.assertRaises(ValueError):
+                selector({"option": "Same name", "occurrence": occurrence}, "test")
+        for invalid in ({"occurrence": 1}, {"entry": ["races", "", "Example"], "option": "Same name", "occurrence": 1}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                selector(invalid, "test")
+        for occurrence in (3, 2):
+            entry["automationRules"] = [{"select": selector({"feature": "Example trait", "option": "Same name",
+                                                            "occurrence": occurrence}, "test"), "mechanics": definition}]
+            if occurrence == 3:
+                with self.assertRaises(ValueError):
+                    apply(metadata, [{"key": "races", "entries": [entry]}])
+            else:
+                apply(metadata, [{"key": "races", "entries": [entry]}])
+                self.assertNotIn("automationId", first)
+                self.assertEqual(second["automationId"], "second")
 
     def test_targetable_only_metadata_does_not_replace_legacy_effects(self):
         entry_id = '["races","","Unknown ancestry"]'

@@ -90,8 +90,16 @@ test('class-owned rest bonuses use their class die and disappear with the granti
 });
 
 test('a secondary class’s Paladin rest-dice bonus scales with that class rather than total level',()=>{
- const h=setup([['Fighter',2],['Cleric',7]]),paladin=metadata.archetypes.find(item=>item.name==='Paladin');assert.equal(paladin.className,'Cleric');h.c.build.classArchetypes[h.cls('Cleric').id]=['',paladin.id];let d=h.rules.derive(h.c);assert.equal(d.restBreakdown.find(item=>item.label==='Paladin: Divine power').amount,1);assert.equal(d.restPools.find(row=>row.classId===h.cls('Cleric').id).max,8);
- h.c.build.classOrder=[h.cls('Fighter').id,...Array(9).fill(h.cls('Cleric').id)];h.c.level=10;d=h.rules.derive(h.c);assert.equal(d.restBreakdown.find(item=>item.label==='Paladin: Divine power').amount,2);assert.equal(d.restPools.find(row=>row.classId===h.cls('Cleric').id).max,11);
+ const h=setup([['Fighter',5],['Cleric',7]]),paladin=metadata.archetypes.find(item=>item.name==='Paladin');
+ const cleric=h.cls('Cleric').id,fighter=h.cls('Fighter').id;
+ h.c.build.classArchetypes[cleric]=['',paladin.id];
+ for(const [level,bonus] of [[6,0],[7,1],[8,1],[9,2],[10,2],[11,3]]){
+  h.c.build.classOrder=[...Array(12-level).fill(fighter),...Array(level).fill(cleric)];
+  const d=h.rules.derive(h.c),line=d.restBreakdown.find(item=>item.label==='Paladin: Divine power');
+  assert.equal(line?.amount || 0,bonus);
+  assert.equal(d.restPools.find(row=>row.classId===cleric).max,level+bonus);
+  assert.equal(d.restPools.find(row=>row.classId===fighter).max,12-level);
+ }
 });
 
 test('builder can add class levels, choose that class’s archetype, save and remove it',()=>{

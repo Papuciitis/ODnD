@@ -24,19 +24,16 @@
     return place(optionId,new Set())?slots:null;
   }
 
-  function permanentSpellUpgrades(raw) {
-    if(typeof raw!=='string')return [];
-    const grants=[];
-    for(const text of raw.split(/(?<=[.!?])\s+|\n\n/)) {
-      if(/temporar|as (?:an?|a bonus|a full.round) action|while wearing|until|one of the following|following benefits|causing|for \d+d?\d* (?:round|minute|hour)/i.test(text))continue;
-      let match=text.match(/upgrade (?:every|all) (hex(?:es)?(?: (?:and|or) cantrips?)?|cantrips?(?: (?:and|or) hex(?:es)?)?)(?: (?:that )?you know)?(?: (once|twice|three times))?/i);
-      if(match){grants.push({kind:/hex/i.test(match[1])?/cantrip/i.test(match[1])?'both':'hex':'cantrip',all:true,amount:match[2]==='twice'?2:match[2]==='three times'?3:1});continue;}
-      match=text.match(/upgrade (up to two|two|one|1|2|a|an) (cantrips?|hex(?:es)?)(?: or (?:a )?(cantrip|hex))?(?: (?:that )?you know| of choice)?(?: (?:by )?(one|two|three|1|2|3|once|twice)(?: times| steps)?)?/i);
-      if(match){grants.push({kind:match[3]?'both':/hex/i.test(match[2])?'hex':'cantrip',count:/two|2/.test(match[1])?2:1,amount:/two|twice|2/.test(match[4] || '')?2:/three|3/.test(match[4] || '')?3:1,optional:/up to/.test(match[1])});continue;}
-      match=text.match(/(?:grant a cantrip you know one extra permanent upgrade|upgrade a hex again|gain (?:an? |one |two |2 )?(?:extra )?(?:hex|cantrip) upgrades?)/i);
-      if(match){const levels=[...text.matchAll(/\b(\d+)(?:st|nd|rd|th)\b/g)].map(match=>Number(match[1]));grants.push({kind:/cantrip/i.test(match[0])?'cantrip':'hex',count:/two|2/.test(match[0])?2:1,amount:1,levels,repeat:levels.length>1});}
+  function rememberSpellChoices(choices,group,slots=group.selectedSlots) {
+    if(!group.storageSlots || !slots.some(Boolean))return;
+    const values=choices[group.id] ||= [],owners=choices[group.id+'-sources'] ||= [];
+    for(const [index,id] of slots.entries())if(id){
+      const storage=group.storageSlots[index];
+      while(values.length<=storage)values.push('');
+      while(owners.length<=storage)owners.push('');
+      values[storage]=id;
+      owners[storage]=group.slotSources[index];
     }
-    return grants.map(grant=>({...grant,repeat:grant.repeat || (grant.kind==='hex'?/same hex/i.test(raw):grant.kind==='cantrip'?/same cantrip/i.test(raw):/same (?:hex|cantrip)/i.test(raw))}));
   }
 
   function create(metadata = {}, catalog = []) {
@@ -68,8 +65,14 @@
       const background = enabled ? catalogOptions('backgrounds').find(item=>item.id===build.backgroundId) : null;
       const abilities = {...c.abilities}, abilityBonuses = Object.fromEntries(codes.map(k=>[k,0]));
       const saves = {...c.training.saves}, skillRanks = {...c.training.skills};
-      const warnings = [], features = [], choices = [], effects = [], timedEffects = [];
-      const recordEffect=(effect,level=1,sourceFeat='',classId='',castingClassId='',projected=false)=>{if(effect?.equipmentRules && classId)effect={...effect,equipmentRules:effect.equipmentRules.map(rule=>({...rule,classLevel:classProgressions.find(owner=>owner.id===classId)?.level}))};effects.push(effect);timedEffects.push({effect,level,sourceFeat,classId,castingClassId,projected});};
+      const warnings = [], features = [], choices = [], timedEffects = [];
+      const recordEffect=(effect,{level=1,sourceFeat='',classId='',castingClassId='',projected=false,label}={})=>{
+        if(effect.equipmentRules && classId){
+          const classLevel=classProgressions.find(owner=>owner.id===classId)?.level;
+          effect={...effect,equipmentRules:effect.equipmentRules.map(rule=>({...rule,classLevel}))};
+        }
+        timedEffects.push({effect,level,sourceFeat,classId,castingClassId,projected,label});
+      };
       const adjustments = build.adjustments || {};
       const proficiency = c.combat.proficiencyOverride ?? State.proficiencyBonus(c.level);
       const addFeature = (feature,parent,archetypeMinLevel = null,owner = null,displayParent = feature.displayParent) => {
@@ -79,7 +82,6 @@
         if(owner){derivedFeature.classId=owner.id;derivedFeature.classLevel=owner.level;derivedFeature.classRequiredLevel=required;derivedFeature.requiredLevel=owner.levels[required-1];}
         else if(archetypeMinLevel!==null)derivedFeature.requiredLevel=required;
         features.push(derivedFeature);
-        if(!automated(feature))recordEffect(globalThis.CharacterEffects.lookup(parent,feature.name),derivedFeature.requiredLevel ?? feature.level ?? 1,'',owner?.id || feature.classId || '');
       };
       if (race) {
         for (const key of codes) abilityBonuses[key] += numeric(race.abilityBonuses?.[key]);
@@ -120,25 +122,8 @@
       for(const feature of featPlan.features || [])addFeature(feature,feature.parent);
       const known=[...new Map([...c.spells.filter(row=>!row.featSource || (featPlan.spells || []).some(item=>item.id===row.id)),...(featPlan.spells || [])].map(row=>[row.id,row])).values()];
       const profiles=(metadata.spellProgressions || []).filter(profile=>!featPlan.sacrificedSpells?.includes(profile.entryId) && known.some(row=>row.entryId===profile.entryId && (!row.classId || classProgressions.some(owner=>owner.id===row.classId))));
-      const upgradeSources=[];
-      for(const feature of [...features]) {
-        upgradeSources.push({id:feature.id,name:feature.name,parent:feature.parent,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level ?? 1,text:feature.spellUpgradeText ?? (typeof feature.details==='string'?feature.details.split(/\n\s*\*/)[0]:'')});
-        for(const group of feature.choices || []) {const occurrences=new Map();for(const [index,id] of (group.automatic?group.options.map(option=>option.id):build.choices[group.id] || []).entries()) {
-          const occurrence=occurrences.get(id) || 0;occurrences.set(id,occurrence+1);const item=group.options.find(option=>option.id===id);if(item)upgradeSources.push({id:group.id+':'+index+':'+id,groupId:group.id,optionId:id,repeatable:(item.repeatLimit || 1)>1,name:item.name,parent:feature.parent,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level ?? 1,text:item.ownDetails ?? item.details,gate:{groupId:group.id,optionId:id,occurrence}});
-        }}
-      }
-      const universal=[];
-      for(const source of upgradeSources)for(const [index,grant] of permanentSpellUpgrades(source.text).entries()) {
-        const eligible=profiles.filter(profile=>profile.options.length && (grant.kind==='both' || grant.kind===profile.kind));
-        const amount=grant.levels?.length?grant.levels.filter(level=>level<=(source.classLevel ?? c.level)).length:grant.count || 1;if(!amount || !eligible.length)continue;
-        const previous=!source.repeatable && source.groupId && Object.keys(build.choices).find(key=>key.startsWith(source.groupId+':') && key.endsWith(':'+source.optionId+':spell-upgrade:'+index+':target'));
-        const id=previous?previous.slice(0,-':target'.length):source.id+':spell-upgrade:'+index;
-        if(grant.all){for(const profile of eligible)universal.push({entryId:profile.entryId,featureId:source.id,requiresChoice:source.gate,count:grant.amount});continue;}
-        const groups=grant.all?[]:[{id:id+':target',label:'Choose '+grant.kind+' to upgrade',count:amount,optional:!!grant.optional,requiresChoice:source.gate,options:eligible.map(profile=>({id:profile.entryId,name:profile.name,repeatLimit:grant.repeat?amount:1,details:'Grants '+grant.amount+' upgrade choice'+(grant.amount===1?'':'s')+' from this spell’s list. Choose the upgrades on the Spells step.',choiceGrants:[{groupId:profile.id,count:grant.amount}]}))}];
-        addFeature({id,name:source.name+' — spell upgrades',classId:source.classId,classLevel:source.classLevel,level:source.level,details:source.text,choices:groups,requiresSource:source.gate},source.parent);
-      }
       for(const profile of profiles) {
-        const rows=known.filter(row=>row.entryId===profile.entryId),normal=rows.some(row=>row.progressionMode!=='cypher'),levels=normal?profile.levels.filter(level=>level<=c.level):[],manual=normal?0:Math.max(0,...rows.map(row=>row.manualUpgrades || 0)),group={id:profile.id,label:profile.kind==='hex'?'Hex upgrades':'Cantrip upgrades',spellEntryId:profile.entryId,count:levels.length+manual,maxCount:normal?undefined:5,additionalGrants:universal.filter(grant=>grant.entryId===profile.entryId),options:profile.options.map(option=>({...option,effects:profile.name.toLowerCase()==='ward' && /bonus to death saves/i.test(option.details)?{deathSaveBonus:c.level>=9?2:1}:undefined}))};
+        const slotLevels=profile.levels.filter(level=>level<=c.level),group={id:profile.id,label:profile.kind==='hex'?'Hex upgrades':'Cantrip upgrades',spellEntryId:profile.entryId,count:slotLevels.length,slotLevels,options:profile.options};
         addFeature({id:profile.id+':feature',name:profile.name+' upgrades',level:1,spellEntryId:profile.entryId,details:profile.source,choices:profile.options.length?[group]:[]},'Cantrip');
       }
       const activeFeatures = new Set(features.map(feature=>feature.id));
@@ -217,7 +202,27 @@
           const gated=sourceGroup.requiresChoice && resolved.get(sourceGroup.requiresChoice.groupId),gateIndex=gated?.selectedSlots.indexOf(sourceGroup.requiresChoice.optionId),gateSource=gateIndex>=gated?.baseCount?gated.bonusSlots[gateIndex-gated.baseCount]?.source:'',gateLevel=(featPlan.effects || []).find(item=>item.sourceFeat===gateSource)?.level || 1;
           const automatic=sourceGroup.automatic?sourceGroup.options.filter(option=>!option.requiresChoice || resolved.get(option.requiresChoice.groupId)?.selected.includes(option.requiresChoice.optionId)).map(option=>option.id):null;
           const count=automatic?.length ?? Math.min(sourceGroup.maxCount ?? Infinity,baseCount+limits.length),group={...sourceGroup,level:Math.max(sourceGroup.level || 1,gateLevel),count,bonusSlots:limits,baseCount,options:sourceGroup.options.map(option=>({...option,repeatLimit:option.repeatLimitByLevel?.filter(row=>row.level<=(sourceGroup.classLevel ?? c.level)).at(-1)?.count ?? option.repeatLimit}))};
-          const saved=automatic || build.choices?.[group.id] || [],stored=saved.slice(0,count),counts=new Map();
+          const nativeCount=baseCount-(grants.get(group.id) || 0),inherited=grantOrigins.get(group.id) || [];
+          const originAt=(index,id,storage)=>{
+            if(index<nativeCount)return {level:group.slotLevels?.[index] ?? group.level,source:''};
+            if(index<baseCount){const origin=inherited[index-nativeCount] || {level:group.level,source:''};return {...origin,level:Math.max(group.borrowed?1:group.level,origin.level)};}
+            const limit=limits[index-baseCount],source=limit?.source || '',level=(featPlan.effects || []).find(item=>item.sourceFeat===source)?.level || 1;
+            return {level:limit?.coreGroup?level:Math.max(group.level,level),source,...(limit?.autoSelect===id&&storage<0?{owner:[source,limit.choiceKey || '',limit.choiceSlot ?? 0]}:{})};
+          };
+          // Unrestricted spell picks stay with their milestone or granting slot.
+          const occurrences=new Map();
+          const spellSlots=group.spellEntryId && limits.every(limit=>!limit.allowed && !limit.autoSelect)
+            ? Array.from({length:count},(_,index)=>{
+              const origin=originAt(index);
+              const owner=index<nativeCount?'level:'+origin.level:'grant:'+(limits[index-baseCount]?.slotOwner || origin.source);
+              const occurrence=occurrences.get(owner) || 0;
+              occurrences.set(owner,occurrence+1);
+              return {origin,key:owner+':'+occurrence};
+            }).sort((a,b)=>a.origin.level-b.origin.level) : null;
+          const slotSources=spellSlots?.map(slot=>slot.key);
+          const storageSlots=slotSources && State.choiceStorage(build.choices || {},slotSources,group.id);
+          const saved=automatic || build.choices?.[group.id] || [];
+          const stored=storageSlots?storageSlots.map(index=>saved[index] || ''):saved.slice(0,count),counts=new Map();
           let selectedSlots = stored.map((id,index)=>{
             const option=group.options.find(item=>item.id===id), used=counts.get(id) || 0;
             if(!option || used>=(option.repeatLimit || 1)) return '';
@@ -253,7 +258,7 @@
           const hasBonusGap=()=>Array.from({length:Math.max(0,count-baseCount)},(_,index)=>baseCount+index).some(index=>!selectedSlots[index]);
           let restored;
           do {
-            restored=false;if(!limits.length || !hasBonusGap())break;
+            restored=false;if(storageSlots || !limits.length || !hasBonusGap())break;
             for(const id of saved.slice(count)){
               const option=group.options.find(option=>option.id===id),used=selectedSlots.filter(value=>value===id).length;
               if(!option || used>=Math.min(option.repeatLimit || 1,saved.filter(value=>value===id).length) || !(option.requires || []).every(id=>selectedSlots.includes(id)) || option.requiresChoice && !resolved.get(option.requiresChoice.groupId)?.selected.includes(option.requiresChoice.optionId))continue;
@@ -261,17 +266,14 @@
             }
           } while(restored);
           const selected = selectedSlots.filter(Boolean);
-          const origins=new Map();for(const [index,id] of saved.entries()){const indices=origins.get(id) || [];indices.push(index);origins.set(id,indices);}
-          const sourceSlots=selectedSlots.map(id=>id?origins.get(id)?.shift() ?? -1:-1);
-          const nativeCount=baseCount-(grants.get(group.id) || 0),inherited=grantOrigins.get(group.id) || [];
-          const slotOrigins=selectedSlots.map((id,index)=>{
-            if(index<nativeCount)return {level:group.level,source:''};
-            if(index<baseCount){const origin=inherited[index-nativeCount] || {level:group.level,source:''};return {...origin,level:Math.max(group.borrowed?1:group.level,origin.level)};}
-            const limit=limits[index-baseCount],source=limit?.source || '',level=(featPlan.effects || []).find(item=>item.sourceFeat===source)?.level || 1;
-            return {level:limit?.coreGroup?level:Math.max(group.level,level),source,...(limit?.autoSelect===id&&sourceSlots[index]<0?{owner:[source,limit.choiceKey || '',limit.choiceSlot ?? 0]}:{})};
-          });
+          const origins=new Map();
+          if(!storageSlots)for(const [index,id] of saved.entries()){const indices=origins.get(id) || [];indices.push(index);origins.set(id,indices);}
+          const sourceSlots=selectedSlots.map((id,index)=>id?storageSlots?.[index] ?? origins.get(id)?.shift() ?? -1:-1);
+          const slotOrigins=spellSlots ? spellSlots.map(slot=>slot.origin) : selectedSlots.map((id,index)=>originAt(index,id,sourceSlots[index]));
           const options=group.options.map(option=>({...option,unavailableReason:[...(option.requires || []).filter(id=>!selected.includes(id)).map(id=>'Requires '+(group.options.find(item=>item.id===id)?.name || 'an earlier choice')),...(option.requiresChoice && !resolved.get(option.requiresChoice.groupId)?.selected.includes(option.requiresChoice.optionId)?['Requires '+(definitions.find(group=>group.id===option.requiresChoice.groupId)?.options.find(item=>item.id===option.requiresChoice.optionId)?.name || 'an earlier choice')]:[]),...(!group.automatic && limits.some(limit=>limit.allowed) && selected.length<count && !placeChoice({...group,selectedSlots},option.id)?['This extra selection must be an upgrade from its chosen list.']:[])].join('; ')}));
-          next.set(group.id,{...group,options,selected,selectedSlots,sourceSlots,slotOrigins,invalid:stored.some((id,index)=>id && !sourceSlots.includes(index))});
+          next.set(group.id,{...group,options,selected,selectedSlots,sourceSlots,slotOrigins,
+            ...(storageSlots?{slotSources,storageSlots}:{}),
+            invalid:stored.some((id,index)=>id && !sourceSlots.includes(storageSlots?.[index] ?? index))});
         }
         const nextSignature=JSON.stringify([...next].map(([id,group])=>[id,group.count,group.selectedSlots,group.slotOrigins]));
         resolved=next;
@@ -297,19 +299,19 @@
           for (const [slot,id] of group.selectedSlots.entries()) {
             if(!id)continue;const {source='',level=group.level || 1}=group.slotOrigins?.[slot] || {};
             const option = group.options.find(o=>o.id===id);
-            if(group.kind!=='feat' && !automated(option)) {
-              recordEffect(globalThis.CharacterEffects.lookup(group.parent,group.effectFeature || group.featureName,option.name),level,source,group.classId);
-              if(option.effects)recordEffect(option.effects,level,source,group.classId);
+            if(group.kind!=='feat' && option.effects && !automated(option)){
+              recordEffect(option.effects,{level,sourceFeat:source,classId:group.classId,label:group.parent+': '+option.name});
             }
           }
       }
-      for(let index=features.length-1;index>=0;index--){const gate=features[index].requiresSource;if(gate && (resolved.get(gate.groupId)?.selected.filter(id=>id===gate.optionId).length || 0)<=(gate.occurrence || 0))features.splice(index,1);}
-      const mpBonus=(raw,sourceLevel=c.level)=>{if(typeof raw!=='string')return 0;let amount=0;for(const match of raw.matchAll(/\b(?:your )?(?:MP maximum|maximum MP)(?: and maximum rest dice)?(?: is| are)?(?: further)? increased by (\d+)/gi)){const prefix=raw.slice(0,match.index).split(/[.!?]\s+|\n/).at(-1),level=prefix.match(/at (\d+)(?:st|nd|rd|th)? level/i);if(/\b(?:if|while|unless|may)\b/i.test(prefix) || level && sourceLevel<Number(level[1]))continue;amount+=Number(match[1]);}return amount;};
-      for(const feature of features){const amount=mpBonus(typeof feature.details==='string'?feature.details.split(/\n\s*\*/)[0]:'',feature.classLevel ?? c.level);if(amount)recordEffect({metamagicMaximum:amount},feature.requiredLevel ?? feature.level ?? 1,'',feature.classId);}
-      for(const group of choices.filter(group=>group.kind!=='feat'))for(const option of group.options.filter(option=>group.selected.includes(option.id))){const amount=mpBonus(option.ownDetails ?? option.details,group.classLevel ?? c.level);if(amount)recordEffect({metamagicMaximum:amount},group.level,'',group.classId);}
-      for(const item of featPlan.effects || [])recordEffect(item.effect,item.level,item.sourceFeat,item.classId,item.castingClassId,true);
+      const sourcesById=new Map((featPlan.sources || []).map(source=>[source.id,source]));
+      for(const item of featPlan.effects || []){
+        const source=sourcesById.get(item.sourceFeat),owner=source?.displayParent || source?.owner;
+        const name=source?.displayName || item.sourceName;
+        recordEffect(item.effect,{...item,projected:true,label:owner?owner+': '+name:name});
+      }
       const combined = {abilities:{},skillBonuses:{},saveBonuses:{},skills:{},saves:{},reductions:{},abilitySkillBonuses:{},resistances:[],immunities:[],languages:[]};
-      for (const effect of effects) {
+      for (const {effect} of timedEffects) {
         for (const [key,value] of Object.entries(effect || {})) {
           if (key==='notes') continue;
           if (['removeResistances','removeImmunities'].includes(key)) continue;
@@ -321,11 +323,11 @@
               else if (key==='saves') combined[key][stat]=combined[key][stat] || amount;
               else combined[key][stat]=numeric(combined[key][stat])+numeric(amount);
             }
-          } else if (typeof value==='number') combined[key]=numeric(combined[key])+value;
+          } else if (typeof value==='number') combined[key]=key==='restDiceMinimum'?Math.max(numeric(combined[key]),value):numeric(combined[key])+value;
           else if (typeof value==='boolean') combined[key]=!!combined[key] || value;
         }
       }
-      for (const effect of effects) {
+      for (const {effect} of timedEffects) {
         for (const type of effect.removeResistances || []) combined.resistances=combined.resistances.filter(x=>x!==type);
         for (const type of effect.removeImmunities || []) combined.immunities=combined.immunities.filter(x=>x!==type);
       }
@@ -380,9 +382,8 @@
         hpExplanation='Configured HP progression';
       }
       const hpMaximum=enabled ? Math.max(1,hpBase+numeric(combined.hpFlat)+(cls && health.hpMode!=='manual'?0:numeric(combined.hpPerLevel)*c.level)) : c.resources.hp.max;
-      const restMaximum=enabled ? Math.max(0,(health.baseRestDice ?? c.restDice.max)+numeric(combined.restDice)) : c.restDice.max;
+      const {maximum:restMaximum,breakdown:restBreakdown,pools:restPools}=globalThis.CharacterEffects.restDice(c,classProgressions,timedEffects,numeric(combined.restDiceMinimum));
       const attacks=gear.attacks.map(a=>({...a,bonus:a.bonus+numeric(combined.weaponAttack),damage:a.damage+(numeric(combined.damage)+numeric(combined.weaponDamage)?` ${numeric(combined.damage)+numeric(combined.weaponDamage)>=0?'+':'−'} ${Math.abs(numeric(combined.damage)+numeric(combined.weaponDamage))}`:'')}));
-      for(const attack of attacks)for(const extra of combined.extraDamage || [])attack.damage+=' + '+extra.dice+' '+extra.type;
       for(const attack of attacks){
         const row=c.inventory.find(row=>row.id===attack.inventoryId);if(!row?.entryId)continue;
         let ref;try{ref=JSON.parse(row.entryId);}catch{continue;}
@@ -398,28 +399,23 @@
       }
 
       const skillBonuses={...c.training.skillBonuses},saveBonuses={...c.training.saveBonuses};
-      for(const skill of Object.keys(skillAbilities)) skillBonuses[skill]=numeric(skillBonuses[skill])+numeric(combined.skillBonuses[skill])+numeric(combined.abilitySkillBonuses[skillAbilities[skill]]);
+      for(const skill of Object.keys(skillAbilities)) skillBonuses[skill]=numeric(skillBonuses[skill])+numeric(combined.skillBonuses[skill])+numeric(combined.abilitySkillBonuses[skillAbilities[skill]])+(!skillRanks[skill]?numeric(combined.untrainedSkillBonus):0);
       for(const key of codes) saveBonuses[key]=numeric(saveBonuses[key])+numeric(combined.saveBonuses[key])+numeric(gear.saveBonuses?.[key]);
       const castingAbility=c.combat.spellAbility || cls?.castingAbilities?.[0] || '';
       const reductions={...gear.reductions};for(const [key,value] of Object.entries(combined.reductions)) reductions[key]=Math.max(reductions[key] || 0,value);
       warnings.push(...gear.warnings,...race?.warnings || [],...cls?.warnings || []);
-      const deriveCastings=(effects,maximum,occultExtra=0)=>{
-        const castings=classProgressions.filter(owner=>owner.cls.casting).map(owner=>{
-          const scoped={...effects,slots:{},knownSpells:0,occultSlots:0,fullSlots:0,eachSlotLevel:0,metamagicMaximum:0};
-          for(const item of timedEffects)if((item.castingClassId?item.castingClassId===owner.id:!item.classId || item.classId===owner.id) && (!item.effect?.castingTradition || item.effect.castingTradition===owner.cls.casting.tradition)){
-            for(const key of ['knownSpells','occultSlots','fullSlots','eachSlotLevel','metamagicMaximum'])scoped[key]+=numeric(item.effect?.[key]);
-            for(const [level,amount] of Object.entries(item.effect?.slots || {}))scoped.slots[level]=numeric(scoped.slots[level])+numeric(amount);
-          }
-          scoped.occultSlots+=occultExtra;
-          return globalThis.CharacterCasting.derive(c,owner.cls,{abilities,effects:scoped,choices,features,proficiency,restMaximum:maximum,classLevel:owner.level});
-        });
-        const casting=castings.find(item=>item.classId===build.casting?.classId) || castings.find(item=>item.classId===cls?.id) || castings[0] || globalThis.CharacterCasting?.derive(c,enabled?cls:null,{abilities,effects,choices,features,proficiency,restMaximum:maximum});
-        return {casting,castings};
-      };
-      const {casting,castings}=deriveCastings(combined,restMaximum);
+      const castings=classProgressions.filter(owner=>owner.cls.casting).map(owner=>{
+        const scoped={...combined,slots:{},knownSpells:0,occultSlots:0,fullSlots:0,eachSlotLevel:0,metamagicMaximum:0};
+        for(const item of timedEffects)if((item.castingClassId?item.castingClassId===owner.id:!item.classId || item.classId===owner.id) && (!item.effect?.castingTradition || item.effect.castingTradition===owner.cls.casting.tradition)){
+          for(const key of ['knownSpells','occultSlots','fullSlots','eachSlotLevel','metamagicMaximum'])scoped[key]+=numeric(item.effect?.[key]);
+          for(const [level,amount] of Object.entries(item.effect?.slots || {}))scoped.slots[level]=numeric(scoped.slots[level])+numeric(amount);
+        }
+        return globalThis.CharacterCasting.derive(c,owner.cls,{abilities,effects:scoped,choices,features,proficiency,restMaximum,classLevel:owner.level});
+      });
+      const casting=castings.find(item=>item.classId===build.casting?.classId) || castings.find(item=>item.classId===cls?.id) || castings[0] || globalThis.CharacterCasting?.derive(c,enabled?cls:null,{abilities,effects:combined,choices,features,proficiency,restMaximum});
       if (casting) warnings.push(...casting.warnings);
       if(c.level>globalThis.RulesConfig.defaultMaximum && enabled) warnings.push('The current Varis progression ends at level '+globalThis.RulesConfig.defaultMaximum+'.');
-      const result={enabled,race,cls,classProgressions,trainingClasses,background,eligibleArchetypes,abilities,abilityBonuses,saves,skillRanks,skillBonuses,saveBonuses,proficiencies,proficiency,armorClass,speed,blockMaximum,blockCheck,combatFloor:gear.armorBlock+gear.shieldBlock+numeric(combined.combatBlock)+numeric(gear.combatBlockBonus),hpMaximum,hpExplanation,restMaximum,deathSaveSlots:Math.max(1,3+numeric(combined.deathSaveSlots)),castingAbility,castingAbilityOverride:c.combat.spellAbility,casting,castings,initiative:mod(abilities.dex)+c.combat.initiativeBonus+numeric(combined.initiative),features,choices,attacks,raceSkillCount,raceSkillOptions,reductions,resistances:unique([...gear.resistances,...combined.resistances]),immunities:combined.immunities,warnings:unique(warnings),gear,effects:combined};
+      const result={enabled,race,cls,classProgressions,trainingClasses,background,eligibleArchetypes,abilities,abilityBonuses,saves,skillRanks,skillBonuses,saveBonuses,proficiencies,proficiency,armorClass,speed,blockMaximum,blockCheck,combatFloor:gear.armorBlock+gear.shieldBlock+numeric(combined.combatBlock)+numeric(gear.combatBlockBonus),hpMaximum,hpExplanation,restMaximum,restPools,restBreakdown,deathSaveBonus:numeric(combined.deathSaveBonus),deathSaveSlots:Math.max(1,3+numeric(combined.deathSaveSlots)),castingAbility,castingAbilityOverride:c.combat.spellAbility,casting,castings,initiative:mod(abilities.dex)+c.combat.initiativeBonus+numeric(combined.initiative),features,choices,attacks,raceSkillCount,raceSkillOptions,reductions,resistances:unique([...gear.resistances,...combined.resistances]),immunities:combined.immunities,warnings:unique(warnings),gear,effects:combined};
       result.baseProficiencies=baseProficiencies;result.weaponGroups=weaponGroups;result.featPlan=featPlan;
       const trainingSkillsAt=at=>{
         const skills={...c.training.skills};
@@ -489,21 +485,7 @@
         for(const id of (build.choices[group.id] || []).filter(id=>id&&!group.selected.includes(id)&&!group.unavailableSelected.some(option=>option.id===id))){const option=evaluated.find(option=>option.id===id);if(option)group.unavailableSelected.push(option);}
         if(group.selected.length<group.count && !result.warnings.includes(`${group.parent}: choose ${group.count} for ${group.label}.`))result.warnings.push(`${group.parent}: choose ${group.count} for ${group.label}.`);
       }
-      const rest=globalThis.CharacterEffects.restDice(c,result);
-      result.restMaximum=rest.maximum;result.restBreakdown=rest.breakdown;
-      const restPools=classProgressions.map(owner=>({id:'class:'+owner.id,classId:owner.id,label:owner.cls.name,die:owner.cls.hitDie || c.restDice.die,max:owner.level}));
-      if(build.health?.restMode==='manual'){restPools.splice(0,restPools.length,{id:'manual',label:'Manual rest dice',die:c.restDice.die,max:rest.maximum});}
-      else{
-        for(const item of rest.breakdown.slice(1)){let amount=item.amount;const first=restPools.find(row=>row.classId===item.classId) || restPools[0];if(!first)continue;if(amount>=0)first.max+=amount;else for(const row of [first,...restPools.filter(row=>row!==first)]){const remove=Math.min(row.max,-amount);row.max-=remove;amount+=remove;if(!amount)break;}}
-        const difference=rest.maximum-restPools.reduce((sum,row)=>sum+row.max,0);if(difference && restPools[0])restPools[0].max+=difference;
-      }
-      result.restPools=restPools;
-      result.restWarnings=rest.warnings || [];result.warnings.push(...result.restWarnings);
-      result.deathSaveSlots=Math.max(1,result.deathSaveSlots+rest.deathSaveDelta);result.deathSaveBonus=numeric(combined.deathSaveBonus)+rest.deathSaveBonus;
-      result.hpMaximum=Math.max(1,result.hpMaximum+rest.hpDelta);
-      result.effects.occultSlots=numeric(result.effects.occultSlots)+rest.occultExtra;
-      Object.assign(result,deriveCastings(result.effects,result.restMaximum,rest.occultExtra));
-      result.spellProgressions=(metadata.spellProgressions || []).filter(profile=>features.some(feature=>feature.spellEntryId===profile.entryId)).map(profile=>({...profile,automatic:known.some(row=>row.entryId===profile.entryId && row.progressionMode!=='cypher')?profile.automatic:[],count:choices.find(group=>group.spellEntryId===profile.entryId)?.count || 0,selected:choices.find(group=>group.spellEntryId===profile.entryId)?.selected || [],active:(known.some(row=>row.entryId===profile.entryId && row.progressionMode!=='cypher')?profile.automatic:[]).map(rule=>({...rule,activeLevels:rule.levels.filter(level=>level<=c.level)})).filter(rule=>rule.activeLevels.length)}));
+      result.spellProgressions=(metadata.spellProgressions || []).filter(profile=>features.some(feature=>feature.spellEntryId===profile.entryId)).map(profile=>({...profile,count:choices.find(group=>group.spellEntryId===profile.entryId)?.count || 0,selected:choices.find(group=>group.spellEntryId===profile.entryId)?.selected || [],active:profile.automatic.map(rule=>({...rule,activeLevels:rule.levels.filter(level=>level<=c.level)})).filter(rule=>rule.activeLevels.length)}));
       result.progressionNotes=[];
       for(const feature of features)for(const note of feature.levelNotes || [])if(note.levels.some(level=>level<=(feature.classLevel ?? c.level)))result.progressionNotes.push({name:feature.parent+': '+feature.name,...note});
       for(const group of choices.filter(group=>group.kind!=='feat'))for(const option of group.options.filter(option=>group.selected.includes(option.id)))for(const note of option.levelNotes || [])if(note.levels.some(level=>level<=(group.classLevel ?? c.level)))result.progressionNotes.push({name:group.parent+': '+option.name,...note});
@@ -526,6 +508,7 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
       const d=derive(c);
       const missingHP=c.resources.hp.max-c.resources.hp.current;
       globalThis.CharacterFeats?.recordUpgradeSources?.(c,d);
+      for(const group of d.choices)rememberSpellChoices(c.build.choices,group);
       c.resources.hp.max=d.hpMaximum;c.resources.hp.current=Math.max(0,d.hpMaximum-missingHP);
       c.resources.block.max=Math.max(0,d.blockMaximum);c.resources.block.current=Math.min(c.resources.block.current,c.resources.block.max);
       if(d.restPools.length)State.syncRestDice(c,d.restPools);else{c.restDice.max=d.restMaximum;c.restDice.current=Math.min(c.restDice.current,c.restDice.max);}
@@ -534,7 +517,7 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
       if(d.background)c.background=globalThis.RuleIdentity.label(d.background);
       c.subclass=d.eligibleArchetypes.map(a=>globalThis.RuleIdentity.label(a)).join(', ');
       const granted=d.featPlan?.spells || [];c.spells=c.spells.filter(row=>!row.featSource || granted.some(item=>item.id===row.id));
-      for(const row of granted){const existing=c.spells.find(item=>item.id===row.id);if(existing)Object.assign(existing,{entryId:row.entryId,featSource:row.featSource,castingAbility:row.castingAbility,progressionMode:row.progressionMode,manualUpgrades:row.manualUpgrades});else if(!c.spells.some(item=>item.entryId===row.entryId))c.spells.push({...row});}
+      for(const row of granted){const existing=c.spells.find(item=>item.id===row.id);if(existing)Object.assign(existing,{entryId:row.entryId,featSource:row.featSource,castingAbility:row.castingAbility});else if(!c.spells.some(item=>item.entryId===row.entryId))c.spells.push({...row});}
       if(!d.restPools.length && d.cls?.hitDie)c.restDice.die=d.cls.hitDie;
       c=(d.castings?.length?d.castings:d.casting?[d.casting]:[]).reduce((saved,casting)=>globalThis.CharacterCasting.reconcile(saved,casting),c);
       return globalThis.CharacterActions?globalThis.CharacterActions.reconcile(c,globalThis.CharacterActions.derive(c,d)):c;
@@ -589,7 +572,7 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
     function fatiguePenalty(input,rollDie=sides=>Math.floor(Math.random()*sides)+1) {
       return globalThis.RulesConfig.fatiguePenalty(input.build?.health?.fatigue || 0,rollDie);
     }
-    return Object.freeze({metadata,catalog,derive,enable,reconcile,damage,heal,rest,startCombat,endCombat,fatiguePenalty,placeChoice});
+    return Object.freeze({metadata,catalog,derive,enable,reconcile,damage,heal,rest,startCombat,endCombat,fatiguePenalty,placeChoice,rememberSpellChoices});
   }
   globalThis.CharacterRules=Object.freeze({create,skillAbilities,placeChoice});
 })();

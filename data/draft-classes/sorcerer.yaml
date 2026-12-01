@@ -407,10 +407,27 @@ entries:
     group: Choose features
     option: Arcane ascension
     mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+      grants:
+      - from: spell-upgrade-target
+        count: 2
       effects:
       - add:
           abilities:
             con: -1
+      - add:
+          metamagicMaximum: 1
+        when:
+          level: 4
+      - add:
+          metamagicMaximum: 3
+        when:
+          level: 8
   - feature: Innate magic
     level: 2
     group: Choose features
@@ -561,6 +578,29 @@ entries:
       * Power spell (3) - Increase the damage dice of the spell by 1 size category.
       * upgraded cantrip (1) - Upgrade a cantrip when casting it.
       * willed spell (2) - The spell requires no verbal or somatic components.
+  automation_rules:
+  - feature: Extra metamagic points
+    level: 5
+    mechanics:
+      effects:
+      - add:
+          metamagicMaximum: 3
+  - feature: Arcanist traits
+    level: 6
+    option: Cantrip manipulation
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip or hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-spell
+      grants:
+      - from: spell-upgrade-target
+        count: 2
+      effects:
+      - add:
+          metamagicMaximum: 1
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/warmage
 - name: Warmage
   group: Sorcerer archetypes
@@ -643,6 +683,28 @@ entries:
       effects:
       - add:
           restDice: 1
+          metamagicMaximum: 1
+  - feature: Warmage method
+    level: 5
+    option: Mana-burn
+    mechanics:
+      effects:
+      - add:
+          metamagicMaximum: 1
+  - feature: Improved warmage method
+    level: 7
+    option: Aura-consumption+
+    mechanics:
+      effects:
+      - add:
+          metamagicMaximum: 1
+  - feature: Improved warmage method
+    level: 7
+    option: Warmage channeling+
+    mechanics:
+      effects:
+      - add:
+          metamagicMaximum: 1
 - name: Graymage
   group: Sorcerer archetypes
   description: A graymage is a sorcerer that has learned to master their arcane gift through meditation, learning to access
@@ -701,6 +763,18 @@ entries:
       * Your number of graymage spells known is increased by 1.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/wildmage
   automation_rules:
+  - feature: Arcane secrets
+    level: 8
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+      grants:
+      - from: spell-upgrade-target
+        count: 1
   - feature: Extra graymage trait
     level: 8
     mechanics:
@@ -710,6 +784,20 @@ entries:
           level: 6
           group: Choose features
         count: 1
+  - feature: Graymage trait
+    level: 6
+    option: Graymage staff
+    mechanics:
+      effects:
+      - add:
+          restDice: -1
+  - feature: Graymage trait
+    level: 6
+    option: Metamagic interface
+    mechanics:
+      effects:
+      - add:
+          metamagicMaximum: 5
 - name: Wildmage
   group: Sorcerer archetypes
   description: A wildmage is a sorcerer that is either untrained, completely intuited, or has by some manner remained untamed
@@ -889,6 +977,13 @@ entries:
           level: 5
           group: Choose features
         count: 1
+  - feature: Wild traits
+    level: 5
+    option: Overloaded
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Evoker
   group: Sorcerer archetypes
   description: An evoker is a sorcerer that has understood that their innate nature comes from a deep source beyond the
@@ -1112,3 +1207,82 @@ entries:
   - heading: Sorcerer Prince
     body: At 12th sorcerer level, your spells no longer require concentration. If a spell’s duration depends solely
       on you maintaining concentration, then they become indefinite until you choose to dispel them.
+  automation_rules:
+  - feature: Maturated sorcerer traits
+    level: 9
+    group: Current upgrades
+    option: Arcane ascension
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Maturated sorcerer traits
+    level: 9
+    group: Current upgrades
+    option: Arcane intuition
+    mechanics:
+      choices:
+      - key: chosen-upgrades
+        label: Cantrips, hexes and chosen upgrades
+        type: text
+        optional: true
+  - feature: Elite sorcerer traits
+    level: 10
+    group: Choose features
+    option: Cantrip mastery
+    mechanics:
+      choices:
+      - key: cantrip
+        label: Owned arcane cantrip to master
+        type: spell
+        level: 0
+        traditions: [arcane]
+        knownOnly: true
+      - key: own-list-upgrades
+        label: Upgrade from the cantrip’s own list
+        type: text
+        count: 2
+        repeat: true
+        optional: true
+      - key: additional-upgrades
+        label: Extra upgrade from the cantrip’s own list if selected
+        type: text
+        count: 2
+        repeat: true
+        optional: true
+      notes:
+      - Apply the two ordinary upgrades and your two choices from the special upgrade list to the recorded cantrip.
+  - feature: Maturated sorcerer traits
+    level: 9
+    option: Elder blood
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Elite sorcerer traits
+    level: 10
+    option: Faeblood manifestation
+    mechanics:
+      effects:
+      - add:
+          restDice: 3
+  - feature: Elite sorcerer traits
+    level: 10
+    option: Moonkyne blood manifestation
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Elite sorcerer traits
+    level: 10
+    option: Ogz blood manifestation
+    mechanics:
+      effects:
+      - add:
+          restDice: 1

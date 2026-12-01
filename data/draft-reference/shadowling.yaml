@@ -128,6 +128,40 @@ entries:
     - feature: Shadowling origin
       level: 1
       group: minitrait_list
+      option: Occult birth
+      mechanics:
+        choices:
+        - key: learn-cantrip
+          label: Granted occult or mystic cantrip
+          type: spell
+          level: 0
+          traditions: [occult, mystic]
+          grantSpell: {ability: con, resource: manual}
+        - key: language
+          label: Extra language
+          type: text
+        effects:
+        - choice: language
+          target: proficiencies.languages
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
+      option: Saved by order
+      mechanics:
+        choices:
+        - key: learn-cantrip
+          label: Granted oath cantrip
+          type: spell
+          level: 0
+          traditions: [oath]
+          grantSpell: {ability: wis, resource: manual}
+        spellModifiers:
+        - targetChoice: learn-cantrip
+          attack: 1
+          save: 1
+    - feature: Shadowling origin
+      level: 1
+      group: minitrait_list
       option: Soulblight survivor
       mechanics:
         effects:

@@ -129,7 +129,7 @@ Spell choices can declare `excludeSchools: [necromancy]`, checked against struct
 
 Conditions support `all`, `any`, `not`, `{choice, includes}`, `{choice, minimumSelected}`, `{level, basis}`, `{ability, minimum}`, `{skill, rank}`, and `{class, level}`. Owned-target predicates and known-hex count differences are described in the selected-target guide. Select options can have their own `when`. A choice condition only reads active selections. Unknown parent keys and explicit option IDs fail validation. Field dependencies are ordered automatically; circular dependencies are rejected.
 
-`selectedGroup` takes a normal `entry/feature/level/group` selector, compiled to one permanent group ID, and requires an active selection in that owned group. `conditionTerms: [broken, oath]` checks whether one recorded condition contains every normalized term. These facts do not infer oath adherence or add a condition automatically.
+`selectedGroup` takes a normal `entry/feature/level/group` selector, compiled to one current group reference, and requires an active selection in that owned group. `conditionTerms: [broken, oath]` checks whether one recorded condition contains every normalized term. These facts do not infer oath adherence or add a condition automatically.
 
 `prerequisites` uses the same condition format, except it cannot depend on the source's own answers. Feat prerequisites are checked at the level the feat was granted, using the existing chronological ability and training checks. Existing prose `requirements` also apply. Other automated sources with unmet prerequisites do not apply their declared effects or grants. For repeatable feat tiers, `repeatRequirements` retains the existing supported textual prerequisite syntax.
 
@@ -151,19 +151,21 @@ proficiencies:
   tools: [a named tool]
 ```
 
-Supported fixed scalar effects are `ac`, `block`, `combatBlock`, `blockCheck`, `dexBlock`, `hpFlat`, `hpPerLevel`, `restDice`, `speed`, `initiative`, `weaponAttack`, `weaponDamage`, `damage`, `spellAttack`, `spellSave`, `deathSaveSlots`, `deathSaveBonus`, `knownSpells`, `occultSlots`, `fullSlots`, `eachSlotLevel`, `metamagicMaximum`, `armorBulkReduction`, and `armorSlowReduction`.
+Supported fixed scalar effects are `ac`, `block`, `combatBlock`, `combatTempBlock`, `blockCheck`, `dexBlock`, `hpFlat`, `hpPerLevel`, `restDice`, `restDiceMinimum`, `speed`, `initiative`, `weaponAttack`, `weaponDamage`, `damage`, `spellAttack`, `spellSave`, `deathSaveSlots`, `deathSaveBonus`, `knownSpells`, `occultSlots`, `fullSlots`, `eachSlotLevel`, `metamagicMaximum`, `untrainedSkillBonus`, `armorBulkReduction`, and `armorSlowReduction`.
 
-Supported maps are `abilities`, `skills` (rank), `skillBonuses`, `saveBonuses`, `abilitySkillBonuses`, `slots`, `reductions`, `weaponGroupAttack`, and `weaponGroupDamage`. The weapon maps match canonical resolved equipment groups and modify generated inventory attacks, including inherited magic weapons, thrown attacks and off-hand attacks. Supported lists are `resistances`, `immunities`, and `languages`. `offHandAbilityDamage` is boolean; `castingTradition` is a tradition name or `any`. Selected-answer effects support those maps and `proficiencies.armor/weapons/tools/languages`. Static `proficiencies` supports the same four training categories.
+Supported numerical maps are `abilities`, `skills` (rank), `skillBonuses`, `saveBonuses`, `abilitySkillBonuses`, `slots`, `reductions`, `weaponGroupAttack`, and `weaponGroupDamage`. `saves` is an ability-code map of booleans for save proficiency. The weapon maps match canonical resolved equipment groups and modify generated inventory attacks, including inherited magic weapons, thrown attacks and off-hand attacks. Supported lists are `resistances`, `immunities`, `removeResistances`, `removeImmunities`, and `languages`. `offHandAbilityDamage` is boolean; `castingTradition` is a tradition name or `any`. Selected-answer effects support their documented maps and `proficiencies.armor/weapons/tools/languages`. Static `proficiencies` supports those four training categories.
+
+`combatTempBlock` grants temporary Block when combat starts; it does not raise permanent maximum Block. `untrainedSkillBonus` applies only to currently untrained skills. `restDiceMinimum` is a lower bound on the total; multiple minima use the largest value rather than adding together.
 
 A selected effect can specify a zero-based `slot`. It reads that position, including gaps, rather than the compacted list of answered values. Warpath uses a two-answer text field with `slotLabels: [Weapon group, Shield group]`, then maps `slot: 0` to `weaponGroups` and `slot: 1` to `proficiencies.armor`. A shield answer cannot move into the weapon position when the first slot is blank. Enter complete group names; arbitrary historical shorthand is preserved without inferring a group.
 
 A scalar effect can instead declare `countFrom: {basis: classes}` or `{basis: archetypes}` alongside `target` and `amount`. It multiplies the amount by the active owned count; it cannot also select a choice. Combat experience now counts every active class as its printed rule requires.
 
-For class-specific casting capacity, a mechanics declaration can set `castingClass: [classes, Base class, Occultist]`. The compiler resolves a permanent caster ID. Capacity and learning-budget effects then reach that caster even if another class granted the feat; other passive effects and rest-die ownership keep their ordinary behavior.
+For class-specific casting capacity, a mechanics declaration can set `castingClass: [classes, Base class, Occultist]`. The compiler resolves the current caster reference. Capacity and learning-budget effects then reach that caster even if another class granted the feat; other passive effects and rest-die ownership keep their ordinary behavior.
 
 Selected `weaponGroups` and `removedSkills` targets grant weapon-group proficiency or remove selected skill training. They also feed the chronological training ledger used by later feat prerequisites. Selected proficiency effects can append a literal `suffix`, such as ` (expertise)` for a tool; suffixes cannot modify numerical effects. Tool checks and language availability remain manual. Expertise's alternative tool answer satisfies completion without changing historical skill/tool answer storage or existing positive-rank eligibility.
 
-Class/archetype rest-dice effects follow their owning class's die pool. Other sources use the normal default pool. Declared effects replace the old name/prose adapter for that source, preventing double application. An unconditional `baseGrants`-only migration retains its existing passive adapter.
+Class/archetype rest-dice effects follow their owning class's die pool. Other sources use the normal default pool. Rest-die and Metamagic changes come from explicit effects; quoting a numerical phrase in rule prose does not create another resource bonus. `baseGrants` supplies only its stated list allowance; put accompanying passive values beside the rule too.
 
 ## Fixed grants
 
@@ -179,7 +181,7 @@ grants:
     count: 2
 ```
 
-This example illustrates a fixed list reference. `when`, `perChoice`, and `countByLevel` support ordinary conditional counts. `baseGrants` adds a later feature's allowance to an existing group. See [shared selections](character-shared-selections.md) for explicitly selecting an option from a known source list.
+This example illustrates a fixed list reference. `when`, `perChoice`, and `countByLevel` support ordinary conditional counts. `baseGrants` adds an ordinary feature's or option's allowance to an existing group. An option's fixed follow-up also travels with an explicitly borrowed selection. Feature-wide level increases belong on the feature, not on the final option in its printed list. Class-owned schedules use class levels; use an explicit character-level condition when that is what the source says. See [shared selections](character-shared-selections.md) for explicitly selecting an option from a known source list.
 
 For **open-ended exceptions**, use optional `text` choices. More upgrades, Deep past, New tricks and Meta-break targets are player records. The player or GM applies their printed restrictions and benefits; the client does not infer a complete target model.
 

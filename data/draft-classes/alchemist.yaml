@@ -297,6 +297,33 @@ entries:
       * Regeneration elixir - Sacrifice 1 extra AP and up to 2 essences, so that temporary health, healing, and arcane health effects are present. For each dice effect present in the essences, it grants 1d6 rounds of regeneration. At more than 5d6 rounds, it restores missing digits, teeth, and impaired hearing and vision.
       * Life elixir - Sacrifice 1 extra AP and up to 2 essences, so that necrotic damage, temporary health, and arcane health are present. For every dice effect present in the essences, grant 2d6 healing. When administered to a creature that died within 2 rounds, the administrating creature can make a DC 18 medicine check, reviving the creature on a success and healing them for half the elixirs healing value.
       * Mana potion - Sacrifice 1 extra AP and 4 spectral essences. Functions as a mana potion: When consumed do one of the following: Regain use of a per-rest ability, restore 1d2 rest dice, restore 1d4+1 levels worth of spell slots, gain a +2 bonus to damaged creatures.
+  automation_rules:
+  - feature: Brewer techniques
+    group: Choose features
+    option: Extra potion recipe
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Alchemist
+          feature: Alchemy methods
+          group: Choose features
+  - feature: Brewer techniques
+    level: 4
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Brewer techniques
+          group: Choose features
+        countByLevel:
+        - level: 4
+          count: 0
+        - level: 5
+          count: 1
+        - level: 6
+          count: 2
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/powder-keeper
 - name: Powder-keeper
   group: Alchemist archetypes
@@ -452,6 +479,34 @@ entries:
         * increase the damage/effect/duration dice of thrown alchemical items by 1 size category.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/mycologist
   automation_rules:
+  - feature: Method of study
+    group: Choose features
+    option: Study design
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Alchemist
+          feature: Alchemy methods
+          group: Choose features
+  - feature: Special interest
+    group: Choose features
+    option: Alchemist extraordinaire
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Alchemist
+          feature: Alchemy methods
+          group: Choose features
+        count: 2
+      - target:
+          feature: Method of study
+          group: Choose features
   - feature: Special interests II
     level: 5
     mechanics:
@@ -582,6 +637,19 @@ entries:
       * Muffling powder (2AP) - Can be scattered in a 20 ft cone, mutes the exposure area with no immediate effect.
 
       You gain one such item for free every long rest.
+  automation_rules:
+  - feature: Skilled
+    level: 5
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Alchemist
+          feature: Alchemy methods
+          group: Choose features
+        count: 2
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/soulstone-alchemist
 - name: Soulstone alchemist
   group: Alchemist archetypes

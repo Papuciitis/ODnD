@@ -137,6 +137,41 @@ def unwrapped(data, key):
     return mapping(data[key], key)
 
 
+def normalize_spell_upgrades(entry):
+    """Keep local upgrade annotations beside the readable compendium field."""
+    from character_automation import keys, mechanics, number
+    from character_rules import spell_progression_kind
+
+    details = entry["details"]
+    raw = details.get("upgrades") if isinstance(details, dict) else None
+    if not isinstance(raw, dict) or not spell_progression_kind(entry["group"]):
+        return
+    label = f"{entry['name']}.upgrades"
+    keys(raw, {"description", "options"}, label)
+    description = name_text(raw["description"], label + ".description") if "description" in raw else ""
+    options = []
+    for index, option in enumerate(sequence(raw.get("options"), label + ".options"), start=1):
+        location = f"{label}.options[{index}]"
+        keys(option, {"description", "repeatLimit", "effects"}, location)
+        row = {"description": name_text(option.get("description"), location + ".description")}
+        if "repeatLimit" in option:
+            row["repeatLimit"] = number(option["repeatLimit"], location + ".repeatLimit", 1, 100)
+        if "effects" in option:
+            for effect in sequence(option["effects"], location + ".effects"):
+                keys(effect, {"add", "when"}, location + ".effect")
+                if not effect.get("add"):
+                    raise ValueError(f"{location}: upgrade effects must add fixed values")
+                if "when" in effect:
+                    keys(effect["when"], {"level", "basis"}, location + ".effect.when")
+            row["automation"] = mechanics({"effects": option["effects"]}, location)
+        options.append(row)
+    if not options:
+        raise ValueError(f"{label}: structured upgrades need at least one option")
+    details["upgrades"] = "\n".join(([description] if description else []) +
+                                    ["* " + option["description"] for option in options])
+    entry["spellUpgrades"] = {"description": description, "options": options}
+
+
 def apply_monster_overrides(documents, sections):
     """Replace catalog monsters using their immutable original source identities."""
     monsters = sections["monsters"]["entries"]
@@ -307,9 +342,10 @@ def _compile_data(data_dir: Path) -> list[dict]:
                 if identity in seen:
                     raise ValueError(f"duplicate entry {name!r} in {section!r}, group {group!r}")
                 seen.add(identity)
-                sections[section]["entries"].append(
-                    {"name": name, "group": group, "details": details, "source": path}
-                )
+                entry = {"name": name, "group": group, "details": details, "source": path}
+                if section == "spells":
+                    normalize_spell_upgrades(entry)
+                sections[section]["entries"].append(entry)
             if isinstance(data, dict) and data.get("section") == "monsters" and "monster_overrides" in data:
                 monster_overrides.append((path, data["monster_overrides"]))
         except (KeyError, ValueError, TypeError, yaml.YAMLError) as exc:

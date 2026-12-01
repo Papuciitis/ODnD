@@ -44,7 +44,7 @@ The ally-save reaction and bonus to saves **against spells** remain manual. The 
 
 ## Owned targets and modifiers
 
-An `owned-target` choice declares `scope: sources` or `scope: spells` and a finite capability `filter`. Filters can be a capability string or nested nonempty `all`/`any` expressions. Supported capabilities are `duration`, `limited-uses`, `chance`, `damage`, `spell-attack`, `save`, `upgradeable-cantrip` and `rest-dice-cost`.
+An `owned-target` choice declares `scope: sources` or `scope: spells` and a finite capability `filter`. Filters can be a capability string or nested nonempty `all`/`any` expressions. Supported capabilities are `duration`, `limited-uses`, `damage`, `spell-attack`, `save`, `upgradeable-cantrip`, `upgradeable-hex`, `upgradeable-spell` and `rest-dice-cost`. The last upgrade predicate accepts either kind of native cantrip/hex progression with selectable options; it does not invent upgrades for ordinary leveled spells.
 
 These compatibility selectors retain narrow existing text tests and supported structured fields to curate candidates. They never calculate durations, damage, resource costs or chance dice from prose. Adding an unrelated phrase to a description does not declare a mechanical effect.
 
@@ -54,7 +54,9 @@ Source targets retain historical feature IDs, selected option IDs, spell entry I
 
 `spellModifiers` rows name `targetChoice`, optional `when`, numeric `attack`/`save`, and literal `notes` strings. They apply only to active selected targets. Validated modifier rows travel with the derived specification, including metadata-only class/option definitions. Known-entry count predicates require the full planning context and cannot be used in sheet modifier conditions or feat prerequisites.
 
-Extra cantrip upgrade uses an owned spell target filtered to `upgradeable-cantrip` and an ordinary `grants` row. Only filters guaranteeing that capability may supply a cantrip upgrade grant. Open-ended Meta-break and More upgrades decisions are recorded as text instead of entering this automatic target system.
+Extra cantrip upgrade uses an owned spell target filtered to `upgradeable-cantrip` and an ordinary `grants` row. Fixed hex and mixed grants use the corresponding native-upgrade predicates. An `all` filter needs at least one arm guaranteeing native upgrade eligibility; every `any` arm must guarantee it. Upgrade eligibility excludes sacrificed spells. A picker with no eligible native target does not force an impossible choice.
+
+The field's `count` is the number of spell selections. The grant's `count` is the number of native upgrade picks for each selected spell. Field `repeat: true` allows selecting the same target again; the spell's own option repeat limits still apply. Open-ended Meta-break, More upgrades and all-known-spell alterations use player records.
 
 Casting-attribute choices can combine `includeCastingAbilities`, explicit `includeCombatAbility`, and `fallbackAbilities`. The fallback applies only when the permitted casting-attribute set is empty.
 

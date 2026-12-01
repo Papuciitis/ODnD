@@ -67,6 +67,20 @@
     return value;
   }
 
+  function choiceStorage(saved, slotSources, key = "upgrade") {
+    const owners = saved[key + "-sources"] || [], values = saved[key] || [], used = new Set();
+    if (!owners.some(Boolean)) return slotSources.map((_, index) => index);
+    return slotSources.map(source => {
+      let index = owners.findIndex((owner, index) => owner === source && !used.has(index));
+      if (index < 0) {
+        index = 0;
+        while (used.has(index) || owners[index] || values[index]) index++;
+      }
+      used.add(index);
+      return index;
+    });
+  }
+
   function pool(value, label, fallback = 0) {
     const item = record(value, label);
     const max = integer(item.max, label + " maximum", fallback);
@@ -203,10 +217,10 @@
       for(const key of ['classArchetypes','classSkills']){build[key]=record(build[key],key);for(const id of Object.keys(build[key]))build[key][id]=array(build[key][id],key).map(value=>text(value,key));}
       build.choices = record(build.choices, "Feature choices");
       build.qualifications = array(build.qualifications, "Story qualifications").map(value=>{
-        if(!['has-died','righteous-slaying','rest-crafting'].includes(value)) throw new Error('Unknown story qualification.');
-        return value;
+        const qualification=text(value,'Story qualification');
+        if(!qualification.trim() || qualification.length>1000)throw new Error('Story qualification must contain 1 to 1000 characters.');
+        return qualification;
       });
-      build.choiceLocks=record(build.choiceLocks,'Permanent rule choices');for(const id of Object.keys(build.choiceLocks)){build.choiceLocks[id]=record(build.choiceLocks[id],'Permanent choice');for(const key of Object.keys(build.choiceLocks[id]))build.choiceLocks[id][key]=text(build.choiceLocks[id][key],'Permanent choice value');}
       build.featChoices=record(build.featChoices,'Feat choices');
       for(const id of Object.keys(build.featChoices)){build.featChoices[id]=record(build.featChoices[id],'Feat decisions');for(const key of Object.keys(build.featChoices[id]))build.featChoices[id][key]=array(build.featChoices[id][key],'Feat decision values').map(value=>text(value,'Feat decision'));}
       build.featBenefits=record(build.featBenefits,'Feat benefits');
@@ -365,6 +379,6 @@
 
   globalThis.CharacterState = Object.freeze({
     version, createCharacter, normalizeCharacter, importCharacter, exportCharacter,
-    abilityModifier, proficiencyBonus, resourceDelta, classHistory, classLevels, syncRestDice
+    abilityModifier, proficiencyBonus, resourceDelta, classHistory, classLevels, syncRestDice, choiceStorage
   });
 })();

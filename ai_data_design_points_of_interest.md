@@ -212,3 +212,9 @@ Entries still requiring a complete design decision:
 - Bounty hunter's armor Experience says heavy armor "and/or" heavy shields and then a combat-start Block benefit. Whether someone already trained in heavy armor but missing heavy shields chooses a shield upgrade needs an author ruling. Existing combined armor/shield and armor-tier behavior is preserved rather than silently changing the rule.
 - Oathbound applies only blessing facets. Truth's enchantment removal, Lore keeper scroll preservation, Shepherd healing, Redemption restoration and Vigilance Block timing still need shared event/cost/target operations before execution can be automatic. Their full conditions remain visible; Courage, Justice and Truth's declared check advantage are supported.
 - The general checkbox-based monster composer remains later work. Current creature options provide configuration copies and explicit supported numeric effects; additional source operations require structured metadata before automatic application.
+
+## 2026-12-01 - Authoring-first follow-up boundaries
+
+- Elf's Outcast house descendant grants a minor hex without naming its casting ability. The client previously defaulted to Wisdom. Moving that existing default beside the rule does not settle the missing source wording; author clarification can change it later.
+- Oath of vigilance's half-Wisdom-modifier formula still has no rounding rule. The current authoring-first policy uses a player-recorded agreed bonus and table adjustment for the whole formula. Earlier notes describing automatic integer results record the previous client behavior. Ascended form's agreed routine likewise remains a table decision.
+- Parody's printed "semantic" component wording remains unchanged. Its exceptional alterations, Cantrip mastery, cypher insight upgrades and GM-defined Occultist skill marks are usable as player records; they do not require a more exhaustive spell or skill model before play.

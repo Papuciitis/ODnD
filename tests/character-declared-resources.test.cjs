@@ -2,9 +2,10 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),plain=x=>JSON.parse(JSON.stringify(x));
 function browser(){const b=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules','character-checks','character-actions'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),b);return b;}
-function source(name){const row=metadata.automation.coverage.find(x=>x.name===name&&metadata.automation.sources[x.source]);assert.ok(row,'declared '+name);return {id:row.source,rule:metadata.automation.sources[row.source]};}
+function source(name,entry){const id=entry&&JSON.stringify(entry),row=metadata.automation.coverage.find(x=>x.name===name&&(!id||x.source===id)&&metadata.automation.sources[x.source]);assert.ok(row,'declared '+name);return {id:row.source,rule:metadata.automation.sources[row.source]};}
 test('ten published powers share declared actions and stable resource keys',()=>{
-  for(const name of ['Striving Nature','Know other','Will to power','Authoritarian','Gambler','Merchant','Laborer','Eladrii descendant','Talented','Diplomat'])assert.ok(source(name).rule.actions.length,name);
+  const powers=[['Striving Nature'],['Know other'],['Will to power',['feats','','Will to power']],['Authoritarian'],['Gambler'],['Merchant'],['Laborer'],['Eladrii descendant'],['Talented'],['Diplomat']];
+  for(const [name,entry] of powers)assert.ok(source(name,entry).rule.actions.length,name);
   const talented=source('Talented');assert.equal(talented.rule.resources.length,3);assert.deepEqual(plain(talented.rule.actions.map(row=>row.roll.effects.rollDice[0].sides)),[3,4,6]);
 });
 test('published battle history and sacrifice fields use ordinary source choices',()=>{

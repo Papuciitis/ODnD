@@ -150,12 +150,17 @@
   casting: action
   effect: >-
     When making a block check, you may spend a reaction to roll a spell attack (1d20 + prof + casting bonus) in place of a block check.
-  upgrades: >-
-    At 5th and 9th level, choose an upgrade:
-      * You can cast this spell as a reaction to an ally within 10 feet being attacked, effectively blocking in their place. If you fail, the ally may still attempt to block.
-      * You gain a +1 bonus to the block check. Can be taken twice.
-      * You can also cast ward as a reaction when making a saving throw, to grant yourself a 1d4 bonus to it.
-      * You gain a +1 bonus to death saves. Increases to +2 at 9th level.
+  upgrades:
+    description: 'At 5th and 9th level, choose an upgrade:'
+    options:
+    - description: You can cast this spell as a reaction to an ally within 10 feet being attacked, effectively blocking in their place. If you fail, the ally may still attempt to block.
+    - description: You gain a +1 bonus to the block check. Can be taken twice.
+    - description: You can also cast ward as a reaction when making a saving throw, to grant yourself a 1d4 bonus to it.
+    - description: You gain a +1 bonus to death saves. Increases to +2 at 9th level.
+      effects:
+      - add: {deathSaveBonus: 1}
+      - when: {level: 9, basis: character}
+        add: {deathSaveBonus: 1}
   
 - name: lesser cryomancy
   types: ["arcane", "evocation"]

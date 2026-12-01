@@ -2,7 +2,7 @@
 
 New content using these operations needs its rule text and `automation:` in the same YAML entry. The compiler and sheet do not register or recognize the entry's name. Existing client fields now live in their owning YAML entries too.
 
-The engine applies declared facts and operations. It does not interpret prose. The existing stable-ID registration command still records a new entry's save identity; this is generated data maintenance, not a content-specific implementation.
+The engine applies declared facts and operations. It does not interpret prose. Current references are generated during the build; authors do not maintain a separate identity registry or run a registration command.
 
 ## A composable example
 

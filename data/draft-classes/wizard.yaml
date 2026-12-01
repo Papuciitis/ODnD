@@ -445,6 +445,42 @@ entries:
       * Illusion - You can create a quasi-material duplicate of yourself as a bonus action, while granting yourself invisibility. You and the duplicate move on the same turn. You can fully control the duplicate, and it can do anything you could do. It can appear to take damage, be hit, but cannot deal direct damage, and cannot use the items you have. It has 1/2 your current HP and lasts up to 1 hour. You can see and perceive through it, if necessary.
       * Necromancy - You gain a +3 bonus on all checks made to command and control undead creatures and necromantic entities. You gain 1d4 arcane health every time you slay a small or larger creature with your spells.
       * Transmutation - You gain +1 to an attribute of your choice and gain resistance to one of the following damage types: fire, cold, poison, acid, force.
+  automation_rules:
+  - feature: Arcane scholar trait
+    level: 3
+    option: Expanded cantrips
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Arcana specialization
+    level: 5
+    option: Fundamentals mastery
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+        count: 2
+        optional: true
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Arcana specialization
+    level: 5
+    option: Self-sustaining magic
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/wizard-x/scribe
 - name: Scribe
   group: Wizard archetypes

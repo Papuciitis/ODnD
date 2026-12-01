@@ -57,6 +57,31 @@ More upgrades, Deep past, New tricks and Meta-break targets use optional text re
 
 Simple accompanying bonuses, such as Meta-break's ability increase, can still be applied automatically. Use normal notes or table adjustments for other resulting changes.
 
+## Let players confirm story requirements
+
+Put a requirement that needs a player or GM decision in the feat itself. For example, Veil-magic's requirement can be authored as:
+
+```yaml
+requirements:
+  - confirm: has died
+```
+
+The builder shows that text as a checkbox, and the feat remains unavailable until it is checked. Scores, level, class and proficiency requirements remain separate ordinary list items and still apply. Adding another confirmation needs only the new feat's YAML; there is no separate list of question keys to maintain.
+
+## Put upgrade values with the option
+
+Plain upgrade text remains supported. When a cantrip or hex needs a finite repeat limit or an ordinary passive bonus, its options can instead carry those values beside the printed text:
+
+```yaml
+upgrades:
+  description: Printed upgrade levels and instructions.
+  options:
+    - description: Full printed option text.
+      repeatLimit: 2
+```
+
+This is a format excerpt, not a new game rule. Options can also carry supported `effects` using the same fixed bonuses and level conditions as other source declarations. Put caveats and notes in the option's readable `description`; there is no separate hidden notes annotation. The build supplies the ordinary readable upgrade text and browser metadata. No separate spell registry is needed. Wotan, Shielding rune and Ward provide existing examples; special targeting, dice transformations, components and action changes can remain printed player decisions.
+
 ## Rebuild
 
 ```powershell

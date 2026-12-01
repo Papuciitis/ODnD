@@ -366,6 +366,127 @@
   - feature: Elven traits
     level: 1
     group: minitrait_list
+    option: Arcane intuition
+    mechanics:
+      choices:
+      - key: learn-cantrip
+        label: Granted arcane cantrip
+        type: spell
+        level: 0
+        traditions: [arcane]
+        grantSpell:
+          abilityMaximum: [int, wis, cha]
+          resource: manual
+      - key: racial-upgrades
+        label: Ancestry upgrades at character levels 1, 5 and 9
+        type: select
+        levelBasis: character
+        countByLevel:
+        - level: 1
+          count: 1
+        - level: 5
+          count: 2
+        - level: 9
+          count: 3
+        optional: true
+        repeat: true
+        options:
+        - id: duration
+          name: Associated duration +1 turn
+        - id: save
+          name: Associated save DC +1
+        - id: attack
+          name: Associated attacks +1
+        - id: own
+          name: Upgrade from the cantrip’s own list
+      - key: own-list-upgrades
+        label: Chosen upgrades from the cantrip’s own list
+        type: text
+        perChoice:
+          choice: racial-upgrades
+          includes: own
+        repeat: true
+        optional: true
+      notes:
+      - Apply the recorded ancestry upgrades when using the cantrip.
+  - feature: Elven traits
+    level: 1
+    group: minitrait_list
+    option: Noble-line
+    mechanics:
+      choices:
+      - key: weapon-groups
+        label: Weapon groups
+        type: weapon-group
+        count: 2
+      - key: language
+        label: Extra language
+        type: text
+      - key: tool
+        label: Tool proficiency
+        type: text
+      - key: game
+        label: Game set proficiency
+        type: text
+      - key: instrument
+        label: Instrument proficiency
+        type: text
+      - key: learn-cantrip
+        label: Divination, illusion or enchantment cantrip
+        type: spell
+        level: 0
+        grantSpell: {ability: cha, resource: manual}
+      effects:
+      - add:
+          skillBonuses: {Persuasion: 1}
+      - choice: weapon-groups
+        target: weaponGroups
+      - choice: language
+        target: proficiencies.languages
+      - choice: tool
+        target: proficiencies.tools
+      - choice: game
+        target: proficiencies.tools
+      - choice: instrument
+        target: proficiencies.tools
+  - feature: Elven traits
+    level: 1
+    group: minitrait_list
+    option: Outcast house descendant
+    mechanics:
+      choices:
+      - key: skills
+        label: Skill proficiencies
+        type: skill
+        count: 2
+        rankBelow: 1
+      - key: weapon-group
+        label: Weapon group
+        type: weapon-group
+      - key: tool
+        label: Tool proficiency
+        type: text
+      - key: learn-hex
+        label: Granted minor hex
+        type: hex
+        tier: minor
+        grantSpell: {ability: wis, resource: manual}
+      - key: racial-upgrade
+        label: Minor hex upgrade at character level 2
+        type: text
+        optional: true
+        when: {level: 2, basis: character}
+      effects:
+      - choice: skills
+        target: skills
+        amount: 1
+      - choice: weapon-group
+        target: weaponGroups
+      - choice: tool
+        target: proficiencies.tools
+  - feature: Elven traits
+    level: 1
+    group: minitrait_list
     option: Tiefling
     mechanics:
       choices:
@@ -555,6 +676,43 @@
     option: Distant descendant
     mechanics:
       grantsFeat: 1
+  - feature: Ginasi lineage
+    level: 1
+    group: minitrait_list
+    option: Enchanted birth
+    mechanics:
+      choices:
+      - key: learn-cantrip
+        label: Granted cantrip
+        type: spell
+        level: 0
+        grantSpell: {ability: wis, resource: manual}
+      - key: learn-first
+        label: First level 1 spell
+        type: spell
+        level: 1
+        grantSpell: {ability: wis, resource: manual}
+      - key: learn-third
+        label: Extra level 1 spell at character level 3
+        type: spell
+        level: 1
+        when: {level: 3, basis: character}
+        grantSpell: {ability: wis, resource: manual}
+      - key: learn-fifth
+        label: Level 2 spell at character level 5
+        type: spell
+        level: 2
+        when: {level: 5, basis: character}
+        grantSpell: {ability: wis, resource: manual}
+      - key: learn-seventh
+        label: Level 3 spell at character level 7
+        type: spell
+        level: 3
+        when: {level: 7, basis: character}
+        grantSpell: {ability: wis, resource: manual}
+      notes:
+      - Track existing class slots or spell points, two rest dice per spell level, or one elemental magic point per spell level when casting.
+      - Start with one maximum elemental magic point, add one at levels 2, 4 and 6, and regain up to two per rest.
   - feature: Ginasi lineage
     level: 1
     group: minitrait_list
@@ -996,6 +1154,32 @@
   - feature: Minor gnome traits
     level: 1
     group: minitrait_list
+    option: Magical gift
+    mechanics:
+      choices:
+      - key: gift-kind
+        label: Magical gift
+        type: select
+        options:
+        - id: cantrip
+          name: Cantrip
+        - id: hex
+          name: Minor hex
+      - key: learn-cantrip
+        label: Granted cantrip
+        type: spell
+        level: 0
+        when: {choice: gift-kind, includes: cantrip}
+        grantSpell: {ability: wis, resource: manual}
+      - key: learn-hex
+        label: Granted minor hex
+        type: hex
+        tier: minor
+        when: {choice: gift-kind, includes: hex}
+        grantSpell: {ability: wis, resource: manual}
+  - feature: Minor gnome traits
+    level: 1
+    group: minitrait_list
     option: Normalized
     mechanics:
       effects:
@@ -1211,3 +1395,35 @@
           abilities:
             cha: 2
           restDice: 1
+  - feature: Relic downside
+    option: fading spark
+    mechanics:
+      effects:
+      - add:
+          saveBonuses:
+            int: -1
+            wis: -1
+            cha: -1
+          removeImmunities:
+          - sleep
+  - feature: Relic downside
+    option: air-dependence
+    mechanics:
+      effects:
+      - add:
+          removeResistances:
+          - cold
+  - feature: Relic downside
+    option: interference
+    mechanics:
+      effects:
+      - add:
+          removeResistances:
+          - psychic
+  - feature: Relic aspect
+    option: Armored core
+    mechanics:
+      effects:
+      - add:
+          ac: 2
+          combatTempBlock: 1

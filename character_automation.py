@@ -12,21 +12,22 @@ import character_selections
 
 ABILITIES = set(ability_codes())
 NUMERIC_EFFECTS = {
-    "ac", "block", "combatBlock", "blockCheck", "dexBlock", "hpFlat", "hpPerLevel",
+    "ac", "block", "combatBlock", "combatTempBlock", "blockCheck", "dexBlock", "hpFlat", "hpPerLevel",
     "restDice", "speed", "initiative", "weaponAttack", "weaponDamage", "damage",
     "spellAttack", "spellSave", "deathSaveSlots", "deathSaveBonus", "knownSpells",
     "occultSlots", "fullSlots", "eachSlotLevel", "metamagicMaximum",
-    "armorBulkReduction", "armorSlowReduction",
+    "armorBulkReduction", "armorSlowReduction", "untrainedSkillBonus",
 }
 MAP_EFFECTS = {"abilities", "skills", "skillBonuses", "saveBonuses", "abilitySkillBonuses", "slots", "reductions", "weaponGroupAttack", "weaponGroupDamage"}
-LIST_EFFECTS = {"resistances", "immunities", "languages"}
+LIST_EFFECTS = {"resistances", "immunities", "removeResistances", "removeImmunities", "languages"}
 BOOLEAN_EFFECTS = {"offHandAbilityDamage", "ignoreArmorSlow"}
 EQUIPMENT_PREDICATES = {'armor', 'no-armor', 'light-or-no-armor', 'medium-or-heavy-armor', 'heavy-armor', 'shield', 'no-weapons-or-shield', 'weapons-or-shield', 'armor-and-rest-dice'}
 EQUIPMENT_BONUSES = {'ac', 'armorBlock', 'combatBlock', 'blockCheck', 'speed', 'strSave', 'dexSave'}
 PROFICIENCIES = {"armor", "weapons", "tools", "languages"}
 CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "hex", "owned-target", "weapon-group", "maneuver", "derived-count", "core-option"}
 HEX_TIERS = {"minor", "major", "greater"}
-TARGET_CAPABILITIES = {"duration", "limited-uses", "damage", "spell-attack", "save", "upgradeable-cantrip", "rest-dice-cost"}
+NATIVE_UPGRADE_CAPABILITIES = {"upgradeable-cantrip", "upgradeable-hex", "upgradeable-spell"}
+TARGET_CAPABILITIES = {"duration", "limited-uses", "damage", "spell-attack", "save", "rest-dice-cost"} | NATIVE_UPGRADE_CAPABILITIES
 SPELL_RESOURCES = {"manual", "restDice", "free", "classSlots"}
 
 
@@ -90,12 +91,12 @@ def target_filter(value, label):
     return {key: [target_filter(row, label) for row in rows]}
 
 
-def filter_requires(value, capability):
+def filter_requires(value, capabilities):
     if isinstance(value, str):
-        return value == capability
+        return value in capabilities
     if "all" in value:
-        return any(filter_requires(child, capability) for child in value["all"])
-    return all(filter_requires(child, capability) for child in value["any"])
+        return any(filter_requires(child, capabilities) for child in value["all"])
+    return all(filter_requires(child, capabilities) for child in value["any"])
 
 
 def count_reference(value, label):
@@ -229,6 +230,12 @@ def effects(value, label):
                 result[key].append(row)
         elif key in NUMERIC_EFFECTS:
             result[key] = number(raw, label + "." + key)
+        elif key == "restDiceMinimum":
+            result[key] = number(raw, label + "." + key, minimum=0)
+        elif key == "saves":
+            result[key] = {ability: flag(trained, label) for ability, trained in obj(raw, label).items()}
+            if result[key].keys() - ABILITIES:
+                raise ValueError(f"{label}.{key}: unknown ability")
         elif key in MAP_EFFECTS:
             result[key] = {text(name, label): number(amount, label) for name, amount in obj(raw, label).items()}
             if key in {"abilities", "saveBonuses", "abilitySkillBonuses"} and result[key].keys() - ABILITIES:
@@ -252,7 +259,7 @@ def equipment_effects(value, label):
 
 
 def selector(value, label):
-    keys(value, {"entry", "feature", "level", "group", "option", "choice"}, label)
+    keys(value, {"entry", "feature", "level", "group", "option", "choice", "occurrence"}, label)
     result = deepcopy(value)
     if "entry" in result:
         entry = items(result["entry"], label + ".entry")
@@ -262,6 +269,10 @@ def selector(value, label):
         text(result[key], label + "." + key)
     if "level" in result:
         result["level"] = number(result["level"], label, 1, 100)
+    if "occurrence" in result:
+        if "option" not in result or "entry" in result:
+            raise ValueError(f"{label}: occurrence needs a local option selector")
+        result["occurrence"] = number(result["occurrence"], label + ".occurrence", minimum=1)
     return result
 
 
@@ -764,9 +775,10 @@ def mechanics(value, label):
                 row["target"] = selector(row["target"], label)
             else:
                 target = by_key.get(row["from"], {})
-                cantrip_target = target.get("type") == "owned-target" and target.get("scope") == "spells" and filter_requires(target["filter"], "upgradeable-cantrip")
-                if not cantrip_target and not (target.get("type") == "core-option" and row.get("select")):
-                    raise ValueError(f"{label}: grant must reference an upgradeable-cantrip or exact core-option choice")
+                native_upgrade_target = (target.get("type") == "owned-target" and target.get("scope") == "spells"
+                                         and filter_requires(target["filter"], NATIVE_UPGRADE_CAPABILITIES))
+                if not native_upgrade_target and not (target.get("type") == "core-option" and row.get("select")):
+                    raise ValueError(f"{label}: grant must reference an upgradeable spell or exact core-option choice")
             if key == "baseGrants" and ("from" in row or "when" in row or "perChoice" in row):
                 raise ValueError(f"{label}: base grants must be unconditional static targets")
             if "when" in row:
@@ -797,7 +809,7 @@ def attach(sections):
             seen = set()
             for index, raw in enumerate(items(details.pop("automation_rules"), label + ".automation_rules")):
                 location = f"{label}.automation_rules[{index + 1}]"
-                keys(raw, {"feature", "level", "group", "option", "mechanics"}, location)
+                keys(raw, {"feature", "level", "group", "option", "occurrence", "mechanics"}, location)
                 select = selector({key: value for key, value in raw.items() if key != "mechanics"}, location)
                 if not select:
                     raise ValueError(f"{location}: entry mechanics belong in automation")
@@ -808,7 +820,7 @@ def attach(sections):
                 entry.setdefault("automationRules", []).append({"select": select, "mechanics": mechanics(raw.get("mechanics"), location)})
 
 
-def apply(metadata, sections):
+def apply(metadata, sections, *, inherited_options=()):
     """Resolve feature/group references against the complete compiled snapshot."""
     from rule_identities import entry_id as rule_entry_id, entry_lookup
     entries = {rule_entry_id(section['key'], entry): (section["key"], entry)
@@ -820,6 +832,7 @@ def apply(metadata, sections):
     option_ids = {option["id"] for owner in owners.values()
                   for feature in owner.get("features", owner.get("traits", []))
                   for group in feature.get("choices", []) for option in group["options"]}
+    spell_profiles = {profile["entryId"]: profile for profile in metadata.get("spellProgressions", [])}
     sources, pending, status, seen_sources = {}, [], [], set()
     def locate(select, default_entry):
         requested = json.dumps(select["entry"], ensure_ascii=False, separators=(",", ":")) if "entry" in select else default_entry
@@ -842,11 +855,20 @@ def apply(metadata, sections):
                 candidates = [option for group in groups for option in group["options"] if select["option"] == option["name"]]
             else:
                 candidates = groups
+        if "occurrence" in select:
+            occurrence = select["occurrence"]
+            if occurrence > len(candidates):
+                raise ValueError(f"automation: option occurrence {occurrence} exceeds {len(candidates)} matches for {select!r}")
+            return candidates[occurrence - 1], target_entry_id
         if len(candidates) != 1:
             raise ValueError(f"automation: target must resolve once, found {len(candidates)} for {select!r}")
         return candidates[0], target_entry_id
     for entry_id, (section, entry) in entries.items():
         declarations = list(entry.get("automationRules", []))
+        if entry_id in spell_profiles and "spellUpgrades" in entry:
+            for option, annotation in zip(spell_profiles[entry_id]["options"], entry["spellUpgrades"]["options"], strict=True):
+                if "automation" in annotation:
+                    declarations.append({"resolved": option, "mechanics": annotation["automation"]})
         if "automation" in entry:
             definition = entry["automation"]
             if section in {"feats", "backgrounds", "conditions", "items", "magic-items"}:
@@ -881,9 +903,6 @@ def apply(metadata, sections):
                     source["automationId"] = source["id"]
                 sources[source["id"]] = definition
             status.append({"source": source["id"], "name": source["name"], "status": "manual" if definition.get("manual") else "declared"})
-    option_groups = {option["id"]: group["id"] for owner in owners.values()
-                     for feature in owner.get("features", owner.get("traits", []))
-                     for group in feature.get("choices", []) for option in group["options"]}
     graph = {}
     def resolve_conditions(value, own_entry):
         if isinstance(value, dict):
@@ -915,10 +934,12 @@ def apply(metadata, sections):
             source["grantsFeat"] = definition["grantsFeat"]
             if "featRestriction" in definition:
                 source["featRestriction"] = definition["featRestriction"]
+    # Generated options keep their own selection identity and reuse the source rule.
+    for original, copy in inherited_options:
+        for field in ("automationId", "grantsFeat", "featRestriction", "targetable"):
+            if field in original:
+                copy[field] = original[field]
     for source, entry_id, definition in pending:
-        for field in definition["choices"]:
-            if field["type"] == "core-option":
-                character_selections.compile_groups(field, entry_id, locate, owners)
         for key in ("grants", "baseGrants"):
             for grant in definition[key]:
                 if "target" not in grant:
@@ -944,11 +965,16 @@ def apply(metadata, sections):
                     addition = {"count": grant["count"]}
                     if "countByLevel" in grant:
                         addition["countByLevel"] = grant["countByLevel"]
-                    if source["id"] in option_groups:
-                        addition["requiresChoice"] = {"groupId": option_groups[source["id"]], "optionId": source["id"]}
+                    if source["id"] in option_ids:
+                        source.setdefault("choiceGrants", []).append({"groupId": target["id"], **addition})
                     else:
                         addition["featureId"] = source["id"]
-                    target.setdefault("additionalGrants", []).append(addition)
+                        target.setdefault("additionalGrants", []).append(addition)
+    # Borrowed option queries snapshot metadata, including downstream option grants.
+    for _, entry_id, definition in pending:
+        for field in definition["choices"]:
+            if field["type"] == "core-option":
+                character_selections.compile_groups(field, entry_id, locate, owners)
     checked, visiting = set(), set()
     def visit_source(source):
         if source in visiting:

@@ -7,9 +7,27 @@ entries:
     description: 'During a long rest, spend one rest die to maintain one personal crossbow. Choose one benefit:
       load one additional bolt whenever you reload it, or increase its Capacity by 3. Use the crossbow’s listed
       Reload cost.'
+    automation:
+      choices:
+      - key: crossbow
+        label: Maintained personal crossbow
+        type: text
+        optional: true
+      - key: bolt-benefit
+        label: Crossbow benefit
+        type: select
+        options:
+        - id: bolt
+          name: Load one extra bolt per reload
+        - id: capacity
+          name: Capacity +3
+      notes:
+      - Spend the rest die during a long rest and apply the chosen benefit with the listed Reload cost.
   - name: Deeper focus
     group: Character feats
-    requirements: Ranger focus ability, Wisdom 13.
+    requirements:
+    - confirm: Ranger focus ability
+    - Wisdom 13.
     description: When entering focus, increase the duration by 1d3 turns.
   - name: Doctor
     group: Character feats
@@ -1236,7 +1254,9 @@ entries:
       repeatLimit: 1
   - name: Scavenger
     group: Character feats
-    requirements: Alchemy Points (Alchemist), proficiency with survival.
+    requirements:
+    - confirm: Alchemy Points (Alchemist)
+    - proficiency with survival.
     description: |-
       Increase the amount of Alchemy points gained innately during a rest by 1, and for every rest dice spent during a rest, gain an extra alchemy point.
 
@@ -1336,7 +1356,9 @@ entries:
         rules.
   - name: Templar's might
     group: Character feats
-    requirements: Strength 14, templar (cleric) might ability.
+    requirements:
+    - Strength 14
+    - confirm: templar (cleric) might ability.
     description: The damage of might is increased by 1 die.
   - name: Trigger happy
     group: Character feats
