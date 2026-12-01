@@ -4,7 +4,7 @@ New feats, backgrounds, ancestry traits, classes and archetypes can declare supp
 
 The declaration is separate from the readable rule. Keep the rule's costs, triggers, exceptions and examples in its description. A declaration automates only the supported operations it explicitly lists; it does not infer mechanics from new prose.
 
-Hex bundles, historical sacrifices, owned targets and per-target modifiers are described in [Selected targets and sacrifices](character-selected-targets.md). Advantage, disadvantage, contextual check bonuses and outgoing damage modifiers use [shared context rules](character-context-rules.md).
+Hex bundles, historical sacrifices, owned targets and per-target modifiers are described in [Selected targets and sacrifices](character-selected-targets.md). Advantage, disadvantage, contextual check bonuses and outgoing damage modifiers use [shared context rules](character-context-rules.md). Source-owned uses, paid rolls and shared casting choices use [resources and casting](character-resources-and-casting.md).
 
 ## Where declarations go
 
@@ -82,6 +82,8 @@ automation:
 | `excludeChoices` | Excludes active answers from the named fields; dependencies are sorted before selection. |
 | `includeChoices` | Allows only the union of active answers from the named fields. An empty union permits no answers. |
 | `typeByChoice` | On a `text` field, chooses `text`, `skill` or `weapon-group` from a fixed single select; see below. |
+| `levelByChoice` | On a spell field, `{choice, levels}` selects an exact level from one fixed single select. Unmapped/inactive controllers hide the field. |
+| `storage` | `featBenefits` binds one fixed select to its historical benefit array; new content normally uses default per-source storage. |
 | `slotLabels` | One label per position in a fixed-count field. Cannot be combined with changing counts or extra picks. |
 | `satisfiedBy` | A fully answered named alternative can satisfy this field's completion requirement. |
 | `levelBasis` | `source` (default: owning class level for class/archetype features) or `character`. |
@@ -119,13 +121,19 @@ The parent list must actually contain the `spell` option. `spell` choices filter
 
 Use `maximumLevel: {castingTradition: oath, fallback: 1}` when the cap belongs to one tradition. Only that tradition's casting profiles, and profiles allowing any tradition, contribute to the maximum. This does not let a higher-level unrelated caster unlock more powerful spells of that tradition.
 
-`grantSpell` adds the chosen spell separately from the class learning budget. Its resource can be `manual`, `free`, or `restDice` (one die per spell level, with the existing manual alternative). Explicit `manual` costs also apply to cantrips; they do not offer a free cast. Use `manual` for other costs, material damage, special limits or once-per-rest rules; those are not inferred.
+`grantSpell` adds the chosen spell separately from the class learning budget. Its resource can be `manual`, `free`, `restDice` (one die per spell level), or `classSlots` with an explicit `poolKinds` list such as `[occult]`. Real class pools retain their owning class, including secondary classes. A rest-die grant offers a manual alternative only when it explicitly declares `manualAlternative: true`; this represents printed alternative costs. Explicit `manual` costs also apply to cantrips. Use `resourceByChoice: {choice: method, resources: {rest: restDice, other: manual}}` when a saved fixed single selection chooses the resource. Unmapped answers cannot authorize casting.
 
 Casting abilities can use a fixed `ability: int`, `abilityMaximum: [int, wis, cha]` to select the highest effective score (ties follow the declared order), or `abilityChoice: casting-ability` to read a declared single ability choice. The referenced choice cannot expand through level counts, per-choice follow-ups or extra upgrades. Without a valid answer the spell is inactive, unless `ability` explicitly supplies a permitted default. An ability choice can set `includeCastingAbilities: true` to add active classes' declared casting abilities and separately granted spells' casting abilities to its base `abilities` list. A source's own granted spells cannot authorize its casting choices.
+
+A fixed single skill control can instead supply `grantSpell.skillChoice`. This uses the selected skill's complete current bonus as the casting modifier; it cannot be combined with ability selectors. Firbolg spiritsong follows its printed DC of 8 + proficiency + the selected skill bonus. A `select` may also use `includeCastingAbilities: true` to append casting abilities to fixed alternatives, as with Occultist knowledge's slot option.
+
+Spell choices can declare `excludeSchools: [necromancy]`, checked against structured type tokens. General direct-damage/healing eligibility is not guessed from prose. A `grantSpell.when` condition can require an exact-spell confirmation field using `includeChoices`; changing the chosen spell makes the old confirmation inactive. Grant conditions run after field selection, so a confirmation can depend on its spell without a circular control dependency.
 
 ## Conditions and prerequisites
 
 Conditions support `all`, `any`, `not`, `{choice, includes}`, `{choice, minimumSelected}`, `{level, basis}`, `{ability, minimum}`, `{skill, rank}`, and `{class, level}`. Owned-target predicates and known-hex count differences are described in the selected-target guide. Select options can have their own `when`. A choice condition only reads active selections. Unknown parent keys and explicit option IDs fail validation. Field dependencies are ordered automatically; circular dependencies are rejected.
+
+`selectedGroup` takes a normal `entry/feature/level/group` selector, compiled to one permanent group ID, and requires an active selection in that owned group. `conditionTerms: [broken, oath]` checks whether one recorded condition contains every normalized term. These facts do not infer oath adherence or add a condition automatically.
 
 `prerequisites` uses the same condition format, except it cannot depend on the source's own answers. Feat prerequisites are checked at the level the feat was granted, using the existing chronological ability and training checks. Existing prose `requirements` also apply. Other automated sources with unmet prerequisites do not apply their declared effects or grants. For repeatable feat tiers, `repeatRequirements` retains the existing supported textual prerequisite syntax.
 
@@ -152,6 +160,10 @@ Supported fixed scalar effects are `ac`, `block`, `combatBlock`, `blockCheck`, `
 Supported maps are `abilities`, `skills` (rank), `skillBonuses`, `saveBonuses`, `abilitySkillBonuses`, `slots`, `reductions`, `weaponGroupAttack`, and `weaponGroupDamage`. The weapon maps match canonical resolved equipment groups and modify generated inventory attacks, including inherited magic weapons, thrown attacks and off-hand attacks. Supported lists are `resistances`, `immunities`, and `languages`. `offHandAbilityDamage` is boolean; `castingTradition` is a tradition name or `any`. Selected-answer effects support those maps and `proficiencies.armor/weapons/tools/languages`. Static `proficiencies` supports the same four training categories.
 
 A selected effect can specify a zero-based `slot`. It reads that position, including gaps, rather than the compacted list of answered values. Warpath uses a two-answer text field with `slotLabels: [Weapon group, Shield group]`, then maps `slot: 0` to `weaponGroups` and `slot: 1` to `proficiencies.armor`. A shield answer cannot move into the weapon position when the first slot is blank. Enter complete group names; arbitrary historical shorthand is preserved without inferring a group.
+
+A scalar effect can instead declare `countFrom: {basis: classes}` or `{basis: archetypes}` alongside `target` and `amount`. It multiplies the amount by the active owned count; it cannot also select a choice. Combat experience now counts every active class as its printed rule requires.
+
+For class-specific casting capacity, a mechanics declaration can set `castingClass: [classes, Base class, Occultist]`. The compiler resolves a permanent caster ID. Capacity and learning-budget effects then reach that caster even if another class granted the feat; other passive effects and rest-die ownership keep their ordinary behavior.
 
 Selected `weaponGroups` and `removedSkills` targets grant weapon-group proficiency or remove selected skill training. They also feed the chronological training ledger used by later feat prerequisites. Selected proficiency effects can append a literal `suffix`, such as ` (expertise)` for a tool; suffixes cannot modify numerical effects. Tool checks and language availability remain manual. Expertise's alternative tool answer satisfies completion without changing historical skill/tool answer storage or existing positive-rank eligibility.
 

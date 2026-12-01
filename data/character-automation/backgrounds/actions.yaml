@@ -1,0 +1,129 @@
+# Reusable source-owned resources, actions and casting mechanics.
+version: 1
+rules:
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Authoritarian
+  mechanics:
+    actions:
+    - key: dominance
+      label: Dominance
+      notes: Applies to checks asserting dominance over your agreed collective; follow the full source rule.
+      costs:
+      - resource:
+          kind: restDice
+        amount: 1
+      roll:
+        match:
+          all:
+          - field: roll.kind
+            equals: skill
+          - field: roll.tags
+            equals: asserting-dominance-over-agreed-collective
+        effects:
+          advantage: true
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Gambler
+  mechanics:
+    actions:
+    - key: raise-the-stakes
+      label: Raise the stakes
+      notes: Subject to the GM, this check must participate in or convince someone to a riskier proposal.
+      costs:
+      - resource:
+          kind: restDice
+        amount: 1
+      roll:
+        match:
+          all:
+          - field: roll.kind
+            equals: skill
+          - field: roll.tags
+            equals: proposing-or-participating-in-risk
+        effects:
+          advantage: true
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Merchant
+  mechanics:
+    actions:
+    - key: hustle-check
+      label: Hustle — business deal
+      notes: The separate consumable-purchasing benefit follows the full source rule.
+      costs:
+      - resource:
+          kind: restDice
+        amount: 1
+      roll:
+        match:
+          all:
+          - field: roll.kind
+            in:
+            - ability
+            - skill
+          - field: roll.tags
+            equals: striking-business-deal
+        effects:
+          advantage: true
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Laborer
+  mechanics:
+    resources:
+    - key: hardy
+      label: Hardy
+      maximum: 1
+      restoreOn:
+      - short
+      - long
+    actions:
+    - key: hardy
+      label: Hardy
+      costs:
+      - resource:
+          kind: declared
+          key: hardy
+        amount: 1
+      roll:
+        match:
+          field: roll.ability
+          equals: str
+        effects:
+          advantage: true
+    effects:
+    - add:
+        abilities:
+          str: 1
+- entry:
+  - backgrounds
+  - Backgrounds
+  - Diplomat
+  mechanics:
+    resources:
+    - key: negotiation-skills
+      label: Negotiation skills
+      maximum: 1
+      restoreOn:
+      - long
+    actions:
+    - key: negotiation-skills
+      label: Negotiation skills
+      notes: This roll must pursue peace or avoid conflict, subject to the GM.
+      costs:
+      - resource:
+          kind: declared
+          key: negotiation-skills
+        amount: 1
+      roll:
+        match:
+          field: roll.tags
+          equals: pursuing-peace-or-avoiding-conflict
+        effects:
+          rollDice:
+          - count: 1
+            sides: 8

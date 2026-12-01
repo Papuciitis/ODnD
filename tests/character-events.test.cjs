@@ -15,7 +15,7 @@ const voids=new Set('img br hr input area base col embed link meta param source 
 function boot(options={}){
  const fixtureCatalog=options.catalog || catalog;
  let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document;
- const context={console,crypto,URLSearchParams,Blob,Date,Uint32Array,
+ const context={console,crypto:options.crypto || crypto,URLSearchParams,Blob,Date,Uint32Array,
   URL:{createObjectURL(blob){const u='blob:'+crypto.randomUUID();blobData.set(u,blob);return u;},revokeObjectURL(u){blobData.delete(u);}},
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
   clearTimeout(id){timers.delete(id);},
@@ -63,7 +63,7 @@ function boot(options={}){
    async loadSection(key){return catalog.find(section=>section.key===key);},
    async loadBuilder(){return options.metadata||{};},pinVersion(){this.pinned=true;},onUpdate(listener){this.announceUpdate=listener;}};
  }
- const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
+ const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
  const q=(selector)=>{const n=document.querySelector(selector);assert(n,'missing control '+selector);return n;};
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
@@ -89,6 +89,76 @@ function contextualSheet(contextRules,character={}){
  metadata.automation.sources[condition.entryId]=condition.automation;
  return boot({catalog:fixtureCatalog,metadata});
 }
+
+function actionSheet({match={field:'roll.kind',equals:'skill'},contextRules=[],choices=[],featBenefits={},character={}}={}){
+ storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const cls=metadata.classes.find(item=>item.name==='Fighter');
+ cls.features.push({id:'fixture-paid-feature',entryId:'fixture-entry',name:'Unregistered focus',level:1,details:'Fixture focus rules.',choices:[]});
+ metadata.automation.sources['fixture-paid-feature']={contextRules,choices,resources:[{key:'focus',label:'Focus charges',maximum:2,restoreOn:['long']}],actions:[{key:'boost',label:'Focused effort',costs:[{resource:{kind:'declared',key:'focus'},amount:1},{resource:{kind:'restDice'},amount:1}],roll:{match,effects:{rollDice:[{count:1,sides:6}]}}}]};
+ const c=seed.context.CharacterState.normalizeCharacter({id:'paid-ui',level:4,restDice:{current:3,max:4},...character,build:{enabled:true,classId:cls.id,featBenefits,...character.build}});
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ return boot({metadata,crypto:{randomUUID:()=>crypto.randomUUID(),getRandomValues:array=>{array.fill(0);return array;}}});
+}
+
+test('declared actions charge once only when their next qualifying roll resolves and show bonus dice',()=>{
+ const h=actionSheet();const before=saved().characters[0].restDice.current;
+ h.action('use-declared-action').click();assert.equal(saved().characters[0].restDice.current,before,'arming does not pay');
+ h.q('[data-ability-roll="str"]').click();assert.equal(saved().characters[0].restDice.current,before,'unrelated rolls do not pay');
+ h.q('[data-skill-roll="Athletics"]').click();
+ assert.equal(saved().characters[0].restDice.current,before-1);assert.equal(saved().characters[0].build.actions.spent['fixture-paid-feature:resource:focus'],1);
+ assert.match(h.q('#toast').textContent,/1d6.*1/);assert.match(h.q('#toast').textContent,/Focused effort/);
+ assert.match(h.q('#toast').textContent,/ = 2(?:\D|$)/,'one d20 and one bonus die each rolled 1, without double adding the bonus die');
+ h.q('[data-skill-roll="Athletics"]').click();assert.equal(saved().characters[0].restDice.current,before-1,'the paid benefit is consumed once');assert.doesNotMatch(h.q('#toast').textContent,/1d6/);
+});
+
+test('cancelled and unresolved paid checks retain resources and cannot execute from stale dialogs',()=>{
+ const h=actionSheet({match:{all:[{field:'roll.kind',equals:'ability'},{field:'target.magical',equals:false}]}}),before=saved().characters[0].restDice.current;
+ h.action('use-declared-action').click();h.q('[data-ability-roll="str"]').click();const stale=h.action('resolve-check');
+ stale.click();assert.equal(saved().characters[0].restDice.current,before);assert.match(h.q('#dialog-message').textContent,/context|facts|unresolved/i);
+ h.action('close-dialog').click();stale.click();assert.equal(saved().characters[0].restDice.current,before);
+ h.q('[data-ability-roll="str"]').click();assert.equal(h.q('#editor-dialog').open,false,'cancellation clears the paid selection');
+});
+
+test('paid roll conflicts and changed resources do not spend until a fresh valid roll',()=>{
+ const h=actionSheet({contextRules:[{label:'Conflicting normal rule',match:{field:'roll.kind',equals:'skill'},effects:{advantage:true}},{label:'Conflicting other rule',match:{field:'roll.kind',equals:'skill'},effects:{disadvantage:true}}]}),before=saved().characters[0].restDice.current;
+ h.action('use-declared-action').click();h.q('[data-skill-roll="Athletics"]').click();h.action('resolve-check').click();assert.equal(saved().characters[0].restDice.current,before);
+ h.set(h.q('#check-mode'),'normal');const resolve=h.action('resolve-check');resolve.click();resolve.click();assert.equal(saved().characters[0].restDice.current,before-1);
+ h.action('use-declared-action').click();h.q('[data-skill-roll="Athletics"]').click();h.action('declared-resource','[data-delta="-1"]').click();h.set(h.q('#check-mode'),'normal');h.action('resolve-check').click();assert.equal(saved().characters[0].restDice.current,before-1,'stale plans do not pay the rest-die cost');
+});
+
+test('builder writes compatibility-bound selections to their legacy array and preserves inactive positions',()=>{
+ const h=actionSheet({choices:[{key:'benefits',label:'Two benefits',type:'select',count:2,storage:'featBenefits',options:['spell','occult-slot','death-bonus'].map(id=>({id,name:id}))}],featBenefits:{'fixture-entry':['spell','occult-slot','rest-die']}});
+ h.action('builder').click();h.q('[data-builder-step="Features"]').click();
+ h.q('[data-task-id="source:fixture-paid-feature"]').click();
+ const field=h.q('[data-choice-key="benefits"][data-choice-slot="0"]');assert.equal(field.value,'spell');h.set(field,'death-bonus');
+ h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();
+ const result=saved().characters[0];assert.deepEqual(result.build.featBenefits['fixture-entry'],['death-bonus','occult-slot','rest-die']);assert.equal(result.build.featChoices['fixture-paid-feature']?.benefits,undefined);
+ h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('[data-task-id="source:fixture-paid-feature"]').click();h.set(h.q('[data-choice-key="benefits"][data-choice-slot="0"]'),'');h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.deepEqual(saved().characters[0].build.featBenefits['fixture-entry'],['','occult-slot','rest-die']);
+});
+
+test('exhausted actions and character switches cannot authorize an armed payment',()=>{
+ let h=actionSheet({character:{restDice:{current:0,max:4}}});h.action('use-declared-action').click();h.q('[data-skill-roll="Athletics"]').click();
+ assert.equal(saved().characters[0].restDice.current,0);assert.doesNotMatch(h.q('#toast').textContent,/1d6/);
+ const seed=actionSheet({match:{all:[{field:'roll.kind',equals:'ability'},{field:'target.magical',equals:false}]}}),library=saved(),other=seed.context.CharacterState.normalizeCharacter({id:'another-ui-character',name:'Another character'});
+ library.characters.push(other);storage.set(key,JSON.stringify(library));h=boot({metadata:seed.context.DND_CHARACTER_RULES});
+ h.action('use-declared-action').click();h.q('[data-ability-roll="str"]').click();const stale=h.action('resolve-check');h.set(h.q('#character-picker'),other.id);stale.click();
+ assert.equal(saved().activeId,other.id);assert.equal(saved().characters.find(row=>row.id==='paid-ui').restDice.current,3);assert.equal(saved().characters.find(row=>row.id===other.id).restDice.current,other.restDice.current);
+ h.q('[data-skill-roll="Athletics"]').click();assert.doesNotMatch(h.q('#toast').textContent,/1d6/);
+});
+
+test('granted skill casting uses the complete current skill bonus on both the spell card and actual attack',()=>{
+ const seed=actionSheet(),metadata=seed.context.DND_CHARACTER_RULES,Casting=seed.context.CharacterCasting;
+ const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>{const info=Casting.spellInfo(entry);return info.level===0 && info.tradition==='mystic' && info.simpleAttack && /spell attack/i.test(entry.details.effect || '');});assert.ok(entry);
+ metadata.automation.sources['fixture-paid-feature']={choices:[{key:'song-skill',label:'Casting skill',type:'select',count:1,options:[{id:'Performance',name:'Performance'},{id:'Insight',name:'Insight'}]},{key:'learn-song',label:'Spell',type:'spell',count:1,level:0,traditions:['mystic'],grantSpell:{skillChoice:'song-skill',resource:'free'}}]};
+ const library=saved(),c=library.characters[0];c.level=1;c.abilities.cha=14;c.training.skills.Performance=2;c.training.skillBonuses.Performance=1;c.build.featChoices['fixture-paid-feature']={'song-skill':['Performance'],'learn-song':[entry.entryId]};storage.set(key,JSON.stringify(library));
+ const h=boot({metadata});assert.match(h.q('[data-spell-card]').textContent,/Spell attack \+9/);h.action('cast-known-spell').click();assert.match(h.q('#toast').textContent,/\+ 9 =/);
+});
+
+test('a paid action and attack spell sharing the last rest die cannot partially pay either cost',()=>{
+ const seed=boot(),Casting=seed.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(entry=>{const info=Casting.spellInfo(entry);return info.level===1 && info.simpleAttack && /spell attack/i.test(entry.details.effect || '');});assert.ok(entry);
+ const h=actionSheet({match:{field:'roll.kind',equals:'attack'},choices:[{key:'learn-paid',label:'Spell',type:'spell',count:1,level:1,traditions:['arcane','mystic','oath','occult'],grantSpell:{ability:'int',resource:'restDice'}}],character:{restDice:{current:1,max:4},build:{featChoices:{'fixture-paid-feature':{'learn-paid':[entry.entryId]}}}}});
+ assert.equal(h.action('cast-known-spell').getAttribute('disabled'),null,'the spell alone can use the last die');h.action('use-declared-action').click();h.action('cast-known-spell').click();const c=saved().characters[0];assert.equal(c.restDice.current,1);assert.equal(c.build.actions.spent['fixture-paid-feature:resource:focus'] ?? 0,0);assert.match(h.q('#toast').textContent,/unavailable|rest di(?:e|ce)|resource/i);
+});
 
 test('real skill rolls resolve owned contextual advantage and retain fatigue',()=>{
  const h=contextualSheet([{label:'Unfamiliar skill rule',match:{field:'roll.kind',equals:'skill'},effects:{advantage:true,rollBonus:3}}],{build:{health:{fatigue:1}}});
@@ -148,6 +218,13 @@ test('contextual spell attack rolls keep manual attack overrides and spend the c
  const seed=boot(),Casting=seed.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(entry=>Casting.spellInfo(entry).level===1 && Casting.spellInfo(entry).simpleAttack && /\bspell attack\b/i.test(entry.details.effect || ''));assert.ok(entry);
  const h=contextualSheet([{label:'Spell-only circumstance',match:{all:[{field:'roll.kind',equals:'attack'},{field:'attack.mode',equals:'spell'}]},effects:{rollBonus:3}}],{combat:{spellAttackOverride:7},spells:[{id:'context-spell',entryId:entry.entryId,name:entry.name,prepared:true}],spellSlots:[{level:1,current:2,max:2}]});
  h.action('cast-known-spell').click();assert.match(h.q('#toast').textContent,/\+ 10.*Spell-only circumstance/);assert.equal(saved().characters[0].spellSlots[0].current,1);
+});
+
+test('cancelling an attack spell context keeps its slot and a resolved retry spends it once',()=>{
+ const seed=boot(),Casting=seed.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(entry=>Casting.spellInfo(entry).level===1 && Casting.spellInfo(entry).simpleAttack && /\bspell attack\b/i.test(entry.details.effect || ''));assert.ok(entry);
+ const h=contextualSheet([{label:'Spell target circumstance',match:{all:[{field:'attack.mode',equals:'spell'},{field:'target.magical',equals:false}]},effects:{rollBonus:1}}],{spells:[{id:'pending-spell',entryId:entry.entryId,name:entry.name,prepared:true}],spellSlots:[{level:1,current:2,max:2}]});
+ h.action('cast-known-spell').click();assert.equal(h.q('#editor-dialog').open,true);assert.equal(saved().characters[0].spellSlots[0].current,2);h.action('close-dialog').click();assert.equal(saved().characters[0].spellSlots[0].current,2);
+ h.action('cast-known-spell').click();h.set(h.q('[data-check-field="target.magical"]'),'false');const resolve=h.action('resolve-check');resolve.click();resolve.click();assert.equal(saved().characters[0].spellSlots[0].current,1);
 });
 
 test('saved condition names load their mechanics before the sheet accepts rolls',async()=>{

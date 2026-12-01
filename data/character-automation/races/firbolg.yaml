@@ -41,3 +41,28 @@ rules:
         abilities:
           str: 1
         speed: -5
+- entry:
+  - races
+  - ''
+  - Firbolg
+  feature: Firbolg traits
+  level: 1
+  group: minitrait_list
+  option: Know other
+  mechanics:
+    actions:
+    - key: know-other
+      label: Know other
+      costs:
+      - resource:
+          kind: restDice
+        amount: 1
+      roll:
+        match:
+          all:
+          - field: roll.kind
+            equals: skill
+          - field: roll.skill
+            equals: Insight
+        effects:
+          rollBonus: 5

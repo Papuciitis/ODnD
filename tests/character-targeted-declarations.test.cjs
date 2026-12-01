@@ -42,16 +42,30 @@ test('metadata-only class modifier declarations reach the public sheet modifier 
 });
 
 test('target eligibility metadata preserves legacy ability, passive and rest-dice mechanics',()=>{
-  const h=setup();h.entry.name='Swift';delete h.entry.automation;
-  const base=h.engine.derive(h.c);assert.equal(base.speed,35);assert.equal(base.abilities.dex,11);assert.equal(base.initiative,3);
+  const h=setup();h.entry.name='Mixed elemental descendant';delete h.entry.automation;
+  h.metadata.classes[0].name='Barbarian';const source=h.sources()[0];h.decide(source,'ability','dex');
+  const withoutPassive=h.engine.derive(h.c),passive={id:'legacy-passive',name:'Endurance',level:1,choices:[]};h.metadata.classes[0].features.push(passive);
+  const base=h.engine.derive(h.c);assert.equal(base.abilities.dex,11);assert.ok(base.hpMaximum>withoutPassive.hpMaximum);
   h.entry.automation={targetable:false};let d=h.engine.derive(h.c);
-  assert.equal(d.speed,base.speed);assert.equal(d.abilities.dex,base.abilities.dex);assert.equal(d.initiative,base.initiative);
+  passive.automation={targetable:false};d=h.engine.derive(h.c);
+  assert.equal(d.hpMaximum,base.hpMaximum);assert.equal(d.abilities.dex,base.abilities.dex);
   assert.equal(h.context.CharacterFeats.grantsAbility(h.entry),true);
   h.entry.name='Unregistered rest gift';h.entry.details.description='Your rest dice maximum is increased by 2.';delete h.entry.automation;
   const rest=h.engine.derive(h.c).restMaximum;h.entry.automation={targetable:false};d=h.engine.derive(h.c);
   assert.equal(d.restMaximum,rest);
   const candidates=h.context.CharacterAutomation.ownedTargets({id:'other'},{c:h.c,d,catalog:h.catalog,spells:h.spells,knownSpellRows:h.c.spells,metadata:h.metadata},'sources');
   assert.ok(!candidates.some(item=>item.id===d.featPlan.sources[0].id));
+});
+
+test('migrated feat names alone cannot trigger removed passive adapters',()=>{
+  const h=setup();delete h.entry.automation;const base=h.engine.derive(h.c);
+  for(const name of ['Swift','Grit','Farsight','Occultist knowledge']){
+    h.entry.name=name;const d=h.engine.derive(h.c);
+    assert.equal(d.speed,base.speed);assert.deepEqual(plain(d.abilities),plain(base.abilities));assert.deepEqual(plain(d.saveBonuses),plain(base.saveBonuses));
+    assert.equal(d.initiative,base.initiative);assert.equal(d.hpMaximum,base.hpMaximum);assert.equal(d.restMaximum,base.restMaximum);
+    assert.equal(d.deathSaveSlots,base.deathSaveSlots);assert.equal(d.deathSaveBonus,base.deathSaveBonus);
+    for(const key of ['knownSpells','occultSlots'])assert.equal(d.effects[key],base.effects[key]);
+  }
 });
 
 test('owned spell targets and conditional modes give only their declared numerical bonuses',()=>{

@@ -54,6 +54,19 @@ class CheckRuleTests(unittest.TestCase):
             with self.subTest(scope=scope), self.assertRaisesRegex(ValueError, "unregistered source"):
                 self.rule(scope=scope)
 
+    def test_literal_bonus_dice_validate_bounds_and_sign(self):
+        value = self.rule(effects={"rollDice": [{"count": 2, "sides": 6}, {"count": 1, "sides": 3, "sign": -1}]})
+        self.assertEqual(value["effects"]["rollDice"][0]["sign"], 1)
+        for dice in ([], [{"count": 0, "sides": 6}], [{"count": 21, "sides": 6}],
+                     [{"count": 1, "sides": 1}], [{"count": True, "sides": 6}],
+                     [{"count": 1, "sides": 1001}], [{"count": 1, "sides": 6, "sign": 0}]):
+            with self.subTest(dice=dice), self.assertRaises(ValueError):
+                self.rule(effects={"rollDice": dice})
+
+    def test_compiler_bonus_die_integer_strings_normalize(self):
+        value = self.rule(effects={"rollDice": [{"count": "1", "sides": "6", "sign": "-1"}]})
+        self.assertEqual(value["effects"]["rollDice"], [{"count": 1, "sides": 6, "sign": -1}])
+
     def test_metadata_copies_cannot_change_later_validation(self):
         metadata = fields()
         metadata["target.kind"]["options"].append("forged")

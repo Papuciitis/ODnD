@@ -70,7 +70,7 @@
       const abilities = {...c.abilities}, abilityBonuses = Object.fromEntries(codes.map(k=>[k,0]));
       const saves = {...c.training.saves}, skillRanks = {...c.training.skills};
       const warnings = [...build.identityWarnings || []], features = [], choices = [], effects = [], timedEffects = [];
-      const recordEffect=(effect,level=1,sourceFeat='',classId='')=>{if(effect?.equipmentRules && classId)effect={...effect,equipmentRules:effect.equipmentRules.map(rule=>({...rule,classLevel:classProgressions.find(owner=>owner.id===classId)?.level}))};effects.push(effect);timedEffects.push({effect,level,sourceFeat,classId});};
+      const recordEffect=(effect,level=1,sourceFeat='',classId='',castingClassId='')=>{if(effect?.equipmentRules && classId)effect={...effect,equipmentRules:effect.equipmentRules.map(rule=>({...rule,classLevel:classProgressions.find(owner=>owner.id===classId)?.level}))};effects.push(effect);timedEffects.push({effect,level,sourceFeat,classId,castingClassId});};
       const adjustments = build.adjustments || {};
       const proficiency = c.combat.proficiencyOverride ?? State.proficiencyBonus(c.level);
       const addFeature = (feature,parent,archetypeMinLevel = null,owner = null,displayParent = feature.displayParent) => {
@@ -278,7 +278,7 @@
       const mpBonus=(raw,sourceLevel=c.level)=>{if(typeof raw!=='string')return 0;let amount=0;for(const match of raw.matchAll(/\b(?:your )?(?:MP maximum|maximum MP)(?: and maximum rest dice)?(?: is| are)?(?: further)? increased by (\d+)/gi)){const prefix=raw.slice(0,match.index).split(/[.!?]\s+|\n/).at(-1),level=prefix.match(/at (\d+)(?:st|nd|rd|th)? level/i);if(/\b(?:if|while|unless|may)\b/i.test(prefix) || level && sourceLevel<Number(level[1]))continue;amount+=Number(match[1]);}return amount;};
       for(const feature of features){const amount=mpBonus(typeof feature.details==='string'?feature.details.split(/\n\s*\*/)[0]:'',feature.classLevel ?? c.level);if(amount)recordEffect({metamagicMaximum:amount},feature.requiredLevel ?? feature.level ?? 1,'',feature.classId);}
       for(const group of choices.filter(group=>group.kind!=='feat'))for(const option of group.options.filter(option=>group.selected.includes(option.id))){const amount=mpBonus(option.ownDetails ?? option.details,group.classLevel ?? c.level);if(amount)recordEffect({metamagicMaximum:amount},group.level,'',group.classId);}
-      for(const item of featPlan.effects || [])recordEffect(item.effect,item.level,item.sourceFeat,item.classId);
+      for(const item of featPlan.effects || [])recordEffect(item.effect,item.level,item.sourceFeat,item.classId,item.castingClassId);
       const combined = {abilities:{},skillBonuses:{},saveBonuses:{},skills:{},saves:{},reductions:{},abilitySkillBonuses:{},resistances:[],immunities:[],languages:[]};
       for (const effect of effects) {
         for (const [key,value] of Object.entries(effect || {})) {
@@ -377,7 +377,7 @@
       const deriveCastings=(effects,maximum,occultExtra=0)=>{
         const castings=classProgressions.filter(owner=>owner.cls.casting).map(owner=>{
           const scoped={...effects,slots:{},knownSpells:0,occultSlots:0,fullSlots:0,eachSlotLevel:0,metamagicMaximum:0};
-          for(const item of timedEffects)if((!item.classId || item.classId===owner.id) && (!item.effect?.castingTradition || item.effect.castingTradition===owner.cls.casting.tradition)){
+          for(const item of timedEffects)if((item.castingClassId?item.castingClassId===owner.id:!item.classId || item.classId===owner.id) && (!item.effect?.castingTradition || item.effect.castingTradition===owner.cls.casting.tradition)){
             for(const key of ['knownSpells','occultSlots','fullSlots','eachSlotLevel','metamagicMaximum'])scoped[key]+=numeric(item.effect?.[key]);
             for(const [level,amount] of Object.entries(item.effect?.slots || {}))scoped.slots[level]=numeric(scoped.slots[level])+numeric(amount);
           }
@@ -480,7 +480,8 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
       const granted=d.featPlan?.spells || [];c.spells=c.spells.filter(row=>!row.featSource || granted.some(item=>item.id===row.id));
       for(const row of granted){const existing=c.spells.find(item=>item.id===row.id);if(existing)Object.assign(existing,{entryId:row.entryId,featSource:row.featSource,castingAbility:row.castingAbility,progressionMode:row.progressionMode,manualUpgrades:row.manualUpgrades});else if(!c.spells.some(item=>item.entryId===row.entryId))c.spells.push({...row});}
       if(!d.restPools.length && d.cls?.hitDie)c.restDice.die=d.cls.hitDie;
-      return (d.castings?.length?d.castings:d.casting?[d.casting]:[]).reduce((saved,casting)=>globalThis.CharacterCasting.reconcile(saved,casting),c);
+      c=(d.castings?.length?d.castings:d.casting?[d.casting]:[]).reduce((saved,casting)=>globalThis.CharacterCasting.reconcile(saved,casting),c);
+      return globalThis.CharacterActions?globalThis.CharacterActions.reconcile(c,globalThis.CharacterActions.derive(c,d)):c;
     }
 
     function damage(input,amount,options={}) {
@@ -510,9 +511,11 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
     }
 
     function rest(input,kind) {
+      if(!['short','long'].includes(kind))throw new Error('Choose a short or long rest.');
       const c=reconcile(input),d=derive(c);c.resources.block.current=c.resources.block.max;
       if(c.build?.enabled)c.build.health.fatigue=globalThis.RulesConfig.recoverFatigue(c.build.health.fatigue,kind,d.abilities);
-      return (d.castings?.length?d.castings:d.casting?[d.casting]:[]).reduce((saved,casting)=>globalThis.CharacterCasting.rest(saved,casting,kind),c);
+      const saved=(d.castings?.length?d.castings:d.casting?[d.casting]:[]).reduce((saved,casting)=>globalThis.CharacterCasting.rest(saved,casting,kind),c);
+      return globalThis.CharacterActions?globalThis.CharacterActions.rest(saved,globalThis.CharacterActions.derive(saved,d),kind):saved;
     }
 
     function startCombat(input) {

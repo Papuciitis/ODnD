@@ -6,6 +6,8 @@ Reviewed all 156 current feats against the compiled Git rules. This is the imple
 
 ## Applied changes
 
+Tiefling and the six combined casting/capacity feats now use shared skill/resource/class-pool declarations. Exact-spell confirmations preserve semantic eligibility without prose guessing, and old Gnosis/Madness benefit arrays stay their storage backend. Source-owned resources and paid roll benefits use the same [resource/action system](character-resources-and-casting.md), including bonus dice and explicit recovery. Battle scars, Madness magick, Combat experience and Oaths of might also use declarations. Superseded named feat passive maps and casting/benefit handlers were removed.
+
 Shared contextual rules now drive actual advantage/disadvantage rolls, situational check bonuses and outgoing damage resolution. Farsight, Shielded mind, Righteousness and Elemental sigils use the same operations available to new content. The resolver also handles declared backgrounds, ancestry traits, conditions and equipped items; [context-rule authoring](character-context-rules.md) lists its facts, operations and manual boundaries.
 
 Thirteen additional feats declare their saved decisions, ability effects, conditional AC, fixed class-list grants and repeat metadata: Expanded metamagic, Grudgebearer, Extra fighting skills, Extra Ranger training, Hand to hand combat, Shield-brother, Great determination, Heavy wielding, High metabolism, Pilgrims cantrip, Bowmanship, Eviscerate and Improved sneak attack. Their other printed active powers remain manual. Bard Martial skill's complete declaration restores its missing weapon training picker while retaining its existing combat Block effect.
@@ -24,7 +26,7 @@ The builder stores choices per feat grant, applies supported ability/skill/profi
 
 Extra spell-list upgrades share the same pool as level-granted upgrades and obey each option's repeat limit. Explicit permanent class/feature upgrades can target known cantrips or hexes; temporary, ritual, equipment-bound and custom-effect changes remain conditional source rules.
 
-Named feat/ancestry spells remain separate from the class learning allowance and retain their casting ability. Automatic casting is limited to a supported, explicit resource path; the other action is labelled to resolve the granting rule's costs and limits. Random HP/fatigue costs, once-per-rest limits, special transformations, summoned creatures, per-round changes, potion effects, and combat triggers still need the player to resolve their rule text. The app does not simulate every feat's active power. Existing manual AP, Ki, battle-dice and similar counters remain manual.
+Named feat/ancestry spells remain separate from the class learning allowance and retain their casting ability. Automatic casting is limited to a supported, explicit resource path; a declared manual alternative is labelled to resolve the granting rule's costs and limits. Random HP/fatigue costs, unmigrated once-per-rest limits, special transformations, summoned creatures, per-round changes, potion effects, and combat triggers still need the player to resolve their rule text. Declared use pools automate their explicit limits and recovery. The app does not simulate every feat's active power. Existing manual AP, Ki, battle-dice and similar counters remain manual.
 
 Mana-refusal records the actual sacrificed spells and the historical cantrip-upgrade count; level-ups do not enlarge that sacrifice's allowance. The selected spells are retained for provenance and cannot be cast. Meta-break decisions are attached to their chosen target; chance and duration rolls follow the printed rule rather than being applied globally.
 
@@ -97,7 +99,7 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | More mystic spells known | Table ruling: number of extra spells; Casting ability |
 | Oathbound | Ability score +1; Cleric oath (blessing only) |
 | Oaths of might | No permanent follow-up choice |
-| Occult gnosis | No permanent follow-up choice |
+| Occult gnosis | Choose two benefits |
 | Occultist knowledge | Additional benefit |
 | Offering | No permanent follow-up choice |
 | Offensive magic | Ability score +1; Spell or cantrip; Improve |
@@ -136,7 +138,7 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Fae luck | No permanent follow-up choice |
 | Firbolg spiritsong | Spiritsong grant; Casting skill |
 | Flight feathers | No permanent follow-up choice |
-| Infernal magic | Cantrip to upgrade; Occult spell, level 1; Occult spell, level 2; Occult spell, level 3 |
+| Infernal magic | Occult spell, level 1; Occult spell, level 2; Occult spell, level 3; extra upgrade belongs to Tiefling |
 | Forbidden magic | Occult spell |
 | Great determination | Ability score +1 |
 | Grit | No permanent follow-up choice |
@@ -153,7 +155,7 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Improved cleave | No permanent follow-up choice |
 | Iron will | No permanent follow-up choice |
 | Lifeforce | No permanent follow-up choice |
-| Madness magick | No permanent follow-up choice |
+| Madness magick | Recorded learning sacrifice (optional) |
 | Farsight | No permanent follow-up choice |
 | Cave explorer | No permanent follow-up choice |
 | Mana-refusal | Permanently sacrificed cantrip; Upgrades the cantrip had when sacrificed; Mana-refusal upgrades |

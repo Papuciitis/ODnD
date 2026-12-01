@@ -1,0 +1,97 @@
+# Reusable source-owned resources, actions and casting mechanics.
+version: 1
+rules:
+- entry:
+  - races
+  - ''
+  - Half-elf
+  feature: Talented
+  level: 1
+  mechanics:
+    resources:
+    - key: talent-d3
+      label: Talent die d3
+      maximum: 1
+      restoreOn:
+      - short
+      - long
+    - key: talent-d4
+      label: Talent die d4
+      maximum: 1
+      restoreOn:
+      - short
+      - long
+    - key: talent-d6
+      label: Talent die d6
+      maximum: 1
+      restoreOn:
+      - short
+      - long
+    actions:
+    - key: talent-d3
+      label: Add talent die d3
+      notes: A talent die may also modify other rolls; this control covers sheet d20 checks.
+      costs:
+      - resource:
+          kind: declared
+          key: talent-d3
+        amount: 1
+      roll:
+        match:
+          field: roll.kind
+          in:
+          - ability
+          - skill
+          - save
+          - attack
+          - initiative
+          - block
+          - death-save
+        effects:
+          rollDice:
+          - count: 1
+            sides: 3
+    - key: talent-d4
+      label: Add talent die d4
+      costs:
+      - resource:
+          kind: declared
+          key: talent-d4
+        amount: 1
+      roll:
+        match:
+          field: roll.kind
+          in:
+          - ability
+          - skill
+          - save
+          - attack
+          - initiative
+          - block
+          - death-save
+        effects:
+          rollDice:
+          - count: 1
+            sides: 4
+    - key: talent-d6
+      label: Add talent die d6
+      costs:
+      - resource:
+          kind: declared
+          key: talent-d6
+        amount: 1
+      roll:
+        match:
+          field: roll.kind
+          in:
+          - ability
+          - skill
+          - save
+          - attack
+          - initiative
+          - block
+          - death-save
+        effects:
+          rollDice:
+          - count: 1
+            sides: 6

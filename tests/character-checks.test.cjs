@@ -4,6 +4,20 @@ const root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(v
 function setup(){const context=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['magic-items','character-checks'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);return context;}
 const target=(field,equals)=>({field,equals}),rule=(match,effects,source='Unregistered source')=>({source,label:'Context benefit',match,effects});
 
+test('bonus dice use declared sides and retain per-source signed breakdowns',()=>{
+ const C=setup().CharacterChecks,rows=[rule(target('roll.kind','skill'),{rollDice:[{count:2,sides:6,sign:1}]},'Training'),rule(target('roll.kind','skill'),{rollDice:[{count:1,sides:3,sign:-1}]},'Penalty')],result=C.resolve(rows,{roll:{kind:'skill'}}),sizes=[],faces=[12,4,6,2];
+ const rolled=C.d20(result,{bonus:3,randomFace:sides=>{sizes.push(sides);return faces.shift();}});
+ assert.deepEqual(sizes,[20,6,6,3]);assert.equal(rolled.diceTotal,8);assert.equal(rolled.total,23);
+ assert.equal(rolled.dice[0].source,'Training');assert.deepEqual(plain(rolled.dice[0].faces),[4,6]);assert.equal(rolled.dice[1].total,-2);
+ assert.throws(()=>C.d20(result,{randomFace:sides=>sides===20?10:7}),/face|die/i);
+});
+
+test('arbitrary-sided crypto dice reject the biased remainder',()=>{
+ let calls=0;const context=vm.createContext({crypto:{getRandomValues(values){values[0]=calls++===0?4294967295:5;return values;}}});
+ vm.runInContext(fs.readFileSync(path.join(root,'web/character-checks.js'),'utf8'),context);
+ assert.equal(context.CharacterChecks.randomFace(6),6);assert.equal(calls,2);assert.throws(()=>context.CharacterChecks.randomFace(0));
+});
+
 test('unknown magical status remains pending under negation, while explicit false applies',()=>{
  const C=setup().CharacterChecks,predicate={not:target('target.magical',true)};
  assert.deepEqual(plain(C.match(predicate,{})),{state:'pending',fields:['target.magical']});

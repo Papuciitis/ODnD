@@ -16,7 +16,7 @@
       archetypes: build.archetypes, classOrder:build.classOrder,classArchetypes:build.classArchetypes,classSkills:build.classSkills,classTools:build.classTools, choices: build.choices, abilityChoices: build.abilityChoices,
       adjustments: build.adjustments, baseRestDice: build.health?.baseRestDice,
       backgroundId:build.backgroundId,featBenefits:build.featBenefits,featChoices:build.featChoices,qualifications:build.qualifications,restMode:build.health?.restMode,restAdjustment:build.health?.restAdjustment,
-      spells: character.spells,
+      spells: character.spells, training:character.training, conditions:character.conditions,
       casting: {enabled: ledger.enabled ?? !(character.spellSlots?.length || character.customResources?.length), maxSlotLevel: ledger.maxSlotLevel, maxLearnLevel:ledger.maxLearnLevel,classId:ledger.classId},
       proficiency: character.combat?.proficiencyOverride, restMaximum: character.restDice?.max});
   }
@@ -300,8 +300,18 @@
     return {...derived,casting,castingClass:derived.classProgressions?.find(owner=>owner.id===classId)?.cls || (derived.cls?.id===classId?derived.cls:null)};
   }
   function spellAbility(derived,row) {
+    const granted=row?.featSource && derived.featPlan?.spells?.find(item=>item.id===row.id),skill=granted?.ruleCasting?.skill;
+    if(skill)return globalThis.RulesConfig.skillAbilities[skill];
     const view=classView(derived,row?.classId || derived.casting?.classId);
-    return row?.castingAbility || derived.castingAbilityOverride || view.castingClass?.castingAbilities?.[0] || derived.castingAbility;
+    return granted?.castingAbility || row?.castingAbility || derived.castingAbilityOverride || view.castingClass?.castingAbilities?.[0] || derived.castingAbility;
+  }
+  function spellModifier(derived,row) {
+    const granted=row?.featSource && derived.featPlan?.spells?.find(item=>item.id===row.id),skill=granted?.ruleCasting?.skill;
+    if(skill){
+      const ability=globalThis.RulesConfig.skillAbilities[skill];
+      return abilityModifier(derived.abilities?.[ability] ?? 10)+finite(derived.skillRanks?.[skill])*finite(derived.proficiency)+finite(derived.skillBonuses?.[skill]);
+    }
+    return abilityModifier(derived.abilities?.[spellAbility(derived,row)] ?? 10);
   }
   function spellSaveModifier(derived,row,modifier) {
     const minimum=classView(derived,row?.classId).casting?.profile?.saveAbilityMinimum;
@@ -311,39 +321,47 @@
     return !row?.featSource && !!classView(derived,row?.classId).casting?.profile?.preparationRequired;
   }
 
+  function poolOptions(casting,info,poolKinds,showOwner=false) {
+    if(!casting?.enabled || info.level===null || info.level===0)return [];
+    const options=[],owner=showOwner?casting.className+' — ':'';
+    for(const pool of casting.pools){
+      if(poolKinds && !poolKinds.includes(pool.kind))continue;
+      if(pool.kind==='slot' || pool.kind==='occult'){
+        if(pool.level>=info.level)options.push({id:pool.id,poolId:pool.id,classId:casting.classId,level:pool.level,available:pool.current>0,label:owner+`Level ${pool.level} — ${pool.current} ${pool.kind==='occult'?'occult ':''}slots left`});
+      }else if(['full','rest-dice'].includes(pool.kind) && pool.level!==null){
+        for(let level=info.level;level<=Math.min(20,pool.level);level++){
+          const amount=level*(pool.kind==='rest-dice'?pool.costPerLevel ?? 1:1);
+          options.push({id:pool.id+':at:'+level,poolId:pool.id,classId:casting.classId,level,available:pool.current>=amount,label:owner+`Level ${level} - ${pool.kind==='full'?pool.label+' ('+pool.current+' levels left)':amount+' rest '+(amount===1?'die':'dice')+' ('+pool.current+' left)'}`});
+        }
+      }
+    }
+    return options;
+  }
+
   function castOptions(character, derived, entry, row) {
     if(!entry || derived.featPlan?.sacrificedSpells?.includes(spellId(entry))) return [];
     derived=classView(derived,row?.classId);
     const casting=derived?.casting, info=spellInfo(entry,casting?.profile?.tradition);
     if(row?.featSource){
       const granted=derived.featPlan?.spells?.find(item=>item.id===row.id);if(!granted)return [];
-      const feat=derived.featPlan.sources.find(item=>item.id===row.featSource),manual={id:'feat:manual',poolId:'feat:manual',level:info.level || 0,available:true,label:feat.name+' — resolve its listed cost'};
+      const feat=derived.featPlan.sources.find(item=>item.id===row.featSource);if(!feat)return [];
+      const manual={id:'feat:manual',poolId:'feat:manual',level:info.level || 0,available:true,label:feat.name+' — resolve its listed cost'};
       if(granted.ruleCasting){
         if(granted.ruleCasting.resource==='manual')return [manual];
+        if(granted.ruleCasting.resource==='classSlots')return [...(derived.castings || [casting]).flatMap(owner=>poolOptions(owner,info,granted.ruleCasting.poolKinds || ['slot','occult','full'],true)),...(granted.ruleCasting.manualAlternative?[manual]:[])].sort((a,b)=>a.level-b.level || a.label.localeCompare(b.label));
         if(info.cantrip || granted.ruleCasting.resource==='free')return [{id:'free',poolId:'free',level:info.level || 0,available:true,label:info.cantrip?'Granted cantrip - no slot':'Granted spell - no slot'}];
-        if(granted.ruleCasting.resource==='restDice')return [{id:'feat:rest',poolId:'feat:rest',level:info.level,available:character.restDice.current>=info.level,label:info.level+' rest dice - '+feat.name},manual];
+        if(granted.ruleCasting.resource==='restDice')return [{id:'feat:rest',poolId:'feat:rest',level:info.level,available:character.restDice.current>=info.level,label:info.level+' rest dice - '+feat.name},...(granted.ruleCasting.manualAlternative?[manual]:[])];
         return [manual];
       }
       if(info.cantrip)return [{id:'free',poolId:'free',level:0,available:true,label:'Granted cantrip — no slot'}];
-      if(!['Occult gnosis'].includes(feat.name)){const options=[manual];if(['Infernal magic','Arcane insight'].includes(feat.name))options.unshift({id:'feat:rest',poolId:'feat:rest',level:info.level,available:character.restDice.current>=info.level,label:info.level+' rest dice — '+feat.name});return options;}
+      return [manual];
     }
     if(row?.classId && (row.classId!==casting?.classId || !spellAccess(character,derived,entry).allowed)) return [];
     if(requiresPreparation(derived,row) && !info.cantrip && !row?.prepared) return [];
     if(info.cantrip && !entry.details?.cost) return [{id:'free',poolId:'free',level:0,available:true,label:'Cantrip — no slot'}];
     if(info.level===null || info.level===0) return [];
-    const options=[];
-    if(casting?.enabled) for(const pool of casting.pools) {
-      if(pool.kind==='slot' || pool.kind==='occult') {
-        if(pool.level>=info.level) options.push({id:pool.id,poolId:pool.id,level:pool.level,available:pool.current>0,label:`Level ${pool.level} — ${pool.current} ${pool.kind==='occult'?'occult ':''}slots left`});
-      } else if(['full','rest-dice'].includes(pool.kind) && pool.level!==null) {
-        for(let level=info.level;level<=Math.min(20,pool.level);level++) {
-          const amount=level*(pool.kind==='rest-dice'?pool.costPerLevel ?? 1:1);
-          options.push({id:pool.id+':at:'+level,poolId:pool.id,level,available:pool.current>=amount,
-            label:`Level ${level} - ${pool.kind==='full'?pool.label+' ('+pool.current+' levels left)':amount+' rest '+(amount===1?'die':'dice')+' ('+pool.current+' left)'}`});
-        }
-      }
-    }
-    else for(const slot of character.spellSlots) if(slot.level>=info.level) options.push({id:'manual:'+slot.level,poolId:'manual:'+slot.level,level:slot.level,available:slot.current>0,label:`Level ${slot.level} — ${slot.current} manual slots left`});
+    const options=poolOptions(casting,info);
+    if(!casting?.enabled)for(const slot of character.spellSlots) if(slot.level>=info.level) options.push({id:'manual:'+slot.level,poolId:'manual:'+slot.level,level:slot.level,available:slot.current>0,label:`Level ${slot.level} — ${slot.current} manual slots left`});
     return options.sort((a,b)=>a.level-b.level || a.label.localeCompare(b.label));
   }
 
@@ -355,18 +373,20 @@
     const entry=catalog.filter(section=>section.key==='spells').flatMap(section=>section.entries || []).find(item=>spellId(item)===row.entryId);
     const option=castOptions(character,derived,entry,row).find(item=>item.id===optionId);
     if(!option || !option.available) throw new Error('This spell or casting level is unavailable. Check preparation and remaining slots.');
+    const paying=option.classId?classView(derived,option.classId).casting:derived.casting;
+    if(option.classId)requireFresh(character,paying);
     let result=clone(character);
     if(option.poolId.startsWith('manual:')) {
       const slot=result.spellSlots.find(slot=>slot.level===option.level);
       slot.current--;
     } else if(option.poolId==='feat:rest')result.restDice.current-=option.level;
-    else if(option.poolId!=='free' && option.poolId!=='feat:manual') result=spend(character,derived.casting,option.poolId,{level:option.level});
+    else if(option.poolId!=='free' && option.poolId!=='feat:manual') result=spend(character,paying,option.poolId,{level:option.level});
     if(result.restDice.pools?.length)globalThis.CharacterState.syncRestDice(result,result.restDice.pools);
-    const pool=derived?.casting?.pools.find(pool=>pool.id===option.poolId);
+    const pool=paying?.pools.find(pool=>pool.id===option.poolId);
     const amount=option.level*(pool?.costPerLevel ?? 1);
     const cost=option.poolId==='feat:manual'?'Resolve the granting rule’s costs and limits':option.poolId==='feat:rest'?'Spent '+option.level+' rest dice; apply any additional feat costs':option.poolId==='free'?'No spell slot spent':pool?.kind==='rest-dice'?`Spent ${amount} rest ${amount===1?'die':'dice'}`:pool?.kind==='full'?`Spent ${option.level} levels from ${pool.label}`:`Spent one level ${option.level} ${option.poolId.startsWith('manual:')?'manual ':pool?.kind==='occult'?'occult ':''}slot`;
     return {character:result,name:entry.name,level:option.level,cost,entry};
   }
 
-  globalThis.CharacterCasting = Object.freeze({derive, reconcile, activate, change, spend, rest, spellId, spellInfo, spellAccess, spellSelection, spellLearningError, castOptions, castSpell, classView, spellAbility,spellSaveModifier,requiresPreparation});
+  globalThis.CharacterCasting = Object.freeze({derive, reconcile, activate, change, spend, rest, spellId, spellInfo, spellAccess, spellSelection, spellLearningError, castOptions, castSpell, classView, spellAbility,spellModifier,spellSaveModifier,requiresPreparation});
 })();

@@ -381,7 +381,20 @@
       if(data.builderFeatureQuery!==undefined) {featureQuery=String(target.value || '');optionLimit=36;return true;}
       if(data.builderLocked!==undefined) {showLocked=!!target.checked;return true;}
       if(data.builderQualification!==undefined) {const key=data.builderQualification;if(['has-died','righteous-slaying','rest-crafting'].includes(key))draft.build.qualifications=[...draft.build.qualifications.filter(value=>value!==key),...(target.checked?[key]:[])];return true;}
-      if(data.builderFeatChoice!==undefined){const d=rules.derive(draft),spec=d.featPlan?.specs[data.featId],choice=spec?.fields.find(field=>field.key===data.choiceKey),slot=Number(data.choiceSlot);if(choice && !choice.locked && Number.isInteger(slot) && slot>=0 && slot<choice.count && (choice.type==='text' || !target.value || choice.options.some(item=>item.id===target.value))){globalThis.CharacterFeats?.recordUpgradeSources?.(draft,d);const decisions=draft.build.featChoices[data.featId] ||= {},storage=choice.storageSlots?.[slot] ?? slot;setSlot(decisions[data.choiceKey] ||= [],storage,String(target.value || ''));if(choice.slotSources)setSlot(decisions[data.choiceKey+'-sources'] ||= [],storage,choice.slotSources[slot]);}return true;}
+      if(data.builderFeatChoice!==undefined){
+        const d=rules.derive(draft),spec=d.featPlan?.specs[data.featId],choice=spec?.fields.find(field=>field.key===data.choiceKey),slot=Number(data.choiceSlot);
+        if(choice && !choice.locked && Number.isInteger(slot) && slot>=0 && slot<choice.count && (choice.type==='text' || !target.value || choice.options.some(item=>item.id===target.value))){
+          const storage=choice.storageSlots?.[slot] ?? slot;
+          if(choice.storage==='featBenefits'){
+            if(choice.storageEntryId)setSlot(draft.build.featBenefits[choice.storageEntryId] ||= [],storage,String(target.value || ''));
+          }else{
+            globalThis.CharacterFeats?.recordUpgradeSources?.(draft,d);
+            const decisions=draft.build.featChoices[data.featId] ||= {};
+            setSlot(decisions[data.choiceKey] ||= [],storage,String(target.value || ''));
+            if(choice.slotSources)setSlot(decisions[data.choiceKey+'-sources'] ||= [],storage,choice.slotSources[slot]);
+          }
+        }return true;
+      }
       if(data.builderFeatBenefit!==undefined) {
         const feature=rules.derive(draft).features.find(feature=>feature.parent==='Feat' && feature.entryId===data.featId),specification=feature && globalThis.CharacterEffects.benefitOptions(feature);
         if(specification?.options.some(([key])=>key===data.builderFeatBenefit)) {

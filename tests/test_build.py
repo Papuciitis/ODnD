@@ -146,10 +146,13 @@ class BuildTests(unittest.TestCase):
         html = (self.output / 'character.html').read_text(encoding='utf-8')
         assets = Assets(html).external
         checks = next(index for index, asset in enumerate(assets) if 'character-checks.' in asset)
+        actions = next(index for index, asset in enumerate(assets) if 'character-actions.' in asset)
         sheet = next(index for index, asset in enumerate(assets) if re.search(r'/character\.[a-f0-9]+\.js$', asset))
-        self.assertLess(checks, sheet)
+        self.assertLess(checks, actions)
+        self.assertLess(actions, sheet)
         portable = (self.output / 'offline/character.html').read_text(encoding='utf-8')
-        self.assertLess(portable.index('globalThis.CharacterChecks='), portable.index('const Checks = globalThis.CharacterChecks;'))
+        self.assertLess(portable.index('globalThis.CharacterChecks='), portable.index('globalThis.CharacterActions='))
+        self.assertLess(portable.index('globalThis.CharacterActions='), portable.index('const ActionRules = globalThis.CharacterActions;'))
 
 
 if __name__ == "__main__":

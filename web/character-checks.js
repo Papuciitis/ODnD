@@ -47,7 +47,7 @@
     return state(accepted?'true':'false');
   }
   function resolve(rules,context={}) {
-    const result={mode:'normal',bonus:0,damageBonuses:[],multipliers:[],applied:[],pending:[],fields:[]};let advantage=false,disadvantage=false;
+    const result={mode:'normal',bonus:0,rollDice:[],damageBonuses:[],multipliers:[],applied:[],pending:[],fields:[]};let advantage=false,disadvantage=false;
     for(const rule of rules || []){
       if(rule.scope==='item' && !rule.itemBound)continue;
       const outcome=match(rule.match,context),source=rule.sourceName || rule.source || rule.sourceId || '',label=rule.label || source,sourceId=rule.sourceId || (rule.sourceName?rule.source:undefined),provenance={source,...(sourceId?{sourceId}:{})};
@@ -55,6 +55,7 @@
       if(outcome.state!=='true')continue;
       const effects=rule.effects || {};result.applied.push({...provenance,label,effects});
       advantage ||= !!effects.advantage;disadvantage ||= !!effects.disadvantage;result.bonus+=effects.rollBonus || 0;
+      for(const die of effects.rollDice || [])result.rollDice.push({...die,...provenance,label});
       if(effects.damageBonus)result.damageBonuses.push({...effects.damageBonus,...provenance});
       if(effects.damageMultiplier)result.multipliers.push({...effects.damageMultiplier,...provenance});
     }
@@ -65,15 +66,22 @@
     if(typeof value!=='number' || !Number.isFinite(value) || value<minimum || value>1000000)throw new Error(label+' must be a finite number'+(minimum===0?' of zero or more.':'.'));
     return value;
   }
-  function randomD20() {
-    if(globalThis.crypto?.getRandomValues){const random=new Uint32Array(1);do{globalThis.crypto.getRandomValues(random);}while(random[0]>=4294967280);return random[0]%20+1;}
-    return Math.floor(Math.random()*20)+1;
+  function randomFace(sides=20) {
+    if(!Number.isInteger(sides) || sides<2 || sides>1000)throw new Error('Die sides must be an integer from 2 to 1000.');
+    if(globalThis.crypto?.getRandomValues){const random=new Uint32Array(1),ceiling=Math.floor(4294967296/sides)*sides;do{globalThis.crypto.getRandomValues(random);}while(random[0]>=ceiling);return random[0]%sides+1;}
+    return Math.floor(Math.random()*sides)+1;
   }
-  function d20(result,{bonus=0,mode,randomFace=randomD20}={}) {
+  function d20(result,{bonus=0,mode,randomFace:faceProvider=randomFace}={}) {
     mode ??= result.mode || 'normal';if(!['normal','advantage','disadvantage'].includes(mode))throw new Error('Choose an explicit roll mode ruling for opposing advantage and disadvantage.');
-    const faces=Array.from({length:mode==='normal'?1:2},()=>{const face=randomFace(20);if(!Number.isInteger(face) || face<1 || face>20)throw new Error('A d20 face must be between 1 and 20.');return face;});
+    const faces=Array.from({length:mode==='normal'?1:2},()=>{const face=faceProvider(20);if(!Number.isInteger(face) || face<1 || face>20)throw new Error('A d20 face must be between 1 and 20.');return face;});
     const face=mode==='advantage'?Math.max(...faces):mode==='disadvantage'?Math.min(...faces):faces[0];
-    return {faces,face,total:face+finite(bonus,'Base bonus')+finite(result.bonus || 0,'Declared bonus'),mode};
+    const dice=(result.rollDice || []).map(die=>{
+      const count=die.count,sides=die.sides,sign=die.sign ?? 1;
+      if(!Number.isInteger(count) || count<1 || count>20 || !Number.isInteger(sides) || sides<2 || sides>1000 || ![1,-1].includes(sign))throw new Error('Invalid declared bonus die.');
+      const faces=Array.from({length:count},()=>{const face=faceProvider(sides);if(!Number.isInteger(face) || face<1 || face>sides)throw new Error('A bonus die face must be between 1 and '+sides+'.');return face;});
+      return {...die,sign,faces,total:sign*faces.reduce((sum,value)=>sum+value,0)};
+    }),diceTotal=dice.reduce((sum,die)=>sum+die.total,0);
+    return {faces,face,total:face+finite(bonus,'Base bonus')+finite(result.bonus || 0,'Declared bonus')+diceTotal,mode,...(dice.length?{dice,diceTotal}:{})};
   }
   function damage(amount,result,{multiplier}={}) {
     finite(amount,'Normal damage',0);const bonuses=(result.damageBonuses || []).map(item=>({...item})),multipliers=(result.multipliers || []).map(item=>({...item}));
@@ -114,5 +122,5 @@
     }
     return collected;
   }
-  globalThis.CharacterChecks=Object.freeze({fields,match,resolve,d20,damage,rulesFor});
+  globalThis.CharacterChecks=Object.freeze({fields,match,resolve,d20,damage,rulesFor,randomFace});
 })();

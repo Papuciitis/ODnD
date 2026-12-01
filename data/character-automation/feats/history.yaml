@@ -1,0 +1,163 @@
+# Reusable source-owned resources, actions and casting mechanics.
+version: 1
+rules:
+- entry:
+  - feats
+  - ''
+  - Battle scars
+  mechanics:
+    choices:
+    - key: scars
+      label: Qualifying battles already recorded
+      type: select
+      options:
+      - id: '0'
+        name: '0'
+        effects:
+          hpFlat: 0
+      - id: '1'
+        name: '1'
+        effects:
+          hpFlat: 1
+      - id: '2'
+        name: '2'
+        effects:
+          hpFlat: 2
+      - id: '3'
+        name: '3'
+        effects:
+          hpFlat: 3
+      - id: '4'
+        name: '4'
+        effects:
+          hpFlat: 4
+      - id: '5'
+        name: '5'
+        effects:
+          hpFlat: 5
+      - id: '6'
+        name: '6'
+        effects:
+          hpFlat: 6
+      - id: '7'
+        name: '7'
+        effects:
+          hpFlat: 7
+      - id: '8'
+        name: '8'
+        effects:
+          hpFlat: 8
+      - id: '9'
+        name: '9'
+        effects:
+          hpFlat: 9
+      - id: '10'
+        name: '10'
+        effects:
+          hpFlat: 10
+      - id: '11'
+        name: '11'
+        effects:
+          hpFlat: 11
+      - id: '12'
+        name: '12'
+        effects:
+          hpFlat: 12
+      - id: '13'
+        name: '13'
+        effects:
+          hpFlat: 13
+      - id: '14'
+        name: '14'
+        effects:
+          hpFlat: 14
+      - id: '15'
+        name: '15'
+        effects:
+          hpFlat: 15
+      - id: '16'
+        name: '16'
+        effects:
+          hpFlat: 16
+      - id: '17'
+        name: '17'
+        effects:
+          hpFlat: 17
+      - id: '18'
+        name: '18'
+        effects:
+          hpFlat: 18
+      - id: '19'
+        name: '19'
+        effects:
+          hpFlat: 19
+      - id: '20'
+        name: '20'
+        effects:
+          hpFlat: 20
+    effects:
+    - add:
+        abilities:
+          con: 1
+    notes:
+    - Record only battles satisfying the printed health threshold. The sheet does not infer a battle history.
+- entry:
+  - feats
+  - ''
+  - Combat experience
+  mechanics:
+    effects:
+    - add:
+        damage: 1
+    - target: damage
+      countFrom:
+        basis: classes
+      amount: 1
+    - target: damage
+      countFrom:
+        basis: archetypes
+      amount: 1
+- entry:
+  - feats
+  - ''
+  - Madness magick
+  mechanics:
+    choices:
+    - key: benefits
+      label: Recorded learning sacrifice
+      type: select
+      storage: featBenefits
+      optional: true
+      options:
+      - id: learning-sacrifice
+        name: Next spell/cantrip learning sacrificed (+2 maximum rest dice)
+        effects:
+          restDice: 2
+    notes:
+    - Confirm this only after the next new spell or cantrip learning has been lost, as the feat requires. Paid upcasting,
+      psychic damage, maximum level and uses still follow the printed rule.
+- entry:
+  - feats
+  - Character feats
+  - Oaths of might
+  mechanics:
+    effects:
+    - add:
+        restDice: 2
+      when:
+        all:
+        - selectedGroup:
+            entry:
+            - classes
+            - Base class
+            - Cleric
+            feature: Oath
+            level: 1
+            group: Oaths
+        - not:
+            conditionTerms:
+            - broken
+            - oath
+    notes:
+    - Oath adherence is player-recorded. A selected cleric oath is required; record a broken oath as a condition
+      to suspend the benefit.

@@ -110,7 +110,7 @@ def predicate(value, label, depth=0):
 
 
 def effects(value, label):
-    _mapping(value, {"advantage", "disadvantage", "rollBonus", "damageBonus", "damageMultiplier"}, label)
+    _mapping(value, {"advantage", "disadvantage", "rollBonus", "rollDice", "damageBonus", "damageMultiplier"}, label)
     if not value:
         raise ValueError(f"{label}: effects must not be empty")
     result = {}
@@ -121,6 +121,25 @@ def effects(value, label):
             result[key] = True
         elif key == "rollBonus":
             result[key] = _number(raw, label)
+        elif key == "rollDice":
+            if not isinstance(raw, list) or not raw or len(raw) > 100:
+                raise ValueError(f"{label}: rollDice must be a nonempty list of at most 100 dice groups")
+            result[key] = []
+            for die in raw:
+                _mapping(die, {"count", "sides", "sign"}, label)
+                normalized = {}
+                for field, minimum, maximum, default in (("count", 1, 20, None), ("sides", 2, 1000, None), ("sign", -1, 1, 1)):
+                    amount = die.get(field, default)
+                    if isinstance(amount, str):
+                        try:
+                            parsed = int(amount)
+                        except ValueError:
+                            parsed = None
+                        amount = parsed if parsed is not None and str(parsed) == amount else amount
+                    if isinstance(amount, bool) or not isinstance(amount, int) or not minimum <= amount <= maximum or field == "sign" and amount == 0:
+                        raise ValueError(f"{label}: invalid bonus die {field}")
+                    normalized[field] = amount
+                result[key].append(normalized)
         elif key == "damageBonus":
             _mapping(raw, {"amount", "type"}, label)
             result[key] = {"amount": _number(raw.get("amount"), label)}

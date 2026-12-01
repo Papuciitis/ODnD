@@ -1,0 +1,356 @@
+# Reusable source-owned resources, actions and casting mechanics.
+version: 1
+rules:
+- entry:
+  - feats
+  - ''
+  - Infernal magic
+  mechanics:
+    choices:
+    - key: learn-1
+      label: Occult spell, level 1
+      type: spell
+      level: 1
+      traditions:
+      - occult
+      grantSpell:
+        abilityMaximum:
+        - int
+        - str
+        - dex
+        - con
+        - wis
+        - cha
+        resource: restDice
+        manualAlternative: true
+    - key: learn-2
+      label: Occult spell, level 2
+      type: spell
+      level: 2
+      traditions:
+      - occult
+      grantSpell:
+        abilityMaximum:
+        - int
+        - str
+        - dex
+        - con
+        - wis
+        - cha
+        resource: restDice
+        manualAlternative: true
+    - key: learn-3
+      label: Occult spell, level 3
+      type: spell
+      level: 3
+      traditions:
+      - occult
+      grantSpell:
+        abilityMaximum:
+        - int
+        - str
+        - dex
+        - con
+        - wis
+        - cha
+        resource: restDice
+        manualAlternative: true
+    grants:
+    - target:
+        entry:
+        - races
+        - ''
+        - elf
+        feature: Elven traits
+        level: 1
+        group: minitrait_list
+        option: Tiefling
+        choice: racial-upgrades
+      count: 1
+    notes:
+    - Alternatively spend 1d4 HP or take 1 fatigue damage per spell level; resolve these alternative costs manually.
+      Use your highest attribute as the casting modifier.
+    - Choose the additional upgrade on the cantrip granted by your Tiefling trait. An old arbitrary cantrip answer
+      remains saved but does not authorize upgrading a different cantrip.
+- entry:
+  - feats
+  - ''
+  - Latent power
+  mechanics:
+    choices:
+    - key: learn-cantrip
+      label: Mystic cantrip
+      type: spell
+      level: 0
+      traditions:
+      - mystic
+      grantSpell:
+        ability: wis
+        resource: free
+    - key: learn-latent
+      label: Granted spell
+      type: spell
+      level: 1
+      maximumLevel: casting
+      traditions:
+      - mystic
+      - occult
+      - arcane
+      grantSpell:
+        ability: wis
+        resourceByChoice:
+          choice: casting-method
+          resources:
+            rest: restDice
+            fatigue: manual
+            psychic: manual
+        when:
+          any:
+          - choice: casting-method
+            includes: rest
+          - choice: casting-method
+            includes: fatigue
+          - all:
+            - choice: casting-method
+              includes: psychic
+            - choice: psychic-eligibility
+              minimumSelected: 1
+    - key: casting-method
+      label: Casting method
+      type: select
+      options:
+      - id: rest
+        name: One rest die per spell level
+      - id: fatigue
+        name: Fatigue per half spell level, rounded up
+      - id: psychic
+        name: d4 psychic damage per spell level (non-healing spell)
+    - key: psychic-eligibility
+      label: Confirm this chosen spell is not a healing spell
+      type: spell
+      level: 1
+      maximumLevel: casting
+      traditions:
+      - mystic
+      - occult
+      - arcane
+      includeChoices:
+      - learn-latent
+      when:
+        all:
+        - choice: casting-method
+          includes: psychic
+        - choice: learn-latent
+          minimumSelected: 1
+    notes:
+    - Wisdom is the casting modifier. The psychic method requires confirming the selected spell is not a healing
+      spell; changing the spell deactivates the old confirmation without deleting it.
+    - Resolve fatigue or psychic damage manually using the selected method and the printed rounding and damage rules.
+- entry:
+  - feats
+  - ''
+  - Firbolg spiritsong
+  mechanics:
+    choices:
+    - key: song-mode
+      label: Spiritsong grant
+      type: select
+      options:
+      - id: cantrip
+        name: Cantrip
+      - id: spell
+        name: 1st-level spell
+    - key: song-casting
+      label: Casting skill
+      type: select
+      options:
+      - id: Performance
+        name: Performance
+      - id: Insight
+        name: Insight
+    - key: learn-song
+      label: Spiritsong spell
+      type: spell
+      level: 0
+      levelByChoice:
+        choice: song-mode
+        levels:
+          cantrip: 0
+          spell: 1
+      traditions:
+      - oath
+      - mystic
+      - occult
+      excludeSchools:
+      - necromancy
+      when:
+        choice: song-mode
+        minimumSelected: 1
+      grantSpell:
+        skillChoice: song-casting
+        resourceByChoice:
+          choice: song-mode
+          resources:
+            cantrip: free
+            spell: restDice
+        when:
+          choice: song-eligibility
+          minimumSelected: 1
+    - key: song-eligibility
+      label: Confirm this chosen spell does not deal damage directly
+      type: spell
+      level: 0
+      levelByChoice:
+        choice: song-mode
+        levels:
+          cantrip: 0
+          spell: 1
+      traditions:
+      - oath
+      - mystic
+      - occult
+      excludeSchools:
+      - necromancy
+      includeChoices:
+      - learn-song
+      when:
+        choice: learn-song
+        minimumSelected: 1
+    notes:
+    - Select a non-necromancy, non-arcane cantrip or 1st-level spell that does not deal damage directly, and confirm
+      its eligibility. Changing the spell deactivates the old confirmation without deleting it.
+    - Use the full selected Performance or Insight bonus as the casting modifier. The printed save DC is 8 + proficiency
+      + that modifier.
+- entry:
+  - feats
+  - Character feats
+  - Occult gnosis
+  mechanics:
+    choices:
+    - key: benefits
+      label: Choose two benefits
+      type: select
+      count: 2
+      storage: featBenefits
+      options:
+      - id: spell
+        name: Learn a 1st-level oath or arcane spell
+      - id: occult-slot
+        name: One extra maximum occult slot
+        effects:
+          occultSlots: 1
+      - id: death-bonus
+        name: +2 to death saving throws
+        effects:
+          deathSaveBonus: 2
+      - id: rest-die
+        name: One extra maximum rest die
+        effects:
+          restDice: 1
+    - key: learn-gnosis
+      label: Granted 1st-level spell
+      type: spell
+      level: 1
+      traditions:
+      - oath
+      - arcane
+      when:
+        choice: benefits
+        includes: spell
+      grantSpell:
+        ability: wis
+        resource: classSlots
+        poolKinds:
+        - occult
+    effects:
+    - add:
+        deathSaveSlots: -1
+        castingTradition: occult
+    notes:
+    - The granted spell uses an occult slot, including an owned secondary-class occult pool. Its existing Wisdom
+      casting default is retained; the feat does not specify a separate casting attribute.
+    castingClass:
+    - classes
+    - Base class
+    - Occultist
+- entry:
+  - feats
+  - Character feats
+  - Occultist knowledge
+  mechanics:
+    choices:
+    - key: occult-benefit
+      label: Additional benefit
+      type: select
+      includeCastingAbilities: true
+      options:
+      - id: slot
+        name: +1 maximum occult slot
+        effects:
+          occultSlots: 1
+      - id: int
+        name: +1 Intelligence
+      - id: cha
+        name: +1 Charisma
+    effects:
+    - add:
+        knownSpells: 1
+        castingTradition: occult
+    - target: abilities
+      choice: occult-benefit
+      amount: 1
+      when:
+        not:
+          choice: occult-benefit
+          includes: slot
+    notes:
+    - The additional occult spell belongs to the class learning allowance. Intelligence and Charisma retain their
+      existing answer IDs; other active casting abilities may also be selected.
+    castingClass:
+    - classes
+    - Base class
+    - Occultist
+- entry:
+  - feats
+  - Character feats
+  - Extra occult casting
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities:
+      - str
+      - dex
+      - con
+      - int
+      - wis
+      - cha
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+    - add:
+        occultSlots: 1
+        castingTradition: occult
+      when:
+        class: Occultist
+        level: 1
+    resources:
+    - key: free-cast
+      label: 1st-level occult spell without a slot
+      maximum: 1
+      restoreOn:
+      - long
+      when:
+        not:
+          class: Occultist
+          level: 1
+    notes:
+    - If you have no Occultist level, once per long rest you may cast one known 1st-level occult spell at 1st level
+      without a slot. Resolve the spell manually and mark this use on its resource tracker; this does not grant
+      an unbounded free casting option.
+    castingClass:
+    - classes
+    - Base class
+    - Occultist

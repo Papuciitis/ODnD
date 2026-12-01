@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-01 - Source-owned resources, paid rolls and casting choices
+
+- Added declared use pools, explicit rest recovery and atomic paid-roll benefits, including bonus dice. Costs share existing rest-die balances; cancelled, stale, unaffordable or unresolved rolls spend nothing. Removing a source preserves spent history.
+- Migrated ten paid-roll source families plus Tiefling, six combined casting/capacity feats and four history/count feats. Removed the superseded named selectors, passive feat maps and benefit/rest adapters.
+- Spell grants now declare selected skills, casting methods, exact-spell eligibility confirmations and owned class-slot restrictions. Occult capacity bonuses reach a secondary Occultist even when another class grants the feat. Manual cost alternatives are explicit rather than a universal paid-cast bypass.
+- Preserved historical fields, legacy benefit arrays, spell/source IDs, backups, fatigue, overrides and spending. Combat experience now counts every active class as printed; Infernal extends the owned Tiefling upgrade list.
+- Validation: modular/portable build, all 322 Python tests and all 702 JavaScript tests passed. Independent transaction, casting and source-compatibility reviews report no unresolved production findings.
+
 ## 2026-12-01 - Shared contextual mechanics and modular authoring
 
 - Replaced the 4,143-line migration sidecar with automatically discovered domain files. The split preserved all 257 original declarations and produced identical compiled catalog/character data before new migrations. New supported content can keep prose and automation together; no content-name code registration is needed.

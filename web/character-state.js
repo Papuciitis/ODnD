@@ -187,6 +187,12 @@
       build.enabled = boolean(build.enabled, "Builder enabled");
       build.combatActive = boolean(build.combatActive, "Combat active");
       build.combatFloor = integer(build.combatFloor, "Combat Block grant");
+      build.actions=record(build.actions,'Declared actions');build.actions.spent=record(build.actions.spent,'Declared resource spending');
+      for(const [key,value] of Object.entries(build.actions.spent)){
+        const numeric=typeof value==='string' && /^\d+$/.test(value)?Number(value):value;
+        if(!Number.isSafeInteger(numeric) || numeric<0 || numeric>limit)throw new Error('Declared resource spending must be a nonnegative whole number.');
+        build.actions.spent[key]=numeric;
+      }
       for (const key of ["raceId", "classId", "backgroundId"]) build[key] = text(build[key], key);
       for (const key of ["archetypes", "skills", "raceSkills", "weaponGroups"]) {
         build[key] = array(build[key], key).map(value => text(value, key));
@@ -204,7 +210,7 @@
       build.featChoices=record(build.featChoices,'Feat choices');
       for(const id of Object.keys(build.featChoices)){build.featChoices[id]=record(build.featChoices[id],'Feat decisions');for(const key of Object.keys(build.featChoices[id]))build.featChoices[id][key]=array(build.featChoices[id][key],'Feat decision values').map(value=>text(value,'Feat decision'));}
       build.featBenefits=record(build.featBenefits,'Feat benefits');
-      const benefitKeys=['spell','occult-slot','death-bonus','rest-die','learning-sacrifice','cantrip-sacrifice','defensive-rest','spell-sacrifice'];
+      const benefitKeys=['','spell','occult-slot','death-bonus','rest-die','learning-sacrifice','cantrip-sacrifice','defensive-rest','spell-sacrifice'];
       for(const id of Object.keys(build.featBenefits))build.featBenefits[id]=array(build.featBenefits[id],'Feat benefit choices').map(value=>{if(!benefitKeys.includes(value))throw new Error('Unknown feat benefit.');return value;});
       for (const key of Object.keys(build.choices)) build.choices[key] = array(build.choices[key], key).map(value => text(value, key));
       build.abilityChoices = record(build.abilityChoices, "Ability choices");

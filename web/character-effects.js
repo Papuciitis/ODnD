@@ -325,11 +325,7 @@
   always("Brigand", "Notoriety", {skillBonuses: {Deception: -1, Intimidation: 1, "Sleight of Hand": 1, Athletics: 1, Stealth: 1}});
   always("Warmage", "Power training", {restDice: 1});
 
-  function benefitOptions(entry) {
-    if(entry.name==='Occult gnosis')return {count:2,options:[['spell','Learn a 1st-level oath or arcane spell'],['occult-slot','One extra maximum occult slot'],['death-bonus','+2 to death saving throws'],['rest-die','One extra maximum rest die']]};
-    if(entry.name==='Madness magick')return {count:1,note:'Confirm this after the next new spell or cantrip has been lost as the feat requires.',options:[['learning-sacrifice','Next spell/cantrip learning sacrificed (+2 maximum rest dice)']]};
-    return null;
-  }
+  function benefitOptions() { return null; }
 
   function restDice(character,derived) {
     if(!derived.enabled)return {maximum:character.restDice.max,breakdown:[{label:'Manual maximum',amount:character.restDice.max}],deathSaveDelta:0,hpDelta:0,occultExtra:0,deathSaveBonus:0};
@@ -356,14 +352,6 @@
     for(const feature of derived.features) {
       if((globalThis.CharacterAutomation?.hasMechanics(feature.automation) ?? !!feature.automation) || feature.automationId || derived.featPlan?.specs?.[feature.id]?.automation)continue;
       if(feature.parent==='Feat') {
-        const specification=benefitOptions(feature),benefits=new Set((character.build.featBenefits?.[feature.entryId] || []).filter(key=>specification?.options.some(([value])=>value===key)).slice(0,specification?.count || 0));
-        if(feature.name==='Occult gnosis') {deathSaveDelta--;if(benefits.has('rest-die'))breakdown.push({label:'Feat: Occult gnosis',amount:1});if(benefits.has('occult-slot'))occultExtra++;if(benefits.has('death-bonus'))deathSaveBonus+=2;continue;}
-        if(feature.name==='Madness magick') {if(benefits.has('learning-sacrifice'))breakdown.push({label:'Feat: Madness magick sacrifice',amount:2});continue;}
-        if(feature.name==='Oaths of might') {
-          const oath=derived.choices.find(group=>group.featureName==='Oath');
-          if(oath?.selected.length && !character.conditions.some(condition=>/broken.*oath|oath.*broken/i.test(condition)))addRule('Feat: '+feature.name,feature.details,0,true);
-          continue;
-        }
         addRule('Feat: '+feature.name,feature.details);continue;
       }
       if(feature.parent==='Background') {

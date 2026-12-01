@@ -48,6 +48,7 @@ Roll kinds are `ability`, `skill`, `save`, `attack`, `initiative`, `block` and `
 | Advantage | `advantage: true` |
 | Disadvantage | `disadvantage: true` |
 | Flat roll modifier | `rollBonus: 2` |
+| Bonus dice | `rollDice: [{count: 1, sides: 6}]`; optional `sign: -1` subtracts the rolled bonus |
 | Flat outgoing damage | `damageBonus: {amount: 1, type: fire}`; type is optional |
 | Multiply total outgoing damage | `damageMultiplier: {factor: 2, scope: total}` |
 
@@ -69,4 +70,4 @@ The first contextual migration includes Farsight, Shielded mind, Righteousness, 
 
 The 13 accompanying basic-feat migrations cover recorded decisions, fixed class-list grants, ability bonuses, conditional AC and repeat metadata. Bard Martial skill now declares its existing weapon-group picker as well as its combat Block benefit, fixing an earlier incomplete declaration.
 
-This resolver is a shared layer for rolls and outgoing damage. Limited-use actions, event-driven refunds, timed effects and the remaining combined spell grants retain their existing paths until their shared operations are implemented.
+This resolver is a shared layer for rolls and outgoing damage. [Declared resources and casting](character-resources-and-casting.md) now add paid and limited-use roll benefits, bonus dice and combined spell choices. Event-driven refunds, timed effects and reroll history still need their own shared operations.

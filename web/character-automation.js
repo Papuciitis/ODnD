@@ -86,6 +86,8 @@
   const hexTier=entry=>String(entry?.group || '').trim().match(/^(minor|major|greater) hexes$/i)?.[1]?.toLowerCase() || '';
   function condition(test,source,ctx,values={}) {
     if(!test)return true;
+    if(test.selectedGroup)return (ctx.d.choices || []).some(group=>group.id===test.selectedGroup.groupId && group.selected?.length);
+    if(test.conditionTerms)return (ctx.c.conditions || []).some(value=>test.conditionTerms.every(term=>String(value).normalize('NFC').toLowerCase().includes(term)));
     if(test.all)return test.all.every(item=>condition(item,source,ctx,values));
     if(test.any)return test.any.some(item=>condition(item,source,ctx,values));
     if(test.not)return !condition(test.not,source,ctx,values);
@@ -123,7 +125,7 @@
     }).map(id=>({id,name:id}));
   }
   function specification(source,ctx,helpers) {
-    const definition=ruleFor(source,ctx),saved=ctx.c.build.featChoices[source.id] || {},fields=[],values={},slots={},inactive={},missing=[];
+    const definition=ruleFor(source,ctx),saved={...ctx.c.build.featChoices[source.id] || {}},fields=[],values={},slots={},inactive={},missing=[];
     if(!definition)return null;
     if(!condition(definition.prerequisites,source,ctx))return {fields,values,slots,inactive,missing,notes:['This feature’s declared prerequisites are not met.'],automation:true,blocked:true};
     const boundedCount=value=>Number.isFinite(Number(value))?Math.max(0,Math.min(100,Math.trunc(Number(value)))):0;
@@ -132,6 +134,10 @@
       if(typeRule && !selectedType)continue;
       const choice=typeRule?{...rawChoice,type:selectedType}:rawChoice;
       if(!condition(choice.when,source,ctx,values))continue;
+      if(choice.storage==='featBenefits')saved[choice.key]=ctx.c.build.featBenefits?.[source.entryId] || [];
+      const levelRule=choice.levelByChoice,levelKey=levelRule && values[levelRule.choice]?.[0];
+      if(levelRule && !Object.hasOwn(levelRule.levels,levelKey))continue;
+      const spellLevel=levelRule?levelRule.levels[levelKey]:choice.level;
       const quotient=choice.type==='derived-count'?Number(ctx.d[choice.basis])/Number(choice.divisor):null;
       const derivedCount=Number.isFinite(quotient)?quotient:0;
       if(choice.type==='derived-count' && Number.isInteger(derivedCount)){
@@ -147,12 +153,14 @@
       const base=parentSlots?parentSlots.length:unit;
       const extra=(ctx.extraLists || []).filter(grant=>grant.targetSource===source.id && grant.targetChoice===choice.key || grant.target==='feat:'+source.id && choice.key==='upgrade');
       const field={...choice,choiceType:choice.type,baseCount:base,count:base+extra.length,options:clone(choice.options || [])};
+      if(choice.storage==='featBenefits')field.storageEntryId=source.entryId;
       if(choice.countFrom || mappedCount)field.count=boundedCount(field.count);
       if(choice.type==='derived-count'){
         field.type='select';field.options=[...new Set([Math.floor(derivedCount),Math.ceil(derivedCount)].map(boundedCount))].map(value=>({id:String(value),name:String(value)}));
       }
+      const casting=choice.includeCastingAbilities?[...(ctx.d.classProgressions || []).filter(owner=>owner.cls.casting).flatMap(owner=>owner.cls.castingAbilities || []),...(ctx.knownSpellRows || []).filter(row=>row.featSource!==source.id).map(row=>row.castingAbility)]:[];
+      if(choice.type==='select' && choice.includeCastingAbilities)for(const id of [...new Set(casting)].filter(id=>names[id]))if(!field.options.some(option=>option.id===id))field.options.push({id,name:names[id]});
       if(choice.type==='ability'){
-        const casting=choice.includeCastingAbilities?[...(ctx.d.classProgressions || []).filter(owner=>owner.cls.casting).flatMap(owner=>owner.cls.castingAbilities || []),...(ctx.knownSpellRows || []).filter(row=>row.featSource!==source.id).map(row=>row.castingAbility)]:[];
         const allowed=[...new Set([...(choice.abilities || Object.keys(names)),...casting,...(choice.includeCombatAbility?[ctx.c.combat.spellAbility]:[])])].filter(id=>names[id]);
         field.options=(allowed.length?allowed:choice.fallbackAbilities || []).map(id=>({id,name:names[id]}));
       }
@@ -165,9 +173,9 @@
       }
       if(choice.type==='spell'){
         const castingBound=choice.maximumLevel,castings=ctx.d.castings || [ctx.d.casting];
-        const maximum=castingBound==='casting'?Math.max(1,...castings.map(item=>item?.maxCastLevel || 0)):castingBound && typeof castingBound==='object'?Math.max(castingBound.fallback,...castings.filter(item=>[castingBound.castingTradition,'any'].includes(item?.profile?.tradition)).map(item=>item?.maxCastLevel || 0)):castingBound ?? choice.level;
+        const maximum=castingBound==='casting'?Math.max(1,...castings.map(item=>item?.maxCastLevel || 0)):castingBound && typeof castingBound==='object'?Math.max(castingBound.fallback,...castings.filter(item=>[castingBound.castingTradition,'any'].includes(item?.profile?.tradition)).map(item=>item?.maxCastLevel || 0)):castingBound ?? spellLevel;
         const knownIds=new Set((ctx.knownSpellRows || []).map(row=>row.entryId));
-        field.type='select';field.options=ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level!==null && info.level>=choice.level && info.level<=maximum && choice.traditions.includes(info.tradition) && (!choice.knownOnly || knownIds.has(globalThis.CharacterCasting.spellId(entry)));}).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
+        field.type='select';field.options=ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry),schools=String(entry.details?.types || '').toLowerCase().split(/[^\p{L}\p{N}-]+/u);return info.level!==null && info.level>=spellLevel && info.level<=maximum && choice.traditions.includes(info.tradition) && !(choice.excludeSchools || []).some(school=>schools.includes(school)) && (!choice.knownOnly || knownIds.has(globalThis.CharacterCasting.spellId(entry)));}).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
       }
       if(choice.type==='hex'){
         field.type='select';field.options=ctx.spells.filter(entry=>hexTier(entry)===choice.tier).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
@@ -209,14 +217,18 @@
     }
   }
   function project(source,spec,ctx,helpers) {
-    const definition=ruleFor(source,ctx),effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[],contextRules=[];
-    if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules};
+    const definition=ruleFor(source,ctx),castingClassId=definition.castingClassId,effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[],contextRules=[],resources=[],actions=[];
+    if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,resources,actions,castingClassId};
     for(const rule of definition.contextRules || [])if(condition(rule.when,source,ctx,spec.values)){
       const {when,...active}=clone(rule);contextRules.push({...active,source:source.id,sourceName:source.name});
+    }
+    for(const [key,destination,suffix] of [['resources',resources,'resource'],['actions',actions,'action']])for(const rule of definition[key] || [])if(condition(rule.when,source,ctx,spec.values)){
+      const {when,...active}=clone(rule);destination.push({...active,id:source.id+':'+suffix+':'+rule.key,source:source.id,sourceName:source.name});
     }
     for(const [key,values] of Object.entries(definition.proficiencies || {}))proficiencies[key].push(...values);
     for(const item of definition.effects || [])if(condition(item.when,source,ctx,spec.values)){
       if(item.add)add(effect,item.add);
+      else if(item.countFrom){const count=item.countFrom.basis==='classes'?(ctx.d.classProgressions?.length ?? (ctx.d.cls?1:0)):(ctx.d.eligibleArchetypes || []).length;add(effect,{[item.target]:count*(item.amount ?? 1)});}
       else for(const value of item.slot===undefined?spec.values[item.choice] || []:[spec.slots[item.choice]?.[item.slot]].filter(Boolean)){
         if(item.target.startsWith('proficiencies.'))proficiencies[item.target.slice('proficiencies.'.length)].push(value+(item.suffix || ''));
         else if(item.target==='weaponGroups')weaponGroups.push(value);
@@ -239,9 +251,15 @@
     }
     for(const field of spec.fields.filter(field=>field.grantSpell))for(const id of spec.values[field.key] || []){
       const entry=ctx.spells.find(entry=>globalThis.CharacterCasting.spellId(entry)===id),casting=field.grantSpell;if(!entry)continue;
-      const ability=casting.abilityChoice?spec.values[casting.abilityChoice]?.[0] || casting.ability:casting.abilityMaximum?casting.abilityMaximum.reduce((best,key)=>(ctx.d.abilities[key] || 0)>(ctx.d.abilities[best] || 0)?key:best):casting.ability || 'wis';
-      if(!ability)continue;
-      spells.push({id:'feat-spell:'+source.id+':'+field.key+':'+id,entryId:id,name:entry.name,prepared:true,classId:'',featSource:source.id,progressionMode:'level',castingAbility:ability,ruleCasting:{resource:casting.resource || 'manual'},notes:casting.notes || 'Granted by '+source.name+'. Use the granting rule’s costs and limits.'});
+      if(!condition(casting.when,source,ctx,spec.values))continue;
+      const skill=casting.skillChoice?spec.values[casting.skillChoice]?.[0]:'';
+      const ability=casting.skillChoice?'':casting.abilityChoice?spec.values[casting.abilityChoice]?.[0] || casting.ability:casting.abilityMaximum?casting.abilityMaximum.reduce((best,key)=>(ctx.d.abilities[key] || 0)>(ctx.d.abilities[best] || 0)?key:best):casting.ability || 'wis';
+      const resourceMap=casting.resourceByChoice,resourceKey=resourceMap && spec.values[resourceMap.choice]?.[0];
+      const resource=resourceMap?Object.hasOwn(resourceMap.resources,resourceKey)?resourceMap.resources[resourceKey]:undefined:casting.resource || 'manual';
+      if(casting.skillChoice?!Object.hasOwn(globalThis.RulesConfig.skillAbilities,skill):!ability)continue;
+      if(!resource)continue;
+      const ruleCasting={resource,...(casting.poolKinds?{poolKinds:clone(casting.poolKinds)}:{}),...(skill?{skill}:{}),...(casting.manualAlternative===true?{manualAlternative:true}:{})};
+      spells.push({id:'feat-spell:'+source.id+':'+field.key+':'+id,entryId:id,name:entry.name,prepared:true,classId:'',featSource:source.id,progressionMode:'level',castingAbility:ability,ruleCasting,notes:casting.notes || 'Granted by '+source.name+'. Use the granting rule’s costs and limits.'});
     }
     for(const item of definition.featGrants || [])if(condition(item.when,source,ctx,spec.values)){
       const count=item.count*(item.perChoice?(spec.values[item.perChoice.choice] || []).filter(id=>id===item.perChoice.includes).length:1);if(!count)continue;
@@ -249,7 +267,7 @@
       const options=ctx.catalog.filter(section=>section.key==='feats').flatMap(section=>(section.entries || []).map(entry=>({id:entryId(section,entry),name:entry.name,details:entry.details,automation:entry.automation}))).filter(entry=>!item.noAbilityIncrease || !globalThis.CharacterFeats.grantsAbility(entry)).map(entry=>({...entry,repeatLimit:globalThis.CharacterFeats.repeatLimit(entry)}));
       features.push({id,name:item.label || 'Bonus feat from '+source.name,parent:source.name,classId:source.classId,classLevel:source.classLevel,level:source.level || 1,requiredLevel:source.level || 1,details:'',grantedBy:source.id,choices:[{id:groupId,label:item.label || 'Bonus feat',kind:'feat',count,options}]});
     }
-    return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules};
+    return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,resources,actions,castingClassId};
   }
   function safeGrants(extraLists,grants,sources) {
     const graph=new Map(),edges=[...extraLists.map(item=>({item,target:item.targetSource || item.target?.slice(5)})),...grants.map(item=>({item,target:item.groupId}))];
