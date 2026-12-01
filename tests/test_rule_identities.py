@@ -120,6 +120,26 @@ class RuleIdentityTests(unittest.TestCase):
         declared = {row['id'] for key in ('entries', 'nodes') for row in sections.identities.document[key]}
         self.assertFalse(identity_nodes(metadata) - declared, 'every published nested choice needs a permanent identity')
 
+    def test_latest_mystic_spells_keep_authored_rules_with_registered_identities(self):
+        root = Path(__file__).resolve().parents[1]
+        sources = []
+        for level, name in ((2, 'Earth-claw'), (5, 'Soul strike')):
+            document = yaml.safe_load((root / f'data/draft-spells/lvl-{level}-mystic-spells.yaml').read_text(encoding='utf-8'))
+            sources.append(next(row for row in document['entries'] if row['name'] == name))
+        registry = yaml.safe_load((root / 'data/rule-identities.yaml').read_text(encoding='utf-8'))
+        locators = [['spells', row['group'], row['name']] for row in sources]
+        registry['entries'] = [row for row in registry['entries'] if row['at'] in locators]
+        registry['nodes'] = []
+        self.assertCountEqual([row['at'] for row in registry['entries']], locators)
+        sections, metadata = self.compile({'section': 'spells', 'entries': sources}, registry)
+        spells = {row['name']: row for section in sections if section['key'] == 'spells' for row in section['entries']}
+        for source in sources:
+            self.assertEqual(spells[source['name']]['details'], {key: value for key, value in source.items() if key not in ('name', 'group')})
+        earth = spells['Earth-claw']['entryId']
+        self.assertEqual(json.loads(earth)[:2], ['spells', 'id'])
+        self.assertEqual(metadata['identities']['aliases'][identity('spells', 'Mystic spells', 'Earth-claw')], earth)
+        self.assertEqual(spells['Soul strike']['entryId'], identity('spells', 'Mystic spells', 'Soul strike'))
+
     def test_duplicate_ids_and_ambiguous_aliases_are_rejected(self):
         source = {'section': 'feats', 'entries': [{'name': 'A'}, {'name': 'B'}]}
         a, b = identity('feats', '', 'A'), identity('feats', '', 'B')

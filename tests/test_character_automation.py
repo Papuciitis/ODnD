@@ -109,6 +109,54 @@ class AutomationSchemaTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate({"proficiencies": {"typo": ["New tool"]}})
 
+    def test_existing_picker_feat_grants_normalize_counts_and_validate_restrictions(self):
+        rule = self.validate({"grantsFeat": "2", "featRestriction": "no-ability-increase"})
+        self.assertEqual(rule["grantsFeat"], 2)
+        self.assertEqual(rule["featRestriction"], "no-ability-increase")
+        for data in ({"grantsFeat": 0}, {"grantsFeat": True}, {"grantsFeat": "1.5"},
+                     {"grantsFeat": 101}, {"featRestriction": "no-ability-increase"},
+                     {"grantsFeat": 1, "featRestriction": "unknown"},
+                     {"grantsFeat": 1, "prerequisites": {"level": 2}}):
+            with self.subTest(data=data), self.assertRaises(ValueError):
+                self.validate(data)
+
+    def test_existing_picker_feat_grants_compile_for_unregistered_features_and_options(self):
+        entry_id = '["races","","Unregistered ancestry"]'
+        def fixture(definition, option=False, group=False):
+            select = {"feature": "Unregistered trait"}
+            if option or group:
+                select["group"] = "Origin choices"
+            if option:
+                select["option"] = "Unregistered descendant"
+            entry = {"entryId": entry_id, "name": "Unregistered ancestry", "group": "", "details": {},
+                     "automationRules": [{"select": select, "mechanics": self.validate(definition)}]}
+            trait = {"id": "saved-trait", "name": "Unregistered trait", "choices": [
+                {"id": "saved-group", "label": "Origin choices", "options": [
+                    {"id": "saved-option", "name": "Unregistered descendant"}]}]}
+            metadata = {"classes": [], "archetypes": [], "races": [
+                {"entryId": entry_id, "traits": [trait]}]}
+            apply(metadata, [{"key": "races", "entries": [entry]}])
+            return metadata, trait, trait["choices"][0]["options"][0]
+        metadata, trait, _ = fixture({"grantsFeat": 2})
+        self.assertEqual(trait["grantsFeat"], 2)
+        self.assertEqual(trait["id"], "saved-trait")
+        self.assertNotIn("automationId", trait)
+        self.assertNotIn("saved-trait", metadata["automation"]["sources"])
+        metadata, _, option = fixture({"grantsFeat": 1, "featRestriction": "no-ability-increase"}, option=True)
+        self.assertEqual(option["grantsFeat"], 1)
+        self.assertEqual(option["featRestriction"], "no-ability-increase")
+        self.assertNotIn("automationId", option)
+        for args in (({"grantsFeat": 1}, False, True),
+                     ({"grantsFeat": 1, "featRestriction": "no-ability-increase"}, False, False)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                fixture(*args)
+
+    def test_existing_picker_feat_grants_cannot_target_catalog_feat_entries(self):
+        entry = {"name": "Unregistered feat", "group": "", "details": {},
+                 "automation": self.validate({"grantsFeat": 1})}
+        with self.assertRaisesRegex(ValueError, "feature or option"):
+            apply({"classes": [], "archetypes": [], "races": []}, [{"key": "feats", "entries": [entry]}])
+
 
 class MigratedAutomationTests(unittest.TestCase):
     @classmethod
@@ -151,6 +199,28 @@ class MigratedAutomationTests(unittest.TestCase):
         for name in ["Unregistered test feat", "Unregistered test background", "Unregistered test archetype"]:
             self.assertEqual(records[name]["status"], "declared")
             self.assertEqual(metadata["automation"]["sources"][records[name]["source"]]["effects"][0]["add"], {"hpFlat": 1})
+
+    def test_starting_feat_grants_are_declared_without_suppressing_legacy_effects(self):
+        expected = [("races", "Human", "Extra Feat", None),
+                    ("races", "Ginasi", "Ginasi lineage", "Distant descendant"),
+                    ("races", "Shadowling", "Shadowling origin", "Shadowling descendant"),
+                    ("classes", "Occultist", None, "Gain a feat that does not grant an increase to ability scores.")]
+        coverage = self.metadata["automation"]["coverage"]
+        for kind, owner_name, feature_name, option_name in expected:
+            owner = next(owner for owner in self.metadata[kind] if owner["name"] == owner_name)
+            features = owner.get("traits", owner.get("features", []))
+            if feature_name:
+                features = [feature for feature in features if feature["name"] == feature_name]
+            sources = [option for feature in features for group in feature["choices"]
+                       for option in group["options"] if option["name"] == option_name] if option_name else features
+            self.assertEqual(len(sources), 4 if owner_name == "Occultist" else 1)
+            for source in sources:
+                self.assertEqual(source["grantsFeat"], 1)
+                self.assertTrue(any(row["source"] == source["id"] and row["status"] == "declared" for row in coverage))
+                self.assertNotIn(source["id"], self.metadata["automation"]["sources"])
+                self.assertNotIn("automationId", source)
+                if owner_name == "Occultist":
+                    self.assertEqual(source["featRestriction"], "no-ability-increase")
 
 
 if __name__ == "__main__":

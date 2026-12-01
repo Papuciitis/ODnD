@@ -74,10 +74,14 @@
       const base=parentSlots?parentSlots.length:unit;
       const extra=(ctx.extraLists || []).filter(grant=>grant.targetSource===source.id && grant.targetChoice===choice.key || grant.target==='feat:'+source.id && choice.key==='upgrade');
       const field={...choice,baseCount:base,count:base+extra.length,options:clone(choice.options || [])};
-      if(choice.type==='ability')field.options=(choice.abilities || Object.keys(names)).map(id=>({id,name:names[id]}));
+      if(choice.type==='ability'){
+        const casting=choice.includeCastingAbilities?[...(ctx.d.classProgressions || []).filter(owner=>owner.cls.casting).flatMap(owner=>owner.cls.castingAbilities || []),...(ctx.knownSpellRows || []).filter(row=>row.featSource!==source.id).map(row=>row.castingAbility)]:[];
+        field.options=[...new Set([...(choice.abilities || Object.keys(names)),...casting])].filter(id=>names[id]).map(id=>({id,name:names[id]}));
+      }
       if(choice.type==='skill')field.options=Object.keys(globalThis.CharacterRules.skillAbilities).filter(name=>choice.rankBelow===undefined || (ctx.d.skillRanks[name] || 0)<choice.rankBelow || (saved[choice.key] || []).includes(name)).map(name=>({id:name,name}));
       if(choice.type==='spell'){
-        field.type='select';field.options=ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level===choice.level && choice.traditions.includes(info.tradition);}).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
+        const maximum=choice.maximumLevel==='casting'?Math.max(1,...(ctx.d.castings || [ctx.d.casting]).map(item=>item?.maxCastLevel || 0)):choice.maximumLevel ?? choice.level;
+        field.type='select';field.options=ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.level!==null && info.level>=choice.level && info.level<=maximum && choice.traditions.includes(info.tradition);}).map(entry=>({id:globalThis.CharacterCasting.spellId(entry),name:entry.name})).sort((a,b)=>a.name.localeCompare(b.name));
       }
       if(choice.type==='upgrade-target'){field.type='select';field.options=helpers.targets(ctx,source,choice.targetMode || 'upgrades',choice);}
       if(choice.type==='ability' || choice.type==='skill')field.type='select';
@@ -136,7 +140,9 @@
     }
     for(const field of spec.fields.filter(field=>field.grantSpell))for(const id of spec.values[field.key] || []){
       const entry=ctx.spells.find(entry=>globalThis.CharacterCasting.spellId(entry)===id),casting=field.grantSpell;if(!entry)continue;
-      spells.push({id:'feat-spell:'+source.id+':'+field.key+':'+id,entryId:id,name:entry.name,prepared:true,classId:'',featSource:source.id,progressionMode:'level',castingAbility:casting.ability || 'wis',ruleCasting:{resource:casting.resource || 'manual'},notes:casting.notes || 'Granted by '+source.name+'. Use the granting rule’s costs and limits.'});
+      const ability=casting.abilityChoice?spec.values[casting.abilityChoice]?.[0] || casting.ability:casting.abilityMaximum?casting.abilityMaximum.reduce((best,key)=>(ctx.d.abilities[key] || 0)>(ctx.d.abilities[best] || 0)?key:best):casting.ability || 'wis';
+      if(!ability)continue;
+      spells.push({id:'feat-spell:'+source.id+':'+field.key+':'+id,entryId:id,name:entry.name,prepared:true,classId:'',featSource:source.id,progressionMode:'level',castingAbility:ability,ruleCasting:{resource:casting.resource || 'manual'},notes:casting.notes || 'Granted by '+source.name+'. Use the granting rule’s costs and limits.'});
     }
     for(const item of definition.featGrants || [])if(condition(item.when,source,ctx,spec.values)){
       const count=item.count*(item.perChoice?(spec.values[item.perChoice.choice] || []).filter(id=>id===item.perChoice.includes).length:1);if(!count)continue;

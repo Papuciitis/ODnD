@@ -2,6 +2,159 @@
 # Choice keys and option IDs are persistent save identifiers; do not rename them.
 version: 1
 rules:
+- entry: [feats, '', Innate magic]
+  mechanics:
+    choices:
+    - key: ability
+      label: Ability score +1
+      type: ability
+      abilities: [int, wis, cha]
+    - key: casting-ability
+      label: Cantrip casting ability
+      type: ability
+      abilities: [int, wis, cha, con]
+    - key: learn-cantrip
+      label: Granted cantrip
+      type: spell
+      level: 0
+      traditions: [arcane, mystic, oath, occult]
+      grantSpell:
+        abilityChoice: casting-ability
+        resource: free
+    effects:
+    - target: abilities
+      choice: ability
+      amount: 1
+- entry: [feats, Character feats, Invoke dark powers]
+  mechanics:
+    choices:
+    - key: learn-cantrip
+      label: Granted cantrip
+      type: spell
+      level: 0
+      traditions: [arcane, mystic, oath, occult]
+      grantSpell:
+        ability: con
+        resource: manual
+        notes: Take 1 psychic damage when casting; this cannot be reduced to zero. The cantrip has no component cost.
+    effects:
+    - add:
+        hpFlat: -3
+    notes:
+    - Gain +2 on checks to consult forces beyond the mortal plane; apply this situational bonus manually.
+- entry: [feats, '', Veil-magic]
+  mechanics:
+    choices:
+    - key: learn-cantrip
+      label: Cantrip
+      type: spell
+      level: 0
+      traditions: [oath, mystic, arcane]
+      grantSpell:
+        abilityMaximum: [int, wis, cha]
+        resource: free
+    - key: learn-first
+      label: 1st-level spells
+      type: spell
+      count: 2
+      level: 1
+      traditions: [oath, mystic, arcane]
+      grantSpell:
+        abilityMaximum: [int, wis, cha]
+        resource: manual
+    - key: learn-third
+      label: 3rd-level spell
+      type: spell
+      level: 3
+      traditions: [oath, mystic, arcane]
+      grantSpell:
+        abilityMaximum: [int, wis, cha]
+        resource: manual
+    notes:
+    - Spend 1d3 HP per spell level and 1 rest die to cast a spell; resolve its casting level and costs from the source rule.
+- entry: [feats, '', Waeld-soul]
+  mechanics:
+    choices:
+    - key: learn-second
+      label: 2nd-level mystic or oath spells
+      type: spell
+      count: 2
+      level: 2
+      traditions: [mystic, oath]
+      grantSpell:
+        ability: wis
+        resource: restDice
+    notes:
+    - Alternatively spend 1 rest die and take 2 fatigue damage; resolve that alternative manually.
+- entry: [feats, '', Forbidden magic]
+  mechanics:
+    choices:
+    - key: casting-ability
+      label: Casting ability (defaults to Intelligence)
+      type: ability
+      abilities: [int]
+      includeCastingAbilities: true
+      optional: true
+    - key: learn-forbidden
+      label: Occult spell
+      type: spell
+      level: 1
+      maximumLevel: casting
+      traditions: [occult]
+      grantSpell:
+        ability: int
+        abilityChoice: casting-ability
+        resource: restDice
+    notes:
+    - Alternatively spend a spell slot as described in the granting rule; resolve that alternative manually.
+- entry: [races, '', Human]
+  feature: Extra Feat
+  mechanics:
+    grantsFeat: 1
+- entry: [races, '', Ginasi]
+  feature: Ginasi lineage
+  group: minitrait_list
+  option: Distant descendant
+  mechanics:
+    grantsFeat: 1
+- entry: [races, '', Shadowling]
+  feature: Shadowling origin
+  group: minitrait_list
+  option: Shadowling descendant
+  mechanics:
+    grantsFeat: 1
+- entry: [classes, Base class, Occultist]
+  feature: Mark & reward
+  level: 1
+  group: Reward
+  option: Gain a feat that does not grant an increase to ability scores.
+  mechanics:
+    grantsFeat: 1
+    featRestriction: no-ability-increase
+- entry: [classes, Base class, Occultist]
+  feature: Ability Score Improvement
+  level: 3
+  group: Extra Reward
+  option: Gain a feat that does not grant an increase to ability scores.
+  mechanics:
+    grantsFeat: 1
+    featRestriction: no-ability-increase
+- entry: [classes, Base class, Occultist]
+  feature: Ability Score Improvement
+  level: 7
+  group: Extra Reward
+  option: Gain a feat that does not grant an increase to ability scores.
+  mechanics:
+    grantsFeat: 1
+    featRestriction: no-ability-increase
+- entry: [classes, Base class, Occultist]
+  feature: Ability Score Improvement
+  level: 11
+  group: Extra Reward
+  option: Gain a feat that does not grant an increase to ability scores.
+  mechanics:
+    grantsFeat: 1
+    featRestriction: no-ability-increase
 - entry:
   - feats
   - ''

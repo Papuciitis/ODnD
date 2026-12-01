@@ -6,6 +6,8 @@ Reviewed all 156 current feats against the compiled Git rules. This is the imple
 
 ## Applied changes
 
+Starting feats and Occultist's restricted feat rewards now come from declarations while keeping their existing saved picker IDs. Innate magic, Invoke dark powers, Veil-magic, Waeld-soul and Forbidden magic declare their spell choices, casting abilities and supported costs. Veil-magic uses its printed highest mental ability; Forbidden magic defaults to Intelligence and offers its permitted casting alternatives. Manual cantrip costs remain manual, including Invoke dark powers' psychic damage.
+
 The builder stores choices per feat grant, applies supported ability/skill/proficiency, HP, rest-dice, save-slot, initiative, speed and casting-capacity changes, and expands the supported class-choice lists. Repeatable feats retain separate decisions and later-tier requirements. Removing a grant deactivates its effects without deleting its stored choices.
 
 Extra spell-list upgrades share the same pool as level-granted upgrades and obey each option's repeat limit. Explicit permanent class/feature upgrades can target known cantrips or hexes; temporary, ritual, equipment-bound and custom-effect changes remain conditional source rules.

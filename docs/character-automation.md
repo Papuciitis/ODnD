@@ -98,7 +98,11 @@ Use `perChoice` when taking the same upgrade twice should produce two follow-ups
     resource: manual
 ```
 
-The parent list must actually contain the `spell` option. `spell` choices filter by exact spell level (`0` for cantrips) and `arcane/mystic/oath/occult` tradition. `grantSpell` adds the chosen spell separately from the class learning budget. Its resource can be `manual`, `free`, or `restDice` (one die per spell level, with the existing manual alternative). Use `manual` for other costs, material damage, special limits or once-per-rest rules; those are not inferred.
+The parent list must actually contain the `spell` option. `spell` choices filter by exact spell level (`0` for cantrips) and `arcane/mystic/oath/occult` tradition. Add `maximumLevel: 3` for an inclusive range starting at `level`, or `maximumLevel: casting` for the current maximum casting level across active classes (retaining the existing level-one fallback when capacity is unspecified). Lowering capacity deactivates an out-of-range answer without deleting it.
+
+`grantSpell` adds the chosen spell separately from the class learning budget. Its resource can be `manual`, `free`, or `restDice` (one die per spell level, with the existing manual alternative). Explicit `manual` costs also apply to cantrips; they do not offer a free cast. Use `manual` for other costs, material damage, special limits or once-per-rest rules; those are not inferred.
+
+Casting abilities can use a fixed `ability: int`, `abilityMaximum: [int, wis, cha]` to select the highest effective score (ties follow the declared order), or `abilityChoice: casting-ability` to read a declared single ability choice. The referenced choice cannot expand through level counts, per-choice follow-ups or extra upgrades. Without a valid answer the spell is inactive, unless `ability` explicitly supplies a permitted default. An ability choice can set `includeCastingAbilities: true` to add active classes' declared casting abilities and separately granted spells' casting abilities to its base `abilities` list. A source's own granted spells cannot authorize its casting choices.
 
 ## Conditions and prerequisites
 
@@ -176,6 +180,10 @@ Feat grants use ordinary prerequisite-filtered feat selection. A granted feat ma
 Multiple copies of a repeatable feat within one grant retain separate answer records. Each copy checks its tier's requirements. The no-ability-increase restriction also recognizes ability bonuses on declared upgrade options; an explicit `abilityIncrease` flag can classify a more complex rule.
 
 Older duplicate feat copies within one picker shared a single answer record. The first normal slot keeps that ID; additional copies now request their own answers, since separate historical answers were never stored. Ordinary feat grants and the migrated upgrade fields retain their existing IDs.
+
+For an existing core feature or option whose historical feat picker must retain its identity, declare `grantsFeat: 1` in its mechanics. This positive integer supports counts through 100. An option can also declare `featRestriction: no-ability-increase`. These fields compile directly into the existing picker metadata; they do not create an extra runtime feature or suppress legacy passive effects. They cannot have source `prerequisites`; use runtime `featGrants` for conditional grants. Do not mix declarations targeting the same source, even through different selectors.
+
+Human Extra Feat, Ginasi Distant descendant, Shadowling descendant and all four Occultist feat rewards use these declarations. Innate magic, Invoke dark powers, Veil-magic, Waeld-soul and Forbidden magic now use complete spell declarations, preserving their historical choice keys and spell record IDs. Veil-magic follows its printed highest mental ability, and Forbidden magic defaults to Intelligence with its source-permitted casting alternatives.
 
 ## Save compatibility and validation
 

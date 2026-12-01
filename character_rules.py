@@ -555,16 +555,6 @@ def _compile_character_rules(sections):
                                      "status": str(details.get("status", "")), "notes": notes,
                                      "description": details.get("description", ""),
                                      "warnings": [] if explicit else ["No explicit starting level; using the parent's earliest archetype level. Review source status."]})
-    for race in result["races"]:
-        if race["name"] == "Human":
-            for trait in race["traits"]:
-                if trait["name"] == "Extra Feat":
-                    trait["grantsFeat"] = 1
-        for trait in race["traits"]:
-            for group in trait["choices"]:
-                for option in group["options"]:
-                    if (race["name"], option["name"]) in (("Ginasi", "Distant descendant"), ("Shadowling", "Shadowling descendant")):
-                        option["grantsFeat"] = 1
     result['spellProgressions'] = _spell_progressions(sections)
     for owner in result['classes'] + result['archetypes'] + result['races']:
         for feature in owner.get('features', owner.get('traits', [])):
@@ -574,14 +564,6 @@ def _compile_character_rules(sections):
                     option['levelNotes'] = _level_notes(option.get('ownDetails', option.get('details', '')))
     _extra_choice_grants(result)
     _upgrade_choice_links(result)
-    for owner in result['classes']:
-        if owner['name'] == 'Occultist':
-            for feature in owner['features']:
-                for group in feature['choices']:
-                    for option in group['options']:
-                        if option['name'] == 'Gain a feat that does not grant an increase to ability scores.':
-                            option['grantsFeat'] = 1
-                            option['featRestriction'] = 'no-ability-increase'
     from class_mechanics import resolve_modifiers
     resolve_modifiers(result)
     from character_automation import apply

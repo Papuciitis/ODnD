@@ -50,7 +50,7 @@
     'Extreme training':codes,'Hex casting':codes,'Lunge':physical,'Meta-break: Longer':codes,'Meta-break: More uses':codes,'Meta-break: Greater chance':codes,
     'Oathbound':codes,'Offensive magic':mental,'Second wind +':codes,'Seize the day':codes,'Wand training':['int','dex'],
     'Elven power':mental,'Extra cantrip upgrade':codes,'Great determination':codes,'Hand to hand combat':physical,'Heavy wielding':['str','con'],
-    'Innate magic':mental,'Mixed elemental descendant':codes,'High metabolism':['str','cha','con'],'Skilled':codes,'weapon proficiency':physical
+    'Mixed elemental descendant':codes,'High metabolism':['str','cha','con'],'Skilled':codes,'weapon proficiency':physical
   };
   const fixedAbilities={
     'Quick throw':{dex:1},'Trigger happy':{dex:1},'Scavenger':{int:1},'Improved cleave':{str:1},'Pilgrims cantrip':{wis:1},'Rapid reload':{dex:1},
@@ -230,13 +230,8 @@
     if(feat.name==='Occultist knowledge')add('occult-benefit','Additional benefit',[option('slot','+1 maximum occult slot'),...['int','cha'].map(code=>option(code,'+1 '+abilityNames[code]))]);
     if(feat.name==='Occult gnosis' && (ctx.c.build.featBenefits?.[feat.entryId] || []).includes('spell'))pickSpell('learn-gnosis','Granted 1st-level spell',1,['oath','arcane']);
     const max=Math.max(1,...(ctx.d.castings || [ctx.d.casting]).map(item=>item?.maxCastLevel || 0));
-    if(['Innate magic','Invoke dark powers'].includes(feat.name))pickSpell('learn-cantrip','Granted cantrip',0);
-    if(feat.name==='Innate magic')add('casting-ability','Cantrip casting ability',[...mental,'con'].map(code=>option(code,abilityNames[code])));
-    if(feat.name==='Veil-magic') {pickSpell('learn-cantrip','Cantrip',0,['oath','mystic','arcane']);pickSpell('learn-first','1st-level spells',1,['oath','mystic','arcane'],2);pickSpell('learn-third','3rd-level spell',3,['oath','mystic','arcane']);}
     if(feat.name==='Infernal magic')for(const level of [1,2,3])pickSpell('learn-'+level,'Occult spell, level '+level,level,['occult']);
-    if(feat.name==='Waeld-soul')pickSpell('learn-second','2nd-level mystic or oath spells',2,['mystic','oath'],2);
     if(feat.name==='Firbolg spiritsong') {add('song-mode','Spiritsong grant',[option('cantrip','Cantrip'),option('spell','1st-level spell')]);add('song-casting','Casting skill',[option('Performance','Performance'),option('Insight','Insight')]);if(get('song-mode'))pickSpell('learn-song','Spiritsong spell',get('song-mode')==='cantrip'?0:1,['oath','mystic','occult'],1,entry=>!/necromancy|damage/i.test(prose(entry.details)));}
-    if(feat.name==='Forbidden magic')add('learn-forbidden','Occult spell',ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return info.tradition==='occult' && info.level>0 && info.level<=max;}).map(entry=>option(idOf(entry),entry.name)));
     if(feat.name==='Latent power') {pickSpell('learn-cantrip','Mystic cantrip',0,['mystic']);add('learn-latent','Granted spell',ctx.spells.filter(entry=>{const info=globalThis.CharacterCasting.spellInfo(entry);return ['mystic','occult','arcane'].includes(info.tradition) && info.level>0 && info.level<=max;}).map(entry=>option(idOf(entry),entry.name)));add('casting-method','Casting method',[option('rest','One rest die per spell level'),option('fatigue','Fatigue per half spell level, rounded up'),option('psychic','d4 psychic damage per spell level (non-healing spell)')]);}
     if(/^More (?:oath|occult|mystic) spells known$/.test(feat.name)) {
       const tradition=feat.name.split(' ')[1],n=ctx.d.proficiency/2;
@@ -357,7 +352,7 @@
       if(value('ability'))effect.abilities={...effect.abilities,[value('ability')]:(effect.abilities?.[value('ability')] || 0)+1};
       const addSkills=(names,n=1)=>{effect.skillBonuses ||= {};for(const name of names)effect.skillBonuses[name]=(effect.skillBonuses[name] || 0)+n;};
       const addAbility=(key,n)=>{effect.abilities ||= {};effect.abilities[key]=(effect.abilities[key] || 0)+n;};
-      const hp={'Grit':4,'Guts of steel':6,'Lifeforce':7,'Tough':8,'Invoke dark powers':-3,'Moon-blood':-1};if(hp[feat.name])effect.hpFlat=hp[feat.name];
+      const hp={'Grit':4,'Guts of steel':6,'Lifeforce':7,'Tough':8,'Moon-blood':-1};if(hp[feat.name])effect.hpFlat=hp[feat.name];
       if(feat.name==='Battle scars')effect.hpFlat=Number(value('scars')) || 0;
       if(feat.name==='Grit') {effect.deathSaveSlots=1;effect.deathSaveBonus=2;}
       if(feat.name==='Lifeforce')effect.deathSaveSlots=1;
@@ -413,7 +408,7 @@
       }
       if(feat.parent==='Feature'){const entryId=value('learn-cantrip') || value('learn-hex'),profile=metadata.spellProgressions.find(profile=>profile.entryId===entryId),count=(spec.values['racial-upgrades'] || []).filter(key=>key==='own').length+(feat.name==='Outcast house descendant' && c.level>=2?1:0);if(profile && count)grants.push({groupId:profile.id,count,source:feat.id});}
       for(const field of spec.fields.filter(field=>field.key.startsWith('learn-') || field.key.startsWith('hex-')))for(const entryId of spec.values[field.key] || []) {
-        const entry=ctx.spells.find(entry=>idOf(entry)===entryId);if(entry)spells.push({id:(feat.name==='cryptic cyphers'?c.spells.find(row=>row.entryId===entryId && !row.classId && (!row.featSource || row.featSource===feat.id))?.id:'') || 'feat-spell:'+feat.id+':'+field.key+':'+entryId,entryId,name:entry.name,prepared:true,classId:'',featSource:feat.id,progressionMode:feat.name==='cryptic cyphers'?'cypher':'level',manualUpgrades:feat.name==='cryptic cyphers'?Math.min(5,Math.max(0,Math.floor((Number(value('insights'))-3)/3))):0,castingAbility:value('casting-ability') || (/^(?:bard|sorcerer):/.test(feat.choiceModel || '')?'cha':feat.name==='cryptic cyphers'?(ctx.d.castingAbility || 'int'):['Invoke dark powers','Occult birth'].includes(feat.name)?'con':feat.name==='Noble-line'?'cha':feat.name==='Arcane intuition'?mental.reduce((best,key)=>ctx.d.abilities[key]>ctx.d.abilities[best]?key:best,'int'):feat.name==='Infernal magic'?Object.keys(ctx.d.abilities).reduce((best,key)=>ctx.d.abilities[key]>ctx.d.abilities[best]?key:best,'int'):'wis'),notes:'Granted by '+feat.name+'. Use the granting rule’s costs, casting ability and limits.'});
+        const entry=ctx.spells.find(entry=>idOf(entry)===entryId);if(entry)spells.push({id:(feat.name==='cryptic cyphers'?c.spells.find(row=>row.entryId===entryId && !row.classId && (!row.featSource || row.featSource===feat.id))?.id:'') || 'feat-spell:'+feat.id+':'+field.key+':'+entryId,entryId,name:entry.name,prepared:true,classId:'',featSource:feat.id,progressionMode:feat.name==='cryptic cyphers'?'cypher':'level',manualUpgrades:feat.name==='cryptic cyphers'?Math.min(5,Math.max(0,Math.floor((Number(value('insights'))-3)/3))):0,castingAbility:value('casting-ability') || (/^(?:bard|sorcerer):/.test(feat.choiceModel || '')?'cha':feat.name==='cryptic cyphers'?(ctx.d.castingAbility || 'int'):feat.name==='Occult birth'?'con':feat.name==='Noble-line'?'cha':feat.name==='Arcane intuition'?mental.reduce((best,key)=>ctx.d.abilities[key]>ctx.d.abilities[best]?key:best,'int'):feat.name==='Infernal magic'?Object.keys(ctx.d.abilities).reduce((best,key)=>ctx.d.abilities[key]>ctx.d.abilities[best]?key:best,'int'):'wis'),notes:'Granted by '+feat.name+'. Use the granting rule’s costs, casting ability and limits.'});
       }
       training.push({source:feat.id,level:feat.level || 1,proficiencies:Object.fromEntries(Object.entries(proficiencies).map(([key,values])=>[key,values.slice(before.profs[key])])),weaponGroups:weaponGroups.slice(before.groups),removedSkills:removedSkills.slice(before.removed)});
       effects.push({effect,level:feat.level || 1,sourceFeat:feat.id,classId:feat.classId});

@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-01 - Declared feat grants and latest spell compatibility
+
+- Registered Earth-claw's permanent identity, fixing fresh builds after its addition and preserving the authored Earth-claw, Soul strike and Prone rules.
+- Moved ancestry starting feats and all four restricted Occultist feat rewards from named compiler branches into validated declarations, retaining saved pickers and nested answers.
+- Migrated Innate magic, Invoke dark powers, Veil-magic, Waeld-soul and Forbidden magic to complete spell declarations. Spell counts, traditions, costs and casting abilities now follow those declarations, including explicit manual cantrip costs.
+- Corrected Veil-magic's legacy Wisdom default to its printed highest mental ability and Forbidden magic's default to Intelligence with permitted alternatives. Other random HP/fatigue costs and conditional powers remain explicit manual actions.
+- Added save restoration, resource spending, declaration mutation and validation regressions. Duplicate source declarations and declaration-order-dependent feat exclusions are rejected or resolved consistently.
+
 ## 2026-12-01 - Permanent rule links and saved choices
 
 - Pinned existing entry, feature, choice and upgrade IDs without changing their saved values. Source renames/regrouping can retain these IDs through explicit identity bindings and aliases; strict validation rejects missing or ambiguous bindings.
