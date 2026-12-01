@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-01 - Class casting and training defined in YAML
+
+- Moved the six existing casting systems and all twelve base classes' reduced multiclass training into validated profiles. Slot and spell counts reference their current source tables; extending those tables updates supported casting levels.
+- Recurring Fighter, Alchemist and Bard choices now use declared rates and improvement features. Preparation, spellbook limits, save-ability floors, point-resource recovery and rest-dice costs use profile fields rather than class names.
+- Retained existing progression values, choice IDs, casting pool IDs and saved spending. Cleric's missing full-slot maximum and rolled/manual recovery remain explicit player decisions. Added an authoring guide for new classes using the supported models.
+
 ## 2026-12-01 - Shared passive rules and inherited equipment bonuses
 
 - Moved 137 supported passive sources and 34 simple feats to the existing YAML automation declarations. Fixed bonuses, supported ability/skill choices and repeat limits now follow those declarations while retaining saved choices. Mechanical summaries use the same calculated effects.

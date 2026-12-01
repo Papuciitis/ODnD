@@ -20,9 +20,11 @@ const row = (level, counts, extra = {}) => ({level, slots: counts.map((max, inde
 const leveled = (name, progression) => ({id: name.toLowerCase(), name, casting: {mode: 'leveled', tradition: name === 'Druid' ? 'mystic' : 'arcane', progression, recovery: [], warnings: []}});
 // Printed table values, rather than a shared standard-5e progression.
 const wizard = leveled('Wizard', [row(1, [1, 0, 0]), row(2, [2, 0, 0]), row(3, [2, 1, 0]), row(4, [3, 2, 0]), row(12, [5, 4, 4, 3, 3, 2])]);
+wizard.casting.preparationRequired = true;
+wizard.casting.saveAbilityMinimum = 0;
 wizard.casting.startingSpellbook = {base: 2, ability: 'int', spellLevel: 1, perAdditionalClassLevel: 1};
 const sorcerer = leveled('Sorcerer', [row(1, [2, 0, 0], {knownSpells: 2}), row(3, [3, 2, 0], {knownSpells: 6}), row(4, [3, 3, 1], {knownSpells: 8}), row(12, [3, 3, 3, 3, 3, 3], {knownSpells: 24})]);
-sorcerer.casting.pointResources = [{id: 'metamagic', name: 'Metamagic points', minLevel: 4, capacity: {ability: 'cha', proficiency: true}, recovery: [{name: 'Metamagic', details: 'Regain 1d4+1 spent MP each rest. All spent MP is regained every long rest.'}]}];
+sorcerer.casting.pointResources = [{id: 'metamagic', name: 'Metamagic points', minLevel: 4, restoreOn: 'long', capacity: {ability: 'cha', proficiency: true, effect: 'metamagicMaximum'}, recovery: [{name: 'Metamagic', details: 'Regain 1d4+1 spent MP each rest. All spent MP is regained every long rest.'}]}];
 const druid = leveled('Druid', [row(1, [1, 0, 0], {cantrips: 2, knownSpells: 2}), row(3, [2, 1, 0], {cantrips: 2, knownSpells: 7}), row(6, [3, 3, 2], {cantrips: 3, knownSpells: 15})]);
 druid.casting.recovery = [{name: 'Per-rest slot regain', details: 'Every rest, regain slots of a combined spell level equal to half your druid level, rounded up; choose the distribution.'}];
 const occultist = {id: 'occultist', name: 'Occultist', casting: {mode: 'occult', tradition: 'occult', progression: [row(1, [], {slotCount: 2, knownSpells: 2, cantrips: 1}), row(3, [], {slotCount: 3, knownSpells: 4, cantrips: 1}), row(5, [], {slotCount: 4, knownSpells: 6, cantrips: 2})], slotLevelRule: {basis: 'characterLevel', divisor: 2, rounding: 'up'}, modifiers: [{optionId: 'reward-slots', resource: 'occultSlots', amount: 2}], recovery: [{name: 'Occult slots', details: 'Occult slots are restored every long rest.'}], warnings: []}};
@@ -35,6 +37,79 @@ function derive(c, cls = wizard, context = {}) {
   return casting().derive(c, cls, {abilities: c.abilities, proficiency: state.proficiencyBonus(c.level), ...context});
 }
 const slot = (derived, level) => derived.pools.find(pool => pool.kind === 'slot' && pool.level === level);
+
+test('preparation follows the profile for a caster with an unregistered name',()=>{
+  const cls=plain(wizard);cls.id='archivist';cls.name='Unregistered archivist';cls.casting.preparationRequired=true;
+  const c=character(3),entry={name:'Test bolt',group:'Arcane spells',details:{lvl:1,effect:'Make a spell attack.'}};
+  const row={id:'known',entryId:casting().spellId(entry),name:entry.name,classId:cls.id,prepared:false};c.spells=[row];
+  const d={casting:derive(c,cls),cls};
+  assert.equal(casting().castOptions(c,d,entry,row).length,0);
+  row.prepared=true;
+  assert.ok(casting().castOptions(c,{casting:derive(c,cls),cls},entry,row).length);
+});
+
+test('declared formula bounds extend beyond twelve levels without changing the engine',()=>{
+  const cls=plain(occultist);cls.id='extended';cls.name='Unregistered extended caster';
+  cls.casting.maxLevel=20;cls.casting.maxLearnLevelRule={basis:'classLevel',divisor:2,rounding:'up'};
+  cls.casting.progression.push(row(20,[],{slotCount:10,knownSpells:20,cantrips:5}));
+  const d=derive(character(20),cls);
+  assert.equal(d.maxCastLevel,10);assert.equal(d.maxLearnLevel,10);
+  assert.equal(d.pools[0].level,10);
+});
+
+test('point-resource capacity effects and recovery follow declarations rather than resource names',()=>{
+  const cls=leveled('Unregistered focus caster',[row(1,[1])]);
+  cls.casting.pointResources=[{id:'insight',name:'Insight points',minLevel:1,capacity:{base:2,effect:'metamagicMaximum'},restoreOn:'short'}];
+  const c=character(),d=derive(c,cls,{effects:{metamagicMaximum:3}}),pool=d.pools.find(pool=>pool.kind==='points');
+  assert.equal(pool.max,5);
+  const spent=casting().change(c,d,pool.id,-2),spentView=derive(spent,cls,{effects:{metamagicMaximum:3}});
+  const rested=casting().rest(spent,spentView,'short');
+  assert.equal(derive(rested,cls,{effects:{metamagicMaximum:3}}).pools.find(pool=>pool.kind==='points').current,5);
+});
+
+test('rest-dice casting uses the declared cost coefficient for availability and spending',()=>{
+  const cls=plain(bard);cls.id='double-cost';cls.name='Unregistered rest caster';cls.casting.restDicePerLevel=2;
+  cls.casting.maxLearnLevelRule={basis:'classLevel',divisor:2,rounding:'up'};
+  const c=character(4,{restDice:{current:5,max:5}}),d=derive(c,cls,{restMaximum:5}),pool=d.pools[0];
+  assert.equal(d.costs.find(row=>row.level===2).amount,4);
+  const spent=casting().spend(c,d,pool.id,{level:2});assert.equal(spent.restDice.current,1);
+  const entry={name:'Test spell',group:'Arcane spells',details:{lvl:2}},known={id:'test',classId:cls.id,prepared:true};
+  const options=casting().castOptions(spent,{casting:derive(spent,cls,{restMaximum:5}),cls},entry,known);
+  assert.equal(options.length,1);assert.equal(options[0].available,false);
+  known.entryId=casting().spellId(entry);known.name=entry.name;c.spells=[known];
+  const cast=casting().castSpell(c,{casting:derive(c,cls,{restMaximum:5}),cls},[{key:'spells',entries:[entry]}],known.id,pool.id+':at:2');
+  assert.equal(cast.character.restDice.current,1);assert.equal(cast.cost,'Spent 4 rest dice');
+});
+
+test('spellbook starting levels and later allowances follow the profile for a new class',()=>{
+  const cls=leveled('Unregistered scribe',[row(3,[3,2,1])]);
+  cls.casting.startingSpellbook={base:2,ability:'int',spellLevel:2,perAdditionalClassLevel:2};
+  const c=character(3),entries=Array.from({length:5},(_,i)=>({name:'High spell '+i,group:'Arcane spells',details:{lvl:3}}));
+  const second={name:'Starting spell',group:'Arcane spells',details:{lvl:2}},catalog=[{key:'spells',entries:[...entries,second]}];
+  c.spells=entries.slice(0,3).map((entry,i)=>({id:'s'+i,entryId:casting().spellId(entry),name:entry.name,classId:cls.id}));
+  let d={casting:derive(c,cls),cls};
+  assert.equal(casting().spellLearningError(c,d,catalog,entries[3]),'');
+  c.spells.push({id:'s3',entryId:casting().spellId(entries[3]),name:entries[3].name,classId:cls.id});
+  d={casting:derive(c,cls),cls};
+  assert.match(casting().spellLearningError(c,d,catalog,entries[4]),/starting Unregistered scribe spellbook choices must be level 2/);
+  assert.equal(casting().spellLearningError(c,d,catalog,second),'');
+});
+
+test('save-ability floors follow the selected casting profile and exempt separately granted spells',()=>{
+  const cls=leveled('Unregistered careful caster',[row(1,[1])]);cls.casting.saveAbilityMinimum=0;
+  const d={casting:derive(character(),cls),cls};
+  assert.equal(casting().spellSaveModifier(d,{classId:cls.id},-2),0);
+  assert.equal(casting().spellSaveModifier(d,{classId:cls.id,featSource:'grant'},-2),-2);
+  cls.casting.saveAbilityMinimum=-1;
+  assert.equal(casting().spellSaveModifier({casting:derive(character(),cls),cls},{classId:cls.id},-2),-1);
+});
+
+test('a shared slot pool can explicitly retain manual recovery',()=>{
+  const cls=plain(occultist);cls.casting.restoreOn=null;
+  const c=character(3),d=derive(c,cls),spent=casting().spend(c,d,d.pools[0].id);
+  const rested=casting().rest(spent,derive(spent,cls),'long');
+  assert.equal(derive(rested,cls).pools[0].current,2);
+});
 
 test('Wizard, Sorcerer and Druid capacities use their distinct printed level rows', () => {
   const c = character(3);

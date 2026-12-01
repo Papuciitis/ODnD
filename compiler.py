@@ -256,6 +256,7 @@ def compile_data(data_dir: Path) -> list[dict]:
     geomancy_snapshots = []
     geomancy_decisions = None
     automation_document = None
+    class_document = None
     files = sorted(path for path in data_dir.rglob("*")
                    if path.is_file() and path.suffix.lower() in (".yml", ".yaml"))
     if not files:
@@ -268,6 +269,11 @@ def compile_data(data_dir: Path) -> list[dict]:
                 if data is None:
                     raise ValueError("character automation must not be empty")
                 automation_document = data
+                continue
+            if path == "character-classes.yaml":
+                if data is None:
+                    raise ValueError("class profiles must not be empty")
+                class_document = data
                 continue
             if path.startswith(SNAPSHOT_DIRECTORY):
                 geomancy_snapshots.append((path, data))
@@ -319,5 +325,7 @@ def compile_data(data_dir: Path) -> list[dict]:
     apply_monster_reference_names(sections)
     from character_automation import attach
     attach(sections, automation_document)
+    from class_mechanics import attach as attach_class_profiles
+    attach_class_profiles(sections, class_document)
     resolve_review_builders(sections)
     return list(sections.values())

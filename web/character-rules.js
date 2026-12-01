@@ -58,14 +58,11 @@
       const race = enabled ? races.find(r=>r.id===build.raceId) : null;
       const cls = enabled ? classes.find(r=>r.id===build.classId) : null;
       const classProgressions=enabled?State.classLevels(c).map(row=>({...row,cls:classes.find(item=>item.id===row.id)})).filter(row=>row.cls):[];
-      const secondaryTraining={
-        Alchemist:{armor:'light armor, medium armor, shields',tools:"thieves' tools, tinker's tools"},Occultist:{armor:'light armor',weapons:'simple weapons'},
-        Barbarian:{armor:'shields',weapons:'simple weapons, martial weapons'},Bard:{armor:'light armor',skills:1,instrument:true},
-        Cleric:{armor:'light armor, medium armor, shields'},Druid:{armor:'light armor, medium armor, shields'},
-        Fighter:{armor:'light armor, medium armor, shields',weapons:'simple weapons, martial weapons'},Monk:{weapons:'simple weapons, shortswords'},
-        Ranger:{armor:'light armor, medium armor, shields',weapons:'simple weapons, martial weapons',skills:1},Rogue:{armor:'light armor',tools:"thieves' tools",skills:1},Sorcerer:{},Wizard:{}
-      };
-      for(const owner of classProgressions){const base=secondaryTraining[owner.cls.name];owner.training=owner.id===cls?.id?{proficiencies:owner.cls.proficiencies,skillChoice:owner.cls.skillChoice}:base?{proficiencies:{armor:base.armor || '',weapons:base.weapons || '',tools:[base.tools,base.instrument?build.classTools?.[owner.id]:''].filter(Boolean).join('; ')},skillChoice:base.skills?{count:base.skills,options:base.instrument?Object.keys(skillAbilities):owner.cls.skillChoice?.options || []}:null,instrument:!!base.instrument}:null;}
+      for(const owner of classProgressions){
+        const base=owner.cls.multiclassTraining;
+        const skills=base?.skillOptions==='all'?Object.keys(skillAbilities):Array.isArray(base?.skillOptions)?base.skillOptions:owner.cls.skillChoice?.options || [];
+        owner.training=owner.id===cls?.id?{proficiencies:owner.cls.proficiencies,skillChoice:owner.cls.skillChoice}:base?{proficiencies:{armor:base.armor || '',weapons:base.weapons || '',tools:[base.tools,base.instrument?build.classTools?.[owner.id]:''].filter(Boolean).join('; ')},skillChoice:base.skills?{count:base.skills,options:skills}:null,instrument:!!base.instrument}:null;
+      }
       const trainingClasses=classProgressions.filter(row=>row.training);
       const background = enabled ? catalogOptions('backgrounds').find(item=>item.id===build.backgroundId) : null;
       const abilities = {...c.abilities}, abilityBonuses = Object.fromEntries(codes.map(k=>[k,0]));

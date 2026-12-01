@@ -31,9 +31,9 @@
     return {...pool, spent, current: pool.max === null ? null : exhausted ? 0 : Math.max(0, pool.max - spent)};
   }
 
-  function levelBy(rule, character, classLevel) {
+  function levelBy(rule, character, classLevel, maximum = 12) {
     if (!rule) return null;
-    const level = Math.min(12, rule.basis === "classLevel" ? classLevel : character.level);
+    const level = Math.min(maximum, rule.basis === "classLevel" ? classLevel : character.level);
     const quotient = level / (rule.divisor || 1);
     return Math.max(rule.minimum ?? 0, rule.rounding === "down" ? Math.floor(quotient) : Math.ceil(quotient));
   }
@@ -63,7 +63,7 @@
       return result;
     }
     if (classLevel > progression.at(-1).level) result.warnings.push("Casting progression is supplied only through level " + progression.at(-1).level + "; the last supported capacity is shown.");
-    if (character.level > 12 && (profile.slotLevelRule || profile.maxCastLevelRule)) result.warnings.push("Varis casting-level rules are supported only through character level 12.");
+    if (character.level > (profile.maxLevel ?? 12) && (profile.slotLevelRule || profile.maxCastLevelRule)) result.warnings.push("Casting-level rules are supported only through character level "+(profile.maxLevel ?? 12)+".");
     result.knownSpells = row.knownSpells==null?null:row.knownSpells+finite(context.effects?.knownSpells);
     result.cantrips = row.cantrips ?? null;
     const scores = context.abilities || character.abilities || {};
@@ -79,6 +79,7 @@
       else if (["occultSlots", "fullSlots", "eachSlotLevel"].includes(modifier.resource)) additions[modifier.resource] += finite(modifier.amount);
     }
     const prefix = "class:" + cls.id;
+    const restoreOn=Object.hasOwn(profile,'restoreOn')?profile.restoreOn:['occult','full'].includes(profile.mode)?'long':null;
     const addPool = pool => result.pools.push(livePool(character, pool));
     if (profile.mode === "leveled") {
       const counts = new Map((row.slots || []).map(slot => [slot.level, slot.max]));
@@ -86,29 +87,30 @@
       for (const [level, base] of [...counts].sort((a, b) => a[0] - b[0])) {
         const max = Math.max(0, base + (base > 0 ? additions.eachSlotLevel : 0) + finite(additions.slots[level]));
         if (!max) continue;
-        addPool({id: prefix + ":slot:" + level, label: "Level " + level + " slots", kind: "slot", level, max, recoverOn: null});
+        addPool({id: prefix + ":slot:" + level, label: "Level " + level + " slots", kind: "slot", level, max, recoverOn: restoreOn});
       }
       result.maxCastLevel = Math.max(0, ...result.pools.map(pool => pool.level));
     } else if (profile.mode === "occult") {
-      const level = levelBy(profile.slotLevelRule, character, classLevel);
+      const level = levelBy(profile.slotLevelRule, character, classLevel, profile.maxLevel);
       result.maxCastLevel = level;
       addPool({id: prefix + ":occult", label: "Occult slots", kind: "occult", level,
-        max: Math.max(0, finite(row.slotCount) + additions.occultSlots), recoverOn: "long"});
+        max: Math.max(0, finite(row.slotCount) + additions.occultSlots), recoverOn: restoreOn});
     } else if (profile.mode === "full") {
-      const level = stored.maxSlotLevel ?? levelBy(profile.maxCastLevelRule, character, classLevel);
+      const level = stored.maxSlotLevel ?? levelBy(profile.maxCastLevelRule, character, classLevel, profile.maxLevel);
       if (level !== null) { whole(level, "Maximum slot level", 1); if (level > 20) throw new Error("Maximum slot level cannot exceed 20."); }
       result.maxCastLevel = level;
-      if (level === null) result.warnings.push("Set the maximum Cleric slot level from your table before spending its individual slots; this progression does not specify that level.");
+      if (level === null) result.warnings.push("Set the maximum full-slot level from your table before spending its individual slots; this progression does not specify that level.");
       const count = Math.max(0, finite(row.slotCount) + additions.fullSlots);
       for (let index = 1; index <= count; index++) addPool({id: prefix + ":full:" + index,
-        label: "Full slot " + index, kind: "full", level, max: level, recoverOn: "long"});
+        label: "Full slot " + index, kind: "full", level, max: level, recoverOn: restoreOn});
     } else {
-      result.maxCastLevel = levelBy(profile.maxCastLevelRule, character, classLevel);
-      result.costs = Array.from({length: result.maxCastLevel || 0}, (_, index) => ({level: index + 1, resource: "restDice", amount: index + 1}));
+      result.maxCastLevel = levelBy(profile.maxCastLevelRule, character, classLevel, profile.maxLevel);
+      const costPerLevel=profile.restDicePerLevel ?? 1;
+      result.costs = Array.from({length: result.maxCastLevel || 0}, (_, index) => ({level: index + 1, resource: "restDice", amount: (index + 1)*costPerLevel}));
       addPool({id: prefix + ":rest-dice", label: "Talent casting · rest dice", kind: "rest-dice", level: result.maxCastLevel,
-        max: context.restMaximum ?? character.restDice?.max ?? 0, current: character.restDice?.current || 0, recoverOn: null});
+        max: context.restMaximum ?? character.restDice?.max ?? 0, current: character.restDice?.current || 0, recoverOn: null,costPerLevel});
     }
-    result.maxLearnLevel = profile.maxLearnLevelRule ? levelBy(profile.maxLearnLevelRule, character, classLevel)
+    result.maxLearnLevel = profile.maxLearnLevelRule ? levelBy(profile.maxLearnLevelRule, character, classLevel, profile.maxLevel)
       : profile.tradition === 'any' ? stored.maxLearnLevel ?? null : result.maxCastLevel;
     const book = profile.startingSpellbook;
     if (book) result.spellbookCount = Math.max(0, book.base + abilityModifier(scores[book.ability]) + finite(book.perAdditionalClassLevel) * Math.max(0, Math.min(classLevel, progression.at(-1).level) - 1));
@@ -116,9 +118,9 @@
       if (classLevel < (resource.minLevel || 1)) continue;
       const capacity = resource.capacity || {};
       const max = Math.max(0, finite(capacity.base) + (capacity.ability ? abilityModifier(scores[capacity.ability]) : 0)
-        + (resource.id==='metamagic'?finite(effects.metamagicMaximum):0) + (capacity.proficiency ? context.proficiency ?? 2 + Math.floor((character.level - 1) / 3) : 0));
+        + finite(effects[capacity.effect]) + (capacity.proficiency ? context.proficiency ?? 2 + Math.floor((character.level - 1) / 3) : 0));
       addPool({id: prefix + ":points:" + resource.id, label: resource.name, kind: "points", level: null, max,
-        recoverOn: resource.restoreOn || (cls.name === "Sorcerer" && resource.id === "metamagic" ? "long" : null)});
+        recoverOn: resource.restoreOn ?? null});
       result.recovery.push(...clone(resource.recovery || []));
     }
     result.warnings = [...new Set(result.warnings)];
@@ -216,7 +218,7 @@
       }
       return change(character, derived, poolId, -level);
     }
-    return change(character, derived, poolId, pool.kind === "rest-dice" ? -level : -1);
+    return change(character, derived, poolId, pool.kind === "rest-dice" ? -level*(pool.costPerLevel ?? 1) : -1);
   }
 
   function rest(character, derived, kind) {
@@ -254,7 +256,7 @@
     if(profile.tradition!=='any' && info.tradition!==profile.tradition) return {allowed:false,reason:`Your class uses the ${profile.tradition} spell list.`,info};
     if(info.cantrip) return {allowed:!!casting.cantrips,reason:casting.cantrips?'':'This class grants no cantrips in its base progression.',info};
     const maximum=casting.maxLearnLevel ?? (profile.tradition==='any' ? character.build?.casting?.maxLearnLevel ?? null : casting.maxCastLevel);
-    if(maximum===null) return {allowed:false,reason:profile.mode==='full'?'Set the full-slot level from your table.':'Set the Bard spell-learning level from your table.',info};
+    if(maximum===null) return {allowed:false,reason:profile.mode==='full'?'Set the full-slot level from your table.':"Set this class's spell-learning level from your table.",info};
     return {allowed:info.level<=maximum,reason:info.level>maximum?`The maximum spell level you can learn is ${maximum}.`:'',info};
   }
 
@@ -271,7 +273,7 @@
       if(spells.length<limit) warnings.push(`Choose ${limit-spells.length} more ${casting.spellbookCount!==null?'spellbook spells':'spells'}.`);
       if(cantrips.length<(casting.cantrips || 0)) warnings.push(`Choose ${casting.cantrips-cantrips.length} more cantrips.`);
       if(spells.length>limit && !casting.spellbookCount) warnings.push('More spells are recorded than the base class grants. Check feature-granted spells.');
-      if(profile.tradition==='any' && casting.maxLearnLevel==null && character.build?.casting?.maxLearnLevel==null) warnings.push('Set the Bard spell-learning level; the source does not say how to round half Bard level.');
+      if(profile.tradition==='any' && casting.maxLearnLevel==null && character.build?.casting?.maxLearnLevel==null) warnings.push("Set this class's spell-learning level; no learning-level formula is supplied.");
       if(profile.mode==='full' && casting.maxCastLevel===null) warnings.push('Set the full-slot level from your table before choosing levelled spells.');
     }
     return {eligible,chosen,spells,cantrips,spellLimit:limit,cantripLimit:casting?.cantrips || 0,warnings};
@@ -283,9 +285,11 @@
     if(!access.allowed)return access.reason;
     const selection=spellSelection(character,derived,catalog);
     if(access.info.cantrip?selection.cantrips.length>=selection.cantripLimit:selection.spells.length>=selection.spellLimit)return 'The base class selection allowance is full.';
-    if(derived.casting.spellbookCount!==null && access.info.level>1) {
-      const laterSpells=selection.spells.filter(row=>spellInfo(selection.eligible.find(entry=>spellId(entry)===row.entryId)).level>1).length;
-      if(laterSpells>=Math.min(12,derived.casting.classLevel ?? character.level)-1)return 'The starting Wizard spellbook choices must be level 1; later class levels grant one additional spell each.';
+    const book=derived.casting.profile.startingSpellbook;
+    if(book && access.info.level>book.spellLevel) {
+      const laterSpells=selection.spells.filter(row=>spellInfo(selection.eligible.find(entry=>spellId(entry)===row.entryId)).level>book.spellLevel).length;
+      const allowance=(book.perAdditionalClassLevel || 0)*Math.max(0,Math.min(derived.casting.profile.maxLevel ?? 12,derived.casting.classLevel ?? character.level)-1);
+      if(laterSpells>=allowance)return 'The starting '+derived.casting.className+' spellbook choices must be level '+book.spellLevel+'; later class levels grant '+book.perAdditionalClassLevel+' additional spells each.';
     }
     return '';
   }
@@ -298,6 +302,13 @@
   function spellAbility(derived,row) {
     const view=classView(derived,row?.classId || derived.casting?.classId);
     return row?.castingAbility || derived.castingAbilityOverride || view.castingClass?.castingAbilities?.[0] || derived.castingAbility;
+  }
+  function spellSaveModifier(derived,row,modifier) {
+    const minimum=classView(derived,row?.classId).casting?.profile?.saveAbilityMinimum;
+    return !row?.featSource && minimum!=null?Math.max(minimum,modifier):modifier;
+  }
+  function requiresPreparation(derived,row) {
+    return !row?.featSource && !!classView(derived,row?.classId).casting?.profile?.preparationRequired;
   }
 
   function castOptions(character, derived, entry, row) {
@@ -316,7 +327,7 @@
       if(!['Occult gnosis'].includes(feat.name)){const options=[manual];if(['Forbidden magic','Infernal magic','Waeld-soul','Arcane insight'].includes(feat.name))options.unshift({id:'feat:rest',poolId:'feat:rest',level:info.level,available:character.restDice.current>=info.level,label:info.level+' rest dice — '+feat.name});return options;}
     }
     if(row?.classId && (row.classId!==casting?.classId || !spellAccess(character,derived,entry).allowed)) return [];
-    if(casting?.className==='Wizard' && !info.cantrip && !row?.prepared) return [];
+    if(requiresPreparation(derived,row) && !info.cantrip && !row?.prepared) return [];
     if(info.cantrip && !entry.details?.cost) return [{id:'free',poolId:'free',level:0,available:true,label:'Cantrip — no slot'}];
     if(info.level===null || info.level===0) return [];
     const options=[];
@@ -324,8 +335,11 @@
       if(pool.kind==='slot' || pool.kind==='occult') {
         if(pool.level>=info.level) options.push({id:pool.id,poolId:pool.id,level:pool.level,available:pool.current>0,label:`Level ${pool.level} — ${pool.current} ${pool.kind==='occult'?'occult ':''}slots left`});
       } else if(['full','rest-dice'].includes(pool.kind) && pool.level!==null) {
-        for(let level=info.level;level<=Math.min(20,pool.level);level++) options.push({id:pool.id+':at:'+level,poolId:pool.id,level,available:pool.current>=level,
-          label:`Level ${level} — ${pool.kind==='full'?pool.label+' ('+pool.current+' levels left)':level+' rest '+(level===1?'die':'dice')+' ('+pool.current+' left)'}`});
+        for(let level=info.level;level<=Math.min(20,pool.level);level++) {
+          const amount=level*(pool.kind==='rest-dice'?pool.costPerLevel ?? 1:1);
+          options.push({id:pool.id+':at:'+level,poolId:pool.id,level,available:pool.current>=amount,
+            label:`Level ${level} - ${pool.kind==='full'?pool.label+' ('+pool.current+' levels left)':amount+' rest '+(amount===1?'die':'dice')+' ('+pool.current+' left)'}`});
+        }
       }
     }
     else for(const slot of character.spellSlots) if(slot.level>=info.level) options.push({id:'manual:'+slot.level,poolId:'manual:'+slot.level,level:slot.level,available:slot.current>0,label:`Level ${slot.level} — ${slot.current} manual slots left`});
@@ -348,9 +362,10 @@
     else if(option.poolId!=='free' && option.poolId!=='feat:manual') result=spend(character,derived.casting,option.poolId,{level:option.level});
     if(result.restDice.pools?.length)globalThis.CharacterState.syncRestDice(result,result.restDice.pools);
     const pool=derived?.casting?.pools.find(pool=>pool.id===option.poolId);
-    const cost=option.poolId==='feat:manual'?'Resolve the granting rule’s costs and limits':option.poolId==='feat:rest'?'Spent '+option.level+' rest dice; apply any additional feat costs':option.poolId==='free'?'No spell slot spent':pool?.kind==='rest-dice'?`Spent ${option.level} rest ${option.level===1?'die':'dice'}`:pool?.kind==='full'?`Spent ${option.level} levels from ${pool.label}`:`Spent one level ${option.level} ${option.poolId.startsWith('manual:')?'manual ':pool?.kind==='occult'?'occult ':''}slot`;
+    const amount=option.level*(pool?.costPerLevel ?? 1);
+    const cost=option.poolId==='feat:manual'?'Resolve the granting rule’s costs and limits':option.poolId==='feat:rest'?'Spent '+option.level+' rest dice; apply any additional feat costs':option.poolId==='free'?'No spell slot spent':pool?.kind==='rest-dice'?`Spent ${amount} rest ${amount===1?'die':'dice'}`:pool?.kind==='full'?`Spent ${option.level} levels from ${pool.label}`:`Spent one level ${option.level} ${option.poolId.startsWith('manual:')?'manual ':pool?.kind==='occult'?'occult ':''}slot`;
     return {character:result,name:entry.name,level:option.level,cost,entry};
   }
 
-  globalThis.CharacterCasting = Object.freeze({derive, reconcile, activate, change, spend, rest, spellId, spellInfo, spellAccess, spellSelection, spellLearningError, castOptions, castSpell, classView, spellAbility});
+  globalThis.CharacterCasting = Object.freeze({derive, reconcile, activate, change, spend, rest, spellId, spellInfo, spellAccess, spellSelection, spellLearningError, castOptions, castSpell, classView, spellAbility,spellSaveModifier,requiresPreparation});
 })();

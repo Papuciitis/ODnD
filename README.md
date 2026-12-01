@@ -4,6 +4,8 @@ A rules reference and editable character sheet for the Varis DnD table. One YAML
 
 New character choices, upgrade trees, prerequisites, follow-ups, grants and supported effects can be authored in YAML. See [Authoring character automation](docs/character-automation.md) for the schema, save identifiers, validation and remaining manual mechanics.
 
+Class casting profiles, recurring choice counts and reduced multiclass training are also declared in YAML. See [Authoring class mechanics](docs/character-class-profiles.md); referenced slot and spell-count tables feed both the builder and saved sheet.
+
 ## Open locally on Windows
 
 Double-click **Open-Vara-DnD.cmd** in the repository folder. It builds the site and opens `site/character.html` in your default browser, preserving the existing local page location and its saves. Use **Rules compendium** in the sheet to read the rules, or open `site/index.html` directly. Keep the generated folders together. Run the launcher again after editing source files, then refresh any other open tabs.
@@ -27,7 +29,7 @@ The tracked sources are `data/` for the rules, `web/` for the interface, and `bu
 ## How rules reach the pages
 
 1. **YAML:** `data/` holds the authoritative rule text, tables, creature references, and summon links.
-2. **Compiler:** `compiler.py` validates and combines the collections. `character_rules.py` derives builder metadata from that same catalog; supported passive effects are maintained in `web/character-effects.js`.
+2. **Compiler:** `compiler.py` validates and combines the collections. `character_rules.py` derives builder metadata from that same catalog; `character_automation.py` and `class_mechanics.py` validate declarations and resolve their source entries, choices and tables.
 3. **Build:** `build.py` writes `site/data/catalog-manifest.json`, a versioned JSON file for each section, and a separate builder metadata JSON file. Styles, scripts, and JSON payloads have content hashes in their filenames.
 4. **Reader and builder:** the hosted reader requests a section when it is needed; **Search all rules** loads the full catalog. The character sheet loads its builder metadata separately. Direct disk use of the root pages loads the generated portable catalog script, which supplies the same catalog and metadata. The optional standalone pages embed the catalog, metadata, styles, and scripts.
 

@@ -10,6 +10,26 @@ function setup(pairs){
 function archetype(h,className,slot=0){const cls=h.cls(className),level=cls.archetypeLevels[slot],entry=metadata.archetypes.find(item=>item.className===className && item.minLevel<=level && item.features.length);assert.ok(entry,className+' archetype');const choices=cls.id===h.c.build.classId?h.c.build.archetypes:(h.c.build.classArchetypes[cls.id] ||= []);while(choices.length<=slot)choices.push('');choices[slot]=entry.id;return entry;}
 function spell(h,className,level=1){const cls=h.cls(className),entry=catalog.find(section=>section.key==='spells').entries.find(item=>h.Casting.spellInfo(item).tradition===cls.casting.tradition && h.Casting.spellInfo(item).level===level),row={id:className+'-spell',entryId:h.Casting.spellId(entry),name:entry.name,prepared:true,classId:cls.id};h.c.spells.push(row);return {entry,row};}
 
+test('an unregistered secondary class follows its declared training and skill options',()=>{
+ const name='Unregistered naturalist',id=JSON.stringify(['classes','Base class',name]);
+ const declared={id,entryId:id,name,hitDie:'d8',saves:['str'],features:[],progression:[],archetypeLevels:[],
+  proficiencies:{armor:'heavy armor',weapons:'martial weapons',tools:''},skillChoice:{count:2,options:['Arcana','Nature']},
+  multiclassTraining:{armor:'light armor',skills:1,skillOptions:['Nature']}};
+ metadata.classes.push(declared);
+ try{
+  const h=setup([['Wizard',3],[name,1]]);h.c.build.classSkills[id]=['Nature','Arcana'];let d=h.rules.derive(h.c);
+  assert.equal(d.skillRanks.Nature,1);assert.equal(d.skillRanks.Arcana || 0,0);
+  assert.equal(d.saves.str,false);assert.equal(d.saves.int,true);
+  assert.match(d.proficiencies.armor,/light armor/);assert.doesNotMatch(d.proficiencies.armor,/heavy armor/);
+  declared.multiclassTraining={weapons:'simple weapons',skills:1,skillOptions:['Arcana']};
+  const changed=setup([['Wizard',3],[name,1]]);changed.c.build.classSkills[id]=['Arcana'];d=changed.rules.derive(changed.c);
+  assert.equal(d.skillRanks.Arcana,1);assert.match(d.proficiencies.weapons,/simple weapons/);
+  assert.doesNotMatch(d.proficiencies.armor,/light armor|heavy armor/);
+  const first=setup([[name,1]]).rules.derive(setup([[name,1]]).c);
+  assert.equal(first.saves.str,true);assert.match(first.proficiencies.armor,/heavy armor/);
+ }finally{metadata.classes.pop();}
+});
+
 test('multiclass features, choice counts and archetypes use each class level',()=>{
  const h=setup([['Bard',5],['Fighter',4]]),bard=archetype(h,'Bard'),fighter=archetype(h,'Fighter'),d=h.rules.derive(h.c);assert.equal(d.classProgressions.length,2);assert.ok(d.eligibleArchetypes.some(item=>item.id===bard.id));assert.ok(d.eligibleArchetypes.some(item=>item.id===fighter.id));
  for(const owner of d.classProgressions){for(const feature of d.features.filter(item=>item.classId===owner.id))assert.ok((feature.level || 1)<=owner.level,feature.name);const solo=setup([[owner.cls.name,owner.level]]).rules.derive(setup([[owner.cls.name,owner.level]]).c);for(const group of solo.choices.filter(item=>item.parent===owner.cls.name && item.kind!=='feat'))assert.equal(d.choices.find(item=>item.id===group.id)?.count,group.count,group.featureName);}

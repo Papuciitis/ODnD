@@ -334,7 +334,8 @@ class CharacterRulesTests(unittest.TestCase):
         points = casting["pointResources"]
         self.assertEqual(len(points), 1)
         self.assertEqual((points[0]["id"], points[0]["minLevel"], points[0]["capacity"]),
-                         ("metamagic", 4, {"ability": "cha", "proficiency": True}))
+                         ("metamagic", 4, {"ability": "cha", "proficiency": True, "effect": "metamagicMaximum"}))
+        self.assertEqual(points[0]["restoreOn"], "long")
         self.assertIn("1d4+1", points[0]["recovery"][0]["details"])
 
     def test_druid_casting_exports_slots_known_counts_and_original_recovery(self):

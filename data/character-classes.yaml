@@ -1,0 +1,374 @@
+# Class mechanics and source-table references. See docs/character-class-profiles.md.
+version: 1
+classes:
+- entry:
+  - classes
+  - Base class
+  - Occultist
+  mechanics:
+    multiclassTraining:
+      armor: light armor
+      weapons: simple weapons
+    casting:
+      mode: occult
+      tradition: occult
+      sourceHeadings:
+      - lvl 1 / Spellcasting
+      - lvl 1 / Cantrips
+      - Spellcasting
+      - Dark ritual
+      warnings:
+      - Other archetype casting reserves and pending slot costs require manual tracking unless listed as modifiers.
+      abilities:
+      - int
+      - cha
+      recovery:
+      - Spellcasting
+      - Dark ritual
+      slotLevelRule:
+        basis: characterLevel
+        divisor: 2
+        rounding: up
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      maxLevel: 12
+      slotCount:
+        base: 2
+        increases:
+        - level: 3
+          amount: 1
+        - level: 5
+          amount: 1
+        - level: 7
+          amount: 1
+        - level: 9
+          amount: 1
+        - level: 11
+          amount: 1
+      cantrips:
+        base: 1
+        increases:
+        - level: 5
+          amount: 1
+        - level: 9
+          amount: 1
+      knownSpells:
+        base: 2
+        perLevel: 1
+      restoreOn: long
+      modifiers:
+      - source:
+          feature: Mark & reward
+          level: 1
+          group: Reward
+          option: +2 max occult slots.
+        resource: occultSlots
+        amount: 2
+- entry:
+  - classes
+  - Base class
+  - Alchemist
+  mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      tools: thieves' tools, tinker's tools
+    recurringChoices:
+    - feature: Alchemy methods
+      perLevel: 0
+      improvementFeature: Ability score improvement
+- entry:
+  - classes
+  - Base class
+  - Barbarian
+  mechanics:
+    multiclassTraining:
+      armor: shields
+      weapons: simple weapons, martial weapons
+- entry:
+  - classes
+  - Base class
+  - Bard
+  mechanics:
+    multiclassTraining:
+      armor: light armor
+      skills: 1
+      instrument: true
+      skillOptions: all
+    recurringChoices:
+    - feature: Inspiration dice upgrade
+      perLevel: 0
+      improvementFeature: Ability score improvement
+    casting:
+      mode: rest-dice
+      tradition: any
+      sourceHeadings:
+      - Class progression
+      - Magical talent
+      warnings:
+      - Feature and archetype casting reserves and increases to talent spells known require manual tracking.
+      abilities:
+      - cha
+      recovery: []
+      maxCastLevelRule:
+        basis: characterLevel
+        divisor: 2
+        rounding: up
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      progressionTable: Class progression
+      knownSpells:
+        table: Class progression
+        column: Talent spells
+      restDicePerLevel: 1
+- entry:
+  - classes
+  - Base class
+  - Cleric
+  mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+    casting:
+      mode: full
+      tradition: oath
+      sourceHeadings:
+      - Class progression
+      - Spellcasting
+      warnings:
+      - Cleric full-slot counts are specified, but their numeric maximum slot level is not; set it manually from
+        your table's ruling.
+      - Other archetype casting points, extra spells known and capacity reductions require manual tracking unless
+        listed as modifiers.
+      abilities:
+      - wis
+      recovery:
+      - Spellcasting
+      progressionTable: Class progression
+      knownSpells:
+        table: Class progression
+        column: Spells known
+      cantrips:
+        table: Class progression
+        column: Cantrips known
+      slotCount:
+        table: Class progression
+        column: Full Spell slots
+      restoreOn: long
+      modifiers:
+      - source:
+          entry:
+          - classes
+          - Cleric archetypes
+          - Oathspeaker
+          feature: Extra spell slot
+          level: 2
+        resource: fullSlots
+        amount: 1
+- entry:
+  - classes
+  - Base class
+  - Druid
+  mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+    casting:
+      mode: leveled
+      tradition: mystic
+      sourceHeadings:
+      - Class progression
+      - Spell slots and spells known
+      - Spellcasting and cantrips
+      warnings:
+      - Additional circle and archetype casting pools are not included in the base slot table.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset on long
+        rest.
+      abilities:
+      - wis
+      recovery:
+      - Spellcasting and cantrips
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      slotsTable: Spell slots and spells known
+      progressionTable: Class progression
+      knownSpells:
+        table: Spell slots and spells known
+        column: Spells known
+      cantrips:
+        table: Spell slots and spells known
+        column: Cantrips
+- entry:
+  - classes
+  - Base class
+  - Fighter
+  mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      weapons: simple weapons, martial weapons
+    recurringChoices:
+    - feature: Fighting skills
+      perLevel: 1
+      improvementFeature: Ability score improvement
+- entry:
+  - classes
+  - Base class
+  - Monk
+  mechanics:
+    multiclassTraining:
+      weapons: simple weapons, shortswords
+- entry:
+  - classes
+  - Base class
+  - Ranger
+  mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      weapons: simple weapons, martial weapons
+      skills: 1
+      skillOptions: class
+- entry:
+  - classes
+  - Base class
+  - Rogue
+  mechanics:
+    multiclassTraining:
+      armor: light armor
+      tools: thieves' tools
+      skills: 1
+      skillOptions: class
+- entry:
+  - classes
+  - Base class
+  - Sorcerer
+  mechanics:
+    multiclassTraining: {}
+    casting:
+      mode: leveled
+      tradition: arcane
+      sourceHeadings:
+      - Class progression
+      - Spell slots by level
+      - Cantrips
+      - Ability score improvement
+      - Metamagic
+      - Spellcasting
+      warnings:
+      - Separate archetype and innate-magic reserves, including Graymage, Evoker and dream spell slots, require
+        manual tracking; only listed base-slot modifiers are included.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset on long
+        rest.
+      abilities:
+      - cha
+      recovery:
+      - Spellcasting
+      slotsTable: Spell slots by level
+      progressionTable: Class progression
+      knownSpells:
+        table: Spell slots by level
+        column: Spells known
+      cantrips:
+        base: 2
+        feature: Ability score improvement
+        amount: 1
+      pointResources:
+      - id: metamagic
+        name: Metamagic points
+        minLevel: 4
+        capacity:
+          ability: cha
+          proficiency: true
+          effect: metamagicMaximum
+        restoreOn: long
+        recovery:
+        - Metamagic
+      modifiers:
+      - source:
+          entry:
+          - classes
+          - Sorcerer archetypes
+          - Wildmage
+          feature: Raw power I
+          level: 5
+        resource: slot
+        amount: 1
+        level: 1
+      - source:
+          entry:
+          - classes
+          - Sorcerer archetypes
+          - Wildmage
+          feature: Raw power II
+          level: 6
+        resource: slot
+        amount: 1
+        level: 2
+      - source:
+          entry:
+          - classes
+          - Sorcerer archetypes
+          - Wildmage
+          feature: Raw power III
+          level: 7
+        resource: slot
+        amount: 1
+        level: 3
+      - source:
+          entry:
+          - classes
+          - Sorcerer archetypes
+          - Wildmage
+          feature: Raw power IV
+          level: 8
+        resource: slot
+        amount: 1
+        level: 4
+- entry:
+  - classes
+  - Base class
+  - Wizard
+  mechanics:
+    multiclassTraining: {}
+    casting:
+      mode: leveled
+      tradition: arcane
+      sourceHeadings:
+      - Class progression
+      - Spell slots by level
+      - Spellcasting
+      - Cantrips
+      - Arcane recovery
+      warnings:
+      - The Wizard source references a prepared-spell count but supplies no prepared-count column.
+      - Other archetype pools, including arcane focus points and arcane essence dice, require separate tracking.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset on long
+        rest.
+      abilities:
+      - int
+      recovery:
+      - Arcane recovery
+      startingSpellbook:
+        base: 2
+        ability: int
+        spellLevel: 1
+        perAdditionalClassLevel: 1
+      slotsTable: Spell slots by level
+      progressionTable: Class progression
+      cantrips:
+        table: Class progression
+        column: Cantrips known
+      preparationRequired: true
+      saveAbilityMinimum: 0
+      modifiers:
+      - source:
+          entry:
+          - classes
+          - Wizard archetypes
+          - Court mage
+          feature: Extra spell slots
+          level: 3
+        resource: eachSlotLevel
+        amount: 1
