@@ -1,5 +1,33 @@
 # Patch notes
 
+## 2026-12-02 - Class folders and creature families
+
+- Organized all 92 class-related entries into class folders with a base file and separate subclass files. Occultist and its six subclasses are together; additional ritual and Spellblade options share their owning files. Existing links, printed rules and mechanics are preserved.
+- Gave each of the 284 standalone creatures one current definition in 40 named family files, including separate orcs, gnolls and goblins. The 18 embedded statblocks remain with their spells or reviews. Original imports are reference evidence outside published data, and import commands stage proposals.
+- The manual opens with creature families derived from source files. Encounter themes remain optional filters. The editor exports complete family files while preserving untouched values and named references; inline creatures export a replacement fragment for their existing owner. Browser backups are separate.
+- Validation: build succeeds; all 430 Python tests and 853 JavaScript tests pass. Complete content/mechanics comparisons and independent review are clear. Chrome verified family filters, edit/save/reload, source exports, Occultist subclass links and mobile layout with zero page errors.
+
+## 2026-12-02 - Finished authoring cleanup
+
+- Localized 223 remaining class, archetype and Shadowling declarations beside their rules. Prose options use a shallow mapping keyed by their printed names. The two identically named Fighter Hex training III branches retain their existing selectors as documented exceptions.
+- Replaced the five remaining prose-filtered target menus with actual owned targets and player confirmations where needed. Offensive magic's numeric bonuses remain automated, Toxomancy can target utility spells, and all 20 native upgrade selectors retain their existing rules.
+- The authoring cleanup has a fixed stop condition and documented accepted boundaries. Shared client mechanics, exceptional player records and unresolved author rulings do not form another cleanup queue.
+- Validation: build succeeds; all 417 Python tests and 843 JavaScript tests pass. Independent review and complete content/mechanics comparisons are clear. Chrome verified target/mode changes, the numerical spell bonus and save/reload with zero page errors.
+
+## 2026-12-02 - Readable rule authoring
+
+- Hex casting lists its actual bundles and tier requirements once; the build generates repeated controls, conditions and internal references.
+- Class-list layouts sit beside their features, and unambiguous option mechanics sit beside the option's original rules. Existing numerical effects, choices and manual boundaries remain available.
+- Builder navigation, choice headings and review warnings use readable names for native and borrowed lists while retaining distinct list names and explicit display titles.
+- Author documentation starts with short bonus, choice, confirmation, inline-option and hex examples. The detailed operation reference remains available for implementation work.
+
+## 2026-12-02 - Source collections and prerequisite decisions
+
+- Removed the eight filename-specific catalog loaders. Content uses ordinary collections at any source path, with related collections in one file and explicit rule details where names/groups overlap.
+- Creature themes now live on their own statblocks and survive regeneration; the separate 302-name assignment registry is gone. Existing classifications and creature rules are preserved.
+- Feat casting requirements use declared facts, while uncertain damage, summoning, HP-cost and similar clauses use player confirmations. Printed requirements and their independent score/level/identity conditions remain intact.
+- Corrected future-source and secondary-caster eligibility, self-sacrifice stability and typed requirement display. Reader/importer handling is consistent across the supported source forms.
+
 ## 2026-12-02 - Class lists in their owning YAML
 
 - Replaced the remaining named class-list constructors with local counts, prerequisites, automatic correspondences, nested options and alternatives. Existing option text is reused, including Occultist's independently chosen pairs. Earlier-list routes use ordinary declared grants.

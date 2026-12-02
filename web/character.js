@@ -680,6 +680,7 @@
   }
 
   function ruleContent(value, depth = 0) {
+    if(depth===0)value=globalThis.CharacterPrerequisites.readableDetails(value);
     if (depth > 18) return `<p>${escape(JSON.stringify(value))}</p>`;
     if (value == null) return "";
     if (Array.isArray(value)) return `<ul>${value.map(item => `<li>${ruleContent(item, depth + 1)}</li>`).join("")}</ul>`;

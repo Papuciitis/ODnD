@@ -3,22 +3,21 @@
 from pathlib import Path
 import unittest
 
-import yaml
+from catalog_expectations import authored_relocated_monsters
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
     'Adult Red Dragon', 'Rootbound Stalker', 'Sprig Buddy', 'Orc Psycho',
     'The False One', 'Horned Skirmisher', 'Antlered Witness',
-    'Many-Limbed Ravager', 'Burdened Herald', 'Adjole', 'Dongajni', 'Jobafo',
+    'Many-Limbed Ravager', 'Burdened Herald', 'Adhesive Gripper', 'Glassshell Stinger', 'Memory Devourer',
 }
 
 
 class TemplateMonsterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        document = yaml.safe_load((ROOT / 'data/monsters/template.yaml').read_text(encoding='utf-8'))
-        cls.entries = {entry['name']: entry for entry in document['entries']}
+        cls.entries = {entry['name']: entry for entry in authored_relocated_monsters(ROOT / 'data', {'monsters/template.yaml'})}
 
     def test_all_examples_and_two_distinct_ravager_profiles_are_kept(self):
         self.assertEqual(set(self.entries), EXPECTED)
@@ -43,13 +42,14 @@ class TemplateMonsterTests(unittest.TestCase):
         self.assertIn('16771-adult-red-dragon', str(dragon['replacement_sources']))
         self.assertEqual(dragon['block'], '0 / +0 check')
 
-    def test_jobafo_has_named_donor_and_explicit_provisional_cr(self):
-        jobafo = self.entries['Jobafo']
-        self.assertEqual(jobafo['cr'], '7')
-        self.assertIn('provisional Vara encounter estimate', str(jobafo['conversion_notes']))
-        self.assertIn('5194867-aboleth', str(jobafo['replacement_sources']))
-        self.assertIn('Dominate Mind', str(jobafo['actions']))
-        self.assertIn('69', jobafo['original_5e'])
+    def test_memory_devourer_has_named_donor_and_explicit_provisional_cr(self):
+        entry = self.entries['Memory Devourer']
+        self.assertEqual(entry['source_naming']['original_name'], 'Jobafo')
+        self.assertEqual(entry['cr'], '7')
+        self.assertIn('provisional Vara encounter estimate', str(entry['conversion_notes']))
+        self.assertIn('5194867-aboleth', str(entry['replacement_sources']))
+        self.assertIn('Dominate Mind', str(entry['actions']))
+        self.assertIn('69', entry['original_5e'])
 
     def test_attack_damage_uses_block_dc_and_strike_semantics(self):
         for name, entry in self.entries.items():

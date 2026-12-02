@@ -1,0 +1,872 @@
+section: monsters
+entries:
+
+- name: Scorpion
+  group: Chronica · Creatures/Desert
+  encounter_theme: Deserts & canyons
+  id: chronica-28879
+  meta: Tiny beast
+  ac: '11'
+  hp: '3'
+  speed: '10'
+  abilities:
+    str: '2'
+    dex: '11'
+    con: '8'
+    int: '1'
+    wis: '8'
+    cha: '2'
+  traits:
+  - name: Blindsight 10 ft
+    description: >-
+      Perceives its surroundings within the printed radius without relying on sight (existing SRD blindsight
+      sense).
+  actions:
+  - name: Sting
+    description: >-
+      Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d1 + 1d8 (DC 9 CON/halved) Piercing
+      + poison.
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
+    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
+    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
+    source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28879
+  original_5e:
+    description: ''
+    notes: |-
+      Senses Blindsight 10 Ft., passive Perception 9
+      Challenge 0 (10 XP)
+    stats:
+      '98557':
+      - '-4'
+      '98558':
+      - '+0'
+      '98559':
+      - '-1'
+      '98560':
+      - '-5'
+      '98561':
+      - '-1'
+      '98562':
+      - '-4'
+      '98563':
+      - '3'
+      '98564':
+      - '11'
+      '98565':
+      - '10'
+      '98583': []
+      '98582': []
+      '98596': []
+      '98595': []
+      '98590':
+      - Sting
+      - '+2'
+      - 5 ft
+      - 1d1 + 1d8 (DC 9 CON/halved)
+      - Piercing + poison
+      '98593': []
+      '98592': []
+      '98591': []
+      '98651':
+      - Blindsight 10 ft
+      - ''
+      '98589':
+      - ''
+      '98588':
+      - ''
+      '98587':
+      - ''
+      '98645':
+      - ''
+      '98650':
+      - ''
+      '98649':
+      - ''
+      '98648':
+      - ''
+      '98647':
+      - ''
+      '98646':
+      - ''
+  additional_rules: |-
+    Senses Blindsight 10 Ft., passive Perception 9
+    Challenge 0 (10 XP)
+  senses: Blindsight 10 Ft., passive Perception 9
+  cr: '0'
+  languages: —
+  ability_score_status: sourced
+  source_ability_scores:
+    method: published_profile
+    profile: Scorpion
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-s
+    note: >-
+      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
+      original exact score was recovered.
+    original_modifiers:
+      str: '-4'
+      dex: '+0'
+      con: '-1'
+      int: '-5'
+      wis: '-1'
+      cha: '-4'
+  block: 0 pool / +0 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  size: Tiny
+  type: beast
+
+- name: Giant Scorpion
+  group: Chronica · Creatures/Desert
+  encounter_theme: Deserts & canyons
+  id: chronica-28878
+  meta: Large beast
+  ac: '15'
+  hp: '84'
+  speed: '40'
+  abilities:
+    str: '15'
+    dex: '13'
+    con: '15'
+    int: '1'
+    wis: '9'
+    cha: '3'
+  traits:
+  - name: Blindsight 60 ft
+    description: >-
+      Perceives its surroundings within the printed radius without relying on sight (existing SRD blindsight
+      sense).
+  actions:
+  - name: Claw (2x)
+    description: >-
+      Make two claw attacks as one Attack action, each +4 to hit, reach 5 ft., Block DC 12. Each unblocked
+      strike deals 1d8+2 bludgeoning damage and Grapples the target (escape DC 12 Strength/Athletics or Dexterity/Acrobatics
+      as an action). One target per claw; it cannot attack a different target with an occupied claw. Existing
+      SRD Giant Scorpion supplies missing claw occupancy/escape procedure.
+  - name: Sting
+    description: >-
+      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 1d10+2 piercing damage; DC 12 Constitution
+      save or 4d10 poison damage, half on success. Existing SRD Giant Scorpion supplies missing save outcome.
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
+    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
+    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
+    source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28878
+  original_5e:
+    description: ''
+    notes: |-
+      Senses Blindsight 60 Ft., passive Perception 9
+      Challenge 3 (700 XP)
+    stats:
+      '98557':
+      - '+2'
+      '98558':
+      - '+1'
+      '98559':
+      - '+2'
+      '98560':
+      - '-5'
+      '98561':
+      - '-1'
+      '98562':
+      - '-4'
+      '98563':
+      - '84'
+      '98564':
+      - '15'
+      '98565':
+      - '40'
+      '98583': []
+      '98582': []
+      '98596': []
+      '98595': []
+      '98590':
+      - Claw (2x)
+      - '+4'
+      - 5 ft
+      - 1d8+2 (DC 12 STR/DEX)
+      - Bludgeoning (Grappled)
+      '98589':
+      - Sting
+      - '+4'
+      - 5 ft
+      - 1d10+2 (DC 12 CON - 4d10)
+      - Piercing (Poison)
+      '98593': []
+      '98592': []
+      '98591': []
+      '98651':
+      - Blindsight 60 ft
+      - ''
+      '98588':
+      - ''
+      '98587':
+      - ''
+      '98645':
+      - ''
+      '98650':
+      - ''
+      '98649':
+      - ''
+      '98648':
+      - ''
+      '98647':
+      - ''
+      '98646':
+      - ''
+  additional_rules: |-
+    Senses Blindsight 60 Ft., passive Perception 9
+    Challenge 3 (700 XP)
+  senses: Blindsight 60 Ft., passive Perception 9
+  cr: '3'
+  replacement_sources:
+  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
+  languages: —
+  ability_score_status: sourced
+  source_ability_scores:
+    method: published_profile
+    profile: Giant Scorpion
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
+    note: >-
+      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
+      original exact score was recovered.
+    original_modifiers:
+      str: '+2'
+      dex: '+1'
+      con: '+2'
+      int: '-5'
+      wis: '-1'
+      cha: '-4'
+  block: 1 pool / +1 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  multiattack: >-
+    The source permits repeated physical attacks: Claw (2x). Each listed physical (Nx) option uses its printed
+    number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule
+    specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  size: Large
+  type: beast
+
+- name: Girtablilu
+  group: Chronica · Creatures/Desert
+  encounter_theme: Deserts & canyons
+  id: chronica-28880
+  meta: Large monstrosity
+  ac: '14'
+  hp: 150 (10d10+50)
+  speed: '40'
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '20'
+    int: '10'
+    wis: '14'
+    cha: '10'
+  actions:
+  - name: Glaive (1x)
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 10 ft. Unblocked strike: 1d10+3 Slashing.'
+  - name: Pincer (2x)
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+3 Bludgeoning.'
+  - name: Stinger (1x)
+    description: >-
+      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+3 piercing damage; DC 14 Constitution
+      save or 4d10 poison damage, half on success. Existing SRD Giant Scorpion supplies the missing save outcome.
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
+    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
+    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
+    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28880
+  original_5e:
+    description: |-
+      Girtablilu fiercely guard ancient places and treasures lost to history. Far from civilized eyes, they thrive and piously protect their charges with the aid of monstrously large scorpions that girtablilu keep as pets.
+      All girtablilu share a zeal for religion, although the objects of veneration vary from tribe to tribe. Some girtablilu tribes still serve long-forgotten deities, preserving the divinities' names and holy rituals. Others embrace religions derived from prehistoric worship, devoted to the idea of gods that once were or might never have been.
+      Girtablilu leaders are clerics or oracles, and are responsible for the tribe's religious observances and laws. Tradition and service to the group are important. Those who violate tribal beliefs are killed or exiled into the harsh wasteland. Girtablilu believe that no sacrifice in life (including death in the service of the gods) goes unrewarded in the hereafter; this belief makes them fierce and fearless fighters.
+    notes: |-
+      Senses passive Perception 15
+      Languages Sylvian, Girtablilu
+      Challenge 5 (1,800 XP)
+    stats:
+      '98557':
+      - '+3'
+      '98558':
+      - '+2'
+      '98559':
+      - '+5'
+      '98560':
+      - '+0'
+      '98561':
+      - '+2'
+      '98562':
+      - '+0'
+      '98563':
+      - 150 (10d10+50)
+      '98564':
+      - '14'
+      '98565':
+      - '40'
+      '98583':
+      - 800 pounds
+      '98582':
+      - 13 feet
+      '98596': []
+      '98595': []
+      '98590':
+      - Glaive (1x)
+      - '+6'
+      - 10 ft
+      - 1d10+3
+      - Slashing
+      '98589':
+      - Pincer (2x)
+      - '+6'
+      - 5 ft
+      - 1d6+3
+      - Bludgeoning
+      '98588':
+      - Stinger (1x)
+      - '+6'
+      - 10 ft
+      - 1d6+3 (DC 14 CON (4d10))
+      - Piercing (Poison)
+      '98645':
+      - '+6'
+      - '+5'
+      - '+5'
+      - '+0'
+      - '+2'
+      - '+0'
+      '98593': []
+      '98592': []
+      '98591': []
+      '98587':
+      - ''
+      '98651':
+      - ''
+      '98650':
+      - ''
+      '98649':
+      - ''
+      '98648':
+      - ''
+      '98647':
+      - ''
+      '98646':
+      - ''
+  description: |-
+    Girtablilu fiercely guard ancient places and treasures lost to history. Far from civilized eyes, they thrive and piously protect their charges with the aid of monstrously large scorpions that girtablilu keep as pets.
+    All girtablilu share a zeal for religion, although the objects of veneration vary from tribe to tribe. Some girtablilu tribes still serve long-forgotten deities, preserving the divinities' names and holy rituals. Others embrace religions derived from prehistoric worship, devoted to the idea of gods that once were or might never have been.
+    Girtablilu leaders are clerics or oracles, and are responsible for the tribe's religious observances and laws. Tradition and service to the group are important. Those who violate tribal beliefs are killed or exiled into the harsh wasteland. Girtablilu believe that no sacrifice in life (including death in the service of the gods) goes unrewarded in the hereafter; this belief makes them fierce and fearless fighters.
+  additional_rules: |-
+    Senses passive Perception 15
+    Languages Sylvian, Girtablilu
+    Challenge 5 (1,800 XP)
+  senses: passive Perception 15
+  languages: Sylvian, Girtablilu
+  saving_throws: STR +6; DEX +5; CON +5; INT +0; WIS +2; CHA +0
+  height: 13 feet
+  weight: 800 pounds
+  cr: '5'
+  replacement_sources:
+  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
+  ability_score_status: reconstructed
+  source_ability_scores:
+    method: reconstructed
+    profile: Compatible playable scores
+    source: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28880
+    note: >-
+      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
+      These are playable replacements, not claims about unrecorded original scores.
+    original_modifiers:
+      str: '+3'
+      dex: '+2'
+      con: '+5'
+      int: '+0'
+      wis: '+2'
+      cha: '+0'
+  block: 2 pool / +2 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  multiattack: >-
+    The source permits repeated physical attacks: Pincer (2x). Each listed physical (Nx) option uses its printed
+    number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule
+    specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  size: Large
+  type: monstrosity
+
+- name: Necrobotic Giant Scorpion
+  group: Chronica · Creatures/Desert
+  encounter_theme: Constructs & workshops
+  id: chronica-29962
+  meta: Large Undead
+  ac: '16'
+  hp: '74'
+  speed: 40 ft; Fly 60 ft
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '10'
+    int: '1'
+    wis: '1'
+    cha: '2'
+  traits:
+  - name: Fly
+    description: |-
+      Existing Vara alternative: Spirit wings (Mystic spells).
+
+      Casting: action or reaction.
+
+      Range: 10 ft.
+
+      Duration: 1 hour.
+
+      Components: Verbal, 1 fatigue.
+
+      As an action or reaction, manifest spectral wings and gain the ability to make a dash up to 60 ft + 5 ft per casting modifier bonus, or ignore or redirect a fall. You can choose to target the tile next to a creature within range and make an attack either with a weapon or innate attack you can use. This attack gains advantage to hit, deals an extra 1d10 force damage, and has its critical strike range increased by 1.
+      The dash does not need to be a straight line, as the wings offer excellent maneuverability.
+      When casting this spell, roll a 1d4 chance dice. On a 3 or higher, the spell slots/levels/resources used to cast this spell are not consumed.
+
+       Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  actions:
+  - name: Claw (2x)
+    description: >-
+      Make two claw attacks as one Attack action, each +6 to hit, reach 5 ft., Block DC 14. Each unblocked
+      strike deals 1d8+3 bludgeoning damage and Grapples the target (escape DC 13 Strength/Athletics or Dexterity/Acrobatics
+      as an action). One target per claw; it cannot attack a different target with an occupied claw. Existing
+      SRD Giant Scorpion supplies the missing claw occupancy/escape procedure.
+  - name: Stinger
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 10 ft. Unblocked strike: 1d10+3 Piercing.'
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
+    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
+    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
+    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    CR 3 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
+    and control effects; validate against party performance in play.
+  - >-
+    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
+    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
+    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
+    upcasts.
+  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 29962
+  original_5e:
+    description: Blindsight 60 ft
+    notes: ''
+    stats:
+      '98557':
+      - '+3'
+      '98558':
+      - '+2'
+      '98559':
+      - '0'
+      '98560':
+      - '-5'
+      '98561':
+      - '-5'
+      '98562':
+      - '-4'
+      '98563':
+      - '74'
+      '98564':
+      - '16'
+      '98565':
+      - 40 ft; Fly 60 ft
+      '98583': []
+      '98582': []
+      '98596': []
+      '98595': []
+      '98590':
+      - Claw (2x)
+      - '+6'
+      - 5 ft
+      - 1d8+3 (DC 13 STR/DEX)
+      - Bludgeoning (Grappled)
+      '98589':
+      - Stinger
+      - '+6'
+      - 10 ft
+      - 1d10+3
+      - Piercing
+      '98593':
+      - Cold
+      '98592':
+      - Thunder
+      '98591':
+      - Poison; Charmed; Poisoned; Exhaustion; Lightning
+      '98651':
+      - Fly
+      - As bonus action scorpion can use his air thrusters to fly up to 60 ft and hover
+      '98588':
+      - ''
+      '98587':
+      - ''
+      '98645':
+      - ''
+      '98650':
+      - ''
+      '98649':
+      - ''
+      '98648':
+      - ''
+      '98647':
+      - ''
+      '98646':
+      - ''
+  description: Blindsight 60 ft
+  senses: Blindsight 60 ft
+  immunities: Poison; Charmed; Poisoned; Fatigue; Lightning
+  resistances: Thunder
+  vulnerabilities: Cold
+  cr: '3'
+  replacement_sources:
+  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
+  ability_score_status: reconstructed
+  source_ability_scores:
+    method: reconstructed
+    profile: Compatible playable scores
+    source: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 29962
+    note: >-
+      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
+      These are playable replacements, not claims about unrecorded original scores.
+    original_modifiers:
+      str: '+3'
+      dex: '+2'
+      con: '0'
+      int: '-5'
+      wis: '-5'
+      cha: '-4'
+  languages: Not recorded
+  block: 2 pool / +2 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  spell_references:
+  - source_spell: fly
+    name: Spirit wings
+    group: Mystic spells
+    source: draft-spells/lvl-4-mystic-spells.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '4'
+    current_rule: |-
+      Casting: action or reaction.
+
+      Range: 10 ft.
+
+      Duration: 1 hour.
+
+      Components: Verbal, 1 fatigue.
+
+      As an action or reaction, manifest spectral wings and gain the ability to make a dash up to 60 ft + 5 ft per casting modifier bonus, or ignore or redirect a fall. You can choose to target the tile next to a creature within range and make an attack either with a weapon or innate attack you can use. This attack gains advantage to hit, deals an extra 1d10 force damage, and has its critical strike range increased by 1.
+      The dash does not need to be a straight line, as the wings offer excellent maneuverability.
+      When casting this spell, roll a 1d4 chance dice. On a 3 or higher, the spell slots/levels/resources used to cast this spell are not consumed.
+  multiattack: >-
+    The source permits repeated physical attacks: Claw (2x). Each listed physical (Nx) option uses its printed
+    number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule
+    specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  size: Large
+  type: undead
+
+- name: Scarabscorpion
+  group: Recovered desert fauna
+  encounter_theme: Deserts & canyons
+  id: recovered-scarabscorpion
+  meta: Small beast, unaligned
+  size: Small
+  type: beast
+  alignment: unaligned
+  cr: 1/4
+  ac: '13'
+  hp: 11 (2d6 + 4)
+  speed: 30 ft., burrow 15 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '12'
+    dex: '13'
+    con: '14'
+    int: '2'
+    wis: '10'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., passive Perception 10
+  languages: —
+  traits: []
+  actions:
+  - name: Claw
+    description: >-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 bludgeoning
+      damage. A Large or smaller target is Grappled (escape DC 12: spend an action to make a Strength (Athletics)
+      or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves
+      its reach. It has two claws, each holding at most one target.
+  - name: Sting
+    description: >-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d8 + 2 piercing damage.
+      DC 11 Constitution save; failure adds 2d6 poison damage, success adds no poison. The poison is part
+      of the strike.
+  ability_score_status: sourced
+  source_recovery:
+    kind: numerical profile
+    original_name: Scarabscorpion
+    date: '2025-09-17'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Scarabscorpion
+    date: '2025-09-17'
+    recorded_statistics:
+      ac: '13'
+      hp: '11'
+      scores:
+      - '12'
+      - '13'
+      - '14'
+      - '2'
+      - '10'
+      - '5'
+    recovered_summary: Burrowing beetle/crab/scorpion hybrid. Claw +4 grapples (escape 12); Sting +4 inflicts
+      poison.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: GPT discussion / 2025-09-17 / Scarabscorpion; recovered summaries in the 2026-11-27 monster
+    conversation
+  source_completion:
+    fields:
+    - proficiency, senses and language defaults
+    - complete action timings, save outcomes and escape procedures
+    - current Block, conditions and weapon conversion
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Recorded encounter estimate; not a Varis balance certification
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
+    Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
+    negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Recorded AC, HP and six scores are retained where available. Equipment, incomplete powers and missing
+    fields use the documented current-rule completion.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+
+- name: Scorpionfolk Glaive Tyrant
+  group: Recovered enemy archetypes
+  encounter_theme: Deserts & canyons
+  id: recovered-scorpionfolk-glaive-tyrant
+  meta: Large monstrosity (scorpionfolk), neutral
+  size: Large
+  type: monstrosity (scorpionfolk)
+  alignment: neutral
+  cr: '10'
+  ac: '16'
+  hp: '160'
+  speed: 40 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '22'
+    dex: '18'
+    con: '22'
+    int: '16'
+    wis: '18'
+    cha: '16'
+  proficiency_bonus: '+4'
+  senses: darkvision 60 ft., passive Perception 18
+  languages: Common, Giant
+  traits:
+  - name: Rest Dice
+    description: >-
+      Three d12 rest dice, recovered after a long rest. These are the creature's explicit resource, not an
+      automatic player recovery rule.
+  - name: Rage (once per combat)
+    description: >-
+      Spend 1 rest die as a free action on its turn or immediately after taking damage. Lasts 1d4 + 1 rounds;
+      advantage on Strength checks/saves, +8 damage on Strength-based melee/thrown weapon strikes, resistance
+      to bludgeoning/piercing/slashing, and disadvantage on Block checks. A kill or incoming critical hit
+      extends it by 1d4 rounds; may end it as a free action.
+  - name: Reckless Combat
+    description: May forgo its reaction for the round instead of spending a bonus action for a listed weapon
+      maneuver.
+  actions:
+  - name: Multiattack
+    description: >-
+      Make two Glaive attacks and one Stinger. With no held targets it may use the two-handed Poisoned Glaive;
+      with one pincer holding a target use One-handed Poisoned Glaive or Pincer; with both pincers holding
+      targets use two Pincer attacks and Stinger. Resolve each strike and Block separately.
+  - name: Poisoned Glaive
+    description: >-
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d4 + 6 slashing
+      plus 1d6 poison damage.
+  - name: Pincer
+    description: >-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d6 + 6 bludgeoning
+      damage. A Large or smaller target is Grappled (escape DC 18: spend an action to make a Strength (Athletics)
+      or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves
+      its reach. Each of its two pincers can hold one target; it cannot hold the glaive two-handed while either
+      pincer is holding a creature.
+  - name: Stinger
+    description: >-
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 1d6 + 4 piercing damage.
+      The target makes a DC 18 Constitution save, taking 4d10 poison on failure or half on success. The poison
+      requires an unblocked strike.
+  - name: Stinger Blast (recharge 5-6)
+    description: >-
+      A 30-ft. line 5 ft. wide; DC 18 Dexterity save. Failure: 3d6 fire damage. Success: half damage and no
+      other effect. Saving-throw-only damage cannot be Blocked.
+  - name: One-handed Poisoned Glaive
+    description: >-
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 1d8 + 6 slashing
+      plus 1d6 poison damage.
+  ability_score_status: reconstructed
+  source_recovery:
+    kind: numerical profile
+    original_name: Omari
+    date: '2024-10-26'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Omari
+    date: '2024-10-26'
+    recorded_statistics:
+      ac: '16'
+      hp: '160'
+      speed: '40'
+      ability_modifiers:
+        str: '6'
+        dex: '4'
+        con: '6'
+        int: '3'
+        wis: '4'
+        cha: '3'
+      glaive: 1d10+6+1d6 poison; Pincers; Stinger; Rage
+    recovered_summary: Girtablilu/Tlincalli barbarian leader,15ft. tall, with pincers, poisoned glaive and
+      stinger.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: GPT discussion / 2024-10-26 / Omari; recovered summaries in the 2026-11-27 monster conversation
+  source_completion:
+    fields:
+    - proficiency, senses and language defaults
+    - complete action timings, save outcomes and escape procedures
+    - current Block, conditions and weapon conversion
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Provisional Varis encounter estimate for the completed profile
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
+    Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
+    negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Exact scores reconstructed to preserve all six modifiers. Current Barbarian Rage replaces the old5e version,
+    including doubled-proficiency damage and disadvantage on Block. Current glaive uses2d4 when two-handed.
+  - >-
+    Renamed from Omari to a reusable enemy or species profile. Personal names remain only in collapsed source
+    notes.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  - CR 10 is a provisional Varis encounter estimate; no original numerical CR was recovered.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  - name: Poisoned Glaive weapon conversion
+    description: data/weapons.yaml / glaive; historical monster-only dice overrides are identified in conversion
+      notes.
+  - name: Current Rage and Reckless combat
+    description: data/classes/barbarian/base.yaml / Barbarian / Rage; Barbarian traits
+  - name: One-handed Poisoned Glaive weapon conversion
+    description: data/weapons.yaml / glaive; historical monster-only dice overrides are identified in conversion
+      notes.
+  source_ability_scores:
+    method: reconstructed
+    note: >-
+      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
+      creature baseline supplies missing attributes.
+    modifiers:
+      str: '6'
+      dex: '4'
+      con: '6'
+      int: '3'
+      wis: '4'
+      cha: '3'
+  saving_throws: Str+10, Con+10
+  skills: Athletics +10, Perception +8
+  damage_resistances: fire
+  damage_immunities: poison
+  equipment:
+  - name: glaive
+    description: >-
+      versatile 2d4; reach I. Current weapon properties and listed maneuvers apply; its trained loadout is
+      included in the fixed monster statistics.

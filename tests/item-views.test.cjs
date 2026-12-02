@@ -52,6 +52,7 @@ test('damage alone never categorizes traps, shields or ammunition as weapons and
   assert.equal(views.category({name: 'Tower shield', group: 'Heavy shields', details: {damage: '1d4', type: 'simple'}}), 'armor-shields');
   assert.equal(views.category({name: 'Bolt', group: 'Ammunition', details: {damage: '1d4', type: 'Ammunition'}}), 'items');
   assert.equal(views.category({name: 'Simple bolt', group: 'Ammunition', details: {damage: '1d4', type: 'simple'}}), 'items');
+  assert.equal(views.category({name: 'Unspecified item', source: 'weapons.yaml', details: {damage: '1d4'}}), 'items');
   assert.equal(views.category({name: 'New material-like item', group: 'Unreviewed', details: {description: 'Made from ironwood.'}}), 'items');
   assert.equal(views.category({name: 'New', details: {}}), 'items');
   assert.equal(views.category(null), 'items');
@@ -59,7 +60,7 @@ test('damage alone never categorizes traps, shields or ammunition as weapons and
 
 test('weapon hierarchy preserves all real weapons once under training, range and their actual family', () => {
   const views = setup(), entries = catalogItems(), tree = views.weaponTree(entries), flat = flatten(tree);
-  const weapons = entries.filter(entry => entry.source === 'weapons.yaml');
+  const weapons = entries.filter(entry => ['simple', 'martial'].includes(entry.details.type) && entry.details.damage !== undefined);
   assert.deepEqual(plain(tree.map(node => node.key)), ['simple', 'martial']);
   assert.equal(flat.length, weapons.length);
   assert.equal(new Set(flat).size, weapons.length);
@@ -83,7 +84,7 @@ test('weapon hierarchy preserves all real weapons once under training, range and
 });
 
 test('the weapon tree handles unknown future training metadata without losing source weapons or mutating arrays', () => {
-  const views = setup(), entry = {name: 'Unclassified weapon', group: 'Lost family', source: 'weapons.yaml', details: {damage: '-'}};
+  const views = setup(), entry = {name: 'Unclassified weapon', group: 'Lost family', source: 'new/future.yml', details: {type: 'weapon', damage: '-'}};
   const entries = [entry], before = JSON.stringify(entries), tree = views.weaponTree(entries);
   assert.deepEqual(plain(tree.map(node => node.key)), ['other']);
   assert.equal(flatten(tree)[0], entry);

@@ -1,0 +1,172 @@
+section: monsters
+entries:
+
+- name: Kobold Ambusher
+  group: Setting creature conversions
+  id: converted-kobold-slyblade
+  meta: Small humanoid, unaligned
+  size: Small
+  type: humanoid
+  alignment: unaligned
+  cr: '1'
+  ac: '17'
+  hp: '21'
+  speed: 35 ft.
+  block: 4 / +6 check
+  abilities:
+    str: '14'
+    dex: '18'
+    con: '12'
+    int: '12'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Common, Draconic
+  traits:
+  - name: Ambush Damage
+    description: >-
+      Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage
+      on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage.
+      This is a creature trait, not a Rogue class grant.
+  actions:
+  - name: Light Crossbow
+    description: >-
+      Ranged attack: +6 to hit, range 100/200 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing
+      damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload
+      is not free.
+  - name: Dagger
+    description: >-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage.
+      Agile, Light, Swift, Throw 20/40.
+  - name: Short Sword
+    description: >-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage.
+      Balanced, Light, Swift, Versatile 1d8.
+  ability_score_status: reconstructed
+  source_system: Eight-attribute reference / Provided creature reference
+  source_ref: https://www.scribd.com/document/590183663#page=31
+  original_5e:
+    source_system: Eight-attribute reference / Provided creature reference
+    name: Kobold Slyblade
+    page: '31'
+    abilities:
+      Communication: '0'
+      Constitution: '1'
+      Cunning: '1'
+      Dexterity: '4'
+      Magic: '1'
+      Perception: '3'
+      Strength: '2'
+      Willpower: '1'
+    speed_yards: '11'
+    other_speed: ''
+    health: '21'
+    defense: '14'
+    armor_rating: '3'
+    challenge: No Varis CR in source
+    printed_attacks:
+    - name: Crossbow
+      attack_bonus: '6'
+      damage: 2d6+4
+    - name: Dagger
+      attack_bonus: '6'
+      damage: 1d6+3
+    - name: Short Sword
+      attack_bonus: '6'
+      damage: 1d6+4
+  source_completion:
+    fields:
+    - current proficiency, saves, Block, action costs, durations and escape procedures
+    - >-
+      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
+      and provisional CR.
+    cr_status: Provisional Varis encounter estimate; not a balance certification
+  source_conversion:
+    theme: Cities, guards & outlaws
+    attack_profiles:
+    - name: Light Crossbow
+      ability: dex
+      bonus: '6'
+      block_dc: '14'
+      dc_adjustment: '0'
+      damage_modifier: '4'
+      offset: '0'
+    - name: Dagger
+      ability: dex
+      bonus: '6'
+      block_dc: '14'
+      dc_adjustment: '0'
+      damage_modifier: '4'
+      offset: '0'
+    - name: Short Sword
+      ability: dex
+      bonus: '6'
+      block_dc: '14'
+      dc_adjustment: '0'
+      damage_modifier: '4'
+      offset: '0'
+    equipment:
+      name: Leather
+      baseAC: '13'
+      bulk: '0'
+      block: '0'
+      protection: '0'
+      shield: 'null'
+    batch: 2026-11-28-cross-system
+  block_rules: >-
+    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +6 includes proficiency +2
+    and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable
+    damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  conversion_notes:
+  - >-
+    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
+    statistics remain in the source panel.
+  - >-
+    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
+    1d6 at the start of its turn while expended.
+  - >-
+    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
+    not missing published text.
+  - >-
+    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
+    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
+    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
+    automatically bypass Block.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  replacement_sources:
+  - name: Current monster template
+    description: docs/monsters.md
+  - name: Block, equipment, conditions and rests
+    description: >-
+      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
+      data/draft-reference/progression.yaml
+  saving_throws: STR +2, DEX +4, CON +1, INT +1, WIS +3, CHA +0
+  source_ability_scores:
+    method: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+    ratings:
+      Communication: '0'
+      Constitution: '1'
+      Cunning: '1'
+      Dexterity: '4'
+      Magic: '1'
+      Perception: '3'
+      Strength: '2'
+      Willpower: '1'
+    note: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+  equipment: Leather; Light crossbow; Dagger; Short sword; thieves' tools
+  bonus_actions:
+  - name: Quick Hide
+    description: Takes Hide as a bonus action when normal hiding requirements are met.
+  encounter_theme: Cities, guards & outlaws
+  source_naming:
+    original_name: Kobold Slyblade
+    previous_names:
+    - Kobold Slyblade
+    note: Reusable encounter title; stable identity and combat statistics retained.

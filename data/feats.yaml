@@ -1,7 +1,13 @@
-"feats": 
-  "Arcane ritual circle":
-    "requirements":
-      - "ability to cast arcane or occult spells"
+section: feats
+entries:
+  - name: "Arcane ritual circle"
+    requirements:
+      - text: ability to cast arcane or occult spells
+        casting:
+          kind: spell
+          traditions:
+            - arcane
+            - occult
     "description": >-
       You may spend 10 minutes to form an arcane circle using chalk, salt, or fine sand, allowing you to cast a spell without paying its cost.
       The spell must not directly deal damage to other creatures, must be below the maximum level of spell you can cast, and must not involve
@@ -9,7 +15,7 @@
 
       When doing so, you must make a DC 13 + spell lvl + casting lvl arcana check. On a failure, the spell fizzles.
 
-  "Armor proficiency":
+  - name: "Armor proficiency"
     "requirements": 
       - "12/13/14 strength"
     "description": >-
@@ -61,7 +67,7 @@
           label: +2 Block checks
           effects:
             blockCheck: 2
-  "Blood-memories":
+  - name: "Blood-memories"
     "requirements":
       - "half-elf or half-orc"
     "description": >-
@@ -73,7 +79,7 @@
       
       The ancestor die is restored by 2d4 size categories every long rest, up to a max of 1d8.
 
-  "Bowmanship":
+  - name: "Bowmanship"
     "requirements": 
       - "14/18/22 dexterity."
       - "proficiency with a bow."
@@ -98,14 +104,14 @@
         critical hits deal an additional 1d4 damage, and all bows gain the printed aimed-shot maneuver.
       - Each additional copy increases the critical-hit and aimed-shot bonus damage dice by one size category.
         Resolve range, critical hits, and maneuvers during play.
-  "Child of Og":
+  - name: "Child of Og"
     "requirements":
       - "half-orc or orc"
     "description": >-
       Gain a +2 bonus to intimidation checks, block checks, and checks made to rally, inspire, or command troops.
       Reduce the unwieldy property of weapons you wield by 1 (removes unwieldy, and treats "unwieldy+" as "unwieldy", etc.)
 
-  "Combat experience":
+  - name: "Combat experience"
     "requirements": 
       - "none"
     "description": "All damage you deal is increased by 1 and is increased by 1 per archetype or class that you possess. "
@@ -122,27 +128,27 @@
         countFrom:
           basis: archetypes
         amount: 1
-  "Craftsmanship":
+  - name: "Craftsmanship"
     "requirements": 
       - confirm: ability to create or procure items during rest
     "description": >-
       Once per long rest when creating or procuring an item as part of a class ability, spell, or similar effect, you can create 1 extra.
       Once per long rest when creating an item with a cost (rest dice, alchemy points, etc.) reduce the cost by 1.
 
-  "Critical healing":
+  - name: "Critical healing"
     "requirements": 
       - "Healer archetype (cleric)"
     "description": >-
       The critical heal chance die is reduced by 1 size category (1d10 -> 1d8 -> 1d6 -> 1d4) and you heal an extra 1d6 health on critical heals.
 
-  "Dark enlightenment":
+  - name: "Dark enlightenment"
     "requirements":
       - "elf, half-elf, or shadowling"
     "description": >-
       You may choose to automatically fail 1 death save in order to restore 1 rest die.
       You cannot descend into terror (may still be shaken and afraid.)
 
-  "Deadeye shot":
+  - name: "Deadeye shot"
     "requirements":
       - "proficiency with crossbows"
     "description": >-
@@ -150,14 +156,14 @@
 
         Deadeye shot - Attack with advantage. The block check has disadvantage. Any unblocked hit is immediately a critical strike.
 
-  "Dragons breath mastery":
+  - name: "Dragons breath mastery"
     "requirements":
       - "draconid"
     "description": >-
       Your dragon's breath ability has its range increased by 5 ft, its damage increased by 1d6, its DC increased by 1,
       and the recharge dice reduced by 1 size category (1d8 -> 1d6  -> 1d4 -> 1d3)
 
-  "Dwarven artifice":
+  - name: "Dwarven artifice"
     "requires":
       - "dwarf"
     "description": >-
@@ -167,7 +173,7 @@
       "block+" to "block"(regular) to "block-", removing "unwieldy" or "inaccurate", or reducing "unwieldy+"
       and "very inaccurate" to their weaker counterparts.)
 
-  "Dwarven veteran":
+  - name: "Dwarven veteran"
     "requirements":
       - "dwarf"
     "description": >-
@@ -191,7 +197,7 @@
           armorBulkReduction: 1
       notes:
       - Expand the chosen group's critical range by 1; resolve critical hits manually.
-  "Improved sneak attack":
+  - name: "Improved sneak attack"
     "requirements":
       - "rogue"
     "description": >-
@@ -204,7 +210,7 @@
       notes:
       - The first copy increases your sneak-attack damage dice by one size category. A second copy adds one
         sneak-attack damage die. Resolve sneak-attack damage during play.
-  "Dual wielding":
+  - name: "Dual wielding"
     "requirements": 
       - "13/15/17 dexterity"
     "description": >-
@@ -256,7 +262,7 @@
       - Dexterity 15
       - Dexterity 17
       abilityIncrease: true
-  "Elven power":
+  - name: "Elven power"
     "requirements": 
       - "elf"
     "description": >-
@@ -280,7 +286,7 @@
         choice: ability
         amount: 1
       repeatLimit: 1
-  "Expertise":
+  - name: "Expertise"
     "requirements": 
       - "11 intelligence"
     "description": >-
@@ -314,9 +320,10 @@
         suffix: ' (expertise)'
       notes:
       - For tool expertise, record the tool under Tool expertise instead of selecting a skill.
-  "Extra cantrip upgrade":
-    "requirements": 
-      - "upgradeable cantrip"
+  - name: "Extra cantrip upgrade"
+    requirements:
+      - text: upgradeable cantrip
+        nativeUpgrade: cantrip
     "description": >-
       Gain 1 extra upgrade to a cantrip you have learned to cast. 
       +1 to an attribute of choice.
@@ -348,20 +355,20 @@
         count: 1
       notes:
       - Choose the extra upgrade on Spells → Cantrip & hex upgrades after choosing its cantrip.
-  "Extreme critical":
+  - name: "Extreme critical"
     "requirements": 
       - "18 strength or 18 dexterity"
     "description": >-
       When landing a weapon attack but not critically striking, you may spend a bonus action to roll a 1d20 chance die. On a 20, the attack crits instead.
 
-  "Fae luck":
+  - name: "Fae luck"
     "requirements": 
       - "elf, half-elf, gnome, shadowling, or firbolg"
     "description": >-
       You can re-roll a skill check, ability score check, death save, or chance dice up to twice per long rest. 
       This is on top of any other traits that let you do so.
 
-  "Firbolg spiritsong":
+  - name: "Firbolg spiritsong"
     "requirements": 
       - "firbolg"
     "description": >-
@@ -443,7 +450,7 @@
         it.
       - Use the full selected Performance or Insight bonus as the casting modifier. The printed save DC is
         8 + proficiency + that modifier.
-  "Flight feathers":
+  - name: "Flight feathers"
     "requirements":
       - "griphir"
     "description": >-
@@ -453,12 +460,15 @@
 
       Wearing armor suits or coats negates these benefits. 
 
-  "Infernal magic":
-    "requirements":
-      - "elf"
+  - name: "Infernal magic"
+    requirements:
+      - elf
       - confirm: with tiefling elven trait
-      - "ability to cast spells"
-      - "lvl 4"
+      - text: ability to cast spells
+        casting:
+          kind: spell
+          traditions: []
+      - lvl 4
     "description": >-
       Learn a lvl 1, lvl 2, and lvl 3 occult spell. You may spend 1d4 HP, 1 rest die, or 1 point of damage to fatigue per spell level
       to cast them. Use your highest attribute as the casting modifier.
@@ -532,10 +542,16 @@
         manually. Use your highest attribute as the casting modifier.
       - Choose the additional upgrade on the cantrip granted by your Tiefling trait. An old arbitrary cantrip
         answer remains saved but does not authorize upgrading a different cantrip.
-  "Forbidden magic":
-    "requirements": 
-      - "ability to cast non-occult spells."
-      - "12 intelligence."
+  - name: "Forbidden magic"
+    requirements:
+      - text: ability to cast non-occult spells.
+        casting:
+          kind: spell
+          traditions:
+            - arcane
+            - mystic
+            - oath
+      - 12 intelligence.
     "description": >-
       Learn an occult spell of any spell level that you can cast. 
       You can spend any spell slot or an amount of rest dice equal to the spell's level to cast it.
@@ -564,7 +580,7 @@
           manualAlternative: true
       notes:
       - Alternatively spend a spell slot as described in the granting rule; resolve that alternative manually.
-  "Great determination":
+  - name: "Great determination"
     "requirements": 
       - "human"
       - "lvl 3"
@@ -592,7 +608,7 @@
         amount: 1
       notes:
       - You can use determination two additional times per rest; track those uses during play.
-  "Grit":
+  - name: "Grit"
     "requirements": 
       - "16 constitution"
     "description": >-
@@ -609,7 +625,7 @@
           deathSaveSlots: 1
           deathSaveBonus: 2
       repeatLimit: 1
-  "Grudgebearer":
+  - name: "Grudgebearer"
     "requirements":
       - "goblin or dwarf"
     "description": >-
@@ -629,7 +645,7 @@
       - Hold one grudge against a creature that outperforms, humiliates, or harms you. Apply the printed +1d4
         to checks, saves, and attacks against it, to destroy its creations, or to trick it during play.
       - Make at most one new grudge per rest. It lasts until replaced by a new grudge.
-  "Guts of steel":
+  - name: "Guts of steel"
     "requirements": 
       - "18 constitution"
     "description": >-
@@ -647,7 +663,7 @@
           resistances:
           - poison
       repeatLimit: 1
-  "Hand to hand combat":
+  - name: "Hand to hand combat"
     "requirements": 
       - "none"
     "description": >-
@@ -678,7 +694,7 @@
               ac: 1
       notes:
       - Your unarmed attacks deal an additional 1d4 bludgeoning damage; apply this damage during play.
-  "Rite magic":
+  - name: "Rite magic"
     "requirements":
       - "coven outcast, cult initiate, curse-bearer, disciple, exile, follower, heretic, madman, or mystic pupil background."
     "description": >-
@@ -745,7 +761,7 @@
       effects:
       - add:
           hpFlat: -1
-  "Herbology":
+  - name: "Herbology"
     "requirements":
       - "apprentice alchemist, brewers apprentice, hermit, physician, or woodsman background, or ranger or alchemist"
     "description": >-
@@ -777,20 +793,25 @@
         - id: vigor
           name: Herbal vigor potion
       effects: []
-  "Rune circle":
-    "requirements": 
-      - "Ability to cast oath or occult spells."
-      - "lvl 5"
+  - name: "Rune circle"
+    requirements:
+      - text: Ability to cast oath or occult spells.
+        casting:
+          kind: spell
+          traditions:
+            - oath
+            - occult
+      - lvl 5
     "description": >-
       You may spend 10 minutes creating a runed circle from salt/silver dust/bone dust/blood, allowing a DC 14 + spell level religion check, allowing the casting of an
       oath or occult spell without paying its cost (rest dice or spell slots.) The spell is cast at its lowest possible level.
 
       It cannot be a spell that creates undead or conjures creatures, or an evocation spell.
 
-  "Necromantic circle":
-    "requirements":
-      - "Ability to cast necromancy spells"
-      - "lvl 5"
+  - name: "Necromantic circle"
+    requirements:
+      - confirm: Ability to cast necromancy spells
+      - lvl 5
     "description": >-
       You may spend 10 minutes to create a necromantic circle around a creature, made from bone dust, blood, or iron filings. When doing so, the caster must make 
       a DC 14 + spell lvl arcana check, allowing you to cast a necromancy spell without paying its cost (rest dice, spell slots, etc.) and incinerating the circle
@@ -806,7 +827,7 @@
           3 - make a DC 15 intelligence save, taking 1d8 necrotic damage on a failure.
           4 - make a DC 15 charisma save, receiving a permanent minor necrotic curse (-1 to random attribute.)
 
-  "Hardened scales":
+  - name: "Hardened scales"
     "requirements": 
       - "kobold or draconid"
     "description": >-
@@ -820,7 +841,7 @@
           ac: 1
           combatBlock: 1
       repeatLimit: 1
-  "Heavy wielding":
+  - name: "Heavy wielding"
     "requirements": 
       - "strength 14"
     "description": >-
@@ -847,7 +868,7 @@
       - Treat agile weapons as light for off-hand wielding. Treat two-handed weapons as versatile; when wielded
         one-handed, decrease their damage dice by one size category. Resolve these weapon-property changes
         during play.
-  "Innate magic":
+  - name: "Innate magic"
     "requirements": 
       - "12 wisdom"
       - "12 intelligence"
@@ -890,7 +911,7 @@
       - target: abilities
         choice: ability
         amount: 1
-  "Improved cleave":
+  - name: "Improved cleave"
     "requirements": 
       - "13 strength"
     "description": >-
@@ -906,7 +927,7 @@
           abilities:
             str: 1
       repeatLimit: 1
-  "Iron will":
+  - name: "Iron will"
     "requirements": 
       - "16 wisdom"
     "description": >-
@@ -922,7 +943,7 @@
             wis: 1
             cha: 1
       repeatLimit: 1
-  "Lifeforce":
+  - name: "Lifeforce"
     "requirements": 
       - "16 constitution."
     "description": >-
@@ -936,11 +957,17 @@
           hpFlat: 7
           deathSaveSlots: 1
       repeatLimit: 1
-  "Madness magick":
-    "requirements":
-      - "goblin or half-orc or orc"
-      - "ability to cast mystic, occult, or oath spells"
-      - "lvl 3"
+  - name: "Madness magick"
+    requirements:
+      - goblin or half-orc or orc
+      - text: ability to cast mystic, occult, or oath spells
+        casting:
+          kind: spell
+          traditions:
+            - mystic
+            - occult
+            - oath
+      - lvl 3
     "description": >-
       You may spend 1 rest die as a free action when casting a spell to increase its level by 1.
       You may do so a number of times equal to your constitution bonus (min 1.) per long rest.
@@ -962,7 +989,7 @@
       notes:
       - Confirm this only after the next new spell or cantrip learning has been lost, as the feat requires.
         Paid upcasting, psychic damage, maximum level and uses still follow the printed rule.
-  "Farsight":
+  - name: "Farsight"
     "requirements":
       - "elf"
       - "lvl 5"
@@ -992,18 +1019,26 @@
           equals: initiative
         effects:
           advantage: true
-  "Cave explorer":
-    "requirements":
-      - "dwarf, kobold, or goblin. Or if you have the cave dweller, delver, lurker, mountain dweller, or underdark traveler background."
+  - name: "Cave explorer"
+    requirements:
+      - text: dwarf, kobold, or goblin. Or if you have the cave dweller, delver, lurker, mountain dweller, or underdark traveler background.
+        any:
+          - dwarf, kobold, or goblin
+          - cave dweller, delver, lurker, mountain dweller, or underdark traveler background
     "description": >-
       Gain 30 ft of darkvision.
       Gain a +2 bonus to checks made to discover hidden or secret underground passages.
       Gain a +2 bonus to checks made to interact with ore, gems, and subterranean flora and fungi.
 
-  "Mana-refusal":
-    "requirements": 
-      - "11 constitution."
-      - "ability to cast an arcane or occult cantrip."
+  - name: "Mana-refusal"
+    requirements:
+      - 11 constitution.
+      - text: ability to cast an arcane or occult cantrip.
+        casting:
+          kind: cantrip
+          traditions:
+            - arcane
+            - occult
     "description": >-
       Lose the ability to cast one arcane or occult cantrip, gaining a number of upgrades from the list below, equal to the number of upgrades that the cantrip had + 1 (min 1.):
       * You can make a mental save of choice against a spell in place of an affected ally within 30 feet, once per long rest, as a reaction.
@@ -1148,7 +1183,7 @@
       - Record the historical upgrade count at sacrifice; this allowance does not grow when you later level
         up. The sacrificed spells stay recorded and cannot be cast.
       - Resolve the selected ally-save reaction and bonus to saves against spells from the printed rule.
-  "Mastered maneuver":
+  - name: "Mastered maneuver"
     "requirements":
       - "14 strength"
       - "14 dexterity"
@@ -1164,7 +1199,7 @@
       notes:
       - The chosen maneuver has no bonus-action, move-action, rest-dice or fatigue cost; resolve the maneuver
         using its full rules.
-  "Moon-blood":
+  - name: "Moon-blood"
     "requirements":
       - "shadowling"
     "description": >-
@@ -1179,7 +1214,7 @@
       - add:
           hpFlat: -1
       repeatLimit: 1
-  "More upgrades":
+  - name: "More upgrades"
     "requirements":
       - "At least 10 in all ability scores."
     "description": >-
@@ -1201,7 +1236,7 @@
       - Record the two different qualifying source lists and the additional upgrade chosen from each, or keep
         these decisions in your own notes. Apply the printed restrictions and resolve their benefits during
         play.
-  "Mind palace":
+  - name: "Mind palace"
     "requirements":
       - "18 intelligence"
     "description": >-
@@ -1210,7 +1245,7 @@
 
       A mind palace point can be used to grant a mental skill a +1d4 bonus as a free action.
 
-  "Mixed elemental descendant":
+  - name: "Mixed elemental descendant"
     "requirements":
       - "ginasi"
     "description": >-
@@ -1270,7 +1305,7 @@
       grants:
       - from: lineage
         select: true
-  "Mutant kobold":
+  - name: "Mutant kobold"
     "requirements":
       - "kobold"
     "description": >-
@@ -1363,7 +1398,7 @@
           choice: upgrade
           includes: kobolisk
       abilityIncrease: true
-  "Overpower":
+  - name: "Overpower"
     "requirements":
       - "16 strength"
     "description": >-
@@ -1371,7 +1406,7 @@
         " Overpower - On block > force block reroll. "
       Allowing you to perform the maneuver on enemies that block your attacks, forcing them to reroll their block check.
 
-  "primordial-soul":
+  - name: "primordial-soul"
     "requirements":
       - "griphir, firbolg, or ginasi"
     "description": >-
@@ -1386,7 +1421,7 @@
       The primordial die is restored by 1d3 size categories every long rest (max 1d12)
       (1d12 > 1d10 > 1d8 > 1d6 > 1d4 > 1d3 > 1d2 > 1 > 0)
 
-  "Dirty kick":
+  - name: "Dirty kick"
     "requirements":
       - "rogue, or has the criminal, sewer rat, hooligan, prisoner, raider, renegade, bounty hunter, or sailor background."
     "description": >-
@@ -1399,7 +1434,7 @@
 
       A dirty kick is otherwise considered an unarmed attack. 
 
-  "Pilgrims cantrip":
+  - name: "Pilgrims cantrip"
     "requirements":
       - "cult initiate, disciple, exile, follower, or temple student background."
     "description": >-
@@ -1427,7 +1462,7 @@
       - You learn the unique oath cantrip Sojourn printed in this feat. Resolve its bonus-action casting,
         two-round duration, +1d3 skill-check or cantrip benefit, and GM-dependent properties from the source
         text.
-  "High metabolism":
+  - name: "High metabolism"
     "requirements":
       - "14 constitution"
     "description": >-
@@ -1454,7 +1489,7 @@
       notes:
       - Healing potions heal you for two additional HP, and you heal 1d3 additional HP each rest. Apply these
         healing bonuses during play.
-  "Veil-magic":
+  - name: "Veil-magic"
     "requirements":
       - confirm: has died
     "description": >-
@@ -1511,7 +1546,7 @@
       notes:
       - Spend 1d3 HP per spell level and 1 rest die to cast a spell; resolve its casting level and costs from
         the source rule.
-  "Thick skull":
+  - name: "Thick skull"
     "requirements": 
       - "16 constitution or 16 strength"
     "description": >-
@@ -1521,7 +1556,7 @@
 
       If either die rolls a nat 20, reduce the duration by 1d4 rounds.
 
-  "Volition":
+  - name: "Volition"
     "requirements":
       - "at least 16 wisdom or charisma."
       - "at least 16 constitution."
@@ -1530,7 +1565,7 @@
       
       (A delayed effect, unless tied to another ongoing source in the world, is ignored but does not have its duration reduced while ignored.)
 
-  "Adrenaline rush":
+  - name: "Adrenaline rush"
     "requirements":
       - "14 constitution"
     "description": >-
@@ -1538,13 +1573,13 @@
       You may extend this ability's duration by 1 round, as a free action once during your turn, by screaming.
       At the end of this effect, take 1 damage to fatigue for every round spent under the effect past the first.
 
-  "Bloody talons":
+  - name: "Bloody talons"
     "requirements":
       - "griphir"
     "description": >-
       Your claw and unarmed attacks apply bleed on a critical strike.
 
-  "Rapid reload":
+  - name: "Rapid reload"
     "requirements":
       - "13 dexterity"
     "description": >-
@@ -1559,7 +1594,7 @@
           abilities:
             dex: 1
       repeatLimit: 100
-  "Resolve":
+  - name: "Resolve"
     "requirements":
       - "12 wisdom"
     "description": >-
@@ -1567,7 +1602,7 @@
       If you do so, you instead remain at 1 rest die and take 1 damage to fatigue.
       Each time this effect triggers after your last rest, the DC is increased by 3.
 
-  "Retrain":
+  - name: "Retrain"
     "requirements":
       - "none"
     "description": >-
@@ -1694,7 +1729,7 @@
             includes: tool
           - choice: training-kind
             includes: instrument
-  "Shield proficiency":
+  - name: "Shield proficiency"
     "requirements":
       - "none"
     "description": >-
@@ -1735,9 +1770,17 @@
             - when: shield
               effects:
                 blockCheck: 2
-  "Elemental sigils":
-    "requirements":
-      - "ginasi or ability to cast arcane, mystic, or occult spells."
+  - name: "Elemental sigils"
+    requirements:
+      - text: ginasi or ability to cast arcane, mystic, or occult spells.
+        any:
+          - ginasi
+          - casting:
+              kind: spell
+              traditions:
+                - arcane
+                - mystic
+                - occult
     "description": >-
       Inscribe elemental runes upon your arms and body. Choose an element from: lightning, fire, or cold.
       
@@ -1803,7 +1846,7 @@
           name: cold
       notes:
       - The once-per-long-rest rune invocation, saving throw and level-scaled damage follow the printed rule.
-  "Skilled":
+  - name: "Skilled"
     "requirements":
       - "none"
     "description": >-
@@ -1835,7 +1878,7 @@
         choice: skills
         amount: 1
       repeatLimit: 1
-  "Swift":
+  - name: "Swift"
     "requirements":
       - "12 dexterity"
     "description": >-
@@ -1852,7 +1895,7 @@
           initiative: 3
           speed: 5
       repeatLimit: 1
-  "Symbiosis":
+  - name: "Symbiosis"
     "requirements":
       - "shadowling"
     "description": >-
@@ -1895,7 +1938,7 @@
       notes:
       - Leave the active adaptation empty while hidden; no ability bonus applies. Changing or hiding an adaptation
         takes an action. Resolve the printed disguise-check penalty when it applies.
-  "Tough":
+  - name: "Tough"
     "requirements":
       - "13 strength"
       - "13 constitution"
@@ -1910,7 +1953,7 @@
       - add:
           hpFlat: 8
       repeatLimit: 1
-  "Twitch reflexes":
+  - name: "Twitch reflexes"
     "requirements":
       - "13 dexterity"
     "description": >-
@@ -1925,14 +1968,14 @@
           abilities:
             dex: 1
       repeatLimit: 1
-  "Sprint":
+  - name: "Sprint"
     "requirements":
       - "16 dexterity"
       - "10 constitution"
     "description": >-
       "You may spend 1 rest die to increase your movement speed by 20 ft for 5 rounds. Afterwards, you take 1 damage to fatigue."
 
-  "Warcry":
+  - name: "Warcry"
     "requirements":
       - "12 constitution"
       - "proficiency with intimidation"
@@ -1941,7 +1984,7 @@
       All enemy creatures within hearing must make a wisdom save vs a DC of 10 + your intimidation bonus. 
       On a failure, they become demoralized (disadvantage on block checks) for 1d4 rounds per constitution bonus above 2 (min 1d4.)
 
-  "weapon proficiency":
+  - name: "weapon proficiency"
     "requirements":
       - "none"
     "description": >-
@@ -1969,7 +2012,7 @@
         amount: 1
       - target: weaponGroups
         choice: weapon-groups
-  "Wildspeech":
+  - name: "Wildspeech"
     "requirements":
       - "gnome"
     "description": >-
@@ -1977,7 +2020,7 @@
       You can speak with elementals and beasts. 
       Gain a +1 bonus to checks made to interact with magical plants and fungi.
   
-  "Waeld-soul":
+  - name: "Waeld-soul"
     "requirements":
       - "firbolg, half-elf, half-orc, or shadowling"
       - "lvl 3"
@@ -2004,7 +2047,7 @@
           manualAlternative: true
       notes:
       - Alternatively spend 1 rest die and take 2 fatigue damage; resolve that alternative manually.
-  "Tiny frenzy":
+  - name: "Tiny frenzy"
     "requirements": 
       - "goblin or kobold"
     "description": >-
@@ -2013,7 +2056,7 @@
       During a tiny frenzy, kobolds have 2 extra reactions and 1 extra bonus action. 
       During a tiny frenzy, if you have not attacked at the end of the round, you suffer 1d4+1 nonlethal psychic damage.
 
-  "Goblin mode":
+  - name: "Goblin mode"
     "requirements": 
       - "goblin"
     "description": >-
@@ -2022,13 +2065,13 @@
       If you start combat and are first in initiative, your excitement is so great that you restore 1 rest die, heal 1 failed death save,
       and restore 1 damage to fatigue.
 
-  "Zeal":
+  - name: "Zeal"
     "requirements":
       - "proficiency with religion or history"
     "description": >-
       Increase damage dealt to undead, aberrations, and monstrosities by 1d4, so long as you are aware of their nature. Subject to GM.
 
-  "Shield-brother":
+  - name: "Shield-brother"
     "requirements":
       - "light or heavy shield proficiency"
     "description": >-
@@ -2049,7 +2092,7 @@
       - While wielding a shield, gain a further +1 AC if adjacent to an ally with a shield. Adjacent allies
         benefit as printed; resolve adjacency during play. Multiple adjacent creatures with this feat cannot
         grant more than +2 AC from it.
-  "Combat dice":
+  - name: "Combat dice"
     "requirements":
       - "proficiency with a martial weapon group"
       - "12 dexterity"
@@ -2058,7 +2101,7 @@
       Each rest, regain 3 combat dice. They are 1d8 rest dice which cannot be used outside of combat.
       Combat dice cannot be spent to cast spells.
   
-  "Rhetoric":
+  - name: "Rhetoric"
     "requirements":
       - "13 charisma"
       - "bard or has the agent, charmer, diplomat, lesser heir, noble, philosopher, or tactician background"
@@ -2078,7 +2121,7 @@
             Persuasion: 2
             Intimidation: 2
       repeatLimit: 1
-  "Battle scars":
+  - name: "Battle scars"
     "requirements":
       - "arena fighter, champion, errant knight, guard, mercenary, raider, renegade, veteran, or warrior background."
     "description": >-
@@ -2181,7 +2224,7 @@
             con: 1
       notes:
       - Record only battles satisfying the printed health threshold. The sheet does not infer a battle history.
-  "Odd bloodtype":
+  - name: "Odd bloodtype"
     "requirements":
       - "shadowling or has the arcane experiment, mutant, sorcerers child, or test subject background."
     "description": >-
@@ -2197,7 +2240,7 @@
           abilities:
             con: 1
       repeatLimit: 1
-  "Righteousness":
+  - name: "Righteousness"
     "requirements":
       - confirm: has slain a murderous vampire, fae, or sentient aberration or undead.
       - "human, fetchling, dwarf, or half-orc"
@@ -2243,7 +2286,7 @@
             equals: block
         effects:
           rollBonus: 1
-  "Weapon prowess":
+  - name: "Weapon prowess"
     "requirements":
       - proficiency with a martial weapon group
     "description":
@@ -2269,7 +2312,7 @@
       notes:
       - Perform one maneuver with the chosen group without an action or rest-dice cost, up to three times
         per combat; track these uses manually.
-  "Power attack":
+  - name: "Power attack"
     "requirements":
       - "15 strength"
     "description": >-
@@ -2286,7 +2329,7 @@
           abilities:
             str: 1
       repeatLimit: 1
-  "Self-modification":
+  - name: "Self-modification"
     "requirements":
       - "17 intelligence"
       - "remnant"
@@ -2305,7 +2348,7 @@
         otherwise still be reloaded as normal, but you gain advantage on any "bolt DC" related checks (strength checks needed to reload the weapon.)
         The stored weapon applies 1 bulk if it is not light. 
 
-  "Living metal":
+  - name: "Living metal"
     "requirements":
       - "remnant"
       - "18 constitution"
@@ -2313,11 +2356,11 @@
       You can be healed by healing spells like normal.
       You restore 1 HP at the start of your turn if below 10 HP.
 
-  "Power source":
-    "requirements": >-
-      - "14 constitution"
-      - "13 intelligence or wisdom"
-      - "remnant"
+  - name: "Power source"
+    requirements:
+      - 14 constitution
+      - 13 intelligence or wisdom
+      - remnant
     "description": >-
       Your rest dice maximum is increased by 2. 
       
@@ -2342,9 +2385,9 @@
         - id: polarity
           name: Polarity
       effects: []
-  "Small infiltrator":
-    "requirements": >-
-      - "dwarf, gnome, goblin, or kobold"
+  - name: "Small infiltrator"
+    requirements:
+      - dwarf, gnome, goblin, or kobold
     "description": >-
       You gain a +3 bonus to stealth. You gain a +3 bonus to checks made to open and detect ducts,
       small passages, and small secret doors.
@@ -2360,9 +2403,9 @@
           abilities:
             dex: 1
       repeatLimit: 1
-  "Warpath":
-    "requirements": >-
-      - "Orc or half-orc"
+  - name: "Warpath"
+    requirements:
+      - Orc or half-orc
     "description": >-
       Per enemy slain, gain 1 temporary health at the start of your next rest, which lasts until rest.
 
@@ -2413,10 +2456,10 @@
       notes:
       - Enter complete weapon and shield group names. Resolve the printed temporary-health timing and defeated-enemy
         count manually.
-  "Will to power":
-    "requirements": >-
-      - "16 intelligence"
-      - "16 wisdom"
+  - name: "Will to power"
+    requirements:
+      - 16 intelligence
+      - 16 wisdom
     "description": >-
       You may spend 3 rest dice as a free action to gain advantage on a mental skill check.
       
@@ -2441,10 +2484,10 @@
               - cha
           effects:
             advantage: true
-  "Latent power":
-    "requirements": >-
-      - "has either arcane experiment, conduit, eldritch witness, gifted soul, latent prophet, mutant, occult seer, psion, sorcerers child, or warlock devotee background"
-      - "wisdom 13"
+  - name: "Latent power"
+    requirements:
+      - has either arcane experiment, conduit, eldritch witness, gifted soul, latent prophet, mutant, occult seer, psion, sorcerers child, or warlock devotee background
+      - wisdom 13
     "description": >-
       Learn a mystic cantrip. Learn either a mystic, occult, or arcane spell. It must be either 
       lvl 1 or of a level you could cast. You can use wisdom as the casting modifier.
@@ -2525,9 +2568,9 @@
         healing spell; changing the spell deactivates the old confirmation without deleting it.
       - Resolve fatigue or psychic damage manually using the selected method and the printed rounding and
         damage rules.
-  "Worldly":
-    "requirements": >-
-      - "18 intelligence or bookworm, diplomat, merchant, minstrel, noble, savant, servant, or underdark traveler background."
+  - name: "Worldly"
+    requirements:
+      - 18 intelligence or bookworm, diplomat, merchant, minstrel, noble, savant, servant, or underdark traveler background.
     "description": >-
       Learn 3 languages of choice that you have access to.
       
@@ -2567,17 +2610,17 @@
       - target: skillBonuses
         choice: worldly-skills
         amount: 1
-  "Mastery":
+  - name: "Mastery"
     "requirements":
       - confirm: Any 'apprentice' background.
       - "lvl 6"
     "description": >-
       Gain an extra attack
 
-  "Sworn":
-    "requirements": >-
-      - "cleric, monk, ranger, or druid"
-      - "lvl 5"
+  - name: "Sworn"
+    requirements:
+      - cleric, monk, ranger, or druid
+      - lvl 5
     "description": >-
       You learn a lvl 1 and lvl 2 oath spell.
       You may cast them by spending a rest die cost. The cost is 1 + (1/2 spell lvl, rounded down.)
@@ -2667,7 +2710,7 @@
           choice: upgrade
           includes: fourth
       effects: []
-  "Grimness":
+  - name: "Grimness"
     "requirements":
       - "barbarian, rogue, or occultist"
     "description": >-
@@ -2715,13 +2758,13 @@
         when:
           choice: upgrade
           includes: charisma
-  "Calculated angle":
-    "requirements": >-
-      - "13 intelligence"
+  - name: "Calculated angle"
+    requirements:
+      - 13 intelligence
     "description": >-
       Your ranged weapon attacks with the arc property have their range increased by 5/10 and gain a +1 bonus to hit.
 
-  "Brute force":
+  - name: "Brute force"
     "requirements":
       - "barbarian or has the brute, farmhand, raider, savage, or warrior background"
     "description": >-
@@ -2738,7 +2781,7 @@
           abilities:
             str: 1
       repeatLimit: 1
-  "Arcane insight":
+  - name: "Arcane insight"
     "requirements":
       - "15 intelligence"
       - "wizard, sorcerer, alchemist, or occultist"
@@ -2816,22 +2859,22 @@
         when:
           choice: upgrade
           includes: arcana
-  "Summoner specialization":
-    "requirements": 
-      - "15 intelligence"
-      - "ability to summon or conjure creatures"
+  - name: "Summoner specialization"
+    requirements:
+      - 15 intelligence
+      - confirm: ability to summon or conjure creatures
     "description": >-
       When you summon, conjure, or materialize a creature by magical means, you may spend 1 rest die to
       increase its HP by 1/2, and may grant it a +1 bonus to AC and all its ability scores.
   
-  "Extra attack":
+  - name: "Extra attack"
     "requirements":
       - "monk or ranger"
       - "lvl 5"
     "description": >-
       When making an attack action, you make an extra attack (1 > 2 > 3, etc.)
 
-  "Shielded mind":
+  - name: "Shielded mind"
     "requirements":
       - "18 wisdom"
     "description": >-
@@ -2871,7 +2914,7 @@
             - mental-ability-reduction
         effects:
           advantage: true
-  "Moment of glory":
+  - name: "Moment of glory"
     "requirements":
       - "barbarian, fighter, or ranger"
     "description": >-

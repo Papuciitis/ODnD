@@ -1,0 +1,155 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/ranger-x
+- name: Ranger
+  group: Base class
+  description: The ranger is the survivalist, someone who seeks mastery over himself and his surroundings, and who hones
+    his instincts to serve him. A ranger seeks to be the hunter, the one who strikes first, and the one who aims true. In
+    order to achieve this, the ranger not only equips themself with various skills and tools for the task, but also the
+    focus and dedication needed to overcome whatever problem may come their way.
+  draft_note: Prep and Ability score improvement both begin at level 2. The draft lists a proficiency bonus of 8 at level
+    9, between bonuses of 4 at level 8 and 5 at level 10. The level 9 value needs confirmation.
+  sections:
+  - heading: Class progression
+    body:
+      columns:
+      - Level
+      - Proficiency bonus
+      - Features
+      rows:
+      - - '1'
+        - '2'
+        - Sense danger, focus
+      - - '2'
+        - '2'
+        - prep, triage, ability score improvement
+      - - '3'
+        - '2'
+        - Ranger training
+      - - '4'
+        - '3'
+        - 1st archetype
+      - - '5'
+        - '3'
+        - ability score improvement
+      - - '6'
+        - '3'
+        - '-'
+      - - '7'
+        - '4'
+        - 2nd archetype
+      - - '8'
+        - '4'
+        - ability score improvement
+      - - '9'
+        - '8'
+        - '-'
+      - - '10'
+        - '5'
+        - 3rd archetype
+      - - '11'
+        - '5'
+        - ability score improvement
+      - - '12'
+        - '5'
+        - '-'
+  - heading: Health and proficiencies
+    body: |-
+      Hit dice: 1d8
+
+      Armor: Light armor, light shields
+      Weapons: Simple weapons, 1 martial weapon group of choice.
+      Tools: Choose 1 from: Herbalism kit, Climber's kit, Cook's utensils, Leatherworker's tools, Cartographer's tools
+      Saving throws: Dexterity, Wisdom
+      Skills: Choose three from: Animal Handling, Athletics, Insight, Investigation, Medicine, Nature, Perception, Stealth, and Survival
+  - heading: Equipment
+    body: |-
+      You start with the following equipment, in addition to the equipment granted by your background:
+
+      * (a) Leather armor or (b) Padded armor and a light shield
+      * (a) Two simple melee weapons or (b) Longbow and a quiver with 20 arrows
+      * (a) two daggers or (b) a simple one-handed weapon.
+      * (a) a dungeoneer’s pack or (b) an explorer’s pack
+  - heading: Sense danger
+    body: At 1st level, you can act in the surprise round.
+  - heading: Focus
+    body: |-
+      At 1st level, you can spend 1 rest die as a free action to gain 1d4 rounds of focus. While under the effects of focus you gain the following effects:
+
+      * Attack rolls have a +1d4 bonus to hit.
+      * Your dexterity and wisdom checks have advantage.
+  - heading: Ability score improvement
+    body: |-
+      When you reach 2nd level, and again at 5th, 8th, and 11th level, increase one ability score by 2, or two ability scores by 1. Alternatively, gain a feat.
+
+      Also, whenever you would gain an ability score increase, also gain one of the following:
+
+      * Gain proficiency with a martial weapon group of choice.
+      * Gain proficiency with medium armor
+      * Gain proficiency with heavy armor if already proficient with medium armor
+      * Gain proficiency with heavy shields.
+      * Gain a +1 bonus to a save of your choice.
+      * Gain a +1 bonus to a skill of your choice.
+  - heading: Prep
+    body: |-
+      At 2nd level, during a short rest you can spend 1 rest die to use one of the following abilities:
+
+      * Ready arms — With appropriate supplies approved by the GM, choose from the following options 1d3 times.
+        * Prepare ammunition — Prepare 2d3 pieces of ammunition against one GM-approved target type, such as armored creatures, undead, goblinoids, or beasts. Against the chosen type, attacks deal an extra 1d12 damage of an appropriate type and gain crit range+.
+        * Prepare weapon — Choose one weapon and one target type as for Prepare ammunition. Until your next rest, the weapon deals an extra 1d4 damage to that type. Choose one of its maneuvers to perform without spending an extra bonus action. A weapon can have only one such modification at a time.
+      * Plan - Gain a +1d4 bonus to a skill you are proficient with until your next rest. Can only plan one skill at a time.
+      * Ranger alchemy - if you have access to adequate materials and either a set of alchemist’s tools, herbalists tools, or brewers tools (same reasoning as the "prepare ammunition" option.) you gain 1d3 alchemy points (AP), which can be used to make one of the following:
+        * Healing elixir(2AP) - Can be consumed to heal 1d10 + wisdom bonus points of health and when administered to a dying creature, it heals 1 failed death save.
+        * Venom extraction(1 AP) - Extract a venomous or poisonous substance from an item in your possession into a flask, allowing you to apply it as an action to a weapon, lasting for 1d4 attacks, or to apply it to 1d4 pieces of ammunition. The extracted flask deals 1d3 to 1d12 poison (or acid) damage based on the potency of its source, but may also apply additional conditions based on what kind of toxin is being extracted (Subject to GM.)
+  - heading: Ranger training
+    body: |-
+      At 3rd level, choose 3 upgrades from the list below:
+
+      * Beast lore - You gain a +3 bonus to all checks made to detect, identify, track, train, and communicate with beasts and animals.
+      * Enhanced focus - The duration of your focus is increased by 1 turn. Can be taken twice.
+      * Folklore knowledge - Gain proficiency with history. When using prep for an intelligence or wisdom skill, make a DC 18 wisdom check. On a success, the prep rest dice are refunded.
+      * Keen will - Gain a +1 bonus to wisdom saves. Gain proficiency with insight. If already proficient, gain expertise. If already expert, Increase your maximum rest dice by 1.
+      * Loadbearing - Ignore 1 bulk. This increases to 2 bulk at 7th ranger level.
+      * Monster lore - You gain a +3 bonus to all checks made to detect, identify, or inspect the lairs of beasts and monsters (Subject to GM.)
+      * Novice alchemy - you use ranger alchemy, you may also make the following:
+        * Cats eye potion(1 AP) - Potion that grants darkvision at a range of 90 feet and a +1 bonus to dexterity saves for 3 hours.
+        * Ranger bomb(1 AP) - A flammable potion that can be thrown at a target at a range of 30/60 ft, dealing 1d6 + your ranger level + your wisdom bonus fire damage to the target. It cannot be blocked.
+        * Warding stone(2AP) - A tool that can be thrown. If it is exposed to a magical area or aura, it begins to shimmer and fizzle harmlessly until it slowly dissolves away. This process lasts an hour.
+      * Occult hunter - Learn an occult cantrip. You can use wisdom or dexterity as the casting modifier. The cantrip costs 1d3-1 health to cast (Same as having a 1d3 HP component cost) if it does not already have an associated HP cost.
+      * Quick hands - Gain the dual wielding feat if you do not have it, but do not gain the ability score increase from it. Swapping and drawing weapons can be done as a free action. Gain advantage on saves vs disarm abilities.
+      * Quick step - When moving, your first 5 feet of movement do not provoke attacks of opportunity.
+      * Sudden focus - If you roll a nat 1 on your focus duration die, you regain 1 rest die.
+      * Sure step - You can ignore 5 feet of difficult terrain up to as many times as your wisdom bonus per turn. Can be taken twice, and if done so, applies to the first 15 ft and increases movement speed by 5 ft.
+      * Tactical step - On a successful block attempt, you can spend a reaction to move 5 feet per dexterity bonus (min 1.) This movement does not provoke attacks of opportunity.
+      * Tactician - When you choose to plan during prep, you may plan up to as many skills as your intelligence bonus. The bonus to skills is increased to 1d6.
+      * Thinking fast - You have an extra reaction. Gain a +1 bonus to initiative.
+      * Warding signs - Learn a mystic or oath cantrip. Use wisdom or dexterity as the casting modifier.
+      * Weapon maintenance - When using prep to ready arms, the ammunition amount is increased to 2d4 and the weapon bonus damage is increased by 1. When applying toxins from extracted venom or poison from ranger alchemy, the amount of ammunition and the number of attacks that it applies to are increased by 2.
+    option_automation:
+      Keen will:
+        effects:
+        - add:
+            saveBonuses:
+              wis: 1
+        - add:
+            restDice: 1
+          when:
+            skill: Insight
+            rank: 2
+  - heading: 1st ranger archetype
+    body: |-
+      At 4th level, choose your 1st ranger archetype:
+
+      * Huntsman
+      * Wanderer
+      * Bounty hunter
+  - heading: 2nd ranger archetype
+    body: At 7th level, choose your 2nd ranger archetype
+  - heading: 3rd ranger archetype
+    body: At 10th level, choose your 3rd ranger archetype
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      weapons: simple weapons, martial weapons
+      skills: 1
+      skillOptions: class

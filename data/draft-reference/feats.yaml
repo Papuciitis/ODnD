@@ -311,7 +311,12 @@ entries:
       repeatLimit: 1
   - name: Extra occult casting
     group: Character feats
-    requirements: Ability to cast an occult spell.
+    requirements:
+      - text: Ability to cast an occult spell.
+        casting:
+          kind: spell
+          traditions:
+            - occult
     description: Increase one ability score of your choice by 1. If you have at least one Occultist level,
       increase your maximum number of occult slots by 1. Otherwise, once per long rest, you can cast one 1st-level
       occult spell you know at 1st level without expending a spell slot.
@@ -500,7 +505,8 @@ entries:
       rest ability. You can only do so once per round.'
   - name: Great warrior
     group: Character feats
-    requirements: A damage-dealing ability with a rest die cost or a per rest or long rest use count.
+    requirements:
+      - confirm: A damage-dealing ability with a rest die cost or a per rest or long rest use count.
     description: Choose a damage-dealing ability with a rest die cost or a per rest or per long rest use count.
       You can use them an extra 2 times per rest at no rest dice cost.
     automation:
@@ -510,14 +516,17 @@ entries:
         label: Affected ability or spell
         type: owned-target
         scope: sources
-        filter:
-          all:
-          - damage
-          - any:
-            - limited-uses
-            - rest-dice-cost
+      - key: target-eligibility
+        label: Confirm this source deals damage and either costs rest dice or has uses per rest or long rest
+        type: owned-target
+        scope: sources
+        includeChoices:
+        - target
+        when:
+          choice: target
+          minimumSelected: 1
       spellModifiers:
-      - targetChoice: target
+      - targetChoice: target-eligibility
         notes:
         - 'Great warrior: use the chosen damage-dealing ability an extra 2 times per rest at no rest dice
           cost.'
@@ -526,7 +535,11 @@ entries:
         other costs, effects and usage limits from the source rules.
   - name: Greater summoning
     group: Character feats
-    requirements: 14 Intelligence, ability to summon or bind a creature or object.
+    requirements:
+      - text: 14 Intelligence, ability to summon or bind a creature or object.
+        all:
+          - 14 Intelligence
+          - confirm: ability to summon or bind a creature or object.
     description: You can spend 10 extra minutes when summoning a creature or object once per rest. When doing
       so, either summon an extra creature, or grant the item the recall ability, allowing you to summon it
       to your hand as a bonus action.
@@ -559,166 +572,36 @@ entries:
       Can be taken multiple times.
     automation:
       repeatLimit: 100
-      choices:
-      - key: bundle
-        label: Hex grant
-        type: select
-        options:
-        - id: minor2
-          name: Two minor hexes
-        - id: minor-ability
-          name: One minor hex and +1 ability
-        - id: major-minor
-          name: One major and one minor hex
-          when:
-            knownCountDifference:
-              left:
-                hexTier: minor
-              right:
-                hexTier: major
-              minimum: 2
-              excludeSource: true
-        - id: major-ability
-          name: One major hex and +1 ability
-          when:
-            knownCountDifference:
-              left:
-                hexTier: minor
-              right:
-                hexTier: major
-              minimum: 2
-              excludeSource: true
-        - id: greater-minor2
-          name: One greater and two minor hexes
-          when:
-            knownCountDifference:
-              left:
-                hexTier: major
-              right:
-                hexTier: greater
-              minimum: 2
-              excludeSource: true
-        - id: greater-major
-          name: One greater and one major hex
-          when:
-            knownCountDifference:
-              left:
-                hexTier: major
-              right:
-                hexTier: greater
-              minimum: 2
-              excludeSource: true
-        - id: greater-ability
-          name: One greater hex and +1 ability
-          when:
-            knownCountDifference:
-              left:
-                hexTier: major
-              right:
-                hexTier: greater
-              minimum: 2
-              excludeSource: true
-      - key: casting-ability
-        label: Hex casting ability (defaults to Wisdom)
-        type: ability
-        abilities:
-        - dex
-        - wis
-        optional: true
-      - key: hex-Minor
-        label: Learn minor hexes
-        type: hex
-        tier: minor
-        when:
-          any:
-          - choice: bundle
-            includes: minor2
-          - choice: bundle
-            includes: minor-ability
-          - choice: bundle
-            includes: major-minor
-          - choice: bundle
-            includes: greater-minor2
-        countByChoice:
-          choice: bundle
-          counts:
-            minor2: 2
-            minor-ability: 1
-            major-minor: 1
-            greater-minor2: 2
-          default: 0
-        grantSpell:
-          ability: wis
-          abilityChoice: casting-ability
-          resource: manual
-      - key: hex-Major
-        label: Learn major hexes
-        type: hex
-        tier: major
-        when:
-          any:
-          - choice: bundle
-            includes: major-minor
-          - choice: bundle
-            includes: major-ability
-          - choice: bundle
-            includes: greater-major
-        countByChoice:
-          choice: bundle
-          counts:
-            major-minor: 1
-            major-ability: 1
-            greater-major: 1
-          default: 0
-        grantSpell:
-          ability: wis
-          abilityChoice: casting-ability
-          resource: manual
-      - key: hex-Greater
-        label: Learn greater hexes
-        type: hex
-        tier: greater
-        when:
-          any:
-          - choice: bundle
-            includes: greater-minor2
-          - choice: bundle
-            includes: greater-major
-          - choice: bundle
-            includes: greater-ability
-        countByChoice:
-          choice: bundle
-          counts:
-            greater-minor2: 1
-            greater-major: 1
-            greater-ability: 1
-          default: 0
-        grantSpell:
-          ability: wis
-          abilityChoice: casting-ability
-          resource: manual
-      - key: ability
-        label: Ability score +1
-        type: ability
-        abilities:
-        - str
-        - dex
-        - con
-        - int
-        - wis
-        - cha
-        when:
-          any:
-          - choice: bundle
-            includes: minor-ability
-          - choice: bundle
-            includes: major-ability
-          - choice: bundle
-            includes: greater-ability
-      effects:
-      - target: abilities
-        choice: ability
-        amount: 1
+      hex_grants:
+        casting_ability:
+          choices: [dex, wis]
+          default: wis
+        tiers:
+          minor:
+            options:
+            - name: Two minor hexes
+              hexes: {minor: 2}
+            - name: One minor hex and +1 ability
+              hexes: {minor: 1}
+              ability_bonus: 1
+          major:
+            requires: {more: minor, than: major, by: 2}
+            options:
+            - name: One major and one minor hex
+              hexes: {major: 1, minor: 1}
+            - name: One major hex and +1 ability
+              hexes: {major: 1}
+              ability_bonus: 1
+          greater:
+            requires: {more: major, than: greater, by: 2}
+            options:
+            - name: One greater and two minor hexes
+              hexes: {greater: 1, minor: 2}
+            - name: One greater and one major hex
+              hexes: {greater: 1, major: 1}
+            - name: One greater hex and +1 ability
+              hexes: {greater: 1}
+              ability_bonus: 1
       notes:
       - Resolve each hex's costs, cooldowns and components using its full rules.
       - The shared rule upgrading known hexes when a feat is gained remains manual because acquisition history
@@ -732,7 +615,11 @@ entries:
       The damage dice of weapons you wield is increased by 1 size category. 1d12 damage weapons instead have their critical range increased by 1.
   - name: Ice magic
     group: Character feats
-    requirements: 13 Intelligence, ability to cast a cold damage-dealing spell or cantrip.
+    requirements:
+      - text: 13 Intelligence, ability to cast a cold damage-dealing spell or cantrip.
+        all:
+          - 13 Intelligence
+          - confirm: ability to cast a cold damage-dealing spell or cantrip.
     description: |-
       You can change spells to deal cold damage instead of fire or poison.
 
@@ -753,8 +640,15 @@ entries:
     description: Your bardic inspiration dice is increased by 1 size category (1d4 → 1d6 → 1d8 → 1d10 → 1d12).
   - name: Invoke dark powers
     group: Character feats
-    requirements: 13 in a mental ability score, and either proficiency with arcana or religion, or the ability
-      to cast spells or cantrips.
+    requirements:
+      - text: 13 in a mental ability score, and either proficiency with arcana or religion, or the ability to cast spells or cantrips.
+        all:
+          - 13 in a mental ability score
+          - any:
+              - proficiency with arcana or religion
+              - casting:
+                  kind: either
+                  traditions: []
     description: |-
       Gain use of a cantrip of choice from any list, using Constitution as the casting modifier. When you cast it, take 1 point of psychic damage. You cannot reduce this damage to 0. It no longer has any component cost.
 
@@ -909,7 +803,14 @@ entries:
         odds to fail cannot be reduced to zero.
   - name: More oath spells known
     group: Character feats
-    requirements: 15 Wisdom, ability to cast oath spells.
+    requirements:
+      - text: 15 Wisdom, ability to cast oath spells.
+        all:
+          - 15 Wisdom
+          - casting:
+              kind: spell
+              traditions:
+                - oath
     description: Learn a number of extra oath spells equal to 1/2 your proficiency bonus. This number increases
       as you level up. The spells learned cannot be higher than the highest level of oath spell you can cast.
       Use Wisdom as the main casting attribute.
@@ -936,7 +837,15 @@ entries:
           resource: manual
   - name: More occult spells known
     group: Character feats
-    requirements: 13 Charisma, 13 Intelligence, ability to cast occult spells.
+    requirements:
+      - text: 13 Charisma, 13 Intelligence, ability to cast occult spells.
+        all:
+          - 13 Charisma
+          - 13 Intelligence
+          - casting:
+              kind: spell
+              traditions:
+                - occult
     description: Learn a number of extra occult spells equal to 1/2 your proficiency bonus. This number increases
       as you level up. The spells learned cannot be higher than the highest level of occult spell you can cast.
       Use either Intelligence or Charisma as the casting attribute.
@@ -969,7 +878,15 @@ entries:
           resource: manual
   - name: More mystic spells known
     group: Character feats
-    requirements: Charisma 13, Intelligence 13, and the ability to cast occult spells.
+    requirements:
+      - text: Charisma 13, Intelligence 13, and the ability to cast occult spells.
+        all:
+          - Charisma 13
+          - Intelligence 13
+          - casting:
+              kind: spell
+              traditions:
+                - occult
     description: Learn a number of additional mystic spells equal to half your proficiency bonus. This increases
       as your proficiency bonus increases. You can learn only spells up to the highest mystic spell level you
       can already cast. Use Wisdom or Charisma as their casting ability.
@@ -1158,14 +1075,19 @@ entries:
       - Occultist
   - name: Offering
     group: Character feats
-    requirements: Ability to cast a spell or cantrip with an HP cost as a component.
+    requirements:
+      - confirm: Ability to cast a spell or cantrip with an HP cost as a component.
     description: |-
       When you kill a creature with a melee weapon, you can choose to spend a bonus action to cast a spell that has an HP cost that you could cast as an action or a full round action. Any duration of the spell is doubled, and all damage dice of the spell are increased by 1 die category.
 
       You can do so once per long rest. At 10th character level, you can do so 3 times per rest.
   - name: Offensive magic
     group: Character feats
-    requirements: 13 Intelligence, ability to cast a cantrip or spell that has a spell attack or save.
+    requirements:
+      - text: 13 Intelligence, ability to cast a cantrip or spell that has a spell attack or save.
+        all:
+          - 13 Intelligence
+          - confirm: ability to cast a cantrip or spell that has a spell attack or save.
     description: |-
       Choose a cantrip or spell that has a spell attack, or a save associated with it. Either gain a permanent +1 bonus to the spell attack for that specific cantrip, or increase the DC of the cantrip by 1. If the cantrip has both an attack and a save, you can increase both.
 
@@ -1187,56 +1109,63 @@ entries:
         label: Spell or cantrip
         type: owned-target
         scope: spells
-        filter:
-          any:
-          - spell-attack
-          - save
       - key: spell-mode
         label: Improve
         type: select
         options:
         - id: attack
           name: Spell attack +1
-          when:
-            targetMatches:
-              choice: spell-target
-              capability: spell-attack
         - id: save
           name: Save DC +1
-          when:
-            targetMatches:
-              choice: spell-target
-              capability: save
         - id: both
           name: Spell attack and save DC +1
-          when:
-            all:
-            - targetMatches:
-                choice: spell-target
-                capability: spell-attack
-            - targetMatches:
-                choice: spell-target
-                capability: save
+      - key: spell-attack-eligibility
+        label: Confirm this spell uses a spell attack
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          all:
+          - choice: spell-target
+            minimumSelected: 1
+          - choice: spell-mode
+            includes: attack
+      - key: spell-save-eligibility
+        label: Confirm this spell has a saving throw
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          all:
+          - choice: spell-target
+            minimumSelected: 1
+          - choice: spell-mode
+            includes: save
+      - key: spell-both-eligibility
+        label: Confirm this spell has both a spell attack and a saving throw
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          all:
+          - choice: spell-target
+            minimumSelected: 1
+          - choice: spell-mode
+            includes: both
       effects:
       - target: abilities
         choice: ability
         amount: 1
       spellModifiers:
-      - targetChoice: spell-target
-        when:
-          any:
-          - choice: spell-mode
-            includes: attack
-          - choice: spell-mode
-            includes: both
+      - targetChoice: spell-attack-eligibility
         attack: 1
-      - targetChoice: spell-target
-        when:
-          any:
-          - choice: spell-mode
-            includes: save
-          - choice: spell-mode
-            includes: both
+      - targetChoice: spell-save-eligibility
+        save: 1
+      - targetChoice: spell-both-eligibility
+        attack: 1
         save: 1
   - name: Quick throw
     group: Character feats
@@ -1332,8 +1261,11 @@ entries:
       fails and the spell would target an ally, you become the new target of the spell.
   - name: Stable magic
     group: Character feats
-    requirements: 13 Intelligence, ability to cast a cantrip or spell that has a duration, or has a concentration
-      requirement.
+    requirements:
+      - text: 13 Intelligence, ability to cast a cantrip or spell that has a duration, or has a concentration requirement.
+        all:
+          - 13 Intelligence
+          - confirm: ability to cast a cantrip or spell that has a duration, or has a concentration requirement.
     description: Choose a cantrip or spell that has a duration, or has a concentration requirement. Increase
       the duration by 2 turns. Remove the concentration check from that spell. If the spell has a duration
       of concentration, you can sustain it indefinitely, so long as you remain within 60 feet of the target
@@ -1345,9 +1277,17 @@ entries:
         label: Spell or cantrip
         type: owned-target
         scope: spells
-        filter: duration
+      - key: spell-eligibility
+        label: Confirm this spell has a duration or requires concentration
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          choice: spell-target
+          minimumSelected: 1
       spellModifiers:
-      - targetChoice: spell-target
+      - targetChoice: spell-eligibility
         notes:
         - 'Stable magic: +2 turns; remove the concentration check. A concentration duration can continue indefinitely
           while you remain within 60 feet of the target.'
@@ -1376,7 +1316,8 @@ entries:
       repeatLimit: 1
   - name: Toxomancy
     group: Character feats
-    requirements: Ability to cast poison damage-dealing spells or cantrips.
+    requirements:
+      - confirm: Ability to cast poison damage-dealing spells or cantrips.
     description: |-
       You can alter your spells and cantrips to deal acid damage instead of poison damage.
 
@@ -1388,7 +1329,6 @@ entries:
         label: Spell or cantrip
         type: owned-target
         scope: spells
-        filter: damage
       spellModifiers:
       - targetChoice: spell-target
         notes:
@@ -1398,7 +1338,11 @@ entries:
         and the chosen spell's extra poison damage from the source rules.
   - name: Violent magic
     group: Character feats
-    requirements: 14 Charisma, ability to cast a cantrip or spell that deals damage.
+    requirements:
+      - text: 14 Charisma, ability to cast a cantrip or spell that deals damage.
+        all:
+          - 14 Charisma
+          - confirm: ability to cast a cantrip or spell that deals damage.
     description: Choose a cantrip or spell that deals damage. Increase damage dealt by 1d4. Remove either a
       verbal or somatic component.
     automation:
@@ -1408,7 +1352,15 @@ entries:
         label: Spell or cantrip
         type: owned-target
         scope: spells
-        filter: damage
+      - key: spell-eligibility
+        label: Confirm this spell deals damage
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          choice: spell-target
+          minimumSelected: 1
       - key: component
         label: Remove component
         type: select
@@ -1418,13 +1370,13 @@ entries:
         - id: somatic
           name: Somatic
       spellModifiers:
-      - targetChoice: spell-target
+      - targetChoice: spell-eligibility
         when:
           choice: component
           includes: verbal
         notes:
         - 'Violent magic: +1d4 damage; remove verbal component.'
-      - targetChoice: spell-target
+      - targetChoice: spell-eligibility
         when:
           choice: component
           includes: somatic
@@ -1472,7 +1424,13 @@ entries:
         bonus-action or move-action cost; resolve this alternative manually.
   - name: Witching hour
     group: Character feats
-    requirements: Ability to cast occult or arcane spells or cantrips.
+    requirements:
+      - text: Ability to cast occult or arcane spells or cantrips.
+        casting:
+          kind: either
+          traditions:
+            - occult
+            - arcane
     description: During a long rest, you can prepare one occult or arcane spell of a level that you can cast
       (min 1). If you know only arcane spells or cantrips, you can prepare only an arcane spell. This spell
       can be cast once until you prepare a new spell in its place, and is lost upon casting. It is cast at

@@ -136,6 +136,7 @@ entries:
   - monster:
       name: Mud Servant
       group: Recovered summon creatures
+      encounter_theme: Constructs & workshops
       id: recovered-mud-servant
       meta: Small elemental construct, unaligned
       size: Small
@@ -252,6 +253,7 @@ entries:
   - monster:
       name: mud golem
       group: Workbook reference creatures
+      encounter_theme: Constructs & workshops
       meta: small humanoid, elemental, construct
       cr: 1/2
       ac: '9'

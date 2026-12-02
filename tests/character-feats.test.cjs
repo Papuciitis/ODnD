@@ -56,8 +56,13 @@ test('Mana-refusal records real sacrifices and a fixed upgrade allowance rather 
 });
 
 
-test('Stable magic recognizes the duration field and future feat training cannot qualify an earlier feat',()=>{
- const h=setup('Wizard','Human',1);h.c.abilities.int=13;const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Bless');h.c.spells=[{id:'bless',name:entry.name,entryId:JSON.stringify(['spells',entry.group,entry.name]),prepared:true}];const feat=take(h,'Stable magic'),spec=h.rules.derive(h.c).featPlan.specs[feat.id];assert.ok(spec.fields.find(field=>field.key==='spell-target').options.some(item=>item.name==='Bless'));
+test('Stable magic uses confirmed eligibility and its duration target, while future training cannot qualify an earlier feat',()=>{
+ const h=setup('Wizard','Human',1);h.c.abilities.int=13;const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Bless');h.c.spells=[{id:'bless',name:entry.name,entryId:JSON.stringify(['spells',entry.group,entry.name]),prepared:true}];
+ const rule=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Stable magic');
+ h.c.build.qualifications=Array.from(h.context.CharacterPrerequisites.confirmations(rule));
+ const feat=take(h,'Stable magic'),spec=h.rules.derive(h.c).featPlan.specs[feat.id];assert.ok(spec.fields.find(field=>field.key==='spell-target').options.some(item=>item.name==='Bless'));
+ decide(h,feat,'spell-target',h.c.spells[0].entryId);assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,h.rules.derive(h.c),entry).notes),[]);
+ decide(h,feat,'spell-eligibility',h.c.spells[0].entryId);assert.match(h.context.CharacterFeats.spellModifiers(h.c,h.rules.derive(h.c),entry).notes.join(' '),/\+2 turns.*remove the concentration check/i);
  const other=setup('Fighter','Human',3),human=other.rules.derive(other.c).choices.find(group=>group.kind==='feat'),doctor=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Doctor');other.c.build.choices[human.id]=[JSON.stringify(['feats',doctor.group,doctor.name])];const later=nextFeatGroup(other,2),skilled=take(other,'Skilled',later);decide(other,skilled,'skills',['Medicine','Nature']);decide(other,skilled,'ability','int');assert.ok(!other.rules.derive(other.c).features.some(feature=>feature.name==='Doctor'));
 });
 

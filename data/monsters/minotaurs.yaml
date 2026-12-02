@@ -1,0 +1,390 @@
+section: monsters
+entries:
+
+- name: Minotaur Halberd Berserker
+  group: 'Chronica · Mercenary group #1 - The Shieldwrights'
+  encounter_theme: Orc & gnoll warbands
+  id: chronica-15892
+  meta: Humanoid
+  ac: '15'
+  hp: '90'
+  speed: '40'
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '16'
+    int: '10'
+    wis: '8'
+    cha: '10'
+  traits:
+  - name: Rage (Berserker Bloodied Frenzy alternative)
+    description: >-
+      While at or below half maximum HP, the berserker has advantage on attack rolls and saving throws. This
+      is the existing Berserker Bloodied Frenzy trait. It replaces the incomplete class-level Rage package,
+      so it requires no invented barbarian level, Rage damage bonus or use pool.
+  - name: Goring Rush
+    description: >-
+      Immediately after you use the move action on your turn and move at least 20 feet you can make one melee
+      attack with your horns as a bonus action.
+  - name: Hammering Horns
+    description: >-
+      Immediately after an unblocked melee strike made as part of the Attack action, use a bonus action to
+      shove a creature within 5 ft. that is no more than one size larger. It makes a DC 14 Strength save;
+      failure pushes it up to 10 ft. away. DC 14 uses the source feature formula and printed STR +3 / attack
+      proficiency +3.
+  - name: Beastial Soul
+    description: >-
+      When you jump you can make a Strength (Athletics) check and extend your jump by a number of feet equal
+      to the check’s total. You can make this special check only once per turn.
+  - name: Headman's Chop
+    description: >-
+      When a creature falls Prone within your melee reach, you may spend your reaction to make an opportunity
+      attack against it. When you have advantage on an attack against a Prone creature, you may reroll one
+      of those dice once and use the new roll.
+  actions:
+  - name: Halberd
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 10 ft. Unblocked strike: 1d10+3 Slashing.'
+  - name: Horns
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+3 Piercing.'
+  - name: Bite (Bloodied; magical)
+    description: >-
+      Available only while at or below half maximum HP, using the existing Bloodied Frenzy condition as the
+      replacement for Rage. Melee attack +6, reach 5 ft., Block DC 14. Unblocked strike: 1d8 piercing damage;
+      the berserker regains 3 HP. This magical natural attack retains the campaign damage and healing.
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
+    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
+    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
+    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    The source Rage text requires an unrecorded barbarian level to determine damage and uses. It is replaced
+    in full by the existing official Berserker Bloodied Frenzy trait; its bloodied state also replaces the
+    Rage prerequisite on the printed Bite. The original class Rage remains in the source comparison.
+  - >-
+    CR 4 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
+    and control effects; validate against party performance in play.
+  - >-
+    Naming-only override: generic encounter title and neutral creature references replace personal names and
+    gender labels. Original source identity and all combat statistics are retained.
+  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15892'
+  original_5e:
+    description: ''
+    notes: ''
+    stats:
+      '98583':
+      - 588 pounds
+      '98582':
+      - 8 feet 9 inches
+      '98557':
+      - '+3'
+      '98558':
+      - '+2'
+      '98559':
+      - '+3'
+      '98560':
+      - '0'
+      '98561':
+      - '-1'
+      '98562':
+      - '0'
+      '98563':
+      - '90'
+      '98564':
+      - '15'
+      '98565':
+      - '40'
+      '98596': []
+      '98595': []
+      '98590':
+      - Halberd
+      - '+6'
+      - 10 ft
+      - 1d10+3
+      - Slashing
+      '98589':
+      - Horns
+      - '+6'
+      - 5 ft
+      - 1d6+3
+      - Piercing
+      '98588':
+      - Bite (Rage)(Magical)
+      - '+6'
+      - 5 ft
+      - 1d8 (Heal 3 HP)
+      - Piercing
+      '98645':
+      - '+6'
+      - '+2'
+      - '+6'
+      - '0'
+      - '-1'
+      - '0'
+      '98593': []
+      '98592':
+      - Dexterity saving throws
+      '98591': []
+      '98587':
+      - ''
+      '98651':
+      - Rage
+      - >-
+        In battle you fight with primal ferocity. On your turn you can enter a rage as a bonus action.  While
+        raging you gain the following benefits if you aren't wearing heavy armor:  You have advantage on Strength
+        checks and Strength saving throws. When you make a melee weapon attack using Strength you gain a bonus
+        to the damage roll that increases as you gain levels as a barbarian as shown in the Rage Damage column
+        of the Barbarian table. You have resistance to bludgeoning piercing and slashing damage. If you are
+        able to cast spells you can't cast them or concentrate on them while raging.  Your rage lasts for
+        1 minute. It ends early if you are knocked unconscious or if your turn ends and you haven't attacked
+        a hostile creature since your last turn or taken damage since then. You can also end your rage on
+        your turn as a bonus action.  Once you have raged the number of times shown for your barbarian level
+        in the Rages column of the Barbarian table you must finish a long rest before you can rage again.
+      '98650':
+      - Goring Rush
+      - >-
+        Immediately after you use the move action on your turn and move at least 20 feet you can make one
+        melee attack with your horns as a bonus action.
+      '98649':
+      - Hammering Horns
+      - >-
+        Immediately after you hit a creature with a melee attack as part of the Attack action on your turn
+        you can use a bonus action to attempt to shove that target with your horns. The target must be no
+        more than one size larger than you and within 5 feet of you. Unless it succeeds on a Strength saving
+        throw against a DC equal to 8 + your proficency bonus + your Strength modifier you push it up to 10
+        feet away from you.
+      '98648':
+      - Beastial Soul
+      - >-
+        When you jump you can make a Strength (Athletics) check and extend your jump by a number of feet equal
+        to the check’s total. You can make this special check only once per turn.
+      '98647':
+      - Headman's Chop
+      - >-
+        When a creature falls prone while within your reach they provoke an opportunity attack from you. When
+        you have advantage on an attack roll against a prone creature you can reroll one of the dice once.
+      '98646':
+      - ''
+  resistances: Dexterity saving throws
+  saving_throws: STR +6; DEX +2; CON +6; INT 0; WIS -1; CHA 0
+  height: 8 feet 9 inches
+  weight: 588 pounds
+  cr: '4'
+  replacement_sources:
+  - https://www.dndbeyond.com/monsters/4904621-berserker
+  ability_score_status: reconstructed
+  source_ability_scores:
+    method: reconstructed
+    profile: Compatible playable scores
+    source: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15892'
+    note: >-
+      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
+      These are playable replacements, not claims about unrecorded original scores.
+    original_modifiers:
+      str: '+3'
+      dex: '+2'
+      con: '+3'
+      int: '0'
+      wis: '-1'
+      cha: '0'
+  senses: passive Perception 9 (untrained default; special senses not recorded)
+  source_general_stats:
+    senses: >-
+      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
+      is invented.
+  languages: Not recorded
+  block: 2 pool / +2 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  type: humanoid
+  source_naming:
+    original_name: Minotaur female barbarian - Miratrin 'Strongwalker'
+    generic_name: Minotaur Halberd Berserker
+    changed_on: '2026-11-27'
+    note: >-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
+      and mechanics are unchanged.
+
+- name: Minotaur Deckbreaker
+  group: Setting creature conversions
+  encounter_theme: Seas & coasts
+  id: converted-minotaur-deckbreaker
+  meta: Large humanoid, unaligned
+  size: Large
+  type: humanoid
+  alignment: unaligned
+  cr: '4'
+  ac: '13'
+  hp: '45'
+  speed: 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '22'
+    dex: '16'
+    con: '18'
+    int: '14'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Common, Minotaur
+  traits:
+  - name: Physical Reduction
+    description: >-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural
+      body protection; it grants no equipment Block.
+  - name: Sure-Footed Sailor
+    description: >-
+      Has advantage on checks/saves against falling Prone from ship motion. It gains no swimming speed from
+      its eight-attribute Swimming focus.
+  actions:
+  - name: Multiattack
+    description: >-
+      Makes one Greataxe attack and one Gore attack, or one Kick and one Gore. Very Inaccurate still applies
+      to the Greataxe.
+  - name: Gore
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6
+      piercing damage. '
+  - name: Kick
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6
+      bludgeoning damage. '
+  - name: Greataxe
+    description: >-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d12 + 6 slashing damage.
+      Two-handed, Very Inaccurate, DC+ included. Disadvantage if it moved since the start of its previous
+      turn.
+  - name: Boarding Axe
+    description: >-
+      Ranged attack: +8 to hit, range 15/30 ft., one target; Block DC 16. Unblocked strike: 1d4 + 6 slashing
+      damage. Balanced, Light, Throw 15/30, Tool. Carries three axes; retrieving one uses a normal object
+      interaction.
+  ability_score_status: reconstructed
+  source_system: Eight-attribute reference / Provided creature reference
+  source_ref: https://www.scribd.com/document/590183663#page=32
+  original_5e:
+    source_system: Eight-attribute reference / Provided creature reference
+    name: Kyprion Deckclearer
+    page: 32
+    abilities:
+      Communication: 0
+      Constitution: 4
+      Cunning: 2
+      Dexterity: 3
+      Magic: 0
+      Perception: 2
+      Strength: 6
+      Willpower: 3
+    speed_yards: 13
+    other_speed: ''
+    health: 45
+    defense: 13
+    armor_rating: 3
+    challenge: No Varis CR in source
+    printed_attacks:
+    - name: Gore
+      attack_bonus: 5
+      damage: 1d6+6
+    - name: Kick
+      attack_bonus: 8
+      damage: 1d6+6
+    - name: Throwing Axe
+      attack_bonus: 9
+      damage: 1d6+8
+    - name: Two-Handed Axe
+      attack_bonus: 8
+      damage: 3d6+6
+  source_completion:
+    fields:
+    - current proficiency, saves, Block, action costs, durations and escape procedures
+    - >-
+      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
+      and provisional CR.
+    cr_status: Provisional Varis encounter estimate; not a balance certification
+  source_conversion:
+    theme: Seas & coasts
+    attack_profiles:
+    - name: Gore
+      ability: str
+      bonus: 8
+      block_dc: 16
+      dc_adjustment: 0
+      damage_modifier: 6
+      offset: 0
+    - name: Kick
+      ability: str
+      bonus: 8
+      block_dc: 16
+      dc_adjustment: 0
+      damage_modifier: 6
+      offset: 0
+    - name: Greataxe
+      ability: str
+      bonus: 8
+      block_dc: 17
+      dc_adjustment: 1
+      damage_modifier: 6
+      offset: 0
+    - name: Boarding Axe
+      ability: str
+      bonus: 8
+      block_dc: 16
+      dc_adjustment: 0
+      damage_modifier: 6
+      offset: 0
+    batch: 2026-11-28-cross-system
+  block_rules: >-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
+    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
+    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  conversion_notes:
+  - >-
+    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
+    statistics remain in the source panel.
+  - >-
+    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
+    1d6 at the start of its turn while expended.
+  - >-
+    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
+    not missing published text.
+  - >-
+    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
+    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
+    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
+    automatically bypass Block.
+  - >-
+    Thrown axes use the current Boarding axe profile (1d4, Balanced, Light, Throw 15/30, Tool), replacing
+    eight-attribute weapon dice and talent damage bonuses.
+  replacement_sources:
+  - name: Current monster template
+    description: docs/monsters.md
+  - name: Block, equipment, conditions and rests
+    description: >-
+      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
+      data/draft-reference/progression.yaml
+  saving_throws: STR +6, DEX +3, CON +4, INT +2, WIS +3, CHA +0
+  source_ability_scores:
+    method: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+    ratings:
+      Communication: 0
+      Constitution: 4
+      Cunning: 2
+      Dexterity: 3
+      Magic: 0
+      Perception: 2
+      Strength: 6
+      Willpower: 3
+    note: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+  equipment: Greataxe; three Boarding axes

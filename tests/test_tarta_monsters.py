@@ -29,7 +29,7 @@ class TartaMonstersTests(unittest.TestCase):
         self.assertTrue(all(entry['source_ref'].startswith('https://tarta.fandom.com/wiki/') for entry in self.entries))
 
     def test_generated_yaml_matches_reviewed_conversion(self):
-        actual = yaml.safe_load(importer.OUTPUT.read_text(encoding='utf-8'))
+        actual = yaml.safe_load(importer.ARCHIVED.read_text(encoding='utf-8'))
         self.assertEqual(actual, self.document)
 
     def test_fixed_source_numbers_and_full_original_remain_intact(self):

@@ -150,6 +150,16 @@ test('ordinary class prerequisites use catalog classes at the grant level',()=>{
  assert.deepEqual(plain(P.evaluate(entry,P.context(fighter.c,fighter.rules.derive(fighter.c),catalog)).unmet),['Cleric class.']);
 });
 
+test('a sole owned hex is a cantrip for typed casting and never an ordinary spell',()=>{
+ const h=setup('Fighter','elf',4),hex=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Disruption'&&entry.group==='Minor hexes'),P=h.context.CharacterPrerequisites;
+ h.c.build.qualifications=['with tiefling elven trait'];h.c.spells=[{id:'owned-hex',entryId:hex.entryId,name:hex.name}];
+ const facts=P.context(h.c,h.rules.derive(h.c),catalog,4,undefined,metadata),infernal=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Infernal magic');
+ assert.equal(P.evaluate(infernal,facts).eligible,false,'the printed spell requirement is not satisfied by Disruption');
+ assert.equal(P.evaluate({details:{requirements:{text:'A cantrip',casting:{kind:'cantrip',traditions:[]}}}},facts).eligible,true);
+ assert.equal(P.evaluate({details:{requirements:{text:'An occult cantrip',casting:{kind:'cantrip',traditions:['occult']}}}},facts).eligible,false,'hex magic is separate from the four named traditions');
+ assert.equal(P.evaluate({details:{requirements:{text:'An ordinary spell',casting:{kind:'spell',traditions:[]}}}},facts).eligible,false);
+});
+
 test('a later ASI cannot retroactively satisfy a feat taken at level one',()=>{
  const h=setup('Fighter','Human',5);h.c.abilities.str=10;
  const asi=h.rules.derive(h.c).choices.find(group=>group.label==='Ability score improvement'&&group.level===2);

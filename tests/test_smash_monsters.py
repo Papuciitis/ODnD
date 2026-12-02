@@ -3,8 +3,7 @@ from pathlib import Path
 import re
 import unittest
 
-import yaml
-
+from catalog_expectations import MONSTER_REFERENCE, authored_relocated_monsters
 from compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,11 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class SmashMonsterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.collection = yaml.safe_load((ROOT/'data/monsters/smash-and-grab.yaml').read_text(encoding='utf-8'))
-        cls.entries = {entry['name']:entry for entry in cls.collection['entries']}
+        cls.entries = {entry['name']: entry for entry in authored_relocated_monsters(ROOT / 'data', {'monsters/smash-and-grab.yaml'})}
 
     def test_all_ten_source_blocks_are_present_including_object(self):
-        source = (ROOT/'data/monsters/source/smash-and-grab.txt').read_text(encoding='utf-8')
+        source = (MONSTER_REFERENCE / 'source/smash-and-grab.txt').read_text(encoding='utf-8')
         source_names = set(re.findall(r'^(?:Infernal (?:Commando|Reaver|Technomancer|Saboteur|Behemoth|Hound|Healer|Portal)|Magical Guard|Event Guard)$',source,re.MULTILINE))
         self.assertEqual(len(source_names),10)
         self.assertEqual(set(self.entries),source_names)

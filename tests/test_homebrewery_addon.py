@@ -1,11 +1,15 @@
 """Cross-collection integrity for the Tarta Homebrewery add-on."""
 from pathlib import Path
-from catalog_expectations import ORIGINAL_MONSTER_SOURCES, authored_monster_inventory, compiled_monster_inventory
 import unittest
 
+from catalog_expectations import (ARCHIVED_ORIGINAL_MONSTER_SOURCES, archived_monster_records,
+                                  authored_monster_inventory, original_monster_name)
 from compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
+REVIEW_SOURCES = {'geomancy-review/source-55-60.yaml', 'geomancy-review/source-61-67.yaml'}
+TARTA_CREATURE_OPTION_SOURCES = {'monsters/tarta-elementals-low.yaml', 'monsters/tarta-elementals-high.yaml',
+                                 'monsters/tarta-summons.yaml'}
 
 
 class HomebreweryAddonTests(unittest.TestCase):
@@ -13,20 +17,23 @@ class HomebreweryAddonTests(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
         cls.monsters = {e['name']: e for e in cls.catalog['monsters']['entries']}
+        cls.by_original = {(entry['group'], original_monster_name(entry)): entry for entry in cls.monsters.values()}
+        cls.archived = list(archived_monster_records(ARCHIVED_ORIGINAL_MONSTER_SOURCES))
 
     def test_all_printed_creatures_and_completed_templates_are_in_the_compiled_catalog(self):
-        original = [e for e in self.monsters.values() if e['source'] in ORIGINAL_MONSTER_SOURCES]
-        self.assertEqual(compiled_monster_inventory(original),
-                         authored_monster_inventory(ROOT / 'data', ORIGINAL_MONSTER_SOURCES))
-        summons = [e for e in self.monsters.values() if e['source'] == 'monsters/tarta-summons.yaml']
-        self.assertEqual(compiled_monster_inventory(summons),
-                         authored_monster_inventory(ROOT / 'data', {'monsters/tarta-summons.yaml'}))
-        self.assertEqual({e['name']: e['details']['cr'] for e in summons if e['name'] in {'Stoneform Duplicate', 'Stone illusion duplicate'}}, {'Stoneform Duplicate': '1', 'Stone illusion duplicate': '0'})
-        for e in self.monsters.values():
-            if e['source'].startswith('monsters/tarta-'):
-                self.assertTrue(e['details']['original_5e'], e['name'])
-                self.assertTrue(e['details']['source_ref'], e['name'])
-                self.assertEqual(set(e['details']['abilities']), {'str', 'dex', 'con', 'int', 'wis', 'cha'})
+        for source, original in self.archived:
+            with self.subTest(source=source, name=original['name']):
+                entry = self.by_original[(original['group'], original['name'])]
+                if 'id' in original:
+                    self.assertEqual(entry['details']['id'], str(original['id']))
+                if source.startswith('monsters/tarta-'):
+                    self.assertTrue(entry['details']['original_5e'])
+                    self.assertTrue(entry['details']['source_ref'])
+                    self.assertEqual(set(entry['details']['abilities']), {'str', 'dex', 'con', 'int', 'wis', 'cha'})
+        actual_review = {(e['source'], e['group'], e['name']) for e in self.monsters.values() if e['source'] in REVIEW_SOURCES}
+        self.assertEqual(actual_review, set(authored_monster_inventory(ROOT / 'data', REVIEW_SOURCES)))
+        self.assertEqual({name: self.monsters[name]['details']['cr'] for name in ('Stoneform Duplicate', 'Stone illusion duplicate')},
+                         {'Stoneform Duplicate': '1', 'Stone illusion duplicate': '0'})
 
     def test_every_forward_and_reverse_creation_link_resolves(self):
         for section in self.catalog.values():
@@ -66,9 +73,9 @@ class HomebreweryAddonTests(unittest.TestCase):
     def test_creature_option_menu_references_every_standalone_profile(self):
         options = next(e for e in self.catalog['rules']['entries'] if e['name'] == 'Tarta creature options')
         names = {reference['monster'] for reference in options['details']['summons']}
-        expected = {e['name'] for e in self.monsters.values() if e['source'] in [
-            'monsters/tarta-elementals-low.yaml', 'monsters/tarta-elementals-high.yaml', 'monsters/tarta-summons.yaml',
-            'geomancy-review/source-55-60.yaml', 'geomancy-review/source-61-67.yaml']}
+        expected = {self.by_original[(entry['group'], entry['name'])]['name']
+                    for source, entry in self.archived if source in TARTA_CREATURE_OPTION_SOURCES}
+        expected.update(e['name'] for e in self.monsters.values() if e['source'] in REVIEW_SOURCES)
         self.assertEqual(names, expected)
         self.assertEqual(options['details']['summon_label'], 'Creature options')
         for name in expected:

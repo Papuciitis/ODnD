@@ -2,7 +2,15 @@
 
 The YAML is the editable rules source. Keep a spell, feat, item or class together with the information an author needs to understand it. The build can generate browser indexes and character metadata from those entries.
 
+All published files use ordinary [source collections](source-collections.md). A filename does not select a special rule loader; related collections can share one file, and nested `details` preserves rule fields that would otherwise collide with an entry's name or catalog group.
+
 This project is before version 1. Renames and structural changes can reset old character references. There is no separate identity registry or registration command to maintain.
+
+## Find the owning file
+
+Classes use `data/classes/<class>/base.yaml`, with each subclass in the same folder in its own YAML. Keep subclass-specific options in that subclass file. Existing archetype groups link them to the base class; see [adding classes and subclasses](../data/classes/README.md).
+
+Creatures use named family files under `data/monsters/`, such as `orcs.yaml`, `gnolls.yaml`, `goblins.yaml` and `dragons.yaml`. Each creature has one active definition. Spell-specific statblocks remain inside the owning spell or review. Original import collections and snapshots live under `reference/monsters/`, outside published rules. See [adding creatures](../data/monsters/README.md).
 
 ## Start with the readable rule
 
@@ -47,9 +55,9 @@ For a complete existing example, Geochemical Golem's pending spell, creature, tw
 
 ## Keep useful client fields beside their rule
 
-An entry can include `automation:` for supported fixed bonuses or ordinary choices. A class can include `class_mechanics:` beside its sections for simple casting and progression data. `automation_rules:` attaches supported mechanics to a named feature or option within that same entry, without repeating the owning entry in another file.
+An entry can include `automation:` for supported fixed bonuses or ordinary choices. A class can include `class_mechanics:` beside its sections for simple casting and progression data. Put a feature or option's `automation:` beside its own `rules`, description or section body. Its source location supplies the owner and feature; there is no second record repeating its own name. Relative `automation_rules:` remains available for source structures that cannot be attached locally without changing their printed text.
 
-These are optional client aids. The readable rule remains authoritative. See [the field reference](character-automation.md) and [class fields](character-class-profiles.md) when a straightforward calculation is useful.
+These are optional client aids. The readable rule remains authoritative. Start with the short [bonuses and choices examples](character-automation.md). The [field reference](character-automation-reference.md) and [class fields](character-class-profiles.md) cover less common declarations.
 
 ## Record open-ended choices
 
@@ -68,6 +76,8 @@ requirements:
 
 The builder shows that text as a checkbox, and the feat remains unavailable until it is checked. Scores, level, class and proficiency requirements remain separate ordinary list items and still apply. Adding another confirmation needs only the new feat's YAML; there is no separate list of question keys to maintain.
 
+Use a small typed `casting` or `nativeUpgrade` requirement for those known facts, and `all`/`any` when the printed requirement combines alternatives. Keep its exact printed `text`. See [requirement examples](character-prerequisites.md); damage, summoning, HP-cost and similar judgments can use confirmations without an exhaustive spell classifier.
+
 ## Put upgrade values with the option
 
 Plain upgrade text remains supported. When a cantrip or hex needs a finite repeat limit or an ordinary passive bonus, its options can instead carry those values beside the printed text:
@@ -84,7 +94,7 @@ This is a format excerpt, not a new game rule. Options can also carry supported 
 
 ## Describe a class list locally
 
-Use optional `choice_layouts:` beside the class or archetype's rules for printed lists that need explicit counts, earlier-choice gates, nested picks or a small repeat limit. It references the existing option text rather than copying all the rules. Ordinary grants and effects still use `automation_rules:`. See [class-list examples and fields](character-choice-layouts.md); exceptional transformations can remain player records.
+Use optional `choice_layout:` beside the owning class or subclass feature for printed lists that need explicit counts, earlier-choice gates, nested picks or a small repeat limit. It reuses the existing option text. Put ordinary grants and effects beside the same feature or option in `automation:`; prose options can use a short local `option_automation` map. See [class-list examples and fields](character-choice-layouts.md); exceptional transformations can remain player records.
 
 ## Rebuild
 

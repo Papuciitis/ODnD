@@ -32,7 +32,7 @@ test('an unregistered secondary class follows its declared training and skill op
 
 test('multiclass features, choice counts and archetypes use each class level',()=>{
  const h=setup([['Bard',5],['Fighter',4]]),bard=archetype(h,'Bard'),fighter=archetype(h,'Fighter'),d=h.rules.derive(h.c);assert.equal(d.classProgressions.length,2);assert.ok(d.eligibleArchetypes.some(item=>item.id===bard.id));assert.ok(d.eligibleArchetypes.some(item=>item.id===fighter.id));
- for(const owner of d.classProgressions){for(const feature of d.features.filter(item=>item.classId===owner.id))assert.ok((feature.level || 1)<=owner.level,feature.name);const solo=setup([[owner.cls.name,owner.level]]).rules.derive(setup([[owner.cls.name,owner.level]]).c);for(const group of solo.choices.filter(item=>item.parent===owner.cls.name && item.kind!=='feat'))assert.equal(d.choices.find(item=>item.id===group.id)?.count,group.count,group.featureName);}
+ for(const owner of d.classProgressions){for(const feature of d.features.filter(item=>item.classId===owner.id))assert.ok((feature.level || 1)<=owner.level,feature.name);const soloBuild=setup([[owner.cls.name,owner.level]]),soloArchetype=archetype(soloBuild,owner.cls.name);assert.equal(soloArchetype.id,owner.cls.name==='Bard'?bard.id:fighter.id,'compare the same subclass in solo and multiclass builds');const solo=soloBuild.rules.derive(soloBuild.c);for(const group of solo.choices.filter(item=>item.parent===owner.cls.name && item.kind!=='feat'))assert.equal(d.choices.find(item=>item.id===group.id)?.count,group.count,group.featureName);}
 });
 
 test('another class unlocks its own archetype slots and preserves inactive selections',()=>{

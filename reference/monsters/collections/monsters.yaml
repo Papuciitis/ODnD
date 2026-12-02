@@ -1,0 +1,193 @@
+# Imported read-only from dnd spreadsheet.xlsx; SHA-256: 5f713b3ee425f374d3cc9e5288fe80ad6d111f3cc0a05e42052ce1897680b571
+# Existing Git spell and background rules take priority.
+# Missing fields are completed below with explicit source_completion provenance.
+section: monsters
+entries:
+- name: manaworm
+  group: Workbook reference creatures
+  encounter_theme: Eldritch nightmares
+  meta: tiny elemental, aberration
+  cr: '1'
+  ac: '13'
+  block: '-'
+  hp: 1d6 + 1
+  speed: 25ft, float
+  abilities:
+    str: '7'
+    dex: '16'
+    con: '12'
+    int: '3'
+    wis: '5'
+    cha: '3'
+  traits:
+  - name: Traits
+    description: immune to spells below 3rd level, aurasight
+  properties: 'Collective arcanotrophy: 3 mana worms can spend 1 action each to attempt dispell magic
+    on a target within 5ft of all mana worms, rolling a collective +11 arcana check.On a success, the
+    target takes 1 damage to fatigue.| Stacking: Mana worms can cluster up to 4 in a single tile.'
+  actions:
+  - name: Action
+    description: Leech +5, 1d4 +1 psychic damage, dispell target on critical strike.
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+    where they differ.
+  source_ref: dnd spreadsheet.xlsx / creatures!A10:P10
+- name: corridor crawler
+  group: Workbook reference creatures
+  encounter_theme: Caverns & lost ruins
+  meta: medium beast, aberration
+  cr: '4'
+  ac: '16'
+  block: '2'
+  hp: 4d8 +16
+  speed: 25ft, wallclimb
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '18'
+    int: '2'
+    wis: '6'
+    cha: '5'
+  traits:
+  - name: Traits
+    description: acid immunity, poison immunity, necrotic resistance, lifesense, keen scent
+  properties: 'Corpse eater: Can consume a dead creature, restoring 2d8+4 hp and gaining an equal amount
+    of temporary hp.|Chitinous: reduce incomig physical and fire damage by 2d8 while above half hp|Rapid
+    mutation: Consuming a corpse or creature grants the corridor crawler a feat. It can only have one
+    such feat at a time.'
+  actions:
+  - name: Bite +7
+    description: 1d6 +3 piercing, 1d8 + 4 acid damage, poison and illness on critical.
+  - name: Acid spit +5
+    description: 2d6 + 4 acid damage,30ft ranged.
+  - name: Consume animal
+    description: eat an adjacent small creature. A medium creature is a full round action, and large creatures
+      require 4 full rounds and permanently increase size by 1 size category and give double rewards.
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+    where they differ.
+  source_ref: dnd spreadsheet.xlsx / creatures!A11:P11
+- name: False wisp
+  group: Workbook reference creatures
+  encounter_theme: Eldritch nightmares
+  meta: small elemental, aberration
+  cr: '2'
+  ac: '14'
+  status: Incomplete draft
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+    where they differ.
+  - The source does not provide HP, speed, actions.
+  source_ref: dnd spreadsheet.xlsx / creatures!A12:P12
+  hp: '4'
+  speed: Fly 25 ft. while following; fly 60 ft. while bothering or protecting
+  abilities:
+    str: '1'
+    dex: '28'
+    con: '10'
+    int: '13'
+    wis: '14'
+    cha: '11'
+  block: 9 / +9 check
+  actions:
+  - name: Follow a creature
+    description: 'Use the existing Conjure minor wisp behavior: follow a creature the controlling caster
+      can see or is keenly aware of, flying 25 feet per round for 1d12 minutes.'
+  - name: Bother a creature
+    description: 'Use the existing Conjure minor wisp behavior: pursue a creature the controlling caster
+      can see or is keenly aware of at 60 feet per round for 1 minute. On reaching it, the target makes
+      a Dexterity save against the controlling caster''s spell save DC each round for 1d6 rounds; failure
+      Distracts it for that round and forces it to remake any concentration check.'
+  - name: Protect a creature
+    description: 'Use the existing Conjure minor wisp behavior: pursue the assigned creature at 60 feet
+      per round, then impose disadvantage on one incoming attack per turn. These three behaviors are the
+      wisp''s only chosen actions. It always knows its assigned target and automatically fails all saving
+      throws, as specified by the current spell.'
+  source_completion:
+    original_missing_fields:
+    - hp
+    - speed
+    - abilities
+    - block
+    - actions
+    donors:
+    - fields:
+      - hp
+      - speed
+      - actions
+      source: data/draft-spells/lvl-1-arcane-spells.yaml / Conjure minor wisp
+      link: '#section=spells&group=Arcane+spells&entry=Conjure+minor+wisp'
+    - fields:
+      - abilities
+      source: Basic Rules 2014 / Will-o'-Wisp / six ability scores only
+      link: https://www.dndbeyond.com/monsters/17060-will-o-wisp
+    - fields:
+      - block
+      source: data/draft-reference/combat.yaml / Block and Making a block check; published wisp DEX 28
+      link: '#section=rules&group=Combat&entry=Block'
+    note: The workbook gives only name, type, CR 2 and AC 14; all remain unchanged. HP, movement and non-damaging
+      behaviors use the existing current Conjure minor wisp profile. That spell has no six-score array,
+      so the published CR 2 Will-o'-Wisp supplies only those missing attributes; none of its attacks,
+      life drain, immunities or undead type are imported. Current DEX-based Block gives nine instances
+      and +9 with no armor training. When actually casting Conjure minor wisp, its own AC 20, tiny size
+      and action restrictions take priority; this completed False wisp remains a separate workbook reference
+      variant, with its original CR rather than a newly calculated balance rating.
+- name: baseline eidolon
+  group: Workbook reference creatures
+  encounter_theme: Eldritch nightmares
+  meta: small cosmic beast
+  cr: '5'
+  ac: '18'
+  block: 2 / +10
+  hp: 5d12+15
+  speed: 30ft, fly
+  abilities:
+    str: '16'
+    dex: '18'
+    con: 17(+3)
+    int: '12'
+    wis: 14(+3)
+    cha: '9'
+  traits:
+  - name: Traits
+    description: immune to charm and sleep, immune to domination or compulsion effects.
+  properties: 'eternally summoned: a lesser eidolon is a small shard of the true creature, and thus it
+    simply dematerializes when reduced to 0 HP, and is not considered dead.'
+  actions:
+  - name: Native spell caster
+    description: An eidolon knows 2 cantrips of choice, though these can vary based on the instance of
+      the eidolon.
+  - name: Attack + 6
+    description: 2d6 + 3, considered magical.
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+    where they differ.
+  source_ref: dnd spreadsheet.xlsx / creatures!A19:P19
+- name: arcane imp
+  group: Workbook reference creatures
+  encounter_theme: Cults, mages & dark bargains
+  meta: small humanoid fiend elemental
+  cr: '2'
+  ac: '16'
+  block: 1 / +3
+  hp: 3d6 + 6
+  speed: 30ft, fly
+  abilities:
+    str: '9'
+    dex: '16'
+    con: '16'
+    int: '14'
+    wis: '11'
+    cha: '10'
+  traits:
+  - name: Traits
+    description: resistance to magical damage
+  properties: 'Arcane nature: Knows 3 arcane or occult cantrips, gains proficiency with arcana and a +7
+    bonus to arcana checks.'
+  actions:
+  - name: Claw +6
+    description: 1d6+4, DC 14, magical
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+    where they differ.
+  source_ref: dnd spreadsheet.xlsx / creatures!A21:P21

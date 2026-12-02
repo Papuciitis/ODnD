@@ -74,6 +74,7 @@ entries:
   - monster:
       name: animated golem
       group: Workbook reference creatures
+      encounter_theme: Constructs & workshops
       meta: medium construct
       cr: '3'
       ac: '14'
@@ -229,6 +230,7 @@ entries:
   - monster:
       name: undead warrior
       group: Workbook reference creatures
+      encounter_theme: Tombs & restless dead
       meta: medium undead, humanoid
       cr: '4'
       block: 3 / +5
@@ -479,6 +481,7 @@ entries:
   - monster:
       name: summoned arcane elemental
       group: Workbook reference creatures
+      encounter_theme: Fire, storms & sky
       meta: medium elemental
       cr: '3'
       ac: '14'

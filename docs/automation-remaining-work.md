@@ -1,24 +1,33 @@
-# Remaining authoring and client work
+# Authoring cleanup completion and accepted boundaries
 
-Current priority: human-readable, self-contained tabletop content. Optional client assistance should reduce work at the table without requiring a complete simulator or compatibility with pre-version-1 saves.
+Status: complete. The final planned authoring cleanup is delivered. The accepted boundaries below do not form another cleanup round.
 
-The audited class-list name handlers, count tables and reader supplement map have been replaced by [local source annotations](character-choice-layouts.md). This covers the earlier prerequisites, corresponding automatic upgrades, nested lists, repeat limits, class alternatives, optional pairs and six earlier-list routes. Adding equivalent content uses its own YAML rather than another class-name branch.
+## Fixed scope
 
-| Area | Remaining boundary | Useful next step |
-| --- | --- | --- |
-| Legacy class file wrappers | `compiler.py` still recognizes the original unwrapped `class_occultist.yaml` and `arch_spellblade.yaml` filenames. | These could become ordinary `section`/`entries` collections in an editorial cleanup. New classes and archetypes already use the standard collection format without a new loader branch. |
-| Prerequisite wording | Some capability requirements still recognize specific spell/damage/cost phrases. | Keep useful existing checks; use source-owned `confirm` for uncertain eligibility instead of adding feat-name handlers or an exhaustive taxonomy. |
-| Exceptional transformations | Adversary's Darkened path correspondence, special talents and open-ended spell alterations remain printed/player-managed. | Use player records and table adjustments unless a small existing operation clearly represents the rule. |
-| Source questions | Improved warmage method's later pick, incomplete Scholar/Shadow entries, Wildshaper passages and embedded Oath of power require editorial decisions. | Preserve the rules pending clarification; Warmage's separate ordinary method cadence is explicit and now supported. |
+The final inventory contained 225 relative declarations across 67 owners in 13 source files, including 13 Shadowling ancestry declarations. Of these, 223 use local forms beside their own feature or option: 101 existing wrappers and 122 option entries across 60 short local maps. Exactly two functioning occurrence selectors remain as accepted exceptions below. The inventory reconciles to 225 without omissions.
 
-Generic arithmetic, dice types, standard UI controls and casting pool models are common client operations. They do not need a content-specific handler when a new rule uses an already supported field.
+The five prose-filtered target menus are Great warrior, Offensive magic, Stable magic, Toxomancy and Violent magic. Their ownership comes from actual selected features/spells. Questions requiring interpretation use explicit player decisions tied to the selected target. Offensive magic's four word-based target predicates are replaced; the 20 native cantrip/hex upgrade selectors continue using actual progression data.
 
-Further spell-capability prerequisites can use the existing source-owned `confirm` item where inferring eligibility from prose is too uncertain. Do not introduce an exhaustive spell taxonomy or history tracker for one prerequisite.
+## Accepted boundaries
 
-Keep spell-specific creatures in spell YAML; independently authored shared creatures can be referenced by name. Creature configuration can use explicit options, full effect text and straightforward numerical fields.
+| Boundary | Final treatment |
+| --- | --- |
+| Fighter's two Hex training III options | Their printed names are identical. Keep the two existing occurrence selectors in Fighting skills, level 1, Choose features, for occurrences 1 and 2. Their distinct identities and automated mechanics remain unchanged. These are closed source exceptions, not another migration task. |
+| Open-ended upgrades and transformations | More upgrades, Meta-break, Deep past, special talents and arbitrary spell alterations remain usable through player records, printed rules and table adjustments. |
+| Unclear or incomplete game rules | Improved warmage method's later pick, Scholar/Shadow passages, Wildshaper details, embedded Oath of power and Bounty armor wording retain their current rules until an author decision. See the existing author notes. |
+| Runtime implementation | Shared arithmetic, dice, ordinary requirement checks, configuration, casting pools and UI controls remain reusable code. They are accepted implementation rather than a hardcoding backlog. |
+| Existing compatibility paths | No new save compatibility is required before version 1. Removing unchanged compatibility code is not a new task for this cleanup. |
 
-Current editor usability and validation remain useful work. Historical manual-pool/import-spending compatibility in the casting client is not a pre-version-1 requirement and should not be expanded when adding content.
+## Authoring after this batch
 
-Open rule questions remain in [the author notes](../ai_data_design_points_of_interest.md) and [rules review](rules-review.md), including Oath of power's embedded passage and Bounty armor's “and/or” wording. Preserve the printed rules until clarified. Integrate the separate tabletop prototype only when requested.
+Edit the owning YAML. Keep readable rules, straightforward numbers and supported choices together. Structured options can place automation beside their rules. Plain-text lists can use a short local option map without repeating the owning feature and level. The build reports missing or ambiguous names instead of guessing.
 
-The earlier December automation plans and audit are historical. They do not require completing a videogame-style model of every reroll, event, duration, target type or history rule.
+For target qualities such as damage, duration, attack rolls or saving throws, use a clear player question when the existing structured fields cannot settle the rule. A confirmation belongs to the actual selected target and benefit. There is no requirement to tag every spell or simulate every power.
+
+Start with [the author recipes](character-automation.md) and [source collections](source-collections.md). The [field reference](character-automation-reference.md) is available for implementation details.
+
+## Stop condition
+
+The build succeeds; all 417 Python tests and 843 JavaScript tests pass. Independent review reconciled every migrated declaration, original printed shape and comment order. Complete catalog and unaffected character metadata comparisons preserve all 1,930 entries and existing mechanics. Isolated Chrome verified target/mode deactivation and restoration, the numerical spell bonus, and save/reload with zero page errors.
+
+This delivery closes the planned authoring/hardcoding cleanup. Further game content, new mechanics, tabletop features and later concrete bug reports are separate user requests. The accepted boundaries above do not require another automatic refactoring cycle.

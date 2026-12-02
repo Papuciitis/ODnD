@@ -27,7 +27,7 @@ PROFICIENCIES = {"armor", "weapons", "tools", "languages"}
 CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "hex", "owned-target", "weapon-group", "maneuver", "derived-count", "core-option"}
 HEX_TIERS = {"minor", "major", "greater"}
 NATIVE_UPGRADE_CAPABILITIES = {"upgradeable-cantrip", "upgradeable-hex", "upgradeable-spell"}
-TARGET_CAPABILITIES = {"duration", "limited-uses", "damage", "spell-attack", "save", "rest-dice-cost"} | NATIVE_UPGRADE_CAPABILITIES
+TARGET_CAPABILITIES = NATIVE_UPGRADE_CAPABILITIES
 SPELL_RESOURCES = {"manual", "restDice", "free", "classSlots"}
 
 
@@ -61,7 +61,7 @@ def number(value, label, minimum=-1000000, maximum=1000000):
         raise ValueError(f"{label} must be an integer")
     try:
         result = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         raise ValueError(f"{label} must be an integer") from None
     if str(result) != str(value) or not minimum <= result <= maximum:
         raise ValueError(f"{label} must be an integer from {minimum} to {maximum}")
@@ -92,6 +92,8 @@ def target_filter(value, label):
 
 
 def filter_requires(value, capabilities):
+    if not value:
+        return False
     if isinstance(value, str):
         return value in capabilities
     if "all" in value:
@@ -277,6 +279,9 @@ def selector(value, label):
 
 
 def mechanics(value, label):
+    if isinstance(value, dict) and "hex_grants" in value:
+        from character_hex_grants import expand_hex_grants
+        value = expand_hex_grants(value, label)
     keys(value, {"label", "choices", "effects", "contextRules", "resources", "actions", "castingClass", "spellModifiers", "targetable", "grants", "baseGrants", "featGrants", "grantsFeat", "featRestriction", "notes", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites", "abilityIncrease", "manual", "facets", "trainingProgressions"}, label)
     result = deepcopy(value)
     if "facets" in result:
@@ -462,7 +467,8 @@ def mechanics(value, label):
         if row["type"] == "owned-target":
             if row.get("scope") not in {"sources", "spells"}:
                 raise ValueError(f"{label}: unsupported owned-target scope")
-            row["filter"] = target_filter(row.get("filter"), label + ".filter")
+            if "filter" in row:
+                row["filter"] = target_filter(row["filter"], label + ".filter")
         if row["type"] == "hex" and row.get("tier") not in HEX_TIERS:
             raise ValueError(f"{label}: unknown hex tier")
         if row["type"] == "spell":
@@ -776,7 +782,7 @@ def mechanics(value, label):
             else:
                 target = by_key.get(row["from"], {})
                 native_upgrade_target = (target.get("type") == "owned-target" and target.get("scope") == "spells"
-                                         and filter_requires(target["filter"], NATIVE_UPGRADE_CAPABILITIES))
+                                         and filter_requires(target.get("filter"), NATIVE_UPGRADE_CAPABILITIES))
                 if not native_upgrade_target and not (target.get("type") == "core-option" and row.get("select")):
                     raise ValueError(f"{label}: grant must reference an upgradeable spell or exact core-option choice")
             if key == "baseGrants" and ("from" in row or "when" in row or "perChoice" in row):

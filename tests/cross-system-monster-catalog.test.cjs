@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),copy=value=>JSON.parse(JSON.stringify(value));
-const records=JSON.parse(fs.readFileSync(path.join(root,'data/monsters/source/cross-system-index.json'),'utf8')).records;
+const records=JSON.parse(fs.readFileSync(path.join(root,'reference/monsters/source/cross-system-index.json'),'utf8')).records;
 const names=new Set(records.map(r=>r.name));
 const catalog=require('./helpers/catalog.cjs')();
 const identities=entries=>Array.from(entries,entry=>JSON.stringify([entry.source,entry.group,entry.name])).sort();
@@ -16,10 +16,13 @@ test('all cross-system profiles survive editor YAML export/import with original 
   const added=section.entries.filter(e=>names.has(e.name));
   assert.deepEqual(Array.from(added,e=>e.name).sort(),records.map(r=>r.name).sort());
   for(const entry of added)assert.doesNotThrow(()=>editor.validate(entry),entry.name);
-  const payload=editor.sourceCollection({entries:added});
-  const roundtrip=editor.parseYaml(editor.stringifyYaml(payload));
-  assert.deepEqual(copy(roundtrip),copy(payload));
-  editor.importCollection(roundtrip,section);
+  for(const source of new Set(added.map(entry=>entry.source))){
+    const payload=editor.sourceCollection(section,source);
+    const roundtrip=editor.parseYaml(editor.stringifyYaml(payload));
+    assert.deepEqual(copy(roundtrip),copy(payload));
+    assert.equal(payload.entries.length,section.entries.filter(entry=>entry.source===source).length);
+    editor.importCollection(roundtrip,section,source);
+  }
   assert.deepEqual(identities(section.entries),originalIdentities);
   for(const record of records){
     const entry=section.entries.find(e=>e.name===record.name);

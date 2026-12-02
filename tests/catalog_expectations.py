@@ -8,6 +8,14 @@ import yaml
 from compiler import RulesLoader
 
 
+MONSTER_REFERENCE = Path(__file__).resolve().parents[1] / 'reference/monsters'
+
+
+def monster_fields(entry, default_group=''):
+    fields = entry.get('details', entry)
+    return {'group': entry.get('group', default_group), 'name': entry['name'], **fields}
+
+
 def authored_monster_records(data_root, sources=None):
     """Yield source paths and typed creature mappings, including spell-owned blocks."""
     data_root = Path(data_root)
@@ -27,11 +35,12 @@ def authored_monster_records(data_root, sources=None):
         if not path.is_file() or sources is not None and source not in sources:
             continue
         document = yaml.safe_load(path.read_text(encoding='utf-8-sig'))
-        if isinstance(document, dict) and document.get('section') == 'monsters':
-            for entry in document.get('entries', []):
-                yield source, {'group': document.get('group', ''), **entry}
+        for collection in document if isinstance(document, list) else [document]:
+            if isinstance(collection, dict) and collection.get('section') == 'monsters':
+                for entry in collection.get('entries', []):
+                    yield source, monster_fields(entry)
         for entry in embedded(document):
-            yield source, {'group': 'Summoned creatures', **entry}
+            yield source, monster_fields(entry, 'Summoned creatures')
 
 
 def authored_monster_inventory(data_root, sources=None):
@@ -41,14 +50,32 @@ def authored_monster_inventory(data_root, sources=None):
 
 
 def compiled_monster_inventory(entries):
-    """Renamed creatures retain their authored identity in monster_target."""
+    """Resolve authored identities for both ordinary collections and override fixtures."""
     inventory = Counter()
     for entry in entries:
         target = entry.get('monster_target', entry)
         inventory[(target.get('source', entry['source']), target['group'], target['name'])] += 1
     return inventory
 
-ORIGINAL_MONSTER_SOURCES = frozenset({
+
+def archived_monster_records(sources):
+    """Read historical source coordinates without relying on active file layout."""
+    return authored_monster_records(MONSTER_REFERENCE / 'collections', sources)
+
+
+def original_monster_name(entry):
+    details = entry.get('details', entry)
+    return details.get('source_naming', {}).get('original_name', entry['name'])
+
+
+def authored_relocated_monsters(data_root, sources):
+    """Find the active, typed records for archived creatures by their historical identities."""
+    by_original = {(entry['group'], original_monster_name(entry)): entry
+                   for _, entry in authored_monster_records(data_root)}
+    return [by_original[(entry['group'], entry['name'])] for _, entry in archived_monster_records(sources)]
+
+
+ARCHIVED_ORIGINAL_MONSTER_SOURCES = frozenset({
     'monsters.yaml',
     'monsters/template.yaml',
     'monsters/steel-dragons.yaml',
@@ -58,8 +85,6 @@ ORIGINAL_MONSTER_SOURCES = frozenset({
     'monsters/tarta-elementals-low.yaml',
     'monsters/tarta-elementals-high.yaml',
     'monsters/tarta-summons.yaml',
-    'geomancy-review/source-55-60.yaml',
-    'geomancy-review/source-61-67.yaml',
 })
 
 

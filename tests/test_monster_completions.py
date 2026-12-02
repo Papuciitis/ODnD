@@ -22,6 +22,10 @@ class MonsterCompletionTests(unittest.TestCase):
         self.assertEqual(len(self.by_name),len(self.entries))
         for name,expected in ORIGINAL_HASHES.items():
             entry=dict(self.by_name[name])
+            # Local editorial themes were not part of the original workbook rules.
+            theme=entry.pop('encounter_theme')
+            self.assertIsInstance(theme,str)
+            self.assertTrue(theme.strip())
             completion=entry.pop('source_completion')
             self.assertTrue(completion['note'])
             self.assertTrue(completion['donors'])

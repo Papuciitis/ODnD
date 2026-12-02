@@ -4,10 +4,10 @@
 
 | Creature collection | Profiles | Editable file |
 | --- | ---: | --- |
-| Beasts, oozes, aberrations and other creatures | 17 | `data/monsters/legacy-creatures.yaml` |
-| Monstrous-spider ages | 12 | `data/monsters/legacy-spiders.yaml` |
-| Goblin encounter variants | 7 | `data/monsters/goblin-variants.yaml` |
-| Setting creatures | 51 | `data/monsters/setting-creatures.yaml` |
+| Beasts, oozes, aberrations and other creatures | 17 | `reference/monsters/collections/monsters/legacy-creatures.yaml` |
+| Monstrous-spider ages | 12 | `reference/monsters/collections/monsters/legacy-spiders.yaml` |
+| Goblin encounter variants | 7 | `reference/monsters/collections/monsters/goblin-variants.yaml` |
+| Setting creatures | 51 | `reference/monsters/collections/monsters/setting-creatures.yaml` |
 
 The setting collection covers 50 creature pages, including two separate fungal guardians on one page. The later armored-beast image supplies the complete **Burrow Hound Juggernaut**, a separate CR 6 creature with patchwork barding, powerful build, soft-earth tunnelling, ferocity and a bounded worm-hunting frenzy.
 
@@ -40,9 +40,9 @@ Every current creature has a numeric CR. These are encounter estimates to refine
 
 ## Editing and numerical notes
 
-The four YAML collections and normal `custom.yaml` overrides remain editable. The historical `original_5e` field is retained for file compatibility and contains provided numerical facts; it is not a claim that every reference used the same rules. Completed fields, score reconstruction, current replacements and neutral reference categories appear in collapsed notes.
+The table above identifies historical import collections. Current editable statblocks live once in their creature-family files under `data/monsters/`; no shared replacement layer is needed. The historical `original_5e` field is retained for file compatibility and contains provided numerical facts; it is not a claim that every reference used the same rules. Completed fields, score reconstruction, current replacements and neutral reference categories appear in collapsed notes.
 
-The reference inventory is `data/monsters/source/cross-system-index.json`. [Reference material 1](https://www.scribd.com/document/590183663), [reference material 2](https://www.scribd.com/document/698529612), and the supplied images provide the numerical inputs. The compendium uses newly written descriptions and conversions; images and bulk descriptive prose are not imported.
+The reference inventory is `reference/monsters/source/cross-system-index.json`. [Reference material 1](https://www.scribd.com/document/590183663), [reference material 2](https://www.scribd.com/document/698529612), and the supplied images provide the numerical inputs. The compendium uses newly written descriptions and conversions; images and bulk descriptive prose are not imported.
 
 ## Profile inventory
 
