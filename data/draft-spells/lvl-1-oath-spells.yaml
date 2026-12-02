@@ -134,7 +134,7 @@ entries:
 
     When cast on an area - create a sigil of fire. Any creature that steps on it take 2d6 + casting bonus fire damage, and must make a dexterity save to halve it. The sigil is hidden with a DC of 10 + the casters disguise bonus. Surrounding creatures within 5 feet of the blast must do the same for half damage.
 
-    Upcast: Per spell slot level above 1st, increase any damage dealt by 1d6, except the initial damage dealt when cast on a creature.
+  higher_levels: Per spell slot level above 1st, increase any damage dealt by 1d6, except the initial damage dealt when cast on a creature.
 - name: Rune of light
   id: oath_rune_of_light
   group: oath
@@ -167,13 +167,13 @@ entries:
   lvl: '1'
   types: [Evocation]
   casting: bonus action
-  components: verbal, somatic
+  components: verbal, somatic, melee attack
   duration: 2 rounds.
   range: 40 feet
   effect: |-
-    As a bonus action, either enchant your weapon or an attack you ar making, causing it to deal an additional 2d6 points of radiant damage to the next creature hit. This damage cannot be blocked. Lasts until the next creature is hit, or up until the end of your next turn.
+    As a bonus action, when landing a hit on a creature, also deal 2d6 radiant damage to the target.
 
-    Upcast: Per spell slot level above 1st, increase the damage dealt by 1d6.
+  higher_levels: Per spell slot level above 1st, increase the damage dealt by 1d6.
 - name: Suppress
   id: oath_suppress
   group: oath
@@ -186,7 +186,7 @@ entries:
   effect: |-
     As an action, suppress a creature within range. The creature must make a charisma save at the start of their turn. On a failure, the creature has disadvantage on attacks, and creatures that must make saves against their abilities have advantage. On a success, the spell ends. The creature can retry the save at the start of their turn as a bonus action. The concentration can last up to a number of rounds equal to 2 * your casting bonus (min 1)
 
-    Upcast: Per spell slot level above 1st, you can take 1 damage to fatigue to ignore a successful save by the target once.
+  higher_levels: Per spell slot level above 1st, you can take 1 damage to fatigue to ignore a successful save by the target once.
 - name: Temperance
   id: oath_temperance
   group: oath
@@ -210,3 +210,23 @@ entries:
   effect: As an action, repel all creatures within 10 feet. All creatures within 10 feet of the caster
     must make a constitution save. On a failure, they are pushed back 10 feet and knocked prone. After
     successfully casting the spell, the caster restores 1 fatigue and gains 1d4 temporary health.
+
+- name: Palm of force
+  id: oath_palm_of_force
+  group: oath
+  lvl: '1'
+  types: [evocation, abjuration]
+  casting: reaction or action
+  components: verbal, somatic
+  duration: 1d6 rounds
+  range: 15ft, 30ft ray, or 20ft cone.
+  effect: |-
+    As an action, push your open palm and conjure a pushing force, doing one of the following:
+
+    * Create a ray of force up to a range of 30ft. Creatures hit by the ray must make a dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.
+    * Create a 20ft cone of force. Creatures hit by the cone must make a dexterity save, taking 3d4 bludgeoninng damage on a failure and half as much on a success.
+
+    Or as a reaction to an enemy entering 15 of you, you may force them to make a dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.
+
+    Creatures that critically fail their dexterity save are knocked prone.
+  higher_levels: per slot level above 1st, increase all damage by 1d4, and increase the cone and ray distance by 5ft.
