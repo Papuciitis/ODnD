@@ -503,12 +503,12 @@ test('inventory magic categories combine with rarity and category search while p
  assert.deepEqual(category.querySelectorAll('option').map(node=>node.value),['','all-magic',...categories.map(item=>item.key)]);
  assert.equal(category.querySelectorAll('option')[0].textContent,'All equipment');
  const magic=catalog.find(section=>section.key==='magic-items').entries;
- assert.equal(magic.length,300);
+ assert.equal(magic.length,303);
  const identity=entry=>h.context.MagicItems.entryId('magic-items',entry);
  const byIdentity=new Map(magic.map(entry=>[identity(entry),entry]));
  const visible=()=>h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]');
  h.set(category,'all-magic');
- assert.equal(h.q('#catalog-count').textContent,'300 matching rules');
+ assert.equal(h.q('#catalog-count').textContent,'303 matching rules');
  assert(visible().every(button=>byIdentity.has(button.dataset.entryId)));
  h.set(category,'weapons');
  assert(visible().length);
@@ -540,7 +540,7 @@ test('hosted inventory lazily loads all magic items before its category filter i
  h.action('catalog','[data-kind="inventory"]').click();await delay(0);
  assert(h.requests.includes('magic-items'));
  h.set(h.q('#catalog-magic-category'),'all-magic');
- assert.equal(h.q('#catalog-count').textContent,'300 matching rules');
+ assert.equal(h.q('#catalog-count').textContent,'303 matching rules');
  assert(h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]').every(button=>JSON.parse(button.dataset.entryId)[0]==='magic-items'));
  h.set(h.q('#catalog-query'),'potions',false);
  assert(h.q('#catalog-results').querySelectorAll('.list-card-meta').some(node=>node.textContent.startsWith('Potions & consumables · ')));

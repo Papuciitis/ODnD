@@ -2118,3 +2118,33 @@ entries:
   source_price: 1000 GP
   source_attunement: 'Yes'
   source_rarity: Rare
+
+- name: Phasing Elixir
+  group: Rare
+  id: mi-phasing-elixir
+  category: consumables
+  type: Alchemical drug (one dose)
+  rarity: Rare
+  attunement: 'No'
+  price: 100 GP
+  desc: As an action, apply one dose to your eyes, consuming it. For 10 minutes, you and your carried gear
+    become translucent and can move through nonmagical solid barriers up to 1 ft. thick. Movement inside a
+    barrier costs 2 ft. per foot and must finish in a known unoccupied space you can reach with your remaining
+    movement. You retain your normal senses and defenses; this grants no sight through walls or protection
+    from attacks. It cannot cross magical force barriers or effects that explicitly bar incorporeal travel.
+    A bonus action ends the effect early. When it ends for any reason, take 2d6 psychic damage once; if inside
+    solid material, first return to the last unoccupied space you left. Another dose has no effect while the
+    first is active and cannot postpone this damage.
+  conversion_notes: Renamed Ethereal Essence for general use. Preserved the source eye application, price,
+    ten-minute phasing and 2d6 psychic snapback. Defined thin walls as at most 1 ft., supplied movement and
+    safe-ending rules, and limited the power to nonmagical barriers. It grants no full Ethereal Plane travel
+    or blanket incorporeal defenses. Rare is an assigned rarity; the source supplies none. Effects and damage
+    are tracked manually.
+  source_name: Ethereal Essence
+  source_price: 100 GP
+  source_ref: Let's call this location _The Shimmering Hollows_.docx / Ethereal Essence
+  original_5e: 'Ethereal Essence: This liquid substance is consumed by pouring it into the eyes. Users experience
+    an ethereal effect, with their body becoming slightly translucent and ghost-like for 10 minutes, allowing
+    them to pass through small obstacles or thin walls as if they were a ghost. After the effect ends, they
+    experience painful corporeal snapback, taking 2d6 psychic damage. Ethereal Essence is sold by a figure
+    known only as the "Masked Specter," an individual wearing a mirror mask. Cost: 100 gold.'

@@ -1650,3 +1650,26 @@ entries:
   source_price: 6000 GP
   source_attunement: 'No'
   source_rarity: Uncommon
+
+- name: Dreamdust
+  group: Uncommon
+  id: mi-dreamdust
+  category: consumables
+  type: Alchemical drug (one dose)
+  rarity: Uncommon
+  attunement: 'No'
+  price: 30 GP
+  desc: As an action, inhale and consume one dose of this magical powder. For 1 hour, you have resistance to
+    psychic damage and disadvantage on DEX and WIS saving throws. Both effects last for the full duration.
+    Another dose has no effect while the first is active. The dose does not restore HP, rest dice or Fatigue.
+  conversion_notes: Renamed Dust of Drowsy Delights for general use. Preserved the source price, resistance,
+    save penalties and one-hour duration. Added an explicit consumed dose, activation action and repeat-dose
+    limit. Uncommon is an assigned compendium rarity; the document supplies none. Effects are tracked manually.
+  source_name: Dust of Drowsy Delights
+  source_price: 30 GP
+  source_ref: Let's call this location _The Shimmering Hollows_.docx / Dust of Drowsy Delights
+  original_5e: 'Dust of Drowsy Delights: Sold by a seemingly harmless gnome named Slinker, who wears a jester
+    mask, the Dust of Drowsy Delights is a powdered substance that, when inhaled, causes the user to enter
+    a dreamy state. The world seems to slow down, and they become more relaxed, gaining temporary resistance
+    to psychic damage for 1 hour. However, they also suffer disadvantage on Dexterity and Wisdom saving throws
+    for the duration. Cost: 30 gold.'

@@ -234,3 +234,12 @@ Entries still requiring a complete design decision:
 
 - Rune of dispelling is in Major hexes but its printed type tag says Hex 1. The structured source keeps `group: hex`, `hex_tier: major`, `lvl: 0` and the original Hex 1 tag. V can clarify which tier/tag is intended; this migration changes neither fact.
 - Claws' climb and burrow choices grant a movement mode or improve an already-existing speed. The text does not expressly permit selecting either upgrade repeatedly. Their new `solo` fields retain the previous client caps. Whether repeated selection is intended remains an author question; the original descriptions are unchanged.
+
+## 2026-12-02 - Shimmering Hollows source discrepancies
+
+- Djinn Enchanter's supplied source prints HP 220 with 20d10 + 120 (average 230), and Alchemical Homunculus prints HP 20 with 4d6 + 8 (average 22). Both explicit totals are preserved; conflicting formulas are retained only in original source notes. Djinn Slam's fixed +6 damage is retained despite its STR modifier of +5. No unrelated existing creature is changed.
+- Source CR 17 for the djinn and CR 1/2 for the support construct are retained as provisional ratings, not claimed as recalculated Varis balance. Unrestricted wish and an undefined unlimited potion table were replaced with the explicit bounded conversion powers documented on the new profiles.
+
+## 2026-12-02 - Latest author Oath spell wording
+
+- Preserved author commit 88b237d verbatim. Abyssal curse states full necrotic damage on a failed WIS save and then "half as much on a failure" again; the half-damage outcome is ambiguous. No success/failure ruling or numeric change was made during creature import and integration.

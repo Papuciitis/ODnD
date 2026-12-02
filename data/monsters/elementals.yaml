@@ -1202,3 +1202,192 @@ entries:
       Heals from the elemental damage of its own type.
 
       A greater elemental has 2 death save slots and a +2 bonus to death saves.
+
+- name: Djinn Enchanter
+  group: Djinn
+  encounter_theme: Fire, storms & sky
+  id: djinn-enchanter
+  meta: Large elemental, chaotic good
+  size: Large
+  type: elemental
+  alignment: chaotic good
+  cr: '17'
+  ac: '18'
+  hp: '220'
+  speed: 30 ft., fly 60 ft.
+  block: 5 / +5 check
+  abilities:
+    str: '21'
+    dex: '20'
+    con: '22'
+    int: '18'
+    wis: '17'
+    cha: '24'
+  proficiency_bonus: '+6'
+  saving_throws: DEX +11, WIS +9, CHA +13
+  skills: Arcana +10, Performance +13, Perception +9
+  damage_resistances: acid, lightning; bludgeoning, piercing and slashing from nonmagical attacks
+  damage_immunities: poison
+  condition_immunities: charmed, Poisoned
+  senses: darkvision 120 ft., passive Perception 19
+  languages: Common, Auran
+  casting_ability: CHA
+  spell_save_dc: '21'
+  traits:
+  - name: Innate Magic
+    description: The listed magical actions are self-contained creature powers. They require no material components
+      or spell slots and grant no player spells. Unless an action states otherwise, activation costs one action.
+      The djinn can concentrate on only one power at a time, using the current concentration rules. A use marked
+      /24h becomes available again 24 hours after it is spent. Recharge rolls 1d6 at the start of the djinn's
+      turn while the power is expended.
+  - name: Legendary Resistance (3/24h)
+    description: After failing a saving throw, the djinn can expend one use to succeed instead.
+  actions:
+  - name: Multiattack
+    description: Make two Slam attacks. Resolve each attack and Block separately; a magical action cannot replace
+      a Slam.
+  - name: Slam
+    description: Melee attack +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike deals 2d6
+      + 6 bludgeoning damage. The printed +6 damage is a fixed natural-attack statistic.
+  - name: Beguiling Resonance (Recharge 5-6)
+    description: Choose creatures within 120 ft. that can hear the djinn's voice or music. Each makes a DC
+      21 WIS save. On failure, it is charmed by the djinn, its speed is 0, and it cannot take actions, bonus
+      actions, move actions or reactions for 1 minute. Damage ends the entire effect on that creature. Another
+      creature within reach can spend an action to shake it awake, also ending the entire effect. A creature
+      immune to charm is unaffected. This saving-throw effect cannot be Blocked.
+  - name: Sense Magic (At will)
+    description: For up to 10 minutes with concentration, sense the presence of magic within 30 ft. and see
+      an aura around visible magical creatures or objects. This reveals neither an item's properties nor a
+      hidden creature's identity. The sense is blocked by 1 ft. of stone, 1 inch of common metal or a thin
+      sheet of lead.
+  - name: Driving Wind (At will)
+    description: Concentrate for up to 1 minute on a 60-ft.-long, 10-ft.-wide line of wind originating from
+      the djinn. A creature in the line when it appears or at the start of its turn makes a DC 21 STR save;
+      failure pushes it 15 ft. directly away from the djinn, stopping at an obstacle. A creature makes this
+      save only once per turn. Moving toward the djinn inside the line costs 2 ft. per foot. The wind disperses
+      ordinary fog and extinguishes unprotected small flames. A bonus action changes the line's direction.
+  - name: Sensory Illusion (At will)
+    description: Create an image and accompanying sounds within a 20-ft. cube at a point within 120 ft., lasting
+      up to 10 minutes with concentration. It deals no damage, blocks no movement and imposes no conditions.
+      A bonus action moves it up to 30 ft. while keeping it within range. A creature can spend an action on
+      a DC 21 INT (Investigation) check to recognize it; physical interaction also reveals it as an illusion.
+  - name: Wind Journey (At will)
+    description: Spend 1 minute transforming the djinn and up to six willing creatures within 30 ft., with
+      carried gear, into mist for up to 8 hours. Each has a 300-ft. flying speed and can spend its actions
+      only moving, dashing or beginning a return to solid form. Returning takes 1 minute, during which it cannot
+      move or act. An unconscious traveler descends 60 ft. per round and settles safely on the ground. Travelers
+      retain their own defenses and cannot pass through solid objects. The djinn can maintain only one Wind
+      Journey; starting another ends the previous journey with a safe descent.
+  - name: Create Provisions (3/24h)
+    description: Create mundane food for fifteen Medium creatures and up to 30 gallons of drinking water in
+      containers or an unoccupied space within 30 ft. The food spoils after 24 hours. Neither food nor water
+      grants healing, rest dice, Fatigue recovery or magical ingredients.
+  - name: Shape Weather (3/24h)
+    description: Spend 10 minutes outdoors, then concentrate for up to 8 hours to gradually change weather
+      within 5 miles. Every 10 minutes, change one feature by one step, such as clear sky to clouds, clouds
+      to rain, warm air to cool air, or a breeze to strong wind. The power can ease or intensify ordinary weather
+      but cannot directly strike creatures, create tornadoes or produce immediate combat damage. Existing severe
+      weather eases gradually rather than disappearing immediately; weather returns gradually when the power
+      ends.
+  - name: Waking Nightmare (3/24h)
+    description: 'One visible creature within 60 ft. makes a DC 21 WIS save. On failure it takes 4d10 psychic
+      damage and becomes Afraid of the djinn for up to 1 minute with concentration. At the end of each of its
+      turns, it repeats the save: success ends the power; failure deals another 4d10 psychic damage. A creature
+      immune to fear is unaffected. This saving-throw damage cannot be Blocked.'
+  - name: Planar Passage (3/24h)
+    description: Transport the djinn and up to eight willing creatures within reach, with carried gear, to
+      a known safe destination on another plane that the djinn has visited. All arrive together in unoccupied
+      spaces. This power cannot target unwilling creatures, enter an unknown sealed location or bypass an effect
+      that explicitly prevents planar travel.
+  - name: Call Air Elemental (1/24h)
+    description: Summon one greater wind elemental in an unoccupied space within 60 ft. for up to 1 hour with
+      concentration. It is friendly to the djinn and acts immediately after the djinn on its own turn. The
+      djinn spends a bonus action to give it a command; without a command it defends itself and follows. Only
+      one elemental from this djinn can exist at a time. It cannot summon other creatures and disappears at
+      0 HP, when dismissed as a bonus action, or when concentration or duration ends.
+  - name: Mist Form (1/24h)
+    description: Become mist with carried gear for up to 1 hour with concentration. While transformed, the
+      djinn has a flying speed of 10 ft., can pass through narrow cracks but not solid material, and cannot
+      attack, use other magical actions, manipulate objects or Block. Its defenses remain as printed. A bonus
+      action ends the transformation; if its space is too narrow, it returns to the last space it could occupy.
+  - name: Benevolent Boon (1/24h)
+    description: 'At the request of another willing creature within 30 ft., duplicate Create Provisions, Planar
+      Passage, Call Air Elemental or Mist Form without spending that power''s normal daily use. The requester
+      is the beneficiary: Mist Form targets it instead of the djinn; a called elemental obeys it using the
+      same command cost; Planar Passage carries it and up to seven willing companions instead of the djinn.
+      The djinn maintains any required concentration and its one-elemental limit still applies. The boon cannot
+      restore daily uses, create permanent magic items or grant powers absent from this profile.'
+  legendary_actions:
+  - name: Legendary Action Pool
+    description: The djinn has 3 legendary actions. At the end of another creature's turn, use one option and
+      pay its cost. Regain spent legendary actions at the start of the djinn's turn. No legendary actions can
+      be used while the djinn cannot take actions. Every option remains subject to its current form's restrictions.
+  - name: Move (1 action)
+    description: Move up to the djinn's speed without provoking opportunity attacks, subject to its current
+      form's restrictions.
+  - name: Weave Magic (2 actions)
+    description: Use Sense Magic, Driving Wind or Sensory Illusion with its normal duration and concentration.
+      Wind Journey still requires its full minute and cannot be used through this option.
+  - name: Beguiling Resonance (3 actions)
+    description: Use Beguiling Resonance only if it is currently recharged; this spends its recharge normally.
+  summons:
+  - monster: greater wind elemental
+    label: Call Air Elemental
+  block_rules: Rested Block equals the DEX modifier, minimum 0; natural armor grants no equipment Block or
+    training. Temporary Block is spent first and does not stack. A successful Block negates Slam damage. Saving-throw-only
+    damage and effects cannot be Blocked.
+  ability_score_status: sourced
+  source_system: Six-score campaign homebrew
+  conversion_notes:
+  - Added as a distinct sourced creature; the existing reconstructed Tempest Rhythm Djinn is unchanged. Personal
+    and event names are retained only in source notes. Printed AC 18, HP 220, speed, scores, saves, skills,
+    Slam accuracy and damage are preserved as fixed monster statistics. The source HP expression 20d10 + 120
+    averages 230, so only its explicit total 220 is used in the playable profile.
+  - CR 17 is the source encounter rating, retained provisionally rather than certified for Varis balance. Block
+    is DEX +5 and Slam Block DC is 19. Source natural-attack damage +6 is retained even though STR is +5.
+  - Unavailable legacy spells are replaced by the self-contained monster powers printed here; they grant no
+    player spells or higher-level casting slots. Benevolent Boon replaces unrestricted wish with four listed
+    support powers. Wind Journey and Weave Magic explicitly prevent a one-minute travel power from becoming
+    an instantaneous legendary-action escape.
+  - Source Musical Enchantment uses current charmed plus its explicit loss of actions and movement; it does
+    not add hypnotized and that condition's automatic failed saves. Nightmare uses current Afraid. Legendary
+    use of Beguiling Resonance shares its normal recharge. Provisions, weather, travel, mist form and summoning
+    have explicit limits, targets and durations; daily uses recover after 24 hours.
+  replacement_sources:
+  - name: Varis creature conversion and Block
+    description: docs/monsters.md; data/draft-reference/combat.yaml
+  - name: Current charm and fear
+    description: data/conditions.yaml / charmed; Afraid
+  - name: Air elemental body
+    description: data/monsters/elementals.yaml / greater wind elemental
+  source_ref: Let's call this location _The Shimmering Hollows_.docx / Djinn Beats
+  original_5e: |-
+    Djinn Beats
+    Large elemental (djinni), chaotic good
+    Armor Class: 18 (natural armor)
+    Hit Points: 220 (20d10 + 120)
+    Speed: 30 ft., fly 60 ft.
+    STR 21 (+5) | DEX 20 (+5) | CON 22 (+6) | INT 18 (+4) | WIS 17 (+3) | CHA 24 (+7)
+    Saving Throws: Dex +11, Wis +9, Cha +13
+    Skills: Arcana +10, Performance +13, Perception +9
+    Damage Resistances: acid, lightning; bludgeoning, piercing, and slashing from nonmagical attacks
+    Damage Immunities: poison
+    Condition Immunities: charmed, poisoned
+    Senses: darkvision 120 ft., passive Perception 19
+    Languages: Common, Auran
+    Challenge: 17 (18,000 XP)
+    Traits
+    Innate Spellcasting: Djinn Beats' innate spellcasting ability is Charisma (spell save DC 21). He can innately cast the following spells, requiring no material components:
+    At will: detect magic, gust of wind, major image, wind walk
+    3/day each: create food and water (music-themed), control weather, phantasmal killer, plane shift
+    1/day each: conjure elemental (air elemental only), gaseous form, wish (for non-selfish purposes)
+    Legendary Resistance (3/Day): If Djinn Beats fails a saving throw, he can choose to succeed instead.
+    Actions
+    Multiattack: Djinn Beats makes two slam attacks.
+    Slam: Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 13 (2d6 + 6) bludgeoning damage.
+    Musical Enchantment (Recharge 5-6): Djinn Beats plays a magical tune. Each creature of Djinn Beats' choice that is within 120 feet of him and can hear the music must succeed on a DC 21 Wisdom saving throw or be charmed for 1 minute. While charmed in this way, a creature is incapacitated and has a speed of 0, lost in the entrancing music. The effect ends for a creature if it takes any damage or if someone else uses an action to shake the creature out of its stupor.
+    Legendary Actions
+    Djinn Beats can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. Djinn Beats regains spent legendary actions at the start of his turn.
+    Move: Djinn Beats moves up to his speed without provoking opportunity attacks.
+    Spell Cast (Costs 2 Actions): Djinn Beats casts one of his at-will spells.
+    Enthralling Performance (Costs 3 Actions): Djinn Beats uses Musical Enchantment.

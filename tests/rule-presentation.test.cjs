@@ -36,7 +36,7 @@ const rulesText=host=>host.byClass('rule-copy').map(node=>node.textContent).join
 test('every catalog item retains every rule character and original order in its reading layout',()=>{
   const {render}=setup();
   const entries=catalog();
-  assert.equal(entries.length,300);
+  assert.equal(entries.length,303);
   for(const entry of entries) {
     for(const key of ['desc','description'])if(typeof entry.details?.[key]==='string') {
       const original=entry.details[key],before=JSON.stringify(entry),host=render(original,entry);

@@ -560,3 +560,132 @@ entries:
     note: >-
       Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
       WIS=max(Perception, Willpower), CHA=Communication.
+
+- name: Pistol Captain
+  id: pistol-captain
+  group: Captains
+  encounter_theme: Cities, guards & outlaws
+  meta: Medium humanoid (any ancestry), any alignment
+  size: Medium
+  type: humanoid
+  alignment: any alignment
+  cr: '8'
+  ac: '16'
+  hp: '165'
+  speed: 30 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '20'
+    dex: '18'
+    con: '18'
+    int: '12'
+    wis: '14'
+    cha: '16'
+  proficiency_bonus: '+4'
+  saving_throws: STR +5, CON +5; DEX +4, INT +4, WIS +4, CHA +4
+  skills: Athletics +9, Intimidation +7, Perception +6
+  senses: passive Perception 16
+  languages: Common plus one language
+  equipment: Pistol with four shots; Cutlass; poisoned throwing daggers
+  traits:
+  - name: Four Pistol Shots
+    description: The captain starts with four loaded shots and spends one per Pistol attack. It carries no
+      additional pistol ammunition by default. With a suitable replacement cartridge, loading one spent shot
+      takes an action and consumes that cartridge, up to four loaded shots. Resting does not create ammunition.
+      The pistol is this creature's fixed weapon profile and grants no general firearm training or item bonuses.
+  actions:
+  - name: Pistol
+    description: Spend one loaded shot and make a ranged attack +11 to hit, range 30/90 ft., one target; Block
+      DC 19. An unblocked strike deals 3d10 piercing damage. Uses the current point-blank and ranged-attack
+      rules.
+  - name: Cutlass
+    description: Make a melee attack +9 to hit, reach 5 ft., one target; Block DC 17. An unblocked strike deals
+      1d8 + 12 slashing damage. The same attack is also available as a bonus action. These are fixed creature
+      weapon statistics, including the cutlass damage while wielded in one hand.
+  - name: Thrown Dagger
+    description: 'Make a ranged attack +7 to hit, range 20/40 ft., one target; Block DC 15. An unblocked strike
+      deals 1d4 + 5 piercing damage and exposes the target to the blade''s poison: DC 15 CON save, becoming
+      Poisoned on failure for 1d4 of its turns. Reduce the remaining duration at the end of each of its turns.
+      This adds no ongoing poison damage. Repeated exposures keep the longer remaining duration; their penalties
+      do not stack. A successful Block prevents both damage and poison exposure.'
+  bonus_actions:
+  - name: Cutlass
+    description: Make one Cutlass attack with its listed attack bonus, reach, Block DC and damage.
+  - name: Whistle Command
+    description: Choose one willing ally other than the captain within 30 ft. that can hear it. That ally may
+      immediately spend its reaction either to move up to half its speed or to make one weapon attack using
+      its own profile, ammunition and other normal costs. This grants no full turn, Multiattack, spellcasting
+      or additional reaction. An ally without a reaction cannot act on the command.
+  reactions:
+  - name: Ignore Pain (2/24h)
+    description: When the captain would take damage, after its amount is known, spend one use and a reaction
+      to reduce that single instance of damage to 0 without a Block check or spending Block. This does not
+      negate other attacks, later ongoing damage or non-damage effects of the same ability. Attached effects
+      still resolve unless they explicitly require taking damage. Each spent use returns after 24 hours.
+  block_rules: Rested Block equals the DEX modifier +4. The printed AC 16 alone grants no equipment Block or
+    armor training. Temporary Block is spent first and does not stack. Ordinary saving-throw-only damage cannot
+    be Blocked; Ignore Pain is an explicit separate reaction, not a Block.
+  ability_score_status: reconstructed
+  source_system: Six-score homebrew / handwritten Varis encounter card
+  source_ability_scores:
+    method: Authored completion authorized by the user; no six-score array appears on the card.
+    note: Source attack, damage and +5/+4 save bands are fixed monster statistics; they are not all recalculated
+      from these scores.
+  source_completion:
+    status: Completed with the user's explicit creative authorization on 2026-12-02.
+    cr_status: Provisional Varis encounter estimate; not a balance certification.
+    fields:
+    - Six scores, movement, Block, skills, senses, languages, size, type and CR
+    - Increased HP; explicit mapping of the source +5/+4 save bands
+    - Pistol attack/range/ammunition, Ignore reaction, Whistle command and poison timing
+  source_author_clarification:
+  - The user considered pistol DC 19 likely to be Block DC and authorized a creative completion.
+  - Ignore meant an ability to negate damage without a Block check; the card has two use boxes.
+  - The user said card HP seemed too low and authorized adjustment.
+  conversion_notes:
+  - Eleven source HP squares in rows of four, four and three, at five HP each, record 55 HP. The working elite
+    profile uses 165 HP after the user's feedback. Crossed-out squares are encounter spending, not reduced
+    template HP. Four pistol boxes and two Ignore boxes are separate resource tracks.
+  - Retained AC 16, cutlass +9 and 1d8 +12, dagger +7 and 1d4 +5, pistol 3d10, poison DC 15 and the two save
+    bands. Assigned +5 to STR/CON saves and +4 to the other four as an explicit completion. Weapon damage and
+    printed accuracy remain monster-specific exceptions. No equipment training is inferred from AC.
+  - Pistol DC 19 is treated as Block DC, deriving the +11 attack from the ordinary +8 rule. Its range, four-shot
+    ammunition procedure and reload action are authored completions. These remain creature rules rather than
+    adding an unrequested global firearm entry. Dagger range follows current Dagger.
+  - Poison 1d4 t is interpreted as 1d4 target turns of current Poisoned, with a CON save and no invented continuing
+    damage. Poison is an unblocked-strike rider. Ignore Pain has two 24-hour uses, costs a reaction and negates
+    one damage instance; it is not immunity to an entire action or a free Block.
+  - Source a/b on Cutlass allows an action or bonus action. The ambiguous compelled ally whistle becomes a
+    bounded command to a willing hearing ally, paid for with that ally's reaction and normal attack costs.
+    It cannot grant an entire turn, recursive command chain or unlimited extra actions.
+  replacement_sources:
+  - name: Current Dagger and Cutlass
+    description: data/weapons.yaml / Dagger; Cutlass
+  - name: Current Block and Poisoned
+    description: data/draft-reference/combat.yaml; data/conditions.yaml / Poisoned
+  source_ref: User-supplied handwritten combat card / Captain / image-1796239502306.jpg
+  source_original:
+    title: Captain
+    hp_squares: 11
+    hp_per_square: 5
+    hp: 55
+    transcription: 'Captain
+
+      HP: 11 squares, arranged 4 + 4 + 3
+
+      AC: 16
+
+      Ignore: 2 boxes
+
+      saves: +5/+4
+
+      a [4 boxes] - Pistol - DC 19, 3d10
+
+      a/b - Cutlass +9, 1d8+12
+
+      b - Whistle, ally is compelled
+
+      a - thrown dagger +7, 1d4+5
+
+      Poison DC 15, 1d4 t'
+    image: image-1796239502306.jpg

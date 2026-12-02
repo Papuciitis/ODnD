@@ -1062,3 +1062,30 @@ entries:
   source_price: 1000 GP
   source_attunement: 'No'
   source_rarity: Common
+
+- name: Levitation Powder
+  group: Common
+  id: mi-levitation-powder
+  category: consumables
+  type: Alchemical drug (one dose)
+  rarity: Common
+  attunement: 'No'
+  price: 50 GP
+  desc: As an action, consume one dose. For 10 minutes, you hover up to 1 ft. above a supporting surface and
+    move horizontally at your normal walking speed. Follow the surface's height and fall normally over unsupported
+    drops; the powder grants no higher ascent. When the hovering ends, settle onto the surface and have disadvantage
+    on STR checks and STR saving throws for 1 hour. Another dose has no effect while either the hovering or
+    its aftereffect is active. The aftereffect adds no Fatigue levels.
+  conversion_notes: Renamed Pixie Powder and removed the required pixie-wing origin so it fits ordinary alchemical
+    settings. Preserved the source price, one-foot hover, ten-minute benefit and one-hour STR-check/save drawback.
+    Added movement, dose and ending rules. Common is an assigned rarity; no rarity was supplied. Source fatigue
+    is expressed by its printed penalties rather than adding the separate Varis Fatigue condition. Effects
+    are tracked manually.
+  source_name: Pixie Powder
+  source_price: 50 GP
+  source_ref: Let's call this location _The Shimmering Hollows_.docx / Pixie Powder
+  original_5e: 'Pixie Powder: A substance made from the residue of ground up pixie wings, Pixie Powder gives
+    a brief sensation of flying. When consumed, the user experiences levitation and euphoria, able to hover
+    a foot above the ground for 10 minutes. Afterwards, they are hit by a wave of fatigue and suffer disadvantage
+    on Strength checks and saving throws for 1 hour. It''s sold by a shady elf named Eilin Shadowstrider, who
+    wears a crow mask. Cost: 50 gold.'

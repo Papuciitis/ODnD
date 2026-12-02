@@ -1,5 +1,19 @@
 # Patch notes
 
+## 2026-12-02 - Handwritten encounter creatures
+
+- Added Storm Illusionist and Pistol Captain as complete reusable creatures, with the original cards and author clarifications retained in source notes.
+- After feedback that the card HP was too low, the working profiles use 150 and 165 HP; the original ten and eleven five-HP squares remain recorded as 50 and 55 HP. Their CR 9 and CR 8 ratings are provisional encounter estimates.
+- Storm Illusionist gains one-time injury-triggered decoy waves, bonus-action charge/discharge Zap, bonus/reaction swaps, finite counterspell/dispel reserves and a telegraphed, destructible full-turn Lightning Rod.
+- Pistol Captain retains the source AC and weapon damage, with four pistol shots, bonus-action cutlass attacks, an ally reaction command, two damage-negation reactions and a timed Poisoned dagger rider. Current Block, conditions, action costs and complete limits are printed on both profiles.
+
+## 2026-12-02 - Djinn, alchemical homunculus and drugs
+
+- Added Djinn Enchanter as a separate creature alongside Tempest Rhythm Djinn, with the supplied statistics, Varis Block, complete innate powers and a bounded benevolent boon.
+- Added Alchemical Homunculus as a reusable workshop or service construct. Its brewing has two defined recipes, ingredient costs, limited daily uses and a finite stock; language study and levitation share their daily use.
+- Added Dreamdust, Levitation Powder and Phasing Elixir under Magic items / Potions & consumables. Each has a dose, action, duration, drawback and repeat-dose limit. Their effects are resolved manually using the printed rules.
+- Original document excerpts and explicit conversion notes remain with each entry. Printed HP totals are retained despite conflicting source dice formulas.
+
 ## 2026-12-02 - Simpler summoned creature cards
 
 - Spell summons show their stat card directly, with its title linking to the creature's monster page. Removed the extra framed box and duplicate heading; creature notes and Previous/Next navigation remain available.

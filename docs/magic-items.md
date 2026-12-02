@@ -1,10 +1,10 @@
 # Converted magic items
 
-The Magic items section contains 300 converted campaign items: 43 Common, 67 Uncommon, 75 Rare, 63 Very Rare, 48 Legendary, and 4 Artifact. The displayed description is the playable Varis version. Original workbook text and conversion notes are collapsed reference material.
+The Magic items section contains 303 items: 300 converted workbook items and three alchemical drugs from the supplied Shimmering Hollows document. There are 44 Common, 68 Uncommon, 76 Rare, 63 Very Rare, 48 Legendary, and 4 Artifact items. The displayed description is the playable Varis version. Original source text and conversion notes are collapsed reference material.
 
 ## Browse by category
 
-All 300 converted descriptions were reviewed and assigned one primary category:
+All 303 descriptions have one reviewed primary category:
 
 | Category | Items |
 | --- | ---: |
@@ -13,7 +13,7 @@ All 300 converted descriptions were reviewed and assigned one primary category:
 | Wearables & jewelry | 77 |
 | Staves, wands & rods | 6 |
 | Scrolls | 7 |
-| Potions & consumables | 33 |
+| Potions & consumables | 36 |
 | Miscellaneous | 52 |
 
 The opening page shows these categories with counts and example items. Category, rarity, item type, and text search work together; their selections remain in the page address. Rarity links and old rarity bookmarks still work. Results and entry breadcrumbs show the category, and Previous/Next stays within both the category and rarity collection.
@@ -28,7 +28,9 @@ The original workbook is preserved in `data/magic-items/source/Magic-item-genera
 
 ## Conversion decisions
 
-Each item has a complete converted description, its source price and attunement requirement, original text, exact cell range, and a note explaining its conversion. The seven source rows without descriptions have newly authored playable effects identified in their notes. Initial prices and rarity assignments retain the workbook values rather than recalculating them from a different game's economy. You can edit the current name, price, rarity, and rules; the separate `source_*` fields preserve the original workbook values and remain unchanged in the page editor.
+Dreamdust, Levitation Powder and Phasing Elixir retain their document prices of 30, 50 and 100 GP. Dreamdust is Uncommon, Levitation Powder is Common, and Phasing Elixir is Rare; these are assigned conversion values recorded on each item. Their dose, activation, durations and drawbacks are complete printed rules; effects and spending remain manual under the existing item conventions.
+
+Each workbook item has a complete converted description, its source price and attunement requirement, original text, exact cell range, and a note explaining its conversion. The seven source rows without descriptions have newly authored playable effects identified in their notes. Initial prices and rarity assignments retain the workbook values rather than recalculating them from a different game's economy. You can edit the current name, price, rarity, and rules; the separate `source_*` fields preserve the original workbook values and remain unchanged in the page editor.
 
 The separate Rules entries under **Magic items** state this collection's common attunement, activation, recharge, enhancement, Block, and item-casting conventions. They are newly adopted conversion rules for this collection. Specific item text takes precedence over these conventions.
 

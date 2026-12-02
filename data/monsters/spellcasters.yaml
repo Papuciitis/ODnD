@@ -1473,3 +1473,171 @@ entries:
     group: Arcane spells
   - name: Shield
     group: Arcane spells
+
+- name: Storm Illusionist
+  id: storm-illusionist
+  group: Spellcasters
+  encounter_theme: Cults, mages & dark bargains
+  meta: Medium humanoid (any ancestry), any alignment
+  size: Medium
+  type: humanoid
+  alignment: any alignment
+  cr: '9'
+  ac: '17'
+  hp: '150'
+  speed: 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '10'
+    dex: '16'
+    con: '18'
+    int: '22'
+    wis: '14'
+    cha: '16'
+  proficiency_bonus: '+4'
+  saving_throws: DEX +7, CON +8, INT +10, WIS +6
+  skills: Arcana +10, Deception +7, Perception +6
+  senses: passive Perception 16
+  languages: Common plus two languages
+  casting_ability: INT
+  spell_attack: '+10'
+  spell_save_dc: '18'
+  traits:
+  - name: Illusion Swarm
+    description: Once each when damage first leaves the illusionist at or below 120, 75 or 30 HP, if it is
+      still above 0 HP, create two visual duplicates in different unoccupied spaces within 30 ft. This costs
+      no action. Mark every threshold crossed by that damage as spent, creating only one wave even if several
+      thresholds were crossed. Healing does not restore spent thresholds. A new wave replaces previous duplicates.
+      Each wave lasts 1 minute or until the illusionist is incapacitated. Duplicates mimic its appearance and
+      move up to 30 ft. at the start of its turn, remaining within 30 ft. They have no independent turns, attacks,
+      senses, creature occupancy or Block. Any attack, damaging area or physical interaction reaching a duplicate
+      disperses it. A viewer can spend a bonus action on a DC 18 INT (Investigation) check to identify this
+      wave's duplicates; success allows it to distinguish them from the real creature. Duplicates do not automatically
+      redirect attacks against the illusionist; Swap Illusion supplies its actual defensive movement.
+  - name: Innate Magic Reserve
+    description: The illusionist has three Counterspell uses, one Dispel Magic use and one Lightning Rod use.
+      Each spent use returns after 24 hours. Minor Invisibility is available at will. These creature powers
+      replace spell-slot expenditure and grant no player spells or optional upgrades. Current components, concentration
+      and other non-slot costs apply to named spells. Concentrate on only one effect at a time.
+  actions:
+  - name: Shocking Grasp
+    description: Make a melee spell attack +10 to hit, reach 5 ft., one creature; Block DC 18. An unblocked
+      strike deals 5d8 lightning damage. The damaged target makes a DC 18 CON save; on failure, it is Stunned
+      for 1 round. A successful Block prevents both damage and the attached stun.
+  - name: Minor Invisibility (At will)
+    description: Cast the current Minor invisibility spell on itself as an action, using its 2d4-round duration,
+      components and movement/attack visibility restrictions. No spell slot or optional upgrade is granted.
+  - name: Dispel Magic (1/24h)
+    description: As an action, cast the current Dispel magic spell on a creature or object within its printed
+      20-ft. range, using Arcana +10. Follow that spell's effect-ordering and DC rules. Spend one use; the
+      action is not a Counterspell and cannot interrupt a spell still being cast.
+  - name: Lightning Rod (Full turn; 1/24h)
+    description: Spend the action, bonus action and move action, all of which must still be available, to conjure
+      a visibly crackling rod at an unoccupied point within 60 ft. The illusionist cannot use reactions until
+      the start of its next turn and must concentrate on the rod. The rod has AC 15 and 10 HP, and is immune
+      to poison and psychic damage. At the start of the illusionist's next turn, if the rod remains and concentration
+      continues, it erupts in a 15-ft. radius and vanishes. Creatures in the area make a DC 18 DEX save, taking
+      8d8 lightning damage on failure or half on success. This saving-throw damage cannot be Blocked. Destroying
+      the rod or ending concentration prevents the burst.
+  bonus_actions:
+  - name: Zap
+    description: One visible creature within 30 ft. makes a DC 15 DEX save. Normally, failure deals 1d12 lightning
+      damage and marks it with Static Charge until the end of the illusionist's next turn; success has no effect.
+      Only one creature can bear this illusionist's charge; a new mark ends the old one. If the target already
+      bears its charge, consume that charge before the save and instead deal 3d8 lightning damage on failure
+      or half on success, without applying a new charge. A charged creature can spend an action to discharge
+      itself safely. This saving-throw damage cannot be Blocked.
+  - name: Swap Illusion
+    description: Teleport to the space of one of its visible duplicates within 30 ft. and disperse that duplicate.
+      The destination must be an unoccupied space the illusionist can actually occupy. This uses the same duplicate
+      pool as the reaction and grants no extra turn or attack.
+  reactions:
+  - name: Swap Illusion
+    description: When targeted by an attack, before its attack roll, teleport to a visible duplicate within
+      30 ft. and disperse it, using the same destination restrictions as the bonus action. Resolve the attack
+      against the illusionist in its new space if it remains a legal target within reach or range and line
+      of sight; otherwise the attack misses. This does not cancel areas or damage already resolved.
+  - name: Counterspell (3/24h)
+    description: When a visible creature within 60 ft. casts a spell, before the spell resolves, spend a use
+      and make an Arcana check +10 against that spell's save DC. If the spell has no DC, use 10 + its level.
+      On success, the spell has no effect; its caster still spends its action and committed resources. On failure,
+      it resolves normally. This cannot remove an effect that has already resolved.
+  spell_references:
+  - name: Minor invisibility
+    group: Arcane spells
+  - name: Dispel magic
+    group: Arcane spells
+  - name: Shocking grasp
+    group: Arcane spells
+  block_rules: Rested Block equals DEX modifier +3; the fixed AC grants no equipment Block or armor training.
+    Temporary Block is spent first and does not stack. Saving-throw-only damage cannot be Blocked.
+  ability_score_status: reconstructed
+  source_system: Six-score homebrew / handwritten Varis encounter card
+  source_ability_scores:
+    method: Authored completion authorized by the user; no six-score array appears on the card.
+    note: INT 22 and proficiency +4 give spell attack +10 and save DC 18; other scores support a mobile elite
+      caster.
+  source_completion:
+    status: Completed with the user's explicit creative authorization on 2026-12-02.
+    cr_status: Provisional Varis encounter estimate; not a balance certification.
+    fields:
+    - AC, six scores, movement, Block, saves, skills, senses, languages, size, type and CR
+    - Increased HP and percentage-scaled injury triggers
+    - Complete illusion, Zap, swap, full-turn ultimate, counterspell and resource rules
+  source_author_clarification:
+  - i denotes the Illusion Swarm trigger; a means action; b/a means bonus action; b/r means bonus or reaction.
+  - FT means a full turn, like an ultimate ability; the initial F1 transcription is corrected to FT.
+  - Zap's two damage values may represent a secondary activation; the user authorized a creative interpretation
+    of DC 15.
+  - The user said the card HP seemed too low and authorized creative completion.
+  conversion_notes:
+  - 'The card''s ten HP squares at five HP each record 50 HP. The playable elite profile deliberately uses
+    150 HP after the user''s HP feedback. Three i markers above the second, fifth and eighth squares become
+    one-time injury thresholds at 80%, 50% and 20% HP: 120, 75 and 30. A large hit never creates multiple stacked
+    waves, and healing cannot farm new waves.'
+  - Retained +10 Shocking Grasp, DC 18 stun and 5d8 damage as fixed monster statistics. Its melee reach, lightning
+    type, CON save and one-round Stunned duration follow the current named Varis spell. Block DC is attack
+    bonus +8; damage and the stun require an unblocked strike.
+  - Interpreted b/a as bonus action, not either an action or bonus action. Zap's source 1d12/3d8 is a bounded
+    two-step charge/discharge effect using an authored DC 15 DEX save. Swap supports both stated action types
+    and consumes a real active duplicate; it does not automatically erase ranged attacks.
+  - Full-turn Lightning Rod spends all three turn action types and suspends reactions while telegraphing a
+    destructible, concentration-dependent burst. All rod durability, area, damage and timing values are authored
+    completions. No independent summoned creature, recursive action or new player spell is created.
+  - Three Counterspell boxes and one Dispel box become finite 24-hour reserves. Counterspell follows the current
+    warmage's Arcana-versus-spell-DC approach, with an explicit no-DC fallback; Dispel magic and Minor invisibility
+    use their current Varis entries. Source usage counts remain distinct from HP.
+  replacement_sources:
+  - name: Current named spells
+    description: data/draft-spells/lvl-1-arcane-spells.yaml / Shocking grasp; Minor invisibility; data/draft-spells/lvl-3-arcane-spells.yaml
+      / Dispel magic
+  - name: Current counterspell check
+    description: data/classes/sorcerer/warmage.yaml / Force counterspell
+  - name: Current Block and Stunned
+    description: data/draft-reference/combat.yaml; data/conditions.yaml / Stunned
+  source_ref: User-supplied handwritten combat card / Azamar / image-1796239492763.jpg
+  source_original:
+    title: Azamar
+    hp_squares: 10
+    hp_per_square: 5
+    hp: 50
+    transcription: 'Azamar
+
+      HP: 10 squares; i markers above the 2nd, 5th and 8th squares
+
+      Countersp: 3 marked-use boxes
+
+      dispell: 1 box
+
+      i - illusion swarm
+
+      a - invis
+
+      b/a - Zap DC 15, 1d12/3d8, 30 ft
+
+      b/r - swap illusion
+
+      a: shocking grasp +10, DC 18 stun, 5d8
+
+      FT: Lightning rod'
+    image: image-1796239492763.jpg

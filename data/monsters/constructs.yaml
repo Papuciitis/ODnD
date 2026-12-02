@@ -2519,3 +2519,104 @@ entries:
     description: Has construct immunities and is resistant to physical damage.
   - name: Printed ability bonuses
     description: CON +10, STR +10. These are the printed bonuses; no ability scores are supplied.
+
+- name: Alchemical Homunculus
+  group: Homunculi
+  encounter_theme: Constructs & workshops
+  id: alchemical-homunculus
+  meta: Small construct, neutral
+  size: Small
+  type: construct
+  alignment: neutral
+  cr: 1/2
+  ac: '12'
+  hp: '20'
+  speed: 20 ft., fly 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '4'
+    dex: '15'
+    con: '14'
+    int: '10'
+    wis: '12'
+    cha: '14'
+  proficiency_bonus: '+2'
+  skills: Perception +3, Performance +4
+  damage_immunities: poison
+  condition_immunities: charmed, Poisoned, Exhausted, Fatigue
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Understands its creator's languages; speaks languages retained by Linguistic Memory
+  traits:
+  - name: Linguistic Memory
+    description: While Language Study is active, the homunculus can speak languages it hears. It retains the
+      ability to speak those languages indefinitely. Hearing speech does not reveal ciphers, secret passwords
+      or information the speaker did not express.
+  - name: Evasion
+    description: When a DEX save would allow half damage, a successful save instead deals no damage and a failed
+      save deals half damage. This does not allow Block against a saving-throw effect.
+  - name: Creator Link
+    description: The homunculus and its creator can communicate telepathically while on the same plane. The
+      creator can issue instructions through this link. It does not share senses, transfer spell effects or
+      grant the creator extra actions; the homunculus acts on its own turn.
+  - name: Workshop Recipes
+    description: 'The homunculus can prepare ordinary nonmagical drinks from supplied ingredients. Mix Elixir
+      has two magical recipes: a basic healing draught costing 10 GP in ingredients, or Antitoxin costing 50
+      GP. It cannot produce arbitrary potions or magic items.'
+  - name: Shared Innate Magic
+    description: Language Study and Levitation share one use, regained 24 hours after spending it. Each costs
+      an action and requires no components or spell slot. The homunculus can concentrate on only one power
+      at a time, using current concentration rules.
+  actions:
+  - name: Mix Elixir (3/24h)
+    description: Spend an action and consume the ingredients for one Workshop Recipe to create one dose. As
+      an action, a creature can drink it or administer it to a creature within reach. The healing draught restores
+      1d6 HP; Antitoxin ends Poisoned and ongoing poison effects, but restores no damage and removes no disease
+      or curse. The dose is consumed on use and loses potency after 24 hours. At most three unused magical
+      doses made by this homunculus can exist; creating another spoils the oldest. Each spent brewing use recovers
+      after 24 hours.
+  - name: Language Study (Shared 1/24h)
+    description: For 1 hour, understand the literal meaning of spoken languages heard and writing touched,
+      and use Linguistic Memory. This decodes no cipher and reveals no hidden writing. This power needs no
+      concentration.
+  - name: Levitation (Shared 1/24h)
+    description: Concentrate for up to 10 minutes to rise up to 20 ft. or descend, changing altitude by up
+      to 20 ft. as a move action. While levitating, horizontal travel uses its flying speed or a surface it
+      can push against. When the power ends, descend safely to the ground. This power targets only the homunculus.
+  block_rules: Rested Block equals the DEX modifier, minimum 0; natural armor grants no equipment Block or
+    training. Temporary Block is spent first and does not stack. Saving-throw-only damage cannot be Blocked.
+  ability_score_status: sourced
+  source_system: Six-score campaign homebrew
+  conversion_notes:
+  - One reusable support-construct profile covers the three named bartenders. Printed AC 12, HP 20, speed,
+    six scores and skills are preserved. Source 4d6 + 8 averages 22; the playable profile uses the explicit
+    20 HP total. CR 1/2 is the source estimate, not a balance certification.
+  - Source Evasion and Creator Link are traits rather than actions. Legacy exhaustion immunity covers current
+    Exhausted and Fatigue; no global condition is changed. Natural armor supplies no extra Block.
+  - Replaced the unlimited, externally defined basic-potion-table action with two complete recipes, three brewing
+    uses per 24 hours, ingredient costs, a three-dose stock limit and the source 24-hour shelf life. Healing
+    uses the lowest current healing-potion value; Antitoxin uses its current converted effect.
+  - The source permits one of two innate spells once per day; the converted actions share a single 24-hour
+    use. Language retention remains permanent. Levitation has explicit movement and ending rules.
+  replacement_sources:
+  - name: Basic healing potion
+    description: data/draft-reference/items.yaml / Potions of healing
+  - name: Antitoxin recipe
+    description: data/magic-items/uncommon.yaml / Antitoxin
+  - name: Current conditions and Block
+    description: data/conditions.yaml; data/draft-reference/combat.yaml
+  source_ref: Let's call this location _The Shimmering Hollows_.docx / Homunculus Bartender
+  original_5e: "Homunculus Bartender (Fizz, Bubbles, and Pop)\nSmall construct, neutral\nArmor Class: 12 (natural\
+    \ armor)\nHit Points: 20 (4d6 + 8) (32 max)\nSpeed: 20 ft., fly 30 ft.\nSTR 4 (-3) | DEX 15 (+2) | CON\
+    \ 14 (+2) | INT 10 (+0) | WIS 12 (+1) | CHA 14 (+2)\nSkills: Perception +3, Performance +4\nDamage Immunities:\
+    \ poison\nCondition Immunities: charmed, exhaustion, poisoned\nSenses: darkvision 60 ft., passive Perception\
+    \ 13\nLanguages: understands the languages of its creator \nChallenge: 1/2 (100 XP)\nSpecial Traits\nLinguistic\
+    \ Memory: The homunculi can speak any language they have heard while their comprehend languages spell is\
+    \ active. They retain the ability to speak these languages indefinitely.\nActions\nMix Elixir: The homunculus\
+    \ can create a magical elixir as an action. The elixir duplicates the effect of a single potion from the\
+    \ basic potion table in the Dungeon Master's Guide. Once created, the elixir remains potent for 24 hours\
+    \ or until used.\nInnate Spellcasting (1/Day): The homunculus can innately cast one of the following spells,\
+    \ requiring no material components:\nlevitate (as a self-only target)\ncomprehend languages\nEvasion: If\
+    \ the homunculus is subjected to an effect that allows it to make a Dexterity saving throw to take only\
+    \ half damage, it instead takes no damage if it succeeds on the saving throw, and only half damage if it\
+    \ fails.\nCreator Link: The homunculus has a telepathic link with its creator as long as they are on the\
+    \ same plane of existence. Through this link, the creator can issue commands to the homunculus."
