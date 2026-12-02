@@ -1,0 +1,202 @@
+section: monsters
+entries:
+
+- name: Infernal Portal
+  group: Smash and grab
+  encounter_theme: Infernal invasions
+  meta: Object, unaligned
+  type: object
+  alignment: unaligned
+  cr: '12'
+  ac: 17 (arcane protection)
+  block: 0; object cannot make Block checks
+  hp: '200'
+  speed: 0 ft. (stationary object)
+  damage_immunities: poison, psychic, necrotic, thunder; bludgeoning, piercing and slashing from nonmagical
+    attacks
+  damage_vulnerabilities: force
+  condition_immunities: >-
+    Charmed, Fatigue, Shaken, Afraid, Terrified, Grappled, Incapacitated, Paralyzed, petrification, Poisoned,
+    Prone
+  senses: none
+  languages: none
+  traits:
+  - name: Portal round and legendary pool
+    description: >-
+      While active in combat, the stationary portal acts on initiative count 20 (losing ties), borrowing the
+      existing Steel Dragon lair cadence. At that count it regains 3 legendary actions, regains its reaction
+      for the round, and resolves Unstable if below 50 HP. The portal has no creature ability scores and cannot
+      make Block checks.
+  - name: Arcane Lock
+    description: >-
+      The seal is a specific target for current Dispel magic: spend the spell's action at its 20-foot range
+      and make an Arcana check against the portal's specific DC 15. On success, its AC becomes 10 until the
+      end of the caster's next turn. This is the portal's printed special interaction and does not replace
+      the other procedures for closing it.
+  - name: Dimensional Anchor
+    description: >-
+      A creature attempting to teleport within 60 feet makes a DC 15 Charisma save. On failure the attempted
+      teleport fails.
+  - name: Unstable
+    description: >-
+      At the portal's initiative count 20, if it has fewer than 50 HP, roll 1d100 once and resolve the Unstable
+      table. This adopts the existing Steel Dragon lair round cadence to fill the source's missing timing.
+      Source-order precedence resolves duplicate endpoints, so every roll produces exactly one original outcome.
+  - name: Summoned arrivals
+    description: >-
+      Summoned fiends appear in unoccupied spaces within 30 feet of the portal, using the existing Deck of
+      Many Things Knight arrival-distance procedure. Roll initiative for each arriving group, giving it its
+      own turns as in Conjure Animals. The GM runs these NPCs using their compendium statblocks; this does
+      not grant any player a summoning spell or control.
+  unstable_table:
+    columns:
+    - d100
+    - Effect
+    rows:
+    - - '1'
+      - Portal is destroyed.
+    - - 2-50
+      - Nothing happens.
+    - - 51-60
+      - Summon3d4 Infernal Hounds.
+    - - 61-70
+      - Summon1d4 Infernal Saboteurs.
+    - - 71-80
+      - Summon1d2 Infernal Behemoths.
+    - - 81-90
+      - Regain6d10 +30 HP, up to200.
+    - - 91-99
+      - >-
+        Creatures in a100-foot-radius sphere centered on the portal make a DC14 Dexterity save, taking8d6
+        force damage on failure or half on success. This area cannot be Blocked.
+    - - '100'
+      - Regain all HP and summon one each of Infernal Hound, Infernal Saboteur and Infernal Behemoth.
+  actions:
+  - name: Close Portal (character interaction)
+    description: >-
+      A character closes the portal by casting current Dispel magic using a 4th-level slot and succeeding
+      on the portal's specific DC 15 Arcana check, or by causing it to take at least 50 force damage from
+      a single attack. Use the spell's action and20-foot range; apply force vulnerability before testing the
+      damage actually taken. Destroying the portal at 0 HP also stops this object from functioning.
+  legendary_actions:
+  - name: Summon Hound (1 action)
+    description: At the end of another creature's turn, summon 2d4 Infernal Hounds. Only usable with more
+      than 50 HP.
+  - name: Summon Infernal (2 actions)
+    description: At the end of another creature's turn, summon one Infernal Saboteur. Only usable with more
+      than 100 HP.
+  - name: Summon Behemoth (3 actions)
+    description: At the end of another creature's turn, summon one Infernal Behemoth. Only usable with more
+      than 150 HP.
+  reactions:
+  - name: Portal Feedback
+    description: >-
+      When it takes force damage, spend its reaction to burst with energy. Each creature within 10 feet makes
+      a DC 13 Dexterity save, taking 2d6 force damage on failure and none on success. This area cannot be
+      Blocked.
+  conversion_notes:
+  - >-
+    Printed monster AC, speed, attack bonuses, saves and CR remain fixed source statistics, rather than recalculated
+    player-character equipment totals. Source dice expressions are retained; arithmetic errors in optional
+    damage averages are corrected and recorded. CR has not been recalculated for Varis balance.
+  - >-
+    Weapon and spell attacks use the printed Block DC and require an unblocked strike for damage and attached
+    on-strike effects. Saving-throw-only areas cannot be Blocked unless the particular spell explicitly permits
+    it. Natural armor alone grants no extra Block or worn-armor proficiency.
+  - >-
+    Portal is an object; no Strength, Dexterity or other creature ability scores have been fabricated. Its
+    stationary speed and inability to Block follow its object role.
+  - >-
+    Exhaustion immunity maps to current Fatigue; Frightened immunity covers the current Shaken/Afraid/Terrified
+    fear chain. Other source object immunities remain.
+  - >-
+    The source does not specify an Unstable trigger cadence or own turn to refresh legendary actions. Both
+    use the already existing Steel Dragon lair initiative20 cadence, losing ties; this borrowed procedure
+    is recorded rather than described as printed portal content.
+  - >-
+    Unstable source intervals overlap at50,60,70,80 and90. The first printed row containing an endpoint takes
+    precedence. Only duplicate endpoints are removed; no outcomes are added. The100-foot sphere is read as
+    a radius, using the existing Fireball sphere notation; the source does not explicitly label radius.
+  - >-
+    The source does not provide arrival spaces or summoned-creature initiative. Borrow only the existing Deck
+    of Many Things Knight appearance procedure (an unoccupied space within30 feet of the summoning source)
+    and Conjure Animals group-initiative procedure. Summoned creatures remain GM-run NPCs with their own printed
+    statistics; these borrowed procedures do not turn them into beasts or grant a player spell or control.
+  - >-
+    Source Dispel magic DC15 interactions use current Arcana checks rather than imported5e ability checks.
+    The source fourth-level slot requirement for fully closing it is retained.
+  - >-
+    CR 12 estimates a three-round portal encounter using its existing arrival rules. Count the arriving creatures
+    within that encounter estimate rather than awarding a second full encounter budget for the same waves.
+    Longer operation requires the GM to reassess the encounter. No arrival or combat mechanic is changed.
+  replacement_sources:
+  - field: Unstable/legendary reset cadence
+    alternative: 'Steel Dragon lair actions: initiative20, losing ties'
+    source: data/monsters/steel-dragons.yaml
+  - field: Dispel magic interactions
+    alternative: Current Dispel magic action,20-foot range and Arcana checks
+    source: data/draft-spells/lvl-3-arcane-spells.yaml
+  - field: condition immunity names
+    alternative: Current Fatigue and fear conditions
+    source: data/conditions.yaml
+  - field: summoned arrival position
+    alternative: 'Deck of Many Things: Knight appears in unoccupied space within30feet'
+    source: https://www.dndbeyond.com/magic-items/9228421-deck-of-many-things
+  - field: summoned creature turn order
+    alternative: 'Conjure Animals: summoned creatures roll initiative as a group with their own turns'
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#ConjureAnimals
+  id: smash-infernal-portal
+  source_ref: Smash and grab.docx / Infernal Portal
+  original_5e: |-
+    Infernal Portal
+
+    Object, unaligned
+    Armor Class: 17 (arcane protection)
+    Hit Points: 200
+    Damage Immunities: poison, psychic, necrotic, thunder; bludgeoning, piercing, and slashing
+    from nonmagical attacks
+    Damage Vulnerabilities: force
+    Condition Immunities: charmed, exhaustion, frightened, grappled, incapacitated, paralyzed,
+    petrified, poisoned, prone
+    Senses: -
+    Languages: -
+    Challenge: -
+    Abilities:
+
+    Arcane Lock: The portal is magically sealed. Casting dispel magic (DC 15) on the portal will
+    lower its AC to 10 until the end of the caster’s next turn.
+    Dimensional Anchor: Any attempt to teleport within 60 feet of the portal must succeed on a
+    DC 15 Charisma saving throw, or the teleport fails.
+    Unstable: When the portal has less than 25 % its hit points, roll 1d100.
+        ● On 1, Portal is destroyed,
+        ● 2-50 - nothing happens
+        ● 50-60 - summon 3d4 Infernal Hounds
+        ● 60-70 - summon 1d4 Infernal Saboteur
+        ● 70-80 - summon 1d2 Infernal Behemoth
+        ● 80-90 - portal regains 6d10+30 HP
+        ● 90-99 - portal deals in 100ft sphere 8d6 force damage (DC 14 DEX save) or half
+            when succeeded
+        ● 100 - portal regains all hit points and summons one Infernal Hound, Infernal
+            Saboteur, Infernal Behemoth
+    Actions:
+
+    Close Portal (Special): The portal can be closed if a character spends an action to cast
+    dispel magic at 4th level (DC 15) on it or deals a total of 50 force damage to it in one attack.
+    Legendary Actions (3 Actions):
+
+    Summon Hound (Costs 1 Action): The portal summons 2d4 Infernal Hounds. Can only be
+    used if the portal has more than 25 % its hit points.
+    Summon Infernal (Costs 2 Actions): The portal summons one Infernal Saboteur. Can only be
+    used if the portal has more than half its hit points.
+    Summon Behemoth (Costs 3 actions): The portal summons one Infernal Behemoth. Can
+    only be used if the portal has more than 75 % its hit points.
+
+    Reactions:
+
+    Portal Feedback: When the portal takes force damage, it releases a burst of energy. Each
+    creature within 10 feet of the portal must succeed on a DC 13 Dexterity saving throw or take
+    2d6 force damage.
+  source_completion:
+    cr_status: >-
+      Assigned CR 12 encounter-hazard estimate for a three-round reference encounter; extended arrival waves
+      change encounter difficulty.

@@ -6,6 +6,12 @@ All published files use ordinary [source collections](source-collections.md). A 
 
 This project is before version 1. Renames and structural changes can reset old character references. There is no separate identity registry or registration command to maintain.
 
+## Find the owning file
+
+Classes use `data/classes/<class>/base.yaml`, with each subclass in the same folder in its own YAML. Keep subclass-specific options in that subclass file. Existing archetype groups link them to the base class; see [adding classes and subclasses](../data/classes/README.md).
+
+Creatures use named family files under `data/monsters/`, such as `orcs.yaml`, `gnolls.yaml`, `goblins.yaml` and `dragons.yaml`. Each creature has one active definition. Spell-specific statblocks remain inside the owning spell or review. Original import collections and snapshots live under `reference/monsters/`, outside published rules. See [adding creatures](../data/monsters/README.md).
+
 ## Start with the readable rule
 
 Use the existing entry's `description`, `effect`, or `sections` for the actual game rule. Costs, exceptions, GM decisions and examples belong there. A rule is useful even when the character client does not execute it.
@@ -88,7 +94,7 @@ This is a format excerpt, not a new game rule. Options can also carry supported 
 
 ## Describe a class list locally
 
-Use optional `choice_layouts:` beside the class or archetype's rules for printed lists that need explicit counts, earlier-choice gates, nested picks or a small repeat limit. It references the existing option text rather than copying all the rules. Ordinary grants and effects still use `automation_rules:`. See [class-list examples and fields](character-choice-layouts.md); exceptional transformations can remain player records.
+Use optional `choice_layout:` beside the owning class or subclass feature for printed lists that need explicit counts, earlier-choice gates, nested picks or a small repeat limit. It reuses the existing option text. Put ordinary grants and effects beside the same feature or option in `automation:`; prose options can use a short local `option_automation` map. See [class-list examples and fields](character-choice-layouts.md); exceptional transformations can remain player records.
 
 ## Rebuild
 

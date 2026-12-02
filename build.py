@@ -11,6 +11,7 @@ import tempfile
 
 from compiler import compile_data
 from character_rules import compile_character_rules
+from monster_source_data import attach_monster_source_records
 
 
 ROOT = Path(__file__).resolve().parent
@@ -97,10 +98,12 @@ def patch_notes_html():
 
 
 def build(output_dir):
-    sections = compile_data(ROOT / "data")
+    data_dir = ROOT / "data"
+    sections = compile_data(data_dir)
     configuration = sections.configuration
     config_payload = json_text(configuration).replace('<', r'\u003c').replace('\u2028', r'\u2028').replace('\u2029', r'\u2029')
     metadata = compile_character_rules(sections)
+    attach_monster_source_records(sections, data_dir)
     # Reuse explicit author levels, without guessing from spell costs or prose.
     archetype_levels = {(item["className"].casefold(), item["name"].casefold()): item["minLevel"]
                        for item in metadata["archetypes"] if item["minLevelSource"] == "explicit"}

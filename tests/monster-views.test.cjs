@@ -131,20 +131,32 @@ test('summon creator links lead to the controlling spell or feature without impl
  assert.equal(creation.tag,'details');assert.equal(creation.open,false);assert.equal(creation.all('a').length,2);const routes=creation.all('a').map(link=>new URLSearchParams(link.href.slice(1)));assert.equal(routes[0].get('section'),'spells');assert.equal(routes[1].get('section'),'rules');assert.equal(block.byClass('monster-stat-spellcasting').length,0);assert.equal(block.byClass('monster-additional-rule').length,0);
 });
 
-test('theme overview mixes sources, shows exact counts and links directly to themed monster lists',()=>{
- const {views,helpers}=setup(),sea=entry({encounter_theme:'Seas & coasts'}),second={...entry({encounter_theme:'Seas & coasts'}),name:'Crocshark',source:'other.yaml'},snow={...entry({encounter_theme:'Frozen wastes'}),name:'Frost Warden'},records=[sea,second,snow],before=JSON.stringify(records);
- const groups=views.themesFor(records);assert.deepEqual(copy(groups.map(g=>[g.title,g.count])),[['Frozen wastes',1],['Seas & coasts',2]]);
- const cards=views.themeDirectory(records,helpers);assert.equal(cards.children.length,2);assert.match(cards.children[1].textContent,/Seas & coasts2 monsters/);
- const route=new URLSearchParams(cards.children[1].href.slice(1));assert.equal(route.get('theme'),'Seas & coasts');assert.equal(route.get('view'),'list');assert.equal(route.has('group'),false);
- assert.equal(JSON.stringify(records),before);assert.equal(views.theme(entry()),'Other encounters');
+test('family overview separates orcs gnolls and goblins regardless of their encounter theme or old collection',()=>{
+ const {views,helpers}=setup(),records=[
+  {...entry({encounter_theme:'Warbands'}),name:'Orc warrior',group:'Old campaign',source:'monsters/orcs.yaml'},
+  {...entry({encounter_theme:'Caverns'}),name:'Orc shaman',source:'monsters/orcs.yaml'},
+  {...entry({encounter_theme:'Warbands'}),name:'Gnoll hunter',source:'monsters/gnolls.yaml'},
+  {...entry({encounter_theme:'Warbands'}),name:'Goblin guard',source:'monsters/goblins.yaml'},
+  {...entry({encounter_theme:'Caverns'}),name:'Spell familiar',source:'spells/familiars.yaml'}
+ ],before=JSON.stringify(records);
+ assert.deepEqual(copy(views.familiesFor(records).map(g=>[g.title,g.count])),[['Gnolls',1],['Goblins',1],['Orcs',2],['Spell summons',1]]);
+ const cards=views.familyDirectory(records,helpers),orcs=cards.children.find(c=>c.textContent.startsWith('Orcs'));
+ assert.match(orcs.textContent,/Orcs2 monsters/);
+ const route=new URLSearchParams(orcs.href.slice(1));assert.equal(route.get('family'),'Orcs');assert.equal(route.get('view'),'list');assert.equal(route.has('theme'),false);
+ assert.equal(views.matches(records[0],{family:'Orcs',theme:'Warbands'}),true);
+ assert.equal(views.matches(records[1],{family:'Orcs',theme:'Warbands'}),false);
+ assert.equal(views.matches(records[2],{family:'Orcs'}),false);
+ assert.equal(views.family({...entry(),source:'monsters/clockwork-companions.yaml'}),'Clockwork companions');
+ assert.equal(views.family({...entry(),source:'monsters/unregistered-family.yaml'}),'Unregistered family');
+ assert.equal(JSON.stringify(records),before);
 });
 
 test('theme filters intersect type and CR while overview remains separate from explicit lists and pages',()=>{
  const {views}=setup(),source=entry({encounter_theme:'Seas & coasts',type:'beast',cr:'4'});
  assert.equal(views.matches(source,{theme:'seas & coasts',type:'beast',cr:'2-5'}),true);
  assert.equal(views.matches(source,{theme:'Frozen wastes'}),false);assert.equal(views.matches(source,{theme:'Seas & coasts',type:'dragon'}),false);assert.equal(views.matches(source,{theme:'Seas & coasts',cr:'6+'}),false);
- assert.equal(views.isThemeOverview({}),true);assert.equal(views.isThemeOverview({view:'themes'}),true);
- for(const params of [{theme:'Seas & coasts'},{filter:'wolf'},{cr:'2-5'},{type:'undead'},{group:'Legacy source'},{browse:'all'},{view:'pages'},{view:'list'},{sort:'name'}])assert.equal(views.isThemeOverview(params),false,JSON.stringify(params));
+ assert.equal(views.isFamilyOverview({}),true);assert.equal(views.isFamilyOverview({view:'families'}),true);
+ for(const params of [{family:'Orcs'},{theme:'Seas & coasts'},{filter:'wolf'},{cr:'2-5'},{type:'undead'},{group:'Legacy source'},{browse:'all'},{view:'pages'},{view:'list'},{sort:'name'}])assert.equal(views.isFamilyOverview(params),false,JSON.stringify(params));
  const block=views.statblock(source,setup().helpers);assert.doesNotMatch(block.byClass('monster-stat-body')[0].textContent,/Encounter theme|Seas & coasts/);
 });
 
@@ -157,7 +169,7 @@ test('every built monster appears in exactly one of fifteen encounter themes',()
 
 test('all mixed-system profiles render six scores and keep system facts in closed source notes',()=>{
  const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
- const names=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../data/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));
+ const names=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../reference/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));
  const entries=catalog.find(s=>s.key==='monsters').entries.filter(e=>names.has(e.name));assert.equal(entries.length,87);
  for(const entry of entries){
    const block=views.statblock(entry,helpers),notes=block.byClass('monster-source-notes');

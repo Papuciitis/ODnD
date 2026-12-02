@@ -1,0 +1,359 @@
+section: monsters
+entries:
+
+- name: Lionfolk Greataxe Captain
+  group: 'Chronica · Mercenary group #1 - The Shieldwrights'
+  id: chronica-15891
+  meta: Humanoid
+  ac: '18'
+  hp: '72'
+  speed: 35 ft
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '16'
+    int: '10'
+    wis: '10'
+    cha: '10'
+  traits:
+  - name: Daunting Roar
+    description: >-
+      As a bonus action you can let out an especially menacing roar. Creatures of your choice within 10 feet
+      of you that can hear you must succeed on a Wisdom saving throw or become Afraid of you until the end
+      of your next turn. The DC of the save equals 14. Once you use this trait you can't use it again until
+      you finish a short or long rest.
+  - name: Great Weapon Fighting
+    description: >-
+      When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding
+      with two hands you can reroll the die and must use the new roll even if the new roll is a 1 or a 2.
+  - name: Second Wind (Champion alternative)
+    description: >-
+      Bonus action; regain 20 HP. Regain this use after a short or long rest, using Vara rest durations. This
+      is the published Champion NPC's fixed Second Wind, replacing the unknown fighter-level formula.
+  - name: Action Surge
+    description: >-
+      Once per short or long rest, take one additional action on your turn. This grants no extra bonus action
+      or reaction. Uses the existing basic Action Surge rule; higher-level extra uses are not granted.
+  - name: Rallying Cry (Knight Leadership alternative)
+    description: >-
+      Action; once per short or long rest, activate Leadership for 1 minute. When a nonhostile creature the
+      captain can see within 30 ft. makes an attack roll or saving throw, it may add 1d4 if it can hear and
+      understand it. Only one Leadership die can apply to a roll. The effect ends if the captain is Incapacitated.
+      Uses the existing Knight action instead of a healing formula based on an unrecorded fighter level.
+  - name: Great Weapon Master
+    description: >-
+      On your turn, after an unblocked melee critical strike or reducing a creature to 0 HP with a melee weapon,
+      you may make one melee weapon attack as a bonus action. Before attacking with a proficient heavy melee
+      weapon, you may take -5 to the attack roll to add +10 damage on an unblocked strike. Preserve this explicit
+      creature feature; it does not add an extra bonus action.
+  actions:
+  - name: Greataxe
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d12+3 Slashing.'
+  - name: Short-sword
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5ft. Unblocked strike: 1d6+3 Slashing.'
+  - name: Short-sword (Offhand)
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5ft. Unblocked strike: 1d6 Slashing.'
+  - name: Claws
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d4+3 Slashing.'
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
+    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
+    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
+    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    Plate Block/protection/reduction use the existing Vara Plated armor suit; source Adamantine critical-hit
+    immunity remains explicit. Armor training is assumed only for explicitly worn source equipment, per SRD
+    monster proficiency convention.
+  - >-
+    Drion has no recorded fighter level. Second Wind uses the existing Champion NPC's fixed 20 HP recovery;
+    Rallying Cry uses the existing Knight Leadership action. The single-use Action Surge recharge uses the
+    complete base SRD feature. No fighter level is inferred from attack bonuses or HP.
+  - >-
+    CR 3 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
+    and control effects; validate against party performance in play.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15891'
+  original_5e:
+    description: ''
+    notes: Has adamantine plate armor
+    stats:
+      '98557':
+      - '+3'
+      '98558':
+      - '+1'
+      '98559':
+      - '+3'
+      '98560':
+      - '0'
+      '98561':
+      - '0'
+      '98562':
+      - '0'
+      '98563':
+      - '72'
+      '98564':
+      - '18'
+      '98565':
+      - 35 ft
+      '98583':
+      - 220 pounds
+      '98582':
+      - 6 ft 5 in
+      '98596': []
+      '98595': []
+      '98590':
+      - Greataxe
+      - '+6'
+      - 5 ft
+      - 1d12+3
+      - Slashing
+      '98589':
+      - Short-sword
+      - '+6'
+      - 5ft
+      - 1d6+3
+      - Slashing
+      '98588':
+      - Short-sword (Offhand)
+      - '+6'
+      - 5ft
+      - 1d6
+      - Slashing
+      '98587':
+      - Claws
+      - '+6'
+      - 5 ft
+      - 1d4+3
+      - Slashing
+      '98645':
+      - '+6'
+      - '+1'
+      - '+6'
+      - '0'
+      - '0'
+      - '0'
+      '98593':
+      - Stealth
+      '98592': []
+      '98591':
+      - Critical hit
+      '98651':
+      - Daunting Roar
+      - >-
+        As a bonus action you can let out an especially menacing roar. Creatures of your choice within 10
+        feet of you that can hear you must succeed on a Wisdom saving throw or become frightened of you until
+        the end of your next turn. The DC of the save equals 14. Once you use this trait you can't use it
+        again until you finish a short or long rest.
+      '98650':
+      - Great Weapon Fighting
+      - >-
+        When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding
+        with two hands you can reroll the die and must use the new roll even if the new roll is a 1 or a 2.
+      '98649':
+      - Second Wind
+      - >-
+        You have a limited well of stamina that you can draw on to protect yourself from harm. On your turn
+        you can use a bonus action to regain hit points equal to 1d10 + your fighter level.  Once you use
+        this feature you must finish a short or long rest before you can use it again.
+      '98648':
+      - Action Surge
+      - >-
+        Starting at 2nd level you can push yourself beyond your normal limits for a moment. On your turn you
+        can take one additional action.
+      '98647':
+      - Rallying Cry
+      - >-
+        When you use your Second Wind feature you can choose up to three creatures within 60 feet of you that
+        are allied with you. Each one regains hit points equal to your fighter level provided that the creature
+        can see or hear you.
+      '98646':
+      - Great Weapon Master
+      - >-
+        On your turn when you score a critical hit with a melee weapon or reduce a creature to 0 hit points
+        with one you can make one melee weapon attack as a bonus action. Before you make a melee attack with
+        a heavy weapon that you are proficient with you can choose to take a -5 penalty to the attack roll.
+        If the attack hits you add +10 to the attack’s damage.
+  additional_rules: Has adamantine plate armor
+  immunities: Critical hit
+  vulnerabilities: Stealth
+  saving_throws: STR +6; DEX +1; CON +6; INT 0; WIS 0; CHA 0
+  height: 6 ft 5 in
+  weight: 220 pounds
+  armor_rules: >-
+    Existing equipment alternative: Plated armor suit for the source's adamantine plate. Block 2, Protection
+    3, Physical reduction 2, Bulk 9, Slow 4. Fixed creature AC 18 and speed 35 ft. are retained as printed
+    monster statistics, rather than recalculated as a player build.
+  cr: '3'
+  replacement_sources:
+  - data/draft-reference/armor-and-shields.yaml
+  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
+  - https://www.aidedd.org/dnd/monstres.php?vo=champion
+  - 'Mordenkainen Presents: Monsters of the Multiverse, Champion, Second Wind'
+  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes
+  ability_score_status: reconstructed
+  source_ability_scores:
+    method: reconstructed
+    profile: Compatible playable scores
+    source: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15891'
+    note: >-
+      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
+      These are playable replacements, not claims about unrecorded original scores.
+    original_modifiers:
+      str: '+3'
+      dex: '+1'
+      con: '+3'
+      int: '0'
+      wis: '0'
+      cha: '0'
+  senses: passive Perception 10 (untrained default; special senses not recorded)
+  source_general_stats:
+    senses: >-
+      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
+      is invented.
+  languages: Not recorded
+  block: 3 pool / +9 check (STR +3, trained armor +3, Protection 3); armor floor 2
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  type: humanoid
+  source_naming:
+    original_name: Leonin male fighter leader - Drion Goldenseeker
+    generic_name: Leonin Greataxe Captain
+    changed_on: '2026-11-27'
+    note: Reusable encounter title; stable identity and combat statistics retained.
+    previous_names:
+    - Leonin Greataxe Captain
+  encounter_theme: Cities, guards & outlaws
+
+- name: Lionfolk Shortsword Assassin
+  group: 'Chronica · Mercenary group #4'
+  id: chronica-15898
+  meta: Medium humanoid (any race), any alignment
+  ac: '12'
+  hp: 27 (6d8)
+  speed: 30 ft.
+  abilities:
+    str: '10'
+    dex: '15'
+    con: '10'
+    int: '12'
+    wis: '14'
+    cha: '16'
+  traits:
+  - name: Sneak Attack (1/Turn)
+    description: >-
+      A weapon attack that hits deals an extra 7 (2d6) damage if it has advantage, or if an ally that is not
+      incapacitated is within 5 feet of its target and the attack does not have disadvantage.
+  actions:
+  - name: Multiattack
+    description: Make two melee attacks.
+  - name: Shortsword
+    description: 'Block DC 12. +4 to hit; reach 5 ft.; one target. Unblocked strike: 5 (1d6 + 2) piercing
+      damage.'
+  - name: Hand Crossbow
+    description: 'Block DC 12. +4 to hit; range 30/120 ft.; one target. Unblocked strike: 5 (1d6 + 2) piercing
+      damage.'
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. The campaign record has only height and weight. The existing
+    Spy supplies missing combat statistics; no leonin racial mechanics are invented. Original modifier-only
+    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
+    source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    Existing alternative: The campaign record has only height and weight. The existing Spy supplies missing
+    combat statistics; no leonin racial mechanics are invented. Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15898'
+  original_5e:
+    description: ''
+    notes: ''
+    stats:
+      '98557': []
+      '98558': []
+      '98559': []
+      '98560': []
+      '98561': []
+      '98562': []
+      '98563': []
+      '98564': []
+      '98565': []
+      '98583':
+      - 330 pounds
+      '98582':
+      - 6 feet 3 inches
+      '98596': []
+      '98595': []
+      '98590': []
+      '98589': []
+      '98588': []
+      '98587': []
+      '98645': []
+      '98593': []
+      '98592': []
+      '98591': []
+      '98651': []
+      '98650': []
+      '98649': []
+      '98648': []
+      '98647': []
+      '98646': []
+  height: 6 feet 3 inches
+  weight: 330 pounds
+  cr: '1'
+  senses: passive Perception 16
+  languages: any two languages
+  skills: Deception +5, Insight +4, Investigation +5, Perception +6, Persuasion +5, Sleight of Hand +4, Stealth
+    +4
+  bonus_actions:
+  - name: Cunning Action
+    description: Take the Dash, Disengage, or Hide action.
+  fallback_reference:
+    baseline: Spy
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
+    reason: >-
+      The campaign record has only height and weight. The existing Spy supplies missing combat statistics;
+      no leonin racial mechanics are invented.
+  ability_score_status: sourced
+  source_ability_scores:
+    method: srd_standin
+    profile: Spy
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
+    note: >-
+      The campaign record has only height and weight. The existing Spy supplies missing combat statistics;
+      no leonin racial mechanics are invented.
+    original_modifiers: {}
+  block: 2 pool / +2 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  size: Medium
+  type: humanoid
+  source_naming:
+    original_name: Leonin male (rogue/assasin)
+    generic_name: Leonin Shortsword Assassin
+    changed_on: '2026-11-27'
+    note: Reusable encounter title; stable identity and combat statistics retained.
+    previous_names:
+    - Leonin Shortsword Assassin
+  encounter_theme: Cities, guards & outlaws

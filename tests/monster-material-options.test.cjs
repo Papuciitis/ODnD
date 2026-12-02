@@ -24,7 +24,7 @@ function setup(){
   for(const file of ['monster-views','monster-editor'])vm.runInContext(fs.readFileSync(path.join(root,'web',file+'.js'),'utf8'),context);
   return {views:context.MonsterViews,editor:context.MonsterEditor,document};
 }
-const fixture=()=>({name:'Unregistered creature',group:'Local collection',details:{ac:'13',hp:'12',material_options:[
+const fixture=()=>({name:'Unregistered creature',group:'Local collection',source:'geomancy-review/source-61-67.yaml',details:{ac:'13',hp:'12',material_options:[
   {name:'First choice',cost_gp:300,effect:'A complete effect. Its second sentence controls the duration.'},
   {name:'Second choice',cost_gp:350,effect:'Another full effect. Its second sentence limits targets.'},
   {name:'Third choice',cost_gp:400,effect:'Third effect.'},
@@ -78,7 +78,9 @@ test('editor material checkboxes change only the draft until Save and survive th
   editor.open(section,section.entries[0],entry=>{saved=entry;});const dialog=document.body.byClass('monster-editor-dialog')[0],preview=dialog.byClass('monster-editor-preview-host')[0],input=preview.byClass('monster-infusion-choice')[1];
   input.checked=true;input.events.change();assert.equal(JSON.stringify(source),before);assert.equal(section.entries[0].details.material_selection,undefined);
   dialog.all('form')[0].events.submit({preventDefault(){}});assert.ok(saved);assert.deepEqual(plain(saved.details.material_selection),['Second choice']);
-  const backup=editor.parseYaml(editor.stringifyYaml(editor.customCollection())),fresh=setup(),reloaded={key:'monsters',entries:[fixture()]};fresh.editor.apply(reloaded);fresh.editor.importCollection(backup,reloaded);
+  const fragment=editor.parseYaml(editor.inlineFragment(saved));assert.deepEqual(plain(fragment.material_selection),['Second choice']);
+  assert.deepEqual(plain(fragment.material_configuration),source.details.material_configuration);
+  const backup=plain(editor.backup()),fresh=setup(),reloaded={key:'monsters',entries:[fixture()]};fresh.editor.apply(reloaded);fresh.editor.importBackup(backup,reloaded);
   assert.deepEqual(plain(reloaded.entries[0].details.material_selection),['Second choice']);assert.match(fresh.editor.preview(reloaded.entries[0]).byClass('monster-infusion-configuration')[0].textContent,/Another full effect/);
 });
 
@@ -114,6 +116,15 @@ test('unrecorded material costs stay unknown and only an explicit zero is free',
 test('saving an unchanged legacy configuration migrates names to stable IDs without dropping inactive answers',()=>{
   const {editor}=setup(),source=fixture();source.details.material_options[1].id='fixture:second';source.details.material_options[1].aliases=['Second choice'];source.details.material_selection=['Second choice','removed:material'];const section={key:'monsters',entries:[source]};editor.apply(section);
   const saved=editor.save(section,section.entries[0],source);assert.deepEqual(plain(saved.details.material_selection),['fixture:second','removed:material']);
+});
+
+test('exporting an untouched authored material configuration retains its existing tokens',()=>{
+  const {editor}=setup(),source=fixture();
+  source.source='monsters/constructs.yaml';source.details.material_options[1].id='fixture:second';source.details.material_options[1].aliases=['Second choice'];
+  source.details.material_selection=['Second choice','removed:material'];
+  source.sourceRecord={name:source.name,group:source.group,...plain(source.details)};
+  const section={key:'monsters',entries:[source]};editor.apply(section);
+  assert.deepEqual(plain(editor.sourceCollection(section,source.source).entries[0]),source.sourceRecord);
 });
 
 test('the built golem policy caps five saved choices and retains its printed floor and cumulative prices',()=>{

@@ -2,7 +2,7 @@
 
 The export stores ability MODIFIERS, not scores. Published profiles and explicit
 user-authorized reconstructions provide playable scores while retaining provenance.
-Reviewed replacements live separately under data/monsters/source/.
+Read the checked-in reference evidence and write a collection for review.
 """
 from __future__ import annotations
 
@@ -19,10 +19,13 @@ import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data/monsters/source/chronica-monsters.json"
-FILLS = ROOT / "data/monsters/source/chronica-fills.json"
-PROFILES = ROOT / "data/monsters/source/chronica-profiles.json"
-RESEARCH = ROOT / "data/monsters/source/chronica-score-research.json"
+REFERENCE = ROOT / "reference/monsters"
+SOURCE = REFERENCE / "source/chronica-monsters.json"
+FILLS = REFERENCE / "source/chronica-fills.json"
+PROFILES = REFERENCE / "source/chronica-profiles.json"
+RESEARCH = REFERENCE / "source/chronica-score-research.json"
+ARCHIVED = REFERENCE / "collections/monsters/chronica.yaml"
+OUTPUT = ROOT / "monster-import/chronica/chronica.yaml"
 SRD = "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf"
 BASIC = "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/"
 ABILITY_IDS = dict(zip(("str", "dex", "con", "int", "wis", "cha"), range(98557, 98563)))
@@ -543,28 +546,48 @@ def retain_encounter_themes(entries, path):
             entry["encounter_theme"] = themes[entry["id"]]
 
 
-def build(source=SOURCE, fills=FILLS, output=None):
+def build(source=SOURCE, fills=FILLS, output=None, *, themes_from=None):
+    output = Path(output).resolve() if output is not None else None
+    if output is not None and (output.is_relative_to(ROOT / 'data') or output.is_relative_to(REFERENCE)
+                               or output in {Path(source).resolve(), Path(fills).resolve()}):
+        raise ValueError('Choose an output outside published data, reference evidence and import inputs.')
     source_data = json.loads(Path(source).read_text(encoding="utf-8"))
-    reviewed = json.loads((ROOT / "data/monsters/source/chronica-review.json").read_text(encoding="utf-8"))
+    reviewed = json.loads((REFERENCE / "source/chronica-review.json").read_text(encoding="utf-8"))
     replacements = json.loads(Path(fills).read_text(encoding="utf-8"))
     catalog = spell_catalog(ROOT / "data")
     profiles = published_profiles()
     entries = [convert(entity, replacements, reviewed, catalog, profiles) for entity in source_data["monsters"]]
-    existing = Path(output) if output and Path(output).is_file() else ROOT / "data/monsters/chronica.yaml"
+    existing = themes_from if themes_from is not None else output if output and output.is_file() else ARCHIVED
     retain_encounter_themes(entries, existing)
     if len({entry["id"] for entry in entries}) != len(entries):
         raise ValueError("Duplicate Chronica entity ID")
     document = {"section": "monsters", "entries": entries}
-    if output:
-        Path(output).parent.mkdir(parents=True, exist_ok=True)
-        Path(output).write_text(yaml.safe_dump(document, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(yaml.safe_dump(document, sort_keys=False, allow_unicode=True, width=110),
+                          encoding="utf-8", newline="\n")
     return document
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SOURCE)
-    parser.add_argument("--output", type=Path, default=ROOT / "data/monsters/chronica.yaml")
-    args = parser.parse_args()
-    result = build(args.source, output=args.output)
-    print(f"Converted {len(result['entries'])} Chronica creatures")
+    parser.add_argument("--output", type=Path,
+                        help="Review staging file (default: monster-import/chronica/chronica.yaml)")
+    parser.add_argument("--check", action="store_true", help="Compare the archived conversion or an explicit output without writing")
+    args = parser.parse_args(argv)
+    if args.check:
+        expected = args.output or ARCHIVED
+        result = build(args.source, themes_from=expected)
+        if not expected.is_file() or yaml.safe_load(expected.read_text(encoding="utf-8-sig")) != result:
+            parser.exit(1, f"Chronica conversion differs from {expected}\n")
+    else:
+        try:
+            result = build(args.source, output=args.output or OUTPUT)
+        except ValueError as exc:
+            parser.error(str(exc))
+    print(f"{'Checked' if args.check else 'Converted'} {len(result['entries'])} Chronica creatures")
+
+
+if __name__ == "__main__":
+    main()

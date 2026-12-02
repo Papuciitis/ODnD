@@ -4,7 +4,8 @@ from pathlib import Path
 import re
 import unittest
 
-from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
+from catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
+                                  authored_monster_inventory, compiled_monster_inventory)
 
 from compiler import compile_data
 
@@ -19,7 +20,7 @@ class RecoveredMonsterTests(unittest.TestCase):
         cls.monsters = {e['name']: e for e in cls.catalog['monsters']['entries']}
         cls.recovered = {name: e['details'] for name, e in cls.monsters.items()
                          if 'source_recovery' in e['details']}
-        cls.index = json.loads((ROOT / 'data/monsters/source/recovered-index.json').read_text(encoding='utf-8'))
+        cls.index = json.loads((MONSTER_REFERENCE / 'source/recovered-index.json').read_text(encoding='utf-8'))
 
     def row(self, monster, field, name):
         return next(row['description'] for row in self.recovered[monster][field] if row['name'] == name)
@@ -29,8 +30,18 @@ class RecoveredMonsterTests(unittest.TestCase):
                          authored_monster_inventory(ROOT / 'data'))
         self.assertEqual({e['name'] for e in self.index['entries']}, set(self.recovered))
         self.assertEqual(len({e['id'] for e in self.index['entries']}), len(self.index['entries']))
+        embedded = {entry['details']['id'] for entry in self.monsters.values()
+                    if not entry['source'].startswith('monsters/')
+                    and 'source_recovery' in entry['details']}
         for collection in self.index['collections']:
-            self.assertEqual(sum(e['source'] == collection['file'] and 'source_recovery' in e['details'] for e in self.monsters.values()), collection['count'])
+            archived = {entry['id'] for _, entry in archived_monster_records({collection['file']})
+                        if 'source_recovery' in entry}
+            expected = {entry['id'] for entry in self.index['entries'] if entry['file'] == collection['file']}
+            documented = archived | (embedded & expected)
+            self.assertEqual(documented, expected)
+            self.assertEqual(len(documented), collection['count'])
+        for record in self.index['entries']:
+            self.assertEqual(self.recovered[record['name']]['id'], record['id'])
         for name in ('Sprig Nip', 'Base Orc', 'Hecat', 'Omari', 'Loki', 'Willow', 'Hands'):
             self.assertNotIn(name, self.recovered)
 

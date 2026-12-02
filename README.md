@@ -104,7 +104,7 @@ Items are organized into Weapons, Armor & shields, Items, Consumables, Materials
 
 The reader's spell filter offers four classes of magic: Arcane, Oath, Occult and Mystic, each including spells and cantrips. Select level 0 for cantrips. Hexes and magic references remain accessible through separate links. Default reader order is class of magic, numeric level, then name; explicit level and alphabetical orders remain available. The sheet's spell picker and saved spell list retain numeric level order, and saved spells can be filtered by level. Archetypes and unlocked features use level order; monsters default to Challenge order. Search defaults to relevance. Display changes preserve preparations and rule links.
 
-Open a result to read its stats and expand the features you need. The address of an entry can be bookmarked. The monster manual includes the converted campaign creatures and existing workbook references, with compact parchment statblocks and expandable creature rows. Combine creature type, exact or ranged CR, group and text filters; unknown CR stays separate from CR 0. Add, edit or duplicate statblocks directly in the reader, preview changes, and save a custom YAML collection for the shared catalog. Chronica uses numerical ability scores with sourced or clearly marked reconstructed provenance. Linked summons retain the current spell's rules and embedded statistics as the priority. See [monster conversion and editing](docs/monsters.md).
+Open a result to read its stats and expand the features you need. The address of an entry can be bookmarked. The monster manual starts with creature families, with compact parchment statblocks and expandable rows. Combine family, creature type, exact or ranged CR, optional encounter theme and text filters; unknown CR stays separate from CR 0. Add, edit or duplicate statblocks in the reader, then export their complete owning family file. Spell-specific statblocks remain inside the owning spell or review. Original and reconstructed numerical evidence stays in collapsed source notes. See [monster editing](docs/monsters.md).
 
 ## Rules sources
 
@@ -124,20 +124,20 @@ For the restored golem review, open **Magic & equipment > Pending spell reviews*
 
 | Content | Files under `data/` |
 | --- | --- |
-| Occultist and Spellblade | `class_occultist.yaml`, `arch_spellblade.yaml` |
-| Other classes, archetypes, and additional class features | `draft-classes/` |
+| Base classes | `classes/<class>/base.yaml` |
+| Subclasses and their additional options | `classes/<class>/<subclass>.yaml` |
 | Spells and hexes | `spells/arcane_cantrips.yaml`, `spells/geomancy-approved.yaml`, `draft-spells/` |
 | Weapons, properties, and maneuver notation | `weapons.yaml` |
 | Races, feats, and conditions | `races.yml`, `feats.yaml`, `conditions.yaml` |
 | Backgrounds, equipment, additional feats and conditions, core rules | `draft-reference/` |
 | Spell-specific summoned creatures | The owning spell's `summons` list |
-| Converted campaign monsters, original snapshots and custom statblocks | `monsters/` |
+| Creature families and their current statblocks | `monsters/<family>.yaml`, such as `orcs.yaml`, `gnolls.yaml`, `goblins.yaml` and `dragons.yaml` |
 | Pending spell sources, current review decisions, proposed conversions and recovered references | `geomancy-review/` |
 | Prototype maneuver design | `maneuver-notes.yaml` |
 
-The `draft-` directory names identify where material came from. Use the compiled entry to look up the current wording.
+Start with [the class-folder guide](data/classes/README.md) or [creature source organization](docs/monster-organization.md). A subclass's existing class-specific group links it to its base class; no file include or registration is needed. A creature has one active definition, either in its family file or inside its owning spell/review's `summons` list. Original monster imports are reference material under `reference/monsters/`, outside the published rules. Import commands stage proposed data for review.
 
-All compendium content uses ordinary [source collections](docs/source-collections.md), including the older filenames above. A file can contain one collection or a list of collections; its filename does not choose a special content loader. Keep creature themes and [feat requirements](docs/character-prerequisites.md) beside their own rules.
+All compendium content uses ordinary [source collections](docs/source-collections.md). A file can contain one collection or a list of related collections. New class, subclass and creature files need no loader registration. Keep creature themes and [feat requirements](docs/character-prerequisites.md) beside their own rules.
 
 ## Campaign magic items
 

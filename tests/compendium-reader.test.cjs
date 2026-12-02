@@ -221,6 +221,9 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Create monster').click();
   let dialog = h.document.querySelector('dialog');
   const input = (title, root=dialog) => root.querySelectorAll('label').find(label => label._text === title).querySelector('input');
+  const destination = dialog.querySelectorAll('label').find(label => label._text === 'Source file').querySelector('select');
+  assert.equal(destination.value, 'monsters/new-creatures.yaml');
+  destination.value = 'monsters/guards.yaml';
   input('Name').value = 'Lantern wisp';
   input('Hit points').value = '7';
   dialog.querySelector('form').dispatch('input');
@@ -231,9 +234,15 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   assert.match(h.reader.textContent, /Hit Points\s*7/);
   await h.route('#section=monsters&view=list');
   assert.deepEqual(names(h), ['Lantern wisp', 'City guard']);
-  h.reader.querySelectorAll('button').find(button => button.textContent === 'Export custom.yaml').click();
-  assert.equal(h.downloads[0].name, 'custom.yaml');
-  assert.match(await h.downloads[0].blob.text(), /name: "Lantern wisp"/);
+  const familyTool = h.reader.querySelector('.monster-tools');
+  const family = familyTool.querySelector('select');
+  family.value = 'monsters/guards.yaml';
+  familyTool.querySelectorAll('button').find(button => button.textContent === 'Export source file').click();
+  assert.equal(h.downloads[0].name, 'guards.yaml');
+  const yaml = await h.downloads[0].blob.text();
+  assert.match(yaml, /name: "Lantern wisp"/);
+  assert.match(yaml, /name: "City guard"/);
+  assert.match(familyTool.textContent, /data\/monsters\/guards\.yaml/);
   const reloaded = boot({monsters:[original]}, '#section=monsters&view=list', {storage});
   await settle();
   assert(names(reloaded).includes('Lantern wisp'));
@@ -244,6 +253,23 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   assert.equal(h.document.querySelector('dialog'), null);
   assert.match(h.reader.textContent, /Lantern wisp/);
   assert.doesNotMatch(h.reader.textContent, /Discard this/);
+});
+
+test('editing one browser statblock field leaves untouched numeric and authored details intact in its family export',async()=>{
+  const creature={...entry('Watch captain','Guard',{id:'watch-captain',ac:14,hp:20,abilities:{str:12},desc:'Stands watch.',
+    actions:[{name:'Spear',description:'Deals damage.',block_dc:0,attack_bonus:3}],material_options:[{id:'one',name:'Stone',cost_gp:10}],
+    material_configuration:{maxChoices:1,minimumCostGp:5},original_5e:{ac:15}}),source:'monsters/guards.yaml'};
+  const h=boot({monsters:[creature]},'',{storage:new Map()});
+  await h.route('#section=monsters&entry=Watch+captain&group=Guard');
+  h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
+  const dialog=h.document.querySelector('dialog');
+  dialog.querySelectorAll('label').find(label=>label._text==='Name').querySelector('input').value='Gate captain';
+  dialog.querySelector('form').dispatch('submit');await settle();
+  const menu=h.reader.querySelector('.monster-entry-menu');
+  menu.querySelectorAll('button').find(button=>button.textContent==='Export source file').click();
+  const yaml=await h.downloads[0].blob.text();
+  const exported=JSON.parse(JSON.stringify(h.context.MonsterEditor.parseYaml(yaml)));
+  assert.deepEqual(exported,{section:'monsters',entries:[{name:'Gate captain',group:'Guard',...creature.details,source_naming:{previous_names:['Watch captain']}}]});
 });
 
 test('browser monster renames keep summon cards linked to their original identity', async () => {
@@ -277,19 +303,44 @@ test('monster sources remain collapsed and obsolete source rules are excluded fr
   await h.route('#q=unblocked+strike&scope=monsters'); assert.deepEqual(names(h), ['Ash bird']);
 });
 
-test('saving a selected custom YAML file preserves compiled additions and reuses its handle', async () => {
-  const writes = []; let selections = 0, closes = 0;
-  const custom = {...entry('Saved beast', 'Custom monsters', {id:'custom-saved', hp:'12'}), source:'monsters/custom.yaml'};
-  const h = boot({monsters:[custom]}, '', {showSaveFilePicker:async () => {
-    selections++;
-    return {name:'custom.yaml', createWritable:async () => ({write:async text => writes.push(text), close:async () => {closes++;}})};
+test('saving two families uses their own handles, including after a cancelled file picker', async () => {
+  const writes = [], selections = [], closes = [];
+  const guards = ['City guard','Watch captain'].map(name=>({...entry(name,'Guard',{hp:12}),source:'monsters/guards.yaml'}));
+  const wolves = [{...entry('Wolf','Beast',{hp:7}),source:'monsters/wolves.yaml'}];
+  let cancel = true;
+  const h = boot({monsters:[...guards,...wolves]}, '', {showSaveFilePicker:async ({suggestedName:name}) => {
+    selections.push(name);
+    if (name==='wolves.yaml' && cancel) { cancel=false; throw Object.assign(new Error('Cancelled'),{name:'AbortError'}); }
+    return {name, createWritable:async () => ({write:async text => writes.push({name,text}), close:async () => closes.push(name)})};
   }});
   await h.route('#section=monsters');
-  const save = h.reader.querySelectorAll('button').find(button => button.textContent.startsWith('Save YAML file'));
-  save.click(); await settle(); save.click(); await settle();
-  assert.equal(selections, 1); assert.equal(writes.length, 2); assert.equal(closes, 2);
-  assert.match(writes[0], /name: "Saved beast"/);
-  assert.match(h.reader.querySelector('.monster-tools').textContent, /Saved custom.yaml/);
+  const tools = h.reader.querySelector('.monster-tools');
+  const source = tools.querySelector('select');
+  const save = tools.querySelectorAll('button').find(button => button.textContent === 'Save source file…');
+  for (const family of ['guards','wolves','wolves','guards','wolves']) {
+    source.value = `monsters/${family}.yaml`;save.click();await settle();
+  }
+  assert.deepEqual(selections,['guards.yaml','wolves.yaml','wolves.yaml']);
+  assert.deepEqual(closes,['guards.yaml','wolves.yaml','guards.yaml','wolves.yaml']);
+  for(const {name,text} of writes) {
+    if(name==='guards.yaml') { assert.match(text,/City guard/);assert.match(text,/Watch captain/);assert.doesNotMatch(text,/Wolf/); }
+    else { assert.match(text,/Wolf/);assert.doesNotMatch(text,/City guard|Watch captain/); }
+  }
+  assert.match(tools.textContent,/data\/monsters\/wolves\.yaml/);
+});
+
+test('a spell-owned creature downloads an inline YAML fragment with its owner path and no family collection',async()=>{
+  const creature={...entry('Lantern sprite','Summoned creatures',{hp:7}),source:'draft-spells/lvl-1-arcane-spells.yaml'};
+  const h=boot({monsters:[creature]});
+  await h.route('#section=monsters&entry=Lantern+sprite&group=Summoned+creatures');
+  const tools=h.reader.querySelector('.monster-entry-menu');
+  assert.match(tools.textContent,/data\/draft-spells\/lvl-1-arcane-spells\.yaml/);
+  const buttons=tools.querySelectorAll('button');
+  assert.equal(buttons.some(button=>button.textContent==='Export source file'),false);
+  buttons.find(button=>button.textContent==='Export inline statblock').click();
+  assert.match(h.downloads[0].name,/inline-statblock\.yaml$/);
+  const text=await h.downloads[0].blob.text();
+  assert.match(text,/#.*summons\[\]\.monster/);assert.match(text,/name: "Lantern sprite"/);assert.doesNotMatch(text,/^section:|^entries:/m);
 });
 const leveledSpells = [entry('Alpha third', 'Arcane', {lvl:'3'}), entry('Zeta first', 'Arcane', {level:1}), entry('Élan first', 'Arcane', {lvl:'1'}), entry('Beta second', 'Mystic', {lvl:'2'}), entry('Zing', 'Arcane cantrips', {description:'A cantrip'}), entry('A missing', 'Arcane', {description:'No stated spell level'})];
 
@@ -426,44 +477,45 @@ test('monster challenge ordering respects fractions and keeps unknown challenge 
   assert(h.reader.querySelectorAll('.monster-list-cr').some(node=>node.textContent.includes('CR 1/4')));
 });
 
-test('monster manual starts with encounter themes and combines theme, type, CR, text and display filters', async () => {
+test('monster manual starts with creature families and combines family theme type CR text and display filters', async () => {
   const h=boot({monsters:[
-    {...entry('Reef shark','Workbook',{meta:'Large beast',cr:'2',encounter_theme:'Seas & coasts'}),source:'monsters.yaml'},
-    {...entry('Sea guardian','Recovered fauna',{meta:'Large elemental',cr:'4',encounter_theme:'Seas & coasts'}),source:'monsters/recovered-fauna.yaml'},
-    {...entry('Frost wolf','Other import',{meta:'Medium beast',cr:'1',encounter_theme:'Frozen wastes'}),source:'monsters/frost.yaml'}
+    {...entry('Reef shark','Workbook',{meta:'Large beast',cr:'2',encounter_theme:'Seas & coasts'}),source:'monsters/sharks.yaml'},
+    {...entry('Frost shark','Other import',{meta:'Large beast',cr:'4',encounter_theme:'Frozen wastes'}),source:'monsters/sharks.yaml'},
+    {...entry('Sea guardian','Recovered fauna',{meta:'Large elemental',cr:'4',encounter_theme:'Seas & coasts'}),source:'monsters/elemental-guardians.yaml'}
   ]});
   await h.route('#section=monsters');
-  assert.equal(h.document.getElementById('entry-view').value,'themes');
+  assert.equal(h.document.getElementById('entry-view').value,'families');
   assert.equal(h.document.getElementById('group'),null);
-  assert.deepEqual(h.reader.querySelectorAll('.panel-name').map(n=>n.textContent),['Frozen wastes','Seas & coasts']);
+  assert.deepEqual(h.reader.querySelectorAll('.panel-name').map(n=>n.textContent),['Elemental guardians','Sharks']);
   assert.deepEqual(h.reader.querySelectorAll('.panel-count').map(n=>n.textContent),['1 monster','2 monsters']);
   assert.equal(names(h).length,0);
-  const sea=h.reader.querySelectorAll('.monster-theme-card').find(n=>n.textContent.startsWith('Seas & coasts'));
-  await h.route(sea.href);assert.deepEqual(names(h),['Reef shark','Sea guardian']);
-  assert.equal(h.reader.querySelector('h1').textContent,'Seas & coasts');
-  assert.equal(h.document.getElementById('monster-theme').value,'Seas & coasts');
+  const sharks=h.reader.querySelectorAll('.monster-family-card').find(n=>n.textContent.startsWith('Sharks'));
+  await h.route(sharks.href);assert.deepEqual(names(h),['Reef shark','Frost shark']);
+  assert.equal(h.reader.querySelector('h1').textContent,'Sharks');
+  assert.equal(h.document.getElementById('monster-family').value,'Sharks');
+  await h.change('monster-theme','Seas & coasts');assert.deepEqual(names(h),['Reef shark']);
   await h.change('monster-cr','2-5');
   const beast=h.reader.querySelectorAll('.monster-type-chip').find(n=>n.textContent==='Beast');await h.route(beast.href);assert.deepEqual(names(h),['Reef shark']);
   const input=h.document.getElementById('section-search');input.value='reef';input.dispatch('input');await settle();
   await h.change('entry-view','pages');assert.deepEqual(names(h),['Reef shark']);
-  let state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('theme'),'Seas & coasts');assert.equal(state.get('cr'),'2-5');assert.equal(state.get('type'),'beast');assert.equal(state.get('filter'),'reef');
-  assert.match(h.reader.querySelector('.applied-filters').textContent,/Seas & coasts/);
-  await h.route(h.link('Clear all').href);state=new URLSearchParams(h.hash.slice(1));assert.equal(state.has('theme'),false);assert.equal(state.get('view'),'pages');assert.equal(names(h).length,3);
-  await h.change('entry-view','themes');assert.equal(h.reader.querySelectorAll('.monster-theme-card').length,2);
+  let state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('family'),'Sharks');assert.equal(state.get('theme'),'Seas & coasts');assert.equal(state.get('cr'),'2-5');assert.equal(state.get('type'),'beast');assert.equal(state.get('filter'),'reef');
+  assert.match(h.reader.querySelector('.applied-filters').textContent,/Sharks/);
+  await h.route(h.link('Clear all').href);state=new URLSearchParams(h.hash.slice(1));assert.equal(state.has('family'),false);assert.equal(state.has('theme'),false);assert.equal(state.get('view'),'pages');assert.equal(names(h).length,3);
+  await h.change('entry-view','families');assert.equal(h.reader.querySelectorAll('.monster-family-card').length,2);
   await h.route('#section=monsters&group=Workbook');assert.deepEqual(names(h),['Reef shark']);
   await h.route('#q=Seas+%26+coasts&scope=monsters');assert.deepEqual(names(h),['Reef shark','Sea guardian']);assert.doesNotMatch(h.reader.querySelector('.result-meta').textContent,/Workbook|Recovered/);
 });
 
-test('monster breadcrumbs and previous-next navigation cross sources within the encounter theme', async () => {
+test('monster breadcrumbs and previous-next navigation stay inside their creature family across themes', async () => {
   const h=boot({monsters:[
-    entry('A coast guard','Source one',{cr:'1',encounter_theme:'Seas & coasts'}),
-    entry('B desert guard','Source one',{cr:'2',encounter_theme:'Deserts & canyons'}),
-    entry('C sea creature','Source two',{cr:'3',encounter_theme:'Seas & coasts'})
+    {...entry('A coast guard','Source one',{cr:'1',encounter_theme:'Seas & coasts'}),source:'monsters/guards.yaml'},
+    {...entry('B desert guard','Source one',{cr:'2',encounter_theme:'Deserts & canyons'}),source:'monsters/guards.yaml'},
+    {...entry('C sea creature','Source two',{cr:'3',encounter_theme:'Seas & coasts'}),source:'monsters/beasts.yaml'}
   ]});
   await h.route('#section=monsters&entry=A+coast+guard&group=Source+one');
-  const trail=h.document.getElementById('trail');assert.match(trail.textContent,/Seas & coasts/);assert.doesNotMatch(trail.textContent,/Source one/);
-  const themeLink=trail.querySelectorAll('a').find(n=>n.textContent==='Seas & coasts');assert.equal(new URLSearchParams(themeLink.href.slice(1)).get('theme'),'Seas & coasts');
-  const next=h.reader.querySelector('.entry-navigation').querySelector('a');assert.equal(next.getAttribute('aria-label'),'Next entry: C sea creature');assert.equal(new URLSearchParams(next.href.slice(1)).get('group'),'Source two');
+  const trail=h.document.getElementById('trail');assert.match(trail.textContent,/Guards/);assert.doesNotMatch(trail.textContent,/Source one/);
+  const familyLink=trail.querySelectorAll('a').find(n=>n.textContent==='Guards');assert.equal(new URLSearchParams(familyLink.href.slice(1)).get('family'),'Guards');
+  const next=h.reader.querySelector('.entry-navigation').querySelector('a');assert.equal(next.getAttribute('aria-label'),'Next entry: B desert guard');
   await h.route(next.href);assert.match(h.reader.querySelector('.entry-navigation').textContent,/2 of 2/);
 });
 
@@ -1025,7 +1077,8 @@ function golemBuilderFixture() {
   const profile=catalog.find(section=>section.key==='monsters').entries.find(record=>
     record.source===embedded.source&&record.group===embedded.group&&record.name===embedded.name);
   assert(profile,'The embedded profile must still identify an actual compendium monster');
-  assert.deepEqual(embedded,profile,'The review reuses the final current monster profile');
+  const {sourceRecord:exportSeed,...readerProfile}=profile;
+  assert.deepEqual(embedded,readerProfile,'The review reuses every field of the final reader profile; typed export data stays separate');
   const normalSpells=catalog.find(section=>section.key==='spells').entries;
   for(const record of reviews)assert(!normalSpells.some(spell=>spell.name===record.name),'Pending sources remain review-only');
   // Keep the legacy summon link and a monster-section manifest available. The

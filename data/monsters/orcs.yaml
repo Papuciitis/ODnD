@@ -1,0 +1,1928 @@
+section: monsters
+entries:
+
+- name: Orc-Ogre Club Brute
+  group: 'Chronica · Mercenary group #2'
+  id: chronica-15886
+  meta: Large giant, any chaotic alignment
+  ac: '12'
+  hp: '33'
+  speed: '30'
+  abilities:
+    str: '17'
+    dex: '10'
+    con: '14'
+    int: '7'
+    wis: '9'
+    cha: '10'
+  actions:
+  - name: Greatclub
+    description: 'Block DC 14. +6 to hit; reach 5 ft.; one target. Unblocked strike: 13 (2d8 + 4) bludgeoning
+      damage.'
+  - name: Javelin
+    description: >-
+      Block DC 14. +6 to hit; reach 5 ft. or range 30/120 ft.; one target. Unblocked strike: 11 (2d6 + 4)
+      piercing damage.
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
+    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
+    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
+    source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    Existing alternative: The campaign record has modifiers, AC, HP and speed but no attacks. Published Ogre
+    attacks are used unchanged as explicit alternatives; their attack values are not recalculated to pretend
+    they were recorded in the campaign. Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-o
+  - >-
+    CR 2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
+    and control effects; validate against party performance in play.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #2 / entity 15886'
+  original_5e:
+    description: ''
+    notes: 'Languages: Common, Orc, Giant'
+    stats:
+      '98557':
+      - '+3'
+      '98558':
+      - '0'
+      '98559':
+      - '+2'
+      '98560':
+      - '-2'
+      '98561':
+      - '-1'
+      '98562':
+      - '0'
+      '98563':
+      - '33'
+      '98564':
+      - '12'
+      '98565':
+      - '30'
+      '98583':
+      - 401 pounds
+      '98582':
+      - 8 feet 1 inches
+      '98596': []
+      '98595': []
+  additional_rules: 'Languages: Common, Orc, Giant'
+  languages: Common, Orc, Giant
+  height: 8 feet 1 inches
+  weight: 401 pounds
+  fallback_reference:
+    baseline: Ogre actions
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-o
+    reason: >-
+      The campaign record has modifiers, AC, HP and speed but no attacks. Published Ogre attacks are used
+      unchanged as explicit alternatives; their attack values are not recalculated to pretend they were recorded
+      in the campaign.
+  cr: '2'
+  senses: darkvision 60 ft., passive Perception 9
+  source_original_meta: Giant
+  ability_score_status: sourced
+  source_ability_scores:
+    method: compatible_donor
+    profile: Half-Ogre
+    source: https://www.aidedd.org/dnd/monstres.php?vo=half-ogre
+    note: >-
+      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
+      original exact score was recovered.
+    original_modifiers:
+      str: '+3'
+      dex: '0'
+      con: '+2'
+      int: '-2'
+      wis: '-1'
+      cha: '0'
+  block: 0 pool / +0 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  size: Large
+  type: giant
+  source_naming:
+    original_name: Raguch the Ogrillion
+    generic_name: Ogrillion Club Brute
+    changed_on: '2026-11-27'
+    note: Reusable encounter title; stable identity and combat statistics retained.
+    previous_names:
+    - Ogrillion Club Brute
+  encounter_theme: Orc & gnoll warbands
+
+- name: Orc Scythe Shaman
+  group: 'Chronica · Mercenary group #2'
+  id: chronica-15889
+  meta: Humanoid
+  ac: '15'
+  hp: '18'
+  speed: '30'
+  abilities:
+    str: '12'
+    dex: '12'
+    con: '12'
+    int: '10'
+    wis: '16'
+    cha: '10'
+  actions:
+  - name: Scythe
+    description: 'Attack +3 to hit; Block DC 11. Reach/range: 5 ft. Unblocked strike: 1d10 Slashing.'
+  - name: Thorn Whip
+    description: |-
+      Existing Vara alternative: Claws (Mystic cantrips).
+
+      Casting: action.
+
+      Range: self.
+
+      Duration: 1 minute.
+
+      Components: verbal, somatic.
+
+      As an action, manifest claws. Wielding most weapons or shields with claws either incurs disadvantage or is impossible while the claws remain, but your unarmed attacks deal an extra 1d6 slashing damage.
+
+      Monster spell attack +5; ordinary Block DC 13. Monster spell save DC 13. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
+    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
+    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
+    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    CR 1/2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
+    and control effects; validate against party performance in play.
+  - >-
+    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
+    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
+    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
+    upcasts.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #2 / entity 15889'
+  original_5e:
+    description: ''
+    notes: ''
+    stats:
+      '98557':
+      - '+1'
+      '98558':
+      - '+1'
+      '98559':
+      - '+1'
+      '98560':
+      - '0'
+      '98561':
+      - '+3'
+      '98562':
+      - '0'
+      '98563':
+      - '18'
+      '98564':
+      - '15'
+      '98565':
+      - '30'
+      '98583':
+      - 230 pounds
+      '98582':
+      - 6 feet 2 inches
+      '98596': []
+      '98595': []
+      '98590':
+      - Scythe
+      - '+3'
+      - 5 ft
+      - 1d10
+      - Slashing
+      '98589':
+      - Thorn Whip
+      - '+5'
+      - 30 ft
+      - 1d6
+      - Piercing
+      '98588': []
+      '98587': []
+      '98593': []
+      '98592':
+      - Poison
+      '98591':
+      - Charm spells
+  immunities: Charm spells
+  resistances: Poison
+  height: 6 feet 2 inches
+  weight: 230 pounds
+  cr: 1/2
+  ability_score_status: reconstructed
+  source_ability_scores:
+    method: reconstructed
+    profile: Compatible playable scores
+    source: 'Chronica Tales of Custead pt.2 / Mercenary group #2 / entity 15889'
+    note: >-
+      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
+      These are playable replacements, not claims about unrecorded original scores.
+    original_modifiers:
+      str: '+1'
+      dex: '+1'
+      con: '+1'
+      int: '0'
+      wis: '+3'
+      cha: '0'
+  senses: passive Perception 13 (untrained default; special senses not recorded)
+  source_general_stats:
+    senses: >-
+      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
+      is invented.
+  languages: Not recorded
+  block: 1 pool / +1 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  casting_ability: WIS +3
+  spell_attack: '+5'
+  spell_save_dc: '13'
+  spell_references:
+  - source_spell: thorn whip
+    name: Claws
+    group: Mystic cantrips
+    source: draft-spells/mystic-cantrips.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '0'
+    current_rule: |-
+      Casting: action.
+
+      Range: self.
+
+      Duration: 1 minute.
+
+      Components: verbal, somatic.
+
+      As an action, manifest claws. Wielding most weapons or shields with claws either incurs disadvantage or is impossible while the claws remain, but your unarmed attacks deal an extra 1d6 slashing damage.
+  type: humanoid
+  source_naming:
+    original_name: The Ondonti male druid/cleric
+    generic_name: Ondonti Scythe Shaman
+    changed_on: '2026-11-27'
+    note: Reusable encounter title; stable identity and combat statistics retained.
+    previous_names:
+    - Ondonti Scythe Shaman
+  encounter_theme: Forests & wilds
+
+- name: Half-Orc Spellbinder
+  group: 'Chronica · Mercenary group #2'
+  encounter_theme: Orc & gnoll warbands
+  id: chronica-15887
+  meta: Humanoid
+  ac: '13'
+  hp: '26'
+  speed: '30'
+  abilities:
+    str: '14'
+    dex: '10'
+    con: '12'
+    int: '12'
+    wis: '10'
+    cha: '14'
+  traits:
+  - name: Control flames
+    description: |-
+      Existing Vara alternative: minor pyromancy (Arcane cantrips).
+
+      Casting: action.
+
+      Range: 30 ft.
+
+      Duration: 1 minute.
+
+      Components: somatic, verbal.
+
+      As an action, produce one of the following effects:
+      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * Lightning Mote - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  - name: Sudden Awakening
+    description: |-
+      Existing Vara alternative: Innervate (Mystic cantrips).
+
+      Casting: action.
+
+      Range: self.
+
+      Components: material (gemstone worth 50 gold or more).
+
+      As an action, cause a gemstone or similar item worth 50 gold or more (subject to the GM) in your possession to dissolve, and regain 1 rest die and 1d4 health. A creature cannot benefit from this cantrip more than 2 times per rest.
+
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  - name: Hold Person
+    description: |-
+      Existing Vara alternative: Lock and chain (Arcane spells).
+
+      Casting: action.
+
+      Range: 15 feet.
+
+      Duration: 1 hour.
+
+      Components: verbal, somatic, material (key).
+
+      As an action, conjure restraints to do one of:
+      * seal a door, window, portal, or similar opening.
+      * restrain a subdued or unconscious creature.
+      * lock and secure a container.
+      * restrict a creature to a location or object with a 30 to 60 ft chain
+      The dc to escape or break these restraints or barriers is equal to 10 + your arcana bonus
+      Creatures that fail strength based checks made to break the conjured restraints take a level of fatigue.
+      A metal key is required to cast this spell. Once cast, the key can be used to unlock any restraints or barriers created by the spell. A single turn of the key will completely undo them all. The restraints cannot be dismissed, but they can be dispelled.
+
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  - name: Enlarge/Reduce
+    description: |-
+      Existing Vara alternative: Power word: Grow (Mystic spells).
+
+      Casting: action.
+
+      Range: 40 ft.
+
+      Duration: 1 hour.
+
+      Components: Somatic, verbal.
+
+      As an action, cause a tree, growth, or bush of choice to grow to your liking, building structures from its roots, enveloping nearby structures, carving tunnels or walls, bear fruit, or create platforms or thorny traps to your liking within a 60 ft radius of the casting point.
+
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  - name: Twinned Spell
+    description: >-
+      When you cast a spell that targets only one creature and doesn't have a range of self you can spend
+      a number of sorcery points equal to the spell's level to target a second creature in range with the
+      same spell.
+  actions:
+  - name: Shortsword
+    description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d6+2 Slashing.'
+  - name: Poison Spray
+    description: |-
+      Existing Vara alternative: Corrode (Occult cantrips).
+
+      Casting: action.
+
+      Range: 15 ft.
+
+      Components: verbal, somatic, 1 HP.
+
+      As an action, target an item. The item must make a constitution save, or the wielder must make a wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty. Can be used to reduce a creature
+      Can be cast on a construct, in which case you choose the save type and double the damage.
+
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  - name: Ray of Sickness
+    description: |-
+      Existing Vara alternative: Acid bolt (Arcane spells).
+
+      Casting: 1 action.
+
+      Range: ranged 40/80 foot spell attack.
+
+      Components: verbal, somatic, material(1 phial of salt worth 1 gold).
+
+      As an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8 + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their turn for the next 1d4 turns even if they block the attack.
+
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  - name: Cloud of Daggers
+    description: |-
+      Existing Vara alternative: Dagger swarm (Arcane spells).
+
+      Casting: 1 action.
+
+      Range: 30 ft.
+
+      Duration: Instant.
+
+      Components: verbal, somatic, material (8 daggers.
+
+      As an action, cause 8 daggers to levitate around you, granting them a +1 bonus and making them scale with your casting bonus. You can order the daggers to either attack or surround a target within range. When attacking, make a ranged spell attack for each dagger. A dagger that hits the target is dispelled.
+      When ordered to surround, the target can make a dexterity save to try and avoid being encircled.
+      The daggers have advantage to hit against an encircled target, and an encircled target cannot move.
+
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the current ordinary Dagger (data/weapons.yaml): 1d4 piercing. With this spell's +1 weapon bonus and recorded casting modifier +2, each dagger attacks at +5, deals 1d4+3 piercing, and has Block DC 13. The surround save is DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
+    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
+    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
+    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    CR 2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
+    and control effects; validate against party performance in play.
+  - >-
+    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
+    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
+    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
+    upcasts.
+  - >-
+    Naming-only override: generic encounter title and neutral creature references replace personal names and
+    gender labels. Original source identity and all combat statistics are retained.
+  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #2 / entity 15887'
+  original_5e:
+    description: ''
+    notes: ''
+    stats:
+      '98557':
+      - '+2'
+      '98558':
+      - '0'
+      '98559':
+      - '+1'
+      '98560':
+      - '+1'
+      '98561':
+      - '0'
+      '98562':
+      - '+2'
+      '98564':
+      - '13'
+      '98565':
+      - '30'
+      '98583':
+      - 200 pounds
+      '98582':
+      - 6 ft
+      '98596': []
+      '98595': []
+      '98590':
+      - Shortsword
+      - '+4'
+      - 5 ft
+      - 1d6+2
+      - Slashing
+      '98589':
+      - Poison Spray
+      - DC 14 CON
+      - 10 ft
+      - 1d12
+      - Poison
+      '98588':
+      - Ray of Sickness
+      - '+4'
+      - 60 ft
+      - 2d8
+      - Poison/DC 14 CON
+      '98587':
+      - Cloud of Daggers
+      - Instant( up for minute)
+      - 60 ft
+      - 4d4
+      - Slashing
+      '98593': []
+      '98592': []
+      '98591': []
+      '98563':
+      - '26'
+      '98648':
+      - ''
+      '98647':
+      - Enlarge/Reduce
+      - >-
+        You cause a creature or an object you can see within range to grow larger or smaller for the duration.
+        Choose either a creature or an object that is neither worn nor carried. If the target is unwilling
+        it can make a Constitution saving throw. On a success the spell has no effect.  If the target is a
+        creature everything it is wearing and carrying changes size with it. Any item dropped by an affected
+        creature returns to normal size at once.  Enlarge. The target’s size doubles in all dimensions and
+        its weight is multiplied by eight. This growth increases its size by one category – from Medium to
+        Large for example. If there isn’t enough room for the target to double its size the creature or object
+        attains the maximum possible size in the space available. Until the spell ends the target also has
+        advantage on Strength checks and Strength saving throws. The target’s weapons also grow to match its
+        new size. While these weapons are enlarged the target’s attack with them deal 1d4 extra damage.  Reduce.
+        The target’s size is halved in all dimensions and its weight is reduced to one-eighth of normal. This
+        reduction decreases its size by one category – from Medium to Small for example. Until the spell ends
+        the target also has disadvantage on Strength checks and Strength saving throws. The target’s weapons
+        also shrink to match its new size. While these weapons are reduced the target’s attacks with them
+        deal 1d4 less damage (this can’t reduce the damage below 1).
+      '98649':
+      - Hold Person
+      - >-
+        Choose a humanoid that you can see within range. The target must succeed on a Wisdom saving throw
+        or be paralyzed for the duration. At the end of each of its turns the target can make another Wisdom
+        saving throw. On a success the spell ends on the target.
+      '98646':
+      - Twinned Spell
+      - >-
+        When you cast a spell that targets only one creature and doesn't have a range of self you can spend
+        a number of sorcery points equal to the spell's level to target a second creature in range with the
+        same spell.
+      '98645':
+      - CON +4
+      - CHA +5
+      - ''
+      - ''
+      - ''
+      - ''
+      '98651':
+      - Control flames
+      - >-
+        You choose nonmagical flame that you can see within range and that fits within a 5-foot cube. You
+        affect it in one of the following ways:  You instantaneously expand the flame 5 feet in one direction
+        provided that wood or other fuel is present in the new location. You instantaneously extinguish the
+        flames within the cube. You double or halve the area of bright light and dim light cast by the flame
+        change its color or both. The change lasts for 1 hour. You cause simple shapes—such as the vague form
+        of a creature an inanimate object or a location—to appear within the flames and animate as you like.
+        The shapes last for 1 hour.
+      '98650':
+      - Sudden Awakening
+      - >-
+        Each sleeping creature you choose within range awakens and then each prone creature within range can
+        stand up without expending any movement.
+  saving_throws: CON +4; CHA +5
+  height: 6 ft
+  weight: 200 pounds
+  cr: '2'
+  ability_score_status: reconstructed
+  source_ability_scores:
+    method: reconstructed
+    profile: Compatible playable scores
+    source: 'Chronica Tales of Custead pt.2 / Mercenary group #2 / entity 15887'
+    note: >-
+      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
+      These are playable replacements, not claims about unrecorded original scores.
+    original_modifiers:
+      str: '+2'
+      dex: '0'
+      con: '+1'
+      int: '+1'
+      wis: '0'
+      cha: '+2'
+  senses: passive Perception 10 (untrained default; special senses not recorded)
+  source_general_stats:
+    senses: >-
+      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
+      is invented.
+  languages: Not recorded
+  block: 0 pool / +0 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  casting_ability: CHA +2
+  spell_attack: '+4'
+  spell_save_dc: '14'
+  spell_references:
+  - source_spell: cloud of daggers
+    name: Dagger swarm
+    group: Arcane spells
+    source: draft-spells/lvl-4-arcane-spells.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '4'
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: 30 ft.
+
+      Duration: Instant.
+
+      Components: verbal, somatic, material (8 daggers.
+
+      As an action, cause 8 daggers to levitate around you, granting them a +1 bonus and making them scale with your casting bonus. You can order the daggers to either attack or surround a target within range. When attacking, make a ranged spell attack for each dagger. A dagger that hits the target is dispelled.
+      When ordered to surround, the target can make a dexterity save to try and avoid being encircled.
+      The daggers have advantage to hit against an encircled target, and an encircled target cannot move.
+  - source_spell: sudden awakening
+    name: Innervate
+    group: Mystic cantrips
+    source: draft-spells/mystic-cantrips.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '0'
+    current_rule: |-
+      Casting: action.
+
+      Range: self.
+
+      Components: material (gemstone worth 50 gold or more).
+
+      As an action, cause a gemstone or similar item worth 50 gold or more (subject to the GM) in your possession to dissolve, and regain 1 rest die and 1d4 health. A creature cannot benefit from this cantrip more than 2 times per rest.
+  - source_spell: ray of sickness
+    name: Acid bolt
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '1'
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: ranged 40/80 foot spell attack.
+
+      Components: verbal, somatic, material(1 phial of salt worth 1 gold).
+
+      As an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8 + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their turn for the next 1d4 turns even if they block the attack.
+  - source_spell: enlarge/reduce
+    name: 'Power word: Grow'
+    group: Mystic spells
+    source: draft-spells/lvl-6-mystic-spells.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '6'
+    current_rule: |-
+      Casting: action.
+
+      Range: 40 ft.
+
+      Duration: 1 hour.
+
+      Components: Somatic, verbal.
+
+      As an action, cause a tree, growth, or bush of choice to grow to your liking, building structures from its roots, enveloping nearby structures, carving tunnels or walls, bear fruit, or create platforms or thorny traps to your liking within a 60 ft radius of the casting point.
+  - source_spell: control flames
+    name: minor pyromancy
+    group: Arcane cantrips
+    source: spells/arcane_cantrips.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '0'
+    current_rule: |-
+      Casting: action.
+
+      Range: 30 ft.
+
+      Duration: 1 minute.
+
+      Components: somatic, verbal.
+
+      As an action, produce one of the following effects:
+      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+  - source_spell: poison spray
+    name: Corrode
+    group: Occult cantrips
+    source: draft-spells/occult-cantrips.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '0'
+    current_rule: |-
+      Casting: action.
+
+      Range: 15 ft.
+
+      Components: verbal, somatic, 1 HP.
+
+      As an action, target an item. The item must make a constitution save, or the wielder must make a wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty. Can be used to reduce a creature
+      Can be cast on a construct, in which case you choose the save type and double the damage.
+  - source_spell: hold person
+    name: Lock and chain
+    group: Arcane spells
+    source: draft-spells/lvl-2-arcane-spells.yaml
+    rule: >-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '2'
+    current_rule: |-
+      Casting: action.
+
+      Range: 15 feet.
+
+      Duration: 1 hour.
+
+      Components: verbal, somatic, material (key).
+
+      As an action, conjure restraints to do one of:
+      * seal a door, window, portal, or similar opening.
+      * restrain a subdued or unconscious creature.
+      * lock and secure a container.
+      * restrict a creature to a location or object with a 30 to 60 ft chain
+      The dc to escape or break these restraints or barriers is equal to 10 + your arcana bonus
+      Creatures that fail strength based checks made to break the conjured restraints take a level of fatigue.
+      A metal key is required to cast this spell. Once cast, the key can be used to unlock any restraints or barriers created by the spell. A single turn of the key will completely undo them all. The restraints cannot be dismissed, but they can be dispelled.
+  type: humanoid
+  source_naming:
+    original_name: The Half-Orc Female sorcerer leader
+    generic_name: Half-Orc Spellbinder
+    changed_on: '2026-11-27'
+    note: >-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
+      and mechanics are unchanged.
+
+- name: Gray Orc Raider
+  group: 'Chronica · Mercenary group #2'
+  encounter_theme: Orc & gnoll warbands
+  id: chronica-15888
+  meta: Humanoid
+  ac: 13 (hide armor)
+  hp: 15 (2d8 + 6)
+  speed: 30 ft.
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '16'
+    int: '7'
+    wis: '11'
+    cha: '10'
+  actions:
+  - name: Greataxe
+    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 9 (1d12 + 3) slashing
+      damage.'
+  - name: Javelin
+    description: >-
+      Block DC 13. +5 to hit; reach 5 ft. or range 30/120 ft.; one target. Unblocked strike: 6 (1d6 + 3) piercing
+      damage.
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. The campaign record has no combat statistics. Use the existing
+    Orc statblock as an explicit stand-in; do not infer new gray-orc racial traits. Original modifier-only
+    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
+    source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    Existing alternative: The campaign record has no combat statistics. Use the existing Orc statblock as
+    an explicit stand-in; do not infer new gray-orc racial traits. Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-o
+  - >-
+    Naming-only override: generic encounter title and neutral creature references replace personal names and
+    gender labels. Original source identity and all combat statistics are retained.
+  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #2 / entity 15888'
+  original_5e:
+    description: ''
+    notes: ''
+    stats:
+      '98557': []
+      '98558': []
+      '98559': []
+      '98560': []
+      '98561': []
+      '98562': []
+      '98563': []
+      '98564': []
+      '98565': []
+      '98583': []
+      '98582': []
+      '98596': []
+      '98595': []
+      '98590': []
+      '98589': []
+      '98588': []
+      '98587': []
+      '98645': []
+      '98593': []
+      '98592': []
+      '98591': []
+      '98651': []
+      '98650': []
+      '98649': []
+      '98648': []
+      '98647': []
+      '98646': []
+  cr: 1/2
+  senses: darkvision 60 ft., passive Perception 10
+  languages: Common, Orc
+  skills: Intimidation +2
+  bonus_actions:
+  - name: Aggressive
+    description: Move up to its speed toward a hostile creature that it can see.
+  fallback_reference:
+    baseline: Orc
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-o
+    reason: >-
+      The campaign record has no combat statistics. Use the existing Orc statblock as an explicit stand-in;
+      do not infer new gray-orc racial traits.
+  ability_score_status: sourced
+  source_ability_scores:
+    method: srd_standin
+    profile: Orc
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-o
+    note: >-
+      The campaign record has no combat statistics. Use the existing Orc statblock as an explicit stand-in;
+      do not infer new gray-orc racial traits.
+    original_modifiers: {}
+  block: 1 pool / +3 check; armor floor 0
+  armor_reference: >-
+    Existing Vara Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published
+    armor. Fixed source AC/speed are retained as creature statistics.
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  type: humanoid
+  source_naming:
+    original_name: The Gray Orc male
+    generic_name: Gray Orc Raider
+    changed_on: '2026-11-27'
+    note: >-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
+      and mechanics are unchanged.
+
+- name: Black Orc Mercs
+  group: Chronica · Dastow city guards
+  encounter_theme: Orc & gnoll warbands
+  id: chronica-15907
+  meta: Humanoid
+  ac: '18'
+  hp: 5d8+20
+  speed: '30'
+  abilities:
+    str: '18'
+    dex: '12'
+    con: '18'
+    int: '12'
+    wis: '12'
+    cha: '12'
+  actions:
+  - name: Greataxe
+    description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d12+4 Slashing.'
+  - name: Battleaxe (one handed)
+    description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d8+4 Slashing.'
+  - name: Battleaxe (two handed)
+    description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d10+4 Slashing.'
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
+    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
+    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
+    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    CR 3 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
+    and control effects; validate against party performance in play.
+  source_ref: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15907
+  original_5e:
+    description: |-
+      The black orcs are among the strongest, biggest and most disciplined breeds of orcs, and get their name from their dark green skin and their tendency of wearing black or dark grey heavy armour. They are taller and stronger than the common orcs and pride themselves at being better fighters than the average orc or goblinoid creature.
+      Super Soldier Orcs. The origins of the black orcs are shrouded in mystery, but there are rumors they were created by the duergar, the grey dwarves of the Underdark, perhaps to serve as better slaves or warriors. Certainly, the black orcs' sturdy constitution would allow them to prosper in the harsh enviroment of the Underdark where other orcish workers would perish. They first appeared on the surface as a whole tribe escaped from the Underdark and conquered other orcs living on the surface world.
+      Orcish disciplinarians. Black orcs regard other orcs and goblinoids with contempt, especially the small goblins, who are always running away instead of standing and fighting. In battle, black orcs keep a constant eye out for bickering in the ranks, and it takes little more than a dark scowl or a throaty growl from a single black orc to bring the other orcs into line. Should that fail, black orcs are perfectly willing, and exceptionally able, to wade in and smash some heads together, thus restoring order at the insignificant cost of the lives of the wrongdoers.
+    notes: ''
+    stats:
+      '98557':
+      - '+4'
+      '98558':
+      - '+1'
+      '98559':
+      - '+4'
+      '98560':
+      - '+1'
+      '98561':
+      - '+1'
+      '98562':
+      - '+1'
+      '98563':
+      - 5d8+20
+      '98564':
+      - '18'
+      '98565':
+      - '30'
+      '98583':
+      - 200 pounds + (rolled inches x 4d4)
+      '98596': []
+      '98595': []
+      '98590':
+      - Greataxe
+      - '+7'
+      - 5 ft
+      - 1d12+4
+      - Slashing
+      '98589':
+      - Battleaxe (one handed)
+      - '+7'
+      - 5 ft
+      - 1d8+4
+      - Slashing
+      '98582':
+      - 6 feet 6 inches + 2d6 inches
+      '98588':
+      - Battleaxe (two handed)
+      - '+7'
+      - 5 ft
+      - 1d10+4
+      - Slashing
+      '98593': []
+      '98591': []
+      '98587':
+      - ''
+      '98592':
+      - Charmed; frightened
+      '98645':
+      - CON +6
+      - WIS +3
+      - ''
+      - ''
+      - ''
+      - ''
+      '98651': []
+      '98650': []
+      '98649': []
+      '98648': []
+      '98647': []
+      '98646': []
+  description: |-
+    The black orcs are among the strongest, biggest and most disciplined breeds of orcs, and get their name from their dark green skin and their tendency of wearing black or dark grey heavy armour. They are taller and stronger than the common orcs and pride themselves at being better fighters than the average orc or goblinoid creature.
+    Super Soldier Orcs. The origins of the black orcs are shrouded in mystery, but there are rumors they were created by the duergar, the grey dwarves of the Underdark, perhaps to serve as better slaves or warriors. Certainly, the black orcs' sturdy constitution would allow them to prosper in the harsh enviroment of the Underdark where other orcish workers would perish. They first appeared on the surface as a whole tribe escaped from the Underdark and conquered other orcs living on the surface world.
+    Orcish disciplinarians. Black orcs regard other orcs and goblinoids with contempt, especially the small goblins, who are always running away instead of standing and fighting. In battle, black orcs keep a constant eye out for bickering in the ranks, and it takes little more than a dark scowl or a throaty growl from a single black orc to bring the other orcs into line. Should that fail, black orcs are perfectly willing, and exceptionally able, to wade in and smash some heads together, thus restoring order at the insignificant cost of the lives of the wrongdoers.
+  resistances: Charmed; Afraid
+  saving_throws: CON +6; WIS +3
+  height: 6 feet 6 inches + 2d6 inches
+  weight: 200 pounds + (rolled inches x 4d4)
+  cr: '3'
+  ability_score_status: reconstructed
+  source_ability_scores:
+    method: reconstructed
+    profile: Compatible playable scores
+    source: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15907
+    note: >-
+      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
+      These are playable replacements, not claims about unrecorded original scores.
+    original_modifiers:
+      str: '+4'
+      dex: '+1'
+      con: '+4'
+      int: '+1'
+      wis: '+1'
+      cha: '+1'
+  senses: passive Perception 11 (untrained default; special senses not recorded)
+  source_general_stats:
+    senses: >-
+      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
+      is invented.
+  languages: Not recorded
+  block: 1 pool / +1 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  type: humanoid
+
+- name: Mountain Orc
+  group: Recovered warbands
+  encounter_theme: Orc & gnoll warbands
+  id: recovered-mountain-orc
+  meta: Medium humanoid (orc), chaotic evil
+  size: Medium
+  type: humanoid (orc)
+  alignment: chaotic evil
+  cr: 1/2
+  ac: '10'
+  hp: '13'
+  speed: 30 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '18'
+    dex: '10'
+    con: '14'
+    int: '8'
+    wis: '8'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 9
+  languages: Common, Orc
+  traits:
+  - name: Light Sensitivity
+    description: Attack rolls take a −1 penalty in bright sunlight or a daylight effect.
+  - name: Rest Dice
+    description: Two d12 rest dice, recovered after a long rest; used only for Overpower.
+  - name: Critical Takedown
+    description: An unblocked critical strike with its melee javelin applies Prone to a Large or smaller target.
+  actions:
+  - name: Greataxe
+    description: >-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d12 + 4 slashing damage.
+      Attack with disadvantage if it moved since the start of its previous turn.
+  - name: Heavy Cleave
+    description: >-
+      Spend its bonus action or move action while taking its Attack action (including its listed Multiattack),
+      replacing one weapon attack. Make one Greataxe attack with disadvantage against two adjacent creatures
+      within its reach, using one attack roll against both ACs. Each target may Block separately against DC
+      15; each unblocked strike deals that weapon's damage.
+  - name: javelin
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 4
+      piercing damage.'
+  - name: Overpower
+    description: >-
+      Spend its bonus action or move action while taking its Attack action (including its listed Multiattack),
+      replacing one weapon attack. Spend 1 rest die and make a Greataxe attack. On an unblocked strike, add
+      the d12 result to damage; do not multiply this extra maneuver damage on a critical hit.
+  - name: Javelin Throw
+    description: >-
+      Ranged attack: +5 to hit, range 30/60 ft., one target; Block DC 13. Unblocked strike: 1d4 + 4 piercing
+      damage. Throw: no disadvantage merely for a target being in melee range.
+  ability_score_status: sourced
+  source_recovery:
+    kind: numerical profile
+    original_name: Mountain Orc
+    date: '2025-02-09'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Mountain Orc
+    date: '2025-02-09'
+    recorded_statistics:
+      ac: '10'
+      hp: '13'
+      scores:
+      - '18'
+      - '10'
+      - '14'
+      - '8'
+      - '8'
+      - '8'
+      block: '0'
+      greataxe: +6,1d12+4
+    recovered_summary: Later consolidated Mountain Orc; older AC12/HP24 and hide-derived Block are superseded.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: GPT discussion / 2025-02-09 / Mountain Orc; recovered summaries in the 2026-11-27 monster conversation
+  source_completion:
+    fields:
+    - proficiency, senses and language defaults
+    - complete action timings, save outcomes and escape procedures
+    - current Block, conditions and weapon conversion
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Recorded encounter estimate; not a Varis balance certification
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
+    Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
+    negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Uses the later AC10/HP13 profile. Current Greataxe DC+ and Very Inaccurate, current javelin dice/range
+    and current maneuver costs replace legacy weapon labels.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  - name: Greataxe weapon conversion
+    description: data/weapons.yaml / Greataxe; historical monster-only dice overrides are identified in conversion
+      notes.
+  - name: javelin weapon conversion
+    description: data/weapons.yaml / javelin; historical monster-only dice overrides are identified in conversion
+      notes.
+  bonus_actions:
+  - name: Aggressive
+    description: >-
+      Move up to its speed toward a visible hostile creature. If it closes the distance, gain 1 temporary
+      Block until the start of its next turn; temporary Block does not stack.
+  equipment:
+  - name: Greataxe
+    description: >-
+      two-handed; very inaccurate; DC+. Current weapon properties and listed maneuvers apply; its trained
+      loadout is included in the fixed monster statistics.
+  - name: javelin
+    description: >-
+      balanced; throw 30/60. Current weapon properties and listed maneuvers apply; its trained loadout is
+      included in the fixed monster statistics.
+
+- name: High Forest Orc
+  group: Recovered warbands
+  encounter_theme: Orc & gnoll warbands
+  id: recovered-high-forest-orc
+  meta: Medium humanoid (orc), chaotic neutral
+  size: Medium
+  type: humanoid (orc)
+  alignment: chaotic neutral
+  cr: '1'
+  ac: '13'
+  hp: 30 (4d8 + 12)
+  speed: 30 ft.
+  block: 1 / +3 check
+  abilities:
+    str: '18'
+    dex: '12'
+    con: '16'
+    int: '10'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Common, Orc
+  traits:
+  - name: Forest Camouflage
+    description: Advantage on Dexterity (Stealth) checks to hide in forest terrain.
+  - name: Woodland Stalker
+    description: >-
+      After moving at least 10 ft. before a melee attack, add +1 to its next Block check against that target
+      before the start of its next turn.
+  actions:
+  - name: Multiattack
+    description: >-
+      Make two Raiders Axe attacks, or two Longbow shots if it can pay the intervening Reload I cost. Resolve
+      each attack and Block separately.
+  - name: Raiders Axe
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4
+      slashing damage.'
+  - name: Longbow
+    description: >-
+      Ranged attack: +3 to hit, range 180/340 ft., one target; Block DC 11. Unblocked strike: 1d10 + 4 piercing
+      damage. Reload I: after each shot, spend one regular, bonus, or move action to reload; Multiattack does
+      not waive this.
+  - name: Chop
+    description: >-
+      Spend its bonus action or move action while taking its Attack action (including its listed Multiattack),
+      replacing one weapon attack. Make a Raiders Axe attack; the target has disadvantage on its Block check
+      (current Raiders axe Chop).
+  ability_score_status: sourced
+  source_recovery:
+    kind: numerical profile
+    original_name: High Forest Orc
+    date: '2025-02-09'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: High Forest Orc
+    date: '2025-02-09'
+    recorded_statistics:
+      ac: '13'
+      hp: '30'
+      scores:
+      - '18'
+      - '12'
+      - '16'
+      - '10'
+      - '12'
+      - '8'
+      block: Conflicting historical 0/2; hide bonus was rejected.
+    recovered_summary: Forest raider with Raiders axe, Longbow, Woodland Stalker and Parry.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: GPT discussion / 2025-02-09 / High Forest Orc; recovered summaries in the 2026-11-27 monster
+    conversation
+  source_completion:
+    fields:
+    - proficiency, senses and language defaults
+    - complete action timings, save outcomes and escape procedures
+    - current Block, conditions and weapon conversion
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Recorded encounter estimate; not a Varis balance certification
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
+    Check +3 with equipment proficiency. Temporary Block is spent first and does not stack; keep the higher
+    grant. A successful Block negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Legacy hide maps to current Leather armor without extra Block. Current pool is DEX+1 and trained light-armor
+    check +3. Current Longbow uses Strength for damage through Overdraw, range180/340 and ReloadI.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  - name: Raiders Axe weapon conversion
+    description: data/weapons.yaml / Raiders axe; historical monster-only dice overrides are identified in
+      conversion notes.
+  - name: Longbow weapon conversion
+    description: data/weapons.yaml / Longbow; historical monster-only dice overrides are identified in conversion
+      notes.
+  skills: Perception +3, Stealth +3, Survival +5
+  bonus_actions:
+  - name: Aggressive
+    description: >-
+      Move up to its speed toward a visible hostile creature. If it closes the distance, gain 1 temporary
+      Block until the start of its next turn; temporary Block does not stack.
+  equipment:
+  - name: Leather armor
+    description: Trained light armor; no extra Block or Protection. Included in the fixed AC.
+  - name: Raiders axe
+    description: >-
+      light; versatile 2d4. Current weapon properties and listed maneuvers apply; its trained loadout is included
+      in the fixed monster statistics.
+  - name: Longbow
+    description: >-
+      range 180/340 ft.; reload I; two-handed; overdraw. Current weapon properties and listed maneuvers apply;
+      its trained loadout is included in the fixed monster statistics.
+  reactions:
+  - name: Parry
+    description: >-
+      When a visible attacker hits it with a melee attack while it holds a melee weapon, add +2 to its Block
+      check against that attack; still spend one Block.
+
+- name: Gray Orc
+  group: Recovered warbands
+  encounter_theme: Orc & gnoll warbands
+  id: recovered-gray-orc
+  meta: Medium humanoid (orc), chaotic neutral
+  size: Medium
+  type: humanoid (orc)
+  alignment: chaotic neutral
+  cr: '1'
+  ac: '13'
+  hp: 19 (3d8 + 6)
+  speed: 30 ft.
+  block: 2 / +4 check
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '14'
+    int: '8'
+    wis: '10'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 10
+  languages: Common, Orc
+  traits:
+  - name: Savage Nomad
+    description: Ignores movement penalties from nonmagical difficult terrain.
+  - name: Iron Will (1/long rest)
+    description: Reroll one failed Wisdom save, using the new result.
+  actions:
+  - name: Greataxe
+    description: >-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d12 + 4 slashing damage.
+      Attack with disadvantage if it moved since the start of its previous turn.
+  - name: Heavy Cleave
+    description: >-
+      Spend its bonus action or move action while taking its Attack action (including its listed Multiattack),
+      replacing one weapon attack. Make one Greataxe attack with disadvantage against two adjacent creatures
+      within its reach, using one attack roll against both ACs. Each target may Block separately against DC
+      15; each unblocked strike deals that weapon's damage.
+  - name: Longbow
+    description: >-
+      Ranged attack: +4 to hit, range 180/340 ft., one target; Block DC 12. Unblocked strike: 1d10 + 4 piercing
+      damage. Reload I: after each shot, spend one regular, bonus, or move action to reload; Multiattack does
+      not waive this.
+  ability_score_status: sourced
+  source_recovery:
+    kind: numerical profile
+    original_name: Gray Orc
+    date: '2025-02-09'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Gray Orc
+    date: '2025-02-09'
+    recorded_statistics:
+      ac: '13'
+      hp: '19'
+      speed: '30'
+      scores:
+      - '18'
+      - '14'
+      - '14'
+      - '8'
+      - '10'
+      - '10'
+      block: '2'
+      longbow: The late consolidated +3 / 1d8+1 conflicts with DEX14/STR18 and current Overdraw.
+    recovered_summary: Generic Gray Orc, distinct from Chronica's named Gray Orc NPC.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: GPT discussion / 2025-02-09 / Gray Orc; recovered summaries in the 2026-11-27 monster conversation
+  source_completion:
+    fields:
+    - proficiency, senses and language defaults
+    - complete action timings, save outcomes and escape procedures
+    - current Block, conditions and weapon conversion
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Recorded encounter estimate; not a Varis balance certification
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
+    Check +4 with equipment proficiency. Temporary Block is spent first and does not stack; keep the higher
+    grant. A successful Block negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    The printed speed30 already includes the old Fast Runner bonus; it is not added twice. Leather grants
+    proficiency but no extra Block. Current weapon properties replace obsolete Chop/Overdraw wording.
+  - >-
+    The malformed legacy Longbow line is completed as DEX2+PB2=+4 to hit; current Overdraw uses STR4 for 1d10+4
+    damage, not the obsolete1d8+1.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  - name: Greataxe weapon conversion
+    description: data/weapons.yaml / Greataxe; historical monster-only dice overrides are identified in conversion
+      notes.
+  - name: Longbow weapon conversion
+    description: data/weapons.yaml / Longbow; historical monster-only dice overrides are identified in conversion
+      notes.
+  saving_throws: Str +6, Con +4
+  skills: Athletics +6, Intimidation +4, Survival +2
+  bonus_actions:
+  - name: Aggressive
+    description: >-
+      Move up to its speed toward a visible hostile creature. If it closes the distance, gain 1 temporary
+      Block until the start of its next turn; temporary Block does not stack.
+  equipment:
+  - name: Leather armor
+    description: Trained light armor, no added Block; included in fixed AC.
+  - name: Greataxe
+    description: >-
+      two-handed; very inaccurate; DC+. Current weapon properties and listed maneuvers apply; its trained
+      loadout is included in the fixed monster statistics.
+  - name: Longbow
+    description: >-
+      range 180/340 ft.; reload I; two-handed; overdraw. Current weapon properties and listed maneuvers apply;
+      its trained loadout is included in the fixed monster statistics.
+
+- name: Orc-Ogre Brute
+  group: Recovered warbands
+  id: recovered-ogrillion
+  meta: Large giant (orc, ogre), chaotic neutral
+  size: Large
+  type: giant (orc, ogre)
+  alignment: chaotic neutral
+  cr: '3'
+  ac: '16'
+  hp: 45 (6d10 + 12)
+  speed: 35 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '20'
+    dex: '12'
+    con: '14'
+    int: '8'
+    wis: '10'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 12
+  languages: Common, Orc
+  traits:
+  - name: Bony Protrusions
+    description: >-
+      At combat start gain 1 temporary Block. The bony protection is already included in AC; it grants no
+      armor training.
+  - name: Brutal Charge
+    description: >-
+      After moving 20 ft. straight toward an enemy on its turn, gain 1 temporary Block until its next turn;
+      do not stack temporary grants.
+  - name: Relentless Fury
+    description: While at half HP or less, its first melee attack each turn has advantage.
+  actions:
+  - name: Multiattack
+    description: Make two Greataxe or Fist attacks. Resolve each attack and Block separately.
+  - name: Greataxe
+    description: >-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d12 + 5 slashing damage.
+      Attack with disadvantage if it moved since the start of its previous turn.
+  - name: Fist
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 5
+      bludgeoning damage.'
+  - name: Heavy Cleave
+    description: >-
+      Spend its bonus action or move action while taking its Attack action (including its listed Multiattack),
+      replacing one weapon attack. Make one Greataxe attack with disadvantage against two adjacent creatures
+      within its reach, using one attack roll against both ACs. Each target may Block separately against DC
+      16; each unblocked strike deals that weapon's damage.
+  - name: Pummeling Fist
+    description: >-
+      Spend its bonus action or move action while taking its Attack action (including its listed Multiattack),
+      replacing one weapon attack. Make a Fist attack for half damage (round down). On an unblocked strike,
+      apply Shocked until the end of the target's next turn.
+  ability_score_status: sourced
+  source_recovery:
+    kind: numerical profile
+    original_name: Ogrillion / Ogrillon
+    date: '2025-02-09'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Ogrillion / Ogrillon
+    date: '2025-02-09'
+    recorded_statistics:
+      ac: '16'
+      hp: '45'
+      scores:
+      - '20'
+      - '12'
+      - '14'
+      - '8'
+      - '10'
+      - '8'
+      block: '2'
+    recovered_summary: Consolidated generic Ogrillion; distinct from Raguch's imported profile.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: >-
+    GPT discussion / 2025-02-09 / Ogrillion / Ogrillon; recovered summaries in the 2026-11-27 monster conversation
+  source_completion:
+    fields:
+    - proficiency, senses and language defaults
+    - complete action timings, save outcomes and escape procedures
+    - current Block, conditions and weapon conversion
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Recorded encounter estimate; not a Varis balance certification
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
+    Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
+    negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Bony Protrusions grants a separate temporary Block feature rather than treating natural armor as equipment.
+    Fixed AC/HP remain; Greataxe uses current DC+/VeryInaccurate.
+  - >-
+    Renamed from Ogrillion / Ogrillon to a reusable enemy or species profile. Personal names remain only in
+    collapsed source notes.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  - name: Greataxe weapon conversion
+    description: data/weapons.yaml / Greataxe; historical monster-only dice overrides are identified in conversion
+      notes.
+  saving_throws: Str +7, Con +4
+  skills: Athletics +7, Intimidation +3, Perception +2
+  equipment:
+  - name: Greataxe
+    description: >-
+      two-handed; very inaccurate; DC+. Current weapon properties and listed maneuvers apply; its trained
+      loadout is included in the fixed monster statistics.
+  encounter_theme: Orc & gnoll warbands
+  source_naming:
+    original_name: Ogrillion
+    previous_names:
+    - Ogrillion
+    note: Reusable encounter title; stable identity and combat statistics retained.
+
+- name: Orc Veteran
+  group: Recovered warbands
+  id: recovered-orog
+  meta: Medium humanoid (orc), chaotic evil
+  size: Medium
+  type: humanoid (orc)
+  alignment: chaotic evil
+  cr: '3'
+  ac: '16'
+  hp: 58 (7d8 + 21)
+  speed: 30 ft.
+  block: 4 / +7 check; combat equipment floor 2
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '16'
+    int: '11'
+    wis: '12'
+    cha: '12'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Common, Orc
+  traits:
+  - name: Two-handed Loadout
+    description: >-
+      While wielding Greatsword two-handed, sling its shield: AC 15, Block 3, check +7; combat equipment floor
+      1. With the shield raised, use War Axe and printed AC 16/Block 4/check +7. Switching loadout costs its
+      move action.
+  actions:
+  - name: Multiattack
+    description: >-
+      Make two Greatsword attacks with the shield slung, or two War Axe attacks with it raised. Resolve attacks
+      and Blocks separately.
+  - name: Greatsword
+    description: >-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d6 + 4 slashing damage.
+      A natural 2 is also a critical failure.
+  - name: War Axe
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4
+      slashing damage.'
+  ability_score_status: sourced
+  source_recovery:
+    kind: numerical profile
+    original_name: Orog
+    date: '2025-02-09'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Orog
+    date: '2025-02-09'
+    recorded_statistics:
+      ac: '16'
+      hp: '58'
+      scores:
+      - '18'
+      - '14'
+      - '16'
+      - '11'
+      - '12'
+      - '12'
+      block: legacy3 with inconsistent components
+    recovered_summary: Shield-revised Orog with Greatsword, Block and Bash.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: GPT discussion / 2025-02-09 / Orog; recovered summaries in the 2026-11-27 monster conversation
+  source_completion:
+    fields:
+    - proficiency, senses and language defaults
+    - complete action timings, save outcomes and escape procedures
+    - current Block, conditions and weapon conversion
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Recorded encounter estimate; not a Varis balance certification
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier) plus 2 from named equipment; at initiative raise remaining
+    equipment Block to at least 2, never add it repeatedly. Check +7 uses Strength with equipment proficiency
+    and Protection 1. Temporary Block is spent first and does not stack; keep the higher grant. A successful
+    Block negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Half plate maps to Plated leather breastplate; fixed shield-up AC16/speed30 remain. Current Block4=DEX2+armor1+shield1;
+    check+7=STR4+PB2+Protection1. Greatsword and shield cannot be used together: the completed two-loadout
+    rule preserves both source weapons without changing Versatile.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  - name: Greatsword weapon conversion
+    description: data/weapons.yaml / Greatsword; historical monster-only dice overrides are identified in
+      conversion notes.
+  - name: War Axe weapon conversion
+    description: data/weapons.yaml / Raiders axe; historical monster-only dice overrides are identified in
+      conversion notes.
+  saving_throws: Str +6, Con +5
+  skills: Athletics +6, Intimidation +3, Perception +3
+  bonus_actions:
+  - name: Aggressive
+    description: >-
+      Move up to its speed toward a visible hostile creature. If it closes the distance, gain 1 temporary
+      Block until the start of its next turn; temporary Block does not stack.
+  - name: Brace
+    description: Gain +1 to Block checks until the start of its next turn; costs its bonus action.
+  equipment:
+  - name: Plated leather breastplate
+    description: Block 1, Bulk 3, Slow 1, Protection 1. Already in fixed AC/speed.
+  - name: Arm-pauldron
+    description: >-
+      Block 1, Versatile, Spar, Brace 1, Bash 1d4; +1 AC is included in shield-up AC. Versatile does not permit
+      a two-handed Greatsword beside this shield.
+  - name: Greatsword
+    description: >-
+      two-handed; unwieldy; DC+++. Current weapon properties and listed maneuvers apply; its trained loadout
+      is included in the fixed monster statistics.
+  - name: Raiders axe
+    description: >-
+      light; versatile 2d4. Current weapon properties and listed maneuvers apply; its trained loadout is included
+      in the fixed monster statistics.
+  reactions:
+  - name: Shield Bash
+    description: >-
+      When a melee attack misses it or is successfully Blocked, and its Greatsword is not held two-handed,
+      make a melee shield attack: +6 to hit, reach 5 ft.; Block DC 14. Unblocked strike: 1d4 + 4 bludgeoning.
+      An unblocked critical hit applies Stunned for 1 round.
+  encounter_theme: Orc & gnoll warbands
+  source_naming:
+    original_name: Orog
+    previous_names:
+    - Orog
+    note: Reusable encounter title; stable identity and combat statistics retained.
+
+- name: Orc War Chief
+  group: Recovered warbands
+  encounter_theme: Orc & gnoll warbands
+  id: recovered-orc-war-chief
+  meta: Medium humanoid (orc), chaotic evil
+  size: Medium
+  type: humanoid (orc)
+  alignment: chaotic evil
+  cr: '4'
+  ac: '18'
+  hp: '110'
+  speed: 30 ft.
+  block: 4 / +9 check; combat equipment floor 2
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '18'
+    int: '11'
+    wis: '12'
+    cha: '16'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 14
+  languages: Common, Orc
+  traits:
+  - name: Two-handed Loadout
+    description: >-
+      While using the Greataxe, lower AC by 3 and current/rested Block by 1 (minimum 0); armor combat floor
+      becomes 1. With the shield raised, use the one-handed War Axe and printed defenses. Switching loadout
+      costs its move action.
+  actions:
+  - name: Multiattack
+    description: >-
+      Make two War Axe attacks, or two Greataxe attacks in its two-handed loadout. Resolve each attack and
+      Block separately.
+  - name: Greataxe
+    description: >-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d12 + 5 slashing damage.
+      Attack with disadvantage if it moved since the start of its previous turn.
+  - name: War Axe
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d10 +
+      5 slashing damage.'
+  - name: Battle Cry (1/day)
+    description: >-
+      Allies within 30 ft. that hear it gain 1 temporary Block and advantage on their next attack before the
+      start of the chief's next turn.
+  - name: Bolster
+    description: While holding its shield, gain 2 temporary Block until the start of its next turn.
+  ability_score_status: sourced
+  source_recovery:
+    kind: numerical profile
+    original_name: Orc War Chief
+    date: '2025-02-09'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Orc War Chief
+    date: '2025-02-09'
+    recorded_statistics:
+      ac: '18'
+      hp: '110'
+      scores:
+      - '20'
+      - '14'
+      - '18'
+      - '11'
+      - '12'
+      - '16'
+      block: '4'
+    recovered_summary: Later shield revision; source greataxe and heavy war shield.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: GPT discussion / 2025-02-09 / Orc War Chief; recovered summaries in the 2026-11-27 monster conversation
+  source_completion:
+    fields:
+    - proficiency, senses and language defaults
+    - complete action timings, save outcomes and escape procedures
+    - current Block, conditions and weapon conversion
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Recorded encounter estimate; not a Varis balance certification
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier) plus 2 from named equipment; at initiative raise remaining
+    equipment Block to at least 2, never add it repeatedly. Check +9 uses Strength with equipment proficiency
+    and Protection 2. Temporary Block is spent first and does not stack; keep the higher grant. A successful
+    Block negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Heavy war shield maps to Tower shield, breastplate to Metal breastplate. A held shield and two-handed
+    Greataxe cannot be used simultaneously: stow/release one before using the other. The sword-and-board fallback
+    uses the current one-handed Battle axe with 1d10 source-sized war-chief dice, documented below.
+  - >-
+    War Axe is an authorized one-handed fallback for the incompatible shield/Greataxe loadout; its oversized1d10die
+    is a monster-specific exception, not a new player weapon.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  - name: Greataxe weapon conversion
+    description: data/weapons.yaml / Greataxe; historical monster-only dice overrides are identified in conversion
+      notes.
+  - name: War Axe weapon conversion
+    description: data/weapons.yaml / Raiders axe; historical monster-only dice overrides are identified in
+      conversion notes.
+  saving_throws: Str +7, Con +6
+  skills: Athletics +7, Intimidation +5, Perception +4
+  bonus_actions:
+  - name: Aggressive
+    description: >-
+      Move up to its speed toward a visible hostile creature. If it closes the distance, gain 2 temporary
+      Block until the start of its next turn; temporary Block does not stack.
+  - name: Warlord's Command (recharge 5-6)
+    description: One ally within 30 ft. that hears it may spend its reaction to make one melee attack.
+  equipment:
+  - name: Metal breastplate
+    description: Block 1, Bulk 4, Slow 2, Protection 2. Included in fixed AC/speed.
+  - name: Tower shield
+    description: >-
+      Block 1, Bolster 2, Bash 1d4; +3 AC already in fixed AC while raised. Cannot be used while wielding
+      Greataxe two-handed.
+  - name: Greataxe
+    description: >-
+      two-handed; very inaccurate; DC+. Current weapon properties and listed maneuvers apply; its trained
+      loadout is included in the fixed monster statistics.
+  - name: Raiders axe
+    description: >-
+      light; versatile 2d4. Current weapon properties and listed maneuvers apply; its trained loadout is included
+      in the fixed monster statistics.
+  reactions:
+  - name: Shield Bash
+    description: >-
+      After a melee attack misses it or is Blocked while its shield is held, make a melee attack: +7 to hit,
+      reach 5 ft.; Block DC 15. Unblocked strike: 1d4 + 5 bludgeoning. On an unblocked strike, a Large or
+      smaller target makes a DC 15 Strength save or is pushed 5 ft.
+
+- name: Orc Psycho
+  group: Creature template monsters
+  encounter_theme: Orc & gnoll warbands
+  id: template-orc-psycho
+  meta: Medium humanoid, chaotic evil
+  cr: '1'
+  ac: 14 (source leather armor and strapped spiked shield)
+  hp: 30 (4d8 + 12)
+  speed: 35 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '14'
+    int: '8'
+    wis: '8'
+    cha: '10'
+  saving_throws: Str +5, Dex +5
+  skills: Athletics +5, Acrobatics +5, Intimidation +2
+  damage_vulnerabilities: fire
+  senses: darkvision 60 ft., passive Perception 9
+  languages: Common, Orc
+  traits:
+  - name: Dual-Wielding Psycho
+    description: Wields two cleavers and a strapped spiked shield using its printed custom defense profile.
+  - name: Unhinged Resilience
+    description: Being below half HP does not impose disadvantage on its Block checks.
+  - name: Blood Frenzy
+    description: Advantage on melee attacks against creatures below half their maximum HP.
+  actions:
+  - name: Multiattack
+    description: Make two attacks, choosing Meat Cleaver or Shield Slam each time.
+  - name: Meat Cleaver — Stab
+    description: >-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d6 + 3) slashing
+      damage. The target makes its Block check against this attack with disadvantage.
+  - name: Shield Slam
+    description: >-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d4 + 3) bludgeoning
+      damage. An unblocked strike prevents the target from taking reactions until the start of its next turn.
+  conversion_notes:
+  - >-
+    The source already assigns Block 3 and AC 14 to this unusual dual-cleaver, strapped-shield loadout. Keep
+    those explicit monster values rather than inferring unlisted armor proficiency or shield Block. Brutal
+    ? was an undefined optional tag; the confirmed Stab maneuver and Shield Slam effect are fully written
+    here.
+  - >-
+    Uses the current Vara Block pool/check and conditions. Damage and attached attack effects below require
+    an unblocked strike; saving-throw-only effects cannot be Blocked.
+  - >-
+    Printed source HP, AC, attacks, speeds and saves are retained except for the explicitly identified existing-rule
+    replacements. Source CR is an encounter reference, not a new balance assessment.
+  source_ref: Faila DnD 5e StyleTemplate kopija.docx / page 9
+  original_5e: |-
+    Orc Psycho
+      Medium humanoid, chaotic evil
+
+    Armor Class 14 (leather armor, spiked shield)
+    Hit Points 30 (4d8+12)
+    Speed 35ft.
+       STR        DEX         CON         INT         WIS       CHA
+      16 (+3)    16 (+3)     14 (+2)      8 (-1)      8 (-1)   10 (+0)
+
+    Saving Throws Str +5, Dex +5
+    Skills Athletics +5, Acrobatics +5, Intimidation +2
+    Damage Vulnerabilities fire
+    Senses darkvision 60 ft., passive Perception 9
+    Languages Common, Orc
+    Challenge 1 (200 XP)
+    Block. 3 (from Dexterity)
+    Dual-Wielding Psycho. This orc wields two cleavers and a
+    strapped-on spiked shield, using unorthodox attacks.
+    Unhinged Resilience. The Orc Psycho can take damage below
+    half HP without suffering disadvantage on Block checks.
+    Blood Frenzy. The Orc Psycho gains advantage on melee
+    attacks against creatures below half HP.
+
+    Actions
+    Multiattack. The Orc Psycho makes two attacks with its meat
+    cleavers or spiked shield.
+
+    Meat Cleaver (Light, Stab †, Brutal ✶). Melee Weapon
+    Attack: +5 to hit, reach 5 ft., one target.
+    Hit: 7 (1d6 + 3) slashing damage.
+    Stab (†). The target has disadvantage on its Block check
+    against this attack.
+    Shield Slam (Bash). Melee Weapon Attack: +5 to hit, reach 5
+    ft., one target.
+    Hit: 6 (1d4 + 3) bludgeoning damage. If the attack hits, the
+    target cannot take reactions until the start of its next turn.

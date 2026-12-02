@@ -1,0 +1,3489 @@
+section: monsters
+entries:
+
+- name: Blade-Tailed Drake
+  group: Chronica · Enemies/forest/night
+  encounter_theme: Dragons & their lairs
+  id: chronica-15903
+  meta: Medium dragon
+  ac: '14'
+  hp: 4d8+8
+  speed: 10 ft;fly 50 ft
+  abilities:
+    str: '12'
+    dex: '14'
+    con: '10'
+    int: '6'
+    wis: '10'
+    cha: '6'
+  actions:
+  - name: Tail
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 2d6+4 Slashing.'
+  - name: Claws
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+4 Slashing.'
+  conversion_notes:
+  - >-
+    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
+    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
+    from AC alone.
+  - >-
+    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
+    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
+    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
+    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
+  - >-
+    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
+    Recharge X–Y is a d6 roll at the start of the creature's turn.
+  - >-
+    CR 2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
+    and control effects; validate against party performance in play.
+  - >-
+    Naming-only override: generic encounter title and neutral creature references replace personal names and
+    gender labels. Original source identity and all combat statistics are retained.
+  source_ref: Chronica Tales of Custead pt.2 / Enemies/forest/night / entity 15903
+  original_5e:
+    description: >-
+      The night hunter is a malicious bat with velvet black fur, orange or red eyes and a long tail with a
+      triangular razor-sharp end. Night hunters are nocturnal when they live on the surface, where they reside
+      in large trees. In the Underdark, the are active at any time. Night hunters hunt in packs. They are
+      not above eating carrion and even attack human settlements when they are hungry. Some night hunters
+      serve as familiars for drow wizards.
+    notes: ''
+    stats:
+      '98557':
+      - '+1'
+      '98558':
+      - '+2'
+      '98559':
+      - '0'
+      '98560':
+      - '-2'
+      '98561':
+      - '0'
+      '98562':
+      - '-2'
+      '98563':
+      - 4d8+8
+      '98564':
+      - '14'
+      '98565':
+      - 10 ft;fly 50 ft
+      '98583':
+      - 10-15 pounds
+      '98582':
+      - Wingspan 7 feet
+      '98590':
+      - ''
+      '98589':
+      - ''
+      '98588':
+      - Tail
+      - '+6'
+      - 5 ft
+      - 2d6+4
+      - Slashing
+      '98587':
+      - Claws
+      - '+6'
+      - 5 ft
+      - 1d6+4
+      - Slashing
+      '98593': []
+      '98592': []
+      '98591': []
+      '98595': []
+      '98596':
+      - 'false'
+      - 'false'
+      - 'false'
+      - 'false'
+  description: >-
+    The night hunter is a malicious bat with velvet black fur, orange or red eyes and a long tail with a triangular
+    razor-sharp end. Night hunters are nocturnal when they live on the surface, where they reside in large
+    trees. In the Underdark, the are active at any time. Night hunters hunt in packs. They are not above eating
+    carrion and even attack human settlements when they are hungry. Some night hunters serve as familiars
+    for drow wizards.
+  height: Wingspan 7 feet
+  weight: 10-15 pounds
+  cr: '2'
+  type: dragon
+  size: Medium
+  ability_score_status: reconstructed
+  source_ability_scores:
+    method: reconstructed
+    profile: Compatible playable scores
+    source: Chronica Tales of Custead pt.2 / Enemies/forest/night / entity 15903
+    note: >-
+      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
+      These are playable replacements, not claims about unrecorded original scores.
+    original_modifiers:
+      str: '+1'
+      dex: '+2'
+      con: '0'
+      int: '-2'
+      wis: '0'
+      cha: '-2'
+  senses: passive Perception 10 (untrained default; special senses not recorded)
+  source_general_stats:
+    senses: >-
+      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
+      is invented.
+  languages: Not recorded
+  block: 2 pool / +2 check
+  block_rules: >-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
+    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
+    Saving-throw-only effects cannot be Blocked.
+  source_naming:
+    original_name: Dragazhar
+    generic_name: Blade-Tailed Drake
+    changed_on: '2026-11-27'
+    note: >-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
+      and mechanics are unchanged.
+
+- name: Young Cave Dragon
+  group: Setting creature conversions
+  encounter_theme: Dragons & their lairs
+  id: converted-young-cave-dragon
+  meta: Large dragon, unaligned
+  size: Large
+  type: dragon
+  alignment: unaligned
+  cr: '6'
+  ac: '17'
+  hp: '70'
+  speed: 50 ft.
+  block: 7 / +7 check
+  abilities:
+    str: '26'
+    dex: '24'
+    con: '24'
+    int: '12'
+    wis: '20'
+    cha: '10'
+  proficiency_bonus: '+3'
+  senses: blindsight 90 ft. (blind beyond), passive Perception 15
+  languages: Draconic, Deep Speech
+  traits:
+  - name: Physical Reduction
+    description: >-
+      Reduce bludgeoning, piercing and slashing damage from each source by 8 (minimum 0). This is natural
+      body protection; it grants no equipment Block.
+  actions:
+  - name: Multiattack
+    description: Makes one Bite and one Claw attack, or one Tail Lash.
+  - name: Bite
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 +
+      8 piercing damage. The target makes a DC 18 CON save; on failure takes 1d6 poison damage, on success
+      none. '
+  - name: Claw
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 +
+      8 slashing damage. '
+  - name: Tail Lash
+    description: 'Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 1d6 +
+      8 bludgeoning damage. The target makes a DC 19 STR save or falls Prone. '
+  - name: Cavern Roar (Recharge 5–6)
+    description: >-
+      Creatures within 25 ft. that can hear it make a DC 18 CON save. Failure: 2d6 + 3 sonic damage and Dazed
+      until the end of their next turn. Success: 1d6 + 3 sonic damage, no Dazed.
+  - name: Growing Darkness (1/day)
+    description: >-
+      Creates a 10-ft.-radius sphere of magical darkness centered on itself for up to 1 minute, requiring
+      concentration. A bonus action can increase the radius by 5 ft., to a maximum 20 ft. The sphere ends
+      if the dragon leaves its area. Ordinary darkvision cannot see through it, but its blindsight works.
+      Does not create a new player spell.
+  ability_score_status: reconstructed
+  source_system: Eight-attribute reference / Provided creature reference
+  source_ref: https://www.scribd.com/document/590183663#page=10
+  original_5e:
+    source_system: Eight-attribute reference / Provided creature reference
+    name: Cave Dragon, Young
+    page: 10
+    abilities:
+      Communication: 0
+      Constitution: 7
+      Cunning: 1
+      Dexterity: 7
+      Magic: 1
+      Perception: 5
+      Strength: 8
+      Willpower: 3
+    speed_yards: 16
+    other_speed: ''
+    health: 70
+    defense: 17
+    armor_rating: 8
+    challenge: No Varis CR in source
+    printed_attacks:
+    - name: Bite
+      attack_bonus: 9
+      damage: 2d6+8
+    - name: Claws
+      attack_bonus: 10
+      damage: 2d6+8
+    - name: Tail Lash
+      attack_bonus: 10
+      damage: 1d6+8
+  source_completion:
+    fields:
+    - current proficiency, saves, Block, action costs, durations and escape procedures
+    - >-
+      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
+      and provisional CR.
+    cr_status: Provisional Varis encounter estimate; not a balance certification
+  source_conversion:
+    theme: Dragons & their lairs
+    attack_profiles:
+    - name: Bite
+      ability: str
+      bonus: 11
+      block_dc: 19
+      dc_adjustment: 0
+      damage_modifier: 8
+      offset: 0
+    - name: Claw
+      ability: str
+      bonus: 11
+      block_dc: 19
+      dc_adjustment: 0
+      damage_modifier: 8
+      offset: 0
+    - name: Tail Lash
+      ability: str
+      bonus: 11
+      block_dc: 19
+      dc_adjustment: 0
+      damage_modifier: 8
+      offset: 0
+    batch: 2026-11-28-cross-system
+  block_rules: >-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
+    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
+    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  conversion_notes:
+  - >-
+    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
+    statistics remain in the source panel.
+  - >-
+    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
+    1d6 at the start of its turn while expended.
+  - >-
+    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
+    not missing published text.
+  - >-
+    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
+    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
+    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
+    automatically bypass Block.
+  replacement_sources:
+  - name: Current monster template
+    description: docs/monsters.md
+  - name: Block, equipment, conditions and rests
+    description: >-
+      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
+      data/draft-reference/progression.yaml
+  saving_throws: STR +8, DEX +7, CON +7, INT +1, WIS +5, CHA +0
+  source_ability_scores:
+    method: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+    ratings:
+      Communication: 0
+      Constitution: 7
+      Cunning: 1
+      Dexterity: 7
+      Magic: 1
+      Perception: 5
+      Strength: 8
+      Willpower: 3
+    note: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+
+- name: Crag Drake
+  group: Setting creature conversions
+  encounter_theme: Earth & crystal realms
+  id: converted-crag-drake
+  meta: Large dragon, unaligned
+  size: Large
+  type: dragon
+  alignment: unaligned
+  cr: '5'
+  ac: '16'
+  hp: '54'
+  speed: 50 ft.
+  block: 6 / +6 check
+  abilities:
+    str: '24'
+    dex: '22'
+    con: '22'
+    int: '12'
+    wis: '18'
+    cha: '10'
+  proficiency_bonus: '+3'
+  senses: passive Perception 14
+  languages: Draconic, Terran
+  traits:
+  - name: Physical Reduction
+    description: >-
+      Reduce bludgeoning, piercing and slashing damage from each source by 6 (minimum 0). This is natural
+      body protection; it grants no equipment Block.
+  actions:
+  - name: Multiattack
+    description: Makes one Bite and one Claw attack, or one Tail Lash.
+  - name: Bite
+    description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 +
+      7 piercing damage. '
+  - name: Claw
+    description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 +
+      7 slashing damage. '
+  - name: Tail Lash
+    description: 'Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 1d6 +
+      7 bludgeoning damage. A Large or smaller target makes a DC 18 STR save or falls Prone. '
+  - name: Corrosive Breath (Recharge 5–6)
+    description: >-
+      Creatures in a 20-ft. cone make a DC 17 DEX save. Failure: 3d6 + 3 acid, then 1d6 acid at the start
+      of their next turn; success: half initial damage and no ongoing damage. An action and 1 gallon of water
+      before that turn prevents the ongoing damage.
+  - name: Merge with Stone (1/day)
+    description: >-
+      Only at 15 HP or fewer while touching unworked stone: merges into its surface for up to 3 rounds, requiring
+      concentration. Heals 1d6 HP at the start of its turns and cannot attack or use breath while merged.
+      Its outlined stone patch remains visible and can be attacked at its normal AC; magical damage disrupts
+      the merge and ends the healing. A bonus action exits to an adjacent unoccupied space. It cannot travel
+      through stone while merged.
+  ability_score_status: reconstructed
+  source_system: Eight-attribute reference / Provided creature reference
+  source_ref: https://www.scribd.com/document/590183663#page=14
+  original_5e:
+    source_system: Eight-attribute reference / Provided creature reference
+    name: Crag Drake
+    page: 14
+    abilities:
+      Communication: 0
+      Constitution: 6
+      Cunning: 1
+      Dexterity: 6
+      Magic: 1
+      Perception: 4
+      Strength: 7
+      Willpower: 3
+    speed_yards: 16
+    other_speed: ''
+    health: 54
+    defense: 16
+    armor_rating: 6
+    challenge: No Varis CR in source
+    printed_attacks:
+    - name: Bite
+      attack_bonus: 8
+      damage: 2d6+7
+    - name: Claws
+      attack_bonus: 9
+      damage: 2d6+7
+    - name: Corrosive Breath
+      attack_bonus: 8
+      damage: 3d6+3
+    - name: Tail Lash
+      attack_bonus: 9
+      damage: 1d6+7
+  source_completion:
+    fields:
+    - current proficiency, saves, Block, action costs, durations and escape procedures
+    - >-
+      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
+      and provisional CR.
+    cr_status: Provisional Varis encounter estimate; not a balance certification
+  source_conversion:
+    theme: Earth & crystal realms
+    attack_profiles:
+    - name: Bite
+      ability: str
+      bonus: 10
+      block_dc: 18
+      dc_adjustment: 0
+      damage_modifier: 7
+      offset: 0
+    - name: Claw
+      ability: str
+      bonus: 10
+      block_dc: 18
+      dc_adjustment: 0
+      damage_modifier: 7
+      offset: 0
+    - name: Tail Lash
+      ability: str
+      bonus: 10
+      block_dc: 18
+      dc_adjustment: 0
+      damage_modifier: 7
+      offset: 0
+    batch: 2026-11-28-cross-system
+  block_rules: >-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
+    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
+    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  conversion_notes:
+  - >-
+    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
+    statistics remain in the source panel.
+  - >-
+    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
+    1d6 at the start of its turn while expended.
+  - >-
+    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
+    not missing published text.
+  - >-
+    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
+    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
+    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
+    automatically bypass Block.
+  replacement_sources:
+  - name: Current monster template
+    description: docs/monsters.md
+  - name: Block, equipment, conditions and rests
+    description: >-
+      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
+      data/draft-reference/progression.yaml
+  saving_throws: STR +7, DEX +6, CON +6, INT +1, WIS +4, CHA +0
+  source_ability_scores:
+    method: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+    ratings:
+      Communication: 0
+      Constitution: 6
+      Cunning: 1
+      Dexterity: 6
+      Magic: 1
+      Perception: 4
+      Strength: 7
+      Willpower: 3
+    note: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+
+- name: Ancient Steel Dragon
+  group: Steel dragons
+  encounter_theme: Dragons & their lairs
+  meta: Gargantuan dragon, typically lawful good
+  size: Gargantuan
+  type: dragon
+  alignment: typically lawful good
+  cr: '24'
+  xp: 62000
+  proficiency_bonus: '+7'
+  ac: 22 (natural armor)
+  block: 0 / +0
+  hp: 546 (28d20 + 252)
+  speed: 40 ft., climb 40 ft., fly 80 ft.
+  abilities:
+    str: '30'
+    dex: '10'
+    con: '29'
+    int: '24'
+    wis: '15'
+    cha: '23'
+  saving_throws: DEX +7, CON +16, WIS +9, CHA +13
+  skills: Perception +16, Stealth +7
+  damage_immunities: acid, poison
+  condition_immunities: Poisoned
+  senses: blindsight 30 ft., darkvision 120 ft., passive Perception 26
+  languages: Common, Draconic, Dwarvish, Elvish, Goblin, Halfling, Orc, Undercommon
+  description: |-
+    Steel dragons are curious, sociable dragons with expressive faces, blade-like wings, fine head and neck spines, and scales that brighten from blue-grey to polished steel as they age. They smell of wet metal and move with feline grace.
+
+    They spend much of their lives as humanoids, gathering knowledge, forming friendships, and supporting the fair laws of their chosen city. Libraries, colleges, inns, guildhalls and other public places can serve as their legally owned lairs. Their greatest treasure is accumulated experience and connection with other people.
+
+    A dragon may simulate a humanoid lifetime, feign its death, and return under another identity. Steel-grey hair, metallic nails, or a steel accessory often betrays its heritage. It prefers to avoid violence and uses its nonlethal poisonous breath when forced to defend its home or friends.
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      these uses do not refresh at the start of each turn.
+  - name: Limited Magic Immunity
+    description: >-
+      The dragon is unaffected and undetectable by spells of level 7 or lower unless it allows the spell to
+      affect or detect it. It has advantage on saves against other spells and magical effects. Compare the
+      current Varis spell's actual level; a self-contained ability is not automatically a spell merely because
+      its effect resembles one.
+  - name: Block and natural armor
+    description: >-
+      Block pool 0; Block check +0. Natural armor alone grants no extra Block and does not confer worn-armor
+      proficiency. If an effect grants temporary Block, use Dexterity for its check unless that effect states
+      otherwise.
+  actions:
+  - name: Multiattack
+    description: >-
+      The dragon may use Frightful Presence, then makes one Bite attack and two Claw attacks. Each attack
+      has its own attack roll and opportunity to Block.
+  - name: Bite
+    description: >-
+      Melee attack: +17 to hit; reach 5 ft.; one creature; Block DC 25. On an unblocked strike, deal 21 (2d10
+      + 10) piercing damage plus 14 (4d6) acid damage. The acid rider is part of the blockable attack.
+  - name: Claw
+    description: >-
+      Melee attack: +17 to hit; reach 5 ft.; one target; Block DC 25. On an unblocked strike, deal 17 (2d6
+      + 10) slashing damage.
+  - name: Tail
+    description: >-
+      Melee attack: +17 to hit; reach 20 ft.; one target; Block DC 25. On an unblocked strike, deal 19 (2d8
+      + 10) bludgeoning damage.
+  - name: Frightful Presence
+    description: >-
+      Each creature the dragon chooses within 120 feet that is aware of it makes a DC 21 Wisdom save. On failure,
+      it becomes Afraid for 1 minute: subtract 1d8 from its d20 rolls; while it can detect the dragon, it
+      must use movement actions at the start of its turn to move away or forfeit those actions. It repeats
+      the save at the end of each of its turns, ending the effect on success. Success or the effect ending
+      grants immunity to this dragon's Frightful Presence for 24 hours. Use the current Afraid condition,
+      including its repeated-fear escalation. This saving-throw effect cannot be Blocked.
+  - name: Breath Attack (Recharge 5-6)
+    description: >-
+      Choose acid or poison gas; both share one recharge. Acid fills a 90-foot line 10 feet wide: each creature
+      in it makes a DC 22 Dexterity save, taking 67 (15d8) acid damage on failure or half on success. Poison
+      fills a 90-foot cone: each creature in it makes a DC 22 Constitution save, taking 77 (22d6) poison damage
+      on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes
+      and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither
+      breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6,
+      regain this action. A short or long rest also restores the breath, using Varis rest durations.
+  - name: Change Shape
+    description: >-
+      The dragon takes the shape of a humanoid or beast of Large size or smaller, choosing its physical appearance.
+      A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size.
+      The form lasts until it uses this action to change again or return to its true form, drops to 0 HP,
+      or dies. Using a breath weapon or natural attack immediately ends the transformation.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn it may choose one option and
+      pay its cost. It can use only one option at a time, and regains spent legendary actions at the start
+      of its own turn. These are separate from its action, bonus action and reaction.
+  - name: Detect (1 action)
+    description: The dragon makes a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: The dragon makes one Tail attack, using its listed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each creature within 15 feet makes a DC 20 Dexterity save. On failure, it takes 15 (2d6 + 8) bludgeoning
+      damage and is knocked Prone. On success, it takes no damage and is not knocked Prone. The dragon may
+      then fly up to half its flying speed. This saving-throw area cannot be Blocked.
+  lair_actions:
+  - name: Lair initiative
+    description: >-
+      In its lair, on initiative count 20 (losing ties), the legendary dragon chooses one of the following
+      lair actions. It cannot choose the same effect in consecutive rounds.
+  - name: Drain a spell slot
+    description: >-
+      Each creature the dragon chooses in the lair makes a DC 15 Intelligence save. On failure, it expends
+      an available spell slot of its lowest unexpended level as though it had cast a spell. A creature without
+      spell slots loses none; rest dice and other non-slot resources are not spell slots. The dragon gains
+      1d4 temporary HP for every spell level drained. Apply the current temporary-HP rules; these are temporary
+      HP, not Arcane Health. This saving-throw effect cannot be Blocked.
+  - name: Falling rubble
+    description: >-
+      A piece of ceiling falls into a 10-foot area within 120 feet of the dragon. Each creature in the area
+      makes a DC 14 Dexterity save, taking 2d12 bludgeoning damage on failure, or half on success. A failure
+      by 5 or more also knocks it Prone and Pins it beneath the rubble. Pinned prevents moving or changing
+      prone/upright status but permits actions and bonus actions. It or an ally within 5 feet can use an action
+      to move the rubble and end Pinned. This saving-throw area cannot be Blocked.
+  - name: Rearrange the lair
+    description: >-
+      The dragon lowers up to 30 feet of existing wall into the floor, or raises up to 30 feet of new wall
+      from floor to ceiling. A new wall may have doors and windows or be featureless. A creature in the new
+      wall's space makes a DC 15 Dexterity save. On success, it moves into an unoccupied space on either side
+      that it chooses. On failure, it is pushed up to the ceiling and falls on a randomly chosen side. For
+      the unspecified fall damage, use the existing Basic Rules falling rule: 1d6 bludgeoning damage per 10
+      feet fallen, maximum 20d6; it lands Prone unless it avoids the falling damage. This saving-throw effect
+      cannot be Blocked.
+  regional_effects:
+  - name: Scholarly atmosphere
+    description: Creatures within 1 mile of the lair have advantage on Intelligence checks.
+  - name: Lair admiration (charm effect)
+    description: >-
+      A creature that spends more than 24 hours in the lair over a week makes a DC 15 Wisdom save. On failure,
+      it cannot speak poorly of the lair and, if it enjoyed itself there, is forthcoming with others about
+      its enjoyment. This is the source's specific charm effect, not the Varis Fascinated condition; it does
+      not impose that condition's targeting restrictions. On a successful save the creature is unaware of
+      the charm attempt.
+  - name: Sense chaotic visitors
+    description: >-
+      The dragon knows when creatures with a chaotic alignment are within 3 miles of its lair, but does not
+      learn their exact positions.
+  - name: Dragon's death
+    description: All regional effects end immediately if the dragon dies.
+  source_ref: STEEL DRAGONS.docx, pages 5-7; shared lore/lair/regional effects pages 1-5
+  conversion_notes:
+  - >-
+    Preserves the source AC, HP, attacks, damage, ranges, save DCs, immunities and age-specific Change Shape
+    limits; adds Varis Block and unblocked-strike handling. CR is the source encounter estimate, not a claim
+    of recalculated Varis balance.
+  - >-
+    Frightened is replaced with the existing Varis Afraid condition. Rubble uses the existing Pinned condition
+    instead of the undefined Restrained condition. Prone and Poisoned use the current Varis definitions.
+  - >-
+    Source per-day uses are recorded per 24 hours, consistently with the campaign conversion conventions.
+    Short rest is one day and long rest one week by default.
+  - >-
+    Lair admiration retains its printed specific charm behavior; the similar word fascinated does not import
+    the mechanically different Varis Fascinated condition.
+  - >-
+    The source Wing Attack sentence omits succeed on before its Dexterity save. Completed that procedure from
+    the existing official Adult Red Dragon Wing Attack; retained the steel source DC 20, radius 15 feet, damage
+    15 (2d6 + 8), and two-action cost rather than substituting the red dragon's numbers.
+  - >-
+    Shared lair/regional effects apply to these legendary age categories. Spell-slot drain uses actual class
+    slots and does not invent a conversion for Bard rest dice or other non-slot resources. For a class whose
+    slots hold several spell levels, apply that class's existing slot spending rules rather than assuming
+    5e independent slots.
+  - >-
+    The printed level-7 Limited Magic Immunity threshold is retained. Because the ordinary Varis spell catalog
+    ends at level 6, this makes the dragon immune to all ordinary catalog spells unless it allows them; this
+    strong source ability was not silently rebalanced.
+  replacement_sources:
+  - field: Wing Attack missing saving-throw verb
+    alternative: 'Adult Red Dragon: Wing Attack (procedure only)'
+    source: https://www.dndbeyond.com/monsters/16771-adult-red-dragon
+  - field: Rearrange the lair unspecified fall damage
+    alternative: 'Basic Rules 2014: Falling'
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring#Falling
+  original_5e: |-
+    Ancient Steel Dragon
+    Gargantuan dragon, typically lawful good
+
+
+    Armor Class - 22 (natural armor)
+    Hit Points - 546 (28d20 + 252)
+    Speed - 40 ft., climb 40 ft., fly 80 ft.
+
+
+    STR 30 (+10)
+    DEX 10 (+0)
+    CON 29 (+9)
+    INT    24 (+7)
+    WIS 15 (+2)
+    CHA 23 (+6)
+
+
+    Saves DEX +7, CON +16, WIS +9, CHA +13
+    Skills Perception +16, Stealth +7
+    Damage Immunities acid, poison
+    Condition Immunities poisoned
+    Senses blindsight 30 ft., darkvision 120 ft., passive Perception 26
+    Languages Common, Draconic, Dwarvish, Elvish, Goblin, Halfling, Orc,
+    Undercommon
+    Challenge 24 (62,000 XP)
+
+
+    Proficiency Bonus +7
+
+
+    Traits
+    Legendary Resistance (3/Day).
+    If the dragon fails a saving throw, it can choose to succeed instead.
+
+
+    Limited Magic Immunity.
+    The dragon can't be affected or detected by spells of 7th level or lower unless it wishes
+    to be. It has advantage on saving throws against all other spells and magical effects.
+
+
+    Actions
+    Multiattack.
+    The dragon can use its Frightful Presence. It then makes three attacks: one with its
+    bite and two with its claws.
+
+
+    Bite.
+    Melee Weapon Attack: +17 to hit, reach 5 ft., one creature.
+    Hit: 21 (2d10 + 10) piercing damage plus 14 (4d6) acid damage.
+
+
+    Claw.
+    Melee Weapon Attack: +17 to hit, reach 5 ft., one target.
+    Hit: 17 (2d6 + 10) slashing damage.
+
+
+    Tail.
+    Melee Weapon Attack: +17 to hit, reach 20 ft., one target.
+    Hit: 19 (2d8 + 10) bludgeoning damage.
+
+
+    Frightful Presence.
+    Each creature of the dragon’s choice that is within 120 feet of the dragon and aware
+    of it must succeed on a DC 21 Wisdom saving throw or become frightened for 1
+    minute. A creature can repeat the saving throw at the end of each of its turns, ending
+    the effect on itself on a success. If a creature’s saving throw is successful or the effect
+    ends for it, the creature is immune to the dragon’s Frightful Presence for the next 24
+    hours.
+
+
+    Breath Attack (Recharge 5-6).
+    The dragon can choose to breathe either a line of acid or a cone of poison gas. If it
+    chooses acid, it exhales acid in a 90-foot line that is 10 feet wide. Each creature in
+    that line must make a DC 22 Dexterity saving throw, taking 67 (15d8) acid damage
+    on a failed save, or half as much damage on a successful one.
+    If it chooses poison gas, it exhales poisonous gas in a 90-foot cone. Each creature
+    in that area must make a DC 22 Constitution saving throw, taking 77 (22d6) poison
+    damage on a failed save, or half as much damage on a successful one. If this
+    damage reduces the creature to 0 hit points or less they immediately stabilise and
+    awaken 1d6 hours later with 1 hit point.
+
+
+    Change Shape.
+    The dragon can change its shape to assume the form of a humanoid or beast of
+    large size or smaller with any physical traits it wishes. The transformation lasts
+    until the dragon uses this action again, either to change shape or to return to its
+    true form, or it drops to 0 hit points or dies. If the target chooses the form of a
+    beast it must choose a creature with a CR equal to or lower than the dragon’s. In
+    any alternate form the dragon retains its game statistics, though its size changes
+    to match that of its chosen form. If the dragon uses its breath weapons or any
+    natural attacks the transformation immediately ends and the dragon returns to its
+    true form.
+
+
+    Legendary Actions
+    The dragon can take 3 legendary actions, choosing from the options below. Only one
+    legendary action option can be used at a time and only at the end of another
+    creature's turn. The dragon regains spent legendary actions at the start of its turn.
+
+
+    Detect.
+    The dragon makes a Wisdom (Perception) check.
+
+
+    Tail Attack.
+    The dragon makes a tail attack.
+
+
+    Wing Attack (Costs 2 Actions).
+    The dragon beats its wings. Each creature within 15 feet of the dragon must on a DC
+    20 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked
+    prone. The dragon can then fly up to half its flying speed.
+
+- name: Adult Steel Dragon
+  group: Steel dragons
+  encounter_theme: Dragons & their lairs
+  meta: Huge dragon, typically lawful good
+  size: Huge
+  type: dragon
+  alignment: typically lawful good
+  cr: '17'
+  xp: 18000
+  proficiency_bonus: '+6'
+  ac: 19 (natural armor)
+  block: 0 / +0
+  hp: 256 (19d12 + 133)
+  speed: 40 ft., climb 40 ft., fly 80 ft.
+  abilities:
+    str: '27'
+    dex: '10'
+    con: '25'
+    int: '20'
+    wis: '13'
+    cha: '21'
+  saving_throws: DEX +6, CON +13, WIS +7, CHA +11
+  skills: Perception +13, Stealth +6
+  damage_immunities: acid, poison
+  condition_immunities: Poisoned
+  senses: blindsight 30 ft., darkvision 120 ft., passive Perception 23
+  languages: Common, Draconic, Dwarvish, Elvish, Goblin, Halfling, Orc, Undercommon
+  description: |-
+    Steel dragons are curious, sociable dragons with expressive faces, blade-like wings, fine head and neck spines, and scales that brighten from blue-grey to polished steel as they age. They smell of wet metal and move with feline grace.
+
+    They spend much of their lives as humanoids, gathering knowledge, forming friendships, and supporting the fair laws of their chosen city. Libraries, colleges, inns, guildhalls and other public places can serve as their legally owned lairs. Their greatest treasure is accumulated experience and connection with other people.
+
+    A dragon may simulate a humanoid lifetime, feign its death, and return under another identity. Steel-grey hair, metallic nails, or a steel accessory often betrays its heritage. It prefers to avoid violence and uses its nonlethal poisonous breath when forced to defend its home or friends.
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      these uses do not refresh at the start of each turn.
+  - name: Limited Magic Immunity
+    description: >-
+      The dragon is unaffected and undetectable by spells of level 6 or lower unless it allows the spell to
+      affect or detect it. It has advantage on saves against other spells and magical effects. Compare the
+      current Varis spell's actual level; a self-contained ability is not automatically a spell merely because
+      its effect resembles one.
+  - name: Block and natural armor
+    description: >-
+      Block pool 0; Block check +0. Natural armor alone grants no extra Block and does not confer worn-armor
+      proficiency. If an effect grants temporary Block, use Dexterity for its check unless that effect states
+      otherwise.
+  actions:
+  - name: Multiattack
+    description: >-
+      The dragon may use Frightful Presence, then makes one Bite attack and two Claw attacks. Each attack
+      has its own attack roll and opportunity to Block.
+  - name: Bite
+    description: >-
+      Melee attack: +14 to hit; reach 5 ft.; one creature; Block DC 22. On an unblocked strike, deal 19 (2d10
+      + 8) piercing damage plus 7 (2d6) acid damage. The acid rider is part of the blockable attack.
+  - name: Claw
+    description: >-
+      Melee attack: +14 to hit; reach 5 ft.; one target; Block DC 22. On an unblocked strike, deal 15 (2d6
+      + 8) slashing damage.
+  - name: Tail
+    description: >-
+      Melee attack: +14 to hit; reach 15 ft.; one target; Block DC 22. On an unblocked strike, deal 17 (2d8
+      + 8) bludgeoning damage.
+  - name: Frightful Presence
+    description: >-
+      Each creature the dragon chooses within 120 feet that is aware of it makes a DC 19 Wisdom save. On failure,
+      it becomes Afraid for 1 minute: subtract 1d8 from its d20 rolls; while it can detect the dragon, it
+      must use movement actions at the start of its turn to move away or forfeit those actions. It repeats
+      the save at the end of each of its turns, ending the effect on success. Success or the effect ending
+      grants immunity to this dragon's Frightful Presence for 24 hours. Use the current Afraid condition,
+      including its repeated-fear escalation. This saving-throw effect cannot be Blocked.
+  - name: Breath Attack (Recharge 5-6)
+    description: >-
+      Choose acid or poison gas; both share one recharge. Acid fills a 60-foot line 5 feet wide: each creature
+      in it makes a DC 18 Dexterity save, taking 54 (12d8) acid damage on failure or half on success. Poison
+      fills a 60-foot cone: each creature in it makes a DC 18 Constitution save, taking 56 (16d6) poison damage
+      on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes
+      and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither
+      breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6,
+      regain this action. A short or long rest also restores the breath, using Varis rest durations.
+  - name: Change Shape
+    description: >-
+      The dragon takes the shape of a humanoid or beast of Huge size or smaller, choosing its physical appearance.
+      A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size.
+      The form lasts until it uses this action to change again or return to its true form, drops to 0 HP,
+      or dies. Using a breath weapon or natural attack immediately ends the transformation.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn it may choose one option and
+      pay its cost. It can use only one option at a time, and regains spent legendary actions at the start
+      of its own turn. These are separate from its action, bonus action and reaction.
+  - name: Detect (1 action)
+    description: The dragon makes a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: The dragon makes one Tail attack, using its listed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each creature within 15 feet makes a DC 20 Dexterity save. On failure, it takes 15 (2d6 + 8) bludgeoning
+      damage and is knocked Prone. On success, it takes no damage and is not knocked Prone. The dragon may
+      then fly up to half its flying speed. This saving-throw area cannot be Blocked.
+  lair_actions:
+  - name: Lair initiative
+    description: >-
+      In its lair, on initiative count 20 (losing ties), the legendary dragon chooses one of the following
+      lair actions. It cannot choose the same effect in consecutive rounds.
+  - name: Drain a spell slot
+    description: >-
+      Each creature the dragon chooses in the lair makes a DC 15 Intelligence save. On failure, it expends
+      an available spell slot of its lowest unexpended level as though it had cast a spell. A creature without
+      spell slots loses none; rest dice and other non-slot resources are not spell slots. The dragon gains
+      1d4 temporary HP for every spell level drained. Apply the current temporary-HP rules; these are temporary
+      HP, not Arcane Health. This saving-throw effect cannot be Blocked.
+  - name: Falling rubble
+    description: >-
+      A piece of ceiling falls into a 10-foot area within 120 feet of the dragon. Each creature in the area
+      makes a DC 14 Dexterity save, taking 2d12 bludgeoning damage on failure, or half on success. A failure
+      by 5 or more also knocks it Prone and Pins it beneath the rubble. Pinned prevents moving or changing
+      prone/upright status but permits actions and bonus actions. It or an ally within 5 feet can use an action
+      to move the rubble and end Pinned. This saving-throw area cannot be Blocked.
+  - name: Rearrange the lair
+    description: >-
+      The dragon lowers up to 30 feet of existing wall into the floor, or raises up to 30 feet of new wall
+      from floor to ceiling. A new wall may have doors and windows or be featureless. A creature in the new
+      wall's space makes a DC 15 Dexterity save. On success, it moves into an unoccupied space on either side
+      that it chooses. On failure, it is pushed up to the ceiling and falls on a randomly chosen side. For
+      the unspecified fall damage, use the existing Basic Rules falling rule: 1d6 bludgeoning damage per 10
+      feet fallen, maximum 20d6; it lands Prone unless it avoids the falling damage. This saving-throw effect
+      cannot be Blocked.
+  regional_effects:
+  - name: Scholarly atmosphere
+    description: Creatures within 1 mile of the lair have advantage on Intelligence checks.
+  - name: Lair admiration (charm effect)
+    description: >-
+      A creature that spends more than 24 hours in the lair over a week makes a DC 15 Wisdom save. On failure,
+      it cannot speak poorly of the lair and, if it enjoyed itself there, is forthcoming with others about
+      its enjoyment. This is the source's specific charm effect, not the Varis Fascinated condition; it does
+      not impose that condition's targeting restrictions. On a successful save the creature is unaware of
+      the charm attempt.
+  - name: Sense chaotic visitors
+    description: >-
+      The dragon knows when creatures with a chaotic alignment are within 3 miles of its lair, but does not
+      learn their exact positions.
+  - name: Dragon's death
+    description: All regional effects end immediately if the dragon dies.
+  source_ref: STEEL DRAGONS.docx, pages 7-10; shared lore/lair/regional effects pages 1-5
+  conversion_notes:
+  - >-
+    Preserves the source AC, HP, attacks, damage, ranges, save DCs, immunities and age-specific Change Shape
+    limits; adds Varis Block and unblocked-strike handling. CR is the source encounter estimate, not a claim
+    of recalculated Varis balance.
+  - >-
+    Frightened is replaced with the existing Varis Afraid condition. Rubble uses the existing Pinned condition
+    instead of the undefined Restrained condition. Prone and Poisoned use the current Varis definitions.
+  - >-
+    Source per-day uses are recorded per 24 hours, consistently with the campaign conversion conventions.
+    Short rest is one day and long rest one week by default.
+  - >-
+    Lair admiration retains its printed specific charm behavior; the similar word fascinated does not import
+    the mechanically different Varis Fascinated condition.
+  - >-
+    The source Wing Attack sentence omits succeed on before its Dexterity save. Completed that procedure from
+    the existing official Adult Red Dragon Wing Attack; retained the steel source DC 20, radius 15 feet, damage
+    15 (2d6 + 8), and two-action cost rather than substituting the red dragon's numbers.
+  - >-
+    Shared lair/regional effects apply to these legendary age categories. Spell-slot drain uses actual class
+    slots and does not invent a conversion for Bard rest dice or other non-slot resources. For a class whose
+    slots hold several spell levels, apply that class's existing slot spending rules rather than assuming
+    5e independent slots.
+  - >-
+    The printed level-6 Limited Magic Immunity threshold is retained. Because the ordinary Varis spell catalog
+    ends at level 6, this makes the dragon immune to all ordinary catalog spells unless it allows them; this
+    strong source ability was not silently rebalanced.
+  - >-
+    Source prints CR 17 with 5,900 XP (the CR 10 value). Uses the existing official CR 17 value of 18,000
+    XP; CR itself remains 17.
+  replacement_sources:
+  - field: Wing Attack missing saving-throw verb
+    alternative: 'Adult Red Dragon: Wing Attack (procedure only)'
+    source: https://www.dndbeyond.com/monsters/16771-adult-red-dragon
+  - field: Rearrange the lair unspecified fall damage
+    alternative: 'Basic Rules 2014: Falling'
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring#Falling
+  - field: XP
+    alternative: 'Adult Red Dragon CR 17 encounter XP: 18,000'
+    source: https://www.dndbeyond.com/monsters/16771-adult-red-dragon
+  original_5e: |-
+    Adult Steel Dragon
+    Huge dragon, typically lawful good
+    Armor Class - 19 (natural armor)
+    Hit Points - 256 (19d12 + 133)
+    Speed - 40 ft., climb 40 ft., fly 80 ft.
+
+
+    STR 27 (+8)
+    DEX 10 (+0)
+    CON 25 (+7)
+    INT     20 (+5)
+    WIS 13 (+1)
+    CHA 21 (+5)
+
+
+    Saves DEX +6, CON +13, WIS +7, CHA +11
+    Skills Perception +13, Stealth +6
+    Damage Immunities acid, poison
+    Condition Immunities poisoned
+    Senses blindsight 30 ft., darkvision 120 ft., passive Perception 23
+    Languages Common, Draconic, Dwarvish, Elvish, Goblin, Halfling, Orc,
+    Undercommon
+    Challenge 17 (5,900 XP)
+
+
+    Proficiency Bonus +6
+
+
+    Traits
+    Legendary Resistance (3/Day).
+    If the dragon fails a saving throw, it can choose to succeed instead.
+
+
+    Limited Magic Immunity.
+    The dragon can't be affected or detected by spells of 6th level or lower unless it wishes
+    to be. It has advantage on saving throws against all other spells and magical effects.
+
+
+    Actions
+    Multiattack.
+    The dragon can use its Frightful Presence. It then makes three attacks: one with its
+    bite and two with its claws.
+
+
+    Bite.
+    Melee Weapon Attack: +14 to hit, reach 5 ft., one creature.
+    Hit: 19 (2d10 + 8) piercing damage plus 7 (2d6) acid damage.
+    Claw.
+    Melee Weapon Attack: +14 to hit, reach 5 ft., one target.
+    Hit: 15 (2d6 + 8) slashing damage.
+
+
+    Tail.
+    Melee Weapon Attack: +14 to hit, reach 15 ft., one target.
+    Hit: 17 (2d8 + 8) bludgeoning damage.
+
+
+    Frightful Presence.
+    Each creature of the dragon’s choice that is within 120 feet of the dragon and aware
+    of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1
+    minute. A creature can repeat the saving throw at the end of each of its turns, ending
+    the effect on itself on a success. If a creature’s saving throw is successful or the effect
+    ends for it, the creature is immune to the dragon’s Frightful Presence for the next 24
+    hours.
+
+
+    Breath Attack (Recharge 5-6).
+    The dragon can choose to breathe either a line of acid or a cone of poison gas. If it
+    chooses acid, it exhales acid in a 60-foot line that is 5 feet wide. Each creature in
+    that line must make a DC 18 Dexterity saving throw, taking 54 (12d8) acid damage
+    on a failed save, or half as much damage on a successful one.
+    If it chooses poison gas, it exhales poisonous gas in a 60-foot cone. Each creature
+    in that area must make a DC 18 Constitution saving throw, taking 56 (16d6) poison
+    damage on a failed save, or half as much damage on a successful one. If this
+    damage reduces the creature to 0 hit points or less they immediately stabilise and
+    awaken 1d6 hours later with 1 hit point.
+
+
+    Change Shape.
+    The dragon can change its shape to assume the form of a humanoid or beast of
+    Huge size or smaller with any physical traits it wishes. The transformation lasts
+    until the dragon uses this action again, either to change shape or to return to its
+    true form, or it drops to 0 hit points or dies. If the target chooses the form of a
+    beast it must choose a creature with a CR equal to or lower than the dragon’s. In
+    any alternate form the dragon retains its game statistics, though its size changes
+    to match that of its chosen form. If the dragon uses its breath weapons or any
+    natural attacks the transformation immediately ends and the dragon returns to its
+    true form.
+    Legendary Actions
+    The dragon can take 3 legendary actions, choosing from the options below. Only one
+    legendary action option can be used at a time and only at the end of another
+    creature's turn. The dragon regains spent legendary actions at the start of its turn.
+
+
+    Detect.
+    The dragon makes a Wisdom (Perception) check.
+
+
+    Tail Attack.
+    The dragon makes a tail attack.
+
+
+    Wing Attack (Costs 2 Actions).
+    The dragon beats its wings. Each creature within 15 feet of the dragon must on a DC
+    20 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked
+    prone. The dragon can then fly up to half its flying speed.
+
+- name: Young Steel Dragon
+  group: Steel dragons
+  encounter_theme: Dragons & their lairs
+  meta: Large dragon, typically lawful good
+  size: Large
+  type: dragon
+  alignment: typically lawful good
+  cr: '10'
+  xp: 5900
+  proficiency_bonus: '+4'
+  ac: 18 (natural armor)
+  block: 0 / +0
+  hp: 178 (17d10 + 85)
+  speed: 40 ft., climb 40 ft., fly 80 ft.
+  abilities:
+    str: '23'
+    dex: '10'
+    con: '21'
+    int: '16'
+    wis: '11'
+    cha: '19'
+  saving_throws: DEX +4, CON +9, WIS +4, CHA +8
+  skills: Perception +8, Stealth +4
+  damage_immunities: acid, poison
+  condition_immunities: Poisoned
+  senses: blindsight 30 ft., darkvision 120 ft., passive Perception 18
+  languages: Common, Draconic, Dwarvish, Elvish, Halfling, Orc
+  description: |-
+    Steel dragons are curious, sociable dragons with expressive faces, blade-like wings, fine head and neck spines, and scales that brighten from blue-grey to polished steel as they age. They smell of wet metal and move with feline grace.
+
+    They spend much of their lives as humanoids, gathering knowledge, forming friendships, and supporting the fair laws of their chosen city. Libraries, colleges, inns, guildhalls and other public places can serve as their legally owned lairs. Their greatest treasure is accumulated experience and connection with other people.
+
+    A dragon may simulate a humanoid lifetime, feign its death, and return under another identity. Steel-grey hair, metallic nails, or a steel accessory often betrays its heritage. It prefers to avoid violence and uses its nonlethal poisonous breath when forced to defend its home or friends.
+  traits:
+  - name: Limited Magic Immunity
+    description: >-
+      The dragon is unaffected and undetectable by spells of level 4 or lower unless it allows the spell to
+      affect or detect it. It has advantage on saves against other spells and magical effects. Compare the
+      current Varis spell's actual level; a self-contained ability is not automatically a spell merely because
+      its effect resembles one.
+  - name: Block and natural armor
+    description: >-
+      Block pool 0; Block check +0. Natural armor alone grants no extra Block and does not confer worn-armor
+      proficiency. If an effect grants temporary Block, use Dexterity for its check unless that effect states
+      otherwise.
+  actions:
+  - name: Multiattack
+    description: >-
+      The dragon makes one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: >-
+      Melee attack: +10 to hit; reach 5 ft.; one creature; Block DC 18. On an unblocked strike, deal 17 (2d10
+      + 6) piercing damage plus 3 (1d6) acid damage. The acid rider is part of the blockable attack.
+  - name: Claw
+    description: >-
+      Melee attack: +10 to hit; reach 5 ft.; one target; Block DC 18. On an unblocked strike, deal 13 (2d6
+      + 6) slashing damage.
+  - name: Breath Attack (Recharge 5-6)
+    description: >-
+      Choose acid or poison gas; both share one recharge. Acid fills a 30-foot line 5 feet wide: each creature
+      in it makes a DC 14 Dexterity save, taking 49 (11d8) acid damage on failure or half on success. Poison
+      fills a 30-foot cone: each creature in it makes a DC 14 Constitution save, taking 42 (12d6) poison damage
+      on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes
+      and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither
+      breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6,
+      regain this action. A short or long rest also restores the breath, using Varis rest durations.
+  - name: Change Shape
+    description: >-
+      The dragon takes the shape of a humanoid or beast of Large size or smaller, choosing its physical appearance.
+      A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size.
+      The form lasts until it uses this action to change again or return to its true form, drops to 0 HP,
+      or dies. Using a breath weapon or natural attack immediately ends the transformation.
+  source_ref: STEEL DRAGONS.docx, pages 10-12; shared lore/lair/regional effects pages 1-5
+  conversion_notes:
+  - >-
+    Preserves the source AC, HP, attacks, damage, ranges, save DCs, immunities and age-specific Change Shape
+    limits; adds Varis Block and unblocked-strike handling. CR is the source encounter estimate, not a claim
+    of recalculated Varis balance.
+  - >-
+    Frightened is replaced with the existing Varis Afraid condition. Rubble uses the existing Pinned condition
+    instead of the undefined Restrained condition. Prone and Poisoned use the current Varis definitions.
+  - >-
+    Source per-day uses are recorded per 24 hours, consistently with the campaign conversion conventions.
+    Short rest is one day and long rest one week by default.
+  - >-
+    Lair admiration retains its printed specific charm behavior; the similar word fascinated does not import
+    the mechanically different Varis Fascinated condition.
+  - >-
+    Source passive Perception 14 conflicts with its Perception +8. Corrected to 18 using the existing passive-check
+    rule, 10 + the Perception bonus.
+  replacement_sources:
+  - field: passive Perception
+    alternative: 'Basic Rules 2014 passive checks: 10 + skill bonus'
+    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/using-ability-scores#PassiveChecks
+  original_5e: |-
+    Young Steel Dragon
+    Large dragon, typically lawful good
+
+
+    Armor Class - 18 (natural armor)
+    Hit Points - 178 (17d10 + 85)
+    Speed - 40 ft., climb 40 ft., fly 80 ft.
+
+
+    STR 23 (+6)
+    DEX 10 (+0)
+    CON 21 (+5)
+    INT    16 (+3)
+    WIS 11 (+0)
+    CHA 19 (+4)
+
+
+    Saves DEX +4, CON +9, WIS +4, CHA +8
+    Skills Perception +8, Stealth +4
+    Damage Immunities acid, poison
+    Condition Immunities poisoned
+    Senses blindsight 30 ft., darkvision 120 ft., passive Perception 14
+    Languages Common, Draconic, Dwarvish, Elvish, Halfling, Orc
+    Challenge 10 (5,900 XP)
+
+
+    Proficiency Bonus +4
+
+
+    Traits
+    Limited Magic Immunity.
+    The dragon can't be affected or detected by spells of 4th level or lower unless it wishes
+    to be. It has advantage on saving throws against all other spells and magical effects.
+
+
+    Actions
+    Multiattack.
+    The dragon makes three attacks: one with its bite and two with its claws.
+
+
+    Bite.
+    Melee Weapon Attack: +10 to hit, reach 5 ft., one creature.
+    Hit: 17 (2d10 + 6) piercing damage plus 3 (1d6) acid damage.
+
+
+    Claw.
+    Melee Weapon Attack: +10 to hit, reach 5 ft., one target.
+    Hit: 13 (2d6 + 6) slashing damage.
+
+
+    Breath Attack (Recharge 5-6).
+    The dragon can choose to breathe either a line of acid or a cone of poison gas. If it
+    chooses acid, it exhales acid in a 30-foot line that is 5 feet wide. Each creature in
+    that line must make a DC 14 Dexterity saving throw, taking 49 (11d8) acid damage
+    on a failed save, or half as much damage on a successful one.
+    If it chooses poison gas, it exhales poisonous gas in a 30-foot cone. Each creature
+    in that area must make a DC 14 Constitution saving throw, taking 42 (12d6) poison
+    damage on a failed save, or half as much damage on a successful one. If this
+    damage reduces the creature to 0 hit points or less they immediately stabilise and
+    awaken 1d6 hours later with 1 hit point.
+
+
+    Change Shape.
+    The dragon can change its shape to assume the form of a humanoid or beast of
+    large size or smaller with any physical traits it wishes. The transformation lasts
+    until the dragon uses this action again, either to change shape or to return to its
+    true form, or it drops to 0 hit points or dies. If the target chooses the form of a
+    beast it must choose a creature with a CR equal to or lower than the dragon’s. In
+    any alternate form the dragon retains its game statistics, though its size changes
+    to match that of its chosen form. If the dragon uses its breath weapons or any
+    natural attacks the transformation immediately ends and the dragon returns to its
+    true form.
+
+- name: Steel Dragon Wyrmling
+  group: Steel dragons
+  encounter_theme: Dragons & their lairs
+  meta: Medium dragon, typically lawful good
+  size: Medium
+  type: dragon
+  alignment: typically lawful good
+  cr: '4'
+  xp: 1100
+  proficiency_bonus: '+2'
+  ac: 17 (natural armor)
+  block: 0 / +0
+  hp: 75 (10d8 + 30)
+  speed: 30 ft., climb 30 ft., fly 60 ft.
+  abilities:
+    str: '19'
+    dex: '10'
+    con: '17'
+    int: '14'
+    wis: '11'
+    cha: '15'
+  saving_throws: DEX +2, CON +5, WIS +2, CHA +4
+  skills: Perception +2, Stealth +2
+  damage_immunities: acid, poison
+  condition_immunities: Poisoned
+  senses: blindsight 10 ft., darkvision 60 ft., passive Perception 12
+  languages: Common, Draconic
+  description: |-
+    Steel dragons are curious, sociable dragons with expressive faces, blade-like wings, fine head and neck spines, and scales that brighten from blue-grey to polished steel as they age. They smell of wet metal and move with feline grace.
+
+    They spend much of their lives as humanoids, gathering knowledge, forming friendships, and supporting the fair laws of their chosen city. Libraries, colleges, inns, guildhalls and other public places can serve as their legally owned lairs. Their greatest treasure is accumulated experience and connection with other people.
+
+    A dragon may simulate a humanoid lifetime, feign its death, and return under another identity. Steel-grey hair, metallic nails, or a steel accessory often betrays its heritage. It prefers to avoid violence and uses its nonlethal poisonous breath when forced to defend its home or friends.
+  traits:
+  - name: Limited Magic Immunity
+    description: >-
+      The dragon is unaffected and undetectable by spells of level 2 or lower unless it allows the spell to
+      affect or detect it. It has advantage on saves against other spells and magical effects. Compare the
+      current Varis spell's actual level; a self-contained ability is not automatically a spell merely because
+      its effect resembles one.
+  - name: Block and natural armor
+    description: >-
+      Block pool 0; Block check +0. Natural armor alone grants no extra Block and does not confer worn-armor
+      proficiency. If an effect grants temporary Block, use Dexterity for its check unless that effect states
+      otherwise.
+  actions:
+  - name: Bite
+    description: >-
+      Melee attack: +6 to hit; reach 5 ft.; one creature; Block DC 14. On an unblocked strike, deal 9 (1d10
+      + 4) piercing damage plus 3 (1d6) acid damage. The acid rider is part of the blockable attack.
+  - name: Breath Attack (Recharge 5-6)
+    description: >-
+      Choose acid or poison gas; both share one recharge. Acid fills a 15-foot line 5 feet wide: each creature
+      in it makes a DC 11 Dexterity save, taking 22 (5d8) acid damage on failure or half on success. Poison
+      fills a 15-foot cone: each creature in it makes a DC 11 Constitution save, taking 21 (6d6) poison damage
+      on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes
+      and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither
+      breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6,
+      regain this action. A short or long rest also restores the breath, using Varis rest durations.
+  - name: Change Shape
+    description: >-
+      The dragon takes the shape of a humanoid or beast of Medium size or smaller, choosing its physical appearance.
+      A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size.
+      The form lasts until it uses this action to change again or return to its true form, drops to 0 HP,
+      or dies. Using a breath weapon or natural attack immediately ends the transformation.
+  source_ref: STEEL DRAGONS.docx, pages 12-13; shared lore/lair/regional effects pages 1-5
+  conversion_notes:
+  - >-
+    Preserves the source AC, HP, attacks, damage, ranges, save DCs, immunities and age-specific Change Shape
+    limits; adds Varis Block and unblocked-strike handling. CR is the source encounter estimate, not a claim
+    of recalculated Varis balance.
+  - >-
+    Frightened is replaced with the existing Varis Afraid condition. Rubble uses the existing Pinned condition
+    instead of the undefined Restrained condition. Prone and Poisoned use the current Varis definitions.
+  - >-
+    Source per-day uses are recorded per 24 hours, consistently with the campaign conversion conventions.
+    Short rest is one day and long rest one week by default.
+  - >-
+    Lair admiration retains its printed specific charm behavior; the similar word fascinated does not import
+    the mechanically different Varis Fascinated condition.
+  original_5e: |-
+    Steel Dragon Wyrmling
+    Medium dragon, typically lawful good
+
+
+    Armor Class - 17 (natural armor)
+    Hit Points - 75 (10d8 + 30)
+    Speed - 30 ft., climb 30 ft., fly 60 ft.
+
+
+    STR 19 (+4)
+    DEX 10 (+0)
+    CON 17 (+3)
+    INT    14 (+2)
+    WIS 11 (+0)
+    CHA 15 (+2)
+
+
+    Saves DEX +2, CON +5, WIS +2, CHA +4
+    Skills Perception +2, Stealth +2
+    Damage Immunities acid, poison
+    Condition Immunities poisoned
+    Senses blindsight 10 ft., darkvision 60 ft., passive Perception 12
+    Languages Common, Draconic
+    Challenge 4 (1,100 XP)
+
+
+    Proficiency Bonus +2
+
+
+    Traits
+    Limited Magic Immunity.
+    The dragon can't be affected or detected by spells of 2nd level or lower unless it
+    wishes to be. It has advantage on saving throws against all other spells and magical
+    effects.
+
+
+    Actions
+    Bite.
+    Melee Weapon Attack: +6 to hit, reach 5 ft., one creature.
+    Hit: 9 (1d10 + 4) piercing damage plus 3 (1d6) acid damage.
+
+
+    Breath Attack (Recharge 5-6).
+    The dragon can choose to breathe either a line of acid or a cone of poison gas. If it
+    chooses acid, it exhales acid in a 15-foot line that is 5 feet wide. Each creature in
+    that line must make a DC 11 Dexterity saving throw, taking 22 (5d8) acid damage
+    on a failed save, or half as much damage on a successful one.
+    If it chooses poison gas, it exhales poisonous gas in a 15-foot cone. Each creature
+    in that area must make a DC 11 Constitution saving throw, taking 21 (6d6) poison
+    damage on a failed save, or half as much damage on a successful one. If this
+    damage reduces the creature to 0 hit points or less they immediately stabilise and
+    awaken 1d6 hours later with 1 hit point.
+
+
+    Change Shape.
+    The dragon can change its shape to assume the form of a humanoid or beast of
+    medium size or smaller with any physical traits it wishes. The transformation
+    lasts until the dragon uses this action again, either to change shape or to return to
+    its true form, or it drops to 0 hit points or dies. If the target chooses the form of a
+    beast it must choose a creature with a CR equal to or lower than the dragon’s. In
+    any alternate form the dragon retains its game statistics, though its size changes
+    to match that of its chosen form. If the dragon uses its breath weapons or any
+    natural attacks the transformation immediately ends and the dragon returns to its
+    true form.
+
+- name: Adult Aetherium Alloy dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-aetherium-alloy-dragon
+  meta: Gargantuan dragon, neutral
+  size: Gargantuan
+  type: dragon
+  alignment: neutral
+  cr: '24'
+  ac: '22'
+  hp: '350'
+  block: 0 pool / +0 check
+  speed: 40 ft., fly 100 ft., burrow 40 ft.
+  abilities:
+    str: '30'
+    dex: '10'
+    con: '28'
+    int: '19'
+    wis: '21'
+    cha: '24'
+  status: Converted homebrew
+  description: >-
+    In combat, they use their Aether Breath and Radiation Aura to devastating effect, controlling the battlefield
+    with their magical prowess. They prefer to use their intellect and magical abilities over brute force,
+    often outmaneuvering their opponents with strategic planning.
+  source_ref: https://tarta.fandom.com/wiki/Aetherium_Alloy_dragon
+  original_5e:
+    page: Aetherium Alloy dragon
+    url: https://tarta.fandom.com/wiki/Aetherium_Alloy_dragon
+    title: Adult Aetherium Alloy dragon
+    cr: '24'
+    fields:
+      type: Gargantuan, Dragon, Neutral
+      armor_class: '22'
+      hit_points: 350 (20d20 + 140)
+      speed: 40 ft., fly 100 ft., burrow 40 ft.
+      saving_throws: Dex +6, Con +15, Wis +11, Cha +13
+      skills: Perception +16, Arcana +11, History +11
+      senses: Blindsight 120 ft., Darkvision 240 ft., passive Perception 26
+      languages: Common, Draconic, Celestial, Infernal
+      challenge_rating: 24 (62,000 XP)
+      damage_immunities: Fire, Radiant, Poison; Bludgeoning, Piercing and Slashing from Nonmagical Atacks
+      condition_immunities: Poisoned, Paralyzed
+    abilities:
+      str: '30'
+      dex: '10'
+      con: '28'
+      int: '19'
+      wis: '21'
+      cha: '24'
+    ability_rules:
+    - 'Heat Resistant: Immune to fire damage and extreme heat conditions'
+    - 'Magical Stability: Immune to spells or effect that would alter its form or enchantments'
+    - >-
+      Radiation Aura: Emits a magical aura in 30-foot radius. Creatures within the aura have disadvantage
+      on saving throws and attack rolls.
+    - >-
+      Aether Breath: Exhales a beam of shimmering, iridescent energy in a 120-foot line that is 10 feet wide.
+      Each creature in that line must make a DC 21 Dexterity saving throw, taking 20d6 radiant damage on a
+      failed save, or half as much damage on a successful one.
+    - >-
+      Magical Pulse (Legendary): The Aetherium Alloy Dragon releases a pulse of magical energy that radiates
+      outward in a 60-foot radius. Each creature in this area (excluding the dragon itself) must make a DC
+      19 Constitution saving throw. On a failed save, a creature takes 3d10 radiant damage and is slowed (as
+      per the slow spell) for 1 minute. A creature affected by this can make another Constitution saving throw
+      at the end of each of its turns to end the effect.
+    combat_lore: >-
+      In combat, they use their Aether Breath and Radiation Aura to devastating effect, controlling the battlefield
+      with their magical prowess. They prefer to use their intellect and magical abilities over brute force,
+      often outmaneuvering their opponents with strategic planning.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +7; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Printed Aether Breath and Magical Pulse damage/DC/range are preserved. Pulse uses current Hobbled for
+    the old slow-spell rider, costs 2 legendary actions and does nothing on an initial successful save. Radiation
+    Aura excludes its emitter; Heat Resistant does not duplicate fire immunity in the properties list.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 62,000
+  saving_throws: Dex +6, Con +15, Wis +11, Cha +13
+  skills: Perception +16, Arcana +11, History +11
+  damage_immunities: Fire, Radiant, Poison; Bludgeoning, Piercing and Slashing from Nonmagical Attacks
+  condition_immunities: Poisoned, Paralyzed
+  senses: Blindsight 120 ft., Darkvision 240 ft., passive Perception 26
+  languages: Common, Draconic, Celestial, Infernal
+  proficiency_bonus: '+7'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  - name: Heat Resistant
+    description: Immune to extreme heat conditions. Fire immunity is listed in Damage Immunities.
+  - name: Magical Stability
+    description: Immune to spells or effects that would alter its form or enchantments.
+  - name: Radiation Aura
+    description: Other creatures within 30 feet of the dragon have disadvantage on saving throws and attack
+      rolls.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +17 to hit, reach 15 ft., one target; Block DC 25. Unblocked strike: 3d10
+      + 10 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +17 to hit, reach 10 ft., one target; Block DC 25. Unblocked strike: 3d6 +
+      10 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 3d8 + 10 bludgeoning
+      damage.
+  - name: Aether Breath (Recharge 5-6)
+    description: >-
+      Exhale energy in a 120-foot line, 10 feet wide. Each creature in the area makes a DC 21 Dexterity save,
+      taking 20d6 radiant damage on a failure, or half as much on a success. This saving-throw-only effect
+      cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath
+      recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 15 feet makes a DC 25 Dexterity save. On a failure, it takes 3d6 + 10 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Magical Pulse (2 actions)
+    description: >-
+      Each other creature within 60 feet makes a DC 19 Constitution save. On a failure, it takes 3d10 radiant
+      damage and is Hobbled for 1 minute. An affected creature repeats the save at the end of each of its
+      turns, ending the effect on a success. On an initial success, it takes no damage and is not Hobbled.
+      This saving-throw-only effect cannot be Blocked.
+
+- name: Aetherium Alloy Dragon Sovereign
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-aurumathar
+  meta: Colossal dragon, true neutral
+  size: Colossal
+  type: dragon
+  alignment: true neutral
+  cr: '33'
+  ac: 25 (Natural Armor)
+  hp: '800'
+  block: 2 pool / +2 check
+  speed: 60 ft., fly 150 ft.
+  abilities:
+    str: '30'
+    dex: '14'
+    con: '30'
+    int: '26'
+    wis: '26'
+    cha: '28'
+  status: Converted homebrew
+  description: >-
+    In battle, Aetherium Alloy Dragon Sovereign is a force of nature, wielding the powers of Aetherium Alloy
+    to manipulate magical energies. The dragon rarely engages in physical combat, preferring to use its mastery
+    over magic to outwit and overpower adversaries.
+  source_ref: https://tarta.fandom.com/wiki/Aurumathar
+  original_5e:
+    page: Aurumathar
+    url: https://tarta.fandom.com/wiki/Aurumathar
+    title: Aurumathar
+    cr: '33'
+    fields:
+      type: Colossal, Dragon, True Neutral
+      armor_class: 25 (Natural Armor)
+      hit_points: 800 (40d20 + 400)
+      speed: 60 ft., fly 150 ft., teleport (unlimited)
+      saving_throws: Dex +10, Con +18, Wis +16, Cha +17
+      skills: Arcana +16, History +16, Perception +16, Insight +16
+      senses: Blindsight 120 ft., True Sight 240 ft., passive Perception 36
+      languages: All, telepathy 120 ft.
+      damage_immunities: All nonmagical damage; Fire, Radiant, Poison
+      condition_immunities: Charmed, Paralyzed, Petrified, Poisoned
+    abilities:
+      str: '30'
+      dex: '14'
+      con: '30'
+      int: '26'
+      wis: '26'
+      cha: '28'
+    ability_rules: []
+    combat_lore: >-
+      In battle, Aurumathar is a force of nature, wielding the powers of Aetherium Alloy to manipulate magical
+      energies. The dragon rarely engages in physical combat, preferring to use its mastery over magic to
+      outwit and overpower adversaries.
+    source_general_challenge: 33 (203,000 XP)
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +10; ordinary Block DC is attack bonus +
+    8. Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed
+    source saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew boss completion: Arcane Translocation replaces the undefined unlimited-teleport speed with a
+    visible 120-foot bonus-action teleport. Sovereign Aether Breath and Prismatic Pulse are self-contained
+    arcane powers, not access to every spell or universal magic immunity. Their numerical values are newly
+    designed for this CR-33 source profile, not recovered source rules.
+  - >-
+    Naming-only override: generic encounter title and neutral creature references replace personal names and
+    gender labels. Original source identity and all combat statistics are retained.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 203,000
+  saving_throws: Dex +10, Con +18, Wis +16, Cha +17
+  skills: Arcana +16, History +16, Perception +16, Insight +16
+  damage_immunities: All nonmagical damage; Fire, Radiant, Poison
+  condition_immunities: Charmed, Paralyzed, Petrified, Poisoned
+  senses: Blindsight 120 ft., truesight 240 ft., passive Perception 36
+  languages: All, telepathy 120 ft.
+  proficiency_bonus: '+10'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +20 to hit, reach 20 ft., one target; Block DC 28. Unblocked strike: 4d10
+      + 10 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +20 to hit, reach 15 ft., one target; Block DC 28. Unblocked strike: 4d6 +
+      10 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +20 to hit, reach 30 ft., one target; Block DC 28. Unblocked strike: 4d8 + 10 bludgeoning
+      damage.
+  - name: Sovereign Aether Breath (Recharge 5-6)
+    description: >-
+      Exhale arcane energy in a 120-foot line, 20 feet wide. Each creature in the area makes a DC 26 Dexterity
+      save, taking 28d6 radiant damage on a failure, or half as much on a success. This saving-throw-only
+      effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6,
+      this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 30 feet makes a DC 28 Dexterity save. On a failure, it takes 4d6 + 10 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Prismatic Pulse (3 actions)
+    description: >-
+      Each other creature within 60 feet makes a DC 26 Constitution save, taking 6d10 force damage and becoming
+      Hobbled for 1 minute on a failure, or taking half damage without becoming Hobbled on a success. An affected
+      creature repeats the save at the end of each of its turns, ending Hobbled on a success. This saving-throw-only
+      effect cannot be Blocked.
+  bonus_actions:
+  - name: Arcane Translocation
+    description: >-
+      Teleport up to 120 feet to an unoccupied space it can see. This uses its bonus action; it cannot teleport
+      as unrestricted movement.
+  source_naming:
+    original_name: Aurumathar
+    generic_name: Aetherium Alloy Dragon Sovereign
+    changed_on: '2026-11-27'
+    note: >-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
+      and mechanics are unchanged.
+
+- name: Adult Cerithal Stone dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-cerithal-stone-dragon
+  meta: Gargantuan dragon, true neutral
+  size: Gargantuan
+  type: dragon
+  alignment: true neutral
+  cr: '17'
+  ac: 21 (Natural Armor)
+  hp: '310'
+  block: 0 pool / +0 check
+  speed: 30 ft., climb 30 ft., fly 70 ft
+  abilities:
+    str: '27'
+    dex: '10'
+    con: '24'
+    int: '14'
+    wis: '17'
+    cha: '18'
+  status: Converted homebrew
+  description: >-
+    In combat, a Cerithal Stone Dragon uses its mastery over stone to control the battlefield. It can create
+    barriers, pitfalls, and spires of rock to challenge and confound its enemies. Its rocky breath weapon
+    is a devastating force, capable of decimating entire areas.
+  source_ref: https://tarta.fandom.com/wiki/Cerithal_Stone_dragon
+  original_5e:
+    page: Cerithal Stone dragon
+    url: https://tarta.fandom.com/wiki/Cerithal_Stone_dragon
+    title: Adult Cerithal Stone dragon
+    cr: '17'
+    fields:
+      type: Gargantuan, Dragon, True Neutral
+      armor_class: 21 (Natural Armor)
+      hit_points: 310 (23d12 + 147)
+      speed: 30 ft., climb 30 ft., fly 70 ft
+      saving_throws: Dex +5, Con +12, Wis +8, Cha +9
+      skills: Perception +13, Stealth +5
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+      languages: Common, Draconic, Terran
+      challenge_rating: 17 (18,000 XP)
+      damage_immunities: Poison
+      condition_immunities: Poisoned
+    abilities:
+      str: '27'
+      dex: '10'
+      con: '24'
+      int: '14'
+      wis: '17'
+      cha: '18'
+    ability_rules:
+    - >-
+      Difficult Terrain Creation: The Cerithal Stone Dragon can turn the ground in a 60-foot radius into difficult
+      terrain as a bonus action. The effect lasts for 1 minute.
+    - >-
+      Rocky Breath: Exhales a cone of jagged rocks in a 60-foot cone. Each creature in that area must make
+      a DC 19 Dexterity saving throw, taking 14d6 bludgeoning damage on a failed save, or half as much damage
+      on a successful one.
+    - >-
+      Stone Spike (Legendary): The Cerithal Stone Dragon uses its deep connection with the earth to cause
+      a sharp stone spike to erupt from the ground at a point it can see within 60 feet. This spike targets
+      one creature that the dragon can see at that location.bThe targeted creature must make a Dexterity saving
+      throw (DC 19). On a failed save, the creature takes 4d10 piercing damage and is restrained by the stone
+      spike. On a successful save, the creature takes half damage and is not restrained. A restrained creature
+      can use its action to make a Strength check (DC 19) on its turn to break free from the spike. After
+      the attack, the spike remains as a 5-foot-tall obstacle in the terrain, potentially providing cover
+      or hindering movement.
+    combat_lore: >-
+      In combat, a Cerithal Stone Dragon uses its mastery over stone to control the battlefield. It can create
+      barriers, pitfalls, and spires of rock to challenge and confound its enemies. Its rocky breath weapon
+      is a devastating force, capable of decimating entire areas.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +6; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Printed terrain, breath and Stone Spike numerical effects are retained; Stone Spike uses current Pinned
+    for restrained and costs 2 legendary actions. Overlapping difficult terrain does not stack.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 18,000
+  saving_throws: Dex +5, Con +12, Wis +8, Cha +9
+  skills: Perception +13, Stealth +5
+  damage_immunities: Poison
+  condition_immunities: Poisoned
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+  languages: Common, Draconic, Terran
+  proficiency_bonus: '+6'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 3d10
+      + 8 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 3d6 +
+      8 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +14 to hit, reach 20 ft., one target; Block DC 22. Unblocked strike: 3d8 + 8 bludgeoning
+      damage.
+  - name: Rocky Breath (Recharge 5-6)
+    description: >-
+      Exhale rocks in a 60-foot cone. Each creature in the area makes a DC 19 Dexterity save, taking 14d6
+      bludgeoning damage on a failure, or half as much on a success. This saving-throw-only effect cannot
+      be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 15 feet makes a DC 22 Dexterity save. On a failure, it takes 3d6 + 8 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Stone Spike (2 actions)
+    description: >-
+      A spike erupts at a point within 60 feet, targeting one creature the dragon can see there. The target
+      makes a DC 19 Dexterity save, taking 4d10 piercing damage and becoming Pinned on a failure, or taking
+      half damage without becoming Pinned on a success. A Pinned creature can use an action to make a DC 19
+      Strength check to break free. The spike remains as a 5-foot-tall obstacle that can provide cover or
+      hinder movement. This saving-throw-only effect cannot be Blocked.
+  bonus_actions:
+  - name: Difficult Terrain Creation
+    description: >-
+      Turn the ground within 60 feet into difficult terrain for 1 minute. Overlapping uses do not stack, and
+      a creature is affected only by the most recent expiry for its space.
+
+- name: Adult Dyspraxium Salt dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-dyspraxium-salt-dragon
+  meta: Huge dragon, chaotic neutral
+  size: Huge
+  type: dragon
+  alignment: chaotic neutral
+  cr: '17'
+  ac: 18 (Natural Armor)
+  hp: '229'
+  block: 2 pool / +2 check
+  speed: 30 ft., fly 70 ft., swim 40 ft.
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '23'
+    int: '16'
+    wis: '15'
+    cha: '18'
+  status: Converted homebrew
+  description: >-
+    In combat, they make use of their phasing abilities to disorient and confuse opponents. Their phasing
+    breath adds an element of unpredictability, affecting both the physical and ethereal planes. They are
+    adept at striking from unexpected angles, using their incorporeal movement to their advantage.
+  source_ref: https://tarta.fandom.com/wiki/Dyspraxium_Salt_Dragon
+  original_5e:
+    page: Dyspraxium Salt dragon
+    url: https://tarta.fandom.com/wiki/Dyspraxium_Salt_Dragon
+    title: Adult Dyspraxium Salt dragon
+    cr: '17'
+    fields:
+      type: Huge, Dragon, Chaotic Neutral
+      armor_class: 18 (Natural Armor)
+      hit_points: 229 (17d12 + 119)
+      speed: 30 ft., fly 70 ft., swim 40 ft.
+      saving_throws: Dex +7, Con +11, Wis +7, Cha +9
+      skills: Perception +12, Stealth +7
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 22
+      languages: Common, Draconic, Aquan
+      challenge_rating: 17 (18,000 XP)
+      damage_resistances: Acid, Cold
+      condition_immunities: Paralyzed, Petrified
+    abilities:
+      str: '24'
+      dex: '14'
+      con: '23'
+      int: '16'
+      wis: '15'
+      cha: '18'
+    ability_rules: []
+    combat_lore: >-
+      In combat, they make use of their phasing abilities to disorient and confuse opponents. Their phasing
+      breath adds an element of unpredictability, affecting both the physical and ethereal planes. They are
+      adept at striking from unexpected angles, using their incorporeal movement to their advantage.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +6; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew material completion: the wiki provides the theme but no numerical special powers. Breath, aura,
+    reaction and legendary-option values here are newly designed adaptations of that theme, informed by the
+    PDF's weapon/Bastion/golem examples. Those examples' bonuses are not automatically applied on top of this
+    dragon's fixed AC or attacks. Any stated daily limit is per 24 hours.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 18,000
+  saving_throws: Dex +7, Con +11, Wis +7, Cha +9
+  skills: Perception +12, Stealth +7
+  damage_resistances: Acid, Cold
+  condition_immunities: Paralyzed, Petrified
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 22
+  languages: Common, Draconic, Aquan
+  proficiency_bonus: '+6'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  - name: Phasing Movement
+    description: >-
+      Move through creatures and objects as difficult terrain. It cannot willingly end movement inside a solid
+      object. If forced to do so, it takes 5 force damage and moves to the nearest unoccupied space outside
+      it; this damage cannot be Blocked.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +13 to hit, reach 10 ft., one target; Block DC 21. Unblocked strike: 2d10
+      + 7 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +13 to hit, reach 5 ft., one target; Block DC 21. Unblocked strike: 2d6 +
+      7 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +13 to hit, reach 15 ft., one target; Block DC 21. Unblocked strike: 2d8 + 7 bludgeoning
+      damage.
+  - name: Phasing Breath (Recharge 5-6)
+    description: >-
+      Exhale ghostly salt in a 60-foot cone. Each creature in the area makes a DC 20 Constitution save, taking
+      14d6 force damage on a failure, or half as much on a success. On a failure, the creature is also Hobbled
+      until the end of its next turn. The breath can affect Ethereal creatures in the area. This saving-throw-only
+      effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6,
+      this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 21 Dexterity save. On a failure, it takes 2d6 + 7 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Ghostly Drift (1 action)
+    description: >-
+      Move up to 20 feet by flying or swimming without provoking opportunity attacks, obeying Phasing Movement's
+      restrictions.
+
+- name: Adult Erbion Essence dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-erbion-essence-dragon
+  meta: Huge dragon, lawful good
+  size: Huge
+  type: dragon
+  alignment: lawful good
+  cr: '16'
+  ac: 18 (Natural Armor)
+  hp: '225'
+  block: 1 pool / +1 check
+  speed: 30 ft., fly 60 ft.
+  abilities:
+    str: '21'
+    dex: '12'
+    con: '20'
+    int: '17'
+    wis: '18'
+    cha: '22'
+  status: Converted homebrew
+  description: >-
+    In battle, Erbion Essence Dragons focus on protecting their allies and restoring balance. They use their
+    healing breath and aura to support allies while using their physical prowess to defend against threats,
+    especially those that harm the natural world.
+  source_ref: https://tarta.fandom.com/wiki/Erbion_Essence_dragon
+  original_5e:
+    page: Erbion Essence dragon
+    url: https://tarta.fandom.com/wiki/Erbion_Essence_dragon
+    title: Adult Erbion Essence dragon
+    cr: '16'
+    fields:
+      type: Huge, Dragon, Lawful Good
+      armor_class: 18 (Natural Armor)
+      hit_points: 225 (18d12 + 90)
+      speed: 30 ft., fly 60 ft.
+      saving_throws: Dex +6, Con +10, Wis +9, Cha +11
+      skills: Perception +14, Medicine +9
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 24
+      languages: Common, Draconic, Celestial
+      challenge_rating: 16 (15,000 XP)
+      damage_immunities: Necrotic
+    abilities:
+      str: '21'
+      dex: '12'
+      con: '20'
+      int: '17'
+      wis: '18'
+      cha: '22'
+    ability_rules: []
+    combat_lore: >-
+      In battle, Erbion Essence Dragons focus on protecting their allies and restoring balance. They use their
+      healing breath and aura to support allies while using their physical prowess to defend against threats,
+      especially those that harm the natural world.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +5; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew material completion: the wiki provides the theme but no numerical special powers. Breath, aura,
+    reaction and legendary-option values here are newly designed adaptations of that theme, informed by the
+    PDF's weapon/Bastion/golem examples. Those examples' bonuses are not automatically applied on top of this
+    dragon's fixed AC or attacks. Any stated daily limit is per 24 hours.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 15,000
+  saving_throws: Dex +6, Con +10, Wis +9, Cha +11
+  skills: Perception +14, Medicine +9
+  damage_immunities: Necrotic
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 24
+  languages: Common, Draconic, Celestial
+  proficiency_bonus: '+5'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  - name: Restorative Aura
+    description: >-
+      A friendly living creature that starts its turn within 10 feet of the dragon while below half its maximum
+      HP regains 1d8 HP, up to half its maximum HP. A creature benefits only once per turn; overlapping restorative
+      auras do not stack.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d10
+      + 5 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d6 +
+      5 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 2d8 + 5 bludgeoning
+      damage.
+  - name: Healing Breath (Recharge 5-6; 3/day)
+    description: >-
+      Exhale restorative essence in a 60-foot cone. Each friendly living creature in the cone regains 6d8
+      + 6 HP. Each hostile undead creature in the cone makes a DC 18 Constitution save, taking 6d8 radiant
+      damage on a failure, or half on a success. It has three uses per 24 hours and must also recharge between
+      uses: after use, roll 1d6 at the start of each of its turns; on 5 or 6, this breath recharges. The saving-throw
+      damage cannot be Blocked.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 18 Dexterity save. On a failure, it takes 2d6 + 5 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Vital Shelter (1 action)
+    description: >-
+      One friendly living creature the dragon can see within 30 feet gains 5 temporary HP until the start
+      of the dragon's next turn. Temporary HP do not stack.
+
+- name: Adult Euralite Gem dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-euralite-gem-dragon
+  meta: Huge dragon, neutral good
+  size: Huge
+  type: dragon
+  alignment: neutral good
+  cr: '16'
+  ac: 19 (Natural Armor)
+  hp: '228'
+  block: 2 pool / +2 check
+  speed: 30 ft., fly 70 ft.
+  abilities:
+    str: '21'
+    dex: '14'
+    con: '20'
+    int: '18'
+    wis: '15'
+    cha: '20'
+  status: Converted homebrew
+  description: >-
+    In combat, they utilize their radiant breath and light burst abilities to disorient and subdue foes, preferring
+    to incapacitate rather than kill. They are strategic, using their illuminating presence to create advantages
+    on the battlefield.
+  source_ref: https://tarta.fandom.com/wiki/Euralite_Gem_dragon
+  original_5e:
+    page: Euralite Gem dragon
+    url: https://tarta.fandom.com/wiki/Euralite_Gem_dragon
+    title: Adult Euralite Gem dragon
+    cr: '16'
+    fields:
+      type: Huge, Dragon, Neutral Good
+      armor_class: 19 (Natural Armor)
+      hit_points: 228 (19d12 + 114)
+      speed: 30 ft., fly 70 ft.
+      saving_throws: Dex +7, Con +10, Wis +7, Cha +10
+      skills: Perception +12, Insight +7
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 22
+      languages: Common, Draconic
+      challenge_rating: 16 (15,000 XP)
+      damage_immunities: Radiant
+    abilities:
+      str: '21'
+      dex: '14'
+      con: '20'
+      int: '18'
+      wis: '15'
+      cha: '20'
+    ability_rules: []
+    combat_lore: >-
+      In combat, they utilize their radiant breath and light burst abilities to disorient and subdue foes,
+      preferring to incapacitate rather than kill. They are strategic, using their illuminating presence to
+      create advantages on the battlefield.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +5; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew material completion: the wiki provides the theme but no numerical special powers. Breath, aura,
+    reaction and legendary-option values here are newly designed adaptations of that theme, informed by the
+    PDF's weapon/Bastion/golem examples. Those examples' bonuses are not automatically applied on top of this
+    dragon's fixed AC or attacks. Any stated daily limit is per 24 hours.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 15,000
+  saving_throws: Dex +7, Con +10, Wis +7, Cha +10
+  skills: Perception +12, Insight +7
+  damage_immunities: Radiant
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 22
+  languages: Common, Draconic
+  proficiency_bonus: '+5'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  - name: Illuminating Presence
+    description: >-
+      The dragon emits bright light within 40 feet and dim light for another 40 feet. It can suppress or restore
+      this light at the start of its turn without an action.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d10
+      + 5 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d6 +
+      5 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 2d8 + 5 bludgeoning
+      damage.
+  - name: Radiant Breath (Recharge 5-6)
+    description: >-
+      Exhale radiant light in a 60-foot cone. Each creature in the area makes a DC 18 Constitution save, taking
+      14d6 radiant damage on a failure, or half as much on a success. On a failure, the creature is also Blinded
+      until the end of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll 1d6
+      at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 18 Dexterity save. On a failure, it takes 2d6 + 5 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Light Burst (2 actions)
+    description: >-
+      Each other creature within 15 feet makes a DC 18 Constitution save, taking 3d8 radiant damage and becoming
+      Blinded until the start of the dragon's next turn on a failure, or taking half damage without becoming
+      Blinded on a success. This saving-throw-only effect cannot be Blocked.
+
+- name: Adult Holmara Rock dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-holmara-rock-dragon
+  meta: Huge dragon, neutral
+  size: Huge
+  type: dragon
+  alignment: neutral
+  cr: '18'
+  ac: 20 (Natural Armor)
+  hp: '250'
+  block: 0 pool / +0 check
+  speed: 30 ft., climb 30 ft., fly 60 ft.
+  abilities:
+    str: '27'
+    dex: '10'
+    con: '24'
+    int: '14'
+    wis: '17'
+    cha: '16'
+  status: Converted homebrew
+  description: >-
+    In combat, they use their strength and resilience to their advantage, withstanding significant damage
+    while dealing powerful blows. Their earthquake breath can reshape the battlefield, creating difficult
+    terrain and disorienting foes.
+  source_ref: https://tarta.fandom.com/wiki/Holmara_Rock_dragon
+  original_5e:
+    page: Holmara Rock dragon
+    url: https://tarta.fandom.com/wiki/Holmara_Rock_dragon
+    title: Adult Holmara Rock dragon
+    cr: '18'
+    fields:
+      type: Huge, Dragon, Neutral
+      armor_class: 20 (Natural Armor)
+      hit_points: 250 (20d12 + 120)
+      speed: 30 ft., climb 30 ft., fly 60 ft.
+      saving_throws: Dex +5, Con +12, Wis +8, Cha +7
+      skills: Perception +13, Athletics +13
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+      languages: Common, Draconic, Terran
+      challenge_rating: 18 (20,000 XP)
+      damage_resistances: Bludgeoning, Piercing and Slashing from Nonmagical Attacks
+    abilities:
+      str: '27'
+      dex: '10'
+      con: '24'
+      int: '14'
+      wis: '17'
+      cha: '16'
+    ability_rules: []
+    combat_lore: >-
+      In combat, they use their strength and resilience to their advantage, withstanding significant damage
+      while dealing powerful blows. Their earthquake breath can reshape the battlefield, creating difficult
+      terrain and disorienting foes.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +6; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew material completion: the wiki provides the theme but no numerical special powers. Breath, aura,
+    reaction and legendary-option values here are newly designed adaptations of that theme, informed by the
+    PDF's weapon/Bastion/golem examples. Those examples' bonuses are not automatically applied on top of this
+    dragon's fixed AC or attacks. Any stated daily limit is per 24 hours.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 20,000
+  saving_throws: Dex +5, Con +12, Wis +8, Cha +7
+  skills: Perception +13, Athletics +13
+  damage_resistances: Bludgeoning, Piercing and Slashing from Nonmagical Attacks
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+  languages: Common, Draconic, Terran
+  proficiency_bonus: '+6'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  - name: Stone Anchorage
+    description: >-
+      The dragon has advantage on saving throws against being knocked Prone or moved against its will while
+      standing on earth or stone.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 2d10
+      + 8 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +14 to hit, reach 5 ft., one target; Block DC 22. Unblocked strike: 2d6 +
+      8 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 2d8 + 8 bludgeoning
+      damage.
+  - name: Earthquake Breath (Recharge 5-6)
+    description: >-
+      Exhale shattering rock in a 60-foot cone. Each creature in the area makes a DC 21 Strength save, taking
+      16d6 bludgeoning damage on a failure, or half as much on a success. On a failure, the creature also
+      falls Prone. Ground in the cone becomes difficult terrain for 1 minute; overlapping uses do not stack.
+      This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's
+      turns; on 5 or 6, this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 22 Dexterity save. On a failure, it takes 2d6 + 8 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Fault Line (2 actions)
+    description: >-
+      Create a fracture in a 60-foot line, 5 feet wide, originating at the dragon. Each creature in the line
+      makes a DC 21 Dexterity save, taking 3d8 bludgeoning damage and falling Prone on a failure, or taking
+      half damage without falling Prone on a success. This saving-throw-only effect cannot be Blocked.
+
+- name: Adult Lanthara Crystal dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-lanthara-crystal-dragon
+  meta: Huge dragon, lawful good
+  size: Huge
+  type: dragon
+  alignment: lawful good
+  cr: '14'
+  ac: 18 (Natural Armor)
+  hp: '221'
+  block: 0 pool / +0 check
+  speed: 30 ft., fly 80 ft.
+  abilities:
+    str: '21'
+    dex: '10'
+    con: '20'
+    int: '17'
+    wis: '14'
+    cha: '16'
+  status: Converted homebrew
+  description: >-
+    In combat, these dragons use their radiant breath and reflective scales to dazzling and disorientating
+    effect. They are strategic and prefer to disable or neutralize opponents rather than cause unnecessary
+    harm.
+  source_ref: https://tarta.fandom.com/wiki/Lanthara_Crystal_dragon
+  original_5e:
+    page: Lanthara Crystal dragon
+    url: https://tarta.fandom.com/wiki/Lanthara_Crystal_dragon
+    title: Adult Lanthara Crystal dragon
+    cr: '14'
+    fields:
+      type: Huge, Dragon, Lawful Good
+      armor_class: 18 (Natural Armor)
+      hit_points: 221 (17d12 + 119)
+      speed: 30 ft., fly 80 ft.
+      saving_throws: Dex +5, Con +10, Wis +7, Cha +8
+      skills: Perception +12, Arcana +8
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 22
+      languages: Common, Draconic, Celestial
+      challenge_rating: 14 (11,500 XP)
+      damage_immunities: Radiant
+    abilities:
+      str: '21'
+      dex: '10'
+      con: '20'
+      int: '17'
+      wis: '14'
+      cha: '16'
+    ability_rules: []
+    combat_lore: >-
+      In combat, these dragons use their radiant breath and reflective scales to dazzling and disorientating
+      effect. They are strategic and prefer to disable or neutralize opponents rather than cause unnecessary
+      harm.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +5; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew material completion: the wiki provides the theme but no numerical special powers. Breath, aura,
+    reaction and legendary-option values here are newly designed adaptations of that theme, informed by the
+    PDF's weapon/Bastion/golem examples. Those examples' bonuses are not automatically applied on top of this
+    dragon's fixed AC or attacks. Any stated daily limit is per 24 hours.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 11,500
+  saving_throws: Dex +5, Con +10, Wis +7, Cha +8
+  skills: Perception +12, Arcana +8
+  damage_immunities: Radiant
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 22
+  languages: Common, Draconic, Celestial
+  proficiency_bonus: '+5'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d10
+      + 5 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d6 +
+      5 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 2d8 + 5 bludgeoning
+      damage.
+  - name: Radiant Breath (Recharge 5-6)
+    description: >-
+      Exhale refracted light in a 60-foot cone. Each creature in the area makes a DC 18 Dexterity save, taking
+      12d6 radiant damage on a failure, or half as much on a success. On a failure, the creature is also Blinded
+      until the end of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll 1d6
+      at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 18 Dexterity save. On a failure, it takes 2d6 + 5 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Prismatic Flash (2 actions)
+    description: >-
+      Each other creature within 15 feet makes a DC 18 Constitution save. On a failure, it is Blinded until
+      the end of its next turn. This effect deals no damage. This saving-throw-only effect cannot be Blocked.
+  reactions:
+  - name: Crystal Reflection (3/day)
+    description: >-
+      When the dragon takes damage from a spell cast by a creature it can see within 60 feet, halve that damage
+      against the dragon. The caster then takes damage of the same type equal to the amount prevented, rounded
+      down. Reflected automatic damage cannot be Blocked and cannot itself trigger Crystal Reflection. It
+      has three uses per 24 hours.
+
+- name: Adult Neodrakite dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-neodrakite-dragon
+  meta: Huge dragon, neutral
+  size: Huge
+  type: dragon
+  alignment: neutral
+  cr: '15'
+  ac: 19 (Natural Armor)
+  hp: '230'
+  block: 2 pool / +2 check
+  speed: 40 ft., fly 80 ft.
+  abilities:
+    str: '23'
+    dex: '14'
+    con: '20'
+    int: '16'
+    wis: '15'
+    cha: '19'
+  status: Converted homebrew
+  description: >-
+    In battle, Neodrakite Dragons are strategic and calculated. They use their magnetic pull to disarm foes
+    and control the battlefield, creating zones of intense magnetic force. Their breath weapon, a concentrated
+    burst of magnetic energy, can both damage and disorient opponents.
+  source_ref: https://tarta.fandom.com/wiki/Neodrakite_dragon
+  original_5e:
+    page: Neodrakite dragon
+    url: https://tarta.fandom.com/wiki/Neodrakite_dragon
+    title: Adult Neodrakite dragon
+    cr: '15'
+    fields:
+      type: Huge, Dragon, Neutral
+      armor_class: 19 (Natural Armor)
+      hit_points: 230 (20d12 + 100)
+      speed: 40 ft., fly 80 ft.
+      saving_throws: Dex +7, Con +10, Wis +7, Cha +9
+      skills: Perception +12, Stealth +7
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 22
+      languages: Common, Draconic
+      challenge_rating: 15 (13,000 XP)
+      damage_immunities: Lightning
+    abilities:
+      str: '23'
+      dex: '14'
+      con: '20'
+      int: '16'
+      wis: '15'
+      cha: '19'
+    ability_rules:
+    - >-
+      Magnetic Field Manipulation: The Neodrakite Dragon can manipulate magnetic fields within a 60-foot radius.
+      It can use this ability to disarm metal-wielding foes (STR save DC 18) or to attract/repel metallic
+      objects.
+    - >-
+      Metal Attraction/Repulsion Breath: The dragon exhales a magnetic pulse in a 60-foot cone. Each creature
+      in that area must make a DC 18 Dexterity saving throw. On a failed save, a creature takes 12d6 lightning
+      damage and is pulled towards the dragon if it is wearing metal, or pushed away if it is not, ending
+      up prone.
+    - >-
+      Magnetic Pull (Legendary): The dragon can magically pull a creature wearing or holding metal up to 30
+      feet towards itself.
+    combat_lore: >-
+      In battle, Neodrakite Dragons are strategic and calculated. They use their magnetic pull to disarm foes
+      and control the battlefield, creating zones of intense magnetic force. Their breath weapon, a concentrated
+      burst of magnetic energy, can both damage and disorient opponents.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +5; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Printed magnetic breath damage/DC/cone are retained. Added 10-foot displacement, half damage without movement/Prone
+    on a successful save, a 60-foot sight/range limit for Magnetic Pull, and a one-item/100-pound boundary
+    for manipulation. Magnetic Pull costs 1 legendary action and retains its source no-save movement.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 13,000
+  saving_throws: Dex +7, Con +10, Wis +7, Cha +9
+  skills: Perception +12, Stealth +7
+  damage_immunities: Lightning
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 22
+  languages: Common, Draconic
+  proficiency_bonus: '+5'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d10
+      + 6 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 2d6 +
+      6 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 2d8 + 6 bludgeoning
+      damage.
+  - name: Magnetic Field Manipulation
+    description: >-
+      Choose one creature holding a metal item or one unattended nonmagical metal object weighing at most
+      100 pounds within 60 feet. A holder makes a DC 18 Strength save or drops one metal item of the dragon's
+      choice. The dragon may then move the dropped or unattended item up to 10 feet to an unoccupied location
+      within range. It cannot move an object through solid obstacles. This saving-throw-only effect cannot
+      be Blocked.
+  - name: Metal Attraction/Repulsion Breath (Recharge 5-6)
+    description: >-
+      Exhale a magnetic pulse in a 60-foot cone. Each creature in the area makes a DC 18 Dexterity save, taking
+      12d6 lightning damage on a failure, or half as much on a success. On a failure, a creature wearing metal
+      is pulled 10 feet toward the dragon; another creature is pushed 10 feet away. This movement cannot pass
+      through solid obstacles, and the creature then falls Prone. On a success, no movement or Prone is applied.
+      This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's
+      turns; on 5 or 6, this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 19 Dexterity save. On a failure, it takes 2d6 + 6 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Magnetic Pull (1 action)
+    description: >-
+      Pull one creature the dragon can see within 60 feet that is wearing or holding metal up to 30 feet toward
+      itself. The movement stops before solid obstacles and in the nearest available space; it deals no collision
+      damage. This source-specific movement has no additional save.
+
+- name: Adult Samarkium Ore dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-samarkium-ore-dragon
+  meta: Huge dragon, neutral evil
+  size: Huge
+  type: dragon
+  alignment: neutral evil
+  cr: '13'
+  ac: 18 (Natural Armor)
+  hp: '204'
+  block: 1 pool / +1 check
+  speed: 40 ft., fly 60 ft.
+  abilities:
+    str: '22'
+    dex: '12'
+    con: '21'
+    int: '15'
+    wis: '13'
+    cha: '18'
+  status: Converted homebrew
+  description: >-
+    In combat, these dragons rely heavily on their ability to manipulate toxic gases. They use their poisonous
+    breath and noxious clouds to disorient and weaken foes before engaging in physical combat with their powerful
+    tails and claws.
+  source_ref: https://tarta.fandom.com/wiki/Samarkium_Ore_dragon
+  original_5e:
+    page: Samarkium Ore dragon
+    url: https://tarta.fandom.com/wiki/Samarkium_Ore_dragon
+    title: Adult Samarkium Ore dragon
+    cr: '13'
+    fields:
+      type: Huge, Dragon, Neutral Evil
+      armor_class: 18 (Natural Armor)
+      hit_points: 204 (17d12 + 102)
+      speed: 40 ft., fly 60 ft.
+      saving_throws: Dex +6, Con +10, Wis +6, Cha +9
+      skills: Perception +11, Stealth +6
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 21
+      languages: Common, Draconic
+      challenge_rating: 13 (10,000 XP)
+      damage_immunities: Poison
+      condition_immunities: Poisoned
+    abilities:
+      str: '22'
+      dex: '12'
+      con: '21'
+      int: '15'
+      wis: '13'
+      cha: '18'
+    ability_rules: []
+    combat_lore: >-
+      In combat, these dragons rely heavily on their ability to manipulate toxic gases. They use their poisonous
+      breath and noxious clouds to disorient and weaken foes before engaging in physical combat with their
+      powerful tails and claws.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +5; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew material completion: the wiki provides the theme but no numerical special powers. Breath, aura,
+    reaction and legendary-option values here are newly designed adaptations of that theme, informed by the
+    PDF's weapon/Bastion/golem examples. Those examples' bonuses are not automatically applied on top of this
+    dragon's fixed AC or attacks. Any stated daily limit is per 24 hours.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 10,000
+  saving_throws: Dex +6, Con +10, Wis +6, Cha +9
+  skills: Perception +11, Stealth +6
+  damage_immunities: Poison
+  condition_immunities: Poisoned
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 21
+  languages: Common, Draconic
+  proficiency_bonus: '+5'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d10
+      + 6 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 2d6 +
+      6 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 2d8 + 6 bludgeoning
+      damage.
+  - name: Poison Breath (Recharge 5-6)
+    description: >-
+      Exhale toxic gas in a 60-foot cone. Each creature in the area makes a DC 18 Constitution save, taking
+      13d6 poison damage on a failure, or half as much on a success. On a failure, the creature is also Poisoned
+      for 1 minute. It repeats the save at the end of each of its turns, ending Poisoned on a success. This
+      saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's
+      turns; on 5 or 6, this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 19 Dexterity save. On a failure, it takes 2d6 + 6 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Miasma Pulse (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 18 Constitution save, taking 2d6 poison damage and becoming
+      Poisoned until the start of the dragon's next turn on a failure, or taking half damage without becoming
+      Poisoned on a success. This saving-throw-only effect cannot be Blocked.
+  bonus_actions:
+  - name: Noxious Cloud (shares breath recharge)
+    description: >-
+      If Poison Breath is charged, expend that charge to create a 20-foot-radius sphere of toxic gas centered
+      on a point it can see within 60 feet. The cloud lasts for 1 minute and is heavily obscured; a new cloud
+      ends its previous one. A creature that starts its turn in the cloud makes a DC 18 Constitution save,
+      taking 2d6 poison damage and becoming Poisoned until the end of that turn on a failure, or taking no
+      damage and not becoming Poisoned on a success. This saving-throw damage cannot be Blocked. The shared
+      breath charge recovers on a 5 or 6 on the start-of-turn d6 roll.
+
+- name: Adult Terbithal Resin dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-terbithal-resin-dragon
+  meta: Huge dragon, neutral good
+  size: Huge
+  type: dragon
+  alignment: neutral good
+  cr: '19'
+  ac: 20 (Natural Armor)
+  hp: '264'
+  block: 1 pool / +1 check
+  speed: 30 ft., fly 80 ft.
+  abilities:
+    str: '26'
+    dex: '12'
+    con: '25'
+    int: '18'
+    wis: '16'
+    cha: '20'
+  status: Converted homebrew
+  description: >-
+    In combat, they use their blinding breath to disorient and neutralize threats rather than to harm. They
+    are strategic, using their abilities to protect the forest and its denizens, and only engage in direct
+    combat as a last resort.
+  source_ref: https://tarta.fandom.com/wiki/Terbithal_Resin_dragon
+  original_5e:
+    page: Terbithal Resin dragon
+    url: https://tarta.fandom.com/wiki/Terbithal_Resin_dragon
+    title: Adult Terbithal Resin dragon
+    cr: '19'
+    fields:
+      type: Huge, Dragon, Neutral Good
+      armor_class: 20 (Natural Armor)
+      hit_points: 264 (23d12 +115)
+      speed: 30 ft., fly 80 ft.
+      saving_throws: Dex +6, Con +12, Wis +8, Cha +10
+      skills: Perception +13, Nature +9
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+      languages: Common, Draconic, Sylvan
+      challenge_rating: 19 (22,000 XP)
+      damage_immunities: Radiant
+      condition_immunities: Blinded, Deafened
+    abilities:
+      str: '26'
+      dex: '12'
+      con: '25'
+      int: '18'
+      wis: '16'
+      cha: '20'
+    ability_rules: []
+    combat_lore: >-
+      In combat, they use their blinding breath to disorient and neutralize threats rather than to harm. They
+      are strategic, using their abilities to protect the forest and its denizens, and only engage in direct
+      combat as a last resort.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +6; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew material completion: the wiki provides the theme but no numerical special powers. Breath, aura,
+    reaction and legendary-option values here are newly designed adaptations of that theme, informed by the
+    PDF's weapon/Bastion/golem examples. Those examples' bonuses are not automatically applied on top of this
+    dragon's fixed AC or attacks. Any stated daily limit is per 24 hours.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 22,000
+  saving_throws: Dex +6, Con +12, Wis +8, Cha +10
+  skills: Perception +13, Nature +9
+  damage_immunities: Radiant
+  condition_immunities: Blinded, Deafened
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+  languages: Common, Draconic, Sylvan
+  proficiency_bonus: '+6'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 2d10
+      + 8 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +14 to hit, reach 5 ft., one target; Block DC 22. Unblocked strike: 2d6 +
+      8 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 2d8 + 8 bludgeoning
+      damage.
+  - name: Blinding Breath (Recharge 5-6)
+    description: >-
+      Exhale luminous resin in a 60-foot cone. Each creature in the area makes a DC 21 Constitution save,
+      taking 14d6 radiant damage on a failure, or half as much on a success. On a failure, the creature is
+      also Blinded until the end of its next turn. This saving-throw-only effect cannot be Blocked. After
+      use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
+  - name: Amber Restraint (shares breath recharge)
+    description: >-
+      If Blinding Breath is charged, expend that charge to coat a 20-foot square of ground it can see within
+      60 feet in sticky resin for 1 minute; a new square ends its previous one. The area is difficult terrain.
+      Each creature on the ground in the square when it appears makes a DC 21 Dexterity save, becoming Pinned
+      on a failure. A Pinned creature can use an action to make a DC 21 Strength check, ending Pinned on a
+      success; the condition also ends when the resin disappears. A creature entering the square later is
+      affected by difficult terrain but is not automatically Pinned. The shared breath charge recovers on
+      a 5 or 6 on the start-of-turn d6 roll. This effect deals no damage and cannot be Blocked.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 22 Dexterity save. On a failure, it takes 2d6 + 8 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Resin Veil (2 actions)
+    description: >-
+      One creature the dragon can see within 60 feet makes a DC 21 Constitution save, becoming Blinded until
+      the end of its next turn on a failure. This effect deals no damage. This saving-throw-only effect cannot
+      be Blocked.
+
+- name: Adult Thulmara Dust dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-thulmara-dust-dragon
+  meta: Huge dragon, chaotic neutral
+  size: Huge
+  type: dragon
+  alignment: chaotic neutral
+  cr: '16'
+  ac: 19 (Natural Armor)
+  hp: '237'
+  block: 2 pool / +2 check
+  speed: 40 ft., fly 80 ft.
+  abilities:
+    str: '23'
+    dex: '14'
+    con: '22'
+    int: '15'
+    wis: '13'
+    cha: '17'
+  status: Converted homebrew
+  description: >-
+    In battle, they use their chilling aura and frost breath to dominate the battlefield, creating zones of
+    extreme cold. They are adept at using the icy terrain to their advantage, striking swiftly and then fading
+    back into the blizzard.
+  source_ref: https://tarta.fandom.com/wiki/Thulmara_Dust_dragon
+  original_5e:
+    page: Thulmara Dust dragon
+    url: https://tarta.fandom.com/wiki/Thulmara_Dust_dragon
+    title: Adult Thulmara Dust dragon
+    cr: '16'
+    fields:
+      type: Huge, Dragon, Chaotic Neutral
+      armor_class: 19 (Natural Armor)
+      hit_points: 237 (19d12 + 114)
+      speed: 40 ft., fly 80 ft.
+      saving_throws: Dex +7, Con +11, Wis +6, Cha +8
+      skills: Perception +11, Stealth +7
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 21
+      languages: Common, Draconic, Giant
+      challenge_rating: 16 (15,000 XP)
+      damage_immunities: Cold
+    abilities:
+      str: '23'
+      dex: '14'
+      con: '22'
+      int: '15'
+      wis: '13'
+      cha: '17'
+    ability_rules: []
+    combat_lore: >-
+      In battle, they use their chilling aura and frost breath to dominate the battlefield, creating zones
+      of extreme cold. They are adept at using the icy terrain to their advantage, striking swiftly and then
+      fading back into the blizzard.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +5; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Homebrew material completion: the wiki provides the theme but no numerical special powers. Breath, aura,
+    reaction and legendary-option values here are newly designed adaptations of that theme, informed by the
+    PDF's weapon/Bastion/golem examples. Those examples' bonuses are not automatically applied on top of this
+    dragon's fixed AC or attacks. Any stated daily limit is per 24 hours.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 15,000
+  saving_throws: Dex +7, Con +11, Wis +6, Cha +8
+  skills: Perception +11, Stealth +7
+  damage_immunities: Cold
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 21
+  languages: Common, Draconic, Giant
+  proficiency_bonus: '+5'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  - name: Chilling Aura
+    description: >-
+      A hostile creature that starts its turn within 10 feet of the dragon makes a DC 19 Constitution save.
+      On a failure, its movement speed is reduced by 10 feet until the start of its next turn. This speed
+      reduction does not stack with Rime Pulse.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d10
+      + 6 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 2d6 +
+      6 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 2d8 + 6 bludgeoning
+      damage.
+  - name: Frost Breath (Recharge 5-6)
+    description: >-
+      Exhale icy dust in a 60-foot cone. Each creature in the area makes a DC 19 Constitution save, taking
+      14d6 cold damage on a failure, or half as much on a success. On a failure, the creature is also Hobbled
+      until the end of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll 1d6
+      at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 19 Dexterity save. On a failure, it takes 2d6 + 6 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Rime Pulse (2 actions)
+    description: >-
+      One creature the dragon can see within 30 feet makes a DC 19 Constitution save, taking 4d6 cold damage
+      and having its movement speed reduced by 10 feet until the end of its next turn on a failure, or taking
+      half damage without the speed reduction on a success. This speed reduction does not stack with Chilling
+      Aura. This saving-throw-only effect cannot be Blocked.
+
+- name: Adult Ytriun Metal dragon
+  group: Tarta wiki - Mythos dragons
+  encounter_theme: Dragons & their lairs
+  id: tarta-adult-ytriun-metal-dragon
+  meta: Huge dragon, true neutral
+  size: Huge
+  type: dragon
+  alignment: true neutral
+  cr: '17'
+  ac: 19 (Natural Armor)
+  hp: '243'
+  block: 0 pool / +0 check
+  speed: 40 ft., fly 70 ft.
+  abilities:
+    str: '25'
+    dex: '10'
+    con: '23'
+    int: '16'
+    wis: '14'
+    cha: '19'
+  status: Converted homebrew
+  description: >-
+    In combat, Ytriun Metal Dragons use their heat aura and fire breath to control the battlefield, creating
+    zones of searing heat. They are formidable in close combat, using their strength and the intense heat
+    they radiate to overpower enemies.
+  source_ref: https://tarta.fandom.com/wiki/Ytriun_Metal_dragon
+  original_5e:
+    page: Ytriun Metal dragon
+    url: https://tarta.fandom.com/wiki/Ytriun_Metal_dragon
+    title: Adult Ytriun Metal dragon
+    cr: '17'
+    fields:
+      type: Huge, Dragon, True Neutral
+      armor_class: 19 (Natural Armor)
+      hit_points: 243 (18d12 + 108)
+      speed: 40 ft., fly 70 ft.
+      saving_throws: Dex +6, Con +12, Wis +8, Cha +10
+      skills: Perception +13, Stealth +6
+      senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+      languages: Common, Draconic, Forge Cant
+      challenge_rating: 17 (18,000 XP)
+      damage_immunities: Fire
+    abilities:
+      str: '25'
+      dex: '10'
+      con: '23'
+      int: '16'
+      wis: '14'
+      cha: '19'
+    ability_rules:
+    - 'Heat Aura: Any creature that starts its turn within 10 feet of the dragon takes 2d6 fire damage.'
+    - >-
+      Fire Breath: Exhales fire in a 60-foot cone. Each creature in that area must make a DC 19 Dexterity
+      saving throw, taking 13d6 fire damage on a failed save, or half as much damage on a successful one.
+    - >-
+      Molten Metal Surge (Legendary): The Ytriun Metal Dragon channels its fiery essence into the metallic
+      components of its body, causing them to superheat and become molten. With a roar, the dragon then sends
+      a surge of molten metal towards a target or area it can see within 60 feet. The dragon chooses either
+      one creature or a 10-foot-radius area within range. If a creature is targeted, it must make a Dexterity
+      saving throw (DC 19). On a failed save, the creature takes 4d10 fire damage and is coated in molten
+      metal. While coated, the creature takes an additional 2d10 fire damage at the start of each of its turns.
+      The molten metal hardens and falls off after 1 minute or can be removed early by taking an action to
+      scrape it off or douse it in water. If an area is targeted, the molten metal creates a hazardous terrain
+      in a 10-foot radius. Any creature that enters the area or starts its turn there takes 2d10 fire damage.
+    combat_lore: >-
+      In combat, Ytriun Metal Dragons use their heat aura and fire breath to control the battlefield, creating
+      zones of searing heat. They are formidable in close combat, using their strength and the intense heat
+      they radiate to overpower enemies.
+  conversion_notes:
+  - >-
+    Imported from the rendered Tarta wiki pages on 2026-11-24. Source attribution: CC-BY-SA unless otherwise
+    noted on the source page.
+  - >-
+    Source AC, printed fixed HP, saves, six abilities and CR are retained. Inconsistent source HP dice formulas
+    remain in Original source statblock rather than being displayed as an alternative HP total.
+  - >-
+    Current Dexterity-derived Block pool/check applies. Natural armor does not grant equipment proficiency
+    or extra Block. Ordinary attack damage and riders require an unblocked strike; saving-throw-only and automatic
+    damage cannot be Blocked.
+  - >-
+    These are completed homebrew combat profiles, not claims that the omitted original wiki rules were recovered.
+    Source CR is an encounter reference and needs playtesting after conversion. No unprinted age variants
+    are generated.
+  - >-
+    Homebrew completion: one Bite and two Claws, separate Tail, three legendary actions, Detect/Tail/Wing
+    costs, and 3/day Legendary Resistance follow data/monsters/template.yaml / Adult Red Dragon and data/monsters/steel-dragons.yaml.
+    Attack bonus uses printed Strength modifier plus proficiency +6; ordinary Block DC is attack bonus + 8.
+    Huge attacks use 2 dice, Gargantuan 3 and Colossal 4, an explicit size scaling completion. Printed source
+    saves, AC and ability scores remain fixed.
+  - >-
+    Printed Heat Aura, Fire Breath and Molten Metal Surge damage/DC/range are retained. Surge costs 3 legendary
+    actions, deals no effect to a creature that succeeds on its save, and creates hazardous terrain for 1
+    minute with once-per-turn damage. An adjacent ally may help remove a coating.
+  replacement_sources:
+  - name: Converted dragon action framework
+    source: data/monsters/template.yaml / Adult Red Dragon; data/monsters/steel-dragons.yaml
+  - name: Material themes
+    source: draft2.pdf / PDF pages 28 and 62; docs/tarta-homebrewery-summon-audit.md
+  xp: 18,000
+  saving_throws: Dex +6, Con +12, Wis +8, Cha +10
+  skills: Perception +13, Stealth +6
+  damage_immunities: Fire
+  senses: Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+  languages: Common, Draconic, Forge Cant
+  proficiency_bonus: '+6'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours;
+      uses do not refresh each turn.
+  - name: Heat Aura
+    description: >-
+      A creature that starts its turn within 10 feet of the dragon takes 2d6 fire damage. This automatic damage
+      cannot be Blocked.
+  actions:
+  - name: Multiattack
+    description: Make one Bite attack and two Claw attacks. Each attack has its own attack roll and opportunity
+      to Block.
+  - name: Bite
+    description: 'Melee attack: +13 to hit, reach 10 ft., one target; Block DC 21. Unblocked strike: 2d10
+      + 7 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +13 to hit, reach 5 ft., one target; Block DC 21. Unblocked strike: 2d6 +
+      7 slashing damage.'
+  - name: Tail
+    description: >-
+      Melee attack: +13 to hit, reach 15 ft., one target; Block DC 21. Unblocked strike: 2d8 + 7 bludgeoning
+      damage.
+  - name: Fire Breath (Recharge 5-6)
+    description: >-
+      Exhale fire in a 60-foot cone. Each creature in the area makes a DC 19 Dexterity save, taking 13d6 fire
+      damage on a failure, or half as much on a success. This saving-throw-only effect cannot be Blocked.
+      After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
+  legendary_actions:
+  - name: Legendary action pool
+    description: >-
+      The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option
+      and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start
+      of its own turn. These do not consume its action, bonus action or reaction.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike
+      damage.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each other creature within 10 feet makes a DC 21 Dexterity save. On a failure, it takes 2d6 + 7 bludgeoning
+      damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then
+      fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
+  - name: Molten Metal Surge (3 actions)
+    description: >-
+      Choose one creature or a 10-foot-radius area the dragon can see within 60 feet. A targeted creature
+      makes a DC 19 Dexterity save. On a failure, it takes 4d10 fire damage and is coated in molten metal,
+      taking another 2d10 fire damage at the start of each of its turns. On a success, it takes no damage
+      and is not coated. The coating falls off after 1 minute; the creature or an adjacent ally can use an
+      action to scrape it off or douse it in water to end it early. If an area is targeted instead, it is
+      hazardous for 1 minute; a creature entering it for the first time on a turn or starting its turn there
+      takes 2d10 fire damage, at most once per turn. A new hazardous area ends the dragon's previous one.
+      This saving-throw-only and automatic damage cannot be Blocked.
+
+- name: Adult Red Dragon
+  group: Creature template monsters
+  encounter_theme: Dragons & their lairs
+  id: template-adult-red-dragon
+  meta: Huge dragon, chaotic evil
+  cr: '17'
+  ac: 19 (natural armor)
+  hp: 256 (19d12 + 133)
+  speed: 40 ft., climb 40 ft., fly 80 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '27'
+    dex: '10'
+    con: '25'
+    int: '16'
+    wis: '13'
+    cha: '21'
+  saving_throws: Dex +6, Con +13, Wis +7, Cha +11
+  skills: Perception +13, Stealth +6
+  damage_immunities: fire
+  senses: blindsight 60 ft., darkvision 120 ft., passive Perception 23
+  languages: Common, Draconic
+  proficiency_bonus: '+6'
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: >-
+      When the dragon fails a saving throw, it may choose to succeed instead. Uses recover per day, not per
+      long rest.
+  - name: Legendary action budget
+    description: >-
+      Three legendary actions each round, recovered at the start of its turn. Spend only one option at a time,
+      at the end of another creature's turn.
+  actions:
+  - name: Multiattack
+    description: Use Frightful Presence, then make one Bite and two Claw attacks.
+  - name: Bite
+    description: >-
+      Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 19 (2d10 + 8) piercing
+      plus 7 (2d6) fire damage.
+  - name: Claw
+    description: >-
+      Melee attack: +14 to hit, reach 5 ft., one target; Block DC 22. Unblocked strike: 15 (2d6 + 8) slashing
+      damage.
+  - name: Tail
+    description: >-
+      Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 17 (2d8 + 8) bludgeoning
+      damage.
+  - name: Frightful Presence
+    description: >-
+      Each chosen creature within 120 ft. that is aware of the dragon makes a DC 19 Wisdom save. Failure applies
+      Afraid for 1 minute. Repeat the save at the end of each affected turn; success ends the effect. A successful
+      save or ending the effect grants immunity to this dragon's presence for 24 hours.
+  - name: Fire Breath (recharge 5–6)
+    description: >-
+      60 ft. cone; DC 21 Dexterity save. Failure: 63 (18d6) fire damage; success: half. This saving-throw-only
+      damage cannot be Blocked. At the start of each turn while expended, roll 1d6; recharge on 5 or 6.
+  legendary_actions:
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Tail Attack (1 action)
+    description: Make one Tail attack.
+  - name: Wing Attack (2 actions)
+    description: >-
+      Each creature within 10 ft. makes a DC 22 Dexterity save. Failure: 15 (2d6 + 8) bludgeoning damage and
+      Prone. The dragon may then fly up to half its flying speed. Saving-throw-only damage cannot be Blocked.
+  replacement_sources:
+  - name: Frightful Presence completion
+    description: 'D&D Beyond / Basic Rules (2014), Adult Red Dragon: https://www.dndbeyond.com/monsters/16771-adult-red-dragon'
+  conversion_notes:
+  - >-
+    The example red dragon is a playable compendium entry. Its truncated Frightful Presence was completed
+    using the matching 2014 monster. The current Afraid condition replaces legacy frightened. Natural armor
+    grants no unprinted Block or armor proficiency.
+  - >-
+    Uses the current Vara Block pool/check and conditions. Damage and attached attack effects below require
+    an unblocked strike; saving-throw-only effects cannot be Blocked.
+  - >-
+    Printed source HP, AC, attacks, speeds and saves are retained except for the explicitly identified existing-rule
+    replacements. Source CR is an encounter reference, not a new balance assessment.
+  source_ref: Faila DnD 5e StyleTemplate kopija.docx / page 5
+  original_5e: |-
+    Adult Red Dragon
+
+
+          Huge dragon, chaotic evil
+
+        Armor Class 19 (natural armor)
+
+
+        Hit Points 256 (19d12 + 133)
+        Speed 40ft., climb 40ft., fly 80ft.
+           STR        DEX         CON          INT         WIS         CHA
+          27 (+8)    10 (+0)     25 (+7)      16 (+3)     13 (+1)     21 (+5)
+
+
+        Saving Throws Dex +6, Con +13, Wis +7, Cha +11
+
+        Skills Perception +13, Stealth +6
+        Damage Immunities fire
+    ,   Senses blindsight 60 ft., darkvision 120 ft., passive Perception 23
+        Languages Common, Draconic
+        Challenge 17 (18,000 XP)
+
+        Legendary Resistance (3/Day). If the dragon fails a saving
+        throw, it can choose to succeed instead.
+
+        Actions
+        Multiattack. The dragon can use its Frightful Presence. It then
+        makes three attacks: one with its bite and two with its claws.
+        Bite. Melee Weapon Attack: +14 to hit, reach 10 ft., one
+        target. Hit: 19 (2d10 + 8) piercing damage plus 7 (2d6) fire
+
+        damage.
+
+        Claw. Melee Weapon Attack: +14 to hit, reach 5 ft., one
+        target. Hit: 15 (2d6 + 8) slashing damage.
+        Tail. Melee Weapon Attack: +14 to hit, reach 15 ft., one
+        target. Hit: 17 (2d8 + 8) bludgeoning damage.
+
+        Frightful Presence. Each creature...
+
+        Fire Breath (Recharge 5–6). The dragon exhales fire in a 60-
+        foot cone. Each creature in that area must make a DC 21
+        Dexterity saving throw, taking 63 (18d6) fire damage on a
+        failed save, or half as much damage on a successful one.
+
+        Legendary Actions
+        The dragon can take 3 legendary actions, choosing from the
+        options below. Only one legendary action can be used at a
+        time and only at the end of another creature's turn. The
+        dragon regains spent legendary actions at the start of its turn.
+
+        Detect. The dragon makes a Wisdom (Perception) check.
+        Tail Attack. The dragon makes a tail attack.
+        Wing Attack (Costs 2 Actions). The dragon beats its wings.
+        Each creature within 10 feet of the dragon must succeed on a
+        DC 22 Dexterity saving throw or take 15 (2d6 + 8)
+        bludgeoning damage and be knocked prone. The dragon can
+        then fly up to half its flying speed.
+
+
+
+
+                                                                                5

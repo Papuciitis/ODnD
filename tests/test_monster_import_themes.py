@@ -2,7 +2,6 @@
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 
 import yaml
 
@@ -14,24 +13,23 @@ from test_monsters import workbook_bytes
 
 class MonsterImportThemeTests(unittest.TestCase):
     def test_tarta_regeneration_retains_nested_rule_metadata(self):
-        canonical = yaml.safe_load(tarta.OUTPUT.read_text(encoding='utf-8'))
-        identity = canonical['entries'][0]['id']
+        archived = yaml.safe_load(tarta.ARCHIVED.read_text(encoding='utf-8'))
+        identity = archived['entries'][0]['id']
         with tempfile.TemporaryDirectory() as directory:
             existing = Path(directory) / 'nested-dragons.yaml'
             existing.write_text(yaml.safe_dump({'section': 'monsters', 'entries': [
                 {'name': 'Locally renamed dragon', 'group': 'Local dragons', 'details': {
                     'id': identity, 'encounter_theme': 'Nested glass markets',
                     'hp': '999999'}}]}), encoding='utf-8')
-            with patch.object(tarta, 'OUTPUT', existing):
-                document = tarta.build()
+            document = tarta.build(themes_from=existing)
             entry = next(row for row in document['entries'] if row['id'] == identity)
             self.assertEqual(entry.get('encounter_theme'), 'Nested glass markets')
             self.assertNotEqual(entry['hp'], '999999')
             self.assertNotEqual(entry['group'], 'Local dragons')
 
     def test_tarta_regeneration_retains_metadata_from_a_root_collection_list(self):
-        canonical = yaml.safe_load(tarta.OUTPUT.read_text(encoding='utf-8'))
-        identity = canonical['entries'][0]['id']
+        archived = yaml.safe_load(tarta.ARCHIVED.read_text(encoding='utf-8'))
+        identity = archived['entries'][0]['id']
         with tempfile.TemporaryDirectory() as directory:
             existing = Path(directory) / 'mixed-collections.yaml'
             existing.write_text(yaml.safe_dump([
@@ -40,8 +38,7 @@ class MonsterImportThemeTests(unittest.TestCase):
                     {'name': 'Local dragon', 'id': identity,
                      'encounter_theme': 'Root list markets', 'hp': '999999'},
                     {'name': 'Local creature note', 'details': 'No stable metadata to retain.'}]}]), encoding='utf-8')
-            with patch.object(tarta, 'OUTPUT', existing):
-                document = tarta.build()
+            document = tarta.build(themes_from=existing)
             entry = next(row for row in document['entries'] if row['id'] == identity)
             self.assertEqual(entry.get('encounter_theme'), 'Root list markets')
             self.assertNotEqual(entry['hp'], '999999')
@@ -50,8 +47,7 @@ class MonsterImportThemeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             existing = Path(directory) / 'empty-dragons.yaml'
             existing.write_text('section: monsters\nentries: []\n', encoding='utf-8')
-            with patch.object(tarta, 'OUTPUT', existing):
-                document = tarta.build()
+            document = tarta.build(themes_from=existing)
             self.assertEqual(len(document['entries']), 13)
             self.assertTrue(all('encounter_theme' not in row for row in document['entries']))
 
@@ -61,20 +57,18 @@ class MonsterImportThemeTests(unittest.TestCase):
             existing.write_text(yaml.safe_dump({'section': 'monsters', 'entries': [
                 {'name': 'Local dragon', 'id': 'flat-id', 'details': {
                     'id': 'nested-id', 'encounter_theme': 'Ambiguous markets'}}]}), encoding='utf-8')
-            with patch.object(tarta, 'OUTPUT', existing), self.assertRaisesRegex(
-                    ValueError, 'invalid-dragons.yaml:.*details cannot be mixed'):
-                tarta.build()
+            with self.assertRaisesRegex(ValueError, 'invalid-dragons.yaml:.*details cannot be mixed'):
+                tarta.build(themes_from=existing)
 
     def test_tarta_regeneration_retains_a_local_theme_by_stable_id(self):
-        canonical = yaml.safe_load(tarta.OUTPUT.read_text(encoding='utf-8'))
-        identity = canonical['entries'][0]['id']
+        archived = yaml.safe_load(tarta.ARCHIVED.read_text(encoding='utf-8'))
+        identity = archived['entries'][0]['id']
         with tempfile.TemporaryDirectory() as directory:
             existing = Path(directory) / 'local-dragons.yaml'
             existing.write_text(yaml.safe_dump({'section': 'monsters', 'entries': [
                 {'name': 'Locally renamed dragon', 'id': identity,
                  'encounter_theme': 'Glass markets', 'hp': '999999'}]}), encoding='utf-8')
-            with patch.object(tarta, 'OUTPUT', existing):
-                document = tarta.build()
+            document = tarta.build(themes_from=existing)
             entry = next(row for row in document['entries'] if row['id'] == identity)
             self.assertEqual(entry.get('encounter_theme'), 'Glass markets')
             self.assertNotEqual(entry['hp'], '999999')
@@ -84,8 +78,8 @@ class MonsterImportThemeTests(unittest.TestCase):
                      'encounter_theme': 'Glass markets', 'hp': '999999'}]}))
 
     def test_chronica_regeneration_retains_a_local_theme_by_stable_id(self):
-        canonical = yaml.safe_load((chronica.ROOT / 'data/monsters/chronica.yaml').read_text(encoding='utf-8'))
-        identity = canonical['entries'][0]['id']
+        archived = yaml.safe_load(chronica.ARCHIVED.read_text(encoding='utf-8'))
+        identity = archived['entries'][0]['id']
         with tempfile.TemporaryDirectory() as directory:
             existing = Path(directory) / 'campaign.yaml'
             existing.write_text(yaml.safe_dump({'section': 'monsters', 'entries': [

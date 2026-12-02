@@ -1,0 +1,397 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/bard-x
+- name: Bard
+  group: Base class
+  description: In a world of arcane lore, alchemical mysteries, ancient ruins, dark cults, and sorcerer kings, there still
+    remains room for a bit of gossip and entertainment. The bard is a socialite, and while neither warlord, nor arch-mage,
+    nor high priest, the bard is the all-round traveled chronicler of these figures.
+  sections:
+  - heading: Class progression
+    body:
+      columns:
+      - Level
+      - Proficiency bonus
+      - Features
+      - Inspiration die
+      - Talent spells
+      rows:
+      - - '1'
+        - '2'
+        - Bardic inspiration, Magical talent
+        - 1d4
+        - '2'
+      - - '2'
+        - '2'
+        - Bardic traits
+        - 1d4
+        - '3'
+      - - '3'
+        - '2'
+        - ability score improvement
+        - 1d4
+        - '3'
+      - - '4'
+        - '3'
+        - 1st archetype
+        - 1d4
+        - '4'
+      - - '5'
+        - '3'
+        - —
+        - 1d6
+        - '4'
+      - - '6'
+        - '3'
+        - ability score improvement
+        - 1d6
+        - '5'
+      - - '7'
+        - '4'
+        - 2nd archetype
+        - 1d6
+        - '5'
+      - - '8'
+        - '4'
+        - —
+        - 1d6
+        - '6'
+      - - '9'
+        - '4'
+        - Ability score improvement
+        - 1d8
+        - '6'
+      - - '10'
+        - '5'
+        - 3rd archetype
+        - 1d8
+        - '7'
+      - - '11'
+        - '5'
+        - —
+        - 1d8
+        - '7'
+      - - '12'
+        - '5'
+        - —
+        - 1d8
+        - '8'
+  - heading: Health and proficiencies
+    body: "Hit dice: 1d6\n\nArmor: Light armor\nWeapons: Simple weapons, hand crossbows, longswords, rapiers, shortswords\
+      \ \nTools: Three musical instruments, game sets, or sets of tools of your choice, with at least one being an instrument\
+      \ or game set.\nSaving throws: Dexterity, Charisma\nSkills: Choose any three"
+  - heading: Equipment
+    body: |-
+      You start with the following equipment, in addition to the equipment granted by your background:
+
+      * (a) a shortsword, or (b) any simple weapon
+      * (a) a diplomats pack, or (b) an entertainers pack
+      * a musical instrument or game set of your choice
+      * (a) Padded armor and a longsword, or (b) buckler and a rapier
+  - heading: Bardic Inspiration
+    body: |-
+      At 1st level, you gain a number of inspiration dice equal to your charisma bonus (min 1.) You regain up to a number of inspiration dice per rest equal to your charisma bonus. You may grant an inspiration dice to an ally within hearing as either a bonus action or reaction. Allies can use the inspiration dice as a bonus to an ability score check. An ally can have no more than 1 inspiration die at a time, and they last until rest. You can consume one us of your own inspiration dice for a bonus, but it is reduced by 1 dice size category.
+
+      An inspiration dice is 1d4, and is inherently increased by 1 dice size category every 4 levels, at 5th, and 9th level.
+  - heading: Inspiration dice upgrade
+    body: |-
+      At 1st level, and whenever you gain an ability score increase, choose one upgrade:
+
+      * The inspiration dice is increased by 1 size category. Can be taken multiple times, up to a maximum size of 1d12.
+      * You restore 1 rest die if the inspiration dice causes the ally to succeed on the check and you are within sight to see it (The ally would have failed without it.)
+      * Inspiration dice can be used for a bonus to a mental saving throw.
+      * Inspiration dice can be used for a bonus to a physical saving throw.
+      * Inspiration dice can be used for a bonus to a weapon attack.
+      * Inspiration dice can be used for extra damage to a weapon attack.
+      * Inspiration dice can be added to the damage of spells being cast.
+      * Inspiration dice can be added to the healing provided by a spell you cast.
+      * Your maximum bardic inspiration dice is increased by 1.
+
+      These apply both to you and allies using the inspiration dice.
+    choice_layout:
+      groups:
+      - label: Choose features
+        count: 1
+        bullets: true
+        repeatLimitByOption:
+          The inspiration dice is increased by 1 size category:
+          - level: 1
+            count: 4
+          - level: 5
+            count: 3
+          - level: 9
+            count: 2
+  - heading: Magical talent
+    body: |-
+      At 1st bard level, you gain the ability to learn magic in an improvised way.
+
+      Talent spell learning - You can learn up to as many spells as indicated on your talent spells array. Talent spells can be learned by:
+
+      * Learning from someone who knows how to cast the spell. This requires both of you to spend a rest die during a short rest.
+      * Learning the spell after seeing it be cast in the wild. This requires you to spend a rest die during the next rest and make a talent check with disadvantage during a rest.
+      * Learning a spell from a scroll, spell book, or magical item. This requires you to spend a rest die during a rest and make a talent check with disadvantage. On a failure, the spell is miscast, or the scroll is used up (Subject to GM.)
+      * Attempt to recall a previous talent spell you once knew. This requires you to spend a rest die during a rest and make a talent check.
+
+      Talent check - A talent check can be a charisma check or an arcana check vs the save DC of the spell. The spell learned cannot exceed 1/2 your bard level. When learning a new talent spell, you can replace an already known spell with a new spell. These spells can be of any magical school or class.
+
+      Casting - You can spend a number of rest dice equal to the level at which you wish to cast the spell (1/2 your level max, rounded up.) Talent spells you cast use charisma as their casting modifier.
+
+      Hex practice - You can learn lesser, major, and greater hexes as equivalent level 1, level 2, and level 3 spells.
+  - heading: Bardic traits
+    body: |-
+      At 2nd level, choose two abilities from the list below:
+
+      * Deep past - Gain an extra list ability from another class, a feat, your race, or your background. You must possess the corresponding class, feat, race, or background.
+      * Expertise - Gain expertise with a skill, instrument, game set, or tool of your choice that you are proficient with.
+      * Extra proficiencies - Gain proficiency with two skills, languages, instruments, or tools of your choice, in any combination.
+      * Inspire the group - When granting inspiration, you can do so instead as an action, granting up to as many allies as your charisma bonus +1 (min 2.) within hearing range a lesser inspiration dice, which is reduced by 1 size category.
+      * Jack of all trades - Gain a +1 bonus to skills you are not proficient with and a +1 to an ability score of choice.
+      * Know when to bail - While in light or no armor, you can dash as a bonus action. If you could already dash as a bonus action, increase your movement speed by 5 feet.
+      * Luck magnet - Gain 1 personal reroll per rest. You can choose to reroll one of your d20 rolls once per rest.
+      * Magical aptitude - Learn a cantrip of your choice. +1 to arcana checks.
+      * Martial skill - Gain proficiency with 1 martial weapon group of choice. While not wearing medium or heavy armor, start combat with 1 extra block.
+      * Persona insight - Gain proficiency with insight. If already proficient, gain expertise. If already expert, learn a mystic cantrip.
+      * Presence - Increase your maximum rest dice by 1.
+      * Quick wit - You can use an inspiration dice when out of uses by spending 1 rest die.
+      * Speed and reflexes - Gain an extra reaction. +2 to initiative rolls.
+      * Spellcasting training - Increase your maximum talent spells known by 1. Gain a +1 bonus to all talent checks used for your magical talent bardic ability.
+      * The unbearable weight of massive talent - Gain an extra talent spell known, but reduce max HP by 1.
+      * Truly Inspiring - Gain an extra bardic inspiration dice upgrade.
+      * Will eat anything - Gain advantage to saves against all negative effects resulting from eating or consuming various foods, substances, poisons, toxins, or materials (Subject to GM.) +2 max HP.
+    option_automation:
+      Truly Inspiring:
+        baseGrants:
+        - target:
+            feature: Inspiration dice upgrade
+            group: Choose features
+      Deep past:
+        choices:
+        - key: additional-ability
+          label: Owned source list and additional ability
+          type: text
+          optional: true
+        notes:
+        - Record the corresponding source you possess and the additional list ability, or keep this decision in your own notes.
+          Resolve its benefits from the printed rules.
+      Extra proficiencies:
+        choices:
+        - key: training-kind
+          label: Proficiency type
+          type: select
+          count: 2
+          repeat: true
+          options:
+          - id: skill
+            name: Skill
+          - id: language
+            name: Language
+          - id: instrument
+            name: Instrument
+          - id: tool
+            name: Tool
+        - key: skills
+          label: Skill
+          type: skill
+          rankBelow: 1
+          perChoice:
+            choice: training-kind
+            includes: skill
+        - key: languages
+          label: Language
+          type: text
+          perChoice:
+            choice: training-kind
+            includes: language
+        - key: instruments
+          label: Instrument
+          type: text
+          perChoice:
+            choice: training-kind
+            includes: instrument
+        - key: tools
+          label: Tool
+          type: text
+          perChoice:
+            choice: training-kind
+            includes: tool
+        effects:
+        - choice: skills
+          target: skills
+        - choice: languages
+          target: proficiencies.languages
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: tools
+          target: proficiencies.tools
+      Jack of all trades:
+        choices:
+        - key: ability
+          label: Ability score +1
+          type: ability
+        effects:
+        - choice: ability
+          target: abilities
+        - add:
+            untrainedSkillBonus: 1
+      Presence:
+        effects:
+        - add:
+            restDice: 1
+      The unbearable weight of massive talent:
+        effects:
+        - add:
+            hpFlat: -1
+      Will eat anything:
+        effects:
+        - add:
+            hpFlat: 2
+      Martial skill:
+        effects:
+        - add:
+            equipmentRules:
+            - source: Martial skill
+              when: light-or-no-armor
+              effects:
+                combatBlock: 1
+              upgrades: []
+        - target: weaponGroups
+          choice: weapon-groups
+        choices:
+        - key: weapon-groups
+          label: Weapon group
+          type: weapon-group
+          groupSource: profile
+          weaponTypes:
+          - martial
+      Expertise:
+        choices:
+        - key: expertise
+          label: Skill already proficient at this grant
+          type: skill
+          rankAtLeast: 1
+          satisfiedBy:
+          - expert-tool
+        - key: expert-tool
+          label: Or a proficient instrument, game set or tool
+          type: text
+          optional: true
+          when:
+            not:
+              choice: expertise
+              minimumSelected: 1
+        effects:
+        - target: skills
+          choice: expertise
+          amount: 2
+        - target: proficiencies.tools
+          choice: expert-tool
+          suffix: ' (expertise)'
+      Magical aptitude:
+        choices:
+        - key: learn-cantrip
+          label: Granted cantrip
+          type: spell
+          level: 0
+          traditions:
+          - arcane
+          - mystic
+          - oath
+          - occult
+          grantSpell:
+            ability: cha
+            resource: manual
+        effects:
+        - add:
+            skillBonuses:
+              Arcana: 1
+      Persona insight:
+        choices:
+        - key: learn-cantrip
+          label: Mystic cantrip
+          type: spell
+          level: 0
+          traditions:
+          - mystic
+          when:
+            skill: Insight
+            rank: 2
+          grantSpell:
+            ability: cha
+            resource: manual
+        effects:
+        - add:
+            skills:
+              Insight: 1
+          when:
+            not:
+              skill: Insight
+              rank: 1
+        - add:
+            skills:
+              Insight: 2
+          when:
+            all:
+            - skill: Insight
+              rank: 1
+            - not:
+                skill: Insight
+                rank: 2
+  - heading: Ability score improvement
+    body: |-
+      At 3rd, 6th, and 9th level, increase one ability score by 2, or two ability scores by 1. Alternatively, choose a feat.
+
+      This cannot bring an ability score above 20.
+  - heading: Extra bardic trait
+    body: At 3rd bard level, choose an extra bardic traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Bardic traits
+          level: 2
+          group: Choose features
+        count: 1
+  - heading: 1st archetype
+    body: |-
+      At 4th level, choose your 1st archetype:
+
+      * Fool
+      * Poet
+      * Aspirant
+  - heading: 2nd archetype
+    body: At 7th level, choose your 2nd archetype
+  - heading: 3rd archetype
+    body: At 10th level, choose your 3rd archetype
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor
+      skills: 1
+      instrument: true
+      skillOptions: all
+    recurringChoices:
+    - feature: Inspiration dice upgrade
+      perLevel: 0
+      improvementFeature: Ability score improvement
+    casting:
+      mode: rest-dice
+      tradition: any
+      sourceHeadings:
+      - Class progression
+      - Magical talent
+      warnings:
+      - Feature and archetype casting reserves and increases to talent spells known require manual tracking.
+      abilities:
+      - cha
+      recovery: []
+      maxCastLevelRule:
+        basis: characterLevel
+        divisor: 2
+        rounding: up
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      progressionTable: Class progression
+      knownSpells:
+        table: Class progression
+        column: Talent spells
+      restDicePerLevel: 1

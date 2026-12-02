@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-02 - Class folders and creature families
+
+- Organized all 92 class-related entries into class folders with a base file and separate subclass files. Occultist and its six subclasses are together; additional ritual and Spellblade options share their owning files. Existing links, printed rules and mechanics are preserved.
+- Gave each of the 284 standalone creatures one current definition in 40 named family files, including separate orcs, gnolls and goblins. The 18 embedded statblocks remain with their spells or reviews. Original imports are reference evidence outside published data, and import commands stage proposals.
+- The manual opens with creature families derived from source files. Encounter themes remain optional filters. The editor exports complete family files while preserving untouched values and named references; inline creatures export a replacement fragment for their existing owner. Browser backups are separate.
+- Validation: build succeeds; all 430 Python tests and 853 JavaScript tests pass. Complete content/mechanics comparisons and independent review are clear. Chrome verified family filters, edit/save/reload, source exports, Occultist subclass links and mobile layout with zero page errors.
+
 ## 2026-12-02 - Finished authoring cleanup
 
 - Localized 223 remaining class, archetype and Shadowling declarations beside their rules. Prose options use a shallow mapping keyed by their printed names. The two identically named Fighter Hex training III branches retain their existing selectors as documented exceptions.

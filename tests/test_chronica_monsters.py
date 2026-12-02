@@ -140,7 +140,7 @@ class ChronicaMonstersTests(unittest.TestCase):
             self.assertNotIn("campaign_id", entity)
 
     def test_generated_yaml_matches_repeatable_import(self):
-        generated = yaml.safe_load((ROOT / "data/monsters/chronica.yaml").read_text(encoding="utf-8"))
+        generated = yaml.safe_load(IMPORTER.ARCHIVED.read_text(encoding="utf-8"))
         self.assertEqual(generated, self.document)
 
 

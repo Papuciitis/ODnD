@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import unittest
 
-from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
+from catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
+                                  authored_monster_inventory, compiled_monster_inventory)
 
 from compiler import compile_data
 
@@ -15,7 +16,7 @@ class CrossSystemMonsterTests(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = {s['key']: s for s in compile_data(ROOT / 'data')}
         cls.all = {e['name']: e for e in cls.catalog['monsters']['entries']}
-        cls.records = json.loads((ROOT / 'data/monsters/source/cross-system-index.json').read_text(encoding='utf-8'))['records']
+        cls.records = json.loads((MONSTER_REFERENCE / 'source/cross-system-index.json').read_text(encoding='utf-8'))['records']
         cls.new = {r['name']: cls.all[r['name']]['details'] for r in cls.records}
 
     def text(self, name, field='actions'):
@@ -26,11 +27,11 @@ class CrossSystemMonsterTests(unittest.TestCase):
         self.assertEqual(compiled_monster_inventory(entries), authored_monster_inventory(ROOT / 'data'))
         self.assertEqual(len({r['name'] for r in self.records}), len(self.records))
         sources = {r['file'] for r in self.records}
-        self.assertEqual({(e['source'], e['name']) for e in entries if e['source'] in sources},
-                         {(r['file'], r['name']) for r in self.records})
+        self.assertEqual({(source, e['id']) for source, e in archived_monster_records(sources)},
+                         {(r['file'], r['id']) for r in self.records})
         for record in self.records:
             entry = self.all[record['name']]
-            self.assertEqual(entry['source'], record['file'])
+            self.assertEqual(entry['details']['id'], record['id'])
             self.assertEqual(entry['details']['encounter_theme'], record['theme'])
             self.assertTrue(entry['details']['source_completion'])
             self.assertEqual(entry['details']['original_5e']['source_system'], record['source_system'])

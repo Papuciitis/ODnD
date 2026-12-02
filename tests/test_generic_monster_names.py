@@ -6,7 +6,7 @@ import unittest
 
 import yaml
 
-from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
+from catalog_expectations import MONSTER_REFERENCE, authored_monster_inventory, compiled_monster_inventory
 
 from compiler import compile_data, RulesLoader
 
@@ -28,10 +28,11 @@ class GenericMonsterNameTests(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
         cls.monsters = {entry['name']: entry for entry in cls.catalog['monsters']['entries']}
-        cls.records = json.loads((ROOT / 'data/monsters/source/generic-name-index.json').read_text(encoding='utf-8'))['records']
+        cls.records = json.loads((MONSTER_REFERENCE / 'source/generic-name-index.json').read_text(encoding='utf-8'))['records']
 
     def original(self, record):
-        document = yaml.load((ROOT / 'data' / record['source']).read_text(encoding='utf-8'), Loader=RulesLoader)
+        document = yaml.load((MONSTER_REFERENCE / 'collections' / record['source']).read_text(encoding='utf-8'),
+                             Loader=RulesLoader)
         return next(entry for entry in document['entries'] if entry['name'] == record['from'])
 
     def test_reviewed_generic_titles_replace_records_without_removing_any_monster(self):
@@ -49,13 +50,14 @@ class GenericMonsterNameTests(unittest.TestCase):
         self.assertIn('Orc-Ogre Brute', self.monsters)
         self.assertIn('Orc-Ogre Club Brute', self.monsters)
 
-    def test_stable_ids_original_targets_and_theme_placements_survive_renaming(self):
+    def test_stable_ids_original_names_and_themes_survive_canonicalization(self):
         for record in self.records:
             entry = self.monsters[record['to']]
-            self.assertEqual(entry['source'], record['source'])
+            self.assertNotEqual(entry['source'], record['source'])
+            self.assertTrue(entry['source'].startswith('monsters/'))
             self.assertEqual(entry['group'], record['group'])
             self.assertEqual(entry['details']['id'], record['id'])
-            self.assertEqual(entry['monster_target'], {key: record['from'] if key == 'name' else record[key] for key in ('source', 'group', 'name')})
+            self.assertNotIn('monster_target', entry)
             self.assertEqual(entry['details']['source_naming']['original_name'], record['from'])
             self.assertTrue(entry['details']['encounter_theme'])
 
@@ -75,6 +77,10 @@ class GenericMonsterNameTests(unittest.TestCase):
                     if PROVENANCE.match(key):
                         if key == 'conversion_notes':
                             self.assertEqual(details[key][:-1], source[key])
+                        elif key == 'replacement_sources' and record['to'] == 'Camelfolk Pyromancer':
+                            self.assertEqual(details[key], [
+                                'data/classes/sorcerer/base.yaml / Metamagic' if donor == 'data/draft-classes/sorcerer.yaml / Metamagic' else donor
+                                for donor in source[key]])
                         else:
                             self.assertEqual(details[key], source[key], key)
 

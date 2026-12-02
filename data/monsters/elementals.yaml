@@ -1,0 +1,829 @@
+section: monsters
+entries:
+
+- name: Slag Worm
+  group: Cross-system creature conversions
+  encounter_theme: Fire, storms & sky
+  id: converted-slag-worm
+  meta: Gargantuan elemental, neutral
+  size: Gargantuan
+  type: elemental
+  alignment: neutral
+  cr: '20'
+  ac: '36'
+  hp: '348'
+  speed: 90 ft., burrow 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '41'
+    dex: '14'
+    con: '26'
+    int: '18'
+    wis: '19'
+    cha: '10'
+  proficiency_bonus: '+6'
+  senses: darkvision 60 ft., tremorsense 60 ft., passive Perception 14
+  languages: Ignan, Terran
+  traits:
+  - name: Physical Reduction
+    description: >-
+      Reduce bludgeoning, piercing and slashing damage from each source by 15 (minimum 0). Damage from adamantine
+      weapons bypasses this reduction. Natural body protection grants no equipment Block.
+  - name: Intense Heat
+    description: >-
+      A creature that starts its turn within 10 ft. makes a DC 22 CON save, taking 4d6 fire damage on failure
+      or half on success. An unarmed/natural melee strike touching the worm deals 4d6 fire damage to the attacker
+      once per turn, after its attack. A blocked worm Bite does not cause this contact damage. The worm's
+      own heat never heals it.
+  - name: Fire Absorption
+    description: >-
+      When another source would deal fire damage, determine the amount after its successful save or Block,
+      before fire immunity. It heals floor(amount / 3) HP. Any excess becomes temporary HP (keep the higher
+      grant; does not stack; lasts 1 hour). Its own attacks and aura do not trigger absorption.
+  - name: Heat-Warped Metal
+    description: >-
+      After a metal melee weapon touches the worm, its wielder makes a DC 22 CON save. Failure: the nonmagical
+      weapon takes a nonstacking -1 attack penalty until cooled in water or for 1 minute. Magic weapons are
+      unaffected. This bounded penalty replaces automatic weapon destruction.
+  - name: Susceptible to Rust
+    description: >-
+      An effect specifically causing magical rust deals an extra 2d6 damage to the worm once per effect; ordinary
+      contact with water does not count.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +21 to hit, reach 15 ft., one target; Block DC 29. Unblocked strike: 6d10
+      + 22 piercing damage. A Huge or smaller target is Grappled (escape action: STR or DEX check DC 29).
+      Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the
+      target leaves its reach. Critical range 19–20 is a fixed natural-weapon feature. '
+  - name: Swallow Whole
+    description: >-
+      One Huge or smaller creature already Grappled by its Bite makes a DC 29 STR save. Failure: swallowed;
+      success: remains Grappled outside. Capacity one. Inside it is Blinded, cannot affect targets outside,
+      and takes 4d6 bludgeoning plus 4d6 fire at the start of the worm's turn. It can attack the stomach (AC
+      24); dealing 34 damage in one turn opens an exit. The worm is forced to regurgitate it within 10 ft.
+      when incapacitated; teleportation can also escape.
+  ability_score_status: sourced
+  source_system: Legacy d20
+  source_ref: User-supplied statblock screenshot / Slag Worm
+  original_5e:
+    source_system: Legacy d20
+    name: Slag Worm
+    printed_scores:
+    - 41
+    - 14
+    - 26
+    - 18
+    - 19
+    - 10
+    printed_cr: 20
+    printed_ac: 36
+    printed_hp: 348
+    printed_speed: 90 ft., burrow 30 ft.
+    printed_attack: +36 bite, 6d10+22, 19–20, grab
+    printed_swallow: 4d6 bludgeoning + 4d6 fire; stomach AC 24, HP 34
+    printed_heat: 10 ft., DC 30, 4d6 fire; metal weapons melt on failed Fort DC 30
+    printed_roar: after half-speed movement, 50 ft., Fort DC 30, deafened 2d4 rounds
+    printed_DR: 15/adamantine
+    printed_absorption: heal 1 per 3 incoming fire; excess temporary HP
+    legacy_saves: Fort +18, Ref +18, Will +20
+    alignment: neutral
+  source_completion:
+    fields:
+    - current proficiency, saves, Block, action costs, durations and escape procedures
+    cr_status: Provisional Varis encounter estimate; not a balance certification
+  source_conversion:
+    theme: Fire, storms & sky
+    attack_profiles:
+    - name: Bite
+      ability: str
+      bonus: 21
+      block_dc: 29
+      dc_adjustment: 0
+      damage_modifier: 22
+      offset: 0
+    batch: 2026-11-28-cross-system
+  block_rules: >-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
+    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
+    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  conversion_notes:
+  - >-
+    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
+    statistics remain in the source panel.
+  - >-
+    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
+    1d6 at the start of its turn while expended.
+  - >-
+    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
+    not missing published text.
+  - >-
+    BAB, CMB/CMD, size-based accuracy and Fortitude/Reflex/Will are replaced by current attacks and six saves.
+    Heat/roar DC uses CON + current proficiency; the printed +22 bite damage remains a fixed monster exception.
+    Armor melting becomes a bounded recoverable weapon penalty.
+  replacement_sources:
+  - name: Current monster template
+    description: docs/monsters.md
+  - name: Block, equipment, conditions and rests
+    description: >-
+      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
+      data/draft-reference/progression.yaml
+  saving_throws: STR +15, DEX +2, CON +8, INT +4, WIS +4, CHA +0
+  damage_immunities: fire, poison
+  damage_vulnerabilities: cold
+  condition_immunities: Poisoned, Prone
+  bonus_actions:
+  - name: Grinding Roar (Recharge 5–6)
+    description: >-
+      Requires moving at least 45 ft. this turn. Each other creature that can hear it within 50 ft. makes
+      a DC 22 CON save. Failure: Deafened for 1 minute; repeat the save at the end of each turn. Success:
+      unaffected.
+  source_ability_scores:
+    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
+      separately.
+    scores:
+      str: '41'
+      dex: '14'
+      con: '26'
+      int: '18'
+      wis: '19'
+      cha: '10'
+    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
+      separately.
+
+- name: Boulder Hermit
+  group: Cross-system creature conversions
+  id: converted-galeb-duhr
+  meta: Medium elemental, neutral
+  size: Medium
+  type: elemental
+  alignment: neutral
+  cr: '9'
+  ac: '22'
+  hp: '76'
+  speed: 0 ft., burrow 10 ft.
+  block: 0 / -3 check
+  abilities:
+    str: '13'
+    dex: '5'
+    con: '20'
+    int: '11'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+4'
+  senses: darkvision 60 ft., tremorsense 300 ft. while touching ground, passive Perception 13
+  languages: —
+  traits:
+  - name: Physical Reduction
+    description: >-
+      Reduce bludgeoning, piercing and slashing damage from each source by 15 (minimum 0). Damage from magical
+      weapons bypasses this reduction. Natural body protection grants no equipment Block.
+  - name: Boulder Stillness
+    description: >-
+      While motionless, resembles a boulder; a DC 30 WIS (Perception) check reveals its living form. Acting
+      reveals it normally.
+  actions:
+  - name: Multiattack
+    description: Makes two Slam attacks.
+  - name: Slam
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 1
+      bludgeoning damage. '
+  - name: Stone Shaping
+    description: >-
+      Touches nonmagical, unworked earth or stone within 10 ft., reshaping up to a 5-ft. cube. Cannot move
+      creatures, create treasure, crush an occupied space or compromise an occupied structure. A stone passage
+      opens only if enough material is moved; this is not teleportation.
+  - name: Stone Wall (1/day)
+    description: >-
+      Raises up to three contiguous 5-ft. stone panels within 30 ft., each AC 17 and HP 20, for 1 minute.
+      Requires concentration; only one wall can be active. The wall cannot form through creatures, and creatures
+      in its path choose either side. Alternatively makes a 10-ft. square of stone muddy difficult terrain
+      for the duration. This is a monster power, not a new Geomancy spell.
+  - name: Animate Boulders (1/day)
+    description: >-
+      Animates up to two adjacent boulders using the existing Boulder Guardian monster profile for 1 minute,
+      requiring concentration. They act after the boulder hermit and take only a move plus Dodge unless it
+      spends a bonus action commanding one shared target; then each may use its normal action. They have no
+      reactions and cannot spawn or summon. They return to ordinary stone when the effect ends. Two active
+      boulders maximum; this is a creature power, not a new player spell.
+  ability_score_status: sourced
+  source_system: Legacy d20 / creature reference volume 2
+  source_ref: User-supplied statblock screenshot / Galeb Duhr
+  original_5e:
+    source_system: Legacy d20 / creature reference volume 2
+    name: Galeb Duhr
+    printed_scores:
+    - '13'
+    - '5'
+    - '20'
+    - '11'
+    - '16'
+    - '12'
+    printed_cr: '9'
+    printed_ac: '22'
+    printed_hp: '76'
+    printed_speed: 0 ft., burrow 10 ft.
+    printed_attacks: two slams +7 (1d6+1)
+    printed_DR: 15/+1
+    printed_magic: at will animate objects (stone), stone shape, stone wall, move earth, transmute rock to
+      mud, caster level 20
+    legacy_saves: Fort +11, Ref -1, Will +5
+    alignment: neutral
+  source_completion:
+    fields:
+    - current proficiency, saves, Block, action costs, durations and escape procedures
+    - >-
+      Stone-only Animate Objects uses the existing standalone Boulder Guardian as its donor, with concentration,
+      a one-minute duration, command cost and a two-creature limit.
+    cr_status: Provisional Varis encounter estimate; not a balance certification
+  source_conversion:
+    theme: Earth & crystal realms
+    attack_profiles:
+    - name: Slam
+      ability: str
+      bonus: '5'
+      block_dc: '13'
+      dc_adjustment: '0'
+      damage_modifier: '1'
+      offset: '0'
+    batch: 2026-11-28-cross-system
+  block_rules: >-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
+    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
+    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  conversion_notes:
+  - >-
+    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
+    statistics remain in the source panel.
+  - >-
+    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
+    1d6 at the start of its turn while expended.
+  - >-
+    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
+    not missing published text.
+  - >-
+    Unbounded 20th-level at-will world-shaping magic is converted to explicit volume limits, concentration
+    and daily powers. No player spell or class permission is added; controlled boulders have a complete bounded
+    subordinate profile.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  replacement_sources:
+  - name: Current monster template
+    description: docs/monsters.md
+  - name: Block, equipment, conditions and rests
+    description: >-
+      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
+      data/draft-reference/progression.yaml
+  saving_throws: STR +1, DEX -3, CON +5, INT +0, WIS +3, CHA +1
+  condition_immunities: Poisoned, Paralyzed, Stunned
+  damage_immunities: poison
+  source_ability_scores:
+    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
+      separately.
+    scores:
+      str: '13'
+      dex: '5'
+      con: '20'
+      int: '11'
+      wis: '16'
+      cha: '12'
+    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
+      separately.
+  summons:
+  - monster: Boulder Guardian
+    label: Animated boulder (Boulder Guardian profile)
+  encounter_theme: Earth & crystal realms
+  source_naming:
+    original_name: Galeb Duhr
+    previous_names:
+    - Galeb Duhr
+    note: Reusable encounter title; stable identity and combat statistics retained.
+
+- name: Primordial Frost Warden
+  group: Recovered frost encounters
+  encounter_theme: Frozen wastes
+  id: recovered-primordial-frost-warden
+  meta: Huge elemental, neutral evil
+  size: Huge
+  type: elemental
+  alignment: neutral evil
+  cr: '8'
+  ac: '18'
+  hp: '150'
+  speed: 40 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '22'
+    dex: '10'
+    con: '20'
+    int: '8'
+    wis: '14'
+    cha: '12'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 12
+  languages: understands Primordial but cannot speak
+  traits: []
+  actions:
+  - name: Multiattack
+    description: Make two Icy Slam attacks. Resolve each attack and Block separately.
+  - name: Icy Slam
+    description: >-
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d10 bludgeoning plus
+      1d10 cold damage.
+  - name: Frozen Wave (recharge 5-6)
+    description: >-
+      A 30-ft. cone; DC 16 Dexterity save. Failure: 4d8 cold damage; Prone. Success: half damage and no other
+      effect. Saving-throw-only damage cannot be Blocked.
+  - name: Shatter Call (1/day)
+    description: >-
+      Create two Spectral Wolves in visible unoccupied spaces within 30 ft.; maximum 2 living wolves created
+      by this creature. They act immediately after it, obey its commands, and vanish after 1 minute or its
+      death. At the cap, cannot create another pair.
+  ability_score_status: reconstructed
+  source_recovery:
+    kind: numerical profile
+    original_name: Primordial Frost Warden
+    date: '2024-12-25'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Primordial Frost Warden
+    date: '2024-12-25'
+    recorded_statistics:
+      ac: '18'
+      hp: '150'
+      speed: 40 ft.
+      attack:
+      - Icy Slam
+      - '8'
+      - 2d10 bludgeoning plus1d10 cold damage
+      power: Frozen Wave (recharge 5-6)
+    recovered_summary: Everlasting Freeze one-shot encounter card. Six scores/CR and parts of the action text
+      were absent.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: >-
+    GPT discussion / 2024-12-25 / Primordial Frost Warden; recovered summaries in the 2026-11-27 monster conversation
+  source_completion:
+    fields:
+    - all six ability scores,size/type where absent and provisionalCR
+    - save outcomes,area dimensions,escape/condition timing
+    - finite wolf creation and normal initiative
+    basis: >-
+      Existing monster templates and current combat rules; new completion values are conversions rather than
+      recovered source claims.
+    cr_status: Provisional Varis encounter estimate for the completed profile
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
+    Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
+    negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Source AC/HP/attack numbers and damage dice are preserved. New scores and provisionalCR complete the encounter
+    card; source-only restraints become current Snared.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  - CR 8 is a provisional Varis encounter estimate; no original numerical CR was recovered.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  source_ability_scores:
+    method: reconstructed
+    note: >-
+      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
+      creature baseline supplies missing attributes.
+  damage_resistances: bludgeoning, piercing, slashing from nonmagical weapons
+  damage_immunities: cold
+  damage_vulnerabilities: fire
+  summons:
+  - monster: Spectral Wolf
+    label: Spectral Wolf
+
+- name: Tempest Rhythm Djinn
+  group: Recovered creature concepts
+  encounter_theme: Fire, storms & sky
+  id: recovered-tempest-rhythm-djinn
+  meta: Large elemental, chaotic neutral
+  size: Large
+  type: elemental
+  alignment: chaotic neutral
+  cr: '7'
+  ac: '16'
+  hp: '110'
+  speed: 30 ft., fly 60 ft.(hover)
+  block: 4 / +4 check
+  abilities:
+    str: '16'
+    dex: '18'
+    con: '16'
+    int: '12'
+    wis: '14'
+    cha: '18'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 15
+  languages: Auran, Common
+  traits: []
+  actions:
+  - name: Multiattack
+    description: Make two Storm Cutlass attacks. Resolve each attack and Block separately.
+  - name: Storm Cutlass
+    description: >-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 4 slashing plus
+      1d6 sonic damage.
+  - name: Thunderbeat (recharge 5-6)
+    description: >-
+      Other creatures within 15 ft.; DC 15 Constitution save. Failure: 4d8 sonic damage; Shocked until the
+      end of its next turn. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
+  ability_score_status: reconstructed
+  source_recovery:
+    kind: lore-only or fragmentary source
+    original_name: Djinn Beats
+    date: '2025-03-12'
+    note: >-
+      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
+      with explicit user authorization on 2026-11-27.
+  original_5e:
+    name: Djinn Beats
+    date: '2025-03-12'
+    recorded_statistics:
+      concept: Djinn Beats appears as a Monsters&Encounters spreadsheet example;no numerical fields recovered
+    recovered_summary: Rhythmic wind djinn completed from a name-only encounter reference.
+    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
+      statblock.
+  source_ref: GPT discussion / 2025-03-12 / Djinn Beats; recovered summaries in the 2026-11-27 monster conversation
+  source_completion:
+    fields:
+    - all absent core statistics and six ability scores
+    - provisional challenge, attacks and encounter mechanics
+    - current Block, conditions and explicit equipment/resource rules
+    basis: >-
+      Existing greater wind elemental/sonic-effect roles and current Cutlass; all numerical fields and powers
+      are new authorized completions.
+    cr_status: Provisional Varis encounter estimate for the completed profile
+  block_rules: >-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
+    Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
+    negates damage and attached strike effects.
+  conversion_notes:
+  - >-
+    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
+    damage and attached strike effects require an unblocked strike.
+  - >-
+    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
+    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
+  - >-
+    Recorded AC, HP and six scores are retained where available. Equipment, incomplete powers and missing
+    fields use the documented current-rule completion.
+  - >-
+    Renamed from Djinn Beats to a reusable enemy or species profile. Personal names remain only in collapsed
+    source notes.
+  - >-
+    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
+    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
+    as recovered source facts.
+  - CR 7 is a provisional Varis encounter estimate; no original numerical CR was recovered.
+  replacement_sources:
+  - name: Current monster conversion guide
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  - name: Storm Cutlass weapon conversion
+    description: data/weapons.yaml / Cutlass; historical monster-only dice overrides are identified in conversion
+      notes.
+  source_ability_scores:
+    method: reconstructed
+    note: >-
+      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
+      creature baseline supplies missing attributes.
+  skills: Performance +7, Perception +5
+  damage_resistances: lightning, sonic
+  damage_immunities: poison
+  condition_immunities: Poisoned
+  equipment:
+  - name: Cutlass
+    description: >-
+      balanced; light; versatile 1d8; crit multi+. Current weapon properties and listed maneuvers apply; its
+      trained loadout is included in the fixed monster statistics.
+  bonus_actions:
+  - name: Tailwind
+    description: >-
+      One willing creature within 30 ft. may move 10 ft. immediately; this provokes opportunity attacks normally
+      and costs no action from that creature. Cannot use if it has 0 movement or is Snared.
+
+- name: Ember Wisp
+  group: Setting creature conversions
+  id: converted-firegeist
+  meta: Small elemental, unaligned
+  size: Small
+  type: elemental
+  alignment: unaligned
+  cr: '2'
+  ac: '14'
+  hp: '15'
+  speed: 40 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '6'
+    dex: '18'
+    con: '10'
+    int: '10'
+    wis: '16'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Ignan
+  traits:
+  - name: Water Vulnerability
+    description: >-
+      An action that dumps at least 1 gallon of water directly onto it deals 1d6 damage. Apply once per action;
+      ordinary humidity does not cause damage.
+  - name: Smoky Shadows
+    description: >-
+      Has advantage on DEX (Stealth) within 30 ft. of an open flame. It still requires a place where it can
+      become unseen.
+  actions:
+  - name: Fire Lash
+    description: 'Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 1d6 +
+      4 fire damage. The target makes a DC 14 DEX save; failure: Burning under current size-based damage and
+      extinguishing rules; success: no Burning. '
+  ability_score_status: reconstructed
+  source_system: Eight-attribute reference / Provided creature reference
+  source_ref: https://www.scribd.com/document/590183663#page=22
+  original_5e:
+    source_system: Eight-attribute reference / Provided creature reference
+    name: Firegeist
+    page: '22'
+    abilities:
+      Communication: '-2'
+      Constitution: '0'
+      Cunning: '0'
+      Dexterity: '4'
+      Magic: '2'
+      Perception: '3'
+      Strength: '-2'
+      Willpower: '3'
+    speed_yards: '14'
+    other_speed: ''
+    health: '15'
+    defense: '14'
+    armor_rating: '0'
+    challenge: No Varis CR in source
+    printed_attacks:
+    - name: Fire Lash
+      attack_bonus: '6'
+      damage: 1d6+4
+  source_completion:
+    fields:
+    - current proficiency, saves, Block, action costs, durations and escape procedures
+    - >-
+      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
+      and provisional CR.
+    cr_status: Provisional Varis encounter estimate; not a balance certification
+  source_conversion:
+    theme: Fire, storms & sky
+    attack_profiles:
+    - name: Fire Lash
+      ability: dex
+      bonus: '6'
+      block_dc: '14'
+      dc_adjustment: '0'
+      damage_modifier: '4'
+      offset: '0'
+    batch: 2026-11-28-cross-system
+  block_rules: >-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
+    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
+    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  conversion_notes:
+  - >-
+    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
+    statistics remain in the source panel.
+  - >-
+    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
+    1d6 at the start of its turn while expended.
+  - >-
+    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
+    not missing published text.
+  - >-
+    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
+    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
+    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
+    automatically bypass Block.
+  - >-
+    Source nonmagical immunity becomes physical resistance. Extra cold damage maps to current vulnerability;
+    burning uses the current condition instead of importing an eight-attribute ongoing-damage scale.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  replacement_sources:
+  - name: Current monster template
+    description: docs/monsters.md
+  - name: Block, equipment, conditions and rests
+    description: >-
+      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
+      data/draft-reference/progression.yaml
+  saving_throws: STR -2, DEX +4, CON +0, INT +0, WIS +3, CHA -2
+  source_ability_scores:
+    method: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+    ratings:
+      Communication: '-2'
+      Constitution: '0'
+      Cunning: '0'
+      Dexterity: '4'
+      Magic: '2'
+      Perception: '3'
+      Strength: '-2'
+      Willpower: '3'
+    note: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication.
+  damage_immunities: fire
+  damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
+  damage_vulnerabilities: cold
+  encounter_theme: Fire, storms & sky
+  source_naming:
+    original_name: Firegeist
+    previous_names:
+    - Firegeist
+    note: Reusable encounter title; stable identity and combat statistics retained.
+
+- name: Lightning Mote
+  group: Setting creature conversions
+  id: converted-spark
+  meta: Tiny elemental, unaligned
+  size: Tiny
+  type: elemental
+  alignment: unaligned
+  cr: '4'
+  ac: '15'
+  hp: '35'
+  speed: fly 45 ft.
+  block: 5 / +5 check
+  abilities:
+    str: '4'
+    dex: '20'
+    con: '10'
+    int: '20'
+    wis: '18'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: passive Perception 14
+  languages: —
+  traits:
+  - name: Pure Energy
+    description: >-
+      Can pass through 1-inch gaps and other creatures' spaces as difficult terrain. Cannot end inside another
+      creature or solid object without using Inhabit. It is not current Ethereal and can still attack normally.
+  actions:
+  - name: Lightning Bolt
+    description: 'Ranged attack: +7 to hit, range 60/120 ft., one target; Block DC 15. Unblocked strike: 2d6
+      + 5 lightning damage. '
+  - name: Shocking Grasp
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5
+      lightning damage. If Inhabit is available, it can choose to attempt it as its next action; this strike
+      does not grant free control. '
+  - name: Inhabit (1/day)
+    description: >-
+      A living creature damaged by its Shocking Grasp since the start of its previous turn within 5 ft. makes
+      a DC 15 WIS save. Failure: possessed for up to 1 minute with concentration. Repeats the save at the
+      start of each turn and whenever damaged. Only the host acts: the lightning mote may choose its normal
+      movement and either one basic attack or one Lightning Bolt using the lightning mote's own power; no
+      extra actions, class features or limited resources. A lightning bolt still costs the host's action.
+      The host takes 1d6 + 5 lightning at the start of its turn (resistance/immunity applies). The lightning
+      mote cannot be targeted separately, and neither body gains an extra turn. Ends on a successful save,
+      unconsciousness, magical possession-removal or the duration ending; the lightning mote appears adjacent.
+      No permanent unhealable max-HP damage.
+  ability_score_status: reconstructed
+  source_system: Eight-attribute reference / Provided creature reference
+  source_ref: https://www.scribd.com/document/590183663#page=47
+  original_5e:
+    source_system: Eight-attribute reference / Provided creature reference
+    name: Spark
+    page: '47'
+    abilities:
+      Communication: '-2'
+      Constitution: '0'
+      Cunning: '1'
+      Dexterity: '5'
+      Magic: '5'
+      Perception: '2'
+      Strength: '-3'
+      Willpower: '4'
+    speed_yards: '15'
+    other_speed: (fly)
+    health: '35'
+    defense: '15'
+    armor_rating: '0'
+    challenge: No Varis CR in source
+    printed_attacks:
+    - name: Lightning Bolt
+      attack_bonus: '7'
+      damage: 2d6+5 penetrating
+    - name: Shocking Grasp
+      attack_bonus: '7'
+      damage: 1d6+5 penetrating
+  source_completion:
+    fields:
+    - current proficiency, saves, Block, action costs, durations and escape procedures
+    - >-
+      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
+      and provisional CR.
+    cr_status: Provisional Varis encounter estimate; not a balance certification
+  source_conversion:
+    theme: Fire, storms & sky
+    attack_profiles:
+    - name: Lightning Bolt
+      ability: int
+      bonus: '7'
+      block_dc: '15'
+      dc_adjustment: '0'
+      damage_modifier: '5'
+      offset: '0'
+    - name: Shocking Grasp
+      ability: int
+      bonus: '7'
+      block_dc: '15'
+      dc_adjustment: '0'
+      damage_modifier: '5'
+      offset: '0'
+    batch: 2026-11-28-cross-system
+  block_rules: >-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
+    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
+    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  conversion_notes:
+  - >-
+    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
+    statistics remain in the source panel.
+  - >-
+    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
+    1d6 at the start of its turn while expended.
+  - >-
+    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
+    not missing published text.
+  - >-
+    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
+    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
+    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
+    automatically bypass Block.
+  - >-
+    The source's unlimited-duration inhabiting and permanent unhealable daily drain become bounded possession
+    with a shared turn, current healing and repeated saves. Its original nonmagical immunity becomes physical
+    resistance.
+  - >-
+    Naming-only override: reusable creature title and consistent creature references; combat statistics and
+    equipment retained.
+  replacement_sources:
+  - name: Current monster template
+    description: docs/monsters.md
+  - name: Block, equipment, conditions and rests
+    description: >-
+      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
+      data/draft-reference/progression.yaml
+  saving_throws: STR -3, DEX +5, CON +0, INT +5, WIS +4, CHA -2
+  source_ability_scores:
+    method: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
+      Magic).
+    ratings:
+      Communication: '-2'
+      Constitution: '0'
+      Cunning: '1'
+      Dexterity: '5'
+      Magic: '5'
+      Perception: '2'
+      Strength: '-3'
+      Willpower: '4'
+    note: >-
+      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
+      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
+      Magic).
+  casting_ability: INT
+  spell_attack: '+7'
+  spell_save_dc: '15'
+  damage_immunities: lightning
+  damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
+  encounter_theme: Fire, storms & sky
+  source_naming:
+    original_name: Spark
+    previous_names:
+    - Spark
+    note: Reusable encounter title; stable identity and combat statistics retained.

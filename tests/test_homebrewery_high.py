@@ -2,7 +2,7 @@
 from pathlib import Path
 import unittest
 
-import yaml
+from catalog_expectations import authored_relocated_monsters
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class HomebreweryHighTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries = yaml.safe_load((ROOT / 'data/monsters/tarta-elementals-high.yaml').read_text(encoding='utf-8'))['entries']
+        cls.entries = authored_relocated_monsters(ROOT / 'data', {'monsters/tarta-elementals-high.yaml'})
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
     def test_all_thirteen_keep_numeric_abilities_and_source(self):

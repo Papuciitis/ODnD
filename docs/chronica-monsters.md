@@ -1,8 +1,8 @@
 # Chronica creature import
 
-All 66 entities in the campaign export's 14 enemy, creature, guard and mercenary folders are included in `data/monsters/chronica.yaml`. Blank named NPC records are included with identified existing statblocks. Folder names and campaign names remain searchable. The source misspelling **Darkscale Cave Stalker** is retained.
+The 66 entities from the campaign export's 14 enemy, creature, guard and mercenary folders now live in their appropriate canonical creature-family files under `data/monsters/`. The preserved converted import is `reference/monsters/collections/monsters/chronica.yaml`. Blank named NPC records are included with identified existing statblocks. Folder names and campaign names remain searchable. The source misspelling **Darkscale Cave Stalker** is retained.
 
-The sanitized source snapshot is `data/monsters/source/chronica-monsters.json`. It contains creature descriptions, notes and original stat fields, with unrelated campaign metadata omitted. The full original JSON remains the user's source file.
+The sanitized source snapshot is `reference/monsters/source/chronica-monsters.json`. It contains creature descriptions, notes and original stat fields, with unrelated campaign metadata omitted. The full original JSON remains the user's source file.
 
 Run from the repository root:
 
@@ -11,7 +11,7 @@ Run from the repository root:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_chronica_monsters.py
 ```
 
-`chronica-fills.json` stores identified existing fallback statblocks. `chronica-review.json` stores reviewed repairs to incomplete abilities and the sources used. These files make the conversion repeatable; edit the source manifest or review file before regenerating. Routine webpage edits should use the monster editor's custom YAML file instead, so regeneration preserves them.
+`chronica-fills.json` stores identified existing fallback statblocks. `chronica-review.json` stores reviewed repairs to incomplete abilities and the sources used. These files make the conversion repeatable; edit the source manifest or review file before regenerating. Routine editing uses the current creature-family YAML or its complete browser source export. Regeneration writes a staging proposal, preserving those authored family files.
 
 ## Existing alternatives for missing blocks
 

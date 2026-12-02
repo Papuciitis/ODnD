@@ -8,22 +8,28 @@ const {execFileSync} = require('node:child_process');
 const builtCatalog = require('./helpers/catalog.cjs');
 
 const root = path.resolve(__dirname, '..');
-function authoredIdentities() {
+const plain = value => JSON.parse(JSON.stringify(value));
+function readPython(script,input) {
   const interpreters = [path.join(root, '.venv/Scripts/python.exe'), path.join(root, '.venv/bin/python')];
   const python = process.env.VARA_TEST_PYTHON || interpreters.find(file=>fs.existsSync(file)) || 'python3';
-  const script = ['import json,sys', 'sys.path.insert(0,"tests")',
-    'from catalog_expectations import authored_monster_inventory',
-    'print(json.dumps([identity for identity,count in authored_monster_inventory("data").items() for _ in range(count)]))'].join(';');
-  return JSON.parse(execFileSync(python, ['-c', script], {cwd:root, encoding:'utf8'})).map(identity=>JSON.stringify(identity)).sort();
+  return JSON.parse(execFileSync(python, ['-c', script], {cwd:root, encoding:'utf8', input}));
 }
-const sourceIdentity = entry => {
-  const target = entry.monster_target || entry;
-  return JSON.stringify([target.source || entry.source, target.group, target.name]);
-};
+function readAuthored(body) {
+  const script = ['import json,sys', 'sys.path.insert(0,"tests")',
+    'from catalog_expectations import authored_monster_inventory, authored_monster_records',
+    'print(json.dumps('+body+'))'].join(';');
+  return readPython(script);
+}
+const sourceIdentity = entry => JSON.stringify([entry.source,entry.group,entry.name]);
+function bootEditor() {
+  const context = vm.createContext({localStorage:{getItem:()=>null,setItem:()=>{}}});
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/monster-editor.js'), 'utf8'), context);
+  return context.MonsterEditor;
+}
 
 test('the built monster manual includes every supplied creature and the editor can open every statblock', () => {
   const section = builtCatalog().find(section => section.key === 'monsters');
-  const convertedSources = new Set([
+  const convertedSources = [
     'monsters/template.yaml', 'monsters/steel-dragons.yaml',
     'monsters/chronica.yaml', 'monsters/smash-and-grab.yaml',
     'monsters/tarta-wiki.yaml', 'monsters/tarta-elementals-low.yaml',
@@ -32,25 +38,62 @@ test('the built monster manual includes every supplied creature and the editor c
     'monsters/recovered-horrors.yaml', 'monsters/recovered-lore.yaml',
     'monsters/legacy-creatures.yaml', 'monsters/legacy-spiders.yaml',
     'monsters/goblin-variants.yaml', 'monsters/setting-creatures.yaml'
-  ]);
-  const context = vm.createContext({localStorage:{getItem:()=>null}});
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/monster-editor.js'), 'utf8'), context);
-  assert.deepEqual(Array.from(section.entries,sourceIdentity).sort(), authoredIdentities());
-  for (const source of convertedSources) {
-    const entries = section.entries.filter(entry => entry.source === source);
-    for (const entry of entries) {
-      assert.doesNotThrow(() => context.MonsterEditor.validate(entry), entry.name);
-      assert(entry.details.original_5e, entry.name + ' lost its original');
-      assert(entry.details.source_ref, entry.name + ' lost its source');
-      assert(entry.details.conversion_notes?.length, entry.name + ' lost its conversion notes');
-      assert(entry.details.ac && entry.details.hp && entry.details.block, entry.name + ' lacks defenses');
-    }
+  ];
+  const authored=readAuthored('[identity for identity,count in authored_monster_inventory("data").items() for _ in range(count)]');
+  assert.deepEqual(Array.from(section.entries,sourceIdentity).sort(),authored.map(identity=>JSON.stringify(identity)).sort());
+  const editor=bootEditor();
+  for(const entry of section.entries)assert.doesNotThrow(()=>editor.validate(entry),entry.name);
+  const converted=readAuthored(`[{"id":record.get("id"),"name":record["name"]} for _,record in authored_monster_records("reference/monsters/collections",${JSON.stringify(convertedSources)})]`);
+  assert.equal(converted.length,279);
+  for(const record of converted){
+    const entry=section.entries.find(entry=>record.id?entry.details.id===record.id:entry.name===record.name);
+    assert(entry,record.name+' missing from the manual');
+    assert(entry.details.original_5e, entry.name + ' lost its original');
+    assert(entry.details.source_ref, entry.name + ' lost its source');
+    assert(entry.details.conversion_notes?.length, entry.name + ' lost its conversion notes');
+    assert(entry.details.ac && entry.details.hp && entry.details.block, entry.name + ' lacks defenses');
+  }
+  editor.apply(section);
+  const families=editor.sourceChoices(section);
+  assert.equal(families.flatMap(source=>editor.sourceCollection(section,source).entries).length,284);
+  const embedded=section.entries.filter(entry=>!families.includes(entry.source));
+  assert.equal(embedded.length,18);
+  for(const entry of embedded){
+    const fragment=editor.inlineFragment(entry);
+    assert(fragment.includes('data/'+entry.source));
+    assert.deepEqual(plain(editor.parseYaml(fragment)),plain(entry.sourceRecord??{name:entry.name,group:entry.group,...entry.details}));
   }
   assert.equal(new Set(section.entries.map(entry => entry.name.toLowerCase())).size, section.entries.length);
 });
 
+test('every untouched published family export loads as the exact authored YAML, including source types', () => {
+  const section=builtCatalog().find(section=>section.key==='monsters'),editor=bootEditor();
+  editor.apply(section);
+  const exports=Object.fromEntries(editor.sourceChoices(section).filter(source=>section.entries.some(entry=>entry.source===source)).map(source=>[source,editor.stringifyYaml(editor.sourceCollection(section,source))]));
+  assert(exports['monsters/dragons.yaml']);
+  const compare='import json,sys,yaml; from pathlib import Path; print(json.dumps([path for path,exported in json.load(sys.stdin.buffer).items() if yaml.safe_load((Path("data")/path).read_text(encoding="utf-8-sig"))!=yaml.safe_load(exported)]))';
+  assert.deepEqual(readPython(compare,JSON.stringify(exports)),[]);
+});
+
+test('a renamed ID-less Adult Steel Dragon imports back into the published catalog without a duplicate', () => {
+  const compiled=builtCatalog().find(section=>section.key==='monsters');
+  const section=plain(compiled),editor=bootEditor();editor.apply(section);
+  const dragon=section.entries.find(entry=>entry.name==='Adult Steel Dragon');
+  assert.equal(dragon.details.id,undefined);
+  editor.save(section,dragon,{...dragon,name:'Adult Mercury Dragon'});
+  const exported=editor.stringifyYaml(editor.sourceCollection(section,dragon.source));
+  const freshEditor=bootEditor(),fresh=plain(compiled);freshEditor.apply(fresh);
+  freshEditor.importCollection(freshEditor.parseYaml(exported),fresh,dragon.source);
+  assert.equal(fresh.entries.length,302);
+  const renamed=fresh.entries.find(entry=>entry.name==='Adult Mercury Dragon');
+  assert.equal(renamed.source,dragon.source);
+  assert.equal(renamed.details.id,undefined);
+  assert.equal(freshEditor.originalName(renamed),'Adult Steel Dragon');
+});
+
 test('built Chronica profiles expose six numeric ability scores with traceable reconstruction status', () => {
-  const entries=builtCatalog().find(section=>section.key==='monsters').entries.filter(entry=>entry.source==='monsters/chronica.yaml');
+  const entries=builtCatalog().find(section=>section.key==='monsters').entries.filter(entry=>entry.details.id?.startsWith('chronica-'));
+  assert.equal(entries.length,66);
   for (const entry of entries) {
     for (const key of ['str','dex','con','int','wis','cha']) {
       const value=entry.details.abilities[key];

@@ -16,6 +16,14 @@
 
 The final planned authoring cleanup is the fixed 225-declaration inventory and five prose-filtered target menus described in `docs/superpowers/specs/2026-12-02-authoring-cleanup-finish-design.md`. Once verified and delivered, stop the cleanup programme. Two existing Fighter Hex training III occurrence selectors, player-managed exceptional rules, shared engine operations and recorded author questions are accepted boundaries. Do not turn these into another automatic cleanup queue. Further refactors, compatibility removal, new mechanics or tabletop integration require a separate user request; concrete regressions in authorized work should still be fixed.
 
+## Source locations
+
+- Classes use `data/classes/<class>/base.yaml`, with each subclass in the same folder in its own YAML. Existing archetype groups link them; no includes or registration files are needed.
+- Each standalone creature has one current definition in a named family file under `data/monsters/`. Keep orcs, gnolls and goblins separate. Spell/review-specific statblocks stay in their owner's `summons` list.
+- The manual browses those creature families; encounter themes are optional independent filters. Do not use import-origin labels as the primary source organization.
+- Original monster imports and snapshots are reference evidence under `reference/monsters/`, outside published rules. Importers stage proposals and must not overwrite the authored family files. Do not recreate the retired `custom.yaml` replacement layer.
+- Family exports must preserve untouched peers, authored value types, source evidence and named summon references. Browser backups are separate from repository source files.
+
 If modifying the data in /data, you must note your changes in data_tweaks_report.md
 The modification must not delete previous entries.
 

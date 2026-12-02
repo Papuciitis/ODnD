@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import unittest
 
-import yaml
+from catalog_expectations import MONSTER_REFERENCE, authored_relocated_monsters
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,14 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 class SteelDragonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.collection = yaml.safe_load((ROOT / 'data/monsters/steel-dragons.yaml').read_text(encoding='utf-8'))
-        cls.entries = cls.collection['entries']
+        cls.entries = authored_relocated_monsters(ROOT / 'data', {'monsters/steel-dragons.yaml'})
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
     def test_every_source_age_category_is_playable(self):
-        source = (ROOT / 'data/monsters/source/steel-dragons.txt').read_text(encoding='utf-8')
+        source = (MONSTER_REFERENCE / 'source/steel-dragons.txt').read_text(encoding='utf-8')
         source_names = set(re.findall(r'^(?:Ancient Steel Dragon|Adult Steel Dragon|Young Steel Dragon|Steel Dragon Wyrmling)$', source, re.MULTILINE))
-        self.assertEqual(self.collection['section'], 'monsters')
         self.assertEqual(len(source_names), 4)
         self.assertEqual(set(self.by_name), source_names)
         for entry in self.entries:
