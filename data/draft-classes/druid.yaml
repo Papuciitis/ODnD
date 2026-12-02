@@ -279,6 +279,44 @@ entries:
 
       * Seer
 # https://sites.google.com/view/dnd5plus/home/classes/druid-x/pyromancer
+  automation_rules:
+  - feature: Druid circle
+    level: 4
+    option: The Toad
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+    casting:
+      mode: leveled
+      tradition: mystic
+      sourceHeadings:
+      - Class progression
+      - Spell slots and spells known
+      - Spellcasting and cantrips
+      warnings:
+      - Additional circle and archetype casting pools are not included in the base slot table.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset
+        on long rest.
+      abilities:
+      - wis
+      recovery:
+      - Spellcasting and cantrips
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      slotsTable: Spell slots and spells known
+      progressionTable: Class progression
+      knownSpells:
+        table: Spell slots and spells known
+        column: Spells known
+      cantrips:
+        table: Spell slots and spells known
+        column: Cantrips
 - name: Pyromancer
   group: Druid archetypes
   description: The true pyromancers invoke the first flame, having come to the realization that fire was in fact at the
@@ -361,6 +399,22 @@ entries:
   - heading: Observer of fate
     body: At 8th druid level, whenever you gain advantage or disadvantage on a meaningful d20 roll, restore 1 HP.
 # https://sites.google.com/view/dnd5plus/home/classes/druid-x/wildshaper
+  automation_rules:
+  - feature: Extra seer trait
+    level: 8
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Seer traits
+          level: 6
+          group: Choose features
+        count: 1
+  - feature: Seer mysticism
+    level: 5
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Wildshaper
   group: Druid archetypes
   sections:
@@ -593,3 +647,26 @@ entries:
       * Hybrid form - Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
       * Elder form - Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
       * Elemental form - Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.
+  choice_layouts:
+  - feature: Wildshape traits
+    groups:
+    - label: Wildshape traits
+      count: 1
+      bullets: true
+      section: 'Wildshape Trait list:'
+      countByLevel:
+      - {level: 5, count: 1}
+      - {level: 6, count: 2}
+      - {level: 7, count: 3}
+      - {level: 8, count: 4}
+      bonusAlternative: parentClass
+  automation_rules:
+  - feature: Beast pact
+    group: Choose features
+    option: Pure form
+    mechanics:
+      grantsFeat: 1
+      baseGrants:
+      - target:
+          feature: Wildshape traits
+          group: Wildshape traits

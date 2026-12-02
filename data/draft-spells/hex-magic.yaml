@@ -104,8 +104,11 @@ entries:
   effect: As a bonus action, empower your next melee or thrown attack to deal 1d10 extra lightning damage.
     The bonus is lost if you do not attack by the end of your turn, and you suffer 1d4 lightning damage
     instead.
-  upgrades: '* You can increase lightning damage by 1d10, but increase the next cooldown chance dice by
-    1 size category. Repeatable, up to a maximum cooldown dice of 1d12.'
+  upgrades:
+    options:
+    - description: You can increase lightning damage by 1d10, but increase the next cooldown chance dice by
+        1 size category. Repeatable, up to a maximum cooldown dice of 1d12.
+      repeatLimit: 5
 - name: Light
   group: Minor hexes
   lvl: '0'
@@ -142,10 +145,12 @@ entries:
   range: self
   effect: As a bonus action, invoke a rune of shielding, granting you a +1d4 bonus to your next block
     checks until the start of your next turn.
-  upgrades: |-
-    * Increase strength bonus dice by 1 size category. Repeatable (1d8 max.)
-    * Can be cast while raising a shield for temporary block, combining the actions as one bonus action. This makes raising the block a hex.
-    * Increase duration to 2 rounds instead.
+  upgrades:
+    options:
+    - description: Increase strength bonus dice by 1 size category. Repeatable (1d8 max.)
+      repeatLimit: 2
+    - description: Can be cast while raising a shield for temporary block, combining the actions as one bonus action. This makes raising the block a hex.
+    - description: Increase duration to 2 rounds instead.
 - name: Strength rune
   group: Minor hexes
   lvl: '0'

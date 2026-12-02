@@ -15,6 +15,14 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
+test('ordinary armor numbers remain visible together with its basic stats',async()=>{
+  const h=boot({items:[entry('Local plate','Heavy armor',{'Base AC':18,bulk:9,block:2,slow:4,protection:3,properties:'physical reduction 2.'})]});
+  await h.route('#section=items&entry=Local+plate&group=Heavy+armor');
+  const stats=h.reader.querySelector('.stats');assert.ok(stats);
+  for(const label of ['Bulk','Block','Slow','Protection'])assert.ok(stats.textContent.includes(label),label);
+  assert.equal(h.document.getElementById('chapter-picker'),null);
+});
+
 function boot(data = {classes: classData}, initial = '', options = {}) {
   let document;
   const downloads=[],objectUrls=new Map();
@@ -464,6 +472,13 @@ test('free-text feat requirements and class progression never become guessed dir
   await h.route('#section=feats'); assert.deepEqual(names(h), ['A advanced','Z basic']);
   assert.equal(h.document.getElementById('entry-sort'), null);
   await h.route('#section=classes'); assert.deepEqual(names(h), baseNames);
+});
+
+test('a story confirmation reads as ordinary feat requirement text', async () => {
+  const h=boot({feats:[entry('Charter bearer','Feats',{requirements:[{confirm:'Paid the keeper’s toll.'},'13 Strength.']})]});
+  await h.route('#section=feats&group=Feats&entry=Charter+bearer');
+  assert.match(h.reader.textContent,/RequirementsPaid the keeper’s toll\., 13 Strength\./);
+  assert.doesNotMatch(h.reader.textContent,/ConfirmPaid|\[object Object\]/);
 });
 
 test('archetype links and group lists use only explicitly supplied unlock levels', async () => {
@@ -1099,7 +1114,8 @@ function exerciseGolemBuilder(h,fixture) {
   assert.match(builder.querySelector('.monster-infusion-changes').textContent,/Armor Class unchanged/);
   choose('Euralite Gem');
   for(const name of Array.from(selected))choose(name);
-  assert.match(builder.querySelector('.monster-infusion-summary-title').textContent,/Base golem/);
+  assert.match(builder.querySelector('.monster-infusion-summary-title').textContent,/no infusions selected/);
+  assert.equal(builder.querySelector('.monster-infusion-active'),null);
   assert.equal(h.calls.includes('monsters'),false,'The embedded builder never fetches the full monster catalog');
 }
 
@@ -1138,4 +1154,51 @@ test('independent review builders do not share selections even when they share o
   assertGolemSelection(builders[1],fixture.profile,secondSelection);
   assert.equal(h.calls.includes('monsters'),false);
   assert.equal(JSON.stringify(fixture.data),before);
+});
+
+
+test('current reader tokens and optional authored IDs resolve their own entries',async()=>{
+  const regular={...entry('Local feat','Local group'),entryId:'["feats","Local group","Local feat"]'};
+  const authored={...entry('Authored feat','Local group',{id:'local-feat',description:'Authored feat rules'}),entryId:'["feats","id","local-feat"]'};
+  const h=boot({feats:[regular,authored]});
+  for(const record of [regular,authored]){
+    await h.route('#'+new URLSearchParams({section:'feats',entryId:record.entryId}));
+    assert.match(h.reader.textContent,new RegExp(record.name));assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+    await h.route('#'+new URLSearchParams({section:'feats',entry:record.name,group:record.group}));
+    assert.match(h.reader.textContent,new RegExp(record.name));assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+  }
+  await h.route('#section=feats&entry=Local+feat&entryId=missing');assert.match(h.reader.textContent,/Entry unavailable/);
+});
+
+
+test('duplicate current labels need a group or a unique current token',async()=>{
+  const first={...entry('Shared','One',{description:'First collection rules'}),entryId:'["feats","One","Shared"]'},second={...entry('Shared','Two',{description:'Second collection rules'}),entryId:'["feats","Two","Shared"]'};
+  const h=boot({feats:[first,second]});await h.route('#section=feats&entry=Shared');assert.match(h.reader.textContent,/Entry unavailable/);
+  await h.route('#section=feats&entry=Shared&group=One');assert.match(h.reader.textContent,/First collection rules/);assert.doesNotMatch(h.reader.textContent,/Second collection rules/);
+  await h.route('#section=feats&entry=Shared&group=Two');assert.match(h.reader.textContent,/Second collection rules/);assert.doesNotMatch(h.reader.textContent,/First collection rules/);
+  await h.route('#'+new URLSearchParams({section:'feats',entryId:second.entryId}));assert.match(h.reader.textContent,/Second collection rules/);assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+});
+
+test('renamed related entries link in both directions using the resolved section and group', async () => {
+  const source = {...entry('Travel charter', 'Base class'), entryId:'travel-charter'};
+  const target = {...entry('Field guide', 'Guides'), entryId:'field-guide'};
+  source.relatedEntries = [{section:'design-notes', group:target.group, name:target.name, entryId:target.entryId}];
+  target.relatedEntries = [{section:'classes', group:source.group, name:source.name, entryId:source.entryId}];
+  const h = boot({classes:[source], 'design-notes':[entry(target.name, 'Logs'), target]});
+
+  await h.route('#section=classes&entry=Travel+charter&group=Base+class');
+  const guideLink = h.reader.querySelector('.related-link');
+  assert.equal(guideLink?.textContent, 'Field guide');
+  const guideRoute = new URLSearchParams(guideLink.href.slice(1));
+  assert.equal(guideRoute.get('section'), 'design-notes');
+  assert.equal(guideRoute.get('group'), 'Guides');
+  assert.equal(guideRoute.get('entryId'), 'field-guide');
+
+  await h.route(guideLink.href);
+  assert.match(h.reader.textContent, /Field guide rules/);
+  const charterLink = h.reader.querySelector('.related-link');
+  assert.equal(charterLink?.textContent, 'Travel charter');
+  assert.equal(new URLSearchParams(charterLink.href.slice(1)).get('entryId'), 'travel-charter');
+  await h.route(charterLink.href);
+  assert.match(h.reader.textContent, /Travel charter rules/);
 });

@@ -71,8 +71,9 @@ test('monster names and literal mechanics remain text, including markup-looking 
 
 test('all recovered profiles render complete combat blocks with source aliases kept in collapsed notes',()=>{
   const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
-  const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>entry.source.startsWith('monsters/recovered-'));
+  const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>entry.details.source_recovery);
   assert.equal(entries.length,55);
+  assert.ok(entries.some(entry=>entry.name==='Mud Servant'&&entry.source==='draft-spells/lvl-1-occult-spells.yaml'));
   for(const source of entries){
     const block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],notes=block.byClass('monster-stat-notes')[0];
     assert.equal(block.byClass('monster-score').length,6,source.name);
@@ -107,13 +108,13 @@ test('multiattack is an action and imported spell replacements become linked com
 
 test('golem infusion selections cap at four, calculate costs and bonuses, and never alter source stats',()=>{
  const {views,helpers}=setup(),options=[
-  {name:'Lanthara Crystal',cost_gp:400,effect:'Armor Class +2.'},
-  {name:'Holmara Rock',cost_gp:400,effect:'Melee attack and damage +2.'},
+  {name:'Lanthara Crystal',cost_gp:400,effect:'Armor Class +2.',effects:{ac:2}},
+  {name:'Holmara Rock',cost_gp:400,effect:'Melee attack and damage +2.',effects:{meleeAttack:2,meleeBlockDC:2,meleeDamage:2}},
   {name:'Euralite Gem',cost_gp:150,effect:'Bright light.'},
   {name:'Samarkium Ore',cost_gp:250,effect:'Poison cloud.'},
   {name:'Erbion Essence',cost_gp:450,effect:'Touch healing.'}
- ],source=entry({ac:'16 (natural armor)',material_options:options,material_rules:'Up to four different materials.'}),before=JSON.stringify(source),block=views.statblock(source,helpers),section=block.byClass('monster-material-infusions')[0],inputs=section.all('input'),summary=()=>section.byClass('monster-infusion-configuration')[0].textContent;
- assert.equal(inputs.length,5);assert.match(summary(),/Base golem.*1,000 gp/);assert.doesNotMatch(summary(),/Poison cloud|Touch healing/);
+ ],source=entry({ac:'16 (natural armor)',material_options:options,material_configuration:{maxChoices:4,minimumCostGp:1000,surcharges:[{count:3,gp:400},{count:4,gp:2000}]},material_rules:'Up to four different materials.'}),before=JSON.stringify(source),block=views.statblock(source,helpers),section=block.byClass('monster-material-infusions')[0],inputs=section.all('input'),summary=()=>section.byClass('monster-infusion-configuration')[0].textContent;
+ assert.equal(inputs.length,5);assert.match(summary(),/Base creature.*1,000 gp/);assert.doesNotMatch(summary(),/Poison cloud|Touch healing/);
  const links=section.all('a');assert.equal(links.length,5);const route=new URLSearchParams(links[0].href.slice(1));assert.equal(route.get('section'),'rules');assert.equal(route.get('entry'),'Lanthara Crystal');assert.equal(route.get('group'),'Tarta Homebrewery - Materials');
  const change=(index,checked)=>{inputs[index].checked=checked;inputs[index].events.change();};
  change(0,true);assert.match(summary(),/Configured Armor Class 18/);assert.doesNotMatch(summary(),/Melee attack and damage \+2/);

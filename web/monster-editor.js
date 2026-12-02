@@ -3,6 +3,7 @@
 // Browser changes and custom.yaml contain additions and targeted overrides.
 (() => {
   const storageKey="vara.monsters.v1",originals=new Map();
+  const identityFields=["entryId"];
   const clone=value=>JSON.parse(JSON.stringify(value));
   const object=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
   let changes=new Map(),storageError="",fileHandle;
@@ -16,12 +17,13 @@
   function validate(entry){
     if(!object(entry)||typeof entry.name!=="string"||!entry.name.trim()||entry.name.length>300||typeof entry.group!=="string"||!entry.group.trim()||!object(entry.details))throw new Error("A monster needs a name, a collection, and statblock fields.");
     const result=clone(entry);result.name=result.name.trim();result.group=result.group.trim();
-    if(["name","group","source","section","monster_target","monster_overrides","_monsterEditorKey"].some(key=>Object.hasOwn(result.details,key)))throw new Error("Additional fields cannot contain reserved catalog fields (name, group, source or section).");
+    if(["name","group","source","section","monster_target","monster_overrides","_monsterEditorKey",...identityFields].some(key=>Object.hasOwn(result.details,key)))throw new Error("Additional fields cannot contain reserved catalog fields (name, group, source or section).");
     for(const field of ["traits","actions","bonus_actions","reactions","legendary_actions","mythic_actions","lair_actions","regional_effects"])
       if(result.details[field]!=null&&(!Array.isArray(result.details[field])||result.details[field].some(row=>!object(row)||typeof row.name!=="string"||!row.name.trim()||typeof row.description!=="string")))throw new Error(field.replace(/_/g," ")+" must contain named descriptions.");
     if(result.details.abilities!=null&&!object(result.details.abilities))throw new Error("Ability scores must be a mapping.");
     for(const field of ["ac","hp","speed","block","cr"])if(result.details[field]!=null&&typeof result.details[field]==="object")throw new Error(field.toUpperCase()+" must be text or a number.");
     if(result.details.encounter_theme!=null&&(typeof result.details.encounter_theme!=="string"||!result.details.encounter_theme.trim()))throw new Error("Theme / setting must be nonempty text.");
+    if(Array.isArray(result.details.material_selection)&&globalThis.MonsterViews)result.details.material_selection=globalThis.MonsterViews.configuredEntry(result).details.material_selection;
     return result;
   }
   function validateIdentities(next){
@@ -35,11 +37,17 @@
   function persist(next){changes=next;try{if(!globalThis.localStorage)throw new Error("Storage unavailable");globalThis.localStorage.setItem(storageKey,JSON.stringify({version:1,changes:[...next].map(([key,row])=>({key,...row}))}));storageError="";}catch(_){storageError="This browser could not save your changes. Export custom.yaml before closing the page.";}return !storageError;}
   try{
     const saved=globalThis.localStorage?.getItem(storageKey);
-    if(saved){const parsed=JSON.parse(saved);if(parsed.version!==1||!Array.isArray(parsed.changes))throw new Error("Unsupported save");const next=new Map();for(const row of parsed.changes){if(!object(row)||typeof row.key!=="string"||next.has(row.key)||!["addition","override"].includes(row.mode)||(row.mode==="override"&&!validTarget(row.target)))throw new Error("Invalid save");next.set(row.key,{mode:row.mode,...(row.target?{target:row.target}:{}),entry:validate(row.entry)});}changes=next;}
+    if(saved){const parsed=JSON.parse(saved);if(parsed.version!==1||!Array.isArray(parsed.changes))throw new Error("Unsupported save");const next=new Map();for(const row of parsed.changes){if(!object(row)||typeof row.key!=="string"||next.has(row.key)||!["addition","override"].includes(row.mode)||(row.mode==="override"&&!validTarget(row.target)))throw new Error("Invalid save");next.set(row.key,{mode:row.mode,...(row.target?{target:row.target}:{}),entry:row.mode==="addition"?unbound(validate(row.entry)):validate(row.entry)});}changes=next;}
   }catch(_){storageError="Saved monster edits could not be loaded. Import a custom.yaml backup to recover them.";}
   function cleanEntry(entry){const result=clone(entry);delete result._monsterEditorKey;return result;}
+  function unbound(entry){
+    const result=cleanEntry(entry);for(const field of identityFields)delete result[field];
+    if(result.details?.id)result.entryId=JSON.stringify(['monsters','id',String(result.details.id)]);
+    return result;
+  }
   function keepProvenance(entry,original){
     const result=clone(entry);if(!original)return result;
+    for(const field of identityFields){delete result[field];if(Object.hasOwn(original,field))result[field]=clone(original[field]);}
     if(legacyTitle(original,result.name))result.name=original.name;
     if(!Object.hasOwn(result.details,"encounter_theme")&&original.details.encounter_theme)result.details.encounter_theme=original.details.encounter_theme;
     for(const key of Object.keys(result.details))if(provenance(key))delete result.details[key];
@@ -50,18 +58,18 @@
     if(section?.key!=="monsters")return section;
     for(const entry of section.entries){const key=id(entry);if(!originals.has(key)&&!entry._monsterEditorKey)originals.set(key,cleanEntry(entry));}
     const result=[];
-      for(const [key,original]of originals){const row=changes.get(key),value=clone(row?.entry||original);if(row?.mode==="override"){value.source=original.source;value.monster_target=targetOf(original);if(legacyTitle(original,value.name))value.name=original.name;if(value.group===row.target.group)value.group=original.group;if(!Object.hasOwn(value.details,"encounter_theme")&&original.details.encounter_theme)value.details.encounter_theme=original.details.encounter_theme;for(const field of Object.keys(value.details))if(provenance(field))delete value.details[field];for(const [field,item]of Object.entries(original.details))if(provenance(field))value.details[field]=clone(item);}value._monsterEditorKey=key;result.push(value);}
-    for(const [key,row]of changes)if(row.mode==="addition"&&!originals.has(key))result.push({...clone(row.entry),_monsterEditorKey:key});
+      for(const [key,original]of originals){const row=changes.get(key),value=clone(row?.entry||original);if(row?.mode==="override"){value.source=original.source;value.monster_target=targetOf(original);if(legacyTitle(original,value.name))value.name=original.name;if(value.group===row.target.group)value.group=original.group;if(!Object.hasOwn(value.details,"encounter_theme")&&original.details.encounter_theme)value.details.encounter_theme=original.details.encounter_theme;for(const field of Object.keys(value.details))if(provenance(field))delete value.details[field];for(const [field,item]of Object.entries(original.details))if(provenance(field))value.details[field]=clone(item);}for(const field of identityFields){delete value[field];if(Object.hasOwn(original,field))value[field]=clone(original[field]);}value._monsterEditorKey=key;result.push(value);}
+    for(const [key,row]of changes)if(row.mode==="addition"&&!originals.has(key))result.push({...unbound(row.entry),_monsterEditorKey:key});
     section.entries=result;return section;
   }
   function save(section,original,edited,duplicate=false){
     const entry=validate(edited),next=new Map(changes);let savedKey;
       if(original&&!duplicate){const key=id(original),previous=changes.get(key),target=targetOf(originals.get(key)||original),mode=previous?.mode||(original.source==="monsters/custom.yaml"&&!original.monster_target?"addition":"override");if(original.details?.id&&entry.details.id!==original.details.id)throw new Error("A monster's ID cannot change.");next.set(key,{mode,...(mode==="addition"?{}:{target}),entry:cleanEntry(keepProvenance({...entry,source:original.source},originals.get(key)||original))});savedKey=key;}
-    else{entry.details.id="custom-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));entry.source="monsters/custom.yaml";delete entry.monster_target;delete entry._monsterEditorKey;const key=id(entry);next.set(key,{mode:"addition",entry:cleanEntry(entry)});savedKey=key;}
+    else{entry.details.id="custom-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));entry.source="monsters/custom.yaml";for(const field of identityFields)delete entry[field];delete entry.monster_target;delete entry._monsterEditorKey;entry.entryId=JSON.stringify(["monsters","id",String(entry.details.id)]);const key=id(entry);next.set(key,{mode:"addition",entry:cleanEntry(entry)});savedKey=key;}
     validateIdentities(next);persist(next);apply(section);return section.entries.find(value=>id(value)===savedKey);
   }
   function reset(section,entry){const next=new Map(changes);next.delete(id(entry));persist(next);apply(section);}
-  const flatten=entry=>({name:entry.name,group:entry.group,...clone(entry.details)});
+  const flatten=entry=>({name:entry.name,group:entry.group,...clone(Array.isArray(entry.details?.material_selection)&&globalThis.MonsterViews?globalThis.MonsterViews.configuredEntry(entry).details:entry.details)});
   function customCollection(){
     const records=new Map();
     for(const [key,entry]of originals){if(entry.monster_target)records.set(key,{mode:"override",target:targetOf(entry),entry});else if(entry.source==="monsters/custom.yaml")records.set(key,{mode:"addition",entry});}
@@ -69,11 +77,23 @@
     const result={section:"monsters",entries:[],monster_overrides:[]};for(const row of records.values()){if(row.mode==="addition")result.entries.push(flatten(row.entry));else result.monster_overrides.push({target:clone(row.target),entry:flatten(row.entry)});}return result;
   }
   function sourceCollection(section){return{section:"monsters",entries:section.entries.map(flatten)};}
+  function importedOriginal(row){
+    const entries=[...originals.values()],key=targetKey(row.target);
+    const matches=entries.filter(item=>targetKey(targetOf(item))===key);
+    if(matches.length>1)throw new Error('The override target is ambiguous.');
+    if(matches.length===1)return matches[0];
+    if(row.entry?.id){
+      const native=entries.filter(item=>item.details?.id===row.entry.id);
+      if(native.length>1)throw new Error('The override target has an ambiguous native ID.');
+      if(native.length===1)return native[0];
+    }
+    return null;
+  }
   function importCollection(value,section){
     if(!object(value)||value.section!=="monsters"||!Array.isArray(value.entries)||(value.monster_overrides!=null&&!Array.isArray(value.monster_overrides)))throw new Error("Choose a monster YAML collection exported from this editor.");
     const next=new Map(changes),seen=new Set(),unpack=raw=>{if(!object(raw))throw new Error("Every monster must be a mapping.");const{name,group,...details}=clone(raw);return validate({name,group:group||"Custom monsters",source:"monsters/custom.yaml",details});};
-    for(const raw of value.entries){const entry=unpack(raw);if(!entry.details.id)entry.details.id="custom-import-"+JSON.stringify([entry.group,entry.name]);const key=id(entry);if(seen.has(key))throw new Error("The file repeats a monster ID.");seen.add(key);const original=originals.get(key)||[...originals.values()].find(item=>item.name===entry.name&&item.group===entry.group),actualKey=original?id(original):key;if(original&&original.source!=="monsters/custom.yaml")next.set(actualKey,{mode:"override",target:targetOf(original),entry:{...entry,source:original.source,details:{...entry.details,...(original.details.id?{id:original.details.id}:{})}}});else next.set(actualKey,{mode:"addition",entry});}
-      for(const row of value.monster_overrides||[]){if(!object(row)||!validTarget(row.target))throw new Error("An override needs its original source, collection and name.");const original=[...originals.values()].find(item=>targetKey(targetOf(item))===targetKey(row.target))||[...originals.values()].find(item=>item.source==='monsters/setting-creatures.yaml'&&item.details.id&&item.details.id===row.entry?.id&&[item.name,targetOf(item).name,...legacyNames(item)].includes(row.target.name));if(!original)throw new Error("The overridden monster is missing from this catalog: "+row.target.name);const key=id(original);if(seen.has(key))throw new Error("The file repeats an overridden monster.");seen.add(key);const entry=unpack(row.entry);if(original.details.id&&entry.details.id!==original.details.id)throw new Error("A monster's ID cannot change.");if(entry.group===row.target.group)entry.group=original.group;next.set(key,{mode:"override",target:targetOf(original),entry:{...entry,source:original.source}});}
+    for(const raw of value.entries){const entry=unpack(raw);if(!entry.details.id)entry.details.id="custom-import-"+JSON.stringify([entry.group,entry.name]);const key=id(entry);if(seen.has(key))throw new Error("The file repeats a monster ID.");seen.add(key);const original=originals.get(key)||[...originals.values()].find(item=>item.name===entry.name&&item.group===entry.group),actualKey=original?id(original):key;if(original&&original.source!=="monsters/custom.yaml")next.set(actualKey,{mode:"override",target:targetOf(original),entry:{...entry,source:original.source,details:{...entry.details,...(original.details.id?{id:original.details.id}:{})}}});else next.set(actualKey,{mode:"addition",entry:unbound(entry)});}
+      for(const row of value.monster_overrides||[]){if(!object(row)||!validTarget(row.target))throw new Error("An override needs its original source, collection and name.");const original=importedOriginal(row);if(!original)throw new Error("The overridden monster is missing from this catalog: "+row.target.name);const key=id(original);if(seen.has(key))throw new Error("The file repeats an overridden monster.");seen.add(key);const entry=unpack(row.entry);if(original.details.id&&entry.details.id!==original.details.id)throw new Error("A monster's ID cannot change.");if(entry.group===row.target.group)entry.group=original.group;next.set(key,{mode:"override",target:targetOf(original),entry:{...entry,source:original.source}});}
     validateIdentities(next);persist(next);apply(section);return!storageError;
   }
   // Quoted scalars keep dice, dates, colons and multiline descriptions intact.
@@ -127,8 +147,8 @@
     ["encounter_theme","Theme / setting","e.g. Seas & coasts"]
   ];
   const actionFields=[["traits","Traits"],["actions","Actions"],["bonus_actions","Bonus actions"],["reactions","Reactions"],["legendary_actions","Legendary actions"],["mythic_actions","Mythic actions"],["lair_actions","Lair actions"],["regional_effects","Regional effects"]];
-  function preview(entry){
-    if(globalThis.MonsterViews){const block=globalThis.MonsterViews.statblock(entry);block.classList.add("monster-editor-preview");return block;}
+  function preview(entry,helpers={}){
+    if(globalThis.MonsterViews){const block=globalThis.MonsterViews.statblock(entry,helpers);block.classList.add("monster-editor-preview");return block;}
     const wrap=node("article",undefined,"monster-editor-preview stat-block"),d=entry.details||{};wrap.append(node("h2",entry.name||"Your monster"));if(d.meta)wrap.append(node("p",d.meta,"monster-meta"));const stats=node("dl",undefined,"stats monster-stats");
     for(const[key,title]of[["ac","Armor class"],["hp","Hit points"],["block","Block"],["speed","Speed"],["cr","Challenge"]])if(d[key]!=null&&d[key]!==""){const field=node("div");field.append(node("dt",title),node("dd",String(d[key])));stats.append(field);}wrap.append(stats);
     if(d.abilities){const scores=node("dl",undefined,"stats monster-abilities");for(const[key,value]of Object.entries(d.abilities)){const field=node("div");field.append(node("dt",key.toUpperCase()),node("dd",String(value)));scores.append(field);}wrap.append(scores);}
@@ -159,7 +179,7 @@
     const advanced=node("details");advanced.append(node("summary","Additional fields (JSON)"));field(advanced,"extras","Preserved source fields and additional statistics",JSON.stringify(extras,null,2),"",true);fields.get("extras").rows=8;form.append(advanced);
     const message=node("p","","monster-editor-message");message.setAttribute("role","status");const footer=node("footer",undefined,"monster-editor-footer"),actions=node("div",undefined,"monster-editor-actions"),submit=node("button","Save monster","monster-primary");submit.type="submit";submit.setAttribute("form",form.id);actions.append(submit,button("Cancel",()=>dialog.close()));footer.append(message,actions);body.append(form,previewHost);dialog.append(body,footer);
     function collect(){let details;try{details=JSON.parse(fields.get("extras").value||"{}");}catch(_){throw new Error("Additional fields must contain valid JSON.");}if(!object(details))throw new Error("Additional fields must be a JSON object.");for(const[key]of scalarFields)if(fields.has(key)){const value=fields.get(key).value.trim();if(value)details[key]=value;else delete details[key];}const description=fields.get("description").value.trim();if(description)details.description=description;details.abilities={};for(const key of globalThis.RulesConfig.abilityCodes){const value=fields.get("ability_"+key).value.trim();if(value)details.abilities[key]=value;}for(const[key,list]of rowLists){const rows=list.map(row=>{const result={...clone(row.seed),name:row.name.value.trim(),description:row.description.value.trim()};if(row.block.value.trim())result.block_dc=row.block.value.trim();else delete result.block_dc;return result;});if(rows.length)details[key]=rows;else delete details[key];}return{...seed,name:fields.get("name").value,group:fields.get("group").value,details};}
-    function update(){if(!fields.has("extras"))return;try{previewHost.replaceChildren(preview(collect()));message.textContent="";}catch(error){message.textContent=error.message;}}
+    function update(){if(!fields.has("extras"))return;try{previewHost.replaceChildren(preview(collect(),{onConfigurationChange:configured=>{const extra=JSON.parse(fields.get("extras").value||"{}");extra.material_selection=configured.details.material_selection;fields.get("extras").value=JSON.stringify(extra,null,2);}}));message.textContent="";}catch(error){message.textContent=error.message;}}
     form.addEventListener("input",update);form.addEventListener("invalid",()=>setView("edit"),true);form.addEventListener("submit",event=>{event.preventDefault();try{const result=save(section,original,collect(),duplicate);dialog.close();changed(result);}catch(error){message.textContent=error.message;}});for(const fieldset of form.querySelectorAll("fieldset"))fieldset._populate?.();update();dialog.addEventListener("close",()=>dialog.remove());document.body.append(dialog);dialog.showModal();fields.get("name").focus();
   }
   globalThis.MonsterEditor={apply,save,reset,validate,id,toolbar,editor,open,searchable,customCollection,sourceCollection,importCollection,stringifyYaml,parseYaml,preview,get storageError(){return storageError;}};

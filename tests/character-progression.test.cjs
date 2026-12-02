@@ -5,63 +5,248 @@ function setup(className='Fighter',raceName='Human',level=1){const context=vm.cr
 function learn(h,name){const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name===name),entryId=JSON.stringify(['spells',entry.group,entry.name]);h.c.spells.push({id:name,entryId,name,prepared:true,classId:''});return entryId;}
 function choose(h,name){const group=h.rules.derive(h.c).choices.find(group=>group.options.some(item=>item.name===name));assert.ok(group,name+' must be selectable');const item=group.options.find(item=>item.name===name),selected=[];function add(option){for(const id of option.requires || [])add(group.options.find(item=>item.id===id));if(!selected.includes(option.id))selected.push(option.id);}add(item);h.c.build.choices[group.id]=selected;return group;}
 function decisions(h,source,values){h.c.build.featChoices[source.id]=Object.fromEntries(Object.entries(values).map(([key,value])=>[key,Array.isArray(value)?value:[value]]));}
+function spellUpgradeControls(d,name){return d.featPlan.sources.filter(source=>source.name===name).flatMap(source=>{
+ const field=d.featPlan.specs[source.id]?.fields.find(field=>field.key==='spell-upgrade-target');
+ return field?[{source,field}]:[];
+});}
 function takeFeat(h,name){const group=h.rules.derive(h.c).choices.find(group=>group.kind==='feat'),item=group.options.find(item=>item.name===name);assert.ok(item,name+' must be offered');h.c.build.choices[group.id]=[item.id];return h.rules.derive(h.c).features.find(feature=>feature.parent==='Feat' && feature.entryId===item.id);}
-function builder(h){vm.runInContext(fs.readFileSync(path.join(root,'web/character-builder.js'),'utf8'),h.context);return h.context.CharacterBuilder.create({rules:h.rules,show:()=>{},onFinish:saved=>{h.saved=saved;}});}
+function builder(h){vm.runInContext(fs.readFileSync(path.join(root,'web/character-builder.js'),'utf8'),h.context);return h.context.CharacterBuilder.create({rules:h.rules,show:(_title,html)=>{h.html=html;},onFinish:saved=>{h.saved=saved;}});}
 function archetype(h,name,slot=0){while(h.c.build.archetypes.length<=slot)h.c.build.archetypes.push('');h.c.build.archetypes[slot]=metadata.archetypes.find(owner=>owner.name===name).id;}
+
+test('a renamed declared Jack of all trades adds its bonus to currently untrained skills',()=>{
+ const h=setup('Bard','Human',4),renamed=JSON.parse(JSON.stringify(metadata));
+ const bard=renamed.classes.find(owner=>owner.name==='Bard');
+ const traits=bard.features.find(feature=>feature.name==='Bardic traits');
+ const option=traits.choices[0].options.find(option=>option.name==='Jack of all trades');
+ bard.name='Unregistered travelling performers';
+ traits.name='Unregistered performer traits';
+ option.name='Resourceful novice';
+ delete option.choiceModel;
+ h.rules=h.context.CharacterRules.create(renamed,catalog);
+ const group=choose(h,option.name);
+ let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.name===option.name);
+ assert.ok(source,'a current declaration supplies controls independently of the printed names');
+ decisions(h,source,{ability:'dex'});
+ d=h.rules.derive(h.c);
+ assert.equal(d.abilities.dex,h.c.abilities.dex+1);
+ assert.equal(d.skillBonuses.Arcana,1);
+ assert.ok(d.featPlan.notes[source.id].some(note=>note.includes('+1 untrained skill checks')));
+ h.c.training.skills.Arcana=1;
+ assert.equal(h.rules.derive(h.c).skillBonuses.Arcana,0);
+ h.c.build.choices[group.id]=[];
+ d=h.rules.derive(h.c);
+ assert.equal(d.skillBonuses.History,0);
+ assert.equal(d.abilities.dex,h.c.abilities.dex);
+});
 
 test('removing Deep past leaves the Bard trait picker usable for another choice',()=>{
  const h=setup('Bard','elf',3),group=h.rules.derive(h.c).choices.find(group=>group.featureName==='Bardic traits'),deep=group.options.find(option=>option.name==='Deep past'),presence=group.options.find(option=>option.name==='Presence'),ui=builder(h);ui.start(h.c);ui.handleAction('builder-choose-option',{dataset:{choiceId:group.id,optionId:deep.id}});ui.handleAction('builder-remove-choice',{dataset:{choiceId:group.id,choiceSlot:'0'}});ui.handleAction('builder-choose-option',{dataset:{choiceId:group.id,optionId:presence.id}});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});assert.deepEqual(Array.from(h.rules.derive(h.saved).choices.find(item=>item.id===group.id).selected),[presence.id]);
 });
 
-test('removing Deep past with a completed follow-up disables its grant without blocking another Bard trait',()=>{
- const h=setup('Bard','elf',3),group=choose(h,'Deep past');let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.choiceModel==='bard:Deep past'),target=d.featPlan.specs[source.id].fields[0].options.find(option=>option.groupId);assert.ok(target);decisions(h,source,{targets:target.id});d=h.rules.derive(h.c);const extra=d.choices.find(item=>item.id===target.groupId);h.c.build.choices[extra.id]=extra.options.filter(option=>!option.unavailableReason).slice(0,extra.count).map(option=>option.id);const ui=builder(h),presence=group.options.find(option=>option.name==='Presence');ui.start(h.c);ui.handleAction('builder-remove-choice',{dataset:{choiceId:group.id,choiceSlot:'0'}});ui.handleAction('builder-choose-option',{dataset:{choiceId:group.id,optionId:presence.id}});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});d=h.rules.derive(h.saved);assert.deepEqual(Array.from(d.choices.find(item=>item.id===group.id).selected),[presence.id]);assert.ok(!d.featPlan.sources.some(item=>item.id===source.id));assert.equal(d.choices.find(item=>item.id===extra.id).count,extra.count-1);
-});
 
-test('removing Deep past revokes spells learned through the extra feat upgrade',()=>{
- const h=setup('Bard','elf',3),background=catalog.find(section=>section.key==='backgrounds').entries.find(entry=>entry.name.toLowerCase()==='disciple');assert.ok(background);h.c.build.backgroundId=JSON.stringify(['backgrounds',background.group,background.name]);let d=h.rules.derive(h.c),asi=d.choices.find(group=>group.label==='Ability score improvement' && group.level===3);h.c.build.choices[asi.id]=[asi.featureId+':feat'];const feat=takeFeat(h,'Rite magic'),sourceGroup=choose(h,'Deep past');d=h.rules.derive(h.c);const source=d.featPlan.sources.find(source=>source.choiceModel==='bard:Deep past');decisions(h,source,{targets:'feat:'+feat.id});decisions(h,feat,{upgrade:['slot','cantrips']});d=h.rules.derive(h.c);const learnField=d.featPlan.specs[feat.id].fields.find(field=>field.key==='learn-rites');assert.ok(learnField);decisions(h,feat,{upgrade:['slot','cantrips'],'learn-rites':learnField.options.slice(0,2).map(option=>option.id)});h.c=h.rules.reconcile(h.c);assert.equal(h.rules.derive(h.c).featPlan.spells.filter(row=>row.featSource===feat.id).length,2);h.c.build.choices[sourceGroup.id]=[];d=h.rules.derive(h.c);assert.ok(!h.context.CharacterFeats.context(h.c,d,catalog,metadata).knownSpellRows.some(row=>row.featSource===feat.id),'inactive bonus spells must disappear from pickers before saving');assert.equal(h.context.CharacterPrerequisites.context(h.c,d,catalog).spells.length,0,'inactive bonus spells cannot qualify another feat before saving');h.c=h.rules.reconcile(h.c);d=h.rules.derive(h.c);assert.equal(d.featPlan.specs[feat.id].fields.find(field=>field.key==='upgrade').count,1);assert.ok(!d.featPlan.specs[feat.id].fields.some(field=>field.key==='learn-rites'));assert.ok(!d.featPlan.spells.some(row=>row.featSource===feat.id));assert.ok(!h.c.spells.some(row=>row.featSource===feat.id));
-});
 
-test('removing another class extra-upgrade source revokes dependent feat fields and spells',()=>{
- const h=setup('Wizard','Human',5);h.c.abilities.int=16;const feat=takeFeat(h,'Arcane insight');learn(h,'Minor telekinesis');let d=h.rules.derive(h.c),asi=d.choices.find(group=>group.label==='Ability score improvement');assert.ok(asi);h.c.build.choices[asi.id]=[asi.featureId+':feat'];d=h.rules.derive(h.c);const featGroup=d.choices.find(group=>group.kind==='feat' && group.featureId===asi.featureId),moreOption=featGroup.options.find(option=>option.name==='More upgrades');assert.ok(moreOption);h.c.build.choices[featGroup.id]=[moreOption.id];d=h.rules.derive(h.c);const more=d.features.find(feature=>feature.parent==='Feat' && feature.entryId===moreOption.id);decisions(h,more,{targets:['feat:'+feat.id,'spell:'+metadata.spellProgressions.find(profile=>profile.name==='Minor telekinesis').entryId]});decisions(h,feat,{upgrade:['cost','spell']});d=h.rules.derive(h.c);const field=d.featPlan.specs[feat.id].fields.find(field=>field.key==='learn-second');assert.ok(field);decisions(h,feat,{upgrade:['cost','spell'],'learn-second':field.options[0].id});assert.ok(h.rules.derive(h.c).featPlan.spells.some(row=>row.featSource===feat.id));h.c.build.choices[featGroup.id]=[];d=h.rules.derive(h.c);assert.ok(!d.featPlan.specs[feat.id].fields.some(field=>field.key==='learn-second'));assert.ok(!d.featPlan.spells.some(row=>row.featSource===feat.id));
-});
 
-test('bonus upgrades with an empty base slot deactivate instead of sliding into the base allowance',()=>{
- const h=setup('Bard','elf',3),background=catalog.find(section=>section.key==='backgrounds').entries.find(entry=>entry.name.toLowerCase()==='disciple');h.c.build.backgroundId=JSON.stringify(['backgrounds',background.group,background.name]);let d=h.rules.derive(h.c),asi=d.choices.find(group=>group.label==='Ability score improvement');h.c.build.choices[asi.id]=[asi.featureId+':feat'];const feat=takeFeat(h,'Rite magic'),sourceGroup=choose(h,'Deep past');d=h.rules.derive(h.c);const source=d.featPlan.sources.find(source=>source.choiceModel==='bard:Deep past');decisions(h,source,{targets:'feat:'+feat.id});decisions(h,feat,{upgrade:['','cantrips']});d=h.rules.derive(h.c);assert.equal(d.featPlan.specs[feat.id].slots.upgrade[0],'');assert.equal(d.featPlan.specs[feat.id].slots.upgrade[1],'cantrips');h.c.build.choices[sourceGroup.id]=[];d=h.rules.derive(h.c);assert.equal(d.featPlan.specs[feat.id].values.upgrade.length,0);assert.ok(!d.featPlan.specs[feat.id].fields.some(field=>field.key==='learn-rites'));assert.equal(h.c.build.featChoices[feat.id].upgrade[1],'cantrips');h.c.build.choices[sourceGroup.id]=[sourceGroup.options.find(option=>option.name==='Deep past').id];assert.equal(h.rules.derive(h.c).featPlan.specs[feat.id].slots.upgrade[1],'cantrips');
-});
 
-test('self-extending class lists can be unchosen and restored with their dependent saved picks',()=>{
- for(const [cls,owner,level,slot,name] of [['Fighter','Guardian',9,1,'Security'],['Monk','Martial artist',7,1,'Wind-walker'],['Alchemist','Brewer',6,0,'Dilute product'],['Occultist','Schemer',7,0,'Underling master']]){
-  const h=setup(cls,'Human',level);archetype(h,owner,slot);const group=choose(h,name),source=group.options.find(option=>option.name===name);let d=h.rules.derive(h.c),current=d.choices.find(item=>item.id===group.id);assert.ok(current.count>group.count || current.count>1,name);h.c.build.choices[group.id]=[source.id,...current.options.filter(option=>option.id!==source.id && !option.unavailableReason && !option.requires?.length).slice(0,current.count-1).map(option=>option.id)];d=h.rules.derive(h.c);const expected=d.choices.find(item=>item.id===group.id).selected.length;assert.ok(expected>1);const ui=builder(h);ui.start(h.c);ui.handleAction('builder-remove-choice',{dataset:{choiceId:group.id,choiceSlot:'0'}});ui.handleAction('builder-choose-option',{dataset:{choiceId:group.id,optionId:source.id}});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});current=h.rules.derive(h.saved).choices.find(item=>item.id===group.id);assert.ok(current.selected.includes(source.id),name+' must be selectable again');assert.equal(current.selected.length,expected,name+' must restore its saved extra choices');
+const classAllowances=[
+ ['Alchemist','Brewer',0,'Brewer techniques','Distilled to perfection',[[4,1],[5,2],[6,3]]],
+ ['Fighter','Guardian',1,'Guardian traits','Band of sword',[[7,1],[8,2],[9,3]]],
+ ['Fighter','Bannerlord',2,'Commanding traits','Siegemaster',[[10,2],[11,2],[12,3]]],
+ ['Fighter','Weapon master',1,'Master arts of the arms','Ambidextrous',[[8,2],[9,3]]],
+ ['Occultist','Schemer',0,'Dark Schemes','Cold calculation',[[5,1],[6,1],[7,2]]],
+];
+for(const [className,owner,slot,feature,ordinary,schedule] of classAllowances)test(owner+' increases its whole list allowance at the printed levels',()=>{
+ const h=setup(className,'Human',schedule[0][0]-1),current=()=>h.rules.derive(h.c).choices.find(group=>group.parent===owner && group.featureName===feature);
+ archetype(h,owner,slot);
+ assert.equal(current(),undefined);
+ for(const [level,count] of schedule){
+  h.c.level=level;
+  const group=current();
+  assert.equal(group.count,count,`${className} ${level} with no option selected`);
+  assert.equal(group.selected.length,0);
+  const option=group.options.find(item=>item.name===ordinary);
+  h.c.build.choices[group.id]=[option.id];
+  const selected=current();
+  assert.equal(selected.count,count,`${className} ${level} with ${ordinary} selected`);
+  assert.deepEqual(Array.from(selected.selected),[option.id]);
+  h.c.build.choices[group.id]=[];
  }
 });
 
-test('Deep past and More upgrades retain independent bonus choices when either grant is removed',()=>{
- const h=setup('Bard','elf',6),background=catalog.find(section=>section.key==='backgrounds').entries.find(entry=>entry.name.toLowerCase()==='disciple'),entryId=learn(h,'Soulfire');h.c.build.backgroundId=JSON.stringify(['backgrounds',background.group,background.name]);let d=h.rules.derive(h.c),as=Array.from(d.choices.filter(group=>group.label==='Ability score improvement'));h.c.build.choices[as[0].id]=[as[0].featureId+':feat'];const feat=takeFeat(h,'Rite magic');h.c.build.choices[as[1].id]=[as[1].featureId+':feat'];d=h.rules.derive(h.c);const moreGroup=d.choices.find(group=>group.kind==='feat' && group.featureId===as[1].featureId),moreOption=moreGroup.options.find(option=>option.name==='More upgrades');h.c.build.choices[moreGroup.id]=[moreOption.id];d=h.rules.derive(h.c);const more=d.features.find(feature=>feature.parent==='Feat' && feature.entryId===moreOption.id);decisions(h,more,{targets:['feat:'+feat.id,'spell:'+entryId]});const deepGroup=choose(h,'Deep past');d=h.rules.derive(h.c);const deep=d.featPlan.sources.find(source=>source.choiceModel==='bard:Deep past');decisions(h,deep,{targets:'feat:'+feat.id});decisions(h,feat,{upgrade:['slot','cantrips','die']});h.c=h.rules.reconcile(h.c);assert.equal(h.c.build.featChoices[feat.id]['upgrade-sources'][1],more.id);assert.equal(h.c.build.featChoices[feat.id]['upgrade-sources'][2],deep.id);
- h.c.build.choices[moreGroup.id]=[];d=h.rules.derive(h.c);assert.deepEqual(Array.from(d.featPlan.specs[feat.id].values.upgrade),['slot','die']);assert.ok(!d.featPlan.specs[feat.id].fields.some(field=>field.key==='learn-rites'));h.c.build.choices[deepGroup.id]=[];assert.deepEqual(Array.from(h.rules.derive(h.c).featPlan.specs[feat.id].values.upgrade),['slot']);h.c.build.choices[deepGroup.id]=[deepGroup.options.find(option=>option.name==='Deep past').id];assert.deepEqual(Array.from(h.rules.derive(h.c).featPlan.specs[feat.id].values.upgrade),['slot','die']);h.c.build.choices[moreGroup.id]=[moreOption.id];assert.deepEqual(Array.from(h.rules.derive(h.c).featPlan.specs[feat.id].values.upgrade),['slot','cantrips','die']);
+for(const [monkLevel,characterLevel,count] of [[4,7,0],[5,5,2],[5,6,2],[5,7,3],[6,6,4],[6,7,5],[7,7,5]])test(`Martial techniques grants ${count} choices at Monk ${monkLevel}, character ${characterLevel}`,()=>{
+ const h=setup('Monk','Human',characterLevel),fighter=metadata.classes.find(cls=>cls.name==='Fighter');
+ h.c.build.classOrder=[...Array(monkLevel).fill(h.c.build.classId),...Array(characterLevel-monkLevel).fill(fighter.id)];
+ archetype(h,'Martial artist');
+ const current=()=>h.rules.derive(h.c).choices.find(group=>group.parent==='Martial artist' && group.featureName==='Martial techniques');
+ if(!count){
+  const d=h.rules.derive(h.c);
+  assert.ok(d.eligibleArchetypes.some(owner=>owner.name==='Martial artist' && owner.grantedAt===4));
+  assert.ok(!d.choices.some(group=>group.featureName==='Martial techniques'));
+  return;
+ }
+ const group=current();
+ assert.equal(group?.count,count);
+ assert.equal(group.selected.length,0);
+ const option=group.options.find(item=>item.name==='Art of the knee');
+ h.c.build.choices[group.id]=[option.id];
+ const selected=current();
+ assert.equal(selected.count,count);
+ assert.deepEqual(Array.from(selected.selected),[option.id]);
 });
+
 
 for(const [className,raceName,featName,fieldKey,featureName] of [['Alchemist','elf','Expanded alchemy','alchemy-tool','Tool of choice'],['Fighter','Ginasi','Mixed elemental descendant','lineage','']])test('removing a feat-provided '+className+' pick clears its source choice and keeps ordinary picks',()=>{
  const h=setup(className,raceName,3);let d=h.rules.derive(h.c),asi=d.choices.find(group=>group.label==='Ability score improvement');h.c.build.choices[asi.id]=[asi.featureId+':feat'];const feat=takeFeat(h,featName);d=h.rules.derive(h.c);let field=d.featPlan.specs[feat.id].fields.find(field=>field.key===fieldKey);assert.ok(field?.options.length);const group=d.choices.find(group=>group.options.some(option=>option.id===field.options[0].id) && (!featureName || group.featureName===featureName)),base=group.options.find(option=>!option.grantsFeat && !option.requires?.length);h.c.build.choices[group.id]=[base.id];d=h.rules.derive(h.c);field=d.featPlan.specs[feat.id].fields.find(field=>field.key===fieldKey);const extra=field.options.find(option=>option.id!==base.id);assert.ok(extra);decisions(h,feat,{[fieldKey]:extra.id,ability:'str','training-kind':'skill',training:'Arcana'});d=h.rules.derive(h.c);const current=d.choices.find(item=>item.id===group.id);assert.ok(current.selected.includes(extra.id));const ui=builder(h);ui.start(h.c);ui.handleAction('builder-remove-choice',{dataset:{choiceId:group.id,choiceSlot:String(current.selectedSlots.indexOf(extra.id))}});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});d=h.rules.derive(h.saved);assert.equal(d.featPlan.specs[feat.id].values[fieldKey].length,0,featName+' must release the removed choice');assert.ok(!d.choices.find(item=>item.id===group.id).selected.includes(extra.id));assert.ok(d.choices.find(item=>item.id===group.id).selected.includes(base.id));assert.ok(d.features.some(source=>source.id===feat.id),'the feat itself stays selected');
 });
 
-test('removing an earlier grant preserves legal upgrades still supported by another feat',()=>{
- const h=setup('Fighter','Human',2),extra=takeFeat(h,'Extra fighting skills');let d=h.rules.derive(h.c);const extraGroup=d.choices.find(group=>group.kind==='feat' && group.selected.includes(extra.entryId)),asi=d.choices.find(group=>group.label==='Ability score improvement');h.c.build.choices[asi.id]=[asi.featureId+':feat'];d=h.rules.derive(h.c);const moreGroup=d.choices.find(group=>group.kind==='feat' && group.featureId===asi.featureId),moreOption=moreGroup.options.find(option=>option.name==='More upgrades');h.c.build.choices[moreGroup.id]=[moreOption.id];d=h.rules.derive(h.c);const more=d.features.find(feature=>feature.parent==='Feat' && feature.entryId===moreOption.id),group=d.choices.find(group=>group.featureName==='Fighting skills'),roots=['Armor training','Weapon expertise'].map(name=>group.options.find(option=>option.name===name));decisions(h,more,{targets:roots.map(option=>'tree:'+option.id)});const ordinary=[...roots,...group.options.filter(option=>!option.requires?.length && !roots.some(root=>root.id===option.id))],children=roots.map(root=>group.options.find(option=>option.requires?.length===1 && option.requires[0]===root.id));assert.ok(children.every(Boolean));while(ordinary.length<6){const next=group.options.find(option=>!ordinary.includes(option) && !children.includes(option) && !option.requires?.some(id=>roots.some(root=>root.id===id)) && option.requires?.every(id=>ordinary.some(current=>current.id===id)));assert.ok(next);ordinary.push(next);}h.c.build.choices[group.id]=[...ordinary,...children].map(option=>option.id);assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,8);
- h.c.build.choices[extraGroup.id]=[];d=h.rules.derive(h.c);const current=d.choices.find(item=>item.id===group.id);assert.equal(current.count,6);assert.equal(current.selected.length,6);assert.ok(ordinary.slice(0,4).every(option=>current.selected.includes(option.id)));assert.ok(children.every(option=>current.selected.includes(option.id)));assert.ok(!current.selected.includes(ordinary[4].id));assert.ok(!current.selected.includes(ordinary[5].id));
- const ui=builder(h);ui.start(h.c);ui.handleAction('builder-remove-choice',{dataset:{choiceId:group.id,choiceSlot:'3'}});ui.handleAction('builder-choose-option',{dataset:{choiceId:group.id,optionId:ordinary[4].id}});ui.handleAction('builder-remove-choice',{dataset:{choiceId:group.id,choiceSlot:String(current.selectedSlots.indexOf(children[0].id))}});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});const after=h.rules.derive(h.saved).choices.find(item=>item.id===group.id);assert.ok(after.selected.includes(ordinary[4].id),'a normal replacement must work while bonus picks occupy relocated slots');assert.ok(!after.selected.includes(ordinary[3].id));assert.ok(!after.selected.includes(children[0].id));assert.ok(after.selected.includes(children[1].id),'removing a relocated pick must keep the other grant’s selection');
-});
 
 test('a feat-granted cantrip upgrade can actually be selected before its first normal upgrade level',()=>{
  const h=setup('Druid','Human',1),entryId=learn(h,'Soulfire'),feat=takeFeat(h,'Extra cantrip upgrade');decisions(h,feat,{cantrip:entryId,ability:'wis'});const group=h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId),ui=builder(h);assert.equal(group.count,1);ui.start(h.c);ui.handleAction('builder-choose-option',{dataset:{choiceId:group.id,optionId:group.options[1].id}});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});assert.equal(h.saved.build.choices[group.id]?.[0],group.options[1].id);
 });
 
-test('More upgrades keeps Bard and cantrip list selections eligible after choosing them',()=>{
- const h=setup('Bard','Human',1),entryId=learn(h,'Soulfire'),feat=takeFeat(h,'More upgrades');let d=h.rules.derive(h.c),bard=d.choices.find(group=>group.featureName==='Inspiration dice upgrade'),spell=d.choices.find(group=>group.spellEntryId===entryId);decisions(h,feat,{targets:['group:'+bard.id,'spell:'+entryId]});h.c.build.choices[bard.id]=[bard.options[2].id,bard.options[3].id];h.c.build.choices[spell.id]=[spell.options[1].id];d=h.rules.derive(h.c);assert.equal(d.choices.find(group=>group.id===bard.id).selected.length,2);assert.equal(d.choices.find(group=>group.id===spell.id).selected.length,1);assert.ok(!d.warnings.some(warning=>/did not reach a stable/.test(warning)));
+test('a casting-time Arcanist upgrade supplies no permanent cantrip picks',()=>{
+ const h=setup('Sorcerer','Human',8),entryId=learn(h,'ward');
+ archetype(h,'Arcanist');choose(h,'upgraded cantrip (1)');
+ const d=h.rules.derive(h.c);
+ assert.ok(d.choices.some(group=>group.featureName==='Secret metamagics' && group.selected.some(id=>group.options.some(option=>option.id===id && option.name==='upgraded cantrip (1)'))));
+ assert.ok(!d.choices.some(group=>group.label==='Choose cantrip to upgrade'));
+ assert.ok(!d.featPlan.sources.some(source=>source.name==='upgraded cantrip (1)' && d.featPlan.specs[source.id]?.fields.some(field=>field.choiceType==='owned-target')));
+ assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,1);
 });
 
-test('constrained bonuses can be picked in either order and preserve ordinary choices after leveling',()=>{
- const h=setup(),base=h.rules.derive(h.c).choices.find(group=>group.featureName==='Fighting skills'),roots=['Armor training','Weapon expertise'].map(name=>base.options.find(option=>option.name===name));h.c.build.choices[base.id]=roots.map(option=>option.id);const feat=takeFeat(h,'More upgrades');decisions(h,feat,{targets:roots.map(option=>'tree:'+option.id)});const children=roots.map(root=>base.options.find(option=>option.requires?.includes(root.id))),ui=builder(h);ui.start(h.c);for(const child of [...children].reverse())ui.handleAction('builder-choose-option',{dataset:{choiceId:base.id,optionId:child.id}});ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});assert.equal(h.rules.derive(h.saved).choices.find(group=>group.id===base.id).selected.length,4);
- h.c=h.saved;h.c.level=2;let group=h.rules.derive(h.c).choices.find(group=>group.id===base.id);assert.equal(group.selected.length,4);const ordinary=group.options.find(option=>!option.requires?.length && !group.selected.includes(option.id) && !option.unavailableReason);assert.ok(ordinary,'the new normal slot must permit a new base skill');const next=builder(h);next.start(h.c);next.handleAction('builder-choose-option',{dataset:{choiceId:base.id,optionId:ordinary.id}});next.handleAction('builder-step',{dataset:{builderStep:'Review'}});next.handleAction('builder-finish',{});group=h.rules.derive(h.saved).choices.find(group=>group.id===base.id);assert.equal(group.selected.length,5);assert.ok(group.selected.includes(ordinary.id));assert.ok(children.every(child=>group.selected.includes(child.id)));
+test('unregistered feature prose supplies no selected spell targets or universal picks',()=>{
+ const h=setup('Fighter','Human',5),entryId=learn(h,'ward'),fixture=JSON.parse(JSON.stringify(metadata));
+ fixture.classes.find(owner=>owner.name==='Fighter').features.push(
+  {id:'unknown-target',name:'Unregistered target',level:1,details:'Gain a cantrip upgrade.',choices:[]},
+  {id:'unknown-global',name:'Unregistered group',level:1,details:'Upgrade every cantrip you know once.',choices:[]});
+ h.rules=h.context.CharacterRules.create(fixture,catalog);
+ const d=h.rules.derive(h.c);
+ assert.ok(!d.choices.some(group=>group.label==='Choose cantrip to upgrade'));
+ assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,1);
 });
+
+test('a renamed native spell option uses its declared effect at character level 9 and withdraws it when removed',()=>{
+ const h=setup('Wizard','Human',8),entryId=learn(h,'ward'),fixture=JSON.parse(JSON.stringify(metadata));
+ const profile=fixture.spellProgressions.find(item=>item.entryId===entryId),option=profile.options[3];
+ profile.name='Lantern prayer';option.name=option.details=option.ownDetails='Breathe in the light.';
+ const fighter=fixture.classes.find(owner=>owner.name==='Fighter');
+ h.c.build.classOrder=[...Array(5).fill(h.c.build.classId),...Array(3).fill(fighter.id)];
+ h.rules=h.context.CharacterRules.create(fixture,catalog);
+ h.c.build.choices[profile.id]=[option.id];
+ assert.equal(h.rules.derive(h.c).deathSaveBonus,1);
+ h.c.level=9;h.c.build.classOrder.push(fighter.id);
+ assert.equal(h.rules.derive(h.c).deathSaveBonus,2);
+ h.c.build.choices[profile.id]=[];
+ assert.equal(h.rules.derive(h.c).deathSaveBonus,0);
+ h.c.build.choices[profile.id]=[option.id];
+ h.c.spells=[];
+ assert.equal(h.rules.derive(h.c).deathSaveBonus,0);
+});
+
+function strengthUpgradeFixture(h){
+ const entryId=learn(h,'ward'),fixture=JSON.parse(JSON.stringify(metadata));
+ const profile=fixture.spellProgressions.find(item=>item.entryId===entryId),option=profile.options[3];
+ fixture.automation.sources[option.automationId].effects=[{add:{abilities:{str:5}}}];
+ h.rules=h.context.CharacterRules.create(fixture,catalog);
+ return {profile,option};
+}
+
+test('a level-5 native spell choice cannot qualify an ancestry feat acquired at level 1',()=>{
+ const h=setup('Fighter','Human',5),{profile,option}=strengthUpgradeFixture(h);
+ const trait=metadata.races.find(owner=>owner.id===h.c.build.raceId).traits.find(feature=>feature.name==='Extra Feat');
+ const feat=catalog.find(row=>row.key==='feats').entries.find(entry=>entry.name==='Armor proficiency');
+ const featId=h.context.RuleIdentity.entryId('feats',feat);
+ h.c.build.choices[trait.id+':granted-feat']=[featId];
+ h.c.build.choices[profile.id]=[option.id];
+ let d=h.rules.derive(h.c);
+ assert.equal(d.abilities.str,15);
+ assert.ok(!d.features.some(source=>source.entryId===featId));
+ assert.equal(d.choices.find(group=>group.id===profile.id).slotOrigins[0].level,5);
+ h.c.level=9;h.c.build.choices[profile.id].push(profile.options[0].id);
+ d=h.rules.derive(h.c);
+ assert.deepEqual(Array.from(d.choices.find(group=>group.id===profile.id).slotOrigins,origin=>origin.level),[5,9]);
+});
+
+test('an earlier bonus spell-upgrade pick preserves its source when the level-5 native slot opens',()=>{
+ const h=setup('Fighter','Human',1),{profile,option}=strengthUpgradeFixture(h);
+ const grantingFeat=takeFeat(h,'Extra cantrip upgrade');
+ decisions(h,grantingFeat,{cantrip:profile.entryId,ability:'dex'});
+ h.c.build.choices[profile.id]=[option.id];
+ let d=h.rules.derive(h.c),upgrades=d.choices.find(group=>group.id===profile.id);
+ assert.equal(upgrades.slotOrigins[0].level,1);
+ assert.equal(upgrades.slotOrigins[0].source,grantingFeat.id);
+ h.c.level=3;
+ const asi=h.rules.derive(h.c).choices.find(group=>group.label==='Ability score improvement');
+ h.c.build.choices[asi.id]=[asi.featureId+':feat'];
+ d=h.rules.derive(h.c);
+ const featGroup=d.choices.find(group=>group.kind==='feat' && group.featureId===asi.featureId);
+ const armor=featGroup.options.find(item=>item.name==='Armor proficiency');
+ assert.ok(armor);
+ h.c.build.choices[featGroup.id]=[armor.id];
+ h.c.level=5;
+ d=h.rules.derive(h.c);upgrades=d.choices.find(group=>group.id===profile.id);
+ assert.equal(upgrades.count,2);
+ assert.equal(upgrades.slotOrigins[0].source,grantingFeat.id);
+ h.c.build.choices[profile.id].push(profile.options[0].id);
+ d=h.rules.derive(h.c);upgrades=d.choices.find(group=>group.id===profile.id);
+ assert.equal(upgrades.slotOrigins[0].level,1);
+ assert.equal(upgrades.slotOrigins[0].source,grantingFeat.id);
+ assert.equal(upgrades.slotOrigins[1].level,5);
+ assert.ok(d.features.some(source=>source.entryId===armor.id && source.groupId===featGroup.id));
+});
+
+test('withdrawing and restoring the early Ward bonus preserves the native choice and its effects',()=>{
+ const h=setup('Fighter','Human',1),entryId=learn(h,'ward');
+ const feat=takeFeat(h,'Extra cantrip upgrade'),profile=metadata.spellProgressions.find(item=>item.entryId===entryId);
+ const bonus=profile.options[3].id,native=profile.options[0].id;
+ decisions(h,feat,{cantrip:entryId,ability:'dex'});
+ h.c.level=5;h.c.build.choices[profile.id]=[bonus,native];
+ const State=h.context.CharacterState;
+ h.c=State.importCharacter(State.exportCharacter(h.rules.reconcile(h.c)));
+ const spellGroup=d=>d.choices.find(group=>group.id===profile.id);
+ let d=h.rules.derive(h.c);
+ assert.deepEqual(Array.from(spellGroup(d).slotOrigins,origin=>origin.level),[1,5]);
+ assert.deepEqual(Array.from(spellGroup(d).selected),[bonus,native]);
+ assert.equal(d.deathSaveBonus,1);
+ decisions(h,feat,{cantrip:[],ability:'dex'});
+ d=h.rules.derive(h.c);
+ assert.equal(spellGroup(d).count,1);
+ assert.deepEqual(Array.from(spellGroup(d).selected),[native]);
+ assert.equal(d.deathSaveBonus,0);
+ h.c=h.rules.reconcile(h.c);
+ decisions(h,feat,{cantrip:entryId,ability:'dex'});
+ d=h.rules.derive(h.c);
+ assert.deepEqual(Array.from(spellGroup(d).selected),[bonus,native]);
+ assert.equal(d.deathSaveBonus,1);
+ h.c.level=4;
+ assert.deepEqual(Array.from(spellGroup(h.rules.derive(h.c)).selected),[bonus]);
+ h.c.level=5;
+ assert.deepEqual(Array.from(spellGroup(h.rules.derive(h.c)).selected),[bonus,native]);
+});
+
+test('the builder writes and removes spell upgrades in the displayed owner slots',()=>{
+ const h=setup('Fighter','Human',1),entryId=learn(h,'ward');
+ const feat=takeFeat(h,'Extra cantrip upgrade'),profile=metadata.spellProgressions.find(item=>item.entryId===entryId);
+ const bonus=profile.options[3].id,native=profile.options[0].id;
+ decisions(h,feat,{cantrip:entryId,ability:'dex'});
+ h.c.build.choices[profile.id]=[bonus];
+ h.c=h.rules.reconcile(h.c);h.c.level=5;
+ const ui=builder(h);
+ const finish=()=>{ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});};
+ ui.start(h.c);
+ ui.handleAction('builder-choose-option',{dataset:{choiceId:profile.id,optionId:native}});
+ finish();
+ const selected=()=>Array.from(h.rules.derive(h.saved).choices.find(group=>group.id===profile.id).selected);
+ assert.deepEqual(selected(),[bonus,native]);
+ h.c=h.saved;decisions(h,feat,{cantrip:[],ability:'dex'});
+ ui.start(h.saved);
+ ui.handleAction('builder-remove-choice',{dataset:{choiceId:profile.id,choiceSlot:'0'}});
+ finish();
+ assert.deepEqual(selected(),[]);
+ h.c=h.saved;
+ decisions(h,feat,{cantrip:entryId,ability:'dex'});
+ assert.deepEqual(selected(),[bonus]);
+});
+
 
 test('Truly Inspiring grants a usable Bard upgrade outside the ASI schedule and revokes it with its source',()=>{
  const h=setup('Bard','Human',2),source=choose(h,'Truly Inspiring');let d=h.rules.derive(h.c),group=d.choices.find(group=>group.featureName==='Inspiration dice upgrade');assert.equal(group.count,2);h.c.build.choices[group.id]=[group.options[0].id,group.options[0].id];d=h.rules.derive(h.c);assert.equal(d.choices.find(item=>item.id===group.id).selected.length,2);h.c.build.choices[source.id]=[];assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,1);h.c.build.choices[source.id]=[source.options.find(item=>item.name==='Truly Inspiring').id];assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,2);
@@ -72,19 +257,128 @@ test('cantrip repeats share one cap across normal, feat and class grants and sur
 });
 
 test('an explicitly repeatable hex target can receive both upgrades, including two identical upgrades',()=>{
- const h=setup('Rogue','Human',6);archetype(h,'Shadow');const entryId=learn(h,'Disruption');choose(h,'Special darkness');let d=h.rules.derive(h.c),target=d.choices.find(group=>group.label==='Choose hex to upgrade' && group.count===2);assert.ok(target);h.c.build.choices[target.id]=[entryId,entryId];d=h.rules.derive(h.c);let group=d.choices.find(group=>group.spellEntryId===entryId);assert.equal(group.count,2);h.c.build.choices[group.id]=[group.options[0].id,group.options[0].id];d=h.rules.derive(h.c);assert.equal(d.choices.find(item=>item.id===group.id).selected.length,2);assert.ok(!d.warnings.some(warning=>/did not reach a stable/.test(warning)));
+ const h=setup('Rogue','Human',6),entryId=learn(h,'Disruption');
+ archetype(h,'Shadow');const native=choose(h,'Special darkness');
+ const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Special darkness');
+ assert.equal(field.count,2);assert.equal(field.repeat,true);
+ decisions(h,source,{[field.key]:[entryId,entryId]});
+ let d=h.rules.derive(h.c),group=d.choices.find(group=>group.spellEntryId===entryId);
+ assert.equal(group.count,2);
+ h.c.build.choices[group.id]=[group.options[0].id,group.options[0].id];
+ d=h.rules.derive(h.c);
+ assert.equal(d.choices.find(item=>item.id===group.id).selected.length,2);
+ assert.ok(!d.warnings.some(warning=>/did not reach a stable/.test(warning)));
+ h.c.build.choices[native.id]=[];
+ assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).count,0);
+});
+
+test('withdrawing one repeated hex target retains the other target slot’s own pick',()=>{
+ const h=setup('Rogue','Human',6),entryId=learn(h,'Disruption');
+ archetype(h,'Shadow');choose(h,'Special darkness');
+ const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Special darkness');
+ decisions(h,source,{[field.key]:[entryId,entryId]});
+ const upgrades=d=>d.choices.find(group=>group.spellEntryId===entryId);
+ const group=upgrades(h.rules.derive(h.c)),[first,second]=group.options;
+ h.c.build.choices[group.id]=[first.id,second.id];
+ h.c=h.rules.reconcile(h.c);
+ decisions(h,source,{[field.key]:['',entryId]});
+ assert.deepEqual(Array.from(upgrades(h.rules.derive(h.c)).selected),[second.id]);
+ decisions(h,source,{[field.key]:[entryId,entryId]});
+ assert.deepEqual(Array.from(upgrades(h.rules.derive(h.c)).selected),[first.id,second.id]);
 });
 
 test('separate level grants can target the same hex again and retain its repeated upgrade choices',()=>{
- const h=setup('Rogue','Human',6);archetype(h,'Shadow');const entryId=learn(h,'Disruption');choose(h,'Specialized hexes');let d=h.rules.derive(h.c),target=d.choices.find(group=>group.label==='Choose hex to upgrade' && group.count===3);assert.ok(target);h.c.build.choices[target.id]=[entryId,entryId,entryId];d=h.rules.derive(h.c);const group=d.choices.find(group=>group.spellEntryId===entryId);assert.equal(group.count,3);h.c.build.choices[group.id]=Array(3).fill(group.options[0].id);assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,3);
+ const h=setup('Rogue','Human',8),entryId=learn(h,'Disruption'),fighter=metadata.classes.find(owner=>owner.name==='Fighter');
+ archetype(h,'Shadow');choose(h,'Specialized hexes');
+ const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Specialized hexes');
+ decisions(h,source,{[field.key]:Array(3).fill(entryId)});
+ for(const [rogueLevel,picks] of [[4,1],[5,2],[6,3]]){
+  h.c.build.classOrder=[...Array(rogueLevel).fill(h.c.build.classId),...Array(8-rogueLevel).fill(fighter.id)];
+  const d=h.rules.derive(h.c);
+  assert.equal(spellUpgradeControls(d,'Specialized hexes')[0].field.count,picks);
+  assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,picks);
+ }
+ const group=h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId);
+ h.c.build.choices[group.id]=Array(3).fill(group.options[0].id);
+ assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,3);
 });
 
 test('a saved spell-upgrade target stays bound when its granting class choice moves to another slot',()=>{
- const h=setup('Fighter','Human',6),entryId=learn(h,'Disruption'),source=choose(h,'Hex training III');let d=h.rules.derive(h.c),target=d.choices.find(group=>group.label==='Choose hex to upgrade');h.c.build.choices[target.id]=[entryId];h.c.build.choices[source.id]=['',...h.c.build.choices[source.id]];d=h.rules.derive(h.c);assert.equal(d.choices.find(group=>group.label==='Choose hex to upgrade').id,target.id);assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,1);
+ const h=setup('Fighter','Human',6),entryId=learn(h,'Disruption'),native=choose(h,'Hex training III');
+ const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Hex training III');
+ decisions(h,source,{[field.key]:entryId});
+ h.c.build.choices[native.id]=['',...h.c.build.choices[native.id]];
+ const d=h.rules.derive(h.c);
+ assert.equal(spellUpgradeControls(d,'Hex training III')[0].source.id,source.id);
+ assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,1);
 });
 
 test('Bounty hunter repeats keep independent decisions when an earlier copy is removed and restored',()=>{
  const h=setup('Ranger','Human',4);archetype(h,'Bounty hunter');let d=h.rules.derive(h.c),group=d.choices.find(group=>group.parent==='Bounty hunter' && group.featureName==='Experience'),item=group.options[0];h.c.build.choices[group.id]=[item.id,item.id,item.id];d=h.rules.derive(h.c);const sources=d.featPlan.sources.filter(source=>source.groupId===group.id);assert.equal(new Set(sources.map(source=>source.id)).size,3);for(const [index,source] of sources.entries())decisions(h,source,{skills:['Arcana','History','Medicine'][index],language:'Language '+index});d=h.rules.derive(h.c);assert.equal(d.skillRanks.Arcana,1);assert.equal(d.skillRanks.History,1);assert.equal(d.skillRanks.Medicine,1);h.c.build.choices[group.id][0]='';d=h.rules.derive(h.c);assert.equal(d.skillRanks.Arcana || 0,0);assert.equal(d.skillRanks.History,1);assert.equal(d.skillRanks.Medicine,1);h.c.build.choices[group.id][0]=item.id;const saved=h.context.CharacterState.importCharacter(h.context.CharacterState.exportCharacter(h.rules.reconcile(h.c)));assert.equal(h.rules.derive(saved).featPlan.specs[sources[2].id].values.language[0],'Language 2');
+});
+
+test('Bounty hunter records the qualifying WIS cantrip or major hex and withdraws a replaced spell',()=>{
+ const h=setup('Ranger','Human',4);archetype(h,'Bounty hunter');
+ const group=choose(h,'learn a cantrip of a class of magic that you know the least cantrips from');
+ let d=h.rules.derive(h.c);
+ const source=d.featPlan.sources.find(source=>source.groupId===group.id);
+ const cantrip=metadata.spellProgressions.find(profile=>profile.name==='Soulfire').entryId;
+ decisions(h,source,{learning:'cantrip','learn-cantrip':cantrip});
+ d=h.rules.derive(h.c);
+ assert.ok(d.featPlan.spells.some(row=>row.entryId===cantrip && row.castingAbility==='wis'));
+ h.c=h.rules.reconcile(h.c);
+ decisions(h,source,{learning:'hex'});
+ d=h.rules.derive(h.c);
+ const field=d.featPlan.specs[source.id].fields.find(field=>field.key==='learn-hex');
+ assert.match(field.label,/all cantrip tradition counts are equal/);
+ const major=field.options[0].id;
+ decisions(h,source,{learning:'hex','learn-hex':major});
+ const saved=h.rules.reconcile(h.c);
+ assert.ok(!saved.spells.some(row=>row.entryId===cantrip));
+ assert.ok(saved.spells.some(row=>row.entryId===major && row.castingAbility==='wis'));
+});
+
+test('Bard Extra proficiencies grants skill, language, instrument and tool pairs from the ordinary follow-up',()=>{
+ const h=setup('Bard','Human',2),group=choose(h,'Extra proficiencies');
+ const source=h.rules.derive(h.c).featPlan.sources.find(source=>source.groupId===group.id);
+ decisions(h,source,{'training-kind':['skill','language'],skills:'Arcana',languages:'Cant'});
+ let d=h.rules.derive(h.c);
+ assert.equal(d.featPlan.specs[source.id].missing.length,0);
+ assert.equal(d.skillRanks.Arcana,1);assert.match(d.proficiencies.languages,/Cant/);
+ decisions(h,source,{'training-kind':['instrument','tool'],instruments:'Tabor',tools:'Cartographer’s tools'});
+ d=h.rules.derive(h.c);
+ assert.equal(d.featPlan.specs[source.id].missing.length,0);
+ assert.match(d.proficiencies.tools,/Tabor/);assert.match(d.proficiencies.tools,/Cartographer’s tools/);
+ assert.equal(d.skillRanks.Arcana || 0,0);assert.doesNotMatch(d.proficiencies.languages,/Cant/);
+});
+
+test('Bard Extra proficiencies counts only distinct new skills and distinct text in each category',()=>{
+ const h=setup('Bard','Human',2),group=choose(h,'Extra proficiencies');
+ h.c.training.skills.History=1;
+ const source=h.rules.derive(h.c).featPlan.sources.find(source=>source.groupId===group.id);
+ const resolve=(kind,field,first,second)=>{
+  decisions(h,source,{'training-kind':[kind,kind],[field]:[first,second]});
+  const d=h.rules.derive(h.c);
+  return {d,spec:d.featPlan.specs[source.id]};
+ };
+ let result=resolve('skill','skills','History','Arcana');
+ assert.equal(result.spec.missing.length,1);
+ assert.ok(!result.spec.fields.find(field=>field.key==='skills').options.some(option=>option.id==='History'));
+ assert.equal(result.d.skillRanks.History,1);
+ assert.equal(result.d.skillRanks.Arcana,1);
+ result=resolve('skill','skills','Arcana','Arcana');
+ assert.equal(result.spec.missing.length,1);
+ assert.deepEqual(Array.from(result.spec.values.skills),['Arcana']);
+ result=resolve('skill','skills','Arcana','Nature');
+ assert.equal(result.spec.missing.length,0);
+ assert.equal(result.d.skillRanks.Arcana,1);
+ assert.equal(result.d.skillRanks.Nature,1);
+ result=resolve('language','languages','Cant','cANT');
+ assert.equal(result.spec.missing.length,1);
+ assert.match(result.d.proficiencies.languages,/Cant/);
+ assert.doesNotMatch(result.d.proficiencies.languages,/cANT/);
+ h.c.build.choices[group.id]=[];
+ assert.doesNotMatch(h.rules.derive(h.c).proficiencies.languages,/Cant/i);
 });
 
 test('Stormblade and Scholar upgrade lists enforce the corresponding invocation or school',()=>{
@@ -97,49 +391,248 @@ test('automatic class upgrades follow owned abilities instead of offering every 
  const h=setup('Sorcerer','Human',7);archetype(h,'Warmage');const source=choose(h,'Arcane blink');let d=h.rules.derive(h.c),group=d.choices.find(group=>group.featureName==='Improved warmage method');assert.ok(group.automatic);assert.equal(group.selected.length,1);assert.equal(group.options.find(option=>option.id===group.selected[0]).name,'Arcane blink+');h.c.build.choices[source.id]=[source.options.find(item=>item.name==='Magebow').id];d=h.rules.derive(h.c);group=d.choices.find(item=>item.id===group.id);assert.equal(group.selected.length,1);assert.equal(group.options.find(option=>option.id===group.selected[0]).name,'Magebow+');
 });
 
-test('Parody and Cantrip mastery open their own lists and grant real extra cantrip upgrades',()=>{
- const h=setup('Bard','Human',6);archetype(h,'Fool');let d=h.rules.derive(h.c),parody=d.featPlan.sources.find(source=>source.choiceModel==='parody'),group=d.choices.find(group=>group.featureName==='Parody'),entryId=metadata.spellProgressions.find(profile=>profile.name==='Soulfire').entryId;assert.equal(group.count,6);decisions(h,parody,{'learn-cantrip':entryId,'casting-ability':'wis'});const extra=group.options.find(option=>/upgrade the cantrip an additional time/i.test(option.name));h.c.build.choices[group.id]=[extra.id];d=h.rules.derive(h.c);assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,2);
- const s=setup('Sorcerer','Human',10);archetype(s,'Ascended sorcerer',1);const arcane=learn(s,'Minor telekinesis');choose(s,'Cantrip mastery');d=s.rules.derive(s.c);const mastery=d.featPlan.sources.find(source=>source.choiceModel==='cantrip-mastery');decisions(s,mastery,{cantrip:arcane});group=d.choices.find(group=>group.label==='Special cantrip upgrades');const repeat=group.options.find(option=>/Upgrade the cantrip an additional time/i.test(option.name));assert.ok(repeat);s.c.build.choices[group.id]=[repeat.id,repeat.id];d=s.rules.derive(s.c);assert.equal(d.choices.find(group=>group.spellEntryId===arcane).count,7);assert.equal(d.choices.find(item=>item.id===group.id).selected.length,2);
+test('Parody learns a cantrip and both alteration features keep their printed native options and player upgrade records',()=>{
+ const h=setup('Bard','Human',6);archetype(h,'Fool');
+ let d=h.rules.derive(h.c),parody=d.featPlan.sources.find(source=>source.name==='Parody');
+ let group=d.choices.find(group=>group.featureName==='Parody');
+ const profile=metadata.spellProgressions.find(profile=>profile.name==='Soulfire');
+ assert.equal(group.count,6);
+ assert.ok(group.options.some(option=>/semantic component/.test(option.details)));
+ decisions(h,parody,{'learn-cantrip':profile.entryId,'casting-ability':'wis','own-list-upgrades':'Extra warmth'});
+ const extra=group.options.find(option=>/upgrade the cantrip an additional time/i.test(option.name));
+ h.c.build.choices[group.id]=[extra.id];
+ d=h.rules.derive(h.c);
+ assert.equal(d.choices.find(group=>group.spellEntryId===profile.entryId).count,profile.levels.filter(level=>level<=h.c.level).length);
+ assert.equal(d.featPlan.spells.find(row=>row.entryId===profile.entryId).castingAbility,'wis');
+ assert.ok(d.featPlan.notes[parody.id].some(note=>note.includes('Extra warmth')));
+ const s=setup('Sorcerer','Human',10);archetype(s,'Ascended sorcerer',1);
+ const arcane=learn(s,'Minor telekinesis'),ordinary=s.rules.derive(s.c).choices.find(group=>group.spellEntryId===arcane).count;
+ const parent=choose(s,'Cantrip mastery');
+ d=s.rules.derive(s.c);
+ const mastery=d.featPlan.sources.find(source=>source.name==='Cantrip mastery');
+ decisions(s,mastery,{cantrip:arcane,'own-list-upgrades':['Push','Range'],'additional-upgrades':['Winch','Weight']});
+ group=d.choices.find(group=>group.label==='Special cantrip upgrades');
+ const repeat=group.options.find(option=>/Upgrade the cantrip an additional time/i.test(option.name));
+ assert.ok(repeat);
+ s.c.build.choices[group.id]=[repeat.id,repeat.id];
+ d=s.rules.derive(s.c);
+ assert.equal(d.choices.find(group=>group.spellEntryId===arcane).count,ordinary);
+ assert.equal(d.choices.find(item=>item.id===group.id).selected.length,2);
+ assert.ok(d.featPlan.notes[mastery.id].some(note=>note.includes('Winch')));
+ assert.ok(!d.featPlan.spells.some(row=>row.featSource===mastery.id));
+ s.c.build.choices[parent.id]=[];
+ assert.ok(!s.rules.derive(s.c).choices.some(item=>item.id===group.id));
 });
 
 test('Fool minor traits are conditional follow-up choices rather than the whole nested list',()=>{
  const h=setup('Bard','Human',5);archetype(h,'Fool');const parent=choose(h,'Mocking tongue');let d=h.rules.derive(h.c),child=d.choices.find(group=>group.label==='Mocking tongue minor trait');assert.ok(child);assert.equal(child.count,1);h.c.build.choices[child.id]=[child.options[0].id];assert.equal(h.rules.derive(h.c).choices.find(group=>group.id===child.id).selected.length,1);h.c.build.choices[parent.id]=[];assert.ok(!h.rules.derive(h.c).choices.some(group=>group.id===child.id));h.c.build.choices[parent.id]=[parent.options.find(item=>item.name==='Mocking tongue').id];assert.equal(h.rules.derive(h.c).choices.find(group=>group.id===child.id).selected.length,1);
 });
 
-test('Bard Deep past extends an owned ancestry list without losing the bonus when it is filled',()=>{
- const h=setup('Bard','elf',2);choose(h,'Deep past');let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.choiceModel==='bard:Deep past'),target=d.featPlan.specs[source.id].fields.find(field=>field.key==='targets').options.find(target=>target.id.startsWith('group:'));assert.ok(target);const before=d.choices.find(group=>group.id===target.groupId).count;decisions(h,source,{targets:target.id});d=h.rules.derive(h.c);let group=d.choices.find(group=>group.id===target.groupId);assert.equal(group.count,before+1);h.c.build.choices[group.id]=group.options.filter(option=>!option.unavailableReason).slice(0,group.count).map(option=>option.id);d=h.rules.derive(h.c);assert.equal(d.choices.find(item=>item.id===group.id).count,before+1);assert.equal(d.featPlan.specs[source.id].missing.length,0);assert.ok(!d.warnings.some(warning=>/did not reach a stable/.test(warning)));
-});
 
 test('Bard die-size repeats stop at the printed ceiling while preserving inactive answers',()=>{
  const h=setup('Bard','Human',9),group=h.rules.derive(h.c).choices.find(group=>group.featureName==='Inspiration dice upgrade'),size=group.options.find(option=>/increased by 1 size category/.test(option.name));h.c.build.choices[group.id]=[size.id,size.id,size.id];const d=h.rules.derive(h.c),current=d.choices.find(item=>item.id===group.id);assert.equal(current.options.find(item=>item.id===size.id).repeatLimit,2);assert.equal(current.selected.length,2);assert.equal(h.c.build.choices[group.id].length,3);assert.ok(current.invalid);
 });
 
 test('Sorcerer Arcane intuition uses its own level-six grant and not elf ancestry upgrades',()=>{
- const h=setup('Sorcerer','Human',2);choose(h,'Arcane intuition');let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.choiceModel==='sorcerer:Arcane intuition'),spec=d.featPlan.specs[source.id];assert.equal(spec.fields.find(field=>field.key==='learn-cantrip').count,1);assert.ok(!spec.fields.some(field=>field.key==='racial-upgrades'));h.c.level=6;d=h.rules.derive(h.c);assert.equal(d.featPlan.specs[source.id].fields.find(field=>field.key==='learn-cantrip').count,2);
+ const h=setup('Sorcerer','Human',2),group=choose(h,'Arcane intuition');let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.groupId===group.id && source.name==='Arcane intuition'),spec=d.featPlan.specs[source.id];assert.ok(spec.automation);assert.equal(spec.fields.find(field=>field.key==='learn-cantrip').count,1);assert.ok(!spec.fields.some(field=>field.key==='racial-upgrades'));h.c.level=6;d=h.rules.derive(h.c);assert.equal(d.featPlan.specs[source.id].fields.find(field=>field.key==='learn-cantrip').count,2);
 });
 
-test('More upgrades recognizes gain/pick upgrade lists and literal choose-one lists, excluding abilities',()=>{
- const h=setup('Monk','Human',10);archetype(h,'Ascendant',1);const feat=takeFeat(h,'More upgrades'),d=h.rules.derive(h.c),targets=d.featPlan.specs[feat.id].fields.find(field=>field.key==='targets').options;assert.ok(targets.some(target=>/Higher path/.test(target.name)));assert.ok(!targets.some(target=>/Monk training/.test(target.name)),'a list explicitly called abilities is excluded');
- const r=setup('Ranger','Human',4);archetype(r,'Bounty hunter');const other=takeFeat(r,'More upgrades'),derived=r.rules.derive(r.c);assert.ok(derived.featPlan.specs[other.id].fields.find(field=>field.key==='targets').options.some(target=>/Experience/.test(target.name)));
-});
 
 test('class feature upgrades add real spell-list picks and disappear when their granting choice is removed',()=>{
- const h=setup('Sorcerer','Human',2),entryId=learn(h,'Minor telekinesis'),source=choose(h,'Arcane ascension');let d=h.rules.derive(h.c);const target=d.choices.find(group=>group.label==='Choose cantrip to upgrade');assert.ok(target);h.c.build.choices[target.id]=[entryId];d=h.rules.derive(h.c);assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,3);
- h.c.build.choices[source.id]=[];assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId).count,1);
+ const h=setup('Sorcerer','Human',2),entryId=learn(h,'Minor telekinesis'),native=choose(h,'Arcane ascension');
+ const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Arcane ascension');
+ assert.equal(field.count,1);
+ decisions(h,source,{[field.key]:entryId});
+ assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId).count,3);
+ h.c.build.choices[native.id]=[];
+ assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId).count,1);
 });
-test('hex upgrade lists receive only explicit feature grants and dormant sources cannot inflate them',()=>{
- const h=setup('Fighter','Human',6),entryId=learn(h,'Disruption'),group=choose(h,'Hex training III');let d=h.rules.derive(h.c);const target=d.choices.find(group=>group.label==='Choose hex to upgrade');assert.ok(target);h.c.build.choices[target.id]=[entryId];d=h.rules.derive(h.c);const upgrade=d.choices.find(group=>group.spellEntryId===entryId);assert.equal(upgrade.count,1);assert.ok(upgrade.options[0].name.includes('Double range'),'the first bullet is retained for hex lists');
- h.c.build.choices[group.id]=[];assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId).count,0);
+
+test('both Fighter Hex training III branches independently grant one hex upgrade',()=>{
+ const h=setup('Fighter','Human',6),firstHex=learn(h,'Disruption'),secondHex=learn(h,'Hex of Wotan');
+ const native=choose(h,'Hex training III'),[first,second]=native.options.filter(option=>option.name==='Hex training III');
+ assert.ok(second.requires.includes(first.id));
+ h.c.build.choices[native.id].push(second.id);
+ let d=h.rules.derive(h.c);
+ const controls=spellUpgradeControls(d,'Hex training III');
+ assert.deepEqual(Array.from(controls,item=>item.source.optionId),[first.id,second.id]);
+ decisions(h,controls[0].source,{[controls[0].field.key]:firstHex});
+ decisions(h,controls[1].source,{[controls[1].field.key]:secondHex});
+ const count=entryId=>d.choices.find(group=>group.spellEntryId===entryId).count;
+ d=h.rules.derive(h.c);
+ assert.equal(count(firstHex),1);assert.equal(count(secondHex),1);
+ assert.match(d.choices.find(group=>group.spellEntryId===firstHex).options[0].name,/Double range/);
+ h.c.build.choices[native.id]=h.c.build.choices[native.id].filter(id=>id!==second.id);
+ d=h.rules.derive(h.c);
+ assert.equal(count(firstHex),1);assert.equal(count(secondHex),0);
+});
+
+test('Hex warrior II grants one upgrade from a whole feature at Monk level 6',()=>{
+ const h=setup('Monk','Human',5),entryId=learn(h,'Disruption');archetype(h,'Hex warrior');
+ assert.equal(spellUpgradeControls(h.rules.derive(h.c),'Hex warrior II').length,0);
+ h.c.level=6;
+ const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Hex warrior II');
+ const ui=builder(h);
+ ui.start(h.c);ui.handleAction('builder-step',{dataset:{builderStep:'Features'}});
+ ui.handleAction('builder-task',{dataset:{taskId:'source:'+source.id}});
+ assert.match(h.html,/Hex to upgrade/);
+ assert.ok(ui.handleChange({dataset:{builderFeatChoice:'',featId:source.id,choiceKey:field.key,choiceSlot:'0'},value:entryId}));
+ ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});
+ assert.equal(h.rules.derive(h.saved).choices.find(group=>group.spellEntryId===entryId).count,1);
+ h.c=h.saved;h.c.build.archetypes=[];
+ assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId).count,0);
+});
+
+test('the Ascended sorcerer automatic Arcane ascension has an independent builder control',()=>{
+ const h=setup('Sorcerer','Human',9),entryId=learn(h,'Minor telekinesis');archetype(h,'Ascended sorcerer',1);
+ const native=choose(h,'Arcane ascension'),d=h.rules.derive(h.c);
+ const [base,later]=spellUpgradeControls(d,'Arcane ascension');
+ assert.equal(base.source.groupId,native.id);
+ assert.ok(d.choices.some(group=>group.id===later.source.groupId && group.automatic));
+ decisions(h,base.source,{[base.field.key]:entryId});
+ const ui=builder(h);ui.start(h.c);ui.handleAction('builder-step',{dataset:{builderStep:'Features'}});
+ ui.handleAction('builder-task',{dataset:{taskId:'source:'+later.source.id}});
+ assert.match(h.html,/Cantrip to upgrade/);
+ assert.ok(ui.handleChange({dataset:{builderFeatChoice:'',featId:later.source.id,choiceKey:later.field.key,choiceSlot:'0'},value:entryId}));
+ ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});
+ const count=character=>h.rules.derive(character).choices.find(group=>group.spellEntryId===entryId).count;
+ const ordinary=metadata.spellProgressions.find(profile=>profile.entryId===entryId).levels.filter(level=>level<=9).length;
+ assert.equal(count(h.saved),ordinary+3);
+ h.saved.build.archetypes=[];
+ assert.equal(count(h.saved),ordinary+2);
+});
+
+test('Fundamentals mastery accepts one cantrip and rejects repeating the same target',()=>{
+ const h=setup('Wizard','Human',5),entryId=learn(h,'ward'),other=learn(h,'Minor telekinesis');
+ archetype(h,'Scholar');choose(h,'Fundamentals mastery');
+ let d=h.rules.derive(h.c);
+ const [{source,field}]=spellUpgradeControls(d,'Fundamentals mastery');
+ assert.equal(field.count,2);assert.equal(field.optional,true);
+ decisions(h,source,{[field.key]:[entryId,entryId]});
+ d=h.rules.derive(h.c);
+ assert.deepEqual(Array.from(d.featPlan.specs[source.id].values[field.key]),[entryId]);
+ assert.equal(d.featPlan.specs[source.id].missing.length,0);
+ assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,2);
+ decisions(h,source,{[field.key]:[entryId,other]});
+ d=h.rules.derive(h.c);
+ assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,2);
+ assert.equal(d.choices.find(group=>group.spellEntryId===other).count,3);
 });
 test('Arcane intuition learns its own cantrip and tracks separate ancestry upgrades at levels 1, 5 and 9',()=>{
- const h=setup('Fighter','elf',1);h.c.abilities.int=16;const group=choose(h,'Arcane intuition');let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.name==='Arcane intuition');assert.ok(source);const profile=metadata.spellProgressions.find(profile=>profile.name==='Minor telekinesis');decisions(h,source,{'learn-cantrip':profile.entryId,'racial-upgrades':'own'});d=h.rules.derive(h.c);assert.equal(d.choices.find(group=>group.spellEntryId===profile.entryId).count,1);let saved=h.rules.reconcile(h.c);assert.ok(saved.spells.some(row=>row.entryId===profile.entryId && row.castingAbility==='int'));
- h.c.level=5;decisions(h,source,{'learn-cantrip':profile.entryId,'racial-upgrades':['own','attack']});d=h.rules.derive(h.c);assert.equal(d.choices.find(group=>group.spellEntryId===profile.entryId).count,3);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,{entryId:profile.entryId}).attack,1);
- h.c.level=9;decisions(h,source,{'learn-cantrip':profile.entryId,'racial-upgrades':['own','attack','own']});assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===profile.entryId).count,5);
- h.c.build.choices[group.id]=[];saved=h.rules.reconcile(h.c);assert.ok(!saved.spells.some(row=>row.featSource===source.id));
+ const h=setup('Fighter','elf',1);h.c.abilities.int=16;
+ const group=choose(h,'Arcane intuition'),source=h.rules.derive(h.c).featPlan.sources.find(source=>source.name==='Arcane intuition');
+ assert.ok(source);
+ const profile=metadata.spellProgressions.find(profile=>profile.name==='Minor telekinesis');
+ const answers={'learn-cantrip':profile.entryId,'racial-upgrades':['own','attack','own'],'own-list-upgrades':['Push','Weight']};
+ for(const [level,count] of [[1,1],[5,2],[9,3]]){
+  h.c.level=level;decisions(h,source,answers);
+  const d=h.rules.derive(h.c),spec=d.featPlan.specs[source.id];
+  assert.equal(spec.fields.find(field=>field.key==='racial-upgrades').count,count);
+  assert.deepEqual(Array.from(spec.values['racial-upgrades']),answers['racial-upgrades'].slice(0,count));
+  assert.deepEqual(Array.from(spec.values['own-list-upgrades']),level<9?['Push']:['Push','Weight']);
+  assert.equal(d.choices.find(group=>group.spellEntryId===profile.entryId).count,profile.levels.filter(required=>required<=level).length);
+  assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,{entryId:profile.entryId}).attack,0);
+ }
+ h.c=h.rules.reconcile(h.c);assert.ok(h.c.spells.some(row=>row.entryId===profile.entryId && row.castingAbility==='int' && row.ruleCasting.resource==='manual'));
+ h.c.build.choices[group.id]=[];assert.ok(!h.rules.reconcile(h.c).spells.some(row=>row.featSource===source.id));
 });
-test('the Outcast house minor hex gains its ancestry upgrade at level 2, not level 1',()=>{
- const h=setup('Fighter','elf',1);choose(h,'Outcast house descendant');let d=h.rules.derive(h.c);const source=d.featPlan.sources.find(source=>source.name==='Outcast house descendant'),profile=metadata.spellProgressions.find(profile=>profile.name==='Disruption');decisions(h,source,{'learn-hex':profile.entryId});assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===profile.entryId).count,0);h.c.level=2;assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===profile.entryId).count,1);
+test('Outcast house learns a minor hex and training and opens its player upgrade record at character level 2',()=>{
+ const h=setup('Fighter','elf',1),group=choose(h,'Outcast house descendant');
+ let d=h.rules.derive(h.c);
+ const source=d.featPlan.sources.find(source=>source.name==='Outcast house descendant'),profile=metadata.spellProgressions.find(profile=>profile.name==='Disruption');
+ const weapon=d.featPlan.specs[source.id].fields.find(field=>field.key==='weapon-group').options[0].id;
+ decisions(h,source,{'learn-hex':profile.entryId,skills:['Arcana','History'],'weapon-group':weapon,tool:'Navigator’s tools','racial-upgrade':'Double range'});
+ d=h.rules.derive(h.c);
+ assert.equal(d.skillRanks.Arcana,1);assert.equal(d.skillRanks.History,1);
+ assert.ok(d.weaponGroups.includes(weapon));assert.match(d.proficiencies.tools,/Navigator’s tools/);
+ assert.equal(d.featPlan.spells.find(row=>row.entryId===profile.entryId).castingAbility,'wis');
+ assert.ok(!d.featPlan.specs[source.id].fields.some(field=>field.key==='racial-upgrade'));
+ h.c.level=2;d=h.rules.derive(h.c);
+ assert.equal(d.featPlan.specs[source.id].values['racial-upgrade'][0],'Double range');
+ assert.equal(d.choices.find(group=>group.spellEntryId===profile.entryId).count,0);
+ h.c.build.choices[group.id]=[];d=h.rules.derive(h.c);
+ assert.equal(d.skillRanks.Arcana || 0,0);assert.ok(!d.featPlan.spells.some(row=>row.featSource===source.id));
 });
+test('Noble-line grants ordinary proficiencies, a chosen CHA cantrip and a single Persuasion bonus',()=>{
+ const h=setup('Fighter','elf',1),group=choose(h,'Noble-line');
+ let d=h.rules.derive(h.c);
+ const source=d.featPlan.sources.find(source=>source.name==='Noble-line');
+ const spec=d.featPlan.specs[source.id],schools=/divination|illusion|enchantment/i;
+ assert.match(spec.fields.find(field=>field.key==='learn-cantrip').label,schools);
+ const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>schools.test(entry.details.types) && h.context.CharacterCasting.spellInfo(entry).cantrip);
+ const spell=h.context.CharacterCasting.spellId(entry);
+ const weaponGroups=spec.fields.find(field=>field.key==='weapon-groups').options.slice(0,2).map(option=>option.id);
+ decisions(h,source,{'weapon-groups':weaponGroups,language:'Sylvan',tool:'Tinker’s tools',game:'Backgammon',instrument:'Harp','learn-cantrip':spell});
+ d=h.rules.derive(h.c);
+ assert.equal(d.skillBonuses.Persuasion,1);
+ assert.match(d.proficiencies.languages,/Sylvan/);
+ for(const proficiency of ['Tinker’s tools','Backgammon','Harp'])assert.ok(d.proficiencies.tools.includes(proficiency));
+ assert.ok(weaponGroups.every(id=>d.weaponGroups.includes(id)));
+ assert.ok(d.featPlan.spells.some(row=>row.entryId===spell && row.castingAbility==='cha'));
+ h.c.build.choices[group.id]=[];
+ d=h.rules.derive(h.c);assert.equal(d.skillBonuses.Persuasion,0);assert.doesNotMatch(d.proficiencies.languages,/Sylvan/);
+});
+
+test('Enchanted birth opens each printed spell tier and casts with a manual cost',()=>{
+ const h=setup('Fighter','Ginasi',1);choose(h,'Enchanted birth');
+ const source=h.rules.derive(h.c).featPlan.sources.find(source=>source.name==='Enchanted birth');
+ for(const [level,count] of [[1,2],[3,3],[5,4],[7,5]]){
+  h.c.level=level;const spec=h.rules.derive(h.c).featPlan.specs[source.id];
+  assert.equal(spec.fields.length,count);assert.match(spec.notes[0],/two rest dice per spell level/);
+ }
+ let d=h.rules.derive(h.c);
+ const spec=d.featPlan.specs[source.id],last=spec.fields.find(field=>field.key==='learn-seventh'),entryId=last.options[0].id;
+ const Casting=h.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(entry=>Casting.spellId(entry)===entryId);
+ decisions(h,source,{'learn-seventh':entryId});h.c=h.rules.reconcile(h.c);d=h.rules.derive(h.c);
+ const row=h.c.spells.find(row=>row.entryId===entryId);
+ assert.deepEqual(Array.from(Casting.castOptions(h.c,d,entry,row),option=>option.id),['feat:manual']);
+ const cast=Casting.castSpell(h.c,d,catalog,row.id,'feat:manual');
+ assert.equal(cast.character.restDice.current,h.c.restDice.current);
+ assert.match(cast.cost,/Resolve the granting rule’s costs/);
+});
+
+for(const [ancestry,option,ability,traditions,modifiers] of [
+ ['Gnome','Magical gift','wis',null,false],
+ ['Shadowling','Occult birth','con',['occult','mystic'],false],
+ ['Shadowling','Saved by order','wis',['oath'],true],
+])test(option+' learns its ancestry magic with the printed ability',()=>{
+ const h=setup('Fighter',ancestry,1),group=choose(h,option);
+ let d=h.rules.derive(h.c);
+ const source=d.featPlan.sources.find(source=>source.name===option),Casting=h.context.CharacterCasting;
+ if(option==='Magical gift'){
+  decisions(h,source,{'gift-kind':'hex'});
+  const field=h.rules.derive(h.c).featPlan.specs[source.id].fields.find(field=>field.key==='learn-hex'),entryId=field.options[0].id;
+  decisions(h,source,{'gift-kind':'hex','learn-hex':entryId});
+  assert.ok(h.rules.derive(h.c).featPlan.spells.some(row=>row.entryId===entryId && row.castingAbility==='wis'));
+  decisions(h,source,{'gift-kind':'cantrip'});
+  d=h.rules.derive(h.c);
+ }
+ const field=d.featPlan.specs[source.id].fields.find(field=>field.key==='learn-cantrip'),spells=catalog.find(section=>section.key==='spells').entries;
+ assert.ok(field.options.length);
+ if(traditions)assert.ok(field.options.every(option=>traditions.includes(Casting.spellInfo(spells.find(entry=>Casting.spellId(entry)===option.id)).tradition)));
+ const spell=field.options[0].id;
+ decisions(h,source,{'gift-kind':'cantrip','learn-cantrip':spell,language:'Abyssal'});
+ d=h.rules.derive(h.c);
+ assert.ok(d.featPlan.spells.some(row=>row.entryId===spell && row.castingAbility===ability));
+ if(option==='Occult birth')assert.match(d.proficiencies.languages,/Abyssal/);
+ if(modifiers){
+  const bonus=h.context.CharacterFeats.spellModifiers(h.c,d,{entryId:spell});
+  assert.equal(bonus.attack,1);assert.equal(bonus.save,1);
+ }
+ h.c.build.choices[group.id]=[];assert.ok(!h.rules.derive(h.c).featPlan.spells.some(row=>row.featSource===source.id));
+});
+
+test('Bolt-stacking records a crossbow and benefit independently of the equipment name',()=>{
+ const h=setup();h.c.abilities.dex=14;h.c.abilities.int=14;
+ const source=takeFeat(h,'Bolt-stacking');
+ decisions(h,source,{crossbow:'Trusty striker','bolt-benefit':'capacity'});
+ const d=h.rules.derive(h.c);
+ assert.equal(d.featPlan.specs[source.id].fields.find(field=>field.key==='crossbow').type,'text');
+ assert.ok(d.featPlan.notes[source.id].some(note=>note.includes('Trusty striker')));
+ assert.ok(d.featPlan.notes[source.id].some(note=>note.includes('Capacity +3')));
+ assert.equal(d.restMaximum,1);
+});
+
 test('Ward’s selected death-save bonus scales to +2 at level 9',()=>{
  const h=setup('Wizard','Human',5),entryId=learn(h,'ward');let d=h.rules.derive(h.c),group=d.choices.find(group=>group.spellEntryId===entryId);h.c.build.choices[group.id]=[group.options.find(option=>/bonus to death saves/.test(option.name)).id];assert.equal(h.rules.derive(h.c).deathSaveBonus,1);h.c.level=9;assert.equal(h.rules.derive(h.c).deathSaveBonus,2);
 });
@@ -150,6 +643,24 @@ test('Arcane ascension adds metamagic capacity only at its printed levels',()=>{
 });
 
 
-test('cryptic cyphers uses recorded insight progress instead of the normal character-level schedule',()=>{
- const h=setup('Occultist','Human',4);choose(h,'cryptic cyphers');let d=h.rules.derive(h.c);const source=d.featPlan.sources.find(source=>source.name==='cryptic cyphers');assert.ok(source);const profile=metadata.spellProgressions.find(profile=>profile.name==='Eldritch blast');decisions(h,source,{'insights':'6','learn-cantrip':profile.entryId});d=h.rules.derive(h.c);assert.equal(d.choices.find(group=>group.spellEntryId===profile.entryId).count,1);h.c.level=12;assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===profile.entryId).count,1);decisions(h,source,{'insights':'18','learn-cantrip':profile.entryId});assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===profile.entryId).count,5);const saved=h.rules.reconcile(h.c);assert.equal(saved.spells.find(row=>row.entryId===profile.entryId).progressionMode,'cypher');
+test('cryptic cyphers records the insights, cantrip and upgrades without normal spell progression',()=>{
+ const h=setup('Occultist','Human',4);choose(h,'cryptic cyphers');
+ const source=h.rules.derive(h.c).featPlan.sources.find(source=>source.name==='cryptic cyphers'),profile=metadata.spellProgressions.find(profile=>profile.name==='Eldritch blast');
+ assert.ok(source);
+ decisions(h,source,{'insights':'6','learn-cantrip':profile.entryId,'cypher-upgrades':'First insight upgrade'});
+ for(const level of [4,12]){
+  h.c.level=level;const d=h.rules.derive(h.c),spec=d.featPlan.specs[source.id];
+  assert.equal(spec.values.insights[0],'6');
+  assert.equal(spec.values['learn-cantrip'][0],profile.entryId);
+  assert.equal(spec.values['cypher-upgrades'][0],'First insight upgrade');
+  assert.equal(spec.fields.find(field=>field.key==='cypher-upgrades').count,5);
+  assert.ok(!d.choices.some(group=>group.spellEntryId===profile.entryId));
+ }
+ assert.ok(!h.rules.reconcile(h.c).spells.some(row=>row.entryId===profile.entryId));
+});
+
+for(const [className,raceName,level,archetypeName,optionName,key] of [['Bard','elf',3,'','Deep past','additional-ability'],['Ranger','Human',8,'Seeker','New tricks','additional-upgrade']])test(optionName+' accepts an optional source record and keeps it when temporarily unchosen',()=>{
+ const h=setup(className,raceName,level);if(archetypeName)archetype(h,archetypeName,1);const group=choose(h,optionName);let d=h.rules.derive(h.c),source=d.featPlan.sources.find(source=>source.name===optionName),spec=d.featPlan.specs[source.id];assert.equal(spec.fields[0].type,'text');assert.equal(spec.fields[0].optional,true);assert.equal(spec.missing.length,0);
+ const counts=Object.fromEntries(d.choices.map(group=>[group.id,group.count]));decisions(h,source,{[key]:'Owned handwritten source: additional table-resolved choice'});d=h.rules.derive(h.c);assert.deepEqual(Object.fromEntries(d.choices.map(group=>[group.id,group.count])),counts);assert.equal(d.featPlan.extraLists.length,0);assert.ok(d.featPlan.notes[source.id].some(note=>note.includes('handwritten')));
+ h.c.build.choices[group.id]=[];assert.ok(!h.rules.derive(h.c).featPlan.specs[source.id]);h.c.build.choices[group.id]=[group.options.find(option=>option.name===optionName).id];assert.equal(h.rules.derive(h.c).featPlan.specs[source.id].values[key][0],'Owned handwritten source: additional table-resolved choice');
 });

@@ -7,9 +7,27 @@ entries:
     description: 'During a long rest, spend one rest die to maintain one personal crossbow. Choose one benefit:
       load one additional bolt whenever you reload it, or increase its Capacity by 3. Use the crossbow’s listed
       Reload cost.'
+    automation:
+      choices:
+      - key: crossbow
+        label: Maintained personal crossbow
+        type: text
+        optional: true
+      - key: bolt-benefit
+        label: Crossbow benefit
+        type: select
+        options:
+        - id: bolt
+          name: Load one extra bolt per reload
+        - id: capacity
+          name: Capacity +3
+      notes:
+      - Spend the rest die during a long rest and apply the chosen benefit with the listed Reload cost.
   - name: Deeper focus
     group: Character feats
-    requirements: Ranger focus ability, Wisdom 13.
+    requirements:
+    - confirm: Ranger focus ability
+    - Wisdom 13.
     description: When entering focus, increase the duration by 1d3 turns.
   - name: Doctor
     group: Character feats
@@ -29,6 +47,16 @@ entries:
     description: When wielding two Swift weapons, you can make one additional off-hand attack as part of your
       Swift bonus-action attack, once per round. If you take this feat a second time, you can also spend a
       move action to attack with a Swift weapon.
+    automation:
+      repeatLimit: 2
+      repeatRequirements:
+      - Dexterity 16
+      - Dexterity 18
+      abilityIncrease: false
+      notes:
+      - When wielding two Swift weapons, make one additional off-hand attack as part of your Swift bonus-action
+        attack, once per round. Resolve these conditional attacks during play.
+      - A second copy also allows a move action to attack with a Swift weapon.
   - name: Exert +
     group: Character feats
     requirements: Exert (fighter 3).
@@ -42,6 +70,20 @@ entries:
       Your MP maximum is increased by 1.
 
       Regain 1 more MP every rest.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: metamagic
+        label: Additional metamagic effects (use the base Sorcerer list)
+        type: text
+        count: 2
+      effects:
+      - add:
+          metamagicMaximum: 1
+      notes:
+      - Learn two extra metamagic effects from the base Sorcerer list. Record the effects here and resolve
+        their printed effects during play.
+      - Regain one additional Metamagic point every rest.
   - name: Expanded alchemy
     group: Character feats
     requirements: Alchemist 2.
@@ -51,6 +93,131 @@ entries:
       Learn 1 extra alchemical method from the 2nd level list.
 
       Regain 1 more AP every rest.
+    automation:
+      choices:
+      - key: alchemy-tool
+        label: Additional alchemical tool or archetype upgrade
+        type: core-option
+        availability: catalog
+        excludeOwned: true
+        query:
+        - entry:
+          - classes
+          - Base class
+          - Alchemist
+          feature: Tool of choice
+          level: 3
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Brewer
+          feature: Brewer techniques
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Powder-keeper
+          feature: Powder alchemist traits
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Powder-keeper
+          feature: Great powder secret
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Experimenter
+          feature: Special interest
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Experimenter
+          feature: Method of study
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Experimenter
+          feature: Alchemical discoveries
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Mycologist
+          feature: Advanced fungal alchemy
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Mycologist
+          feature: Fungal methods
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Mycologist
+          feature: Specialized mycologists kit
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Smuggler
+          feature: Smuggler traits
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Soulstone alchemist
+          feature: Soulgem use
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Soulstone alchemist
+          feature: Soulgem secrets
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Soulstone alchemist
+          feature: Soulgem secrets II
+          group: Upgrade list
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Engineer
+          feature: Upgrade
+          group: Choose features
+        - entry:
+          - classes
+          - Alchemist archetypes
+          - Engineer
+          feature: Personal gear
+          group: Choose features
+      - key: alchemy-method
+        label: Additional alchemical method
+        type: core-option
+        availability: catalog
+        excludeOwned: true
+        query:
+        - entry:
+          - classes
+          - Base class
+          - Alchemist
+          feature: Alchemy methods
+          group: Choose features
+      grants:
+      - from: alchemy-tool
+        select: true
+      - from: alchemy-method
+        select: true
+      notes:
+      - Regain the printed additional AP during each rest. AP recovery and crafted item use still follow the
+        source text.
   - name: Extra battle dice
     group: Character feats
     requirements: Battle dice (Barbarian 4).
@@ -62,6 +229,24 @@ entries:
       Gain 1 extra combat art from the monk options gained at level 1.
 
       +1 to any attribute.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      repeatLimit: 1
   - name: Extra fighting skills
     group: Character feats
     requirements: Fighting skill (fighter level 1 feature).
@@ -69,6 +254,36 @@ entries:
       Gain 2 extra fighting skills.
 
       +1 to any attribute.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      grants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Fighter
+          feature: Fighting skills
+          level: 1
+          group: Choose features
+        count: 2
+      notes:
+      - Choose two additional fighting skills from your Fighter fighting-skills list.
   - name: Extra insight
     group: Character feats
     requirements: Bestow insight (Druid 1).
@@ -76,12 +291,70 @@ entries:
       Gain 1 extra use per long rest of the bestow insight ability.
 
       +1 to any attribute.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      repeatLimit: 1
   - name: Extra occult casting
     group: Character feats
     requirements: Ability to cast an occult spell.
     description: Increase one ability score of your choice by 1. If you have at least one Occultist level,
       increase your maximum number of occult slots by 1. Otherwise, once per long rest, you can cast one 1st-level
       occult spell you know at 1st level without expending a spell slot.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      - add:
+          occultSlots: 1
+          castingTradition: occult
+        when:
+          class: Occultist
+          level: 1
+      resources:
+      - key: free-cast
+        label: 1st-level occult spell without a slot
+        maximum: 1
+        restoreOn:
+        - long
+        when:
+          not:
+            class: Occultist
+            level: 1
+      notes:
+      - If you have no Occultist level, once per long rest you may cast one known 1st-level occult spell at
+        1st level without a slot. Resolve the spell manually and mark this use on its resource tracker; this
+        does not grant an unbounded free casting option.
+      castingClass:
+      - classes
+      - Base class
+      - Occultist
   - name: Extra Ranger training
     group: Character feats
     requirements: Ranger training (Ranger 3).
@@ -89,6 +362,36 @@ entries:
       Gain 2 more ranger training options.
 
       +1 to any attribute.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      grants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Ranger
+          feature: Ranger training
+          level: 3
+          group: Choose features
+        count: 2
+      notes:
+      - Choose two additional options from your Ranger training list.
   - name: Extra talent spell
     group: Character feats
     requirements: Magical talent (bard 1).
@@ -96,6 +399,15 @@ entries:
       Gain 1 more magical talent spell.
 
       +1 to arcana checks.
+    automation:
+      choices: []
+      effects:
+      - add:
+          knownSpells: 1
+          castingTradition: any
+          skillBonuses:
+            Arcana: 1
+      repeatLimit: 1
   - name: Extra tricks of the trade
     group: Character feats
     requirements: Tricks of the trade (Alchemist 2).
@@ -103,6 +415,24 @@ entries:
       Gain 2 more abilities from your 2nd level alchemist list.
 
       +1 to any attribute.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      repeatLimit: 1
   - name: Extreme training
     group: Character feats
     requirements: None.
@@ -110,6 +440,53 @@ entries:
       Lose proficiency with one skill. Upgrade a proficiency with a skill or tool to expertise.
 
       +1 to an ability score of choice.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        count: 1
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+      - key: lose-skill
+        label: Lose a skill proficiency
+        type: skill
+        count: 1
+        rankAtLeast: 1
+      - key: expertise
+        label: Skill to improve to expertise
+        type: skill
+        count: 1
+        rankAtLeast: 1
+        excludeChoices:
+        - lose-skill
+        satisfiedBy:
+        - expert-tool
+      - key: expert-tool
+        label: Tool expertise (optional)
+        type: text
+        count: 1
+        optional: true
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      - target: removedSkills
+        choice: lose-skill
+      - target: skills
+        choice: expertise
+        amount: 2
+      - target: proficiencies.tools
+        choice: expert-tool
+        suffix: ' (expertise)'
+      notes:
+      - For tool expertise, record the tool under Tool expertise instead of selecting a skill.
   - name: Flurry of blows
     group: Character feats
     requirements: Flurry (monk 3) 18 Dexterity.
@@ -126,6 +503,27 @@ entries:
     requirements: A damage-dealing ability with a rest die cost or a per rest or long rest use count.
     description: Choose a damage-dealing ability with a rest die cost or a per rest or per long rest use count.
       You can use them an extra 2 times per rest at no rest dice cost.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: target
+        label: Affected ability or spell
+        type: owned-target
+        scope: sources
+        filter:
+          all:
+          - damage
+          - any:
+            - limited-uses
+            - rest-dice-cost
+      spellModifiers:
+      - targetChoice: target
+        notes:
+        - 'Great warrior: use the chosen damage-dealing ability an extra 2 times per rest at no rest dice
+          cost.'
+      notes:
+      - Use the chosen damage-dealing ability an extra 2 times per rest at no rest dice cost. Resolve its
+        other costs, effects and usage limits from the source rules.
   - name: Greater summoning
     group: Character feats
     requirements: 14 Intelligence, ability to summon or bind a creature or object.
@@ -141,6 +539,13 @@ entries:
       When using a scroll, make a concentration check vs the DC of the scroll. On a success, you can take 1d3 damage to fatigue but do not consume the scroll.
 
       +1 to investigation checks.
+    automation:
+      choices: []
+      effects:
+      - add:
+          skillBonuses:
+            Investigation: 1
+      repeatLimit: 1
   - name: Hex casting
     group: Character feats
     requirements: 12 Dexterity and 12 Wisdom.
@@ -152,6 +557,172 @@ entries:
       If you know at least 2 more major hexes than you know greater hexes, you can learn a greater hex instead, and either learn 2 minor hexes, learn 1 major hex, or gain a +1 to an ability score of choice.
 
       Can be taken multiple times.
+    automation:
+      repeatLimit: 100
+      choices:
+      - key: bundle
+        label: Hex grant
+        type: select
+        options:
+        - id: minor2
+          name: Two minor hexes
+        - id: minor-ability
+          name: One minor hex and +1 ability
+        - id: major-minor
+          name: One major and one minor hex
+          when:
+            knownCountDifference:
+              left:
+                hexTier: minor
+              right:
+                hexTier: major
+              minimum: 2
+              excludeSource: true
+        - id: major-ability
+          name: One major hex and +1 ability
+          when:
+            knownCountDifference:
+              left:
+                hexTier: minor
+              right:
+                hexTier: major
+              minimum: 2
+              excludeSource: true
+        - id: greater-minor2
+          name: One greater and two minor hexes
+          when:
+            knownCountDifference:
+              left:
+                hexTier: major
+              right:
+                hexTier: greater
+              minimum: 2
+              excludeSource: true
+        - id: greater-major
+          name: One greater and one major hex
+          when:
+            knownCountDifference:
+              left:
+                hexTier: major
+              right:
+                hexTier: greater
+              minimum: 2
+              excludeSource: true
+        - id: greater-ability
+          name: One greater hex and +1 ability
+          when:
+            knownCountDifference:
+              left:
+                hexTier: major
+              right:
+                hexTier: greater
+              minimum: 2
+              excludeSource: true
+      - key: casting-ability
+        label: Hex casting ability (defaults to Wisdom)
+        type: ability
+        abilities:
+        - dex
+        - wis
+        optional: true
+      - key: hex-Minor
+        label: Learn minor hexes
+        type: hex
+        tier: minor
+        when:
+          any:
+          - choice: bundle
+            includes: minor2
+          - choice: bundle
+            includes: minor-ability
+          - choice: bundle
+            includes: major-minor
+          - choice: bundle
+            includes: greater-minor2
+        countByChoice:
+          choice: bundle
+          counts:
+            minor2: 2
+            minor-ability: 1
+            major-minor: 1
+            greater-minor2: 2
+          default: 0
+        grantSpell:
+          ability: wis
+          abilityChoice: casting-ability
+          resource: manual
+      - key: hex-Major
+        label: Learn major hexes
+        type: hex
+        tier: major
+        when:
+          any:
+          - choice: bundle
+            includes: major-minor
+          - choice: bundle
+            includes: major-ability
+          - choice: bundle
+            includes: greater-major
+        countByChoice:
+          choice: bundle
+          counts:
+            major-minor: 1
+            major-ability: 1
+            greater-major: 1
+          default: 0
+        grantSpell:
+          ability: wis
+          abilityChoice: casting-ability
+          resource: manual
+      - key: hex-Greater
+        label: Learn greater hexes
+        type: hex
+        tier: greater
+        when:
+          any:
+          - choice: bundle
+            includes: greater-minor2
+          - choice: bundle
+            includes: greater-major
+          - choice: bundle
+            includes: greater-ability
+        countByChoice:
+          choice: bundle
+          counts:
+            greater-minor2: 1
+            greater-major: 1
+            greater-ability: 1
+          default: 0
+        grantSpell:
+          ability: wis
+          abilityChoice: casting-ability
+          resource: manual
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        when:
+          any:
+          - choice: bundle
+            includes: minor-ability
+          - choice: bundle
+            includes: major-ability
+          - choice: bundle
+            includes: greater-ability
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      notes:
+      - Resolve each hex's costs, cooldowns and components using its full rules.
+      - The shared rule upgrading known hexes when a feat is gained remains manual because acquisition history
+        and same-event timing are not recorded.
   - name: Honed Strength
     group: Character feats
     requirements: 18 Strength.
@@ -168,6 +739,14 @@ entries:
       Reduce incoming fire and cold damage by 2.
 
       Enemies that take 6 or more cold damage from your spells or cantrips have their movement speed reduced by 10 feet until the start of your next turn.
+    automation:
+      choices: []
+      effects:
+      - add:
+          reductions:
+            fire: 2
+            cold: 2
+      repeatLimit: 1
   - name: Inspirational
     group: Character feats
     requirements: Bardic inspiration (bard 1).
@@ -182,6 +761,27 @@ entries:
       Gain a +2 bonus on checks made to consult forces beyond the mortal plane.
 
       -3 to max HP.
+    automation:
+      choices:
+      - key: learn-cantrip
+        label: Granted cantrip
+        type: spell
+        level: 0
+        traditions:
+        - arcane
+        - mystic
+        - oath
+        - occult
+        grantSpell:
+          ability: con
+          resource: manual
+          notes: Take 1 psychic damage when casting; this cannot be reduced to zero. The cantrip has no component
+            cost.
+      effects:
+      - add:
+          hpFlat: -3
+      notes:
+      - Gain +2 on checks to consult forces beyond the mortal plane; apply this situational bonus manually.
   - name: Lunge
     group: Character feats
     requirements: 14 Dexterity.
@@ -189,6 +789,21 @@ entries:
       When using a weapon that deals piercing or slashing damage, you can perform Lunge. Use the weapon’s own Lunge maneuver if it has one. Otherwise, use the Dirk’s version: Dash up, then attack with the weapon’s damage die increased by one size.
 
       Increase one physical ability score by 1.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      repeatLimit: 1
   - name: 'Meta-break: Longer'
     group: Character feats
     requirements: At least 10 in all ability scores.
@@ -196,6 +811,30 @@ entries:
       Choose a feat, cantrip, class features, spell, or background or race ability that allows you to gain a bonus, change, benefit, or transformation for a duration and increase the duration by 1d3 instances (such as turns, dice, minutes, 10s of minutes, hours, or days).
 
       Gain a +1 bonus to an ability score of choice.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+      - key: target
+        label: Affected ability or spell and duration change
+        type: text
+        optional: true
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      notes:
+      - Record the affected source and duration change here or in your own notes. Apply the printed 1d3 duration
+        increase during play.
   - name: 'Meta-break: More uses'
     group: Character feats
     requirements: At least 10 in all ability scores.
@@ -203,6 +842,30 @@ entries:
       Choose a feat, cantrip, class features, spell, or background or race ability that has a limited number of uses per rest or long rest. Increase the amount of uses by 1.
 
       Gain a +1 bonus to an ability score of choice.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+      - key: target
+        label: Affected ability or spell and extra use
+        type: text
+        optional: true
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      notes:
+      - Record the affected source here or in your own notes. Apply its one additional use per rest or long
+        rest during play.
   - name: 'Meta-break: Greater chance'
     group: Character feats
     requirements: At least 10 in all ability scores.
@@ -212,24 +875,131 @@ entries:
       Can be taken multiple times. Cannot reduce the odds to fail to zero.
 
       Gain a +1 bonus to an ability score of choice.
+    automation:
+      repeatLimit: 100
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+      - key: target
+        label: Affected ability or spell and chance change
+        type: text
+        optional: true
+      - key: chance-mode
+        label: Chance improvement
+        type: select
+        options:
+        - id: size
+          name: Change the chance die by 1 size category
+        - id: success
+          name: Improve the success chance by 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      notes:
+      - Record the affected source here or in your own notes. Apply the chosen improvement during play; the
+        odds to fail cannot be reduced to zero.
   - name: More oath spells known
     group: Character feats
     requirements: 15 Wisdom, ability to cast oath spells.
     description: Learn a number of extra oath spells equal to 1/2 your proficiency bonus. This number increases
       as you level up. The spells learned cannot be higher than the highest level of oath spell you can cast.
       Use Wisdom as the main casting attribute.
+    automation:
+      choices:
+      - key: rounding
+        label: 'Table ruling: number of extra spells'
+        type: derived-count
+        basis: proficiency
+        divisor: 2
+        rounding: choice
+      - key: learn-more
+        label: Extra oath spells
+        type: spell
+        countFrom: rounding
+        level: 1
+        maximumLevel:
+          castingTradition: oath
+          fallback: 1
+        traditions:
+        - oath
+        grantSpell:
+          ability: wis
+          resource: manual
   - name: More occult spells known
     group: Character feats
     requirements: 13 Charisma, 13 Intelligence, ability to cast occult spells.
     description: Learn a number of extra occult spells equal to 1/2 your proficiency bonus. This number increases
       as you level up. The spells learned cannot be higher than the highest level of occult spell you can cast.
       Use either Intelligence or Charisma as the casting attribute.
+    automation:
+      choices:
+      - key: rounding
+        label: 'Table ruling: number of extra spells'
+        type: derived-count
+        basis: proficiency
+        divisor: 2
+        rounding: choice
+      - key: casting-ability
+        label: Casting ability
+        type: ability
+        abilities:
+        - int
+        - cha
+      - key: learn-more
+        label: Extra occult spells
+        type: spell
+        countFrom: rounding
+        level: 1
+        maximumLevel:
+          castingTradition: occult
+          fallback: 1
+        traditions:
+        - occult
+        grantSpell:
+          abilityChoice: casting-ability
+          resource: manual
   - name: More mystic spells known
     group: Character feats
     requirements: Charisma 13, Intelligence 13, and the ability to cast occult spells.
     description: Learn a number of additional mystic spells equal to half your proficiency bonus. This increases
       as your proficiency bonus increases. You can learn only spells up to the highest mystic spell level you
       can already cast. Use Wisdom or Charisma as their casting ability.
+    automation:
+      choices:
+      - key: rounding
+        label: 'Table ruling: number of extra spells'
+        type: derived-count
+        basis: proficiency
+        divisor: 2
+        rounding: choice
+      - key: casting-ability
+        label: Casting ability
+        type: ability
+        abilities:
+        - wis
+        - cha
+      - key: learn-more
+        label: Extra mystic spells
+        type: spell
+        countFrom: rounding
+        level: 1
+        maximumLevel:
+          castingTradition: mystic
+          fallback: 1
+        traditions:
+        - mystic
+        grantSpell:
+          abilityChoice: casting-ability
+          resource: manual
   - name: Oathbound
     group: Character feats
     requirements: None.
@@ -237,10 +1007,61 @@ entries:
       You may take a cleric oath from the 1st level list, gaining its blessing bonus so long as you adhere to the oath.
 
       +1 to any attribute.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+      - key: oath
+        label: Cleric oath (blessing only)
+        type: core-option
+        availability: catalog
+        query:
+        - entry:
+          - classes
+          - Base class
+          - Cleric
+          feature: Oath
+          level: 1
+          group: Oaths
+        project: blessing
+        projectWhen:
+          not:
+            conditionTerms:
+            - broken
+            - oath
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      notes:
+      - Only the chosen blessing applies. Record a broken oath as a condition to suspend the blessing; its
+        action costs and timing remain those of the source.
   - name: Oaths of might
     group: Character feats
     requirements: Cleric class.
     description: So long as you remain true to your cleric oath, your rest dice maximum is increased by 2.
+    automation:
+      effects:
+      - add:
+          restDice: 2
+        when:
+          all:
+          - selectedGroup:
+              entry:
+              - classes
+              - Base class
+              - Cleric
+              feature: Oath
+              level: 1
+              group: Oaths
+          - not:
+              conditionTerms:
+              - broken
+              - oath
+      notes:
+      - Oath adherence is player-recorded. A selected cleric oath is required; record a broken oath as a condition
+        to suspend the benefit.
   - name: Occult gnosis
     group: Character feats
     requirements: 15 in a mental stat, at least 1 level in occultist.
@@ -250,11 +1071,91 @@ entries:
       * Increase your maximum number of occult slots by 1.
       * Gain +2 to death saves.
       * Increase your maximum rest dice by 1.
+    automation:
+      choices:
+      - key: benefits
+        label: Choose two benefits
+        type: select
+        count: 2
+        options:
+        - id: spell
+          name: Learn a 1st-level oath or arcane spell
+        - id: occult-slot
+          name: One extra maximum occult slot
+          effects:
+            occultSlots: 1
+        - id: death-bonus
+          name: +2 to death saving throws
+          effects:
+            deathSaveBonus: 2
+        - id: rest-die
+          name: One extra maximum rest die
+          effects:
+            restDice: 1
+      - key: learn-gnosis
+        label: Granted 1st-level spell
+        type: spell
+        level: 1
+        traditions:
+        - oath
+        - arcane
+        when:
+          choice: benefits
+          includes: spell
+        grantSpell:
+          ability: wis
+          resource: classSlots
+          poolKinds:
+          - occult
+      effects:
+      - add:
+          deathSaveSlots: -1
+          castingTradition: occult
+      notes:
+      - The granted spell uses an occult slot, including an owned secondary-class occult pool. Its existing
+        Wisdom casting default is retained; the feat does not specify a separate casting attribute.
+      castingClass:
+      - classes
+      - Base class
+      - Occultist
   - name: Occultist knowledge
     group: Character feats
     requirements: 13 Intelligence, at least 1 level in occultist.
     description: Learn one additional occult spell. Choose either +1 to one casting ability score or +1 to
       your maximum number of occult slots.
+    automation:
+      choices:
+      - key: occult-benefit
+        label: Additional benefit
+        type: select
+        includeCastingAbilities: true
+        options:
+        - id: slot
+          name: +1 maximum occult slot
+          effects:
+            occultSlots: 1
+        - id: int
+          name: +1 Intelligence
+        - id: cha
+          name: +1 Charisma
+      effects:
+      - add:
+          knownSpells: 1
+          castingTradition: occult
+      - target: abilities
+        choice: occult-benefit
+        amount: 1
+        when:
+          not:
+            choice: occult-benefit
+            includes: slot
+      notes:
+      - The additional occult spell belongs to the class learning allowance. Intelligence and Charisma retain
+        their existing answer IDs; other active casting abilities may also be selected.
+      castingClass:
+      - classes
+      - Base class
+      - Occultist
   - name: Offering
     group: Character feats
     requirements: Ability to cast a spell or cantrip with an HP cost as a component.
@@ -269,6 +1170,74 @@ entries:
       Choose a cantrip or spell that has a spell attack, or a save associated with it. Either gain a permanent +1 bonus to the spell attack for that specific cantrip, or increase the DC of the cantrip by 1. If the cantrip has both an attack and a save, you can increase both.
 
       +1 to a casting attribute.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities: []
+        includeCastingAbilities: true
+        includeCombatAbility: true
+        fallbackAbilities:
+        - int
+        - wis
+        - cha
+      - key: spell-target
+        label: Spell or cantrip
+        type: owned-target
+        scope: spells
+        filter:
+          any:
+          - spell-attack
+          - save
+      - key: spell-mode
+        label: Improve
+        type: select
+        options:
+        - id: attack
+          name: Spell attack +1
+          when:
+            targetMatches:
+              choice: spell-target
+              capability: spell-attack
+        - id: save
+          name: Save DC +1
+          when:
+            targetMatches:
+              choice: spell-target
+              capability: save
+        - id: both
+          name: Spell attack and save DC +1
+          when:
+            all:
+            - targetMatches:
+                choice: spell-target
+                capability: spell-attack
+            - targetMatches:
+                choice: spell-target
+                capability: save
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      spellModifiers:
+      - targetChoice: spell-target
+        when:
+          any:
+          - choice: spell-mode
+            includes: attack
+          - choice: spell-mode
+            includes: both
+        attack: 1
+      - targetChoice: spell-target
+        when:
+          any:
+          - choice: spell-mode
+            includes: save
+          - choice: spell-mode
+            includes: both
+        save: 1
   - name: Quick throw
     group: Character feats
     requirements: Proficiency with a throwing weapon, 13 Dexterity.
@@ -276,15 +1245,33 @@ entries:
       You can make a single basic attack with a thrown weapon as a bonus action.
 
       +1 Dexterity.
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            dex: 1
+      repeatLimit: 1
   - name: Scavenger
     group: Character feats
-    requirements: Alchemy Points (Alchemist), proficiency with survival.
+    requirements:
+    - confirm: Alchemy Points (Alchemist)
+    - proficiency with survival.
     description: |-
       Increase the amount of Alchemy points gained innately during a rest by 1, and for every rest dice spent during a rest, gain an extra alchemy point.
 
       +1 Intelligence.
 
       +1 to survival checks.
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            int: 1
+          skillBonuses:
+            Survival: 1
+      repeatLimit: 1
   - name: Second wind +
     group: Character feats
     requirements: Second wind (fighter 3).
@@ -292,6 +1279,24 @@ entries:
       Second wind heals for an additional 1d4 health.
 
       +1 to an attribute of choice.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      repeatLimit: 1
   - name: Seize the day
     group: Character feats
     requirements: None.
@@ -299,6 +1304,24 @@ entries:
       If both rolls are a critical success when rolling with advantage or disadvantage, you regain 1d4 rest dice.
 
       +1 to any attribute.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - str
+        - dex
+        - con
+        - int
+        - wis
+        - cha
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      repeatLimit: 1
   - name: Slap sense into people
     group: Character feats
     requirements: Proficiency with performance.
@@ -315,9 +1338,27 @@ entries:
       the duration by 2 turns. Remove the concentration check from that spell. If the spell has a duration
       of concentration, you can sustain it indefinitely, so long as you remain within 60 feet of the target
       of the spell.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: spell-target
+        label: Spell or cantrip
+        type: owned-target
+        scope: spells
+        filter: duration
+      spellModifiers:
+      - targetChoice: spell-target
+        notes:
+        - 'Stable magic: +2 turns; remove the concentration check. A concentration duration can continue indefinitely
+          while you remain within 60 feet of the target.'
+      notes:
+      - Resolve the duration, concentration and distance conditions from the chosen spell and this feat's
+        rules.
   - name: Templar's might
     group: Character feats
-    requirements: Strength 14, templar (cleric) might ability.
+    requirements:
+    - Strength 14
+    - confirm: templar (cleric) might ability.
     description: The damage of might is increased by 1 die.
   - name: Trigger happy
     group: Character feats
@@ -326,6 +1367,13 @@ entries:
       You can fire a crossbow as a bonus action, but the attack will have disadvantage. A light crossbow does not suffer disadvantage.
 
       +1 Dexterity.
+    automation:
+      choices: []
+      effects:
+      - add:
+          abilities:
+            dex: 1
+      repeatLimit: 1
   - name: Toxomancy
     group: Character feats
     requirements: Ability to cast poison damage-dealing spells or cantrips.
@@ -333,11 +1381,57 @@ entries:
       You can alter your spells and cantrips to deal acid damage instead of poison damage.
 
       Upgrade one spell or cantrip you know to deal +1d4 poison damage.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: spell-target
+        label: Spell or cantrip
+        type: owned-target
+        scope: spells
+        filter: damage
+      spellModifiers:
+      - targetChoice: spell-target
+        notes:
+        - 'Toxomancy: +1d4 poison damage.'
+      notes:
+      - You may alter your spells and cantrips to deal acid damage instead of poison damage. Resolve the conversion
+        and the chosen spell's extra poison damage from the source rules.
   - name: Violent magic
     group: Character feats
     requirements: 14 Charisma, ability to cast a cantrip or spell that deals damage.
     description: Choose a cantrip or spell that deals damage. Increase damage dealt by 1d4. Remove either a
       verbal or somatic component.
+    automation:
+      repeatLimit: 1
+      choices:
+      - key: spell-target
+        label: Spell or cantrip
+        type: owned-target
+        scope: spells
+        filter: damage
+      - key: component
+        label: Remove component
+        type: select
+        options:
+        - id: verbal
+          name: Verbal
+        - id: somatic
+          name: Somatic
+      spellModifiers:
+      - targetChoice: spell-target
+        when:
+          choice: component
+          includes: verbal
+        notes:
+        - 'Violent magic: +1d4 damage; remove verbal component.'
+      - targetChoice: spell-target
+        when:
+          choice: component
+          includes: somatic
+        notes:
+        - 'Violent magic: +1d4 damage; remove somatic component.'
+      notes:
+      - Resolve the extra damage and removed component from the chosen spell and this feat's rules.
   - name: Wand training
     group: Character feats
     requirements: 13 Intelligence.
@@ -347,11 +1441,35 @@ entries:
       You can spend 1 rest die to restore 1d4 charges to a wand during a short rest (subject to the GM for particularly powerful wands).
 
       +1 Intelligence or Dexterity.
+    automation:
+      choices:
+      - key: ability
+        label: Ability score +1
+        type: ability
+        abilities:
+        - int
+        - dex
+        count: 1
+      effects:
+      - target: abilities
+        choice: ability
+        amount: 1
+      repeatLimit: 1
   - name: Weapon technique
     group: Character feats
     requirements: Proficiency with a martial weapon.
     description: Choose two named maneuvers from weapons you are proficient with. When you replace an attack
       with either maneuver, you may spend one rest die instead of the usual bonus action or move action.
+    automation:
+      choices:
+      - key: maneuvers
+        label: Named maneuvers
+        type: maneuver
+        trainedOnly: true
+        count: 2
+      notes:
+      - When replacing an attack with either chosen maneuver, you may spend one rest die instead of its usual
+        bonus-action or move-action cost; resolve this alternative manually.
   - name: Witching hour
     group: Character feats
     requirements: Ability to cast occult or arcane spells or cantrips.

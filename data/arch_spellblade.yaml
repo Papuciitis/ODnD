@@ -200,3 +200,34 @@ lvl 8:
       If the spell would summon an elemental, grant the weapon +3d6 bonus damage on crit of the elemental's type.
       If the spell would grant an increase to an ability score, you gain a +2 bonus to that ability score while wielding the weapon.
   #note, system is compressed from 20 levels to 12, with 12 being the 20 equivalent in the system. This is the middle third of the occultist class.
+
+related_entries: [[classes, Additional class features, Spellblade art and exploit options]]
+choice_layouts:
+- feature: final spell-blade exploit
+  groups:
+  - label: Upgrade list
+    count: 1
+    options:
+    - name: '1 extra: spell-blade exploit'
+    - name: '1 extra: Greater spell-blade exploit'
+automation_rules:
+- feature: final spell-blade exploit
+  level: 8
+  group: Upgrade list
+  option: '1 extra: spell-blade exploit'
+  mechanics:
+    baseGrants:
+    - target:
+        feature: spell-blade exploit
+        group: upgrades
+      count: 1
+- feature: final spell-blade exploit
+  level: 8
+  group: Upgrade list
+  option: '1 extra: Greater spell-blade exploit'
+  mechanics:
+    baseGrants:
+    - target:
+        feature: Greater spell-blade exploit
+        group: greater exploits
+      count: 1

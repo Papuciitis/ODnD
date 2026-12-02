@@ -5,7 +5,6 @@ from rules_configuration import configuration
 
 
 SNAPSHOT_DIRECTORY = "geomancy-review-but-like-reviewed-this-time/"
-DECISIONS_PATH = "geomancy-review/decisions.yaml"
 STATUSES = {"draft", "merge", "rejected", "needs-design"}
 VERDICT_FIELDS = {"review", "revirew", "revidew"}
 
@@ -13,6 +12,18 @@ VERDICT_FIELDS = {"review", "revirew", "revidew"}
 def apply_geomancy_review(snapshots, decisions, sections):
     """Keep one source identity, with independently editable review metadata."""
     entries = sections["geomancy-review"]["entries"]
+    inline = []
+    for entry in entries:
+        review = entry["details"].get("review")
+        if isinstance(review, dict):
+            if "name" in review:
+                raise ValueError(f"{entry.get('source', 'geomancy review')}: inline review uses its owning entry name")
+            entry["details"].pop("review")
+            inline.append({"name": entry["name"], **review})
+    if inline:
+        if decisions is not None:
+            raise ValueError("review decisions must be authored on their owning entries")
+        decisions = {"geomancy_decisions": inline}
     originals = {(entry["group"], entry["name"]): entry for entry in entries}
     names = {entry["name"]: entry for entry in entries}
     if (snapshots or decisions is not None) and len(names) != len(entries):
@@ -57,6 +68,7 @@ def apply_geomancy_review(snapshots, decisions, sections):
                                     else "needs-design" if "review" in details else "unreviewed")
     if decisions is None:
         return
+    source_label = "geomancy review"
     try:
         if not isinstance(decisions, dict) or set(decisions) != {"geomancy_decisions"}:
             raise ValueError("expected only geomancy_decisions")
@@ -74,6 +86,7 @@ def apply_geomancy_review(snapshots, decisions, sections):
             name, status = record.get("name"), record.get("status")
             if name not in names:
                 raise ValueError(f"unknown decision target {name!r}")
+            source_label = names[name].get("source", "geomancy review")
             if name in seen:
                 raise ValueError(f"duplicate decision for {name!r}")
             seen.add(name)
@@ -128,7 +141,7 @@ def apply_geomancy_review(snapshots, decisions, sections):
             if conversion_verdict is not None:
                 details["review_conversion_verdict"] = conversion_verdict
     except (KeyError, ValueError, TypeError) as exc:
-        raise ValueError(f"{DECISIONS_PATH}: {exc}") from exc
+        raise ValueError(f"{source_label}: {exc}") from exc
 
 
 def latest_author_response(record, conversion):
@@ -202,7 +215,7 @@ def resolve_review_builders(sections):
                 raise ValueError(f"builder target has no material infusion options: {identity!r}")
             builder["entry"] = deepcopy(profile)
         except (KeyError, ValueError, TypeError) as exc:
-            raise ValueError(f"{DECISIONS_PATH}: builder for {entry['name']!r}: {exc}") from exc
+            raise ValueError(f"{entry.get('source', 'geomancy review')}: builder for {entry['name']!r}: {exc}") from exc
 
 
 def validate_reference(reference):

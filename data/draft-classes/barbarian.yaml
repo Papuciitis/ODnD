@@ -159,6 +159,65 @@ entries:
       * Warlord
       * Fury
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/berzerker
+  choice_layouts:
+  - feature: Ability score improvement
+    allLevels: true
+    groups:
+    - label: Physical ability bonus
+      count: 1
+      options:
+      - name: +1 strength
+        cappedAbility: {ability: str, amount: 1, maximum: 24}
+      - name: +1 dexterity
+        cappedAbility: {ability: dex, amount: 1, maximum: 24}
+      - name: +1 constitution
+        cappedAbility: {ability: con, amount: 1, maximum: 24}
+  automation_rules:
+  - feature: Endurance
+    level: 1
+    mechanics:
+      effects:
+      - add:
+          hpPerLevel: 1
+  - feature: Barbarian traits
+    level: 2
+    group: Choose features
+    option: Stamina
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Barbarian traits
+    level: 2
+    group: Choose features
+    option: Tough hide
+    mechanics:
+      effects:
+      - add:
+          hpFlat: 9
+  - feature: Barbarian traits
+    level: 2
+    group: Choose features
+    option: Barbarian king
+    mechanics:
+      effects:
+      - add:
+          equipmentRules:
+          - source: Barbarian king
+            when: light-or-no-armor
+            effects:
+              ac: 1
+            upgrades:
+            - level: 5
+              effects:
+                ac: 1
+            - level: 9
+              effects:
+                ac: 1
+  class_mechanics:
+    multiclassTraining:
+      armor: shields
+      weapons: simple weapons, martial weapons
 - name: Berserker
   group: Barbarian archetypes
   sections:
@@ -236,6 +295,14 @@ entries:
       * Mark of the wolf - You can spend 1 battle die to gain it as a bonus to a tracking or perception check.
       * Mark of the raven - You can spend 1 battle die to gain a bonus to deception and stealth checks.
       * Mark of the bear - When spending battle dice to deal additional damage, you may spend a rest die to add it as well.
+  automation_rules:
+  - feature: Clan trait
+    level: 5
+    option: Mana-burned
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/savage
 - name: Savage
   group: Barbarian archetypes
@@ -310,6 +377,28 @@ entries:
       always increased by an amount equal to your battle dice roll.
   - heading: Spirit rage
     body: At 8th barbarian level, you gain advantage to saves vs spells and magic while raging.
+  automation_rules:
+  - feature: Spirit journey
+    level: 6
+    mechanics:
+      effects:
+      - add:
+          skills:
+            Religion: 1
+        when:
+          not: {skill: Religion, rank: 1}
+      - add:
+          skills:
+            Religion: 2
+        when:
+          all:
+          - {skill: Religion, rank: 1}
+          - not: {skill: Religion, rank: 2}
+      - add:
+          restDice: 1
+        when:
+          skill: Religion
+          rank: 2
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/warlord
 - name: Warlord
   group: Barbarian archetypes
@@ -363,6 +452,45 @@ entries:
     body: At 12th barbarian level, when you are the one to start combat, you gain an extra turn immediately at the start
       of combat.
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/fury
+  automation_rules:
+  - feature: Warlord traits
+    group: Choose features
+    option: Battle hardened
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Barbarian
+          feature: Barbarian traits
+          group: Choose features
+        count: 2
+  - feature: Warlord traits II
+    level: 11
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Warlord traits
+          level: 10
+          group: Choose features
+        count: 1
+  - feature: Warlord traits III
+    level: 12
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Warlord traits
+          level: 10
+          group: Choose features
+        count: 1
+  - feature: Warlord traits
+    level: 10
+    option: Blood oath of battle
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Fury
   group: Barbarian archetypes
   sections:
@@ -437,8 +565,43 @@ entries:
     body: At 12th barbarian level, you gain 3d8 arcane health whenever you transform, and your regeneration while transformed
       is increased by 2.
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/stormblade
+  automation_rules:
+  - feature: Primal traits II
+    level: 11
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Primal traits
+          level: 10
+          group: Choose features
+        count: 1
+  - feature: Primal traits III
+    level: 12
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Primal traits
+          level: 10
+          group: Choose features
+        count: 1
 - name: Stormblade
   group: Barbarian archetypes
+  choice_layouts:
+  - feature: Storm aspect
+    groups:
+    - label: Choose features
+      count: 1
+      bullets: true
+  - feature: Storm aspect invocation
+    groups:
+    - label: Choose features
+      count: 2
+      bullets: true
+  - feature: Greater invocations
+    groups:
+    - label: Choose features
+      count: 3
+      branchesFrom: {feature: Storm aspect invocation, group: Choose features}
   sections:
   - heading: Storm aspect
     body: |-

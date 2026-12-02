@@ -67,6 +67,20 @@
     return value;
   }
 
+  function choiceStorage(saved, slotSources, key = "upgrade") {
+    const owners = saved[key + "-sources"] || [], values = saved[key] || [], used = new Set();
+    if (!owners.some(Boolean)) return slotSources.map((_, index) => index);
+    return slotSources.map(source => {
+      let index = owners.findIndex((owner, index) => owner === source && !used.has(index));
+      if (index < 0) {
+        index = 0;
+        while (used.has(index) || owners[index] || values[index]) index++;
+      }
+      used.add(index);
+      return index;
+    });
+  }
+
   function pool(value, label, fallback = 0) {
     const item = record(value, label);
     const max = integer(item.max, label + " maximum", fallback);
@@ -187,6 +201,12 @@
       build.enabled = boolean(build.enabled, "Builder enabled");
       build.combatActive = boolean(build.combatActive, "Combat active");
       build.combatFloor = integer(build.combatFloor, "Combat Block grant");
+      build.actions=record(build.actions,'Declared actions');build.actions.spent=record(build.actions.spent,'Declared resource spending');
+      for(const [key,value] of Object.entries(build.actions.spent)){
+        const numeric=typeof value==='string' && /^\d+$/.test(value)?Number(value):value;
+        if(!Number.isSafeInteger(numeric) || numeric<0 || numeric>limit)throw new Error('Declared resource spending must be a nonnegative whole number.');
+        build.actions.spent[key]=numeric;
+      }
       for (const key of ["raceId", "classId", "backgroundId"]) build[key] = text(build[key], key);
       for (const key of ["archetypes", "skills", "raceSkills", "weaponGroups"]) {
         build[key] = array(build[key], key).map(value => text(value, key));
@@ -197,14 +217,14 @@
       for(const key of ['classArchetypes','classSkills']){build[key]=record(build[key],key);for(const id of Object.keys(build[key]))build[key][id]=array(build[key][id],key).map(value=>text(value,key));}
       build.choices = record(build.choices, "Feature choices");
       build.qualifications = array(build.qualifications, "Story qualifications").map(value=>{
-        if(!['has-died','righteous-slaying','rest-crafting'].includes(value)) throw new Error('Unknown story qualification.');
-        return value;
+        const qualification=text(value,'Story qualification');
+        if(!qualification.trim() || qualification.length>1000)throw new Error('Story qualification must contain 1 to 1000 characters.');
+        return qualification;
       });
-      build.choiceLocks=record(build.choiceLocks,'Permanent rule choices');for(const id of Object.keys(build.choiceLocks)){build.choiceLocks[id]=record(build.choiceLocks[id],'Permanent choice');for(const key of Object.keys(build.choiceLocks[id]))build.choiceLocks[id][key]=text(build.choiceLocks[id][key],'Permanent choice value');}
       build.featChoices=record(build.featChoices,'Feat choices');
       for(const id of Object.keys(build.featChoices)){build.featChoices[id]=record(build.featChoices[id],'Feat decisions');for(const key of Object.keys(build.featChoices[id]))build.featChoices[id][key]=array(build.featChoices[id][key],'Feat decision values').map(value=>text(value,'Feat decision'));}
       build.featBenefits=record(build.featBenefits,'Feat benefits');
-      const benefitKeys=['spell','occult-slot','death-bonus','rest-die','learning-sacrifice','cantrip-sacrifice','defensive-rest','spell-sacrifice'];
+      const benefitKeys=['','spell','occult-slot','death-bonus','rest-die','learning-sacrifice','cantrip-sacrifice','defensive-rest','spell-sacrifice'];
       for(const id of Object.keys(build.featBenefits))build.featBenefits[id]=array(build.featBenefits[id],'Feat benefit choices').map(value=>{if(!benefitKeys.includes(value))throw new Error('Unknown feat benefit.');return value;});
       for (const key of Object.keys(build.choices)) build.choices[key] = array(build.choices[key], key).map(value => text(value, key));
       build.abilityChoices = record(build.abilityChoices, "Ability choices");
@@ -359,6 +379,6 @@
 
   globalThis.CharacterState = Object.freeze({
     version, createCharacter, normalizeCharacter, importCharacter, exportCharacter,
-    abilityModifier, proficiencyBonus, resourceDelta, classHistory, classLevels, syncRestDice
+    abilityModifier, proficiencyBonus, resourceDelta, classHistory, classLevels, syncRestDice, choiceStorage
   });
 })();

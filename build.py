@@ -117,7 +117,7 @@ def build(output_dir):
     mechanics = json.dumps(metadata, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     mechanics = mechanics.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     effects = "".join((ROOT / "web" / name).read_text(encoding="utf-8") for name in
-                      ("character-effects.js", "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-automation.js", "character-feats.js", "character-rules.js"))
+                      ("character-effects.js", "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-actions.js"))
     client_version = browser_version(ROOT / 'web', configuration)
     config_source = ('globalThis.DND_CLIENT_VERSION=' + json_text(client_version) + ';\n'
                      + 'globalThis.DND_RULES_CONFIG ??= ' + config_payload + ';\n'
@@ -142,9 +142,9 @@ def build(output_dir):
             "count": len(section["entries"]), "url": hashed_file(
                 output_dir, "data", section["key"], "json", json_text(section))})
     write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
-    pages = (("index.html", "styles.css", ("rules-config.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "app.js")),
-             ("character.html", "character.css", ("rules-config.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "character-state.js", "character-effects.js",
-              "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-builder.js", "character.js")))
+    pages = (("index.html", "styles.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "app.js")),
+             ("character.html", "character.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "character-state.js", "character-effects.js",
+              "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-actions.js", "character-builder.js", "character.js")))
     assets = {'rules-config.js': manifest['configuration']}
     for page, stylesheet, scripts in pages:
         normal = (ROOT / "web" / page).read_text(encoding="utf-8")

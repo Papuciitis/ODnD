@@ -1,0 +1,137 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
+const root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
+function setup(){
+  class Node{
+    constructor(tag){this.tag=tag;this.className='';this.text='';this.children=[];this.attributes={};this.events={};this.open=false;this.classList={add:name=>{this.className+=' '+name;}};}
+    append(...nodes){this.children.push(...nodes);}
+    replaceChildren(...nodes){this.children=[];this.append(...nodes);}
+    setAttribute(key,value){this.attributes[key]=String(value);}
+    getAttribute(key){return this.attributes[key];}
+    addEventListener(key,handler){this.events[key]=handler;}
+    get firstChild(){return this.children[0];}
+    querySelectorAll(tag){return this.all(tag);}
+    remove(){}
+    focus(){}
+    showModal(){this.open=true;}
+    close(){this.open=false;this.events.close?.();}
+    set textContent(value){this.text=String(value);this.children=[];}
+    get textContent(){return this.text+this.children.map(node=>node.textContent).join('');}
+    byClass(name){return this.children.flatMap(node=>[...(node.className.split(' ').includes(name)?[node]:[]),...node.byClass(name)]);}
+    all(tag){return this.children.flatMap(node=>[...(node.tag===tag?[node]:[]),...node.all(tag)]);}
+  }
+  const body=new Node('body'),document={body,createElement:tag=>new Node(tag),querySelector:selector=>selector==='dialog.monster-editor-dialog'?body.byClass('monster-editor-dialog')[0]:null},context=vm.createContext({document});
+  for(const file of ['monster-views','monster-editor'])vm.runInContext(fs.readFileSync(path.join(root,'web',file+'.js'),'utf8'),context);
+  return {views:context.MonsterViews,editor:context.MonsterEditor,document};
+}
+const fixture=()=>({name:'Unregistered creature',group:'Local collection',details:{ac:'13',hp:'12',material_options:[
+  {name:'First choice',cost_gp:300,effect:'A complete effect. Its second sentence controls the duration.'},
+  {name:'Second choice',cost_gp:350,effect:'Another full effect. Its second sentence limits targets.'},
+  {name:'Third choice',cost_gp:400,effect:'Third effect.'},
+  {name:'Fourth choice',cost_gp:450,effect:'Fourth effect.'},
+  {name:'Fifth choice',cost_gp:500,effect:'Fifth effect.'}
+],material_configuration:{maxChoices:4,minimumCostGp:1000,surcharges:[{count:3,gp:400},{count:4,gp:2000}]},material_rules:'Choose up to four distinct materials.'}});
+
+test('the published Geochemical Golem shows all twelve full material choices in its default statblock',()=>{
+  const {views}=setup(),source=require('./helpers/catalog.cjs')().find(row=>row.key==='monsters').entries.find(row=>row.name==='Geochemical Golem'),before=JSON.stringify(source),block=views.statblock(source),picker=block.byClass('monster-infusion-picker')[0];
+  assert.equal(source.details.material_options.length,12);assert.ok(picker);assert.equal(picker.open,true,'actual monster page must show the available choices immediately');
+  const effects=picker.byClass('monster-infusion-effect');assert.equal(effects.length,source.details.material_options.length);
+  effects.forEach((effect,index)=>assert.equal(effect.textContent,source.details.material_options[index].effect));assert.equal(JSON.stringify(source),before);
+});
+
+test('unregistered creatures expose full option definitions without treating unselected effects as active',()=>{
+  const {views}=setup(),source=fixture(),before=JSON.stringify(source),block=views.statblock(source),picker=block.byClass('monster-infusion-picker')[0];
+  assert.equal(picker.open,true);assert.match(picker.textContent,/second sentence controls the duration/);assert.match(picker.textContent,/second sentence limits targets/);
+  assert.doesNotMatch(block.byClass('monster-infusion-configuration')[0].textContent,/A complete effect|Another full effect/);assert.equal(JSON.stringify(source),before);
+});
+
+test('generic configured variants keep canonical distinct choices through YAML export and editor preview',()=>{
+  const {views,editor}=setup(),source=fixture(),before=JSON.stringify(source),configured=views.configuredEntry(source,[' FIRST CHOICE ','Second choice','first choice','not defined','Third choice','Fourth choice','Fifth choice']);
+  assert.deepEqual(plain(configured.details.material_selection),['First choice','Second choice','Third choice','Fourth choice','not defined','Fifth choice']);assert.equal(JSON.stringify(source),before);assert.equal(configured.details.ac,'13');
+  const exported=editor.stringifyYaml({section:'monsters',entries:[{name:configured.name,group:configured.group,...configured.details}]}),raw=editor.parseYaml(exported).entries[0],{name,group,...details}=raw,restored={name,group,details},preview=editor.preview(restored);
+  assert.match(preview.byClass('monster-infusion-configuration')[0].textContent,/A complete effect.*second sentence controls the duration/);assert.equal(preview.all('input').filter(input=>input.checked).length,4);assert.match(preview.byClass('monster-infusion-cost')[0].textContent,/3,900 gp/);assert.equal(preview.byClass('monster-additional-rule').length,0);
+  const cleared=views.configuredEntry(configured,[]);assert.deepEqual(plain(cleared.details.material_selection),[]);assert.equal(views.statblock(cleared).all('input').filter(input=>input.checked).length,0);
+});
+
+test('material checkbox changes emit a configured copy and respect the four-choice limit',()=>{
+  const {views}=setup(),source=fixture(),before=JSON.stringify(source),changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=block.all('input');
+  for(const input of inputs){input.checked=true;input.events.change();}
+  assert.equal(changes.length,4);assert.deepEqual(plain(changes.at(-1).details.material_selection),['First choice','Second choice','Third choice','Fourth choice']);assert.equal(inputs[4].checked,false);assert.equal(JSON.stringify(source),before);
+  inputs[1].checked=false;inputs[1].events.change();assert.deepEqual(plain(changes.at(-1).details.material_selection),['First choice','Third choice','Fourth choice']);
+});
+
+test('declared option numbers project without recognizing material names or interpreting effect prose',()=>{
+  const {views}=setup(),source=fixture();source.details.material_options[0].effects={ac:'3',meleeAttack:1,meleeBlockDC:1,meleeDamage:2,block:99};source.details.material_options[1].effects={ac:1,meleeAttack:'invalid',meleeBlockDC:Infinity};
+  const configuration=views.materialConfiguration(source.details.material_options,['First choice','Second choice']);assert.ok(configuration.effects);assert.deepEqual(plain(configuration.effects),{ac:4,meleeAttack:1,meleeBlockDC:1,meleeDamage:2});
+  const block=views.statblock(views.configuredEntry(source,['First choice','Second choice'])),summary=block.byClass('monster-infusion-configuration')[0].textContent;assert.match(summary,/Configured Armor Class 17/);assert.match(summary,/melee attack rolls \+1/);assert.match(summary,/melee Block DCs \+1/);assert.match(summary,/melee damage \+2/);assert.doesNotMatch(summary,/99|Infinity/);
+  assert.equal(views.materialConfiguration([{name:'Lanthara Crystal',effect:'Armor Class +99.'},{name:'Holmara Rock',effect:'Melee attack +99.'}],['Lanthara Crystal','Holmara Rock']).armorBonus,0);
+});
+
+test('published material metadata matches canonical references and retains the established golem bonuses',()=>{
+  const {views}=setup(),catalog=require('./helpers/catalog.cjs')(),source=catalog.find(row=>row.key==='monsters').entries.find(row=>row.name==='Geochemical Golem'),canonical=catalog.find(row=>row.key==='rules').entries;
+  for(const name of ['Lanthara Crystal','Holmara Rock']){const option=source.details.material_options.find(row=>row.name===name),reference=canonical.find(row=>row.name===name && row.group===option.group).details.source_golem_option;assert.ok(option.effects);assert.deepEqual(plain(option.effects),plain(reference.effects));}
+  assert.deepEqual(plain(views.materialConfiguration(source.details.material_options,['Lanthara Crystal','Holmara Rock']).effects),{ac:2,meleeAttack:2,meleeBlockDC:2,meleeDamage:2});
+});
+
+test('editor material checkboxes change only the draft until Save and survive the normal backup path',()=>{
+  const {editor,document}=setup(),source=fixture(),section={key:'monsters',entries:[source]},before=JSON.stringify(source);editor.apply(section);let saved;
+  editor.open(section,section.entries[0],entry=>{saved=entry;});const dialog=document.body.byClass('monster-editor-dialog')[0],preview=dialog.byClass('monster-editor-preview-host')[0],input=preview.byClass('monster-infusion-choice')[1];
+  input.checked=true;input.events.change();assert.equal(JSON.stringify(source),before);assert.equal(section.entries[0].details.material_selection,undefined);
+  dialog.all('form')[0].events.submit({preventDefault(){}});assert.ok(saved);assert.deepEqual(plain(saved.details.material_selection),['Second choice']);
+  const backup=editor.parseYaml(editor.stringifyYaml(editor.customCollection())),fresh=setup(),reloaded={key:'monsters',entries:[fixture()]};fresh.editor.apply(reloaded);fresh.editor.importCollection(backup,reloaded);
+  assert.deepEqual(plain(reloaded.entries[0].details.material_selection),['Second choice']);assert.match(fresh.editor.preview(reloaded.entries[0]).byClass('monster-infusion-configuration')[0].textContent,/Another full effect/);
+});
+
+test('stable material IDs deduplicate legacy names and survive option renames and temporary removal',()=>{
+  const {views}=setup(),source=fixture();source.details.material_options[0].id='fixture:first';source.details.material_options[0].aliases=['First choice'];
+  const saved=views.configuredEntry(source,[' FIRST CHOICE ','fixture:first','retired:option']);assert.deepEqual(plain(saved.details.material_selection),['fixture:first','retired:option']);
+  saved.details.material_options[0].name='Renamed material';let configuration=views.materialConfiguration(saved.details.material_options,saved.details.material_selection,saved.details.material_configuration);assert.equal(configuration.chosen[0].name,'Renamed material');assert.deepEqual(plain(configuration.inactive),['retired:option']);
+  const removed=saved.details.material_options.shift(),inactive=views.configuredEntry(saved);assert.deepEqual(plain(inactive.details.material_selection),['fixture:first','retired:option']);assert.equal(views.materialConfiguration(inactive.details.material_options,inactive.details.material_selection).chosen.length,0);
+  inactive.details.material_options.unshift(removed);assert.equal(views.materialConfiguration(inactive.details.material_options,inactive.details.material_selection).chosen[0].name,'Renamed material');
+});
+
+test('checkbox changes preserve inactive saved IDs through the editor backup path',()=>{
+  const {views,editor}=setup(),source=fixture();source.details.material_options.forEach((option,index)=>{option.id='fixture:'+index;option.aliases=[option.name];});source.details.material_selection=['fixture:0','removed:material'];let configured;
+  const block=views.statblock(source,{onConfigurationChange:entry=>{configured=entry;}}),input=block.byClass('monster-infusion-choice')[1];input.checked=true;input.events.change();
+  assert.deepEqual(plain(configured.details.material_selection),['fixture:0','fixture:1','removed:material']);const raw=editor.parseYaml(editor.stringifyYaml({section:'monsters',entries:[{name:configured.name,group:configured.group,...configured.details}]})).entries[0];assert.deepEqual(plain(raw.material_selection),['fixture:0','fixture:1','removed:material']);
+  assert.match(block.byClass('monster-infusion-inactive')[0].textContent,/removed:material/);assert.equal(views.materialConfiguration(configured.details.material_options,configured.details.material_selection,configured.details.material_configuration).chosen.length,2);
+});
+
+test('material limits and pricing come from the supplied policy and absent policy has no hidden limits',()=>{
+  const {views}=setup(),source=fixture(),options=source.details.material_options,names=options.map(option=>option.name),unrestricted=views.materialConfiguration(options,names);
+  assert.equal(unrestricted.chosen.length,5);assert.equal(unrestricted.cost,2000);assert.equal(views.materialConfiguration(options,[]).cost,0);
+  const custom=views.materialConfiguration(options,names,{maxChoices:2,minimumCostGp:900,surcharges:[{count:2,gp:25}]});assert.equal(custom.chosen.length,2);assert.equal(custom.cost,925);
+  source.details.material_configuration={maxChoices:2,minimumCostGp:0};const block=views.statblock(source),inputs=block.byClass('monster-infusion-choice');assert.match(block.byClass('monster-infusion-picker')[0].textContent,/up to 2 materials/);for(const input of inputs){input.checked=true;input.events.change();}assert.equal(inputs.filter(input=>input.checked).length,2);
+  delete source.details.material_configuration;const unlimited=views.statblock(source),unlimitedInputs=unlimited.byClass('monster-infusion-choice');for(const input of unlimitedInputs){input.checked=true;input.events.change();}assert.equal(unlimitedInputs.filter(input=>input.checked).length,5);
+});
+
+test('unrecorded material costs stay unknown and only an explicit zero is free',()=>{
+  const {views}=setup(),options=[{name:'Not priced'},{name:'Free',cost_gp:0},{name:'Unresolved',cost:'free'},{name:'Formatted',cost:'1,000 gp'}];
+  for(const name of ['Not priced','Unresolved']){const result=views.materialConfiguration(options,[name]);assert.equal(result.knownCosts,false);assert.equal(result.cost,null);}
+  assert.equal(views.materialConfiguration(options,['Free']).knownCosts,true);assert.equal(views.materialConfiguration(options,['Free']).cost,0);assert.equal(views.materialConfiguration(options,['Formatted']).cost,1000);
+});
+
+test('saving an unchanged legacy configuration migrates names to stable IDs without dropping inactive answers',()=>{
+  const {editor}=setup(),source=fixture();source.details.material_options[1].id='fixture:second';source.details.material_options[1].aliases=['Second choice'];source.details.material_selection=['Second choice','removed:material'];const section={key:'monsters',entries:[source]};editor.apply(section);
+  const saved=editor.save(section,section.entries[0],source);assert.deepEqual(plain(saved.details.material_selection),['fixture:second','removed:material']);
+});
+
+test('the built golem policy caps five saved choices and retains its printed floor and cumulative prices',()=>{
+  const {views}=setup(),source=require('./helpers/catalog.cjs')().find(row=>row.key==='monsters').entries.find(row=>row.name==='Geochemical Golem'),options=source.details.material_options,policy=source.details.material_configuration;
+  assert.ok(policy);const configured=views.materialConfiguration(options,options.slice(0,5).map(option=>option.name),policy);assert.equal(configured.chosen.length,4);assert.equal(configured.subtotal,1150);assert.equal(configured.cost,3550);assert.equal(views.materialConfiguration(options,[],policy).cost,1000);
+  const block=views.statblock(views.configuredEntry(source,options.slice(0,5).map(option=>option.name)));assert.equal(block.byClass('monster-infusion-choice').filter(input=>input.checked).length,4);assert.match(block.byClass('monster-infusion-cost')[0].textContent,/3,550 gp/);
+  assert.equal(views.materialConfiguration(options.slice(0,4).map(option=>({...option,cost_gp:'500'})),options.slice(0,4).map(option=>option.id),policy).cost,4400);
+});
+
+test('policy numeric strings are normalized while booleans and malformed values are rejected',()=>{
+  const {views}=setup(),options=[{name:'One',cost_gp:1},{name:'Two',cost_gp:2},{name:'Three',cost_gp:3}],names=options.map(option=>option.name);
+  const policy={maxChoices:'2',minimumCostGp:'10',surcharges:[{count:'2',gp:'7'}]},valid=views.materialConfiguration(options,names,policy);assert.equal(valid.chosen.length,2);assert.equal(valid.cost,17);
+  for(const invalid of [true,false,'', '2 materials','-1','1e3','Infinity']){const result=views.materialConfiguration(options,names,{maxChoices:invalid,minimumCostGp:invalid,surcharges:[{count:invalid,gp:100},{count:1,gp:invalid}]});assert.equal(result.chosen.length,3);assert.equal(result.cost,6);}
+});
+
+test('permanent material IDs and inactive tokens are exact while legacy names remain case insensitive',()=>{
+  const {views}=setup(),source={name:'Case-sensitive options',group:'Fixtures',details:{material_options:[{id:'a',name:'First material',cost_gp:1},{id:'A',name:'Second material',cost_gp:2}]}};
+  const configured=views.configuredEntry(source,['a','A','Removed:material','removed:material']);assert.deepEqual(plain(configured.details.material_selection),['a','A','Removed:material','removed:material']);assert.equal(views.materialConfiguration(configured.details.material_options,configured.details.material_selection).chosen.length,2);
+  configured.details.material_options[0].name='Renamed first';configured.details.material_options[1].name='Renamed second';const renamed=views.configuredEntry(configured);assert.deepEqual(plain(renamed.details.material_selection),['a','A','Removed:material','removed:material']);assert.equal(views.materialConfiguration(renamed.details.material_options,renamed.details.material_selection).cost,3);
+  assert.deepEqual(plain(views.configuredEntry(source,[' FIRST MATERIAL ','second MATERIAL']).details.material_selection),['a','A']);
+});

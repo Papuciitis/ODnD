@@ -1,13 +1,14 @@
 """Read creature references from XLSX without modifying or exporting the workbook.
 
-Only the two generated YAML files are written. Existing spell and background
-definitions remain authoritative; summon links identify workbook reference variants.
+Exports are staged outside the published catalog. The YAML creatures and JSON
+summon-reference report can be reviewed before copying rules into their owning entries.
 """
 
 import argparse
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
 import hashlib
+import json
 from pathlib import Path, PurePosixPath
 import re
 import sys
@@ -203,24 +204,29 @@ def summon_links(workbook, data_dir):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    repository_data = Path(__file__).resolve().parents[1] / "data"
+    repository = Path(__file__).resolve().parents[1]
+    repository_data = repository / "data"
     parser.add_argument("workbook", type=Path)
-    parser.add_argument("--output-dir", type=Path, default=repository_data)
+    parser.add_argument("--output-dir", type=Path, default=repository / "monster-import" / "workbook",
+                        help="Staging directory for reviewed exports (default: monster-import/workbook)")
     parser.add_argument("--catalog-dir", type=Path, default=repository_data,
                         help="Existing YAML spell catalog used to resolve names (default: repository data)")
-    parser.add_argument("--check", action="store_true", help="Compare generated YAML without writing files")
+    parser.add_argument("--check", action="store_true", help="Compare staged exports without writing files")
     args = parser.parse_args(argv)
-    if args.workbook.resolve() in {(args.output_dir / filename).resolve() for filename in ("monsters.yaml", "summon-links.yaml")}:
+    if args.workbook.resolve() in {(args.output_dir / filename).resolve() for filename in ("monsters.yaml", "summon-references.json")}:
         parser.error("The source workbook cannot be an output file")
     workbook = read_workbook(args.workbook)
     monsters = monster_collection(workbook)
     links, unmapped = summon_links(workbook, args.catalog_dir)
     digest = hashlib.sha256(args.workbook.read_bytes()).hexdigest()
     header = f"# Imported read-only from {SOURCE_LABEL}; SHA-256: {digest}\n# Existing Git spell and background rules take priority.\n"
-    outputs = {"monsters.yaml": monsters, "summon-links.yaml": links}
+    outputs = {
+        "monsters.yaml": header + yaml.safe_dump(monsters, allow_unicode=True, sort_keys=False, width=100),
+        "summon-references.json": json.dumps({"source_ref": SOURCE_LABEL, "source_sha256": digest, **links},
+                                             ensure_ascii=False, indent=2) + "\n",
+    }
     different = []
-    for filename, data in outputs.items():
-        text = header + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=100)
+    for filename, text in outputs.items():
         path = args.output_dir / filename
         if args.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != text:

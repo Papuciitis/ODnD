@@ -4,9 +4,9 @@ Rule prose remains attached to every feature. This module recognizes source
 structure and explicit selections; it does not guess numerical effects from prose.
 """
 
-import json
 import re
 from rules_configuration import ability_codes, ability_names, skill_names, using
+from rule_identities import entry_id as rule_entry_id, node_id, using_references
 
 
 ABILITIES = ability_codes()
@@ -16,7 +16,7 @@ OPTION_SEPARATOR = r"\s+[-\u2013\u2014]\s+"
 
 
 def _id(*parts):
-    return json.dumps(list(parts), ensure_ascii=False, separators=(",", ":"))
+    return node_id(*parts)
 
 
 def _number(text):
@@ -97,6 +97,10 @@ def _choice_count(text):
         match = re.search(r"\b(?:modify|in)\b[^.\n]*?\bin\s+(" + COUNT_PATTERN + r")\s+of the following ways", text, re.I)
     if not match:
         match = re.search(r"\blearn\s+(" + COUNT_PATTERN + r")\s+special metamagics from the list", text, re.I)
+    if not match:
+        match = re.search(r"\blearn\s+(" + COUNT_PATTERN + r")\s+(?:[\w-]+\s+){0,3}(?:upgrades?|abilities|discover(?:y|ies)|methods?|recipes?)\b", text, re.I)
+    if not match:
+        match = re.search(r"\blearn\s+(" + COUNT_PATTERN + r")\s+of the following\b", text, re.I)
     if not match and re.search(r"\bchoose once ability\b", text, re.I):
         return 1
     return _number(match.group(1)) if match else None
@@ -139,7 +143,8 @@ def _named_options(group_id, options):
     for name, value in options:
         occurrence = occurrences.get(name, 0)
         occurrences[name] = occurrence + 1
-        option = {"id": _id(group_id, name, occurrence), "name": name, "details": value}
+        option_id = _id(group_id, name, occurrence)
+        option = {"id": option_id, "name": name, "details": value}
         intro = re.split(r"(?m)^\s*\*\s", _text(value), maxsplit=1)[0]
         repeat = _repeat_limit(intro)
         if repeat > 1:
@@ -230,6 +235,11 @@ def _tree_options(group_id, text):
 def _choices(feature_id, details, allow_plain=False):
     intro = _text(details)
     count = _choice_count(intro)
+    catalog_menu = count is None and bool(re.search(r"\bthe following upgrades are available\s*:", intro, re.I))
+    if catalog_menu:
+        # A printed menu is queryable without inventing its ordinary allowance.
+        # Capacity formulas and item construction still follow the source text.
+        count = 0
     if count is None:
         return []
     groups = []
@@ -243,13 +253,16 @@ def _choices(feature_id, details, allow_plain=False):
     elif isinstance(details, str):
         options = _bullet_options(details, allow_plain) or _heading_options(details)
         if options:
-            groups.append(("Choose features", options))
+            alternative = re.search(r"\beither\b[^.\n]*\bor\s+learn\b", re.split(r"(?m)^\s*\*\s", details)[0], re.I)
+            groups.append(("Upgrade list" if alternative else "Choose features", options))
     result = []
     for label, options in groups:
         group_id = _id(feature_id, "choice", label)
         tree = isinstance(details, str) and re.search(r"\btree\b", re.split(r"(?m)^\s*\*\s", details)[0], re.I)
         result.append({"id": group_id, "label": label, "count": count,
                        "options": _tree_options(group_id, details) if tree else _named_options(group_id, options)})
+        if catalog_menu:
+            result[-1]["optional"] = True
         if re.search(r"(?:take|choose|select) the same (?:one|option|upgrade) multiple times", intro.split("\n*", 1)[0], re.I):
             for option in result[-1]["options"]:
                 option["repeatLimit"] = 100
@@ -278,13 +291,18 @@ def _sections(details):
     if not isinstance(details, dict):
         return []
     result = []
+    from character_automation import number
     for item in details.get("sections", []):
         if isinstance(item, dict):
-            result.append((item.get("heading", ""), item.get("body", ""), None))
+            heading = item.get("heading", "")
+            levels = [number(item["level"], f"{heading}.level", 1, 100)] if "level" in item else []
+            result.append((heading, item.get("body", ""), levels))
     for heading, value in details.items():
         level = re.fullmatch(r"lvl\s+(\d+)", heading, re.I)
         if level and isinstance(value, dict):
-            result.extend((name, body, int(level.group(1))) for name, body in value.items())
+            # A level container grants the feature even if the body only describes later improvements.
+            result.extend((name, body, sorted({int(level.group(1)), *_explicit_levels(name, body)}))
+                          for name, body in value.items())
     return result
 
 
@@ -309,44 +327,21 @@ def _progression_levels(name, progression):
 
 def _features(entry_id, details, progression=(), default_level=1):
     features = []
-    sections = _sections(details)
-    grouped = set()
     occurrences = {}
-    for index, (name, body, nested_level) in enumerate(sections):
-        if index in grouped:
-            continue
+    for name, body, authored_levels in _sections(details):
         if isinstance(body, dict) and "columns" in body and "rows" in body:
             continue
         if re.search(r"proficienc|equipment|reference", name, re.I):
             continue
         occurrence = occurrences.get(name, 0)
         occurrences[name] = occurrence + 1
-        explicit = _explicit_levels(name, body)
-        if nested_level is not None:
-            # A lvl N container grants the initial feature even when its prose
-            # mentions only later upgrades (for example Occultist cantrips).
-            explicit = sorted({nested_level, *explicit})
+        explicit = authored_levels or _explicit_levels(name, body)
         table_levels = _progression_levels(name, progression)
         # Repeated level identities make each explicitly recurring grant selectable.
         levels = explicit or table_levels or [default_level]
         for level in levels:
             feature_id = _id(entry_id, "feature", name, occurrence, level)
-            allow_plain = name.lower() == "ability score improvement" or name in {
-                "Inspiration dice upgrade", "Stormblade traits", "Power of light", "Experience",
-                "Elite sorcerer traits", "Spell book project", "Parody", "Secret metamagics", "Enemy of choice"}
-            choices = _choices(feature_id, body, allow_plain)
-            if name.lower() == "oath" and _choice_count(_text(body)):
-                oaths = []
-                for child_index in range(index + 1, len(sections)):
-                    child_name, child_body, _ = sections[child_index]
-                    if not child_name.lower().startswith("oath of "):
-                        break
-                    grouped.add(child_index)
-                    oaths.append((child_name, child_body))
-                if oaths:
-                    choice_id = _id(feature_id, "choice", "Oaths")
-                    choices.append({"id": choice_id, "label": "Oaths", "count": 1,
-                                    "options": _named_options(choice_id, oaths)})
+            choices = _choices(feature_id, body, allow_plain=name.lower() == "ability score improvement")
             features.append({"id": feature_id, "name": name, "level": level, "details": body,
                              "choices": choices,
                              "levelSource": "explicit" if explicit else "progression" if table_levels else "fallback"})
@@ -400,9 +395,7 @@ def _class(entry_id, entry):
     details = entry["details"]
     progression = _progression(details)
     features = _features(entry_id, details, progression)
-    from class_mechanics import apply_recurring
     settings = entry.get("classMechanics", {})
-    apply_recurring(settings, features, progression)
     table_levels = [row["level"] for row in progression
                     if any("archetype" in str(value).lower() for key, value in row["values"].items() if key.lower() == "features")]
     prose_levels = sorted({feature["level"] for feature in features
@@ -459,6 +452,12 @@ def _level_notes(text):
     return notes
 
 
+def spell_progression_kind(group):
+    if re.search(r"cantrip|hexes", group, re.I):
+        return "hex" if "hexes" in group.lower() else "cantrip"
+    return None
+
+
 def _spell_progressions(sections):
     profiles = []
     for section in sections:
@@ -466,28 +465,29 @@ def _spell_progressions(sections):
             continue
         for entry in section["entries"]:
             details = entry["details"]
-            if not re.search(r"cantrip|hexes", entry["group"], re.I):
+            kind = spell_progression_kind(entry["group"])
+            if not kind:
                 continue
             raw = details.get("upgrades", "")
             if not isinstance(raw, str) or not raw.strip():
                 continue
-            entry_id = _id("spells", entry["group"], entry["name"])
-            normalized = re.sub(r"(?<!\n)\s+\*\s+", "\n* ", raw)
-            if normalized.lstrip().startswith("*"):
-                normalized = "\n" + normalized.lstrip()
-            prefix = normalized.split("\n* ", 1)[0]
-            chunks = re.split(r"\n\s*\*\s+", normalized)[1:]
+            entry_id = rule_entry_id('spells', entry)
+            structured = entry.get("spellUpgrades")
+            if structured:
+                prefix = structured["description"]
+                options = structured["options"]
+            else:
+                normalized = re.sub(r"(?<!\n)\s+\*\s+", "\n* ", raw)
+                if normalized.lstrip().startswith("*"):
+                    normalized = "\n" + normalized.lstrip()
+                prefix = normalized.split("\n* ", 1)[0]
+                options = [{"description": chunk.strip()} for chunk in re.split(r"\n\s*\*\s+", normalized)[1:]]
             choices = []
-            if chunks:
-                for index, chunk in enumerate(chunks):
-                    own = chunk.strip()
-                    repeat = _repeat_limit(own)
-                    if entry["name"] == "Hex of Wotan" and "maximum cooldown dice of 1d12" in own:
-                        repeat = 5  # Source cooldown starts at d3: d4, d6, d8, d10, d12.
-                    elif entry["name"] == "Shielding rune" and "1d8 max" in own:
-                        repeat = 2  # Source bonus starts at d4.
-                    choices.append({"id": entry_id + ":upgrade:" + str(index), "name": own,
-                                    "details": own, "ownDetails": own, "repeatLimit": repeat})
+            for index, option in enumerate(options):
+                own = option["description"]
+                choices.append({"id": node_id(entry_id, 'upgrade', index), "name": own,
+                                "details": own, "ownDetails": own,
+                                "repeatLimit": option.get("repeatLimit", _repeat_limit(own))})
             choice_clause = re.search(r"[^.\n]*(?:choose|pick)[^.\n]*upgrade[^.\n]*|[^.\n]*improved in one of two ways[^.\n]*", prefix, re.I)
             levels = []
             if choices and choice_clause:
@@ -501,32 +501,34 @@ def _spell_progressions(sections):
                 schedule = sorted({int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", paragraph)})
                 if paragraph.strip():
                     automatic.append({"levels": schedule or [1], "text": paragraph.strip()})
-            profiles.append({"id": entry_id + ":upgrades", "entryId": entry_id, "name": entry["name"],
-                             "kind": "hex" if "hexes" in entry["group"].lower() else "cantrip",
+            profiles.append({"id": node_id(entry_id, 'upgrades'), "entryId": entry_id, "name": entry["name"],
+                             "kind": kind,
                              "levels": levels, "options": choices, "automatic": automatic, "source": raw})
     return profiles
 
 
 def compile_character_rules(sections):
-    with using(getattr(sections, 'configuration', None)):
+    with using(getattr(sections, 'configuration', None)), using_references(getattr(sections, 'references', None)):
         return _compile_character_rules(sections)
 
 
 def _compile_character_rules(sections):
     """Return portable, deterministic metadata using compendium entry identities."""
+    from character_automation import apply, number
+
     result = {"races": [], "classes": [], "archetypes": []}
     archetypes = []
     for section in sections:
         for entry in section["entries"]:
-            entry_id = _id(section["key"], entry["group"], entry["name"])
+            source_id = rule_entry_id(section["key"], entry)
             if section["key"] == "races":
-                result["races"].append(_race(entry_id, entry))
+                result["races"].append(_race(source_id, entry))
             elif section["key"] == "classes":
                 if entry["group"] == "Base class":
-                    result["classes"].append(_class(entry_id, entry))
+                    result["classes"].append(_class(source_id, entry))
                 elif re.search(r" archetypes?$", entry["group"], re.I):
-                    archetypes.append((entry_id, entry))
-    classes = {item["name"].lower(): item for item in result["classes"]}
+                    archetypes.append((source_id, entry))
+    classes = {item['name'].lower(): item for item in result['classes']}
     for entry_id, entry in archetypes:
         parent_name = re.sub(r" archetypes?$", "", entry["group"], flags=re.I)
         parent = classes.get(parent_name.lower())
@@ -536,306 +538,32 @@ def _compile_character_rules(sections):
         details = entry["details"]
         features = _features(entry_id, details, default_level=fallback)
         explicit = [feature["level"] for feature in features if feature["levelSource"] == "explicit"]
+        minimum_level = min(explicit, default=fallback)
+        level_source = "explicit" if explicit else "parent fallback"
+        if "minimum_level" in details:
+            minimum_level = number(details["minimum_level"], f"{entry['name']}.minimum_level", 1, 100)
+            level_source = "declared"
         notes = _notes(details)
         result["archetypes"].append({"id": entry_id, "entryId": entry_id, "name": entry["name"],
-                                     "className": parent["name"], "minLevel": min(explicit) if explicit else fallback,
-                                     "minLevelSource": "explicit" if explicit else "parent fallback", "features": features,
+                                     "className": parent["name"], "minLevel": minimum_level,
+                                     "minLevelSource": level_source, "features": features,
                                      "status": str(details.get("status", "")), "notes": notes,
                                      "description": details.get("description", ""),
-                                     "warnings": [] if explicit else ["No explicit starting level; using the parent's earliest archetype level. Review source status."]})
-    for race in result["races"]:
-        if race["name"] == "Human":
-            for trait in race["traits"]:
-                if trait["name"] == "Extra Feat":
-                    trait["grantsFeat"] = 1
-        for trait in race["traits"]:
-            for group in trait["choices"]:
-                for option in group["options"]:
-                    if (race["name"], option["name"]) in (("Ginasi", "Distant descendant"), ("Shadowling", "Shadowling descendant")):
-                        option["grantsFeat"] = 1
+                                     "warnings": ["No explicit starting level; using the parent's earliest archetype level. Review source status."] if level_source == "parent fallback" else []})
     result['spellProgressions'] = _spell_progressions(sections)
+    from class_list_layouts import apply_layouts
+    from class_mechanics import apply_recurring, resolve_modifiers
+    inherited_options = apply_layouts(result, sections)
+    settings_by_class = {rule_entry_id("classes", entry): entry.get("classMechanics", {})
+                         for section in sections if section["key"] == "classes" for entry in section["entries"]}
+    for cls in result["classes"]:
+        apply_recurring(settings_by_class[cls["id"]], cls["features"], cls["progression"])
     for owner in result['classes'] + result['archetypes'] + result['races']:
         for feature in owner.get('features', owner.get('traits', [])):
             feature['levelNotes'] = _level_notes(feature.get('details', '').split('\n* ')[0] if isinstance(feature.get('details'), str) else '')
             for group in feature.get('choices', []):
                 for option in group['options']:
                     option['levelNotes'] = _level_notes(option.get('ownDetails', option.get('details', '')))
-    _extra_choice_grants(result)
-    _upgrade_choice_links(result)
-    for owner in result['classes']:
-        if owner['name'] == 'Occultist':
-            for feature in owner['features']:
-                for group in feature['choices']:
-                    for option in group['options']:
-                        if option['name'] == 'Gain a feat that does not grant an increase to ability scores.':
-                            option['grantsFeat'] = 1
-                            option['featRestriction'] = 'no-ability-increase'
-    from class_mechanics import resolve_modifiers
-    resolve_modifiers(result)
-    from character_automation import apply
-    apply(result, sections)
+    resolve_modifiers(result, inherited_options)
+    apply(result, sections, inherited_options=inherited_options)
     return result
-
-
-def _upgrade_choice_links(result):
-    """Reviewed permanent list grants, keyed to the option which earns them."""
-    owners = {owner["name"]: owner for owner in result["classes"] + result["archetypes"]}
-
-    def feature(owner, name):
-        return next((f for f in owners.get(owner, {}).get("features", []) if f["name"] == name), None)
-
-    for owner, name, count in (("Stormblade", "Storm aspect", 1),
-                               ("Stormblade", "Storm aspect invocation", 2), ("Scholar", "Arcane school", 1)):
-        source = feature(owner, name)
-        if source and not source["choices"]:
-            group_id = _id(source["id"], "choice", "Choose features")
-            source["choices"] = [{"id": group_id, "label": "Choose features", "count": count,
-                                  "options": _named_options(group_id, _bullet_options(source["details"], allow_plain=True))}]
-
-    # These headings describe prerequisites, not additional picks to purchase.
-    for owner, name, source_name, count in (("Stormblade", "Greater invocations", "Storm aspect invocation", 3),
-                                           ("Scholar", "Arcane school secret", "Arcane school", 1)):
-        target, source = feature(owner, name), feature(owner, source_name)
-        if not target or not source or not source["choices"]:
-            continue
-        group_id = _id(target["id"], "choice", "Choose features")
-        source_group = source["choices"][0]
-        options = []
-        for heading, body in _bullet_options(target["details"], allow_plain=True):
-            normalized = heading.strip(" ()").lower()
-            prerequisite = next((option for option in source_group["options"] if option["name"].lower() == normalized), None)
-            if not prerequisite:
-                continue
-            children = _named_options(group_id, _bullet_options("\n".join(body.splitlines()[1:]), allow_plain=True))
-            for child in children:
-                child["requiresChoice"] = {"groupId": source_group["id"], "optionId": prerequisite["id"]}
-            options.extend(children)
-        target["choices"] = [{"id": group_id, "label": "Choose features", "count": count, "options": options}]
-
-    for owner, name, source_owner, source_name in (
-        ("Warmage", "Improved warmage method", "Warmage", "Warmage method"),
-        ("Ascendant", "Finished path", "Ascendant", "Higher path"),
-        ("Ascended sorcerer", "Maturated sorcerer traits", "Sorcerer", "Innate magic"),
-    ):
-        target, source = feature(owner, name), feature(source_owner, source_name)
-        if not target or not source or not source["choices"]:
-            continue
-        group_id = target["choices"][0]["id"] if target["choices"] else _id(target["id"], "choice", "Choose features")
-        body = re.sub(r"(?m)^(\s*\*\s+Dispel energy\+\s+-)(?=\S)", r"\1 ", target["details"])
-        options = _named_options(group_id, _bullet_options(body))
-        source_group = source["choices"][0]
-        for option in options:
-            previous = option["name"].split(" -> ")[0].rstrip("+").lower()
-            prerequisite = next((item for item in source_group["options"] if item["name"].lower() == previous), None)
-            if prerequisite:
-                option["requiresChoice"] = {"groupId": source_group["id"], "optionId": prerequisite["id"]}
-                option["choiceModel"] = "passive-upgrade"
-        target["choices"] = [{"id": group_id, "label": "Current upgrades", "count": 0, "automatic": True,
-                              "options": [option for option in options if option.get("requiresChoice")]}]
-
-    def link(owner, feature_name, option_name, target_owner, target_name, count=1, progression=()):
-        source, target = feature(owner, feature_name), feature(target_owner, target_name)
-        if not source or not target or not target["choices"]:
-            return
-        for group in source["choices"]:
-            for option in group["options"]:
-                if option["name"] != option_name:
-                    continue
-                grant = {"groupId": target["choices"][0]["id"], "count": count}
-                if progression:
-                    grant["countByLevel"] = [{"level": 0, "count": 0},
-                                             *({"level": level, "count": amount} for level, amount in progression)]
-                option.setdefault("choiceGrants", []).append(grant)
-
-    for row in (
-        ("Bard", "Bardic traits", "Truly Inspiring", "Bard", "Inspiration dice upgrade", 1),
-        ("Brewer", "Brewer techniques", "Extra potion recipe", "Alchemist", "Alchemy methods", 1),
-        ("Experimenter", "Method of study", "Study design", "Alchemist", "Alchemy methods", 1),
-        ("Experimenter", "Special interest", "Alchemist extraordinaire", "Alchemist", "Alchemy methods", 2),
-        ("Experimenter", "Special interest", "Alchemist extraordinaire", "Experimenter", "Method of study", 1),
-        ("Warlord", "Warlord traits", "Battle hardened", "Barbarian", "Barbarian traits", 2),
-        ("Poet", "Forms of poetry", "Arcane display", "Bard", "Inspiration dice upgrade", 1),
-        ("Wildshaper", "Beast pact", "Pure form", "Wildshaper", "Wildshape traits", 1),
-        ("Knight", "Knightly circles", "Circle of the rose", "Fighter", "Fighting skills", 1),
-        ("Knight", "Knightly circles", "Steel lancer", "Fighter", "Fighting skills", 1),
-        ("Outrider", "Outrider experience", "Skirmish+", "Outrider", "Skirmish", 1),
-        ("Outrider", "Outrider experience", "Personal training", "Ranger", "Ranger training", 1),
-        ("Seeker", "Special training", "Extra minor focus", "Seeker", "Minor focus magic", 1),
-        ("Assassin", "Assassin skills", "Versatility", "Rogue", "Cunning", 2),
-        ("Brigand", "Brigand traits", "Hardened criminal", "Rogue", "Cunning", 2),
-        ("Monster slayer", "Monster slayer speciality", "Veteran monster slayer", "Monster slayer", "Monster slayer lodge", 1),
-        ("Monster slayer", "Monster slayer speciality", "Veteran monster slayer", "Monster slayer", "Monster slayer traits:", 1),
-        ("Monster slayer", "Monster slayer speciality", "Veteran monster slayer", "Monster slayer", "Enemy of choice", 1),
-        ("Brewer", "Brewer techniques", "Dilute product", "Brewer", "Brewer techniques", 1, [(5, 1), (6, 2)]),
-        ("Guardian", "Guardian traits", "Security", "Guardian", "Guardian traits", 1, [(8, 1), (9, 2)]),
-        ("Bannerlord", "Commanding traits", "Veteran", "Bannerlord", "Commanding traits", 1, [(12, 1)]),
-        ("Weapon master", "Master arts of the arms", "Wind-strike", "Weapon master", "Master arts of the arms", 1, [(9, 1)]),
-        ("Martial artist", "Martial techniques", "Wind-walker", "Martial artist", "Martial techniques", 1, [(6, 2), (7, 3)]),
-        ("Schemer", "Dark Schemes", "Underling master", "Schemer", "Dark Schemes", 1, [(7, 1)]),
-    ):
-        link(*row)
-
-    for owner, feature_name in (("Bard", "Bardic traits"), ("Bounty hunter", "Experience")):
-        source = feature(owner, feature_name)
-        if source:
-            for group in source["choices"]:
-                for index, option in enumerate(group["options"]):
-                    if owner == "Bard" and option["name"] in {
-                        "Deep past", "Expertise", "Extra proficiencies", "Jack of all trades",
-                        "Magical aptitude", "Martial skill", "Persona insight"}:
-                        option["choiceModel"] = "bard:" + option["name"]
-                    elif owner == "Bounty hunter":
-                        option["choiceModel"] = "experience:" + str(index)
-    source = feature("Seeker", "Special training")
-    if source:
-        for group in source["choices"]:
-            for option in group["options"]:
-                if option["name"] == "New tricks":
-                    option["choiceModel"] = "new-tricks"
-    source = feature("Sorcerer", "Innate magic")
-    if source:
-        for group in source["choices"]:
-            for option in group["options"]:
-                if option["name"] == "Arcane intuition":
-                    option["choiceModel"] = "sorcerer:Arcane intuition"
-    for owner, name, option_name in (("Wildshaper", "Beast pact", "Pure form"),
-                                    ("Outrider", "Outrider experience", "Personal training"),
-                                    ("Brigand", "Brigand traits", "Hardened criminal")):
-        source = feature(owner, name)
-        if source:
-            for group in source["choices"]:
-                for option in group["options"]:
-                    if option["name"] == option_name:
-                        option["grantsFeat"] = 1
-
-    parody = feature("Fool", "Parody")
-    if parody:
-        parody["choiceModel"] = "parody"
-    secrets = feature("Graymage", "Arcane secrets")
-    if secrets:
-        secrets["spellUpgradeText"] = "Gain a cantrip upgrade."
-    elite = feature("Ascended sorcerer", "Elite sorcerer traits")
-    if elite and elite["choices"]:
-        main = elite["choices"][0]
-        for option in main["options"]:
-            if option["name"] != "Cantrip mastery":
-                continue
-            option["choiceModel"] = "cantrip-mastery"
-            group_id = _id(option["id"], "choice", "Special cantrip upgrades")
-            elite["choices"].append({"id": group_id, "label": "Special cantrip upgrades", "count": 2,
-                "requiresChoice": {"groupId": main["id"], "optionId": option["id"]},
-                "options": _named_options(group_id, _bullet_options(option["details"], allow_plain=True))})
-            option["ownDetails"] = re.split(r"\n\s*\*", option["details"], maxsplit=1)[0]
-
-    bard = feature("Bard", "Inspiration dice upgrade")
-    if bard:
-        for group in bard["choices"]:
-            for option in group["options"]:
-                if option["name"] == "The inspiration dice is increased by 1 size category":
-                    option["repeatLimitByLevel"] = [{"level": 1, "count": 4}, {"level": 5, "count": 3}, {"level": 9, "count": 2}]
-
-    fool = feature("Fool", "Attributes of the fool")
-    if fool:
-        main = fool["choices"][0]
-        for option in main["options"]:
-            text = _text(option["details"])
-            group_id = _id(option["id"], "choice", "Minor trait")
-            children = _bullet_options(text, allow_plain=True)
-            if children:
-                option["ownDetails"] = re.split(r"\n\s*\*", text, maxsplit=1)[0]
-                fool["choices"].append({"id": group_id, "label": option["name"] + " minor trait", "count": 1,
-                    "requiresChoice": {"groupId": main["id"], "optionId": option["id"], "onlyChoice": True},
-                    "options": _named_options(group_id, children)})
-
-
-def _extra_choice_grants(result):
-    """Reviewed, unconditional grants which refer back to an earlier list."""
-    owners = {owner["name"]: owner for owner in [*result["classes"], *result["archetypes"]]}
-    for owner in owners.values():
-        features = {feature["name"]: feature for feature in owner["features"]}
-        if owner["name"] == "Mycologist" and "Extra fungal methods" in features:
-            grant = features["Extra fungal methods"]
-            # The source writes 'At 6th alchemist method', missing 'level'.
-            # Retain its saved identity while honoring the explicit sixth grant.
-            if _text(grant["details"]).startswith("At 6th alchemist method,"):
-                grant["level"] = 6
-        if owner["name"] == "Occultist":
-            source = features.get("Mark & reward")
-            for feature in owner["features"]:
-                if feature["name"].lower() != "ability score improvement" or not source:
-                    continue
-                for source_group in source["choices"]:
-                    group_id = _id(feature["id"], "choice", "Extra " + source_group["label"])
-                    feature["choices"].append({"id": group_id, "label": "Extra " + source_group["label"],
-                        "count": 1, "optionalSet": feature["id"], "effectFeature": source["name"],
-                        "options": _named_options(group_id, [(option["name"], option["details"])
-                                                            for option in source_group["options"]])})
-                    for option in feature["choices"][-1]["options"]:
-                        if option["details"] == "+2 max occult slots.":
-                            option["effects"] = {"occultSlots": 2}
-        if owner["name"] == "Ki channeler":
-            for group in features.get("KI powers", {}).get("choices", []):
-                group["asiAlternative"] = 2
-        if owner["name"] == "Barbarian":
-            for feature in owner["features"]:
-                if feature["name"].lower() == "ability score improvement":
-                    group_id = _id(feature["id"], "choice", "Physical ability bonus")
-                    feature["choices"].append({"id": group_id, "label": "Physical ability bonus", "count": 1,
-                        "options": [{"id": _id(group_id, name, 0), "name": "+1 " + name,
-                                     "details": "Increase this physical ability score by 1, up to 24.",
-                                     "effects": {"cappedAbilities": [{"ability": code, "amount": 1, "maximum": 24}]}}
-                                    for code, name in ability_names().items() if code in ("str", "dex", "con")]})
-        if owner["name"] == "Shadow mage":
-            for group in features.get("Shadow mage upgrade tree", {}).get("choices", []):
-                group["countByLevel"] = [{"level": level, "count": level - 7} for level in range(9, 13)]
-        if owner["name"] == "Wildshaper":
-            source, options = features.get("Wildshape traits"), features.get("Wildshape Trait list:")
-            if source and options:
-                group_id = _id(source["id"], "choice", "Wildshape traits")
-                source["choices"] = [{"id": group_id, "label": "Wildshape traits", "count": 1,
-                    "options": _named_options(group_id, _bullet_options(options["details"])),
-                    "countByLevel": [{"level": level, "count": min(4, level - 4)} for level in range(5, 13)],
-                    "bonusAlternative": "Druid"}]
-
-    # Archetypes can also extend the base class's list, sometimes at several levels.
-    for source_owner, source_name, grant_owner, grant_name, count, progression in (
-        ("Alchemist", "Alchemy methods", "Smuggler", "Skilled", 2, []),
-        ("Bard", "Inspiration dice upgrade", "Aspirant", "Upgraded inspiration", 1, []),
-        ("Fighter", "Fighting skills", "Weapon master", "Lifetime of training", 1, [(7, 1), (8, 2), (9, 3)]),
-        ("Fighter", "Fighting skills", "Champion", "Skills of a champion", 7, [(10, 7), (11, 8), (12, 9)]),
-        ("Ranger", "Ranger training", "Monster slayer", "Extra ranger training", 1, []),
-    ):
-        source = next((f for f in owners.get(source_owner, {}).get("features", []) if f["name"] == source_name), None)
-        grant = next((f for f in owners.get(grant_owner, {}).get("features", []) if f["name"] == grant_name), None)
-        if source and grant:
-            for group in source["choices"]:
-                addition = {"featureId": grant["id"], "count": count}
-                if progression:
-                    addition["countByLevel"] = [{"level": level, "count": amount} for level, amount in progression]
-                group.setdefault("additionalGrants", []).append(addition)
-
-    # Some later features offer a choice of which earlier list to extend.
-    for owner_name, grant_name, routes in (
-        ("Spellblade", "final spell-blade exploit", [("Spellblade", "spell-blade exploit", 1),
-                                                     ("Spellblade", "Greater spell-blade exploit", 1)]),
-        ("Adversary", "Delve further", [("Monk", "Pursuant of the ways", 1), ("Monk", "Monk training", 1)]),
-        ("Swashbuckler", "Extra trait", [("Swashbuckler", "Swashbuckler traits", 1), ("Rogue", "Cunning", 2)]),
-        ("Wildmage", "Wildmage traits III", [("Wildmage", "Wild traits", 1)]),
-        ("Soulstone alchemist", "Soulgem secrets II", [("Soulstone alchemist", "Soulgem secrets", 1)]),
-        ("Slayer", "Final slayer trait", [("Slayer", "Slayer traits", 1), ("Slayer", "Greater adrenaline surge", 1)]),
-    ):
-        owner = owners.get(owner_name)
-        grant = next((feature for feature in owner["features"] if feature["name"] == grant_name), None) if owner else None
-        if not grant:
-            continue
-        if not grant["choices"]:
-            grant["choices"] = [{"id": _id(grant["id"], "choice", "Upgrade list"),
-                                 "label": "Upgrade list", "count": 1, "options": []}]
-        group = grant["choices"][0]
-        for source_owner, source_name, count in routes:
-            source = next((feature for feature in owners[source_owner]["features"] if feature["name"] == source_name), None)
-            if source and source["choices"]:
-                name = f"{count} extra: {source_name}"
-                group["options"].append({"id": _id(group["id"], name, 0), "name": name,
-                    "details": f"Choose {count} more from {source_name}. { _text(grant['details'])}",
-                    "choiceGrants": [{"groupId": source["choices"][0]["id"], "count": count}]})

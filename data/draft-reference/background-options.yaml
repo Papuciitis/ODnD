@@ -34,6 +34,16 @@ entries:
       bonuses (rounded up) but doing so will give you a stacking -1 penalty to a random mental save until you
       finish a long rest.
     Arcane signature: You have disadvantage on saves and rolls made against scrying and detection spells.
+    automation:
+      contextRules:
+      - label: 'Arcane signature: scrying and detection'
+        match:
+          field: roll.tags
+          in:
+          - scrying-spell
+          - detection-spell
+        effects:
+          disadvantage: true
   - name: Arena fighter
     group: Backgrounds
     proficiencies: 1 melee or thrown weapon of choice, 1 of athletics, intimidation, insight, or performance.
@@ -51,12 +61,34 @@ entries:
     Withstand misery: Gain a +1 bonus to mental saves.
     Tough life: Your rest dice maximum is increased by 1.
     Ashlung: -1 to max HP.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - name: Authoritarian
     group: Backgrounds
     proficiencies: Intimidation, 1 weapon.
     Dominance: Choose a collective; group, race, tribe or class. You can spend 1 rest die to gain advantage
       on skill checks made to assert dominance, rule over, intimidate, or oppress that group. This selection
       must be negotiated with the GM. It can evolve as the game goes on (up to GM).
+    automation:
+      actions:
+      - key: dominance
+        label: Dominance
+        notes: Applies to checks asserting dominance over your agreed collective; follow the full source rule.
+        costs:
+        - resource:
+            kind: restDice
+          amount: 1
+        roll:
+          match:
+            all:
+            - field: roll.kind
+              equals: skill
+            - field: roll.tags
+              equals: asserting-dominance-over-agreed-collective
+          effects:
+            advantage: true
   - name: Badlands scavenger
     group: Backgrounds
     proficiencies: 1 of survival, investigation, or nature, 2 languages.
@@ -127,6 +159,10 @@ entries:
       Each ally partaking in the ritual is restored 1 rest die, except you. You instead gain 1d10 arcane health
       for each rest die restored. Everyone participating may make a DC 20 insight check. If there are at least
       two successes, 1 member partaking in the ritual is granted inspiration.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - name: Courtier
     group: Backgrounds
     proficiencies: 2 skills of choice and 1 tool or languages of choice.
@@ -170,6 +206,30 @@ entries:
     proficiencies: Persuasion, history, 2 languages.
     Negotiation skills: Once per long rest gain a +1d8 bonus to a check or roll made in pursuit of peace or
       to avoid conflict (subject to the GM).
+    automation:
+      resources:
+      - key: negotiation-skills
+        label: Negotiation skills
+        maximum: 1
+        restoreOn:
+        - long
+      actions:
+      - key: negotiation-skills
+        label: Negotiation skills
+        notes: This roll must pursue peace or avoid conflict, subject to the GM.
+        costs:
+        - resource:
+            kind: declared
+            key: negotiation-skills
+          amount: 1
+        roll:
+          match:
+            field: roll.tags
+            equals: pursuing-peace-or-avoiding-conflict
+          effects:
+            rollDice:
+            - count: 1
+              sides: 8
   - name: Disciple
     group: Backgrounds
     proficiencies: 2 weapons of choice, 1 of either athletics, acrobatics, Animal Handling, or survival, and
@@ -187,6 +247,18 @@ entries:
     We're ALL gonna die!: Advantage on saves against fear.
     It gets worse!: Once per long rest, your foretold doom comes true, and a bad situation suddenly becomes
       worse (subject to the GM).
+    automation:
+      contextRules:
+      - label: 'Doomsayer: fear save'
+        match:
+          all:
+          - field: roll.kind
+            equals: save
+          - field: roll.tags
+            in:
+            - fear
+        effects:
+          advantage: true
   - name: Eldritch witness
     group: Backgrounds
     proficiencies: Insight, perception.
@@ -269,6 +341,24 @@ entries:
     Raise the stakes: You can spend a rest die to gain advantage on a skill check made to participate in or
       convince someone to a riskier proposal, typically a bet, dare, wager, contract, or game (subject to the
       GM).
+    automation:
+      actions:
+      - key: raise-the-stakes
+        label: Raise the stakes
+        notes: Subject to the GM, this check must participate in or convince someone to a riskier proposal.
+        costs:
+        - resource:
+            kind: restDice
+          amount: 1
+        roll:
+          match:
+            all:
+            - field: roll.kind
+              equals: skill
+            - field: roll.tags
+              equals: proposing-or-participating-in-risk
+          effects:
+            advantage: true
   - name: Gifted soul
     group: Backgrounds
     proficiencies: Expertise with Insight, and proficiency with one from arcana, or religion.
@@ -321,6 +411,32 @@ entries:
     proficiencies: 1 tool or vehicle, athletics.
     Strong: +1 to Strength.
     Hardy: Once per rest, gain advantage on a Strength-based roll.
+    automation:
+      resources:
+      - key: hardy
+        label: Hardy
+        maximum: 1
+        restoreOn:
+        - short
+        - long
+      actions:
+      - key: hardy
+        label: Hardy
+        costs:
+        - resource:
+            kind: declared
+            key: hardy
+          amount: 1
+        roll:
+          match:
+            field: roll.ability
+            equals: str
+          effects:
+            advantage: true
+      effects:
+      - add:
+          abilities:
+            str: 1
   - name: Latent prophet
     group: Backgrounds
     proficiencies: 1 of religion, intimidation, insight, perception, or performance. 1 language of choice.
@@ -361,6 +477,11 @@ entries:
       can regain 1 rest die. You can do so a number of times equal to your Constitution bonus + your Charisma
       bonus, but the threshold for the ability to trigger is increased by 1 die every time. This threshold
       is reset after a rest.
+    automation:
+      effects:
+      - add:
+          restDice: -1
+          restDiceMinimum: 1
   - name: Marsh dweller
     group: Backgrounds
     proficiencies: Survival, nature.
@@ -379,6 +500,26 @@ entries:
     Hustle: When purchasing consumables, you can spend a rest die to double the amount purchased without increasing
       in cost (does not apply to items the GM deems "special") You can spend a rest die to gain advantage on
       a check made to strike a business deal with another character.
+    automation:
+      actions:
+      - key: hustle-check
+        label: Hustle — business deal
+        notes: The separate consumable-purchasing benefit follows the full source rule.
+        costs:
+        - resource:
+            kind: restDice
+          amount: 1
+        roll:
+          match:
+            all:
+            - field: roll.kind
+              in:
+              - ability
+              - skill
+            - field: roll.tags
+              equals: striking-business-deal
+          effects:
+            advantage: true
   - name: Militia
     group: Backgrounds
     proficiencies: Choose 3 of light armor, medium armor, light shields, 2 martial weapons, 3 simple weapons,
@@ -467,6 +608,35 @@ entries:
       from yourself. You gain advantage on saves made to resist diseases.
     Protective symbols: You gain a +1 bonus to mental saves against the effects and abilities of otherworldly,
       cosmic, or eldritch forces.
+    automation:
+      contextRules:
+      - label: 'Old-world remedies: disease save'
+        match:
+          all:
+          - field: roll.kind
+            equals: save
+          - field: roll.tags
+            in:
+            - disease
+        effects:
+          advantage: true
+      - label: 'Protective symbols: otherworldly mental save'
+        match:
+          all:
+          - field: roll.kind
+            equals: save
+          - field: roll.ability
+            in:
+            - int
+            - wis
+            - cha
+          - field: roll.tags
+            in:
+            - otherworldly
+            - cosmic
+            - eldritch
+        effects:
+          rollBonus: 1
   - name: Oracle
     group: Backgrounds
     proficiencies: Religion, history.
@@ -593,6 +763,20 @@ entries:
     proficiencies: 2 of history, nature, arcana, medicine, religion.
     Truth-seeker: You have advantage on checks made to uncover, organize, and recount lore and history from
       books, texts, runes, and myths.
+    automation:
+      contextRules:
+      - label: 'Truth-seeker: lore from texts and myths'
+        match:
+          all:
+          - field: roll.kind
+            in:
+            - ability
+            - skill
+          - field: roll.tags
+            in:
+            - lore-from-texts-or-myths
+        effects:
+          advantage: true
   - name: Servant
     group: Backgrounds
     proficiencies: 4 of cook's utensils, Carpenter's tools, Scribe's tools, performance, insight, survival,
@@ -609,6 +793,25 @@ entries:
     But it's home: Resistance to poison damage. Advantage on all saves against disease.
     Slippery: You can make a move action immediately regardless of if it's your turn a number of times per
       long rest equal to your Dexterity bonus -1 (min 1). You cannot do this more than once per turn.
+    automation:
+      contextRules:
+      - label: 'Sewer rat: disease save'
+        match:
+          all:
+          - field: roll.kind
+            equals: save
+          - field: roll.tags
+            in:
+            - disease
+        effects:
+          advantage: true
+      effects:
+      - add:
+          hpFlat: -1
+          abilities:
+            con: -1
+          resistances:
+          - poison
   - name: Smith
     group: Backgrounds
     proficiencies: Smith's hammer, smith's tools, athletics.
@@ -644,6 +847,10 @@ entries:
     Success: Your rest dice maximum is increased by 1. You gain darkvision out to 60 feet, or increase it further
       by that distance.
     Unstable: -1 to Constitution.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - name: The hero
     group: Backgrounds
     proficiencies: Expertise with one skill, tool, instrument, and game set of choice, and proficiency with

@@ -174,3 +174,53 @@ Entries still requiring a complete design decision:
 
 - Fatigue's source provides penalties at levels 1-5 and 8-10 but omits levels 6 and 7. Preserved that gap in the new shared declarations and reader/sheet explanations; an author ruling is still needed for those levels.
 - Overdraw's interaction with normal ability damage remains unresolved. The existing Strength-based sheet fallback and manual override are retained and labeled; moving its ability parameter into data does not resolve the underlying stacking question. Other condition effects such as Chilled's physical-check modifier still require a supported operation before automation.
+
+## 2026-12-01 - Hex upgrade history and targeted feat boundaries
+
+- The shared hex rule upgrades known hexes whenever a feat is gained, but old class/manual spell saves do not consistently record acquisition history. It also does not specify whether hexes learned through that same feat receive its upgrade. Keep this entitlement manual rather than multiplying current feat and hex counts. A future automatic policy needs same-event timing and explicit ownership for unknown historical entitlements.
+- Hex tier gates currently use the non-chronological known-spell view. Mutually dependent imported tier picks can remain inactive with the existing stability warning. Resolving earlier/later or same-level learning order requires acquisition provenance; no retroactive ordering was invented in this migration.
+- Offensive magic begins by allowing a spell or cantrip, while its effect sentences refer to a cantrip. Preserve the existing spell-and-cantrip scope until the author confirms whether leveled spells qualify.
+- Toxomancy's extra-damage sentence says one known spell or cantrip, while the existing control offers damaging targets. The migration preserves that narrower control; the author should clarify whether a non-damaging spell can acquire this damage effect. Its broader poison-to-acid conversion remains manual.
+
+## 2026-12-01 - Exchange and weapon feat boundaries
+
+- Retrain refers to moving an existing +1, but saves do not record a complete donor-bonus provenance ledger. The migration retains the existing selected-score exchange without inventing validation of the original bonus or a new score floor. Its additional +1 excludes the recipient, not the donor.
+- Symbiosis's disguise penalty is conditional on the printed disguise situation, not a general Deception penalty. Changing or hiding an adaptation takes an action; selecting no active adaptation records the hidden/no-bonus state without an action-spending engine.
+- Warpath's defeated-enemy count and temporary-health/rest timing need manual resolution. Its historical two-answer training field now labels weapon and shield positions; unknown saved shorthand is not automatically converted to a catalog group.
+- Dwarven veteran's existing literal bow/firearm/launcher exclusion with a crossbow exception retains mixed catalog groups such as `thrown & other`, which may contain ranged entries. Whether the feat's restriction should instead classify each weapon requires an author decision.
+- Weapon prowess's existing eligible trained martial weapons select canonical groups, some of which contain both simple and martial weapons. Whether individual-weapon training authorizes the group's full bonus, and whether mixed groups should be split, remain author questions. The migration preserves existing group behavior. Its free maneuver omits action/rest-dice costs but does not state a fatigue waiver; Mastered maneuver explicitly includes fatigue. Both remain manual.
+
+## 2026-12-01 - Contextual resolution boundaries
+
+- The inspected sources do not supply a general advantage/disadvantage cancellation or stacking rule. The shared roller uses two d20s for a single applicable mode; opposing modes require an explicit table ruling. Extra-d20 traits, middle-of-three rules and paid/limited-use activations retain their full manual instructions.
+- Multiple total-damage multipliers require an explicit combined-multiplier ruling. A separate damage instance, multiplication of rolled dice only and multiplication of all normal damage are different authored effects; no one boolean doubling flag is inferred for all of them. Demolisher explicitly doubles normal object damage before resistance, while Fury Carnage's extra-instance wording remains separate.
+- Contextual declarations automate only their named clauses. Prone movement/target-side attack effects, Soaked's low-fire-damage resistance, condition durations/immunities and Demolisher's unblocked-construct rider remain governed by printed rules. Runtime facts such as fear, disease, target creature type, attendance and magical state are supplied explicitly, never guessed from names or arbitrary prose.
+- Expanded metamagic records its two additional effects and maximum-point increase; their individual behavior and additional point recovery remain manual. Elemental sigils now resolves its selected melee damage addition, while the separate once-per-long-rest invocation still needs manual action/use/damage resolution.
+
+## 2026-12-01 - Casting, activation and remaining source questions
+
+- Firbolg spiritsong's "does not deal damage directly" and Latent power's psychic-method prohibition on healing spells lack audited structured classifications. The sheet now requires confirmation tied to the exact selected spell; it does not guess eligibility by searching prose for damage/healing. Firbolg's printed DC includes proficiency plus the selected full Performance/Insight bonus; no proficiency component was silently removed.
+- Occult gnosis does not state its learned spell's casting attribute. Its existing Wisdom default is retained pending clarification. Occultist knowledge now permits current casting abilities beyond Intelligence/Charisma while preserving all historical tokens.
+- Extra occult casting's non-Occultist once-per-long-rest spell benefit has a declared use tracker, but selecting/casting its qualifying known spell remains manual. This does not grant an unbounded free-casting path. Madness magick's upcast costs, usage formula and delayed learning sacrifice also retain their explicit manual boundaries.
+- Paid-roll declarations cover their stated check benefit only. Gambler's GM reroll, Merchant's purchasing effect, non-d20 Talented rolls, reroll histories, triggers/refunds, durations and random HP/fatigue costs need the corresponding shared operation before automation.
+- The Cleric source embeds Oath of power within Oath of vigilance's body instead of making it a separate heading. The current catalog consequently exposes seven oaths and appends the power text to vigilance. Record this for a structural correction with permanent-ID handling; no runtime name exception or unapproved blessing interpretation was added.
+
+## 2026-12-01 - Shared lists, training and partial borrowing
+
+- Expanded alchemy calls its method source the second-level list, while the existing compiled Alchemy methods feature is at level 1. Its source prose and permanent identities were retained. Recipe/item lists, use-time Experiment choices and unrelated class benefits are not treated as permanent archetype upgrade menus.
+- Specialized mycologists kit limits crafted kit upgrades to Intelligence modifier minus 3 (minimum 1, maximum 5) and costs AP during a rest. Its printed available options are exposed for explicit grants, but no ordinary character-pick count or automatic crafting payment is invented from that per-kit limit.
+- Bounty hunter's armor Experience says heavy armor "and/or" heavy shields and then a combat-start Block benefit. Whether someone already trained in heavy armor but missing heavy shields chooses a shield upgrade needs an author ruling. Existing combined armor/shield and armor-tier behavior is preserved rather than silently changing the rule.
+- Oathbound applies only blessing facets. Truth's enchantment removal, Lore keeper scroll preservation, Shepherd healing, Redemption restoration and Vigilance Block timing still need shared event/cost/target operations before execution can be automatic. Their full conditions remain visible; Courage, Justice and Truth's declared check advantage are supported.
+- The general checkbox-based monster composer remains later work. Current creature options provide configuration copies and explicit supported numeric effects; additional source operations require structured metadata before automatic application.
+
+## 2026-12-01 - Authoring-first follow-up boundaries
+
+- Elf's Outcast house descendant grants a minor hex without naming its casting ability. The client previously defaulted to Wisdom. Moving that existing default beside the rule does not settle the missing source wording; author clarification can change it later.
+- Oath of vigilance's half-Wisdom-modifier formula still has no rounding rule. The current authoring-first policy uses a player-recorded agreed bonus and table adjustment for the whole formula. Earlier notes describing automatic integer results record the previous client behavior. Ascended form's agreed routine likewise remains a table decision.
+- Parody's printed "semantic" component wording remains unchanged. Its exceptional alterations, Cantrip mastery, cypher insight upgrades and GM-defined Occultist skill marks are usable as player records; they do not require a more exhaustive spell or skill model before play.
+
+## 2026-12-02 - Class-list source boundaries
+
+- Warmage method clearly adds two picks at Sorcerer 6 and one each at 7 and 8; the client now follows that ordinary schedule. Improved warmage method grants upgrades based on owned methods at 7, but its final "At 8th level, choose another" does not identify a separate allowance or how it relates to the automatic corresponding upgrades. That sentence remains literal and the existing automatic correspondence is retained pending author clarification.
+- Scholar's incomplete Mana extraction clause, Shadow mage's incomplete Consume light entry and the Oath of power passage embedded within Vigilance remain unchanged. The seven recognized oaths are now nested under Oath; this is a source-layout cleanup, not a ruling that the embedded passage creates an eighth option.
+- Adversary's Delve further grants an earlier-list pick through ordinary metadata. Its printed Darkened path correspondence and other exceptional transformations can still be resolved at the table; this batch does not add a universal transformation interpreter. Fool's Special talent and spell-alteration records retain the same player boundary.

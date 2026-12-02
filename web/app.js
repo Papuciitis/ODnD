@@ -89,7 +89,7 @@
     }
     return "#" + query.toString();
   }
-  const entryRoute = (section, entry) => ({section: section.key, entry: entry.name, group: entry.group});
+  const entryRoute = (section, entry) => ({section: section.key, entry: entry.name, group: entry.group,...(entry.entryId?{entryId:entry.entryId}:{})});
   const hasReviewBuilder = entry => geomancyReview?.isReview(entry)
     && entry.details?.review_builder?.kind === "monster-infusions" && Boolean(entry.details.review_builder.entry);
   const norm = value => String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’‘]/g, "'").trim();
@@ -831,10 +831,10 @@
     }
     return output;
   }
-  const statKeys = new Set(["damage", "type", "types", "size", "speed", "lvl", "level", "casting", "casting_time",
+  const statKeys = new Set(["damage", "type", "types", "size", "speed", "lvl", "level", "minimum_level", "casting", "casting_time",
     "range", "duration", "components", "cooldown", "target", "weight", "cost", "attribute_bonuses", "tradition", "school", "status",
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
-    "price", "base_item", "magic_bonus", "category"]);
+    "price", "base_item", "magic_bonus", "category", "bulk", "block", "slow", "protection", "bolster"]);
   function details(entry, target = reader, original = false) {
     if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
@@ -858,7 +858,10 @@
       const rank = key => { const position = statPriority.indexOf(key); return position < 0 ? statPriority.length : position; };
       return rank(a) - rank(b);
     });
-    for (const [key, item] of orderedFields) {
+    for (const [key, raw] of orderedFields) {
+      const item = /^(?:requirements|requires)$/i.test(key) && Array.isArray(raw)
+        ? raw.map(clause => clause && typeof clause.confirm === "string" ? clause.confirm : clause)
+        : raw;
       if ((key === "name" && item === entry.name) || (key === "group" && item === entry.group)) continue;
       if (key === "id") continue;
       if ((entry.source?.startsWith("magic-items/") || /(?:^|\/)tarta-/.test(entry.source || "")) && /^(?:original_|source_|conversion_notes$)/.test(key)) {
@@ -935,23 +938,17 @@
       jump.value = "";
     });
   }
-  const classSupplements = new Map([
-    ["Occultist", "Occultist ritual options"],
-    ["Spellblade", "Spellblade art and exploit options"]
-  ]);
-  function classLinks(section, entry) {
+  function relatedLinks(section, entry) {
     const nav = el("nav", "related");
-    nav.setAttribute("aria-label", "Related class entries");
-    if (entry.group !== "Base class") {
+    nav.setAttribute("aria-label", "Related entries");
+    if (section.key === "classes" && entry.group !== "Base class") {
       const parent = section.entries.find(e => e.group === "Base class" &&
         norm(browseGroup(section, entry.group)) === norm(e.name + " archetypes"));
       if (parent) nav.append(link("Base class · " + cap(parent.name), entryRoute(section, parent), "related-link"));
     }
-    for (const [owner, supplement] of classSupplements) {
-      const target = entry.name === owner ? supplement : entry.name === supplement ? owner : null;
-      if (!target) continue;
-      const other = section.entries.find(e => e.name === target);
-      if (other) nav.append(link(cap(other.name), entryRoute(section, other), "related-link"));
+    for (const related of entry.relatedEntries || []) {
+      const targetSection = sectionByKey.get(related.section);
+      if (targetSection) nav.append(link(cap(related.name), entryRoute(targetSection, related), "related-link"));
     }
     return nav;
   }
@@ -1132,10 +1129,8 @@
     const header = el("header", "entry-heading");
     header.append(heading(cap(entry.name)), entryNavigation(section, entry));
     if (section.key === "monsters" && monsterViews) header.querySelector("h1")?.classList.add("sr-only");
-    if (section.key === "classes") {
-      const links = classLinks(section, entry);
-      if (links.childElementCount) header.append(links);
-    }
+    const links = relatedLinks(section, entry);
+    if (links.childElementCount) header.append(links);
     reader.append(header);
     if (section.key === "geomancy-review") reader.append(geomancyNotice());
     let itemEditor;
@@ -1214,7 +1209,13 @@
         await Promise.all(required.map(loadSection));
         if (version !== drawVersion) return false;
       }
-      const entry = section && params.entry ? section.entries.find(e => e.name === params.entry && (!params.group || e.group === params.group)) : null;
+      let entry = null;
+      if(section && params.entryId)entry=section.entries.find(record=>globalThis.RuleIdentity.entryId(section.key,record)===params.entryId);
+      else if(section && params.entry){
+        const matches=section.entries.filter(record=>record.name===params.entry && (!params.group || record.group===params.group));
+        const unique=new Map(matches.map(record=>[globalThis.RuleIdentity.entryId(section.key,record),record]));
+        if(unique.size===1)entry=[...unique.values()][0];
+      }
       if (!params.q && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
         loading("Loading summoned creatures");
         await loadSection("monsters");
@@ -1224,7 +1225,7 @@
       reader.className = "";
       byId("announcement").textContent = "";
       if (params.q) globalResults(params);
-      else if (section && params.entry) {
+      else if (section && (params.entry || params.entryId)) {
         if (entry) {
           reader.className = "article";
           showEntry(section, entry);

@@ -142,8 +142,109 @@ entries:
       * Ascendant
       * Sensei
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/martial-artist
+  automation_rules:
+  - feature: Pursuant of the ways
+    level: 1
+    option: Hex discipline
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Extra rest dice
+    level: 1
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Pursuant of the ways
+    level: 1
+    group: Choose features
+    option: Dark teachings
+    mechanics:
+      effects:
+      - add:
+          reductions:
+            psychic: 1
+            necrotic: 1
+  - feature: Pursuant of the ways
+    level: 1
+    group: Choose features
+    option: Devotion
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            con: 2
+  - feature: Pursuant of the ways
+    level: 1
+    group: Choose features
+    option: Tonal arts
+    mechanics:
+      effects:
+      - add:
+          reductions:
+            sonic: 1
+  - feature: Pursuant of the ways
+    level: 1
+    group: Choose features
+    option: Way of wind
+    mechanics:
+      effects:
+      - add:
+          speed: 10
+  - feature: Pursuant of the ways
+    level: 1
+    group: Choose features
+    option: Way of the mountain
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Monk training
+    level: 3
+    group: Choose features
+    option: Tempered endurance
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+          hpFlat: 4
+  - feature: Monk training
+    level: 3
+    group: Choose features
+    option: Shifting step discipline
+    mechanics:
+      effects:
+      - add:
+          equipmentRules:
+          - source: Shifting step discipline
+            when: no-armor
+            effects:
+              ac: 1
+              speed: 10
+            upgrades: []
+  - feature: Monk training
+    level: 3
+    option: Strength training
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            str: 2
+          saves:
+            str: true
+  class_mechanics:
+    multiclassTraining:
+      weapons: simple weapons, shortswords
 - name: Martial artist
   group: Monk archetypes
+  minimum_level: 4
   sections:
   - heading: Greater flurry
     body: At 5th monk level, you may use flurry and spend an extra rest die to grant an extra attack. The extra rest dice
@@ -177,8 +278,43 @@ entries:
   - heading: Mastered form
     body: At 6th monk level, you gain a +1 bonus to all physical ability scores.
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/disciple
+  automation_rules:
+  - feature: Martial techniques
+    level: 5
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Martial techniques
+          group: Choose features
+        countByLevel:
+        - level: 5
+          count: 0
+        - level: 6
+          count: 2
+      grants:
+      - target:
+          feature: Martial techniques
+          group: Choose features
+        when: {level: 7, basis: character}
+  - feature: Mastered form
+    level: 6
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            str: 1
+            dex: 1
+            con: 1
+  - feature: Martial techniques
+    level: 5
+    option: Endurance training
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Disciple
   group: Monk archetypes
+  minimum_level: 4
   sections:
   - heading: Disciple cantrip
     body: |-
@@ -227,9 +363,18 @@ entries:
       * Gain a +1d4 bonus to block checks for 1 hour.
 
       After this time, you lose all your remaining rest dice.
+  automation_rules:
+  - feature: Disciple insights
+    level: 6
+    option: Calm mind
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/brawler
 - name: Brawler
   group: Monk archetypes
+  minimum_level: 4
   sections:
   - heading: Power attack
     body: |-
@@ -262,8 +407,25 @@ entries:
     body: At 6th monk level, you can spend 1 extra rest die when using flurry to increase the number of extra attacks it
       grants by 1.
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/hex-warrior
+  automation_rules:
+  - feature: Extra brawler trait
+    level: 6
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Brawler traits
+          level: 5
+          group: Choose features
+        count: 1
+  - feature: Brawlers strength
+    level: 6
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
 - name: Hex warrior
   group: Monk archetypes
+  minimum_level: 4
   sections:
   - heading: Hex warrior I
     body: At 5th monk level, learn 1 minor and 1 major hex. Upgrade 1 of them once.
@@ -281,6 +443,19 @@ entries:
       * Choose 3 hexes, improve their cooldown chance dice by 1 size category and grant them 1 upgrade.
       * You can blindcast a hex that has a cooldown, rolling the cooldown chance dice when casting, and casting it on a success, or wasting the casting time on a failure.
       * Hexes that deal damage in dice have their damage increased by 1 dice.
+  automation_rules:
+  - feature: Hex warrior II
+    level: 6
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/ki-channeler
 - name: Ki channeler
   group: Monk archetypes
@@ -403,6 +578,37 @@ entries:
       * Harmonic speed - You can spend 2 Ki to gain an extra turn, either as a free action if done at the end of your turn, or as a reaction if done outside your turn order. This can only be done once per round.
       * Ki boost - You can spend 2 Ki to double the damage of an attack or ability you use.
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/ascendant
+  choice_layouts:
+  - feature: KI powers
+    groups:
+    - label: Choose features
+      asiAlternative: 2
+  automation_rules:
+  - feature: Ki powers II
+    level: 5
+    mechanics:
+      baseGrants:
+      - target:
+          feature: KI powers
+          level: 4
+          group: Choose features
+        count: 1
+  - feature: Ki powers III
+    level: 6
+    mechanics:
+      baseGrants:
+      - target:
+          feature: KI powers
+          level: 4
+          group: Choose features
+        count: 1
+  - feature: Ki powers II
+    level: 5
+    option: Ki master
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 - name: Ascendant
   group: Monk archetypes
   sections:
@@ -453,6 +659,68 @@ entries:
       * If it has an area effect, that area is doubled.
       * Increase its duration or a duration within the spell by 1 unit (turn, round, minute, hour, day, or year.)
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/sensei
+  choice_layouts:
+  - feature: Finished path
+    groups:
+    - label: Current upgrades
+      bullets: true
+      automaticFrom:
+        feature: Higher path
+        group: Choose features
+      matches:
+        Aether-step -> Aether-walk: Aether-step
+        Ascended form -> Perfected form: Ascended form
+        Awakened to magic -> Magical lucidity: Awakened to magic
+        Mastered flow -> Perfected flow: Mastered flow
+        Immense soul -> Greater soul: Immense soul
+        Psychic aura -> Psychic domain: Psychic aura
+  automation_rules:
+  - feature: Higher form
+    level: 8
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Clear spirit
+    level: 11
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Higher path
+    level: 7
+    option: Immense soul
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+  - feature: Chosen method
+    level: 9
+    option: Chosen magic
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Finished path
+    level: 10
+    option: Awakened to magic -> Magical lucidity
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Higher path
+    level: 7
+    option: Ascended form
+    mechanics:
+      choices:
+      - key: agreed-routine
+        type: text
+        label: Agreed diet or routine
+        optional: true
+      notes:
+      - Record the diet or routine agreed with your GM. While maintaining it, record the
+        attribute bonuses and enter the −1 rest dice change under Table adjustments. Remove
+        the rest dice penalty when Perfected form applies.
 - name: Sensei
   group: Monk archetypes
   sections:
@@ -530,6 +798,35 @@ entries:
       * Occultist - You may sacrifice the 1d8 HP worth of blood when using this to double range.
       * Kensai - Targets must also make a wisdom save, being unable to cast spells or use supernatural abilities for 2 rounds on a failure.
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/adversary
+  automation_rules:
+  - feature: Master of 2 arts
+    level: 9
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Master of an art
+          level: 7
+          group: Choose features
+        count: 1
+  - feature: Heightened senses
+    level: 7
+    mechanics:
+      effects:
+      - add:
+          speed: 5
+  - feature: Extra rest dice
+    level: 8
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
+  - feature: Master of an art
+    level: 7
+    option: Dragon sage
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
 - name: Adversary
   group: Monk archetypes
   sections:
@@ -623,3 +920,40 @@ entries:
       Your maximum rest dice are increased by 2.
 
       Your maximum death save slots are increased by 3.
+  choice_layouts:
+  - feature: Delve further
+    groups:
+    - label: Upgrade list
+      count: 1
+      options:
+      - name: '1 extra: Pursuant of the ways'
+      - name: '1 extra: Monk training'
+  automation_rules:
+  - feature: Delve further
+    level: 11
+    group: Upgrade list
+    option: '1 extra: Pursuant of the ways'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Pursuant of the ways
+          group: Choose features
+          entry: [classes, Base class, Monk]
+        count: 1
+  - feature: Delve further
+    level: 11
+    group: Upgrade list
+    option: '1 extra: Monk training'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Monk training
+          group: Choose features
+          entry: [classes, Base class, Monk]
+        count: 1
+  - feature: Immortal master
+    level: 12
+    mechanics:
+      effects:
+      - add:
+          restDice: 2

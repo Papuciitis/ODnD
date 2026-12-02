@@ -11,7 +11,10 @@ class HomebrewerySummonsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.document = yaml.safe_load((ROOT / 'data/monsters/tarta-summons.yaml').read_text(encoding='utf-8'))
-        cls.entries = cls.document['entries']
+        cls.entries = list(cls.document['entries'])
+        for filename in ('source-55-60.yaml', 'source-61-67.yaml'):
+            source = yaml.safe_load((ROOT / 'data/geomancy-review' / filename).read_text(encoding='utf-8'))
+            cls.entries.extend(reference['monster'] for entry in source['entries'] for reference in entry.get('summons', []) if isinstance(reference['monster'], dict))
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
     def test_six_source_blocks_and_three_completed_templates_have_stable_identities(self):

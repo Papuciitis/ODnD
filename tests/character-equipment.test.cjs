@@ -55,6 +55,22 @@ test('Vara bulk reduces Dexterity and applies its separate Strength deficit befo
   assert.equal(result.shield.name, 'Tower shield');
 });
 
+test('ordinary YAML fields supply armor and shield numbers without interpreting their names',()=>{
+  const armor=armorItem('Local armor','Heavy armor',{'Base AC':'18',bulk:'9',block:'2',slow:'4',protection:'3',properties:'physical reduction 2'});
+  const shield=armorItem('Local shield','Heavy shields',{'AC bonus':'+3',block:'1',bolster:'2',properties:'bash 1d4'});
+  const data=[{key:'items',entries:[armor,shield]}],character={inventory:[carried(armor),carried(shield)],attacks:[]};
+  let d=browser.CharacterEquipment.derive(character,data,context());
+  assert.equal(d.armorClass,15);assert.equal(d.bulk,9);assert.equal(d.speedPenalty,5);assert.equal(d.armorBlock,2);assert.equal(d.shieldBlock,1);assert.equal(d.protection,3);assert.equal(d.bolster,2);
+  armor.details.bulk='1';armor.details.slow='0';d=browser.CharacterEquipment.derive(character,data,context());
+  assert.equal(d.armorClass,22);assert.equal(d.speedPenalty,0);
+});
+
+test('an explicit zero property replaces a prose rating in a custom item',()=>{
+  const armor=armorItem('Custom coat','Medium armor',{'Base AC':'13',bulk:0,block:0,slow:0,properties:'Bulk 9, block 3, slow 4.'});
+  const d=browser.CharacterEquipment.derive({inventory:[carried(armor)],attacks:[]},[{key:'items',entries:[armor]}],context());
+  assert.equal(d.armorClass,15);assert.equal(d.armorBlock,0);assert.equal(d.speedPenalty,0);
+});
+
 test('armor AC floors at eight and has no standard 5e category Dexterity cap', () => {
   assert.equal(derive([carried(plated), carried(tower)], {abilities: {str: 0, dex: 6}}).armorClass, 11);
   assert.equal(derive([carried(leather)], {abilities: {str: 10, dex: 22}}).armorClass, 19);

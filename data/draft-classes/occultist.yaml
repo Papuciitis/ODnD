@@ -77,6 +77,20 @@ entries:
       At 8th occultist level, Master occultist grants extra casting capacity that refreshes on a long rest. The size of this reserve in occult slots is pending.
 
       At 8th occultist level, you can cast any spell you know with an occult slot, including spells from other traditions. The slot cost for using scrolls in place of rest dice is pending.
+  automation_rules:
+  - feature: Occult insight
+    level: 5
+    option: expanded cantrips
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+      grants:
+      - from: spell-upgrade-target
+        count: 1
 # https://sites.google.com/view/dnd5plus/home/classes/occultist-x/1-schemer
 - name: Schemer
   group: Occultist archetypes
@@ -131,6 +145,33 @@ entries:
       * Mind-reap - You can spend 4 rest dice to deal 8d8 + int bonus psychic damage to a creature under the effect of your charm spells or cantrips.
       * Syphon magic - You can spend 1 rest die when a magical creature or spellcaster dies within 20 ft to regain 1d10 HP, and restore 1 block. The number of occult slots restored is pending.
       * Communion - Your max HP is increased by 1 per follower, charmed creature, or subject that you have (max 20.)
+  automation_rules:
+  - feature: Dark Schemes
+    level: 5
+    option: Magic manipulation
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+        count: 2
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Dark Schemes
+    level: 5
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Dark Schemes
+          group: Choose features
+        countByLevel:
+        - level: 5
+          count: 0
+        - level: 7
+          count: 1
 # https://sites.google.com/view/dnd5plus/home/classes/occultist-x/2-warlock
 - name: Devotee
   group: Occultist archetypes
@@ -377,10 +418,28 @@ entries:
       \ anything that requires a save as a reaction, granting yourself a +5 bonus to the save.\n* You gain an extra reaction\
       \ and a +5 bonus to initiative checks.\n* You learn 4 spells that are either arcane, mystic, or oath spells. You can\
       \ now cast them as occult spells using occult slots."
+  automation_rules:
+  - feature: Cult tradition
+    level: 11
+    option: Enlightened one
+    mechanics:
+      effects:
+      - add:
+          restDice: 2
+          occultSlots: 2
 # https://sites.google.com/view/dnd5plus/home/classes/occultist-x/2-shadow-mage
 - name: Shadow mage
   group: Occultist archetypes
   description: Shadow no jutsu
+  choice_layouts:
+  - feature: Shadow mage upgrade tree
+    groups:
+    - label: Choose features
+      countByLevel:
+      - {level: 9, count: 2}
+      - {level: 10, count: 3}
+      - {level: 11, count: 4}
+      - {level: 12, count: 5}
   sections:
   - heading: Shadow magic points
     body: |-

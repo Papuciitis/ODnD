@@ -1,3 +1,5 @@
+> Historical audit. Current work follows [human-readable content authoring](content-authoring.md); preserving pre-version-1 saves and exhaustively modelling exceptional rules are not current goals.
+
 # Review: rules that could update from shared data
 
 Date: 30 November 2026. Review only; no application, game-rule, or deployment changes.
@@ -158,13 +160,15 @@ The findings above remain the original review. These are the resulting changes a
 | --- | --- | --- |
 | 1. Passive effects | 137 passive sources and eleven existing equipment-dependent sources use declarations. | New operation types and manual active powers still need explicit support. |
 | 2. Owned magic bonuses | Source inheritance and explicit local overrides are implemented, including conservative handling of older saves. | No further change in this batch. |
-| 3. Persistent IDs | Existing IDs are preserved during these migrations. | Rename-safe author IDs and compatibility mappings remain pending. |
-| 4. Older feat controls | 34 simple feat definitions moved into declarations, alongside the previously declared upgrade/grant engine. | Bespoke controls and spell/resource grants remain. |
+| 3. Persistent IDs | Main-site entry and generated feature/choice IDs are pinned; aliases, registration, retirement and editor compatibility are implemented. | Source authors retain IDs and update their locators during renames/reordering. Separate tabletop integration remains pending. |
+| 4. Older feat controls | Shared core-list borrowing, restricted blessing facets and armor/shield progression now cover Expanded alchemy, Mixed elemental descendant, Oathbound and proficiency feats, alongside casting/resources and earlier migrations. Superseded named controls and all feat ability maps are removed. | Bolt-stacking, five live class models and remaining ancestry follow-ups still need migration. Shared hex acquisition history and event/timing rules remain unresolved. |
 | 5. Casting profiles | All six existing casting systems use validated class profiles and current source tables. | New operation types need interpreter support. |
-| 6. Progression and training | Recurring class counts and twelve classes' reduced multiclass training are declared. | Remaining named starting-feat grants still need migration. |
-| 7. Conditions and equipment | Main's existing healing/fatigue calculations, property parameters and eleven conditional feature sources are declared. | Additional condition operations, special item powers and the separate tabletop consumers remain. |
+| 6. Progression and training | Recurring class counts, multiclass training, starting/restricted feats and sequential proficiency tiers are declared. Earlier slots/native grants qualify later training; borrowed choices retain actual acquisition dates and independent ownership. | Five live class follow-ups need shared skill-category, tradition-count and selected-spell operations. |
+| 7. Conditions and equipment | Contextual checks/damage include source-owned resources, paid benefits, bonus dice and explicit short/long recovery. Actual golem statblocks expose structured choices and declared configuration bonuses. | Additional resource adapters, movement/duration/immunity, reroll/events, more creature option effects and tabletop consumers remain. |
 | 8. Shared configuration | Main's compiler, reader and sheet use shared skills, abilities, traditions, formulas and default bounds. | The separate tabletop branch still needs integration. |
 | 9. Open-tab updates | Published deployments have bounded stale-link recovery, update notices and deliberate reloads that preserve drafts. | Local editor changes still need cross-tab invalidation. |
 | 10. Tabletop pools and sizes | Existing encounter behavior is untouched. | Shared pool and size definitions remain pending on the separate branch. |
 
-The current batch is described in [Shared rule definitions](shared-rule-definitions.md). Changing arbitrary prose alone does not change calculations: supported mechanics must be declared, and unspecified rules remain explicit.
+The latest batches are described in [Shared rule definitions](shared-rule-definitions.md) and [Stable rule identities](stable-rule-identities.md). Changing arbitrary prose alone does not change calculations: supported mechanics must be declared, and unspecified rules remain explicit.
+
+The dependency order and source stragglers are maintained in [Remaining automation work](automation-remaining-work.md).

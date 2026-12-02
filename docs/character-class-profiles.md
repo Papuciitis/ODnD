@@ -1,38 +1,36 @@
-# Authoring class mechanics
+# Optional class client fields
 
-Base classes declare casting, recurring choices and reduced multiclass training in YAML. The compiler resolves their source tables and feature selectors; the sheet uses the existing casting models without registering a class name in Python or JavaScript.
-
-Use `class_mechanics:` at the root of a base-class entry, or add its profile to `data/character-classes.yaml`:
+Put `class_mechanics:` beside the base class's own sections. Its ordinary tables and readable features stay in that entry. A profile is a client aid for supported casting, recurring choices and multiclass training.
 
 ```yaml
-version: 1
-classes:
-  - entry: [classes, Base class, Example caster]
-    mechanics:
-      casting:
-        mode: leveled
-        tradition: mystic
-        abilities: [wis]
-        slotsTable: Spell slots and spells known
-        knownSpells:
-          table: Spell slots and spells known
-          column: Spells known
-        cantrips:
-          table: Spell slots and spells known
-          column: Cantrips
-        maxLearnLevelRule:
-          basis: classLevel
-          divisor: 2
-          rounding: up
-        preparationRequired: true
-        restoreOn: manual
-      multiclassTraining:
-        armor: light armor
-        skills: 1
-        skillOptions: class
+name: Example caster
+group: Base class
+sections:
+  # Readable features, progression and spell tables.
+class_mechanics:
+  casting:
+    mode: leveled
+    tradition: mystic
+    abilities: [wis]
+    slotsTable: Spell slots and spells known
+    knownSpells: {table: Spell slots and spells known, column: Spells known}
+    cantrips: {table: Spell slots and spells known, column: Cantrips}
+    maxLearnLevelRule: {basis: classLevel, divisor: 2, rounding: up}
+    preparationRequired: true
+    restoreOn: manual
+  multiclassTraining:
+    armor: light armor
+    skills: 1
+    skillOptions: class
 ```
 
-This example describes a hypothetical class; it does not add one. Table headings and columns must match that class's readable source exactly. An entry cannot declare a profile both inline and in the sidecar. Mechanics declarations are omitted from the readable details.
+This is a format example. Referenced headings must match the class's source tables. No `character-classes.yaml` or registration step is needed.
+
+For native list counts, prerequisites, nested options and optional pairs, use the local [class-list layout fields](character-choice-layouts.md). Those annotations work on base classes and archetypes without a separate class profile or name handler.
+
+## Archetype starting level
+
+An archetype can declare `minimum_level` directly in its entry when its starting level differs from its first feature. Martial artist, for example, has `minimum_level: 4` because Monk offers it at level 4; Martial techniques still unlocks at Monk 5. This field controls eligibility, not feature timing. Without it, the compiler uses the earliest explicit feature level or the parent class's earliest archetype slot.
 
 ## Casting tables and quantities
 
@@ -122,14 +120,10 @@ recurringChoices:
     improvementAmount: 1
 ```
 
-This makes the original group's count equal its starting count, plus `perLevel` for each later class level, plus `improvementAmount` for every unlocked improvement feature. `level` can select a particular occurrence of the granting feature, and `group` can select one choice group. The compiler retains the existing group and option IDs, so increasing or reducing a count preserves saved answers.
+This makes the original group's count equal its starting count, plus `perLevel` for each later class level, plus `improvementAmount` for every unlocked improvement feature. `level` can select a particular occurrence of the granting feature, and `group` can select one choice group. The compiler reads these counts from the current class source.
 
 `multiclassTraining` applies only when this is a later class. `armor`, `weapons` and `tools` are proficiency text. `skills` is the number of skill choices; `skillOptions` is `class` (the default class skill list), `all`, or an explicit list. `instrument: true` retains the existing instrument choice. `{}` explicitly grants no secondary training. Omitted training stays unspecified. Saving throws and the full starting skill/proficiency package still come only from the first class.
 
-## Updating published rules and existing saves
+## Editing during development
 
-Rebuild with `python build.py`, then reload the page to use new definitions. Editing a referenced table cell, a declared amount or a recurrence changes the corresponding derived value. Readable prose must still be maintained alongside explicit arithmetic declarations; new prose does not create executable mechanics automatically. New resource models, combat triggers and equipment predicates require interpreter support before authoring them here.
-
-The December migration retains all existing class, feature, option and casting pool IDs. Saved spending remains spent when a capacity changes, and inactive choices/spending are retained for reactivation. Renaming source identities is a separate migration; this change does not make old name-derived IDs rename-safe.
-
-Validation: the modular/portable build, all 232 Python checks and all 475 JavaScript checks passed. Compatibility comparisons preserve every original metadata field and match existing casting capacities, pool IDs, costs, recovery and spent ledgers in 288 scenarios. Regression cases cover unregistered class names, source-table edits/extensions, zero counts, invalid references, recurring choices, preparation, spellbook allowances, point recovery, rest-dice costs and reduced secondary-class training.
+Edit the class and its client fields together, rebuild and refresh. Before version 1, source renames and structural changes can reset old character references. Keep unclear game rules as prose or player records rather than adding a class-specific simulator.

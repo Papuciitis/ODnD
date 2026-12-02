@@ -1073,6 +1073,34 @@ entries:
   source_price: 1000 GP
   source_attunement: 'No'
   source_rarity: Very Rare
+  automation:
+    contextRules:
+    - label: 'Demolisher: unattended Large or larger object'
+      match:
+        all:
+        - field: roll.kind
+          equals: attack
+        - field: attack.mode
+          equals: melee
+        - field: target.kind
+          in:
+          - object
+          - structure
+        - field: target.attended
+          equals: false
+        - field: target.size
+          in:
+          - large
+          - huge
+          - gargantuan
+      effects:
+        damageMultiplier:
+          factor: 2
+          scope: total
+      scope: item
+    notes:
+    - Apply the doubled normal damage before object resistance. The separate unblocked-construct +1d8 rider
+      remains manual and never combines with the object benefit.
 - id: mi-very-rare-039
   category: misc
   type: Wondrous item

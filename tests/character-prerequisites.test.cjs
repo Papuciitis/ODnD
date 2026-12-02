@@ -5,10 +5,10 @@ const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
 const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
 const plain=value=>JSON.parse(JSON.stringify(value));
-function setup(className='Fighter',raceName='Human',level=1) {
+function setup(className='Fighter',raceName='Human',level=1,entries=catalog) {
  const context=vm.createContext({crypto:require('node:crypto').webcrypto});
  for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation', 'character-feats','character-rules','character-builder'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);
- const State=context.CharacterState,rules=context.CharacterRules.create(metadata,catalog);
+ const State=context.CharacterState,rules=context.CharacterRules.create(metadata,entries);
  const c=rules.enable(State.normalizeCharacter({level}));c.build.classId=metadata.classes.find(item=>item.name===className).id;
  c.build.raceId=metadata.races.find(item=>item.name.toLowerCase()===raceName.toLowerCase()).id;
  return {context,State,rules,c,choice:name=>rules.derive(c).choices.find(group=>group.featureName===name)};
@@ -70,16 +70,84 @@ test('ineligible imported feats remain stored but contribute no feature or rest-
  assert.equal(h.c.build.choices[group.id][0],id);assert.ok(d.warnings.some(warning=>/Elven power.*prerequisites/.test(warning)));
 });
 
-test('AND, OR, alternative ability scores, requires fields and story qualifications follow their literal conditions',()=>{
+test('AND, OR, alternative ability scores and requires fields follow their literal conditions',()=>{
  const h=setup(),check=req=>h.context.CharacterPrerequisites.evaluate({details:{requirements:req}},h.context.CharacterPrerequisites.context(h.c,h.rules.derive(h.c),catalog)).eligible;
  h.c.abilities.int=15;h.c.abilities.wis=8;h.c.training.skills.Arcana=1;
  assert.equal(check('15 Intelligence or Wisdom, and proficiency with arcana, insight, or investigation.'),true);
  h.c.training.skills.Arcana=0;assert.equal(check('15 Intelligence or Wisdom, and proficiency with arcana, insight, or investigation.'),false);
  h.c.training.skills.Nature=1;h.c.training.skills.Medicine=1;assert.equal(check('Proficiency with nature, investigation or survival, and proficiency with medicine.'),true);
  h.c.training.skills.Medicine=0;assert.equal(check('Proficiency with nature, investigation or survival, and proficiency with medicine.'),false);
- assert.equal(check(['has died']),false);h.c.build.qualifications=['has-died'];assert.equal(check(['has died']),true);
  assert.equal(h.context.CharacterPrerequisites.evaluate({details:{requires:['human']}},h.context.CharacterPrerequisites.context(h.c,h.rules.derive(h.c),catalog)).eligible,true);
  assert.equal(check('A deliberately unmodeled requirement'),false);
+});
+
+test('a newly named feat confirmation appears in the builder and survives normalization without authorizing unknown prose',()=>{
+ const label='Paid the keeper’s toll & recovered <the charter>.';
+ const entry={name:'Renamed charter bearer',group:'Character feats',details:{requirements:[{confirm:label},'13 Strength'],description:'Carry the charter.'}};
+ const entries=catalog.map(section=>section.key==='feats'?{...section,entries:[entry,...section.entries]}:section);
+ const h=setup('Fighter','Human',1,entries),prerequisites=h.context.CharacterPrerequisites;
+ const offered=c=>h.rules.derive(c).choices.find(group=>group.kind==='feat').options.some(option=>option.name===entry.name);
+ const evaluate=(c,rule)=>prerequisites.evaluate(rule,prerequisites.context(c,h.rules.derive(c),entries));
+ h.c.abilities.str=13;
+ assert.equal(offered(h.c),false);
+ let html,saved;
+ const builder=h.context.CharacterBuilder.create({rules:h.rules,show:(_title,body)=>{html=body;},onFinish:c=>{saved=c;}});
+ builder.start(h.c);
+ builder.handleAction('builder-step',{dataset:{builderStep:'Feats'}});
+ assert.match(html,/data-builder-qualification="Paid the keeper’s toll &amp; recovered &lt;the charter&gt;\."/);
+ builder.handleChange({dataset:{builderQualification:'A different confirmation'},checked:true});
+ assert.doesNotMatch(html,/Choose Renamed charter bearer/);
+ builder.handleChange({dataset:{builderQualification:label},checked:true});
+ builder.handleAction('builder-preview-option',{dataset:{optionId:h.context.RuleIdentity.entryId('feats',entry)}});
+ assert.match(html,/Requires: Paid the keeper’s toll &amp; recovered &lt;the charter&gt;\.; 13 Strength/);
+ builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});
+ builder.handleAction('builder-finish',{});
+ saved=h.State.importCharacter(h.State.exportCharacter(saved));
+ assert.deepEqual(plain(saved.build.qualifications),[label]);
+ assert.equal(offered(saved),true);
+ assert.equal(evaluate(saved,{details:{requirements:[label]}}).eligible,false);
+ saved.abilities.str=12;
+ assert.equal(offered(saved),false);
+ saved.abilities.str=13;
+ builder.start(saved);
+ builder.handleAction('builder-step',{dataset:{builderStep:'Feats'}});
+ builder.handleChange({dataset:{builderQualification:label},checked:false});
+ builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});
+ builder.handleAction('builder-finish',{});
+ assert.equal(offered(saved),false);
+});
+
+test('authored feat confirmations preserve independent ability, level, ancestry, casting and proficiency requirements',()=>{
+ const feat=name=>catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);
+ const check=(h,name)=>{
+  const rule=feat(name),prerequisites=h.context.CharacterPrerequisites;
+  const evaluation=()=>prerequisites.evaluate(rule,prerequisites.context(h.c,h.rules.derive(h.c),catalog));
+  const [{confirm}]=rule.details.requirements.filter(item=>item?.confirm);
+  assert.ok(confirm,name+' has a source confirmation');
+  assert.ok(evaluation().unmet.includes(confirm));
+  h.c.build.qualifications=[confirm];
+  assert.ok(!evaluation().unmet.includes(confirm));
+  return evaluation;
+ };
+ let h=setup();assert.equal(check(h,'Craftsmanship')().eligible,true);
+ h=setup();assert.equal(check(h,'Veil-magic')().eligible,true);
+ h=setup('Fighter','elf');let valid=check(h,'Righteousness');assert.equal(valid().eligible,false);
+ h.c.build.raceId=metadata.races.find(owner=>owner.name==='Human').id;
+ assert.equal(valid().eligible,true);
+ h=setup('Fighter','Human',5);valid=check(h,'Mastery');assert.equal(valid().eligible,false);h.c.level=6;assert.equal(valid().eligible,true);
+ h=setup('Wizard','elf',3);valid=check(h,'Infernal magic');assert.equal(valid().eligible,false);h.c.level=4;assert.equal(valid().eligible,true);
+ h.c.build.classId=metadata.classes.find(owner=>owner.name==='Fighter').id;assert.equal(valid().eligible,false);
+ h=setup('Ranger');valid=check(h,'Deeper focus');assert.equal(valid().eligible,false);h.c.abilities.wis=13;assert.equal(valid().eligible,true);
+ h=setup('Alchemist');valid=check(h,'Scavenger');assert.equal(valid().eligible,false);h.c.training.skills.Survival=1;assert.equal(valid().eligible,true);
+ h=setup('Cleric');valid=check(h,"Templar's might");assert.equal(valid().eligible,false);h.c.abilities.str=14;assert.equal(valid().eligible,true);
+});
+
+test('ordinary class prerequisites use catalog classes at the grant level',()=>{
+ const entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Oaths of might');
+ const h=setup('Cleric'),P=h.context.CharacterPrerequisites;
+ assert.equal(P.evaluate(entry,P.context(h.c,h.rules.derive(h.c),catalog)).eligible,true);
+ const fighter=setup('Fighter');
+ assert.deepEqual(plain(P.evaluate(entry,P.context(fighter.c,fighter.rules.derive(fighter.c),catalog)).unmet),['Cleric class.']);
 });
 
 test('a later ASI cannot retroactively satisfy a feat taken at level one',()=>{
@@ -110,7 +178,7 @@ test('a background reduction honors its minimum and manual overrides remain expl
 
 test('rest-dice bonuses include source count wording, bundled lists, signed bonuses and permanent penalties',()=>{
  const monk=setup('Monk','Human',3);takeOption(monk,'Tempered endurance');assert.equal(monk.rules.derive(monk.c).restMaximum,6);
- const druid=setup('Druid','Human',4);takeOption(druid,'The Toad');assert.equal(druid.rules.derive(druid.c).restMaximum,5,'Meditative applies, temporary Dousing does not');
+ const druid=setup('Druid','Human',4);takeOption(druid,'The Toad');assert.equal(druid.rules.derive(druid.c).restMaximum,5,'The Toad applies, temporary Dousing does not');
  const fool=setup('Bard','Human',12);takeArchetype(fool,'Fool');takeOption(fool,'Comic relief');assert.equal(fool.rules.derive(fool.c).restMaximum,13);
  const gray=setup('Sorcerer','Human',12);takeArchetype(gray,'Graymage');takeOption(gray,'Graymage staff');assert.equal(gray.rules.derive(gray.c).restMaximum,11);
  const slayer=setup('Ranger','Human',12);takeArchetype(slayer,'Monster slayer');takeOption(slayer,'Rare materials expert');assert.equal(slayer.rules.derive(slayer.c).restMaximum,13);
@@ -126,18 +194,39 @@ test('level-scaled rest-dice features follow their printed progression',()=>{
  paladin.c.level=11;assert.equal(paladin.rules.derive(paladin.c).restMaximum,14);
 });
 
-test('conditional proficiency bonuses require expertise and a fractional oath formula requests an author ruling',()=>{
+test('conditional rest-dice bonuses require expertise',()=>{
  const ranger=setup('Ranger','Human',3);takeOption(ranger,'Keen will');assert.equal(ranger.rules.derive(ranger.c).restMaximum,3);
  ranger.c.training.skills.Insight=2;assert.equal(ranger.rules.derive(ranger.c).restMaximum,4);
- const cleric=setup('Cleric','Human',1);takeOption(cleric,'Oath of vigilance');assert.equal(cleric.rules.derive(cleric.c).restMaximum,2);
- cleric.c.abilities.wis=24;const d=cleric.rules.derive(cleric.c);assert.ok(d.restWarnings.some(warning=>/fractional/.test(warning)));assert.equal(d.restMaximum,1);
+ const shaman=setup('Barbarian','Human',5);takeArchetype(shaman,'Shaman');
+ shaman.c.training.skills.Religion=2;assert.equal(shaman.rules.derive(shaman.c).restMaximum,5);
+ shaman.c.level=6;shaman.c.training.skills.Religion=1;assert.equal(shaman.rules.derive(shaman.c).restMaximum,6);
+ shaman.c.training.skills.Religion=2;assert.equal(shaman.rules.derive(shaman.c).restMaximum,7);
+});
+
+test('Shaman Spirit journey grants the Religion benefit for its acquisition rank',()=>{
+ const h=setup('Barbarian','Human',6);
+ takeArchetype(h,'Shaman');
+ for(const [initial,granted,rest] of [[0,1,6],[1,2,6],[2,2,7]]){
+  h.c.training.skills.Religion=initial;
+  let c=h.c;
+  for(let pass=0;pass<2;pass++){
+   const d=h.rules.derive(c);
+   assert.equal(d.skillRanks.Religion,granted);
+   assert.equal(d.restMaximum,rest);
+   c=h.rules.reconcile(c);
+  }
+  c.build.archetypes=[];
+  const withdrawn=h.rules.derive(c);
+  assert.equal(withdrawn.skillRanks.Religion || 0,initial);
+  assert.equal(withdrawn.restMaximum,6);
+ }
 });
 
 test('choice-dependent feat resources apply only to selected benefits of an eligible feat',()=>{
  const h=setup('Occultist');h.c.abilities.int=15;
  const group=h.rules.derive(h.c).choices.find(group=>group.kind==='feat'),feat=takeFeat(h,'Occult gnosis',group);
  assert.equal(h.rules.derive(h.c).restMaximum,1);
- h.c.build.featBenefits[feat.id]=['rest-die','occult-slot','death-bonus'];
+ const source=h.rules.derive(h.c).featPlan.sources.find(source=>source.entryId===feat.id);h.c.build.featChoices[source.id]={benefits:['rest-die','occult-slot','death-bonus']};
  let d=h.rules.derive(h.c);assert.equal(d.restMaximum,2);assert.equal(d.deathSaveSlots,2);assert.equal(d.casting.pools[0].max,3);assert.equal(d.deathSaveBonus,0,'only two benefits are granted');
  h.c.abilities.int=14;d=h.rules.derive(h.c);assert.equal(d.restMaximum,1);assert.equal(d.deathSaveSlots,3);assert.equal(d.casting.pools[0].max,2);
 });

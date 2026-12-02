@@ -88,6 +88,51 @@ entries:
     The undead creature is subservient to its creator.
   higher_levels: Per spell slot level above 2nd, increase the HP of the undead by 1d8, and give it a +2
     to any ability score (after they are rolled). The ability scores cannot be raised above 22.
+  summons:
+  - monster:
+      name: raised undead
+      group: Workbook reference creatures
+      meta: medium undead, humanoid
+      cr: '1'
+      ac: 10 + dex
+      block: '-'
+      hp: 1d8 + 3
+      abilities:
+        str: 12 + 1d6
+        dex: 8 + 1d6
+        con: 8 + 1d6
+        int: 6 + 1d4
+        wis: 6 + 1d4
+        cha: 6 + 1d4
+      traits:
+      - name: Traits
+        description: darkvision 60ft, undead fortitude
+      properties: 'Proficient minion: if a raised undead retains 1 random proficiency from its past life,
+        and the caster can grant it proficiency with one skill that the caster is proficient with.'
+      actions:
+      - name: Claw +5
+        description: '1d4 +2s, DC 14; Bite +5: 1d6 +3p, lethal, deadly, DC 13'
+      status: Incomplete draft
+      notes:
+      - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+        where they differ.
+      - The source does not provide speed.
+      source_ref: dnd spreadsheet.xlsx / creatures!A4:P4
+      speed: 30 ft.
+      source_completion:
+        original_missing_fields:
+        - speed
+        donors:
+        - fields:
+          - speed
+          source: data/draft-spells/lvl-1-arcane-spells.yaml / Create skeleton
+          link: '#section=spells&group=Arcane+spells&entry=Create+skeleton'
+        note: The linked Create undead spell also omits movement. Use the existing Create skeleton walking
+          speed for this humanoid undead reference variant. All rolled abilities, HP, AC, Block, attacks
+          and original source notes are retained; Create undead remains authoritative for its summoned creature.
+    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take
+      priority where they differ.
+  summon_source: dnd spreadsheet.xlsx / spells!M40
 - name: Cryomancy
   group: Arcane spells
   lvl: '2'

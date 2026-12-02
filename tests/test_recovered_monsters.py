@@ -18,7 +18,7 @@ class RecoveredMonsterTests(unittest.TestCase):
         cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
         cls.monsters = {e['name']: e for e in cls.catalog['monsters']['entries']}
         cls.recovered = {name: e['details'] for name, e in cls.monsters.items()
-                         if e['source'].startswith('monsters/recovered-')}
+                         if 'source_recovery' in e['details']}
         cls.index = json.loads((ROOT / 'data/monsters/source/recovered-index.json').read_text(encoding='utf-8'))
 
     def row(self, monster, field, name):
@@ -30,7 +30,7 @@ class RecoveredMonsterTests(unittest.TestCase):
         self.assertEqual({e['name'] for e in self.index['entries']}, set(self.recovered))
         self.assertEqual(len({e['id'] for e in self.index['entries']}), len(self.index['entries']))
         for collection in self.index['collections']:
-            self.assertEqual(sum(e['source'] == collection['file'] for e in self.monsters.values()), collection['count'])
+            self.assertEqual(sum(e['source'] == collection['file'] and 'source_recovery' in e['details'] for e in self.monsters.values()), collection['count'])
         for name in ('Sprig Nip', 'Base Orc', 'Hecat', 'Omari', 'Loki', 'Willow', 'Hands'):
             self.assertNotIn(name, self.recovered)
 

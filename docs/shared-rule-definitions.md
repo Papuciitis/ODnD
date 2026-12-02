@@ -34,7 +34,7 @@ The attunement limit remains a warning, allowing an item-specific exception. Exp
 
 ## Conditional feature bonuses
 
-`data/character-automation.yaml` can declare the existing equipment predicates under an effect's `equipmentRules`:
+Optional declarations beside their owning source rules can use the existing equipment predicates under an effect's `equipmentRules`:
 
 ```yaml
 effects:

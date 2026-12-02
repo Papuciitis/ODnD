@@ -13,13 +13,14 @@ const storage=new Map();const key='vara.character-sheets.v1';const saved=()=>JSO
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const voids=new Set('img br hr input area base col embed link meta param source track wbr'.split(' '));
 function boot(options={}){
+ const fixtureCatalog=options.catalog || catalog;
  let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document;
- const context={console,crypto,URLSearchParams,Blob,Date,Uint32Array,
+ const context={console,crypto:options.crypto || crypto,URLSearchParams,Blob,Date,Uint32Array,
   URL:{createObjectURL(blob){const u='blob:'+crypto.randomUUID();blobData.set(u,blob);return u;},revokeObjectURL(u){blobData.delete(u);}},
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
   clearTimeout(id){timers.delete(id);},
   localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
-  DND_CATALOG:catalog,DND_CHARACTER_RULES:options.metadata||{},DND_RULES_VERSION:'test-rules',DND_RULES_CONFIG:options.configuration};
+  DND_CATALOG:fixtureCatalog,DND_CHARACTER_RULES:options.metadata||{},DND_RULES_VERSION:'test-rules',DND_RULES_CONFIG:options.configuration};
  function fire(target,type,extra={}){const e={target,type,preventDefault(){},...extra};for(let n=target;n;n=n.parent)for(const l of n.listeners?.[type]||[])l(e);}
  function camel(s){return s.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());}
  class E{
@@ -62,7 +63,7 @@ function boot(options={}){
    async loadSection(key){return catalog.find(section=>section.key===key);},
    async loadBuilder(){return options.metadata||{};},pinVersion(){this.pinned=true;},onUpdate(listener){this.announceUpdate=listener;}};
  }
- const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
+ const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
  const q=(selector)=>{const n=document.querySelector(selector);assert(n,'missing control '+selector);return n;};
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
@@ -77,6 +78,163 @@ test('rules updates pin the sheet and save ordinary pending edits before an expl
  h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
  assert.equal(h.q('#rules-update').hidden,false);assert.equal(h.context.location.reloads,0);
  h.action('reload-rules').click();assert.equal(h.context.location.reloads,1);assert.equal(saved().characters[0].name,'Saved before rule update');
+});
+
+function contextualSheet(contextRules,character={}){
+ storage.clear();const seed=boot(),condition={entryId:'test-context-condition',name:'Unfamiliar circumstance',group:'Test',details:{desc:'Fixture rules.'},automation:{contextRules}};
+ const fixtureCatalog=JSON.parse(JSON.stringify(catalog)),section=fixtureCatalog.find(section=>section.key==='conditions');section.entries.push(condition);
+ const c=seed.context.CharacterState.normalizeCharacter({id:'context-sheet',conditions:[condition.name],...character});
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ metadata.automation.sources[condition.entryId]=condition.automation;
+ return boot({catalog:fixtureCatalog,metadata});
+}
+
+function actionSheet({match={field:'roll.kind',equals:'skill'},contextRules=[],choices=[],featBenefits={},character={}}={}){
+ storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const cls=metadata.classes.find(item=>item.name==='Fighter');
+ cls.features.push({id:'fixture-paid-feature',entryId:'fixture-entry',name:'Unregistered focus',level:1,details:'Fixture focus rules.',choices:[]});
+ metadata.automation.sources['fixture-paid-feature']={contextRules,choices,resources:[{key:'focus',label:'Focus charges',maximum:2,restoreOn:['long']}],actions:[{key:'boost',label:'Focused effort',costs:[{resource:{kind:'declared',key:'focus'},amount:1},{resource:{kind:'restDice'},amount:1}],roll:{match,effects:{rollDice:[{count:1,sides:6}]}}}]};
+ const c=seed.context.CharacterState.normalizeCharacter({id:'paid-ui',level:4,restDice:{current:3,max:4},...character,build:{enabled:true,classId:cls.id,featBenefits,...character.build}});
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ return boot({metadata,crypto:{randomUUID:()=>crypto.randomUUID(),getRandomValues:array=>{array.fill(0);return array;}}});
+}
+
+test('declared actions charge once only when their next qualifying roll resolves and show bonus dice',()=>{
+ const h=actionSheet();const before=saved().characters[0].restDice.current;
+ h.action('use-declared-action').click();assert.equal(saved().characters[0].restDice.current,before,'arming does not pay');
+ h.q('[data-ability-roll="str"]').click();assert.equal(saved().characters[0].restDice.current,before,'unrelated rolls do not pay');
+ h.q('[data-skill-roll="Athletics"]').click();
+ assert.equal(saved().characters[0].restDice.current,before-1);assert.equal(saved().characters[0].build.actions.spent['fixture-paid-feature:resource:focus'],1);
+ assert.match(h.q('#toast').textContent,/1d6.*1/);assert.match(h.q('#toast').textContent,/Focused effort/);
+ assert.match(h.q('#toast').textContent,/ = 2(?:\D|$)/,'one d20 and one bonus die each rolled 1, without double adding the bonus die');
+ h.q('[data-skill-roll="Athletics"]').click();assert.equal(saved().characters[0].restDice.current,before-1,'the paid benefit is consumed once');assert.doesNotMatch(h.q('#toast').textContent,/1d6/);
+});
+
+test('cancelled and unresolved paid checks retain resources and cannot execute from stale dialogs',()=>{
+ const h=actionSheet({match:{all:[{field:'roll.kind',equals:'ability'},{field:'target.magical',equals:false}]}}),before=saved().characters[0].restDice.current;
+ h.action('use-declared-action').click();h.q('[data-ability-roll="str"]').click();const stale=h.action('resolve-check');
+ stale.click();assert.equal(saved().characters[0].restDice.current,before);assert.match(h.q('#dialog-message').textContent,/context|facts|unresolved/i);
+ h.action('close-dialog').click();stale.click();assert.equal(saved().characters[0].restDice.current,before);
+ h.q('[data-ability-roll="str"]').click();assert.equal(h.q('#editor-dialog').open,false,'cancellation clears the paid selection');
+});
+
+test('paid roll conflicts and changed resources do not spend until a fresh valid roll',()=>{
+ const h=actionSheet({contextRules:[{label:'Conflicting normal rule',match:{field:'roll.kind',equals:'skill'},effects:{advantage:true}},{label:'Conflicting other rule',match:{field:'roll.kind',equals:'skill'},effects:{disadvantage:true}}]}),before=saved().characters[0].restDice.current;
+ h.action('use-declared-action').click();h.q('[data-skill-roll="Athletics"]').click();h.action('resolve-check').click();assert.equal(saved().characters[0].restDice.current,before);
+ h.set(h.q('#check-mode'),'normal');const resolve=h.action('resolve-check');resolve.click();resolve.click();assert.equal(saved().characters[0].restDice.current,before-1);
+ h.action('use-declared-action').click();h.q('[data-skill-roll="Athletics"]').click();h.action('declared-resource','[data-delta="-1"]').click();h.set(h.q('#check-mode'),'normal');h.action('resolve-check').click();assert.equal(saved().characters[0].restDice.current,before-1,'stale plans do not pay the rest-die cost');
+});
+
+test('builder writes source-owned selections and preserves bounded inactive positions',()=>{
+ const h=actionSheet({choices:[{key:'benefits',label:'Two benefits',type:'select',count:2,options:['spell','occult-slot','death-bonus'].map(id=>({id,name:id}))}],character:{build:{featChoices:{'fixture-paid-feature':{benefits:['spell','occult-slot','rest-die']}}}}});
+ h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('[data-task-id="source:fixture-paid-feature"]').click();const field=h.q('[data-choice-key="benefits"][data-choice-slot="0"]');assert.equal(field.value,'spell');h.set(field,'death-bonus');h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();
+ assert.deepEqual(saved().characters[0].build.featChoices['fixture-paid-feature'].benefits,['death-bonus','occult-slot','rest-die']);h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('[data-task-id="source:fixture-paid-feature"]').click();h.set(h.q('[data-choice-key="benefits"][data-choice-slot="0"]'),'');h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.deepEqual(saved().characters[0].build.featChoices['fixture-paid-feature'].benefits,['','occult-slot','rest-die']);
+});
+
+test('exhausted actions and character switches cannot authorize an armed payment',()=>{
+ let h=actionSheet({character:{restDice:{current:0,max:4}}});h.action('use-declared-action').click();h.q('[data-skill-roll="Athletics"]').click();
+ assert.equal(saved().characters[0].restDice.current,0);assert.doesNotMatch(h.q('#toast').textContent,/1d6/);
+ const seed=actionSheet({match:{all:[{field:'roll.kind',equals:'ability'},{field:'target.magical',equals:false}]}}),library=saved(),other=seed.context.CharacterState.normalizeCharacter({id:'another-ui-character',name:'Another character'});
+ library.characters.push(other);storage.set(key,JSON.stringify(library));h=boot({metadata:seed.context.DND_CHARACTER_RULES});
+ h.action('use-declared-action').click();h.q('[data-ability-roll="str"]').click();const stale=h.action('resolve-check');h.set(h.q('#character-picker'),other.id);stale.click();
+ assert.equal(saved().activeId,other.id);assert.equal(saved().characters.find(row=>row.id==='paid-ui').restDice.current,3);assert.equal(saved().characters.find(row=>row.id===other.id).restDice.current,other.restDice.current);
+ h.q('[data-skill-roll="Athletics"]').click();assert.doesNotMatch(h.q('#toast').textContent,/1d6/);
+});
+
+test('granted skill casting uses the complete current skill bonus on both the spell card and actual attack',()=>{
+ const seed=actionSheet(),metadata=seed.context.DND_CHARACTER_RULES,Casting=seed.context.CharacterCasting;
+ const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>{const info=Casting.spellInfo(entry);return info.level===0 && info.tradition==='mystic' && info.simpleAttack && /spell attack/i.test(entry.details.effect || '');});assert.ok(entry);
+ metadata.automation.sources['fixture-paid-feature']={choices:[{key:'song-skill',label:'Casting skill',type:'select',count:1,options:[{id:'Performance',name:'Performance'},{id:'Insight',name:'Insight'}]},{key:'learn-song',label:'Spell',type:'spell',count:1,level:0,traditions:['mystic'],grantSpell:{skillChoice:'song-skill',resource:'free'}}]};
+ const library=saved(),c=library.characters[0];c.level=1;c.abilities.cha=14;c.training.skills.Performance=2;c.training.skillBonuses.Performance=1;c.build.featChoices['fixture-paid-feature']={'song-skill':['Performance'],'learn-song':[entry.entryId]};storage.set(key,JSON.stringify(library));
+ const h=boot({metadata});assert.match(h.q('[data-spell-card]').textContent,/Spell attack \+9/);h.action('cast-known-spell').click();assert.match(h.q('#toast').textContent,/\+ 9 =/);
+});
+
+test('a paid action and attack spell sharing the last rest die cannot partially pay either cost',()=>{
+ const seed=boot(),Casting=seed.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(entry=>{const info=Casting.spellInfo(entry);return info.level===1 && info.simpleAttack && /spell attack/i.test(entry.details.effect || '');});assert.ok(entry);
+ const h=actionSheet({match:{field:'roll.kind',equals:'attack'},choices:[{key:'learn-paid',label:'Spell',type:'spell',count:1,level:1,traditions:['arcane','mystic','oath','occult'],grantSpell:{ability:'int',resource:'restDice'}}],character:{restDice:{current:1,max:4},build:{featChoices:{'fixture-paid-feature':{'learn-paid':[entry.entryId]}}}}});
+ assert.equal(h.action('cast-known-spell').getAttribute('disabled'),null,'the spell alone can use the last die');h.action('use-declared-action').click();h.action('cast-known-spell').click();const c=saved().characters[0];assert.equal(c.restDice.current,1);assert.equal(c.build.actions.spent['fixture-paid-feature:resource:focus'] ?? 0,0);assert.match(h.q('#toast').textContent,/unavailable|rest di(?:e|ce)|resource/i);
+});
+
+test('real skill rolls resolve owned contextual advantage and retain fatigue',()=>{
+ const h=contextualSheet([{label:'Unfamiliar skill rule',match:{field:'roll.kind',equals:'skill'},effects:{advantage:true,rollBonus:3}}],{build:{health:{fatigue:1}}});
+ h.q('[data-skill-roll="Athletics"]').click();
+ assert.match(h.q('#toast').textContent,/advantage.*d20.*,/i);
+ assert.match(h.q('#toast').textContent,/Unfamiliar skill rule/);
+ assert.match(h.q('#toast').textContent,/− 1 Fatigue/);
+ assert.equal(h.q('#editor-dialog').open,false,'fully known rules do not open a context form');
+});
+
+test('a roll gathers only unresolved relevant facts and distinguishes unknown from nonmagical',()=>{
+ const h=contextualSheet([{label:'Object check',match:{all:[{field:'roll.kind',equals:'ability'},{field:'target.kind',equals:'object'},{field:'target.magical',equals:false}]},effects:{advantage:true}}]);
+ h.q('[data-ability-roll="str"]').click();
+ assert.equal(h.q('#editor-dialog').open,true);
+ assert.ok(h.q('[data-check-field="target.kind"]'));assert.ok(h.q('[data-check-field="target.magical"]'));
+ assert.equal(h.q('#dialog-body').querySelector('[data-check-field="target.attended"]'),null);
+ assert.match(h.q('#dialog-body').textContent,/Unresolved.*Object check/);
+ h.set(h.q('[data-check-field="target.kind"]'),'object');h.set(h.q('[data-check-field="target.magical"]'),'false');
+ h.action('resolve-check').click();assert.match(h.q('#toast').textContent,/advantage/);
+});
+
+test('opposing roll modes require a table ruling and plain rolls retain compact controls',()=>{
+ const h=contextualSheet([{label:'Advantage source',match:{field:'roll.kind',equals:'save'},effects:{advantage:true}},{label:'Disadvantage source',match:{field:'roll.kind',equals:'save'},effects:{disadvantage:true}}]);
+ h.q('[data-save-roll="dex"]').click();assert.equal(h.q('#editor-dialog').open,true);
+ h.action('resolve-check').click();assert.match(h.q('#dialog-message').textContent,/ruling|choose/i);
+ h.set(h.q('#check-mode'),'normal');h.action('resolve-check').click();assert.match(h.q('#toast').textContent,/normal/);
+ h.q('[data-ability-roll="str"]').click();assert.equal(h.q('#editor-dialog').open,false);
+ h.action('roll-options').click();h.q('[data-ability-roll="str"]').click();assert.equal(h.q('#editor-dialog').open,true);
+ assert.equal(h.q('#dialog-body').querySelectorAll('[data-check-field]').length,0);
+});
+
+test('block and death save rolls carry their types through the real controls',()=>{
+ const h=contextualSheet([{label:'Block circumstance',match:{field:'roll.kind',equals:'block'},effects:{rollBonus:2}},{label:'Death circumstance',match:{field:'roll.kind',equals:'death-save'},effects:{rollBonus:3}}]);
+ h.q('[data-roll-kind="block"]').click();assert.match(h.q('#toast').textContent,/Applied:.*Block circumstance/);assert.doesNotMatch(h.q('#toast').textContent,/Death circumstance/);
+ h.q('[data-roll-kind="death-save"]').click();assert.match(h.q('#toast').textContent,/Applied:.*Death circumstance/);assert.doesNotMatch(h.q('#toast').textContent,/Block circumstance/);
+});
+
+test('generated attack damage resolves typed bonuses and object multipliers without changing health',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const entry=catalog.find(section=>section.key==='items').entries.find(entry=>entry.details.damage && /hammer/i.test(entry.name));assert.ok(entry);
+ const h=contextualSheet([{label:'Unfamiliar damage rule',match:{all:[{field:'roll.kind',equals:'attack'},{field:'target.kind',equals:'object'},{field:'target.magical',equals:false}]},effects:{damageBonus:{amount:2,type:'force'},damageMultiplier:{factor:2,scope:'total'}}}],{resources:{hp:{current:9,max:9}},build:{enabled:true,classId:metadata.classes.find(cls=>cls.name==='Fighter').id},inventory:[{id:'hammer-fixture',name:entry.name,entryId:entry.entryId,quantity:1,equipped:true}]});
+ const before=saved().characters[0].resources.hp.current;
+ h.action('resolve-attack-damage').click();h.set(h.q('#check-damage'),'10');h.set(h.q('[data-check-field="target.kind"]'),'object');h.set(h.q('[data-check-field="target.magical"]'),'false');h.action('resolve-check').click();
+ assert.match(h.q('#toast').textContent,/force.*12 × 2 = 24 before target reductions/);assert.equal(saved().characters[0].resources.hp.current,before);
+});
+
+test('newly matched multiple damage multipliers expose an explicit ruling',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const entry=catalog.find(section=>section.key==='items').entries.find(entry=>entry.details.damage && /hammer/i.test(entry.name));
+ const h=contextualSheet([2,3].map(factor=>({label:'Multiplier '+factor,match:{field:'target.kind',equals:'object'},effects:{damageMultiplier:{factor,scope:'total'}}})),{build:{enabled:true,classId:metadata.classes.find(cls=>cls.name==='Fighter').id},inventory:[{id:'hammer-fixture',name:entry.name,entryId:entry.entryId,quantity:1,equipped:true}]});
+ h.action('resolve-attack-damage').click();h.set(h.q('#check-damage'),'10');h.set(h.q('[data-check-field="target.kind"]'),'object');
+ h.action('resolve-check').click();assert.match(h.q('#dialog-message').textContent,/multiplier ruling/i);
+ h.set(h.q('#check-multiplier'),'3');h.action('resolve-check').click();assert.match(h.q('#toast').textContent,/10 × 3 = 30/);
+});
+
+test('contextual spell attack rolls keep manual attack overrides and spend the chosen slot',()=>{
+ const seed=boot(),Casting=seed.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(entry=>Casting.spellInfo(entry).level===1 && Casting.spellInfo(entry).simpleAttack && /\bspell attack\b/i.test(entry.details.effect || ''));assert.ok(entry);
+ const h=contextualSheet([{label:'Spell-only circumstance',match:{all:[{field:'roll.kind',equals:'attack'},{field:'attack.mode',equals:'spell'}]},effects:{rollBonus:3}}],{combat:{spellAttackOverride:7},spells:[{id:'context-spell',entryId:entry.entryId,name:entry.name,prepared:true}],spellSlots:[{level:1,current:2,max:2}]});
+ h.action('cast-known-spell').click();assert.match(h.q('#toast').textContent,/\+ 10.*Spell-only circumstance/);assert.equal(saved().characters[0].spellSlots[0].current,1);
+});
+
+test('cancelling an attack spell context keeps its slot and a resolved retry spends it once',()=>{
+ const seed=boot(),Casting=seed.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(entry=>Casting.spellInfo(entry).level===1 && Casting.spellInfo(entry).simpleAttack && /\bspell attack\b/i.test(entry.details.effect || ''));assert.ok(entry);
+ const h=contextualSheet([{label:'Spell target circumstance',match:{all:[{field:'attack.mode',equals:'spell'},{field:'target.magical',equals:false}]},effects:{rollBonus:1}}],{spells:[{id:'pending-spell',entryId:entry.entryId,name:entry.name,prepared:true}],spellSlots:[{level:1,current:2,max:2}]});
+ h.action('cast-known-spell').click();assert.equal(h.q('#editor-dialog').open,true);assert.equal(saved().characters[0].spellSlots[0].current,2);h.action('close-dialog').click();assert.equal(saved().characters[0].spellSlots[0].current,2);
+ h.action('cast-known-spell').click();h.set(h.q('[data-check-field="target.magical"]'),'false');const resolve=h.action('resolve-check');resolve.click();resolve.click();assert.equal(saved().characters[0].spellSlots[0].current,1);
+});
+
+test('saved condition names load their mechanics before the sheet accepts rolls',async()=>{
+ storage.clear();const seed=boot(),c=seed.context.CharacterState.normalizeCharacter({id:'lazy-condition',conditions:['Poisoned']});storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const h=boot({lazy:true});await delay(0);assert.ok(h.requests.includes('conditions'));
+});
+
+test('context tags offer choices from matching rules and explicit none remains a known empty list',()=>{
+ const h=contextualSheet([{label:'Circumstance rule',match:{all:[{field:'roll.kind',equals:'ability'},{field:'roll.tags',equals:'break-object'}]},effects:{advantage:true}}]);
+ h.q('[data-ability-roll="str"]').click();
+ const suggestions=h.q('[data-check-suggestion="roll.tags"]');assert.match(suggestions.textContent,/Break object/);
+ h.set(suggestions,'break-object');h.action('resolve-check').click();assert.match(h.q('#toast').textContent,/advantage/);
+ h.q('[data-ability-roll="str"]').click();h.set(h.q('[data-check-field="roll.tags"]'),'none');h.action('resolve-check').click();
+ assert.match(h.q('#toast').textContent,/normal/);assert.doesNotMatch(h.q('#toast').textContent,/Unresolved/);
 });
 
 test('an announced rules update keeps an unfinished builder draft open until saved or cancelled',async()=>{
@@ -172,11 +330,11 @@ test('the spell-sheet class selector preserves a multiclass spell’s own castin
 });
 
 test('Deep past can be removed through the picker and replaced without leaving stale controls',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const group=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=group.options.find(option=>option.name==='Deep past'),presence=group.options.find(option=>option.name==='Presence');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===group.id).click();h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const followUp=h.q('[data-builder-feat-choice]'),target=followUp.querySelectorAll('option').find(option=>option.value);h.set(followUp,target.value);h.action('builder-remove-choice').click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-feat-choice]').length,0);h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===presence.id).click();h.action('builder-choose-option').click();h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();const d=rules.derive(saved().characters[0]);assert.deepEqual(Array.from(d.choices.find(item=>item.id===group.id).selected),[presence.id]);assert.ok(!d.featPlan.sources.some(source=>source.choiceModel==='bard:Deep past'));
+ storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const group=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=group.options.find(option=>option.name==='Deep past'),presence=group.options.find(option=>option.name==='Presence');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===group.id).click();h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const followUp=h.q('[data-builder-feat-choice]');assert.equal(followUp.attrs.type,'text');h.set(followUp,'Owned ancestral list: recorded additional ability');h.action('builder-remove-choice').click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-feat-choice]').length,0);h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===presence.id).click();h.action('builder-choose-option').click();h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();const d=rules.derive(saved().characters[0]);assert.deepEqual(Array.from(d.choices.find(item=>item.id===group.id).selected),[presence.id]);assert.ok(!d.featPlan.sources.some(source=>source.choiceModel==='bard:Deep past'));
 });
 
-test('Deep past opens only the linked feat bonus pick and removes its dependent controls when cleared',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-feat-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;const background=catalog.find(section=>section.key==='backgrounds').entries.find(entry=>entry.name.toLowerCase()==='disciple');c.build.backgroundId=JSON.stringify(['backgrounds',background.group,background.name]);let d=rules.derive(c),asi=d.choices.find(group=>group.label==='Ability score improvement');c.build.choices[asi.id]=[asi.featureId+':feat'];d=rules.derive(c);const featGroup=d.choices.find(group=>group.kind==='feat'),rite=featGroup.options.find(option=>option.name==='Rite magic');c.build.choices[featGroup.id]=[rite.id];d=rules.derive(c);const feat=d.features.find(feature=>feature.parent==='Feat' && feature.entryId===rite.id);c.build.featChoices[feat.id]={upgrade:['slot']};c=rules.reconcile(c);const traits=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=traits.options.find(option=>option.name==='Deep past'),presence=traits.options.find(option=>option.name==='Presence');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===traits.id).click();h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();h.set(h.q('[data-choice-key="targets"]'),'feat:'+feat.id);assert.match(h.q('#dialog-body').textContent,/Extra upgrade · Rite magic/);assert.match(h.q('#dialog-body').textContent,/Extra from Deep past/);const upgrades=h.q('#dialog-body').querySelectorAll('[data-choice-key="upgrade"]');assert.equal(upgrades.length,1);assert.equal(upgrades[0].dataset.choiceSlot,'1');h.set(upgrades[0],'cantrips');let learned=h.q('#dialog-body').querySelectorAll('[data-choice-key="learn-rites"]');assert.equal(learned.length,2);h.set(learned[0],learned[0].querySelectorAll('option').find(option=>option.value).value);learned=h.q('#dialog-body').querySelectorAll('[data-choice-key="learn-rites"]');h.set(learned[1],learned[1].querySelectorAll('option').find(option=>option.value && !('disabled' in option.attrs)).value);h.set(h.q('[data-choice-key="upgrade"]'),'');assert.equal(h.q('#dialog-body').querySelectorAll('[data-choice-key="learn-rites"]').length,0);h.set(h.q('[data-choice-key="upgrade"]'),'cantrips');assert.equal(h.q('#dialog-body').querySelectorAll('[data-choice-key="learn-rites"]').length,2);h.action('builder-remove-choice').click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-feat-choice]').length,0);assert.match(h.q('#dialog-body').textContent,/Bard grants 3 choices for Bardic traits at this level/);h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===presence.id).click();h.action('builder-choose-option').click();h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();const result=saved().characters[0];d=rules.derive(result);assert.deepEqual(Array.from(d.choices.find(group=>group.id===traits.id).selected),[presence.id]);assert.equal(d.featPlan.specs[feat.id].fields.find(field=>field.key==='upgrade').count,1);assert.ok(!d.featPlan.specs[feat.id].fields.some(field=>field.key==='learn-rites'));assert.ok(!result.spells.some(row=>row.featSource===feat.id));
+test('Deep past keeps an optional player record without opening another feat upgrade',()=>{
+ storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-record-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const traits=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=traits.options.find(option=>option.name==='Deep past');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===traits.id).click();h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const field=h.q('[data-choice-key="additional-ability"]');assert.equal(field.attrs.type,'text');h.set(field,'Owned custom list: a player-resolved ability');assert.doesNotMatch(h.q('#dialog-body').textContent,/Extra upgrade ·/);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();const result=saved().characters[0],d=rules.derive(result),source=d.featPlan.sources.find(source=>source.name==='Deep past');assert.equal(d.featPlan.specs[source.id].values['additional-ability'][0],'Owned custom list: a player-resolved ability');assert.equal(d.featPlan.extraLists.length,0);
 });
 
 test('death saves use independent, accessible clickable dots and persist through reload',()=>{
@@ -304,7 +462,9 @@ test('spell picker defaults to level order and supports level filters and A-Z',(
  assert.equal(h.q('#catalog-sort').value,'level-asc');assert.ok(h.q('#catalog-level'));
  h.set(h.q('#catalog-level'),'2');
  const rows=h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]');assert.ok(rows.length);
- for(const row of rows){const id=JSON.parse(row.dataset.entryId);const e=catalog.find(s=>s.key===id[0]).entries.find(e=>e.name===id[2]&&e.group===id[1]);assert.equal(Number(e.details.lvl),2);}
+ const spells=catalog.find(section=>section.key==='spells').entries;
+ for(const row of rows){const entry=spells.find(entry=>h.context.RuleIdentity.entryId('spells',entry)===row.dataset.entryId);assert.ok(entry,'Every displayed ID must resolve to its source spell');assert.equal(Number(entry.details.lvl),2);}
+ const earthClaw=spells.find(entry=>entry.name==='Earth-claw');assert.ok(earthClaw);assert.ok([...rows].some(row=>row.dataset.entryId===h.context.RuleIdentity.entryId('spells',earthClaw)));
  h.set(h.q('#catalog-sort'),'name');assert.equal(h.q('#catalog-level').value,'2');
  storage.clear();
 });
@@ -563,4 +723,15 @@ test('equipment catalog and owned-item editor stay compact and edit the correct 
 
 test('spell-level improvements follow the selected casting level rather than character level',()=>{
  storage.clear();const h0=boot(),entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Call order'),c=h0.context.CharacterState.normalizeCharacter({id:'call-order-levels',level:12,spells:[{id:'call',name:entry.name,entryId:JSON.stringify(['spells',entry.group,entry.name]),prepared:true}],spellSlots:[{level:2,current:1,max:1},{level:3,current:1,max:1}]});storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot();h.q('[data-tab="spells"]').click();const card=h.q('[data-spell-card="call"]');assert.equal(card.querySelector('[data-current-upcast]').textContent,'');h.set(card.querySelector('[data-spell-option]'),'manual:3');assert.match(card.querySelector('[data-current-upcast]').textContent,/3rd spell level/);assert.doesNotMatch(card.querySelector('[data-current-upcast]').textContent,/4th spell level/);
+});
+
+
+test('renamed class and feature labels appear in builder controls without changing saved choice IDs',()=>{
+ storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const cls=metadata.classes.find(row=>row.name==='Fighter'),feature=cls.features.find(row=>row.name==='Fighting skills'),group=feature.choices[0],option=group.options.find(row=>row.name==='Armor training');
+ cls.displayName='Vanguard';feature.displayName='Combat disciplines';group.displayLabel='Training choices';option.displayName='Armored poise';
+ const c=seed.context.CharacterState.normalizeCharacter({id:'stable-labels',build:{enabled:true,classId:cls.id,choices:{[group.id]:[option.id]}}});storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Class"]').click();assert.match(h.q('#dialog-body').textContent,/Vanguard/);
+ h.q('[data-builder-step="Features"]').click();assert.match(h.q('#dialog-body').textContent,/Combat disciplines/);assert.match(h.q('#dialog-body').textContent,/Training choices/);h.document.querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===group.id).click();assert.match(h.q('#dialog-body').textContent,/Armored poise/);
+ h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.deepEqual(saved().characters[0].build.choices[group.id],[option.id]);assert.match(h.q('#character-subtitle').textContent,/Vanguard/);
 });

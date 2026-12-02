@@ -202,6 +202,48 @@ entries:
   - heading: Specialization Archetype
     body: At 7th level, choose a specialization archetype
 # https://sites.google.com/view/dnd5plus/home/classes/wizard-x/court-mage
+  class_mechanics:
+    multiclassTraining: {}
+    casting:
+      mode: leveled
+      tradition: arcane
+      sourceHeadings:
+      - Class progression
+      - Spell slots by level
+      - Spellcasting
+      - Cantrips
+      - Arcane recovery
+      warnings:
+      - The Wizard source references a prepared-spell count but supplies no prepared-count column.
+      - Other archetype pools, including arcane focus points and arcane essence dice, require separate tracking.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset
+        on long rest.
+      abilities:
+      - int
+      recovery:
+      - Arcane recovery
+      startingSpellbook:
+        base: 2
+        ability: int
+        spellLevel: 1
+        perAdditionalClassLevel: 1
+      slotsTable: Spell slots by level
+      progressionTable: Class progression
+      cantrips:
+        table: Class progression
+        column: Cantrips known
+      preparationRequired: true
+      saveAbilityMinimum: 0
+      modifiers:
+      - source:
+          entry:
+          - classes
+          - Wizard archetypes
+          - Court mage
+          feature: Extra spell slots
+          level: 3
+        resource: eachSlotLevel
+        amount: 1
 - name: Court mage
   group: Wizard archetypes
   sections:
@@ -403,6 +445,53 @@ entries:
       * Illusion - You can create a quasi-material duplicate of yourself as a bonus action, while granting yourself invisibility. You and the duplicate move on the same turn. You can fully control the duplicate, and it can do anything you could do. It can appear to take damage, be hit, but cannot deal direct damage, and cannot use the items you have. It has 1/2 your current HP and lasts up to 1 hour. You can see and perceive through it, if necessary.
       * Necromancy - You gain a +3 bonus on all checks made to command and control undead creatures and necromantic entities. You gain 1d4 arcane health every time you slay a small or larger creature with your spells.
       * Transmutation - You gain +1 to an attribute of your choice and gain resistance to one of the following damage types: fire, cold, poison, acid, force.
+  choice_layouts:
+  - feature: Arcane school
+    groups:
+    - label: Choose features
+      count: 1
+      bullets: true
+  - feature: Arcane school secret
+    groups:
+    - label: Choose features
+      count: 1
+      branchesFrom: {feature: Arcane school, group: Choose features}
+  automation_rules:
+  - feature: Arcane scholar trait
+    level: 3
+    option: Expanded cantrips
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Arcana specialization
+    level: 5
+    option: Fundamentals mastery
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-cantrip
+        count: 2
+        optional: true
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Arcana specialization
+    level: 5
+    option: Self-sustaining magic
+    mechanics:
+      effects:
+      - add:
+          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/wizard-x/scribe
 - name: Scribe
   group: Wizard archetypes

@@ -95,27 +95,18 @@ class ClassMechanicsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'source must resolve once'):
             self.compile(data)
 
-    def test_sidecar_attaches_and_conflicting_or_missing_owners_fail(self):
+    def test_class_profile_is_self_contained_and_rejects_non_class_owners(self):
         data = document()
-        mechanics = data['entries'][0].pop('class_mechanics')
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             source = path / 'classes.yaml'
             source.write_text(yaml.safe_dump(data), encoding='utf-8')
-            sidecar = {'version': 1, 'classes': [{'entry': ['classes', 'Base class', 'Unregistered caster'], 'mechanics': mechanics}]}
-            config = path / 'character-classes.yaml'
-            config.write_text(yaml.safe_dump(sidecar), encoding='utf-8')
             cls = compile_character_rules(compile_data(path))['classes'][0]
             self.assertEqual(cls['casting']['mode'], 'leveled')
-            data['entries'][0]['class_mechanics'] = mechanics
+            data['section'] = 'feats'
+            data['entries'][0]['group'] = ''
             source.write_text(yaml.safe_dump(data), encoding='utf-8')
-            with self.assertRaisesRegex(ValueError, 'duplicate class profile'):
-                compile_data(path)
-            data['entries'][0].pop('class_mechanics')
-            source.write_text(yaml.safe_dump(data), encoding='utf-8')
-            sidecar['classes'][0]['entry'][2] = 'Missing'
-            config.write_text(yaml.safe_dump(sidecar), encoding='utf-8')
-            with self.assertRaisesRegex(ValueError, 'missing base class'):
+            with self.assertRaisesRegex(ValueError, 'requires a base class'):
                 compile_data(path)
 
     def test_ambiguous_or_malformed_slot_columns_are_rejected(self):

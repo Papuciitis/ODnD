@@ -143,6 +143,39 @@ entries:
   - heading: 3rd Archetype
     body: At 10th level, choose your third archetype
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/assassin
+  automation_rules:
+  - feature: Cunning
+    level: 3
+    group: Choose features
+    option: Daring fool
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            wis: -1
+  - feature: Cunning
+    level: 3
+    group: Choose features
+    option: Play dumb
+    mechanics:
+      effects:
+      - add:
+          abilities:
+            int: 1
+  - feature: Cunning
+    level: 3
+    group: Choose features
+    option: Swift on your feet
+    mechanics:
+      effects:
+      - add:
+          speed: 5
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor
+      tools: thieves' tools
+      skills: 1
+      skillOptions: class
 - name: Assassin
   group: Rogue archetypes
   sections:
@@ -182,6 +215,20 @@ entries:
       * Combat training - Gain proficiency with two other weapon groups of your choice and increase the block DC of all your attacks by 2.
       * Greater sneak attack - Gain +1 sneak attack dice.
       * Arcane insight - Learn an arcane cantrip.
+  automation_rules:
+  - feature: Assassin skills
+    group: Choose features
+    option: Versatility
+    mechanics:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Rogue
+          feature: Cunning
+          group: Choose features
+        count: 2
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/scoundrel
 - name: Scoundrel
   group: Rogue archetypes
@@ -273,6 +320,49 @@ entries:
       * Sneak attack hex - You can apply sneak attack to hex or cantrip damage, so long as it involves spell attacks that have advantage, or if the effect has a save and the targets have disadvantage. In case of multiple targets, each takes 1 dice of sneak attack damage. Can only trigger once per turn.
       * Rapid hex - When you cast a cooldown hex, immediately roll the cooldown cast once upon casting.
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/thief
+  automation_rules:
+  - feature: Shadow casting
+    level: 4
+    option: Specialized hexes
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+        repeat: true
+        countByLevel:
+        - level: 4
+          count: 1
+        - level: 5
+          count: 2
+        - level: 6
+          count: 3
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Special hex secrets
+    level: 6
+    option: Special darkness
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+        count: 2
+        repeat: true
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Shadow step
+    level: 5
+    mechanics:
+      effects:
+      - add:
+          speed: 5
 - name: Thief
   group: Rogue archetypes
   sections:
@@ -366,6 +456,72 @@ entries:
       * True shadowling - you can spend 1 rest die or 1 hex dice to become ethereal for 1d3 rounds. Your movement speed is doubled while ethereal, and you have an extra attack while ethereal or while in the ethereal plane.
       * Hex master - you learn a minor, major, and greater hex. Upgrade every hex you know twice. Your maximum amount of hex dice is increased by 1.
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/briggand
+  automation_rules:
+  - feature: Hex magic
+    level: 7
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Hexer traits
+    level: 8
+    option: Hex power
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 3
+  - feature: Hexer traits
+    level: 8
+    option: Hexmage
+    mechanics:
+      choices:
+      - key: spell-upgrade-target
+        label: Cantrip or hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-spell
+      grants:
+      - from: spell-upgrade-target
+        count: 1
+  - feature: Hexer traits
+    level: 8
+    option: Hexer knowledge
+    mechanics:
+      choices:
+      - key: chosen-upgrades
+        label: Hexes and chosen upgrades
+        type: text
+        optional: true
+  - feature: Hidden art
+    level: 9
+    option: Hex master
+    mechanics:
+      choices:
+      - key: chosen-upgrades
+        label: Hexes and chosen upgrades
+        type: text
+        optional: true
+  - feature: Extra trait.
+    level: 9
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Hexer traits
+          level: 8
+          group: Choose features
+        count: 1
 - name: Brigand
   group: Rogue archetypes
   sections:
@@ -395,6 +551,58 @@ entries:
     body: At 9th rogue level, you gain a +2 bonus to all ability scores while in a settlement or location where you are
       wanted (there is a reward, order, decree, or blood feud against you by the residents or group in charge)
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/swashbuckler
+  automation_rules:
+  - feature: Brigand traits
+    group: Choose features
+    option: Hardened criminal
+    mechanics:
+      grantsFeat: 1
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Rogue
+          feature: Cunning
+          group: Choose features
+        count: 2
+  - feature: Brigand traits II
+    level: 9
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Brigand traits
+          level: 7
+          group: Choose features
+        count: 1
+  - feature: Wild criminality
+    level: 7
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Intimidation: 2
+            Sleight of Hand: 2
+            Athletics: 2
+            Stealth: 2
+  - feature: Looter
+    level: 8
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Investigation: 1
+  - feature: Notoriety
+    level: 9
+    mechanics:
+      effects:
+      - add:
+          skillBonuses:
+            Deception: -1
+            Intimidation: 1
+            Sleight of Hand: 1
+            Athletics: 1
+            Stealth: 1
 - name: Swashbuckler
   group: Rogue archetypes
   sections:
@@ -433,3 +641,40 @@ entries:
       At 8th rogue level, choose 4 specific weapons that are any of the following: light blades, daggers & knives, medium blades, or a piercing damage weapon you are proficient with. You can perform one maneuver per round at no bonus action cost with said weapons.
 
       You have an extra attack while wielding one of the chosen weapons.
+  choice_layouts:
+  - feature: Extra trait
+    groups:
+    - label: Upgrade list
+      count: 1
+      options:
+      - name: '1 extra: Swashbuckler traits'
+      - name: '2 extra: Cunning'
+  automation_rules:
+  - feature: Extra trait
+    level: 8
+    group: Upgrade list
+    option: '1 extra: Swashbuckler traits'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Swashbuckler traits
+          group: Choose features
+        count: 1
+  - feature: Extra trait
+    level: 8
+    group: Upgrade list
+    option: '2 extra: Cunning'
+    mechanics:
+      baseGrants:
+      - target:
+          feature: Cunning
+          group: Choose features
+          entry: [classes, Base class, Rogue]
+        count: 2
+  - feature: Swashbuckler traits
+    level: 7
+    option: Moxy
+    mechanics:
+      effects:
+      - add:
+          restDice: 1

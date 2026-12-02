@@ -171,27 +171,13 @@ def mechanics(value, label):
     return result
 
 
-def attach(sections, document=None):
+def attach(sections):
     entries = {(section['key'], entry['group'], entry['name']): entry for section in sections.values() for entry in section['entries']}
     for identity, entry in entries.items():
         if isinstance(entry['details'], dict) and 'class_mechanics' in entry['details']:
             if identity[:2] != ('classes', 'Base class'):
                 raise ValueError(f'{entry["source"]}: class_mechanics requires a base class')
             entry['classMechanics'] = mechanics(entry['details'].pop('class_mechanics'), entry['source'] + ': class_mechanics')
-    if document is None:
-        return
-    keys(document, {'version', 'classes'}, 'character-classes.yaml')
-    number(document.get('version'), 'class profile version', 1, 1)
-    for index, record in enumerate(items(document.get('classes'), 'class profiles')):
-        label = f'character-classes.yaml class {index + 1}'
-        keys(record, {'entry', 'mechanics'}, label)
-        identity = tuple(strings(record.get('entry'), label))
-        if len(identity) != 3 or identity[:2] != ('classes', 'Base class') or identity not in entries:
-            raise ValueError(f'{label}: missing base class {identity!r}')
-        entry = entries[identity]
-        if 'classMechanics' in entry:
-            raise ValueError(f'{label}: duplicate class profile')
-        entry['classMechanics'] = mechanics(record.get('mechanics'), label)
 
 
 def table_rows(sections, heading, label):
@@ -295,7 +281,7 @@ def compile_casting(config, sections, progression, features):
 def apply_recurring(config, features, progression):
     maximum = max((row['level'] for row in progression), default=default_maximum())
     for rule in config.get('recurringChoices', []):
-        candidates = [feature for feature in features if feature['name'] == rule['feature'] and ('level' not in rule or feature['level'] == rule['level'])]
+        candidates = [feature for feature in features if rule['feature'] == feature['name'] and ('level' not in rule or feature['level'] == rule['level'])]
         if len(candidates) != 1:
             raise ValueError(f'recurringChoices: feature {rule["feature"]!r} must resolve once')
         feature = candidates[0]
@@ -309,7 +295,7 @@ def apply_recurring(config, features, progression):
             group['countByLevel'] = [{'level': level, 'count': group['count'] + rule['perLevel'] * (level - feature['level']) + rule['improvementAmount'] * sum(grant <= level for grant in improvements)} for level in range(feature['level'], maximum + 1)]
 
 
-def resolve_modifiers(metadata):
+def resolve_modifiers(metadata, inherited_options=()):
     owners = {owner['entryId']: owner for key in ('classes', 'archetypes', 'races') for owner in metadata[key]}
     for cls in metadata['classes']:
         profile = cls.get('casting')
@@ -319,11 +305,16 @@ def resolve_modifiers(metadata):
         for row in profile['modifiers']:
             select = row['source']
             identity = json.dumps(select['entry'], ensure_ascii=False, separators=(',', ':')) if 'entry' in select else cls['entryId']
-            owner = owners.get(identity)
-            candidates = [feature for feature in owner.get('features', owner.get('traits', [])) if feature['name'] == select['feature'] and ('level' not in select or feature['level'] == select['level'])] if owner else []
+            from rule_identities import reference_id
+            owner = owners.get(reference_id(identity))
+            candidates = [feature for feature in owner.get('features', owner.get('traits', [])) if select['feature'] == feature['name'] and ('level' not in select or feature['level'] == select['level'])] if owner else []
             if 'option' in select:
-                candidates = [option for feature in candidates for group in feature['choices'] if 'group' not in select or group['label'] == select['group'] for option in group['options'] if option['name'] == select['option']]
+                candidates = [option for feature in candidates for group in feature['choices'] if 'group' not in select or select['group'] == group['label'] for option in group['options'] if select['option'] == option['name']]
             if len(candidates) != 1:
                 raise ValueError(f'casting modifier: source must resolve once: {select!r}')
             modifiers.append({('optionId' if 'option' in select else 'featureId'): candidates[0]['id'], **{key: value for key, value in row.items() if key != 'source'}})
+        # Each copy is an independent selected option for the same casting modifier.
+        for original, copy in inherited_options:
+            modifiers.extend([{**row, 'optionId': copy['id']} for row in modifiers
+                              if row.get('optionId') == original['id']])
         profile['modifiers'] = modifiers

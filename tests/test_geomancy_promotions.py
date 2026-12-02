@@ -9,6 +9,7 @@ import unittest
 import yaml
 
 from compiler import RulesLoader, compile_data
+from catalog_expectations import authored_review_records
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,8 +81,7 @@ class GeomancyPromotionTests(unittest.TestCase):
         cls.spells = cls.sections['spells']['entries']
         cls.promoted = {entry['name']: entry for entry in cls.spells if entry['source'] == APPROVED_SOURCE}
         cls.pending = {entry['name']: entry for entry in cls.sections['geomancy-review']['entries']}
-        cls.decisions = yaml.load((ROOT / 'data/geomancy-review/decisions.yaml').read_text(encoding='utf-8'),
-                                  Loader=RulesLoader)['geomancy_decisions']
+        cls.decisions = authored_review_records(ROOT / 'data')
 
     def details(self, name):
         return self.promoted[name]['details']

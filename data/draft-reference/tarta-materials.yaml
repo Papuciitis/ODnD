@@ -27,6 +27,8 @@ entries:
       may be moved; anchored objects, structures and worn armor are unaffected. A held weapon uses the printed disarm
       save.
   source_golem_option:
+    id: tarta-material:neodrakite
+    aliases: [Neodrakite]
     selectable: true
     cost_gp: 300
     effect: As an action, the golem creates a magnetic pulse affecting metallic objects within 10 feet. It may move
@@ -74,6 +76,8 @@ entries:
     body: Ground within 20 feet of the Bastion is difficult terrain for the Bastion's duration. Overlapping difficult
       terrain does not multiply movement costs.
   source_golem_option:
+    id: tarta-material:cerithal-stone
+    aliases: [Cerithal Stone]
     selectable: true
     cost_gp: 200
     effect: Each ground space the golem leaves while moving becomes difficult terrain until the start of its next
@@ -111,8 +115,12 @@ entries:
   - heading: Bastion aura
     body: The Bastion sheds bright light in a 40-foot radius for its duration. It causes no radiant damage.
   source_golem_option:
+    id: tarta-material:lanthara-crystal
+    aliases: [Lanthara Crystal]
     selectable: true
     cost_gp: 400
+    effects:
+      ac: 2
     effect: Increase the golem's Armor Class by 2 while this infusion is present. The ordinary Geochemical Golem
       AC 16 becomes AC 18. This does not add Block, armor training or damage reduction.
   source_ref: draft2.pdf / PDF pages 28 and 62
@@ -150,6 +158,8 @@ entries:
       it takes 1d6 poison damage and is Poisoned until the end of that turn; on success, neither effect applies.
       Allies and enemies are affected. This saving-throw-only effect cannot be Blocked.
   source_golem_option:
+    id: tarta-material:samarkium-ore
+    aliases: [Samarkium Ore]
     selectable: true
     cost_gp: 250
     effect: At the start of the golem's turn, each other creature within 5 feet takes 1d6 poison damage. This automatic
@@ -189,6 +199,8 @@ entries:
     body: The Bastion sheds bright light in a 20-foot radius and dim light for another 20 feet for its duration.
       It causes no damage.
   source_golem_option:
+    id: tarta-material:euralite-gem
+    aliases: [Euralite Gem]
     selectable: true
     cost_gp: 150
     effect: The golem sheds bright light in a 20-foot radius and dim light for another 20 feet. It causes no damage.
@@ -226,6 +238,8 @@ entries:
     body: A creature that starts its turn within 20 feet of the Bastion takes 1d8 fire damage. This automatic aura
       affects allies and enemies, permits no save, and cannot be Blocked.
   source_golem_option:
+    id: tarta-material:gadolix-shard
+    aliases: [Gadolix Shard]
     selectable: true
     cost_gp: 350
     effect: Each unblocked Slam strike by the golem deals an additional 1d8 fire damage. The fire is part of the
@@ -261,6 +275,8 @@ entries:
     body: A creature that starts its turn within 20 feet of the Bastion takes 1d6 fire damage. This automatic heat
       affects allies and enemies, permits no save, and cannot be Blocked.
   source_golem_option:
+    id: tarta-material:ytriun-metal
+    aliases: [Ytriun Metal]
     selectable: true
     cost_gp: 300
     effect: At the start of the golem's turn, each other creature within 5 feet takes 1d6 fire damage. This automatic
@@ -299,6 +315,8 @@ entries:
       to its maximum HP. The creator counts as an ally of itself for this effect. A creature benefits from this
       Bastion's healing only once per turn.
   source_golem_option:
+    id: tarta-material:erbion-essence
+    aliases: [Erbion Essence]
     selectable: true
     cost_gp: 450
     effect: As an action once on its turn, the golem touches itself or an ally and restores 1d8 HP to that creature,
@@ -340,6 +358,8 @@ entries:
       its movement speeds are reduced by 10 feet, to a minimum of 0, until the end of that turn; on success, the
       rider does not apply. Allies and enemies are affected. Repeated applications do not stack.
   source_golem_option:
+    id: tarta-material:thulmara-dust
+    aliases: [Thulmara Dust]
     selectable: true
     cost_gp: 200
     effect: At the start of the golem's turn, enemies within 10 feet have their movement speeds reduced by 10 feet,
@@ -383,8 +403,14 @@ entries:
       counts as its own ally. The bonus ends immediately on leaving the aura and does not stack with another instance
       of this same Bastion effect.
   source_golem_option:
+    id: tarta-material:holmara-rock
+    aliases: [Holmara Rock]
     selectable: true
     cost_gp: 400
+    effects:
+      meleeAttack: 2
+      meleeBlockDC: 2
+      meleeDamage: 2
     effect: Add +2 to the golem's melee attack rolls and melee damage rolls. Its ordinary Slam becomes +9 to hit,
       Block DC 17, and 2d8 + 6 bludgeoning damage. This does not improve ranged attacks, saving-throw DCs, Armor
       Class or Block checks.
@@ -429,6 +455,8 @@ entries:
       cannot be Blocked and moves to the nearest unoccupied space outside that matter. This grants no other resistance
       or immunity.
   source_golem_option:
+    id: tarta-material:dyspraxium-salt
+    aliases: [Dyspraxium Salt]
     selectable: true
     cost_gp: 350
     effect: As a bonus action once on its turn, the golem becomes incorporeal until the end of that turn. During
@@ -475,6 +503,8 @@ entries:
       it is Blinded until the end of that turn; on success, it is not Blinded. This saving-throw-only effect cannot
       be Blocked.
   source_golem_option:
+    id: tarta-material:terbithal-resin
+    aliases: [Terbithal Resin]
     selectable: true
     cost_gp: 300
     effect: After an unblocked Geochemical Blast strike, its target makes a DC 14 Constitution save. On failure,

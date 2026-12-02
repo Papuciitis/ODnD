@@ -142,6 +142,29 @@ class BuildTests(unittest.TestCase):
         self.assertIn("index.html", Assets(sheet.read_text(encoding="utf-8")).links)
         self.assertTrue((self.output / ".nojekyll").exists())
 
+    def test_context_resolver_precedes_sheet_in_modular_and_portable_entry_points(self):
+        html = (self.output / 'character.html').read_text(encoding='utf-8')
+        assets = Assets(html).external
+        checks = next(index for index, asset in enumerate(assets) if 'character-checks.' in asset)
+        actions = next(index for index, asset in enumerate(assets) if 'character-actions.' in asset)
+        sheet = next(index for index, asset in enumerate(assets) if re.search(r'/character\.[a-f0-9]+\.js$', asset))
+        self.assertLess(checks, actions)
+        self.assertLess(actions, sheet)
+        portable = (self.output / 'offline/character.html').read_text(encoding='utf-8')
+        self.assertLess(portable.index('globalThis.CharacterChecks='), portable.index('globalThis.CharacterActions='))
+        self.assertLess(portable.index('globalThis.CharacterActions='), portable.index('const ActionRules = globalThis.CharacterActions;'))
+
+    def test_shared_selections_and_training_precede_their_consumers(self):
+        html = (self.output / 'character.html').read_text(encoding='utf-8')
+        assets = Assets(html).external
+        for module in ('character-selections', 'character-training'):
+            source = next(index for index, asset in enumerate(assets) if module + '.' in asset)
+            consumer = next(index for index, asset in enumerate(assets) if 'character-automation.' in asset)
+            self.assertLess(source, consumer)
+        portable = (self.output / 'offline/character.html').read_text(encoding='utf-8')
+        self.assertLess(portable.index('globalThis.CharacterSelections='), portable.index('globalThis.CharacterAutomation='))
+        self.assertLess(portable.index('globalThis.CharacterTraining='), portable.index('globalThis.CharacterFeats='))
+
 
 if __name__ == "__main__":
     unittest.main()

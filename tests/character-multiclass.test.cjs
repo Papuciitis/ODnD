@@ -68,6 +68,46 @@ test('Bard learning uses Bard levels while its explicit upcasting cap uses chara
  const h=setup([['Fighter',8],['Bard',3]]),d=h.rules.derive(h.c);assert.equal(d.casting.className,'Bard');assert.equal(d.casting.maxLearnLevel,2);assert.equal(d.casting.maxCastLevel,6);assert.equal(d.casting.knownSpells,h.cls('Bard').casting.progression.find(row=>row.level===3).knownSpells);
 });
 
+test('Warmage method pick counts follow secondary Sorcerer levels', () => {
+ const h=setup([['Wizard',2],['Sorcerer',8]]),sorcerer=h.cls('Sorcerer');
+ const warmage=metadata.archetypes.find(item=>item.name==='Warmage');
+ h.c.build.classArchetypes[sorcerer.id]=[warmage.id];
+ const methods=()=>h.rules.derive(h.c).choices.find(group=>group.featureName==='Warmage method');
+ h.c.level=6;
+ assert.equal(methods(),undefined,'Sorcerer 4 has no Warmage methods');
+ for(const [characterLevel,count] of [[7,1],[8,3],[9,4],[10,5]]){
+  h.c.level=characterLevel;
+  assert.equal(methods()?.count,count,`Sorcerer ${characterLevel-2}`);
+ }
+});
+
+test('Wildshaper keeps separate level 6 and 10 bonus trait choices', () => {
+ const h=setup([['Druid',12]]),wildshaper=metadata.archetypes.find(item=>item.name==='Wildshaper');
+ h.c.build.archetypes[0]=wildshaper.id;
+ const traits=()=>h.rules.derive(h.c).choices.find(group=>group.label==='Wildshape traits');
+ const group=traits();
+ const bonus=h.rules.derive(h.c).choices.filter(item=>[6,10].includes(item.classRequiredLevel) &&
+  item.options.some(option=>option.choiceGrants?.some(grant=>grant.groupId===group.id)));
+ assert.deepEqual(Array.from(bonus,group=>group.classRequiredLevel),[6,10]);
+ for(const source of bonus){
+  const option=source.options.find(option=>option.choiceGrants?.some(grant=>grant.groupId===group.id));
+  h.c.build.choices[source.id]=[option.id];
+ }
+ h.c.build.choices[group.id]=Array.from(group.options.slice(0,6),option=>option.id);
+ h.c=h.rules.reconcile(h.c);
+ const byLevel=()=>{
+  const current=traits();
+  return Array.from(current.selectedSlots,(id,index)=>[current.options.find(option=>option.id===id).name,
+   current.slotOrigins[index].level]).slice(4);
+ };
+ assert.deepEqual(byLevel(),[["Cat's eyes",6],['Constrictor',10]]);
+ const earlier=h.c.build.choices[bonus[0].id];
+ h.c.build.choices[bonus[0].id]=[];
+ assert.deepEqual(byLevel(),[['Constrictor',10]]);
+ h.c.build.choices[bonus[0].id]=earlier;
+ assert.deepEqual(byLevel(),[["Cat's eyes",6],['Constrictor',10]]);
+});
+
 test('Occultist and Druid spell learning use their own class levels',()=>{
  const occultist=setup([['Fighter',8],['Occultist',1]]),o=occultist.rules.derive(occultist.c).casting;assert.equal(o.maxLearnLevel,1);assert.equal(o.maxCastLevel,5);
  const druid=setup([['Fighter',8],['Druid',1]]),d=druid.rules.derive(druid.c).casting;assert.equal(d.maxLearnLevel,1);assert.equal(d.maxCastLevel,1);
@@ -90,8 +130,16 @@ test('class-owned rest bonuses use their class die and disappear with the granti
 });
 
 test('a secondary class’s Paladin rest-dice bonus scales with that class rather than total level',()=>{
- const h=setup([['Fighter',2],['Cleric',7]]),paladin=metadata.archetypes.find(item=>item.name==='Paladin');assert.equal(paladin.className,'Cleric');h.c.build.classArchetypes[h.cls('Cleric').id]=['',paladin.id];let d=h.rules.derive(h.c);assert.equal(d.restBreakdown.find(item=>item.label==='Paladin: Divine power').amount,1);assert.equal(d.restPools.find(row=>row.classId===h.cls('Cleric').id).max,8);
- h.c.build.classOrder=[h.cls('Fighter').id,...Array(9).fill(h.cls('Cleric').id)];h.c.level=10;d=h.rules.derive(h.c);assert.equal(d.restBreakdown.find(item=>item.label==='Paladin: Divine power').amount,2);assert.equal(d.restPools.find(row=>row.classId===h.cls('Cleric').id).max,11);
+ const h=setup([['Fighter',5],['Cleric',7]]),paladin=metadata.archetypes.find(item=>item.name==='Paladin');
+ const cleric=h.cls('Cleric').id,fighter=h.cls('Fighter').id;
+ h.c.build.classArchetypes[cleric]=['',paladin.id];
+ for(const [level,bonus] of [[6,0],[7,1],[8,1],[9,2],[10,2],[11,3]]){
+  h.c.build.classOrder=[...Array(12-level).fill(fighter),...Array(level).fill(cleric)];
+  const d=h.rules.derive(h.c),line=d.restBreakdown.find(item=>item.label==='Paladin: Divine power');
+  assert.equal(line?.amount || 0,bonus);
+  assert.equal(d.restPools.find(row=>row.classId===cleric).max,level+bonus);
+  assert.equal(d.restPools.find(row=>row.classId===fighter).max,12-level);
+ }
 });
 
 test('builder can add class levels, choose that class’s archetype, save and remove it',()=>{
