@@ -5,8 +5,9 @@
   types:            # what types(tags) this spell has. This is an array of strings.
   casting:          # what casting time this spell has
   components:       # what components this spell has
-  duration:         # duration
-  range:            # range flag
+  duration:         # duration. A spells duration, if given in rounds, means it lasts during the round you have it, and then at the end of your next round. This is to compensate for the fact that most spells cost an action. 
+                    # an "instantaneous" duration means it just happens and theres really no point about how long it takes.
+  range:            # range flag, either self(self targeting only), touch(requires contact directly), attack(requires an attack, can be ranged attack, or melee, or neither, indicating both if given as just attack), or can be a specific range in feet or miles.
   area:             # area flag. optional
   effect:           # spell effect text
   higher_levels:    # what this spell does at higher levels
