@@ -1776,3 +1776,57 @@ entries:
   source_price: 18000 GP
   source_attunement: 'Yes'
   source_rarity: Very Rare
+
+- name: Mantle of the Phoenix
+  group: Very Rare
+  id: mi-organized-mantle-of-the-phoenix
+  category: wearables
+  type: Wondrous item
+  rarity: Very Rare
+  attunement: 'Yes'
+  price: 10000 GP
+  desc: 'While wearing this mantle, you have resistance to fire damage.
+
+
+    Once per long rest, when damage reduces you to 0 HP without killing you outright, the mantle
+
+    automatically flares and immediately restores HP equal to half your maximum HP, rounded down, minimum 1.
+
+    This needs no action or reaction and can function while you are Incapacitated. The flare is harmless to
+
+    other creatures and objects. It restores no Block, rest dice, spell slots, charges or other resources and
+
+    removes no condition except unconsciousness caused solely by being at 0 HP.
+
+
+    The mantle must be worn and attuned at the time of the damage. Its spent revival returns only after you
+
+    finish a long rest while attuned to it; removing it or transferring attunement does not refresh the use.
+
+    It cannot revive a creature already dead or prevent an effect that kills outright without reducing HP.'
+  conversion_notes: 'Preserved fire resistance and once-per-long-rest recovery after dropping to zero without
+    outright death.
+
+    Interpreted ambiguous half their hit points as half maximum HP, supplied rounding and an automatic
+
+    trigger so a reaction is not required from a zero-HP creature, and made recovery and non-HP limits
+
+    explicit.  The source supplies no rarity or attunement requirement; Very Rare rarity and required
+
+    attunement are assigned conversion decisions. Source price is retained. Powers, uses and conditional
+
+    benefits are resolved manually; this creates no player spell.'
+  source_name: Mantle of the Phoenix
+  source_price: 10000 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F10:J10
+  original_5e:
+    sheet: Items & Magic
+    range: F10:J10
+    cells:
+      F10: Mantle of the Phoenix
+      G10: Resistance, Revival
+      H10: Grants resistance to fire damage. When the wearer is reduced to 0 hit points but not killed outright,
+        the mantle bursts into flames and the wearer regains half their hit points. This effect can only occur
+        once per long rest.
+      I10: 10000 GP
+      J10: Woven from the golden threads of phoenix feathers, this mantle radiates a warm, comforting heat.

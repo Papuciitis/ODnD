@@ -1514,3 +1514,216 @@ entries:
       armor training. When actually casting Conjure minor wisp, its own AC 20, tiny size and action restrictions
       take priority; this completed False wisp remains a separate workbook reference variant, with its original
       CR rather than a newly calculated balance rating.
+
+- name: Mageripper Swarm
+  group: Aberrant swarms
+  id: docx-mageripper-swarm
+  meta: Medium swarm of Tiny aberrations, chaotic neutral
+  size: Medium
+  type: swarm of Tiny aberrations
+  alignment: chaotic neutral
+  cr: '5'
+  xp: 1,800
+  ac: '15'
+  hp: '127'
+  speed: 30 ft., climb 20 ft.
+  block: 5 / +5 check
+  abilities:
+    str: '5'
+    dex: '20'
+    con: '16'
+    int: '6'
+    wis: '14'
+    cha: '16'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  source_system: Six-score homebrew/reference / MAGERIPPER SWARM.docx
+  source_ref: MAGERIPPER SWARM.docx / Mageripper Swarm / Traits / Actions
+  source_document:
+    kind: Full numerical document profile
+    original_name: Mageripper Swarm
+    document: MAGERIPPER SWARM.docx
+    section: Mageripper Swarm / Traits / Actions
+    note: The supplied DOCX contains the source statistics and rules. Authored conversion completions are identified
+      separately from the recovered source facts.
+  source_ability_scores:
+    method: Exact six scores printed in the supplied document
+    scores:
+      str: '5'
+      dex: '20'
+      con: '16'
+      int: '6'
+      wis: '14'
+      cha: '16'
+    note: Current modifiers are derived from the exact printed scores. Conflicting printed modifier labels
+      do not change those scores.
+  original_5e:
+    source_system: Six-score homebrew/reference / MAGERIPPER SWARM.docx
+    document: MAGERIPPER SWARM.docx
+    section: Mageripper Swarm / Traits / Actions
+    text: "MAGERIPPER SWARM\nA writhing mass of bizarre little creatures swarms across the floor, \nmyriad\
+      \ tentacles waving like antennae. They are eyeless, their \nbodies little more than gaping jaws filled\
+      \ with teeth, yet they \nmove unerringly toward you.\n\n\nCrafted Horrors. Magerippers are extremely\
+      \ bizarre creatures. It is highly unlikely that they came about by any natural means and it is generally\
+      \ agreed that they were deliberately created for some unknown purpose. One thing, however, is certain;\
+      \ they are reviled as pests in small numbers and greatly feared in swarms, especially by those who cast\
+      \ magic. \nArcane Diets. The creatures that make up the swarm can subsist on meat, but they thrive on\
+      \ magical energy and prefer to live where that food source is easy to find. Such swarms are real threats\
+      \ in larger cities, where they infest the magic districts and threaten to claim entire shops that deal\
+      \ in anything magical if not quelled. Although they cannot consume the magical energy stored in magic\
+      \ items, the auras of such items still attract mageripper swarms, much as a candle flame attracts moths.\
+      \ The confused and hungry creatures mill about the item until  they are destroyed or find something else\
+      \ to eat. Consuming magical energy allows the creatures to reproduce, increasing the swarm’s size. Individual\
+      \ swarm members live only for a year or so, but when the swarm devours magic, its constituent creatures\
+      \ can double their numbers within days. They reproduce asexually, with young budding from the backs of\
+      \ the adults.\nHostile Pets. Beings that are inimical to magic sometimes encourage \nswarms to inhabit\
+      \ their environs. Magerippers make effective guardians, although they move to more fertile feeding grounds\
+      \ if too few spellcasters inhabit the area. Other creatures sometimes  use them to defend against magical\
+      \ assaults. These keepers often cast spells on a helpless captive or capture and bind a spellcaster,\
+      \ leaving the prisoner as food within the swarm’s territory. Magerippers are sentient, although their\
+      \ intelligence is no more the cunning of a predator. They are capable of adapting their tactics to fit\
+      \ new circumstances. Though driven largely by the instinct to feed and reproduce, mageripper swarms can\
+      \ modify their behaviour in response to stimuli. \n\n\n\n\n\n\n\nMageripper Swarm\nMedium Swarm of Tiny\
+      \ Aberrations, Chaotic Neutral\n\nArmour Class - 15\nHit Points - 127 (15d8 + 60)\nSpeed - 30 ft., climb\
+      \ 20 ft.\n\nSTR     5   (-3)\nDEX   20 (+5)\nCON  16   (+4)\nINT     6   (-2)\nWIS   14  (+2)\nCHA  16\
+      \  (+3)\n\nSkills Perception +5, Stealth +8\nVulnerabilities none\nDamage Resistances bludgeoning, piercing,\
+      \ slashing\nCondition Immunities charmed, frightened, grappled, paralyzed, petrified, prone, restrained,\
+      \ stunned\nSenses blindsight 30 ft. (blind beyond this radius),  passive Perception 15\nLanguages -\n\
+      Challenge 5 (1,800 XP)\n\nProficiency Bonus +3\n\nTraits\nAberrant Swarm.\nThe swarm can occupy another\
+      \ creature's space and vice versa, and the swarm can move through any opening large enough for a Tiny\
+      \ creature. When the swarm regains hit points, the creatures split and divide into two, creating more\
+      \ of themselves. \n\nDetect Magic.\nThe swarm can sense the presence of magic within 30 feet of it. It\
+      \ can sense a faint aura around any visible creature or object in the area that bears magic, and knows\
+      \ its school of magic, if any. This effect can penetrate most barriers, but it is blocked by 1 foot of\
+      \ stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.\n\nDispelling Aura.\n\
+      At the end of the mageripper swarm’s turn it chooses one creature, object, or magical effect in the same\
+      \ space it occupies. One randomly chosen spell of any level on the target ends and the swarm gains 2d4\
+      \ temporary hit points. The trait does not affect permanently enchanted magical items such as a +1 weapon.\n\
+      \n\nActions\nMultiattack. \nThe creature makes two bite attacks\n\nDraining Bite. \nMelee Weapon Attack:\
+      \ +8 to hit, reach 5 ft., one creature.\nHit: 18 (3d8 + 5) piercing damage and the target must make a\
+      \ DC 15 Wisdom saving throw or have one spell slot at the highest level available to them spent as the\
+      \ creatures absorb their magic. The swarm gains temporary  hit points equal to five times the spell’s\
+      \ level."
+  source_completion:
+    fields:
+    - current Block and condition conversion
+    - explicit action timing, save outcomes, duration and recovery
+    - printed Constitution modifier/formula conflict
+    - finite nonstacking feeding and no swarm multiplication
+    - alternative caster resources, real cost expenditure and recovery
+    - one drain save per creature per turn and non-spell aura exclusions
+    basis: Supplied document plus current Varis combat/condition/rest rules. Explicit additions and limits
+      below are authored conversions, not recovered source facts.
+    cr_status: Printed source CR retained; encounter difficulty after conversion is unassessed
+  block_rules: Rested Block is max(0, Dexterity modifier), with the printed Dexterity check bonus. No worn
+    equipment or armor training is inferred. Expended Block returns after a rest. Temporary Block is spent
+    first, never stacks, and keeps the larger grant. A successful Block negates the strike damage and every
+    rider requiring an unblocked strike.
+  conversion_notes:
+  - Uses current Varis Block and named conditions. Natural armor does not grant equipment training or extra
+    Block. Ordinary attack Block DC is printed attack bonus + 8. Attack damage and attached strike effects
+    require an unblocked strike; automatic and saving-throw-only effects cannot be Blocked.
+  - Printed AC, HP total, speed, attack modifiers and six ability scores are fixed source statistics. Source
+    CR is retained as an encounter reference and has not been recalculated for Varis. Source arithmetic conflicts
+    are preserved in original_5e and explained here rather than silently changing the creature.
+  - Daily uses recover after 24 hours. A short rest takes one day and a long rest one week by default. Recharge
+    X-Y rolls 1d6 at the start of its turn while expended and also recovers after a short or long rest.
+  - Legacy frightened uses current Afraid; reapplying the same named fear power refreshes its duration without
+    creating a separate fear instance. Legacy restrained uses Pinned with any printed specific penalties. Legacy
+    exhaustion immunity uses Fatigue immunity; thunder damage uses sonic. No global condition, player spell,
+    ancestry or class feature is added.
+  - Source CON 16 is printed with modifier +4 and HP 127 (15d8 + 60). CON 16 actually gives +3, while the formula
+    implies +4 per die. Keep exact CON 16 and fixed HP 127; use +3 for unspecialized CON checks/saves and retain
+    the contradictory printed +4/formula only in original_5e.
+  - Source Aberrant Swarm describes individual members dividing on healing. It grants no independent second
+    swarm, doubled statistics or action reset. All healing is capped at source maximum HP and all feeding is
+    temporary HP only.
+  - Dispelling Aura remains the source's automatic, random, one-spell-per-turn monster ability. It is not replaced
+    by the player Dispel magic check and does not erase permanent items or unrelated non-spell features. Free,
+    at-will and cantrip effects can be ended but cannot be farmed for temporary HP; an actual expended finite
+    casting resource is required to feed.
+  - The source drains the highest available spell slot only. Equivalent current occult/graymage/dream slots,
+    finite innate uses and pools that can actually fund a noncantrip cast are included using their existing
+    complete casting cost. No new class exchange rate is invented, HP/Fatigue are never forced as a fallback,
+    and classes with only free cantrips are not assigned fake spell slots.
+  - Two bite attacks remain, but only one drain save per target per swarm turn is allowed, shared across mageripper
+    swarms. Real resources must be available and spent; drain is not a cast and cannot trigger refund/recovery
+    loops. Temporary HP do not add, cannot exceed 30 from feeding, and expire after 1 hour.
+  - 'No half-HP bite damage reduction is invented: unlike some ordinary swarms, this source always prints two
+    full 3d8+5 bites. No automatic owner, training or companion control is inferred from the Hostile Pets lore.'
+  replacement_sources:
+  - name: Current monster conversion conventions
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Current conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml / Rest, long rest, and rest dice
+  - name: Ordinary and occult slot procedures
+    description: data/classes/wizard/base.yaml / Spell slots by level; data/classes/occultist/base.yaml / lvl
+      1 / Spellcasting
+  - name: Alternative slot and pool procedures
+    description: data/classes/sorcerer/graymage.yaml / Knowledge of the inner arcane; data/classes/sorcerer/evoker.yaml
+      / Evoker dice; data/classes/druid/base.yaml / Ki cultivation; data/classes/sorcerer/base.yaml / Arcane
+      dreams
+  skills: Perception +5, Stealth +8
+  damage_resistances: bludgeoning, piercing, slashing
+  condition_immunities: Charmed, Shaken, Afraid, Terrified, Grappled, Paralyzed, Petrified, Prone, Snared,
+    Pinned, Stunned
+  senses: blindsight 30 ft. (blind beyond this radius), passive Perception 15
+  languages: —
+  traits:
+  - name: Aberrant Swarm
+    description: Can occupy another creature's space and vice versa, and move through any opening usable by
+      a Tiny creature. It may regain HP normally, to its fixed maximum 127; this represents individual members
+      budding and replaces lost members only. Healing or temporary HP never creates a second swarm, increases
+      its maximum HP, changes its size, restores expended Block or grants extra actions. Its own feeding grants
+      temporary HP only and does not also heal.
+  - name: Detect Magic
+    description: Senses magic within 30 ft., including a faint aura around a visible magical creature or object
+      and its school of magic, if any. This penetrates ordinary barriers except 1 ft. of stone, 1 inch of common
+      metal, a thin lead sheet, or 3 ft. of wood or dirt. It cannot consume magic stored in a permanently enchanted
+      item; the aura can still attract it. Detection is not sight outside its blindsight radius.
+  - name: Dispelling Aura
+    description: At the end of its turn, choose one creature, object or active spell effect sharing its space.
+      List the ongoing spells currently affecting that target and randomly choose one; that one nonpermanent
+      spell ends. This is the source-specific aura, not a casting of Dispel magic and not a suppression of
+      a class feature, ancestry trait, innate body property or permanent magic item. It can end a cantrip effect,
+      but gains 2d4 temporary HP lasting 1 hour only if that particular spell was funded by an expended finite
+      casting resource or limited use; at-will, free or resource-refunded effects provide no feeding. It ends
+      at most one spell and makes at most one such feeding grant each turn. Nothing is gained if no eligible
+      spell ends, the effect cannot be dispelled, or only a permanent enchantment is present. This automatic
+      effect cannot be Blocked.
+  - name: Feeding and Magic Reserves
+    description: 'All temporary HP from this swarm''s feeding are ordinary, nonstacking one-hour grants: keep
+      the larger pool, to a feeding maximum of 30, and never convert them into actual HP or new creatures.
+      Draining Bite can consume one real finite spellcasting opportunity, not just standard slots. Eligible
+      reserves include ordinary, occult, graymage and dream spell slots, a limited innate noncantrip spell
+      use, or a pool explicitly allowed to pay the whole cost of a known noncantrip spell, such as Evoker Dice,
+      Ki or a spell-funding rest-die pool. Determine the highest spell level the target could fund from an
+      eligible remaining reserve, ignoring only current action availability, range, targets and components.
+      Consume one slot or one innate use at that level; if only a pool funds that level, consume the minimum
+      complete pool cost required by its existing feature. The target chooses among equally high-level eligible
+      methods, and no balance may fall below 0. For mixed costs, every required finite spell-funding component
+      must be available and is spent together. Do not spend items, HP, Fatigue, generic martial resources,
+      a pool that only modifies attacks/metamagic, or rest dice used only to recover slots. A cantrip or resource-free/at-will
+      spell is ineligible. Expenditure is resource loss, not an actual casting: it creates no spell, casting
+      trigger, recovery roll or refund. Lost resources recover only by their normal class/feature rules. If
+      no eligible funded noncantrip remains, the bite deals its piercing damage only. Treat spell levels above
+      6 as level 6 solely for the temporary-HP grant; the actual highest-level reserve is still consumed.'
+  actions:
+  - name: Multiattack
+    description: Make two Draining Bite attacks. Resolve each attack and Block separately. A particular creature
+      can be forced to make this swarm's magic-drain save only once during one swarm turn; a second bite against
+      it on that turn deals damage only. Different swarms do not each bypass this per-creature, per-turn limit.
+  - name: Draining Bite
+    description: 'Melee attack: +8 to hit, reach 5 ft., one creature; Block DC 16. Unblocked strike: 3d8 +
+      5 piercing damage. If this creature has not already faced a mageripper drain save this turn and has an
+      eligible reserve, it makes a DC 15 Wisdom save. Failure: lose one funded spellcasting opportunity under
+      Feeding and Magic Reserves, and the swarm gains temporary HP equal to 5 times that opportunity''s spell
+      level, maximum 30, for 1 hour. Success: no resource loss or temporary-HP gain. A successful Block prevents
+      both piercing damage and the attached save/drain/feeding. The once-per-turn save limit applies whether
+      the save succeeds or fails.'
+  description: Eyeless, tentacled, jawlike aberrations that infest areas rich in active magic. Magic sustains
+    their individual reproduction, while permanent item auras lure and confuse them. The swarm is a cunning
+    predator rather than a trained or automatically controllable pet.
+  encounter_theme: Magic & artifice

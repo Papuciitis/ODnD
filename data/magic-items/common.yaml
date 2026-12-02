@@ -1089,3 +1089,184 @@ entries:
     a foot above the ground for 10 minutes. Afterwards, they are hit by a wave of fatigue and suffer disadvantage
     on Strength checks and saving throws for 1 hour. It''s sold by a shady elf named Eilin Shadowstrider, who
     wears a crow mask. Cost: 50 gold.'
+
+- name: Social Grace Draught
+  group: Common
+  id: mi-organized-social-grace-draught
+  category: consumables
+  type: Potion
+  rarity: Common
+  attunement: 'No'
+  price: 0 GP
+  desc: 'Drink one dose as an action, consuming it. Your eyes sparkle for 1 hour. During that hour, the next
+
+    Charisma ability check you make has advantage; the benefit ends after that check is rolled, whether it
+
+    succeeds or fails. It does not apply to a saving throw or attack roll. You cannot postpone spending it
+
+    after seeing the roll.
+
+
+    Another dose while this benefit is unused neither adds another advantaged check nor extends the hour. The
+
+    source’s 0 GP is a complimentary-service price, not a rule that anyone can create or obtain unlimited
+
+    doses for free; each dose remains a physical consumable supplied by the GM.'
+  conversion_notes: 'Preserved advantage on exactly the next Charisma check within one hour and cosmetic eyes.
+    Added action,
+
+    automatic expenditure and repeat-dose limits. Kept the original zero price while distinguishing a
+
+    complimentary menu listing from unlimited stock.  Renamed by function for use outside the bar; the
+
+    original product name, full menu text and printed price are preserved below. Common rarity and no
+
+    attunement are assigned because the source supplies neither. The dose is consumed on use and cannot be
+
+    refilled by its effect. Track the benefit and duration manually.'
+  source_name: Radiant Reception
+  source_price: 0 GP
+  source_ref: DnD_Notes_Organized.xlsx / Phase II - Bar!H2:M2
+  original_5e:
+    sheet: Phase II - Bar
+    range: H2:M2
+    cells:
+      H2: Radiant Reception
+      I2: The Radiant Reception is a complimentary welcome drink provided to all guests upon entry. This drink
+        glows with a gentle, inviting light and is decorated with an ornate sugar sculpture in the shape of
+        a miniature masquerade mask. Drinking it causes a consumer's eyes to sparkle brightly, making them
+        seem especially attractive and charming, and providing them one advantage on their next charisma check
+        within the hour.
+      M2: 0 GP
+- name: Levitation Cordial
+  group: Common
+  id: mi-organized-levitation-cordial
+  category: consumables
+  type: Potion
+  rarity: Common
+  attunement: 'No'
+  price: 7 GP
+  desc: 'Drink one dose as an action, consuming it. For 10 minutes, you hover up to 6 inches above a supporting
+
+    surface and move horizontally at your normal walking speed. Follow the surface’s height; crossing an
+
+    unsupported drop makes you fall normally. The cordial grants no ascent, flight speed, protection from
+
+    falling or ability to move through a solid obstacle.
+
+
+    You may stop hovering as a bonus action. When the effect ends, you settle onto the supporting surface.
+
+    Another dose while it is active has no effect and cannot extend the duration. This cordial has no printed
+
+    aftereffect; it is separate from Levitation Powder and does not inherit that powder’s Strength-check/save
+
+    penalty.'
+  conversion_notes: 'Kept ten minutes of hovering a few inches above ground. Defined height as six inches,
+    supplied horizontal
+
+    movement and support limits, and avoided copying existing Levitation Powder’s fatigue-like drawback into
+
+    this distinct product.  Renamed by function for use outside the bar; the original product name, full menu
+
+    text and printed price are preserved below. Common rarity and no attunement are assigned because the
+
+    source supplies neither. The dose is consumed on use and cannot be refilled by its effect. Track the
+
+    benefit and duration manually.'
+  source_name: Float Fizz
+  source_price: 7 GP
+  source_ref: DnD_Notes_Organized.xlsx / Phase II - Bar!H18:M18
+  original_5e:
+    sheet: Phase II - Bar
+    range: H18:M18
+    cells:
+      H18: Float Fizz
+      I18: A bubbly, light green concoction served in a tall glass. Drinking it causes the drinker to levitate
+        a few inches off the ground for 10 minutes.
+      M18: 7 GP
+- name: Performer's Tonic
+  group: Common
+  id: mi-organized-performer-s-tonic
+  category: consumables
+  type: Potion
+  rarity: Common
+  attunement: 'No'
+  price: 12 GP
+  desc: 'Drink one dose as an action, consuming it. For 1 hour, you have advantage on Charisma (Performance)
+
+    checks. The tonic supplies confidence and energy but no tool or instrument proficiency, spellcasting,
+
+    extra action, or compelled audience response.
+
+
+    Another dose while active has no effect and cannot extend the hour. It has no printed drawback or
+
+    dependency effect.'
+  conversion_notes: 'Preserved Performance-check advantage for one hour. Specified current Charisma (Performance)
+    and excluded
+
+    unintended proficiency, actions or compulsion. No drawback is invented from the word drink.  Renamed by
+
+    function for use outside the bar; the original product name, full menu text and printed price are
+
+    preserved below. Common rarity and no attunement are assigned because the source supplies neither. The
+
+    dose is consumed on use and cannot be refilled by its effect. Track the benefit and duration manually.'
+  source_name: Djinn's Delight
+  source_price: 12 GP
+  source_ref: DnD_Notes_Organized.xlsx / Phase II - Bar!N26:S26
+  original_5e:
+    sheet: Phase II - Bar
+    range: N26:S26
+    cells:
+      N26: Djinn's Delight
+      O26: An ever-changing, prismatic drink that’s a marvel to behold, made in honor of Djinn Beats. Drinking
+        it provides the user with a vibrant energy, granting advantage on performance checks for the next hour.
+      S26: 12 GP
+- name: Camouflage Tonic
+  group: Common
+  id: mi-organized-camouflage-tonic
+  category: consumables
+  type: Potion
+  rarity: Common
+  attunement: 'No'
+  price: 6 GP
+  desc: 'Drink one dose as an action, consuming it. For 15 minutes, exposed skin subtly changes colour to match
+
+    its immediate surroundings. You have advantage on Dexterity (Stealth) checks made to hide from sight in
+    a
+
+    situation where hiding is already possible. You gain no benefit against a sense that does not depend on
+
+    sight.
+
+
+    The effect does not change your clothing or equipment, turn you Invisible, hide noise or tracks, copy a
+
+    creature’s appearance, or let you disappear while plainly observed. Another dose while active has no
+
+    effect and cannot extend the duration.'
+  conversion_notes: 'Kept fifteen-minute environmental skin camouflage. The source supplies no numerical benefit;
+    completed it
+
+    as advantage on sight-based hiding checks with ordinary hiding requirements, rather than invisibility or
+
+    a new condition. This bonus is an authored conversion, not a recovered source number.  Renamed by
+
+    function for use outside the bar; the original product name, full menu text and printed price are
+
+    preserved below. Common rarity and no attunement are assigned because the source supplies neither. The
+
+    dose is consumed on use and cannot be refilled by its effect. Track the benefit and duration manually.'
+  source_name: Chameleon Chalice
+  source_price: 6 GP
+  source_ref: DnD_Notes_Organized.xlsx / Phase II - Bar!T18:Y18
+  original_5e:
+    sheet: Phase II - Bar
+    range: T18:Y18
+    cells:
+      T18: Chameleon Chalice
+      U18: A beverage that changes color periodically. This drink lets the consumer's skin subtly change colors
+        to match their environment, providing a chameleon-like camouflage for 15 minutes.
+      Y18: 6 GP

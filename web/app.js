@@ -894,7 +894,7 @@
         chapters.push({heading:upgrades.heading,body:upgrades,renderBody:spellUpgradeProse});
         continue;
       }
-      if ((entry.source?.startsWith("magic-items/") || /(?:^|\/)tarta-/.test(entry.source || "")) && /^(?:original_|source_|conversion_notes$)/.test(key)) {
+      if (/^(?:original_|source_|conversion_notes$)/.test(key)) {
         if(/^source_/.test(key)){sourceFields[key.replace(/^source_/,"")]=item;continue;}
         const block=el("details","chapter magic-provenance");
         block.append(el("summary","",key === "original_5e" ? "Original 5e text" : label(key)),renderValue(item,3,label(key)));

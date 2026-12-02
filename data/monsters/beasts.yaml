@@ -2882,3 +2882,70 @@ entries:
     Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
     where they differ.
   source_ref: dnd spreadsheet.xlsx / creatures!A19:P19
+
+- name: Stirge
+  id: stirge
+  group: Flying vermin
+  meta: Tiny beast, unaligned
+  size: Tiny
+  type: beast
+  alignment: unaligned
+  cr: 1/8
+  ac: '14'
+  hp: '2'
+  speed: 10 ft., fly 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '4'
+    dex: '16'
+    con: '11'
+    int: '2'
+    wis: '8'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 9
+  languages: None
+  traits:
+  - name: Attached Feeding
+    description: Can remain attached to only one living creature at a time. While attached it makes no attacks;
+      at the start of its turn, deal 1d4 +3 piercing damage to that host from blood loss. This ongoing automatic
+      damage cannot be Blocked. Track blood-loss HP actually dealt; after ten in total, or when the host dies,
+      detach. It can voluntarily detach by spending 5 ft. of movement. Any creature within reach, including
+      the host, can use an action to pull it off without a check. Incapacitating the stirge ends attachment.
+      It cannot attach to a creature without blood.
+  actions:
+  - name: Blood Drain
+    description: Melee attack +5, reach 5 ft., one living creature; Block DC 13. Unblocked strike deals 1d4
+      +3 piercing and attaches the stirge. A successful Block prevents both damage and attachment.
+  block_rules: Rested Block equals DEX +3; natural armor grants no equipment Block or training. Temporary Block
+    does not stack. Attached automatic blood loss cannot be Blocked, but the initial attack can.
+  ability_score_status: sourced
+  source_system: Six-score SRD creature reference
+  source_ref: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-s#Stirge
+  original_5e:
+    name: Stirge
+    ac: 14
+    hp: 2 (1d4)
+    speed: 10 ft., fly 40 ft.
+    scores:
+    - 4
+    - 16
+    - 11
+    - 2
+    - 8
+    - 6
+    cr: 1/8
+    attack: +5; 1d4+3 piercing; attachment; subsequent blood loss; release after ten HP
+  source_completion:
+    status: Supplies the independently playable body for the name-only companion on the supplied Ranger sheet.
+    cr_status: Source rating retained provisionally.
+  conversion_notes:
+  - The supplied workbook names a Stirge companion but gives no body statistics. Core values use the official
+    Basic Rules/SRD baseline, with newly written Varis attack/Block text. Attachment requires an unblocked
+    strike. Removal, feeding limit and independent action ownership are explicit; this entry alone grants no
+    companion control or player class feature.
+  - SRD 5.1 numerical reference under CC BY 4.0; see docs/monsters.md attribution. Printed totals and source
+    challenge are retained; the current Block convention supplies DEX-based pool/check and attack+8 DC.
+  encounter_theme:
+  - Wilderness
+  - Dungeons & lairs

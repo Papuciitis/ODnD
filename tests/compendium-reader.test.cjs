@@ -451,6 +451,22 @@ test('magic item browsing filters converted rules, hides original comparisons an
   await h.route('#section=magic-items&filter=burst');assert.deepEqual(names(h),['Ember blade']);
 });
 
+test('ordinary equipment keeps source and conversion comparisons closed regardless of filename',async()=>{
+  const item={...entry('Crafted blade','swords',{type:'martial',damage:'1d8s',
+    desc:'Add one damage on an unblocked strike.',maneuvers:[{cut:'Attack.'}],
+    original_5e:{cells:{A2:'Historical product'}},conversion_notes:'A conversion decision.',
+    source_name:'Historical product',source_ref:'Notes!A2:D2'}),source:'equipment/new-crafts.yaml'};
+  const h=boot({items:[item]});await h.route('#section=items&entry=Crafted+blade&group=swords');
+  assert(h.reader.textContent.includes(item.details.desc));
+  const comparisons=h.reader.querySelectorAll('.magic-provenance');
+  assert.equal(comparisons.length,3);
+  assert(comparisons.every(node=>!node.open));
+  assert(comparisons.some(node=>node.textContent.includes('Historical product')));
+  assert(comparisons.some(node=>node.textContent.includes('A conversion decision.')));
+  const activeChapters=h.reader.querySelectorAll('.chapter').filter(node=>!node.className.includes('magic-provenance'));
+  assert(activeChapters.every(node=>!node.textContent.includes('Historical product')));
+});
+
 test('source export validates and saves the unsaved editor draft before downloading its complete collection',async()=>{
   const storage=new Map(),items=['One','Two'].map((name,index)=>({...entry(name,'Rare',{id:'item-'+index,desc:'Original converted rules.',source_name:name,original_5e:'Workbook original.'}),source:'magic-items/rare.yaml'}));
   const h=boot({'magic-items':items},'',{storage});await h.route('#section=magic-items&entry=One&group=Rare');

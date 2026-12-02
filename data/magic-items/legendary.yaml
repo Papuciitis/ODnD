@@ -1504,3 +1504,52 @@ entries:
   source_price: 15000 GP
   source_attunement: 'Yes'
   source_rarity: Legendary
+
+- name: Belt of Storm Giant Strength
+  group: Legendary
+  id: mi-organized-belt-of-storm-giant-strength
+  category: wearables
+  type: Wondrous item
+  rarity: Legendary
+  attunement: 'Yes'
+  price: 50000 GP
+  desc: 'While wearing this belt and attuned to it, your Strength score is 29 if your Strength would otherwise
+    be
+
+    lower. It does not reduce a higher Strength score. You also have resistance to lightning damage.
+
+
+    Apply the Strength score before calculating its modifier, checks, saves, carrying capacity and
+
+    Strength-based weapon statistics. The belt grants no weapon or armor training. It has no activated power
+
+    or charges. Removing it or ending attunement immediately ends both benefits; it does not permanently
+
+    change your ability score.'
+  conversion_notes: 'Kept printed Strength 29 and additional lightning resistance. Replaced the reference to
+    a standard D&D
+
+    belt with a full rule, preserving an already higher score. Strength replacement and resistance remain
+
+    manual character adjustments; magic_bonus is not used because the belt is not a weapon or armor
+
+    enhancement.  The source supplies no rarity or attunement requirement; Legendary rarity and required
+
+    attunement are assigned conversion decisions. Source price is retained. Powers, uses and conditional
+
+    benefits are resolved manually; this creates no player spell.'
+  source_name: Belt of Storm Giant Strength
+  source_price: 50000 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F4:J4
+  original_5e:
+    sheet: Items & Magic
+    range: F4:J4
+    cells:
+      F4: Belt of Storm Giant Strength
+      G4: Strength, Resistance
+      H4: While wearing this belt, your Strength score changes to 29, as per the standard Belt of Storm Giant
+        Strength in D&D. It also grants the wearer resistance to lightning damage, reflecting the storm giant's
+        affinity with the storm.
+      I4: 50000 GP
+      J4: Fashioned from the hide of a mythical storm giant, this belt crackles with barely contained energy.
+        Runes of power are etched along its length, glowing faintly with a blue light.

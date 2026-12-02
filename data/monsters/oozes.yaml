@@ -838,3 +838,215 @@ entries:
   casting_ability: WIS
   spell_attack: '+5'
   spell_save_dc: '13'
+
+- name: Slimebloom Horror
+  group: Oozes
+  id: docx-slimebloom-horror
+  meta: Large ooze, unaligned
+  size: Large
+  type: ooze
+  alignment: unaligned
+  cr: '7'
+  xp: 2,900
+  ac: '10'
+  hp: 115 (10d10 + 60)
+  speed: 20 ft., climb 20 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '17'
+    dex: '8'
+    con: '22'
+    int: '3'
+    wis: '10'
+    cha: '1'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  source_system: Six-score homebrew/reference / Sewers Combat.docx
+  source_ref: 'Sewers Combat.docx / Name: Slimebloom Horror'
+  source_document:
+    kind: Full numerical document profile
+    original_name: Slimebloom Horror
+    document: Sewers Combat.docx
+    section: 'Name: Slimebloom Horror'
+    note: The supplied DOCX contains the source statistics and rules. Authored conversion completions are identified
+      separately from the recovered source facts.
+  source_ability_scores:
+    method: Exact six scores printed in the supplied document
+    scores:
+      str: '17'
+      dex: '8'
+      con: '22'
+      int: '3'
+      wis: '10'
+      cha: '1'
+    note: Current modifiers are derived from the exact printed scores. Conflicting printed modifier labels
+      do not change those scores.
+  original_5e:
+    source_system: Six-score homebrew/reference / Sewers Combat.docx
+    document: Sewers Combat.docx
+    section: 'Name: Slimebloom Horror'
+    text: 'Name: Slimebloom Horror
+
+
+      Description: The Slimebloom Horror is a grotesque amalgamation of plant life and oozing sludge, birthed
+      from the toxic effluence and unnatural magic pervading the sewers. It resembles a large, misshapen flower
+      or fungus, with writhing vines and tendrils made of semi-solid ooze. Its core is a pulsating mass of
+      bioluminescent sludge, emitting a sickly glow. The creature can ooze through tight spaces and secretes
+      a toxic mucus that corrodes metal and flesh alike. The air around it is thick with spores that induce
+      hallucinations and sickness in those who inhale them.
+
+
+      Size: Large Ooze
+
+      Armor Class: 10
+
+      Hit Points: 115 (10d10 + 60) (160 max HP)
+
+      Speed: 20 ft., climb 20 ft.
+
+      STR: 17 (+3)DEX: 8 (-1)CON: 22 (+6)INT: 3 (-4)WIS: 10 (+0)CHA: 1 (-5)
+
+      Skills: Stealth +2
+
+      Damage Resistances: Acid, Bludgeoning, Piercing, and Slashing from Nonmagical Attacks
+
+      Condition Immunities: Blinded, Charmed, Deafened, Exhaustion, Frightened, Prone
+
+      Senses: Blindsight 60 ft. (blind beyond this radius), passive Perception 10
+
+      Languages: —
+
+      Challenge: 7 (2,900 XP)
+
+
+      Abilities:
+
+      Amorphous: The Slimebloom Horror can move through a space as narrow as 1 inch wide without squeezing.
+
+      Acidic Body: Any creature that touches the Slimebloom Horror or hits it with a melee attack while within
+      5 feet of it takes 5 (1d10) acid damage.
+
+      Infectious Spores: The Slimebloom Horror can release spores in a 15-foot radius. Any creature in the
+      area must succeed on a DC 16 Constitution saving throw or become poisoned for 1 minute. While poisoned
+      in this way, the creature is hallucinating and has disadvantage on attack rolls and ability checks.
+
+      Actions:
+
+      Multiattack: The Slimebloom Horror makes two pseudopod attacks or 1 Acid Splash attack.
+
+      Pseudopod: Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 14 (2d10 + 3) bludgeoning damage
+      plus 9 (2d8) acid damage.
+
+      Engulf: The Slimebloom Horror moves up to its speed. While doing so, it can enter Large or smaller creatures''
+      spaces. Whenever the Horror enters a creature''s space, the creature must make a DC 16 Dexterity saving
+      throw. On a failed save, the creature is engulfed; it is restrained, has disadvantage on Strength and
+      Dexterity saving throws, and takes 21 (6d6) acid damage at the start of each of the Horror''s turns.
+      An engulfed creature can try to escape by taking an action to make a DC 16 Strength check.
+
+      Acid Splash: Ranged Attack: +2 to hit, reach 60 ft., One creature within range or two creatures within
+      range that are within 5 feet of each other. A target must succeed on a DC 16 Dexterity saving throw or
+      take 2d6 acid damage.
+
+      Behavior: The Slimebloom Horror is not particularly intelligent but is driven by instinctive hunger and
+      territorial aggression. It tends to stay still, camouflaging itself among other sewer vegetation until
+      prey comes within reach.'
+  source_completion:
+    fields:
+    - current Block and condition conversion
+    - explicit action timing, save outcomes, duration and recovery
+    - spore action/recharge/repeat saves and affected physiology
+    - engulf capacity, success spaces, extraction and release
+    - Acid Splash contradictory attack/save resolution
+    - once-per-turn contact damage limit and missing alignment
+    basis: Supplied document plus current Varis combat/condition/rest rules. Explicit additions and limits
+      below are authored conversions, not recovered source facts.
+    cr_status: Printed source CR retained; encounter difficulty after conversion is unassessed
+  block_rules: Rested Block is max(0, Dexterity modifier), with the printed Dexterity check bonus. No worn
+    equipment or armor training is inferred. Expended Block returns after a rest. Temporary Block is spent
+    first, never stacks, and keeps the larger grant. A successful Block negates the strike damage and every
+    rider requiring an unblocked strike.
+  conversion_notes:
+  - Uses current Varis Block and named conditions. Natural armor does not grant equipment training or extra
+    Block. Ordinary attack Block DC is printed attack bonus + 8. Attack damage and attached strike effects
+    require an unblocked strike; automatic and saving-throw-only effects cannot be Blocked.
+  - Printed AC, HP total, speed, attack modifiers and six ability scores are fixed source statistics. Source
+    CR is retained as an encounter reference and has not been recalculated for Varis. Source arithmetic conflicts
+    are preserved in original_5e and explained here rather than silently changing the creature.
+  - Daily uses recover after 24 hours. A short rest takes one day and a long rest one week by default. Recharge
+    X-Y rolls 1d6 at the start of its turn while expended and also recovers after a short or long rest.
+  - Legacy frightened uses current Afraid; reapplying the same named fear power refreshes its duration without
+    creating a separate fear instance. Legacy restrained uses Pinned with any printed specific penalties. Legacy
+    exhaustion immunity uses Fatigue immunity; thunder damage uses sonic. No global condition, player spell,
+    ancestry or class feature is added.
+  - The source assigns Infectious Spores no action cost, recharge or repeat save. It becomes a separate action
+    with recharge 5-6, one-minute duration and end-turn saves. Poisoned retains current save/check disadvantage,
+    while Weakened supplies the source attack disadvantage. Hallucinations remain descriptive rather than adding
+    an undefined table or extra action loss.
+  - Engulf keeps source DC 16, Large-or-smaller eligibility and 6d6 start-of-horror-turn acid. Current Pinned
+    and explicit save disadvantage replace legacy restrained. Capacity, successful-save movement, allied extraction,
+    accessible gaps and release on Incapacitation/death complete missing procedures.
+  - Acid Splash prints both +2 to hit and a DC 16 Dexterity save. Use the complete printed save/DC/damage/target
+    rule; omit the contradictory attack roll. The unused +2 remains in original_5e.
+  - Acidic Body contact damage is limited to once per turn per touching creature to prevent repeated-touch
+    or multiple-aura multiplication. Its trigger remains a hit within 5 ft., including a hit the horror subsequently
+    Blocks.
+  - No alignment was supplied; unaligned is a completion. No extra plant type, metal-destruction rule or automatic
+    ambush benefit is inferred from the source flavor.
+  replacement_sources:
+  - name: Current monster conversion conventions
+    description: docs/monsters.md / Conversion conventions
+  - name: Block and checks
+    description: data/draft-reference/combat.yaml / Block; Making a block check
+  - name: Current conditions and recovery
+    description: data/conditions.yaml; data/draft-reference/progression.yaml / Rest, long rest, and rest dice
+  hp_max_variant: 160
+  skills: Stealth +2
+  damage_resistances: acid; bludgeoning, piercing and slashing from nonmagical attacks
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Shaken, Afraid, Terrified, Prone
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 10
+  languages: —
+  traits:
+  - name: Amorphous
+    description: Can move through a gap as narrow as 1 inch without squeezing. It cannot carry an engulfed
+      creature through a gap that creature could not fit through.
+  - name: Acidic Body
+    description: A creature touching the horror, or hitting it with a melee attack while within 5 ft., takes
+      1d10 acid damage after that contact or attack is resolved. This contact damage cannot be Blocked and
+      can affect a particular creature only once per turn, regardless of the number of touches, attacks or
+      horrors involved. A reach weapon used from more than 5 ft. away does not trigger it.
+  actions:
+  - name: Multiattack
+    description: Make two Pseudopod attacks, or use Acid Splash once. Infectious Spores and Engulf each require
+      their own action and cannot replace a single Pseudopod in this action.
+  - name: Pseudopod
+    description: 'Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 2d10 +
+      3 bludgeoning plus 2d8 acid damage.'
+  - name: Infectious Spores (recharge 5-6)
+    description: 'Other breathing creatures within 15 ft. make a DC 16 Constitution save. Failure: Poisoned
+      and Weakened for 1 minute; success: no effect. An affected creature repeats the save at the end of each
+      of its turns, ending both conditions from these spores on success. A creature immune to poison or Poisoned
+      is unaffected. Repeated exposure refreshes the duration rather than stacking penalties. This saving-throw-only
+      effect cannot be Blocked.'
+  - name: Engulf
+    description: As an action, move up to its speed and enter spaces of Large or smaller creatures. A creature
+      whose space it enters makes one DC 16 Dexterity save per use. On success it chooses an unoccupied space
+      within 5 ft. of the horror outside its path and is not engulfed; if no such space exists, it remains
+      in place and the horror cannot enter its space with this use. On failure it is engulfed, Pinned, and
+      has disadvantage on Strength and Dexterity saves while inside. It takes 6d6 acid damage at the start
+      of each of the horror's turns; this damage cannot be Blocked. The horror holds at most one Large creature,
+      or two Medium or smaller creatures. It cannot enter a creature's space when full. Contained creatures
+      move with it. An engulfed creature, or an adjacent ally able to pull it free, can spend an action and
+      pass a DC 16 Strength check to place it in an unoccupied space within 5 ft., ending these engulf effects.
+      If the horror is Incapacitated or dies, all occupants are released into the nearest unoccupied spaces.
+      A creature inside can attack the horror and is not granted cover or immunity to outside effects by this
+      feature.
+  - name: Acid Splash
+    description: 'Choose one creature within 60 ft., or two creatures within 60 ft. that are within 5 ft. of
+      one another. Each target makes a DC 16 Dexterity save. Failure: 2d6 acid damage; success: no damage.
+      This is one action and a saving-throw-only effect; make no attack roll and it cannot be Blocked.'
+  description: A flowerlike mass of sewer vegetation and luminous sludge, with ooze tendrils, corrosive mucus
+    and hallucinatory spores. It ambushes prey while camouflaged among sewer growth; this description supplies
+    no unprinted automatic hiding or surprise bonus.
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings

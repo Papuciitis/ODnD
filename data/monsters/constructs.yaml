@@ -2620,3 +2620,153 @@ entries:
     \ half damage, it instead takes no damage if it succeeds on the saving throw, and only half damage if it\
     \ fails.\nCreator Link: The homunculus has a telepathic link with its creator as long as they are on the\
     \ same plane of existence. Through this link, the creator can issue commands to the homunculus."
+
+- name: Clockwork Kobold Ranger
+  id: clockwork-kobold-ranger
+  group: Clockwork scouts
+  meta: Small construct (kobold-shaped), any alignment
+  size: Small
+  type: construct
+  alignment: any alignment
+  cr: '4'
+  ac: '14'
+  hp: '60'
+  speed: 30 ft., fly 30 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '6'
+    dex: '18'
+    con: '9'
+    int: '6'
+    wis: '13'
+    cha: '11'
+  proficiency_bonus: '+3'
+  saving_throws: STR +1, DEX +7
+  skills: Animal Handling +4, Investigation +1, Nature +1
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Common, Draconic
+  damage_immunities: poison, psychic
+  damage_resistances: bludgeoning from nonmagical attacks
+  equipment: Hand crossbow; dagger; javelins; Searing Lantern
+  traits:
+  - name: Pack Tactics
+    description: Has advantage on an attack against a creature if a conscious ally is within 5 ft. of the target.
+  - name: Sunlight Sensitivity
+    description: In direct sunlight, attack rolls and sight-based Perception checks have disadvantage.
+  - name: Evasion (1/24h)
+    description: When a DEX save normally permits half damage, spend this use after rolling to take no damage
+      on a success or half on a failure. No Block check is made; this is not general immunity to areas.
+  - name: Beast Companion
+    description: May begin an encounter with one already-bonded Stirge, using its independent canonical statblock.
+      It takes its turn immediately after the ranger. A bonus-action command permits it to use its own action
+      to attack or perform another simple task; otherwise it follows and defends itself. A command never grants
+      an extra turn or duplicates an action. This trait creates no animal, grants no free replacement after
+      death and does not require the ranger to have a companion in every encounter.
+  actions:
+  - name: Multiattack
+    description: Make two weapon attacks. Loading and ammunition still apply; neither Lantern Splash nor Distracting
+      Cower can replace an attack.
+  - name: Hand Crossbow
+    description: Ranged attack +9, range 30/60 ft., one target; Block DC 17. Unblocked strike deals 1d6 +4
+      piercing. Uses current Hand crossbow Reload II and a free loading hand. Source accuracy and oversized
+      1d6 damage remain fixed; printed 30/120 range is retained only as original evidence. Multiattack does
+      not bypass Reload; loaded spare weapons or paid reload actions are required for repeated shots.
+  - name: Dagger
+    description: Melee or thrown attack +7, reach 5 ft. or range 20/40 ft., one target; Block DC 15. Unblocked
+      strike deals 1d4 +4 piercing. A thrown dagger leaves its hand and must be retrieved or replaced to throw
+      again.
+  - name: Javelin
+    description: Melee or thrown attack +7, reach 5 ft. or range 30/60 ft., one target; Block DC 15. Unblocked
+      strike deals 1d6 +4 piercing. Its DEX-based accuracy/damage are fixed creature exceptions; thrown weapons
+      must be retrieved or replaced. Source attack/damage are retained, range is a documented completion.
+  - name: Lantern Splash (Recharge 5-6)
+    description: 'Use the carried Searing Lantern as an action: a 15-ft. cone, DC 13 DEX save, 4d6 fire damage
+      on failure or half on success. This save-only area cannot be Blocked. Recharge belongs to the physical
+      item, rolled once at the start of its holder''s turn while expended, at most once per round; handing
+      it off grants no extra roll. Losing the lantern removes this action.'
+  - name: Distracting Cower (1/24h)
+    description: Distract visible enemies within 10 ft. that can see the ranger. Until the end of its next
+      turn, allies other than the ranger have advantage on attacks against those enemies. This is a tactical
+      distraction, not magical Compulsion, and grants no free attacks or turns.
+  bonus_actions:
+  - name: Command Companion
+    description: Give the already-bonded Stirge one simple command as described in Beast Companion; it acts
+      on its own turn.
+  summons:
+  - monster: Stirge
+    label: Optional beast companion
+    notes: An existing trained companion, not created or summoned by reading this profile; see Beast Companion
+      for commands.
+  block_rules: Rested Block equals DEX +4; fixed AC and construct body grant no equipment Block or armor training.
+    Temporary Block is spent first and does not stack; saving-throw-only damage cannot be Blocked.
+  ability_score_status: sourced
+  source_system: Six-score character-sheet reference
+  conversion_notes:
+  - Printed AC 14, maximum HP 60, walking/flying speeds, six scores, poison/psychic immunity and nonmagical
+    bludgeoning resistance are retained. A Small kobold-shaped construct is an explicit generic-body completion;
+    the sheet only says Kobold-ish and does not establish a player ancestry.
+  - Crossbow +9/1d6+4, dagger +7/1d4+4, javelin +7/1d6+4 and lantern DC13/4d6/15-ft./recharge5-6 are retained.
+    Native hand-crossbow range and Reload II take priority. Archery is already included in +9 and is not added
+    again. Extra Attack becomes two attacks without a free Reload. Other name-only traits gain finite local
+    procedures; no Ranger subclass, Kobold race or Construct player immunity is added.
+  - Spell names and Beast Master references are historical character-build evidence. Only the supported independent
+    companion option is used in this simple scout profile; player spell slots are not imported.
+  source_ref: Vienuma GSheet v1.4 kopija.xlsx / v1.4!C12:AL64
+  source_original:
+    file_sha256: c0d832216efccc68d4ed0c58eed46bdfe61b669d101f37a9f0055d96bb495528
+    v1.4:
+      T5: Ranger
+      AL6: '6.0'
+      T7: Kobold-ish
+      R12: '14'
+      U16: '60.0'
+      Z12: '30.0'
+      C15: '6.0'
+      C20: '18.0'
+      C25: '9.0'
+      C30: '6.0'
+      C35: '13.0'
+      C40: '11.0'
+      R32: Hand Crossbow
+      Y32: '9'
+      AC32: 1d6+4 Piercing
+      R33: Dagger
+      Y33: '7'
+      AC33: 1d4+4 Piercing
+      R34: Javelin
+      Y34: '7'
+      AC34: 1d6+4 Piercing
+      R35: Lantern Splash (5-6)
+      Y35: DC 13 DEX
+      AC35: 4d6 fire
+      C53: 'Damage immunities: poison, psychic'
+      C54: 'Damage resistances: bludgeoning from nonmagical'
+      Z45: Fighting Style - Archery
+      Z46: Favored Enemy - Fiend
+      Z47: Beast Master Conclave
+      Z48: Companion - Stirge
+      Z49: Pack Tactics
+      Z50: Darkvision 60 ft
+      Z51: Grovel, Cower and Beg
+      Z52: Sunlight Sensitivity
+      Z53: Natural Explorer - Desert
+      Z54: Natural Explorer - Grassland
+      Z55: Extra Attack
+      AH45: Flight 30 ft
+      AH46: Evasion (1x)
+      J60: Unlimited Lantern
+      J61: 'You can as action open its '
+      J62: miner’s lantern and splashes
+      J63: ' burning oil in a 15-foot cone.'
+      J64: Recharges on 5-6
+    formula_reading: 'Stored numeric values/formulas were read without evaluating or repairing the many unrelated
+      #REF! cells.'
+  source_completion:
+    status: Source-backed generic creature with explicit fixed-resource and body completions.
+    cr_status: Provisional Varis estimate.
+    fields:
+    - Construct body, size, languages, trait actions/recovery, companion command procedure, current crossbow
+      handling
+  encounter_theme:
+  - Magic & artifice
+  - Wilderness

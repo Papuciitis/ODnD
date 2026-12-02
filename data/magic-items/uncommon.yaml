@@ -1673,3 +1673,286 @@ entries:
     a dreamy state. The world seems to slow down, and they become more relaxed, gaining temporary resistance
     to psychic damage for 1 hour. However, they also suffer disadvantage on Dexterity and Wisdom saving throws
     for the duration. Cost: 30 gold.'
+
+- name: Vest of Many Pockets
+  group: Uncommon
+  id: mi-organized-vest-of-many-pockets
+  category: wearables
+  type: Wondrous item
+  rarity: Uncommon
+  attunement: 'No'
+  price: 2500 GP
+  desc: 'This vest has ten separate extradimensional pockets. Each can hold nonliving objects with a combined
+
+    weight of at most 2 pounds, and each individual object must fit within 6 inches in every dimension. Total
+
+    capacity is 20 pounds. Stored contents do not add to the vest’s carried weight. A pocket refuses a living
+
+    creature or another extradimensional container; attempting to insert one creates no portal or destructive
+
+    reaction.
+
+
+    Use an action while wearing the vest to stow or retrieve one object. Once every 24 hours, you can instead
+
+    retrieve one stored object as a bonus action. The pockets preserve no air supply and do not stop time or
+
+    otherwise change the contents. If the vest is destroyed, all contents fall harmlessly into its space.
+
+    Turning it inside out similarly empties all ten pockets and does not destroy them.
+
+
+    This is distinct from Dress of Many Pockets: this vest has ten extradimensional pockets and a daily fast
+
+    retrieval; the dress has six hidden pockets that retain their contents’ weight. Their capacities are not
+
+    added to one another or transferred between garments.'
+  conversion_notes: 'Kept ten pockets, 2-pound and six-inch limits, and once-per-day bonus-action retrieval.
+    Completed
+
+    ambiguous bag-of-holding shorthand by making each pocket’s total capacity 2 pounds and its size limit six
+
+    inches in every dimension; supplied ordinary action retrieval, weight, destruction and safe container
+
+    rules. It does not overwrite existing Dress of Many Pockets or reuse that item’s identity.  The source
+
+    supplies no rarity or attunement requirement; Uncommon rarity and no attunement are assigned conversion
+
+    decisions. Source price is retained. Powers, uses and conditional benefits are resolved manually; this
+
+    creates no player spell.'
+  source_name: Vest of Many Pockets
+  source_price: 2500 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F9:J9
+  original_5e:
+    sheet: Items & Magic
+    range: F9:J9
+    cells:
+      F9: Vest of Many Pockets
+      G9: Storage, Utility
+      H9: The vest has 10 pockets that each operate as a small bag of holding, capable of storing items not
+        exceeding 2 pounds in weight and 6 inches in length. Once per day, the wearer can retrieve any one
+        item from the vest as a bonus action.
+      I9: 2500 GP
+      J9: This vest seems ordinary at first glance, but a closer look reveals it to be lined with pockets that
+        are much deeper than they appear.
+- name: Shadow Dancer's Dress
+  group: Uncommon
+  id: mi-organized-shadow-dancer-s-dress
+  category: wearables
+  type: Wondrous item
+  rarity: Uncommon
+  attunement: 'Yes'
+  price: 2650 GP
+  desc: 'While wearing this dress, you have advantage on Dexterity (Stealth) checks in dim light or darkness.
+    You
+
+    must still have a circumstance in which hiding is possible; noise and tracks remain detectable.
+
+
+    Once per long rest, use a bonus action to become Invisible for 1 minute. Your worn and carried equipment
+
+    is also invisible while it remains on you. The effect ends immediately when you attack, cast a spell,
+
+    take any damage, remove the dress or end attunement. This power does not require concentration and grants
+
+    no resistance or ability to pass through objects.
+
+
+    The dress remains separate from Cloak of Whispering Shadows: its invisibility has a shorter fixed
+
+    duration and ends on damage, but it does not require concentration. Wearing both grants no additional
+
+    advantage on the same Stealth check.'
+  conversion_notes: 'Preserved printed low-light Stealth advantage, one-minute invisibility, once-per-long-rest
+    recovery, and
+
+    attack/spell/damage ending conditions. Supplied bonus-action activation and explicitly chose no
+
+    concentration to retain a meaningful variant beside Cloak of Whispering Shadows. Used current Invisible
+
+    and no external spell.  The source supplies no rarity or attunement requirement; Uncommon rarity and
+
+    required attunement are assigned conversion decisions. Source price is retained. Powers, uses and
+
+    conditional benefits are resolved manually; this creates no player spell.'
+  source_name: Shadow Dancer's Dress
+  source_price: 2650 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F12:J12
+  original_5e:
+    sheet: Items & Magic
+    range: F12:J12
+    cells:
+      F12: Shadow Dancer's Dress
+      G12: Stealth, Invisibility
+      H12: While wearing this dress, the character gains advantage on Stealth checks in low light or darkness.
+        Additionally, once per long rest, the wearer can activate the dress to become completely invisible
+        for 1 minute or until they attack, cast a spell, or take damage.
+      I12: 2650 GP
+      J12: Crafted from a rare fabric that shimmers with hues of midnight blue and deep purple, this dress
+        seems to flicker and blend with the shadows. Tailored to fit perfectly, it doesn't restrict movement,
+        allowing for graceful, silent steps.
+- name: Stormforged Warhammer
+  group: Uncommon
+  id: mi-organized-stormforged-warhammer
+  category: weapons
+  type: Weapon
+  rarity: Uncommon
+  attunement: 'No'
+  price: 1500 gp
+  base_item: war hammer
+  magic_bonus: 0
+  desc: 'Use the current war hammer profile, including its training, properties and maneuvers. This is a magical
+
+    weapon with no numerical enhancement bonus.
+
+
+    When its attack roll is a natural 20 and the strike is not successfully Blocked, add 1d6 lightning damage
+
+    to that attack after determining normal critical damage. Do not double this additional die again for the
+
+    same critical hit. It is part of the same blockable attack, not a separate attack or area effect.
+
+
+    While you willingly hold the hammer, it cannot be disarmed or knocked out of your grip by nonmagical
+
+    force. You can release it normally. A magical effect that specifically removes your grasp, a forced
+
+    transformation that cannot hold it, or becoming unable to hold objects can separate it from you; it does
+
+    not remain attached to an unconscious or dead bearer by itself.'
+  conversion_notes: 'Preserved natural-20 1d6 lightning and resistance to being knocked from the wielder’s
+    grip except by
+
+    magic. Selected current war hammer and made the rider an unblocked-strike effect after normal critical
+
+    arithmetic. Classified this static-infused, grip-binding design as magical, unlike the eight mundane
+
+    Anvil designs. Uncommon rarity and no attunement are assigned; the source supplies neither. No
+
+    enhancement bonus is invented. Source price is retained; conditional rider and grip protection are
+
+    manual.'
+  source_name: Stormforged Warhammer
+  source_price: 1500 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L10:P10
+  original_5e:
+    sheet: Items & Magic
+    range: L10:P10
+    cells:
+      L10: Stormforged Warhammer
+      M10: ''
+      N10: ' On a natural 20, the hammer sparks with residual energy, dealing an additional 1d6 lightning damage.
+
+        Extra: Cannot be knocked from the wielder’s grip (unless by magic).'
+      O10: 1500 gp
+      P10: Crafted in a thunderstorm, infused with metals that hum with static electricity.
+- name: Polyglot Elixir
+  group: Uncommon
+  id: mi-organized-polyglot-elixir
+  category: consumables
+  type: Potion
+  rarity: Uncommon
+  attunement: 'No'
+  price: 10 GP
+  desc: 'Drink one dose as an action, consuming it. For 1 hour, you can understand and speak all spoken or
+    signed
+
+    languages used by creatures you can perceive. Your speech or signing can be understood by a creature that
+
+    knows a language and can perceive the method you use. This grants language comprehension and expression,
+
+    not telepathy, long-distance hearing, mind reading, literacy in unknown scripts, or the ability to supply
+
+    secret command words you do not know.
+
+
+    It does not decipher codes, reveal meaning deliberately concealed by a cipher, or let a creature without
+
+    any language understand you. You can voice unfamiliar speech but do not copy another creature’s identity
+
+    or voice. Another dose while active has no effect and cannot extend the hour.'
+  conversion_notes: 'Preserved understanding and speaking all languages for one hour. Completed scope as perceivable
+    creature
+
+    languages and excluded unrelated telepathy, codes and secret knowledge. Added consumed-dose action and
+
+    non-stacking duration; no external language spell is imported.  Renamed by function for use outside the
+
+    bar; the original product name, full menu text and printed price are preserved below. Uncommon rarity and
+
+    no attunement are assigned because the source supplies neither. The dose is consumed on use and cannot
+    be
+
+    refilled by its effect. Track the benefit and duration manually.'
+  source_name: Tongue of the Sphinx
+  source_price: 10 GP
+  source_ref: DnD_Notes_Organized.xlsx / Phase II - Bar!H26:M26
+  original_5e:
+    sheet: Phase II - Bar
+    range: H26:M26
+    cells:
+      H26: Tongue of the Sphinx
+      I26: A mysterious, dark purple beverage that seems to change color depending on how the light hits it.
+        Drinking it allows the consumer to understand and speak all languages for 1 hour.
+      M26: 10 GP
+- name: Quickening Draught
+  group: Uncommon
+  id: mi-organized-quickening-draught
+  category: consumables
+  type: Potion
+  rarity: Uncommon
+  attunement: 'No'
+  price: 15 GP
+  desc: 'Drink one dose as an action, consuming it. For 1 hour, you have advantage on initiative rolls. Apply
+    it
+
+    when initiative is rolled during that hour; it does not reroll or change an initiative roll already made.
+
+
+    The draught grants no extra turn, action, reaction, movement or ability-score increase. Another dose
+
+    while active has no effect and cannot extend the hour.'
+  conversion_notes: 'Preserved advantage on initiative rolls for one hour. Added a consumed-dose action, excluded
+    retroactive
+
+    initiative changes and extra-turn interpretations, and kept all tracking manual.  Renamed by function for
+
+    use outside the bar; the original product name, full menu text and printed price are preserved below.
+
+    Uncommon rarity and no attunement are assigned because the source supplies neither. The dose is consumed
+
+    on use and cannot be refilled by its effect. Track the benefit and duration manually.'
+  source_name: Whimsprocket Whirlwind
+  source_price: 15 GP
+  source_ref: DnD_Notes_Organized.xlsx / Phase II - Bar!T26:Y26
+  original_5e:
+    sheet: Phase II - Bar
+    range: T26:Y26
+    cells:
+      T26: Whimsprocket Whirlwind
+      U26: The Whimsprocket Whirlwind is the special drink served by the homunculi. This elaborate cocktail
+        comes in a large snifter glass and has a captivating stormy effect—silver and blue liquid swirls around
+        with tiny electric sparkles occasionally flashing across the surface. It's quite the spectacle to behold.
+        After drinking it, a consumer is filled with a surge of energy, granting them advantage on initiative
+        rolls for the next hour.
+      Y26: 15 GP
+- name: Wand of Healing
+  group: Uncommon
+  id: mi-healing-wand
+  category: spellcasting
+  type: Wand
+  rarity: Uncommon
+  attunement: 'No'
+  price: 1250 GP
+  desc: This wand has ten charges. As an action while holding it, spend one charge to restore 1d8 +4 HP to
+    one creature you can see within 20 ft. Apply normal healing rules; it grants no rest dice, Fatigue recovery
+    or resurrection. The wand regains 1d6 spent charges at dawn, up to ten. All wielders use the same physical
+    wand's charges; changing hands does not recharge it.
+  source_name: Wand of healing
+  source_price: Not supplied
+  source_ref: dnd-character-sheet-cleric.xlsx / Inventory, Spells!B30; repeated in the Bard copy
+  conversion_notes: Preserved printed 1d8+4 healing, ten charges and 20-ft. range. One-charge action use, dawn
+    recharge, Uncommon rarity, no attunement and 1250-GP price are authored completions. The repeated inventory
+    entry is one item design, not two copies supplied by this definition. Charges and healing remain manual.
+  original_5e: Wand of healing (1d8+4 healing) (10 charges) 20 feet range

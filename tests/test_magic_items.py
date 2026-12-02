@@ -1,10 +1,12 @@
 """Guard the full workbook conversion against dropped rows and broken gear links."""
 
 from pathlib import Path
+from collections import Counter
 import importlib.util
 import json
 import re
 import unittest
+import yaml
 
 from compiler import compile_data
 
@@ -19,6 +21,19 @@ class MagicItemTests(unittest.TestCase):
         cls.sections = {section["key"]: section for section in compile_data(ROOT / "data")}
         cls.items = cls.sections["magic-items"]["entries"]
         cls.source = json.loads((ROOT / "data/magic-items/source/workbook.json").read_text(encoding="utf-8"))
+
+    def test_catalog_covers_every_authored_item_without_a_fixed_total(self):
+        authored = Counter()
+        for path in sorted((ROOT / "data/magic-items").glob("*.yaml")):
+            document = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
+            if document.get("section") != "magic-items":
+                continue
+            source = path.relative_to(ROOT / "data").as_posix()
+            authored.update((source, entry.get("group", document.get("group", "")).strip(),
+                             entry["name"].strip())
+                            for entry in document["entries"])
+        self.assertEqual(Counter((entry["source"], entry["group"], entry["name"])
+                                 for entry in self.items), authored)
 
     def test_every_workbook_item_has_one_conversion_and_verbatim_provenance(self):
         by_id = {entry["details"].get("id"): entry for entry in self.items}

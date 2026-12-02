@@ -2148,3 +2148,557 @@ entries:
     them to pass through small obstacles or thin walls as if they were a ghost. After the effect ends, they
     experience painful corporeal snapback, taking 2d6 psychic damage. Ethereal Essence is sold by a figure
     known only as the "Masked Specter," an individual wearing a mirror mask. Cost: 100 gold.'
+
+- name: Spider Pendant
+  group: Rare
+  id: mi-organized-loom-of-the-arachne-pendant
+  category: wearables
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'Yes'
+  price: 6000 GP
+  desc: 'While wearing this pendant, use an action to summon one Juvenile Monstrous Spider in an unoccupied
+    space
+
+    you can see within 10 feet. Use its canonical Large-beast profile, including AC, HP, Block, attacks,
+
+    senses and movement. It is friendly to you and your companions and understands your spoken commands
+
+    through the pendant.
+
+
+    The spider shares your initiative and takes its turn immediately after yours. On each of your turns you
+
+    may give it a brief spoken command without spending an action. Without a command it avoids obvious danger
+
+    and defends itself, but does not choose new targets to attack. It cannot grant you extra actions. It
+
+    vanishes after 1 hour, when it reaches 0 HP, when you end your attunement, or when you dismiss it as a
+
+    bonus action. Its body, equipment and harvested material leave no permanent remains.
+
+
+    The pendant has one use. After spending it, it regains that use only when you finish a long rest while
+
+    attuned to it and at least one dawn has passed since the use. Ending or transferring attunement does not
+
+    restore a spent use. You can have only one spider from this named item active; another summoning by you
+
+    dismisses the previous one.'
+  conversion_notes: 'Selected existing Juvenile Monstrous Spider (Large, CR 2; stable source ID
+
+    converted-juvenile-monstrous-spider) as the unspecified giant spider. No creature is duplicated and the
+
+    item is not a spell. Added placement, initiative, command, disappearance, remains and active-limit rules.
+
+    The source conflicts between once per long rest and next dawn; both recharge conditions must be satisfied
+
+    instead of treating dawn as an additional use.  The source supplies no rarity or attunement requirement;
+
+    Rare rarity and required attunement are assigned conversion decisions. Source price is retained. Powers,
+
+    uses and conditional benefits are resolved manually; this creates no player spell. Generic display name
+    replaces the original product/owner name; exact source naming remains in provenance.'
+  source_name: Loom of the Arachne Pendant
+  source_price: 6000 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F2:J2
+  original_5e:
+    sheet: Items & Magic
+    range: F2:J2
+    cells:
+      F2: Loom of the Arachne Pendant
+      G2: Summon
+      H2: The wearer can summon a giant spider ally once per long rest. The spider obeys the commands of the
+        wearer and fights alongside them for up to 1 hour before disappearing. The spider cannot be summoned
+        again until the next dawn.
+      I2: 6000 GP
+      J2: This finely crafted silver necklace features a pendant in the shape of a spider, its eyes glinting
+        with tiny rubies. The craftsmanship is exquisite, with each leg of the spider articulated to move subtly
+        with the wearer.
+  summons:
+  - monster: Juvenile Monstrous Spider
+    notes: 'Item summon: use the canonical standalone profile. Shares the wearer’s initiative and acts immediately
+      afterward; obeys the command, duration and recharge rules printed on the pendant.'
+- name: Chameleon Gown
+  group: Rare
+  id: mi-organized-chameleon-gown
+  category: wearables
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'Yes'
+  price: 7500 GP
+  desc: 'While wearing the gown, use a bonus action to change its visible colour, cut and decorative style.
+    It
+
+    remains the same physical garment, fits only its actual wearer and provides no additional AC, movement,
+
+    storage or material value.
+
+
+    Once every 24 hours, use an action to place an illusion over yourself and your worn or carried equipment.
+
+    You may appear up to 1 foot taller or shorter and alter apparent build, clothing and facial features, but
+
+    must retain the same basic arrangement of limbs. The illusion does not change your body, voice,
+
+    statistics or equipment functions. A creature that touches a mismatched feature notices the mismatch; a
+
+    creature that spends an action examining you can identify the illusion with a DC 14 Intelligence
+
+    (Investigation) check.
+
+
+    The disguise lasts until you remove the gown, end your attunement, dismiss it as a bonus action, or it
+    is
+
+    dispelled by an effect that can end magical illusions. Only one disguise from this gown can exist at a
+
+    time. Activating a new disguise replaces the old one; an unused daily use cannot be stored.'
+  conversion_notes: 'Replaced external Disguise Self with a complete visual illusion, fixed detection DC, action
+    costs and
+
+    physical limits. Preserved at-will garment styling, one disguise use per day and the source’s
+
+    removal/dispelling end conditions. Daily recovery is 24 hours under current item conventions, not a short
+
+    or long rest.  The source supplies no rarity or attunement requirement; Rare rarity and required
+
+    attunement are assigned conversion decisions. Source price is retained. Powers, uses and conditional
+
+    benefits are resolved manually; this creates no player spell.'
+  source_name: Chameleon Gown
+  source_price: 7500 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F3:J3
+  original_5e:
+    sheet: Items & Magic
+    range: F3:J3
+    cells:
+      F3: Chameleon Gown
+      G3: Disguise
+      H3: The wearer can change the color and style of the dress at will. Once per day, the wearer can use
+        the gown to cast disguise self without expending a spell slot. The magical disguise lasts until the
+        gown is removed or the spell is dispelled.
+      I3: 7500 GP
+      J3: This enchanting dress is made from a magical fabric that flows and shimmers, changing colors with
+        the wearer's mood or surroundings. The gown can also alter its shape and style to fit the wearer’s
+        desires.
+- name: Elemental Summoning Band
+  group: Rare
+  id: mi-organized-vortex-hairtie
+  category: wearables
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'Yes'
+  price: 8000 GP
+  desc: 'While wearing this band, use an action to choose Fire, Water, Earth or Air and open a small portal
+    in
+
+    an unoccupied space you can see within 10 feet. One summoned arcane elemental steps out immediately. Use
+
+    that canonical standalone creature profile, with 30 starting and maximum HP for this item. This is an
+
+    item summon and does not use any spell-specific replacement profile or class spell slot.
+
+
+    For this summoning, its native damage kind is fire for Fire, cold for Water, bludgeoning for Earth, or
+
+    sonic for Air. Its printed melee attack uses that kind. The standalone trait’s phrase “elemental
+
+    immunities” means immunity to poison damage and its chosen native damage kind for this summoning; it
+
+    grants no other damage or condition immunity. Keep its other standalone statistics. While above 0 HP,
+    it regains 3 HP at the start of its turn, up to 30. Its action makes one melee attack +6, reach 5 ft.,
+    one target; use the profile''s explicit Block DC 16. An unblocked strike deals 1d6 +3 of its native kind.
+    This item-specific clarification does not change the canonical creature or any spell-created variant.
+
+
+    The elemental rolls its own initiative. It is friendly to you and your companions, understands your
+
+    commands through the band, and follows a brief spoken command you give on your turn without an action.
+
+    Without a command it avoids obvious danger and defends itself but does not choose new targets to attack.
+
+    It remains for up to 10 minutes, then vanishes back to its plane. It also vanishes at 0 HP, if you end
+
+    attunement, or if you dismiss it as a bonus action.
+
+
+    The visible portal closes after 1 minute and cannot transport other creatures or objects or be used for
+
+    planar travel. The elemental’s later return does not reopen a usable passage. Its body, equipment and
+
+    harvested material leave no permanent remains. The band regains its one use when you finish a long
+
+    rest while attuned to it; transferring attunement does not reset a spent use. You can have only one
+
+    elemental from this named item active; another summoning by you replaces the previous one.'
+  conversion_notes: 'Selected existing summoned arcane elemental (Workbook reference creatures, data/monsters/elementals.yaml)
+
+    as one canonical body for all four planar choices; supplied fixed HP and explicit native-kind/immunity
+
+    meanings because the standalone source uses undefined elemental shorthand. Kept its own initiative,
+
+    one-minute portal, ten-minute assistance and long-rest recharge. Resolved the contradictory
+
+    portal-closes-after-return sentence by closing the visual portal after one minute and having the
+
+    elemental vanish at ten minutes. For this item''s summon only, defined regeneration 3 at the start of
+    its turn above 0 HP, 5-ft. melee reach and the standalone profile''s fixed DC 16 as Block DC. Added command,
+    placement, active-limit and no-harvest rules; no player
+
+    spell or traversable plane gate is created.  The source supplies no rarity or attunement requirement;
+
+    Rare rarity and required attunement are assigned conversion decisions. Source price is retained. Powers,
+
+    uses and conditional benefits are resolved manually; this creates no player spell. Generic display name
+    replaces the original product/owner name; exact source naming remains in provenance.'
+  source_name: Vortex Hairtie
+  source_price: 8000 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F5:J5
+  original_5e:
+    sheet: Items & Magic
+    range: F5:J5
+    cells:
+      F5: Vortex Hairtie
+      G5: Summon, Portal
+      H5: Once per long rest, the wearer can use the hairtie to open a portal to one of the elemental planes
+        for 1 minute. The wearer must specify the plane (Fire, Water, Earth, Air) upon activating the hairtie.
+        A friendly elemental creature appropriate to the chosen plane steps through the portal to aid the wearer
+        for up to 10 minutes. The creature acts on its own initiative and obeys the commands of the wearer.
+        After the creature returns to its plane, the portal closes.
+      I5: 8000 GP
+      J5: This seemingly simple hairtie shimmers with a spectrum of colors, holding within it the essence of
+        the elemental planes. When unwound, it reveals its true nature, swirling with elemental energy.
+  summons:
+  - monster: summoned arcane elemental
+    notes: 'Item summon: use the standalone reference profile, not the Summon elemental spell replacement.
+      The band fixes HP at 30 and supplies native-kind/immunity meanings, regeneration timing, melee reach
+      and explicit Block DC 16, its own initiative, commands and a ten-minute duration.'
+- name: Cloak of Whispering Shadows
+  group: Rare
+  id: mi-organized-cloak-of-whispering-shadows
+  category: wearables
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'Yes'
+  price: 4000 GP
+  desc: 'While wearing this cloak, you have advantage on Dexterity (Stealth) checks in dim light or darkness.
+    You
+
+    still need a circumstance in which hiding is possible; the cloak does not hide noise, tracks or a clearly
+
+    visible creature in bright light.
+
+
+    Once per long rest, use a bonus action to become Invisible for up to 1 hour while concentrating. Your
+
+    worn and carried equipment is also invisible while it remains on you. The effect ends early when you
+
+    attack, cast a spell, lose concentration, remove the cloak or end attunement. Taking damage does not
+
+    automatically end it, but resolve any normal concentration check. This power requires no spell slot and
+
+    does not teach a spell.'
+  conversion_notes: 'Replaced external Invisibility with the current Invisible condition, a one-hour concentration
+    duration
+
+    and explicit ending rules. Preserved Stealth advantage in dim light/darkness, bonus-action activation and
+
+    once-per-long-rest use. This remains separate from Shadow Dancer’s Dress: the cloak lasts longer and
+
+    needs concentration, whereas the dress lasts one minute without concentration and ends on damage.  The
+
+    source supplies no rarity or attunement requirement; Rare rarity and required attunement are assigned
+
+    conversion decisions. Source price is retained. Powers, uses and conditional benefits are resolved
+
+    manually; this creates no player spell.'
+  source_name: Cloak of Whispering Shadows
+  source_price: 4000 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F6:J6
+  original_5e:
+    sheet: Items & Magic
+    range: F6:J6
+    cells:
+      F6: Cloak of Whispering Shadows
+      G6: Stealth, Invisibility
+      H6: Grants the wearer advantage on Stealth checks in dim light or darkness. Once per long rest, the wearer
+        can cast invisibility on themselves as a bonus action.
+      I6: 4000 GP
+      J6: This sleek, dark cloak seems to absorb the light around it. When worn, it wraps the wearer in shadows,
+        making them blend into the darkness.
+- name: Boots of the Four Winds
+  group: Rare
+  id: mi-organized-boots-of-the-four-winds
+  category: wearables
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'Yes'
+  price: 5000 GP
+  desc: 'While wearing both boots, your base walking speed increases by 10 feet.
+
+
+    Once every 24 hours, use an action to levitate yourself for up to 10 minutes while concentrating. During
+
+    this effect you can remain suspended without falling and use up to 20 feet of your movement on each turn
+
+    to rise or descend vertically. The power grants no horizontal flight: you must push or pull against a
+
+    fixed surface, or be moved by another effect, to travel horizontally while unsupported. It affects only
+
+    you and equipment you can normally carry.
+
+
+    You may end the levitation as a bonus action. When it ends for any reason, you descend gently up to 60
+
+    feet per round until you reach a supporting surface; you cannot steer this descent. Removing either boot
+
+    or ending attunement ends the levitation and walking-speed bonus.'
+  conversion_notes: 'Preserved +10-foot walking speed and once-per-day levitation. Replaced undefined external
+    Levitate with a
+
+    self-only power, concentration, ten-minute duration, vertical movement, load and safe-ending rules. Daily
+
+    recovery is 24 hours. Speed and levitation are manual adjustments and do not grant an additional action.
+
+    The source supplies no rarity or attunement requirement; Rare rarity and required attunement are assigned
+
+    conversion decisions. Source price is retained. Powers, uses and conditional benefits are resolved
+
+    manually; this creates no player spell.'
+  source_name: Boots of the Four Winds
+  source_price: 5000 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F7:J7
+  original_5e:
+    sheet: Items & Magic
+    range: F7:J7
+    cells:
+      F7: Boots of the Four Winds
+      G7: Speed, Levitate
+      H7: The wearer's base walking speed increases by 10 feet. Additionally, once per day, the wearer can
+        cast levitate without using a spell slot.
+      I7: 5000 GP
+      J7: Crafted from the feathers of four different elemental birds, these boots are as light as air and
+        shimmer with a spectrum of colors.
+- name: Gloves of the Artisan
+  group: Rare
+  id: mi-organized-gloves-of-the-artisan
+  category: wearables
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'Yes'
+  price: 3500 GP
+  desc: 'When you attune to these gloves, choose one kind of artisan’s tools. While wearing both gloves you
+    are
+
+    proficient with those tools. If you already have that proficiency, add your proficiency bonus twice
+
+    instead of once to checks using those tools. This never adds the proficiency bonus more than twice,
+
+    including another expertise-like benefit. Change the chosen tools only when a new attunement begins.
+
+
+    Once per long rest, work for 10 uninterrupted minutes while wearing the gloves and touching nonliving raw
+
+    materials to fabricate one nonmagical object. A mostly wood, cloth or similarly soft object must fit in
+    a
+
+    10-foot cube; an object of stone, metal or another mineral must fit in a 5-foot cube. You need sufficient
+
+    suitable material, which is consumed and reshaped into the result. The object cannot contain a creature,
+
+    magic, moving machinery, alchemical or consumable magic, or a functioning spell component of greater
+
+    intrinsic value than the material used.
+
+
+    You must have the appropriate tool proficiency and needed tools to produce something requiring skilled
+
+    craft; the gloves’ chosen proficiency can satisfy this requirement. The power supplies labour and
+
+    shaping, not unknown designs, new substances, enchantment or extra material. It cannot duplicate another
+
+    magic item, create money or gemstones from lesser materials, or repair or replenish item charges. An
+
+    interrupted attempt spends no use and produces nothing; a completed object spends the use.'
+  conversion_notes: 'Preserved one chosen artisan-tool proficiency, doubled proficiency when already trained,
+    and one
+
+    long-rest fabrication use. Replaced external Fabricate with material, size, time, craft-knowledge and
+
+    no-resource-creation limits. Assigned nonmagical object creation only and barred magic/charge/wealth
+
+    generation from lesser materials. Tool proficiency and crafting checks remain manual.  The source
+
+    supplies no rarity or attunement requirement; Rare rarity and required attunement are assigned conversion
+
+    decisions. Source price is retained. Powers, uses and conditional benefits are resolved manually; this
+
+    creates no player spell.'
+  source_name: Gloves of the Artisan
+  source_price: 3500 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F8:J8
+  original_5e:
+    sheet: Items & Magic
+    range: F8:J8
+    cells:
+      F8: Gloves of the Artisan
+      G8: Crafting, Fabricate
+      H8: The wearer gains proficiency with one type of artisan's tools of their choice. If they are already
+        proficient, they double their proficiency bonus when using those tools. Additionally, once per long
+        rest, the wearer can cast fabricate.
+      I8: 3500 GP
+      J8: Made from a soft, supple leather that adjusts to the wearer's hands, these gloves are imbued with
+        Zephyr's dedication to craftsmanship.
+- name: Mirror of the Past Seer
+  group: Rare
+  id: mi-organized-mirror-of-the-past-seer
+  category: misc
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'No'
+  price: 12000 GP
+  desc: 'Once per long rest, hold the mirror and use an action to ask one question about a person, place or
+    event
+
+    that you can presently see or personally saw within the last 24 hours. The question must concern
+
+    something that happened during the last 7 days, not the future. Naming a target from hearsay or seeing
+
+    only its picture is insufficient.
+
+
+    The mirror shows you alone a brief sensory vision, lasting no more than 1 minute, of one past occurrence
+
+    relevant to that question involving that person, place or event. You see the scene and hear its ordinary
+
+    sounds as if an observer were there; you gain no access to thoughts, forgotten private knowledge that was
+
+    never expressed, a complete record of the week, or information outside the displayed scene. The GM
+
+    chooses the relevant moment and what can be perceived. The mirror does not alter the past or make an
+
+    inference certain.
+
+
+    A target or event protected from divination produces an obscured or empty vision; that outcome still
+
+    spends the use. You may stop viewing at any time without an action. The mirror regains its one use when
+
+    you finish a long rest with it in your possession. Passing it to someone else does not refresh a spent
+
+    use.'
+  conversion_notes: 'Kept one question per long rest, personally observed target window of 24 hours and one-week
+    past-vision
+
+    limit. Supplied action and viewing time, observer-level information, no-future/no-thought limits,
+
+    divination obstruction and item-based use tracking. It is self-contained divination rather than a new
+
+    spell.  The source supplies no rarity or attunement requirement; Rare rarity and no attunement are
+
+    assigned conversion decisions. Source price is retained. Powers, uses and conditional benefits are
+
+    resolved manually; this creates no player spell.'
+  source_name: Mirror of the Past Seer
+  source_price: 12000 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F11:J11
+  original_5e:
+    sheet: Items & Magic
+    range: F11:J11
+    cells:
+      F11: Mirror of the Past Seer
+      G11: Divination, Past Vision
+      H11: Once per long rest, the user can gaze into the mirror and ask a single question about a person,
+        place, or event they are seeing or have seen in the past 24 hours. The mirror provides a brief vision
+        that shows what occurred there up to a week into the past, offering insight or revealing hidden details.
+        This does not allow for the viewing of future events.
+      I11: 12000 GP
+      J11: This ornate hand mirror is framed in silver, with intricate carvings depicting the cycles of the
+        moon and the flowing of time. The glass itself is enchanted, giving off a gentle, otherworldly glow.
+- name: Fleetfoot Garb
+  group: Rare
+  id: mi-organized-circuit-runner-s-ensemble
+  category: wearables
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'Yes'
+  price: 3200 GP
+  desc: 'While wearing the ensemble, your walking speed increases by 10 feet. You also have advantage on Dexterity
+
+    (Acrobatics) checks specifically involving dancing or moving through a crowded space. It does not grant
+
+    advantage on unrelated Acrobatics checks or let you pass through an occupied space that would otherwise
+
+    be impassable.
+
+
+    Once per long rest, use a bonus action to double your current walking speed for 1 minute. Apply fixed
+
+    walking-speed additions before doubling. This power grants no extra action, no additional turn and no new
+
+    movement mode; moving and Dashing still spend their normal actions and movement. Another activation or
+
+    copy of this named item cannot multiply the doubling or extend the active duration. Removing the ensemble
+
+    or ending attunement ends both its ongoing benefits and any active doubling.'
+  conversion_notes: 'Preserved +10-foot movement, the source’s narrow dance/crowd Acrobatics advantage and
+    one-minute speed
+
+    doubling once per long rest. Specified walking speed, bonus-action activation, order of arithmetic,
+
+    normal action economy and non-stacking copies. Cosmetic circuit lighting supplies no independent power.
+
+    The source supplies no rarity or attunement requirement; Rare rarity and required attunement are assigned
+
+    conversion decisions. Source price is retained. Powers, uses and conditional benefits are resolved
+
+    manually; this creates no player spell. Generic display name replaces the original product/owner name;
+    exact source naming remains in provenance.'
+  source_name: Circuit Runner's Ensemble
+  source_price: 3200 GP
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!F13:J13
+  original_5e:
+    sheet: Items & Magic
+    range: F13:J13
+    cells:
+      F13: Circuit Runner's Ensemble
+      G13: Speed, Acrobatics
+      H13: The outfit is imbued with the essence of rhythm and movement. It grants you a +10 feet bonus to
+        your movement speed and advantage on Dexterity (Acrobatics) checks related to dancing or moving through
+        crowded spaces. Once per long rest, you can activate the outfit to double your movement speed for 1
+        minute
+      I13: 3200 GP
+      J13: A sleek, dark mantle with integrated circuits that glow softly under the hoodie, casting an ethereal
+        light. The hoodie is designed to fit comfortably over any head shape or size
+- name: Searing Lantern
+  group: Rare
+  id: mi-searing-lantern
+  category: misc
+  type: Wondrous item
+  rarity: Rare
+  attunement: 'No'
+  price: 3500 GP
+  desc: As an action while holding this lantern, spray magical burning oil in a 15-ft. cone. Creatures in the
+    cone make a DC 13 DEX save, taking 4d6 fire damage on failure or half on success. This saving-throw area
+    cannot be Blocked. The lantern then becomes unready. While carried, roll 1d6 at the start of its holder's
+    turn, at most once per round; a 5 or 6 readies it. Out of combat, make at most one recharge roll per six
+    seconds. Passing it between creatures or setting it down grants no extra recharge roll. It generates only
+    the oil consumed by this attack; no oil can be collected, sold or used as free spell ingredients. It also
+    lights a 30-ft. radius while open.
+  source_name: Unlimited Lantern
+  source_price: Not supplied
+  source_ref: Vienuma GSheet v1.4 kopija.xlsx / v1.4!R35:AC35 and J60:J64
+  conversion_notes: Preserved the 15-ft. cone, DC 13 DEX, 4d6 fire and recharge5-6. Half damage on a successful
+    save, physical-item recharge ownership, normal illumination, Rare rarity, no attunement and 3500-GP price
+    are authored completions. Its source unlimited-use concept remains a recharging magical attack, with no
+    unlimited commodity production. Effects and readiness are tracked manually.
+  original_5e:
+    R35: Lantern Splash (5-6)
+    Y35: DC 13 DEX
+    AC35: 4d6 fire
+    J60: Unlimited Lantern
+    J61: 'You can as action open its '
+    J62: miner’s lantern and splashes
+    J63: ' burning oil in a 15-foot cone.'
+    J64: Recharges on 5-6

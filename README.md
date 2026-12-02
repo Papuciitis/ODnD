@@ -143,7 +143,9 @@ All compendium content uses ordinary [source collections](docs/source-collection
 
 ## Campaign magic items
 
-**Magic items** is a separate collection of all 300 items from the campaign workbook, rewritten for the Varis system. Browse seven reviewed categories: weapons/ammunition, armor/shields, wearables/jewelry, staves/wands/rods, scrolls, potions/consumables, and miscellaneous. Combine category, rarity, item type, and text filters, including category-word searches. The character sheet's equipment picker offers the same magic categories. The displayed description contains the converted rules; original 5e text, source cells and conversion notes remain separate comparisons. Open an item and expand **Edit this item** to adjust its category or rules.
+**Magic items** is a separate collection containing all 300 items from the campaign workbook plus later source additions, rewritten for the Varis system. Browse seven reviewed categories: weapons/ammunition, armor/shields, wearables/jewelry, staves/wands/rods, scrolls, potions/consumables, and miscellaneous. Combine category, rarity, item type, and text filters, including category-word searches. The character sheet's equipment picker offers the same magic categories. The displayed description contains the converted rules; original 5e text, source cells and conversion notes remain separate comparisons. Open an item and expand **Edit this item** to adjust its category or rules.
+
+The [document and character-sheet additions](docs/document-sheet-additions.md) describe the December source batch, generic creature roles, crafted equipment and renamed functional drinks.
 
 The six editable rarity files, original workbook, source snapshot, and shared conversion conventions are tracked under `data/magic-items/`. Page edits save in the current browser. Open **Item tools** for backup import/export. Within an item's editor, **Source tools** contains **Export source file** for replacing that item's complete source collection and committing the edited rules. Rebuild after changing a source file. See [magic item conversion and editing](docs/magic-items.md) for the workflow and automation limits.
 

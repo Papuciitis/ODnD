@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-03 - Document and character-sheet additions
+
+- Added thirteen creatures from the sewer notes, Dream Vestige, Mageripper Swarm, three named opponents converted to generic roles, four character sheets and the ranger's Stirge companion. They use canonical creature families and the completed eight-theme organization.
+- Added all twenty-one shop equipment designs, six functional drinks with reusable names, Wand of Healing and Searing Lantern. Eight crafted equipment variants are ordinary items; the remaining twenty-one additions are magic items. Original text, names, prices and conversion decisions remain in source notes.
+- Updated Miasmic Wraithshifter's recovered source evidence without changing its current playable profile. Infernal ancestry/lineage work and quest-reward sketches remain deferred.
+- Ordinary weapon variants inherit proficiency in their named base weapon. Magic-item tests now follow the authored inventory and actual filtered counts instead of a fixed total.
+- Validation: the build succeeds; all 464 Python tests and 877 JavaScript tests pass. Independent reviews and full preservation comparisons are clear.
+
 ## 2026-12-02 - Broader, cleaner encounter themes
 
 - Replaced fifteen mixed themes with eight broad encounter suggestions. Reviewed all 317 creatures: most retain one theme, while 78 appear in two useful contexts. Families and creature types remain separate.
