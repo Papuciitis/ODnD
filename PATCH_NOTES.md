@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-02 - Broader, cleaner encounter themes
+
+- Replaced fifteen mixed themes with eight broad encounter suggestions. Reviewed all 317 creatures: most retain one theme, while 78 appear in two useful contexts. Families and creature types remain separate.
+- Removed implied species alliances and dark-bargain assumptions, broadened water encounters to include rivers, and made woodland, elemental, magical and haunted overlaps discoverable where supported by the creature's rules.
+- Themes stay beside the creature in YAML as a name or short list. Filtering, search and counts recognize either label. The editor uses one name per line and retains normal save/import/export behavior.
+- Validation included 64 affected Python tests and 122 JavaScript tests, with importer and label-normalization checks repeated after review. The build, mobile/offline browser checks and typed family exports pass. All non-theme source values and character metadata are unchanged.
+
 ## 2026-12-02 - Fighter's readable fighting skill tree
 
 - Fighter's class page shows fighting skills in connected progression columns, with a separate disclosure for each skill's full rules and optional branch focus. Small screens use a connected vertical outline. The existing YAML hierarchy remains the source; character-builder choices and game rules are unchanged.

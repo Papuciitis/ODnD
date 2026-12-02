@@ -37,7 +37,7 @@ Classes live in `data/classes/<class>/base.yaml`; subclasses live in that same f
 
 Current standalone creatures live once in `data/monsters/<family>.yaml`. Spell-specific creatures also belong in these family files; spells and pending reviews reference them only through `summon_links`. Edit that canonical definition directly; original import collections and source snapshots are reference evidence under `reference/monsters/`. The lower-level `monster_overrides` format remains available for isolated tooling, but the published creature sources do not use a custom replacement layer.
 
-Keep `encounter_theme` on the canonical creature itself. It is an optional browsing suggestion, not a habitat restriction or stat effect. The manual's main family groups follow the canonical source files; encounter themes are an independent filter. Importers produce review staging files and do not overwrite edited family definitions.
+Keep `encounter_theme` on the canonical creature itself, as one broad label or a short list of relevant labels. It is an optional browsing suggestion, not a habitat restriction or stat effect. The manual's main family groups follow the canonical source files; encounter themes are an independent filter and a creature can match more than one. Importers retain these current source-owned values when staging proposals; archived theme fields remain historical evidence rather than a second current registry.
 
 The global `rules-config.yaml` is typed game configuration, rather than a collection of compendium entries. Current geomancy decisions and proposed conversions are inline in their source entries. There is no separate snapshot-directory loader or encounter assignment registry to update.
 

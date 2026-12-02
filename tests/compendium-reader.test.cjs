@@ -333,6 +333,28 @@ test('editing one browser statblock field leaves untouched numeric and authored 
   assert.deepEqual(exported,{section:'monsters',entries:[{name:'Gate captain',group:'Guard',...creature.details,source_naming:{previous_names:['Watch captain']}}]});
 });
 
+test('multi-theme editing shows one label per line and preserves unedited scalar and list values',async()=>{
+  const make=(name,id,theme)=>({...entry(name,'Guard',{id,hp:20,encounter_theme:theme}),source:'monsters/guards.yaml'});
+  const storage=new Map(),originals=[make('Sea captain','sea',['Seas & coasts','Night encounters']),make('Night guard','night','Night encounters'),make('Lone scout','scout',['Forests & wilds'])];
+  const h=boot({monsters:originals},'',{storage});
+  const open=async name=>{await h.route('#section=monsters&entry='+encodeURIComponent(name)+'&group=Guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();return h.document.querySelector('dialog');};
+  let dialog=await open('Sea captain');
+  const theme=()=>dialog.querySelectorAll('label').find(label=>label._text==='Theme / setting').querySelector('textarea');
+  assert.equal(theme().value,'Seas & coasts\nNight encounters');
+  const extras=dialog.querySelectorAll('label').find(label=>label._text==='Preserved source fields and additional statistics').querySelector('textarea');assert.equal(Object.hasOwn(JSON.parse(extras.value),'encounter_theme'),false);
+  dialog.querySelectorAll('label').find(label=>label._text==='Hit points').querySelector('input').value='42';dialog.querySelector('form').dispatch('submit');await settle();
+  let exported=JSON.parse(JSON.stringify(h.context.MonsterEditor.sourceCollection(h.context.MonsterEditor.apply({key:'monsters',entries:originals}),'monsters/guards.yaml')));
+  assert.deepEqual(exported.entries.map(item=>item.encounter_theme),[['Seas & coasts','Night encounters'],'Night encounters',['Forests & wilds']]);assert.equal(exported.entries[0].hp,'42');
+  dialog=await open('Night guard');assert.equal(theme().value,'Night encounters');dialog.querySelector('form').dispatch('submit');await settle();
+  assert.equal(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Night guard').entry.details.encounter_theme,'Night encounters');
+  dialog=await open('Night guard');theme().value='Night encounters\nSeas & coasts';dialog.querySelector('form').dispatch('submit');await settle();
+  assert.deepEqual(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Night guard').entry.details.encounter_theme,['Night encounters','Seas & coasts']);
+  dialog=await open('Lone scout');assert.equal(theme().value,'Forests & wilds');dialog.querySelector('form').dispatch('submit');await settle();
+  assert.deepEqual(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Lone scout').entry.details.encounter_theme,['Forests & wilds']);
+  dialog=await open('Sea captain');theme().value='Night encounters';dialog.querySelector('form').dispatch('submit');await settle();assert.equal(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Sea captain').entry.details.encounter_theme,'Night encounters');
+  dialog=await open('Sea captain');theme().value='';dialog.querySelector('form').dispatch('submit');await settle();assert.equal(Object.hasOwn(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Sea captain').entry.details,'encounter_theme'),false);
+});
+
 test('browser monster renames keep summon cards linked to their original identity', async () => {
   const monster = {...entry('Skeleton', 'Undead', {hp:'13', actions:[{name:'Claw', description:'Block DC 12.'}]}), source:'monsters/undead.yaml'};
   const spell = entry('Raise skeleton', 'Occult spells', {summons:[{monster:'Skeleton'}]});
@@ -565,6 +587,19 @@ test('monster manual starts with creature families and combines family theme typ
   await h.change('entry-view','families');assert.equal(h.reader.querySelectorAll('.monster-family-card').length,2);
   await h.route('#section=monsters&group=Workbook');assert.deepEqual(names(h),['Reef shark']);
   await h.route('#q=Seas+%26+coasts&scope=monsters');assert.deepEqual(names(h),['Reef shark','Sea guardian']);assert.doesNotMatch(h.reader.querySelector('.result-meta').textContent,/Workbook|Recovered/);
+});
+
+test('multi-theme filters count shared monsters once and find their secondary theme in search',async()=>{
+  const h=boot({monsters:[
+    {...entry('Reef shark','Beasts',{type:'beast',cr:'2',encounter_theme:['Seas & coasts','Night encounters']}),source:'monsters/sharks.yaml'},
+    {...entry('Night watcher','Guard',{type:'humanoid',cr:'4',encounter_theme:'Night encounters'}),source:'monsters/guards.yaml'}
+  ]});
+  await h.route('#section=monsters&view=list');
+  assert.deepEqual(h.document.getElementById('monster-theme').children.map(option=>option.textContent),['All themes & settings','Night encounters (2)','Seas & coasts (1)']);
+  await h.change('monster-theme','Night encounters');assert.deepEqual(names(h),['Reef shark','Night watcher']);
+  const beast=h.reader.querySelectorAll('.monster-type-chip').find(node=>node.textContent==='Beast');await h.route(beast.href);await h.change('monster-cr','2-5');assert.deepEqual(names(h),['Reef shark']);
+  await h.change('monster-theme','Seas & coasts');assert.deepEqual(names(h),['Reef shark']);
+  await h.route('#q=Night+encounters&scope=monsters');assert.deepEqual(names(h),['Night watcher','Reef shark']);
 });
 
 test('monster breadcrumbs and previous-next navigation stay inside their creature family across themes', async () => {

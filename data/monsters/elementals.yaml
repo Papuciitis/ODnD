@@ -3,7 +3,7 @@ entries:
 
 - name: Slag Worm
   group: Cross-system creature conversions
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   id: converted-slag-worm
   meta: Gargantuan elemental, neutral
   size: Gargantuan
@@ -292,7 +292,7 @@ entries:
   summons:
   - monster: Boulder Guardian
     label: Animated boulder (Boulder Guardian profile)
-  encounter_theme: Earth & crystal realms
+  encounter_theme: Elemental forces
   source_naming:
     original_name: Galeb Duhr
     previous_names:
@@ -301,7 +301,7 @@ entries:
 
 - name: Primordial Frost Warden
   group: Recovered frost encounters
-  encounter_theme: Frozen wastes
+  encounter_theme: Elemental forces
   id: recovered-primordial-frost-warden
   meta: Huge elemental, neutral evil
   size: Huge
@@ -414,7 +414,7 @@ entries:
 
 - name: Tempest Rhythm Djinn
   group: Recovered creature concepts
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   id: recovered-tempest-rhythm-djinn
   meta: Large elemental, chaotic neutral
   size: Large
@@ -657,7 +657,7 @@ entries:
   damage_immunities: fire
   damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
   damage_vulnerabilities: cold
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   source_naming:
     original_name: Firegeist
     previous_names:
@@ -821,7 +821,7 @@ entries:
   spell_save_dc: '15'
   damage_immunities: lightning
   damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   source_naming:
     original_name: Spark
     previous_names:
@@ -830,7 +830,7 @@ entries:
 
 - name: summoned arcane elemental
   group: Workbook reference creatures
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   meta: medium elemental
   cr: '3'
   ac: '14'
@@ -886,7 +886,7 @@ entries:
 
 - name: greater ice elemental
   group: Workbook reference creatures
-  encounter_theme: Frozen wastes
+  encounter_theme: Elemental forces
   meta: large elemental, humanoid
   cr: '6'
   ac: '18'
@@ -921,7 +921,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A13:P13
 - name: greater fire elemental
   group: Workbook reference creatures
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   meta: large elemental, humanoid
   cr: '6'
   ac: '18'
@@ -958,7 +958,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A14:P14
 - name: greater wind elemental
   group: Workbook reference creatures
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   meta: large elemental, humanoid
   cr: '6'
   ac: '22'
@@ -1005,7 +1005,7 @@ entries:
       but is preserved verbatim in abilities. No other elemental statistics are replaced.
 - name: greater lightning elemental
   group: Workbook reference creatures
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   meta: large elemental, humanoid
   cr: '6'
   ac: '19'
@@ -1039,7 +1039,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A16:P16
 - name: greater crystal elemental
   group: Workbook reference creatures
-  encounter_theme: Earth & crystal realms
+  encounter_theme: Elemental forces
   meta: large elemental, humanoid
   cr: '6'
   ac: '16'
@@ -1069,7 +1069,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A17:P17
 - name: cosmic trigon
   group: Workbook reference creatures
-  encounter_theme: Eldritch nightmares
+  encounter_theme: [Horror & hauntings, Elemental forces]
   meta: lage elemental, eldritch
   cr: '8'
   ac: '18'
@@ -1137,7 +1137,7 @@ entries:
   meta: Tiny flying elemental
   ac: 20
   hp: 4
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   source_original:
     spell: Conjure minor wisp
     statistics: A wisp cannot make any other actions. A creature can attempt to target the wisp with an attack.
@@ -1163,7 +1163,7 @@ entries:
   speed: '40'
   skills: Athletics +5; arcana +5
   damage_immunities: non-magical attacks
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   source_original:
     spell: Summon greater elemental
     statistics: |-
@@ -1205,7 +1205,7 @@ entries:
 
 - name: Djinn Enchanter
   group: Djinn
-  encounter_theme: Fire, storms & sky
+  encounter_theme: [Elemental forces, Magic & artifice]
   id: djinn-enchanter
   meta: Large elemental, chaotic good
   size: Large

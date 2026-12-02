@@ -3,7 +3,7 @@ entries:
 
 - name: Bandit
   group: Chronica · Enemies/building
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: chronica-16349
   meta: Medium humanoid (any race), any non-lawful alignment
   ac: '12'
@@ -114,7 +114,7 @@ entries:
 
 - name: Thug
   group: Chronica · Enemies/building
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: chronica-16350
   meta: Medium humanoid (any race), any non-good alignment
   ac: '11'
@@ -242,7 +242,7 @@ entries:
 
 - name: Boarding Rapier Skirmisher
   group: Recovered enemy archetypes
-  encounter_theme: Seas & coasts
+  encounter_theme: Waters & shores
   id: recovered-boarding-rapier-skirmisher
   meta: Medium humanoid, chaotic good
   size: Medium
@@ -382,7 +382,7 @@ entries:
 
 - name: Veiled Poison Assassin
   group: Setting creature conversions
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: converted-veiled-poison-assassin
   meta: Medium humanoid, unaligned
   size: Medium
@@ -564,7 +564,7 @@ entries:
 - name: Pistol Captain
   id: pistol-captain
   group: Captains
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (any ancestry), any alignment
   size: Medium
   type: humanoid

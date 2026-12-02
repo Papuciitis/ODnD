@@ -217,11 +217,32 @@ test('provenance survives direct and imported edits, and reserved metadata canno
   assert.throws(()=>editor.validate({...creature(),details:{source:'arbitrary.yaml'}}),/reserved/);
 });
 
-test('browser edits inherit encounter themes and explicit changes survive exports and reloads',()=>{
+test('browser edits preserve explicit encounter themes through exports and reloads and allow clearing',()=>{
  const storage=new Map(),editor=boot(storage),source=creature();source.details.encounter_theme='Cities, guards & outlaws';const section={key:'monsters',entries:[source]};editor.apply(section);
- const old=copy(section.entries[0]);delete old.details.encounter_theme;old.details.hp='50';editor.save(section,section.entries[0],old);
+ const draft=copy(section.entries[0]);draft.details.hp='50';editor.save(section,section.entries[0],draft);
  const fresh=boot(storage),reloaded={key:'monsters',entries:[copy(source)]};fresh.apply(reloaded);assert.equal(reloaded.entries[0].details.encounter_theme,'Cities, guards & outlaws');assert.equal(reloaded.entries[0].details.hp,'50');
  fresh.save(reloaded,reloaded.entries[0],{...copy(reloaded.entries[0]),details:{...copy(reloaded.entries[0].details),encounter_theme:'Frozen wastes'}});
  const exported=copy(fresh.sourceCollection(reloaded,guards));assert.equal(exported.entries[0].encounter_theme,'Frozen wastes');assert.equal(exported.entries[0].group,'Humanoids');
+ const cleared=copy(reloaded.entries[0]);delete cleared.details.encounter_theme;fresh.save(reloaded,reloaded.entries[0],cleared);assert.equal(Object.hasOwn(fresh.sourceCollection(reloaded,guards).entries[0],'encounter_theme'),false);
  assert.throws(()=>fresh.validate({...creature(),details:{encounter_theme:[]}}),/Theme/);
+});
+
+test('theme arrays survive family imports backups and untouched source exports',()=>{
+ const source=creature();source.details.encounter_theme=['Seas & coasts','Night encounters'];source.sourceRecord={name:source.name,group:source.group,...copy(source.details)};
+ const storage=new Map(),editor=boot(storage),section={key:'monsters',entries:[source]};editor.apply(section);
+ const edited=copy(section.entries[0]);edited.details.hp=42;editor.save(section,section.entries[0],edited);
+ assert.deepEqual(copy(editor.sourceCollection(section,guards).entries[0]),{...source.sourceRecord,hp:42});
+ const fresh=boot(storage),reloaded={key:'monsters',entries:[copy(source)]};fresh.apply(reloaded);
+ assert.deepEqual(copy(reloaded.entries[0].details.encounter_theme),['Seas & coasts','Night encounters']);
+ const payload=copy(fresh.sourceCollection(reloaded,guards));payload.entries[0].encounter_theme=['Night encounters'];
+ fresh.importCollection(fresh.parseYaml(fresh.stringifyYaml(payload)),reloaded,guards);
+ assert.deepEqual(copy(fresh.sourceCollection(reloaded,guards).entries[0].encounter_theme),['Night encounters']);
+ const restored=boot(),target={key:'monsters',entries:[copy(source)]};restored.apply(target);restored.importBackup(copy(fresh.backup()),target);
+ assert.deepEqual(copy(target.entries[0].details.encounter_theme),['Night encounters']);
+});
+
+test('theme validation accepts individual labels and rejects malformed or repeated labels',()=>{
+ const editor=boot();
+ for(const value of ['Night encounters',['Night encounters'],['Seas & coasts','Night encounters']])assert.deepEqual(copy(editor.validate({...creature(),details:{encounter_theme:value}}).details.encounter_theme),value);
+ for(const value of ['', ' ', [], [''], ['Night',null], ['Night',4], ['Night',{}], ['Night',' night '],['Seas & coasts','Seas  & coasts'], ['Wilderness','\uFEFFWilderness'], null, {}, 4])assert.throws(()=>editor.validate({...creature(),details:{encounter_theme:value}}),/Theme/,JSON.stringify(value));
 });

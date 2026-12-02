@@ -163,11 +163,24 @@ test('theme filters intersect type and CR while overview remains separate from e
  const block=views.statblock(source,setup().helpers);assert.doesNotMatch(block.byClass('monster-stat-body')[0].textContent,/Encounter theme|Seas & coasts/);
 });
 
-test('every built monster appears in exactly one of fifteen encounter themes',()=>{
+test('multi-theme monsters match either label and count once on each theme',()=>{
+ const {views}=setup(),shared=entry({encounter_theme:['Seas & coasts','Night encounters','  SEAS  & coasts  ','\uFEFFSeas & coasts']}),single={...entry({encounter_theme:'Night encounters'}),name:'Night shark'},before=JSON.stringify(shared);
+ assert.deepEqual(copy(views.themes(shared)),['Seas & coasts','Night encounters']);
+ assert.equal(views.theme(shared),'Seas & coasts · Night encounters');
+ assert.equal(views.matches(shared,{theme:'night encounters',type:'dragon',cr:'0-1'}),true);
+ assert.equal(views.matches(shared,{theme:'Seas & coasts'}),true);
+ assert.equal(views.matches(shared,{theme:'Seas & coasts,Night encounters'}),false);
+ assert.deepEqual(copy(views.themesFor([shared,single]).map(group=>[group.title,group.count])),[['Night encounters',2],['Seas & coasts',1]]);
+ assert.deepEqual(copy(views.themes(entry())),['Other encounters']);
+ assert.deepEqual(copy(views.themes(entry({encounter_theme:[null,4,{}]}))),['Other encounters']);
+ assert.equal(JSON.stringify(shared),before);
+});
+
+test('every built monster appears once on each of its authored encounter themes',()=>{
  const {views}=setup(),entries=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);
- assert.equal(groups.length,15);assert.equal(groups.reduce((total,group)=>total+group.count,0),entries.length);assert.equal(groups.some(group=>group.title==='Other encounters'),false);
- assert.equal(groups.find(group=>group.title==='Dragons & their lairs').count,20);
- assert.equal(new Set(groups.find(group=>group.title==='Tombs & restless dead').entries.map(entry=>entry.source)).size>1,true);
+ assert.equal(new Set(groups.flatMap(group=>group.entries)).size,entries.length);assert.equal(groups.some(group=>group.title==='Other encounters'),false);
+ for(const item of entries){const labels=[].concat(item.details.encounter_theme);assert.deepEqual(copy(groups.filter(group=>group.entries.includes(item)).map(group=>group.title).sort()),labels.slice().sort(),item.name);}
+ assert.equal(groups.reduce((total,group)=>total+group.count,0),entries.reduce((total,item)=>total+[].concat(item.details.encounter_theme).length,0));
 });
 
 test('all mixed-system profiles render six scores and keep system facts in closed source notes',()=>{

@@ -3,7 +3,7 @@ entries:
 
 - name: Camelfolk Pyromancer
   group: 'Chronica · Mercenary group #1 - The Shieldwrights'
-  encounter_theme: Deserts & canyons
+  encounter_theme: [Wilderness, Magic & artifice]
   id: chronica-15893
   meta: Humanoid/Beast
   ac: '10'
@@ -375,7 +375,7 @@ entries:
 
 - name: Hyena
   group: Chronica · Enemies/gnolls
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: chronica-15912
   meta: Medium beast, unaligned
   ac: '11'
@@ -489,7 +489,7 @@ entries:
 
 - name: Canyon Viper
   group: Chronica · Creatures/Desert
-  encounter_theme: Deserts & canyons
+  encounter_theme: Wilderness
   id: chronica-28881
   meta: Medium beast
   ac: '14'
@@ -779,7 +779,7 @@ entries:
   size: Large
   type: beast
   alignment: chaotic neutral
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   source_naming:
     original_name: Sirian Werebull
     previous_names:
@@ -942,7 +942,7 @@ entries:
     Saving-throw-only effects cannot be Blocked.
   size: Huge
   type: beast
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: Wilderness
   source_naming:
     original_name: Rocktor
     previous_names:
@@ -951,7 +951,7 @@ entries:
 
 - name: Bark Lizard
   group: Chronica · Creatures/Desert
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Waters & shores]
   id: chronica-30147
   meta: Large beast
   ac: '16'
@@ -1144,7 +1144,7 @@ entries:
 
 - name: Kongamato
   group: Chronica · Creatures/Desert
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: chronica-26578
   meta: Large beast, unaligned
   ac: '14'
@@ -1315,7 +1315,7 @@ entries:
 
 - name: Dread Rat
   group: Chronica · The Fuckening Start
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: [Dungeons & lairs, Wilderness]
   id: chronica-25844
   meta: Large beast, unaligned
   ac: '13'
@@ -1599,7 +1599,7 @@ entries:
       cha: '4'
     note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
       separately.
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: [Dungeons & lairs, Magic & artifice]
   source_naming:
     original_name: Brain Mole
     previous_names:
@@ -1608,7 +1608,7 @@ entries:
 
 - name: Grizzly Mastodon
   group: Cross-system creature conversions
-  encounter_theme: Frozen wastes
+  encounter_theme: Wilderness
   id: converted-grizzly-mastodon
   meta: Huge beast, neutral
   size: Huge
@@ -1737,7 +1737,7 @@ entries:
 
 - name: Burrow Hound Juggernaut
   group: Cross-system creature conversions
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: Dungeons & lairs
   id: converted-burrow-hound-juggernaut
   meta: Large beast, neutral
   size: Large
@@ -1893,7 +1893,7 @@ entries:
 
 - name: Ruby Dawn-Crier
   group: Recovered farm fauna
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: recovered-ruby-dawn-crier
   meta: Small beast, unaligned
   size: Small
@@ -1990,7 +1990,7 @@ entries:
 
 - name: Emerald Twilight-Hen
   group: Recovered farm fauna
-  encounter_theme: Forests & wilds
+  encounter_theme: Settlements & roads
   id: recovered-emerald-twilight-hen
   meta: Small beast, unaligned
   size: Small
@@ -2089,7 +2089,7 @@ entries:
 
 - name: Gelatinous Leafhopper
   group: Recovered aquatic fauna
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Waters & shores]
   id: recovered-gelatinous-leafhopper
   meta: Small beast, unaligned
   size: Small
@@ -2189,7 +2189,7 @@ entries:
 
 - name: Quirkbeak
   group: Recovered aquatic fauna
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: recovered-quirkbeak
   meta: Tiny beast, unaligned
   size: Tiny
@@ -2286,7 +2286,7 @@ entries:
 
 - name: Bone Crab
   group: Setting creature conversions
-  encounter_theme: Seas & coasts
+  encounter_theme: Waters & shores
   id: converted-bone-crab
   meta: Small beast, unaligned
   size: Small
@@ -2418,7 +2418,7 @@ entries:
 
 - name: Carrion Beetle
   group: Setting creature conversions
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: Dungeons & lairs
   id: converted-carrion-beetle
   meta: Large beast, unaligned
   size: Large
@@ -2699,7 +2699,7 @@ entries:
     description: >-
       After it deals or takes HP damage, gains +1 melee damage and -2 AC for 3 rounds. Ends early if no hostile
       creature remains visible. This is a creature-specific frenzy, not the player Rage feature.
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: Dungeons & lairs
   source_naming:
     original_name: Dogmole
     previous_names:
@@ -2842,7 +2842,7 @@ entries:
       Makes one DEX (Sleight of Hand) check opposed by one adjacent creature's WIS (Perception). Success steals
       one exposed, unattended small metal trinket or 1d3 loose coins. Cannot remove worn armor, a held weapon
       or an activated magic item. One check per bonus action.
-  encounter_theme: Seas & coasts
+  encounter_theme: Waters & shores
   source_naming:
     original_name: Wharfling Swarm
     previous_names:
@@ -2851,7 +2851,7 @@ entries:
 
 - name: baseline eidolon
   group: Workbook reference creatures
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   meta: small cosmic beast
   cr: '5'
   ac: '18'

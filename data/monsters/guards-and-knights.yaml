@@ -3,7 +3,7 @@ entries:
 
 - name: Ranged Guard
   group: Chronica · Dastow city guards
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: chronica-15877
   meta: Humanoid
   ac: '11'
@@ -129,7 +129,7 @@ entries:
 
 - name: Sword Guard
   group: Chronica · Dastow city guards
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: chronica-15879
   meta: Medium humanoid (any race), any alignment
   ac: '11'
@@ -232,7 +232,7 @@ entries:
 
 - name: Spear Guard
   group: Chronica · Dastow city guards
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: chronica-15878
   meta: Humanoid
   ac: '16'
@@ -352,7 +352,7 @@ entries:
 
 - name: Armored Lancer
   group: Chronica · Dastow city guards
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: chronica-15908
   meta: Humanoid
   ac: '21'
@@ -638,11 +638,11 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Ishilb Greatsword Knight
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
 
 - name: Magical Guard
   group: Smash and grab
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: [Settlements & roads, Magic & artifice]
   meta: Medium humanoid (any race), any alignment
   size: Medium
   type: humanoid
@@ -846,7 +846,7 @@ entries:
 
 - name: Event Guard
   group: Smash and grab
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (any race), any alignment
   size: Medium
   type: humanoid

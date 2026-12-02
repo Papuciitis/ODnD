@@ -3,7 +3,7 @@ entries:
 
 - name: Scorpion
   group: Chronica · Creatures/Desert
-  encounter_theme: Deserts & canyons
+  encounter_theme: Wilderness
   id: chronica-28879
   meta: Tiny beast
   ac: '11'
@@ -129,7 +129,7 @@ entries:
 
 - name: Giant Scorpion
   group: Chronica · Creatures/Desert
-  encounter_theme: Deserts & canyons
+  encounter_theme: Wilderness
   id: chronica-28878
   meta: Large beast
   ac: '15'
@@ -271,7 +271,7 @@ entries:
 
 - name: Girtablilu
   group: Chronica · Creatures/Desert
-  encounter_theme: Deserts & canyons
+  encounter_theme: [Wilderness, Dungeons & lairs]
   id: chronica-28880
   meta: Large monstrosity
   ac: '14'
@@ -428,7 +428,7 @@ entries:
 
 - name: Necrobotic Giant Scorpion
   group: Chronica · Creatures/Desert
-  encounter_theme: Constructs & workshops
+  encounter_theme: [Magic & artifice, Horror & hauntings]
   id: chronica-29962
   meta: Large Undead
   ac: '16'
@@ -612,7 +612,7 @@ entries:
 
 - name: Scarabscorpion
   group: Recovered desert fauna
-  encounter_theme: Deserts & canyons
+  encounter_theme: Wilderness
   id: recovered-scarabscorpion
   meta: Small beast, unaligned
   size: Small
@@ -710,7 +710,7 @@ entries:
 
 - name: Scorpionfolk Glaive Tyrant
   group: Recovered enemy archetypes
-  encounter_theme: Deserts & canyons
+  encounter_theme: Wilderness
   id: recovered-scorpionfolk-glaive-tyrant
   meta: Large monstrosity (scorpionfolk), neutral
   size: Large

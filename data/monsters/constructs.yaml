@@ -3,7 +3,7 @@ entries:
 
 - name: Aberrant Juggernaut
   group: Recovered aberrations and horrors
-  encounter_theme: Constructs & workshops
+  encounter_theme: [Magic & artifice, Horror & hauntings]
   id: recovered-aberrant-juggernaut
   meta: Large aberration construct, chaotic evil
   size: Large
@@ -142,7 +142,7 @@ entries:
 
 - name: Frostbound Wraith
   group: Recovered frost encounters
-  encounter_theme: Frozen wastes
+  encounter_theme: [Magic & artifice, Horror & hauntings]
   id: recovered-frostbound-wraith
   meta: Large undead construct, neutral evil
   size: Large
@@ -246,7 +246,7 @@ entries:
 
 - name: Tentacle Clockwork Panther
   group: Recovered creature concepts
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: recovered-tentacle-clockwork-panther
   meta: Large construct, neutral
   size: Large
@@ -379,7 +379,7 @@ entries:
 
 - name: Spellguard Clockwork Panther
   group: Recovered creature concepts
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: recovered-spellguard-clockwork-panther
   meta: Large construct, neutral
   size: Large
@@ -513,7 +513,7 @@ entries:
 
 - name: Six-Handed Surgical Automaton
   group: Recovered creature concepts
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: recovered-six-handed-surgical-automaton
   meta: Large construct, neutral
   size: Large
@@ -640,7 +640,7 @@ entries:
 
 - name: Stitched Flesh Hulk
   group: Recovered creature concepts
-  encounter_theme: Constructs & workshops
+  encounter_theme: [Magic & artifice, Horror & hauntings]
   id: recovered-stitched-flesh-hulk
   meta: Large construct, neutral
   size: Large
@@ -747,7 +747,7 @@ entries:
 
 - name: Clockwork Hound
   group: Setting creature conversions
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: converted-clockwork-hound
   meta: Medium construct, unaligned
   size: Medium
@@ -1033,7 +1033,7 @@ entries:
       WIS=max(Perception, Willpower), CHA=Communication.
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Afraid
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   source_naming:
     original_name: Clockwork Myrmidon
     previous_names:
@@ -1042,7 +1042,7 @@ entries:
 
 - name: Eye Golem
   group: Setting creature conversions
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: converted-eye-golem
   meta: Large construct, unaligned
   size: Large
@@ -1344,7 +1344,7 @@ entries:
   casting_ability: WIS
   spell_attack: '+6'
   spell_save_dc: '14'
-  encounter_theme: Constructs & workshops
+  encounter_theme: [Magic & artifice, Horror & hauntings]
   source_naming:
     original_name: Fellforged
     previous_names:
@@ -1353,7 +1353,7 @@ entries:
 
 - name: Steam Golem
   group: Setting creature conversions
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: converted-steam-golem
   meta: Large construct, unaligned
   size: Large
@@ -1513,7 +1513,7 @@ entries:
 
 - name: Weaving Spider
   group: Setting creature conversions
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: converted-weaving-spider
   meta: Small construct, unaligned
   size: Small
@@ -1831,7 +1831,7 @@ entries:
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Afraid
   equipment: Round shield; Longsword (bastard sword); Greatsword; Light crossbow
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   source_naming:
     original_name: Gearforged Legionnaire
     previous_names:
@@ -1840,7 +1840,7 @@ entries:
 
 - name: Stone Servant
   group: Tarta Homebrewery - Summons
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: homebrewery-stone-servant
   meta: Large construct, unaligned
   size: Large
@@ -2102,7 +2102,7 @@ entries:
     senses: Controller's ordinary senses when created; no independently created magic items or ongoing spell
       effects
     languages: Controller's spoken languages when created; can provide verbal components
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   source_naming:
     original_name: Rockplica duplicate
     previous_names:
@@ -2115,7 +2115,7 @@ entries:
 
 - name: Stone illusion duplicate
   group: Tarta Homebrewery - Summons
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: homebrewery-stone-illusion-duplicate
   meta: Medium construct, unaligned
   size: Medium
@@ -2239,7 +2239,7 @@ entries:
 
 - name: Mud Servant
   group: Recovered summon creatures
-  encounter_theme: Constructs & workshops
+  encounter_theme: [Magic & artifice, Elemental forces]
   id: recovered-mud-servant
   meta: Small elemental construct, unaligned
   size: Small
@@ -2388,7 +2388,7 @@ entries:
 
 - name: mud golem
   group: Workbook reference creatures
-  encounter_theme: Constructs & workshops
+  encounter_theme: [Magic & artifice, Elemental forces]
   meta: small humanoid, elemental, construct
   cr: 1/2
   ac: '9'
@@ -2417,7 +2417,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A20:P20
 - name: animated golem
   group: Workbook reference creatures
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   meta: medium construct
   cr: '3'
   ac: '14'
@@ -2485,7 +2485,7 @@ entries:
   block: none
   saving_throws: +1 to all
   proficiency_bonus: +2 item (prof) bonus
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   source_original:
     spell: Animate item
     statistics: It has 18 AC, 10 HP, no block, +1 to all saves, and a +2 item (prof) bonus.
@@ -2502,7 +2502,7 @@ entries:
   saving_throws: Automatically fails dex saves; immune to mental saves
   skills: Athletics +15
   speed: 40 ft
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   source_original:
     spell: Siege golem
     statistics: |-
@@ -2522,7 +2522,7 @@ entries:
 
 - name: Alchemical Homunculus
   group: Homunculi
-  encounter_theme: Constructs & workshops
+  encounter_theme: [Magic & artifice, Settlements & roads]
   id: alchemical-homunculus
   meta: Small construct, neutral
   size: Small

@@ -3,7 +3,7 @@ entries:
 
 - name: Forest Guardian
   group: Recovered elemental guardians
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Elemental forces]
   id: recovered-forest-guardian
   meta: Large elemental, neutral
   size: Large
@@ -108,7 +108,7 @@ entries:
 
 - name: Sea Guardian
   group: Recovered elemental guardians
-  encounter_theme: Seas & coasts
+  encounter_theme: [Waters & shores, Elemental forces]
   id: recovered-sea-guardian
   meta: Large elemental, neutral
   size: Large
@@ -213,7 +213,7 @@ entries:
 
 - name: Sky Guardian
   group: Recovered elemental guardians
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   id: recovered-sky-guardian
   meta: Large elemental, neutral
   size: Large
@@ -317,7 +317,7 @@ entries:
 
 - name: Earth Guardian
   group: Recovered elemental guardians
-  encounter_theme: Earth & crystal realms
+  encounter_theme: Elemental forces
   id: recovered-earth-guardian
   meta: Large elemental, neutral
   size: Large
@@ -425,7 +425,7 @@ entries:
 
 - name: Underground Guardian
   group: Recovered elemental guardians
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: [Dungeons & lairs, Elemental forces]
   id: recovered-underground-guardian
   meta: Large elemental, neutral
   size: Large

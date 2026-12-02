@@ -22,6 +22,8 @@ The 69 reviewed generic creature titles now live directly in their canonical fam
 
 The manual opens with **creature families**. Choose a family to open expandable statblocks, or **Browse all** for the complete list. Family, CR, type and text filters can be combined. Encounter **Theme / setting** is optional under **More filters**. Breadcrumbs and previous/next navigation follow the creature family, independently of themes.
 
+Themes are eight broad encounter suggestions, independent of species and creature types. A creature can match more than one relevant theme. In the editor, enter one name per line; an untouched name or list retains its source shape in family exports. See [the theme guidance](monster-organization.md).
+
 Open **Create monster** and choose its source family, then enter its rules and stats. New work can use `monsters/new-creatures.yaml` until assigned to an established family. Existing creature tools allow editing or duplicating a statblock. Configurations, numerical previews, cancel and local saving retain their normal behavior. Changes save in this browser; they do not automatically update Git or another device.
 
 For repository changes, select a source file in the collection tools and export or save its complete family YAML. Replace that file under `data/monsters/`, rebuild, and commit. Unchanged peers in the selected family are included; other family edits remain separate. File handles are tied to the selected source. Browser backup/export is a distinct recovery operation and is not another published creature collection.

@@ -24,8 +24,11 @@ class MonsterCompletionTests(unittest.TestCase):
             entry=dict(self.by_name[name])
             # Local editorial themes were not part of the original workbook rules.
             theme=entry.pop('encounter_theme')
-            self.assertIsInstance(theme,str)
-            self.assertTrue(theme.strip())
+            labels=theme if isinstance(theme,list) else [theme]
+            self.assertTrue(labels)
+            for label in labels:
+                self.assertIsInstance(label,str)
+                self.assertTrue(label.strip())
             completion=entry.pop('source_completion')
             self.assertTrue(completion['note'])
             self.assertTrue(completion['donors'])

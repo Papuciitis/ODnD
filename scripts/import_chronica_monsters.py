@@ -19,6 +19,11 @@ import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from monster_themes import normalize_theme
+
 REFERENCE = ROOT / "reference/monsters"
 SOURCE = REFERENCE / "source/chronica-monsters.json"
 FILLS = REFERENCE / "source/chronica-fills.json"
@@ -533,7 +538,7 @@ def retain_encounter_themes(entries, path):
         for entry in collection.get("entries", []):
             fields = entry.get("details", entry)
             if isinstance(fields, dict) and "id" in fields and "encounter_theme" in fields:
-                themes[fields["id"]] = fields["encounter_theme"]
+                themes[fields["id"]] = normalize_theme(fields["encounter_theme"], f"{path}: {entry['name']}: encounter_theme")
     for entry in entries:
         if entry["id"] in themes:
             entry["encounter_theme"] = themes[entry["id"]]

@@ -174,7 +174,7 @@ entries:
     blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
     Saving-throw-only effects cannot be Blocked.
   type: monstrosity
-  encounter_theme: Deserts & canyons
+  encounter_theme: [Settlements & roads, Horror & hauntings]
   source_naming:
     original_name: Marrashi
     previous_names:
@@ -332,7 +332,7 @@ entries:
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
     blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
     Saving-throw-only effects cannot be Blocked.
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: [Dungeons & lairs, Wilderness]
   source_naming:
     original_name: Balckspawn Stalker
     previous_names:
@@ -459,7 +459,7 @@ entries:
     blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
     Saving-throw-only effects cannot be Blocked.
   type: monstrosity
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   source_naming:
     original_name: Krenshar
     previous_names:
@@ -609,7 +609,7 @@ entries:
     Saving-throw-only effects cannot be Blocked.
   size: Large
   type: monstrosity
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: [Settlements & roads, Horror & hauntings]
   source_naming:
     original_name: Dire Krenshar
     previous_names:
@@ -618,7 +618,7 @@ entries:
 
 - name: Grootslang
   group: Chronica · The Fuckening Middle
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: Dungeons & lairs
   id: chronica-26577
   meta: Gargantuan monstrosity, neutral evil
   ac: '15'
@@ -945,7 +945,7 @@ entries:
       cha: '1'
     note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
       separately.
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Waters & shores]
   source_naming:
     original_name: Froghemoth
     previous_names:
@@ -1085,7 +1085,7 @@ entries:
       cha: '1'
     note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
       separately.
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   source_naming:
     original_name: Borogon
     previous_names:
@@ -1094,7 +1094,7 @@ entries:
 
 - name: Frost Salamander
   group: Cross-system creature conversions
-  encounter_theme: Frozen wastes
+  encounter_theme: [Wilderness, Elemental forces]
   id: converted-frost-salamander
   meta: Medium monstrosity, chaotic evil
   size: Medium
@@ -1352,7 +1352,7 @@ entries:
       cha: '9'
     note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
       separately.
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   source_naming:
     original_name: Gambol
     previous_names:
@@ -1361,7 +1361,7 @@ entries:
 
 - name: Ashmaw Tramplefire
   group: Recovered monstrous beasts
-  encounter_theme: Fire, storms & sky
+  encounter_theme: Elemental forces
   id: recovered-ashmaw-tramplefire
   meta: Huge monstrosity, unaligned
   size: Huge
@@ -1606,7 +1606,7 @@ entries:
       creature baseline supplies missing attributes.
   skills: Perception +6, Stealth +5
   damage_resistances: cold
-  encounter_theme: Seas & coasts
+  encounter_theme: Waters & shores
   source_naming:
     original_name: Rhedottoia Reaper
     previous_names:
@@ -1615,7 +1615,7 @@ entries:
 
 - name: Worldshell Great Turtle
   group: Recovered creature concepts
-  encounter_theme: Seas & coasts
+  encounter_theme: [Waters & shores, Wilderness]
   id: recovered-worldshell-great-turtle
   meta: Colossal monstrosity, neutral
   size: Colossal
@@ -1921,7 +1921,7 @@ entries:
   casting_ability: INT
   spell_attack: '+5'
   spell_save_dc: '13'
-  encounter_theme: Deserts & canyons
+  encounter_theme: Wilderness
   source_naming:
     original_name: Gypsosphinx
     previous_names:

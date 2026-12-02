@@ -502,7 +502,7 @@ entries:
   size: Gargantuan
   type: undead
   alignment: chaotic evil
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Nightcrawler
     previous_names:
@@ -511,7 +511,7 @@ entries:
 
 - name: Shadow
   group: Chronica · The Fuckening End
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25835
   meta: Medium undead, chaotic evil
   ac: '12'
@@ -672,7 +672,7 @@ entries:
 
 - name: Wraith
   group: Chronica · The Fuckening End
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25836
   meta: Medium undead, neutral evil
   ac: '13'
@@ -830,7 +830,7 @@ entries:
 
 - name: Specter
   group: Chronica · The Fuckening End
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25838
   meta: Medium undead, chaotic evil
   ac: '12'
@@ -985,7 +985,7 @@ entries:
 
 - name: Dread Specter
   group: Chronica · The Fuckening End
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25837
   meta: Medium undead, chaotic evil
   ac: '15'
@@ -1140,7 +1140,7 @@ entries:
 
 - name: Nightshade Zombie
   group: Chronica · The Fuckening End
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25834
   meta: Medium undead (nightshade), lawful evil
   ac: '14'
@@ -1914,7 +1914,7 @@ entries:
   size: Huge
   type: undead
   alignment: lawful evil
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Atropal
     previous_names:
@@ -2082,7 +2082,7 @@ entries:
   size: Medium
   type: undead
   alignment: neutral evil
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Kleer
     previous_names:
@@ -2091,7 +2091,7 @@ entries:
 
 - name: Ghoul
   group: Chronica · The Fuckening Start
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25840
   meta: Medium undead, chaotic evil
   ac: '12'
@@ -2231,7 +2231,7 @@ entries:
 
 - name: Zombie
   group: Chronica · The Fuckening Start
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25842
   meta: Medium undead, neutral evil
   ac: '8'
@@ -2368,7 +2368,7 @@ entries:
 
 - name: Ogre Ghoul
   group: Chronica · The Fuckening Start
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-26564
   meta: Large undead, chaotic evil
   ac: '14'
@@ -2540,7 +2540,7 @@ entries:
 
 - name: Skeleton
   group: Chronica · The Fuckening Start
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25841
   meta: Medium undead, lawful evil
   ac: '13'
@@ -2669,7 +2669,7 @@ entries:
 
 - name: Ettin Zombie
   group: Chronica · The Fuckening Start
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-25845
   meta: Large Undead, Neutral Evil
   ac: '9'
@@ -2822,7 +2822,7 @@ entries:
 
 - name: Unwilling
   group: Chronica · Portal
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: chronica-31255
   meta: Humanoid Undead
   ac: '14'
@@ -2947,7 +2947,7 @@ entries:
 
 - name: Necropolar Bear
   group: Recovered aberrations and horrors
-  encounter_theme: Frozen wastes
+  encounter_theme: [Wilderness, Horror & hauntings]
   id: recovered-necropolar-bear
   meta: Huge undead, chaotic evil
   size: Huge
@@ -3075,7 +3075,7 @@ entries:
 
 - name: Smiling Mourner
   group: Recovered aberrations and horrors
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   id: recovered-smiling-mourner
   meta: Medium undead, chaotic evil
   size: Medium
@@ -3207,7 +3207,7 @@ entries:
 
 - name: Frostblade Sovereign
   group: Recovered frost encounters
-  encounter_theme: Frozen wastes
+  encounter_theme: [Horror & hauntings, Elemental forces]
   id: recovered-frostblade-sovereign
   meta: Medium undead, neutral evil
   size: Medium
@@ -3323,7 +3323,7 @@ entries:
 
 - name: Spectral Wolf
   group: Recovered summon creatures
-  encounter_theme: Frozen wastes
+  encounter_theme: [Wilderness, Horror & hauntings]
   id: recovered-spectral-wolf
   meta: Medium undead, neutral evil
   size: Medium
@@ -3435,7 +3435,7 @@ entries:
 
 - name: Miasmic Wraithshifter
   group: Recovered creature concepts
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   id: recovered-miasmic-wraithshifter
   meta: Medium undead, neutral evil
   size: Medium
@@ -3694,7 +3694,7 @@ entries:
       After an unblocked melee strike against it, the attacker makes a DC 19 STR save. On failure it drops
       one held weapon into the collective. An action STR or DEX check against that DC, incapacitating it,
       or defeating it recovers the weapon. One trapped weapon at a time; this reaction deals no damage.
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Bone Collective
     previous_names:
@@ -3856,7 +3856,7 @@ entries:
       19. Unblocked strike: 1d6 + 6 necrotic damage, then The target makes a DC 11 CON save; failure: Stunned
       for 1 minute, success: unaffected. Repeat the save at the end of each turn, ending it on success. After
       recovering, it is immune to this creature's stun for 24 hours. Does not trigger a second bonus action.
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Bonepowder Ghoul
     previous_names:
@@ -3865,7 +3865,7 @@ entries:
 
 - name: Ghost Knight
   group: Setting creature conversions
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   id: converted-ghost-knight
   meta: Medium undead, unaligned
   size: Medium
@@ -4228,7 +4228,7 @@ entries:
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Afraid
   equipment: Lamellar; Longspear
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Imperial Ghast
     previous_names:
@@ -4433,7 +4433,7 @@ entries:
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Afraid
   equipment: Plated armor; Mirror shield; Longsword; Greatsword; Light crossbow
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Iron Ghoul
     previous_names:
@@ -4582,7 +4582,7 @@ entries:
   casting_ability: WIS
   spell_attack: '+4'
   spell_save_dc: '12'
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Lich Hound
     previous_names:
@@ -4743,7 +4743,7 @@ entries:
   casting_ability: CHA
   spell_attack: '+6'
   spell_save_dc: '14'
-  encounter_theme: Seas & coasts
+  encounter_theme: [Waters & shores, Horror & hauntings]
   source_naming:
     original_name: Lorelei
     previous_names:
@@ -4981,7 +4981,7 @@ entries:
   summons:
   - monster: Zombie
     label: Reanimated fallen (Zombie profile)
-  encounter_theme: Tombs & restless dead
+  encounter_theme: [Horror & hauntings, Magic & artifice]
   source_naming:
     original_name: Necrophagus Ghoul
     previous_names:
@@ -4990,7 +4990,7 @@ entries:
 
 - name: Putrid Haunt
   group: Setting creature conversions
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Horror & hauntings]
   id: converted-putrid-haunt
   meta: Medium undead, unaligned
   size: Medium
@@ -5135,7 +5135,7 @@ entries:
 
 - name: animated skull
   group: Workbook reference creatures
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   meta: small undead
   cr: 1/4
   ac: '12'
@@ -5162,7 +5162,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A2:P2
 - name: animated skeleton
   group: Workbook reference creatures
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   meta: medium undead, humanoid
   cr: 1/2
   ac: '12'
@@ -5190,7 +5190,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A3:P3
 - name: raised undead
   group: Workbook reference creatures
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   meta: medium undead, humanoid
   cr: '1'
   ac: 10 + dex
@@ -5253,7 +5253,7 @@ entries:
 
 - name: undead warrior
   group: Workbook reference creatures
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   meta: medium undead, humanoid
   cr: '4'
   block: 3 / +5
@@ -5334,7 +5334,7 @@ entries:
 
 - name: shambling undead
   group: Workbook reference creatures
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   meta: medium undead, humanoid
   cr: '2'
   ac: '10'
@@ -5384,7 +5384,7 @@ entries:
 
 - name: skeleton servant
   group: Workbook reference creatures
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   meta: medium undead, humanoid
   cr: '4'
   ac: '16'
@@ -5447,7 +5447,7 @@ entries:
   ac: 10
   hp: 2
   speed: 20 feet, float
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_original:
     spell: Meld to the void
     statistics: AC of 10, 2 health, a float speed of 20 feet
@@ -5464,7 +5464,7 @@ entries:
   saving_throws: Physical +3; mental +1
   speed: 30 ft
   damage_immunities: poison
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_original:
     spell: Lesser skeleton
     statistics: |-
@@ -5503,7 +5503,7 @@ entries:
   speed: Walk 25
   senses: echolocation, keen scent, aura-sight; blind
   damage_immunities: poison
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_original:
     spell: Necrofungus
     statistics: |-
@@ -5554,7 +5554,7 @@ entries:
   damage_immunities: non-magical attacks
   damage_vulnerabilities: radiant
   skills: Stealth +10
-  encounter_theme: Tombs & restless dead
+  encounter_theme: [Horror & hauntings, Elemental forces]
   source_original:
     spell: Shadow apparition
     statistics: |-
@@ -5616,7 +5616,7 @@ entries:
   speed: Fly 60
   senses: true-sight
   skills: casting bonus to stealth and intimidation
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_original:
     spell: Rile dark spirits
     statistics: |-
@@ -5670,7 +5670,7 @@ entries:
   saving_throws: Physical +3; mental +6
   speed: '40'
   skills: Insight +5; intimidation +5
-  encounter_theme: Tombs & restless dead
+  encounter_theme: Horror & hauntings
   source_original:
     spell: Bind wraith
     statistics: |-

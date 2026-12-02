@@ -320,7 +320,7 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Elftaur Grove Druid
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Magic & artifice]
 
 - name: Hellborn Battle Mage
   group: 'Chronica · Mercenary group #4'
@@ -834,11 +834,11 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Tiefling Battle Mage
-  encounter_theme: Cults, mages & dark bargains
+  encounter_theme: [Magic & artifice, Settlements & roads]
 
 - name: Forest Child Shaman
   group: 'Chronica · Mercenary group #3'
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Magic & artifice]
   id: chronica-15894
   meta: Medium humanoid (any race), any alignment
   ac: 11 (16 with barkskin)
@@ -1155,7 +1155,7 @@ entries:
 
 - name: Illusion-Boot Arcanist
   group: Recovered enemy archetypes
-  encounter_theme: Cults, mages & dark bargains
+  encounter_theme: Magic & artifice
   id: recovered-illusion-boot-arcanist
   meta: Small humanoid, chaotic neutral
   size: Small
@@ -1304,7 +1304,7 @@ entries:
 
 - name: Wasteland Magister
   group: Setting creature conversions
-  encounter_theme: Cults, mages & dark bargains
+  encounter_theme: [Magic & artifice, Horror & hauntings]
   id: converted-wasteland-magister
   meta: Medium humanoid, unaligned
   size: Medium
@@ -1477,7 +1477,7 @@ entries:
 - name: Storm Illusionist
   id: storm-illusionist
   group: Spellcasters
-  encounter_theme: Cults, mages & dark bargains
+  encounter_theme: [Magic & artifice, Elemental forces]
   meta: Medium humanoid (any ancestry), any alignment
   size: Medium
   type: humanoid

@@ -146,7 +146,7 @@ entries:
       Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
       WIS=max(Perception, Willpower), CHA=Communication.
   equipment: Leather; Longspear; Short bow
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   source_naming:
     original_name: Alseid Hunter
     previous_names:
@@ -155,7 +155,7 @@ entries:
 
 - name: Feyblade Exile
   group: Setting creature conversions
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Magic & artifice]
   id: converted-feyblade-exile
   meta: Medium fey, unaligned
   size: Medium
@@ -362,7 +362,7 @@ entries:
 
 - name: Death Butterfly Swarm
   group: Setting creature conversions
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Horror & hauntings]
   id: converted-death-butterfly-swarm
   meta: Medium fey, unaligned
   size: Medium
@@ -497,7 +497,7 @@ entries:
 
 - name: Eel Hound
   group: Setting creature conversions
-  encounter_theme: Seas & coasts
+  encounter_theme: Waters & shores
   id: converted-eel-hound
   meta: Medium fey, unaligned
   size: Medium
@@ -628,7 +628,7 @@ entries:
 
 - name: Shadow Fey Courtier
   group: Setting creature conversions
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: converted-shadow-fey-courtier
   meta: Medium fey, unaligned
   size: Medium

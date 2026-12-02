@@ -3,7 +3,7 @@ entries:
 
 - name: Fiend Follower
   group: Chronica · Enemies/building
-  encounter_theme: Cults, mages & dark bargains
+  encounter_theme: [Magic & artifice, Fiends & cults]
   id: chronica-15880
   meta: Humanoid
   ac: '10'
@@ -150,7 +150,7 @@ entries:
 
 - name: Imp
   group: Chronica · Portal
-  encounter_theme: Cults, mages & dark bargains
+  encounter_theme: [Magic & artifice, Fiends & cults]
   id: chronica-31256
   meta: Small Humanoid
   ac: '13'
@@ -504,7 +504,7 @@ entries:
       its flying speed and gains resistance to nonmagical bludgeoning, piercing and slashing damage. Cannot
       Bite or use Claws in this form. A creature that hits it with a magical attack immediately forces it
       solid for the remaining duration.
-  encounter_theme: Fire, storms & sky
+  encounter_theme: [Elemental forces, Fiends & cults]
   source_naming:
     original_name: Ala
     previous_names:
@@ -513,7 +513,7 @@ entries:
 
 - name: Gilded Devil
   group: Setting creature conversions
-  encounter_theme: Infernal invasions
+  encounter_theme: Fiends & cults
   id: converted-gilded-devil
   meta: Medium fiend, unaligned
   size: Medium
@@ -683,7 +683,7 @@ entries:
 
 - name: Infernal Commando
   group: Smash and grab
-  encounter_theme: Infernal invasions
+  encounter_theme: Fiends & cults
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -836,7 +836,7 @@ entries:
 
 - name: Infernal Reaver
   group: Smash and grab
-  encounter_theme: Infernal invasions
+  encounter_theme: Fiends & cults
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -913,7 +913,7 @@ entries:
 
 - name: Infernal Technomancer
   group: Smash and grab
-  encounter_theme: Infernal invasions
+  encounter_theme: [Fiends & cults, Magic & artifice]
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -1006,7 +1006,7 @@ entries:
 
 - name: Infernal Saboteur
   group: Smash and grab
-  encounter_theme: Infernal invasions
+  encounter_theme: [Fiends & cults, Magic & artifice]
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -1123,7 +1123,7 @@ entries:
 
 - name: Infernal Behemoth
   group: Smash and grab
-  encounter_theme: Infernal invasions
+  encounter_theme: Fiends & cults
   meta: Large fiend (Infernal Descendant), chaotic evil
   size: Large
   type: fiend
@@ -1234,7 +1234,7 @@ entries:
 
 - name: Infernal Hound
   group: Smash and grab
-  encounter_theme: Infernal invasions
+  encounter_theme: Fiends & cults
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -1326,7 +1326,7 @@ entries:
 
 - name: Infernal Healer
   group: Smash and grab
-  encounter_theme: Infernal invasions
+  encounter_theme: [Fiends & cults, Magic & artifice]
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -1487,7 +1487,7 @@ entries:
 
 - name: arcane imp
   group: Workbook reference creatures
-  encounter_theme: Cults, mages & dark bargains
+  encounter_theme: [Magic & artifice, Fiends & cults]
   meta: small humanoid fiend elemental
   cr: '2'
   ac: '16'

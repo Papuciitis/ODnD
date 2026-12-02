@@ -3,7 +3,7 @@ entries:
 
 - name: Red Sundew
   group: Cross-system creature conversions
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: converted-red-sundew
   meta: Huge plant, neutral
   size: Huge
@@ -254,7 +254,7 @@ entries:
     note: >-
       Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
       WIS=max(Perception, Willpower), CHA=Communication.
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: Dungeons & lairs
   source_naming:
     original_name: Cavelight Moss
     previous_names:
@@ -416,7 +416,7 @@ entries:
   spell_attack: '+5'
   spell_save_dc: '13'
   condition_immunities: Afraid
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Mindrot Thrall
     previous_names:
@@ -555,7 +555,7 @@ entries:
     note: >-
       Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
       WIS=max(Perception, Willpower), CHA=Communication.
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: Dungeons & lairs
   source_naming:
     original_name: Deathcap Mycolid
     previous_names:
@@ -702,7 +702,7 @@ entries:
       While its Hallucinogenic Spores are active, may teleport to one copy within 20 ft.; that copy takes
       its old position. Once per turn, using its sole bonus action, with no attack granted. Creatures that
       see through the illusion still see the teleport.
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: Dungeons & lairs
   source_naming:
     original_name: Psilocybe Mycolid
     previous_names:
@@ -711,7 +711,7 @@ entries:
 
 - name: Thorn Spitter
   group: Tarta Homebrewery - Summons
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: homebrewery-thorn-spitter
   meta: Medium plant, unaligned
   size: Medium
@@ -804,7 +804,7 @@ entries:
 
 - name: Rootbound Stalker
   group: Creature template monsters
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: template-rootbound-stalker
   meta: Medium plant, neutral evil
   cr: '1'
@@ -888,7 +888,7 @@ entries:
 
 - name: Sprig Buddy
   group: Creature template monsters
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: template-sprig-buddy
   meta: Tiny plant, neutral
   cr: '0'
@@ -959,7 +959,7 @@ entries:
 
 - name: Resilient Plant
   group: Tarta Homebrewery - Summons
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: homebrewery-resilient-plant
   meta: Huge plant, unaligned
   size: Huge

@@ -4,7 +4,8 @@ from pathlib import Path
 import unittest
 
 from catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
-                                  authored_monster_inventory, compiled_monster_inventory)
+                                  authored_monster_inventory, authored_monster_records,
+                                  compiled_monster_inventory)
 
 from compiler import compile_data
 
@@ -29,10 +30,11 @@ class CrossSystemMonsterTests(unittest.TestCase):
         sources = {r['file'] for r in self.records}
         self.assertEqual({(source, e['id']) for source, e in archived_monster_records(sources)},
                          {(r['file'], r['id']) for r in self.records})
+        authored = {entry['id']: entry for _, entry in authored_monster_records(ROOT / 'data') if 'id' in entry}
         for record in self.records:
             entry = self.all[record['name']]
             self.assertEqual(entry['details']['id'], record['id'])
-            self.assertEqual(entry['details']['encounter_theme'], record['theme'])
+            self.assertEqual(entry['details']['encounter_theme'], authored[record['id']]['encounter_theme'])
             self.assertTrue(entry['details']['source_completion'])
             self.assertEqual(entry['details']['original_5e']['source_system'], record['source_system'])
             for key in ('str', 'dex', 'con', 'int', 'wis', 'cha'):

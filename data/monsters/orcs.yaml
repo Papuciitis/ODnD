@@ -118,7 +118,7 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Ogrillion Club Brute
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
 
 - name: Orc Scythe Shaman
   group: 'Chronica · Mercenary group #2'
@@ -285,11 +285,11 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Ondonti Scythe Shaman
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Magic & artifice]
 
 - name: Half-Orc Spellbinder
   group: 'Chronica · Mercenary group #2'
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: [Settlements & roads, Magic & artifice]
   id: chronica-15887
   meta: Humanoid
   ac: '13'
@@ -739,7 +739,7 @@ entries:
 
 - name: Gray Orc Raider
   group: 'Chronica · Mercenary group #2'
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   id: chronica-15888
   meta: Humanoid
   ac: 13 (hide armor)
@@ -852,7 +852,7 @@ entries:
 
 - name: Black Orc Mercs
   group: Chronica · Dastow city guards
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   id: chronica-15907
   meta: Humanoid
   ac: '18'
@@ -996,7 +996,7 @@ entries:
 
 - name: Mountain Orc
   group: Recovered warbands
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   id: recovered-mountain-orc
   meta: Medium humanoid (orc), chaotic evil
   size: Medium
@@ -1131,7 +1131,7 @@ entries:
 
 - name: High Forest Orc
   group: Recovered warbands
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: [Settlements & roads, Wilderness]
   id: recovered-high-forest-orc
   meta: Medium humanoid (orc), chaotic neutral
   size: Medium
@@ -1269,7 +1269,7 @@ entries:
 
 - name: Gray Orc
   group: Recovered warbands
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: [Settlements & roads, Wilderness]
   id: recovered-gray-orc
   meta: Medium humanoid (orc), chaotic neutral
   size: Medium
@@ -1532,7 +1532,7 @@ entries:
     description: >-
       two-handed; very inaccurate; DC+. Current weapon properties and listed maneuvers apply; its trained
       loadout is included in the fixed monster statistics.
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   source_naming:
     original_name: Ogrillion
     previous_names:
@@ -1680,7 +1680,7 @@ entries:
       When a melee attack misses it or is successfully Blocked, and its Greatsword is not held two-handed,
       make a melee shield attack: +6 to hit, reach 5 ft.; Block DC 14. Unblocked strike: 1d4 + 4 bludgeoning.
       An unblocked critical hit applies Stunned for 1 round.
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   source_naming:
     original_name: Orog
     previous_names:
@@ -1689,7 +1689,7 @@ entries:
 
 - name: Orc War Chief
   group: Recovered warbands
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   id: recovered-orc-war-chief
   meta: Medium humanoid (orc), chaotic evil
   size: Medium
@@ -1838,7 +1838,7 @@ entries:
 
 - name: Orc Psycho
   group: Creature template monsters
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   id: template-orc-psycho
   meta: Medium humanoid, chaotic evil
   cr: '1'

@@ -3,7 +3,7 @@ entries:
 
 - name: Crystal Abomination
   group: Cross-system creature conversions
-  encounter_theme: Earth & crystal realms
+  encounter_theme: [Elemental forces, Horror & hauntings]
   id: converted-crystal-abomination
   meta: Medium aberration, neutral
   size: Medium
@@ -162,7 +162,7 @@ entries:
 
 - name: Catoblepas
   group: Cross-system creature conversions
-  encounter_theme: Forests & wilds
+  encounter_theme: Wilderness
   id: converted-catoblepas
   meta: Huge aberration, neutral
   size: Huge
@@ -271,7 +271,7 @@ entries:
 
 - name: Eidolon of the Many Eyes
   group: Recovered aberrations and horrors
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   id: recovered-eidolon-of-the-many-eyes
   meta: Large aberration, chaotic evil
   size: Large
@@ -403,7 +403,7 @@ entries:
 
 - name: Thousand-Eyed Ascetic
   group: Recovered aberrations and horrors
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   id: recovered-thousand-eyed-ascetic
   meta: Large aberration, neutral evil
   size: Large
@@ -556,7 +556,7 @@ entries:
 
 - name: Birther of the Void
   group: Recovered aberrations and horrors
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   id: recovered-birther-of-the-void
   meta: Huge aberration, chaotic evil
   size: Huge
@@ -702,7 +702,7 @@ entries:
 
 - name: Whisperspawn Ascendant
   group: Recovered aberrations and horrors
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   id: recovered-whisperspawn-ascendant
   meta: Medium aberration, chaotic evil
   size: Medium
@@ -823,7 +823,7 @@ entries:
 
 - name: Voidling
   group: Recovered summon creatures
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   id: recovered-voidling
   meta: Small aberration, chaotic evil
   size: Small
@@ -923,7 +923,7 @@ entries:
 
 - name: Parasite Swarm
   group: Recovered summon creatures
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   id: recovered-parasite-swarm
   meta: Medium swarm of Tiny aberrations, chaotic evil
   size: Medium
@@ -1134,7 +1134,7 @@ entries:
 
 
                                                                                                                                    13
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Adjole
     previous_names:
@@ -1254,7 +1254,7 @@ entries:
 
 
                                                                          14
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Dongajni
     previous_names:
@@ -1367,7 +1367,7 @@ entries:
 
 
                                                                         15
-  encounter_theme: Eldritch nightmares
+  encounter_theme: Horror & hauntings
   source_naming:
     original_name: Jobafo
     previous_names:
@@ -1376,7 +1376,7 @@ entries:
 
 - name: manaworm
   group: Workbook reference creatures
-  encounter_theme: Eldritch nightmares
+  encounter_theme: [Horror & hauntings, Elemental forces]
   meta: tiny elemental, aberration
   cr: '1'
   ac: '13'
@@ -1408,7 +1408,7 @@ entries:
 
 - name: corridor crawler
   group: Workbook reference creatures
-  encounter_theme: Caverns & lost ruins
+  encounter_theme: [Dungeons & lairs, Horror & hauntings]
   meta: medium beast, aberration
   cr: '4'
   ac: '16'
@@ -1446,7 +1446,7 @@ entries:
 
 - name: False wisp
   group: Workbook reference creatures
-  encounter_theme: Eldritch nightmares
+  encounter_theme: [Horror & hauntings, Elemental forces]
   meta: small elemental, aberration
   cr: '2'
   ac: '14'

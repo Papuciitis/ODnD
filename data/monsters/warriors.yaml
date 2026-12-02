@@ -3,7 +3,7 @@ entries:
 
 - name: Wilderness Berserker
   group: 'Chronica · Mercenary group #4'
-  encounter_theme: Forests & wilds
+  encounter_theme: [Wilderness, Settlements & roads]
   id: chronica-15899
   meta: Medium humanoid (any race), any chaotic alignment
   ac: 13 (hide armor)
@@ -100,7 +100,7 @@ entries:
 
 - name: Sand Shifter Scout
   group: 'Chronica · Mercenary group #3'
-  encounter_theme: Deserts & canyons
+  encounter_theme: [Wilderness, Settlements & roads]
   id: chronica-15895
   meta: Medium humanoid (any race), any alignment
   ac: 13 (leather armor)
@@ -203,7 +203,7 @@ entries:
 
 - name: Battlefist Rifle Engineer
   group: Recovered enemy archetypes
-  encounter_theme: Constructs & workshops
+  encounter_theme: Magic & artifice
   id: recovered-battlefist-rifle-engineer
   meta: Medium humanoid, neutral
   size: Medium
@@ -376,7 +376,7 @@ entries:
 
 - name: Obsidian Crystal Duelist
   group: Recovered enemy archetypes
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: recovered-obsidian-crystal-duelist
   meta: Medium humanoid, unaligned
   size: Medium
@@ -506,7 +506,7 @@ entries:
 
 - name: Warblade Avatar
   group: Recovered enemy archetypes
-  encounter_theme: Cults, mages & dark bargains
+  encounter_theme: Magic & artifice
   id: recovered-warblade-avatar
   meta: Large humanoid, neutral
   size: Large
@@ -665,7 +665,7 @@ entries:
 
 - name: Shield-and-Spear Sellsword
   group: Setting creature conversions
-  encounter_theme: Cities, guards & outlaws
+  encounter_theme: Settlements & roads
   id: converted-shield-and-spear-sellsword
   meta: Medium humanoid, unaligned
   size: Medium

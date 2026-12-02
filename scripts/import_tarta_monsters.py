@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from compiler import RulesLoader, collection_documents, name_text, named_records
+from monster_themes import normalize_theme
 
 REFERENCE = ROOT / 'reference/monsters'
 SOURCE = REFERENCE / 'source/tarta-wiki.json'
@@ -139,7 +140,7 @@ def build(source=SOURCE, *, themes_from=ARCHIVED):
                 for _, _, name, fields in named_records('monsters', collection['entries']):
                     if isinstance(fields, dict) and 'id' in fields and 'encounter_theme' in fields:
                         identity = name_text(fields['id'], f'{name}: id')
-                        themes[identity] = name_text(fields['encounter_theme'], f'{name}: encounter_theme')
+                        themes[identity] = normalize_theme(fields['encounter_theme'], f'{name}: encounter_theme')
         except (KeyError, TypeError, ValueError, yaml.YAMLError) as exc:
             raise ValueError(f'{themes_from}: {exc}') from exc
     entries = []

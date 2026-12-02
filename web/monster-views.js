@@ -33,7 +33,7 @@
   function matches(entry,filters={}){
     const meta=metadata(entry),type=normalize(filters.type);
     if(filters.family&&normalize(family(entry))!==normalize(filters.family))return false;
-    if(filters.theme&&normalize(theme(entry))!==normalize(filters.theme))return false;
+    if(filters.theme&&!themes(entry).some(title=>normalize(title)===normalize(filters.theme)))return false;
     if(type&&type!=="all"&&!meta.types.includes(type)&&normalize(meta.type)!==type)return false;
     const selection=normalize(filters.cr),number=meta.challenge;
     if(selection&&selection!=="all"){
@@ -50,10 +50,16 @@
     if(present(filters.crMax)){const high=challenge(filters.crMax);if(high===null||number===null||number>high)return false;}
     return true;
   }
-  function theme(entry){
+  function themes(entry){
     const value=entry?.details?.encounter_theme;
-    return typeof value==="string"&&value.trim()?value.trim():"Other encounters";
+    const labels=[],seen=new Set();
+    for(const title of Array.isArray(value)?value:[value]){
+      if(typeof title!=="string"||!title.trim())continue;
+      const key=normalize(title);if(seen.has(key))continue;seen.add(key);labels.push(title.trim());
+    }
+    return labels.length?labels:["Other encounters"];
   }
+  const theme=entry=>themes(entry).join(" · ");
   function family(entry){
     const match=String(entry?.source||'').match(/^monsters\/(?:.*\/)?([^/]+)\.ya?ml$/i);
     if(match)return cap(match[1].replace(/[-_]+/g,' '));
@@ -61,10 +67,10 @@
   }
   function groupsFor(entries,label){
     const groups=new Map(),collate=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
-    for(const entry of entries){const title=label(entry),key=normalize(title);if(!groups.has(key))groups.set(key,{title,entries:[]});groups.get(key).entries.push(entry);}
+    for(const entry of entries){const labels=label(entry),seen=new Set();for(const title of Array.isArray(labels)?labels:[labels]){const key=normalize(title);if(seen.has(key))continue;seen.add(key);if(!groups.has(key))groups.set(key,{title,entries:[]});groups.get(key).entries.push(entry);}}
     return [...groups.values()].sort((a,b)=>collate.compare(a.title,b.title)).map(group=>({...group,count:group.entries.length,entries:group.entries.slice().sort((a,b)=>collate.compare(a.name,b.name))}));
   }
-  const themesFor=entries=>groupsFor(entries,theme);
+  const themesFor=entries=>groupsFor(entries,themes);
   const familiesFor=entries=>groupsFor(entries,family);
   function isFamilyOverview(params={}){
     return !params.family&&!params.theme&&!params.group&&!params.filter&&!params.type&&!params.cr&&!params.browse&&!params.sort&&!['list','pages'].includes(params.view);
@@ -332,5 +338,5 @@
       item.addEventListener("toggle",()=>{if(item.open){expanded.add(key);render();}else expanded.delete(key);});item.append(summary,body);if(expanded.has(key)){item.open=true;render();}list.append(item);
     }return list;
   }
-  globalThis.MonsterViews=Object.freeze({presentation,materialConfiguration,configuredEntry,types,titles,metadata,matches,challenge,ability,statblock,expandableList,theme,themesFor,family,familiesFor,familyDirectory,isFamilyOverview});
+  globalThis.MonsterViews=Object.freeze({presentation,materialConfiguration,configuredEntry,types,titles,metadata,matches,challenge,ability,statblock,expandableList,themes,theme,themesFor,family,familiesFor,familyDirectory,isFamilyOverview});
 })();

@@ -31,7 +31,11 @@
       if(result.details[field]!=null&&(!Array.isArray(result.details[field])||result.details[field].some(row=>!object(row)||typeof row.name!=="string"||!row.name.trim()||typeof row.description!=="string")))throw new Error(field.replace(/_/g," ")+" must contain named descriptions.");
     if(result.details.abilities!=null&&!object(result.details.abilities))throw new Error("Ability scores must be a mapping.");
     for(const field of ["ac","hp","speed","block","cr"])if(result.details[field]!=null&&typeof result.details[field]==="object")throw new Error(field.toUpperCase()+" must be text or a number.");
-    if(result.details.encounter_theme!=null&&(typeof result.details.encounter_theme!=="string"||!result.details.encounter_theme.trim()))throw new Error("Theme / setting must be nonempty text.");
+    if(Object.hasOwn(result.details,"encounter_theme")){
+      const value=result.details.encounter_theme,labels=Array.isArray(value)?value:[value];
+      const key=title=>title.normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
+      if(!labels.length||labels.some(title=>typeof title!=="string"||!title.trim())||new Set(labels.map(key)).size!==labels.length)throw new Error("Theme / setting must be nonempty text or a list of unique nonempty labels.");
+    }
     if(Array.isArray(result.details.material_selection)&&globalThis.MonsterViews)result.details.material_selection=globalThis.MonsterViews.configuredEntry(result).details.material_selection;
     return result;
   }
@@ -79,7 +83,6 @@
     delete result.entryId;
     if(Object.hasOwn(original,"entryId"))result.entryId=original.entryId;
     if(legacyNames(original).includes(result.name))result.name=original.name;
-    if(!Object.hasOwn(result.details,"encounter_theme")&&original.details.encounter_theme)result.details.encounter_theme=original.details.encounter_theme;
     for(const key of Object.keys(result.details))if(provenance(key))delete result.details[key];
     for(const[key,value]of Object.entries(original.details||{}))if(provenance(key))result.details[key]=clone(value);
     return result;
@@ -334,7 +337,7 @@
   }
   const scalarFields=[
     ["meta","Creature summary","e.g. Medium humanoid, neutral"],["cr","Challenge","e.g. 2"],["ac","Armor class","e.g. 14"],["hp","Hit points","e.g. 32 (5d8 + 10)"],["block","Block pool / check","e.g. 3 / +5"],["speed","Speed","e.g. 30 ft., climb 20 ft."],["proficiency_bonus","Proficiency bonus","e.g. +2"],["saving_throws","Saving throws","e.g. STR +5, CON +4"],["skills","Skills","e.g. Perception +4"],["senses","Senses","e.g. darkvision 60 ft."],["languages","Languages","e.g. Common, Draconic"],["damage_resistances","Damage resistances","e.g. cold"],["damage_immunities","Damage immunities","e.g. poison"],["damage_vulnerabilities","Damage vulnerabilities",""],["condition_immunities","Condition immunities",""],
-    ["encounter_theme","Theme / setting","e.g. Seas & coasts"]
+    ["encounter_theme","Theme / setting","e.g. Wilderness"]
   ];
   const actionFields=[["traits","Traits"],["actions","Actions"],["bonus_actions","Bonus actions"],["reactions","Reactions"],["legendary_actions","Legendary actions"],["mythic_actions","Mythic actions"],["lair_actions","Lair actions"],["regional_effects","Regional effects"]];
   function preview(entry,helpers={}){
@@ -360,8 +363,11 @@
       const {label,select}=sourceSelect(section,newSource);identity.append(label);fields.set("source",select);
     }else if(seed.source)identity.append(node("p",`Source file: data/${seed.source}`,"state-message"));
     const combat=node("fieldset"),defenses=node("fieldset");combat.append(node("legend","Combat statistics"));defenses.append(node("legend","Senses and defenses"));
-    for(const[key,title,placeholder]of scalarFields){if(object(seed.details[key])||Array.isArray(seed.details[key]))continue;const parent=["meta","cr","encounter_theme"].includes(key)?identity:["ac","hp","block","speed","proficiency_bonus"].includes(key)?combat:defenses;field(parent,key,title,seed.details[key],placeholder);}form.append(identity,combat,defenses);
-    const themeOptions=node("datalist");themeOptions.id="monster-theme-options";fields.get("encounter_theme").setAttribute("list",themeOptions.id);for(const title of [...new Set(section.entries.map(entry=>entry.details?.encounter_theme).filter(Boolean))].sort()){const option=node("option");option.value=title;themeOptions.append(option);}identity.append(themeOptions);
+    const themeText=value=>Array.isArray(value)?value.join("\n"):value??"";
+    for(const[key,title,placeholder]of scalarFields){
+      if(key==="encounter_theme"){field(identity,key,title,themeText(seed.details[key]),placeholder,true);identity.append(node("p","One theme per line. Leave blank for no theme.","state-message"));continue;}
+      if(object(seed.details[key])||Array.isArray(seed.details[key]))continue;const parent=["meta","cr"].includes(key)?identity:["ac","hp","block","speed","proficiency_bonus"].includes(key)?combat:defenses;field(parent,key,title,seed.details[key],placeholder);
+    }form.append(identity,combat,defenses);
     const abilities=node("fieldset");abilities.append(node("legend","Ability scores"));for(const key of globalThis.RulesConfig.abilityCodes)field(abilities,"ability_"+key,key.toUpperCase(),seed.details.abilities?.[key]??"");form.append(abilities);
     const descriptionKey=Object.hasOwn(seed.details,"desc")&&!seed.details.description?"desc":"description";
     const story=node("fieldset");story.append(node("legend","Description"));field(story,"description","Description and lore",seed.details[descriptionKey],"",true);form.append(story);
@@ -369,7 +375,7 @@
       const add=(value={name:"",description:""})=>{const wrap=node("div",undefined,"monster-action-row"),nameLabel=node("label","Name"),name=node("input"),descLabel=node("label","Description"),description=node("textarea"),blockLabel=node("label","Block DC (if applicable)"),block=node("input");name.value=value.name||"";description.value=value.description||"";description.rows=3;block.value=String(value.block_dc??"");nameLabel.append(name);descLabel.append(description);blockLabel.append(block);const row={seed:clone(value),name,description,block,wrap};list.push(row);wrap.append(nameLabel,descLabel,blockLabel,button("Remove",()=>{list.splice(list.indexOf(row),1);wrap.remove();update();}));rows.append(wrap);update();};
       box.append(button("Add "+title.toLowerCase().replace(/s$/,""),()=>add()));form.append(box);box._populate=()=>{for(const row of seed.details[key]||[])add(row);};
     }
-    const known=new Set([...scalarFields.map(row=>row[0]),...actionFields.map(row=>row[0]),"abilities","description","desc"]),extras=Object.fromEntries(Object.entries(seed.details).filter(([key])=>!known.has(key)||object(seed.details[key])||Array.isArray(seed.details[key])&&!actionFields.some(row=>row[0]===key)));
+    const known=new Set([...scalarFields.map(row=>row[0]),...actionFields.map(row=>row[0]),"abilities","description","desc"]),extras=Object.fromEntries(Object.entries(seed.details).filter(([key])=>key!=="encounter_theme"&&(!known.has(key)||object(seed.details[key])||Array.isArray(seed.details[key])&&!actionFields.some(row=>row[0]===key))));
     const advanced=node("details");advanced.append(node("summary","Additional fields (JSON)"));field(advanced,"extras","Preserved source fields and additional statistics",JSON.stringify(extras,null,2),"",true);fields.get("extras").rows=8;form.append(advanced);
     const message=node("p","","monster-editor-message");message.setAttribute("role","status");const footer=node("footer",undefined,"monster-editor-footer"),actions=node("div",undefined,"monster-editor-actions"),submit=node("button","Save monster","monster-primary");submit.type="submit";submit.setAttribute("form",form.id);actions.append(submit,button("Cancel",()=>dialog.close()));footer.append(message,actions);body.append(form,previewHost);dialog.append(body,footer);
     function collect(){
@@ -382,7 +388,10 @@
         else if(value)into[key]=value;
         else delete into[key];
       };
-      for(const [key]of scalarFields)if(fields.has(key))read(details,key,fields.get(key),seed.details);
+      for(const [key]of scalarFields)if(key!=="encounter_theme"&&fields.has(key))read(details,key,fields.get(key),seed.details);
+      const themeInput=fields.get("encounter_theme").value;
+      if(themeInput===themeText(seed.details.encounter_theme)&&Object.hasOwn(seed.details,"encounter_theme"))details.encounter_theme=clone(seed.details.encounter_theme);
+      else{const labels=themeInput.split(/\r?\n/).map(title=>title.trim()).filter(Boolean);if(labels.length)details.encounter_theme=labels.length===1?labels[0]:labels;else delete details.encounter_theme;}
       for(const key of ["desc","description"])if(Object.hasOwn(seed.details,key))details[key]=seed.details[key];
       read(details,descriptionKey,fields.get("description"),seed.details);
       const abilities={...seed.details.abilities};

@@ -22,6 +22,10 @@ The Monster manual opens with creature-family cards. Their labels and counts fol
 
 **Theme / setting** remains an optional filter under **More filters**. Its `encounter_theme` stays beside the creature's rules. A theme is a suggestion for an encounter, without changing type, habitat, allegiance or stats. A family may span several themes, and a theme may include several families.
 
+The current collection uses eight broad encounter themes: **Wilderness**, **Waters & shores**, **Dungeons & lairs**, **Settlements & roads**, **Magic & artifice**, **Elemental forces**, **Horror & hauntings**, and **Fiends & cults**. These help plan encounters; creature families and types remain their own filters.
+
+Use `encounter_theme: Wilderness` for one context or a short list such as `encounter_theme: [Wilderness, Waters & shores]` when both fit. Creatures match either listed theme and count once in each, so theme counts can overlap. Keep most assignments simple and base overlaps on the creature's actual rules or source context. Being an orc does not declare a gnoll alliance, a river creature need not be marine, and being a mage does not imply a dark bargain. Archived import indexes retain their historical labels; the canonical creature YAML determines its current themes.
+
 To edit YAML, open the relevant family file and change that creature. To add a creature, append a normal named entry to the appropriate family, or create another ordinary monster collection with a useful family filename. The build discovers it without a registry. See [the creature authoring guide](../data/monsters/README.md).
 
 Browser edits save locally. Export or save one complete family YAML to update the repository; this includes untouched creatures in that family. Other families need their own exports. New browser creatures choose a source family. Spell creatures use the same complete family export. Keep the spell itself as a link and its spell-specific rules.
