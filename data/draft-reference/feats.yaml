@@ -516,14 +516,17 @@ entries:
         label: Affected ability or spell
         type: owned-target
         scope: sources
-        filter:
-          all:
-          - damage
-          - any:
-            - limited-uses
-            - rest-dice-cost
+      - key: target-eligibility
+        label: Confirm this source deals damage and either costs rest dice or has uses per rest or long rest
+        type: owned-target
+        scope: sources
+        includeChoices:
+        - target
+        when:
+          choice: target
+          minimumSelected: 1
       spellModifiers:
-      - targetChoice: target
+      - targetChoice: target-eligibility
         notes:
         - 'Great warrior: use the chosen damage-dealing ability an extra 2 times per rest at no rest dice
           cost.'
@@ -1106,56 +1109,63 @@ entries:
         label: Spell or cantrip
         type: owned-target
         scope: spells
-        filter:
-          any:
-          - spell-attack
-          - save
       - key: spell-mode
         label: Improve
         type: select
         options:
         - id: attack
           name: Spell attack +1
-          when:
-            targetMatches:
-              choice: spell-target
-              capability: spell-attack
         - id: save
           name: Save DC +1
-          when:
-            targetMatches:
-              choice: spell-target
-              capability: save
         - id: both
           name: Spell attack and save DC +1
-          when:
-            all:
-            - targetMatches:
-                choice: spell-target
-                capability: spell-attack
-            - targetMatches:
-                choice: spell-target
-                capability: save
+      - key: spell-attack-eligibility
+        label: Confirm this spell uses a spell attack
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          all:
+          - choice: spell-target
+            minimumSelected: 1
+          - choice: spell-mode
+            includes: attack
+      - key: spell-save-eligibility
+        label: Confirm this spell has a saving throw
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          all:
+          - choice: spell-target
+            minimumSelected: 1
+          - choice: spell-mode
+            includes: save
+      - key: spell-both-eligibility
+        label: Confirm this spell has both a spell attack and a saving throw
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          all:
+          - choice: spell-target
+            minimumSelected: 1
+          - choice: spell-mode
+            includes: both
       effects:
       - target: abilities
         choice: ability
         amount: 1
       spellModifiers:
-      - targetChoice: spell-target
-        when:
-          any:
-          - choice: spell-mode
-            includes: attack
-          - choice: spell-mode
-            includes: both
+      - targetChoice: spell-attack-eligibility
         attack: 1
-      - targetChoice: spell-target
-        when:
-          any:
-          - choice: spell-mode
-            includes: save
-          - choice: spell-mode
-            includes: both
+      - targetChoice: spell-save-eligibility
+        save: 1
+      - targetChoice: spell-both-eligibility
+        attack: 1
         save: 1
   - name: Quick throw
     group: Character feats
@@ -1267,9 +1277,17 @@ entries:
         label: Spell or cantrip
         type: owned-target
         scope: spells
-        filter: duration
+      - key: spell-eligibility
+        label: Confirm this spell has a duration or requires concentration
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          choice: spell-target
+          minimumSelected: 1
       spellModifiers:
-      - targetChoice: spell-target
+      - targetChoice: spell-eligibility
         notes:
         - 'Stable magic: +2 turns; remove the concentration check. A concentration duration can continue indefinitely
           while you remain within 60 feet of the target.'
@@ -1311,7 +1329,6 @@ entries:
         label: Spell or cantrip
         type: owned-target
         scope: spells
-        filter: damage
       spellModifiers:
       - targetChoice: spell-target
         notes:
@@ -1335,7 +1352,15 @@ entries:
         label: Spell or cantrip
         type: owned-target
         scope: spells
-        filter: damage
+      - key: spell-eligibility
+        label: Confirm this spell deals damage
+        type: owned-target
+        scope: spells
+        includeChoices:
+        - spell-target
+        when:
+          choice: spell-target
+          minimumSelected: 1
       - key: component
         label: Remove component
         type: select
@@ -1345,13 +1370,13 @@ entries:
         - id: somatic
           name: Somatic
       spellModifiers:
-      - targetChoice: spell-target
+      - targetChoice: spell-eligibility
         when:
           choice: component
           includes: verbal
         notes:
         - 'Violent magic: +1d4 damage; remove verbal component.'
-      - targetChoice: spell-target
+      - targetChoice: spell-eligibility
         when:
           choice: component
           includes: somatic

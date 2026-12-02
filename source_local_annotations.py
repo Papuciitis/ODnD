@@ -91,11 +91,11 @@ def normalize(section, entry):
         annotations = dict(annotations or {})
         if isinstance(body, dict):
             if 'rules' in body:
-                keys(body, {'rules', 'automation', 'choice_layout'}, location)
+                keys(body, {'rules', 'automation', 'choice_layout', 'option_automation'}, location)
                 original = _rules(body['rules'], location)
                 own_annotations = {key: value for key, value in body.items() if key != 'rules'}
             else:
-                own_annotations = {key: body.pop(key) for key in ('automation', 'choice_layout') if key in body}
+                own_annotations = {key: body.pop(key) for key in ('automation', 'choice_layout', 'option_automation') if key in body}
                 original = body
             if annotations.keys() & own_annotations.keys():
                 raise ValueError(f'{location}: duplicate local annotation')
@@ -107,6 +107,11 @@ def normalize(section, entry):
             row['owningLevel'] = number(owning_level, location + '.level', 1, 100)
         if 'automation' in annotations:
             declare({}, annotations['automation'], location, row['declarations'])
+        if 'option_automation' in annotations:
+            option_where = location + '.option_automation'
+            for name, definition in obj(annotations['option_automation'], option_where).items():
+                name = text(name, option_where)
+                declare({'option': name}, definition, option_where + ' / ' + name, row['declarations'])
         original = groups(original, location, row['declarations'])
         if 'choice_layout' in annotations:
             if section != 'classes':
@@ -135,7 +140,7 @@ def normalize(section, entry):
         for record in items(details.get('sections', []), where + '.sections'):
             if not isinstance(record, dict):
                 continue
-            annotations = {key: record.pop(key) for key in ('automation', 'choice_layout') if key in record}
+            annotations = {key: record.pop(key) for key in ('automation', 'choice_layout', 'option_automation') if key in record}
             body = feature(position, record.get('heading'), record.get('body', ''), annotations, record.get('level'))
             if 'body' in record:
                 record['body'] = body
@@ -226,6 +231,9 @@ def resolve(sections):
             if len(targets) != 1:
                 raise ValueError(f'{where}: local annotation must resolve once in its own feature, found {len(targets)}')
             target, = targets
+            if 'option' in select and 'group' not in select:
+                select['group'] = next(group['label'] for group in feature.get('choices', [])
+                    if any(option['id'] == target['id'] for option in group['options']))
             if entry['entryId'] not in claimed:
                 claimed[entry['entryId']] = {source['id'] for old in entry.get('automationRules', [])
                     for source in _targets(features, old['select'])}

@@ -71,6 +71,23 @@ Place this inside the existing option list. The surrounding feature supplies its
 
 Class lists can likewise keep `choice_layout` beside the feature it describes. See [class-list examples](character-choice-layouts.md). A copied list can reuse the existing options and their mechanics.
 
+For an option embedded in a plain paragraph or bullet list, keep the full text and add a short map beside that feature:
+
+```yaml
+sections:
+  - heading: Training options
+    level: 1
+    body: |
+      Choose one option:
+      * Endurance - Gain 2 maximum HP.
+    option_automation:
+      Endurance:
+        effects:
+          - add: {hpFlat: 2}
+```
+
+Copy the option's printed name as the map key. The build obtains its feature, level and unique group from this location. You do not repeat those details in another record. If two options have the same name, the build reports the ambiguity instead of choosing one silently. Structured options can use the earlier `rules` and `automation` form directly.
+
 ## Describe hex grants by their quantities
 
 Hex casting's choices can state what each bundle gives. This excerpt shows two of its seven alternatives:

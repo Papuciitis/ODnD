@@ -31,7 +31,7 @@ During pre-version-1 development, old saved references and choice layouts are no
 | Extreme training | Ability score +1; Lose a skill proficiency; Skill to improve to expertise; Tool expertise (optional) |
 | Flurry of blows | No permanent follow-up choice |
 | Fool's luck | No permanent follow-up choice |
-| Great warrior | Affected ability or spell |
+| Great warrior | Affected ability or spell; confirm its damage and rest cost or limited uses |
 | Greater summoning | No permanent follow-up choice |
 | Hermeticism | No permanent follow-up choice |
 | Hex casting | Hex grant |
@@ -51,17 +51,17 @@ During pre-version-1 development, old saved references and choice layouts are no
 | Occult gnosis | Choose two benefits |
 | Occultist knowledge | Additional benefit |
 | Offering | No permanent follow-up choice |
-| Offensive magic | Ability score +1; Spell or cantrip; Improve |
+| Offensive magic | Ability score +1; Spell or cantrip; Improve; confirm the selected spell's attack, save or both |
 | Quick throw | No permanent follow-up choice |
 | Scavenger | No permanent follow-up choice |
 | Second wind + | Ability score +1 |
 | Seize the day | Ability score +1 |
 | Slap sense into people | No permanent follow-up choice |
-| Stable magic | Spell or cantrip |
+| Stable magic | Spell or cantrip; confirm its duration/concentration condition |
 | Templar's might | No permanent follow-up choice |
 | Trigger happy | No permanent follow-up choice |
 | Toxomancy | Spell or cantrip |
-| Violent magic | Spell or cantrip; Remove component |
+| Violent magic | Spell or cantrip; confirm it deals damage; Remove component |
 | Wand training | Ability score +1 |
 | Weapon technique | Named maneuvers |
 | Witching hour | No permanent follow-up choice |

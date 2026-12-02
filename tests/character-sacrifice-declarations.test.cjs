@@ -64,7 +64,7 @@ test('native upgrade controls withdraw a sacrificed spell without dropping it fr
   h.metadata.classes[0].features.push({id:sourceId,automationId:sourceId,name:'Upgrade fixture',level:1,choices:[]});
   h.metadata.automation={sources:{[sourceId]:{choices:[
     {key:targetKey,label:'Upgrade',type:'owned-target',scope:'spells',filter:'upgradeable-spell',count:1},
-    {key:'other-target',label:'Attack',type:'owned-target',scope:'spells',filter:'spell-attack',count:1,optional:true}
+    {key:'other-target',label:'Owned spell',type:'owned-target',scope:'spells',count:1,optional:true}
   ],grants:[{from:targetKey,count:1}]}}};
   h.c.spells.push({id:'other-known',entryId:h.giftCantrip.entryId,name:h.giftCantrip.name,prepared:true});
   h.c.build.featChoices[sourceId]={[targetKey]:[h.cantrip.entryId]};

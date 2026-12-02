@@ -39,11 +39,31 @@ class HexSacrificeTargetSchemaTests(unittest.TestCase):
         self.assertEqual(rule["choices"][1]["grantSpell"]["ability"], "wis")
 
     def test_target_predicates_sort_dependent_modes_and_validate_modifiers(self):
-        target = choice("target", "owned-target", scope="spells", filter={"any": ["spell-attack", "save"]})
-        mode = choice("mode", options=[{"id": "attack", "name": "Attack", "when": {"targetMatches": {"choice": "target", "capability": "spell-attack"}}}])
+        target = choice("target", "owned-target", scope="spells", filter="upgradeable-cantrip")
+        mode = choice("mode", options=[{"id": "attack", "name": "Attack", "when": {"targetMatches": {"choice": "target", "capability": "upgradeable-cantrip"}}}])
         rule = self.validate([mode, target], targetable=False, spellModifiers=[{"targetChoice": "target", "when": {"choice": "mode", "includes": "attack"}, "attack": 1, "notes": ["Manual condition"]}])
         self.assertEqual([field["key"] for field in rule["choices"]], ["target", "mode"])
         self.assertIs(rule["targetable"], False)
+
+    def test_unfiltered_confirmation_targets_are_ordered_and_cannot_grant_native_upgrades(self):
+        target = choice("target", "owned-target", scope="spells")
+        confirmed = choice("confirmed", "owned-target", scope="spells", includeChoices=["target"],
+                           when={"choice": "target", "minimumSelected": 1})
+        rule = self.validate([confirmed, target], spellModifiers=[{"targetChoice": "confirmed", "attack": 1}])
+        self.assertEqual([field["key"] for field in rule["choices"]], ["target", "confirmed"])
+        self.assertNotIn("filter", rule["choices"][0])
+        with self.assertRaisesRegex(ValueError, "upgradeable spell"):
+            self.validate([target], grants=[{"from": "target"}])
+
+    def test_prose_capabilities_cannot_filter_targets_or_authorize_modes(self):
+        for capability in ("duration", "limited-uses", "damage", "spell-attack", "save", "rest-dice-cost"):
+            with self.subTest(capability=capability):
+                target = choice("target", "owned-target", scope="spells")
+                with self.assertRaisesRegex(ValueError, "capability"):
+                    self.validate([{**target, "filter": capability}])
+                with self.assertRaisesRegex(ValueError, "capability"):
+                    self.validate([target, choice("mode", options=[{"id": "yes", "name": "Yes", "when": {
+                        "targetMatches": {"choice": "target", "capability": capability}}}])])
 
     def test_known_spell_sacrifices_and_casting_fallbacks_are_supported(self):
         rule = self.validate([choice("spell", "spell", level=0, traditions=["arcane"], knownOnly=True),
@@ -55,12 +75,12 @@ class HexSacrificeTargetSchemaTests(unittest.TestCase):
     def test_upgrade_grants_require_owned_spells_with_guaranteed_native_options(self):
         field = choice("spell", "owned-target", scope="spells", filter="upgradeable-cantrip")
         for filter_value in ("upgradeable-cantrip", "upgradeable-hex", "upgradeable-spell",
-                             {"any": ["upgradeable-cantrip", {"all": ["damage", "upgradeable-hex"]}]},
-                             {"all": ["upgradeable-spell", {"any": ["damage", "save"]}]}):
+                             {"any": ["upgradeable-cantrip", "upgradeable-hex"]},
+                             {"all": ["upgradeable-spell", {"any": ["upgradeable-cantrip", "upgradeable-hex"]}]}):
             with self.subTest(filter=filter_value):
                 rule = self.validate([{**field, "filter": filter_value}], grants=[{"from": "spell", "count": 1}])
                 self.assertEqual(rule["grants"][0]["from"], "spell")
-        for filter_value in ("damage", {"any": ["upgradeable-cantrip", "damage"]},
+        for filter_value in (None, "damage", {"any": ["upgradeable-cantrip", "damage"]},
                              {"all": [{"any": ["upgradeable-hex", "damage"]}, "save"]}):
             with self.subTest(filter=filter_value), self.assertRaises(ValueError):
                 self.validate([{**field, "filter": filter_value}], grants=[{"from": "spell"}])
@@ -122,17 +142,17 @@ class HexSacrificeTargetSchemaTests(unittest.TestCase):
                 self.validate([field])
         for modifier in ({"targetChoice": "missing", "attack": 1}, {"targetChoice": "target", "execute": "code"}, {"targetChoice": "target", "notes": [7]}):
             with self.subTest(modifier=modifier), self.assertRaises(ValueError):
-                self.validate([choice("target", "owned-target", scope="spells", filter="damage")], spellModifiers=[modifier])
+                self.validate([choice("target", "owned-target", scope="spells")], spellModifiers=[modifier])
         with self.assertRaises(ValueError):
             self.validate([choice("ability", "ability")], effects=[{"target": "sacrificedSpells", "choice": "ability"}])
         with self.assertRaises(ValueError):
-            self.validate([choice("target", "text"), choice("mode", options=[{"id": "a", "name": "A", "when": {"targetMatches": {"choice": "target", "capability": "damage"}}}])])
+            self.validate([choice("target", "text"), choice("mode", options=[{"id": "a", "name": "A", "when": {"targetMatches": {"choice": "target", "capability": "upgradeable-cantrip"}}}])])
 
     def test_known_entry_counts_cannot_silently_run_without_full_catalog_context(self):
         with self.assertRaisesRegex(ValueError, "selection controls"):
             self.validate([], prerequisites={"all": [{"level": 2}, hex_gate()]})
         with self.assertRaisesRegex(ValueError, "selection controls"):
-            self.validate([choice("target", "owned-target", scope="spells", filter="damage")],
+            self.validate([choice("target", "owned-target", scope="spells")],
                           spellModifiers=[{"targetChoice": "target", "attack": 1, "when": hex_gate()}])
 
 

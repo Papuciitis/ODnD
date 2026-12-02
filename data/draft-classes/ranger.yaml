@@ -125,6 +125,17 @@ entries:
       * Thinking fast - You have an extra reaction. Gain a +1 bonus to initiative.
       * Warding signs - Learn a mystic or oath cantrip. Use wisdom or dexterity as the casting modifier.
       * Weapon maintenance - When using prep to ready arms, the ammunition amount is increased to 2d4 and the weapon bonus damage is increased by 1. When applying toxins from extracted venom or poison from ranger alchemy, the amount of ammunition and the number of attacks that it applies to are increased by 2.
+    option_automation:
+      Keen will:
+        effects:
+        - add:
+            saveBonuses:
+              wis: 1
+        - add:
+            restDice: 1
+          when:
+            skill: Insight
+            rank: 2
   - heading: 1st ranger archetype
     body: |-
       At 4th level, choose your 1st ranger archetype:
@@ -137,21 +148,6 @@ entries:
   - heading: 3rd ranger archetype
     body: At 10th level, choose your 3rd ranger archetype
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/huntsman
-  automation_rules:
-  - feature: Ranger training
-    level: 3
-    group: Choose features
-    option: Keen will
-    mechanics:
-      effects:
-      - add:
-          saveBonuses:
-            wis: 1
-      - add:
-          restDice: 1
-        when:
-          skill: Insight
-          rank: 2
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields
@@ -243,6 +239,10 @@ entries:
   sections:
   - heading: Brisk
     body: at 4th ranger level, your movement speed is increased by 10 feet.
+    automation:
+      effects:
+      - add:
+          speed: 10
   - heading: Make it count
     body: At 4th ranger level, while focused, you can reduce the duration of focus by 1 turn to gain advantage on your next
       attack. The critical range of this attack is also increased by 1.
@@ -295,26 +295,17 @@ entries:
       * With a bit of protection - Your max HP is increased by 7. Gain 1 extra block at the start of combat while wielding a shield.
       * With strange markings - Learn an occult cantrip. Use wisdom as the casting attribute, but if it has only a somatic component, you can use dexterity or strength.
       * With my walking stick - gain a +2 bonus to attacks with polearms, and always have the brace property while wielding a polearm.
+    option_automation:
+      With a sharp look:
+        effects:
+        - add:
+            restDice: 1
   - heading: Strike true
     body: |-
       at 6th ranger level, once per rest, when you critically strike a creature, you can increase the crit multiplier by 2. If this kills the creature, you regain 2 rest dice.
 
       This must be declared before the target makes the block check.
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/bounty-hunter
-  automation_rules:
-  - feature: Brisk
-    level: 4
-    mechanics:
-      effects:
-      - add:
-          speed: 10
-  - feature: Just a weary traveler...
-    level: 6
-    option: With a sharp look
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Bounty hunter
   group: Ranger archetypes
   sections:
@@ -333,6 +324,95 @@ entries:
         count: 3
         bullets: true
         repeatLimit: 100
+    option_automation:
+      learn a cantrip of a class of magic that you know the least cantrips from:
+        choices:
+        - key: learning
+          label: Choose a qualifying spell
+          type: select
+          options:
+          - id: cantrip
+            name: Cantrip from a least-known tradition
+          - id: hex
+            name: Major hex if all cantrip tradition counts are equal
+        - key: learn-cantrip
+          label: Cantrip from a least-known tradition
+          type: spell
+          level: 0
+          when:
+            choice: learning
+            includes: cantrip
+          grantSpell:
+            ability: wis
+            resource: manual
+        - key: learn-hex
+          label: Major hex if all cantrip tradition counts are equal
+          type: hex
+          tier: major
+          when:
+            choice: learning
+            includes: hex
+          grantSpell:
+            ability: wis
+            resource: manual
+      proficiency with skill of choice and 1 language of choice:
+        choices:
+        - key: skills
+          label: Skill proficiency
+          type: skill
+          rankBelow: 1
+        - key: language
+          label: Language
+          type: text
+        effects:
+        - target: skills
+          choice: skills
+          amount: 1
+        - target: proficiencies.languages
+          choice: language
+      proficiency with 1 weapon group of choice:
+        choices:
+        - key: weapon-groups
+          label: Weapon group
+          type: weapon-group
+        effects:
+        - target: weaponGroups
+          choice: weapon-groups
+      proficiency with 1 tool of choice and a +1 bonus to that tools checks:
+        choices:
+        - key: tool
+          label: Tool proficiency and +1 to its checks
+          type: text
+        effects:
+        - target: proficiencies.tools
+          choice: tool
+          suffix: ' (+1 to checks)'
+      proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary block at the start of combat:
+        trainingProgressions:
+        - key: armor
+          proficiency: armor
+          choice:
+            key: armor
+            label: Next armor training benefit
+          tiers:
+          - id: medium
+            label: Medium armor
+            matches:
+            - medium armor
+            proficiencies:
+            - medium armor
+          - id: heavy
+            label: Heavy armor and heavy shields
+            matches:
+            - heavy armor
+            - all armor
+            proficiencies:
+            - heavy armor and heavy shields
+          terminal:
+            id: block
+            label: +1 temporary combat block
+            effects:
+              combatBlock: 1
   - heading: Prepare for the worst
     body: |-
       At 4th ranger level, you have access to prepared moves. You can have a maximum of your wisdom bonus +1 prepared moves that you can make. You reset all uses every rest. A prepared move is a maneuver that can be done as a free action at any time, if it is appropriate. A prepared move does not have to be specified when prepared. The following prepared moves are available:
@@ -368,6 +448,37 @@ entries:
       * Suckerpunch - If you have at least one hand free, you may immediately perform an unarmed melee attack against the target as a prepared maneuver. The damage is doubled, and if unblocked, the target must make a constitution save. On a failure the target is stunned for 1 turn. Can only be done once per round.
       * Tactician - Your max prepared maneuvers are increased by 1. If you act first in combat, you grant all allies a +1d4 bonus to initiative. Otherwise, if you are above an ally in the initiative order, you can grant one ally a 1d3 bonus to initiative. You can bring one ally to act in the surprise round if you act in the surprise round.
       * Weapon specialist - You can add a +1d3 to hit when failing an attack as a prepared maneuver. Choose a weapon group you are proficient with, you can now perform weapon maneuvers without expending a bonus action by spending a prepared maneuver instead. Gain 1 extra bonus depending on the weapon properties of that group, chosen per weapon: For ranged weapons, bows gain a +1 to block DC and crossbows reduce reload property by 1. For melee weapons, one-handed weapons grant a +1 to AC, versatile melee weapons gain a +1 to hit, and two-handed weapons gain a +1 to damage.
+    option_automation:
+      Barrier-breaker:
+        contextRules:
+        - label: 'Barrier-breaker: break or dismantle'
+          match:
+            all:
+            - field: roll.kind
+              in:
+              - ability
+              - skill
+            - field: roll.tags
+              in:
+              - break-or-dismantle
+            - field: target.tags
+              in:
+              - chain
+              - restraint
+              - door
+              - portal
+          effects:
+            advantage: true
+        - label: 'Barrier-breaker: crumbling environment'
+          match:
+            all:
+            - field: roll.kind
+              equals: save
+            - field: roll.tags
+              in:
+              - crumbling-environment
+          effects:
+            rollBonus: 2
   - heading: Extra bounty hunter upgrade
     body: At 6th ranger level, gain an extra bounty hunter trait from the level 5 list.
   - heading: Loose ends, rumors, and connections
@@ -378,151 +489,13 @@ entries:
 
       Gain a +1 bonus to checks made to examine maps, charts, and diagrams.
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/monster-slayer
-  automation_rules:
-  - feature: Loose ends, rumors, and connections
-    level: 6
-    mechanics:
+    automation:
       effects:
       - add:
           skillBonuses:
             Insight: 1
             Perception: 1
             Investigation: 1
-  - feature: Bounty hunter traits
-    level: 5
-    group: Choose features
-    option: Barrier-breaker
-    mechanics:
-      contextRules:
-      - label: 'Barrier-breaker: break or dismantle'
-        match:
-          all:
-          - field: roll.kind
-            in:
-            - ability
-            - skill
-          - field: roll.tags
-            in:
-            - break-or-dismantle
-          - field: target.tags
-            in:
-            - chain
-            - restraint
-            - door
-            - portal
-        effects:
-          advantage: true
-      - label: 'Barrier-breaker: crumbling environment'
-        match:
-          all:
-          - field: roll.kind
-            equals: save
-          - field: roll.tags
-            in:
-            - crumbling-environment
-        effects:
-          rollBonus: 2
-  - feature: Experience
-    level: 4
-    group: Choose features
-    option: learn a cantrip of a class of magic that you know the least cantrips from
-    mechanics:
-      choices:
-      - key: learning
-        label: Choose a qualifying spell
-        type: select
-        options:
-        - id: cantrip
-          name: Cantrip from a least-known tradition
-        - id: hex
-          name: Major hex if all cantrip tradition counts are equal
-      - key: learn-cantrip
-        label: Cantrip from a least-known tradition
-        type: spell
-        level: 0
-        when: {choice: learning, includes: cantrip}
-        grantSpell: {ability: wis, resource: manual}
-      - key: learn-hex
-        label: Major hex if all cantrip tradition counts are equal
-        type: hex
-        tier: major
-        when: {choice: learning, includes: hex}
-        grantSpell: {ability: wis, resource: manual}
-  - feature: Experience
-    level: 4
-    group: Choose features
-    option: proficiency with skill of choice and 1 language of choice
-    mechanics:
-      choices:
-      - key: skills
-        label: Skill proficiency
-        type: skill
-        rankBelow: 1
-      - key: language
-        label: Language
-        type: text
-      effects:
-      - target: skills
-        choice: skills
-        amount: 1
-      - target: proficiencies.languages
-        choice: language
-  - feature: Experience
-    level: 4
-    group: Choose features
-    option: proficiency with 1 weapon group of choice
-    mechanics:
-      choices:
-      - key: weapon-groups
-        label: Weapon group
-        type: weapon-group
-      effects:
-      - target: weaponGroups
-        choice: weapon-groups
-  - feature: Experience
-    level: 4
-    group: Choose features
-    option: proficiency with 1 tool of choice and a +1 bonus to that tools checks
-    mechanics:
-      choices:
-      - key: tool
-        label: Tool proficiency and +1 to its checks
-        type: text
-      effects:
-      - target: proficiencies.tools
-        choice: tool
-        suffix: ' (+1 to checks)'
-  - feature: Experience
-    level: 4
-    group: Choose features
-    option: proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary
-      block at the start of combat
-    mechanics:
-      trainingProgressions:
-      - key: armor
-        proficiency: armor
-        choice:
-          key: armor
-          label: Next armor training benefit
-        tiers:
-        - id: medium
-          label: Medium armor
-          matches:
-          - medium armor
-          proficiencies:
-          - medium armor
-        - id: heavy
-          label: Heavy armor and heavy shields
-          matches:
-          - heavy armor
-          - all armor
-          proficiencies:
-          - heavy armor and heavy shields
-        terminal:
-          id: block
-          label: +1 temporary combat block
-          effects:
-            combatBlock: 1
 - name: Monster slayer
   group: Ranger archetypes
   sections:
@@ -559,6 +532,20 @@ entries:
         * Lying in wait - You have a +1 bonus to d20 rolls while hidden, or when having stood still for at least a round.
       * Thunder servants - You gain a +1 bonus to arcana and religion checks. You can spend 2 rest dice as an action to invoke the aspect of storm and make a weapon attack. The attack requires 2 extra instance of block to negate, and deals 3d8 extra lightning damage. The lightning damage is halved on a block. On a critical strike, the target is stunned for 2d3 rounds. This ability has a 1d4<2 cooldown chance dice when used. The damage is increased to 6d8 when exposed to the elements during a storm (Subject to GM.)
       * Wolfsfang - You gain 60 ft of darkvision, keen scent, and a +2 bonus to insight and survival checks. You have an extra attack.
+    option_automation:
+      Owlseye:
+        choices:
+        - key: spell-upgrade-target
+          label: Hex to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-hex
+        grants:
+        - from: spell-upgrade-target
+          count: 1
+        effects:
+        - add:
+            restDice: 1
   - heading: Target dissection
     body: |-
       At 8th ranger level you can butcher a monster or creature to get AP (alchemy points) when you use prep. You can have a maximum amount of AP equal to your wisdom bonus.
@@ -578,6 +565,15 @@ entries:
       * Big game hunter - Your enemy of choice damage and DC bonuses are doubled against creatures that are larger than you.
   - heading: Extra ranger training
     body: At 8th ranger level, gain an extra ranger training (ranger 3) upgrade.
+    automation:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Ranger
+          feature: Ranger training
+          group: Choose features
   - heading: Monster slayer speciality
     body: |-
       At 9th ranger level, choose one:
@@ -594,55 +590,22 @@ entries:
         * Your max AP is increased by 1.
         * Your rest dice maximum is increased by 1.
         * Gain a +1 bonus to nature checks.
-  automation_rules:
-  - feature: Extra ranger training
-    level: 8
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Ranger
-          feature: Ranger training
-          group: Choose features
-  - feature: Monster slayer speciality
-    group: Choose features
-    option: Veteran monster slayer
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Monster slayer lodge
-          group: Choose features
-      - target:
-          feature: 'Monster slayer traits:'
-          group: Choose features
-      - target:
-          feature: Enemy of choice
-          group: Choose features
-  - feature: Monster slayer lodge
-    level: 7
-    option: Owlseye
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-      effects:
-      - add:
-          restDice: 1
-  - feature: Monster slayer speciality
-    level: 9
-    option: Rare materials expert
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
+    option_automation:
+      Veteran monster slayer:
+        baseGrants:
+        - target:
+            feature: Monster slayer lodge
+            group: Choose features
+        - target:
+            feature: 'Monster slayer traits:'
+            group: Choose features
+        - target:
+            feature: Enemy of choice
+            group: Choose features
+      Rare materials expert:
+        effects:
+        - add:
+            restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/outrider
 - name: Outrider
   group: Ranger archetypes
@@ -677,30 +640,24 @@ entries:
 
       * Skirmish+ - Gain an extra skirmish upgrade to focus
       * Personal training - Gain an extra feat, gain an extra ranger training (range 3) upgrade.
+    option_automation:
+      Skirmish+:
+        baseGrants:
+        - target:
+            feature: Skirmish
+            group: Choose features
+      Personal training:
+        grantsFeat: 1
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Ranger
+            feature: Ranger training
+            group: Choose features
   - heading: Seize the moment
     body: At 9th ranger level, you can spend 3 turns of focus to immediately take an action while outside your turn.
-  automation_rules:
-  - feature: Outrider experience
-    group: Choose features
-    option: Skirmish+
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Skirmish
-          group: Choose features
-  - feature: Outrider experience
-    group: Choose features
-    option: Personal training
-    mechanics:
-      grantsFeat: 1
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Ranger
-          feature: Ranger training
-          group: Choose features
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/seeker
 - name: Seeker
   group: Ranger archetypes
@@ -731,6 +688,13 @@ entries:
       * Hex insight - Learn 2 major hexes. Upgrade every hex and cantrip you know once. You can spend either Ki, Spell points, or consume a mana tincture to upgrade a hex or cantrip you know once for 1 hour.
 
       For any spells learned in this manner, use wisdom as the casting modifier.
+    option_automation:
+      Hex insight:
+        choices:
+        - key: chosen-upgrades
+          label: Hexes, cantrips and chosen upgrades
+          type: text
+          optional: true
   - heading: Special training
     body: |-
       At 8th ranger level, choose 1 upgrade based from the list below:
@@ -748,8 +712,42 @@ entries:
       * Pathfinder - Gain a +2 bonus to checks made to find secret passages, hidden rooms and hideaways, and checks made to find exits.
       * Secret talent - Gain 2 feats that are only active during your focus.
       * Vast focus - Increase the duration of focus by 1 round. Gain a +1 bonus to wisdom.
+    option_automation:
+      Greater hex:
+        choices:
+        - key: spell-upgrade-target
+          label: Hex to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-hex
+          count: 2
+          repeat: true
+        grants:
+        - from: spell-upgrade-target
+          count: 1
+      Extra minor focus:
+        baseGrants:
+        - target:
+            feature: Minor focus magic
+            group: Choose features
+      New tricks:
+        choices:
+        - key: additional-upgrade
+          label: Ranger training or previous archetype list and additional upgrade
+          type: text
+          optional: true
+        notes:
+        - Record the qualifying list and additional upgrade, or keep this decision in your own notes. Resolve its benefits from
+          the printed rules.
   - heading: Extra special training
     body: At 9th level, choose an extra special training upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Special training
+          level: 8
+          group: Choose features
+        count: 1
   - heading: Secret art
     body: |-
       At 9th nomad level, either choose an extra wandering art mastery upgrade, or gain the following based on your wandering art choice:
@@ -758,67 +756,10 @@ entries:
       * Occult focus - Learn a level 5 occult spell. You can cast it once per long rest while in focus. Uses wisdom or dexterity as the casting modifier, and the casting modifier is increased by 1. The spell is cast at 1/2 your character level (rounded up.)
       * Ki mysticism - +1 max Ki. Learn either an arcane, occult, or mystic cantrip and upgrade it twice. It can be cast while you have at least 1 Ki.
       * Expanded magic awareness - Learn a level 1, level 2, level 3, and level 4 spell. Each spell must be of a different class of magic. Gain a +1 bonus to arcana checks.
-  automation_rules:
-  - feature: Special training
-    level: 8
-    option: Greater hex
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-        count: 2
-        repeat: true
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Focus magic
-    level: 7
-    option: Hex insight
-    mechanics:
-      choices:
-      - key: chosen-upgrades
-        label: Hexes, cantrips and chosen upgrades
-        type: text
-        optional: true
-  - feature: Secret art
-    level: 9
-    option: Hex mysteries
-    mechanics:
-      choices:
-      - key: chosen-upgrades
-        label: Hexes and chosen upgrades
-        type: text
-        optional: true
-  - feature: Special training
-    group: Choose features
-    option: Extra minor focus
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Minor focus magic
-          group: Choose features
-  - feature: Special training
-    level: 8
-    group: Choose features
-    option: New tricks
-    mechanics:
-      choices:
-      - key: additional-upgrade
-        label: Ranger training or previous archetype list and additional upgrade
-        type: text
-        optional: true
-      notes:
-      - Record the qualifying list and additional upgrade, or keep this decision in your own notes. Resolve
-        its benefits from the printed rules.
-  - feature: Extra special training
-    level: 9
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Special training
-          level: 8
-          group: Choose features
-        count: 1
+    option_automation:
+      Hex mysteries:
+        choices:
+        - key: chosen-upgrades
+          label: Hexes and chosen upgrades
+          type: text
+          optional: true

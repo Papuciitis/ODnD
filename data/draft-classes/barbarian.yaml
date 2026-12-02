@@ -81,6 +81,10 @@ entries:
       * (a) Leather armor and a light shield or (b) two minor healing potions
   - heading: Endurance
     body: At 1st barbarian level, your max HP is increased by 1 per character level.
+    automation:
+      effects:
+      - add:
+          hpPerLevel: 1
   - heading: Rage
     body: |-
       At 1st barbarian level, you can enter rage by spending 1 rest die as a free action either on your turn, or immediately after taking damage.
@@ -123,6 +127,30 @@ entries:
       * Sustained rage - You can choose to spend a rest die or take 1d3 damage to fatigue as a bonus action to extend rage, as though you killed a creature.
       * Tough hide - Increase max HP by 9.
       * Unhinged defense - At the start of rage, gain 1 temporary block.
+    option_automation:
+      Stamina:
+        effects:
+        - add:
+            restDice: 1
+      Tough hide:
+        effects:
+        - add:
+            hpFlat: 9
+      Barbarian king:
+        effects:
+        - add:
+            equipmentRules:
+            - source: Barbarian king
+              when: light-or-no-armor
+              effects:
+                ac: 1
+              upgrades:
+              - level: 5
+                effects:
+                  ac: 1
+              - level: 9
+                effects:
+                  ac: 1
   - heading: Used to trouble
     body: |-
       At 2nd level, you can act in the surprise round by spending one rest die at the start of combat.
@@ -180,48 +208,6 @@ entries:
       * Warlord
       * Fury
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/berzerker
-  automation_rules:
-  - feature: Endurance
-    level: 1
-    mechanics:
-      effects:
-      - add:
-          hpPerLevel: 1
-  - feature: Barbarian traits
-    level: 2
-    group: Choose features
-    option: Stamina
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Barbarian traits
-    level: 2
-    group: Choose features
-    option: Tough hide
-    mechanics:
-      effects:
-      - add:
-          hpFlat: 9
-  - feature: Barbarian traits
-    level: 2
-    group: Choose features
-    option: Barbarian king
-    mechanics:
-      effects:
-      - add:
-          equipmentRules:
-          - source: Barbarian king
-            when: light-or-no-armor
-            effects:
-              ac: 1
-            upgrades:
-            - level: 5
-              effects:
-                ac: 1
-            - level: 9
-              effects:
-                ac: 1
   class_mechanics:
     multiclassTraining:
       armor: shields
@@ -278,6 +264,11 @@ entries:
       * Iron-born - You gain 1 block at the start of combat while wearing medium or heavier armor.
       * Lost clan - Gain proficiency with heavy shields and two weapon groups of choice. You deal 2 extra damage with your attacks while raging.
       * Outcast - Gain proficiency with survival. Gain 1 extra battle dice. Gain proficiency with a weapon group of choice.
+    option_automation:
+      Mana-burned:
+        effects:
+        - add:
+            restDice: 1
   - heading: Show of strength
     body: |-
       At 6th barbarian level, you can spend 1 turn of rage to do any of the following:
@@ -303,14 +294,6 @@ entries:
       * Mark of the wolf - You can spend 1 battle die to gain it as a bonus to a tracking or perception check.
       * Mark of the raven - You can spend 1 battle die to gain a bonus to deception and stealth checks.
       * Mark of the bear - When spending battle dice to deal additional damage, you may spend a rest die to add it as well.
-  automation_rules:
-  - feature: Clan trait
-    level: 5
-    option: Mana-burned
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/savage
 - name: Savage
   group: Barbarian archetypes
@@ -371,6 +354,30 @@ entries:
       At 6th barbarian level, you can spend 1 rest die during a rest to make a DC 15 wisdom check. On a success, you regain 3 class resources of choice (battle dice, per rest ability uses, spell slots, alchemy points, or rerolls, but not per long rest ability uses.) and you gain a +2 bonus to checks made for all interactions with or attempts to detect spiritual, eldritch, undead, fae, or fiendish creatures or entities until next rest.
 
       Also at 6th barbarian level, gain proficiency with religion. If already proficient, gain expertise. If already expert, increase rest dice maximum by 1.
+    automation:
+      effects:
+      - add:
+          skills:
+            Religion: 1
+        when:
+          not:
+            skill: Religion
+            rank: 1
+      - add:
+          skills:
+            Religion: 2
+        when:
+          all:
+          - skill: Religion
+            rank: 1
+          - not:
+              skill: Religion
+              rank: 2
+      - add:
+          restDice: 1
+        when:
+          skill: Religion
+          rank: 2
   - heading: Shamanic tradition
     body: |-
       At 6th barbarian level, choose one of the following abilities:
@@ -385,28 +392,6 @@ entries:
       always increased by an amount equal to your battle dice roll.
   - heading: Spirit rage
     body: At 8th barbarian level, you gain advantage to saves vs spells and magic while raging.
-  automation_rules:
-  - feature: Spirit journey
-    level: 6
-    mechanics:
-      effects:
-      - add:
-          skills:
-            Religion: 1
-        when:
-          not: {skill: Religion, rank: 1}
-      - add:
-          skills:
-            Religion: 2
-        when:
-          all:
-          - {skill: Religion, rank: 1}
-          - not: {skill: Religion, rank: 2}
-      - add:
-          restDice: 1
-        when:
-          skill: Religion
-          rank: 2
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/warlord
 - name: Warlord
   group: Barbarian archetypes
@@ -442,8 +427,30 @@ entries:
       * Reaver king — During a rest, spend 1 rest die to modify a Weapon of War weapon. It gains Rend (attack; on a strike, apply Bleeding). Its serrated edge also rolls a 1d4 chance die on an unblocked hit, applying Bleeding on a success. Use the weapon’s listed Rip maneuver if it has one; the grant for a weapon without a Rip sequence is pending. A wielder other than you takes a −1 penalty to attack and damage unless this is one of their Weapon of War groups. When you would gain Bleeding, roll 1d3. On a 1, negate it.
       * Smoking Tark - You can load 3 bolts into a single shot crossbow and overdraw it for a shot as a bonus action. Doing so will fire 3 bolts at once with a -1 penalty, and requires 18 strength to wield and aim. You gain 5 AP (alchemy points) every rest (separate of other sources) which are restored every rest. You can spend 1 ap to create or modify a bolt to deal 1d10 extra fire, cold, or acid damage. You gain a +1 bonus to checks made to explode, ignite, detonate, or incinerate targets.
       * Ultimate vigilance - You gain a +2 bonus to investigation, insight, perception, and handle animal checks. You gain a +3 bonus to initiative checks. You gain a +2 bonus to saves vs spells, but must make saves even vs friendly spells unless standing absolutely still for a full round.
+    option_automation:
+      Battle hardened:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Barbarian
+            feature: Barbarian traits
+            group: Choose features
+          count: 2
+      Blood oath of battle:
+        effects:
+        - add:
+            restDice: 1
   - heading: Warlord traits II
     body: At 11th barbarian level, gain an extra warlord traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Warlord traits
+          level: 10
+          group: Choose features
+        count: 1
   - heading: A worthy death
     body: At 11th barbarian level, when a worthy enemy (subject to GM.) or a true ally dies by your side (within 30 ft)
       you restore either 1 rest die, 1 battle die, or 1 point of fatigue.
@@ -456,49 +463,17 @@ entries:
       You gain a +1 bonus to all d20 rolls while wielding the enchanted weapon. This increases to +2 at level 12.
   - heading: Warlord traits III
     body: At 12th barbarian level, gain an extra warlord traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Warlord traits
+          level: 10
+          group: Choose features
+        count: 1
   - heading: Wage war
     body: At 12th barbarian level, when you are the one to start combat, you gain an extra turn immediately at the start
       of combat.
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/fury
-  automation_rules:
-  - feature: Warlord traits
-    group: Choose features
-    option: Battle hardened
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Barbarian
-          feature: Barbarian traits
-          group: Choose features
-        count: 2
-  - feature: Warlord traits II
-    level: 11
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Warlord traits
-          level: 10
-          group: Choose features
-        count: 1
-  - feature: Warlord traits III
-    level: 12
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Warlord traits
-          level: 10
-          group: Choose features
-        count: 1
-  - feature: Warlord traits
-    level: 10
-    option: Blood oath of battle
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Fury
   group: Barbarian archetypes
   sections:
@@ -565,33 +540,28 @@ entries:
     body: At 11th barbarian level, warg transformation only requires an action instead of a full round action.
   - heading: Primal traits II
     body: At 11th barbarian level, gain an extra primal traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Primal traits
+          level: 10
+          group: Choose features
+        count: 1
   - heading: Rapid transformation II
     body: At 12th barbarian level, warg transformation only requires a bonus action instead of an action.
   - heading: Primal traits III
     body: At 12th barbarian level, gain an extra primal traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Primal traits
+          level: 10
+          group: Choose features
+        count: 1
   - heading: Lycanthropic nature
     body: At 12th barbarian level, you gain 3d8 arcane health whenever you transform, and your regeneration while transformed
       is increased by 2.
 # https://sites.google.com/view/dnd5plus/home/classes/barbarian-x/stormblade
-  automation_rules:
-  - feature: Primal traits II
-    level: 11
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Primal traits
-          level: 10
-          group: Choose features
-        count: 1
-  - feature: Primal traits III
-    level: 12
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Primal traits
-          level: 10
-          group: Choose features
-        count: 1
 - name: Stormblade
   group: Barbarian archetypes
   sections:

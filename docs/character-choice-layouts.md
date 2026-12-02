@@ -20,6 +20,8 @@ sections:
 
 This is a format example, not a game rule. `bullets: true` accepts named bullets and plain sentence options. Without it, a group keeps the ordinary parsed options with the same label. The listed groups are the feature's complete native menu; ordinary ability-score improvement controls remain separate. A missing or ambiguous feature, group or option fails the build.
 
+An existing prose option can carry its mechanics through a feature-local `option_automation` map. Its key is the printed option name and its value is the normal mechanics block. The build resolves the unique option after applying the layout, including nested and automatic lists. The [author recipes](character-automation.md) show a complete short example. This preserves the original paragraphs and bullets.
+
 The layout normally applies to the feature where it is written. `allLevels: true` applies it to that heading's recurring grants. A source section may have `level: 6` beside `heading` and `body` when its feature level cannot be read from the printed wording. Mycologist uses that field without rewriting its malformed sentence.
 
 Inside an existing `lvl 1` block, the local layout and ordinary bonuses belong to that level. Mentioning a later improvement in the printed text does not grant the original bonus again. Use `allLevels` when the layout should intentionally apply across the heading's recurring grants.

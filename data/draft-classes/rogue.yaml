@@ -126,6 +126,21 @@ entries:
       * The devils advocate - Gain a +3 bonus to social checks made to defend, justify, or encourage crime or questionable decisions (Subject to GM.) or to feign innocence in such situations. Gain a +1 bonus to saves vs the abilities and spells originating from infernal, fiendish, and demonic creatures.
       * Two weapon combat - Gain the two weapon fighting feat. If you already have it, gain a +1 bonus to block checks and AC while wielding two weapons.
       * Venom alchemy - You can spend a rest die during a short rest to create 1d4 vials of venom, which can be applied to weapons and ammunition, dealing an extra 1d8 poison damage. You can apply venom and poison to a weapon as a bonus action. If you have the remains of a venomous or noxious creature, you can also prepare 1d4 vials of deadly toxin, which deals 1d8 poison and 1d8 acid damage. You can enhance one poison or poison damage dealing consumable once per rest, increasing its damage by 1 dice size category. A consumable can only be enhanced in this way twice.
+    option_automation:
+      Daring fool:
+        effects:
+        - add:
+            abilities:
+              wis: -1
+      Play dumb:
+        effects:
+        - add:
+            abilities:
+              int: 1
+      Swift on your feet:
+        effects:
+        - add:
+            speed: 5
   - heading: 1st Archetype
     body: |-
       At 4th level, choose your first rogue archetype:
@@ -143,33 +158,6 @@ entries:
   - heading: 3rd Archetype
     body: At 10th level, choose your third archetype
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/assassin
-  automation_rules:
-  - feature: Cunning
-    level: 3
-    group: Choose features
-    option: Daring fool
-    mechanics:
-      effects:
-      - add:
-          abilities:
-            wis: -1
-  - feature: Cunning
-    level: 3
-    group: Choose features
-    option: Play dumb
-    mechanics:
-      effects:
-      - add:
-          abilities:
-            int: 1
-  - feature: Cunning
-    level: 3
-    group: Choose features
-    option: Swift on your feet
-    mechanics:
-      effects:
-      - add:
-          speed: 5
   class_mechanics:
     multiclassTraining:
       armor: light armor
@@ -192,6 +180,17 @@ entries:
       * Lethal edge - Assassinate also causes the next attack to have its critical range increased by 1.
       * Versatility - Gain 2 extra cunning upgrades (rogue 3)
       * Bloodseeker - Whenever you deal piercing, force, or slashing damage, roll a 1d4<2 chance dice and inflict bleeding on the target on a success. Gain a +1 bonus to constitution.
+    option_automation:
+      Versatility:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Rogue
+            feature: Cunning
+            group: Choose features
+          count: 2
   - heading: Odd habits
     body: |-
       At 5th rogue level, choose one of the following abilities:
@@ -215,20 +214,6 @@ entries:
       * Combat training - Gain proficiency with two other weapon groups of your choice and increase the block DC of all your attacks by 2.
       * Greater sneak attack - Gain +1 sneak attack dice.
       * Arcane insight - Learn an arcane cantrip.
-  automation_rules:
-  - feature: Assassin skills
-    group: Choose features
-    option: Versatility
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Rogue
-          feature: Cunning
-          group: Choose features
-        count: 2
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/scoundrel
 - name: Scoundrel
   group: Rogue archetypes
@@ -302,11 +287,34 @@ entries:
       * Many hexes - Learn an extra minor hex at 4th, 5th, and 6th rogue level.
       * Specialized hexes - Gain an extra hex upgrade at 4th, 5th, and 6th rogue level.
       * Adopted methods - Learn 2 illusion or enchantment cantrips, use dexterity as the casting modifier.
+    option_automation:
+      Specialized hexes:
+        choices:
+        - key: spell-upgrade-target
+          label: Hex to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-hex
+          repeat: true
+          countByLevel:
+          - level: 4
+            count: 1
+          - level: 5
+            count: 2
+          - level: 6
+            count: 3
+        grants:
+        - from: spell-upgrade-target
+          count: 1
   - heading: Hex expertise
     body: At 5th rogue level, learn 1 minor hex and 2 major hexes.
   - heading: Shadow step
     body: At 5th rogue level, double your jump range, gain +5 ft of movement speed, and you can blink when moving while
       in shadow or darkness, allowing you to do so within your movement speed.
+    automation:
+      effects:
+      - add:
+          speed: 5
   - heading: Hex expertise
     body: At 6th rogue level, learn 1 major hex and 1 greater hex.
   - heading: Special hex secrets
@@ -320,49 +328,19 @@ entries:
       * Sneak attack hex - You can apply sneak attack to hex or cantrip damage, so long as it involves spell attacks that have advantage, or if the effect has a save and the targets have disadvantage. In case of multiple targets, each takes 1 dice of sneak attack damage. Can only trigger once per turn.
       * Rapid hex - When you cast a cooldown hex, immediately roll the cooldown cast once upon casting.
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/thief
-  automation_rules:
-  - feature: Shadow casting
-    level: 4
-    option: Specialized hexes
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-        repeat: true
-        countByLevel:
-        - level: 4
-          count: 1
-        - level: 5
+    option_automation:
+      Special darkness:
+        choices:
+        - key: spell-upgrade-target
+          label: Hex to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-hex
           count: 2
-        - level: 6
-          count: 3
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Special hex secrets
-    level: 6
-    option: Special darkness
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-        count: 2
-        repeat: true
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Shadow step
-    level: 5
-    mechanics:
-      effects:
-      - add:
-          speed: 5
+          repeat: true
+        grants:
+        - from: spell-upgrade-target
+          count: 1
 - name: Thief
   group: Rogue archetypes
   sections:
@@ -417,6 +395,16 @@ entries:
       At 7th rogue level, learn a major and greater hex.
 
       Afterwards, upgrade a hex you know once.
+    automation:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
   - heading: Hex dice
     body: |-
       At 7th rogue level, you have a number of hex dice equal to your dexterity modifier (min 1.)
@@ -443,8 +431,42 @@ entries:
       * Duskstep - You can spend 1 hex dice to grant yourself duskstep for a number of rounds equal to the hex dice roll / 2 (rounded up. min 1.) While under the effects of duskstep, your movement speed is increased by 30 ft, you can traverse through the air so long as the movement ends on a solid surface and so long as the path is not illuminated (resulting in falling otherwise,) and have a +1 bonus to AC.
       * Facestealer - You can spend 1 hex dice to steal a characters appearance when you either land the killing blow, or have a full round of access to them. Afterwards you can spend 1 hex to appear as a stolen appearance. This is an illusion effect that requires a DC 20 wisdom save to perceive. You cannot have more stolen appearances available than your wisdom bonus (min 1.)
       * Mojo lore - You can spend 1 hex dice to gain a bonus to medicine, nature, religion, arcana, alchemy tools, thieves tools, or tinkers tools checks.
+    option_automation:
+      Hex power:
+        choices:
+        - key: spell-upgrade-target
+          label: Hex to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-hex
+        grants:
+        - from: spell-upgrade-target
+          count: 3
+      Hexmage:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip or hex to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-spell
+        grants:
+        - from: spell-upgrade-target
+          count: 1
+      Hexer knowledge:
+        choices:
+        - key: chosen-upgrades
+          label: Hexes and chosen upgrades
+          type: text
+          optional: true
   - heading: Extra trait.
     body: At 9th rogue level, gain an extra Hexer traits upgrade
+    automation:
+      baseGrants:
+      - target:
+          feature: Hexer traits
+          level: 8
+          group: Choose features
+        count: 1
   - heading: For the hex of it
     body: At 9th rogue level, your hex dice maximum is increased by 1.
   - heading: Hidden art
@@ -456,77 +478,26 @@ entries:
       * True shadowling - you can spend 1 rest die or 1 hex dice to become ethereal for 1d3 rounds. Your movement speed is doubled while ethereal, and you have an extra attack while ethereal or while in the ethereal plane.
       * Hex master - you learn a minor, major, and greater hex. Upgrade every hex you know twice. Your maximum amount of hex dice is increased by 1.
 # https://sites.google.com/view/dnd5plus/home/classes/rogue-x/briggand
-  automation_rules:
-  - feature: Hex magic
-    level: 7
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Hexer traits
-    level: 8
-    option: Hex power
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-      grants:
-      - from: spell-upgrade-target
-        count: 3
-  - feature: Hexer traits
-    level: 8
-    option: Hexmage
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Cantrip or hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-spell
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Hexer traits
-    level: 8
-    option: Hexer knowledge
-    mechanics:
-      choices:
-      - key: chosen-upgrades
-        label: Hexes and chosen upgrades
-        type: text
-        optional: true
-  - feature: Hidden art
-    level: 9
-    option: Hex master
-    mechanics:
-      choices:
-      - key: chosen-upgrades
-        label: Hexes and chosen upgrades
-        type: text
-        optional: true
-  - feature: Extra trait.
-    level: 9
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Hexer traits
-          level: 8
-          group: Choose features
-        count: 1
+    option_automation:
+      Hex master:
+        choices:
+        - key: chosen-upgrades
+          label: Hexes and chosen upgrades
+          type: text
+          optional: true
 - name: Brigand
   group: Rogue archetypes
   sections:
   - heading: Wild criminality
     body: At 7th rogue level, gain a +2 bonus to intimidation, sleight of hand, athletics, and stealth checks.
+    automation:
+      effects:
+      - add:
+          skillBonuses:
+            Intimidation: 2
+            Sleight of Hand: 2
+            Athletics: 2
+            Stealth: 2
   - heading: Brigand traits
     body: |-
       At 7th rogue level, choose two upgrades:
@@ -538,63 +509,40 @@ entries:
       * Hardened criminal - Gain 2 extra cunning (rogue 3) upgrades. Gain an extra feat.
       * Intense brawl — You can use Wild Swings and Double-down with proficient melee weapons, following the weapon’s listed sequences. For a weapon without a listed version, the new maneuver sequence is pending.
       * Tough bastard - Max HP +10. +1 to strength and constitution saves. +1 to death saves.
+    option_automation:
+      Hardened criminal:
+        grantsFeat: 1
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Rogue
+            feature: Cunning
+            group: Choose features
+          count: 2
   - heading: Looter
     body: At 8th rogue level, your bulk is reduced by 2 and gain a +1 bonus to investigation checks.
+    automation:
+      effects:
+      - add:
+          skillBonuses:
+            Investigation: 1
   - heading: Nasty tactics
     body: At 8th rogue level, all deafened, blinded, stunned, dazed, shocked, and shaken conditions you apply are extended
       by 1 round. Fear and terror effects you apply last 1 round longer as well.
   - heading: Brigand traits II
     body: At 9th rogue level, you gain an extra brigand traits upgrade.
-  - heading: Notoriety
-    body: At 9th rogue level, you gain a -1 penalty to deception checks, but increase your wild criminality bonus by 1.
-  - heading: Outlaw
-    body: At 9th rogue level, you gain a +2 bonus to all ability scores while in a settlement or location where you are
-      wanted (there is a reward, order, decree, or blood feud against you by the residents or group in charge)
-# https://sites.google.com/view/dnd5plus/home/classes/rogue-x/swashbuckler
-  automation_rules:
-  - feature: Brigand traits
-    group: Choose features
-    option: Hardened criminal
-    mechanics:
-      grantsFeat: 1
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Rogue
-          feature: Cunning
-          group: Choose features
-        count: 2
-  - feature: Brigand traits II
-    level: 9
-    mechanics:
+    automation:
       baseGrants:
       - target:
           feature: Brigand traits
           level: 7
           group: Choose features
         count: 1
-  - feature: Wild criminality
-    level: 7
-    mechanics:
-      effects:
-      - add:
-          skillBonuses:
-            Intimidation: 2
-            Sleight of Hand: 2
-            Athletics: 2
-            Stealth: 2
-  - feature: Looter
-    level: 8
-    mechanics:
-      effects:
-      - add:
-          skillBonuses:
-            Investigation: 1
-  - feature: Notoriety
-    level: 9
-    mechanics:
+  - heading: Notoriety
+    body: At 9th rogue level, you gain a -1 penalty to deception checks, but increase your wild criminality bonus by 1.
+    automation:
       effects:
       - add:
           skillBonuses:
@@ -603,6 +551,10 @@ entries:
             Sleight of Hand: 1
             Athletics: 1
             Stealth: 1
+  - heading: Outlaw
+    body: At 9th rogue level, you gain a +2 bonus to all ability scores while in a settlement or location where you are
+      wanted (there is a reward, order, decree, or blood feud against you by the residents or group in charge)
+# https://sites.google.com/view/dnd5plus/home/classes/rogue-x/swashbuckler
 - name: Swashbuckler
   group: Rogue archetypes
   sections:
@@ -630,6 +582,11 @@ entries:
       * Panache - Gain a +1 bonus to dexterity. Gain a +1 bonus to a save of choice.
       * Savvy - You gain 1 block at the start of combat. Gain a +1 bonus to medicine, nature, and survival checks.
       * Slyness - Your sneak attack damage is increased by 1 dice. Gain a +1 bonus to stealth checks.
+    option_automation:
+      Moxy:
+        effects:
+        - add:
+            restDice: 1
   - heading: Extra trait
     body: At 8th rogue level, either choose an extra swashbuckler traits upgrade, or gain 2 extra upgrades from the cunning
       (rogue 3) list.
@@ -639,7 +596,23 @@ entries:
         count: 1
         options:
         - name: '1 extra: Swashbuckler traits'
+          automation:
+            baseGrants:
+            - target:
+                feature: Swashbuckler traits
+                group: Choose features
+              count: 1
         - name: '2 extra: Cunning'
+          automation:
+            baseGrants:
+            - target:
+                feature: Cunning
+                group: Choose features
+                entry:
+                - classes
+                - Base class
+                - Rogue
+              count: 2
   - heading: Go to sleep +
     body: At 8th rogue level, multiply the go to sleep damage x2 instead of 3/2 and add your dexterity or strength bonus
       (whichever is highest).
@@ -648,32 +621,3 @@ entries:
       At 8th rogue level, choose 4 specific weapons that are any of the following: light blades, daggers & knives, medium blades, or a piercing damage weapon you are proficient with. You can perform one maneuver per round at no bonus action cost with said weapons.
 
       You have an extra attack while wielding one of the chosen weapons.
-  automation_rules:
-  - feature: Extra trait
-    level: 8
-    group: Upgrade list
-    option: '1 extra: Swashbuckler traits'
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Swashbuckler traits
-          group: Choose features
-        count: 1
-  - feature: Extra trait
-    level: 8
-    group: Upgrade list
-    option: '2 extra: Cunning'
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Cunning
-          group: Choose features
-          entry: [classes, Base class, Rogue]
-        count: 2
-  - feature: Swashbuckler traits
-    level: 7
-    option: Moxy
-    mechanics:
-      effects:
-      - add:
-          restDice: 1

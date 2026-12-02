@@ -1,16 +1,8 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
-const target=(key='spell-target',scope='spells',filter={any:['spell-attack','save']})=>({key,label:'Chosen target',type:'owned-target',scope,filter,count:1});
-function offensive(){return {repeatLimit:100,choices:[
-  {key:'ability',label:'Casting ability +1',type:'ability',abilities:[],includeCastingAbilities:true,includeCombatAbility:true,fallbackAbilities:['int','wis','cha']},
-  target(),{key:'spell-mode',label:'Improve',type:'select',count:1,options:[
-    {id:'attack',name:'Attack',when:{targetMatches:{choice:'spell-target',capability:'spell-attack'}}},
-    {id:'save',name:'Save',when:{targetMatches:{choice:'spell-target',capability:'save'}}},
-    {id:'both',name:'Both',when:{all:[{targetMatches:{choice:'spell-target',capability:'spell-attack'}},{targetMatches:{choice:'spell-target',capability:'save'}}]}}]}],
-  effects:[{target:'abilities',choice:'ability',amount:1}],spellModifiers:[
-    {targetChoice:'spell-target',when:{any:[{choice:'spell-mode',includes:'attack'},{choice:'spell-mode',includes:'both'}]},attack:1},
-    {targetChoice:'spell-target',when:{any:[{choice:'spell-mode',includes:'save'},{choice:'spell-mode',includes:'both'}]},save:1}]};}
+const target=(key='spell-target',scope='spells',filter)=>({key,label:'Chosen target',type:'owned-target',scope,...(filter?{filter}:{}),count:1});
+function offensive(){return {...publishedRule('Offensive magic'),repeatLimit:100};}
 function setup(rule=offensive(),count=1){
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});
   for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);
@@ -33,10 +25,59 @@ function setup(rule=offensive(),count=1){
   return {context,metadata,catalog,entry,spells,State,engine,c,sources,decide};
 }
 
+test('incidental rule words cannot authorize removed target capability predicates',()=>{
+  for(const capability of ['duration','limited-uses','damage','spell-attack','save','rest-dice-cost']){
+    const h=setup({choices:[target('target','sources',capability)]}),source=h.sources()[0];
+    h.metadata.classes[0].features.find(item=>item.id==='breath').details='No damage or spell attack, no save, no duration, never spend rest dice; uses per rest are not allowed.';
+    const d=h.engine.derive(h.c),ctx={c:h.c,d,catalog:h.catalog,spells:h.spells,knownSpellRows:h.c.spells,metadata:h.metadata};
+    assert.deepEqual(plain(d.featPlan.specs[source.id].fields[0].options),[],capability);
+    assert.equal(h.context.CharacterAutomation.condition({targetMatches:{choice:'target',capability}},source,ctx,{target:['breath']}),false,capability);
+  }
+});
+
+const publishedRule=name=>plain(require('./helpers/catalog.cjs')().find(section=>section.key==='feats').entries.find(entry=>entry.name===name).automation);
+for(const [mode,confirmation,want] of [
+  ['attack','spell-attack-eligibility',{attack:1,save:0,notes:[]}],
+  ['save','spell-save-eligibility',{attack:0,save:1,notes:[]}],
+  ['both','spell-both-eligibility',{attack:1,save:1,notes:[]}]
+])test('published Offensive magic requires its selected target confirmation for '+mode,()=>{
+  const h=setup(publishedRule('Offensive magic')),source=h.sources()[0];
+  h.spells[0].details={lvl:'0',effect:'An unfamiliar table-defined effect.'};
+  h.decide(source,'ability','wis');h.decide(source,'spell-target','spell-both');h.decide(source,'spell-mode',mode);
+  let d=h.engine.derive(h.c);
+  assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0])),{attack:0,save:0,notes:[]});
+  assert.equal(d.abilities.wis,11,'the independent ability bonus remains active');
+  h.decide(source,confirmation,'spell-both');d=h.engine.derive(h.c);
+  assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0])),want);
+  assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1])),{attack:0,save:0,notes:[]});
+});
+
+for(const [name,targetKey,confirmation] of [
+  ['Great warrior','target','target-eligibility'],
+  ['Stable magic','spell-target','spell-eligibility'],
+  ['Violent magic','spell-target','spell-eligibility']
+])test('published '+name+' requires an explicit target decision even when prose contains qualifying words',()=>{
+  const h=setup(publishedRule(name)),source=h.sources()[0];
+  h.spells[1].details.effect='No damage or spell attack, no save, no duration, never spend rest dice; uses per rest are not allowed.';
+  h.decide(source,targetKey,'spell-attack');if(name==='Violent magic')h.decide(source,'component','somatic');
+  let d=h.engine.derive(h.c);
+  assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1]).notes),[]);
+  h.decide(source,confirmation,'spell-attack');d=h.engine.derive(h.c);
+  assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1]).notes.length,1);
+  h.decide(source,confirmation,[]);d=h.engine.derive(h.c);
+  assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1]).notes),[]);
+});
+
+test('published Toxomancy can upgrade an owned utility spell as its printed choice permits',()=>{
+  const h=setup(publishedRule('Toxomancy')),source=h.sources()[0];h.decide(source,'spell-target','spell-quiet');
+  const d=h.engine.derive(h.c);
+  assert.match(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[2]).notes.join(' '),/\+1d4 poison damage/);
+});
+
 test('metadata-only class modifier declarations reach the public sheet modifier consumer',()=>{
   const h=setup();h.c.build.choices['gift:granted-feat']=[];
   h.metadata.automation={sources:{breath:offensive()}};h.metadata.classes[0].features.find(feature=>feature.id==='breath').automationId='breath';
-  h.c.build.featChoices.breath={ability:['int'],'spell-target':['spell-both'],'spell-mode':['both']};
+  h.c.build.featChoices.breath={ability:['int'],'spell-target':['spell-both'],'spell-mode':['both'],'spell-both-eligibility':['spell-both']};
   const d=h.engine.derive(h.c);assert.ok(d.featPlan.specs.breath.automation);
   assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0])),{attack:1,save:1,notes:[]});
 });
@@ -66,43 +107,47 @@ test('migrated feat names alone cannot trigger removed passive adapters',()=>{
   }
 });
 
-test('owned spell targets and conditional modes give only their declared numerical bonuses',()=>{
-  const h=setup(),source=h.sources()[0];h.decide(source,'ability','wis');h.decide(source,'spell-target','spell-both');h.decide(source,'spell-mode','both');
+test('owned spell confirmations give only their declared numerical bonuses',()=>{
+  const h=setup(),source=h.sources()[0];h.decide(source,'ability','wis');h.decide(source,'spell-target','spell-both');h.decide(source,'spell-mode','both');h.decide(source,'spell-both-eligibility','spell-both');
   let d=h.engine.derive(h.c),spec=d.featPlan.specs[source.id];
-  assert.deepEqual(plain(spec.fields.find(field=>field.key==='spell-target').options.map(item=>item.id)),['spell-both','spell-attack']);
+  assert.deepEqual(plain(spec.fields.find(field=>field.key==='spell-target').options.map(item=>item.id)),['spell-both','spell-attack','spell-quiet']);
   assert.deepEqual(plain(spec.fields.find(field=>field.key==='spell-mode').options.map(item=>item.id)),['attack','save','both']);
   assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0])),{attack:1,save:1,notes:[]});
   assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1])),{attack:0,save:0,notes:[]});assert.equal(d.abilities.wis,11);
-  h.entry.name='Another display name';h.entry.automation.spellModifiers[0].attack=3;d=h.engine.derive(h.c);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).attack,3);
+  h.entry.name='Another display name';h.entry.automation.spellModifiers.find(row=>row.targetChoice==='spell-both-eligibility').attack=3;d=h.engine.derive(h.c);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).attack,3);
   h.decide(source,'spell-target','spell-attack');d=h.engine.derive(h.c);spec=d.featPlan.specs[source.id];
-  assert.deepEqual(plain(spec.fields.find(field=>field.key==='spell-mode').options.map(item=>item.id)),['attack']);assert.deepEqual(plain(spec.values['spell-mode']),[]);assert.deepEqual(plain(spec.inactive['spell-mode']),['both']);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1]).attack,0);
+  assert.deepEqual(plain(spec.values['spell-mode']),['both']);assert.deepEqual(plain(spec.values['spell-both-eligibility']),[]);assert.deepEqual(plain(spec.inactive['spell-both-eligibility']),['spell-both']);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1]).attack,0);
+  h.decide(source,'spell-target','spell-both');d=h.engine.derive(h.c);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).attack,3);
 });
 
 test('invalid and removed owned targets deactivate modifiers while backups preserve answers for restoration',()=>{
-  const h=setup(),source=h.sources()[0],answers={ability:['int'],'spell-target':['spell-both'],'spell-mode':['both']};h.c.build.featChoices[source.id]=plain(answers);
+  const h=setup(),source=h.sources()[0],answers={ability:['int'],'spell-target':['spell-both'],'spell-mode':['both'],'spell-both-eligibility':['spell-both']};h.c.build.featChoices[source.id]=plain(answers);
   h.c.spells=h.c.spells.filter(row=>row.entryId!=='spell-both');let d=h.engine.derive(h.c);assert.deepEqual(plain(d.featPlan.specs[source.id].values['spell-target']),[]);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).attack,0);
   let saved=h.State.importCharacter(h.State.exportCharacter(h.c));assert.deepEqual(plain(saved.build.featChoices[source.id]),answers);
   saved.spells.push({id:'restored',entryId:'spell-both',name:h.spells[0].name,prepared:true});d=h.engine.derive(saved);assert.equal(h.context.CharacterFeats.spellModifiers(saved,d,h.spells[0]).save,1);
   saved.build.choices['gift:granted-feat']=[];d=h.engine.derive(saved);assert.equal(h.context.CharacterFeats.spellModifiers(saved,d,h.spells[0]).attack,0);assert.deepEqual(plain(saved.build.featChoices[source.id]),answers);
   saved.build.choices['gift:granted-feat']=[h.entry.entryId];d=h.engine.derive(saved);assert.equal(h.context.CharacterFeats.spellModifiers(saved,d,h.spells[0]).attack,1);
-  h.decide(source,'spell-target','spell-quiet');d=h.engine.derive(h.c);assert.deepEqual(plain(d.featPlan.specs[source.id].values['spell-target']),[]);
+  h.decide(source,'spell-target','spell-quiet');d=h.engine.derive(h.c);assert.deepEqual(plain(d.featPlan.specs[source.id].values['spell-target']),['spell-quiet']);assert.deepEqual(plain(d.featPlan.specs[source.id].values['spell-both-eligibility']),[]);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[2]).attack,0);
 });
 
 test('repeated declarations keep independent answers and add only modifiers for each chosen spell',()=>{
   const h=setup(offensive(),2),sources=h.sources();assert.equal(sources.length,2);
   h.decide(sources[0],'spell-target','spell-both');h.decide(sources[0],'spell-mode','save');h.decide(sources[1],'spell-target','spell-attack');h.decide(sources[1],'spell-mode','attack');
+  h.decide(sources[0],'spell-save-eligibility','spell-both');h.decide(sources[1],'spell-attack-eligibility','spell-attack');
   let d=h.engine.derive(h.c);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).save,1);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).attack,0);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1]).attack,1);
-  h.decide(sources[1],'spell-target','spell-both');h.decide(sources[1],'spell-mode','both');d=h.engine.derive(h.c);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).save,2);
+  h.decide(sources[1],'spell-target','spell-both');h.decide(sources[1],'spell-mode','both');d=h.engine.derive(h.c);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).save,1);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).attack,0);
+  h.decide(sources[1],'spell-both-eligibility','spell-both');d=h.engine.derive(h.c);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).save,2);
+  h.decide(sources[0],'spell-mode','attack');d=h.engine.derive(h.c);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).save,1);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).attack,1);
   const saved=h.State.importCharacter(h.State.exportCharacter(h.c));assert.deepEqual(plain(saved.build.featChoices),plain(h.c.build.featChoices));
 });
 
-test('owned source filters retain feature, option, spell and custom identifiers and honor declared exclusions',()=>{
-  const h=setup({choices:[target('target','sources',{any:['duration','damage','rest-dice-cost']})]}),source=h.sources()[0],spec=h.engine.derive(h.c).featPlan.specs[source.id],ids=spec.fields[0].options.map(item=>item.id);
-  for(const id of ['breath','option-original','spell-both','spell-quiet','custom:handwritten'])assert.ok(ids.includes(id),id);
+test('owned source menus retain feature, option, spell and custom identifiers and honor declared exclusions',()=>{
+  const h=setup(publishedRule('Great warrior')),source=h.sources()[0],spec=h.engine.derive(h.c).featPlan.specs[source.id],ids=spec.fields[0].options.map(item=>item.id);
+  for(const id of ['breath','chance','option-original','spell-both','spell-quiet','custom:handwritten'])assert.ok(ids.includes(id),id);
   for(const id of ['hidden','opaque','container',source.id])assert.ok(!ids.includes(id),id);
-  h.metadata.classes[0].features.find(feature=>feature.id==='breath').details='By spending one rest die, deal 1d8 damage.';
-  h.entry.automation.choices[0].filter={all:['damage','rest-dice-cost']};
-  const warriors=h.engine.derive(h.c).featPlan.specs[source.id].fields[0].options.map(item=>item.id);assert.ok(warriors.includes('breath'));assert.ok(!warriors.includes('option-original'));assert.ok(!warriors.includes('chance'));
+  h.c.features[0].notes='A new table-approved technique with no recognized eligibility wording.';
+  h.decide(source,'target','custom:handwritten');let d=h.engine.derive(h.c);assert.deepEqual(plain(d.featPlan.specs[source.id].values['target-eligibility']),[]);
+  h.decide(source,'target-eligibility','custom:handwritten');d=h.engine.derive(h.c);assert.deepEqual(plain(d.featPlan.specs[source.id].values['target-eligibility']),['custom:handwritten']);
 });
 
 test('casting ability choices use casting and combat answers with a fallback only when no valid ability exists',()=>{
@@ -112,7 +157,7 @@ test('casting ability choices use casting and combat answers with a fallback onl
 });
 
 test('conditional target notes are literal declarations and remain scoped to active selected spells',()=>{
-  const h=setup({choices:[target('spell-target','spells','damage'),{key:'component',label:'Component',type:'select',count:1,options:[{id:'verbal',name:'Verbal'},{id:'somatic',name:'Somatic'}]}],spellModifiers:[
+  const h=setup({choices:[target(),{key:'component',label:'Component',type:'select',count:1,options:[{id:'verbal',name:'Verbal'},{id:'somatic',name:'Somatic'}]}],spellModifiers:[
     {targetChoice:'spell-target',when:{choice:'component',includes:'verbal'},notes:['Gift: +1d4 damage; remove verbal.']},
     {targetChoice:'spell-target',when:{choice:'component',includes:'somatic'},notes:['Gift: +1d4 damage; remove somatic.']}]}),source=h.sources()[0];
   h.decide(source,'spell-target','spell-attack');h.decide(source,'component','somatic');let d=h.engine.derive(h.c);assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1]).notes),['Gift: +1d4 damage; remove somatic.']);assert.deepEqual(plain(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[0]).notes),[]);
@@ -143,10 +188,38 @@ test('a mixed native target accepts cantrips and hexes and enforces each hex opt
   assert.deepEqual(plain(h.spells.slice(1).map(entry=>d.choices.find(group=>group.spellEntryId===entry.entryId).selected.length)),[5,2]);
 });
 
+test('native target selectors require owned unsacrificed spells of the declared kind with actual upgrade options',()=>{
+  const h=setup({choices:[target()]}),source=h.sources()[0],d=h.engine.derive(h.c);
+  h.spells.push({entryId:'unowned',name:'Unowned spell',group:'Arcane cantrips',details:{lvl:'0'}});
+  h.metadata.spellProgressions=[
+    {entryId:'spell-both',kind:'cantrip',options:[{id:'one'}]},
+    {entryId:'spell-attack',kind:'hex',options:[{id:'two'}]},
+    {entryId:'spell-quiet',kind:'cantrip',options:[]},
+    {entryId:'unowned',kind:'cantrip',options:[{id:'three'}]}
+  ];
+  const ctx={c:h.c,d,catalog:h.catalog,spells:h.spells,knownSpellRows:h.c.spells,metadata:h.metadata};
+  const ids=capability=>plain(h.context.CharacterAutomation.ownedTargets(source,ctx,'spells',capability).map(item=>item.id));
+  assert.deepEqual(ids('upgradeable-cantrip'),['spell-both']);
+  assert.deepEqual(ids('upgradeable-hex'),['spell-attack']);
+  assert.deepEqual(ids('upgradeable-spell'),['spell-both','spell-attack']);
+  d.featPlan.sacrificedSpells=['spell-both'];assert.deepEqual(ids('upgradeable-cantrip'),[]);assert.deepEqual(ids('upgradeable-spell'),['spell-attack']);
+  h.metadata.spellProgressions=[];assert.deepEqual(ids('upgradeable-spell'),[]);
+  assert.ok(!ids().includes('custom:handwritten'),'custom sources are excluded from spell scope');
+  assert.ok(!ids().includes('unowned'),'unowned spells stay excluded even without a filter');
+});
+
+test('a saved confirmation cannot authorize an unowned spell or a different selected spell',()=>{
+  const h=setup(publishedRule('Offensive magic')),source=h.sources()[0];
+  h.spells.push({entryId:'unowned',name:'Unowned spell',group:'Arcane spells',details:{lvl:'1',effect:'A spell attack and save.'}});
+  h.decide(source,'spell-target','unowned');h.decide(source,'spell-mode','both');h.decide(source,'spell-both-eligibility','unowned');
+  let d=h.engine.derive(h.c);assert.deepEqual(plain(d.featPlan.specs[source.id].values['spell-target']),[]);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[3]).attack,0);
+  h.decide(source,'spell-target','spell-attack');h.decide(source,'spell-both-eligibility','spell-both');d=h.engine.derive(h.c);assert.deepEqual(plain(d.featPlan.specs[source.id].values['spell-both-eligibility']),[]);assert.equal(h.context.CharacterFeats.spellModifiers(h.c,d,h.spells[1]).save,0);
+});
+
 const publishedNames=['Meta-break: Longer','Meta-break: More uses','Meta-break: Greater chance','Great warrior','Offensive magic','Stable magic','Violent magic','Toxomancy','Extra cantrip upgrade'];
 test('the nine published targeted feats use declarations with historical choice keys',()=>{
   const catalog=require('./helpers/catalog.cjs')();
-  const expected=[['ability','target'],['ability','target'],['ability','target','chance-mode'],['target'],['ability','spell-target','spell-mode'],['spell-target'],['spell-target','component'],['spell-target'],['ability','cantrip']];
+  const expected=[['ability','target'],['ability','target'],['ability','target','chance-mode'],['target','target-eligibility'],['ability','spell-target','spell-mode','spell-attack-eligibility','spell-save-eligibility','spell-both-eligibility'],['spell-target','spell-eligibility'],['spell-target','component','spell-eligibility'],['spell-target'],['ability','cantrip']];
   publishedNames.forEach((name,index)=>{const entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);assert.ok(entry?.automation,name+' must be declared');assert.deepEqual(entry.automation.choices.map(field=>field.key).sort(),expected[index].sort());});
 });
 
@@ -157,10 +230,10 @@ for(const name of publishedNames)test('published '+name+' applies its declaratio
   if(name==='Meta-break: Longer')h.decide(source,'target','Unmodeled source: +1d3 duration instances');
   if(name==='Meta-break: More uses')h.decide(source,'target','Unmodeled source: one more use per rest');
   if(name==='Meta-break: Greater chance'){h.decide(source,'target','Unmodeled source: success on 2 or higher');h.decide(source,'chance-mode','success');}
-  if(name==='Great warrior'){h.spells[1].details.effect='Spend one rest die to deal damage.';h.decide(source,'target','spell-attack');}
-  if(name==='Offensive magic'){h.decide(source,'ability','int');h.decide(source,'spell-target','spell-both');h.decide(source,'spell-mode','both');}
-  if(name==='Stable magic')h.decide(source,'spell-target','spell-quiet');
-  if(name==='Violent magic'){h.decide(source,'spell-target','spell-attack');h.decide(source,'component','somatic');}
+  if(name==='Great warrior'){h.spells[1].details.effect='Spend one rest die to deal damage.';h.decide(source,'target','spell-attack');h.decide(source,'target-eligibility','spell-attack');}
+  if(name==='Offensive magic'){h.decide(source,'ability','int');h.decide(source,'spell-target','spell-both');h.decide(source,'spell-mode','both');h.decide(source,'spell-both-eligibility','spell-both');}
+  if(name==='Stable magic'){h.decide(source,'spell-target','spell-quiet');h.decide(source,'spell-eligibility','spell-quiet');}
+  if(name==='Violent magic'){h.decide(source,'spell-target','spell-attack');h.decide(source,'component','somatic');h.decide(source,'spell-eligibility','spell-attack');}
   if(name==='Toxomancy')h.decide(source,'spell-target','spell-attack');
   if(name==='Extra cantrip upgrade'){
     h.metadata.spellProgressions=[{id:'progression',entryId:'spell-both',name:'Both attacks',kind:'cantrip',source:'Fixture upgrade',levels:[],automatic:[],options:[{id:'upgrade',name:'Upgrade'}]}];h.decide(source,'cantrip','spell-both');

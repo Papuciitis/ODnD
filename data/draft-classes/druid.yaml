@@ -273,20 +273,17 @@ entries:
       * The low path - You gain resistance to poison and acid damage.
       * Rot arcana - Any acid or fire damage you deal is changed to poison damage. Poison damage you deal treats creatures that are immune as merely resistant to poison damage. This does not apply to construct, elemental, and ethereal creatures (Subject to GM.)
       * Spirit consumption - All spells, abilities, and effects that can increase max HP have the amount of max HP granted increased by 1, and the maximum limit/ability (if applicable) by 3. An effect that would increase your max HP by 1 up to a maximum of 10 for that effect would now instead increase it by 2 up to a maximum of 13. A simply one-off +3 to max HP becomes a +4 to max HP.
+    option_automation:
+      The Toad:
+        effects:
+        - add:
+            restDice: 1
   - heading: 1st druid archetype
     body: |-
       At 5th level, choose a druid archetype from the list below:
 
       * Seer
 # https://sites.google.com/view/dnd5plus/home/classes/druid-x/pyromancer
-  automation_rules:
-  - feature: Druid circle
-    level: 4
-    option: The Toad
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields
@@ -368,6 +365,10 @@ entries:
       At 5th druid level, your rest dice maximum is increased by 1. You can now use mysticism on your own d20 rolls.
 
       You have 1 dire use of mysticism per long rest: you can use it at no reaction cost and at no rest dice cost.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - heading: Foretelling
     body: "At 5th druid level, an ally may spend 1 rest die to request a foretelling from you. They may ask a question pertaining\
       \ to a matter of fate, knowledge, history, or insight, and you must make an arcana or insight check (DC 10 for simple\
@@ -396,25 +397,16 @@ entries:
       All magical runes and writing become detectable to you.
   - heading: Extra seer trait
     body: At 8th druid level, choose an extra upgrade from the seer traits list.
-  - heading: Observer of fate
-    body: At 8th druid level, whenever you gain advantage or disadvantage on a meaningful d20 roll, restore 1 HP.
-# https://sites.google.com/view/dnd5plus/home/classes/druid-x/wildshaper
-  automation_rules:
-  - feature: Extra seer trait
-    level: 8
-    mechanics:
+    automation:
       baseGrants:
       - target:
           feature: Seer traits
           level: 6
           group: Choose features
         count: 1
-  - feature: Seer mysticism
-    level: 5
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
+  - heading: Observer of fate
+    body: At 8th druid level, whenever you gain advantage or disadvantage on a meaningful d20 roll, restore 1 HP.
+# https://sites.google.com/view/dnd5plus/home/classes/druid-x/wildshaper
 - name: Wildshaper
   group: Druid archetypes
   sections:
@@ -663,13 +655,10 @@ entries:
       * Hybrid form - Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
       * Elder form - Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
       * Elemental form - Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.
-  automation_rules:
-  - feature: Beast pact
-    group: Choose features
-    option: Pure form
-    mechanics:
-      grantsFeat: 1
-      baseGrants:
-      - target:
-          feature: Wildshape traits
-          group: Wildshape traits
+    option_automation:
+      Pure form:
+        grantsFeat: 1
+        baseGrants:
+        - target:
+            feature: Wildshape traits
+            group: Wildshape traits

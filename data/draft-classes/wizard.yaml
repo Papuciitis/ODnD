@@ -384,6 +384,17 @@ entries:
       * Expanded cantrips - Learn an extra arcane cantrip. Upgrade a cantrip of choice once.
       * Spell binders - You can create 1d4 spell-binders during a long rest. A spell binder can be added to a prepared spell (literally, added in the page, in the spell book) during a rest, allowing you to up-cast them by 1 when casting the prepared spell. When casting the spell, make a DC 15 arcana check to cast the spell 1 level higher. On a failure or natural 1, a spell-binder attached to the page is broken and used up.
       * Spell study expertise - The DC of copying spells into your spell books is reduced by 1. It is further reduced by 1 for spells of your chosen school. You gain a +1 bonus to arcana checks associated with your chosen school of magic.
+    option_automation:
+      Expanded cantrips:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-cantrip
+        grants:
+        - from: spell-upgrade-target
+          count: 1
   - heading: Arcane school secret
     body: |-
       Starting at 4th wizard level, choose an upgrade based on your chosen arcane school:
@@ -445,6 +456,23 @@ entries:
       * Fundamentals mastery - Upgrade up to two cantrips you know once, if applicable.
       * Self-sustaining magic - Your enchantment spells persist after you die, if their duration is "until cast again" or "until dispelled". Your rest dice maximum is increased by 1. Gain 1 extra spell recovery point during a rest.
       * Protective runes - You gain a +1 bonus on checks made to decipher magical, cosmic, or eldritch runes. Your max block is increased by 1.
+    option_automation:
+      Fundamentals mastery:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-cantrip
+          count: 2
+          optional: true
+        grants:
+        - from: spell-upgrade-target
+          count: 1
+      Self-sustaining magic:
+        effects:
+        - add:
+            restDice: 1
   - heading: Master the subject
     body: |-
       At 6th wizard level, gain an ability based on your chosen arcane school:
@@ -457,42 +485,6 @@ entries:
       * Illusion - You can create a quasi-material duplicate of yourself as a bonus action, while granting yourself invisibility. You and the duplicate move on the same turn. You can fully control the duplicate, and it can do anything you could do. It can appear to take damage, be hit, but cannot deal direct damage, and cannot use the items you have. It has 1/2 your current HP and lasts up to 1 hour. You can see and perceive through it, if necessary.
       * Necromancy - You gain a +3 bonus on all checks made to command and control undead creatures and necromantic entities. You gain 1d4 arcane health every time you slay a small or larger creature with your spells.
       * Transmutation - You gain +1 to an attribute of your choice and gain resistance to one of the following damage types: fire, cold, poison, acid, force.
-  automation_rules:
-  - feature: Arcane scholar trait
-    level: 3
-    option: Expanded cantrips
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Cantrip to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-cantrip
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Arcana specialization
-    level: 5
-    option: Fundamentals mastery
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Cantrip to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-cantrip
-        count: 2
-        optional: true
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Arcana specialization
-    level: 5
-    option: Self-sustaining magic
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/wizard-x/scribe
 - name: Scribe
   group: Wizard archetypes

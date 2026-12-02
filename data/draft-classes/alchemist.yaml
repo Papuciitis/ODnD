@@ -224,17 +224,14 @@ entries:
       * Smuggler
   - heading: Extra rest dice
     body: At 6th level, your rest dice maximum is increased by 2.
+    automation:
+      effects:
+      - add:
+          restDice: 2
   - heading: 3rd archetype
     body: The progression table lists this choice at level 10. The draft feature text gives level 9 and supplies no choices.
       Confirm the level and available archetypes before making this selection.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/brewer
-  automation_rules:
-  - feature: Extra rest dice
-    level: 6
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields
@@ -288,31 +285,7 @@ entries:
       * Dilute product - You can spend 1 AP to spread a potion or elixir into smaller phials, turning one item into 1d4+1 phials. The items effects are reduced by half (If they have a duration, it is halved, if they add a benefit or bonus, it is halved, if they deal damage it is halved, and if they have an effect on a failed save, it is not applied.)
 
       Gain an extra upgrade at 5th and 6th alchemist level.
-  - heading: Secret brewing technique
-    body: |-
-      At 6th alchemist level, choose two secret alchemical recipes from the list below:
-
-      * Berserker elixir - Sacrifice 1 extra AP and up to 2 essences, so that among them, there is a fire damage, flammable, and lightning damage effect. When consumed, it grants the drinker a +4 bonus to strength and dexterity, a -4 penalty to block checks, and resistance to cold and physical damage for 1 minute.
-      * Clarity elixir - Sacrifice 1 extra AP and up to 2 essences, so that lightning damage, temporary health, and flammable effects are present. When consumed, grants the consumer a +4 bonus to wisdom and intelligence for 2d4 minutes.
-      * Regeneration elixir - Sacrifice 1 extra AP and up to 2 essences, so that temporary health, healing, and arcane health effects are present. For each dice effect present in the essences, it grants 1d6 rounds of regeneration. At more than 5d6 rounds, it restores missing digits, teeth, and impaired hearing and vision.
-      * Life elixir - Sacrifice 1 extra AP and up to 2 essences, so that necrotic damage, temporary health, and arcane health are present. For every dice effect present in the essences, grant 2d6 healing. When administered to a creature that died within 2 rounds, the administrating creature can make a DC 18 medicine check, reviving the creature on a success and healing them for half the elixirs healing value.
-      * Mana potion - Sacrifice 1 extra AP and 4 spectral essences. Functions as a mana potion: When consumed do one of the following: Regain use of a per-rest ability, restore 1d2 rest dice, restore 1d4+1 levels worth of spell slots, gain a +2 bonus to damaged creatures.
-  automation_rules:
-  - feature: Brewer techniques
-    group: Choose features
-    option: Extra potion recipe
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Alchemist
-          feature: Alchemy methods
-          group: Choose features
-  - feature: Brewer techniques
-    level: 4
-    mechanics:
+    automation:
       baseGrants:
       - target:
           feature: Brewer techniques
@@ -324,6 +297,25 @@ entries:
           count: 1
         - level: 6
           count: 2
+    option_automation:
+      Extra potion recipe:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Alchemist
+            feature: Alchemy methods
+            group: Choose features
+  - heading: Secret brewing technique
+    body: |-
+      At 6th alchemist level, choose two secret alchemical recipes from the list below:
+
+      * Berserker elixir - Sacrifice 1 extra AP and up to 2 essences, so that among them, there is a fire damage, flammable, and lightning damage effect. When consumed, it grants the drinker a +4 bonus to strength and dexterity, a -4 penalty to block checks, and resistance to cold and physical damage for 1 minute.
+      * Clarity elixir - Sacrifice 1 extra AP and up to 2 essences, so that lightning damage, temporary health, and flammable effects are present. When consumed, grants the consumer a +4 bonus to wisdom and intelligence for 2d4 minutes.
+      * Regeneration elixir - Sacrifice 1 extra AP and up to 2 essences, so that temporary health, healing, and arcane health effects are present. For each dice effect present in the essences, it grants 1d6 rounds of regeneration. At more than 5d6 rounds, it restores missing digits, teeth, and impaired hearing and vision.
+      * Life elixir - Sacrifice 1 extra AP and up to 2 essences, so that necrotic damage, temporary health, and arcane health are present. For every dice effect present in the essences, grant 2d6 healing. When administered to a creature that died within 2 rounds, the administrating creature can make a DC 18 medicine check, reviving the creature on a success and healing them for half the elixirs healing value.
+      * Mana potion - Sacrifice 1 extra AP and 4 spectral essences. Functions as a mana potion: When consumed do one of the following: Regain use of a per-rest ability, restore 1d2 rest dice, restore 1d4+1 levels worth of spell slots, gain a +2 bonus to damaged creatures.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/powder-keeper
 - name: Powder-keeper
   group: Alchemist archetypes
@@ -405,6 +397,16 @@ entries:
       * Study design - Every rest, the first 3 alchemical items (multiple items at once counts as one item) you create generate 1 field note each. Gain an extra upgrade from the alchemical methods (alchemist 1) list.
       * Study nature - You gain 1 note each time you examine a new species of dead creature ( tiny or larger, subject to GM,) and 1 field note every time you visit a new region (Subject to GM.)
       * Study the body - Whenever you critically fail or succeed a medicine check, gain 1 field note. Alternatively, you can gain 1d3+1 field notes once per rest by dissecting a creature you have not dissected within a year. Can only be done during a rest.
+    option_automation:
+      Study design:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Alchemist
+            feature: Alchemy methods
+            group: Choose features
   - heading: Special interest
     body: |-
       At 4th alchemist level, choose an upgrade:
@@ -450,8 +452,29 @@ entries:
       * Your field note and AP maximum is increased by 1.
       * Ignore 1 bulk.
       * Gain proficiency with a skill and language of choice.
+    option_automation:
+      Alchemist extraordinaire:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Alchemist
+            feature: Alchemy methods
+            group: Choose features
+          count: 2
+        - target:
+            feature: Method of study
+            group: Choose features
   - heading: Special interests II
     body: At 5th alchemist level, choose an extra special interests upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Special interest
+          level: 4
+          group: Choose features
+        count: 1
   - heading: Experiment
     body: |-
       At 5th alchemist level, during a rest, you can spend 2 AP to attempt to combine two alchemical items to create an alchemical item of choice. The two items are sacrificed to create the item. You must be able to justify the items construction or nature, but the GM may require that you expend additional items or materials. Doing so can do the following:
@@ -478,44 +501,6 @@ entries:
         * Wielder can sacrifice a volatile or warping essence as a bonus action to grant the next attack within this turn a +1 bonus to hit, a 1 die increase to all damage (base, bonus, and ability)
         * increase the damage/effect/duration dice of thrown alchemical items by 1 size category.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/mycologist
-  automation_rules:
-  - feature: Method of study
-    group: Choose features
-    option: Study design
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Alchemist
-          feature: Alchemy methods
-          group: Choose features
-  - feature: Special interest
-    group: Choose features
-    option: Alchemist extraordinaire
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Alchemist
-          feature: Alchemy methods
-          group: Choose features
-        count: 2
-      - target:
-          feature: Method of study
-          group: Choose features
-  - feature: Special interests II
-    level: 5
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Special interest
-          level: 4
-          group: Choose features
-        count: 1
 - name: Mycologist
   group: Alchemist archetypes
   sections:
@@ -578,6 +563,13 @@ entries:
   - heading: Extra fungal methods
     level: 6
     body: At 6th alchemist method, choose another fungal methods upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Fungal methods
+          level: 5
+          group: Choose features
+        count: 1
   - heading: Specialized mycologists kit
     body: |-
       At 6th alchemy level, you can spend 2 AP during a rest to modify a mycologists kit. A kit you modify can have no more upgrades than your int bonus -3 (min 1, max 5)
@@ -591,16 +583,6 @@ entries:
       * Optimized starter jars - Every rest, you gain 2 extra AP points that can only be spent on mycologist items or abilities.
       * Sealing compartment - You can spend 2 AP and an alchemical flask or powder during a rest to create 1d4+1 alchemical spore bombs. They can be thrown at half range. Both if not blocked, and on each of the targets next 1d4 turns, apply the flask surface contact or powder exposure effect of the consumed alchemical item to the target.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/a2-smuggler
-  automation_rules:
-  - feature: Extra fungal methods
-    level: 6
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Fungal methods
-          level: 5
-          group: Choose features
-        count: 1
 - name: Smuggler
   group: Alchemist archetypes
   sections:
@@ -616,6 +598,16 @@ entries:
       * Substance abuse - You can drink 1 potion as a free action, once per round. You can snort a dose of powder to apply its primary effect and secondary effect for the powder's original duration + 2 turns.
   - heading: Skilled
     body: At 5th alchemist level, gain 2 extra upgrades from the alchemist methods list
+    automation:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Alchemist
+          feature: Alchemy methods
+          group: Choose features
+        count: 2
   - heading: Special stash
     body: |-
       At 5th alchemist level, you can procure a special stash during a long rest which contains 3d4+1 exotic materials. When creating alchemical items, you can spend 1 exotic material to do one of the following:
@@ -638,19 +630,6 @@ entries:
       * Muffling powder (2AP) - Can be scattered in a 20 ft cone, mutes the exposure area with no immediate effect.
 
       You gain one such item for free every long rest.
-  automation_rules:
-  - feature: Skilled
-    level: 5
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Alchemist
-          feature: Alchemy methods
-          group: Choose features
-        count: 2
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/soulstone-alchemist
 - name: Soulstone alchemist
   group: Alchemist archetypes
@@ -668,6 +647,11 @@ entries:
 
       * -1 max death save slots.
       * -1 max HP.
+    automation:
+      effects:
+      - add:
+          hpFlat: -1
+          deathSaveSlots: -1
   - heading: Magical training
     body: |-
       At 4th alchemist level, learn two of the following:
@@ -690,6 +674,13 @@ entries:
       * Learn soulgem magic - As a full-round action, sacrifice a soulgem to learn a spell of a level equal to the soulgems bonus, which the creature whose death powered the soulgem either knew, or has a strong affinity for (Subject to GM.) You can only learn up to as many spells through this method as your int bonus -1 (min 1) and as you learn a spell over the limit, the oldest one is lost. You may spend a number of rest dice equal to the level at which you wish to cast the spell (max 1/2 your level, rounded up) to cast them, using intelligence as your casting modifier.
   - heading: Soulgem use II
     body: At 5th alchemist level, learn an extra soulgem use upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Soulgem use
+          level: 4
+          group: Choose features
+        count: 1
   - heading: Soulgem secrets
     body: |-
       At 5th alchemist level, gain one upgrade:
@@ -700,6 +691,13 @@ entries:
       * Soul boost - You can sacrifice a soulgem to gain a 1d6 bonus to a skill check, increasing it to 1d8 for +2 soulgems, and 1d10 for +3 soulgems.
   - heading: Soulgem use III
     body: At 6th alchemist level, learn an extra soulgem use upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Soulgem use
+          level: 4
+          group: Choose features
+        count: 1
   - heading: Black soulgem creation
     body: |-
       At 6th alchemist level, you learn to create the following alchemical item by sacrificing :
@@ -719,42 +717,12 @@ entries:
         count: 1
         options:
         - name: '1 extra: Soulgem secrets'
-  automation_rules:
-  - feature: Soulgem secrets II
-    level: 6
-    group: Upgrade list
-    option: '1 extra: Soulgem secrets'
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Soulgem secrets
-          group: Choose features
-        count: 1
-  - feature: Soulgem use II
-    level: 5
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Soulgem use
-          level: 4
-          group: Choose features
-        count: 1
-  - feature: Soulgem use III
-    level: 6
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Soulgem use
-          level: 4
-          group: Choose features
-        count: 1
-  - feature: The cost of knowledge
-    level: 4
-    mechanics:
-      effects:
-      - add:
-          hpFlat: -1
-          deathSaveSlots: -1
+          automation:
+            baseGrants:
+            - target:
+                feature: Soulgem secrets
+                group: Choose features
+              count: 1
 - name: Engineer
   group: Alchemist archetypes
   sections:

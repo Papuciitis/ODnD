@@ -12,6 +12,10 @@
 - Preserving pre-version-1 saves, historical IDs, aliases and migrations is not a requirement. Do not add compatibility machinery for them.
 - Preserve authored game rules and numeric values while reorganizing data or simplifying the client. Record ambiguous rules rather than inventing a ruling.
 
+## Cleanup stop condition
+
+The final planned authoring cleanup is the fixed 225-declaration inventory and five prose-filtered target menus described in `docs/superpowers/specs/2026-12-02-authoring-cleanup-finish-design.md`. Once verified and delivered, stop the cleanup programme. Two existing Fighter Hex training III occurrence selectors, player-managed exceptional rules, shared engine operations and recorded author questions are accepted boundaries. Do not turn these into another automatic cleanup queue. Further refactors, compatibility removal, new mechanics or tabletop integration require a separate user request; concrete regressions in authorized work should still be fixed.
+
 If modifying the data in /data, you must note your changes in data_tweaks_report.md
 The modification must not delete previous entries.
 

@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-02 - Finished authoring cleanup
+
+- Localized 223 remaining class, archetype and Shadowling declarations beside their rules. Prose options use a shallow mapping keyed by their printed names. The two identically named Fighter Hex training III branches retain their existing selectors as documented exceptions.
+- Replaced the five remaining prose-filtered target menus with actual owned targets and player confirmations where needed. Offensive magic's numeric bonuses remain automated, Toxomancy can target utility spells, and all 20 native upgrade selectors retain their existing rules.
+- The authoring cleanup has a fixed stop condition and documented accepted boundaries. Shared client mechanics, exceptional player records and unresolved author rulings do not form another cleanup queue.
+- Validation: build succeeds; all 417 Python tests and 843 JavaScript tests pass. Independent review and complete content/mechanics comparisons are clear. Chrome verified target/mode changes, the numerical spell bonus and save/reload with zero page errors.
+
 ## 2026-12-02 - Readable rule authoring
 
 - Hex casting lists its actual bundles and tier requirements once; the build generates repeated controls, conditions and internal references.

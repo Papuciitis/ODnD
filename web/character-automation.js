@@ -55,20 +55,13 @@
   function facetFor(source,name,ctx) {return definitionFor(source,ctx)?.facets?.[name] || null;}
   const prose=value=>typeof value==='string'?value:Array.isArray(value)?value.map(prose).join('\n'):value && typeof value==='object'?Object.values(value).map(prose).join('\n'):'';
   const nativeUpgradeKinds={'upgradeable-cantrip':['cantrip'],'upgradeable-hex':['hex'],'upgradeable-spell':['cantrip','hex']};
-  // Audited capability tests curate owned targets only. They never calculate
-  // duration, chance dice, resource costs or other effects from the prose.
+  // Only explicit native progression metadata can automatically qualify a
+  // target. Other rule conditions use source-owned player confirmations.
   function targetCapability(target,capability,ctx) {
     if(Object.hasOwn(nativeUpgradeKinds,capability)){
       return !!target.spell && !ctx.d.featPlan?.sacrificedSpells?.includes(target.id) &&
         !!ctx.metadata.spellProgressions?.some(profile=>profile.entryId===target.id && profile.options.length && nativeUpgradeKinds[capability].includes(profile.kind));
     }
-    if(capability==='limited-uses')return /per (?:long )?rest|once.*rest|twice.*rest|times.*rest|uses/i.test(prose(target.details));
-    const raw=prose(target.details),details=target.spell?.details || {};
-    if(capability==='duration')return target.scope==='spells'?/duration|concentration/i.test(raw) || !!details.duration:/duration|\brounds?\b|\bturns?\b|minutes?|hours?|days?/i.test(raw);
-    if(capability==='damage')return /damage/i.test(raw);
-    if(capability==='spell-attack')return /spell attack/i.test(raw);
-    if(capability==='save')return !!details.save || /sav(?:e|ing throw)/i.test(raw);
-    if(capability==='rest-dice-cost')return /\b(?:spend(?:s|ing)?|costs?|us(?:e|es|ing))\b[^.\n]{0,80}\brest[ -]di(?:e|ce)\b|\brest[ -]di(?:e|ce)\b[^.\n]{0,30}\bcost/i.test(raw);
     return false;
   }
   function targetFilter(target,filter,ctx) {

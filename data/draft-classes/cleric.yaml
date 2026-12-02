@@ -124,56 +124,124 @@ entries:
 
         Choose one of the following oaths:
       Oaths:
-        Oath of truth: |-
-          "Pursue truth"
+        Oath of truth:
+          rules: |-
+            "Pursue truth"
 
-          Sign - You gain proficiency with insight. If you already had proficiency with insight, you gain expertise instead. If you already had expertise, gain proficiency with a skill of choice.
+            Sign - You gain proficiency with insight. If you already had proficiency with insight, you gain expertise instead. If you already had expertise, gain proficiency with a skill of choice.
 
-          Blessing - You gain advantage on all checks made to detect illusions. You can end any enchantment spell affecting you as a bonus action by spending a number of rest dice equal to its level (minimum of 1.)
-        Oath of the lore keeper: |-
-          "Pursue knowledge, preserve the lore, understand."
+            Blessing - You gain advantage on all checks made to detect illusions. You can end any enchantment spell affecting you as a bonus action by spending a number of rest dice equal to its level (minimum of 1.)
+          automation:
+            facets:
+              blessing:
+                contextRules:
+                - label: Detect illusions
+                  match:
+                    field: roll.tags
+                    in:
+                    - detect-illusions
+                  effects:
+                    advantage: true
+                notes:
+                - You gain advantage on checks made to detect illusions. As a bonus action, you may end an enchantment spell affecting
+                  you by spending rest dice equal to its level (minimum 1).
+        Oath of the lore keeper:
+          rules: |-
+            "Pursue knowledge, preserve the lore, understand."
 
-          Sign - You gain use of 2 languages of your choice. You gain proficiency with history. If you already had proficiency with history, gain expertise instead.
+            Sign - You gain use of 2 languages of your choice. You gain proficiency with history. If you already had proficiency with history, gain expertise instead.
 
-          Blessing - When using a scroll, you can spend 1 rest die to make a wisdom check. The DC is equal to 10 + the level of the scroll. On a success, the scroll is not consumed.
-        Oath of the Shepherd: |-
-          "Go forth and bless the ones on the path."
+            Blessing - When using a scroll, you can spend 1 rest die to make a wisdom check. The DC is equal to 10 + the level of the scroll. On a success, the scroll is not consumed.
+          automation:
+            facets:
+              blessing:
+                notes:
+                - When using a scroll, you may spend 1 rest die and make a Wisdom check against DC 10 + its level. On success, the scroll
+                  is not consumed.
+        Oath of the Shepherd:
+          rules: |-
+            "Go forth and bless the ones on the path."
 
-          Sign - You can allow others within 30 ft to use your rest dice for actions. A maximum amount of rest dice equal to your wisdom modifier (min 1) can be used in this way per round.
+            Sign - You can allow others within 30 ft to use your rest dice for actions. A maximum amount of rest dice equal to your wisdom modifier (min 1) can be used in this way per round.
 
-          Blessing - Whenever you or someone else spends any of your rest dice, you are healed for 1d6 health per rest die spent.
-        Oath of justice: |-
-          "Let no Evil persist"
+            Blessing - Whenever you or someone else spends any of your rest dice, you are healed for 1d6 health per rest die spent.
+          automation:
+            facets:
+              blessing:
+                notes:
+                - Whenever you or someone else spends your rest dice, you are healed for 1d6 health per rest die spent. Resolve this
+                  healing when that event occurs.
+        Oath of justice:
+          rules: |-
+            "Let no Evil persist"
 
-          Sign - You gain proficiency with 3 weapon groups of choice, and 1 of: medium armor, heavy shields, or an extra weapon group of choice.
+            Sign - You gain proficiency with 3 weapon groups of choice, and 1 of: medium armor, heavy shields, or an extra weapon group of choice.
 
-          Blessing - Your weapon attacks deal an additional amount of damage equal to you wisdom modifier.
-        Oath of redemption: |-
-          "Light illuminates darkness"
+            Blessing - Your weapon attacks deal an additional amount of damage equal to you wisdom modifier.
+          automation:
+            facets:
+              blessing:
+                effects:
+                - target: weaponDamage
+                  amountFrom:
+                    ability: wis
+                    basis: modifier
+        Oath of redemption:
+          rules: |-
+            "Light illuminates darkness"
 
-          Sign - You can forego advantage on an attack, saving throw, or skill check during combat to regain a rest die. This can only be done once per rest.
+            Sign - You can forego advantage on an attack, saving throw, or skill check during combat to regain a rest die. This can only be done once per rest.
 
-          Blessing - You can spend 1 rest die as a free action to automatically stabilize a dying character within 10 feet. You can spend 2 rest dice to raise a character that has died this round. Both can only be done once per rest.
-        Oath of courage: |-
-          "Strength is necessary"
+            Blessing - You can spend 1 rest die as a free action to automatically stabilize a dying character within 10 feet. You can spend 2 rest dice to raise a character that has died this round. Both can only be done once per rest.
+          automation:
+            facets:
+              blessing:
+                notes:
+                - As a free action, spend 1 rest die to stabilize a dying character within 10 feet, or 2 rest dice to raise a character
+                  who died this round. Each can be done once per rest.
+        Oath of courage:
+          rules: |-
+            "Strength is necessary"
 
-          Sign - You are immune to fear effects.
+            Sign - You are immune to fear effects.
 
-          Blessing - Your Strength score is increased by 2.
-        Oath of vigilance: |-
-          "I shall be ready for the great battle"
+            Blessing - Your Strength score is increased by 2.
+          automation:
+            facets:
+              blessing:
+                effects:
+                - add:
+                    abilities:
+                      str: 2
+        Oath of vigilance:
+          rules: |-
+            "I shall be ready for the great battle"
 
-          Sign - Your maximum rest dice count is increased by half your wisdom modifier - 1 (min 1.) You gain proficiency with either investigation, or perception.
+            Sign - Your maximum rest dice count is increased by half your wisdom modifier - 1 (min 1.) You gain proficiency with either investigation, or perception.
 
-          Blessing - You can spend 2 rest dice as a free action to grant a yourself or an ally within 30 feet 1 instance of block. This can only be done once per turn.
+            Blessing - You can spend 2 rest dice as a free action to grant a yourself or an ally within 30 feet 1 instance of block. This can only be done once per turn.
 
-          Oath of power
+            Oath of power
 
-          "The gods will it."
+            "The gods will it."
 
-          Sign - Learn a minor hex
+            Sign - Learn a minor hex
 
-          Blessing - Learn a major hex.
+            Blessing - Learn a major hex.
+          automation:
+            facets:
+              blessing:
+                notes:
+                - As a free action, spend 2 rest dice to give yourself or an ally within 30 feet 1 instance of Block. This can only
+                  be done once per turn.
+            choices:
+            - key: agreed-rest-dice
+              type: text
+              label: Agreed rest dice bonus
+              optional: true
+            notes:
+            - Record the bonus agreed with your GM. If the printed formula gives a fraction, agree how to handle it at your table. Enter
+              the agreed bonus under Table adjustments for rest dice. Remove that adjustment if this oath no longer applies.
   - heading: 1st Archetype
     body: |-
       At 1st level, choose your first archetype:
@@ -188,97 +256,6 @@ entries:
   - heading: 2nd Archetype
     body: At 7th level, choose your second archetype
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-templar
-  automation_rules:
-  - feature: Oath
-    level: 1
-    group: Oaths
-    option: Oath of truth
-    mechanics:
-      facets:
-        blessing:
-          contextRules:
-          - label: Detect illusions
-            match:
-              field: roll.tags
-              in:
-              - detect-illusions
-            effects:
-              advantage: true
-          notes:
-          - You gain advantage on checks made to detect illusions. As a bonus action, you may end an enchantment
-            spell affecting you by spending rest dice equal to its level (minimum 1).
-  - feature: Oath
-    level: 1
-    group: Oaths
-    option: Oath of the lore keeper
-    mechanics:
-      facets:
-        blessing:
-          notes:
-          - When using a scroll, you may spend 1 rest die and make a Wisdom check against DC 10 + its level.
-            On success, the scroll is not consumed.
-  - feature: Oath
-    level: 1
-    group: Oaths
-    option: Oath of the Shepherd
-    mechanics:
-      facets:
-        blessing:
-          notes:
-          - Whenever you or someone else spends your rest dice, you are healed for 1d6 health per rest die
-            spent. Resolve this healing when that event occurs.
-  - feature: Oath
-    level: 1
-    group: Oaths
-    option: Oath of justice
-    mechanics:
-      facets:
-        blessing:
-          effects:
-          - target: weaponDamage
-            amountFrom:
-              ability: wis
-              basis: modifier
-  - feature: Oath
-    level: 1
-    group: Oaths
-    option: Oath of redemption
-    mechanics:
-      facets:
-        blessing:
-          notes:
-          - As a free action, spend 1 rest die to stabilize a dying character within 10 feet, or 2 rest
-            dice to raise a character who died this round. Each can be done once per rest.
-  - feature: Oath
-    level: 1
-    group: Oaths
-    option: Oath of courage
-    mechanics:
-      facets:
-        blessing:
-          effects:
-          - add:
-              abilities:
-                str: 2
-  - feature: Oath
-    level: 1
-    group: Oaths
-    option: Oath of vigilance
-    mechanics:
-      facets:
-        blessing:
-          notes:
-          - As a free action, spend 2 rest dice to give yourself or an ally within 30 feet 1 instance of
-            Block. This can only be done once per turn.
-      choices:
-      - key: agreed-rest-dice
-        type: text
-        label: Agreed rest dice bonus
-        optional: true
-      notes:
-      - Record the bonus agreed with your GM. If the printed formula gives a fraction, agree
-        how to handle it at your table. Enter the agreed bonus under Table adjustments for rest
-        dice. Remove that adjustment if this oath no longer applies.
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields
@@ -346,6 +323,11 @@ entries:
       * Innate power - Learn a minor and major hex.
       * Inspiring call - You may spend an action, a bonus action, and a move action to inspire all allies within hearing, restoring 1 rest die to them. You can do so only once per long rest, and an ally cannot benefit from it more than once per rest.
       * Will to power - Your rest dice maximum is increased by 1. You may spend a rest die to restore 1d4 favor points.
+    option_automation:
+      Will to power:
+        effects:
+        - add:
+            restDice: 1
   - heading: Templar traits
     body: |-
       At 5th cleric level, choose an upgrade:
@@ -365,21 +347,11 @@ entries:
       * Exemplar - Gain an extra templar blessing and trait. Gain +1 to an ability score of your choice.
       * Un-flinching- Your insight, perception, investigation, and religion checks gain a +2 bonus. You gain 5 save rerolls per long rest.
       * Vessel — Regain 2 favor points whenever you finish a rest. Your rest dice maximum increases by 1.
-  automation_rules:
-  - feature: Templar blessing
-    level: 4
-    option: Will to power
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Oath-bearer
-    level: 6
-    option: Vessel
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
+    option_automation:
+      Vessel:
+        effects:
+        - add:
+            restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-healer
 - name: Healer
   group: Cleric archetypes
@@ -420,6 +392,10 @@ entries:
         bullets: true
   - heading: Hope
     body: At 4th cleric level, your rest dice maximum is increased by 1.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - heading: Diligence
     body: |-
       At 5th cleric level, you can spend a rest die to treat a diseased or cursed creature during a rest, allowing it another save against the effect and granting in advantage.
@@ -431,20 +407,24 @@ entries:
 
       The DC is equal to the level of the creature + 8 + number of rounds it has been dead. On a success, the creature is restored to life with one remaining death save, unconsciousness, and 0 hp.
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-pilgrim
-  automation_rules:
-  - feature: Hope
-    level: 4
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Pilgrim
   group: Cleric archetypes
   sections:
   - heading: In search of
     body: At 1st cleric level, you gain a +2 bonus to history, religion, and insight checks.
+    automation:
+      effects:
+      - add:
+          skillBonuses:
+            History: 2
+            Religion: 2
+            Insight: 2
   - heading: Extra rest dice
     body: At 1st cleric level, your rest dice maximum is increased by 1.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - heading: Blessed tools
     body: |-
       At 2nd cleric level, you can spend 1 rest die during a rest to enchant 1 item you own. Only one item can be enchanted at any time, and the blessing differs depending on the type of item chosen, and is determined upon enchantment:
@@ -486,22 +466,6 @@ entries:
 
       An elder rune can modify a spell or cantrip being cast, an item being created or enchanted, a creature being summoned, or a magical ability being used. Anywhere within the description of the effect, either insert a 1d4 or increase a value by 1d4. This cannot modify the number of creatures being created or summoned.
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-oathspeaker
-  automation_rules:
-  - feature: In search of
-    level: 1
-    mechanics:
-      effects:
-      - add:
-          skillBonuses:
-            History: 2
-            Religion: 2
-            Insight: 2
-  - feature: Extra rest dice
-    level: 1
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Oathspeaker
   group: Cleric archetypes
   sections:
@@ -527,9 +491,22 @@ entries:
       * Thunder caller - You can spend 1 extra rest die when using banish to increase the damage dice by 1d8 and the range to 50 feet. While there is a storm above (Subject to GM,) this is always applied at no rest dice cost, and the damage is further increased by 1d8.
       * Radiant one - Banish costs 1 less rest dice when you are exposed to radiant light or sunlight. Banish deals 2d8 extra radiant damage. Your rest dice maximum is increased by 1.
       * Mountain walker - You gain 1 extra block at the start of combat. +7 max HP. Gain a +3 bonus to block checks. You do not suffer from the environmental hazards of low air.
+    option_automation:
+      Radiant one:
+        effects:
+        - add:
+            restDice: 1
   - heading: Read the lore
     body: At 5th level, gain a +1 bonus to history, religion, arcana, and medicine checks. Gain a +1 bonus to checks made
       to identify magical items, as well as to saves against cursed items.
+    automation:
+      effects:
+      - add:
+          skillBonuses:
+            History: 1
+            Religion: 1
+            Arcana: 1
+            Medicine: 1
   - heading: Aspect of the oaths
     body: |-
       At 6th cleric level, gain an ability of choice from the list below:
@@ -542,24 +519,6 @@ entries:
   - heading: Oppose
     body: At 6th cleric level, banish can also target creatures that oppose or go against your 1st level cleric oath.
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/2-paladin
-  automation_rules:
-  - feature: Read the lore
-    level: 5
-    mechanics:
-      effects:
-      - add:
-          skillBonuses:
-            History: 1
-            Religion: 1
-            Arcana: 1
-            Medicine: 1
-  - feature: Sacred power
-    level: 4
-    option: Radiant one
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Paladin
   group: Cleric archetypes
   sections:
@@ -577,6 +536,18 @@ entries:
   - heading: Divine power
     body: At 7th level, you gain a +1 bonus to your maximum rest dice. This increases to 2 at 9th, and 3 at 11th cleric
       level.
+    automation:
+      effects:
+      - add:
+          restDice: 1
+      - add:
+          restDice: 1
+        when:
+          level: 9
+      - add:
+          restDice: 1
+        when:
+          level: 11
   - heading: Paladin power
     body: |-
       At 7th cleric level, choose one ability from the list below:
@@ -605,57 +576,36 @@ entries:
       * Lasting power - Choose a paladin power you know that has a duration. Increase the duration by 1 unit category (rounds -> minutes -> hours -> days)
       * Purity - You are immune to disease and poison damage.
       * Shield of faith - Increase your divine protection bonus by 1. Gain 1 temporary block at the start of combat.
+    option_automation:
+      Devotee of order:
+        effects:
+        - add:
+            restDice: 2
   - heading: Paladin power II
     body: At 9th cleric level, choose an extra paladin power ability.
   - heading: Paladin traits II
     body: At 10th cleric level, choose an extra paladin traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Paladin traits
+          level: 8
+          group: Choose features
+        count: 1
   - heading: Paladin power III
     body: At 11th cleric level, choose an extra paladin power ability.
   - heading: Paladin traits III
     body: At 11th cleric level, choose an extra paladin traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Paladin traits
+          level: 8
+          group: Choose features
+        count: 1
   - heading: Slay evil
     body: At 12th paladin level, you have advantage on attacks against opponents of your oath (Subject to GM.)
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/2-white-priest
-  automation_rules:
-  - feature: Paladin traits II
-    level: 10
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Paladin traits
-          level: 8
-          group: Choose features
-        count: 1
-  - feature: Paladin traits III
-    level: 11
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Paladin traits
-          level: 8
-          group: Choose features
-        count: 1
-  - feature: Paladin traits
-    level: 8
-    option: Devotee of order
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
-  - feature: Divine power
-    level: 7
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-      - add:
-          restDice: 1
-        when:
-          level: 9
-      - add:
-          restDice: 1
-        when:
-          level: 11
 - name: White priest
   group: Cleric archetypes
   sections:
@@ -682,6 +632,11 @@ entries:
       * Shield-priest - White arcana is now expanded to include spells that grant block, temporary block, or increases to ability scores. Gain proficiency with large shields. Gain proficiency with medium armor. If already proficient, gain proficiency with heavy armor. If already proficient with heavy armor, learn an extra white arcana spell of a level you can cast. You gain +1 temporary block at the start of combat.
       * Wise one - White arcana is now expanded to include spells that grant awareness of evil or danger (subject to gm.) Learn 3 extra cleric or white arcana spells. Your rest dice maximum is increased by 1.
       * Saving spirit - White arcana is now expanded to include all spells that have the ability to revive a fallen creature. Learn one such spell (specifically revive, not cleric or white arcana. It can be of any class of magic.) Gain a +1 bonus to all saves, including death saves.
+    option_automation:
+      Wise one:
+        effects:
+        - add:
+            restDice: 1
   - heading: Light mana
     body: |-
       At 8th cleric level, you may spent up to as many rest dice as your constitution bonus -1 (min 1.) as an action, gaining one of the following effects based on the number of rest dice spent:
@@ -697,6 +652,10 @@ entries:
       The resulting amount can be added to any of the following: an attack, block, save, or skill check, a healing roll, a damage roll, a d100 roll, or a roll for determining distance or duration.
   - heading: Sacred power
     body: At 10th cleric level your rest dice maximum is increased by 3.
+    automation:
+      effects:
+      - add:
+          restDice: 3
   - heading: Expanded white arcana
     body: At 11th cleric level, your white arcana is expanded to include 3 spells of choice. These spells must NOT deal
       necrotic damage, acid damage, create undead or similar abominations, or include the word "profane" or "dark" in the
@@ -705,20 +664,6 @@ entries:
     body: At 12th cleric level, the range of all your spells is overridden to instead also allow bypassing their range,
       instead having a range of "creatures exposed to light that you have created, cast, invoked, or summoned."
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/2-black-priest
-  automation_rules:
-  - feature: Sacred power
-    level: 10
-    mechanics:
-      effects:
-      - add:
-          restDice: 3
-  - feature: Traits of light
-    level: 8
-    option: Wise one
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Black priest
   group: Cleric archetypes
   sections:

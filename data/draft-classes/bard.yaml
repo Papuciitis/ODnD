@@ -158,6 +158,184 @@ entries:
       * The unbearable weight of massive talent - Gain an extra talent spell known, but reduce max HP by 1.
       * Truly Inspiring - Gain an extra bardic inspiration dice upgrade.
       * Will eat anything - Gain advantage to saves against all negative effects resulting from eating or consuming various foods, substances, poisons, toxins, or materials (Subject to GM.) +2 max HP.
+    option_automation:
+      Truly Inspiring:
+        baseGrants:
+        - target:
+            feature: Inspiration dice upgrade
+            group: Choose features
+      Deep past:
+        choices:
+        - key: additional-ability
+          label: Owned source list and additional ability
+          type: text
+          optional: true
+        notes:
+        - Record the corresponding source you possess and the additional list ability, or keep this decision in your own notes.
+          Resolve its benefits from the printed rules.
+      Extra proficiencies:
+        choices:
+        - key: training-kind
+          label: Proficiency type
+          type: select
+          count: 2
+          repeat: true
+          options:
+          - id: skill
+            name: Skill
+          - id: language
+            name: Language
+          - id: instrument
+            name: Instrument
+          - id: tool
+            name: Tool
+        - key: skills
+          label: Skill
+          type: skill
+          rankBelow: 1
+          perChoice:
+            choice: training-kind
+            includes: skill
+        - key: languages
+          label: Language
+          type: text
+          perChoice:
+            choice: training-kind
+            includes: language
+        - key: instruments
+          label: Instrument
+          type: text
+          perChoice:
+            choice: training-kind
+            includes: instrument
+        - key: tools
+          label: Tool
+          type: text
+          perChoice:
+            choice: training-kind
+            includes: tool
+        effects:
+        - choice: skills
+          target: skills
+        - choice: languages
+          target: proficiencies.languages
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: tools
+          target: proficiencies.tools
+      Jack of all trades:
+        choices:
+        - key: ability
+          label: Ability score +1
+          type: ability
+        effects:
+        - choice: ability
+          target: abilities
+        - add:
+            untrainedSkillBonus: 1
+      Presence:
+        effects:
+        - add:
+            restDice: 1
+      The unbearable weight of massive talent:
+        effects:
+        - add:
+            hpFlat: -1
+      Will eat anything:
+        effects:
+        - add:
+            hpFlat: 2
+      Martial skill:
+        effects:
+        - add:
+            equipmentRules:
+            - source: Martial skill
+              when: light-or-no-armor
+              effects:
+                combatBlock: 1
+              upgrades: []
+        - target: weaponGroups
+          choice: weapon-groups
+        choices:
+        - key: weapon-groups
+          label: Weapon group
+          type: weapon-group
+          groupSource: profile
+          weaponTypes:
+          - martial
+      Expertise:
+        choices:
+        - key: expertise
+          label: Skill already proficient at this grant
+          type: skill
+          rankAtLeast: 1
+          satisfiedBy:
+          - expert-tool
+        - key: expert-tool
+          label: Or a proficient instrument, game set or tool
+          type: text
+          optional: true
+          when:
+            not:
+              choice: expertise
+              minimumSelected: 1
+        effects:
+        - target: skills
+          choice: expertise
+          amount: 2
+        - target: proficiencies.tools
+          choice: expert-tool
+          suffix: ' (expertise)'
+      Magical aptitude:
+        choices:
+        - key: learn-cantrip
+          label: Granted cantrip
+          type: spell
+          level: 0
+          traditions:
+          - arcane
+          - mystic
+          - oath
+          - occult
+          grantSpell:
+            ability: cha
+            resource: manual
+        effects:
+        - add:
+            skillBonuses:
+              Arcana: 1
+      Persona insight:
+        choices:
+        - key: learn-cantrip
+          label: Mystic cantrip
+          type: spell
+          level: 0
+          traditions:
+          - mystic
+          when:
+            skill: Insight
+            rank: 2
+          grantSpell:
+            ability: cha
+            resource: manual
+        effects:
+        - add:
+            skills:
+              Insight: 1
+          when:
+            not:
+              skill: Insight
+              rank: 1
+        - add:
+            skills:
+              Insight: 2
+          when:
+            all:
+            - skill: Insight
+              rank: 1
+            - not:
+                skill: Insight
+                rank: 2
   - heading: Ability score improvement
     body: |-
       At 3rd, 6th, and 9th level, increase one ability score by 2, or two ability scores by 1. Alternatively, choose a feat.
@@ -165,6 +343,13 @@ entries:
       This cannot bring an ability score above 20.
   - heading: Extra bardic trait
     body: At 3rd bard level, choose an extra bardic traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Bardic traits
+          level: 2
+          group: Choose features
+        count: 1
   - heading: 1st archetype
     body: |-
       At 4th level, choose your 1st archetype:
@@ -177,228 +362,6 @@ entries:
   - heading: 3rd archetype
     body: At 10th level, choose your 3rd archetype
 # https://sites.google.com/view/dnd5plus/home/classes/bard-x/fool
-  automation_rules:
-  - feature: Bardic traits
-    group: Choose features
-    option: Truly Inspiring
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Inspiration dice upgrade
-          group: Choose features
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Deep past
-    mechanics:
-      choices:
-      - key: additional-ability
-        label: Owned source list and additional ability
-        type: text
-        optional: true
-      notes:
-      - Record the corresponding source you possess and the additional list ability, or keep this decision
-        in your own notes. Resolve its benefits from the printed rules.
-  - feature: Extra bardic trait
-    level: 3
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Bardic traits
-          level: 2
-          group: Choose features
-        count: 1
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Extra proficiencies
-    mechanics:
-      choices:
-      - key: training-kind
-        label: Proficiency type
-        type: select
-        count: 2
-        repeat: true
-        options:
-        - id: skill
-          name: Skill
-        - id: language
-          name: Language
-        - id: instrument
-          name: Instrument
-        - id: tool
-          name: Tool
-      - key: skills
-        label: Skill
-        type: skill
-        rankBelow: 1
-        perChoice: {choice: training-kind, includes: skill}
-      - key: languages
-        label: Language
-        type: text
-        perChoice: {choice: training-kind, includes: language}
-      - key: instruments
-        label: Instrument
-        type: text
-        perChoice: {choice: training-kind, includes: instrument}
-      - key: tools
-        label: Tool
-        type: text
-        perChoice: {choice: training-kind, includes: tool}
-      effects:
-      - choice: skills
-        target: skills
-      - choice: languages
-        target: proficiencies.languages
-      - choice: instruments
-        target: proficiencies.tools
-      - choice: tools
-        target: proficiencies.tools
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Jack of all trades
-    mechanics:
-      choices:
-      - key: ability
-        label: Ability score +1
-        type: ability
-      effects:
-      - choice: ability
-        target: abilities
-      - add:
-          untrainedSkillBonus: 1
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Presence
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: The unbearable weight of massive talent
-    mechanics:
-      effects:
-      - add:
-          hpFlat: -1
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Will eat anything
-    mechanics:
-      effects:
-      - add:
-          hpFlat: 2
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Martial skill
-    mechanics:
-      effects:
-      - add:
-          equipmentRules:
-          - source: Martial skill
-            when: light-or-no-armor
-            effects:
-              combatBlock: 1
-            upgrades: []
-      - target: weaponGroups
-        choice: weapon-groups
-      choices:
-      - key: weapon-groups
-        label: Weapon group
-        type: weapon-group
-        groupSource: profile
-        weaponTypes:
-        - martial
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Expertise
-    mechanics:
-      choices:
-      - key: expertise
-        label: Skill already proficient at this grant
-        type: skill
-        rankAtLeast: 1
-        satisfiedBy:
-        - expert-tool
-      - key: expert-tool
-        label: Or a proficient instrument, game set or tool
-        type: text
-        optional: true
-        when:
-          not:
-            choice: expertise
-            minimumSelected: 1
-      effects:
-      - target: skills
-        choice: expertise
-        amount: 2
-      - target: proficiencies.tools
-        choice: expert-tool
-        suffix: ' (expertise)'
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Magical aptitude
-    mechanics:
-      choices:
-      - key: learn-cantrip
-        label: Granted cantrip
-        type: spell
-        level: 0
-        traditions:
-        - arcane
-        - mystic
-        - oath
-        - occult
-        grantSpell:
-          ability: cha
-          resource: manual
-      effects:
-      - add:
-          skillBonuses:
-            Arcana: 1
-  - feature: Bardic traits
-    level: 2
-    group: Choose features
-    option: Persona insight
-    mechanics:
-      choices:
-      - key: learn-cantrip
-        label: Mystic cantrip
-        type: spell
-        level: 0
-        traditions:
-        - mystic
-        when:
-          skill: Insight
-          rank: 2
-        grantSpell:
-          ability: cha
-          resource: manual
-      effects:
-      - add:
-          skills:
-            Insight: 1
-        when:
-          not:
-            skill: Insight
-            rank: 1
-      - add:
-          skills:
-            Insight: 2
-        when:
-          all:
-          - skill: Insight
-            rank: 1
-          - not:
-              skill: Insight
-              rank: 2
   class_mechanics:
     multiclassTraining:
       armor: light armor
@@ -480,6 +443,11 @@ entries:
           group: Choose features
           option: Inspiring wit
         onlyChoice: true
+    option_automation:
+      Comic relief:
+        effects:
+        - add:
+            restDice: 1
   - heading: Special talent
     body: At 6th bard level, choose another ability from the 5th level attributes of the fool list, or choose another minor
       trait from your already chosen ability.
@@ -512,10 +480,7 @@ entries:
       - label: Choose features
         count: 6
         bullets: true
-  automation_rules:
-  - feature: Parody
-    level: 6
-    mechanics:
+    automation:
       choices:
       - key: learn-cantrip
         label: Parody cantrip from any magic list
@@ -527,20 +492,19 @@ entries:
       - key: casting-ability
         label: Casting ability from the cantrip’s tradition and chosen alterations
         type: ability
-        abilities: [int, wis, cha, con, dex]
+        abilities:
+        - int
+        - wis
+        - cha
+        - con
+        - dex
       - key: own-list-upgrades
         label: Upgrade chosen from the cantrip’s list
         type: text
         optional: true
       notes:
-      - Choose six alterations from the printed list and apply them when using the cantrip. Follow its tradition and any alteration used to choose the casting ability.
-  - feature: Attributes of the fool
-    level: 5
-    option: Comic relief
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
+      - Choose six alterations from the printed list and apply them when using the cantrip. Follow its tradition and any alteration
+        used to choose the casting ability.
 # https://sites.google.com/view/dnd5plus/home/classes/bard-x/poet
 - name: Poet
   group: Bard archetypes
@@ -581,15 +545,27 @@ entries:
       * Wit - You gain 1 good line every rest, your good line reset count is now 4, and name the moment can be used to grant an attack of opportunity disadvantage.
       * Words of power - You can spend 1d4+1 good lines to regain 1 spell slot as an action. If the number exceeds your number of good lines, then you simply waste the action.
       * Living in the moment - You gain a good line whenever an ally within 30 feet spends a rest die.
+    option_automation:
+      Arcane display:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Bard
+            feature: Inspiration dice upgrade
+            group: Choose features
   - heading: Words to live by
     body: At 6th bard level, when you grant an ally an inspiration die, you can also spend 3 good lines to restore 1 rest
       die to them. This cannot bring them above their rest dice maximum. You cannot restore another rest dice to an ally
       until they use up the inspiration die.
-  automation_rules:
-  - feature: Forms of poetry
-    group: Choose features
-    option: Arcane display
-    mechanics:
+# https://sites.google.com/view/dnd5plus/home/classes/bard-x/aspirant
+- name: Aspirant
+  group: Bard archetypes
+  sections:
+  - heading: Upgraded inspiration
+    body: At 4th bard level, gain an extra bardic inspiration (Bard 1) upgrade from its list.
+    automation:
       baseGrants:
       - target:
           entry:
@@ -598,12 +574,6 @@ entries:
           - Bard
           feature: Inspiration dice upgrade
           group: Choose features
-# https://sites.google.com/view/dnd5plus/home/classes/bard-x/aspirant
-- name: Aspirant
-  group: Bard archetypes
-  sections:
-  - heading: Upgraded inspiration
-    body: At 4th bard level, gain an extra bardic inspiration (Bard 1) upgrade from its list.
   - heading: Greater inspiration dice
     body: At 4th bard level, your bardic inspiration dice is increased by 1 size category.
   - heading: Pursue excellence
@@ -620,29 +590,15 @@ entries:
       * Depth of soul - Your maximum amount of talent spells that you can learn is increased by 1. You gain a +1 bonus to either wisdom or charisma. You gain a +2 bonus to your talent checks when learning or remembering a spell.
       * The art of music - Gain proficiency with an instrument of choice. If already proficient, gain expertise. You can choose to take no rest dice consuming action during a rest to practice. Doing so restores 2 rest dice to you.
       * Innate acting - Gain proficiency with deception. If already proficient, gain expertise. Learn 2 languages of choice.
+    option_automation:
+      Masterful insight:
+        effects:
+        - add:
+            restDice: 1
   - heading: Mastery
     body: At 6th bard level, choose one skill you are at least proficient with. Grant it a +3 bonus.
   - heading: Jack of all trades
     body: At 6th bard level, gain 2 extra feats.
-  automation_rules:
-  - feature: Upgraded inspiration
-    level: 4
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Bard
-          feature: Inspiration dice upgrade
-          group: Choose features
-  - feature: Pursue excellence
-    level: 5
-    option: Masterful insight
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 # https://sites.google.com/view/dnd5plus/home/classes/bard-x/empath
 - name: Empath
   group: Bard archetypes
@@ -737,21 +693,18 @@ entries:
       * Psychogenesis - When casting a spell using empathic magic, you can exhaust a memory mark to grant it an additional spell level.
   - heading: Extra empath trait
     body: At 9th bard level, choose an extra empath traits upgrade.
-  - heading: Grant empathic impression
-    body: At 9th bard level, you can exhaust a memory mark when using bardic inspiration in order to grant the target/s
-      of bardic inspiration a benefit of your choice that you could get yourself by exhausting the impression of that memory
-      mark.
-# https://sites.google.com/view/dnd5plus/home/classes/bard-x/muse-whisperer
-  automation_rules:
-  - feature: Extra empath trait
-    level: 9
-    mechanics:
+    automation:
       baseGrants:
       - target:
           feature: Empath traits
           level: 4
           group: Choose features
         count: 1
+  - heading: Grant empathic impression
+    body: At 9th bard level, you can exhaust a memory mark when using bardic inspiration in order to grant the target/s
+      of bardic inspiration a benefit of your choice that you could get yourself by exhausting the impression of that memory
+      mark.
+# https://sites.google.com/view/dnd5plus/home/classes/bard-x/muse-whisperer
 - name: Muse caller
   group: Bard archetypes
   also_known_as: Muse-whisperer

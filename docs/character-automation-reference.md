@@ -20,6 +20,8 @@ Start with [Authoring tabletop content](content-authoring.md). Add `automation:`
 
 For an ordinary class/race feature or option, put `automation:` beside its local `rules`, description or section body. [The author recipes](character-automation.md) show that form. The compiler extracts the source selectors from the surrounding structure.
 
+For options printed as bullets inside a feature's scalar body, put an `option_automation:` mapping beside that body. Each key is the unchanged printed option name and its value is the ordinary mechanics declaration. The compiler finds that option within the owning feature after applying its layout, including nested groups. Missing or ambiguous names fail locally. There are no separate option IDs or copied group paths to maintain. See the [local option example](character-automation.md).
+
 Relative `automation_rules:` records remain a supported lower-level form for declarations whose original source position is ambiguous. The owning entry is implicit:
 
 ```yaml

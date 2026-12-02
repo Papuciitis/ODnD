@@ -58,6 +58,17 @@ entries:
       * ritual insight - Learn the following extra dark ritual outcome options:
         * You conjure a minor, nearly invisible wisp that follows you until you conjure another wisp, or it dispels. If you become unconscious or trapped, it will rush towards your nearest ally at a range of 100 miles, alert them, and then vanish.
         * You create an Incanter candle, which can be lit for up to 4 hours. While in the presence of its light, creatures gain advantage on wisdom saving throws, and saving throws against the suggestion, control, or illusion effects of eldritch, cosmic, and demonic entities. An incanter candle cannot be put out by a cantrip or spell of 3rd level or lower.
+    option_automation:
+      expanded cantrips:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-cantrip
+        grants:
+        - from: spell-upgrade-target
+          count: 1
   - heading: Practitioner of the arts
     body: At 6th occultist level, you can know one additional occult spell. Short-rest slot recovery for this feature is
       pending.
@@ -77,20 +88,6 @@ entries:
       At 8th occultist level, Master occultist grants extra casting capacity that refreshes on a long rest. The size of this reserve in occult slots is pending.
 
       At 8th occultist level, you can cast any spell you know with an occult slot, including spells from other traditions. The slot cost for using scrolls in place of rest dice is pending.
-  automation_rules:
-  - feature: Occult insight
-    level: 5
-    option: expanded cantrips
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Cantrip to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-cantrip
-      grants:
-      - from: spell-upgrade-target
-        count: 1
 # https://sites.google.com/view/dnd5plus/home/classes/occultist-x/1-schemer
 - name: Schemer
   group: Occultist archetypes
@@ -124,6 +121,28 @@ entries:
       * Underling master - Expand your level 4 dark ritual upgrade to offer the following extra option: Increase the max HP of a summon, elemental, construct, or undead by 1d4 and mark it. Can only be done a maximum of 4 times per target, and can only be done once per rest per target. This increases to 1d10 at level 9. When a marked creature dies, you regain 1 rest die.
 
       At 7th level, gain an extra upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Dark Schemes
+          group: Choose features
+        countByLevel:
+        - level: 5
+          count: 0
+        - level: 7
+          count: 1
+    option_automation:
+      Magic manipulation:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-cantrip
+          count: 2
+        grants:
+        - from: spell-upgrade-target
+          count: 1
   - heading: Prepare for trouble
     body: |-
       At 6th occultist level, dark ritual is upgraded to have the following extra options:
@@ -145,33 +164,6 @@ entries:
       * Mind-reap - You can spend 4 rest dice to deal 8d8 + int bonus psychic damage to a creature under the effect of your charm spells or cantrips.
       * Syphon magic - You can spend 1 rest die when a magical creature or spellcaster dies within 20 ft to regain 1d10 HP, and restore 1 block. The number of occult slots restored is pending.
       * Communion - Your max HP is increased by 1 per follower, charmed creature, or subject that you have (max 20.)
-  automation_rules:
-  - feature: Dark Schemes
-    level: 5
-    option: Magic manipulation
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Cantrip to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-cantrip
-        count: 2
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Dark Schemes
-    level: 5
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Dark Schemes
-          group: Choose features
-        countByLevel:
-        - level: 5
-          count: 0
-        - level: 7
-          count: 1
 # https://sites.google.com/view/dnd5plus/home/classes/occultist-x/2-warlock
 - name: Devotee
   group: Occultist archetypes
@@ -404,6 +396,12 @@ entries:
       * Cult leader - You may induct willing followers as an hour long process. The slot-capacity bonus from the size of the following is pending. Followers may undergo the ritual to gain 1 of the beneficial changes granted by your occult patronage (must always be the same.)
       * Enlightened one - Your rest dice maximum and your occult slot maximum each increase by 2. You are immune to charm and illusion effects. Either learn an extra occult providence cantrip or learn an extra occult spell.
       * Secretive order - You may create an order with up to as many creatures as your charisma bonus (min 1) granting each member knowledge of one occult spell of level 4 or lower. Creatures cast the spell either at the highest level they can cast, or 1/2 the highest level you can cast (rounded down, whichever is highest) and the spell can be unique to each creature. You can target all allies with spells that have a range of self or touch so long as they are within 50 ft of you, but they are allowed a save if they oppose the spell. The size of the casting reserve each member gains per rest is pending.
+    option_automation:
+      Enlightened one:
+        effects:
+        - add:
+            restDice: 2
+            occultSlots: 2
   - heading: Occult ascension magic
     body: 'At 12th occultist level, you learn the following spell:'
   - heading: Occult ascension
@@ -418,15 +416,6 @@ entries:
       \ anything that requires a save as a reaction, granting yourself a +5 bonus to the save.\n* You gain an extra reaction\
       \ and a +5 bonus to initiative checks.\n* You learn 4 spells that are either arcane, mystic, or oath spells. You can\
       \ now cast them as occult spells using occult slots."
-  automation_rules:
-  - feature: Cult tradition
-    level: 11
-    option: Enlightened one
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
-          occultSlots: 2
 # https://sites.google.com/view/dnd5plus/home/classes/occultist-x/2-shadow-mage
 - name: Shadow mage
   group: Occultist archetypes

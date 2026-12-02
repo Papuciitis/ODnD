@@ -283,6 +283,121 @@ class SourceLocalAnnotationTests(unittest.TestCase):
         self.assertEqual(later['choices'], [])
         self.assertEqual(len(result['automation']['sources']), 1)
 
+    def test_option_map_uses_renamed_printed_options_and_publishes_the_resolved_group(self):
+        printed = 'Choose one:\n\n* Chime - A renamed gift.\n* Hiss - Another gift.'
+        entry = {'name': 'Unregistered cantor', 'group': 'Base class', 'lvl 2': {'Voices': {
+            'rules': printed, 'option_automation': {'Chime': {'effects': [{'add': {'restDice': 3}}]}}}}}
+        try:
+            records, result = compile_entries('classes', [entry])
+        except ValueError as error:
+            self.fail(f'A local option map must use the existing rule wrapper: {error}')
+        feature, = result['classes'][0]['features']
+        chime, hiss = feature['choices'][0]['options']
+        sources = result['automation']['sources']
+        self.assertIn(chime['id'], sources, 'the printed option owns its local mechanics')
+        self.assertEqual(sources[chime['id']]['effects'], [{'add': {'restDice': 3}}])
+        self.assertNotIn(hiss['id'], sources)
+        self.assertEqual(records[0]['details']['lvl 2']['Voices'], printed)
+        self.assertEqual(records[0]['automationRules'][0]['select'], {
+            'feature': 'Voices', 'level': 2, 'group': 'Choose features', 'option': 'Chime'})
+        self.assertNotIn('option_automation', json.dumps(records))
+
+    def test_option_map_finds_the_unique_name_across_structured_groups(self):
+        body = {'desc': 'Choose one.', 'Costs': ['Silence'], 'Gifts': [{'Chime': 'A soft sound.'}],
+                'option_automation': {'Chime': {'effects': [{'add': {'hpFlat': 2}}]}}}
+        records, result = compile_entries('classes', [
+            {'name': 'Unregistered keeper', 'group': 'Base class', 'lvl 1': {'Terms': body}}])
+        gifts = result['classes'][0]['features'][0]['choices'][1]
+        option, = gifts['options']
+        self.assertIn(option['id'], result['automation']['sources'])
+        self.assertEqual(records[0]['automationRules'][0]['select']['group'], 'Gifts')
+        self.assertEqual(records[0]['details']['lvl 1']['Terms'], {
+            'desc': 'Choose one.', 'Costs': ['Silence'], 'Gifts': [{'Chime': 'A soft sound.'}]})
+
+    def test_option_map_rejects_duplicate_names_across_groups_and_tree_nodes(self):
+        bodies = [
+            {'desc': 'Choose one.', 'First': ['Chime'], 'Second': ['Chime']},
+            'Choose one from the skill tree:\n* Chime - First node.\n  * Chime - Second node.',
+        ]
+        for body in bodies:
+            with self.subTest(body=body), self.assertRaisesRegex(ValueError, 'Voices.*Chime.*found 2'):
+                compile_entries('classes', [{'name': 'Unregistered cantor', 'group': 'Base class', 'sections': [
+                    {'heading': 'Voices', 'level': 1, 'body': body,
+                     'option_automation': {'Chime': {'effects': [{'add': {'restDice': 1}}]}}}]}])
+
+    def test_option_map_cannot_borrow_a_matching_option_from_another_level(self):
+        entry = {'name': 'Unregistered cantor', 'group': 'Base class', 'sections': [
+            {'heading': 'Voices', 'level': 1, 'body': 'Choose one:\n* Hiss - An earlier gift.',
+             'option_automation': {'Chime': {'effects': [{'add': {'restDice': 1}}]}}},
+            {'heading': 'Voices', 'level': 4, 'body': 'Choose one:\n* Chime - A later gift.'}]}
+        with self.assertRaisesRegex(ValueError, 'Voices.*Chime.*found 0'):
+            compile_entries('classes', [entry])
+
+    def test_option_map_rejects_malformed_names_mechanics_and_duplicate_declarations(self):
+        for annotations in [[], {'': {'effects': []}}, {'Chime': {'execute': 'No'}}]:
+            with self.subTest(annotations=annotations), self.assertRaisesRegex(ValueError, 'Voices'):
+                compile_entries('classes', [{'name': 'Unregistered cantor', 'group': 'Base class', 'sections': [
+                    {'heading': 'Voices', 'level': 1, 'body': 'Choose one:\n* Chime - A gift.',
+                     'option_automation': annotations}]}])
+        for other in ['legacy', 'local']:
+            entry = {'name': 'Unregistered cantor', 'group': 'Base class', 'sections': [
+                {'heading': 'Voices', 'level': 1, 'body': 'Choose one:\n* Chime - A gift.',
+                 'option_automation': {'Chime': {'effects': [{'add': {'restDice': 1}}]}}}]}
+            if other == 'legacy':
+                entry['automation_rules'] = [{'feature': 'Voices', 'level': 1, 'option': 'Chime',
+                                             'mechanics': {'effects': [{'add': {'restDice': 2}}]}}]
+            else:
+                entry['sections'][0]['body'] = {'desc': 'Choose one.', 'Gifts': [{'Chime': {
+                    'rules': 'A gift.', 'automation': {'effects': [{'add': {'restDice': 2}}]}}}]}
+            with self.subTest(other=other), self.assertRaisesRegex(ValueError, 'duplicate'):
+                compile_entries('classes', [entry])
+
+    def test_option_map_uses_layout_options_and_copied_groups_inherit_the_same_mechanics(self):
+        entry = {'name': 'Unregistered cantor', 'group': 'Base class', 'sections': [
+            {'heading': 'Voices', 'level': 1, 'body': 'A printed voice list:\n* Chime - A soft sound.',
+             'option_automation': {'Chime': {'effects': [{'add': {'restDice': 2}}]}},
+             'choice_layout': {'groups': [{'label': 'Tones', 'count': 1, 'bullets': True}]}},
+            {'heading': 'Echoes', 'level': 3, 'body': 'Choose another voice.', 'choice_layout': {'groups': [
+                {'label': 'Echoes', 'count': 1, 'copyFrom': {'feature': 'Voices', 'group': 'Tones'}}]}}]}
+        records, result = compile_entries('classes', [entry])
+        original, copy = [feature['choices'][0]['options'][0] for feature in result['classes'][0]['features']]
+        self.assertIn(original['id'], result['automation']['sources'])
+        self.assertEqual(copy['automationId'], original['id'])
+        self.assertEqual(result['automation']['sources'][copy['automationId']]['effects'], [{'add': {'restDice': 2}}])
+        self.assertEqual(records[0]['automationRules'][0]['select']['group'], 'Tones')
+
+    def test_option_map_keeps_its_owning_level_when_an_all_levels_layout_recurs(self):
+        entry = {'name': 'Unregistered cantor', 'group': 'Base class', 'lvl 1': {'Voices': {
+            'rules': 'Choose one:\nAt 6th level you also learn Sylvan.\n* Chime - A gift.',
+            'option_automation': {'Chime': {'effects': [{'add': {'hpFlat': 2}}]}},
+            'choice_layout': {'allLevels': True, 'groups': [
+                {'label': 'Tones', 'count': 1, 'bullets': True}]}}}}
+        try:
+            records, result = compile_entries('classes', [entry])
+        except ValueError as error:
+            self.fail(f'The map has an explicit owning level: {error}')
+        first, later = result['classes'][0]['features']
+        self.assertEqual([first['level'], later['level']], [1, 6])
+        sources = result['automation']['sources']
+        self.assertIn(first['choices'][0]['options'][0]['id'], sources)
+        self.assertNotIn(later['choices'][0]['options'][0]['id'], sources)
+        self.assertEqual(records[0]['automationRules'][0]['select']['level'], 1)
+
+    def test_shared_yaml_option_maps_are_independent_at_each_source_occurrence(self):
+        shared = {'rules': 'Choose one:\n* Chime - A gift.',
+                  'option_automation': {'Chime': {'effects': [{'add': {'restDice': 2}}]}}}
+        entry = {'name': 'Unregistered cantor', 'group': 'Base class', 'sections': [
+            {'heading': 'Wood', 'level': 1, 'body': shared}, {'heading': 'Metal', 'level': 2, 'body': shared}]}
+        try:
+            records, result = compile_entries('classes', [entry])
+        except ValueError as error:
+            self.fail(f'Shared source bodies must keep independent option maps: {error}')
+        for feature in result['classes'][0]['features']:
+            option, = feature['choices'][0]['options']
+            self.assertIn(option['id'], result['automation']['sources'])
+            self.assertEqual(result['automation']['sources'][option['id']]['effects'], [{'add': {'restDice': 2}}])
+        self.assertEqual([row['body'] for row in records[0]['details']['sections']], [shared['rules'], shared['rules']])
+
     def test_unlevelled_ordinary_recurring_annotations_fail_instead_of_broadcasting(self):
         entry = {'name': 'Gift keeper', 'group': 'Base class', 'sections': [
             {'heading': 'Gift', 'body': {'rules': 'At 2nd and 5th level, gain a benefit.',

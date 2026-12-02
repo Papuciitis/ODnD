@@ -73,6 +73,10 @@ entries:
       be done once per turn.
   - heading: Extra rest dice
     body: At 1st monk level, your rest dice maximum is increased by 1
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - heading: Pursuant of the ways
     body: |-
       At 1st level, gain 2 upgrades from the list below
@@ -97,6 +101,41 @@ entries:
       * Way of water- You can make an unarmed strike as a bonus action. Gain a +1 bonus to dexterity.
       * Way of wind - Your movement speed is increased by 10 feet. Gain proficiency with acrobatics. If already proficient, gain expertise. If already expert, gain resistance to fall damage.
       * Way of the mountain - Your rest dice maximum is increase by 1. You can spend 2 rest dice to cause all bludgeoning, force, or sonic damage dealing attacks until the start of your next turn to have a chance of stunning the target. After all attacks are made, all targets hit by the damage that did not block damage must make a constitution save (DC 8 + 1/2 monk level + number of valid unblocked attacks + the highest of your dex or str bonus) to not become stunned for 1 round.
+    option_automation:
+      Hex discipline:
+        choices:
+        - key: spell-upgrade-target
+          label: Hex to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-hex
+        grants:
+        - from: spell-upgrade-target
+          count: 1
+      Dark teachings:
+        effects:
+        - add:
+            reductions:
+              psychic: 1
+              necrotic: 1
+      Devotion:
+        effects:
+        - add:
+            abilities:
+              con: 2
+      Tonal arts:
+        effects:
+        - add:
+            reductions:
+              sonic: 1
+      Way of wind:
+        effects:
+        - add:
+            speed: 10
+      Way of the mountain:
+        effects:
+        - add:
+            restDice: 1
   - heading: Ability score improvement
     body: |-
       At 2nd, 5th, 6th, 8th, 9th, 11th, and 12th level you can increase one ability score by 2, or two ability scores by 1. Alternatively, gain a feat.
@@ -122,6 +161,29 @@ entries:
       * Strength training - Gain proficiency with strength saves. +2 strength.
       * Tempered endurance - Your maximum rest dice count is increased by 2. Gain +4 max HP.
       * Twin fangs training - You suffer no penalties from dual-wielding. You can treat all weapons as light so long as they are not two-handed, versatile, or heavy. Once per combat, you can use flurry while wielding two weapons to gain 2 extra attacks.
+    option_automation:
+      Tempered endurance:
+        effects:
+        - add:
+            restDice: 2
+            hpFlat: 4
+      Shifting step discipline:
+        effects:
+        - add:
+            equipmentRules:
+            - source: Shifting step discipline
+              when: no-armor
+              effects:
+                ac: 1
+                speed: 10
+              upgrades: []
+      Strength training:
+        effects:
+        - add:
+            abilities:
+              str: 2
+            saves:
+              str: true
   - heading: Enlightenment
     body: At 3rd monk level, when making a wisdom save against an effect that would otherwise deal half damage or apply
       a diminished effect on a success, instead take no damage or no adverse effects on a success.
@@ -142,103 +204,6 @@ entries:
       * Ascendant
       * Sensei
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/martial-artist
-  automation_rules:
-  - feature: Pursuant of the ways
-    level: 1
-    option: Hex discipline
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-      grants:
-      - from: spell-upgrade-target
-        count: 1
-  - feature: Extra rest dice
-    level: 1
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Pursuant of the ways
-    level: 1
-    group: Choose features
-    option: Dark teachings
-    mechanics:
-      effects:
-      - add:
-          reductions:
-            psychic: 1
-            necrotic: 1
-  - feature: Pursuant of the ways
-    level: 1
-    group: Choose features
-    option: Devotion
-    mechanics:
-      effects:
-      - add:
-          abilities:
-            con: 2
-  - feature: Pursuant of the ways
-    level: 1
-    group: Choose features
-    option: Tonal arts
-    mechanics:
-      effects:
-      - add:
-          reductions:
-            sonic: 1
-  - feature: Pursuant of the ways
-    level: 1
-    group: Choose features
-    option: Way of wind
-    mechanics:
-      effects:
-      - add:
-          speed: 10
-  - feature: Pursuant of the ways
-    level: 1
-    group: Choose features
-    option: Way of the mountain
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Monk training
-    level: 3
-    group: Choose features
-    option: Tempered endurance
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
-          hpFlat: 4
-  - feature: Monk training
-    level: 3
-    group: Choose features
-    option: Shifting step discipline
-    mechanics:
-      effects:
-      - add:
-          equipmentRules:
-          - source: Shifting step discipline
-            when: no-armor
-            effects:
-              ac: 1
-              speed: 10
-            upgrades: []
-  - feature: Monk training
-    level: 3
-    option: Strength training
-    mechanics:
-      effects:
-      - add:
-          abilities:
-            str: 2
-          saves:
-            str: true
   class_mechanics:
     multiclassTraining:
       weapons: simple weapons, shortswords
@@ -273,15 +238,7 @@ entries:
       At 6th monk level gain 2 extra upgrades.
 
       At 7th character level, gain an extra upgrade.
-  - heading: Expanded martial arts
-    body: At 6th monk level, choose an extra upgrade from the Martial Arts (monk 1) list.
-  - heading: Mastered form
-    body: At 6th monk level, you gain a +1 bonus to all physical ability scores.
-# https://sites.google.com/view/dnd5plus/home/classes/monk-x/disciple
-  automation_rules:
-  - feature: Martial techniques
-    level: 5
-    mechanics:
+    automation:
       baseGrants:
       - target:
           feature: Martial techniques
@@ -295,23 +252,26 @@ entries:
       - target:
           feature: Martial techniques
           group: Choose features
-        when: {level: 7, basis: character}
-  - feature: Mastered form
-    level: 6
-    mechanics:
+        when:
+          level: 7
+          basis: character
+    option_automation:
+      Endurance training:
+        effects:
+        - add:
+            restDice: 1
+  - heading: Expanded martial arts
+    body: At 6th monk level, choose an extra upgrade from the Martial Arts (monk 1) list.
+  - heading: Mastered form
+    body: At 6th monk level, you gain a +1 bonus to all physical ability scores.
+# https://sites.google.com/view/dnd5plus/home/classes/monk-x/disciple
+    automation:
       effects:
       - add:
           abilities:
             str: 1
             dex: 1
             con: 1
-  - feature: Martial techniques
-    level: 5
-    option: Endurance training
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Disciple
   group: Monk archetypes
   minimum_level: 4
@@ -354,6 +314,11 @@ entries:
       * Listen to ley lines - You may spend a rest die while at a site of power, an exposed or elevated ley lines, or a place that is exposed to powerful mystical or oath magic (Subject to GM.) to gain knowledge of the general state in a location of your choice (must be in the same plane.) or to listen to arcane whispers (Subject to GM.) Gain a +1 bonus to checks made to interact with arcane and magical items.
       * Mystical magic - Learn a 1st level mystic spell. You can spend 1 rest die to cast it. Can be taken twice to learn a 2nd level mystic spell that can be cast at the cost of 2 rest dice. Use wisdom as the casting modifier.
       * Oath magic - Learn a 1st level oath spell. You can spend 1 rest die to cast it. Can be taken twice to learn a 2nd level oath spell that can be cast at the cost of 2 rest dice. Use wisdom as the casting modifier.
+    option_automation:
+      Calm mind:
+        effects:
+        - add:
+            restDice: 2
   - heading: Unlock chakras
     body: |-
       At 6th monk level, you can choose to unleash an inner reserve of power once per long rest as a bonus and move action:
@@ -363,14 +328,6 @@ entries:
       * Gain a +1d4 bonus to block checks for 1 hour.
 
       After this time, you lose all your remaining rest dice.
-  automation_rules:
-  - feature: Disciple insights
-    level: 6
-    option: Calm mind
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/brawler
 - name: Brawler
   group: Monk archetypes
@@ -401,28 +358,23 @@ entries:
       * Raw power - All bludgeoning and force damage you deal is increased by 1d4.
   - heading: Extra brawler trait
     body: At 6th monk level, choose another brawler trait upgrade.
-  - heading: Brawlers strength
-    body: At 6th monk level, your rest dice maximum is increased by 2.
-  - heading: Raw flurry
-    body: At 6th monk level, you can spend 1 extra rest die when using flurry to increase the number of extra attacks it
-      grants by 1.
-# https://sites.google.com/view/dnd5plus/home/classes/monk-x/hex-warrior
-  automation_rules:
-  - feature: Extra brawler trait
-    level: 6
-    mechanics:
+    automation:
       baseGrants:
       - target:
           feature: Brawler traits
           level: 5
           group: Choose features
         count: 1
-  - feature: Brawlers strength
-    level: 6
-    mechanics:
+  - heading: Brawlers strength
+    body: At 6th monk level, your rest dice maximum is increased by 2.
+    automation:
       effects:
       - add:
           restDice: 2
+  - heading: Raw flurry
+    body: At 6th monk level, you can spend 1 extra rest die when using flurry to increase the number of extra attacks it
+      grants by 1.
+# https://sites.google.com/view/dnd5plus/home/classes/monk-x/hex-warrior
 - name: Hex warrior
   group: Monk archetypes
   minimum_level: 4
@@ -433,6 +385,16 @@ entries:
     body: At 5th monk level, learn an extra feat.
   - heading: Hex warrior II
     body: At 6th monk level, learn 2 minor or 1 major hex. Also learn a greater hex. Upgrade one hex you know by 1.
+    automation:
+      choices:
+      - key: spell-upgrade-target
+        label: Hex to upgrade
+        type: owned-target
+        scope: spells
+        filter: upgradeable-hex
+      grants:
+      - from: spell-upgrade-target
+        count: 1
   - heading: Hex secrets
     body: |-
       At 6th monk level, gain 2 upgrades:
@@ -443,19 +405,6 @@ entries:
       * Choose 3 hexes, improve their cooldown chance dice by 1 size category and grant them 1 upgrade.
       * You can blindcast a hex that has a cooldown, rolling the cooldown chance dice when casting, and casting it on a success, or wasting the casting time on a failure.
       * Hexes that deal damage in dice have their damage increased by 1 dice.
-  automation_rules:
-  - feature: Hex warrior II
-    level: 6
-    mechanics:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-      grants:
-      - from: spell-upgrade-target
-        count: 1
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/ki-channeler
 - name: Ki channeler
   group: Monk archetypes
@@ -571,8 +520,27 @@ entries:
       * Extra ki points - Your Ki point maximum is increased by 1.
       * Ki master - You can transfer between ki and rest dice as an action instead of a full round action. Your rest dice maximum is increased by 1.
       * Enhanced meditation - When using meditation (monk 2) and at 0 Ki, you can restore 1 Ki as well.
+    automation:
+      baseGrants:
+      - target:
+          feature: KI powers
+          level: 4
+          group: Choose features
+        count: 1
+    option_automation:
+      Ki master:
+        effects:
+        - add:
+            restDice: 1
   - heading: Ki powers III
     body: At 6th monk level, gain 1 extra upgrade from Ki powers.
+    automation:
+      baseGrants:
+      - target:
+          feature: KI powers
+          level: 4
+          group: Choose features
+        count: 1
   - heading: Ki secrets
     body: |-
       At 6th monk level, choose one ability:
@@ -582,32 +550,6 @@ entries:
       * Harmonic speed - You can spend 2 Ki to gain an extra turn, either as a free action if done at the end of your turn, or as a reaction if done outside your turn order. This can only be done once per round.
       * Ki boost - You can spend 2 Ki to double the damage of an attack or ability you use.
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/ascendant
-  automation_rules:
-  - feature: Ki powers II
-    level: 5
-    mechanics:
-      baseGrants:
-      - target:
-          feature: KI powers
-          level: 4
-          group: Choose features
-        count: 1
-  - feature: Ki powers III
-    level: 6
-    mechanics:
-      baseGrants:
-      - target:
-          feature: KI powers
-          level: 4
-          group: Choose features
-        count: 1
-  - feature: Ki powers II
-    level: 5
-    option: Ki master
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Ascendant
   group: Monk archetypes
   sections:
@@ -624,11 +566,29 @@ entries:
       * Mastered flow - The amount of block granted by flow is increased by 1, and it applies when wearing light armor, or heavy armor if already applicable, or heavy armor if already applicable. Flow now grants a +2 bonus to AC when in appropriate armor.
       * Immense soul - You gain a -1 penalty to saves vs detection and divination magic. You gain an extra death save slot, +2 maximum rest dice, and all healing and temporary health you grant and receive is increased by 1d3, and all attacks and damaging abilities deal an extra 1d4 force damage.
       * Psychic aura - You gain the ability to manipulate the world at a range of 25 ft as though you were present and directly manipulating them, using your strength or dexterity score as the modifier. Situations where you are overpowered result in you taking 1d4 psychic damage.
+    option_automation:
+      Immense soul:
+        effects:
+        - add:
+            restDice: 2
+      Ascended form:
+        choices:
+        - key: agreed-routine
+          type: text
+          label: Agreed diet or routine
+          optional: true
+        notes:
+        - Record the diet or routine agreed with your GM. While maintaining it, record the attribute bonuses and enter the −1
+          rest dice change under Table adjustments. Remove the rest dice penalty when Perfected form applies.
   - heading: Higher form
     body: |-
       At 8th monk level, increase your rest dice maximum by 1.
 
       Also reduce your aging to 1/12 its natural pace.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - heading: Chosen method
     body: |-
       At 9th monk level, you can choose one ability from the list below:
@@ -636,6 +596,11 @@ entries:
       * Chosen magic - Learn a total of 5 spell levels worth of spells, which must be either oath, occult, or mystic, and must be at least level 2, and at most 5th. You can use rest dice to cast them, spending a number of rest dice equal to the level at which you wish to cast the spell -1 (min 1.) Increase your rest dice maximum by 1. Must be either oath, occult, or mystic
       * Chosen weapon - Choose a weapon group. When using flurry while wielding chosen weapon group, flurry grants 2 extra attacks at the end of it. Only the initial flurry attack determines the refund. Weapons of the chosen weapon group you wield have their block, poison, and ability DCs increased by 2. You can make one maneuver with the chosen weapon per turn without spending a bonus action.
       * Chosen element - Choose either fire, lightning, cold, acid, or sonic. Your attacks and magic you cast or manifest becomes entwined with it, either manifesting it in harmless ways, dealing an extra 1d8 damage of the chosen element if applicable, and granting you immunity to that form of damage yourself.
+    option_automation:
+      Chosen magic:
+        effects:
+        - add:
+            restDice: 1
   - heading: Finished path
     body: |-
       At 10th monk level, gain an upgrade based on the higher path chosen:
@@ -660,8 +625,17 @@ entries:
           Mastered flow -> Perfected flow: Mastered flow
           Immense soul -> Greater soul: Immense soul
           Psychic aura -> Psychic domain: Psychic aura
+    option_automation:
+      Awakened to magic -> Magical lucidity:
+        effects:
+        - add:
+            restDice: 1
   - heading: Clear spirit
     body: At 11th monk level, your rest dice maximum is increased by 1. You regain 1 extra rest die every rest.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - heading: Final teaching
     body: |-
       At 12th monk level, learn a level 6 occult, mystic, or oath spell. You can spend 6 rest dice to cast it, using wisdom as the casting modifier. Upgrade the spell in one of the following ways:
@@ -672,59 +646,16 @@ entries:
       * If it has an area effect, that area is doubled.
       * Increase its duration or a duration within the spell by 1 unit (turn, round, minute, hour, day, or year.)
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/sensei
-  automation_rules:
-  - feature: Higher form
-    level: 8
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Clear spirit
-    level: 11
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Higher path
-    level: 7
-    option: Immense soul
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
-  - feature: Chosen method
-    level: 9
-    option: Chosen magic
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Finished path
-    level: 10
-    option: Awakened to magic -> Magical lucidity
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Higher path
-    level: 7
-    option: Ascended form
-    mechanics:
-      choices:
-      - key: agreed-routine
-        type: text
-        label: Agreed diet or routine
-        optional: true
-      notes:
-      - Record the diet or routine agreed with your GM. While maintaining it, record the
-        attribute bonuses and enter the −1 rest dice change under Table adjustments. Remove
-        the rest dice penalty when Perfected form applies.
 - name: Sensei
   group: Monk archetypes
   sections:
   - heading: Heightened senses
     body: At 7th monk level, your movement speed is increased by 5 ft and you gain a +1d3 bonus to perception and insight
       checks.
+    automation:
+      effects:
+      - add:
+          speed: 5
   - heading: Master of an art
     body: |-
       At 7th monk level choose one:
@@ -741,10 +672,26 @@ entries:
         * Gain a +4 bonus to an athletics check.
       * Leaping lord - You gain a jump distance of 40 ft, and every weapon or unarmed attack made after a jump gains momentum, dealing +1 damage and having +1 to block DC per 5 ft traveled. Attacks of opportunity against you have disadvantage. You can jump as a bonus action, in addition to being able to do so as a movement action.
       * Sanguine Sage - Your slashing weapons all apply bleed on a critical hit. Whenever you deal slashing damage, roll a 1d6<2 chance dice, applying bleed to the target on a success. Learn an occult cantrip. Whenever you inflict bleed, you heal 1 hp.
+    option_automation:
+      Dragon sage:
+        effects:
+        - add:
+            restDice: 2
   - heading: Extra rest dice
     body: At 8th monk level, your rest dice maximum is increased by 1.
+    automation:
+      effects:
+      - add:
+          restDice: 1
   - heading: Master of 2 arts
     body: At 9th monk level, choose another master of an art upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Master of an art
+          level: 7
+          group: Choose features
+        count: 1
   - heading: Master defence
     body: |-
       At 10th monk level, choose one defensive speciality:
@@ -796,35 +743,6 @@ entries:
       * Occultist - You may sacrifice the 1d8 HP worth of blood when using this to double range.
       * Kensai - Targets must also make a wisdom save, being unable to cast spells or use supernatural abilities for 2 rounds on a failure.
 # https://sites.google.com/view/dnd5plus/home/classes/monk-x/adversary
-  automation_rules:
-  - feature: Master of 2 arts
-    level: 9
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Master of an art
-          level: 7
-          group: Choose features
-        count: 1
-  - feature: Heightened senses
-    level: 7
-    mechanics:
-      effects:
-      - add:
-          speed: 5
-  - feature: Extra rest dice
-    level: 8
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Master of an art
-    level: 7
-    option: Dragon sage
-    mechanics:
-      effects:
-      - add:
-          restDice: 2
 - name: Adversary
   group: Monk archetypes
   sections:
@@ -915,7 +833,27 @@ entries:
         count: 1
         options:
         - name: '1 extra: Pursuant of the ways'
+          automation:
+            baseGrants:
+            - target:
+                feature: Pursuant of the ways
+                group: Choose features
+                entry:
+                - classes
+                - Base class
+                - Monk
+              count: 1
         - name: '1 extra: Monk training'
+          automation:
+            baseGrants:
+            - target:
+                feature: Monk training
+                group: Choose features
+                entry:
+                - classes
+                - Base class
+                - Monk
+              count: 1
   - heading: Immortal master
     body: |-
       At 12th monk level, you gain a +2 bonus to saves vs spell and magical effects that would dematerialize, disintegrate, totally incinerate or dissolve, remove from reality or the tapestry of time, or consecration or desecration effects. Your remains can still make saves vs such effects if you choose to, as though you were alive (Subject to GM.)
@@ -925,32 +863,7 @@ entries:
       Your maximum rest dice are increased by 2.
 
       Your maximum death save slots are increased by 3.
-  automation_rules:
-  - feature: Delve further
-    level: 11
-    group: Upgrade list
-    option: '1 extra: Pursuant of the ways'
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Pursuant of the ways
-          group: Choose features
-          entry: [classes, Base class, Monk]
-        count: 1
-  - feature: Delve further
-    level: 11
-    group: Upgrade list
-    option: '1 extra: Monk training'
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Monk training
-          group: Choose features
-          entry: [classes, Base class, Monk]
-        count: 1
-  - feature: Immortal master
-    level: 12
-    mechanics:
+    automation:
       effects:
       - add:
           restDice: 2

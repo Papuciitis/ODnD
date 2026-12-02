@@ -208,6 +208,97 @@ entries:
       \    * Brutal tactics — Increase the damage die of a Regards effect you can use by one size category.\n    * Critical\
       \ mastery - Treat all force critical weapon properties as being 1 tier higher.\n    * Improved vital strike - Increase\
       \ the extra damage to 2d8."
+    option_automation:
+      Weight shifting:
+        effects:
+        - add:
+            armorBulkReduction: 1
+      Armored sprint:
+        effects:
+        - add:
+            armorSlowReduction: 1
+      Survival training:
+        effects:
+        - add:
+            skillBonuses:
+              Nature: 1
+              Survival: 1
+              Stealth: 1
+              Perception: 1
+      Conditioning:
+        effects:
+        - add:
+            saveBonuses:
+              str: 1
+              dex: 1
+              con: 1
+      Fortified will:
+        effects:
+        - add:
+            saveBonuses:
+              wis: 2
+      Pain tolerance:
+        effects:
+        - add:
+            reductions:
+              all: 1
+      Pack mule:
+        effects:
+        - add:
+            armorBulkReduction: 1
+      Charge tactics:
+        effects:
+        - add:
+            speed: 10
+      Sigil training:
+        effects:
+        - add:
+            skillBonuses:
+              Arcana: 1
+      Tactical preparation:
+        effects:
+        - add:
+            restDice: 1
+      Armor training:
+        effects:
+        - add:
+            equipmentRules:
+            - source: Armor training
+              when: armor
+              effects:
+                ac: 1
+              upgrades: []
+      Heavy armor training:
+        effects:
+        - add:
+            equipmentRules:
+            - source: Heavy armor training
+              when: medium-or-heavy-armor
+              effects:
+                armorBlock: 1
+              upgrades: []
+      Defensive training:
+        effects:
+        - add:
+            equipmentRules:
+            - source: Defensive training
+              when: shield
+              effects:
+                blockCheck: 2
+              upgrades: []
+      Self defense training:
+        effects:
+        - add:
+            equipmentRules:
+            - source: Self defense training
+              when: no-weapons-or-shield
+              effects:
+                ac: 1
+                blockCheck: 1
+            - source: Self defense training
+              when: weapons-or-shield
+              effects:
+                combatBlock: 1
   - heading: Second wind
     body: |-
       At 1st level, you may spend any number of rest dice (up to your constitution bonus, min 1) as a bonus action do one of the following per rest dice spent
@@ -270,152 +361,6 @@ entries:
       grants:
       - from: spell-upgrade-target
         count: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Weight shifting
-    mechanics:
-      effects:
-      - add:
-          armorBulkReduction: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Armored sprint
-    mechanics:
-      effects:
-      - add:
-          armorSlowReduction: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Survival training
-    mechanics:
-      effects:
-      - add:
-          skillBonuses:
-            Nature: 1
-            Survival: 1
-            Stealth: 1
-            Perception: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Conditioning
-    mechanics:
-      effects:
-      - add:
-          saveBonuses:
-            str: 1
-            dex: 1
-            con: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Fortified will
-    mechanics:
-      effects:
-      - add:
-          saveBonuses:
-            wis: 2
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Pain tolerance
-    mechanics:
-      effects:
-      - add:
-          reductions:
-            all: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Pack mule
-    mechanics:
-      effects:
-      - add:
-          armorBulkReduction: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Charge tactics
-    mechanics:
-      effects:
-      - add:
-          speed: 10
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Sigil training
-    mechanics:
-      effects:
-      - add:
-          skillBonuses:
-            Arcana: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Tactical preparation
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Armor training
-    mechanics:
-      effects:
-      - add:
-          equipmentRules:
-          - source: Armor training
-            when: armor
-            effects:
-              ac: 1
-            upgrades: []
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Heavy armor training
-    mechanics:
-      effects:
-      - add:
-          equipmentRules:
-          - source: Heavy armor training
-            when: medium-or-heavy-armor
-            effects:
-              armorBlock: 1
-            upgrades: []
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Defensive training
-    mechanics:
-      effects:
-      - add:
-          equipmentRules:
-          - source: Defensive training
-            when: shield
-            effects:
-              blockCheck: 2
-            upgrades: []
-  - feature: Fighting skills
-    level: 1
-    group: Choose features
-    option: Self defense training
-    mechanics:
-      effects:
-      - add:
-          equipmentRules:
-          - source: Self defense training
-            when: no-weapons-or-shield
-            effects:
-              ac: 1
-              blockCheck: 1
-          - source: Self defense training
-            when: weapons-or-shield
-            effects:
-              combatBlock: 1
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields
@@ -483,6 +428,18 @@ entries:
       * You gain +1 block at the start of combat.
       * You can make a shield bash every time you block a melee attack as a free action.
       * Gain two fighting skill tree upgrades from the armor training branch.
+    automation:
+      effects:
+      - add:
+          combatBlock: 1
+          equipmentRules:
+          - source: Bulwark
+            when: shield
+            effects:
+              ac: 1
+              strSave: 1
+              dexSave: 1
+            upgrades: []
   - heading: Improved shield bash
     body: At 5th level, the damage dice of your shield bash attack is increased by 1 size category.
   - heading: Defense style
@@ -500,21 +457,6 @@ entries:
     body: At 6th level, If you are wielding a shield, or are wearing medium or heavy armor, you gain advantage instead of
       disadvantage to checks made to block a critical hit.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/1-duelist
-  automation_rules:
-  - feature: Bulwark
-    level: 4
-    mechanics:
-      effects:
-      - add:
-          combatBlock: 1
-          equipmentRules:
-          - source: Bulwark
-            when: shield
-            effects:
-              ac: 1
-              strSave: 1
-              dexSave: 1
-            upgrades: []
 - name: Duelist
   group: Fighter archetypes
   sections:
@@ -645,6 +587,25 @@ entries:
       * Knight errant - Your second wind heals 1 extra dice of health. Choose a martial weapon type, it deals 1d4 extra damage. You gain a +1 bonus to physical saves.
       * Shield brother - Shield also provide an extra +1 block at the start of combat. This applies to up to 1 shield you wield. You gain +1 bonus to block checks. Shield bashes deal an extra 1d6 damage. When providing benefit to an ally (a bonus to a save, attack, check, block, or damage roll) grant it a +1 bonus.
       * Steel lancer - Choose a two-handed polearm weapon. You can wield it one-handed. Gain a +1 bonus to strength. Gain an extra fighting skill tree upgrade.
+    option_automation:
+      Circle of the rose:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Fighter
+            feature: Fighting skills
+            group: Choose features
+      Steel lancer:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Fighter
+            feature: Fighting skills
+            group: Choose features
   - heading: Wield power
     body: At 8th fighter level, any additional magical damage dealt by enchanted weapons that you wield is doubled. Non-magical
       weapons that you wield are considered as +1 while you wield them.
@@ -681,31 +642,6 @@ entries:
       * Steel lancer
         * Breakthrough - Gain an extra reaction. You can make an attack against creatures entering your reach as a reaction. Gain a +1 bonus to either strength or dexterity. You can move 5 ft towards an enemy whenever you make an attack.
         * Mailbreaker - You ignore physical resistances and 3 points of physical DR when attacking with your steel lancer chosen weapon. Gain 2 fighting skill tree upgrades.
-  automation_rules:
-  - feature: Knightly circles
-    group: Choose features
-    option: Circle of the rose
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Fighter
-          feature: Fighting skills
-          group: Choose features
-  - feature: Knightly circles
-    group: Choose features
-    option: Steel lancer
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Fighter
-          feature: Fighting skills
-          group: Choose features
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/2-weapon-master
 - name: Weapon master
   group: Fighter archetypes
@@ -718,6 +654,22 @@ entries:
       At 7th fighter level, gain an extra fighting skill tree upgrade.
 
       Gain another at 8th and 9th fighter level.
+    automation:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Fighter
+          feature: Fighting skills
+          group: Choose features
+        countByLevel:
+        - level: 7
+          count: 1
+        - level: 8
+          count: 2
+        - level: 9
+          count: 3
   - heading: Action surge
     body: |-
       At 7th fighter level you can spend 4 rest dice as a bonus or move action to immediately gain an extra turn right after your current one.
@@ -740,32 +692,7 @@ entries:
       * Wind-strike - Your arms of choice weapons gain reach I and deal 1d3 extra force damage.
 
       Choose an extra upgrade at 9th fighter level.
-  - heading: Master strike
-    body: At 9th fighter level, you can spend 2 rest dice when making an attack or maneuver to allow it to ignore resistances,
-      ethereal effects, illusory dodge or miss effects, and damage immunities. When doing so, increase the attacks damage
-      by 3d6 of any damage the weapon would deal.
-  automation_rules:
-  - feature: Lifetime of training
-    level: 7
-    mechanics:
-      baseGrants:
-      - target:
-          entry:
-          - classes
-          - Base class
-          - Fighter
-          feature: Fighting skills
-          group: Choose features
-        countByLevel:
-        - level: 7
-          count: 1
-        - level: 8
-          count: 2
-        - level: 9
-          count: 3
-  - feature: Master arts of the arms
-    level: 8
-    mechanics:
+    automation:
       baseGrants:
       - target:
           feature: Master arts of the arms
@@ -775,6 +702,10 @@ entries:
           count: 0
         - level: 9
           count: 1
+  - heading: Master strike
+    body: At 9th fighter level, you can spend 2 rest dice when making an attack or maneuver to allow it to ignore resistances,
+      ethereal effects, illusory dodge or miss effects, and damage immunities. When doing so, increase the attacks damage
+      by 3d6 of any damage the weapon would deal.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/2-guardian
 - name: Guardian
   group: Fighter archetypes
@@ -788,6 +719,10 @@ entries:
       This ability has a 1d4 > 3 cooldown chance dice that are rolled at the start of each consecutive turn after use.
   - heading: Enduring
     body: At 7th fighter level, increase your max HP by 3 per character level.
+    automation:
+      effects:
+      - add:
+          hpPerLevel: 3
   - heading: Guardian traits
     body: |-
       At 7th fighter level, choose an upgrade:
@@ -802,21 +737,7 @@ entries:
       * Security - You gain a +1 bonus to checks made to assist or interact with creatures that have less health than you. Gain a +2 bonus to checks made to create or detect traps, or to block or fortify structures, barricades, or portals.
 
       At 8th and 9th fighter level, choose an extra upgrade.
-  - heading: Downtime habits
-    body: At 8th fighter level, gain an extra feat.
-  - heading: Not on my watch!
-    body: |-
-      At 9th fighter level, you can choose an enemy or ally within sight and spend a rest die to gain an effect depending on the target:
-
-      * Ally - Your stand your ground! ability grants them an extra instance of block, and you gain a +3 bonus on skill checks made to either help the targets menial work, combat, or survival. Lasts 10 minutes.
-      * Enemy - You gain resistance to physical damage dealt by the target. Lasts 1 hour.
-
-      You can have an ally and enemy benefit active at the same time, but you cannot target more than one ally or more than one enemy simultaneously.
-# https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-bannerlord
-  automation_rules:
-  - feature: Guardian traits
-    level: 7
-    mechanics:
+    automation:
       baseGrants:
       - target:
           feature: Guardian traits
@@ -828,12 +749,17 @@ entries:
           count: 1
         - level: 9
           count: 2
-  - feature: Enduring
-    level: 7
-    mechanics:
-      effects:
-      - add:
-          hpPerLevel: 3
+  - heading: Downtime habits
+    body: At 8th fighter level, gain an extra feat.
+  - heading: Not on my watch!
+    body: |-
+      At 9th fighter level, you can choose an enemy or ally within sight and spend a rest die to gain an effect depending on the target:
+
+      * Ally - Your stand your ground! ability grants them an extra instance of block, and you gain a +3 bonus on skill checks made to either help the targets menial work, combat, or survival. Lasts 10 minutes.
+      * Enemy - You gain resistance to physical damage dealt by the target. Lasts 1 hour.
+
+      You can have an ally and enemy benefit active at the same time, but you cannot target more than one ally or more than one enemy simultaneously.
+# https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-bannerlord
 - name: Bannerlord
   group: Fighter archetypes
   sections:
@@ -860,6 +786,21 @@ entries:
       * Veteran - You and allies in your party gain a +1 bonus to stealth, survival, and deception checks. You gain a +3 bonus to investigation and insight checks during rest. Increase max rest dice by 1.
 
       Gain an extra upgrade at 12th level.
+    automation:
+      baseGrants:
+      - target:
+          feature: Commanding traits
+          group: Choose features
+        countByLevel:
+        - level: 10
+          count: 0
+        - level: 12
+          count: 1
+    option_automation:
+      Veteran:
+        effects:
+        - add:
+            restDice: 1
   - heading: Lord of war
     body: |-
       At 11th fighter level, gain a +1 bonus to social checks and a +1 bonus to charisma and intelligence checks.
@@ -877,32 +818,10 @@ entries:
     body: At 12th fighter level, you gain a +5 bonus to initiative checks. While first in initiative order, you gain a +1
       bonus to all d20 rolls.
 # https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-champion
-  automation_rules:
-  - feature: Commanding traits
-    level: 10
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Commanding traits
-          group: Choose features
-        countByLevel:
-        - level: 10
-          count: 0
-        - level: 12
-          count: 1
-  - feature: Lead into battle
-    level: 12
-    mechanics:
+    automation:
       effects:
       - add:
           initiative: 5
-  - feature: Commanding traits
-    level: 10
-    option: Veteran
-    mechanics:
-      effects:
-      - add:
-          restDice: 1
 - name: Champion
   group: Fighter archetypes
   sections:
@@ -911,20 +830,7 @@ entries:
       At 10th fighter level, gain 7 fighting skill tree upgrades.
 
       Gain an extra fighting skill tree upgrade at 11th and 12th level.
-  - heading: Critical skill
-    body: At 10th fighter level, the critical range of all your attacks is increased by 1.
-  - heading: Inner strength
-    body: At 11th fighter level, you gain +3 max rest dice, +12 to max HP, and +1 to all d20 rolls.
-  - heading: Seize the day!
-    body: |-
-      At 12th fighter level, you can spend a rest die at the start of your turn to gain advantage on all saves, death saves, block checks, attack rolls, and skill checks until the end of your turn.
-
-      This has a cooldown chance of 1d4 > 3.
-# https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-slayer
-  automation_rules:
-  - feature: Skills of a champion
-    level: 10
-    mechanics:
+    automation:
       baseGrants:
       - target:
           entry:
@@ -941,13 +847,21 @@ entries:
           count: 8
         - level: 12
           count: 9
-  - feature: Inner strength
-    level: 11
-    mechanics:
+  - heading: Critical skill
+    body: At 10th fighter level, the critical range of all your attacks is increased by 1.
+  - heading: Inner strength
+    body: At 11th fighter level, you gain +3 max rest dice, +12 to max HP, and +1 to all d20 rolls.
+    automation:
       effects:
       - add:
           restDice: 3
           hpFlat: 12
+  - heading: Seize the day!
+    body: |-
+      At 12th fighter level, you can spend a rest die at the start of your turn to gain advantage on all saves, death saves, block checks, attack rolls, and skill checks until the end of your turn.
+
+      This has a cooldown chance of 1d4 > 3.
+# https://sites.google.com/view/dnd5plus/home/classes/fighter-x/3-slayer
 - name: Slayer
   group: Fighter archetypes
   sections:
@@ -991,6 +905,13 @@ entries:
       * Deathless - When you are under the effects of adrenaline surge, you gain a +5 bonus to death saves.
   - heading: Extra slayer trait
     body: At 11th fighter level, choose an extra slayer traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Slayer traits
+          level: 10
+          group: Choose features
+        count: 1
   - heading: Slay the weak
     body: At 12th fighter level, you deal an extra 1d6 damage to creatures below half health.
   - heading: Final slayer trait
@@ -1001,39 +922,21 @@ entries:
         count: 1
         options:
         - name: '1 extra: Slayer traits'
+          automation:
+            baseGrants:
+            - target:
+                feature: Slayer traits
+                group: Choose features
+              count: 1
         - name: '1 extra: Greater adrenaline surge'
+          automation:
+            baseGrants:
+            - target:
+                feature: Greater adrenaline surge
+                group: Choose features
+              count: 1
   - heading: Put it to rest
     body: |-
       At 12th fighter level, your attacks ignore regeneration, undead fortitude, or similar "ignore dropping to 0 HP" effects.
 
       If at 12th fighter level you slay a creature with an attuned weapon, and the weapon is a +3, the slain creature must make a charisma check vs a DC of 20 + your insight bonus. On a failure, it is slain and all prepared revivification spells, resurrection effects, or similar magic is severed from the target, and its remains are consecrated with the same DC, preventing them for any use with necromancy or bio-alchemical forms of necromantic effects.
-  automation_rules:
-  - feature: Final slayer trait
-    level: 12
-    group: Upgrade list
-    option: '1 extra: Slayer traits'
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Slayer traits
-          group: Choose features
-        count: 1
-  - feature: Final slayer trait
-    level: 12
-    group: Upgrade list
-    option: '1 extra: Greater adrenaline surge'
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Greater adrenaline surge
-          group: Choose features
-        count: 1
-  - feature: Extra slayer trait
-    level: 11
-    mechanics:
-      baseGrants:
-      - target:
-          feature: Slayer traits
-          level: 10
-          group: Choose features
-        count: 1
