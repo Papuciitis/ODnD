@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-02 - Fighter's readable fighting skill tree
+
+- Fighter's class page shows fighting skills in connected progression columns, with a separate disclosure for each skill's full rules and optional branch focus. Small screens use a connected vertical outline. The existing YAML hierarchy remains the source; character-builder choices and game rules are unchanged.
+- Validation: all 106 skills and 101 connections work in Chrome, including keyboard controls, resized branches, recipes, printing and offline use. The complete Python suite passes 458 tests; final integration checks pass 70 Python and 134 JavaScript tests. The build succeeds and resolved character metadata is unchanged.
+
 ## 2026-12-02 - Handwritten encounter creatures
 
 - Added Storm Illusionist and Pistol Captain as complete reusable creatures, with the original cards and author clarifications retained in source notes.

@@ -16,6 +16,46 @@
   background: var(--page);
 }
 
+/* A reader projection of the authored prerequisite tree; no character choices. */
+.class-skill-tree { --tree-column: 15rem; --tree-gap: 2.5rem; min-width: 0; }
+.skill-tree-hint { color: var(--muted); font-size: .88rem; margin-block: .6rem 1rem; }
+.skill-tree-branches { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+.skill-tree-branch { min-height: 42px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--green); padding: .4rem .7rem; cursor: pointer; }
+.skill-tree-branch[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--paper); }
+.skill-tree-viewport { max-width: 100%; max-height: 75vh; overflow: auto; overscroll-behavior: contain; border-block: 1px solid var(--line); scrollbar-width: thin; }
+.skill-tree-columns, .skill-tree-canvas { width: max-content; min-width: calc(var(--tree-depth) * (var(--tree-column) + var(--tree-gap))); }
+.skill-tree-columns { display: grid; grid-template-columns: repeat(var(--tree-depth), calc(var(--tree-column) + var(--tree-gap))); position: sticky; top: 0; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); }
+.skill-tree-columns > span { padding: .65rem .6rem; color: var(--muted); font-size: .8rem; font-weight: 600; border-right: 1px solid var(--line); }
+.skill-tree-canvas { position: relative; padding: 1rem 0; background: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--tree-column) + var(--tree-gap) - 1px), var(--line) calc(var(--tree-column) + var(--tree-gap) - 1px), var(--line) calc(var(--tree-column) + var(--tree-gap))); }
+.skill-tree-connectors { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.skill-tree-connectors path { fill: none; stroke: var(--teal); stroke-opacity: .55; stroke-width: 1.5px; stroke-linejoin: round; }
+.class-skill-tree :is(.skill-tree-roots, .skill-tree-children) { list-style: none; padding: 0; margin: 0; }
+.skill-tree-roots { display: grid; row-gap: 1.7rem; }
+.class-skill-tree .skill-tree-node { display: grid; grid-template-columns: var(--tree-column) max-content; gap: var(--tree-gap); align-items: center; position: relative; margin: 0; }
+.class-skill-tree .skill-tree-children { display: grid; row-gap: .65rem; }
+.skill-tree-rule { position: relative; z-index: 1; width: var(--tree-column); min-width: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); overflow-wrap: anywhere; }
+.skill-tree-rule > summary { cursor: pointer; min-height: 44px; padding: .65rem .75rem; color: var(--green); font-weight: 600; }
+.skill-tree-rule[open] { border-color: var(--gold); box-shadow: 0 2px 6px #19392f12; }
+.skill-tree-rule[open] > summary { border-bottom: 1px solid var(--line); }
+.skill-tree-description { padding: .7rem .75rem; font-size: .88rem; }
+.skill-tree-description > :first-child { margin-top: 0; }
+.skill-tree-description > :last-child { margin-bottom: 0; }
+@media (max-width: 640px), print {
+  .skill-tree-columns, .skill-tree-connectors { display: none; }
+  .skill-tree-viewport { overflow: visible; max-height: none; border: 0; }
+  .skill-tree-canvas { width: auto; min-width: 0; background: none; padding: 0; }
+  .class-skill-tree .skill-tree-node { display: block; }
+  .skill-tree-rule { width: auto; }
+  .class-skill-tree .skill-tree-children { display: grid; margin: .65rem 0 0 .6rem; padding-left: 1rem; border-left: 1px solid var(--line); }
+  .skill-tree-children > .skill-tree-node::before { content: ""; position: absolute; left: -1rem; top: 1.35rem; width: 1rem; border-top: 1px solid var(--line); }
+}
+@media print {
+  .skill-tree-branches, .skill-tree-hint { display: none; }
+  .class-skill-tree .skill-tree-node[hidden] { display: block !important; }
+  .skill-tree-rule::details-content { content-visibility: visible; }
+  .skill-tree-rule { break-inside: avoid; box-shadow: none; }
+}
+
 /* Monster authoring uses the same paper, ink and green as the compendium. */
 .monster-tools { padding: 1rem; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); margin-block: 1.2rem; }
 .monster-editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-block: .85rem; }

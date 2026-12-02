@@ -80,6 +80,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a']]) { const node = new Node(tag); node.id = id; document.append(node); }
   document.getElementById = id => document.querySelector('#' + id);
   document.createElement = tag => new Node(tag);
+  document.createElementNS = (_namespace, tag) => new Node(tag);
   document.createDocumentFragment = () => new Node('#fragment');
   document.createTextNode = value => { const node = new Node('#text'); node._text = String(value); return node; };
   document.activeElement = document;
@@ -105,7 +106,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   if (options.manifestGlobal) context.DND_CATALOG = sections;
   if (options.portable) { context.DND_CATALOG = sections; sections.forEach(s => { s.entries = data[s.key]; }); delete context.DndCatalog; }
   vm.runInContext(orderSource, context, {filename:'entry-order.js'});
-  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'geomancy-review.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
+  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8'),context,{filename:'magic-items.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-editor.js'),'utf8'),context,{filename:'monster-editor.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
@@ -115,6 +116,38 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
+
+test('a class reader tree separates each skill rule and retains distinct prerequisite branches', async()=>{
+  const fighter=entry('Fighter','Base class',{sections:[{heading:'Fighting skills',view:'skill-tree',body:'Original printed tree.',reader_tree:{intro:'Choose two skills.',nodes:[
+    {name:'Armor',rules:'Armor - Gain +1 AC.',parent:null},
+    {name:'Heavy armor',rules:'Heavy armor - Gain 1 Block.',parent:0},
+    {name:'Make do',rules:'Make do - Craft an item.\n * Smith tools - Create a trap.',parent:null},
+    {name:'Training',rules:'Training - First rule.',parent:2},
+    {name:'Training',rules:'Training - Later rule.',parent:3}
+  ]}}]});
+  const h=boot({classes:[fighter]});await h.route('#section=classes&entry=Fighter&group=Base+class');
+  const tree=h.reader.querySelector('.class-skill-tree');assert.ok(tree);
+  const skills=tree.querySelectorAll('.skill-tree-rule');assert.equal(skills.length,5);
+  assert.equal(skills[0].querySelector('summary').textContent,'Armor');
+  assert.match(skills[0].textContent,/Gain \+1 AC/);assert.doesNotMatch(skills[0].textContent,/Gain 1 Block/);
+  assert.match(skills[2].textContent,/Smith tools.*Create a trap/s);
+  assert.equal(skills[3].querySelector('summary').textContent,'Training');
+  assert.equal(skills[4].querySelector('summary').textContent,'Training');
+  assert.match(skills[4].textContent,/Later rule/);assert.doesNotMatch(tree.textContent,/Original printed tree/);
+});
+
+test('tree connectors shrink with the layout instead of preserving their own old overflow',async()=>{
+  const fighter=entry('Fighter','Base class',{sections:[{heading:'Skills',body:'Printed tree.',reader_tree:{intro:'Choose skills.',nodes:[
+    {name:'Armor',rules:'Armor - Gain AC.',parent:null},{name:'Heavy',rules:'Heavy - Gain Block.',parent:0}
+  ]}}]});
+  const h=boot({classes:[fighter]});await h.route('#section=classes&entry=Fighter&group=Base+class');
+  const tree=h.reader.querySelector('.class-skill-tree'),canvas=tree.querySelector('.skill-tree-canvas'),svg=tree.querySelector('svg');
+  canvas.getBoundingClientRect=()=>({left:0,top:0,width:1400,height:615});
+  Object.assign(canvas,{clientWidth:1400,clientHeight:615,scrollWidth:1960,scrollHeight:4271});
+  tree.querySelectorAll('.skill-tree-rule').forEach((rule,index)=>{rule.getBoundingClientRect=()=>({left:index*280,right:index*280+240,top:0,width:240,height:44});});
+  tree.dispatch('toggle');assert.equal(svg.getAttribute('width'),'1400');assert.equal(svg.getAttribute('height'),'615');
+  canvas.clientHeight=300;canvas.scrollHeight=615;tree.dispatch('toggle');assert.equal(svg.getAttribute('height'),'300');
+});
 
 test('named spell upgrades show original prose, support search and hide source keys', async () => {
   const spell = entry('Fixture cantrip','Arcane cantrips',{lvl:0,effect:'Fixture effect.',upgrades:'Intro line.\n\n* First printed rule.\n\nMore text.\n* Named opener. Original wording.'});

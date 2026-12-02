@@ -335,4 +335,6 @@ def _compile_data(data_dir: Path) -> list[dict]:
     resolve_review_builders(sections)
     from source_local_annotations import resolve as resolve_local_annotations
     resolve_local_annotations(list(sections.values()))
+    from class_reading import attach as attach_reading_views
+    attach_reading_views(sections)
     return list(sections.values())

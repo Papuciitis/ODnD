@@ -795,7 +795,13 @@
   }
   function isSections(value) {
     return Array.isArray(value) && value.length && value.every(x => x && typeof x.heading === "string" &&
-      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body"].includes(k)));
+      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body", "view", "reader_tree"].includes(k)));
+  }
+  function readerSection(section) {
+    return section.reader_tree && globalThis.ClassSkillTree ? {
+      heading: section.heading, body: section.reader_tree,
+      renderBody: (tree, _depth, title) => globalThis.ClassSkillTree.render(tree, {el, prose, title})
+    } : section;
   }
   function textField(key, value, depth, renderBody = renderValue) {
     const block = el("section", "field");
@@ -827,7 +833,7 @@
     if (isTable(value)) return table(value, depth, title);
     if (isSections(value)) {
       const output = fragment();
-      for (const s of value) output.append(textField(s.heading, s.body, depth));
+      for (const raw of value) { const s = readerSection(raw);output.append(textField(s.heading, s.body, depth, s.renderBody)); }
       return output;
     }
     if (Array.isArray(value)) {
@@ -896,7 +902,7 @@
       }
       if (key === "summons" || key === "summon_label") continue;
       if (key === "minitrait_list") { intro.append(traitChildren(item, 2)); continue; }
-      if (key === "sections" && isSections(item)) { chapters.push(...item); continue; }
+      if (key === "sections" && isSections(item)) { chapters.push(...item.map(readerSection)); continue; }
       if (key === "draft_note" && plain(item)) {
         const note = el("aside", "draft-note");
         note.append(el("strong", "", "Draft note"), prose(item));
