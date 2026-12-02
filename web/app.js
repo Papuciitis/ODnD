@@ -993,9 +993,14 @@
     block.append(list);
     return block;
   }
-  function monsterBlock(entry, depth = 2) {
-    if (monsterViews) return monsterViews.statblock(entry, {el, renderValue, link, prose, depth, showTitle:true});
+  function monsterBlock(entry, depth = 2, titleOptions = {}) {
+    if (monsterViews) return monsterViews.statblock(entry, {el, renderValue, link, prose, depth, showTitle:true, ...titleOptions});
     const block = el("div", "stat-block");
+    if (titleOptions.titleRoute) {
+      const title = el("h" + Math.min(depth, 6), "monster-stat-name");
+      title.append(link(titleOptions.titleLabel || cap(entry.name), titleOptions.titleRoute));
+      block.append(title);
+    }
     const value = entry.details || {};
     const known = new Set(["id", "name", "group", "meta", "size", "type", "alignment", "abilities", "traits", "actions", "bonus_actions", "reactions", "legendary_actions", "mythic_actions", "lair_actions", "regional_effects", "spell_references", "notes", "source_ref", "status", "description", "desc"]);
     if (value.status) block.append(el("p", "monster-status", value.status));
@@ -1076,18 +1081,17 @@
     track.setAttribute("role", "region");
     track.setAttribute("aria-label", "Creature stat blocks; swipe or use Previous and Next");
     const cards = references.map(reference => {
-      const card = el("article", "summon-card");
+      const card = el("div", "summon-card");
       const monster = section?.entries.find(candidate => reference.entryId
         ? globalThis.RuleIdentity.entryId("monsters",candidate) === reference.entryId
         : norm(candidate.name) === norm(reference.monster)
           || norm(globalThis.MonsterEditor?.originalName?.(candidate)) === norm(reference.monster));
-      const title = el("h3", "summon-title");
-      if (monster) title.append(link(reference.label || cap(monster.name), entryRoute(section, monster)));
-      else title.textContent = reference.label || reference.monster;
-      card.append(title);
+      if (monster) card.append(monsterBlock(monster, 3, {
+        titleRoute: entryRoute(section, monster), titleLabel: reference.label
+      }));
+      else card.append(el("h3", "summon-title", reference.label || reference.monster),
+        el("p", "state-message", "This creature's stat block is not available yet."));
       if (reference.notes) card.append(prose(reference.notes));
-      if (monster) card.append(monsterBlock(monster, 4));
-      else card.append(el("p", "state-message", "This creature's stat block is not available yet."));
       track.append(card);
       return card;
     });

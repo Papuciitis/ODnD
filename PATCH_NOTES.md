@@ -1,5 +1,9 @@
 # Patch notes
 
+## 2026-12-02 - Simpler summoned creature cards
+
+- Spell summons show their stat card directly, with its title linking to the creature's monster page. Removed the extra framed box and duplicate heading; creature notes and Previous/Next navigation remain available.
+
 ## 2026-12-02 - Canonical creatures and spell summon links
 
 - Spell and pending-review creatures now live in their monster-family YAMLs. Every current spell creature reference uses `summon_links`; labels and notes remain attached to their links.

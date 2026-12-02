@@ -299,9 +299,8 @@ td p + p { margin-top: .4rem !important; }
 .summon-controls button:disabled { opacity: .42; cursor: default; }
 .summon-position { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .summon-track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: start; gap: 1rem; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: .6rem; }
-.summon-card { min-width: 0; border: 1px solid var(--line); border-radius: 4px; padding: clamp(.9rem, 3vw, 1.4rem); scroll-snap-align: start; }
+.summon-card { min-width: 0; scroll-snap-align: start; }
 .summon-title { font-size: 1.5rem; margin: 0 0 .8rem; }
-.summon-title a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .summon-card .stats { gap: .65rem 1rem; padding: .8rem; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); }
 @media (max-width: 780px) {
   .shelves { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
@@ -569,9 +568,9 @@ td p + p { margin-top: .4rem !important; }
 .monster-infusion-choice { width: 1.15rem; height: 1.15rem; margin: .2rem; accent-color: #8c2520; cursor: pointer; }
 .monster-infusion-choice:disabled { cursor: default; opacity: .45; }
 .monster-infusion-choice:focus-visible { outline: 2px solid #8c2520; outline-offset: 3px; }
-.monster-parchment :is(.monster-material-link,.monster-creation-link) { color: #8c2520; text-decoration: underline; text-decoration-color: #8c252066; text-underline-offset: .16em; }
-.monster-parchment :is(.monster-material-link,.monster-creation-link):hover { text-decoration-color: currentColor; }
-.monster-parchment :is(.monster-material-link,.monster-creation-link):focus-visible { outline: 2px solid #8c2520; outline-offset: 3px; }
+.monster-parchment :is(.monster-material-link,.monster-creation-link,.monster-page-link) { color: #8c2520; text-decoration: underline; text-decoration-color: #8c252066; text-underline-offset: .16em; }
+.monster-parchment :is(.monster-material-link,.monster-creation-link,.monster-page-link):hover { text-decoration-color: currentColor; }
+.monster-parchment :is(.monster-material-link,.monster-creation-link,.monster-page-link):focus-visible { outline: 2px solid #8c2520; outline-offset: 3px; }
 .monster-material-link { font-weight: 700; }
 .monster-infusion-price { font-size: .8rem; white-space: nowrap; }
 .monster-infusion-effect { margin: .3rem 0 0 2.6rem; font-size: .86rem; line-height: 1.45; }

@@ -183,7 +183,13 @@
     }
     const d=presentation(entry.details),meta=metadata(entry),known=new Set(["id","name","group","encounter_theme","meta","size","type","alignment","abilities","ability_modifiers","ability_score_status","notes","description","desc","source_ref","spell_references","status","cr","challenge","challenge_rating","xp","height","weight","hp_max_variant","spellcasting","spell_slots","limited_spell_uses","metamagic","material_options","material_selection","material_configuration","material_rules","summoned_by"]);
     const block=el("article","stat-block monster-parchment");block.setAttribute("aria-label",entry.name+" statblock");
-    const header=el("header","monster-stat-header");if(helpers.showTitle!==false)header.append(el(heading(depth),"monster-stat-name",cap(entry.name)));if(meta.summary)header.append(el("p","monster-stat-meta",meta.summary));if(d.status)header.append(el("p","monster-stat-status",d.status));block.append(header);
+    const header=el("header","monster-stat-header");
+    if(helpers.showTitle!==false){
+      const title=el(heading(depth),"monster-stat-name",helpers.titleRoute&&helpers.link?"":cap(entry.name));
+      if(helpers.titleRoute&&helpers.link)title.append(helpers.link(helpers.titleLabel||cap(entry.name),helpers.titleRoute,"monster-page-link"));
+      header.append(title);
+    }
+    if(meta.summary)header.append(el("p","monster-stat-meta",meta.summary));if(d.status)header.append(el("p","monster-stat-status",d.status));block.append(header);
     const body=el("div","monster-stat-body"),lead=el("div","monster-stat-lead");
     for(const key of ["ac","hp","block","speed"]){known.add(key);if(present(d[key]))compact(lead,label(key),d[key]);}body.append(lead);
     const scores=el("dl","monster-score-grid");scores.setAttribute("aria-label","Ability scores and modifiers");
