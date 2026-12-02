@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-03 - Crafted equipment in Magic items
+
+- Moved the eight named craftsmanship weapons, breastplate and tower shield into Magic items, under Weapons or Armor & shields. Each is Common and requires no attunement. Their descriptions, prices, equipment statistics and source evidence are retained.
+- Removed the duplicate ordinary-item collection. Base equipment supplies weapon-family training as well as its normal profile, so the move preserves polearm proficiency.
+- Validation: build succeeds; 23 affected Python and 123 JavaScript checks pass. All 48 before/after equipment-profile comparisons match, and independent review is clear.
+
 ## 2026-12-03 - Document and character-sheet additions
 
 - Added thirteen creatures from the sewer notes, Dream Vestige, Mageripper Swarm, three named opponents converted to generic roles, four character sheets and the ranger's Stirge companion. They use canonical creature families and the completed eight-theme organization.

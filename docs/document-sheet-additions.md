@@ -27,7 +27,7 @@ All additions use the eight broad encounter themes introduced by the completed t
 
 ## Items
 
-The organized workbook contributes all twelve Loom designs and all nine Anvil equipment designs. Eight Anvil designs are ordinary crafted equipment in `data/draft-reference/crafted-equipment.yaml`; Stormforged Warhammer is magical. Ordinary variants retain current base weapon/armor profiles and training. Weighted Battleaxe's +1 damage is craftsmanship, without a magical attack bonus. Conditional riders use their printed rules.
+The organized workbook contributes all twelve Loom designs and all nine Anvil equipment designs. All twenty-one designs are in the Magic items compendium. The eight craftsmanship variants are in `data/magic-items/common.yaml`, under Weapons or Armor & shields, with Common rarity and no attunement. They retain their current base weapon/armor profiles, training and printed effects; Weighted Battleaxe's +1 damage remains craftsmanship. Conditional riders use their printed rules. Stormforged Warhammer retains its existing magical rules.
 
 Six drinks with mechanical effects become Social Grace Draught, Levitation Cordial, Polyglot Elixir, Performer's Tonic, Camouflage Tonic and Quickening Draught. Their source menu names and prices remain recorded. Cosmetic drinks add no separate item. Previously imported Dreamdust, Levitation Powder and Phasing Elixir are not duplicated.
 

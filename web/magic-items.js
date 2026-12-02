@@ -130,6 +130,7 @@
       if(active && entry.details?.[key]!==undefined)details[key]=clone(entry.details[key]);
     }
     if(base?.details?.type!==undefined)details.type=base.details.type;
+    if(base?.details?.group!==undefined)details.group=base.details.group;
     if(active && ["simple","martial"].includes(String(entry.details?.weapon_type).toLowerCase()))details.type=String(entry.details.weapon_type).toLowerCase();
     const group=(active && entry.details?.weapon_group) || base?.group || entry.group;
     if(active && entry.details?.weapon_group)details.group=entry.details.weapon_group;

@@ -168,6 +168,19 @@ test('ordinary crafted armor and shields retain proficiency in their named base 
   }
 });
 
+test('base equipment supplies its training family when its browse group differs',()=>{
+  const pike={name:'Pike',group:'martial polearms',details:{type:'martial',group:'polearms',
+    damage:'2d4p',properties:'Two-handed, Reach I',maneuvers:[]}};
+  const variant=magic('Crafted pike','crafted-pike',{base_item:'Pike'});
+  const {browser,catalog,row,derive}=boot([variant]);
+  catalog[0].entries.push(pike);
+  assert.equal(browser.MagicItems.equipment({...variant,section:'magic-items'},catalog).details.group,'polearms');
+  const attack=derive([row(variant)],{proficiencies:{weapons:''},weaponGroups:['polearms']}).attacks[0];
+  assert.equal(attack.trained,true);
+  assert.equal(attack.bonus,6);
+  assert.equal(attack.damage,'2d4p + 3');
+});
+
 test('custom weapon training overrides stop inheriting named base proficiency only while active',()=>{
   for (const overrides of [{weapon_type:'martial'},{weapon_group:'firearms'},
     {weapon_type:'martial',weapon_group:'firearms'}]) {

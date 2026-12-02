@@ -1270,3 +1270,433 @@ entries:
       U18: A beverage that changes color periodically. This drink lets the consumer's skin subtly change colors
         to match their environment, providing a chameleon-like camouflage for 15 minutes.
       Y18: 6 GP
+
+- name: Weighted Battleaxe
+  group: Common
+  category: weapons
+  type: Weapon
+  rarity: Common
+  attunement: 'No'
+  damage: 1d6s + 1
+  properties:
+  - versatile 1d10
+  maneuvers:
+  - skullsplitter: Attack with block+ and crit range+.
+  - cleave: Attack with cleave.
+  id: item-organized-the-ironhoof-battleaxe
+  base_item: Battle axe
+  price: 50 gp
+  desc: 'Use the current Battle axe profile, including its training, properties and maneuvers. Superior balance
+
+    and edge geometry add 1 to this weapon’s physical damage, in either a one-handed or two-handed grip. This
+
+    is already included in the printed damage expression; add it only once. It adds nothing to attack rolls
+
+    or Block DC.
+
+
+    This is a nonmagical weapon. Its heavier appearance grants no additional parry penalty, damage die,
+
+    critical benefit or weapon property.'
+  conversion_notes: Preserved explicit mundane +1-to-damage-only. Copied Battle axe and included the craft
+    bonus in its damage field so normal attacks can display it without a magic_bonus. The base versatile property
+    inherits the damage suffix in the current client; review the derived two-handed display after import. Descriptive
+    harder-to-parry wording supplies no numerical Block-DC change. Catalogued under Magic items at the user's
+    request, with Common rarity and no attunement. The craftsmanship, heat and material effects remain as written.
+    It grants no universal magical damage or resistance bypass. Exact current base fields are copied for character-sheet
+    calculations; conditional powers remain manual. Source price is retained. Generic display name replaces
+    the original product/owner name; exact source naming remains in provenance.
+  source_name: The Ironhoof Battleaxe
+  source_price: 50 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L2:P2
+  original_5e:
+    sheet: Items & Magic
+    range: L2:P2
+    cells:
+      L2: The Ironhoof Battleaxe
+      M2: ''
+      N2: ' +1 to damage rolls (not magical, just superior craftsmanship) '
+      O2: 50 gp
+      P2: Slightly heavier than most battleaxes, making it harder to parry.
+- name: Emberforged Shortsword
+  group: Common
+  category: weapons
+  type: Weapon
+  rarity: Common
+  attunement: 'No'
+  damage: 1d6p
+  properties:
+  - swift
+  - light
+  - balanced
+  - versatile 1d8
+  maneuvers:
+  - stab: attack > If unshielded > crit range+.
+  - fast stabs: Attack with block+. Attack with block+.
+  id: item-organized-emberforged-shortsword
+  base_item: Short sword
+  price: 60 gp
+  desc: 'Use the current Short sword profile. While the blade is hot, each unblocked strike deals 1 additional
+
+    fire damage as part of the same blockable weapon attack. This is heat, not a magical weapon enhancement.
+
+
+    You can heat the blade by spending an action holding it safely in a forge or open flame. A fire effect
+
+    that actually heats or damages the exposed blade can also heat it. The blade remains hot for 1 minute
+
+    after leaving the heat, or until immersed in water or otherwise deliberately cooled. Renewing the heat
+
+    refreshes that minute rather than adding durations. Merely carrying the sword beside a flame does not
+
+    activate the damage.
+
+
+    The edge needs half the routine maintenance of an ordinary Short sword. It has no self-heating power,
+
+    additional durability bonus or universal resistance bypass.'
+  conversion_notes: Selected Short sword, retained conditional +1 fire and reduced maintenance, and supplied
+    a bounded heating procedure and duration. Fire damage is a manual unblocked-strike rider; no magic_bonus
+    or additional attack bonus is assigned. Catalogued under Magic items at the user's request, with Common
+    rarity and no attunement. The craftsmanship, heat and material effects remain as written. It grants no
+    universal magical damage or resistance bypass. Exact current base fields are copied for character-sheet
+    calculations; conditional powers remain manual. Source price is retained.
+  source_name: Emberforged Shortsword
+  source_price: 60 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L3:P3
+  original_5e:
+    sheet: Items & Magic
+    range: L3:P3
+    cells:
+      L3: Emberforged Shortsword
+      M3: ''
+      N3: Deals 1 additional fire damage if the blade is heated (e.g., in a forge or fire spell).
+      O3: 60 gp
+      P3: The edge stays sharp longer, meaning it requires half as much maintenance as other swords.
+- name: The Hornbreaker Mace
+  group: Common
+  category: weapons
+  type: Weapon
+  rarity: Common
+  attunement: 'No'
+  damage: 1d6b
+  properties:
+  - versatile 2d4
+  - reach I
+  maneuvers:
+  - pummel: If one-handed > Attack- > Attack-.
+  - Heavy critical: On crit > If one-handed > apply dazed. Else > apply stun.
+  - slam: Attack with dice+ > If heft > effort.
+  id: item-organized-the-hornbreaker-mace
+  base_item: mace
+  price: 80 gp
+  desc: 'Use the current mace profile. When you score a critical hit with this mace and the strike is not
+
+    successfully Blocked, the target must succeed on a DC 12 Strength saving throw or become Prone. Resolve
+
+    the weapon’s ordinary damage and any trained maneuver normally.
+
+
+    The weighted head grants no additional attack, damage or Block-DC bonus. This is a nonmagical weapon.'
+  conversion_notes: Preserved critical-hit DC 12 Strength knockdown, made it require an unblocked strike, and
+    copied the current mace’s normal properties and maneuvers. Prone uses its current Varis rule. Catalogued
+    under Magic items at the user's request, with Common rarity and no attunement. The craftsmanship, heat
+    and material effects remain as written. It grants no universal magical damage or resistance bypass. Exact
+    current base fields are copied for character-sheet calculations; conditional powers remain manual. Source
+    price is retained.
+  source_name: The Hornbreaker Mace
+  source_price: 80 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L4:P4
+  original_5e:
+    sheet: Items & Magic
+    range: L4:P4
+    cells:
+      L4: The Hornbreaker Mace
+      M4: ''
+      N4: On a critical hit, the target must succeed on a DC 12 Strength saving throw or be knocked prone.
+      O4: 80 gp
+      P4: Thick, weighted head delivers massive blunt force.
+- name: Warden's Breastplate
+  group: Common
+  category: armor-shields
+  type: Armor
+  rarity: Common
+  attunement: 'No'
+  Base AC: '15'
+  bulk: 4
+  block: 1
+  slow: 2
+  protection: 2
+  id: item-organized-warden-s-breastplate
+  base_item: Metal breastplate
+  price: 250 gp
+  desc: 'Use the current Metal breastplate profile, including Base AC, Bulk, Block, Slow and Protection. While
+
+    wearing it, reduce the final damage you would take from a critical attack by 3, to a minimum of 0, after
+
+    that attack’s Block, resistance and vulnerability have been resolved. Apply this reduction once to the
+
+    whole attack, not once per damage type or die.
+
+
+    The reinforcement supplies no additional AC or Block beyond the copied base breastplate and does not
+
+    cancel other effects of a critical strike.'
+  conversion_notes: Selected Metal breastplate for the steel chestpiece and copied all its supported armor
+    fields. Retained a flat three-point critical-damage reduction, with minimum and order clarified. The conditional
+    reduction is manual rather than an invented permanent Protection increase. Catalogued under Magic items
+    at the user's request, with Common rarity and no attunement. The craftsmanship, heat and material effects
+    remain as written. It grants no universal magical damage or resistance bypass. Exact current base fields
+    are copied for character-sheet calculations; conditional powers remain manual. Source price is retained.
+  source_name: Warden’s Breastplate
+  source_price: 250 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L5:P5
+  original_5e:
+    sheet: Items & Magic
+    range: L5:P5
+    cells:
+      L5: Warden’s Breastplate
+      M5: ''
+      N5: If the wearer takes a critical hit, they reduce the damage by 3.
+      O5: 250 gp
+      P5: 'A heavy steel chestpiece designed for those who expect to be hit—hard.
+
+
+        Traits: Reinforced with additional plating over the ribs and back.'
+- name: Silverfang Dagger
+  group: Common
+  category: weapons
+  type: Weapon
+  rarity: Common
+  attunement: 'No'
+  damage: 1d4p
+  properties:
+  - agile
+  - light
+  - throw 20/40
+  - swift
+  maneuvers:
+  - pierce: attack > If Exploit > force-crit.
+  - stab: attack > If unshielded > crit range+.
+  id: item-organized-silverfang-dagger
+  base_item: Dagger
+  price: 120 gp
+  desc: 'Use the current Dagger profile. It is made of silver and counts as a silver weapon when a creature’s
+    own
+
+    defensive rules distinguish silver.
+
+
+    On an unblocked strike against a werewolf, a vampire, or another creature explicitly susceptible to
+
+    silver, double this dagger’s physical weapon damage after calculating its normal critical damage and
+
+    ordinary physical modifiers. This does not double separate poison, fire or other added damage riders. If
+
+    the creature’s silver susceptibility already doubles that same physical damage, apply the doubling only
+
+    once for the silver weakness.
+
+
+    Apply any remaining resistance or immunity from the target’s own profile normally; silver does not make
+
+    the attack magical or automatically overcome a defense that names only magic. The dagger grants no
+
+    permanent numerical attack, damage or Block-DC enhancement.'
+  conversion_notes: Selected Dagger rather than creating a separate curved-knife base. Kept double damage against
+    werewolves, vampires and other silver-susceptible creatures while separating silver material from magic.
+    Completed what damage doubles and prevented applying the same silver vulnerability twice. Catalogued under
+    Magic items at the user's request, with Common rarity and no attunement. The craftsmanship, heat and material
+    effects remain as written. It grants no universal magical damage or resistance bypass. Exact current base
+    fields are copied for character-sheet calculations; conditional powers remain manual. Source price is retained.
+  source_name: Silverfang Dagger
+  source_price: 120 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L6:P6
+  original_5e:
+    sheet: Items & Magic
+    range: L6:P6
+    cells:
+      L6: Silverfang Dagger
+      M6: ''
+      N6: Deals double damage against werewolves, vampires, and other silver-vulnerable creatures.
+      O6: 120 gp
+      P6: 'A curved dagger forged with pure silver, meant for hunters of the unnatural.
+
+
+        Traits: Razor-thin edge, surprisingly durable for silver.'
+- name: Blackstone Tower Shield
+  group: Common
+  category: armor-shields
+  type: Shield
+  rarity: Common
+  attunement: 'No'
+  AC bonus: '+3'
+  block: 1
+  bolster: 2
+  properties: bash 1d4.
+  id: item-organized-blackstone-tower-shield
+  base_item: Tower shield
+  price: 180 gp
+  desc: 'Use the current Tower shield profile, including its +3 AC, Block, Bolster and Bash. While holding
+    and
+
+    equipping it, when you take the Dodge action, ranged attacks against you have disadvantage until the
+
+    start of your next turn. This ends if you become Incapacitated or stop holding the shield, and does not
+
+    create multiple instances of disadvantage.
+
+
+    As an action, you may hunker behind the shield and choose one horizontal direction. While you remain in
+
+    place and keep holding it, it provides three-quarter cover against attacks and effects coming from that
+
+    direction: +5 AC and +5 to Dexterity saving throws against those attacks or effects. This cover can
+
+    supply concealment for an ordinary Dexterity (Stealth) attempt to hide, judged against observers
+
+    normally; the shield does not make you Invisible or hide you from another direction.
+
+
+    The cover ends when you move, attack, use the shield to Bash, put it away, become Incapacitated, or turn
+
+    it toward a new direction. Changing the protected direction requires taking the action again. These
+
+    situational cover bonuses are manual and do not increase the shield’s base +3 AC.'
+  conversion_notes: Copied Tower shield’s supported numeric fields. Retained ranged-disadvantage Dodge without
+    stacking duplicate disadvantage. Completed the hide/three-quarter-cover phrase as an action, one-direction
+    stationary cover and explicit +5 AC/DEX-save benefit, with ending rules. No permanent AC increase or magic
+    enhancement is invented. Catalogued under Magic items at the user's request, with Common rarity and no
+    attunement. The craftsmanship, heat and material effects remain as written. It grants no universal magical
+    damage or resistance bypass. Exact current base fields are copied for character-sheet calculations; conditional
+    powers remain manual. Source price is retained.
+  source_name: Blackstone Tower Shield
+  source_price: 180 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L7:P7
+  original_5e:
+    sheet: Items & Magic
+    range: L7:P7
+    cells:
+      L7: Blackstone Tower Shield
+      M7: ''
+      N7: 'If the user takes the Dodge action, ranged attacks against them suffer disadvantage.
+
+        Large enough to act as 3/4 covers when using hide action.'
+      O7: 180 gp
+      P7: A towering, jet-black steel shield with a reinforced edge.
+- name: Steeltooth Pike
+  group: Common
+  category: weapons
+  type: Weapon
+  rarity: Common
+  attunement: 'No'
+  damage: 2d4p
+  properties:
+  - two-handed
+  - unwieldy
+  - reach I
+  maneuvers:
+  - stab: If far > Attack with no unwieldy > If unshielded or exploit > crit range+
+  - far stab: Attack with reach II
+  - impale: self STR save > Attack with impale. Else > Attack with block-.
+  id: item-organized-steeltooth-pike
+  base_item: pike
+  price: 150 gp
+  desc: 'Use the current pike profile. When a Large or larger creature voluntarily moves at least 20 feet in
+    a
+
+    straight line toward you and then first enters your melee reach with this pike, you may use your reaction
+
+    to make one opportunity attack against it with advantage. Resolve that attack before it makes an attack
+
+    against you. The reaction grants one pike attack, not an Attack action or an additional turn.
+
+
+    Forced movement and teleportation do not trigger this power. You must hold the pike in its required
+
+    two-handed grip and be able to make the attack. Resolve training, Block, damage and any otherwise legal
+
+    maneuver normally. The serrated description adds no automatic Bleeding effect.'
+  conversion_notes: Retained the Large-or-larger charging-target opportunity attack and advantage. Defined
+    charging as at least 20 feet of voluntary straight movement, used the existing reaction economy, and excluded
+    forced movement/teleport triggers. Copied the pike’s current polearm training group and attack fields.
+    Catalogued under Magic items at the user's request, with Common rarity and no attunement. The craftsmanship,
+    heat and material effects remain as written. It grants no universal magical damage or resistance bypass.
+    Exact current base fields are copied for character-sheet calculations; conditional powers remain manual.
+    Source price is retained.
+  source_name: Steeltooth Pike
+  source_price: 150 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L8:P8
+  original_5e:
+    sheet: Items & Magic
+    range: L8:P8
+    cells:
+      L8: Steeltooth Pike
+      M8: ''
+      N8: If a Large or larger creature is charging the wielder, the wielder may make an opportunity attack
+        with advantage.
+      O8: 150 gp
+      P8: 'A long, heavy steel pike meant to pierce cavalry and monsters alike.
+
+
+        Traits: Serrated tip leaves nasty wounds.'
+- name: Beast Fang (Greatsword)
+  group: Common
+  category: weapons
+  type: Weapon
+  rarity: Common
+  attunement: 'No'
+  damage: 2d6s
+  properties:
+  - two-handed
+  - unwieldy
+  - DC+++
+  maneuvers:
+  - heavy slash: Attack with ram and breach. If self STR save > dmg +1d6 > Else > self apply off-balance.
+  - heavy thrust: Attack > if crit or exploit > dmg +1d6. If self STR save > dmg +1d6 > Else > self apply off-balance.
+  - slam: Attack with bludgeoning > If strike or heft or clutch > apply dazed.
+  - greatcrit: On crit > If self STR save > dmg +1d6 > If self STR save > dmg +1d6.
+  id: item-organized-beast-fang-greatsword
+  base_item: Greatsword
+  price: 800 gp
+  desc: 'Use the current Greatsword profile. Attacks you make with this sword against Large or larger creatures
+
+    have advantage.
+
+
+    Its adamantine core lets it damage unattended nonmagical wood, stone and ordinary metal objects with an
+
+    ordinary weapon attack even when a lesser blade could not cut the material. Against those unattended
+
+    objects only, ignore resistance to physical weapon damage; use the object’s ordinary AC and HP and
+
+    resolve any remaining immunity normally. This grants no automatic destruction, extra object damage or
+
+    ability to cut adamantine, magical barriers or force effects.
+
+
+    The sword is nonmagical. Its core and the old fang in its construction give no universal resistance
+
+    bypass against creatures and no numerical enhancement bonus.'
+  conversion_notes: Retained advantage against Large-or-larger creatures and selected Greatsword as base. Completed
+    vague material-cleaving as a narrow unattended-object utility without automatic destruction, creature-defense
+    bypass or extra weapon damage. The source name and quoted Greatsword label remain in exact source cells.
+    Catalogued under Magic items at the user's request, with Common rarity and no attunement. The craftsmanship,
+    heat and material effects remain as written. It grants no universal magical damage or resistance bypass.
+    Exact current base fields are copied for character-sheet calculations; conditional powers remain manual.
+    Source price is retained.
+  source_name: '"The Beast Fang" (Greatsword)'
+  source_price: 800 gp
+  source_ref: DnD_Notes_Organized.xlsx / Items & Magic!L9:P9
+  original_5e:
+    sheet: Items & Magic
+    range: L9:P9
+    cells:
+      L9: '"The Beast Fang" (Greatsword)'
+      M9: ''
+      N9: 'Made with an adamantine core, allowing it to cleave through most materials.
+
+        Effect: Advantage on attacks against creatures Large or larger.'
+      O9: 800 gp
+      P9: A massive, single-edged greatsword forged from the blackened fang of a slain behemoth. Heavy but
+        perfectly balanced.

@@ -22,6 +22,17 @@ class MagicItemTests(unittest.TestCase):
         cls.items = cls.sections["magic-items"]["entries"]
         cls.source = json.loads((ROOT / "data/magic-items/source/workbook.json").read_text(encoding="utf-8"))
 
+    def test_named_crafted_equipment_is_only_in_the_magic_item_compendium(self):
+        names = {"Weighted Battleaxe", "Emberforged Shortsword", "The Hornbreaker Mace",
+                 "Warden's Breastplate", "Silverfang Dagger", "Blackstone Tower Shield",
+                 "Steeltooth Pike", "Beast Fang (Greatsword)"}
+        for name in names:
+            with self.subTest(item=name):
+                matches = [entry for entry in self.items if entry["name"] == name]
+                self.assertEqual(len(matches), 1)
+                self.assertFalse(any(entry["name"] == name for entry in self.sections["items"]["entries"]))
+                self.assertIn(matches[0]["details"]["category"], {"weapons", "armor-shields"})
+
     def test_catalog_covers_every_authored_item_without_a_fixed_total(self):
         authored = Counter()
         for path in sorted((ROOT / "data/magic-items").glob("*.yaml")):
