@@ -230,3 +230,23 @@ entries:
 
     Creatures that critically fail their dexterity save are knocked prone.
   higher_levels: per slot level above 1st, increase all damage by 1d4, and increase the cone and ray distance by 5ft.
+
+- name: Firetongue
+  id: oath_firetongue
+  group: oath
+  lvl: '1'
+  types: [evocation, divination, conjuration]
+  casting: action
+  components: verbal(Infernal), somatic, material(fire)
+  duration: instant
+  range: 30ft
+  effect: |-
+    As an action, speak the language of fire into a flame and achieve one of the following effects:
+
+    * Fire serpent - Cause a serpent of fire to leap out of the flame and bite at a creaure within spell range. Make a spell attack against the target, dealing 3d6 fire damage on a hit, and setting the target on fire on a critical strike. The target may attempt to block.
+    * Flame, reveal - Cause a fire to depict what you have seen in its flames, from your perspective when you saw it. The fire may depict up to 1 minute of experience.
+    * Feed flame - Cause a burning creature on fire to worsen the condition by 1 (extra burning condition.) If a creature dies while burning, you regain 1 rest dice.
+  higher_levels: Per slot level above 1st, increase "fire serpent" damage by 1d6, increase "Flame, reveal" duration by 1 minute, and feed flame condition amount by 1.
+  
+
+
