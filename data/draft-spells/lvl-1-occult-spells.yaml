@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Black speck
-  group: Occult spells
+  id: occult_black_speck
+  group: occult
   lvl: '1'
-  types: transmutation
+  types: [transmutation]
   casting: 1 action
   components: Verbal, Material(1 vial of acid or corrosive powder)
   range: special
@@ -15,9 +16,10 @@ entries:
   higher_levels: For every spell slot level above 1st, increase the damage dealt by 1d6, and increase
     range by 20/40 feet.
 - name: Breath of death
-  group: Occult spells
+  id: occult_breath_of_death
+  group: occult
   lvl: '1'
-  types: necromancy, transmutation
+  types: [necromancy, transmutation]
   casting: 1 action
   components: Verbal, Somatic, Material(1 flask of acid, alcohol, or similar toxic or harmful substance,
     which is consumed)
@@ -29,9 +31,10 @@ entries:
   higher_levels: For every spell slot level above 1st, increase the range by 5 feet and the duration by
     1d4 rounds.
 - name: Decay
-  group: Occult spells
+  id: occult_decay
+  group: occult
   lvl: '1'
-  types: abjuration, necromancy
+  types: [abjuration, necromancy]
   casting: 1 action
   components: Verbal, Somatic
   range: 15 feet
@@ -47,9 +50,10 @@ entries:
     spells you cast until they take a long rest. All other of the spells effect durations are increased
     to last until a long rest.
 - name: Fire speck
-  group: Occult spells
+  id: occult_fire_speck
+  group: occult
   lvl: '1'
-  types: abjuration, necromancy, occult 1
+  types: [abjuration, necromancy, occult 1]
   casting: 1 action
   components: Verbal, Somatic
   range: 15 feet
@@ -60,9 +64,10 @@ entries:
   higher_levels: Per spell level above 1st, increase damage by 1d8. Per odd spell level above 1st, target
     must make extra con save to not be ignited again.
 - name: Foul rage
-  group: Occult spells
+  id: occult_foul_rage
+  group: occult
   lvl: '1'
-  types: transmutation, enchantment
+  types: [transmutation, enchantment]
   casting: 1 action
   components: Verbal, Material(1 vial of acid)
   range: '30'
@@ -78,9 +83,10 @@ entries:
 
     Once the effect ends, the target must make a constitution save. On a failure, they take 1 damage to fatigue.
 - name: Evil hex
-  group: Occult spells
+  id: occult_evil_hex
+  group: occult
   lvl: '1'
-  types: enchantment, necromancy
+  types: [enchantment, necromancy]
   casting: 1 action
   components: Verbal, Somatic
   range: 15 feet
@@ -89,9 +95,10 @@ entries:
 
     Your attacks against a hexed creature gain a +1d4 bonus to hit, and have their block dc increased by 3.
 - name: Mud servant
-  group: Occult spells
+  id: occult_mud_servant
+  group: occult
   lvl: '1'
-  types: transmutation, conjuration, enchantment, concentration
+  types: [transmutation, conjuration, enchantment, concentration]
   casting: 2 full round actions.
   components: Verbal, Somatic, Material(1 drop of blood, or 1 flask of acid and 1 gold coin, as well as
     a small pile of mud or soft clay. All are consumed.)
@@ -284,9 +291,10 @@ entries:
       priority where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M327
 - name: Shiva's scythes
-  group: Occult spells
+  id: occult_shiva_s_scythes
+  group: occult
   lvl: '1'
-  types: conjuration, evocation
+  types: [conjuration, evocation]
   casting: 1 action
   components: Somatic, Material(2 gold coins)
   range: self
@@ -304,9 +312,10 @@ entries:
     * You may expend 1 HP, temporary health, or arcane health in order to perform a maneuver without expending an extra bonus action.
     * All damage dealt is magical.
 - name: Subjugate
-  group: Occult spells
+  id: occult_subjugate
+  group: occult
   lvl: '1'
-  types: enchantment, necromancy
+  types: [enchantment, necromancy]
   casting: 1 action
   components: Verbal, Somatic, Material(1 healing potion)
   range: 15 feet
@@ -321,9 +330,10 @@ entries:
 
     If cast on a creature that died within the last round, they are returned to life, and the creature has disadvantage on their save, but the spell will incur 1d4 points of damage to fatigue on the caster. As a consequence of such a revive, the creature is cursed with 1 permanent failed death save.
 - name: Zaaam
-  group: Occult spells
+  id: occult_zaaam
+  group: occult
   lvl: '1'
-  types: transmutation, necromancy, evocation, enchantment
+  types: [transmutation, necromancy, evocation, enchantment]
   casting: 1 action + 1 bonus action + 1 move action
   components: Verbal, Somatic, Material (flame within 10 feet)
   range: 10 feet
@@ -340,9 +350,10 @@ entries:
     If the creature fails the save or check, it takes 1d4 + casting bonus damage of any types of the caster's choice 4 times.
   higher_levels: For every spell slot above 1st, grant an additional instance of damage.
 - name: Infuse flesh
-  group: Occult spells
+  id: occult_infuse_flesh
+  group: occult
   lvl: '1'
-  types: transmutation, abjuration, conjuration
+  types: [transmutation, abjuration, conjuration]
   casting: 1 action
   components: Somatic
   range: 10 feet
@@ -357,9 +368,10 @@ entries:
 
     When cast from a 3rd level spell slot or higher, the healing is increased to 3d4 + casting bonus, revived creatures are returned with no failed death saves, and the spell can target allies that have died within 2 rounds.
 - name: Shadow warp
-  group: Occult spells
+  id: occult_shadow_warp
+  group: occult
   lvl: '1'
-  types: Occult 1, Teleportation
+  types: [Occult 1, Teleportation]
   casting: 1 action
   components: Somatic
   range: conditional, 60 ft.

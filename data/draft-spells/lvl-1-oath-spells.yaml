@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Bestow might
-  group: Oath spells
+  id: oath_bestow_might
+  group: oath
   lvl: '1'
-  types: transmutation, concentration
+  types: [transmutation, concentration]
   casting: action
   components: verbal
   duration: concentration (up to 10 minutes)
@@ -15,9 +16,10 @@ entries:
   higher_levels: Per spell slot level above 1st, you can either increase the block by 1, increase temporary
     health by 1d6, or increase the extra damage dice by 1 category(1d6, 1d8, 1d10, 1d12) for each level.
 - name: Bless abode
-  group: Oath spells
+  id: oath_bless_abode
+  group: oath
   lvl: '1'
-  types: Abjuration, Oath 1
+  types: [Abjuration, Oath 1]
   casting: action
   components: verbal
   duration: 1 day
@@ -30,9 +32,10 @@ entries:
     2nd, large(250 tiles) at 3rd, or a small settlement up to a range of 150 ft (subject to the GM) at
     4th.
 - name: Harm
-  group: Oath spells
+  id: oath_harm
+  group: oath
   lvl: '1'
-  types: necromancy, transmutation
+  types: [necromancy, transmutation]
   casting: action
   components: verbal, somatic
   range: touch
@@ -41,18 +44,20 @@ entries:
 
     Upcast: Per spell slot level above 1st, increase damage by 1d6.
 - name: Heal
-  group: Oath spells
+  id: oath_heal
+  group: oath
   lvl: '1'
-  types: abjuration, transmutation
+  types: [abjuration, transmutation]
   casting: action
   components: verbal, somatic
   range: touch
   effect: Heal a creature for 1d8 + your casting modifier damage.
   higher_levels: Per spell slot level above 1st, increase healing by 1d8.
 - name: Ignite
-  group: Oath spells
+  id: oath_ignite
+  group: oath
   lvl: '1'
-  types: oath 1, evocation
+  types: [oath 1, evocation]
   casting: action
   components: verbal, somatic
   duration: combat
@@ -62,18 +67,20 @@ entries:
     save.
   higher_levels: Each slot level above 1st adds 1d8 initial fire damage and one stack of Burning.
 - name: Know other
-  group: Oath spells
+  id: oath_know_other
+  group: oath
   lvl: '1'
-  types: divination, enchantment
+  types: [divination, enchantment]
   casting: action
   components: none
   range: 30 feet
   effect: As an action, compel a creature within range to make a charisma save. On a failure, you know
     their current highest concern or desire, as well as emotional state.
 - name: Piercing word
-  group: Oath spells
+  id: oath_piercing_word
+  group: oath
   lvl: '1'
-  types: necromancy, enchantment
+  types: [necromancy, enchantment]
   casting: action
   components: verbal
   range: 30 feet.
@@ -82,9 +89,10 @@ entries:
     a wisdom save. On a success, they take half damage. On a failure, they become shocked for 1d4 rounds.
   higher_levels: Per spell slot level above 1st, increase damage by 1d10.
 - name: Promise
-  group: Oath spells
+  id: oath_promise
+  group: oath
   lvl: '1'
-  types: divination
+  types: [divination]
   casting: action
   components: verbal, somatic, focus (ring, necklace, or crown)
   range: self
@@ -93,9 +101,10 @@ entries:
     harm one that you have given a promise of peace to, or use it to ensnare, trap, or grapple a creature,
     you can never cast it again.
 - name: Question evil
-  group: Oath spells
+  id: oath_question_evil
+  group: oath
   lvl: '1'
-  types: divination, oath 1
+  types: [divination, oath 1]
   casting: action
   components: verbal, somatic
   duration: instant
@@ -106,9 +115,10 @@ entries:
     The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
   higher_levels: If cast at 3rd level, the target can be asked 2 other questions on a failed save.
 - name: Runes of devilry
-  group: Oath spells
+  id: oath_runes_of_devilry
+  group: oath
   lvl: '1'
-  types: Abjuration, necromancy, concentration
+  types: [Abjuration, necromancy, concentration]
   casting: action
   components: verbal, somatic, material (chalk, paint, or other substance to inscribe or draw with)
   duration: 2d6 rounds
@@ -126,9 +136,10 @@ entries:
 
     Upcast: Per spell slot level above 1st, increase any damage dealt by 1d6, except the initial damage dealt when cast on a creature.
 - name: Rune of light
-  group: Oath spells
+  id: oath_rune_of_light
+  group: oath
   lvl: '1'
-  types: Oath 1, Abjuration
+  types: [Oath 1, Abjuration]
   casting: action
   components: verbal, somatic
   duration: 1 day
@@ -138,9 +149,10 @@ entries:
 
     A die of light can be granted as a bonus to a save vs an eldritch, undead, profane, psychic, or elemental creatures abilities, in place of a rest die, or as a bonus to a skill check made to seek safety, or to reduce incoming damage by the amount rolled from the dice.
 - name: Sanctuary
-  group: Oath spells
+  id: oath_sanctuary
+  group: oath
   lvl: '1'
-  types: Abjuration, concentration
+  types: [Abjuration, concentration]
   casting: action
   components: verbal, somatic
   duration: concentration, up to 3 * casting bonus rounds (min 3)
@@ -150,9 +162,10 @@ entries:
     of 8. Whenever a creature within the area is damaged or damages another creature, you must remake
     a concentration check to not lose concentration of the spell.
 - name: Smite
-  group: Oath spells
+  id: oath_smite
+  group: oath
   lvl: '1'
-  types: Evocation
+  types: [Evocation]
   casting: bonus action
   components: verbal, somatic
   duration: 2 rounds.
@@ -162,9 +175,10 @@ entries:
 
     Upcast: Per spell slot level above 1st, increase the damage dealt by 1d6.
 - name: Suppress
-  group: Oath spells
+  id: oath_suppress
+  group: oath
   lvl: '1'
-  types: Abjuration, necromancy, concentration
+  types: [Abjuration, necromancy, concentration]
   casting: action
   components: verbal, somatic
   duration: special
@@ -174,9 +188,10 @@ entries:
 
     Upcast: Per spell slot level above 1st, you can take 1 damage to fatigue to ignore a successful save by the target once.
 - name: Temperance
-  group: Oath spells
+  id: oath_temperance
+  group: oath
   lvl: '1'
-  types: Abjuration
+  types: [Abjuration]
   casting: action
   components: verbal, somatic
   duration: 3d4 turns
@@ -184,9 +199,10 @@ entries:
   effect: Bless a creature with temporary health. For the next 3d4 turns, if the creature has less than
     1 temporary health, they gain 2 temporary health.
 - name: Withstand
-  group: Oath spells
+  id: oath_withstand
+  group: oath
   lvl: '1'
-  types: evocation, abjuration
+  types: [evocation, abjuration]
   casting: action
   components: verbal, somatic
   duration: instant

@@ -12,6 +12,8 @@ Classes use `data/classes/<class>/base.yaml`, with each subclass in the same fol
 
 Creatures use named family files under `data/monsters/`, such as `orcs.yaml`, `gnolls.yaml`, `goblins.yaml` and `dragons.yaml`. Each creature has one active definition. Spell-specific statblocks remain inside the owning spell or review. Original import collections and snapshots live under `reference/monsters/`, outside published rules. See [adding creatures](../data/monsters/README.md).
 
+Spells use the existing tradition and level collections under `data/spells/` and `data/draft-spells/`. Each entry keeps its rules, named upgrades and owned summons together. See [spell YAML](spell-yaml.md) for a complete copyable entry and the upgrade fields.
+
 ## Start with the readable rule
 
 Use the existing entry's `description`, `effect`, or `sections` for the actual game rule. Costs, exceptions, GM decisions and examples belong there. A rule is useful even when the character client does not execute it.
@@ -80,17 +82,22 @@ Use a small typed `casting` or `nativeUpgrade` requirement for those known facts
 
 ## Put upgrade values with the option
 
-Plain upgrade text remains supported. When a cantrip or hex needs a finite repeat limit or an ordinary passive bonus, its options can instead carry those values beside the printed text:
+Spell upgrades use a named list with its introduction and options together:
 
 ```yaml
 upgrades:
-  description: Printed upgrade levels and instructions.
-  options:
-    - description: Full printed option text.
-      repeatLimit: 2
+  meta:
+    name: Upgrades
+    id: upgrades
+    desc: Printed upgrade levels and instructions.
+  items:
+    - name: Short option title
+      id: upgrade_1
+      desc: Full printed option text.
+      type: multi-2
 ```
 
-This is a format excerpt, not a new game rule. Options can also carry supported `effects` using the same fixed bonuses and level conditions as other source declarations. Put caveats and notes in the option's readable `description`; there is no separate hidden notes annotation. The build supplies the ordinary readable upgrade text and browser metadata. No separate spell registry is needed. Wotan, Shielding rune and Ward provide existing examples; special targeting, dice transformations, components and action changes can remain printed player decisions.
+This is a format excerpt, not a new game rule. `solo` means once, `multi` permits repeats, and `multi-2` permits twice. Options can also carry supported `effects` using the same fixed bonuses and level conditions as other source declarations. Keep caveats in `desc`. Wotan, Shielding rune and Ward provide existing examples; special targeting, dice transformations, components and action changes can remain printed player decisions. See [spell YAML](spell-yaml.md) for local prerequisites, directional restrictions and summon links.
 
 ## Describe a class list locally
 

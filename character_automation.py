@@ -872,9 +872,11 @@ def apply(metadata, sections, *, inherited_options=()):
     for entry_id, (section, entry) in entries.items():
         declarations = list(entry.get("automationRules", []))
         if entry_id in spell_profiles and "spellUpgrades" in entry:
-            for option, annotation in zip(spell_profiles[entry_id]["options"], entry["spellUpgrades"]["options"], strict=True):
+            upgrades = entry["spellUpgrades"]
+            options = {option["id"]: option for option in spell_profiles[entry_id]["options"]}
+            for annotation in upgrades.get("items", upgrades.get("options", [])):
                 if "automation" in annotation:
-                    declarations.append({"resolved": option, "mechanics": annotation["automation"]})
+                    declarations.append({"resolved": options[annotation["id"]], "mechanics": annotation["automation"]})
         if "automation" in entry:
             definition = entry["automation"]
             if section in {"feats", "backgrounds", "conditions", "items", "magic-items"}:

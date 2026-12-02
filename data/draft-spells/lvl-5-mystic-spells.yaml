@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Mystic resonance
-  group: Mystic spells
+  id: mystic_resonance
+  group: mystic
   lvl: '5'
-  types: Evocation, Concentration, Mystic 5
+  types: [Evocation, Concentration, Mystic 5]
   casting: action and bonus action
   components: Somatic
   duration: special
@@ -21,9 +22,10 @@ entries:
 
     * Interface - If the target is a construct, mechanism, or complex structure, allows you to make one change in it, using your performance check as a strength or dexterity check, as though you physically made the changes yourself.
 - name: Primal bite
-  group: Mystic spells
+  id: mystic_primal_bite
+  group: mystic
   lvl: '5'
-  types: Transmutation, Abjuration, Mystic 5
+  types: [Transmutation, Abjuration, Mystic 5]
   casting: action
   components: Somatic, verbal, special
   duration: concentration
@@ -33,9 +35,10 @@ entries:
     The critical strike range of this attack is increased by 1.
   higher_levels: If cast at 6th level, the damage is tripled instead.
 - name: 'Power word: Alchemia'
-  group: Mystic spells
+  id: mystic_power_word_alchemia
+  group: mystic
   lvl: '5'
-  types: Transmutation, Conjuration, Mystic 5
+  types: [Transmutation, Conjuration, Mystic 5]
   casting: full round action
   components: Somatic, Verbal, 1d3 - 1 fatigue.
   duration: instant.
@@ -56,9 +59,10 @@ entries:
 
     Invoking such power incurs 1d3 - 1 points of damage to fatigue.
 - name: Soul lantern
-  group: Mystic spells
+  id: mystic_soul_lantern
+  group: mystic
   lvl: '5'
-  types: Evocation, Necromancy, Divination, Mystic 5
+  types: [Evocation, Necromancy, Divination, Mystic 5]
   casting: action
   components: Somatic, verbal, 1d4 HP.
   duration: 1 hour
@@ -72,9 +76,10 @@ entries:
 
     If the caster dies while the flame remains, creatures can target the flame as though it were the corpse of the caster, and the flame does not die out if enshrined (subject to the GM)
 - name: Storm
-  group: Mystic spells
+  id: mystic_storm
+  group: mystic
   lvl: '5'
-  types: Evocation, Transmutation, Concentration, Mystic 5
+  types: [Evocation, Transmutation, Concentration, Mystic 5]
   casting: Full-round action
   components: Somatic, verbal
   duration: 1 hour
@@ -94,9 +99,10 @@ entries:
     * Acid rain - Exposed creatures take 1 acid damage per turn.
     * Blood rain - Requires sacrificing a blood token during casting. Causes blood to rain from the sky. Exposed creatures lose resistances, advantages, and bonuses to saves vs fear effects. Creatures with immunity to fear effects now have to make saves at advantage vs fear effects instead. Undead creatures are not affected.
 - name: Worldtree Root-whispers
-  group: Mystic spells
+  id: mystic_worldtree_root_whispers
+  group: mystic
   lvl: '5'
-  types: Divination, Conjuration, Concentration, Mystic 5
+  types: [Divination, Conjuration, Concentration, Mystic 5]
   casting: full round action
   components: Somatic, verbal, special
   duration: concentration
@@ -112,9 +118,10 @@ entries:
     * Sense denizence - Meditate for a minute to determine the planar location (with rough approximation; subject to the GM) of a creature or structure you seek.
     * Reach down - You may spend an hour descending the roots to find where you touched the worldtree. This location innately calls out to you and can be achieved by anyone using this spell. When you do so, you may take an item from your person in the original plane, or give an item given by another to your original form in your original plane. Giving the single item to your original plane will immediately require a concentration check.
 - name: Mystic seal
-  group: Mystic spells
+  id: mystic_seal
+  group: mystic
   lvl: '5'
-  types: Abjuration, Mystic 5
+  types: [Abjuration, Mystic 5]
   casting: 10 minutes
   components: Somatic, verbal, material(silver dust worth 50gp, crushed gemstones worth 50gp)
   duration: permanent
@@ -141,9 +148,10 @@ entries:
     * hexagram - If a non-corporeal creature is moved onto or within the seal, it is immediately imprisoned and cannot leave until the seal is destroyed or broken from outside. The seal will burn and melt itself into the nearest solid surface, creating its own molten base if no solid ground is available.
 
 - name: Soul strike
-  group: Mystic spells
+  id: mystic_soul_strike
+  group: mystic
   lvl: '5'
-  types: Evocation, Divination, Mystic 5
+  types: [Evocation, Divination, Mystic 5]
   casting: free action
   components: verbal, weapon attack, 1d4 HP
   duration: instant

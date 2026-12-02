@@ -160,18 +160,14 @@ def monster_collection(workbook):
 
 
 def _canonical_spells(data_dir):
-    spells = {}
-    for path in sorted(data_dir.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in (".yaml", ".yml"):
-            continue
-        data = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
-        for collection in data if isinstance(data, list) else [data]:
-            if not isinstance(collection, dict) or collection.get("section") != "spells":
-                continue
-            for entry in collection.get("entries", []):
-                identity = (entry["name"].strip().casefold(), entry.get("group", "").strip().casefold())
-                spells[identity] = (entry["name"], entry.get("group", ""))
-    return spells
+    # Keep the ordinary source parser available when this script runs outside the repository.
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from spell_source import catalog_spell_records
+
+    return {(name.strip().casefold(), group.casefold()): (name, group)
+            for _, group, name, _ in catalog_spell_records(data_dir)}
 
 
 def retain_encounter_themes(document, path):
@@ -194,12 +190,14 @@ def retain_encounter_themes(document, path):
 
 def summon_links(workbook, data_dir):
     """Link exact names and one reviewed rename; report other source spells."""
+    spell_rows = [(number, row) for number, row in sorted(workbook.get("spells", {}).items())
+                  if number != 1 and row.get("M")]
+    if not spell_rows:
+        return {"summon_links": []}, []
     canonical = _canonical_spells(data_dir)
     monsters = {row["A"] for number, row in workbook["creatures"].items() if number > 1 and row.get("A")}
     links, unmapped = [], []
-    for number, row in sorted(workbook.get("spells", {}).items()):
-        if number == 1 or not row.get("M"):
-            continue
+    for number, row in spell_rows:
         source_name = row.get("C", "")
         name = SPELL_ALIASES.get(source_name.casefold(), source_name.casefold())
         matches = [record for identity, record in canonical.items() if identity[0] == name]

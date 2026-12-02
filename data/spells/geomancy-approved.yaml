@@ -1,9 +1,10 @@
 section: spells
 entries:
 - name: Votive Gem
-  group: Oath cantrips
+  id: oath_votive_gem
+  group: oath
   lvl: '0'
-  types: oath
+  types: [oath]
   casting: 1 action
   components: Verbal, somatic, material (a gemstone, which is not consumed)
   range: Touch
@@ -23,12 +24,18 @@ entries:
 
     Only one gem can be enchanted in this manner by you at a time. Casting the cantrip again ends your previous
     casting and its signs. You can also end your casting as a bonus action while touching its gemstone.'
-  upgrades: At 5th and 9th character level, increase both the bright-light radius and the additional dim-light
-    distance by 10 feet, and increase the number of simultaneous signs by one.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At 5th and 9th character level, increase both the bright-light radius and the additional dim-light
+        distance by 10 feet, and increase the number of simultaneous signs by one.
+    items: []
 - name: Compass
-  group: Mystic spells
+  id: mystic_compass
+  group: mystic
   lvl: '1'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 1 minute
   components: Verbal, somatic, material (a small iron needle, which is not consumed)
   range: Self; destination within 100 miles
@@ -52,9 +59,10 @@ entries:
     of 5th level or higher, it is 5,000 miles. The casting time, duration and one-destination limit remain
     unchanged.
 - name: Lithoresonance
-  group: Mystic spells
+  id: mystic_lithoresonance
+  group: mystic
   lvl: '1'
-  types: mystic, ritual
+  types: [mystic, ritual]
   casting: 10 minutes (ritual)
   components: Verbal, somatic, material (a natural stone or crystal suitable for the chosen mode, which is
     not consumed)
@@ -101,9 +109,10 @@ entries:
     a 6th-level slot increases it to 100 miles. Ordinary enclosed spaces and magical sound barriers can still
     prevent a creature from hearing the broadcast.'
 - name: Wind Slash
-  group: Mystic cantrips
+  id: mystic_wind_slash
+  group: mystic
   lvl: '0'
-  types: mystic
+  types: [mystic]
   casting: 1 action
   components: Verbal, somatic, material (a slashing weapon, staff or wand held in one hand)
   range: 60 feet
@@ -116,18 +125,29 @@ entries:
     This is a spell attack, not a weapon attack. It does not add the held weapon''s damage, weapon attack bonus,
     or weapon maneuvers. The gust does not remain after the attack and cannot be used as a persistent cutting
     tool.'
-  upgrades: 'At 2nd, 6th and 10th character level, choose one upgrade:
-
-
-    * Increase the damage by 1d8. This upgrade can be chosen twice.
-
-    * Increase the range by 30 feet. This upgrade can be chosen twice.
-
-    * The target is pushed back 5 feet if the attack hits and is not blocked.'
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: 'At 2nd, 6th and 10th character level, choose one upgrade:'
+    items:
+      - name: More damage
+        id: upgrade_1
+        desc: Increase the damage by 1d8. This upgrade can be chosen twice.
+        type: multi-2
+      - name: Longer range
+        id: upgrade_2
+        desc: Increase the range by 30 feet. This upgrade can be chosen twice.
+        type: multi-2
+      - name: Push on hit
+        id: upgrade_3
+        desc: The target is pushed back 5 feet if the attack hits and is not blocked.
+        type: solo
 - name: Rebuke thy Name
-  group: Oath spells
+  id: oath_rebuke_thy_name
+  group: oath
   lvl: '1'
-  types: oath
+  types: [oath]
   casting: 1 action
   components: Verbal
   range: 30 feet
@@ -148,9 +168,10 @@ entries:
     that are not of that kind are ignored. The +2 DC bonus for an actual name does not apply when targeting
     multiple creatures.
 - name: Gemstone Keenness
-  group: Oath spells
+  id: oath_gemstone_keenness
+  group: oath
   lvl: '1'
-  types: oath, concentration
+  types: [oath, concentration]
   casting: 1 action
   components: Verbal, somatic, material (a gemstone worth at least 5 gold, which is consumed)
   range: Touch
@@ -165,9 +186,10 @@ entries:
   higher_levels: A 2nd-level slot increases the maximum duration to 10 minutes. A slot of 3rd level or higher
     increases it to 1 hour and removes the concentration requirement. Higher slots do not increase the +1 bonus.
 - name: Geomantic Awareness
-  group: Mystic spells
+  id: mystic_geomantic_awareness
+  group: mystic
   lvl: '1'
-  types: mystic, ritual
+  types: [mystic, ritual]
   casting: 10 minutes (ritual)
   components: Verbal, somatic, material (a fragment of a map, which is not consumed)
   range: Self; 1-mile sensing radius
@@ -185,9 +207,10 @@ entries:
   higher_levels: The sensing radius is 10 miles with a 2nd-level slot, 100 miles with a 3rd-level slot, 500
     miles with a 4th-level slot, 1,000 miles with a 5th-level slot, and 5,000 miles with a 6th-level slot.
 - name: Granite Gaze
-  group: Mystic spells
+  id: mystic_granite_gaze
+  group: mystic
   lvl: '1'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 1 action
   components: Verbal, somatic
   range: Touch
@@ -203,9 +226,10 @@ entries:
   higher_levels: Each spell-slot level above 1st adds 10 minutes to the maximum duration. The maximum stone
     thickness remains 2 feet.
 - name: Barkskin
-  group: Mystic spells
+  id: mystic_barkskin
+  group: mystic
   lvl: '1'
-  types: mystic
+  types: [mystic]
   casting: 1 action
   components: Verbal, somatic, material (an oak leaf, which is not consumed)
   range: Touch
@@ -222,9 +246,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Bestow Comfort
-  group: Oath spells
+  id: oath_bestow_comfort
+  group: oath
   lvl: '1'
-  types: oath
+  types: [oath]
   casting: 1 bonus action
   components: Verbal, somatic
   range: 20 feet
@@ -234,9 +259,10 @@ entries:
   higher_levels: When you cast this spell using a spell slot 2nd level or higher, the temporary hit points
     double for each slot level above 1st.
 - name: Thornmantle
-  group: Occult spells
+  id: occult_thornmantle
+  group: occult
   lvl: '1'
-  types: occult, concentration
+  types: [occult, concentration]
   casting: 1 action
   components: Verbal, somatic, material (petals and thorns worth 15 gold, not consumed)
   range: Self
@@ -255,9 +281,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Crystal Blight
-  group: Occult spells
+  id: occult_crystal_blight
+  group: occult
   lvl: '2'
-  types: occult
+  types: [occult]
   casting: 1 action
   components: Verbal, somatic
   range: 60 feet
@@ -276,9 +303,10 @@ entries:
   higher_levels: Each slot level above 2nd adds 1d8 initial damage. Duration and the Hobbled condition do not
     increase.
 - name: Earthen Bonds
-  group: Oath spells
+  id: oath_earthen_bonds
+  group: oath
   lvl: '1'
-  types: oath, concentration
+  types: [oath, concentration]
   casting: 1 action
   components: Verbal, somatic, material (a fistful of dirt, not consumed)
   range: 60 feet
@@ -299,9 +327,10 @@ entries:
 
     At 3rd slot level or higher, this spell no longer requires concentration.'
 - name: Landmemory
-  group: Mystic spells
+  id: mystic_landmemory
+  group: mystic
   lvl: '2'
-  types: mystic, ritual
+  types: [mystic, ritual]
   casting: 10 minutes (ritual; spends a spell slot)
   components: Verbal, somatic, material (a naturally occurring piece of the chosen feature, not consumed)
   range: Touch
@@ -324,9 +353,10 @@ entries:
     using a 5th level spell slot, the duration one can look back is increased to 1000 years. If cast using
     a 6th level spell slot, the duration one can look back is increased by 10000 years.
 - name: Binding Smite
-  group: Oath spells
+  id: oath_binding_smite
+  group: oath
   lvl: '2'
-  types: oath
+  types: [oath]
   casting: 1 bonus action
   components: Verbal, somatic
   range: Self; next melee weapon attack
@@ -345,9 +375,10 @@ entries:
     If the charged weapon leaves your hand before the hit, the unused charge ends.'
   higher_levels: Each slot level above 2nd adds 1d8 extra damage, and the duration increases by 1 minute.
 - name: Stoneshell
-  group: Oath spells
+  id: oath_stoneshell
+  group: oath
   lvl: '2'
-  types: oath
+  types: [oath]
   casting: 1 action
   components: Verbal, somatic, material (at least 50 pounds of loose nonmagical stone within reach)
   range: Self; touch the stone
@@ -368,9 +399,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Earthwalk
-  group: Mystic spells
+  id: mystic_earthwalk
+  group: mystic
   lvl: '3'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 1 action
   components: Verbal, somatic
   range: Self
@@ -392,9 +424,10 @@ entries:
   higher_levels: Each slot level above 3rd extends the maximum duration by 1 minute. It does not permit passage
     through additional materials or increase the sensing range.
 - name: Siege Stone
-  group: Oath spells
+  id: oath_siege_stone
+  group: oath
   lvl: '3'
-  types: oath
+  types: [oath]
   casting: 1 action
   components: Verbal, somatic, material (one loose nonmagical boulder between 100 and 1,000 pounds, within
     reach)
@@ -416,9 +449,10 @@ entries:
   higher_levels: Each slot level above 3rd adds 1d6 impact damage. The impact radius and maximum boulder weight
     remain unchanged.
 - name: One with the land
-  group: Mystic spells
+  id: mystic_one_with_the_land
+  group: mystic
   lvl: '3'
-  types: mystic, concentration, ritual
+  types: [mystic, concentration, ritual]
   casting: 10 minutes (ritual; spends a spell slot)
   components: Verbal, somatic, material (a handful of local earth or stone, not consumed)
   range: Self; sensing radius 500 feet
@@ -440,9 +474,10 @@ entries:
   higher_levels: The sensing radius is 750 feet with a 4th-level slot, 1000 feet with a 5th-level slot, and
     5000 feet with a 6th-level slot. The maximum duration remains 1 hour.
 - name: Grasping Green
-  group: Mystic spells
+  id: mystic_grasping_green
+  group: mystic
   lvl: '2'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 1 action
   components: Verbal, somatic
   range: 90 feet
@@ -464,9 +499,10 @@ entries:
   higher_levels: Each slot level above 2nd increases the area's radius by 5 feet. The maximum duration remains
     10 minutes.
 - name: Crystal Shard
-  group: Mystic spells
+  id: mystic_crystal_shard
+  group: mystic
   lvl: '3'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 1 action
   components: Verbal, somatic
   range: 60 feet
@@ -478,9 +514,10 @@ entries:
   higher_levels: When you cast this spell using a spell slot of 5th level or higher, the length of the cone
     increases by 5 feet, AC increases by 1 and hit points increases by 5 for each slot level above 4th.
 - name: Quake Hammer
-  group: Oath spells
+  id: oath_quake_hammer
+  group: oath
   lvl: '2'
-  types: oath
+  types: [oath]
   casting: 1 action
   components: Verbal, Somatic, Material (a melee weapon held by the caster)
   range: Self (10-foot radius)
@@ -496,9 +533,10 @@ entries:
   higher_levels: Each spell slot level above 2nd adds 1d6 damage. At 3rd level or higher, you may increase
     the radius to 15 feet; at 5th level or higher, you may increase it to 20 feet.
 - name: Seal of protection
-  group: Oath spells
+  id: oath_seal_of_protection
+  group: oath
   lvl: '5'
-  types: oath, concentration
+  types: [oath, concentration]
   casting: 1 action
   components: Verbal, Somatic, Material (a piece of unworked stone touched to the target)
   range: Touch
@@ -508,9 +546,10 @@ entries:
     to AC, it uses the largest of those spell bonuses rather than adding them together. Its ordinary armor,
     shield and class AC rules still apply.
 - name: Stoneskin
-  group: Mystic spells
+  id: mystic_stoneskin
+  group: mystic
   lvl: '3'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 1 action
   components: Verbal, Somatic, Material (A gestone or higher metal dust worth 100gp, which is consumed.)
   range: Touch
@@ -523,9 +562,10 @@ entries:
   higher_levels: When cast using a 6th-level spell slot, you may affect two willing creatures touched as part
     of the same casting. Concentration maintains both shells, and either creature may end only its own shell.
 - name: Breeze Whisper
-  group: Mystic cantrips
+  id: mystic_breeze_whisper
+  group: mystic
   lvl: '0'
-  types: mystic
+  types: [mystic]
   casting: 1 action
   components: Verbal, somatic
   range: 120 feet
@@ -540,9 +580,10 @@ entries:
     or an area that prevents sound. A creature that cannot hear receives no message. If the recipient is absent,
     out of range, unreachable, or chooses not to reply, you receive no reply and learn no reason for the silence.'
 - name: Clay Simulacra
-  group: Occult spells
+  id: occult_clay_simulacra
+  group: occult
   lvl: '4'
-  types: occult
+  types: [occult]
   casting: 1 hour
   components: Verbal, somatic, material (enough clay to shape a body your size, mixed with powdered silver worth
     500 gold and a drop of your blood; consumed)
@@ -632,9 +673,10 @@ entries:
   higher_levels: A 5th-level slot gives a duration of 3 days; a 6th-level slot gives a duration of 7 days. Higher
     slots do not increase its health, copied resources or maximum spell level, and do not refresh its resources.
 - name: Dunedash
-  group: Occult spells
+  id: occult_dunedash
+  group: occult
   lvl: '3'
-  types: occult, polymorph
+  types: [occult, polymorph]
   casting: 1 bonus action
   components: Verbal, somatic
   range: Self
@@ -654,9 +696,10 @@ entries:
   higher_levels: When you cast this spell using a spell slot of 6th level or higher, the flying speed increases
     by 10 feet and the damage increases by 1d10 for each slot level above 5th.
 - name: Rockrise
-  group: Mystic spells
+  id: mystic_rockrise
+  group: mystic
   lvl: '3'
-  types: mystic
+  types: [mystic]
   casting: 1 action
   components: Verbal, Somatic, Material (an existing stone object or stone surface that is touched)
   range: Touch
@@ -670,9 +713,10 @@ entries:
   higher_levels: Each spell slot level above 3rd adds one adjacent 5-foot cube to the maximum extension and increases
     the extension's total HP by 10. The entire extension must be one connected simple shape.
 - name: Bloomheal
-  group: Mystic spells
+  id: mystic_bloomheal
+  group: mystic
   lvl: '4'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 1 action
   components: Verbal, Somatic, Material (an emerald worth at least 500 gold, held against the target)
   range: Touch
@@ -689,9 +733,10 @@ entries:
   higher_levels: Each spell slot level above 4th adds 1d8 + 5 to the initial healing. A higher-level casting does
     not reduce the time needed to regrow a missing part.
 - name: Crystal Prison
-  group: Arcane spells
+  id: arcane_crystal_prison
+  group: arcane
   lvl: '5'
-  types: arcane, concentration
+  types: [arcane, concentration]
   casting: 1 action
   components: Verbal, Somatic
   range: 60 feet
@@ -709,9 +754,10 @@ entries:
   higher_levels: When cast using a 6th-level spell slot, the ongoing damage increases to 5d6 piercing damage and
     the cage has 60 HP.
 - name: Raise Highland
-  group: Mystic spells
+  id: mystic_raise_highland
+  group: mystic
   lvl: '5'
-  types: mystic
+  types: [mystic]
   casting: 1 minute
   components: Verbal, Somatic, Focus (a piece of mountain rock worth at least 500 gold)
   range: 500 feet
@@ -727,9 +773,10 @@ entries:
   higher_levels: When cast using a 6th-level spell slot, the chosen area may be up to 200 feet across and its surface
     may rise up to 200 feet above its original height.
 - name: Brethren unite
-  group: Oath spells
+  id: oath_brethren_unite
+  group: oath
   lvl: '4'
-  types: oath
+  types: [oath]
   casting: 1 action
   components: Verbal, Somatic
   range: Self (30-foot radius)
@@ -741,9 +788,10 @@ entries:
   higher_levels: Each spell slot level above 4th increases the initial selection radius by 10 feet and allows two
     additional creatures to be chosen.
 - name: Malefic Mirror
-  group: Occult spells
+  id: occult_malefic_mirror
+  group: occult
   lvl: '5'
-  types: occult, concentration
+  types: [occult, concentration]
   casting: 1 action
   components: Verbal, Somatic, Material (a hand-held polished mirror)
   range: Self
@@ -759,9 +807,10 @@ entries:
     and not completely recast the entire spell.'
   higher_levels: When cast using a 6th-level spell slot, the mirror may reflect a spell of 5th level or lower.
 - name: Seismic Echo
-  group: Mystic spells
+  id: mystic_seismic_echo
+  group: mystic
   lvl: '4'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 1 action
   components: Verbal, somatic, material (a shard of obsidian worth at least 500 gold and a focus, staff, or polearm)
   range: 150 feet
@@ -775,9 +824,10 @@ entries:
     on your turn to cause a secondary tremor, forcing creatures in the area to make the saving throw again.'
   higher_levels: When cast at 9th level, the radius, damage, and echo range increase by 50%.
 - name: Geomantic Ascendancy
-  group: Mystic spells
+  id: mystic_geomantic_ascendancy
+  group: mystic
   lvl: '6'
-  types: mystic, concentration
+  types: [mystic, concentration]
   casting: 10 minutes
   components: Verbal, Somatic, Material (an earth-encrusted diamond worth at least 5,000 gold, which is consumed)
   range: Self

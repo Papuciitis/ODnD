@@ -18,6 +18,7 @@ The final planned authoring cleanup is the fixed 225-declaration inventory and f
 
 ## Source locations
 
+- Spells use V's self-contained entry format in their existing spell collections: bare tradition and level, tag arrays, local `upgrades.meta` / `items`, and owned `summons`. See `docs/spell-yaml.md`. V's annotated template is documentation under `docs/examples/`, outside published data.
 - Classes use `data/classes/<class>/base.yaml`, with each subclass in the same folder in its own YAML. Existing archetype groups link them; no includes or registration files are needed.
 - Each standalone creature has one current definition in a named family file under `data/monsters/`. Keep orcs, gnolls and goblins separate. Spell/review-specific statblocks stay in their owner's `summons` list.
 - The manual browses those creature families; encounter themes are optional independent filters. Do not use import-origin labels as the primary source organization.

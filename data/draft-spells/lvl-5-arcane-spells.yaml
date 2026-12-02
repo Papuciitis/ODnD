@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Arcane bombardment
-  group: Arcane spells
+  id: arcane_bombardment
+  group: arcane
   lvl: '5'
-  types: Evocation, transmutation, Arcane 5
+  types: [Evocation, transmutation, Arcane 5]
   casting: 1 full round action.
   components: verbal, somatic
   duration: instant
@@ -18,9 +19,10 @@ entries:
   higher_levels: 'At 6th level, increase damage by 6d10 of a chosen type: Psychic, Force, or Radiant.
     Increase range by 200 ft.'
 - name: Arcane chains
-  group: Arcane spells
+  id: arcane_chains
+  group: arcane
   lvl: '5'
-  types: Conjuration, Abjuration, Illusion, Arcane 5
+  types: [Conjuration, Abjuration, Illusion, Arcane 5]
   casting: 1 action, material (mana potion, or 1d4 HP worth of blood)
   components: verbal, somatic
   duration: 40 minutes
@@ -32,9 +34,10 @@ entries:
   higher_levels: At 6th level, the chains can reach 100 ft, are increased to 2d4 chains, and the range
     is extended to 100 ft.
 - name: Arcane crown
-  group: Arcane spells
+  id: arcane_crown
+  group: arcane
   lvl: '5'
-  types: Abjuration, Transmutation, Conjuration, Arcane 5
+  types: [Abjuration, Transmutation, Conjuration, Arcane 5]
   casting: 1 action.
   components: verbal, somatic
   duration: 10 minutes
@@ -50,9 +53,10 @@ entries:
   higher_levels: At 6th level, this can be cast on a helmet or other metallic head slot item, allowing
     the enchantment to lasts 2d6 days.
 - name: Arcane reconstruction
-  group: Arcane spells
+  id: arcane_reconstruction
+  group: arcane
   lvl: '5'
-  types: Abjuration, Transmutation, Arcane 5
+  types: [Abjuration, Transmutation, Arcane 5]
   casting: 1 action.
   components: verbal, somatic
   duration: Permanent
@@ -63,9 +67,10 @@ entries:
     * Conjure enchanted material to rebuild a willing living creatures damaged, crippled, or missing limb with arcana, granting them a +1 bonus to an ability score of choice, and reducing their max death save slots by 1.
     * Heal a construct or elemental creature for 7d6 health.
 - name: Decentralize karma
-  group: Arcane spells
+  id: arcane_decentralize_karma
+  group: arcane
   lvl: '5'
-  types: Divination, Arcane 5
+  types: [Divination, Arcane 5]
   casting: 1 reaction.
   components: verbal, somatic
   duration: Permanent
@@ -76,9 +81,10 @@ entries:
     half.
   higher_levels: When cast at 6th level, reduce all incoming damage.
 - name: Doomcharge
-  group: Arcane spells
+  id: arcane_doomcharge
+  group: arcane
   lvl: '5'
-  types: Evocation, Arcane 5
+  types: [Evocation, Arcane 5]
   casting: 1 action
   components: verbal, somatic,
   duration: special
@@ -90,9 +96,10 @@ entries:
 
     All damage of the rune is increased by 1 dice per damage type for every turn that the rune has been active.
 - name: 'Enchant: Fear'
-  group: Arcane spells
+  id: arcane_enchant_fear
+  group: arcane
   lvl: '5'
-  types: Enchantment, Illusion, Arcane 5
+  types: [Enchantment, Illusion, Arcane 5]
   casting: 1 action
   components: verbal, somatic
   duration: 1 minutes.
@@ -105,9 +112,10 @@ entries:
     If the target is tackled/intercepted, they can be allowed another save vs the spell (subject to the GM).
   higher_levels: At 6th level, can target creatures within a 30 ft sphere, within a range of 60 ft.
 - name: 'Enchant: Madness'
-  group: Arcane spells
+  id: arcane_enchant_madness
+  group: arcane
   lvl: '5'
-  types: Enchantment, Arcane 5
+  types: [Enchantment, Arcane 5]
   casting: 1 action
   components: verbal, somatic
   duration: 10 minutes.
@@ -121,9 +129,10 @@ entries:
   higher_levels: At 6th level, can target creatures within a 30 ft diameter sphere, within a range of
     60 ft.
 - name: 'Enchant: Rage'
-  group: Arcane spells
+  id: arcane_enchant_rage
+  group: arcane
   lvl: '5'
-  types: Enchantment, Illusion, Arcane 5
+  types: [Enchantment, Illusion, Arcane 5]
   casting: 1 action
   components: verbal, somatic
   duration: 10 minutes.
@@ -133,9 +142,10 @@ entries:
     creatures can attempt to make them retry the save (subject to the GM).
   higher_levels: At 6th level, both targets are affected by the charm and the range is doubled.
 - name: Ethereal gate
-  group: Arcane spells
+  id: arcane_ethereal_gate
+  group: arcane
   lvl: '5'
-  types: Conjuration, Arcane 5
+  types: [Conjuration, Arcane 5]
   casting: 1 hour
   components: verbal, somatic, material(3 arcane components, gemstones worth 100 gold, mana potion, all
     consumed.)
@@ -148,9 +158,10 @@ entries:
 
     Portals that are placed too close to one another may disrupt one another ( subject to the GM. )
 - name: Elder direfrost
-  group: Arcane spells
+  id: arcane_elder_direfrost
+  group: arcane
   lvl: '5'
-  types: Transmutation, Conjuration, Arcane 5
+  types: [Transmutation, Conjuration, Arcane 5]
   casting: 1 action
   components: verbal, somatic
   duration: permanent
@@ -166,9 +177,10 @@ entries:
   higher_levels: At 6th level, the damage is increased by 1d12, the range by 10 ft, the area by 5t, and
     cause creatures to take a -1d4 penalty to constitution as part of the direfrost effect.
 - name: Greater geomancy
-  group: Arcane spells
+  id: arcane_greater_geomancy
+  group: arcane
   lvl: '5'
-  types: Divination, Arcane 5
+  types: [Divination, Arcane 5]
   casting: 1 action
   components: verbal, somatic, material ( A large crystal ball or an equivalent conduit, subject to the
     GM)
@@ -184,9 +196,10 @@ entries:
 
     You can attempt an arcana check after the casting the spell to attempt to maintain it, allowing you to repeat the effect next turn.
 - name: Greater windbinding
-  group: Arcane spells
+  id: arcane_greater_windbinding
+  group: arcane
   lvl: '5'
-  types: Divination, Arcane 5
+  types: [Divination, Arcane 5]
   casting: 1 action
   components: verbal, somatic
   duration: 2 rounds
@@ -204,9 +217,10 @@ entries:
     extra damage, and wind walls area is doubled. At 6th level, you can choose to attempt to calm a storm
     instead, making a DC 22 arcana check (subject to the GM) to attempt to reduce the severity of weather.
 - name: Hemomancy touch
-  group: Arcane spells
+  id: arcane_hemomancy_touch
+  group: arcane
   lvl: '5'
-  types: Necromancy, Enchantment, Transmutation, Arcane 5
+  types: [Necromancy, Enchantment, Transmutation, Arcane 5]
   casting: 1 action
   components: verbal, somatic, material (1d3 HP worth of blood)
   duration: Permanent
@@ -222,9 +236,10 @@ entries:
 
     If this slays the target, you gain 2d10 temporary health and 1 extra resource.
 - name: Spectral blade array
-  group: Arcane spells
+  id: arcane_spectral_blade_array
+  group: arcane
   lvl: '5'
-  types: Illusion, Arcane 5
+  types: [Illusion, Arcane 5]
   casting: 1 action
   components: verbal, somatic, material(1 gemstone or runestone, which is consumed.)
   duration: 3d4 rounds
@@ -238,9 +253,10 @@ entries:
   higher_levels: If cast at 6th level, increase amount of blades by an extra 1d4 + 1 and allows you to
     change damage type to force.
 - name: Mage knight armor
-  group: Arcane spells
+  id: arcane_mage_knight_armor
+  group: arcane
   lvl: '5'
-  types: Abjuration, Transmutation, Arcane 5
+  types: [Abjuration, Transmutation, Arcane 5]
   casting: 1 full round action.
   components: verbal, somatic
   duration: 10 minutes
@@ -255,9 +271,10 @@ entries:
     * Levitate speed of 30 ft.
     * Can block in place of making saves vs spells.
 - name: Metamancy arcana
-  group: Arcane spells
+  id: arcane_metamancy_arcana
+  group: arcane
   lvl: '5'
-  types: Divination, Conjuration, Arcane 5
+  types: [Divination, Conjuration, Arcane 5]
   casting: 1 full round actions.
   components: verbal, somatic
   duration: special
@@ -265,9 +282,10 @@ entries:
   effect: As a full round action, manifest a 2nd level or lower spell effect of your choice from any class
     of magic, which you then cast at the start of your next turn. Gain a +1 bonus to its casting modifier.
 - name: Necromantic plague
-  group: Arcane spells
+  id: arcane_necromantic_plague
+  group: arcane
   lvl: '5'
-  types: Necromancy, Arcane 5
+  types: [Necromancy, Arcane 5]
   casting: 1 action
   components: verbal, somatic, material (2 phials of 1d4 HP worth of blood)
   duration: 1 hour.
@@ -285,9 +303,10 @@ entries:
   higher_levels: At 6th level, add 1d12 acid damage and cause contaminated corpses to rise as a lesser
     mindless, uncontrolled undead (subject to the GM).
 - name: Polarize
-  group: Arcane spells
+  id: arcane_polarize
+  group: arcane
   lvl: '5'
-  types: Evocation, Arcane 5
+  types: [Evocation, Arcane 5]
   casting: 1 hour
   components: verbal, somatic, material(3 arcane components, gemstones worth 100 gold, mana potion, all
     consumed.)
@@ -301,9 +320,10 @@ entries:
     If cast in a storm or under strange cosmic weather ( subject to the GM. ) the range is increased to sight. Cursed targets naturally attract lightning strikes (Subject to gm.)
   higher_levels: At 6th level, double the damage and penalties.
 - name: Scry
-  group: Arcane spells
+  id: arcane_scry
+  group: arcane
   lvl: '5'
-  types: Divination, Arcane 5
+  types: [Divination, Arcane 5]
   casting: 3 full round actions.
   components: verbal, somatic, material ( A large crystal ball or an equivalent conduit, subject to the
     GM)
@@ -313,9 +333,10 @@ entries:
     object you are aware of, of a quality corresponding to your arcana checks. Results below 20 are unreliable.
     (subject to the GM).
 - name: Siege golem
-  group: Arcane spells
+  id: arcane_siege_golem
+  group: arcane
   lvl: '5'
-  types: Transmutation, Evocation, Arcane 5
+  types: [Transmutation, Evocation, Arcane 5]
   casting: 3 full round actions.
   components: verbal, somatic, material ( 1 mana potion which is consumed, 1 vehicle chariot or siege
     engine, which is transformed)
@@ -345,9 +366,10 @@ entries:
 
     After the spell's duration, it becomes inert and inoperable except by arcane means.
 - name: Shadow apparition
-  group: Arcane spells
+  id: arcane_shadow_apparition
+  group: arcane
   lvl: '5'
-  types: Necromancy, Illusion, Arcane 5
+  types: [Necromancy, Illusion, Arcane 5]
   casting: 1 full round actions.
   components: verbal, somatic
   duration: 1 minute.
@@ -383,9 +405,10 @@ entries:
     * Possess - Target item or object is possessed for 1d4 rounds, pausing the duration of the spell and becoming hidden and untargetable for the duration.
     * Shriek - Deal 4d8 +3 sonic damage to creatures within 30 ft and force them to make a constitution save. On a success, the damage is halved. On a failure, creature are deafened, distracted, and shaken for 1d3 rounds.
 - name: Skeletal servant
-  group: Arcane spells
+  id: arcane_skeletal_servant
+  group: arcane
   lvl: '5'
-  types: Necromancy, Arcane 5
+  types: [Necromancy, Arcane 5]
   casting: 1 full round action.
   components: verbal, somatic
   duration: special
@@ -464,9 +487,10 @@ entries:
       priority where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M117
 - name: Yterpolate
-  group: Arcane spells
+  id: arcane_yterpolate
+  group: arcane
   lvl: '5'
-  types: Conjuration, Arcane 5
+  types: [Conjuration, Arcane 5]
   casting: 1 action and bonus action
   components: verbal, somatic
   duration: Instant

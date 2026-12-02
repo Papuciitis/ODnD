@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Disenchantment ritual
-  group: Mystic spells
+  id: mystic_disenchantment_ritual
+  group: mystic
   lvl: '3'
-  types: abjuration
+  types: [abjuration]
   casting: action
   components: Somatic, verbal
   duration: concentration
@@ -13,9 +14,10 @@ entries:
     a bonus action to attempt to dispel one effect from the target: make a spell check vs the DC of the
     effect. On a success dispel the target of the effect, on a failure make a concentration check.'
 - name: Enchantment of the moon
-  group: Mystic spells
+  id: mystic_enchantment_of_the_moon
+  group: mystic
   lvl: '3'
-  types: Mystic 2, transmutation, abjuration
+  types: [Mystic 2, transmutation, abjuration]
   casting: action
   components: Somatic, small quartz stone
   duration: 1 week.
@@ -30,9 +32,10 @@ entries:
   draft_note: The page lists this spell under level 3, but its Type line says Mystic 2. Its level needs
     an author ruling.
 - name: Force invocation
-  group: Mystic spells
+  id: mystic_force_invocation
+  group: mystic
   lvl: '3'
-  types: illusion
+  types: [illusion]
   casting: action.
   components: Somatic, verbal, material (polearm)
   duration: concentration
@@ -43,9 +46,10 @@ entries:
     damage.
   higher_levels: For each spell level above 3rd, increase all damage by 1d6 and range by 10 ft.
 - name: Lightning crystal
-  group: Mystic spells
+  id: mystic_lightning_crystal
+  group: mystic
   lvl: '3'
-  types: transmutation, abjuration
+  types: [transmutation, abjuration]
   casting: action
   components: Somatic, small quartz stone
   duration: 1 week.
@@ -59,9 +63,10 @@ entries:
 
     An inert (older than 1 week) lightning stone has its damage amount reduced to 1d4 in either use case.
 - name: Regeneration
-  group: Mystic spells
+  id: mystic_regeneration
+  group: mystic
   lvl: '3'
-  types: transmutation, abjuration
+  types: [transmutation, abjuration]
   casting: action
   components: Somatic, verbal
   duration: 1 minute.
@@ -71,9 +76,10 @@ entries:
 
     If cast on a tree, or other such large static organism, it is restored to life and can be made to move and alter slightly (no more than 5 ft of movement, subject to the GM)
 - name: Rune of power
-  group: Mystic spells
+  id: mystic_rune_of_power
+  group: mystic
   lvl: '3'
-  types: Mystic 3, evocation, transmutation, divination
+  types: [Mystic 3, evocation, transmutation, divination]
   casting: action
   components: Somatic, verbal
   duration: 10 minutes
@@ -87,9 +93,10 @@ entries:
     * Rune of amber - Gain a +2 bonus to strength and constitution for the duration. You can spend 1 rest die as an action to cause roots to manifest on a tile within 60 ft. The roots can occupy an area (having 100 hp,) can support a structure (with a strength of up to 30, subject to caster,) or can manifest thorns to create very difficult terrain that deals 1d8 damage on contact. Creatures caught in the tile when the roots sprout must make a dexterity save, and become entangled on a failure.
     * Rune of blood - Regain 1 health at the start of your turn. Your death saves have advantage. You can spend a rest die or 1d6 HP as an action to cause a target within 30 ft to make a constitution save. On a failure, they take 1d12 necrotic damage and you regain 1d8 hp. On a success, the target only takes half damage.
 - name: Shroud of illusion
-  group: Mystic spells
+  id: mystic_shroud_of_illusion
+  group: mystic
   lvl: '3'
-  types: illusion
+  types: [illusion]
   casting: full round action.
   components: Somatic, verbal
   duration: concentration
@@ -98,9 +105,10 @@ entries:
     long as you maintain concentration, you and all creatures you choose remain under the chosen illusion,
     extending no further than 20 feet from the caster.
 - name: Threads of magic
-  group: Mystic spells
+  id: mystic_threads_of_magic
+  group: mystic
   lvl: '3'
-  types: Mystic 3, evocation, transmutation.
+  types: [Mystic 3, evocation, transmutation.]
   casting: action
   components: Somatic, verbal
   duration: instant
@@ -110,9 +118,10 @@ entries:
 
     If it is a damaged enchanted weapon or piece of equipment (subject to the GM)., this can restore 1 point of damage to it.
 - name: Wield the lightning
-  group: Mystic spells
+  id: mystic_wield_the_lightning
+  group: mystic
   lvl: '3'
-  types: conjuration, evocation, divination
+  types: [conjuration, evocation, divination]
   casting: full round action
   components: Somatic, verbal
   duration: 1 minute.

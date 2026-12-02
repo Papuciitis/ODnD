@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Adder's kiss
-  group: Occult spells
+  id: occult_adder_s_kiss
+  group: occult
   lvl: '2'
-  types: transmutation, illusion
+  types: [transmutation, illusion]
   casting: 1 action
   components: Verbal, Somatic, Material (corpse)
   duration: concentration
@@ -18,9 +19,10 @@ entries:
 
     All detrimental effects last 1d4 + casting bonus rounds
 - name: Aspect of the jackal
-  group: Occult spells
+  id: occult_aspect_of_the_jackal
+  group: occult
   lvl: '2'
-  types: divination, transmutation
+  types: [divination, transmutation]
   casting: 1 action
   components: Verbal, Somatic, Material (corpse)
   duration: concentration
@@ -37,9 +39,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Bestow insight
-  group: Occult spells
+  id: occult_bestow_insight
+  group: occult
   lvl: '2'
-  types: transmutation, enchantment, concentration
+  types: [transmutation, enchantment, concentration]
   casting: 1 action
   components: Verbal, Somatic
   duration: 8 hours
@@ -49,9 +52,10 @@ entries:
     out your request. A creature with an intelligence of 4 or more is immune to this spell. For the duration
     of the spell, you can communicate with it telepathically.
 - name: Call order
-  group: Occult spells
+  id: occult_call_order
+  group: occult
   lvl: '2'
-  types: divination, transmutation, concentration
+  types: [divination, transmutation, concentration]
   casting: 1 round
   components: Verbal, Somatic, Focus (gemstone)
   duration: concentration
@@ -68,18 +72,24 @@ entries:
     * Deal 1d8 + casting bonus damage to an undead creature within range
 
     At the end of every turn, you must make a concentration check to maintain the chant. The DC starts at 8, and increases by 1 after every turn.
-  upgrades: |-
-    At 3rd spell level, you can also use the bonus action to restore a destroyed structure within range to a pristine state, but also increase the concentration DC further by 1
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: |-
+        At 3rd spell level, you can also use the bonus action to restore a destroyed structure within range to a pristine state, but also increase the concentration DC further by 1
 
-    At 4th spell level, add your casting bonus to any amount of health restored by this spell
+        At 4th spell level, add your casting bonus to any amount of health restored by this spell
 
-    At 5th spell level, extra damage dice set for all benefits.
+        At 5th spell level, extra damage dice set for all benefits.
 
-    At 6th spell level, extra damage dice set for all benefits.
+        At 6th spell level, extra damage dice set for all benefits.
+    items: []
 - name: Cursed bolt
-  group: Occult spells
+  id: occult_cursed_bolt
+  group: occult
   lvl: '2'
-  types: enchantment, abjuration
+  types: [enchantment, abjuration]
   casting: 1 action
   components: Verbal, Somatic
   duration: concentration
@@ -93,9 +103,10 @@ entries:
   higher_levels: If cast at 4th level, the damage increases by 1d6 for every enemy slain with it, up to
     a maximum of 7d6.
 - name: Disrupt magic
-  group: Occult spells
+  id: occult_disrupt_magic
+  group: occult
   lvl: '2'
-  types: abjuration
+  types: [abjuration]
   casting: 1 action
   components: Verbal, Somatic
   duration: instant
@@ -105,9 +116,10 @@ entries:
 
     On a critical success, you can dispel it entirely.
 - name: Essence leech
-  group: Occult spells
+  id: occult_essence_leech
+  group: occult
   lvl: '2'
-  types: Necromancy
+  types: [Necromancy]
   casting: 1 action
   components: Verbal, Somatic
   range: 5 feet
@@ -115,9 +127,10 @@ entries:
     4d6 necrotic damage and you are healed for 1d10 health. On a success, they take 1d6 necrotic damage
     and one damage to fatigue. If the creature is slain by this ability, the spell slot is not lost.
 - name: Fire flask
-  group: Occult spells
+  id: occult_fire_flask
+  group: occult
   lvl: '2'
-  types: evocation, enchantment
+  types: [evocation, enchantment]
   casting: 1 action
   components: Somatic, material(1 flask of oil)
   duration: concentration
@@ -129,9 +142,10 @@ entries:
   higher_levels: Each slot level above 2nd adds 1d8 impact damage. The oil’s ongoing damage becomes 1d8
     at 3rd level, 1d10 at 4th, 1d12 at 5th, and 1d20 at 6th.
 - name: Hellfire
-  group: Occult spells
+  id: occult_hellfire
+  group: occult
   lvl: '2'
-  types: evocation, enchantment
+  types: [evocation, enchantment]
   casting: 1 action
   components: Verbal, Somatic
   duration: concentration
@@ -142,9 +156,10 @@ entries:
     * Cone. Each creature in the cone makes a Dexterity save. On a failure, it takes 2d6 fire damage and gains Burning. Use its size to determine the ongoing damage. On a success, it takes half the initial damage.
     * Single target. The creature makes one Constitution save per +2 of your casting bonus (minimum one save). For each failed save, it takes 1d8 + casting bonus fire damage and gains Burning. This mode sets a minimum of 1d6 ongoing fire damage. Use the higher ongoing damage if its normal Burning damage or current burn is greater. On each successful save, it takes half the initial damage.
 - name: Raise occult ghoul
-  group: Occult spells
+  id: occult_raise_occult_ghoul
+  group: occult
   lvl: '2'
-  types: transmutation, enchantment, concentration
+  types: [transmutation, enchantment, concentration]
   casting: 1 action
   components: Verbal, Somatic, Material (corpse)
   duration: concentration
@@ -154,9 +169,10 @@ entries:
     willingly dismiss the spell, the occult ghoul must make a death saving throw vs your spell DC and
     die on a failure.
 - name: Sangrila
-  group: Occult spells
+  id: occult_sangrila
+  group: occult
   lvl: '2'
-  types: evocation, enchantment
+  types: [evocation, enchantment]
   casting: 1 action
   components: Verbal, Somatic
   duration: concentration
@@ -168,9 +184,10 @@ entries:
 
     for every level above 2nd, increase damage by 1d8, and gain a +1 bonus on the spell attack.
 - name: Shadow dance
-  group: Occult spells
+  id: occult_shadow_dance
+  group: occult
   lvl: '2'
-  types: illusion
+  types: [illusion]
   casting: 1 action
   components: Verbal, Somatic
   duration: 1 hour
@@ -184,9 +201,10 @@ entries:
     * 1 temporary block at start of the turn, which lasts until start of next turn.
     * +10 movement speed
 - name: Shield of pain
-  group: Occult spells
+  id: occult_shield_of_pain
+  group: occult
   lvl: '2'
-  types: abjuration
+  types: [abjuration]
   casting: 1 action
   components: Verbal, Somatic
   duration: 1 hour
@@ -196,9 +214,10 @@ entries:
 
     At higher levels, increase the maximum target multiplier by 1 at every new odd level.
 - name: Steal breath
-  group: Occult spells
+  id: occult_steal_breath
+  group: occult
   lvl: '2'
-  types: evocation, enchantment
+  types: [evocation, enchantment]
   casting: 1 action
   components: Verbal, Somatic
   duration: concentration
@@ -210,9 +229,10 @@ entries:
 
     At higher levels, gain a +1 bonus to concentration checks on this spell for every spell level above 2nd.
 - name: Twisted charm
-  group: Occult spells
+  id: occult_twisted_charm
+  group: occult
   lvl: '2'
-  types: illusion, enchantment
+  types: [illusion, enchantment]
   casting: 1 action
   components: Verbal, Somatic, Material (corpse)
   duration: 4 hours
@@ -221,9 +241,10 @@ entries:
     a -1d6 penalty to all checks made to interact with beasts and animals. For the duration of the spell,
     animals are displeased at the sight of the enchanted creature and become nervous.
 - name: Water shaping
-  group: Occult spells
+  id: occult_water_shaping
+  group: occult
   lvl: '2'
-  types: evocation, transmutation
+  types: [evocation, transmutation]
   casting: 1 action
   components: Verbal, Somatic, Material(1 vial of liquid, specified in spell)
   duration: 2d4 + casting bonus rounds
@@ -239,9 +260,10 @@ entries:
 
     At higher levels, increase the range by 10 feet and damage dice by 1 for every level above 2nd.
 - name: Ritual Blade
-  group: Occult spells
+  id: occult_ritual_blade
+  group: occult
   lvl: '2'
-  types: conjuration, evocation
+  types: [conjuration, evocation]
   casting: 1 action
   components: Verbal, Somatic, Material(1 vial of liquid, specified in spell)
   duration: 2d4 + casting bonus rounds
@@ -253,9 +275,10 @@ entries:
   higher_levels: At 3rd and 5th level, increase extra damage dealt by 1d6. At 4th level, treat the weapon
     as being a +2 weapon. At 6th, treat the weapon as being a +3 weapon and give it critical 1.
 - name: Dream warp
-  group: Occult spells
+  id: occult_dream_warp
+  group: occult
   lvl: '2'
-  types: illusion, enchantment, concentration
+  types: [illusion, enchantment, concentration]
   casting: 1 action
   components: Somatic, Verbal
   duration: up to 8 hours. Conditionally dispellable
@@ -269,9 +292,10 @@ entries:
 
     The target can make a wisdom save in the spell to recognize the caster as an outsider the first time they are encountered. If either the target or the caster is reduced to 0 HP in the dream, they remain in a nightmarish limbo for the remainder of the spells maximum possible duration, and the other may awake, if possible.
 - name: Draconic sacrifice ritual
-  group: Occult spells
+  id: occult_draconic_sacrifice_ritual
+  group: occult
   lvl: '2'
-  types: transmutation, necromancy, occult 2
+  types: [transmutation, necromancy, occult 2]
   casting: full round action
   components: Somatic, Verbal, item (Draconic heart, which is consumed)
   duration: special.

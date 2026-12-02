@@ -47,6 +47,7 @@
       indexed.magicCategory = magic ? globalThis.MagicCategories?.category(indexed) || "" : "";
       indexed.magicCategoryTitle = magic ? globalThis.MagicCategories?.categories.find(category => category.key === indexed.magicCategory)?.title || "" : "";
       indexed.searchText = (entry.name + " " + entry.group + " " + JSON.stringify(magic && globalThis.MagicItems ? globalThis.MagicItems.searchable(entry) : entry.details)
+        + " " + (globalThis.RulePresentation?.spellUpgradeTerms(entry) || "")
         + (magic ? " magic item magic items " + (globalThis.MagicCategories?.searchTerms(indexed) || "") : "")).toLowerCase();
       return indexed;
     }));
@@ -440,7 +441,12 @@
     const profile=d.spellProgressions?.find(profile=>profile.entryId===globalThis.CharacterCasting.spellId(entry));if(!profile)return typeof entry.details?.upgrades==='string' && /spell level/i.test(entry.details.upgrades)?`<div data-current-upcast>${higherLevelRules(entry,level)}</div>`:'';
     const chosen=profile.selected.map(id=>profile.options.find(option=>option.id===id)).filter(Boolean),missing=Math.max(0,profile.count-profile.selected.length);
     if(!profile.active.length && !chosen.length && !missing)return '';
-    return `<details class="spell-progression"><summary>Current upgrades${missing?' · '+missing+' to choose':''}</summary>${profile.active.map(rule=>`<p>${escape(rule.text)}${rule.activeLevels.length>1?' (applies at levels '+rule.activeLevels.join(', ')+')':''}</p>`).join('')}${chosen.map(option=>`<p>${escape(ruleName(option))}</p>`).join('')}${missing?`<p>Choose the remaining upgrades under Spells → Cantrip upgrades in Edit build.</p>`:''}</details>`;
+    const label=profile.label?`<h3>${escape(profile.label)}</h3>`:'';
+    const selectedRules=chosen.map(option=>{
+      const name=ruleName(option),desc=option.ownDetails ?? option.details ?? name;
+      return globalThis.RulePresentation?.spellOptionHtml(name,desc,ruleContent) ?? ruleContent(desc);
+    }).join('');
+    return `<details class="spell-progression"><summary>Current upgrades${missing?' · '+missing+' to choose':''}</summary>${label}${profile.active.map(rule=>`<p>${escape(rule.text)}${rule.activeLevels.length>1?' (applies at levels '+rule.activeLevels.join(', ')+')':''}</p>`).join('')}${selectedRules}${missing?`<p>Choose the remaining upgrades under Spells → Cantrip &amp; hex upgrades in Edit build.</p>`:''}</details>`;
   }
 
   function renderQuickSpells() {
@@ -700,7 +706,9 @@
       const source=Object.fromEntries(Object.entries(entry.details).filter(([key])=>/^source_/.test(key)).map(([key,value])=>[key.replace(/^source_/,""),value]));
       if(Object.keys(source).length)comparison+=`<details><summary>Source workbook</summary>${ruleContent(source)}</details>`;
     }
-    openDialog(entry.name, `<p class="list-card-meta">${escape([entry.sectionTitle, entry.group].filter(Boolean).join(" · "))}</p><div class="detail-content">${ruleContent(visible)}${comparison}</div><p class="section-note">Source · ${escape(entry.source)}</p>`, footer);
+    const body=entry.section==="spells" && globalThis.RulePresentation
+      ?globalThis.RulePresentation.spellRulesHtml(entry,ruleContent):ruleContent(visible);
+    openDialog(entry.name, `<p class="list-card-meta">${escape([entry.sectionTitle, entry.group].filter(Boolean).join(" · "))}</p><div class="detail-content">${body}${comparison}</div><p class="section-note">Source · ${escape(entry.source)}</p>`, footer);
   }
 
   function openCatalog(kind) {

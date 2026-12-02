@@ -2,6 +2,7 @@
 
 import importlib.util
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -171,6 +172,50 @@ class SourceCollectionTests(unittest.TestCase):
 
 
 class SpellSourceLookupTests(unittest.TestCase):
+    def test_importers_use_the_selected_catalog_traditions_for_references(self):
+        for tradition, group in (('arcane', 'Arcana cantrips'), ('dream', 'Dreamcraft cantrips')):
+            with self.subTest(tradition=tradition), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                config = yaml.safe_load((ROOT / 'data/rules-config.yaml').read_text(encoding='utf-8'))
+                for row in config['magicTraditions']:
+                    if row['id'] == 'arcane':
+                        row['name'] = 'Arcana'
+                config['magicTraditions'].append({'id': 'dream', 'name': 'Dreamcraft'})
+                config['magicSortOrder'].append('dream')
+                (root / 'rules-config.yaml').write_text(yaml.safe_dump(config), encoding='utf-8')
+                name = 'minor pyromancy'
+                (root / 'spells.yaml').write_text(yaml.safe_dump({'section': 'spells', 'entries': [
+                    {'name': name, 'group': tradition, 'lvl': 0, 'types': ['Light']},
+                ]}), encoding='utf-8')
+                compiled, = next(section for section in compile_data(root) if section['key'] == 'spells')['entries']
+                self.assertEqual(compiled['group'], group)
+
+                with self.subTest(importer='workbook'):
+                    workbook = {'creatures': {2: {'A': 'Glow spirit'}}, 'spells': {2: {'C': name, 'M': 'Glow spirit'}}}
+                    report, unmapped = import_monsters.summon_links(workbook, root)
+                    reference, = report['summon_links']
+                    self.assertEqual((reference['spell'], reference['group'], unmapped), (name, group, []))
+                with self.subTest(importer='chronica'):
+                    reference, = CHRONICA.spell_refs('The creature casts fire bolt.', CHRONICA.spell_catalog(root))
+                    self.assertEqual((reference['name'], reference['group']), (name, group))
+
+    def test_importers_reference_display_groups_for_bare_spell_traditions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'spells.yaml').write_text(yaml.safe_dump({'section': 'spells', 'entries': [
+                {'name': 'Create skeleton', 'group': 'arcane', 'lvl': 1, 'types': ['Necromancy']},
+                {'name': 'minor pyromancy', 'group': 'arcane', 'lvl': 0, 'types': ['Fire']},
+                {'name': 'Anchor', 'group': 'hex', 'lvl': 0, 'hex_tier': 'greater', 'types': ['Hex 3']},
+            ]}), encoding='utf-8')
+            self.assertEqual(import_monsters._canonical_spells(root), {
+                ('create skeleton', 'arcane spells'): ('Create skeleton', 'Arcane spells'),
+                ('minor pyromancy', 'arcane cantrips'): ('minor pyromancy', 'Arcane cantrips'),
+                ('anchor', 'greater hexes'): ('Anchor', 'Greater hexes'),
+            })
+            catalog = CHRONICA.spell_catalog(root)
+            reference, = CHRONICA.spell_refs('The creature casts fire bolt.', catalog)
+            self.assertEqual((reference['group'], reference['name']), ('Arcane cantrips', 'minor pyromancy'))
+
     def test_chronica_keeps_scalar_spell_rules_and_resolves_their_references(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -197,7 +242,7 @@ class SpellSourceLookupTests(unittest.TestCase):
                 {'section': 'spells', 'entries': [{'name': 'Coastal lantern', 'group': 'Mystic cantrips',
                     'details': {'effect': 'Light the shore.'}}]},
             ]), encoding='utf-8')
-            (root / 'rules-config.yaml').write_text('version: 1\nmagicTraditions: []\n', encoding='utf-8')
+            shutil.copyfile(ROOT / 'data/rules-config.yaml', root / 'rules-config.yaml')
             (root / 'notes.yaml').write_text('description: An unpublished source note.\n', encoding='utf-8')
             records = CHRONICA.spell_catalog(root)
             self.assertEqual(set(records), {'coastal lantern'})

@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Avatar
-  group: Oath spells
+  id: oath_avatar
+  group: oath
   lvl: '6'
-  types: Transmutation, Oath 6
+  types: [Transmutation, Oath 6]
   casting: action
   components: verbal, somatic
   range: self
@@ -16,9 +17,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Consecrate
-  group: Oath spells
+  id: oath_consecrate
+  group: oath
   lvl: '6'
-  types: Evocation, Conjuration, Oath 6
+  types: [Evocation, Conjuration, Oath 6]
   casting: action
   components: verbal, action
   range: area or structure, up to 200 ft
@@ -30,9 +32,10 @@ entries:
 
     Undead cannot be raised in the consecrated area.
 - name: Divine smite
-  group: Oath spells
+  id: oath_divine_smite
+  group: oath
   lvl: '6'
-  types: Evocation, Oath 6
+  types: [Evocation, Oath 6]
   casting: action
   components: verbal, somatic, material ( 1 weapon )
   range: touch
@@ -42,9 +45,10 @@ entries:
 
     The damage is cursed, becoming unhealable until after a long rest, and the damage negates reconstitution, regeneration, revive, and undead fortitude effects.
 - name: Forsake to outer darkness
-  group: Oath spells
+  id: oath_forsake_to_outer_darkness
+  group: oath
   lvl: '6'
-  types: Conjuration, Divination, Oath 6
+  types: [Conjuration, Divination, Oath 6]
   casting: action
   components: verbal, somatic
   range: 40 ft
@@ -58,9 +62,10 @@ entries:
 
     On a critical failure, the target is banished to an outer or lost domain.
 - name: Greater bless
-  group: Oath spells
+  id: oath_greater_bless
+  group: oath
   lvl: '6'
-  types: Transmutation, Divination, Oath 6
+  types: [Transmutation, Divination, Oath 6]
   casting: action
   components: verbal, somatic
   range: touch
@@ -68,9 +73,10 @@ entries:
   effect: As an action, bless a creature within range, granting them a +4 bonus to an ability score of
     choice, and 6 rerolls until rest. Negates a greater curse.
 - name: Greater Curse
-  group: Oath spells
+  id: oath_greater_curse
+  group: oath
   lvl: '6'
-  types: Necromancy, Oath 6
+  types: [Necromancy, Oath 6]
   casting: action
   components: verbal, somatic
   range: touch
@@ -78,18 +84,20 @@ entries:
   effect: As an action, curse a creature within range, forcing them to make a wisdom save. On a failure,
     they take a -2d4 penalty to an ability score of choice. Negates a greater blessing.
 - name: Intervention
-  group: Oath spells
+  id: oath_intervention
+  group: oath
   lvl: '6'
-  types: Abjuration, Oath 6
+  types: [Abjuration, Oath 6]
   casting: action
   components: verbal, somatic
   range: 15 ft
   duration: until rest
   effect: As an action, grant a creature 1d100 temporary health that lasts until rest.
 - name: Last stand
-  group: Oath spells
+  id: oath_last_stand
+  group: oath
   lvl: '6'
-  types: Abjuration, Oath 6
+  types: [Abjuration, Oath 6]
   casting: bonus action
   components: verbal, somatic, special (potentially death)
   range: self
@@ -103,18 +111,20 @@ entries:
 
     It is dealt all at once at the end of the spell's duration.
 - name: Negate
-  group: Oath spells
+  id: oath_negate
+  group: oath
   lvl: '6'
-  types: Transmutation, Abjuration, Oath 6
+  types: [Transmutation, Abjuration, Oath 6]
   casting: reaction
   components: verbal, somatic
   range: self
   duration: instant
   effect: As a reaction, reduce an incoming instance of damage by 10d8 + casting bonus.
 - name: 'Power word: Audience'
-  group: Oath spells
+  id: oath_power_word_audience
+  group: oath
   lvl: '6'
-  types: Abjuration, Illusion, Oath 6
+  types: [Abjuration, Illusion, Oath 6]
   casting: action
   components: verbal, somatic, 1 rest die.
   range: 150 feet
@@ -128,9 +138,10 @@ entries:
 
     Losing concentration abruptly deals 3d8 sonic damage to all creatures and deafens for 1d4 rounds.
 - name: 'Power word: Banish'
-  group: Oath spells
+  id: oath_power_word_banish
+  group: oath
   lvl: '6'
-  types: Enchantment, Illusion, Oath 6
+  types: [Enchantment, Illusion, Oath 6]
   casting: action
   components: verbal, somatic
   range: 20 feet
@@ -140,9 +151,10 @@ entries:
 
     On a critical failure, the entity is forbidden from entering the point location of casting in this plane or realm at a range of 5d20 miles (subject to the GM) for a year.
 - name: 'Power word: Dream'
-  group: Oath spells
+  id: oath_power_word_dream
+  group: oath
   lvl: '6'
-  types: Enchantment, Illusion, Oath 6
+  types: [Enchantment, Illusion, Oath 6]
   casting: action
   components: verbal, somatic
   range: 20 feet
@@ -152,9 +164,10 @@ entries:
 
     On a critical failure, the caster can choose the duration of the sleep, and the sleep does not exhaust, malnourish, or age the target.
 - name: 'Power word: Fear'
-  group: Oath spells
+  id: oath_power_word_fear
+  group: oath
   lvl: '6'
-  types: Illusion, Necromancy, Oath 6
+  types: [Illusion, Necromancy, Oath 6]
   casting: action
   components: verbal, somatic, 1 rest die.
   range: 50 ft
@@ -168,9 +181,10 @@ entries:
   draft_note: The draft assigns Afraid on a successful save and Terrified on a critical failure. It omits
     the result of an ordinary failed save.
 - name: 'Power word: Force'
-  group: Oath spells
+  id: oath_power_word_force
+  group: oath
   lvl: '6'
-  types: Abjuration, Transmutation, Oath 6
+  types: [Abjuration, Transmutation, Oath 6]
   casting: action
   components: verbal, somatic, 1 rest die.
   range: 30 feet
@@ -184,9 +198,10 @@ entries:
 
     When cast, roll a 1d4 chance dice. On a 1, the spell slot is not expended.
 - name: 'Power word: Heal'
-  group: Oath spells
+  id: oath_power_word_heal
+  group: oath
   lvl: '6'
-  types: Abjuration, Transmutation, Oath 6
+  types: [Abjuration, Transmutation, Oath 6]
   casting: action
   components: verbal, somatic, 1 rest die.
   range: 30 feet
@@ -196,9 +211,10 @@ entries:
 
     If the target character has died within the past round, you may bring it back to life at one death save left.
 - name: 'Power word: Ignite'
-  group: Oath spells
+  id: oath_power_word_ignite
+  group: oath
   lvl: '6'
-  types: Abjuration, Illusion, Oath 6
+  types: [Abjuration, Illusion, Oath 6]
   casting: action
   components: verbal, somatic, 1 rest die.
   range: 40 ft
@@ -210,9 +226,10 @@ entries:
 
     Deals double damage to objects and structures.
 - name: 'Power word: Order'
-  group: Oath spells
+  id: oath_power_word_order
+  group: oath
   lvl: '6'
-  types: Abjuration, Evocation, Oath 6
+  types: [Abjuration, Evocation, Oath 6]
   casting: reaction
   components: verbal, somatic
   range: 30 ft
@@ -225,9 +242,10 @@ entries:
     Alternatively, target a magical artifact, mechanism, or structure and will it into function or order, rolling a 1d4 and ending on a 1 on each subsequent turn.
   draft_note: The draft specifies a reaction without naming the event that triggers it.
 - name: 'Power word: Perish'
-  group: Oath spells
+  id: oath_power_word_perish
+  group: oath
   lvl: '6'
-  types: Abjuration, Oath 6
+  types: [Abjuration, Oath 6]
   casting: action
   components: verbal, somatic, 1 rest die.
   range: 30 feet
@@ -237,9 +255,10 @@ entries:
 
     If this kills the target, the spell slot is refunded, and your lifespan is extended by 1 year if the target is a small or larger sentient humanoid that is not undead.
 - name: Resurrect
-  group: Oath spells
+  id: oath_resurrect
+  group: oath
   lvl: '6'
-  types: Necromancy, Divination, Oath 6
+  types: [Necromancy, Divination, Oath 6]
   casting: Full-round action
   components: verbal, somatic, 2 rest dice
   duration: full round action
@@ -251,9 +270,10 @@ entries:
 
     Reaching beyond the veil is perilous and requires appeasing the spirits by spending 2 rest dice. To do so otherwise can invoke misfortune (subject to the GM).
 - name: Today you ascend!
-  group: Oath spells
+  id: oath_today_you_ascend
+  group: oath
   lvl: '6'
-  types: Abjuration, Oath 6
+  types: [Abjuration, Oath 6]
   casting: special
   components: verbal
   range: 30 feet
@@ -267,9 +287,10 @@ entries:
 
     This cannot be cast more than once per rest.
 - name: Wrath
-  group: Oath spells
+  id: oath_wrath
+  group: oath
   lvl: '6'
-  types: Evocation, Conjuration, Oath 6
+  types: [Evocation, Conjuration, Oath 6]
   casting: Full-round action
   components: verbal, action
   range: sight, 1000 feet.

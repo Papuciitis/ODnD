@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Aspect of the cat
-  group: Mystic spells
+  id: mystic_aspect_of_the_cat
+  group: mystic
   lvl: '2'
-  types: Evocation, Mystic 2
+  types: [Evocation, Mystic 2]
   casting: bonus action or reaction
   components: Somatic
   duration: special.
@@ -21,9 +22,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Aspect of the hawk
-  group: Mystic spells
+  id: mystic_aspect_of_the_hawk
+  group: mystic
   lvl: '2'
-  types: Evocation, Mystic 2
+  types: [Evocation, Mystic 2]
   casting: bonus action or reaction
   components: Somatic
   duration: special.
@@ -38,9 +40,10 @@ entries:
 
     When casting this spell, roll a 1d4 chance dice. The spell slot is not expended on a 3 or higher.
 - name: Aspect of the ox
-  group: Mystic spells
+  id: mystic_aspect_of_the_ox
+  group: mystic
   lvl: '2'
-  types: Evocation, Abjuration, Mystic 2
+  types: [Evocation, Abjuration, Mystic 2]
   casting: bonus action or reaction
   components: none
   duration: special
@@ -55,9 +58,10 @@ entries:
 
     When casting this spell, roll a 1d4 chance dice. The spell slot is not expended on a 3 or higher.
 - name: Aspect of the wolf
-  group: Mystic spells
+  id: mystic_aspect_of_the_wolf
+  group: mystic
   lvl: '2'
-  types: Evocation, Transmutation, Mystic 2
+  types: [Evocation, Transmutation, Mystic 2]
   casting: bonus action or reaction
   components: none
   duration: special
@@ -72,9 +76,10 @@ entries:
 
     When casting this spell, roll a 1d4 chance dice. The spell slot is not expended on a 3 or higher.
 - name: Aspect of the serpent
-  group: Mystic spells
+  id: mystic_aspect_of_the_serpent
+  group: mystic
   lvl: '2'
-  types: Enchantment, Transmutation, Mystic 2
+  types: [Enchantment, Transmutation, Mystic 2]
   casting: bonus action or reaction
   components: none
   duration: special
@@ -89,9 +94,10 @@ entries:
 
     When casting this spell, roll a 1d4 chance dice. The spell slot is not expended on a 3 or higher.
 - name: Aspect of the owl
-  group: Mystic spells
+  id: mystic_aspect_of_the_owl
+  group: mystic
   lvl: '2'
-  types: Enchantment, Transmutation, Mystic 2
+  types: [Enchantment, Transmutation, Mystic 2]
   casting: bonus action or reaction
   components: none
   duration: special
@@ -106,9 +112,10 @@ entries:
 
     When casting this spell, roll a 1d4 chance dice. The spell slot is not expended on a 3 or higher.
 - name: Communion of violence
-  group: Mystic spells
+  id: mystic_communion_of_violence
+  group: mystic
   lvl: '2'
-  types: Necromancy, Mystic 2
+  types: [Necromancy, Mystic 2]
   casting: action and bonus action
   components: verbal, somatic
   duration: 2d3 rounds
@@ -118,9 +125,10 @@ entries:
 
     For the next 2d3 rounds, for every attack made by you or participating ally, reserve a 1d4 dice in the spell. For every enemy slain by you or an ally participating in the spell, add a 1d6 dice to the pool, and in case of the death of you or the participating allies add a 1d12 dice to the pool. At the end of the spell, the participants decide how to divide the accumulated dice as healing.
 - name: Druidic staff
-  group: Mystic spells
+  id: mystic_druidic_staff
+  group: mystic
   lvl: '2'
-  types: Transmutation, Abjuration, Mystic 2
+  types: [Transmutation, Abjuration, Mystic 2]
   casting: 5 minutes
   components: Verbal, Somatic, material( 1 phial of water ), 1 rest die.
   duration: special
@@ -139,9 +147,10 @@ entries:
     The druids staff restores all charges at rest.
   higher_levels: Per level above 2nd, grant the staff an extra 2 max charges.
 - name: Commune with nature
-  group: Mystic spells
+  id: mystic_commune_with_nature
+  group: mystic
   lvl: '2'
-  types: Divination, Enchantment
+  types: [Divination, Enchantment]
   casting: 1 action
   components: Somatic
   duration: special
@@ -151,9 +160,10 @@ entries:
     is unwilling, it must make a charisma save to resist. If you do not complete the request, the spell
     is dispelled.
 - name: Elder runes
-  group: Mystic spells
+  id: mystic_elder_runes
+  group: mystic
   lvl: '2'
-  types: Abjuration, Divination
+  types: [Abjuration, Divination]
   casting: 1 action
   components: Verbal, somatic, material (ink flask worth 1 copper or similar material)
   duration: special
@@ -170,9 +180,10 @@ entries:
 
     Upcast: When cast using specifically a 3rd level spell slot, you may cast divergent elder runes, allowing for two sets of runes. When cast at 5th level spell slot or higher, the runes remain indefinitely, even once the caster dies.
 - name: Enchanted seedling
-  group: Mystic spells
+  id: mystic_enchanted_seedling
+  group: mystic
   lvl: '2'
-  types: Transmutation, Enchantment
+  types: [Transmutation, Enchantment]
   casting: 1 action
   components: Somatic, 1 HP
   duration: special
@@ -182,9 +193,10 @@ entries:
 
     This cannot produce nutrition from non-nutritious soil.
 - name: Glimpse
-  group: Mystic spells
+  id: mystic_glimpse
+  group: mystic
   lvl: '2'
-  types: Divination, Enchantment, Mystic 2
+  types: [Divination, Enchantment, Mystic 2]
   casting: 1 action
   components: vision
   duration: instant
@@ -204,9 +216,10 @@ entries:
     the caster can choose telepathically communicate with the target in compressed time, allowing for
     a short exchange in the span of a single turn (subject to the GM).
 - name: Wild hair
-  group: Mystic spells
+  id: mystic_wild_hair
+  group: mystic
   lvl: '2'
-  types: Transmutation, Mystic 2
+  types: [Transmutation, Mystic 2]
   casting: 1 action
   components: Verbal, Material
   duration: instant
@@ -222,9 +235,10 @@ entries:
 
     Dangerously long hair: Same as very long hair, but can grapple up to 3 targets, and extend range by 5 ft per time the spell is cast to make the hair longer past the initial very long hair. Treat all tiles target walks on and leave their hair in as dangerous terrain for the target.
 - name: Inner fire
-  group: Mystic spells
+  id: mystic_inner_fire
+  group: mystic
   lvl: '2'
-  types: Abjuration, Evocation
+  types: [Abjuration, Evocation]
   casting: Full-round action
   components: Somatic
   duration: 1 hour
@@ -238,9 +252,10 @@ entries:
 
     You take reduced fire damage equal to the remaining inner fire charges for the duration.
 - name: Lesser gift of the spider queen
-  group: Mystic spells
+  id: mystic_lesser_gift_of_the_spider_queen
+  group: mystic
   lvl: '2'
-  types: Transmutation, Conjuration
+  types: [Transmutation, Conjuration]
   casting: 1 action
   components: Verbal, somatic, material(1 flask of spider venom that you consume)
   duration: 1 minute
@@ -251,18 +266,20 @@ entries:
     You have a wall-walking speed equal to your movement speed for the duration.
   higher_levels: For every spell slot level above 1st, increase the number of targets by 1.
 - name: Life shroud
-  group: Mystic spells
+  id: mystic_life_shroud
+  group: mystic
   lvl: '2'
-  types: enchantment, abjuration
+  types: [enchantment, abjuration]
   casting: 1 action
   components: Somatic, Verbal
   duration: 1 hour
   range: self
   effect: As an action, gain 2d10 temporary health. Lasts 1 hour.
 - name: Recycle spell
-  group: Mystic spells
+  id: mystic_recycle_spell
+  group: mystic
   lvl: '2'
-  types: Mystic 2, Abjuration, Necromancy, Evocation
+  types: [Mystic 2, Abjuration, Necromancy, Evocation]
   casting: 1 action
   components: Somatic
   duration: 1 minute.
@@ -281,9 +298,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Void touch
-  group: Mystic spells
+  id: mystic_void_touch
+  group: mystic
   lvl: '2'
-  types: Conjuration, Evocation, Enchantment, Necromancy
+  types: [Conjuration, Evocation, Enchantment, Necromancy]
   casting: 1 action
   components: Somatic
   duration: instant
@@ -294,9 +312,10 @@ entries:
     deal 1d6 psychic damage. At 6th, also deal 1d6 radiant damage.
 
 - name: Earth-claw
-  group: Mystic spells
+  id: mystic_earth_claw
+  group: mystic
   lvl: '2'
-  types: Transmutation, Evocation, Mystic 2
+  types: [Transmutation, Evocation, Mystic 2]
   casting: action
   components: somatic, focus(staff, wand, or weapon focus)
   duration: instant

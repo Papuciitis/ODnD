@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Aspect of the weaver
-  group: Occult spells
+  id: occult_aspect_of_the_weaver
+  group: occult
   lvl: '3'
-  types: transmutation, necromancy
+  types: [transmutation, necromancy]
   casting: full round
   components: 1d4 HP
   duration: 2d12 minutes
@@ -22,9 +23,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Bestow affliction
-  group: Occult spells
+  id: occult_bestow_affliction
+  group: occult
   lvl: '3'
-  types: necromancy, transmutation, abjuration
+  types: [necromancy, transmutation, abjuration]
   casting: 1 action
   components: Verbal, Somatic
   duration: concentration
@@ -38,9 +40,10 @@ entries:
     * Any creature the target comes into physical contact with must make a constitution save to not become afflicted.
     * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.
 - name: Curse of failure
-  group: Occult spells
+  id: occult_curse_of_failure
+  group: occult
   lvl: '3'
-  types: divination
+  types: [divination]
   casting: 1 action
   components: Verbal, Somatic
   duration: concentration
@@ -51,9 +54,10 @@ entries:
     a wisdom save to avoid the effect. You can do this to the target a number of times up to your casting
     bonus (min 1.)
 - name: Eldritch bolt
-  group: Occult spells
+  id: occult_eldritch_bolt
+  group: occult
   lvl: '3'
-  types: transmutation
+  types: [transmutation]
   casting: 1 action
   components: Verbal, Somatic
   duration: concentration
@@ -64,9 +68,10 @@ entries:
   higher_levels: At 4th level add 1d10 fire damage. At 5th level add 1d10 cold damage, at 6th level also
     refund the spell slot if the damage number is one step away from a prime number.
 - name: Living chains
-  group: Occult spells
+  id: occult_living_chains
+  group: occult
   lvl: '3'
-  types: divination
+  types: [divination]
   casting: 1 action
   components: Verbal, Somatic, material(30 ft of chains)
   duration: 3d6 rounds
@@ -78,9 +83,10 @@ entries:
     * grapple a creature within 30 feet of it using your casting modifier +2 for its grapple check.
     * become armor around a creature, granting 1 temporary block, falling off once the temporary block is lost.
 - name: Ride the lightning
-  group: Occult spells
+  id: occult_ride_the_lightning
+  group: occult
   lvl: '3'
-  types: Conjuration
+  types: [Conjuration]
   casting: 2 full round actions.
   components: Verbal, Somatic
   duration: concentration
@@ -90,9 +96,10 @@ entries:
 
     Upcast: When cast as a 5th level spell, you may use it at a ley line stone to transport yourself to another stone like it (subject to the GM).
 - name: Meld to the void
-  group: Occult spells
+  id: occult_meld_to_the_void
+  group: occult
   lvl: '3'
-  types: Conjuration
+  types: [Conjuration]
   casting: 1 action
   components: Verbal, Somatic
   duration: Instantaneous
@@ -104,9 +111,10 @@ entries:
 
     A servant wisp can be consumed by the caster or an ally as an action to restore 1 rest die. Doing so also requires a successful charisma save, for creatures other than the caster. If the creature died on a critical failure, the wisp restores 1d2 rest dice and can be used up as a component of blood worth up to 1d8 HP.
 - name: Steal essence
-  group: Occult spells
+  id: occult_steal_essence
+  group: occult
   lvl: '3'
-  types: Necromancy, Occult 3
+  types: [Necromancy, Occult 3]
   casting: 1 action
   components: Verbal, Attack, Extreme
   duration: Instantaneous
@@ -118,9 +126,10 @@ entries:
 
     If the attack lands, but does not slay the creature, you gain 1 failed death save.
 - name: Vomit bees
-  group: Occult spells
+  id: occult_vomit_bees
+  group: occult
   lvl: '3'
-  types: Conjuration, Occult 3
+  types: [Conjuration, Occult 3]
   casting: 1 action
   components: Verbal, Somatic
   duration: concentration
@@ -131,9 +140,10 @@ entries:
     60 feet, and ignores you and your allies. Any creature they attack is shaken and distracted, and takes
     1d6 + casting bonus poison damage at the start of their turn.
 - name: Warp lightning
-  group: Occult spells
+  id: occult_warp_lightning
+  group: occult
   lvl: '3'
-  types: Conjuration, Evocation, Necromancy, Occult 3
+  types: [Conjuration, Evocation, Necromancy, Occult 3]
   casting: 1 action
   components: Verbal, Somatic, 1 HP worth of blood
   duration: Instantaneous
@@ -151,9 +161,10 @@ entries:
 
     Upcast: Per spell level above 3rd, increase the damage dealt by 2d8.
 - name: Compel
-  group: Occult spells
+  id: occult_compel
+  group: occult
   lvl: '3'
-  types: Occult 3, enchantment
+  types: [Occult 3, enchantment]
   casting: 1 action
   components: Verbal, Somatic
   duration: 1 turn
@@ -163,9 +174,10 @@ entries:
     available (that you know of.) The target can attempt one constitution or wisdom save for one action
     to resist each turn.
 - name: 'Dragon aspect: rolling breath'
-  group: Occult spells
+  id: occult_dragon_aspect_rolling_breath
+  group: occult
   lvl: '3'
-  types: Evocation, Conjuration, Occult 3
+  types: [Evocation, Conjuration, Occult 3]
   casting: 1 action
   components: Verbal, Somatic
   duration: 1 turn
@@ -179,9 +191,10 @@ entries:
 
     This is a dragon aspect spell, and requires that it be invoked when casting draconic sacrifice ritual (occult 2) in order to be able to cast this spell. Alternatively, the caster may sacrifice a true dragon heart during a rest and make a DC 17 arcana check. On a success, the spell is fully learned and castable.
 - name: 'Dragon aspect: Scales'
-  group: Occult spells
+  id: occult_dragon_aspect_scales
+  group: occult
   lvl: '3'
-  types: Transmutation, Occult 3
+  types: [Transmutation, Occult 3]
   casting: action
   components: Somatic, Verbal
   duration: 3d4 rounds.
@@ -203,9 +216,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: 'Dragon aspect: Wings'
-  group: Occult spells
+  id: occult_dragon_aspect_wings
+  group: occult
   lvl: '3'
-  types: Transmutation, Occult 3
+  types: [Transmutation, Occult 3]
   casting: full round action
   components: Somatic, Verbal
   duration: 3d4 minutes.

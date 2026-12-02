@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Bestow primordial spark
-  group: Mystic spells
+  id: mystic_bestow_primordial_spark
+  group: mystic
   lvl: '6'
-  types: Evocation, Mystic 6
+  types: [Evocation, Mystic 6]
   casting: action
   components: Somatic, verbal, 1 rest die.
   duration: instant
@@ -14,9 +15,10 @@ entries:
 
     If cast on a lesser elemental (subject to the GM), allow them to become a first-generation Ginasi.
 - name: Elder rune of binding
-  group: Mystic spells
+  id: mystic_elder_rune_of_binding
+  group: mystic
   lvl: '6'
-  types: Abjuration, Mystic 6
+  types: [Abjuration, Mystic 6]
   casting: action
   components: Somatic, verbal, 1 rest die.
   duration: instant
@@ -34,9 +36,10 @@ entries:
 
     The caster may sacrifice the rune in his palm to seal an object covered in 5 or more marker runes, making it obscure to divination and sealing its contents in stasis for the ages, but doing so costs 1d8 rest dice, or death saves when out of rest dice.
 - name: Go unseen
-  group: Mystic spells
+  id: mystic_go_unseen
+  group: mystic
   lvl: '6'
-  types: Abjuration, Mystic 6
+  types: [Abjuration, Mystic 6]
   casting: action
   components: Somatic, verbal, 1 rest die.
   duration: instant
@@ -46,9 +49,10 @@ entries:
 
     Making an attack or casting a damaging spell ends this effect.
 - name: 'Power word: Freeze'
-  group: Mystic spells
+  id: mystic_power_word_freeze
+  group: mystic
   lvl: '6'
-  types: Evocation, Mystic 6
+  types: [Evocation, Mystic 6]
   casting: action
   components: Somatic, verbal, 1 fatigue
   duration: instant
@@ -58,9 +62,10 @@ entries:
 
     Uttering the spell itself freezes your breath, causing 1 damage to fatigue.
 - name: 'Power word: Grow'
-  group: Mystic spells
+  id: mystic_power_word_grow
+  group: mystic
   lvl: '6'
-  types: Transmutation, Mystic 6
+  types: [Transmutation, Mystic 6]
   casting: action
   components: Somatic, verbal
   duration: 1 hour
@@ -69,9 +74,10 @@ entries:
     from its roots, enveloping nearby structures, carving tunnels or walls, bear fruit, or create platforms
     or thorny traps to your liking within a 60 ft radius of the casting point.
 - name: 'Power word: Rust'
-  group: Mystic spells
+  id: mystic_power_word_rust
+  group: mystic
   lvl: '6'
-  types: Transmutation, Mystic 6
+  types: [Transmutation, Mystic 6]
   casting: action
   components: Somatic, verbal, 1 rest die.
   duration: instant
@@ -83,9 +89,10 @@ entries:
 
     metallic and stone structures, metal and stone creatures, and metal and stone constructs take double damage.
 - name: Channel the cosmos
-  group: Mystic spells
+  id: mystic_channel_the_cosmos
+  group: mystic
   lvl: '6'
-  types: Divination, Mystic 6
+  types: [Divination, Mystic 6]
   casting: action
   components: Somatic, verbal, 1 rest die.
   duration: 3 rounds, special
@@ -95,9 +102,10 @@ entries:
 
     You can end the effect with only 1 or 2 words, allowing you to trigger 1 or 2 spells accordingly.
 - name: Primordial strength
-  group: Mystic spells
+  id: mystic_primordial_strength
+  group: mystic
   lvl: '6'
-  types: Transmutation, Mystic 6
+  types: [Transmutation, Mystic 6]
   casting: action
   components: Somatic, verbal, 1 rest die.
   duration: instant
@@ -118,9 +126,10 @@ entries:
 
     After the spell ends, make another death save.
 - name: Sever fate
-  group: Mystic spells
+  id: mystic_sever_fate
+  group: mystic
   lvl: '6'
-  types: Divination, Mystic 6
+  types: [Divination, Mystic 6]
   casting: action
   components: Somatic, verbal, 1 rest die.
   duration: instant
@@ -128,9 +137,10 @@ entries:
   effect: As an action, spend 1 rest die to gain divine sight for 1 round. Until the start of your next
     turn, you can make the GM or any ally reroll any dice once.
 - name: Soulrip
-  group: Mystic spells
+  id: mystic_soulrip
+  group: mystic
   lvl: '6'
-  types: Necromancy, Mystic 6
+  types: [Necromancy, Mystic 6]
   casting: action
   components: Somatic, verbal, 1d6 HP
   duration: instant
@@ -142,9 +152,10 @@ entries:
 
     From here on out, spells you cast at the target gain a +1 bonus to DC, permanently ( Cannot stack. )
 - name: The great mist
-  group: Mystic spells
+  id: mystic_the_great_mist
+  group: mystic
   lvl: '6'
-  types: Transmutation, Mystic 6
+  types: [Transmutation, Mystic 6]
   casting: action
   components: Somatic, verbal
   duration: 1 hour
@@ -158,9 +169,10 @@ entries:
 
     Cannot be cast during high sun.
 - name: Fae circle
-  group: Mystic spells
+  id: mystic_fae_circle
+  group: mystic
   lvl: '6'
-  types: Conjuration, Mystic 6
+  types: [Conjuration, Mystic 6]
   casting: 1 hour
   components: Somatic, verbal, material (3d4 HP worth of blood, 1000 silver worth of dust, 1 gold worth
     of salt)
@@ -177,9 +189,10 @@ entries:
 
     Those who can cast this spell can invoke a fae circle by being only within 30 ft of one.
 - name: Ironwood ceremony
-  group: Mystic spells
+  id: mystic_ironwood_ceremony
+  group: mystic
   lvl: '6'
-  types: Transmutation, Abjuration, Mystic 6
+  types: [Transmutation, Abjuration, Mystic 6]
   casting: full round action
   components: Somatic, Verbal, material (carving implement)
   duration: permanent
@@ -198,9 +211,10 @@ entries:
 
     You may pass over the title of grovetender to another by spending 1 rest die during a rest, allowing you to cast this spell again without the need to destroy the tree created.
 - name: Rile dark spirits
-  group: Mystic spells
+  id: mystic_rile_dark_spirits
+  group: mystic
   lvl: '6'
-  types: Transmutation, Mystic 6
+  types: [Transmutation, Mystic 6]
   casting: action
   components: Somatic, verbal, material (corpse of eldritch, greater undead, or large or larger monstrosity)
   duration: 3 hours

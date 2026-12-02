@@ -43,6 +43,8 @@ class CharacterRulesTests(unittest.TestCase):
                               if "up to 3 times" in option["details"])["repeatLimit"], 3)
         self.assertEqual(profiles["Shielding rune"]["options"][0]["repeatLimit"], 2)
         self.assertEqual(profiles["Hex of Wotan"]["options"][0]["repeatLimit"], 5)
+        self.assertEqual([option["repeatLimit"] for option in profiles["Eldritch blast"]["options"]],
+                         [None, None, None, None, 1, 1])
         scribe = next(owner for owner in catalog["archetypes"] if owner["name"] == "Scribe")
         improved = next(option for feature in scribe["features"] for group in feature["choices"]
                         for option in group["options"] if option["name"] == "Improved arcana")

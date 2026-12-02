@@ -8,6 +8,7 @@ import unittest
 
 import yaml
 
+from character_rules import compile_character_rules
 from compiler import RulesLoader, compile_data
 from catalog_expectations import authored_review_records
 
@@ -72,14 +73,31 @@ def historical_digest(value):
     return hashlib.sha256(encoded).hexdigest()
 
 
+def historical_spell_record(record):
+    """Recreate the original field representation for the verified source digest."""
+    original = {key: value for key, value in record.items() if key != 'id'}
+    original['group'] = spell_group(record['group'].title(), int(record['lvl']))
+    original['types'] = ', '.join(record['types'])
+    if 'upgrades' in record:
+        upgrades = record['upgrades']
+        intro = upgrades['meta']['desc']
+        # The old selectable list had one blank line between its intro and bullets.
+        bullets = '\n'.join('* ' + item['desc'] for item in upgrades['items'])
+        original['upgrades'] = intro + '\n\n' + bullets if bullets else intro
+    return original
+
+
 class GeomancyPromotionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.archive = json.loads(ARCHIVE.read_text(encoding='utf-8'))
         cls.completion = json.loads(COMPLETION.read_text(encoding='utf-8'))
-        cls.sections = {section['key']: section for section in compile_data(ROOT / 'data')}
+        cls.catalog = compile_data(ROOT / 'data')
+        cls.sections = {section['key']: section for section in cls.catalog}
         cls.spells = cls.sections['spells']['entries']
         cls.promoted = {entry['name']: entry for entry in cls.spells if entry['source'] == APPROVED_SOURCE}
+        document = yaml.load((ROOT / 'data' / APPROVED_SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
+        cls.promoted_sources = {record['name']: record for record in document['entries']}
         cls.pending = {entry['name']: entry for entry in cls.sections['geomancy-review']['entries']}
         cls.decisions = authored_review_records(ROOT / 'data')
 
@@ -149,17 +167,29 @@ class GeomancyPromotionTests(unittest.TestCase):
 
     def test_all_approved_spells_have_exact_normal_names_classes_and_levels(self):
         self.assertEqual(set(self.promoted), {name for name, _, _ in APPROVALS.values()})
-        required = {'lvl', 'types', 'casting', 'components', 'range', 'duration', 'effect'}
+        text_fields = {'id', 'lvl', 'casting', 'components', 'range', 'duration', 'effect'}
+        required = text_fields | {'types'}
         for source, (name, tradition, level) in APPROVALS.items():
             with self.subTest(source=source):
                 group = spell_group(tradition, level)
                 entry = self.promoted[name]
+                authored = self.promoted_sources[name]
+                details = entry['details']
+                self.assertEqual(authored['group'], tradition.lower())
+                self.assertEqual(authored['lvl'], str(level))
+                self.assertTrue(required <= authored.keys())
                 self.assertEqual(entry['group'], group)
-                self.assertEqual(entry['details']['lvl'], str(level))
-                self.assertIn(tradition.lower(), entry['details']['types'].split(', '))
-                self.assertTrue(required <= entry['details'].keys())
-                self.assertTrue(all(entry['details'][key].strip() for key in required))
-                self.assertFalse(set(entry['details']) - required - {'higher_levels', 'upgrades', 'AC_bonus_stacking'})
+                self.assertEqual(details['lvl'], str(level))
+                self.assertTrue(required <= details.keys())
+                self.assertTrue(all(isinstance(details[key], str) and details[key].strip() for key in text_fields))
+                self.assertIsInstance(details['types'], list)
+                self.assertTrue(all(isinstance(tag, str) and tag.strip() for tag in details['types']))
+                self.assertIn(tradition.lower(), details['types'])
+                self.assertEqual(details['types'], authored['types'])
+                self.assertEqual(details['id'], authored['id'])
+                self.assertRegex(details['id'], rf'^{tradition.lower()}_[a-z0-9]+(?:_[a-z0-9]+)*$')
+                self.assertEqual(entry['entryId'], json.dumps(['spells', 'id', authored['id']], separators=(',', ':')))
+                self.assertFalse(set(details) - required - {'higher_levels', 'upgrades', 'AC_bonus_stacking'})
                 self.assertEqual(self.completion['outcomes'][source]['spell'], {'name': name, 'group': group})
                 self.assertEqual(sum(other['name'] == name and other['group'] == group for other in self.spells), 1)
 
@@ -198,9 +228,9 @@ class GeomancyPromotionTests(unittest.TestCase):
         self.assertEqual(sum(len(current_pass[key]) for key in ('approved', 'rejected', 'pending')), 49)
 
     def test_new_approval_batch_does_not_rewrite_the_previous_24_normal_spells(self):
-        document = yaml.load((ROOT / 'data' / APPROVED_SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
         historical_names = {name for name, _, _ in HISTORICAL_APPROVALS.values()}
-        records = [record for record in document['entries'] if record['name'] in historical_names]
+        records = [historical_spell_record(record) for name, record in self.promoted_sources.items()
+                   if name in historical_names]
         self.assertEqual(len(records), 24)
         self.assertEqual(historical_digest(records),
                          '8a166ace61433dd330d1194acbe5fe4f03a2674aac7971fc98147abbe37b16ef')
@@ -289,11 +319,25 @@ class GeomancyPromotionTests(unittest.TestCase):
                          'When cast at 9th level, the radius, damage, and echo range increase by 50%.')
 
     def test_wind_slash_uses_author_upgrade_levels_and_focus_and_push_options(self):
-        details = self.details('Wind Slash')
-        self.assertEqual(details['upgrades'], 'At 2nd, 6th and 10th character level, choose one upgrade:\n\n'
-                         '* Increase the damage by 1d8. This upgrade can be chosen twice.\n'
-                         '* Increase the range by 30 feet. This upgrade can be chosen twice.\n'
-                         '* The target is pushed back 5 feet if the attack hits and is not blocked.')
+        entry = self.promoted['Wind Slash']
+        details = entry['details']
+        upgrades = entry['spellUpgrades']
+        intro = 'At 2nd, 6th and 10th character level, choose one upgrade:'
+        options = [
+            'Increase the damage by 1d8. This upgrade can be chosen twice.',
+            'Increase the range by 30 feet. This upgrade can be chosen twice.',
+            'The target is pushed back 5 feet if the attack hits and is not blocked.',
+        ]
+        repeat_caps = [2, 2, 1]
+        self.assertEqual(upgrades['meta']['desc'], intro)
+        self.assertEqual([item['desc'] for item in upgrades['items']], options)
+        self.assertEqual([item['repeatLimit'] for item in upgrades['items']], repeat_caps)
+        self.assertEqual(details['upgrades'], '\n'.join([intro] + ['* ' + option for option in options]))
+        profiles = compile_character_rules(self.catalog)['spellProgressions']
+        profile = next(profile for profile in profiles if profile['entryId'] == entry['entryId'])
+        self.assertEqual(profile['levels'], [2, 6, 10])
+        self.assertEqual([(option['ownDetails'], option['repeatLimit']) for option in profile['options']],
+                         list(zip(options, repeat_caps, strict=True)))
         self.assertEqual(details['components'], 'Verbal, somatic, material (a slashing weapon, staff or wand held in one hand)')
         self.assert_text('Wind Slash', 'effect', '1d8 + your casting bonus slashing damage', 'This is a spell attack, not a weapon attack.')
 

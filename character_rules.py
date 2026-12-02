@@ -7,6 +7,7 @@ structure and explicit selections; it does not guess numerical effects from pros
 import re
 from rules_configuration import ability_codes, ability_names, skill_names, using
 from rule_identities import entry_id as rule_entry_id, node_id, using_references
+from spell_source import spell_progression_kind
 
 
 ABILITIES = ability_codes()
@@ -456,12 +457,6 @@ def _level_notes(text):
     return notes
 
 
-def spell_progression_kind(group):
-    if re.search(r"cantrip|hexes", group, re.I):
-        return "hex" if "hexes" in group.lower() else "cantrip"
-    return None
-
-
 def _spell_progressions(sections):
     profiles = []
     for section in sections:
@@ -470,28 +465,41 @@ def _spell_progressions(sections):
         for entry in section["entries"]:
             details = entry["details"]
             kind = spell_progression_kind(entry["group"])
-            if not kind:
+            if not kind or not isinstance(details, dict):
                 continue
             raw = details.get("upgrades", "")
             if not isinstance(raw, str) or not raw.strip():
                 continue
             entry_id = rule_entry_id('spells', entry)
-            structured = entry.get("spellUpgrades")
-            if structured:
-                prefix = structured["description"]
-                options = structured["options"]
+            structured = entry.get("spellUpgrades", {})
+            profile = {"id": node_id(entry_id, 'upgrades'), "entryId": entry_id, "name": entry["name"],
+                       "kind": kind, "source": raw}
+            if "meta" in structured:
+                meta = structured["meta"]
+                prefix = meta["desc"]
+                profile.update(id=meta["id"], label=meta["name"], intro=prefix)
+                choices = [{"id": option["id"], "name": option["name"], "details": option["desc"],
+                            "ownDetails": option["desc"], "repeatLimit": option["repeatLimit"],
+                            **{field: option[field] for field in ("requires", "excludes") if field in option}}
+                           for option in structured["items"]]
             else:
-                normalized = re.sub(r"(?<!\n)\s+\*\s+", "\n* ", raw)
-                if normalized.lstrip().startswith("*"):
-                    normalized = "\n" + normalized.lstrip()
-                prefix = normalized.split("\n* ", 1)[0]
-                options = [{"description": chunk.strip()} for chunk in re.split(r"\n\s*\*\s+", normalized)[1:]]
-            choices = []
-            for index, option in enumerate(options):
-                own = option["description"]
-                choices.append({"id": node_id(entry_id, 'upgrade', index), "name": own,
-                                "details": own, "ownDetails": own,
-                                "repeatLimit": option.get("repeatLimit", _repeat_limit(own))})
+                if structured:
+                    prefix = structured["description"]
+                    options = structured["options"]
+                else:
+                    normalized = re.sub(r"(?<!\n)\s+\*\s+", "\n* ", raw)
+                    if normalized.lstrip().startswith("*"):
+                        normalized = "\n" + normalized.lstrip()
+                    prefix = normalized.split("\n* ", 1)[0]
+                    options = [
+                        {"id": node_id(entry_id, 'upgrade', index), "description": chunk.strip()}
+                        for index, chunk in enumerate(re.split(r"\n\s*\*\s+", normalized)[1:])
+                    ]
+                choices = []
+                for option in options:
+                    own = option["description"]
+                    choices.append({"id": option["id"], "name": own, "details": own, "ownDetails": own,
+                                    "repeatLimit": option.get("repeatLimit", _repeat_limit(own))})
             choice_clause = re.search(r"[^.\n]*(?:choose|pick)[^.\n]*upgrade[^.\n]*|[^.\n]*improved in one of two ways[^.\n]*", prefix, re.I)
             levels = []
             if choices and choice_clause:
@@ -505,9 +513,8 @@ def _spell_progressions(sections):
                 schedule = sorted({int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", paragraph)})
                 if paragraph.strip():
                     automatic.append({"levels": schedule or [1], "text": paragraph.strip()})
-            profiles.append({"id": node_id(entry_id, 'upgrades'), "entryId": entry_id, "name": entry["name"],
-                             "kind": kind,
-                             "levels": levels, "options": choices, "automatic": automatic, "source": raw})
+            profile.update(levels=levels, options=choices, automatic=automatic)
+            profiles.append(profile)
     return profiles
 
 

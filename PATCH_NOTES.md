@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-02 - Self-contained spell YAML
+
+- Converted all 473 active spells to V's format: short IDs, separate tradition and level, tag lists, and named upgrade lists with their complete rules. Spell-specific creatures remain inside their owning spells. The four general magic articles and pending reviews retain their existing content.
+- The builder and sheet show upgrade titles together with the original descriptions. Local prerequisites, directional restrictions and repeat caps apply across ordinary and bonus picks; complicated spell effects remain player-managed rules.
+- Shared creatures can be linked by name or current ID. V's annotated template is preserved under docs/examples, outside published data, and the author guide explains the supported fields.
+- Corrected Eldritch blast's repeat permission to match its printed rules: its first four upgrades are repeatable and its final two remain one-off choices.
+- Validation: build succeeds; all 445 Python tests and 867 JavaScript tests pass. Independent review, the complete catalog/mechanics comparison and Chrome checks are clear, including upgrade choices, save/reopen, Ward scaling, Call order upcasting, summons and mobile layout.
+
 ## 2026-12-02 - Class folders and creature families
 
 - Organized all 92 class-related entries into class folders with a base file and separate subclass files. Occultist and its six subclasses are together; additional ritual and Spellblade options share their owning files. Existing links, printed rules and mechanics are preserved.

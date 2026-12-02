@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Animal companion
-  group: Mystic spells
+  id: mystic_animal_companion
+  group: mystic
   lvl: '1'
-  types: mystic 1, enchantment, abjuration
+  types: [mystic 1, enchantment, abjuration]
   casting: 1 action
   components: Verbal, Somatic, Spell slot binding
   duration: Instantaneous
@@ -23,9 +24,10 @@ entries:
   higher_levels: If cast with a 2nd level spell slot, the animal companion can also take a feat (subject
     to the GM) or become <>
 - name: Begone
-  group: Mystic spells
+  id: mystic_begone
+  group: mystic
   lvl: '1'
-  types: mystic 1, evocation, abjuration
+  types: [mystic 1, evocation, abjuration]
   casting: 1 action
   components: Verbal, Somatic
   duration: Instantaneous
@@ -37,9 +39,10 @@ entries:
   higher_levels: If cast using a 2nd level slot, the area is changed to all creatures in a radius around
     the caster.
 - name: Be unseen
-  group: Mystic spells
+  id: mystic_be_unseen
+  group: mystic
   lvl: '1'
-  types: mystic 1, illusion, abjuration
+  types: [mystic 1, illusion, abjuration]
   casting: 1 action
   components: Verbal, Somatic
   duration: Instantaneous
@@ -50,9 +53,10 @@ entries:
   higher_levels: For every spell slot level above 1st, you can target an additional creature within 20
     feet.
 - name: Blessing of the moon
-  group: Mystic spells
+  id: mystic_blessing_of_the_moon
+  group: mystic
   lvl: '1'
-  types: mystic 1, transmutation
+  types: [mystic 1, transmutation]
   casting: 1 action
   components: Verbal, Somatic
   duration: instantaneous
@@ -66,9 +70,10 @@ entries:
     * Crossbow - Attacks ignore partial cover and gain a +1 bonus to hit.
     * Shield - Gain a +1 bonus to block checks, and attackers take 1d12 radiant damage whenever you block a melee attack with it.
 - name: Command nature
-  group: Mystic spells
+  id: mystic_command_nature
+  group: mystic
   lvl: '1'
-  types: transmutation
+  types: [transmutation]
   casting: 1 action
   components: Verbal, Somatic
   duration: instantaneous
@@ -82,9 +87,10 @@ entries:
   higher_levels: For every spell slot level above 1st, increase number of targets this spell can effect
     by 1, and increase the DC by 1.
 - name: Druidic spark
-  group: Mystic spells
+  id: mystic_druidic_spark
+  group: mystic
   lvl: '1'
-  types: transmutation
+  types: [transmutation]
   casting: 1 action
   components: Verbal, Somatic
   duration: Permanent
@@ -94,9 +100,10 @@ entries:
     5 feet. The spark remains in the staff until a new spark is placed, or until dispelled.
   higher_levels: When cast as a 2nd lvl spell, It can be summoned as an action while the spark remains.
 - name: Faefire
-  group: Mystic spells
+  id: mystic_faefire
+  group: mystic
   lvl: '1'
-  types: transmutation, illusion
+  types: [transmutation, illusion]
   casting: 1 action
   components: Verbal, Somatic
   range: cone
@@ -108,9 +115,10 @@ entries:
   higher_levels: For every spell slot level above 1st, increase the duration by 1d4 and Increase the diameter
     of the sphere by 5 feet.
 - name: Feast
-  group: Mystic spells
+  id: mystic_feast
+  group: mystic
   lvl: '1'
-  types: transmutation, necromancy
+  types: [transmutation, necromancy]
   casting: 1 action
   components: Verbal, Somatic, Material (food that is consumed upon casting)
   range: special
@@ -122,9 +130,10 @@ entries:
 
     When cast at 3rd level, and the heart of a medium creature with an intelligence of 5 or more is consumed by the caster, the casters maximum HP is increased by 1. Health can only be increased up to a maximum of +10 in this way.
 - name: Healing wish
-  group: Mystic spells
+  id: mystic_healing_wish
+  group: mystic
   lvl: '1'
-  types: evocation
+  types: [evocation]
   casting: 1 action
   components: Verbal, Somatic
   duration: Unspecified in the draft
@@ -134,9 +143,10 @@ entries:
   higher_levels: For every spell slot level above 1st, increase healing by 1d4 or number of targets by
     1.
 - name: Heal nature
-  group: Mystic spells
+  id: mystic_heal_nature
+  group: mystic
   lvl: '1'
-  types: Abjuration, transmutation
+  types: [Abjuration, transmutation]
   casting: 1 action
   components: Verbal, Somatic
   duration: instant
@@ -147,9 +157,10 @@ entries:
     * Stabilize a dying medium or smaller sized animal, beast, or other critter (subject to the GM) or heal it for 2d6 + casting bonus health, and removing up to one of the following conditions: sickened, poisoned, diseased, shaken, or terrified.
     * Gain advantage on the next check made to befriend, influence, or handle an animal, beast or other critter (subject to the GM) for the next 1 hour.
 - name: Moonbeam
-  group: Mystic spells
+  id: mystic_moonbeam
+  group: mystic
   lvl: '1'
-  types: transmutation
+  types: [transmutation]
   casting: 1 action
   components: Verbal, Somatic
   duration: instantaneous
@@ -161,9 +172,10 @@ entries:
   higher_levels: For every spell slot level above 1st, increase damage by 1d8. For every spell slot level
     above 3rd, you can target an additional creature.
 - name: Hunter's prayer
-  group: Mystic spells
+  id: mystic_hunter_s_prayer
+  group: mystic
   lvl: '1'
-  types: mystic 1, divination, evocation
+  types: [mystic 1, divination, evocation]
   casting: 1 action
   components: Verbal, Material (Bow and arrow)
   duration: instantaneous
@@ -174,9 +186,10 @@ entries:
     spent.
   higher_levels: For every spell slot level above 1st, increase damage by 1d6.
 - name: Spore cloud
-  group: Mystic spells
+  id: mystic_spore_cloud
+  group: mystic
   lvl: '1'
-  types: mystic 1, conjuration, necromancy
+  types: [mystic 1, conjuration, necromancy]
   casting: 1 action
   components: Verbal, Somatic
   duration: Instantaneous
@@ -187,9 +200,10 @@ entries:
     take 1 point of damage to fatigue.
   higher_levels: For every spell slot level above 1st, increase damage by 1d6.
 - name: Illumination
-  group: Mystic spells
+  id: mystic_illumination
+  group: mystic
   lvl: '1'
-  types: mystic 1, evocation, abjuration
+  types: [mystic 1, evocation, abjuration]
   casting: 1 action
   components: Verbal, Somatic
   duration: 2d6 minutes

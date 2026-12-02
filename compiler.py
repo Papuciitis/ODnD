@@ -7,6 +7,8 @@ import yaml
 from geomancy_review import apply_geomancy_review, resolve_review_builders
 from monster_themes import validate_monster_themes
 from monster_names import apply_monster_reference_names
+from rule_identities import entry_id
+from spell_source import normalize_spell
 
 
 SECTIONS = {
@@ -99,41 +101,6 @@ def source_records(data):
         yield from named_records(document["section"], document["entries"])
 
 
-def normalize_spell_upgrades(entry):
-    """Keep local upgrade annotations beside the readable compendium field."""
-    from character_automation import keys, mechanics, number
-    from character_rules import spell_progression_kind
-
-    details = entry["details"]
-    raw = details.get("upgrades") if isinstance(details, dict) else None
-    if not isinstance(raw, dict) or not spell_progression_kind(entry["group"]):
-        return
-    label = f"{entry['name']}.upgrades"
-    keys(raw, {"description", "options"}, label)
-    description = name_text(raw["description"], label + ".description") if "description" in raw else ""
-    options = []
-    for index, option in enumerate(sequence(raw.get("options"), label + ".options"), start=1):
-        location = f"{label}.options[{index}]"
-        keys(option, {"description", "repeatLimit", "effects"}, location)
-        row = {"description": name_text(option.get("description"), location + ".description")}
-        if "repeatLimit" in option:
-            row["repeatLimit"] = number(option["repeatLimit"], location + ".repeatLimit", 1, 100)
-        if "effects" in option:
-            for effect in sequence(option["effects"], location + ".effects"):
-                keys(effect, {"add", "when"}, location + ".effect")
-                if not effect.get("add"):
-                    raise ValueError(f"{location}: upgrade effects must add fixed values")
-                if "when" in effect:
-                    keys(effect["when"], {"level", "basis"}, location + ".effect.when")
-            row["automation"] = mechanics({"effects": option["effects"]}, location)
-        options.append(row)
-    if not options:
-        raise ValueError(f"{label}: structured upgrades need at least one option")
-    details["upgrades"] = "\n".join(([description] if description else []) +
-                                    ["* " + option["description"] for option in options])
-    entry["spellUpgrades"] = {"description": description, "options": options}
-
-
 def apply_monster_overrides(documents, sections):
     """Replace catalog monsters using their immutable original source identities."""
     monsters = sections["monsters"]["entries"]
@@ -176,18 +143,18 @@ def apply_monster_overrides(documents, sections):
                 origins[index] = path
         except (KeyError, ValueError, TypeError) as exc:
             raise ValueError(f"{path}: {exc}") from exc
-    # Names also identify summon references, so current and original names must
-    # remain unambiguous even when a monster moves to a different group.
-    if documents:
+    # Keep each override's current and original aliases unambiguous. Other
+    # same-name creatures can still be resolved by their current IDs.
+    if origins:
         names = {}
         for index, entry in enumerate(monsters):
             aliases = {entry["name"].casefold()}
             if entry.get("monster_target"):
                 aliases.add(entry["monster_target"]["name"].casefold())
             for alias in aliases:
-                if alias in names:
-                    previous = names[alias]
-                    path = origins.get(index, origins.get(previous, entry["source"]))
+                previous = names.get(alias)
+                if previous is not None and (index in origins or previous in origins):
+                    path = origins.get(index) or origins[previous]
                     raise ValueError(f"{path}: duplicate or ambiguous monster name {alias!r}")
                 names[alias] = index
 
@@ -226,34 +193,52 @@ def extract_embedded_summons(sections):
 
 def resolve_summon_references(sections):
     """Validate local and shared references after monster overrides have resolved."""
-    monsters = {}
+    monsters, current_names, current_ids = {}, {}, {}
     for entry in sections["monsters"]["entries"]:
-        names = {entry["name"], entry.get("monster_target", {}).get("name")}
+        names = {entry["name"].casefold()}
+        original = entry.get("monster_target", {}).get("name")
         naming = entry["details"].get("source_naming", {})
-        names.update([naming.get("original_name"), *naming.get("previous_names", [])])
-        for name in names - {None}:
-            matches = monsters.setdefault(name.casefold(), [])
-            if entry not in matches:
-                matches.append(entry)
+        names.update(name.casefold() for name in [original, naming.get("original_name"), *naming.get("previous_names", [])] if name)
+        for name in names:
+            monsters.setdefault(name, []).append(entry)
+        current_names.setdefault(entry["name"].casefold(), []).append(entry)
+        for token in {entry_id("monsters", entry), entry["details"].get("id")} - {None}:
+            current_ids.setdefault(token, []).append(entry)
+
+    def resolve(monster, matches, seen, location=""):
+        if not matches:
+            raise ValueError(f"{location}Unknown monster {monster!r}")
+        if len(matches) != 1:
+            raise ValueError(f"{location}ambiguous monster {monster!r}; use a unique current monster ID")
+        target = matches[0]
+        identity = entry_id("monsters", target)
+        if identity in seen:
+            raise ValueError(f"{location}duplicate monster {target['name']!r}")
+        seen.add(identity)
+        return target
+
     for section in sections.values():
         for entry in section["entries"]:
             details = entry["details"]
-            if not isinstance(details, dict) or "summons" not in details:
+            has_links = section["key"] == "spells" and isinstance(details, dict) and "summon_links" in details
+            if not isinstance(details, dict) or ("summons" not in details and not has_links):
                 continue
             try:
                 seen = set()
-                for reference in sequence(details["summons"], "summons"):
+                summons = sequence(details.get("summons", []), "summons")
+                for reference in summons:
                     monster = name_text(reference.get("monster"), "monster")
-                    matches = monsters.get(monster.casefold(), [])
-                    if not matches:
-                        raise ValueError(f"Unknown monster {monster!r}")
-                    if len(matches) != 1:
-                        raise ValueError(f"ambiguous monster {monster!r}; referenced creatures require unique names")
-                    current = matches[0]["name"]
-                    if current in seen:
-                        raise ValueError(f"duplicate monster {current!r}")
-                    seen.add(current)
-                    reference["monster"] = current
+                    reference["monster"] = resolve(monster, monsters.get(monster.casefold(), []), seen)["name"]
+                if has_links:
+                    links = sequence(details.pop("summon_links"), "summon_links")
+                    for index, link in enumerate(links, 1):
+                        location = f"summon_links[{index}]"
+                        monster = name_text(link, location)
+                        candidates = [*current_ids.get(monster, []), *current_names.get(monster.casefold(), [])]
+                        matches = list({id(candidate): candidate for candidate in candidates}.values())
+                        target = resolve(monster, matches, seen, location + ": ")
+                        summons.append({"monster": target["name"], "entryId": entry_id("monsters", target)})
+                    details["summons"] = summons
             except (KeyError, ValueError, TypeError) as exc:
                 raise ValueError(f"{entry['source']}: {entry['name']}: {exc}") from exc
 
@@ -279,6 +264,7 @@ def _compile_data(data_dir: Path) -> list[dict]:
 
     sections = {key: {"key": key, "title": title, "entries": []} for key, title in SECTIONS.items()}
     seen = set()
+    spell_ids = set()
     monster_overrides = []
     files = sorted(path for path in data_dir.rglob("*")
                    if path.is_file() and path.suffix.lower() in (".yml", ".yaml"))
@@ -294,12 +280,19 @@ def _compile_data(data_dir: Path) -> list[dict]:
                 name = name_text(name, "entry name")
                 if not isinstance(group, str):
                     raise ValueError(f"group for {name!r} must be text")
-                group = group.strip()
+                entry = {"name": name, "group": group.strip(), "details": details, "source": path}
+                if section == "spells":
+                    normalize_spell(entry)
+                group = entry["group"]
                 identity = (section, group.casefold(), name.casefold())
                 if identity in seen:
                     raise ValueError(f"duplicate entry {name!r} in {section!r}, group {group!r}")
                 seen.add(identity)
-                entry = {"name": name, "group": group, "details": details, "source": path}
+                if section == "spells" and isinstance(details, dict) and "id" in details:
+                    spell_id = entry_id(section, entry)
+                    if spell_id in spell_ids:
+                        raise ValueError(f"{name}.id: duplicate spell ID {details['id']!r}")
+                    spell_ids.add(spell_id)
                 normalize_local_annotations(section, entry)
                 if section == "monsters":
                     mapping(details, f"{name} monster details")
@@ -307,8 +300,6 @@ def _compile_data(data_dir: Path) -> list[dict]:
                     for field in ("requirements", "requires"):
                         if field in details:
                             validate_requirements(details[field], tradition_ids(), f"{name}.{field}")
-                if section == "spells":
-                    normalize_spell_upgrades(entry)
                 sections[section]["entries"].append(entry)
             for document in collection_documents(data):
                 if document["section"] == "monsters" and "monster_overrides" in document:

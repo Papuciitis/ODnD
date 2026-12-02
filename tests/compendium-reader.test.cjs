@@ -116,6 +116,34 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
 
+test('named spell upgrades show original prose, support search and hide source keys', async () => {
+  const spell = entry('Fixture cantrip','Arcane cantrips',{lvl:0,effect:'Fixture effect.',upgrades:'Intro line.\n\n* First printed rule.\n\nMore text.\n* Named opener. Original wording.'});
+  spell.spellUpgrades = {meta:{id:'hidden-list-key',name:'Arcane variations',desc:'Intro line.'},items:[
+    {id:'hidden-item-key',name:'Bright echo',desc:'First printed rule.\n\nMore text.',excludes:['opaque-option']},
+    {id:'other-item-key',name:'Named opener',desc:'Named opener. Original wording.'}
+  ]};
+  const h=boot({spells:[spell]});
+  await h.route('#section=spells&entry=Fixture+cantrip&group=Arcane+cantrips');
+  assert.ok(h.reader.querySelectorAll('h2').some(node=>node.textContent==='Arcane variations'));
+  assert.match(h.reader.textContent,/Intro line\..*Bright echo.*First printed rule\..*More text\./s);
+  assert.equal((h.reader.textContent.match(/Named opener/g) || []).length,1);
+  assert.doesNotMatch(h.reader.textContent,/hidden-item-key|hidden-list-key|opaque-option/);
+  await h.route('#q=Bright+echo');
+  assert.deepEqual(names(h),['Fixture cantrip']);
+});
+
+test('summon links with an entry ID use the matching creature when names collide', async () => {
+  const spell = entry('Call doubles','Arcane spells',{lvl:1,summons:[{monster:'Twin',entryId:'second-creature'}]});
+  const first={...entry('Twin','First family',{hp:14}),entryId:'first-creature'};
+  const second={...entry('Twin','Second family',{hp:97}),entryId:'second-creature'};
+  const h=boot({spells:[spell],monsters:[first,second]});
+  await h.route('#section=spells&entry=Call+doubles');
+  const card=h.reader.querySelector('.summon-card');
+  assert.match(card.textContent,/97/);
+  assert.doesNotMatch(card.textContent,/14/);
+  assert.match(h.link('Twin').href,/Second\+family/);
+});
+
 test('Geomancy source review stays separate and supports numeric source levels and expandable reading', async () => {
   const sourceSpells = [entry('Genesis','11th level',{level:11,description:'Original demiplane rules.'}),entry('Breeze Whisper','Cantrips',{level:0,description:'Original cantrip rules.'}),entry('Worldshaper','10th level',{level:10,description:'Original world rules.'}),entry('Thorn Spitter','7th level',{level:7,description:'Original plant rules.'})];
   const h = boot({spells:[entry('Current spell','Arcane spells',{lvl:1})],'geomancy-review':sourceSpells});

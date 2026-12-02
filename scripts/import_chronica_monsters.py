@@ -104,20 +104,13 @@ def spell_catalog(data_dir):
     # Keep the ordinary source parser available when this script runs outside the repository.
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
-    from compiler import RulesLoader, source_records
+    from spell_source import catalog_spell_records
 
     catalog = {}
-    for path in sorted(data_dir.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in (".yaml", ".yml"):
-            continue
-        data = yaml.load(path.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
-        for collection in data if isinstance(data, list) else [data]:
-            if not isinstance(collection, dict) or collection.get("section") != "spells":
-                continue
-            for _, group, name, details in source_records(collection):
-                fields = details if isinstance(details, dict) else {"description": details}
-                record = {**fields, "name": name, "group": group}
-                catalog[name.casefold()] = (record, path.relative_to(data_dir).as_posix())
+    for source, group, name, details in catalog_spell_records(data_dir):
+        fields = details if isinstance(details, dict) else {"description": details}
+        record = {**fields, "name": name, "group": group}
+        catalog[name.casefold()] = (record, source)
     return catalog
 
 

@@ -115,7 +115,8 @@
       const searchable = section.key === "magic-items" && globalThis.MagicItems ? globalThis.MagicItems.searchable(entry)
         : section.key === "monsters" && globalThis.MonsterEditor ? globalThis.MonsterEditor.searchable(entry) : entry.details;
       const body = norm(JSON.stringify(searchable) ?? "").replace(/\\n/g, " ");
-      return {section, entry, name, lead, text: lead + " " + body};
+      const upgradeNames=norm(globalThis.RulePresentation?.spellUpgradeTerms(entry) || "");
+      return {section, entry, name, lead, text: [lead,body,upgradeNames].join(" ")};
     }));
     all = sections.flatMap(section => dataBySection.get(section.key) || []);
     const groups = new Map();
@@ -796,10 +797,19 @@
     return Array.isArray(value) && value.length && value.every(x => x && typeof x.heading === "string" &&
       Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body"].includes(k)));
   }
-  function textField(key, value, depth) {
+  function textField(key, value, depth, renderBody = renderValue) {
     const block = el("section", "field");
-    block.append(el("h" + Math.min(6, depth), "", label(key)), renderValue(value, depth + 1, label(key)));
+    const title=renderBody===renderValue?label(key):key;
+    block.append(el("h" + Math.min(6, depth), "", title), renderBody(value, depth + 1, title));
     return block;
+  }
+  function spellUpgradeProse(list, depth) {
+    const result=fragment();
+    if(list.intro)result.append(prose(list.intro));
+    for(const item of list.items){
+      result.append(item.heading?textField(item.heading,item.desc,depth,prose):prose(item.desc));
+    }
+    return result;
   }
   function traitChildren(value, depth) {
     const list = el("ul", "trait-children");
@@ -860,6 +870,7 @@
     const stats = el("dl", "stats");
     const intro = fragment();
     const chapters = [];
+    const upgrades=globalThis.RulePresentation?.spellUpgrades(entry);
     const provenance = [];
     const sourceFields = {};
     const statPriority = ["casting", "casting_time", "damage", "range", "duration", "cooldown", "base_item", "rarity", "attunement", "price", "type", "category"];
@@ -872,7 +883,11 @@
         ? raw.map(clause => clause?.text ?? clause?.confirm ?? clause)
         : /^(?:requirements|requires)$/i.test(key) ? raw?.text ?? raw?.confirm ?? raw : raw;
       if ((key === "name" && item === entry.name) || (key === "group" && item === entry.group)) continue;
-      if (key === "id") continue;
+      if (key === "id" || key === "hex_tier") continue;
+      if (key === "upgrades" && upgrades) {
+        chapters.push({heading:upgrades.heading,body:upgrades,renderBody:spellUpgradeProse});
+        continue;
+      }
       if ((entry.source?.startsWith("magic-items/") || /(?:^|\/)tarta-/.test(entry.source || "")) && /^(?:original_|source_|conversion_notes$)/.test(key)) {
         if(/^source_/.test(key)){sourceFields[key.replace(/^source_/,"")]=item;continue;}
         const block=el("details","chapter magic-provenance");
@@ -912,27 +927,27 @@
     target.append(intro);
     if(provenance.length) {
       // The converted rules lead; source comparisons stay closed until requested.
-      for(const item of chapters)target.append(textField(item.heading,item.body,2));
+      for(const item of chapters)target.append(textField(item.heading,item.body,2,item.renderBody));
       target.append(...provenance);return;
     }
     const long = chapters.length > 4 || (chapters.length > 1 && JSON.stringify(chapters).length > 4200);
     if (!long) {
-      for (const item of chapters) target.append(textField(item.heading, item.body, 2));
+      for (const item of chapters) target.append(textField(item.heading, item.body, 2, item.renderBody));
       return;
     }
     // Comparison entries can coexist; only the standalone entry needs a jump picker.
     if (target !== reader) {
-      for (const item of chapters) target.append(textField(item.heading, item.body, 2));
+      for (const item of chapters) target.append(textField(item.heading, item.body, 2, item.renderBody));
       return;
     }
     const [jumpField, jump] = labelledSelect("Jump to a feature", "chapter-picker");
     jump.append(new Option("Choose a section", ""));
     jumpField.classList.add("chapter-jump");
     reader.append(jumpField);
-    const blocks = chapters.map(({heading: title, body}, index) => {
+    const blocks = chapters.map(({heading: title, body, renderBody = renderValue}, index) => {
       const block = el("details", "chapter");
       const summary = el("summary", "", title);
-      block.append(summary, renderValue(body, 3, title));
+      block.append(summary, renderBody(body, 3, title));
       block.open = index === 0;
       jump.append(new Option(title, String(index)));
       reader.append(block);
@@ -1062,8 +1077,10 @@
     track.setAttribute("aria-label", "Creature stat blocks; swipe or use Previous and Next");
     const cards = references.map(reference => {
       const card = el("article", "summon-card");
-      const monster = section?.entries.find(candidate => norm(candidate.name) === norm(reference.monster)
-        || norm(globalThis.MonsterEditor?.originalName?.(candidate)) === norm(reference.monster));
+      const monster = section?.entries.find(candidate => reference.entryId
+        ? globalThis.RuleIdentity.entryId("monsters",candidate) === reference.entryId
+        : norm(candidate.name) === norm(reference.monster)
+          || norm(globalThis.MonsterEditor?.originalName?.(candidate)) === norm(reference.monster));
       const title = el("h3", "summon-title");
       if (monster) title.append(link(reference.label || cap(monster.name), entryRoute(section, monster)));
       else title.textContent = reference.label || reference.monster;

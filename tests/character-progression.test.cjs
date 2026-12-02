@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
 function setup(className='Fighter',raceName='Human',level=1){const context=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation', 'character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);const rules=context.CharacterRules.create(metadata,catalog),c=rules.enable(context.CharacterState.normalizeCharacter({level}));c.build.classId=metadata.classes.find(cls=>cls.name===className).id;c.build.raceId=metadata.races.find(race=>race.name===raceName).id;return {context,rules,c};}
-function learn(h,name,classId=''){const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name===name),entryId=JSON.stringify(['spells',entry.group,entry.name]);h.c.spells.push({id:name,entryId,name,prepared:true,classId});return entryId;}
+function learn(h,name,classId=''){const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name===name),entryId=h.context.RuleIdentity.entryId('spells',entry);h.c.spells.push({id:name,entryId,name,prepared:true,classId});return entryId;}
 function choose(h,name){const group=h.rules.derive(h.c).choices.find(group=>group.options.some(item=>item.name===name));assert.ok(group,name+' must be selectable');const item=group.options.find(item=>item.name===name),selected=[];function add(option){for(const id of option.requires || [])add(group.options.find(item=>item.id===id));if(!selected.includes(option.id))selected.push(option.id);}add(item);h.c.build.choices[group.id]=selected;return group;}
 function decisions(h,source,values){h.c.build.featChoices[source.id]=Object.fromEntries(Object.entries(values).map(([key,value])=>[key,Array.isArray(value)?value:[value]]));}
 function spellUpgradeControls(d,name){return d.featPlan.sources.filter(source=>source.name===name).flatMap(source=>{
@@ -247,6 +247,166 @@ test('the builder writes and removes spell upgrades in the displayed owner slots
  assert.deepEqual(selected(),[bonus]);
 });
 
+function wardChoiceRules(h,profile,withFeat){
+ const fixture={spellProgressions:[profile],automation:metadata.automation};
+ if(withFeat){
+  fixture.classes=metadata.classes.filter(item=>item.id===h.c.build.classId);
+  fixture.races=metadata.races.filter(item=>item.id===h.c.build.raceId);
+ }
+ const fixtureCatalog=catalog.filter(section=>section.key==='spells' || withFeat && section.key==='feats').map(section=>({
+  ...section,entries:section.entries.filter(entry=>entry.name==='ward' || entry.name==='Extra cantrip upgrade')
+ }));
+ return h.context.CharacterRules.create(fixture,fixtureCatalog);
+}
+
+function orderedSpell(level=9,levels=[5,9],withFeat=false){
+ const h=setup('Wizard','Human',level),entryId=learn(h,'ward',withFeat?h.c.build.classId:'');
+ const profile=structuredClone(metadata.spellProgressions.find(item=>item.entryId===entryId));
+ const option=(id,name,extra={})=>({id,name,ownDetails:name+' printed rules.\n\nSecond paragraph.',repeatLimit:1,...extra});
+ Object.assign(profile,{label:'Ward refinements',intro:'Printed introductory rules.',levels,options:[
+  option('five','Five',{repeatLimit:2,excludes:['six','seven']}),
+  option('six','Six'),
+  option('seven','Seven',{excludes:['five']}),
+  option('dependent','Dependent',{requires:['five']}),
+  option('open','Open',{repeatLimit:null})
+ ]});
+ h.rules=wardChoiceRules(h,profile,withFeat);
+ const current=()=>h.rules.derive(h.c).choices.find(item=>item.id===profile.id);
+ const ui=builder(h);
+ const action=(name,data)=>ui.handleAction('builder-'+name,{dataset:{choiceId:profile.id,...data}});
+ const pick=id=>action('choose-option',{optionId:id});
+ const remove=index=>action('remove-choice',{choiceSlot:String(index)});
+ const indexed=(index,value)=>ui.handleChange({dataset:{builderChoice:profile.id,builderChoiceIndex:String(index)},value});
+ function edit(work){
+  ui.start(h.c);work();action('step',{builderStep:'Review'});action('finish');h.c=h.saved;
+  return Array.from(current().selected);
+ }
+ return Object.assign(h,{profile,current,edit,action,pick,remove,indexed});
+}
+
+test('ordered spell exclusions apply only in the candidate direction, including repeats',()=>{
+ const h=orderedSpell(9,[5,5,9,9]);
+ assert.deepEqual(h.edit(()=>{h.pick('five');h.pick('five');h.pick('six');h.pick('five');h.pick('seven');}),['five','five','six']);
+ assert.deepEqual(Array.from(h.c.build.choices[h.profile.id]),['five','five','six']);
+ assert.match(h.current().options.find(item=>item.id==='five').unavailableReason,/Six/);
+ const exported=h.context.CharacterState.exportCharacter(h.c);
+ h.c=h.context.CharacterState.importCharacter(exported);
+ assert.deepEqual(Array.from(h.current().selected),['five','five','six']);
+ assert.deepEqual(h.edit(()=>{h.remove(0);h.pick('five');}),['five','six']);
+});
+
+for(const [first,blocked] of [['six','five'],['seven','five'],['five','seven']])test(`ordered spell derivation keeps ${first} and rejects later ${blocked} even in an earlier slot`,()=>{
+ const h=orderedSpell(),id=h.profile.id;
+ h.c.build.choices[id]=[blocked,first];
+ h.c.build.choices[id+'-sources']=['level:5:0','level:9:0'];
+ h.c.build.choices[id+'-order']=['level:9:0','level:5:0'];
+ assert.deepEqual(Array.from(h.current().selected),[first]);
+ assert.equal(h.current().invalid,true);
+});
+
+test('indexed spell edits cannot acquire a locked option and a renewed prerequisite requires reselection',()=>{
+ const h=orderedSpell(9,[5,5,9]);
+ assert.deepEqual(h.edit(()=>h.indexed(0,'dependent')),[]);
+ assert.ok(!h.c.build.choices[h.profile.id]?.includes('dependent'));
+ assert.deepEqual(h.edit(()=>{h.indexed(2,'five');h.indexed(0,'dependent');}),['dependent','five']);
+ assert.deepEqual(h.edit(()=>{h.indexed(2,'six');h.indexed(1,'five');}),['six']);
+ assert.deepEqual(h.edit(()=>{h.indexed(2,'five');}),['five']);
+ assert.deepEqual(h.edit(()=>{h.indexed(0,'dependent');}),['dependent','five']);
+});
+
+test('granted spell picks keep their acquisition order while granted or native owners are parked',()=>{
+ const h=orderedSpell(5,[5],true),id=h.profile.id,feat=takeFeat(h,'Extra cantrip upgrade');
+ decisions(h,feat,{cantrip:[],ability:'dex'});
+ assert.deepEqual(h.edit(()=>h.pick('five')),['five']);
+ decisions(h,feat,{cantrip:h.profile.entryId,ability:'dex'});
+ assert.deepEqual(h.edit(()=>h.pick('six')),['six','five']);
+ assert.equal(h.current().slotOrigins[0].source,feat.id);
+ const originalOrder=Array.from(h.c.build.choices[id+'-order']);
+ decisions(h,feat,{cantrip:[],ability:'dex'});
+ assert.deepEqual(h.edit(()=>{}),['five']);
+ assert.deepEqual(Array.from(h.c.build.choices[id+'-order']),originalOrder);
+ decisions(h,feat,{cantrip:h.profile.entryId,ability:'dex'});
+ assert.deepEqual(h.edit(()=>{}),['six','five']);
+ h.c.level=4;
+ assert.deepEqual(h.edit(()=>{}),['six']);
+ h.c.level=5;
+ assert.deepEqual(h.edit(()=>{}),['six','five']);
+});
+
+test('a restoring grant keeps priority over a later incompatible native pick',()=>{
+ const h=orderedSpell(1,[5],true),feat=takeFeat(h,'Extra cantrip upgrade');
+ decisions(h,feat,{cantrip:h.profile.entryId,ability:'dex'});
+ assert.deepEqual(h.edit(()=>h.pick('six')),['six']);
+ h.c.level=5;
+ decisions(h,feat,{cantrip:[],ability:'dex'});
+ assert.deepEqual(h.edit(()=>h.pick('five')),['five']);
+ decisions(h,feat,{cantrip:h.profile.entryId,ability:'dex'});
+ assert.deepEqual(Array.from(h.current().selected),['six']);
+ assert.equal(h.current().invalid,true);
+});
+
+for(const first of ['native','grant'])test(`the earlier ${first} Ward pick keeps its solo upgrade when its slot returns`,()=>{
+ const h=setup('Wizard','Human',5),entryId=learn(h,'ward',h.c.build.classId);
+ const profile=metadata.spellProgressions.find(item=>item.entryId===entryId);
+ h.rules=wardChoiceRules(h,profile,true);
+ const feat=takeFeat(h,'Extra cantrip upgrade');
+ const option=profile.options.find(item=>/bonus to death saves/.test(item.ownDetails));
+ const grant=active=>decisions(h,feat,{cantrip:active?entryId:[],ability:'dex'});
+ function pick(index){
+  const ui=builder(h);
+  ui.start(h.c);
+  if(index===undefined)ui.handleAction('builder-choose-option',{dataset:{choiceId:profile.id,optionId:option.id}});
+  else ui.handleChange({dataset:{builderChoice:profile.id,builderChoiceIndex:String(index)},value:option.id});
+  ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});
+  ui.handleAction('builder-finish',{});
+  h.c=h.saved;
+ }
+ function check(expected,expectedLevel,expectedSource){
+  const d=h.rules.derive(h.c),group=d.choices.find(item=>item.id===profile.id);
+  assert.deepEqual(Array.from(group.selectedSlots),expected);
+  const origin=group.slotOrigins[group.selectedSlots.indexOf(option.id)];
+  assert.equal(origin.level,expectedLevel);
+  assert.equal(origin.source,expectedSource);
+  assert.equal(d.deathSaveBonus,1);
+ }
+ const nativeFirst=first==='native';
+ h.c.level=nativeFirst?5:4;
+ grant(!nativeFirst);
+ pick();
+ check([option.id],nativeFirst?5:1,nativeFirst?'':feat.id);
+ h.c.level=nativeFirst?4:5;
+ grant(nativeFirst);
+ pick(0);
+ check([option.id],nativeFirst?1:5,nativeFirst?feat.id:'');
+ h.c.level=5;
+ grant(true);
+ const State=h.context.CharacterState;
+ h.c=State.importCharacter(State.exportCharacter(h.rules.reconcile(h.c)));
+ check(nativeFirst?['',option.id]:[option.id,''],nativeFirst?5:1,nativeFirst?'':feat.id);
+});
+
+test('an unrestricted repeat can fill the full spell choice allowance',()=>{
+ const h=orderedSpell(5,Array(103).fill(5));
+ h.c.build.choices[h.profile.id]=Array(102).fill('open');
+ assert.equal(h.current().selected.length,102);
+ assert.equal(h.edit(()=>h.pick('open')).length,103);
+});
+
+test('the spell upgrade chooser shows the list name and each option’s full printed description',()=>{
+ const h=orderedSpell();
+ const entryId=learn(h,'arcane inscription');
+ h.rules.metadata.spellProgressions.push({...h.profile,id:'other-upgrade-list',entryId,name:'arcane inscription'});
+ h.edit(()=>{
+  h.action('step',{builderStep:'Spells'});
+  h.action('spell-workspace',{spellWorkspace:'upgrades'});
+  h.action('preview-option',{optionId:'five'});
+  assert.match(h.html,/ward · Ward refinements/i);
+  assert.match(h.html,/arcane inscription · Ward refinements/i);
+  assert.match(h.html,/Printed introductory rules\./);
+  assert.match(h.html,/Five printed rules\.\s+Second paragraph\./);
+  assert.doesNotMatch(h.html,/\bexcludes\b|\brepeatLimit\b/);
+ });
+});
 
 test('Truly Inspiring grants a usable Bard upgrade outside the ASI schedule and revokes it with its source',()=>{
  const h=setup('Bard','Human',2),source=choose(h,'Truly Inspiring');let d=h.rules.derive(h.c),group=d.choices.find(group=>group.featureName==='Inspiration dice upgrade');assert.equal(group.count,2);h.c.build.choices[group.id]=[group.options[0].id,group.options[0].id];d=h.rules.derive(h.c);assert.equal(d.choices.find(item=>item.id===group.id).selected.length,2);h.c.build.choices[source.id]=[];assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,1);h.c.build.choices[source.id]=[source.options.find(item=>item.name==='Truly Inspiring').id];assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,2);
@@ -634,7 +794,7 @@ test('Bolt-stacking records a crossbow and benefit independently of the equipmen
 });
 
 test('Ward’s selected death-save bonus scales to +2 at level 9',()=>{
- const h=setup('Wizard','Human',5),entryId=learn(h,'ward');let d=h.rules.derive(h.c),group=d.choices.find(group=>group.spellEntryId===entryId);h.c.build.choices[group.id]=[group.options.find(option=>/bonus to death saves/.test(option.name)).id];assert.equal(h.rules.derive(h.c).deathSaveBonus,1);h.c.level=9;assert.equal(h.rules.derive(h.c).deathSaveBonus,2);
+ const h=setup('Wizard','Human',5),entryId=learn(h,'ward');let d=h.rules.derive(h.c),group=d.choices.find(group=>group.spellEntryId===entryId);h.c.build.choices[group.id]=[group.options.find(option=>/bonus to death saves/.test(option.ownDetails)).id];assert.equal(h.rules.derive(h.c).deathSaveBonus,1);h.c.level=9;assert.equal(h.rules.derive(h.c).deathSaveBonus,2);
 });
 
 

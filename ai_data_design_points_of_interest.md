@@ -229,3 +229,8 @@ Entries still requiring a complete design decision:
 
 - Supersedes the earlier Toxomancy control note: the target picker now follows its printed "one spell or cantrip you know" wording and permits utility spells. The +1d4 poison note remains explicit; poison-to-acid conversion is still resolved at the table. No printed requirement or damage amount changed.
 - Great warrior, Stable magic, Violent magic and Offensive magic now use player confirmations bound to the exact selected source/spell and benefit. No new damage/duration/cost taxonomy or prose classifier is required. Their printed rules remain authoritative.
+
+## 2026-12-02 - Spell format questions retained for the authors
+
+- Rune of dispelling is in Major hexes but its printed type tag says Hex 1. The structured source keeps `group: hex`, `hex_tier: major`, `lvl: 0` and the original Hex 1 tag. V can clarify which tier/tag is intended; this migration changes neither fact.
+- Claws' climb and burrow choices grant a movement mode or improve an already-existing speed. The text does not expressly permit selecting either upgrade repeatedly. Their new `solo` fields retain the previous client caps. Whether repeated selection is intended remains an author question; the original descriptions are unchanged.

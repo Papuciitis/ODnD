@@ -23,7 +23,9 @@
   // Allocate constrained bonus picks independently of click order. When a level
   // adds an ordinary slot, an existing eligible pick can move into its bonus slot.
   function placeChoice(group,optionId) {
-    if(!optionId || !group.options.some(option=>option.id===optionId))return null;
+    const option=group.options.find(item=>item.id===optionId);
+    if(!optionId || !option)return null;
+    if(group.spellEntryId && (option.unavailableReason || group.selectedSlots.filter(id=>id===optionId).length>=(option.repeatLimit || 1)))return null;
     const slots=Array.from({length:group.count},(_,index)=>group.selectedSlots[index] || '');
     if(slots.every(Boolean))return null;
     const permits=(id,index)=>index<group.baseCount || !group.bonusSlots[index-group.baseCount]?.allowed || group.bonusSlots[index-group.baseCount].allowed.includes(id);
@@ -40,7 +42,65 @@
     return place(optionId,new Set())?slots:null;
   }
 
+  function spellChoiceIssues(option,taken,options) {
+    const name=id=>globalThis.RuleIdentity.label(options.get(id));
+    return [
+      ...(option.requires || []).filter(id=>!taken.has(id)).map(id=>'Requires '+name(id)),
+      ...(option.excludes || []).filter(id=>taken.has(id)).map(id=>'Cannot choose after '+name(id))
+    ];
+  }
+
+  function orderedSpellChoices(group,choices,stored,slotSources,storageSlots) {
+    // Display order follows slot provenance. Purchase order retains the owners that are parked.
+    const ownerSlots=new Map(slotSources.map((key,index)=>[key,index]));
+    const knownOwners=new Map();
+    const saved=choices[group.id] || [];
+    for(const [index,owner] of (choices[group.id+'-sources'] || []).entries()) {
+      if(owner && saved[index])knownOwners.set(owner,index);
+    }
+    for(const [index,owner] of slotSources.entries()) {
+      if(stored[index])knownOwners.set(owner,storageSlots[index]);
+    }
+    const choiceOrder=unique([
+      ...(choices[group.id+'-order'] || []).filter(owner=>knownOwners.has(owner)),
+      ...[...knownOwners].sort((a,b)=>a[1]-b[1]).map(([owner])=>owner)
+    ]);
+    const options=new Map(group.options.map(option=>[option.id,option]));
+    const taken=new Map(),unavailableSelected=[];
+    const selectedSlots=stored.map(()=>''),sourceSlots=stored.map(()=>-1);
+    let invalid=false;
+    for(const owner of choiceOrder){
+      const index=ownerSlots.get(owner);
+      if(index===undefined || !stored[index])continue;
+      const id=stored[index],option=options.get(id),used=taken.get(id) || 0;
+      const reason=option && (used>=(option.repeatLimit || 1)
+        ?'Repeat limit reached':spellChoiceIssues(option,taken,options).join(' · '));
+      if(!option || reason){
+        invalid=true;
+        if(option)unavailableSelected.push({name:globalThis.RuleIdentity.label(option),reason});
+        continue;
+      }
+      taken.set(id,used+1);
+      selectedSlots[index]=id;
+      sourceSlots[index]=storageSlots[index];
+    }
+    return {...group,orderedSpellChoices:true,choiceOrder,stored,slotSources,storageSlots,selectedSlots,sourceSlots,
+      selected:selectedSlots.filter(Boolean),invalid,unavailableSelected,
+      options:group.options.map(option=>({...option,unavailableReason:spellChoiceIssues(option,taken,options).join(' · ')}))};
+  }
+
   function rememberChoiceSlots(choices,group,slots=group.selectedSlots) {
+    if(group.orderedSpellChoices){
+      if(!group.choiceOrder.length)return;
+      const owners=choices[group.id+'-sources'] ||= [];
+      for(const [index,id] of group.stored.entries())if(id) {
+        const storage=group.storageSlots[index];
+        while(owners.length<=storage)owners.push('');
+        owners[storage]=group.slotSources[index];
+      }
+      choices[group.id+'-order']=[...group.choiceOrder];
+      return;
+    }
     if(!slots.some(Boolean))return;
     const values=choices[group.id] ||= [];
     const owners=group.storageSlots ? (choices[group.id+'-sources'] ||= []) : null;
@@ -57,6 +117,19 @@
         owners[storage]=group.slotSources[index];
       }
     }
+  }
+
+  function setOrderedSpellChoice(choices,group,index,id) {
+    if(group.selectedSlots[index]===id && (id || !group.stored[index]))return;
+    rememberChoiceSlots(choices,group);
+    const values=choices[group.id] ||= [],owners=choices[group.id+'-sources'] ||= [];
+    const storage=group.storageSlots[index],owner=group.slotSources[index],key=group.id+'-order';
+    while(values.length<=storage)values.push('');
+    while(owners.length<=storage)owners.push('');
+    values[storage]=id;
+    owners[storage]=id?owner:'';
+    choices[key]=(choices[key] || []).filter(key=>key!==owner);
+    if(id)choices[key].push(owner);
   }
 
   function create(metadata = {}, catalog = []) {
@@ -146,8 +219,13 @@
       const known=[...new Map([...c.spells.filter(row=>!row.featSource || (featPlan.spells || []).some(item=>item.id===row.id)),...(featPlan.spells || [])].map(row=>[row.id,row])).values()];
       const profiles=(metadata.spellProgressions || []).filter(profile=>!featPlan.sacrificedSpells?.includes(profile.entryId) && known.some(row=>row.entryId===profile.entryId && (!row.classId || classProgressions.some(owner=>owner.id===row.classId))));
       for(const profile of profiles) {
-        const slotLevels=profile.levels.filter(level=>level<=c.level),group={id:profile.id,label:profile.kind==='hex'?'Hex upgrades':'Cantrip upgrades',spellEntryId:profile.entryId,count:slotLevels.length,slotLevels,options:profile.options};
-        addFeature({id:profile.id+':feature',name:profile.name+' upgrades',level:1,spellEntryId:profile.entryId,details:profile.source,choices:profile.options.length?[group]:[]},'Cantrip');
+        const slotLevels=profile.levels.filter(level=>level<=c.level),group={
+          id:profile.id,label:profile.label || (profile.kind==='hex'?'Hex upgrades':'Cantrip upgrades'),
+          intro:profile.intro,spellEntryId:profile.entryId,count:slotLevels.length,slotLevels,
+          options:profile.options.map(option=>option.repeatLimit===null?{...option,repeatLimit:Infinity}:option)
+        };
+        const title=profile.label?profile.name:profile.name+' upgrades';
+        addFeature({id:profile.id+':feature',name:title,level:1,spellEntryId:profile.entryId,details:profile.source,choices:profile.options.length?[group]:[]},'Cantrip');
       }
       const activeFeatures = new Set(features.map(feature=>feature.id));
       const featOptions = catalogOptions('feats').map(option=>({...option,repeatLimit:globalThis.CharacterFeats?.repeatLimit(option) || 1}));
@@ -263,7 +341,12 @@
           const slotSources=keyedSlots?.map(slot=>slot.key);
           const storageSlots=slotSources && State.choiceStorage(build.choices || {},slotSources,group.id);
           const saved=automatic || build.choices?.[group.id] || [];
-          const stored=storageSlots?storageSlots.map(index=>saved[index] || ''):saved.slice(0,count),counts=new Map();
+          const stored=storageSlots?storageSlots.map(index=>saved[index] || ''):saved.slice(0,count);
+          if(keyedSpells){
+            next.set(group.id,{...orderedSpellChoices(group,build.choices,stored,slotSources,storageSlots),slotOrigins:keyedSlots.map(slot=>slot.origin)});
+            continue;
+          }
+          const counts=new Map();
           let selectedSlots = stored.map((id,index)=>{
             const option=group.options.find(item=>item.id===id), used=counts.get(id) || 0;
             if(!option || used>=(option.repeatLimit || 1)) return '';
@@ -319,7 +402,7 @@
             if(!id || sourceSlots[index]>=0 || storageSlots && limits[index-baseCount]?.autoSelect===id)continue;
             sourceSlots[index]=origins.get(id)?.shift() ?? -1;
           }
-          const slotOrigins=keyedSpells ? keyedSlots.map(slot=>slot.origin) : selectedSlots.map((id,index)=>originAt(index,id,sourceSlots[index]));
+          const slotOrigins=selectedSlots.map((id,index)=>originAt(index,id,sourceSlots[index]));
           const options=group.options.map(option=>({...option,unavailableReason:[...(option.requires || []).filter(id=>!selected.includes(id)).map(id=>'Requires '+(group.options.find(item=>item.id===id)?.name || 'an earlier choice')),...(option.requiresChoice && !resolved.get(option.requiresChoice.groupId)?.selected.includes(option.requiresChoice.optionId)?['Requires '+(definitions.find(group=>group.id===option.requiresChoice.groupId)?.options.find(item=>item.id===option.requiresChoice.optionId)?.name || 'an earlier choice')]:[]),...(!group.automatic && limits.some(limit=>limit.allowed) && selected.length<count && !placeChoice({...group,selectedSlots,slotSources},option.id)?['This extra selection must be an upgrade from its chosen list.']:[])].join('; ')}));
           next.set(group.id,{...group,options,selected,selectedSlots,sourceSlots,slotOrigins,
             ...(storageSlots?{slotSources,storageSlots}:{}),
@@ -631,7 +714,7 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
     function fatiguePenalty(input,rollDie=sides=>Math.floor(Math.random()*sides)+1) {
       return globalThis.RulesConfig.fatiguePenalty(input.build?.health?.fatigue || 0,rollDie);
     }
-    return Object.freeze({metadata,catalog,derive,enable,reconcile,damage,heal,rest,startCombat,endCombat,fatiguePenalty,placeChoice,rememberChoiceSlots});
+    return Object.freeze({metadata,catalog,derive,enable,reconcile,damage,heal,rest,startCombat,endCombat,fatiguePenalty,placeChoice,rememberChoiceSlots,setOrderedSpellChoice});
   }
   globalThis.CharacterRules=Object.freeze({create,skillAbilities,placeChoice});
 })();

@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Arcane familiar
-  group: Arcane spells
+  id: arcane_familiar
+  group: arcane
   lvl: '2'
-  types: Arcane 2, enchantment, illusion, teleportation
+  types: [Arcane 2, enchantment, illusion, teleportation]
   casting: Full-round action
   components: somatic, verbal, locked rest dice
   duration: bond
@@ -25,9 +26,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Arcane boost
-  group: Arcane spells
+  id: arcane_boost
+  group: arcane
   lvl: '2'
-  types: Transmutation, Evocation, Arcane 2,
+  types: [Transmutation, Evocation, Arcane 2]
   casting: action
   components: somatic, verbal
   duration: 1d4 minutes
@@ -36,18 +38,20 @@ entries:
     3 or higher, gain an extra upgrade to the cantrip for the duration.
   higher_levels: At 3rd, 4th, and 5th level, roll an extra chance dice.
 - name: Lesser weapon enchantment
-  group: Arcane spells
+  id: arcane_lesser_weapon_enchantment
+  group: arcane
   lvl: '2'
-  types: transmutation, arcane 2
+  types: [transmutation, arcane 2]
   casting: action
   components: somatic, verbal
   duration: 8 hours.
   range: touch
   effect: As an action, enchant a weapon with a +1 bonus. This does not apply to already enchanted weapons.
 - name: Burning palm
-  group: Arcane spells
+  id: arcane_burning_palm
+  group: arcane
   lvl: '2'
-  types: Evocation, Arcane 2
+  types: [Evocation, Arcane 2]
   casting: action
   components: somatic
   range: melee
@@ -58,9 +62,10 @@ entries:
     an action.
   higher_levels: Per spell slot level above 2nd, increase the impact and burn damage by 1d6.
 - name: Create undead
-  group: Arcane spells
+  id: arcane_create_undead
+  group: arcane
   lvl: '2'
-  types: Necromancy, Arcane 2
+  types: [Necromancy, Arcane 2]
   casting: action
   components: verbal, somatic, material (Humanoid corpse, 1 drop of blood worth 1 hp.)
   range: touch
@@ -135,9 +140,10 @@ entries:
       priority where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M40
 - name: Cryomancy
-  group: Arcane spells
+  id: arcane_cryomancy
+  group: arcane
   lvl: '2'
-  types: Evocation, Conjuration, Arcane 2
+  types: [Evocation, Conjuration, Arcane 2]
   casting: action
   components: verbal, somatic
   range: 25 ft
@@ -156,9 +162,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Pyromancy
-  group: Arcane spells
+  id: arcane_pyromancy
+  group: arcane
   lvl: '2'
-  types: Abjuration, Conjuration, Arcane 2
+  types: [Abjuration, Conjuration, Arcane 2]
   casting: special
   components: verbal, somatic
   range: special
@@ -177,9 +184,10 @@ entries:
 
     At 7th character level, learn an extra effect that you can invoke.
 - name: Geomancy
-  group: Arcane spells
+  id: arcane_geomancy
+  group: arcane
   lvl: '2'
-  types: Transmutation, Conjuration, Arcane 2
+  types: [Transmutation, Conjuration, Arcane 2]
   casting: special
   components: verbal, somatic, special
   range: special
@@ -212,9 +220,10 @@ entries:
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Ethermancy
-  group: Arcane spells
+  id: arcane_ethermancy
+  group: arcane
   lvl: '2'
-  types: Evocation, Transmutation, Arcane 2
+  types: [Evocation, Transmutation, Arcane 2]
   casting: special
   components: verbal, somatic, special
   range: special
@@ -233,9 +242,10 @@ entries:
 
     At 7th character level, learn an extra effect that you can invoke.
 - name: Detonate undead
-  group: Arcane spells
+  id: arcane_detonate_undead
+  group: arcane
   lvl: '2'
-  types: Evocation, Necromancy, Arcane 2
+  types: [Evocation, Necromancy, Arcane 2]
   casting: 1 reaction
   components: verbal
   duration: instant
@@ -247,9 +257,10 @@ entries:
   higher_levels: Per spell slot level above 2nd, increase instances of damage and potential poison duration
     by 1d10, and affected area around undead range by 5 ft.
 - name: Enchant
-  group: Arcane spells
+  id: arcane_enchant
+  group: arcane
   lvl: '2'
-  types: Enchantment
+  types: [Enchantment]
   casting: action
   components: verbal
   duration: 1 hour
@@ -263,9 +274,10 @@ entries:
   higher_levels: Per spell slot level above 2nd, increase the range by 10 feet and the number of targets
     it can affect by 1.
 - name: Lesser arcane curse
-  group: Arcane spells
+  id: arcane_lesser_arcane_curse
+  group: arcane
   lvl: '2'
-  types: Illusion, Arcane 2
+  types: [Illusion, Arcane 2]
   casting: action
   components: somatic, verbal
   duration: special
@@ -275,9 +287,10 @@ entries:
     a critical failure, the effect becomes permanent, and it can no longer be dismissed, but can still
     be dispelled by other magic.'
 - name: Lesser skeleton
-  group: Arcane spells
+  id: arcane_lesser_skeleton
+  group: arcane
   lvl: '2'
-  types: Transmutation, Arcane 2
+  types: [Transmutation, Arcane 2]
   casting: action
   components: somatic, verbal
   duration: 1d8 hours.
@@ -304,9 +317,10 @@ entries:
 
     Attack: has 1 attack at +4 bonus with 1d4 +2 slashing claws or weapons it wields.
 - name: Lock and chain
-  group: Arcane spells
+  id: arcane_lock_and_chain
+  group: arcane
   lvl: '2'
-  types: Conjuration, Abjuration, Arcane 2
+  types: [Conjuration, Abjuration, Arcane 2]
   casting: action
   components: verbal, somatic, material (key)
   duration: 1 hour
@@ -325,9 +339,10 @@ entries:
 
     A metal key is required to cast this spell. Once cast, the key can be used to unlock any restraints or barriers created by the spell. A single turn of the key will completely undo them all. The restraints cannot be dismissed, but they can be dispelled.
 - name: Moonsickness
-  group: Arcane spells
+  id: arcane_moonsickness
+  group: arcane
   lvl: '2'
-  types: Transmutation, Arcane 2
+  types: [Transmutation, Arcane 2]
   casting: action
   components: somatic, verbal
   duration: 1d6 days
@@ -336,9 +351,10 @@ entries:
     afflicted by moonsickness: At night or in dark conditions, creature gives off light and inbound attacks
     have advantage. The disease lasts 1d6 days.'
 - name: Point lightning
-  group: Arcane spells
+  id: arcane_point_lightning
+  group: arcane
   lvl: '2'
-  types: Evocation, Transmutation, Arcane 2
+  types: [Evocation, Transmutation, Arcane 2]
   casting: action
   components: somatic, material (key)
   duration: special
@@ -350,9 +366,10 @@ entries:
 
     If the casting of the spell is interrupted, you must make a charisma save against your own spell. On a failure, you take 2d6 lightning damage.
 - name: Prismatic shards
-  group: Arcane spells
+  id: arcane_prismatic_shards
+  group: arcane
   lvl: '2'
-  types: Transmutation, Arcane 2
+  types: [Transmutation, Arcane 2]
   casting: action
   components: somatic, verbal, material (1 gold coin, which is consumed)
   duration: instant
@@ -363,9 +380,10 @@ entries:
     Illuminates concealed and invisible creatures.
   higher_levels: Per spell slot level above 2nd, increase starting damage by 1d6 and range by 5 feet.
 - name: Slow
-  group: Arcane spells
+  id: arcane_slow
+  group: arcane
   lvl: '2'
-  types: Abjuration, Arcane 2
+  types: [Abjuration, Arcane 2]
   casting: action
   components: somatic, material (key)
   duration: special
@@ -377,9 +395,10 @@ entries:
 
     If the casting of the spell is interrupted, you must make a charisma save against your own spell. On a failure, you take 2d6 lightning damage.
 - name: Weigh down
-  group: Arcane spells
+  id: arcane_weigh_down
+  group: arcane
   lvl: '2'
-  types: Abjuration, Concentration, Arcane 2
+  types: [Abjuration, Concentration, Arcane 2]
   casting: action
   components: somatic, material (a pound of lead, or similar metal)
   duration: concentration
@@ -391,9 +410,10 @@ entries:
 
     if it is a falling object, its fall damage is doubled.
 - name: Winter's breath
-  group: Arcane spells
+  id: arcane_winter_s_breath
+  group: arcane
   lvl: '2'
-  types: Evocation, Arcane 2
+  types: [Evocation, Arcane 2]
   casting: action
   components: somatic, verbal
   range: 30 foot cone
@@ -405,9 +425,10 @@ entries:
   higher_levels: Per spell slot level above 2nd, increase the damage by 1d8 and the maximum range by 10
     feet.
 - name: Wither
-  group: Arcane spells
+  id: arcane_wither
+  group: arcane
   lvl: '2'
-  types: Necromancy, Arcane 2
+  types: [Necromancy, Arcane 2]
   casting: action
   components: somatic, verbal
   duration: instant

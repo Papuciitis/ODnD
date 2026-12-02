@@ -63,7 +63,7 @@ function boot(options={}){
    async loadSection(key){return catalog.find(section=>section.key===key);},
    async loadBuilder(){return options.metadata||{};},pinVersion(){this.pinned=true;},onUpdate(listener){this.announceUpdate=listener;}};
  }
- const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
+ const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','rule-presentation.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
  const q=(selector)=>{const n=document.querySelector(selector);assert(n,'missing control '+selector);return n;};
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
@@ -380,7 +380,7 @@ test('spell views and slot rows sort by numeric level without changing saved edi
  const all=catalog.find(s=>s.key==='spells').entries;
  const inferred=e=>e.details.lvl??(/cantrip/i.test(e.group)?0:null);
  const chosen=[all.find(e=>String(inferred(e))==='6'),all.find(e=>String(inferred(e))==='0'),all.find(e=>String(inferred(e))==='1')];
- const seed=base.context.CharacterState.normalizeCharacter({id:'ordered',spells:chosen.map((e,i)=>({id:'spell'+i,name:e.name,entryId:JSON.stringify(['spells',e.group,e.name])})),spellSlots:[{level:3,current:1,max:2},{level:1,current:2,max:4},{level:2,current:3,max:3}]});
+ const seed=base.context.CharacterState.normalizeCharacter({id:'ordered',spells:chosen.map((e,i)=>({id:'spell'+i,name:e.name,entryId:base.context.CharacterCasting.spellId(e)})),spellSlots:[{level:3,current:1,max:2},{level:1,current:2,max:4},{level:2,current:3,max:3}]});
  storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));const h=boot();
  const names=()=>h.q('#pane-spells').querySelectorAll('.list-card-title').map(e=>e.textContent);
  assert.deepEqual(names(),[chosen[1].name,chosen[2].name,chosen[0].name]);
@@ -550,7 +550,7 @@ test('hosted inventory lazily loads all magic items before its category filter i
 test('spell groups agree with the reader and zero-level hexes are not labelled cantrips',()=>{
  storage.clear();const base=boot();const spells=catalog.find(section=>section.key==='spells').entries;
  const selected=[spells.find(rule=>rule.group==='Greater hexes'),spells.find(rule=>rule.group==='Arcane cantrips')];assert(selected.every(Boolean));
- const seed=base.context.CharacterState.normalizeCharacter({id:'zero-labels',spells:selected.map((rule,index)=>({id:'zero'+index,name:rule.name,entryId:JSON.stringify(['spells',rule.group,rule.name])}))});
+ const seed=base.context.CharacterState.normalizeCharacter({id:'zero-labels',spells:selected.map((rule,index)=>({id:'zero'+index,name:rule.name,entryId:base.context.CharacterCasting.spellId(rule)}))});
  storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));const h=boot();
  const meta=h.q('#pane-spells').querySelectorAll('.list-card-meta').map(node=>node.textContent);
  assert(meta.some(text=>text.includes('Greater hexes · Level 0')));assert(meta.some(text=>text.includes('Arcane cantrips · Cantrip')));
@@ -647,7 +647,7 @@ test('character controls, backups and concurrent saves (DOM simulation)', {timeo
  assert.equal(h.action('roll','[data-label="Strength check"]').dataset.bonus,'3');assert.equal(h.action('roll','[data-label="Athletics"]').dataset.bonus,'8');
  for(const [kind,sec,word]of [['spells','spells','arcane hex'],['inventory','items','Dagger'],['features','feats','Agile']]){
   act('catalog','[data-kind="'+kind+'"]');const entry=catalog.find(x=>x.key===sec).entries.find(x=>x.name.toLowerCase()===word.toLowerCase())||catalog.find(x=>x.key===sec).entries[0];
-  h.set(h.q('#catalog-query'),entry.name,false);const id=JSON.stringify([sec,entry.group,entry.name]);
+  h.set(h.q('#catalog-query'),entry.name,false);const id=h.context.RuleIdentity.entryId(sec,entry);
   const choose=()=>{const b=h.document.querySelectorAll('[data-action="add-catalog"]').find(n=>n.dataset.entryId===id);assert(b,entry.name);b.click();};choose();choose();act('close-dialog');
   const records=cur()[kind];assert.equal(records.length,kind==='inventory'?2:1);assert.equal(new Set(records.map(i=>i.id)).size,records.length);assert(records.every(i=>i.entryId===id));
  }
@@ -733,9 +733,39 @@ test('equipment catalog and owned-item editor stay compact and edit the correct 
 
 
 test('spell-level improvements follow the selected casting level rather than character level',()=>{
- storage.clear();const h0=boot(),entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Call order'),c=h0.context.CharacterState.normalizeCharacter({id:'call-order-levels',level:12,spells:[{id:'call',name:entry.name,entryId:JSON.stringify(['spells',entry.group,entry.name]),prepared:true}],spellSlots:[{level:2,current:1,max:1},{level:3,current:1,max:1}]});storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot();h.q('[data-tab="spells"]').click();const card=h.q('[data-spell-card="call"]');assert.equal(card.querySelector('[data-current-upcast]').textContent,'');h.set(card.querySelector('[data-spell-option]'),'manual:3');assert.match(card.querySelector('[data-current-upcast]').textContent,/3rd spell level/);assert.doesNotMatch(card.querySelector('[data-current-upcast]').textContent,/4th spell level/);
+ storage.clear();
+ const seed=boot(),entries=catalog.find(section=>section.key==='spells').entries;
+ const spells=['Call order','Thornmantle'].map(name=>({id:name,name,entryId:seed.context.CharacterCasting.spellId(entries.find(entry=>entry.name===name)),prepared:true}));
+ const c=seed.context.CharacterState.normalizeCharacter({id:'call-order-levels',level:12,spells,spellSlots:[{level:2,current:1,max:1},{level:3,current:1,max:1}]});
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const h=boot();h.q('[data-tab="spells"]').click();
+ const card=h.q('[data-spell-card="Call order"]');
+ assert.equal(card.querySelector('[data-current-upcast]').textContent,'');
+ h.set(card.querySelector('[data-spell-option]'),'manual:3');
+ assert.match(card.querySelector('[data-current-upcast]').textContent,/3rd spell level/);
+ assert.doesNotMatch(card.querySelector('[data-current-upcast]').textContent,/4th spell level/);
+ assert.equal(h.q('[data-spell-card="Thornmantle"]').querySelector('[data-current-upcast]'),null);
 });
 
+test('spell rule dialogs and selected upgrades show full named option rules',()=>{
+ storage.clear();
+ const fixture=structuredClone(catalog),seed=boot({catalog:fixture});
+ const entry=fixture.find(section=>section.key==='spells').entries.find(entry=>entry.name==='ward');
+ const entryId=seed.context.RuleIdentity.entryId('spells',entry);
+ const option={id:'hidden-option-id',name:'Radiant reach',ownDetails:'Printed first paragraph.\n\nPrinted second paragraph.',repeatLimit:1};
+ const profile={id:'hidden-list-id',entryId,name:entry.name,label:'Protective variations',intro:'Printed introductory rules.',kind:'cantrip',levels:[5],options:[option],automatic:[]};
+ entry.spellUpgrades={meta:{id:profile.id,name:profile.label,desc:profile.intro},items:[{id:option.id,name:option.name,desc:option.ownDetails}]};
+ const c=seed.context.CharacterState.normalizeCharacter({id:'named-upgrades',level:5,spells:[{id:'ward-use',name:entry.name,entryId,prepared:true}],build:{enabled:true,choices:{[profile.id]:[option.id]}}});
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const h=boot({catalog:fixture,metadata:{spellProgressions:[profile]}});
+ h.q('[data-tab="spells"]').click();
+ const card=h.q('[data-spell-card="ward-use"]');
+ assert.match(card.querySelector('.spell-progression').textContent,/Radiant reach.*Printed first paragraph\.\s+Printed second paragraph\./s);
+ card.closest('.list-card').querySelector('[data-action="read-rule"]').click();
+ const visible=h.q('#dialog-body').textContent;
+ assert.match(visible,/Protective variations.*Printed introductory rules.*Radiant reach.*Printed first paragraph\.\s+Printed second paragraph\./s);
+ assert.doesNotMatch(visible,/hidden-option-id|hidden-list-id/);
+});
 
 test('renamed class and feature labels appear in builder controls without changing saved choice IDs',()=>{
  storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
