@@ -30,14 +30,18 @@ class RecoveredMonsterTests(unittest.TestCase):
                          authored_monster_inventory(ROOT / 'data'))
         self.assertEqual({e['name'] for e in self.index['entries']}, set(self.recovered))
         self.assertEqual(len({e['id'] for e in self.index['entries']}), len(self.index['entries']))
-        embedded = {entry['details']['id'] for entry in self.monsters.values()
-                    if not entry['source'].startswith('monsters/')
-                    and 'source_recovery' in entry['details']}
+        by_id = {entry['entryId']: entry for entry in self.monsters.values()}
         for collection in self.index['collections']:
             archived = {entry['id'] for _, entry in archived_monster_records({collection['file']})
                         if 'source_recovery' in entry}
             expected = {entry['id'] for entry in self.index['entries'] if entry['file'] == collection['file']}
-            documented = archived | (embedded & expected)
+            # An originally spell-owned profile now resolves from that same spell source.
+            linked = {by_id[link['entryId']]['details']['id']
+                      for spell in self.catalog['spells']['entries']
+                      if spell['source'] == collection['file']
+                      for link in spell['details'].get('summons', [])
+                      if 'source_recovery' in by_id[link['entryId']]['details']}
+            documented = archived | (linked & expected)
             self.assertEqual(documented, expected)
             self.assertEqual(len(documented), collection['count'])
         for record in self.index['entries']:

@@ -1,6 +1,6 @@
 # Monsters and the statblock editor
 
-The manual contains 302 creature profiles: 284 standalone definitions in named family files and 18 statblocks inside their owning spells or reviews. Open `data/monsters/orcs.yaml`, `gnolls.yaml`, `goblins.yaml`, `dragons.yaml`, `undead.yaml` or the appropriate other family to edit a creature. You do not need to know which campaign or import supplied it.
+The manual keeps its creature profiles in canonical family files, including spell summons and pending-review creatures. Open `data/monsters/orcs.yaml`, `gnolls.yaml`, `goblins.yaml`, `dragons.yaml`, `undead.yaml` or the appropriate other family to edit a creature. You do not need to know which campaign or import supplied it.
 
 Each creature has one complete current definition. Original imports are reference evidence under `reference/monsters/`, outside published rules. The old shared `custom.yaml` replacement layer is retired. See [source organization](monster-organization.md) and [adding creatures](../data/monsters/README.md).
 
@@ -26,7 +26,7 @@ Open **Create monster** and choose its source family, then enter its rules and s
 
 For repository changes, select a source file in the collection tools and export or save its complete family YAML. Replace that file under `data/monsters/`, rebuild, and commit. Unchanged peers in the selected family are included; other family edits remain separate. File handles are tied to the selected source. Browser backup/export is a distinct recovery operation and is not another published creature collection.
 
-For a spell/review-owned creature, use **Export inline statblock**. The download identifies the owning source file and the existing creature mapping. Replace that `summons[].monster` mapping while retaining the rest of the owner file. This fragment is not a standalone monster collection and must not be added as another definition.
+Spell and pending-review creatures use the same complete family export. Keep the spell's `summon_links` reference and its spell-specific rules. Generic nonspell tooling may still export an inline fragment for a genuinely embedded nonspell record; current spell source does not use that form.
 
 Imports of family files exported by this editor merge into browser edits after validation. Hand-authored YAML is edited in the code editor; the browser importer accepts its own exported format and a limited ordinary YAML subset. A file cannot silently move an existing creature from another source. Invalid imports leave the prior changes intact. Source notes and original numerical evidence remain preserved when editing a creature.
 

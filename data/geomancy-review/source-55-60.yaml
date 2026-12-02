@@ -23,224 +23,85 @@ entries:
   source_notes: The source prints an instantaneous base duration and finite durations at higher levels. A Resilient
     Plant statblock accompanies the source spell; its converted monster option is separate.
   summon_label: Related monster option (converted)
-  summons:
-  - monster:
-      name: Resilient Plant
-      group: Tarta Homebrewery - Summons
-      encounter_theme: Forests & wilds
-      id: homebrewery-resilient-plant
-      meta: Huge plant, unaligned
-      size: Huge
-      type: plant
-      alignment: unaligned
-      cr: '0'
-      ac: 20 (natural armor)
-      hp: '200'
-      speed: 0 ft.
-      abilities:
-        str: '1'
-        dex: '1'
-        con: '22'
-        int: '1'
-        wis: '3'
-        cha: '1'
-      traits:
-      - name: Optional controlled companion
-        description: When an existing effect or the GM assigns it a controller, that effect or the GM sets
-          its duration, active limit and command rules. If command timing is not supplied, it shares the
-          controller's initiative, acts immediately afterward and receives a free verbal command on the
-          controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without
-          an assigned controller, it acts independently on its own turn. Its listed restrictions still apply.
-          Instructions grant no extra action, bonus action or reaction. This statblock grants no ability
-          to create or summon it.
-      - name: False Appearance
-        description: While the resilient plant remains motionless, it is indistinguishable from an ordinary,
-          inanimate plant.
-      - name: Regeneration
-        description: The resilient plant regains 10 hit points at the start of its turn if it has at least
-          1 hit point.
-      - name: Rooted barrier
-        description: It cannot move, take actions, bonus actions or reactions. It provides cover and blocks
-          passage according to its occupied space; it makes no attacks. It still has a turn for Regeneration.
-      - name: Controller-linked vitality (optional)
-        description: If an existing effect or the GM uses the source controller-linked variant, add its
-          assigned controller's spellcasting ability modifier to maximum and initial HP (minimum total 1).
-          Otherwise use the printed 200 HP.
-      actions:
-      - name: None
-        description: Cannot take actions. This is a stationary created plant, not a combat attacker.
-      source_ref: draft2.pdf / PDF page 59
-      original_5e:
-        name: Resilient Plant
-        page: 59
-        meta: Huge plant, unaligned
-        ac: 20 (natural armor)
-        hp: 200 (24d12 + 48 + spellcasting modifier)
-        speed: 0 ft.
-        abilities:
-          str: '1'
-          dex: '1'
-          con: '22'
-          int: '1'
-          wis: '3'
-          cha: '1'
-        damage_resistances: bludgeoning, piercing and slashing from magical attacks
-        damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
-        condition_immunities: blinded, deafened, exhaustion, frightened, paralyzed, petrified, poisoned,
-          unconscious
-        senses: blindsight 30 ft. (blind beyond this radius), passive Perception 6
-        languages: —
-        cr: '0'
-        xp: '10'
-        traits:
-        - name: False Appearance
-          description: While the resilient plant remains motionless, it is indistinguishable from an ordinary,
-            inanimate plant.
-        - name: Regeneration
-          description: The resilient plant regains 10 hit points at the start of its turn if it has at least
-            1 hit point.
-        actions:
-        - name: None
-          description: The resilient plant cannot take actions or move. It serves purely as a barrier or
-            cover.
-        notes: The resilient plant is stationary and cannot move from the spot it was grown. It follows
-          the commands of the spellcaster who grew it, providing cover and blocking passage as directed.
-      conversion_notes:
-      - Converted from the user's Homebrewery export draft2.pdf. Original stat fields and ability text are
-        preserved below. Numerical source HP, AC, attack bonuses and damage expressions remain fixed monster
-        values unless explicitly controller-scaled.
-      - Use the current Dexterity-derived Block pool and check. Natural armor grants no equipment training
-        or extra Block. Ordinary attack Block DC is attack bonus plus 8. Damage and on-strike riders require
-        an unblocked strike; saving-throw-only and automatic effects cannot be Blocked.
-      - Published as a separate optional monster, not a new spell or class feature. Original creation text
-        is archived only as source context. When used as a controlled companion, an existing effect or the
-        GM supplies its duration, active limit and control rules; this statblock grants no casting or creation
-        ability. Independent creatures act normally.
-      - The source printed 200 HP and also added an undefined spellcasting modifier in its dice expression.
-        Use 200 HP independently; the optional controller-linked variant adds an assigned controller's spellcasting
-        modifier once (minimum total 1). The inconsistent original dice expression is archived, not used
-        to reroll HP.
-      - The stationary/actionless restriction takes precedence over optional companion command timing. Cover
-        and passage blocking are fixed by placement; commanding it does not allow movement.
-      - Any duration is set by an existing effect or the GM. Source CR 0 and XP are preserved even though
-        this is exceptionally resilient stationary cover.
-      block: 0 pool / -5 check
-      damage_resistances: bludgeoning, piercing and slashing from magical attacks
-      damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
-      senses: blindsight 30 ft. (blind beyond this radius), passive Perception 6
-      languages: —
-      xp: '10'
-      condition_immunities: Blinded; Deafened; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified;
-        Poisoned; Unconscious
+  summon_links:
+  - homebrewery-resilient-plant
   review:
     status: draft
-    decision: Reincorporate the completed author final-answer into one pending review draft. Its mechanics
-      are retained, and Mystic 5 is offered only as a provisional classification for V. to approve. This
-      remains outside the normal spell lists.
+    decision: Reincorporate the completed author final-answer into one pending review draft. Its mechanics are
+      retained, and Mystic 5 is offered only as a provisional classification for V. to approve. This remains
+      outside the normal spell lists.
     conversion:
       name: Bloomguard
       magic_class: Mystic
       level: '5'
       casting: 1 action
-      components: A staff, wand, polearm, or stick used as the focus, and dirt, soil, or mud containing
-        a fungal or floral strain or microbe
+      components: A staff, wand, polearm, or stick used as the focus, and dirt, soil, or mud containing a fungal
+        or floral strain or microbe
       range: Touch to initiate; further directing distance awaits an author ruling
       duration: Up to 3d4 rounds of growth; 8 hours before deterioration begins
-      effect: 'As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud.
-        A fungal or floral strain or microbe in that substrate mutates into a rapidly growing large organism.
-        Its growth, size and direction can be directed by you so long as you maintain the same focus tool
-        used to cast the spell.
+      effect: |-
+        As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud. A fungal or floral strain or microbe in that substrate mutates into a rapidly growing large organism. Its growth, size and direction can be directed by you so long as you maintain the same focus tool used to cast the spell.
 
+        The organism grows for up to 3d4 rounds. Each round it grows, you can use an action to direct the new growth, allowing up to a 5-foot cube of mass to grow in an area of your choice. You may also attempt to direct growth as a bonus action by succeeding on a DC 17 Arcana or Nature check. The relationship between that bonus-action attempt and the round's volume limit is an open author question below.
 
-        The organism grows for up to 3d4 rounds. Each round it grows, you can use an action to direct the
-        new growth, allowing up to a 5-foot cube of mass to grow in an area of your choice. You may also
-        attempt to direct growth as a bonus action by succeeding on a DC 17 Arcana or Nature check. The
-        relationship between that bonus-action attempt and the round''s volume limit is an open author question
-        below.
+        You may sacrifice one rest die to force a 5-foot area of the organism into a shape or function. Specific functions and any statistics they need remain subject to an author ruling. If you are preoccupied and do not direct its growth, the GM decides how it grows.
 
+        If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.
 
-        You may sacrifice one rest die to force a 5-foot area of the organism into a shape or function.
-        Specific functions and any statistics they need remain subject to an author ruling. If you are preoccupied
-        and do not direct its growth, the GM decides how it grows.
+        The organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth, becoming frail and rapidly mutating. This does not specify immediate disappearance or death at the eight-hour mark; its subsequent decline awaits an author ruling.
 
-
-        The organism has the following statistics:
-
-
-        * HP: 200.
-
-        * AC: 0.
-
-        * It cannot block and automatically fails all saves.
-
-        * It has resistance to all nonmagical damage.
-
-        * Regeneration: 20.
-
-        * If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1
-        rounds.
-
-
-        The organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth,
-        becoming frail and rapidly mutating. This does not specify immediate disappearance or death at the
-        eight-hour mark; its subsequent decline awaits an author ruling.
-
-
-        Its magically altered nature is closer to algae or lichen, while its macroscopic appearance adapts
-        into a strange tree, mushroom, or sponge-like structure.'
+        Its magically altered nature is closer to algae or lichen, while its macroscopic appearance adapts into a strange tree, mushroom, or sponge-like structure.
       design_notes: 'Awaiting V.''s approval. Mystic 5 is a provisional classification, not an author-approved
         magic class or level: the spell develops an existing organism from natural substrate, and the gradual
         growth is narrower than the current Mystic 6 Power word: Grow, while its authored 200 HP, regeneration
-        20, broad nonmagical resistance and eight-hour stable period justify a high slot. The action, focus
-        choices, natural substrate, 3d4 rounds, 5-foot-cube direction, DC 17 bonus-action check, rest-die
-        shaping, GM-directed unattended growth, defensive statistics, reconnection delay and post-eight-hour
-        decline come from the completed final-answer. This draft does not select missing segment-HP, regeneration-timing,
-        function-statistics or reconnection rules; those are listed as author questions. No upcast progression
-        or concentration requirement was supplied by the author, so none is proposed here.'
+        20, broad nonmagical resistance and eight-hour stable period justify a high slot. The action, focus choices,
+        natural substrate, 3d4 rounds, 5-foot-cube direction, DC 17 bonus-action check, rest-die shaping, GM-directed
+        unattended growth, defensive statistics, reconnection delay and post-eight-hour decline come from the
+        completed final-answer. This draft does not select missing segment-HP, regeneration-timing, function-statistics
+        or reconnection rules; those are listed as author questions. No upcast progression or concentration requirement
+        was supplied by the author, so none is proposed here.'
     related_spells:
     - name: 'Power word: Grow'
       group: Mystic spells
-      notes: Existing Mystic 6 grows a tree, growth or bush into useful structures within a 60-foot radius.
-        Bloomguard instead starts from a microbe or strain and grows by directed rounds, with authored resilience
-        and reconnection mechanics.
+      notes: Existing Mystic 6 grows a tree, growth or bush into useful structures within a 60-foot radius. Bloomguard
+        instead starts from a microbe or strain and grows by directed rounds, with authored resilience and reconnection
+        mechanics.
     - name: Druidic staff
       group: Mystic spells
-      notes: Existing Mystic 2 staff enchantment has a charged Earthwork option. Bloomguard uses its own
-        focus and organism rather than granting or altering those staff charges.
+      notes: Existing Mystic 2 staff enchantment has a charged Earthwork option. Bloomguard uses its own focus
+        and organism rather than granting or altering those staff charges.
     questions:
-    - Approve or replace the provisional Mystic 5 classification. The author has not yet assigned a magic
-      class or spell level.
-    - Does a successful bonus-action DC 17 Arcana or Nature check add another 5-foot cube that round, or
-      replace/direct the same round's growth? What happens to that direction on a failed check?
-    - When does the 3d4-round growth period begin, what initial size does the organism have, and how does
-      attempted growth interact with occupied spaces or obstacles? No attack, damage, restraint, forced-movement
-      or load-bearing statistics are specified.
-    - What counts as maintaining the original focus tool, what is the control distance, and can the caster
-      resume directing growth after becoming preoccupied or losing the tool?
-    - Is the 200 HP one pool for the entire organism or a pool for each segment? When does regeneration
-      20 occur, and can any regeneration or reconnection happen after the organism reaches 0 HP?
+    - Approve or replace the provisional Mystic 5 classification. The author has not yet assigned a magic class
+      or spell level.
+    - Does a successful bonus-action DC 17 Arcana or Nature check add another 5-foot cube that round, or replace/direct
+      the same round's growth? What happens to that direction on a failed check?
+    - When does the 3d4-round growth period begin, what initial size does the organism have, and how does attempted
+      growth interact with occupied spaces or obstacles? No attack, damage, restraint, forced-movement or load-bearing
+      statistics are specified.
+    - What counts as maintaining the original focus tool, what is the control distance, and can the caster resume
+      directing growth after becoming preoccupied or losing the tool?
+    - Is the 200 HP one pool for the entire organism or a pool for each segment? When does regeneration 20 occur,
+      and can any regeneration or reconnection happen after the organism reaches 0 HP?
     - For segment reconnection, what surviving material must remain, what gaps can be bridged, does regrowth
-      add volume after the initial growth period, and is reconnection guaranteed or only attempted after
-      1d3+1 rounds?
-    - What shapes and functions may a sacrificed rest die create in a 5-foot area? Specify any costs in
-      actions and any statistics needed for moving, attacking, restraining, supporting loads or providing
-      cover rather than importing a creature template.
-    - After eight hours, how quickly does the organism become frail or mutate, which statistics change,
-      and when does it finally die or collapse?
+      add volume after the initial growth period, and is reconnection guaranteed or only attempted after 1d3+1
+      rounds?
+    - What shapes and functions may a sacrificed rest die create in a 5-foot area? Specify any costs in actions
+      and any statistics needed for moving, attacking, restraining, supporting loads or providing cover rather
+      than importing a creature template.
+    - After eight hours, how quickly does the organism become frail or mutate, which statistics change, and when
+      does it finally die or collapse?
     review: reevaluate final-answer now that it is fixed.
-    final-answer: "As an action, using a staff, wand, polearm, or stick, tap a piece of dirt, soil, or mud,\
-      \ forcing a fungal or floral strain or microbe to mutate into a rapidly growing large organism. Its\
-      \ growth, size, and direction can be directed by the caster so long as they maintain the focus tool(staff,\
-      \ wand, polearm, or stick) used for this spell.\n  The plant grows up to 3d4 rounds. \n  Each round\
-      \ plant grows, the caster can use an action to direct the new plant, allowing it to grow up to a 5ft\
-      \ cube worth of mass in an area of the casters choice.\n  The caster may attempt a bonus action to\
-      \ also do it but that should be a DC 17 arcana or nature check.\n  The caster may sacrifice a rest\
-      \ dice to force a 5ft area of the plant into a shape or function.\n  If the caster is preoccupied\
-      \ and does not direct the plants growth, the GM decides (Subject to GM.)\n  The plant has 200HP, AC\
-      \ 0, cannot block, fails all saves, but has resistance to all non-magical damage, regeneration 20,\
-      \ and if a a segment of it is destroyed, it will attempt to regrow and reconnect with itself within\
-      \ 1d3+1 rounds.\n  The plant lasts up to 8 hours, after which it begins to suffer the adverse effects\
-      \ of its accelerated growth, becoming frail and rapidly mutating.\n  Technically, due to its magically\
-      \ altered nature, it is closer to an algae or lychen, though its exact appearance and shape will adapt\
-      \ to the macroscopic world, resembling a weird tree, mushroom, or sponge-like structure.\n\nPlease\
-      \ attempt to reincorporate this into a new spell."
+    final-answer: "As an action, using a staff, wand, polearm, or stick, tap a piece of dirt, soil, or mud, forcing\
+      \ a fungal or floral strain or microbe to mutate into a rapidly growing large organism. Its growth, size,\
+      \ and direction can be directed by the caster so long as they maintain the focus tool(staff, wand, polearm,\
+      \ or stick) used for this spell.\n  The plant grows up to 3d4 rounds. \n  Each round plant grows, the caster\
+      \ can use an action to direct the new plant, allowing it to grow up to a 5ft cube worth of mass in an area\
+      \ of the casters choice.\n  The caster may attempt a bonus action to also do it but that should be a DC\
+      \ 17 arcana or nature check.\n  The caster may sacrifice a rest dice to force a 5ft area of the plant into\
+      \ a shape or function.\n  If the caster is preoccupied and does not direct the plants growth, the GM decides\
+      \ (Subject to GM.)\n  If a a segment of the plant is destroyed, it will attempt to regrow and reconnect\
+      \ with itself within 1d3+1 rounds.\n  The plant lasts up to 8 hours, after which it begins to suffer the\
+      \ adverse effects of its accelerated growth, becoming frail and rapidly mutating.\n  Technically, due to\
+      \ its magically altered nature, it is closer to an algae or lychen, though its exact appearance and shape\
+      \ will adapt to the macroscopic world, resembling a weird tree, mushroom, or sponge-like structure.\n\n\
+      Please attempt to reincorporate this into a new spell."

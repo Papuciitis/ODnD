@@ -32,6 +32,14 @@ class MonsterCompletionTests(unittest.TestCase):
             for key in completion['original_missing_fields']:
                 self.assertTrue(entry.pop(key), (name,key))
                 self.assertTrue(any(key in donor['fields'] and donor['source'] and donor['link'] for donor in completion['donors']))
+            printed_profiles = {'raised undead': 'Create undead', 'undead warrior': 'Create undead warrior'}
+            if name in printed_profiles:
+                # Only the one newly relocated profile is outside the frozen original hash.
+                entry['traits'] = list(entry['traits'])
+                profile = entry['traits'].pop()
+                self.assertEqual(profile['name'], 'Statistics when created by ' + printed_profiles[name])
+                self.assertTrue(profile['description'].startswith('When created by ' + printed_profiles[name] + ','))
+                self.assertIn('HP:', profile['description'])
             actual=hashlib.sha256(json.dumps(entry,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
             self.assertEqual(actual,expected,name)
 
@@ -54,8 +62,16 @@ class MonsterCompletionTests(unittest.TestCase):
         self.assertNotIn('Consume Life',str(wisp['actions']))
         spell=yaml.safe_load((ROOT/'data/draft-spells/lvl-1-arcane-spells.yaml').read_text(encoding='utf-8'))
         donor=next(entry for entry in spell['entries'] if entry['name']=='Conjure minor wisp')
-        for fragment in ['25 feet','60 feet','1d12 minutes','1d6 rounds','HP of 4','automatically fails all saves']:
+        for fragment in ['25 feet','60 feet','1d12 minutes','1d6 rounds']:
             self.assertIn(fragment,donor['effect'])
+        profiles = {entry['id']: entry for _, entry in authored_monster_records(ROOT/'data') if 'id' in entry}
+        self.assertEqual(len(donor['summon_links']), 1)
+        profile = profiles[donor['summon_links'][0]]
+        self.assertEqual(profile['name'], 'Minor wisp')
+        self.assertEqual(profile['hp'], 4)
+        self.assertEqual(profile['saving_throws'], 'Automatically fails all saves.')
+        for fragment in ['HP of 4', 'automatically fails all saves']:
+            self.assertIn(fragment, profile['source_original']['statistics'])
         self.assertIn('Conjure minor wisp',str(wisp['source_completion']))
         self.assertIn('17060-will-o-wisp',str(wisp['source_completion']))
 

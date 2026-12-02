@@ -27,13 +27,14 @@ entries:
   components: verbal, somatic
   duration: 1 hour
   range: Object within 10 ft
-  effect: As an action, animate a wand, tool or tool-set, or weapon to come to life for 1 hour. It has
-    18 AC, 10 HP, no block, +1 to all saves, and a +2 item (prof) bonus. It can be told to patrol, guard,
-    capture, subdue, attack, retain, obstruct or intercept, or to halt, and it can do so within a range
-    of 500 ft of its creation, or to fulfill its function if it is a tool (subject to the GM). If the
+  effect: As an action, animate a wand, tool or tool-set, or weapon to come to life for 1 hour. It can be told
+    to patrol, guard, capture, subdue, attack, retain, obstruct or intercept, or to halt, and it can do so within
+    a range of 500 ft of its creation, or to fulfill its function if it is a tool (subject to the GM). If the
     enchanted object exits this range, it is dispelled.
   higher_levels: At 5th level the duration is permanent, until the item exits the range. Per level above
     4th, +1 to AC, saves, and item bonus.
+  summon_links:
+  - summon_animated_item
 - name: Arcane enervation
   id: arcane_enervation
   group: arcane
@@ -372,54 +373,10 @@ entries:
     You can choose to lose 1d4 health to upgrade the range and radius by 5 ft. You can do so a number of times up to your casting bonus.
 
     The shambling undead is commanded upon creation, and those that know this spell can command shambling undead as an action. The caster takes precedence.
-  Shambling undead: |-
-    Type: Medium, Elemental, Undead 4
 
-    Base stats:
-    HP: 1d12 + casting bonus
-    BLOCK: -
-    AC: 10
-    All saves, all skills +0
-
-    Move speed 20 ft, undead immunities and resistances, keen scent, no skills
-
-    Cannibalism - Can eat a corpse to restore 1d8 HP and extend its lifetime by 1 day.
-
-    Attacks:
-
-    * Melee claw attack +4 - 1d6 + 3 piercing damage, DC 15 to block. grapple if not blocked.
-    * Bite grappled target +6 - 1d6 + 3 piercing, DC 16 to block, inflicts bleed if not blocked.
-  summons:
-  - monster:
-      name: shambling undead
-      group: Workbook reference creatures
-      encounter_theme: Tombs & restless dead
-      meta: medium undead, humanoid
-      cr: '2'
-      ac: '10'
-      block: '-'
-      hp: 2d6
-      speed: 20ft
-      abilities:
-        str: '10'
-        dex: '10'
-        con: '10'
-        int: '6'
-        wis: '6'
-        cha: '6'
-      traits:
-      - name: Traits
-        description: undead immunities, keen scent, piercing damage resistance
-      properties: 'Cannibalism: Can consume a corpse to extend lifetime by 1 day and restore 1d8 health.|
-        Unnatural life: When reaching 0HP while receiving less than 12 damage, the undead has a 1 in 4 chance
-        to remain at 3HP.'
-      actions:
-      - name: Claw +1
-        description: 1d6 slashing, deadly, lethal.
-      notes:
-      - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-        where they differ.
-      source_ref: dnd spreadsheet.xlsx / creatures!A8:P8
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take
-      priority where they differ.
+    Eating a corpse extends the shambling undead's lifetime by 1 day.
+  summon_links:
+  - monster: shambling undead
+    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M98

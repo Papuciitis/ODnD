@@ -956,3 +956,135 @@ entries:
   - >-
     Printed source HP, AC, attacks, speeds and saves are retained except for the explicitly identified existing-rule
     replacements. Source CR is an encounter reference, not a new balance assessment.
+
+- name: Resilient Plant
+  group: Tarta Homebrewery - Summons
+  encounter_theme: Forests & wilds
+  id: homebrewery-resilient-plant
+  meta: Huge plant, unaligned
+  size: Huge
+  type: plant
+  alignment: unaligned
+  cr: '0'
+  ac: 20 (natural armor)
+  hp: '200'
+  speed: 0 ft.
+  abilities:
+    str: '1'
+    dex: '1'
+    con: '22'
+    int: '1'
+    wis: '3'
+    cha: '1'
+  traits:
+  - name: Optional controlled companion
+    description: When an existing effect or the GM assigns it a controller, that effect or the GM sets its
+      duration, active limit and command rules. If command timing is not supplied, it shares the controller's
+      initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without
+      a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts
+      independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action,
+      bonus action or reaction. This statblock grants no ability to create or summon it.
+  - name: False Appearance
+    description: While the resilient plant remains motionless, it is indistinguishable from an ordinary, inanimate
+      plant.
+  - name: Regeneration
+    description: The resilient plant regains 10 hit points at the start of its turn if it has at least 1 hit
+      point.
+  - name: Rooted barrier
+    description: It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage
+      according to its occupied space; it makes no attacks. It still has a turn for Regeneration.
+  - name: Controller-linked vitality (optional)
+    description: If an existing effect or the GM uses the source controller-linked variant, add its assigned
+      controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use
+      the printed 200 HP.
+  - name: Statistics when created by Bloomguard
+    description: |-
+      For Bloomguard's pending draft, use these author-supplied statistics instead of differing converted-reference defaults.
+
+      The organism has the following statistics:
+
+      * HP: 200.
+      * AC: 0.
+      * It cannot block and automatically fails all saves.
+      * It has resistance to all nonmagical damage.
+      * Regeneration: 20.
+      * If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.
+  actions:
+  - name: None
+    description: Cannot take actions. This is a stationary created plant, not a combat attacker.
+  source_ref: draft2.pdf / PDF page 59
+  original_5e:
+    name: Resilient Plant
+    page: 59
+    meta: Huge plant, unaligned
+    ac: 20 (natural armor)
+    hp: 200 (24d12 + 48 + spellcasting modifier)
+    speed: 0 ft.
+    abilities:
+      str: '1'
+      dex: '1'
+      con: '22'
+      int: '1'
+      wis: '3'
+      cha: '1'
+    damage_resistances: bludgeoning, piercing and slashing from magical attacks
+    damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
+    condition_immunities: blinded, deafened, exhaustion, frightened, paralyzed, petrified, poisoned, unconscious
+    senses: blindsight 30 ft. (blind beyond this radius), passive Perception 6
+    languages: —
+    cr: '0'
+    xp: '10'
+    traits:
+    - name: False Appearance
+      description: While the resilient plant remains motionless, it is indistinguishable from an ordinary,
+        inanimate plant.
+    - name: Regeneration
+      description: The resilient plant regains 10 hit points at the start of its turn if it has at least 1
+        hit point.
+    actions:
+    - name: None
+      description: The resilient plant cannot take actions or move. It serves purely as a barrier or cover.
+    notes: The resilient plant is stationary and cannot move from the spot it was grown. It follows the commands
+      of the spellcaster who grew it, providing cover and blocking passage as directed.
+  conversion_notes:
+  - Converted from the user's Homebrewery export draft2.pdf. Original stat fields and ability text are preserved
+    below. Numerical source HP, AC, attack bonuses and damage expressions remain fixed monster values unless
+    explicitly controller-scaled.
+  - Use the current Dexterity-derived Block pool and check. Natural armor grants no equipment training or extra
+    Block. Ordinary attack Block DC is attack bonus plus 8. Damage and on-strike riders require an unblocked
+    strike; saving-throw-only and automatic effects cannot be Blocked.
+  - Published as a separate optional monster, not a new spell or class feature. Original creation text is archived
+    only as source context. When used as a controlled companion, an existing effect or the GM supplies its
+    duration, active limit and control rules; this statblock grants no casting or creation ability. Independent
+    creatures act normally.
+  - The source printed 200 HP and also added an undefined spellcasting modifier in its dice expression. Use
+    200 HP independently; the optional controller-linked variant adds an assigned controller's spellcasting
+    modifier once (minimum total 1). The inconsistent original dice expression is archived, not used to reroll
+    HP.
+  - The stationary/actionless restriction takes precedence over optional companion command timing. Cover and
+    passage blocking are fixed by placement; commanding it does not allow movement.
+  - Any duration is set by an existing effect or the GM. Source CR 0 and XP are preserved even though this
+    is exceptionally resilient stationary cover.
+  block: 0 pool / -5 check
+  damage_resistances: bludgeoning, piercing and slashing from magical attacks
+  damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
+  senses: blindsight 30 ft. (blind beyond this radius), passive Perception 6
+  languages: —
+  xp: '10'
+  condition_immunities: Blinded; Deafened; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified; Poisoned;
+    Unconscious
+  source_bloomguard_author_answer: "As an action, using a staff, wand, polearm, or stick, tap a piece of dirt,\
+    \ soil, or mud, forcing a fungal or floral strain or microbe to mutate into a rapidly growing large organism.\
+    \ Its growth, size, and direction can be directed by the caster so long as they maintain the focus tool(staff,\
+    \ wand, polearm, or stick) used for this spell.\n  The plant grows up to 3d4 rounds. \n  Each round plant\
+    \ grows, the caster can use an action to direct the new plant, allowing it to grow up to a 5ft cube worth\
+    \ of mass in an area of the casters choice.\n  The caster may attempt a bonus action to also do it but\
+    \ that should be a DC 17 arcana or nature check.\n  The caster may sacrifice a rest dice to force a 5ft\
+    \ area of the plant into a shape or function.\n  If the caster is preoccupied and does not direct the plants\
+    \ growth, the GM decides (Subject to GM.)\n  The plant has 200HP, AC 0, cannot block, fails all saves,\
+    \ but has resistance to all non-magical damage, regeneration 20, and if a a segment of it is destroyed,\
+    \ it will attempt to regrow and reconnect with itself within 1d3+1 rounds.\n  The plant lasts up to 8 hours,\
+    \ after which it begins to suffer the adverse effects of its accelerated growth, becoming frail and rapidly\
+    \ mutating.\n  Technically, due to its magically altered nature, it is closer to an algae or lychen, though\
+    \ its exact appearance and shape will adapt to the macroscopic world, resembling a weird tree, mushroom,\
+    \ or sponge-like structure.\n\nPlease attempt to reincorporate this into a new spell."

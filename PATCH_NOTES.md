@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-02 - Canonical creatures and spell summon links
+
+- Spell and pending-review creatures now live in their monster-family YAMLs. Every current spell creature reference uses `summon_links`; labels and notes remain attached to their links.
+- Moved base creature statblocks out of spell effects and helper fields, preserving commands, costs, selection, material changes and upcasting in the spell. Existing converted reference values and exact printed spell profiles remain clearly distinguished on the creature. Partial source profiles keep missing statistics unspecified.
+- Kept the Geochemical Golem's twelve material choices and clickable builder. Original creature evidence is with the canonical monster; original spell and material references remain in the pending review.
+- Incorporated V's Palm of force commit, including its Smite and upcast-text changes, without rewriting those rules.
+- Validation: the build succeeds; all 455 Python tests and 867 JavaScript tests pass. Independent review and complete content comparisons are clear. Chrome verified canonical creature links, printed profiles, Palm of force, the Golem's twelve choices/four-choice cap, complete family exports and mobile layout with zero page errors. Character automation metadata is unchanged.
+
 ## 2026-12-02 - Self-contained spell YAML
 
 - Converted all 473 active spells to V's format: short IDs, separate tradition and level, tag lists, and named upgrade lists with their complete rules. Spell-specific creatures remain inside their owning spells. The four general magic articles and pending reviews retain their existing content.

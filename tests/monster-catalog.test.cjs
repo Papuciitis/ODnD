@@ -55,14 +55,10 @@ test('the built monster manual includes every supplied creature and the editor c
   }
   editor.apply(section);
   const families=editor.sourceChoices(section);
-  assert.equal(families.flatMap(source=>editor.sourceCollection(section,source).entries).length,284);
+  assert.equal(families.flatMap(source=>editor.sourceCollection(section,source).entries).length,authored.length);
   const embedded=section.entries.filter(entry=>!families.includes(entry.source));
-  assert.equal(embedded.length,18);
-  for(const entry of embedded){
-    const fragment=editor.inlineFragment(entry);
-    assert(fragment.includes('data/'+entry.source));
-    assert.deepEqual(plain(editor.parseYaml(fragment)),plain(entry.sourceRecord??{name:entry.name,group:entry.group,...entry.details}));
-  }
+  assert.equal(embedded.length,0);
+  assert(section.entries.every(entry=>/^monsters\/.+\.ya?ml$/.test(entry.source)));
   assert.equal(new Set(section.entries.map(entry => entry.name.toLowerCase())).size, section.entries.length);
 });
 
@@ -84,7 +80,7 @@ test('a renamed ID-less Adult Steel Dragon imports back into the published catal
   const exported=editor.stringifyYaml(editor.sourceCollection(section,dragon.source));
   const freshEditor=bootEditor(),fresh=plain(compiled);freshEditor.apply(fresh);
   freshEditor.importCollection(freshEditor.parseYaml(exported),fresh,dragon.source);
-  assert.equal(fresh.entries.length,302);
+  assert.equal(fresh.entries.length,compiled.entries.length);
   const renamed=fresh.entries.find(entry=>entry.name==='Adult Mercury Dragon');
   assert.equal(renamed.source,dragon.source);
   assert.equal(renamed.details.id,undefined);

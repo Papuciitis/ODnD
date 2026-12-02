@@ -479,13 +479,10 @@ entries:
   casting: special
   components: verbal, somatic
   range: 20 feet.
-  effect: As an action, conjure a poisoned spiderling within range. A poisoned spiderling is tiny, has
-    a move speed of 30, spiderclimb, 13 AC, 1HP, and a +1 1d3 piercing damage bite attack that cannot
-    be blocked. A spiderling automatically fails saves, is frail, acts after your turn, and has no check
-    bonuses, ignores difficult terrain, and is immune to poison damage. Spiderlings understand simple
-    commands you give them. You can cause any number of spiderlings to explode as a bonus action or reaction,
-    dealing 1d4 + your casting modifier poison damage to all adjacent creatures. A poisoned spiderling
-    decays and withers after 10 rounds. Two spiderlings can occupy one tile.
+  effect: As an action, conjure a poisoned spiderling within range. A spiderling acts after your turn and understands
+    simple commands you give it. You can cause any number of spiderlings to explode as a bonus action or reaction,
+    dealing 1d4 + your casting modifier poison damage to all adjacent creatures. A poisoned spiderling decays
+    and withers after 10 rounds.
   upgrades:
     meta:
       name: Upgrades
@@ -524,3 +521,5 @@ entries:
         desc: Choose another spell, cantrip, or class ability you know. It creates a spiderling for every
           creature slain by it. Once chosen it cannot be changed.
         type: solo
+  summon_links:
+  - summon_poisoned_spiderling

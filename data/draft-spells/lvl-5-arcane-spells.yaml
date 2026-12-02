@@ -347,11 +347,6 @@ entries:
 
     The siege mechanism is transformed into a large (2x2 tile) legged platform that retains the siege engines original attack, and provides ammunition, reloads and winds up or charges, and manifests fuel, while powered if necessary. It can be piloted by the caster, or by a creature that succeeds a DC 25 arcana check, and has the following properties:
 
-    * Has construct immunities and is resistant to physical damage.
-    * HP 200, AC [ casters AC - 5 ], 8 block, block bonus of [ arcana bonus +1 ]
-    * CON +10, STR +10, automatically fails dex saves. Immune to mental saves.
-    * Has a +15 athletics bonus.
-    * Movement speed of 40 ft.
     * Pilot has partial cover and advantage on physical saves while in the siege golem.
     * Pilot can spend any action to make the golem perform it instead.
 
@@ -365,6 +360,8 @@ entries:
     * Shielded aura - You can sacrifice a magical artifact (A wand, soulgem, black page) to grant the golem charges equal to the quality or quantity of charges in the item (min 1. max 6.) Can spend 1 charge as a reaction to grant all creatures within 10 ft +5 to saves and 1d10 temporary health for 1 turn (for only the turn which the reaction interrupted)
 
     After the spell's duration, it becomes inert and inoperable except by arcane means.
+  summon_links:
+  - summon_siege_golem
 - name: Shadow apparition
   id: arcane_shadow_apparition
   group: arcane
@@ -375,35 +372,19 @@ entries:
   duration: 1 minute.
   range: 10 ft
   effect: |-
-    As a full round action, summon an arcane ethereal apparition. The apparition can be ordered to act by the caster, and may choose to do as it pleases when it kills a creature. It has the following stats. A shadow apparition consumes the lifeforce of its surroundings and rapidly decays otherwise.
+    As a full round action, summon an arcane ethereal apparition. The apparition can be ordered to act by the caster, and may choose to do as it pleases when it kills a creature. A shadow apparition consumes the lifeforce of its surroundings and rapidly decays otherwise.
 
     Shadow apparitions consume magic and light and are native to the outer dark. Their specific arcane signature means that invoking them is surprisingly easy.
-  Shadow apparition stat block: |-
-    Type: Medium, Elemental, Undead
-
-    Base stats:
-    HP: 6d10 + casting bonus
-    BLOCK: +7 / 3
-    AC: 20
-    All saves +5.
-
-    Move speed 100, immune to non-magical attacks. Takes 1d6 damage when exposed to sunlight or intense light. Vulnerable to radiant damage.
-
-    Shadowwalk - Can move between two points within 400 ft that are in darkness as a move action.
 
     Feed - Slaying a small or larger creature expends the spell's duration by 1d10 rounds.
 
-    Skills: +10 to stealth.
+    Using Consume power extends the duration of the spell by 1 round.
 
-    Attacks:
+    Using Consume light increases the spell's duration by 1d12 rounds.
 
-    * 2 Claws +6 - 2d8 + 5 slashing + 2d8 psychic.
-    * Haunt - Target within 10 ft must make a con or wisdom save. On a failure, they are blinded and afraid for 1d4 rounds.
-    * Curse - Target within 30 ft must make an intelligence save. On a failure, any time they cast a spell or cantrip, they take 1d10 psychic damage, and the shadow apparition can blink to a tile adjacent to the creature as a reaction.
-    * Consume power -As a bonus action, mute a magical item within 15 ft for 1d4 rounds. Extends the duration of the spell by 1 round.
-    * Consume light - Target fire, light, engine, or energy crystal is extinguished, and the shadow apparition heals 2d10 HP, and the spell's duration is increased by 1d12 rounds.
-    * Possess - Target item or object is possessed for 1d4 rounds, pausing the duration of the spell and becoming hidden and untargetable for the duration.
-    * Shriek - Deal 4d8 +3 sonic damage to creatures within 30 ft and force them to make a constitution save. On a success, the damage is halved. On a failure, creature are deafened, distracted, and shaken for 1d3 rounds.
+    Possess pauses the duration of the spell for its 1d4-round possession.
+  summon_links:
+  - summon_shadow_apparition
 - name: Skeletal servant
   id: arcane_skeletal_servant
   group: arcane
@@ -417,27 +398,8 @@ entries:
     As a full-round action, enchant a humanoid skeleton, summoning arcane equipment for it and making it become a skeletal servant of your choice. It obeys your commands. A skeletal servant can be psychically messaged at will by the caster. A caster may dismiss a skeletal servant from their service, in which case the caster is treated as neutral by the servant.
 
     A skeletal servant must make a 1d20 roll when exposed to the dawn or the full moon. On a 20, they may choose to become dispelled (subject to the GM).
-  Skeletal servant stat block: |-
-    Type: Medium, Undead
 
-    Base stats:
-    HP: 5d12 +20
-    BLOCK: +5 / 2
-    AC: 16
-    All saves +4
-
-    Move speed 30 ft, physical damage resistance, undead resistances and immunities.
-
-    Reconstitution 1d4: When destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore 1 block.
-
-    Skills: +4 to arcana, religion, and perception.
-
-    Feat: A skeletal servant starts with 1 feat of the caster's choice (ability scores treated as 16 baseline)
-
-    Attacks:
-
-    * +4 baseline to weapon attacks and damage.
-    * Has 2 attacks.
+    A skeletal servant starts with 1 feat of the caster's choice (ability scores treated as 16 baseline).
 
     Skeletal servant type - Choose a type when created:
 
@@ -447,44 +409,10 @@ entries:
     * Skeletal assassin - Gains two light skeletal weapons of choice that it is proficient with. Gains a +4 bonus to stealth, has +10 movement speed, and has crit range increased by 1.
     * Skeletal swordsman - Gains an arcane martial medium or heavy blade that it is proficient with. Gains 1 block at the start of combat and has a +1 to block checks. +3d12 max HP
     * Skeletal priest - Conjures a horn that the skeletal servant can use as an action to either deal 1d12 psychic damage to a creature within 40 ft, or grant an ally within 40 ft 1d12 temporary health, or heal an undead within range for 1d12 health. Grant it a cantrip that you can cast. It has a +3 as the casting modifier.
-  summons:
-  - monster:
-      name: skeleton servant
-      group: Workbook reference creatures
-      encounter_theme: Tombs & restless dead
-      meta: medium undead, humanoid
-      cr: '4'
-      ac: '16'
-      block: 2 / +5
-      hp: 4d8 + 8
-      speed: 30ft
-      abilities:
-        str: '14'
-        dex: '14'
-        con: '14'
-        int: '9'
-        wis: '9'
-        cha: '9'
-      traits:
-      - name: Traits
-        description: skeletal immunities, darkvision 300ft
-      properties: 'Skeletal reconstitution: when destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore
-        1 block.'
-      actions:
-      - name: Claw +5
-        description: 1d4+3 s.
-      - name: Blade +5
-        description: 1d8+3 s, bleeding critical.
-      - name: Spear +5
-        description: 1d6+3 p, reach / stab
-      - name: Short bow +5
-        description: 1d4 + 3 p, swift.
-      notes:
-      - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-        where they differ.
-      source_ref: dnd spreadsheet.xlsx / creatures!A9:P9
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take
-      priority where they differ.
+  summon_links:
+  - monster: skeleton servant
+    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M117
 - name: Yterpolate
   id: arcane_yterpolate

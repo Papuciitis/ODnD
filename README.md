@@ -2,9 +2,9 @@
 
 A rules reference and editable character sheet for the Varis DnD table. One YAML catalog builds both a hosted website that loads rules by section and portable pages that work directly from disk.
 
-Start with [Authoring tabletop content](docs/content-authoring.md). Keep readable rules, straightforward stat fields and spell-specific summons together in the owning YAML entry. The build generates browser indexes and character metadata.
+Start with [Authoring tabletop content](docs/content-authoring.md). Keep readable rules and straightforward stat fields together in their owning YAML. Spells use `summon_links` to creature definitions in monster-family files. The build generates browser indexes and character metadata.
 
-[Spell YAML](docs/spell-yaml.md) follows V's self-contained format: tradition and level, tag lists, named upgrades with their own rules, and inline summons or links to shared creatures.
+[Spell YAML](docs/spell-yaml.md) follows V's self-contained format: tradition and level, tag lists, named upgrades with their own rules, and `summon_links` to canonical creature profiles.
 
 Optional client choices and effects use `automation:` beside their rule or option; class-list layouts can sit beside their feature too. Base-class casting and progression use `class_mechanics:` beside that class's sections. Open-ended exceptions can use player records and table adjustments. Start with the short [bonuses and choices examples](docs/character-automation.md); the [technical field reference](docs/character-automation-reference.md) and [class fields](docs/character-class-profiles.md) cover less common declarations.
 
@@ -30,7 +30,7 @@ To validate a build without opening a browser, run from PowerShell:
 
 ## One working copy
 
-Workbook creature imports are staging material: `python scripts/import_monsters.py "path/to/dnd spreadsheet.xlsx"` writes `monster-import/workbook/monsters.yaml` and `summon-references.json` for review. Copy a spell-specific statblock into the owning spell's `summons` list. Importing does not update the published YAML by default.
+Workbook creature imports are staging material: `python scripts/import_monsters.py "path/to/dnd spreadsheet.xlsx"` writes `monster-import/workbook/monsters.yaml` and `summon-references.json` for review. Place a creature in its canonical monster-family file and reference it from the spell through `summon_links`. Importing does not update the published YAML by default.
 
 On this machine, **Documents\Vara-DnD** is the canonical Git repository. The Codex app folder **Documents\ChatGPT\Vara DnD** is a Windows directory junction pointing to that same repository. Editing either path edits the same files. The junction is a machine-local arrangement; Git does not store it, and another computer only needs an ordinary clone.
 
@@ -38,7 +38,7 @@ The tracked sources are `data/` for the rules, `web/` for the interface, and `bu
 
 ## How rules reach the pages
 
-1. **YAML:** `data/` holds the authoritative rule text, tables, ordinary stat fields and embedded spell summons.
+1. **YAML:** `data/` holds the authoritative rule text, tables, ordinary stat fields and canonical creature families.
 2. **Compiler:** `compiler.py` validates and combines the collections. `character_rules.py` derives builder metadata from that same catalog; `character_automation.py` and `class_mechanics.py` validate declarations and resolve their source entries, choices and tables.
 3. **Build:** `build.py` writes `site/data/catalog-manifest.json`, a versioned JSON file for each section, and a separate builder metadata JSON file. Styles, scripts, and JSON payloads have content hashes in their filenames.
 4. **Reader and builder:** the hosted reader requests a section when it is needed; **Search all rules** loads the full catalog. The character sheet loads its builder metadata separately. Direct disk use of the root pages loads the generated portable catalog script, which supplies the same catalog and metadata. The optional standalone pages embed the catalog, metadata, styles, and scripts.
@@ -106,7 +106,7 @@ Items are organized into Weapons, Armor & shields, Items, Consumables, Materials
 
 The reader's spell filter offers four classes of magic: Arcane, Oath, Occult and Mystic, each including spells and cantrips. Select level 0 for cantrips. Hexes and magic references remain accessible through separate links. Default reader order is class of magic, numeric level, then name; explicit level and alphabetical orders remain available. The sheet's spell picker and saved spell list retain numeric level order, and saved spells can be filtered by level. Archetypes and unlocked features use level order; monsters default to Challenge order. Search defaults to relevance. Display changes preserve preparations and rule links.
 
-Open a result to read its stats and expand the features you need. The address of an entry can be bookmarked. The monster manual starts with creature families, with compact parchment statblocks and expandable rows. Combine family, creature type, exact or ranged CR, optional encounter theme and text filters; unknown CR stays separate from CR 0. Add, edit or duplicate statblocks in the reader, then export their complete owning family file. Spell-specific statblocks remain inside the owning spell or review. Original and reconstructed numerical evidence stays in collapsed source notes. See [monster editing](docs/monsters.md).
+Open a result to read its stats and expand the features you need. The address of an entry can be bookmarked. The monster manual starts with creature families, with compact parchment statblocks and expandable rows. Combine family, creature type, exact or ranged CR, optional encounter theme and text filters; unknown CR stays separate from CR 0. Add, edit or duplicate statblocks in the reader, then export their complete owning family file. Spell-specific statblocks also live in their monster-family file; spells and reviews link through `summon_links`. Original and reconstructed numerical evidence stays in collapsed source notes. See [monster editing](docs/monsters.md).
 
 ## Rules sources
 
@@ -120,7 +120,7 @@ The Spells section contains 477 entries, including 35 author-approved review spe
 
 The November 30 author update (`995991b`) adds **Mystic seal** and **Soul strike**, renames **Call of the banshee** to **Banshee visage** with action casting and revised sonic effects, and removes duplicated statblocks from **Animate skull** and **Create skeleton** while retaining their canonical monster links. The 35 approvals and two-entry pending queue are unchanged.
 
-For the restored golem review, open **Magic & equipment > Pending spell reviews** and search **Geochemical Golem** or its **Alchemical Golem** alias. The **Geochemical Golem builder** opens the existing clickable infusion picker: select up to four of the twelve materials to see the live cost, selected properties, AC and melee previews. It uses the same converted creature builder as the Monster manual. Expand **Original rules and full material reference** below it for the original spell, statblock, mixing rules and all twelve effects, prices and appearance descriptions from PDF pages 61-62. Those legacy rules remain distinct from the converted builder; the original minimum-cost and material-price ambiguity is still for V. to resolve. The entry remains pending and is not added to normal spell lists.
+For the restored golem review, open **Magic & equipment > Pending spell reviews** and search **Geochemical Golem** or its **Alchemical Golem** alias. The **Geochemical Golem builder** opens the existing clickable infusion picker: select up to four of the twelve materials to see the live cost, selected properties, AC and melee previews. It uses the same converted creature builder as the Monster manual. Expand **Original rules and full material reference** below it for the original spell, mixing rules and all twelve effects, prices and appearance descriptions; original creature statistics are on the linked monster from PDF pages 61-62. Those legacy rules remain distinct from the converted builder; the original minimum-cost and material-price ambiguity is still for V. to resolve. The entry remains pending and is not added to normal spell lists.
 
 ## Edit and rebuild
 
@@ -132,12 +132,12 @@ For the restored golem review, open **Magic & equipment > Pending spell reviews*
 | Weapons, properties, and maneuver notation | `weapons.yaml` |
 | Races, feats, and conditions | `races.yml`, `feats.yaml`, `conditions.yaml` |
 | Backgrounds, equipment, additional feats and conditions, core rules | `draft-reference/` |
-| Spell-specific summoned creatures | The owning spell's `summons` list |
+| Spell-specific summoned creatures | `monsters/<family>.yaml`; spells reference them through `summon_links` |
 | Creature families and their current statblocks | `monsters/<family>.yaml`, such as `orcs.yaml`, `gnolls.yaml`, `goblins.yaml` and `dragons.yaml` |
 | Pending spell sources, current review decisions, proposed conversions and recovered references | `geomancy-review/` |
 | Prototype maneuver design | `maneuver-notes.yaml` |
 
-Start with [the class-folder guide](data/classes/README.md) or [creature source organization](docs/monster-organization.md). A subclass's existing class-specific group links it to its base class; no file include or registration is needed. A creature has one active definition, either in its family file or inside its owning spell/review's `summons` list. Original monster imports are reference material under `reference/monsters/`, outside the published rules. Import commands stage proposed data for review.
+Start with [the class-folder guide](data/classes/README.md) or [creature source organization](docs/monster-organization.md). A subclass's existing class-specific group links it to its base class; no file include or registration is needed. A creature has one active definition in its family file; spells and pending reviews use `summon_links`. Original monster imports are reference material under `reference/monsters/`, outside the published rules. Import commands stage proposed data for review.
 
 All compendium content uses ordinary [source collections](docs/source-collections.md). A file can contain one collection or a list of related collections. New class, subclass and creature files need no loader registration. Keep creature themes and [feat requirements](docs/character-prerequisites.md) beside their own rules.
 
@@ -154,7 +154,7 @@ python -m pip install -r requirements.txt
 python build.py
 ```
 
-Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file under `data/` with a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `compiler.py`. Keep an entry's optional client fields and spell-specific summons in that entry. Build directly after editing; pre-version-1 references may change when content is renamed or reorganized.
+Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file under `data/` with a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `compiler.py`. Keep an entry's optional client fields with its rules, and use `summon_links` for spell creature references. Build directly after editing; pre-version-1 references may change when content is renamed or reorganized.
 
 ## Update and contribute with Git
 

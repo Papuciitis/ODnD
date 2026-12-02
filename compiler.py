@@ -160,7 +160,7 @@ def apply_monster_overrides(documents, sections):
 
 
 def extract_embedded_summons(sections):
-    """Publish spell-owned statblocks through the ordinary monster catalog."""
+    """Publish creatures embedded in generic nonspell source records."""
     monsters = sections["monsters"]["entries"]
     names = {entry["name"].casefold() for entry in monsters}
     for section in sections.values():
@@ -220,7 +220,7 @@ def resolve_summon_references(sections):
     for section in sections.values():
         for entry in section["entries"]:
             details = entry["details"]
-            has_links = section["key"] == "spells" and isinstance(details, dict) and "summon_links" in details
+            has_links = section["key"] in {"spells", "geomancy-review"} and isinstance(details, dict) and "summon_links" in details
             if not isinstance(details, dict) or ("summons" not in details and not has_links):
                 continue
             try:
@@ -233,11 +233,18 @@ def resolve_summon_references(sections):
                     links = sequence(details.pop("summon_links"), "summon_links")
                     for index, link in enumerate(links, 1):
                         location = f"summon_links[{index}]"
-                        monster = name_text(link, location)
+                        reference = {"monster": link} if isinstance(link, str) else mapping(link, location).copy()
+                        unknown = reference.keys() - {"monster", "label", "notes"}
+                        if unknown:
+                            raise ValueError(f"{location}: unknown summon link fields: {', '.join(sorted(unknown))}")
+                        monster = name_text(reference.get("monster"), location + ".monster")
+                        for field in ("label", "notes"):
+                            if field in reference:
+                                name_text(reference[field], location + "." + field)
                         candidates = [*current_ids.get(monster, []), *current_names.get(monster.casefold(), [])]
                         matches = list({id(candidate): candidate for candidate in candidates}.values())
                         target = resolve(monster, matches, seen, location + ": ")
-                        summons.append({"monster": target["name"], "entryId": entry_id("monsters", target)})
+                        summons.append({**reference, "monster": target["name"], "entryId": entry_id("monsters", target)})
                     details["summons"] = summons
             except (KeyError, ValueError, TypeError) as exc:
                 raise ValueError(f"{entry['source']}: {entry['name']}: {exc}") from exc
@@ -281,6 +288,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
                 if not isinstance(group, str):
                     raise ValueError(f"group for {name!r} must be text")
                 entry = {"name": name, "group": group.strip(), "details": details, "source": path}
+                if section in {"spells", "geomancy-review"} and isinstance(details, dict) and "summons" in details:
+                    raise ValueError(f"{name}.summons: use summon_links to reference creatures in data/monsters")
                 if section == "spells":
                     normalize_spell(entry)
                 group = entry["group"]

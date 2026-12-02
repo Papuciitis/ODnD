@@ -223,26 +223,7 @@ entries:
     As 3 full round actions, conjure the disturbed spirits out of an eldritch, greater undead, or large or larger monstrosity corpse. At the end, you conjure 1d4+1 dark spirits to do your bidding. They follow your commands.
 
     If a caster falls below 10 HP, the dark spirits break free of their control and turn on them.
-  Dark spirit: |-
-    Type: small, undead, ethereal
 
-    Base stats:
-    HP: 3d8 + casting attribute bonus * 3
-    BLOCK: +6 / 3
-    AC: 18
-    Physical saves: +2
-    Mental saves: +5
-
-    Fly speed 60, ethereal walk, true-sight
-
-    Regards - If slain by a spell or weapon, the creature that slays a dark spirit takes 1d10 + casting bonus cold damage.
-
-    Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the dark spirit burns and takes 2d10 radiant damage, It cannot willingly enter the light unless commanded.
-
-    Skills: + casting bonus to stealth and intimidation.
-
-    Attacks & actions:
-
-    * Cold touch attack +5 - DC 16 block, 2d4 + casting bonus cold damage. Paralyze for 1 round on crit.
-    * Beguile - Cause an unaware medium or smaller creature within 30 ft to make a DC 18 wisdom save. On a failure, the creature is convinced of a fact of the dark spirits or caster's choice.
-    * Haunt - As a reaction to a spell, wand, or scroll being cast or a rest die being used, lose 1d6 HP to force the target to make a DC 18 concentration check. On a failure, it loses the action.
+    A dark spirit cannot willingly enter direct open sunlight unless commanded.
+  summon_links:
+  - summon_dark_spirit

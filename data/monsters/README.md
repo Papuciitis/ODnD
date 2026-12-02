@@ -20,8 +20,8 @@ entries:
 
 This is a format example, not an added game creature. Copy a suitable existing block for all the fields your creature needs, and keep its printed rules and supported optional configuration together. A new family only needs another `.yaml` file with this collection shape. The manual derives its family label from the filename; do not add a separate family registry. `encounter_theme` is an optional encounter suggestion, independent of the family.
 
-Spell-specific creatures stay inside the spell or review entry's `summons` list. Edit the owning file rather than copying the generated manual entry here. Shared independent creatures can be referenced by name.
+Spell-specific creatures and pending-review creatures also belong in these family files. Spells and reviews use `summon_links` by current name or ID. Keep each spell's duration, commands, costs and modifications in the spell; put base creature statistics here. A clearly labelled spell profile can accompany a differing converted reference profile on the same monster.
 
-Browser **Source file** selection and family export use these same source files. A complete family export retains its untouched peers. Replace that family file and rebuild. For an embedded creature, export its fragment and replace only the existing `summons[].monster` mapping in the shown owner file. A browser backup is for restoring browser work, not an additional published rule source.
+Browser **Source file** selection and family export use these same source files. A complete family export retains its untouched peers. Replace that family file and rebuild. A browser backup is for restoring browser work, not an additional published rule source.
 
 Old import collections and source snapshots are under `reference/monsters/`. Importer output is review staging; it does not overwrite these hand-edited family files. See [source organization](../../docs/monster-organization.md) and [the editor guide](../../docs/monsters.md).

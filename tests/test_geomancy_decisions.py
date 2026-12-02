@@ -420,9 +420,21 @@ class GeomancyDecisionCatalogTests(unittest.TestCase):
                 details = entries[record["name"]]["details"]
                 for key, value in record.items():
                     if key not in {"name", "group", "review"}:
-                        if key == 'summons':
-                            value = [{**reference, 'monster': reference['monster']['name'] if isinstance(reference['monster'], dict) else reference['monster']} for reference in value]
-                        actual = details.get('source_summons', details[key]) if key == 'summons' else details[key]
+                        if key == 'summon_links':
+                            self.assertNotIn('summon_links', details)
+                            expected = []
+                            for link in value:
+                                reference = {'monster': link} if isinstance(link, str) else link.copy()
+                                selector = reference['monster']
+                                matches = [monster for monster in self.catalog['monsters']['entries']
+                                           if selector in {monster['name'], monster['details'].get('id'), monster['entryId']}]
+                                self.assertEqual(len(matches), 1, (record['name'], selector))
+                                target, = matches
+                                expected.append({**reference, 'monster': target['name'], 'entryId': target['entryId']})
+                            actual = details['summons']
+                            value = expected
+                        else:
+                            actual = details[key]
                         self.assertEqual(actual, value, (record["name"], key))
 
     def test_only_explicitly_deferred_review_work_remains(self):

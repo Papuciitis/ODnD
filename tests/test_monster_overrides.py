@@ -39,7 +39,7 @@ class MonsterOverrideTests(unittest.TestCase):
         return self.sections()["monsters"]["entries"]
 
     def summon(self, names):
-        self.write("spells.yaml", {"section": "spells", "entries": [
+        self.write("spells.yaml", {"section": "rules", "entries": [
             {"name": "Summon imp", "group": "Occult", "effect": "Keep this spell",
              "summons": [{"monster": name, "notes": "Original note"} for name in names]},
         ]})
@@ -103,14 +103,14 @@ class MonsterOverrideTests(unittest.TestCase):
         self.assertEqual(second["details"], {"ac": "15"})
         self.assertEqual(self.monsters(), self.monsters())
 
-    def test_original_and_current_names_resolve_summon_links_to_renamed_monster(self):
+    def test_original_and_current_names_resolve_generic_summon_references_to_renamed_monster(self):
         self.export([self.override()])
         for name in ("Imp", "Ash imp"):
             with self.subTest(name=name):
                 self.summon([name])
-                spell = self.sections()["spells"]["entries"][0]
-                self.assertEqual(spell["details"]["effect"], "Keep this spell")
-                self.assertEqual(spell["details"]["summons"], [
+                owner = self.sections()["rules"]["entries"][0]
+                self.assertEqual(owner["details"]["effect"], "Keep this spell")
+                self.assertEqual(owner["details"]["summons"], [
                     {"monster": "Ash imp", "notes": "Original note"},
                 ])
 

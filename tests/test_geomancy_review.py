@@ -8,22 +8,28 @@ import unittest
 import yaml
 
 from compiler import RulesLoader, compile_data
-from catalog_expectations import authored_review_records
+from catalog_expectations import authored_monster_records, authored_review_records
 from character_rules import compile_character_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class PendingSummonOwnershipTests(unittest.TestCase):
-    def test_pending_summon_spell_owns_its_complete_creature_block(self):
-        for filename, spell, monster in [
-            ('source-55-60.yaml', 'Bloomguard', 'Resilient Plant'),
-            ('source-61-67.yaml', 'Geochemical Golem', 'Geochemical Golem'),
+    def test_pending_summon_spells_link_complete_canonical_creature_blocks(self):
+        creatures = {record['id']: (source, record) for source, record in authored_monster_records(ROOT / 'data')
+                     if 'id' in record}
+        for filename, spell, monster, identity, source in [
+            ('source-55-60.yaml', 'Bloomguard', 'Resilient Plant',
+             'homebrewery-resilient-plant', 'monsters/plants.yaml'),
+            ('source-61-67.yaml', 'Geochemical Golem', 'Geochemical Golem',
+             'homebrewery-geochemical-golem', 'monsters/earth-elementals.yaml'),
         ]:
             document = yaml.load((ROOT / 'data/geomancy-review' / filename).read_text(encoding='utf-8'), Loader=RulesLoader)
             entry = next(row for row in document['entries'] if row['name'] == spell)
-            block = entry['summons'][0]['monster']
-            self.assertIsInstance(block, dict)
+            self.assertNotIn('summons', entry)
+            self.assertEqual(entry['summon_links'], [identity])
+            actual_source, block = creatures[identity]
+            self.assertEqual(actual_source, source)
             self.assertEqual(block['name'], monster)
             self.assertTrue(block['hp'])
             self.assertTrue(block['actions'])
@@ -143,9 +149,18 @@ class GeomancyReviewTests(unittest.TestCase):
                 self.assertEqual(normalized(effects[name]['text']), normalized(infusion['effect']))
                 self.assertTrue(appearances[name]['text'].strip(), 'Each material needs its visual variation')
 
-        source = yaml.load((ROOT / 'data' / golem['source']).read_text(encoding='utf-8'), Loader=RulesLoader)
-        original = source['entries'][0]['summons'][0]['monster']['original_5e']
-        properties = {normalized(row[0]): row[1] for table in reference['tables']
+        profile = next(entry for entry in self.catalog['monsters']['entries']
+                       if entry['details'].get('id') == 'homebrewery-geochemical-golem')
+        self.assertEqual(profile['source'], 'monsters/earth-elementals.yaml')
+        self.assertEqual(details['review_builder']['target'],
+                         {key: profile[key] for key in ('source', 'group', 'name')})
+        source = yaml.load((ROOT / 'data' / profile['source']).read_text(encoding='utf-8'), Loader=RulesLoader)
+        creature = next(entry for entry in source['entries'] if entry.get('id') == 'homebrewery-geochemical-golem')
+        original = creature['original_5e']
+        creature_reference = creature['source_spell_reference']
+        self.assertEqual(len(creature_reference['tables']), 2)
+        self.assertEqual(len(creature_reference['blocks']), 2)
+        properties = {normalized(row[0]): row[1] for table in creature_reference['tables']
                       if list(map(normalized, table['columns'])) == ['property', 'original value']
                       for row in table['rows']}
         stat_fields = {
@@ -157,14 +172,14 @@ class GeomancyReviewTests(unittest.TestCase):
             with self.subTest(original_stat=source_field):
                 self.assertEqual(compact(properties[label]), compact(original[source_field]))
         self.assertEqual(compact(properties['challenge']), compact(f"{original['cr']} ({original['xp']} XP)"))
-        ability_tables = [table for table in reference['tables']
+        ability_tables = [table for table in creature_reference['tables']
                           if set(original['abilities']) <= set(map(normalized, table['columns']))]
         ability_rows = [dict(zip(map(normalized, table['columns']), values))
                         for table in ability_tables for values in table['rows']]
         self.assertTrue(any(all(re.match(rf"{re.escape(str(score))}(?:\D|$)", row[ability].strip())
                                 for ability, score in original['abilities'].items()) for row in ability_rows),
                         'The reference must contain all original ability scores')
-        blocks = normalized('\n'.join(block['text'] for block in reference['blocks']))
+        blocks = normalized('\n'.join(block['text'] for block in creature_reference['blocks']))
         for kind in ('traits', 'actions'):
             for feature in original[kind]:
                 with self.subTest(original_feature=feature['name']):

@@ -1508,3 +1508,34 @@ entries:
     - 12
     - 2
     note: Physical/WIS/CHA scores copied from the table; absent INT completed as 1 for a mindless spider.
+
+- name: Poisoned spiderling
+  id: summon_poisoned_spiderling
+  group: Spell creature profiles
+  meta: Tiny spiderling
+  speed: 30, spiderclimb
+  ac: 13
+  hp: 1
+  saving_throws: Automatically fails saves
+  damage_immunities: poison
+  encounter_theme: Forests & wilds
+  source_original:
+    spell: Spawn spiderlings
+    statistics: |-
+      A poisoned spiderling is tiny, has a move speed of 30, spiderclimb, 13 AC, 1HP, and a +1 1d3 piercing damage bite attack that cannot be blocked.
+
+      A spiderling automatically fails saves, is frail, acts after your turn, and has no check bonuses, ignores difficult terrain, and is immune to poison damage.
+
+      Two spiderlings can occupy one tile.
+  source_ref: data/draft-spells/occult-cantrips.yaml / Spawn spiderlings
+  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
+    spell-specific changes are in Spawn spiderlings.
+  actions:
+  - name: Bite
+    description: +1 1d3 piercing damage bite attack that cannot be blocked.
+  traits:
+  - name: Printed creature rules
+    description: |-
+      A spiderling is frail, acts after your turn, has no check bonuses, and ignores difficult terrain.
+
+      Two spiderlings can occupy one tile.

@@ -70,74 +70,17 @@ entries:
   components: verbal, somatic, material (Humanoid corpse, 1 drop of blood worth 1 hp.)
   range: touch
   effect: |-
-    As an action, create an undead creature from a small, medium, or large humanoid corpse. The creature has the following stats:
-
-    HP: 1d8 + con bonus
-    Unarmored AC: 12 + dex
-
-    STR: 12 + 1d6
-    DEX: 8 + 1d6
-    CON: 12 + 1d4
-    INT: 6 + 1d4
-    WIS: 6 + 1d4
-    CHA: 6 + 1d4
-
-    SAVES: none
-
-    PROFICIENCY BONUS: 3
+    As an action, create an undead creature from a small, medium, or large humanoid corpse.
 
     Proficiencies: Up to as many proficiencies of the original creature as INT (your intelligence bonus. min 1.) In case the original creature did not have any proficiencies, up to as many proficiencies as 1/2 INT, that you also have. Creature is always proficient with any armor it is wearing, and any weapon the original creature was proficient with, as well as any weapon you are proficient with.
-
-    Undead fortitude: When reduced to 0 health, make a constitution save vs the damage taken +10. On a success, remain at 1 hp.
 
     The undead creature is subservient to its creator.
   higher_levels: Per spell slot level above 2nd, increase the HP of the undead by 1d8, and give it a +2
     to any ability score (after they are rolled). The ability scores cannot be raised above 22.
-  summons:
-  - monster:
-      name: raised undead
-      group: Workbook reference creatures
-      encounter_theme: Tombs & restless dead
-      meta: medium undead, humanoid
-      cr: '1'
-      ac: 10 + dex
-      block: '-'
-      hp: 1d8 + 3
-      abilities:
-        str: 12 + 1d6
-        dex: 8 + 1d6
-        con: 8 + 1d6
-        int: 6 + 1d4
-        wis: 6 + 1d4
-        cha: 6 + 1d4
-      traits:
-      - name: Traits
-        description: darkvision 60ft, undead fortitude
-      properties: 'Proficient minion: if a raised undead retains 1 random proficiency from its past life,
-        and the caster can grant it proficiency with one skill that the caster is proficient with.'
-      actions:
-      - name: Claw +5
-        description: '1d4 +2s, DC 14; Bite +5: 1d6 +3p, lethal, deadly, DC 13'
-      status: Incomplete draft
-      notes:
-      - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-        where they differ.
-      - The source does not provide speed.
-      source_ref: dnd spreadsheet.xlsx / creatures!A4:P4
-      speed: 30 ft.
-      source_completion:
-        original_missing_fields:
-        - speed
-        donors:
-        - fields:
-          - speed
-          source: data/draft-spells/lvl-1-arcane-spells.yaml / Create skeleton
-          link: '#section=spells&group=Arcane+spells&entry=Create+skeleton'
-        note: The linked Create undead spell also omits movement. Use the existing Create skeleton walking
-          speed for this humanoid undead reference variant. All rolled abilities, HP, AC, Block, attacks
-          and original source notes are retained; Create undead remains authoritative for its summoned creature.
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take
-      priority where they differ.
+  summon_links:
+  - monster: raised undead
+    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M40
 - name: Cryomancy
   id: arcane_cryomancy
@@ -295,27 +238,17 @@ entries:
   components: somatic, verbal
   duration: 1d8 hours.
   range: 15 ft
-  effect: As an action, animate skeletal remains to become a minion. It is under your control and can
-    be commanded, but destabilizes after 1d8 hours.
-  higher_levels: If cast as a 4th level spell, the skeletons duration is made permanent.
-  Lesser skeleton stat block: |-
-    HP: 1d8 + casting bonus
-    AC: 15
-    Block: +4 / 2
-    Physical saves: +3
-    Mental saves: +1
-
-    Movement speed 30 ft, immune to poison damage.
+  effect: |-
+    As an action, animate skeletal remains to become a minion. It is under your control and can be commanded, but destabilizes after 1d8 hours.
 
     Proficiencies: 1 weapon group of choice, shields.
 
-    Skills: +1 to all, proficiency of +3 to one tool of choice.
-
-    Reconstitute: When reduced to 0 health, roll 1d4. On a 1, the creature reassembles at 1/2 HP and restores 1 block.
-
     Lesser necromancy: When reconstituted after taking necrotic, lightning, or fire damage, it is freed from the casters will.
 
-    Attack: has 1 attack at +4 bonus with 1d4 +2 slashing claws or weapons it wields.
+    It has a +3 proficiency bonus with one tool of choice.
+  higher_levels: If cast as a 4th level spell, the skeletons duration is made permanent.
+  summon_links:
+  - summon_lesser_skeleton
 - name: Lock and chain
   id: arcane_lock_and_chain
   group: arcane

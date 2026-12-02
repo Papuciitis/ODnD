@@ -37,6 +37,6 @@ entries:
     body: >-
       Use Export source file or Save source file to get the complete editable family YAML with the other
       creatures in that file. Put it at the indicated path in data/monsters, rebuild the compendium, and
-      refresh. A creature defined in a spell uses Export inline statblock. Replace that creature's
-      existing monster mapping under summons in the indicated spell or review file. Export browser backup
+      refresh. Spell and pending-review creatures use the same canonical family export; retain their
+      spell's summon_links reference and spell-specific modifications. Export browser backup
       stores the browser's edits for restoration in another browser.

@@ -1,6 +1,6 @@
 # Editing spells
 
-Find the spell in `data/spells/` or `data/draft-spells/`. Edit that entry, including its upgrades and spell-specific creatures, then rebuild. A new spell needs an entry in an existing collection or a new file with the same `section` and `entries` wrapper. No code change or registration step is needed for these supported fields.
+Find the spell in `data/spells/` or `data/draft-spells/`. Edit its rules and upgrades there; edit any creature profile in its family file under `data/monsters/`, then rebuild. A new spell needs an entry in an existing collection or a new file with the same `section` and `entries` wrapper. No code change or registration step is needed for these supported fields.
 
 This is an illustrative entry, not an added game rule:
 
@@ -66,27 +66,29 @@ Supported fixed `effects` can accompany an item, as Ward's death-save bonus does
 
 ## Creatures
 
-Keep a spell-specific full statblock in its `summons` list:
+Every creature definition belongs in its canonical family file under `data/monsters/`, including creatures used by just one spell. For example, a creature entry in `monsters/constructs.yaml` could contain:
 
 ```yaml
-    summons:
-      - monster:
-          name: Example servant
-          ac: '12'
-          hp: '2d6 + casting bonus'
-          actions:
-            - name: Strike
-              description: Full attack rule.
-        notes: Spell-specific instructions for using this creature.
+- name: Example servant
+  ac: '12'
+  hp: '2d6 + casting bonus'
+  actions:
+    - name: Strike
+      description: Full attack rule.
 ```
 
-The build exposes the creature to the reader without creating a second editable definition. When the creature already exists independently in the manual, use its unique name in `summon_links` instead:
+Reference the creature from the spell through `summon_links`. The short form uses a unique current creature name or ID; the mapping form can retain a label or notes on that particular link:
 
 ```yaml
     summon_links:
-      - Name of an existing creature
+      - Example servant
+      - monster: Another existing creature
+        label: Alternative form
+        notes: Spell-specific instructions for this creature.
 ```
 
-A current creature ID is also accepted. Do not repeat an owned inline creature in `summon_links`; its link is generated from the block. The build reports unknown, ambiguous or duplicate targets.
+Keep the spell's command rules, costs, duration, material choices and higher-level alterations in its effect or other rule fields. Move the creature's base statistics out of those fields. Existing differing spell and converted-reference profiles are clearly labelled together on the canonical creature. A partial source profile may keep missing statistics unspecified; do not invent values to complete a videogame-style block.
+
+Pending spell reviews use the same links. The compiler rejects the retired `summons` property and nested monster mappings in spell links. Unknown, ambiguous and duplicate targets produce source-local errors. No second source definition, registration file or generated-data edit is needed.
 
 V's original annotated [spell example](examples/spell_yaml_examples.yaml) is preserved as a reference. It includes placeholders and an intentionally broken option, so it lives outside published `data/`.

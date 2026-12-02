@@ -73,7 +73,10 @@ test('all recovered profiles render complete combat blocks with source aliases k
   const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
   const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>entry.details.source_recovery);
   assert.equal(entries.length,55);
-  assert.ok(entries.some(entry=>entry.name==='Mud Servant'&&entry.source==='draft-spells/lvl-1-occult-spells.yaml'));
+  const servant=entries.find(entry=>entry.name==='Mud Servant');
+  assert.equal(servant.source,'monsters/constructs.yaml');
+  const creator=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Mud servant');
+  assert.ok(creator.details.summons.some(link=>link.entryId===servant.entryId));
   for(const source of entries){
     const block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],notes=block.byClass('monster-stat-notes')[0];
     assert.equal(block.byClass('monster-score').length,6,source.name);

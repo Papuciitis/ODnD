@@ -30,6 +30,7 @@ class MonsterSourceFamilyTests(unittest.TestCase):
         self.assertEqual(Counter((entry['source'], entry['group'], entry['name'])
                                  for entry in self.monsters), authored_monster_inventory(ROOT / 'data'))
         self.assertTrue(all('monster_target' not in entry for entry in self.monsters))
+        self.assertTrue(all(entry['source'].startswith('monsters/') for entry in self.monsters))
 
     def test_named_families_keep_their_variants_in_distinct_editable_files(self):
         for family, names in {
@@ -41,10 +42,19 @@ class MonsterSourceFamilyTests(unittest.TestCase):
             with self.subTest(family=family):
                 self.assertEqual({self.by_name[name]['source'] for name in names}, {f'monsters/{family}.yaml'})
 
-    def test_embedded_creatures_keep_their_spell_or_review_owner(self):
-        self.assertEqual(self.by_name['animated skull']['source'], 'draft-spells/lvl-1-arcane-spells.yaml')
-        self.assertEqual(self.by_name['Resilient Plant']['source'], 'geomancy-review/source-55-60.yaml')
-        self.assertEqual(self.by_name['Geochemical Golem']['source'], 'geomancy-review/source-61-67.yaml')
+    def test_spell_and_review_creatures_live_in_canonical_families(self):
+        for family, names in {
+            'undead': {'animated skull', 'animated skeleton', 'raised undead', 'undead warrior',
+                       'shambling undead', 'skeleton servant'},
+            'constructs': {'Mud Servant', 'mud golem', 'animated golem'},
+            'elementals': {'summoned arcane elemental', 'greater ice elemental', 'greater fire elemental',
+                           'greater wind elemental', 'greater lightning elemental',
+                           'greater crystal elemental', 'cosmic trigon'},
+            'plants': {'Resilient Plant'},
+            'earth-elementals': {'Geochemical Golem'},
+        }.items():
+            with self.subTest(family=family):
+                self.assertEqual({self.by_name[name]['source'] for name in names}, {f'monsters/{family}.yaml'})
 
 
 class MonsterImporterStagingTests(unittest.TestCase):
@@ -80,17 +90,28 @@ class MonsterImporterStagingTests(unittest.TestCase):
                 self.assertEqual(len(yaml.safe_load(output.read_text(encoding='utf-8'))['entries']), count)
                 self.assertEqual(published_bytes(), before)
 
-    def test_check_validates_archived_conversions_without_touching_staging(self):
+    def test_check_reports_live_spell_projection_drift_without_touching_archive_or_staging(self):
         for importer, filename in (('chronica', 'chronica.yaml'), ('tarta', 'tarta-wiki.yaml')):
             with self.subTest(importer=importer):
                 staged = self.root / 'monster-import' / importer / filename
                 staged.parent.mkdir(parents=True, exist_ok=True)
                 self.addCleanup(staged.unlink, missing_ok=True)
                 staged.write_text('review in progress\n', encoding='utf-8')
+                staged_before = staged.read_bytes()
+                archived = self.root / 'reference/monsters/collections/monsters' / filename
+                archived_before = archived.read_bytes()
                 result = self.run_importer(importer, '--check')
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertIn('Checked', result.stdout)
-                self.assertEqual(staged.read_text(encoding='utf-8'), 'review in progress\n')
+                if importer == 'chronica':
+                    # The live Raise zombies projection now includes its preserved
+                    # corpse-eating lifetime modifier; the import archive stays frozen.
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn('Chronica conversion differs from', result.stderr)
+                    self.assertNotIn('Checked', result.stdout)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn('Checked', result.stdout)
+                self.assertEqual(staged.read_bytes(), staged_before)
+                self.assertEqual(archived.read_bytes(), archived_before)
 
     def test_explicit_output_cannot_overwrite_author_sources(self):
         published = self.root / 'data/monsters/orcs.yaml'

@@ -3,11 +3,11 @@ from pathlib import Path
 import unittest
 
 from catalog_expectations import (ARCHIVED_ORIGINAL_MONSTER_SOURCES, archived_monster_records,
-                                  authored_monster_inventory, original_monster_name)
+                                  original_monster_name)
 from compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
-REVIEW_SOURCES = {'geomancy-review/source-55-60.yaml', 'geomancy-review/source-61-67.yaml'}
+REVIEW_CREATURE_IDS = {'homebrewery-resilient-plant', 'homebrewery-geochemical-golem'}
 TARTA_CREATURE_OPTION_SOURCES = {'monsters/tarta-elementals-low.yaml', 'monsters/tarta-elementals-high.yaml',
                                  'monsters/tarta-summons.yaml'}
 
@@ -17,6 +17,7 @@ class HomebreweryAddonTests(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
         cls.monsters = {e['name']: e for e in cls.catalog['monsters']['entries']}
+        cls.by_id = {entry['details']['id']: entry for entry in cls.monsters.values() if 'id' in entry['details']}
         cls.by_original = {(entry['group'], original_monster_name(entry)): entry for entry in cls.monsters.values()}
         cls.archived = list(archived_monster_records(ARCHIVED_ORIGINAL_MONSTER_SOURCES))
 
@@ -30,8 +31,17 @@ class HomebreweryAddonTests(unittest.TestCase):
                     self.assertTrue(entry['details']['original_5e'])
                     self.assertTrue(entry['details']['source_ref'])
                     self.assertEqual(set(entry['details']['abilities']), {'str', 'dex', 'con', 'int', 'wis', 'cha'})
-        actual_review = {(e['source'], e['group'], e['name']) for e in self.monsters.values() if e['source'] in REVIEW_SOURCES}
-        self.assertEqual(actual_review, set(authored_monster_inventory(ROOT / 'data', REVIEW_SOURCES)))
+        for identity, name, source in [
+            ('homebrewery-resilient-plant', 'Resilient Plant', 'monsters/plants.yaml'),
+            ('homebrewery-geochemical-golem', 'Geochemical Golem', 'monsters/earth-elementals.yaml'),
+        ]:
+            with self.subTest(monster=identity):
+                entry = self.by_id[identity]
+                self.assertEqual((entry['source'], entry['group'], entry['name']),
+                                 (source, 'Tarta Homebrewery - Summons', name))
+                self.assertTrue(entry['details']['original_5e'])
+                self.assertTrue(entry['details']['source_ref'])
+                self.assertEqual(set(entry['details']['abilities']), {'str', 'dex', 'con', 'int', 'wis', 'cha'})
         self.assertEqual({name: self.monsters[name]['details']['cr'] for name in ('Stoneform Duplicate', 'Stone illusion duplicate')},
                          {'Stoneform Duplicate': '1', 'Stone illusion duplicate': '0'})
 
@@ -75,7 +85,7 @@ class HomebreweryAddonTests(unittest.TestCase):
         names = {reference['monster'] for reference in options['details']['summons']}
         expected = {self.by_original[(entry['group'], entry['name'])]['name']
                     for source, entry in self.archived if source in TARTA_CREATURE_OPTION_SOURCES}
-        expected.update(e['name'] for e in self.monsters.values() if e['source'] in REVIEW_SOURCES)
+        expected.update(self.by_id[identity]['name'] for identity in REVIEW_CREATURE_IDS)
         self.assertEqual(names, expected)
         self.assertEqual(options['details']['summon_label'], 'Creature options')
         for name in expected:

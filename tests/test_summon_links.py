@@ -1,4 +1,4 @@
-"""A spell owns its summon statblocks and can reference shared monsters."""
+"""Generic nonspell entries can own statblocks and reference shared monsters."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -9,18 +9,18 @@ class EmbeddedSummonTests(unittest.TestCase):
     def compile(self, summons, monsters=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            spell = {"name": "Summon imp", "group": "Occult", "effect": "Keep the spell rules", "summons": summons}
-            (root / "spells.yaml").write_text(yaml.safe_dump({"section": "spells", "entries": [spell]}, sort_keys=False), encoding="utf-8")
+            owner = {"name": "Summon imp", "group": "Occult", "effect": "Keep the spell rules", "summons": summons}
+            (root / "spells.yaml").write_text(yaml.safe_dump({"section": "rules", "entries": [owner]}, sort_keys=False), encoding="utf-8")
             if monsters:
                 (root / "monsters.yaml").write_text(yaml.safe_dump({"section": "monsters", "entries": monsters}), encoding="utf-8")
             return {section["key"]: section for section in compile_data(root)}
 
     def test_embedded_statblock_becomes_a_normal_monster_and_existing_reader_reference(self):
         sections = self.compile([{"monster": {"name": "Imp", "group": "Spell servants", "hp": "3d4 + casting bonus", "ac": "9 + casting bonus"}, "notes": "Use this casting's bonus"}])
-        spell = sections["spells"]["entries"][0]
+        owner = sections["rules"]["entries"][0]
         monster = sections["monsters"]["entries"][0]
-        self.assertEqual(spell["details"]["effect"], "Keep the spell rules")
-        self.assertEqual(spell["details"]["summons"], [{"monster": "Imp", "notes": "Use this casting's bonus"}])
+        self.assertEqual(owner["details"]["effect"], "Keep the spell rules")
+        self.assertEqual(owner["details"]["summons"], [{"monster": "Imp", "notes": "Use this casting's bonus"}])
         self.assertEqual((monster["name"], monster["group"], monster["source"]), ("Imp", "Spell servants", "spells.yaml"))
         self.assertEqual(monster["details"], {"hp": "3d4 + casting bonus", "ac": "9 + casting bonus"})
 

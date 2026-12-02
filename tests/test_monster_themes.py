@@ -63,7 +63,7 @@ class MonsterThemeTests(unittest.TestCase):
     def test_embedded_summon_theme_is_validated_as_an_ordinary_monster(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            document = {'section': 'spells', 'entries': [
+            document = {'section': 'rules', 'entries': [
                 {'name': 'Send a courier', 'summons': [{'monster': {
                     'name': 'Glass courier', 'encounter_theme': []}}]}]}
             (root / 'courier-spell.yaml').write_text(yaml.safe_dump(document), encoding='utf-8')

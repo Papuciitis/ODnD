@@ -5132,3 +5132,588 @@ entries:
       WIS=max(Perception, Willpower), CHA=Communication.
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased
+
+- name: animated skull
+  group: Workbook reference creatures
+  encounter_theme: Tombs & restless dead
+  meta: small undead
+  cr: 1/4
+  ac: '12'
+  block: '-'
+  hp: 1d4+1
+  speed: 30ft, float
+  abilities:
+    str: '7'
+    dex: '12'
+    con: '10'
+    int: '12'
+    wis: '10'
+    cha: '9'
+  traits:
+  - name: Traits
+    description: darkvision
+  actions:
+  - name: Bite +3
+    description: 1d4+3 p, DC 12
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where
+    they differ.
+  - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
+  source_ref: dnd spreadsheet.xlsx / creatures!A2:P2
+- name: animated skeleton
+  group: Workbook reference creatures
+  encounter_theme: Tombs & restless dead
+  meta: medium undead, humanoid
+  cr: 1/2
+  ac: '12'
+  block: 2 / +4
+  hp: 1d8+1
+  speed: 30ft
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '10'
+    int: '8'
+    wis: '8'
+    cha: '5'
+  traits:
+  - name: Traits
+    description: darkvision 120ft, cold resistance, piercing resistance
+  properties: 'Peon: is proficient with simple weapons and light armor and shields'
+  actions:
+  - name: Claw +5
+    description: 1d4 +3s, DC 13
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where
+    they differ.
+  - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
+  source_ref: dnd spreadsheet.xlsx / creatures!A3:P3
+- name: raised undead
+  group: Workbook reference creatures
+  encounter_theme: Tombs & restless dead
+  meta: medium undead, humanoid
+  cr: '1'
+  ac: 10 + dex
+  block: '-'
+  hp: 1d8 + 3
+  abilities:
+    str: 12 + 1d6
+    dex: 8 + 1d6
+    con: 8 + 1d6
+    int: 6 + 1d4
+    wis: 6 + 1d4
+    cha: 6 + 1d4
+  traits:
+  - name: Traits
+    description: darkvision 60ft, undead fortitude
+  - name: Statistics when created by Create undead
+    description: |-
+      When created by Create undead, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
+
+      HP: 1d8 + con bonus
+      Unarmored AC: 12 + dex
+
+      STR: 12 + 1d6
+      DEX: 8 + 1d6
+      CON: 12 + 1d4
+      INT: 6 + 1d4
+      WIS: 6 + 1d4
+      CHA: 6 + 1d4
+
+      SAVES: none
+
+      PROFICIENCY BONUS: 3
+
+      Proficiencies: Up to as many proficiencies of the original creature as INT (your intelligence bonus. min 1.) In case the original creature did not have any proficiencies, up to as many proficiencies as 1/2 INT, that you also have. Creature is always proficient with any armor it is wearing, and any weapon the original creature was proficient with, as well as any weapon you are proficient with.
+
+      Undead fortitude: When reduced to 0 health, make a constitution save vs the damage taken +10. On a success, remain at 1 hp.
+  properties: 'Proficient minion: if a raised undead retains 1 random proficiency from its past life, and the
+    caster can grant it proficiency with one skill that the caster is proficient with.'
+  actions:
+  - name: Claw +5
+    description: '1d4 +2s, DC 14; Bite +5: 1d6 +3p, lethal, deadly, DC 13'
+  status: Incomplete draft
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where
+    they differ.
+  - The source does not provide speed.
+  source_ref: dnd spreadsheet.xlsx / creatures!A4:P4
+  speed: 30 ft.
+  source_completion:
+    original_missing_fields:
+    - speed
+    donors:
+    - fields:
+      - speed
+      source: data/draft-spells/lvl-1-arcane-spells.yaml / Create skeleton
+      link: '#section=spells&group=Arcane+spells&entry=Create+skeleton'
+    note: The linked Create undead spell also omits movement. Use the existing Create skeleton walking speed
+      for this humanoid undead reference variant. All rolled abilities, HP, AC, Block, attacks and original
+      source notes are retained; Create undead remains authoritative for its summoned creature.
+
+- name: undead warrior
+  group: Workbook reference creatures
+  encounter_theme: Tombs & restless dead
+  meta: medium undead, humanoid
+  cr: '4'
+  block: 3 / +5
+  hp: 4d8 + 12
+  speed: 30ft
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '16'
+    int: '10'
+    wis: '8'
+    cha: '8'
+  traits:
+  - name: Traits
+    description: undead immunities, darkvision 100ft, cold resistance, fire resistance, +3 to perception survival
+      and athletics.
+  - name: Statistics when created by Create undead warrior
+    description: |-
+      When created by Create undead warrior, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
+
+      HP: 2d8 + 1d6 * casting bonus
+      Block: +3 / casting bonus
+      Movement: 30 feet
+
+      Resistances: cold, fire
+      Immunities: poison, charm, sleep, sickened, poisoned
+      Saves: con and wis +2
+
+      STR: +3
+      DEX: +3
+      CON: +3
+      INT: 4d4 total
+      WIS: -1
+      CHA: +2
+
+      Skills:
+
+      * Athletics +6
+      * Survival +2
+      * Perception +4
+      * Other +1
+
+      Actions:
+
+      * 2 Attacks, +5, uses any weapon wielded, or claw
+      * 1d4 + 3 slashing claw
+
+      Special:
+
+      * Has 2 reactions
+      * has 2 feats of caster's choice
+  properties: 'Warrior proficiencies: Is proficient with light and medium armor, all shields, and all weapons
+    | Extra attack: the undead warrior can make two attack actions when attacking.|Extra reaction: the undead
+    warrior can make an extra reaction per round.'
+  actions:
+  - name: Claw +6
+    description: 1d4 + 3 s, DC 16
+  - name: Blade +6
+    description: 1d8 +3s
+  status: Incomplete draft
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where
+    they differ.
+  - The source does not provide AC.
+  source_ref: dnd spreadsheet.xlsx / creatures!A6:P6
+  ac: 13 (unarmored; 10 + DEX modifier)
+  source_completion:
+    original_missing_fields:
+    - ac
+    donors:
+    - fields:
+      - ac
+      source: data/draft-spells/lvl-1-arcane-spells.yaml / Create skeleton / AC 10 + dex
+      link: '#section=spells&group=Arcane+spells&entry=Create+skeleton'
+    note: The linked Create undead warrior omits AC. Apply the existing unarmored undead formula 10 + Dexterity
+      modifier to the preserved DEX 16, giving 13. Armor proficiency does not imply equipped armor; no equipment
+      is added. Known warrior statistics and source identity remain unchanged.
+
+- name: shambling undead
+  group: Workbook reference creatures
+  encounter_theme: Tombs & restless dead
+  meta: medium undead, humanoid
+  cr: '2'
+  ac: '10'
+  block: '-'
+  hp: 2d6
+  speed: 20ft
+  abilities:
+    str: '10'
+    dex: '10'
+    con: '10'
+    int: '6'
+    wis: '6'
+    cha: '6'
+  traits:
+  - name: Traits
+    description: undead immunities, keen scent, piercing damage resistance
+  - name: Statistics when created by Raise zombies
+    description: |-
+      When created by Raise zombies, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
+
+      Type: Medium, Elemental, Undead 4
+
+      Base stats:
+      HP: 1d12 + casting bonus
+      BLOCK: -
+      AC: 10
+      All saves, all skills +0
+
+      Move speed 20 ft, undead immunities and resistances, keen scent, no skills
+
+      Cannibalism - Can eat a corpse to restore 1d8 HP and extend its lifetime by 1 day.
+
+      Attacks:
+
+      * Melee claw attack +4 - 1d6 + 3 piercing damage, DC 15 to block. grapple if not blocked.
+      * Bite grappled target +6 - 1d6 + 3 piercing, DC 16 to block, inflicts bleed if not blocked.
+  properties: 'Cannibalism: Can consume a corpse to extend lifetime by 1 day and restore 1d8 health.| Unnatural
+    life: When reaching 0HP while receiving less than 12 damage, the undead has a 1 in 4 chance to remain at
+    3HP.'
+  actions:
+  - name: Claw +1
+    description: 1d6 slashing, deadly, lethal.
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where
+    they differ.
+  source_ref: dnd spreadsheet.xlsx / creatures!A8:P8
+
+- name: skeleton servant
+  group: Workbook reference creatures
+  encounter_theme: Tombs & restless dead
+  meta: medium undead, humanoid
+  cr: '4'
+  ac: '16'
+  block: 2 / +5
+  hp: 4d8 + 8
+  speed: 30ft
+  abilities:
+    str: '14'
+    dex: '14'
+    con: '14'
+    int: '9'
+    wis: '9'
+    cha: '9'
+  traits:
+  - name: Traits
+    description: skeletal immunities, darkvision 300ft
+  - name: Statistics when created by Skeletal servant
+    description: |-
+      When created by Skeletal servant, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
+
+      Type: Medium, Undead
+
+      Base stats:
+      HP: 5d12 +20
+      BLOCK: +5 / 2
+      AC: 16
+      All saves +4
+
+      Move speed 30 ft, physical damage resistance, undead resistances and immunities.
+
+      Reconstitution 1d4: When destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore 1 block.
+
+      Skills: +4 to arcana, religion, and perception.
+
+      Feat: A skeletal servant starts with 1 feat of the caster's choice (ability scores treated as 16 baseline)
+
+      Attacks:
+
+      * +4 baseline to weapon attacks and damage.
+      * Has 2 attacks.
+  properties: 'Skeletal reconstitution: when destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore
+    1 block.'
+  actions:
+  - name: Claw +5
+    description: 1d4+3 s.
+  - name: Blade +5
+    description: 1d8+3 s, bleeding critical.
+  - name: Spear +5
+    description: 1d6+3 p, reach / stab
+  - name: Short bow +5
+    description: 1d4 + 3 p, swift.
+  notes:
+  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where
+    they differ.
+  source_ref: dnd spreadsheet.xlsx / creatures!A9:P9
+
+- name: Servant wisp
+  id: summon_servant_wisp
+  group: Spell creature profiles
+  ac: 10
+  hp: 2
+  speed: 20 feet, float
+  encounter_theme: Tombs & restless dead
+  source_original:
+    spell: Meld to the void
+    statistics: AC of 10, 2 health, a float speed of 20 feet
+  source_ref: data/draft-spells/lvl-3-occult-spells.yaml / Meld to the void
+  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
+    spell-specific changes are in Meld to the void.
+
+- name: Lesser skeleton
+  id: summon_lesser_skeleton
+  group: Spell creature profiles
+  hp: 1d8 + casting bonus
+  ac: 15
+  block: 2 pool / +4 check
+  saving_throws: Physical +3; mental +1
+  speed: 30 ft
+  damage_immunities: poison
+  encounter_theme: Tombs & restless dead
+  source_original:
+    spell: Lesser skeleton
+    statistics: |-
+      HP: 1d8 + casting bonus
+      AC: 15
+      Block: +4 / 2
+      Physical saves: +3
+      Mental saves: +1
+
+      Movement speed 30 ft, immune to poison damage.
+
+      Skills: +1 to all, proficiency of +3 to one tool of choice.
+
+      Reconstitute: When reduced to 0 health, roll 1d4. On a 1, the creature reassembles at 1/2 HP and restores 1 block.
+
+      Attack: has 1 attack at +4 bonus with 1d4 +2 slashing claws or weapons it wields.
+  source_ref: data/draft-spells/lvl-2-arcane-spells.yaml / Lesser skeleton
+  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
+    spell-specific changes are in Lesser skeleton.
+  skills: +1 to all
+  traits:
+  - name: Printed creature rules
+    description: |-
+      Reconstitute: When reduced to 0 health, roll 1d4. On a 1, the creature reassembles at 1/2 HP and restores 1 block.
+
+      Attack: has 1 attack at +4 bonus with 1d4 +2 slashing claws or weapons it wields.
+
+- name: Necrofungus undead
+  id: summon_necrofungus_undead
+  group: Spell creature profiles
+  type: undead, fungal
+  hp: 6d10 + casting attribute bonus * 3
+  block: 2 pool / +5 check
+  ac: 15
+  saving_throws: Physical +2; mental +1
+  speed: Walk 25
+  senses: echolocation, keen scent, aura-sight; blind
+  damage_immunities: poison
+  encounter_theme: Tombs & restless dead
+  source_original:
+    spell: Necrofungus
+    statistics: |-
+      Type: undead, fungal
+
+      Base stats:
+      HP: 6d10 + casting attribute bonus * 3
+      BLOCK: +5 / 2
+      AC: 15
+      Physical saves: +2
+      Mental saves: +1
+
+      Walk speed 25, echolocation, keen scent, aura-sight, blind, poison immunity.
+
+      Skills: + casting bonus to perception and investigation.
+
+      Corpse-eater: Restored 1d20 HP and 1 block upon consuming a tiny or larger corpse.
+
+      Attacks & actions:
+
+      * Claw attack +5 - DC 17 block, 2d4 + casting bonus slashing damage. Grab on success.
+      * Bite - Grabbed target makes DC 17 dexterity save. On a failure they take 3d4 + casting bonus piercing damage and an instance of bleed, and the target is infected with necrofungus for 1d12 hours.
+  source_ref: data/draft-spells/lvl-4-mystic-spells.yaml / Necrofungus
+  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
+    spell-specific changes are in Necrofungus.
+  skills: casting bonus to perception and investigation
+  traits:
+  - name: Printed creature rules
+    description: |-
+      Corpse-eater: Restored 1d20 HP and 1 block upon consuming a tiny or larger corpse.
+
+      Attacks & actions:
+
+      * Claw attack +5 - DC 17 block, 2d4 + casting bonus slashing damage. Grab on success.
+      * Bite - Grabbed target makes DC 17 dexterity save. On a failure they take 3d4 + casting bonus piercing damage and an instance of bleed, and the target is infected with necrofungus for 1d12 hours.
+  - name: Anti-magic
+    description: Has a +2 bonus to saves vs spells and magical effects.
+
+- name: Shadow apparition
+  id: summon_shadow_apparition
+  group: Spell creature profiles
+  meta: Medium, Elemental, Undead
+  hp: 6d10 + casting bonus
+  block: 3 pool / +7 check
+  ac: 20
+  saving_throws: +5 to all
+  speed: '100'
+  damage_immunities: non-magical attacks
+  damage_vulnerabilities: radiant
+  skills: Stealth +10
+  encounter_theme: Tombs & restless dead
+  source_original:
+    spell: Shadow apparition
+    statistics: |-
+      Type: Medium, Elemental, Undead
+
+      Base stats:
+      HP: 6d10 + casting bonus
+      BLOCK: +7 / 3
+      AC: 20
+      All saves +5.
+
+      Move speed 100, immune to non-magical attacks. Takes 1d6 damage when exposed to sunlight or intense light. Vulnerable to radiant damage.
+
+      Shadowwalk - Can move between two points within 400 ft that are in darkness as a move action.
+
+      Feed - Slaying a small or larger creature expends the spell's duration by 1d10 rounds.
+
+      Skills: +10 to stealth.
+
+      Attacks:
+
+      * 2 Claws +6 - 2d8 + 5 slashing + 2d8 psychic.
+      * Haunt - Target within 10 ft must make a con or wisdom save. On a failure, they are blinded and afraid for 1d4 rounds.
+      * Curse - Target within 30 ft must make an intelligence save. On a failure, any time they cast a spell or cantrip, they take 1d10 psychic damage, and the shadow apparition can blink to a tile adjacent to the creature as a reaction.
+      * Consume power -As a bonus action, mute a magical item within 15 ft for 1d4 rounds. Extends the duration of the spell by 1 round.
+      * Consume light - Target fire, light, engine, or energy crystal is extinguished, and the shadow apparition heals 2d10 HP, and the spell's duration is increased by 1d12 rounds.
+      * Possess - Target item or object is possessed for 1d4 rounds, pausing the duration of the spell and becoming hidden and untargetable for the duration.
+      * Shriek - Deal 4d8 +3 sonic damage to creatures within 30 ft and force them to make a constitution save. On a success, the damage is halved. On a failure, creature are deafened, distracted, and shaken for 1d3 rounds.
+  source_ref: data/draft-spells/lvl-5-arcane-spells.yaml / Shadow apparition
+  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
+    spell-specific changes are in Shadow apparition.
+  traits:
+  - name: Printed creature rules
+    description: |-
+      Takes 1d6 damage when exposed to sunlight or intense light.
+
+      Shadowwalk - Can move between two points within 400 ft that are in darkness as a move action.
+
+      Feed - Slaying a small or larger creature expends the spell's duration by 1d10 rounds.
+
+      Attacks:
+
+      * 2 Claws +6 - 2d8 + 5 slashing + 2d8 psychic.
+      * Haunt - Target within 10 ft must make a con or wisdom save. On a failure, they are blinded and afraid for 1d4 rounds.
+      * Curse - Target within 30 ft must make an intelligence save. On a failure, any time they cast a spell or cantrip, they take 1d10 psychic damage, and the shadow apparition can blink to a tile adjacent to the creature as a reaction.
+      * Consume power -As a bonus action, mute a magical item within 15 ft for 1d4 rounds. Extends the duration of the spell by 1 round.
+      * Consume light - Target fire, light, engine, or energy crystal is extinguished, and the shadow apparition heals 2d10 HP, and the spell's duration is increased by 1d12 rounds.
+      * Possess - Target item or object is possessed for 1d4 rounds, pausing the duration of the spell and becoming hidden and untargetable for the duration.
+      * Shriek - Deal 4d8 +3 sonic damage to creatures within 30 ft and force them to make a constitution save. On a success, the damage is halved. On a failure, creature are deafened, distracted, and shaken for 1d3 rounds.
+
+- name: Dark spirit
+  id: summon_dark_spirit
+  group: Spell creature profiles
+  meta: Small, undead, ethereal
+  hp: 3d8 + casting attribute bonus * 3
+  block: 3 pool / +6 check
+  ac: 18
+  saving_throws: Physical +2; mental +5
+  speed: Fly 60
+  senses: true-sight
+  skills: casting bonus to stealth and intimidation
+  encounter_theme: Tombs & restless dead
+  source_original:
+    spell: Rile dark spirits
+    statistics: |-
+      Type: small, undead, ethereal
+
+      Base stats:
+      HP: 3d8 + casting attribute bonus * 3
+      BLOCK: +6 / 3
+      AC: 18
+      Physical saves: +2
+      Mental saves: +5
+
+      Fly speed 60, ethereal walk, true-sight
+
+      Regards - If slain by a spell or weapon, the creature that slays a dark spirit takes 1d10 + casting bonus cold damage.
+
+      Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the dark spirit burns and takes 2d10 radiant damage, It cannot willingly enter the light unless commanded.
+
+      Skills: + casting bonus to stealth and intimidation.
+
+      Attacks & actions:
+
+      * Cold touch attack +5 - DC 16 block, 2d4 + casting bonus cold damage. Paralyze for 1 round on crit.
+      * Beguile - Cause an unaware medium or smaller creature within 30 ft to make a DC 18 wisdom save. On a failure, the creature is convinced of a fact of the dark spirits or caster's choice.
+      * Haunt - As a reaction to a spell, wand, or scroll being cast or a rest die being used, lose 1d6 HP to force the target to make a DC 18 concentration check. On a failure, it loses the action.
+  source_ref: data/draft-spells/lvl-6-mystic-spells.yaml / Rile dark spirits
+  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
+    spell-specific changes are in Rile dark spirits.
+  traits:
+  - name: Printed creature rules
+    description: |-
+      Ethereal walk.
+
+      Regards - If slain by a spell or weapon, the creature that slays a dark spirit takes 1d10 + casting bonus cold damage.
+
+      Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the dark spirit burns and takes 2d10 radiant damage, It cannot willingly enter the light unless commanded.
+
+      Attacks & actions:
+
+      * Cold touch attack +5 - DC 16 block, 2d4 + casting bonus cold damage. Paralyze for 1 round on crit.
+      * Beguile - Cause an unaware medium or smaller creature within 30 ft to make a DC 18 wisdom save. On a failure, the creature is convinced of a fact of the dark spirits or caster's choice.
+      * Haunt - As a reaction to a spell, wand, or scroll being cast or a rest die being used, lose 1d6 HP to force the target to make a DC 18 concentration check. On a failure, it loses the action.
+
+- name: Bound wraith
+  id: summon_bound_wraith
+  group: Spell creature profiles
+  meta: Medium, undead, ethereal
+  hp: 5d12 + casting attribute total
+  block: 3 pool / +6 check
+  ac: 19
+  saving_throws: Physical +3; mental +6
+  speed: '40'
+  skills: Insight +5; intimidation +5
+  encounter_theme: Tombs & restless dead
+  source_original:
+    spell: Bind wraith
+    statistics: |-
+      Type: medium, undead, ethereal
+
+      Base stats:
+      HP: 5d12 + casting attribute total
+      BLOCK: +6 / 3
+      AC: 19
+      Physical saves: +3
+      Mental saves: +6
+
+      Move speed 40, regeneration 10
+
+      reconstitute 1d4 - When reduced to 0 health, roll 1d4. On a 1, the creature is recorporated at 1/2 hp and regains 1 block.
+
+      Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the wraith burns, It cannot willingly enter the light unless commanded.
+
+      Skills: +5 to insight and intimidation.
+
+      Attacks & actions:
+
+      * Wraith touch attack +8 - unblockable, 3d8 cold damage. Paralyze for 1d3 rounds on crit.
+      * Suppress - target in range makes wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds.
+      * Seek - Immediately know the path to your target.
+      * Fade - Become invisible until dispelled or making an attack.
+      * Apparate - Teleport 100 ft. Increases to 300 ft when invisible.
+  source_ref: data/draft-spells/lvl-6-occult-spells.yaml / Bind wraith
+  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
+    spell-specific changes are in Bind wraith.
+  traits:
+  - name: Printed creature rules
+    description: |-
+      Regeneration 10.
+
+      reconstitute 1d4 - When reduced to 0 health, roll 1d4. On a 1, the creature is recorporated at 1/2 hp and regains 1 block.
+
+      Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the wraith burns, It cannot willingly enter the light unless commanded.
+
+      Attacks & actions:
+
+      * Wraith touch attack +8 - unblockable, 3d8 cold damage. Paralyze for 1d3 rounds on crit.
+      * Suppress - target in range makes wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds.
+      * Seek - Immediately know the path to your target.
+      * Fade - Become invisible until dispelled or making an attack.
+      * Apparate - Teleport 100 ft. Increases to 300 ft when invisible.

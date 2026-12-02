@@ -20,7 +20,8 @@ test('all reviewed generic profiles export directly in their current families wi
   const exports=new Map();
   for(const source of editor.sourceChoices(data))exports.set(source,copy(editor.sourceCollection(data,source)));
   const familyRows=[...exports.values()].flatMap(exported=>exported.entries);
-  assert.equal(familyRows.length,284);
+  assert.equal(familyRows.length,data.entries.length);
+  assert(data.entries.every(entry=>/^monsters\/.+\.ya?ml$/.test(entry.source)));
   for(const record of records){
     const entry=data.entries.find(entry=>entry.name===record.to);assert(entry,record.to);
     assert.doesNotThrow(()=>editor.validate(entry));assert.equal(entry.details.id,record.id);

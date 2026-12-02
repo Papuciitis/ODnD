@@ -195,20 +195,24 @@ class StructuredSpellSourceTests(unittest.TestCase):
         profile, = compile_character_rules(catalog)['spellProgressions']
         self.assertEqual(profile['options'][2]['requires'], [row['id'] for row in profile['options'][:2]])
 
-    def test_named_and_id_summon_links_keep_exact_statblocks_and_inline_notes(self):
+    def test_named_and_id_summon_links_keep_exact_statblocks_and_link_notes(self):
         monsters = {'section': 'monsters', 'entries': [
+            {'name': 'Lamp spirit', 'group': 'Summoned creatures', 'hp': 3},
             {'name': 'Servant', 'group': 'Fire', 'id': 'fire_servant', 'hp': 5},
             {'name': 'Servant', 'group': 'Ice', 'id': 'ice_servant', 'hp': 7},
             {'name': 'Shared beast', 'group': 'Beasts', 'hp': 9},
         ]}
-        catalog = compile_spells([spell(summons=[{'monster': {'name': 'Lamp spirit', 'hp': 3}, 'notes': 'Its CR is local.'}],
-                                        summon_links=['ice_servant', 'Shared beast', '["monsters","id","fire_servant"]'])], [monsters])
+        catalog = compile_spells([spell(summon_links=[
+            {'monster': 'Lamp spirit', 'label': 'Local Lamp spirit', 'notes': 'Its CR is local.'},
+            'ice_servant', 'Shared beast', '["monsters","id","fire_servant"]'])], [monsters])
         summoned = entries(catalog, 'spells')[0]['details']['summons']
-        self.assertEqual(summoned[0], {'monster': 'Lamp spirit', 'notes': 'Its CR is local.'})
+        self.assertEqual(summoned[0], {'monster': 'Lamp spirit', 'label': 'Local Lamp spirit',
+                                       'notes': 'Its CR is local.',
+                                       'entryId': '["monsters","Summoned creatures","Lamp spirit"]'})
         self.assertEqual([link['monster'] for link in summoned[1:]], ['Servant', 'Shared beast', 'Servant'])
         by_id = {entry['entryId']: entry for entry in entries(catalog, 'monsters')}
-        self.assertEqual([(by_id[item['entryId']]['group'], by_id[item['entryId']]['details']['hp']) for item in summoned[1:]],
-                         [('Ice', '7'), ('Beasts', '9'), ('Fire', '5')])
+        self.assertEqual([(by_id[item['entryId']]['group'], by_id[item['entryId']]['details']['hp']) for item in summoned],
+                         [('Summoned creatures', '3'), ('Ice', '7'), ('Beasts', '9'), ('Fire', '5')])
 
     def test_exact_summon_ids_disambiguate_names_with_unrelated_override_documents(self):
         monsters = {'section': 'monsters', 'entries': [
@@ -237,7 +241,7 @@ class StructuredSpellSourceTests(unittest.TestCase):
             (spell(summon_links=['Servant']), 'summon_links.*ambiguous'),
             (spell(summon_links=['fire_servant']), 'summon_links.*ambiguous'),
             (spell(summon_links=['Shared beast', 'shared_beast']), 'summon_links.*duplicate'),
-            (spell(summons=[{'monster': {'name': 'Inline beast'}}], summon_links=['Inline beast']),
+            (spell(summon_links=['Shared beast', {'monster': 'shared_beast', 'notes': 'Same creature.'}]),
              'summon_links.*duplicate'),
             (spell(summon_links='Shared beast'), 'summon_links.*list'),
         ]

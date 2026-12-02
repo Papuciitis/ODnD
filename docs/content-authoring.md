@@ -10,9 +10,9 @@ This project is before version 1. Renames and structural changes can reset old c
 
 Classes use `data/classes/<class>/base.yaml`, with each subclass in the same folder in its own YAML. Keep subclass-specific options in that subclass file. Existing archetype groups link them to the base class; see [adding classes and subclasses](../data/classes/README.md).
 
-Creatures use named family files under `data/monsters/`, such as `orcs.yaml`, `gnolls.yaml`, `goblins.yaml` and `dragons.yaml`. Each creature has one active definition. Spell-specific statblocks remain inside the owning spell or review. Original import collections and snapshots live under `reference/monsters/`, outside published rules. See [adding creatures](../data/monsters/README.md).
+Creatures use named family files under `data/monsters/`, such as `orcs.yaml`, `gnolls.yaml`, `goblins.yaml` and `dragons.yaml`. Each creature has one active definition, including spell summons and pending-review creatures. Spells use `summon_links` to those definitions. Original import collections and snapshots live under `reference/monsters/`, outside published rules. See [adding creatures](../data/monsters/README.md).
 
-Spells use the existing tradition and level collections under `data/spells/` and `data/draft-spells/`. Each entry keeps its rules, named upgrades and owned summons together. See [spell YAML](spell-yaml.md) for a complete copyable entry and the upgrade fields.
+Spells use the existing tradition and level collections under `data/spells/` and `data/draft-spells/`. Each entry keeps its rules, named upgrades and summon links together. See [spell YAML](spell-yaml.md) for a complete copyable entry and the upgrade fields.
 
 ## Start with the readable rule
 
@@ -35,25 +35,20 @@ For example, the existing Tower shield is authored together:
 
 Armor likewise has `Base AC`, `bulk`, `block`, `slow` and `protection` fields where applicable. These are ordinary numbers the client can use. Other properties and special rules stay readable. Changing a supported number in this entry changes the calculation after rebuilding.
 
-## Put summons with their spell
+## Link creatures from their spell
 
-A spell's `summons` list can hold one or several named creature blocks:
+A spell's `summon_links` list references one or several canonical creature definitions:
 
 ```yaml
-summons:
-  - monster:
-      name: Example servant
-      group: Spell summons
-      ac: '12'
-      hp: '2d6 + casting bonus'
-      actions:
-        - name: Strike
-          description: Resolve the attack using the spell's printed rule.
+summon_links:
+  - Example servant
+  - monster: Another creature
+    notes: Spell-specific instructions for this alternative.
 ```
 
-This is a format example, not an added game rule. Formulas can remain text. The compiler extracts the creatures into the browser's monster index and links the spell to them. Authors edit the spell file rather than a second link table or a duplicated creature definition. A reference to an independently authored shared monster may remain a name.
+This is a format example, not an added game rule. Put each creature's full or partial statblock in its family file under `data/monsters/`. Formulas can remain text. Keep the spell's commands, duration, costs, selection, material modifications and higher-level changes in the spell. Base monster statistics belong with the creature; there is no second definition or link registry to maintain.
 
-For a complete existing example, Geochemical Golem's pending spell, creature, twelve materials and review notes are together in `data/geomancy-review/source-61-67.yaml`. Bloomguard is in `source-55-60.yaml`. Their current review status is unchanged.
+For a complete existing example, Geochemical Golem's pending spell and material review are in `data/geomancy-review/source-61-67.yaml`; its canonical creature, source statblock and twelve configurable materials are in `data/monsters/earth-elementals.yaml`. Bloomguard links to Resilient Plant in `data/monsters/plants.yaml`. Their review status is unchanged.
 
 ## Keep useful client fields beside their rule
 
@@ -111,4 +106,4 @@ Use optional `choice_layout:` beside the owning class or subclass feature for pr
 
 Refresh the open page afterward. Edit `data/` and `web/`, not generated `site/` files. Keep unrelated imports and archived source evidence separate from the current authored rules.
 
-The workbook importer stages `monsters.yaml` and an editorial `summon-references.json` report in `monster-import/workbook/`. Review those exports and copy a spell-specific full block into its spell entry; the importer does not publish separate summon-link files.
+The workbook importer stages `monsters.yaml` and an editorial `summon-references.json` report in `monster-import/workbook/`. Review those exports, place each creature in its canonical family and add `summon_links` to the spell; the importer does not publish separate summon-link files.

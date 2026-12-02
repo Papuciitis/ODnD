@@ -152,39 +152,14 @@ entries:
   effect: |-
     As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.
 
-    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1)
+    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus.
+
+    For the skull's statistics, MOD represents the casting modifier (min 1).
   higher_levels: Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know.
-  summons:
-  - monster:
-      name: animated skull
-      group: Workbook reference creatures
-      encounter_theme: Tombs & restless dead
-      meta: small undead
-      cr: 1/4
-      ac: '12'
-      block: '-'
-      hp: 1d4+1
-      speed: 30ft, float
-      abilities:
-        str: '7'
-        dex: '12'
-        con: '10'
-        int: '12'
-        wis: '10'
-        cha: '9'
-      traits:
-      - name: Traits
-        description: darkvision
-      actions:
-      - name: Bite +3
-        description: 1d4+3 p, DC 12
-      notes:
-      - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-        where they differ.
-      - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
-      source_ref: dnd spreadsheet.xlsx / creatures!A2:P2
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take
-      priority where they differ.
+  summon_links:
+  - monster: animated skull
+    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M24
 - name: Arc lightning
   id: arcane_arc_lightning
@@ -247,10 +222,12 @@ entries:
     * Bother a creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round for 1 minute, and once it reaches it, the creature must make a dexterity save every round, for the next 1d6 rounds. On a failure, the creature is distracted for that round, and must remake any concentration check.
     * Protect a creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round. Once it is reached, they can grant disadvantage to one incoming attack per turn.
 
-    A wisp cannot make any other actions. A creature can attempt to target the wisp with an attack. The wisp is always aware of its target, has an AC of 20, and an HP of 4. The wisp automatically fails all saves.
+    A wisp cannot make any other actions.
   higher_levels: When cast from a 2nd level spell slot, when told to bother a creature, the wisp will
     also deal 1d4 lightning damage, and when told to protect, the protected creature can choose to grant
     advantage to one of their saving throws instead.
+  summon_links:
+  - summon_minor_wisp
 - name: Create skeleton
   id: arcane_create_skeleton
   group: arcane
@@ -277,38 +254,10 @@ entries:
     5. Skeletons are now proficient with heavy armor
 
     6. Skeletons gain a +4 bonus to one attribute of choice.
-  summons:
-  - monster:
-      name: animated skeleton
-      group: Workbook reference creatures
-      encounter_theme: Tombs & restless dead
-      meta: medium undead, humanoid
-      cr: 1/2
-      ac: '12'
-      block: 2 / +4
-      hp: 1d8+1
-      speed: 30ft
-      abilities:
-        str: '16'
-        dex: '14'
-        con: '10'
-        int: '8'
-        wis: '8'
-        cha: '5'
-      traits:
-      - name: Traits
-        description: darkvision 120ft, cold resistance, piercing resistance
-      properties: 'Peon: is proficient with simple weapons and light armor and shields'
-      actions:
-      - name: Claw +5
-        description: 1d4 +3s, DC 13
-      notes:
-      - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-        where they differ.
-      - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
-      source_ref: dnd spreadsheet.xlsx / creatures!A3:P3
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take
-      priority where they differ.
+  summon_links:
+  - monster: animated skeleton
+    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
+      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M29
 - name: Foretell
   id: arcane_foretell

@@ -23,34 +23,12 @@ entries:
   casting: action or reaction
   components: Verbal, Somatic, material (Corpse or remains)
   duration: special.
-  effect: As an action, bind a recently slain creatures soul to this plane as a wraith under your command.
-    Grant the wraith a purpose that it must execute in order to be released from servitude (subject to
-    the GM). The wraith can be recalled as an action.
-  Bound wraith: |-
-    Type: medium, undead, ethereal
+  effect: |-
+    As an action, bind a recently slain creatures soul to this plane as a wraith under your command. Grant the wraith a purpose that it must execute in order to be released from servitude (subject to the GM). The wraith can be recalled as an action.
 
-    Base stats:
-    HP: 5d12 + casting attribute total
-    BLOCK: +6 / 3
-    AC: 19
-    Physical saves: +3
-    Mental saves: +6
-
-    Move speed 40, regeneration 10
-
-    reconstitute 1d4 - When reduced to 0 health, roll 1d4. On a 1, the creature is recorporated at 1/2 hp and regains 1 block.
-
-    Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the wraith burns, It cannot willingly enter the light unless commanded.
-
-    Skills: +5 to insight and intimidation.
-
-    Attacks & actions:
-
-    * Wraith touch attack +8 - unblockable, 3d8 cold damage. Paralyze for 1d3 rounds on crit.
-    * Suppress - target in range makes wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds.
-    * Seek - Immediately know the path to your target.
-    * Fade - Become invisible until dispelled or making an attack.
-    * Apparate - Teleport 100 ft. Increases to 300 ft when invisible.
+    The wraith cannot willingly enter direct open sunlight unless commanded.
+  summon_links:
+  - summon_bound_wraith
 - name: Chaos flame
   id: occult_chaos_flame
   group: occult

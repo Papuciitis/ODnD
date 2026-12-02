@@ -1,4 +1,5 @@
 """Regression coverage for the campaign import, including source omissions."""
+from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
@@ -104,6 +105,21 @@ class ChronicaMonstersTests(unittest.TestCase):
         self.assertIn("Cone of fire", flame["description"])
         self.assertIn("Creatures that fail this save are set on fire", flame["description"])
         self.assertIn("3d6", papaya["original_5e"]["stats"]["98588"])
+        archived = yaml.safe_load(IMPORTER.ARCHIVED.read_text(encoding="utf-8"))
+        archived_by_id = {entry['id']: entry for entry in archived['entries']}
+        lifetime_rule = "Eating a corpse extends the shambling undead's lifetime by 1 day."
+        projected = 0
+        for entry in self.entries:
+            for reference in entry.get('spell_references', []):
+                if reference['name'] != 'Raise zombies':
+                    continue
+                original = next(row for row in archived_by_id[entry['id']]['spell_references']
+                                if row['source_spell'] == reference['source_spell'])
+                self.assertNotIn(lifetime_rule, original['current_rule'])
+                self.assertIn(lifetime_rule, reference['current_rule'])
+                self.assertEqual(reference['current_rule'], original['current_rule'] + '\n' + lifetime_rule)
+                projected += 1
+        self.assertEqual(projected, 2)
 
     def test_replacement_magic_keeps_specific_block_exceptions_and_numeric_context(self):
         sorcerer = self.by_name["The Half-Orc Female sorcerer leader"]
@@ -140,8 +156,21 @@ class ChronicaMonstersTests(unittest.TestCase):
             self.assertNotIn("campaign_id", entity)
 
     def test_generated_yaml_matches_repeatable_import(self):
-        generated = yaml.safe_load(IMPORTER.ARCHIVED.read_text(encoding="utf-8"))
-        self.assertEqual(generated, self.document)
+        archived_bytes = IMPORTER.ARCHIVED.read_bytes()
+        archived = yaml.safe_load(archived_bytes.decode('utf-8'))
+        expected = deepcopy(archived)
+        # Only these two known live excerpts gain the already-existing lifetime
+        # modifier now kept with Raise zombies. All other fields stay frozen.
+        changed = []
+        for entry in expected['entries']:
+            for reference in entry.get('spell_references', []):
+                if entry['id'] in {'chronica-25843', 'chronica-25839'} and reference['source_spell'] == 'animate dead':
+                    self.assertEqual(reference['name'], 'Raise zombies')
+                    reference['current_rule'] += "\nEating a corpse extends the shambling undead's lifetime by 1 day."
+                    changed.append(entry['id'])
+        self.assertEqual(sorted(changed), ['chronica-25839', 'chronica-25843'])
+        self.assertEqual(expected, self.document)
+        self.assertEqual(IMPORTER.ARCHIVED.read_bytes(), archived_bytes)
 
 
 if __name__ == "__main__":

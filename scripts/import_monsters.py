@@ -1,7 +1,8 @@
 """Read creature references from XLSX without modifying or exporting the workbook.
 
 Exports are staged outside the published catalog. The YAML creatures and JSON
-summon-reference report can be reviewed before copying rules into their owning entries.
+summon-reference report can be reviewed before placing creatures in canonical
+monster families and referencing them from spells through summon_links.
 """
 
 import argparse
@@ -23,8 +24,8 @@ REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}i
 SOURCE_LABEL = "dnd spreadsheet.xlsx"
 SPELL_ALIASES = {"animate skeleton": "create skeleton"}
 VARIANT_NOTE = (
-    "Workbook reference variant. The existing spell's rules and embedded creature "
-    "statistics take priority where they differ."
+    "Workbook reference variant. Printed spell profiles on the canonical creature "
+    "and explicit spell modifications take priority where they differ."
 )
 
 

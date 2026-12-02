@@ -100,13 +100,13 @@ class MonsterSourceDataTests(unittest.TestCase):
             'retrieved': '2026-12-02t13:04:05.00120+02:00',
         })
 
-    def test_explicit_and_flat_spell_summons_supply_typed_seeds(self):
+    def test_explicit_and_flat_nonspell_summons_supply_typed_seeds(self):
         self.write('rules/material-creatures.yml', '''
             - section: monsters
               entries:
               - name: Old Marble
                 xp: 10
-            - section: spells
+            - section: rules
               entries:
               - name: Borrow a Figurine
                 details:

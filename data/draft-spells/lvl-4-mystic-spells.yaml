@@ -39,32 +39,14 @@ entries:
     As an action, spread necrofungus in a 20 ft area. All creatures and corpses within the area are infected with necrofungus for the next 1d12 hours. Living creatures take 1d8 necrotic damage when reaching 0HP, immediately taking 1 failed death save.
 
     Dead bodies and corpses are raised as a necrofungus undead. A necrofungus undead is under your command, but successive generations of necrofungus undead slowly lose obedience towards the caster (subject to the GM).
-  Necrofungus undead: |-
-    Type: undead, fungal
-
-    Base stats:
-    HP: 6d10 + casting attribute bonus * 3
-    BLOCK: +5 / 2
-    AC: 15
-    Physical saves: +2
-    Mental saves: +1
-
-    Walk speed 25, echolocation, keen scent, aura-sight, blind, poison immunity.
-
-    Skills: + casting bonus to perception and investigation.
 
     Limited-lifespan: After every hour, roll 1d6, and reduce movement speed by 5 ft. At 0 ft, the necrofungus undead expires. This can be offset if the undead has slain and consumed a tiny or larger creature within the last 6 hours.
 
-    Anti-magic: Has a +2 bonus to saves vs spells and magical effects. Doubles bonuses, gains a feat, and loses limited-lifespan property if consuming a magical creature or spell casters remains.
-
-    Corpse-eater: Restored 1d20 HP and 1 block upon consuming a tiny or larger corpse.
+    Anti-magic: Doubles bonuses, gains a feat, and loses limited-lifespan property if consuming a magical creature or spell casters remains.
 
     Multi-form: The size of the necrofungus undead depends on the original corpses size. The claw and bits attacks have a +1 bonus to DC and have their damage dice increased by 1 size category (d4 > d6 > d8 > d10 > d12) per size category above small.
-
-    Attacks & actions:
-
-    * Claw attack +5 - DC 17 block, 2d4 + casting bonus slashing damage. Grab on success.
-    * Bite - Grabbed target makes DC 17 dexterity save. On a failure they take 3d4 + casting bonus piercing damage and an instance of bleed, and the target is infected with necrofungus for 1d12 hours.
+  summon_links:
+  - summon_necrofungus_undead
 - name: Primordial roar
   id: mystic_primordial_roar
   group: mystic

@@ -14,11 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CatalogInventoryTests(unittest.TestCase):
-    def test_spell_owned_statblocks_count_as_authored_creatures(self):
+    def test_nonspell_owned_statblocks_count_as_authored_creatures(self):
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
             (data / 'spells.yaml').write_text(
-                'section: spells\nentries:\n- name: Summon\n  summons:\n  - monster:\n      name: Servant\n      group: Spell servants\n      hp: 10\n', encoding='utf-8')
+                'section: rules\nentries:\n- name: Summon\n  summons:\n  - monster:\n      name: Servant\n      group: Spell servants\n      hp: 10\n', encoding='utf-8')
             self.assertEqual(authored_monster_inventory(data),
                              Counter({('spells.yaml', 'Spell servants', 'Servant'): 1}))
 
@@ -43,11 +43,22 @@ class CreatureContentTests(unittest.TestCase):
         cls.catalog = {s['key']: s for s in compile_data(ROOT / 'data')}
         cls.monsters = {e['name']: e['details'] for e in cls.catalog['monsters']['entries']}
 
-    def test_every_creature_has_a_numeric_challenge_and_templates_have_usable_defaults(self):
+    def test_declared_challenges_are_numeric_and_templates_have_usable_defaults(self):
         self.assertEqual(compiled_monster_inventory(self.catalog['monsters']['entries']),
                          authored_monster_inventory(ROOT / 'data'))
-        for name, details in self.monsters.items():
-            self.assertRegex(details['cr'], r'^\d+(?:/\d+)?$', name)
+        spells = {entry['name']: entry for entry in self.catalog['spells']['entries']}
+        for monster in self.catalog['monsters']['entries']:
+            name, details = monster['name'], monster['details']
+            with self.subTest(monster=name):
+                if 'cr' in details:
+                    self.assertRegex(details['cr'], r'^\d+(?:/\d+)?$', name)
+                else:
+                    # A partial printed spell profile must not acquire an invented CR.
+                    original = details['source_original']
+                    self.assertTrue(original['statistics'].strip())
+                    spell = spells[original['spell']]
+                    self.assertIn(monster['entryId'],
+                                  [link['entryId'] for link in spell['details']['summons']])
         self.assertEqual(self.monsters['Infernal Portal']['cr'], '12')
         self.assertEqual(self.monsters['Stoneform Duplicate']['cr'], '1')
         self.assertEqual(self.monsters['Stone illusion duplicate']['cr'], '0')
