@@ -26,5 +26,5 @@ Source filenames, original collection identities, source notes, spell/summon lin
 
 To change an individual creature's placement, edit **Theme / setting** in the monster editor; existing theme names are suggested, and a new campaign/theme name is allowed. Export or save custom.yaml normally. Older browser overrides inherit their compiled creature's theme unless they explicitly select another. A new custom creature with no theme appears under **Other encounters**.
 
-`data/monster-themes.yaml` contains the reviewed primary assignment for each imported profile. The compiler attaches only `encounter_theme`, after resolving targeted overrides. Explicit saved theme overrides take priority. Source importers continue producing the same statblocks; source-file layout is independent of browsing. Add new imported creatures to the assignment file when choosing their primary encounter theme.
+The owning creature or embedded summon contains its `encounter_theme`. Edit that field beside the statblock; no separate assignment file is needed. Targeted replacement records supply their own chosen theme, and explicit editor overrides take priority. Source importers retain these local editorial values when regenerating statblocks. Browsing groups are derived from the compiled entries, so a new creature or theme needs only its own source field.
 

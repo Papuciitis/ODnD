@@ -227,6 +227,22 @@
       else target[key]=value;
     }
   }
+  function grantedSpells(source,spec,ctx) {
+    const spells=[];if(spec.blocked)return spells;
+    for(const field of spec.fields.filter(field=>field.grantSpell))for(const id of spec.values[field.key] || []){
+      const entry=ctx.spells.find(entry=>globalThis.CharacterCasting.spellId(entry)===id),casting=field.grantSpell;if(!entry)continue;
+      if(!condition(casting.when,source,ctx,spec.values))continue;
+      const skill=casting.skillChoice?spec.values[casting.skillChoice]?.[0]:'';
+      const ability=casting.skillChoice?'':casting.abilityChoice?spec.values[casting.abilityChoice]?.[0] || casting.ability:casting.abilityMaximum?casting.abilityMaximum.reduce((best,key)=>(ctx.d.abilities[key] || 0)>(ctx.d.abilities[best] || 0)?key:best):casting.ability || 'wis';
+      const resourceMap=casting.resourceByChoice,resourceKey=resourceMap && spec.values[resourceMap.choice]?.[0];
+      const resource=resourceMap?Object.hasOwn(resourceMap.resources,resourceKey)?resourceMap.resources[resourceKey]:undefined:casting.resource || 'manual';
+      if(casting.skillChoice?!Object.hasOwn(globalThis.RulesConfig.skillAbilities,skill):!ability)continue;
+      if(!resource)continue;
+      const ruleCasting={resource,...(casting.poolKinds?{poolKinds:clone(casting.poolKinds)}:{}),...(skill?{skill}:{}),...(casting.manualAlternative===true?{manualAlternative:true}:{})};
+      spells.push({id:'feat-spell:'+source.id+':'+field.key+':'+id,entryId:id,name:entry.name,prepared:true,classId:'',featSource:source.id,castingAbility:ability,ruleCasting,notes:casting.notes || 'Granted by '+source.name+'. Use the granting rule’s costs and limits.'});
+    }
+    return spells;
+  }
   function project(source,spec,ctx,helpers) {
     const definition=ruleFor(source,ctx),castingClassId=definition.castingClassId,effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[],contextRules=[],resources=[],actions=[];
     if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,resources,actions,castingClassId};
@@ -273,18 +289,7 @@
         if(target.targetSource || target.id?.startsWith('feat:'))for(let index=0;index<count;index++)extraLists.push({target:target.id,targetSource:target.targetSource || target.id.slice(5),targetChoice:target.targetChoice || 'upgrade',source:source.id,sourceName:source.name,ownerKey:item.ownerKey==='source'?(index?source.id+':extra:'+index:source.id):source.id+':grant:'+grantIndex+':'+(target.selectionSlot || 0)+':'+index});
       }
     }
-    for(const field of spec.fields.filter(field=>field.grantSpell))for(const id of spec.values[field.key] || []){
-      const entry=ctx.spells.find(entry=>globalThis.CharacterCasting.spellId(entry)===id),casting=field.grantSpell;if(!entry)continue;
-      if(!condition(casting.when,source,ctx,spec.values))continue;
-      const skill=casting.skillChoice?spec.values[casting.skillChoice]?.[0]:'';
-      const ability=casting.skillChoice?'':casting.abilityChoice?spec.values[casting.abilityChoice]?.[0] || casting.ability:casting.abilityMaximum?casting.abilityMaximum.reduce((best,key)=>(ctx.d.abilities[key] || 0)>(ctx.d.abilities[best] || 0)?key:best):casting.ability || 'wis';
-      const resourceMap=casting.resourceByChoice,resourceKey=resourceMap && spec.values[resourceMap.choice]?.[0];
-      const resource=resourceMap?Object.hasOwn(resourceMap.resources,resourceKey)?resourceMap.resources[resourceKey]:undefined:casting.resource || 'manual';
-      if(casting.skillChoice?!Object.hasOwn(globalThis.RulesConfig.skillAbilities,skill):!ability)continue;
-      if(!resource)continue;
-      const ruleCasting={resource,...(casting.poolKinds?{poolKinds:clone(casting.poolKinds)}:{}),...(skill?{skill}:{}),...(casting.manualAlternative===true?{manualAlternative:true}:{})};
-      spells.push({id:'feat-spell:'+source.id+':'+field.key+':'+id,entryId:id,name:entry.name,prepared:true,classId:'',featSource:source.id,castingAbility:ability,ruleCasting,notes:casting.notes || 'Granted by '+source.name+'. Use the granting rule’s costs and limits.'});
-    }
+    spells.push(...grantedSpells(source,spec,ctx));
     for(const item of definition.featGrants || [])if(condition(item.when,source,ctx,spec.values)){
       const count=item.count*(item.perChoice?(spec.values[item.perChoice.choice] || []).filter(id=>id===item.perChoice.includes).length:1);if(!count)continue;
       const id=source.id+':feat-grant:'+item.key,groupId=id+':choices';
@@ -313,5 +318,5 @@
     }
     return result;
   }
-  globalThis.CharacterAutomation=Object.freeze({ruleFor,facetFor,hasMechanics,condition,specification,project,safeGrants,prerequisites,effectSummary,ownedTargets,spellModifiers});
+  globalThis.CharacterAutomation=Object.freeze({ruleFor,facetFor,hasMechanics,condition,specification,project,safeGrants,prerequisites,effectSummary,ownedTargets,spellModifiers,grantedSpells});
 })();

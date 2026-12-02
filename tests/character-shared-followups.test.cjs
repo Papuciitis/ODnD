@@ -62,6 +62,17 @@ test('declared Arcane intuition deactivates its level-six spell while retaining 
   h.c=h.State.importCharacter(h.State.exportCharacter(h.c));h.c.level=6;assert.deepEqual(plain(spec(h,source).values['learn-cantrip']),[first,second]);
 });
 
+test('published Arcane intuition exposes only spell field slots available at the prerequisite cutoff',()=>{
+  const h=setup('Sorcerer',6),{source}=choose(h,'Arcane intuition'),field=spec(h,source).fields.find(row=>row.key==='learn-cantrip');
+  const selectable=new Set(h.metadata.spellProgressions.filter(profile=>profile.kind==='cantrip'&&profile.options.length).map(profile=>profile.entryId));
+  const first=field.options.find(option=>!selectable.has(option.id)).id,second=field.options.find(option=>selectable.has(option.id)).id;
+  answer(h,source,{'learn-cantrip':[first,second]});const rule=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Extra cantrip upgrade');
+  let d=h.rules.derive(h.c);const evaluate=at=>h.context.CharacterPrerequisites.evaluate(rule,h.context.CharacterPrerequisites.context(h.c,d,catalog,at,d.abilities,h.metadata));
+  assert.equal(evaluate(2).eligible,false,'the selectable cantrip is the future level-six field slot');assert.equal(evaluate(6).eligible,true);
+  assert.deepEqual(plain(h.c.build.featChoices[source.id]['learn-cantrip']),[first,second]);
+  answer(h,source,{'learn-cantrip':[second,first]});d=h.rules.derive(h.c);assert.equal(evaluate(2).eligible,true,'moving that cantrip into the actual first slot qualifies');
+});
+
 test('declared Bounty hunter repeated skill grants keep their saved source positions',()=>{
   const h=setup('Ranger',4),{group,item}=choose(h,'proficiency with skill of choice and 1 language of choice');h.c.build.choices[group.id]=[item.id,item.id,item.id];
   const sources=h.rules.derive(h.c).featPlan.sources.filter(row=>row.groupId===group.id);assert.equal(new Set(sources.map(row=>row.id)).size,3);

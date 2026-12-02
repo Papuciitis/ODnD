@@ -14,6 +14,7 @@ import json
 from fractions import Fraction
 from pathlib import Path
 import re
+import sys
 
 import yaml
 
@@ -97,20 +98,23 @@ SPELL_MAP = {
 
 
 def spell_catalog(data_dir):
+    # Keep the ordinary source parser available when this script runs outside the repository.
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from compiler import RulesLoader, source_records
+
     catalog = {}
-    for path in sorted(data_dir.rglob("*.yaml")):
-        if "monsters" in path.parts:
+    for path in sorted(data_dir.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in (".yaml", ".yml"):
             continue
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        if path.relative_to(data_dir).as_posix() == "spells/arcane_cantrips.yaml":
-            entries = data
-        elif isinstance(data, dict) and data.get("section") == "spells":
-            entries = data.get("entries", [])
-        else:
-            continue
-        for entry in entries:
-            if isinstance(entry, dict) and "name" in entry:
-                catalog[entry["name"].casefold()] = (entry, path.relative_to(data_dir).as_posix())
+        data = yaml.load(path.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
+        for collection in data if isinstance(data, list) else [data]:
+            if not isinstance(collection, dict) or collection.get("section") != "spells":
+                continue
+            for _, group, name, details in source_records(collection):
+                fields = details if isinstance(details, dict) else {"description": details}
+                record = {**fields, "name": name, "group": group}
+                catalog[name.casefold()] = (record, path.relative_to(data_dir).as_posix())
     return catalog
 
 
@@ -128,7 +132,7 @@ def spell_refs(text, catalog):
         if record is None:
             raise ValueError(f"Missing current spell substitute: {old} -> {replacement}")
         entry, source = record
-        refs.append({"source_spell": old, "name": entry["name"], "group": entry.get("group", "Arcane cantrips"),
+        refs.append({"source_spell": old, "name": entry["name"], "group": entry.get("group", ""),
                      "source": source, "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply."})
         work = re.sub(r"(?<![\w])" + re.escape(old) + r"(?![\w])", " ", work)
     return refs
@@ -521,6 +525,24 @@ def convert(entity, fills, reviews, catalog, profiles):
     return {k: v for k, v in entry.items() if v not in ("", [], {})}
 
 
+def retain_encounter_themes(entries, path):
+    """Keep each source creature's editable encounter theme by its stable source ID."""
+    if not path.is_file():
+        return
+    previous = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
+    themes = {}
+    for collection in previous if isinstance(previous, list) else [previous]:
+        if not isinstance(collection, dict) or collection.get("section") != "monsters":
+            continue
+        for entry in collection.get("entries", []):
+            fields = entry.get("details", entry)
+            if isinstance(fields, dict) and "id" in fields and "encounter_theme" in fields:
+                themes[fields["id"]] = fields["encounter_theme"]
+    for entry in entries:
+        if entry["id"] in themes:
+            entry["encounter_theme"] = themes[entry["id"]]
+
+
 def build(source=SOURCE, fills=FILLS, output=None):
     source_data = json.loads(Path(source).read_text(encoding="utf-8"))
     reviewed = json.loads((ROOT / "data/monsters/source/chronica-review.json").read_text(encoding="utf-8"))
@@ -528,6 +550,8 @@ def build(source=SOURCE, fills=FILLS, output=None):
     catalog = spell_catalog(ROOT / "data")
     profiles = published_profiles()
     entries = [convert(entity, replacements, reviewed, catalog, profiles) for entity in source_data["monsters"]]
+    existing = Path(output) if output and Path(output).is_file() else ROOT / "data/monsters/chronica.yaml"
+    retain_encounter_themes(entries, existing)
     if len({entry["id"] for entry in entries}) != len(entries):
         raise ValueError("Duplicate Chronica entity ID")
     document = {"section": "monsters", "entries": entries}

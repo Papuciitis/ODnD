@@ -137,6 +137,8 @@ For the restored golem review, open **Magic & equipment > Pending spell reviews*
 
 The `draft-` directory names identify where material came from. Use the compiled entry to look up the current wording.
 
+All compendium content uses ordinary [source collections](docs/source-collections.md), including the older filenames above. A file can contain one collection or a list of collections; its filename does not choose a special content loader. Keep creature themes and [feat requirements](docs/character-prerequisites.md) beside their own rules.
+
 ## Campaign magic items
 
 **Magic items** is a separate collection of all 300 items from the campaign workbook, rewritten for the Varis system. Browse seven reviewed categories: weapons/ammunition, armor/shields, wearables/jewelry, staves/wands/rods, scrolls, potions/consumables, and miscellaneous. Combine category, rarity, item type, and text filters, including category-word searches. The character sheet's equipment picker offers the same magic categories. The displayed description contains the converted rules; original 5e text, source cells and conversion notes remain separate comparisons. Open an item and expand **Edit this item** to adjust its category or rules.

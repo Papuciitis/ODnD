@@ -28,6 +28,32 @@ class EmbeddedSummonTests(unittest.TestCase):
         sections = self.compile([{"monster": "Imp"}], [{"name": "Imp", "hp": "10"}])
         self.assertEqual(len(sections["monsters"]["entries"]), 1)
 
+    def test_nested_embedded_statblock_matches_the_equivalent_flat_entry(self):
+        for group in (None, "Spell servants"):
+            with self.subTest(group=group):
+                flat = {"name": "Moth", "hp": "3d4 + casting bonus", "ac": "9 + casting bonus", "encounter_theme": "Airships"}
+                nested = {"name": "Moth", "details": {"hp": flat["hp"], "ac": flat["ac"], "encounter_theme": flat["encounter_theme"]}}
+                if group is not None:
+                    flat["group"] = nested["group"] = group
+                expected = self.compile([{"monster": flat, "notes": "Use this casting's bonus"}])
+                actual = self.compile([{"monster": nested, "notes": "Use this casting's bonus"}])
+                self.assertEqual(actual, expected)
+                monster = actual["monsters"]["entries"][0]
+                self.assertEqual(monster["group"], group or "Summoned creatures")
+                self.assertEqual(monster["source"], "spells.yaml")
+                self.assertEqual(monster["details"]["encounter_theme"], "Airships")
+
+    def test_embedded_entry_shape_and_reference_fields_are_validated(self):
+        block = {"name": "Moth", "details": {"hp": "9"}}
+        for summons, message in [
+            ([{"monster": block, "unknown": "Not a summon field"}], "unknown summon fields"),
+            ([{"monster": {**block, "hp": "10"}}], "details.*flat"),
+            ([{"monster": {"name": "Moth", "details": "Printed note."}}], "details must be a mapping"),
+            ([{"monster": {"name": "Moth", "details": {"hp": "9", "encounter_theme": []}}}], "encounter_theme must be nonempty text"),
+        ]:
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, "spells.yaml:.*" + message):
+                self.compile(summons)
+
     def test_referenced_name_must_identify_one_monster_across_groups(self):
         monsters = [{"name": "Servant", "group": "Fire"}, {"name": "servant", "group": "Ice"}]
         self.assertEqual(len(self.compile([], monsters)["monsters"]["entries"]), 2)

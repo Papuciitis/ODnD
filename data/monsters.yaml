@@ -5,6 +5,7 @@ section: monsters
 entries:
 - name: manaworm
   group: Workbook reference creatures
+  encounter_theme: Eldritch nightmares
   meta: tiny elemental, aberration
   cr: '1'
   ac: '13'
@@ -33,6 +34,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A10:P10
 - name: corridor crawler
   group: Workbook reference creatures
+  encounter_theme: Caverns & lost ruins
   meta: medium beast, aberration
   cr: '4'
   ac: '16'
@@ -67,6 +69,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A11:P11
 - name: False wisp
   group: Workbook reference creatures
+  encounter_theme: Eldritch nightmares
   meta: small elemental, aberration
   cr: '2'
   ac: '14'
@@ -131,6 +134,7 @@ entries:
       variant, with its original CR rather than a newly calculated balance rating.
 - name: baseline eidolon
   group: Workbook reference creatures
+  encounter_theme: Eldritch nightmares
   meta: small cosmic beast
   cr: '5'
   ac: '18'
@@ -161,6 +165,7 @@ entries:
   source_ref: dnd spreadsheet.xlsx / creatures!A19:P19
 - name: arcane imp
   group: Workbook reference creatures
+  encounter_theme: Cults, mages & dark bargains
   meta: small humanoid fiend elemental
   cr: '2'
   ac: '16'

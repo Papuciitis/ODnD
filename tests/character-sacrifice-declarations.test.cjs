@@ -93,3 +93,17 @@ test('published Mana-refusal retains every historical field and replaces passive
   const h=setup(true);choose(h,'1',['defensive-rest','spell-sacrifice']);h.decide('sacrificed-spell',h.first.entryId);const d=h.engine.derive(h.c),spec=d.featPlan.specs[h.sourceId];assert.ok(spec.automation);assert.equal(spec.missing.length,0);assert.equal(d.restMaximum,6);assert.equal(d.deathSaveSlots,4);assert.equal(d.effects.hpFlat,-2);assert.deepEqual(plain(d.featPlan.sacrificedSpells),[h.cantrip.entryId,h.first.entryId]);
   assert.deepEqual(Object.keys(h.c.build.featChoices[h.sourceId]),['sacrificed-cantrip','sacrificed-upgrades','mana-upgrades','sacrificed-spell']);
 });
+
+test('published Mana-refusal can sacrifice an earlier granted cantrip without invalidating its own acquisition',()=>{
+  const h=setup(true);h.metadata.classes[0].casting=null;h.c.spells=[];
+  h.c.build.choices['fixture-feats:granted-feat']=[h.gift.entryId,h.main.entryId];h.c.build.featChoices[h.giftId]={learn:[h.giftCantrip.entryId]};
+  h.decide('sacrificed-cantrip',h.giftCantrip.entryId);h.decide('sacrificed-upgrades','0');h.decide('mana-upgrades','defensive-rest');
+  for(let pass=0;pass<2;pass++){
+    const d=h.engine.derive(h.c);assert.ok(d.features.some(source=>source.entryId===h.main.entryId),'sacrificing its prerequisite does not undo acquisition');assert.equal(d.effects.hpFlat,-2);assert.equal(d.restMaximum,4);assert.ok(!d.warnings.some(warning=>/stable result/.test(warning)));
+    h.c=h.State.importCharacter(h.State.exportCharacter(h.engine.reconcile(h.c)));
+  }
+  let d=h.engine.derive(h.c),facts=h.context.CharacterPrerequisites.context(h.c,d,h.data,3,d.abilities,h.metadata);
+  assert.equal(h.context.CharacterPrerequisites.evaluate({details:{requirements:{text:'A cantrip available after prior sacrifice',casting:{kind:'cantrip',traditions:['arcane']}}}},facts).eligible,false,'the actual completed sacrifice remains unavailable to later acquisitions');
+  h.c.build.choices['fixture-feats:granted-feat']=[h.main.entryId,h.gift.entryId];d=h.engine.derive(h.c);assert.ok(!d.features.some(source=>source.entryId===h.main.entryId));assert.equal(d.effects.hpFlat,undefined);
+  h.c.build.choices['fixture-feats:granted-feat']=[];d=h.engine.derive(h.c);assert.equal(d.effects.hpFlat,undefined);assert.deepEqual(plain(d.featPlan.sacrificedSpells),[]);
+});

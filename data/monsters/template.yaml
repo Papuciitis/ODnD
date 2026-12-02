@@ -3,6 +3,7 @@ section: monsters
 entries:
 - name: Adult Red Dragon
   group: Creature template monsters
+  encounter_theme: Dragons & their lairs
   id: template-adult-red-dragon
   meta: Huge dragon, chaotic evil
   cr: '17'
@@ -95,6 +96,7 @@ entries:
     \                  5"
 - name: Rootbound Stalker
   group: Creature template monsters
+  encounter_theme: Forests & wilds
   id: template-rootbound-stalker
   meta: Medium plant, neutral evil
   cr: '1'
@@ -150,6 +152,7 @@ entries:
     \                                                   7"
 - name: Sprig Buddy
   group: Creature template monsters
+  encounter_theme: Forests & wilds
   id: template-sprig-buddy
   meta: Tiny plant, neutral
   cr: '0'
@@ -196,6 +199,7 @@ entries:
     replacements. Source CR is an encounter reference, not a new balance assessment.
 - name: Orc Psycho
   group: Creature template monsters
+  encounter_theme: Orc & gnoll warbands
   id: template-orc-psycho
   meta: Medium humanoid, chaotic evil
   cr: '1'
@@ -256,6 +260,7 @@ entries:
     \ damage. If the attack hits, the\ntarget cannot take reactions until the start of its next turn."
 - name: The False One
   group: Creature template monsters
+  encounter_theme: Eldritch nightmares
   id: template-the-false-one
   meta: Medium humanoid, neutral evil
   cr: '3'
@@ -321,6 +326,7 @@ entries:
     \  prone.\n\n                                                                        9"
 - name: Horned Skirmisher
   group: Creature template monsters
+  encounter_theme: Eldritch nightmares
   id: template-horned-skirmisher
   meta: Medium humanoid, chaotic evil
   cr: '3'
@@ -385,6 +391,7 @@ entries:
     \ 5 ft toward the target when making the\nattack; increase damage by one dice size on a hit."
 - name: Antlered Witness
   group: Creature template monsters
+  encounter_theme: Eldritch nightmares
   id: template-antlered-witness
   meta: Medium humanoid, neutral evil
   cr: '4'
@@ -457,6 +464,7 @@ entries:
     \ frightened until the end of\nits turn."
 - name: Many-Limbed Ravager
   group: Creature template monsters
+  encounter_theme: Eldritch nightmares
   id: template-many-limbed-ravager
   meta: Medium humanoid, chaotic evil
   cr: '4'
@@ -527,6 +535,7 @@ entries:
     \n\n\n\n                                             Instagram @helgecbalzer"
 - name: Burdened Herald
   group: Creature template monsters
+  encounter_theme: Eldritch nightmares
   id: template-burdened-herald
   meta: Medium humanoid, neutral evil
   cr: '5'
@@ -595,6 +604,7 @@ entries:
     \                     12\n"
 - name: Adjole
   group: Creature template monsters
+  encounter_theme: Eldritch nightmares
   id: template-adjole
   meta: Small aberration, chaotic evil
   cr: '1'
@@ -664,6 +674,7 @@ entries:
     \                                 13"
 - name: Dongajni
   group: Creature template monsters
+  encounter_theme: Eldritch nightmares
   id: template-dongajni
   meta: Medium aberration, chaotic evil
   cr: '3'
@@ -736,6 +747,7 @@ entries:
     \         14"
 - name: Jobafo
   group: Creature template monsters
+  encounter_theme: Eldritch nightmares
   id: template-jobafo
   meta: Large aberration, chaotic evil
   cr: '7'

@@ -2,6 +2,8 @@
 
 The YAML is the editable rules source. Keep a spell, feat, item or class together with the information an author needs to understand it. The build can generate browser indexes and character metadata from those entries.
 
+All published files use ordinary [source collections](source-collections.md). A filename does not select a special rule loader; related collections can share one file, and nested `details` preserves rule fields that would otherwise collide with an entry's name or catalog group.
+
 This project is before version 1. Renames and structural changes can reset old character references. There is no separate identity registry or registration command to maintain.
 
 ## Start with the readable rule
@@ -67,6 +69,8 @@ requirements:
 ```
 
 The builder shows that text as a checkbox, and the feat remains unavailable until it is checked. Scores, level, class and proficiency requirements remain separate ordinary list items and still apply. Adding another confirmation needs only the new feat's YAML; there is no separate list of question keys to maintain.
+
+Use a small typed `casting` or `nativeUpgrade` requirement for those known facts, and `all`/`any` when the printed requirement combines alternatives. Keep its exact printed `text`. See [requirement examples](character-prerequisites.md); damage, summoning, HP-cost and similar judgments can use confirmations without an exhaustive spell classifier.
 
 ## Put upgrade values with the option
 

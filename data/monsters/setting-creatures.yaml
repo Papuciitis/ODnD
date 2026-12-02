@@ -2,6 +2,7 @@ section: monsters
 entries:
 - name: Ala
   group: Setting creature conversions
+  encounter_theme: Fire, storms & sky
   id: converted-ala
   meta: Large fiend, unaligned
   size: Large
@@ -154,6 +155,7 @@ entries:
       it solid for the remaining duration.'
 - name: Alseid Hunter
   group: Setting creature conversions
+  encounter_theme: Forests & wilds
   id: converted-alseid-hunter
   meta: Medium fey, unaligned
   size: Medium
@@ -285,6 +287,7 @@ entries:
   equipment: Leather; Longspear; Short bow
 - name: Feyblade Exile
   group: Setting creature conversions
+  encounter_theme: Forests & wilds
   id: converted-feyblade-exile
   meta: Medium fey, unaligned
   size: Medium
@@ -475,6 +478,7 @@ entries:
     group: Mystic spells
 - name: Wasteland Magister
   group: Setting creature conversions
+  encounter_theme: Cults, mages & dark bargains
   id: converted-wasteland-magister
   meta: Medium humanoid, unaligned
   size: Medium
@@ -631,6 +635,7 @@ entries:
     group: Arcane spells
 - name: Bone Collective
   group: Setting creature conversions
+  encounter_theme: Tombs & restless dead
   id: converted-bone-collective
   meta: Medium undead, unaligned
   size: Medium
@@ -768,6 +773,7 @@ entries:
       it, or defeating it recovers the weapon. One trapped weapon at a time; this reaction deals no damage.
 - name: Bone Crab
   group: Setting creature conversions
+  encounter_theme: Seas & coasts
   id: converted-bone-crab
   meta: Small beast, unaligned
   size: Small
@@ -887,6 +893,7 @@ entries:
       again.
 - name: Bonepowder Ghoul
   group: Setting creature conversions
+  encounter_theme: Tombs & restless dead
   id: converted-bonepowder-ghoul
   meta: Medium undead, unaligned
   size: Medium
@@ -1025,6 +1032,7 @@ entries:
       action.'
 - name: Carrion Beetle
   group: Setting creature conversions
+  encounter_theme: Caverns & lost ruins
   id: converted-carrion-beetle
   meta: Large beast, unaligned
   size: Large
@@ -1156,6 +1164,7 @@ entries:
       WIS=max(Perception, Willpower), CHA=Communication.'
 - name: Young Cave Dragon
   group: Setting creature conversions
+  encounter_theme: Dragons & their lairs
   id: converted-young-cave-dragon
   meta: Large dragon, unaligned
   size: Large
@@ -1301,6 +1310,7 @@ entries:
       WIS=max(Perception, Willpower), CHA=Communication.'
 - name: Cavelight Moss
   group: Setting creature conversions
+  encounter_theme: Caverns & lost ruins
   id: converted-cavelight-moss
   meta: Large plant, unaligned
   size: Large
@@ -1417,6 +1427,7 @@ entries:
       WIS=max(Perception, Willpower), CHA=Communication.'
 - name: Clockwork Hound
   group: Setting creature conversions
+  encounter_theme: Constructs & workshops
   id: converted-clockwork-hound
   meta: Medium construct, unaligned
   size: Medium
@@ -1536,6 +1547,7 @@ entries:
   condition_immunities: Poisoned, Diseased
 - name: Clockwork Myrmidon
   group: Setting creature conversions
+  encounter_theme: Constructs & workshops
   id: converted-clockwork-myrmidon
   meta: Medium construct, unaligned
   size: Medium
@@ -1674,6 +1686,7 @@ entries:
   condition_immunities: Poisoned, Diseased, Afraid
 - name: Crag Drake
   group: Setting creature conversions
+  encounter_theme: Earth & crystal realms
   id: converted-crag-drake
   meta: Large dragon, unaligned
   size: Large
@@ -1823,6 +1836,7 @@ entries:
       WIS=max(Perception, Willpower), CHA=Communication.'
 - name: Death Butterfly Swarm
   group: Setting creature conversions
+  encounter_theme: Forests & wilds
   id: converted-death-butterfly-swarm
   meta: Medium fey, unaligned
   size: Medium
@@ -1945,6 +1959,7 @@ entries:
   spell_save_dc: '13'
 - name: Derro Fetal Savant
   group: Setting creature conversions
+  encounter_theme: Eldritch nightmares
   id: converted-derro-fetal-savant
   meta: Tiny humanoid, unaligned
   size: Tiny
@@ -2067,6 +2082,7 @@ entries:
   condition_immunities: Afraid
 - name: Dogmole
   group: Setting creature conversions
+  encounter_theme: Caverns & lost ruins
   id: converted-dogmole
   meta: Medium beast, unaligned
   size: Medium
@@ -2192,6 +2208,7 @@ entries:
       if no hostile creature remains visible. This is a creature-specific frenzy, not the player Rage feature.
 - name: Dust Goblin Scavenger
   group: Setting creature conversions
+  encounter_theme: Deserts & canyons
   id: converted-dust-goblin-scavenger
   meta: Small humanoid, unaligned
   size: Small
@@ -2340,6 +2357,7 @@ entries:
   equipment: Metal breastplate; Battle axe; Short sword; Light crossbow
 - name: Eel Hound
   group: Setting creature conversions
+  encounter_theme: Seas & coasts
   id: converted-eel-hound
   meta: Medium fey, unaligned
   size: Medium
@@ -2457,6 +2475,7 @@ entries:
       same target if within reach. This granted strike cannot trigger Slithering Bite again.
 - name: Eye Golem
   group: Setting creature conversions
+  encounter_theme: Constructs & workshops
   id: converted-eye-golem
   meta: Large construct, unaligned
   size: Large
@@ -2601,6 +2620,7 @@ entries:
   spell_save_dc: '16'
 - name: Fellforged
   group: Setting creature conversions
+  encounter_theme: Constructs & workshops
   id: converted-fellforged
   meta: Medium construct, unaligned
   size: Medium
@@ -2729,6 +2749,7 @@ entries:
   spell_save_dc: '14'
 - name: Firegeist
   group: Setting creature conversions
+  encounter_theme: Fire, storms & sky
   id: converted-firegeist
   meta: Small elemental, unaligned
   size: Small
@@ -2846,6 +2867,7 @@ entries:
   damage_vulnerabilities: cold
 - name: Dwarf Axe Siegebreaker
   group: Setting creature conversions
+  encounter_theme: Cities, guards & outlaws
   id: converted-dwarf-axe-siegebreaker
   meta: Medium humanoid, unaligned
   size: Medium
@@ -2986,6 +3008,7 @@ entries:
   equipment: Metal breastplate; Round shield; Battle axe; Heavy crossbow; Short sword
 - name: Ghost Knight
   group: Setting creature conversions
+  encounter_theme: Tombs & restless dead
   id: converted-ghost-knight
   meta: Medium undead, unaligned
   size: Medium
@@ -3154,6 +3177,7 @@ entries:
       reaction.'
 - name: Gilded Devil
   group: Setting creature conversions
+  encounter_theme: Infernal invasions
   id: converted-gilded-devil
   meta: Medium fiend, unaligned
   size: Medium
@@ -3306,6 +3330,7 @@ entries:
       its conjured weapon.
 - name: Shark-Shifting Goblin
   group: Setting creature conversions
+  encounter_theme: Seas & coasts
   id: converted-shark-shifting-goblin
   meta: Small humanoid, unaligned
   size: Small
@@ -3442,6 +3467,7 @@ entries:
       This is its only bonus action and cannot trigger itself.
 - name: Gypsosphinx
   group: Setting creature conversions
+  encounter_theme: Deserts & canyons
   id: converted-gypsosphinx
   meta: Huge monstrosity, unaligned
   size: Huge
@@ -3601,6 +3627,7 @@ entries:
   spell_save_dc: '13'
 - name: Veiled Poison Assassin
   group: Setting creature conversions
+  encounter_theme: Cities, guards & outlaws
   id: converted-veiled-poison-assassin
   meta: Medium humanoid, unaligned
   size: Medium
@@ -3766,6 +3793,7 @@ entries:
       WIS=max(Perception, Willpower), CHA=Communication.'
 - name: Imperial Ghast
   group: Setting creature conversions
+  encounter_theme: Tombs & restless dead
   id: converted-imperial-ghast
   meta: Medium undead, unaligned
   size: Medium
@@ -3930,6 +3958,7 @@ entries:
   equipment: Lamellar; Longspear
 - name: Iron Ghoul
   group: Setting creature conversions
+  encounter_theme: Tombs & restless dead
   id: converted-iron-ghoul
   meta: Medium undead, unaligned
   size: Medium
@@ -4109,6 +4138,7 @@ entries:
   equipment: Plated armor; Mirror shield; Longsword; Greatsword; Light crossbow
 - name: Kobold Slyblade
   group: Setting creature conversions
+  encounter_theme: Cities, guards & outlaws
   id: converted-kobold-slyblade
   meta: Small humanoid, unaligned
   size: Small
@@ -4256,6 +4286,7 @@ entries:
     description: Takes Hide as a bonus action when normal hiding requirements are met.
 - name: Minotaur Deckbreaker
   group: Setting creature conversions
+  encounter_theme: Seas & coasts
   id: converted-minotaur-deckbreaker
   meta: Large humanoid, unaligned
   size: Large
@@ -4414,6 +4445,7 @@ entries:
   equipment: Greataxe; three Boarding axes
 - name: Lich Hound
   group: Setting creature conversions
+  encounter_theme: Tombs & restless dead
   id: converted-lich-hound
   meta: Medium undead, unaligned
   size: Medium
@@ -4541,6 +4573,7 @@ entries:
   spell_save_dc: '12'
 - name: Lorelei
   group: Setting creature conversions
+  encounter_theme: Seas & coasts
   id: converted-lorelei
   meta: Medium undead, unaligned
   size: Medium
@@ -4680,6 +4713,7 @@ entries:
   spell_save_dc: '14'
 - name: Merrow
   group: Setting creature conversions
+  encounter_theme: Seas & coasts
   id: converted-merrow
   meta: Large giant, unaligned
   size: Large
@@ -4832,6 +4866,7 @@ entries:
   equipment: Trident; one barbed net
 - name: Dragonkin Runestaff Envoy
   group: Setting creature conversions
+  encounter_theme: Cults, mages & dark bargains
   id: converted-dragonkin-runestaff-envoy
   meta: Medium humanoid, unaligned
   size: Medium
@@ -4986,6 +5021,7 @@ entries:
     group: Arcane spells
 - name: Mindrot Thrall
   group: Setting creature conversions
+  encounter_theme: Eldritch nightmares
   id: converted-mindrot-thrall
   meta: Medium plant, unaligned
   size: Medium
@@ -5126,6 +5162,7 @@ entries:
   condition_immunities: Afraid
 - name: Deathcap Mycolid
   group: Setting creature conversions
+  encounter_theme: Caverns & lost ruins
   id: converted-deathcap-mycolid
   meta: Medium plant, unaligned
   size: Medium
@@ -5243,6 +5280,7 @@ entries:
       WIS=max(Perception, Willpower), CHA=Communication.'
 - name: Psilocybe Mycolid
   group: Setting creature conversions
+  encounter_theme: Caverns & lost ruins
   id: converted-psilocybe-mycolid
   meta: Medium plant, unaligned
   size: Medium
@@ -5365,6 +5403,7 @@ entries:
       that see through the illusion still see the teleport.
 - name: Necrophagus Ghoul
   group: Setting creature conversions
+  encounter_theme: Tombs & restless dead
   id: converted-necrophagus-ghoul
   meta: Medium undead, unaligned
   size: Medium
@@ -5576,6 +5615,7 @@ entries:
     label: Reanimated fallen (Zombie profile)
 - name: Infernal Gnome Enchanter
   group: Setting creature conversions
+  encounter_theme: Infernal invasions
   id: converted-infernal-gnome-enchanter
   meta: Small humanoid, unaligned
   size: Small
@@ -5745,6 +5785,7 @@ entries:
     label: Called Ember Wisp
 - name: Putrid Haunt
   group: Setting creature conversions
+  encounter_theme: Forests & wilds
   id: converted-putrid-haunt
   meta: Medium undead, unaligned
   size: Medium
@@ -5875,6 +5916,7 @@ entries:
   condition_immunities: Poisoned, Diseased
 - name: Centaur Lance Roughneck
   group: Setting creature conversions
+  encounter_theme: Cities, guards & outlaws
   id: converted-centaur-lance-roughneck
   meta: Large humanoid, unaligned
   size: Large
@@ -6057,6 +6099,7 @@ entries:
       deals damage, target makes a DC 16 STR save or falls Prone.
 - name: Roachling
   group: Setting creature conversions
+  encounter_theme: Caverns & lost ruins
   id: converted-roachling
   meta: Small humanoid, unaligned
   size: Small
@@ -6208,6 +6251,7 @@ entries:
   equipment: Leather; Dagger; Short sword
 - name: Sap Demon
   group: Setting creature conversions
+  encounter_theme: Forests & wilds
   id: converted-sap-demon
   meta: Small ooze, unaligned
   size: Small
@@ -6339,6 +6383,7 @@ entries:
   spell_save_dc: '13'
 - name: Shield-and-Spear Sellsword
   group: Setting creature conversions
+  encounter_theme: Cities, guards & outlaws
   id: converted-shield-and-spear-sellsword
   meta: Medium humanoid, unaligned
   size: Medium
@@ -6489,6 +6534,7 @@ entries:
   equipment: Metal breastplate; Kite shield; Longsword (bastard sword); Longspear; Light crossbow
 - name: Shadow Fey Courtier
   group: Setting creature conversions
+  encounter_theme: Forests & wilds
   id: converted-shadow-fey-courtier
   meta: Medium fey, unaligned
   size: Medium
@@ -6628,6 +6674,7 @@ entries:
       are met. This is its bonus action, not a free follow-up Rapier attack.
 - name: Spark
   group: Setting creature conversions
+  encounter_theme: Fire, storms & sky
   id: converted-spark
   meta: Tiny elemental, unaligned
   size: Tiny
@@ -6770,6 +6817,7 @@ entries:
   damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
 - name: Steam Golem
   group: Setting creature conversions
+  encounter_theme: Constructs & workshops
   id: converted-steam-golem
   meta: Large construct, unaligned
   size: Large
@@ -6913,6 +6961,7 @@ entries:
   condition_immunities: Poisoned, Diseased, Afraid
 - name: Weaving Spider
   group: Setting creature conversions
+  encounter_theme: Constructs & workshops
   id: converted-weaving-spider
   meta: Small construct, unaligned
   size: Small
@@ -7051,6 +7100,7 @@ entries:
       The victim is not pulled and it gains no extra move action.
 - name: Wharfling Swarm
   group: Setting creature conversions
+  encounter_theme: Seas & coasts
   id: converted-wharfling-swarm
   meta: Medium beast, unaligned
   size: Medium
@@ -7172,6 +7222,7 @@ entries:
       a held weapon or an activated magic item. One check per bonus action.
 - name: Gearforged Legionnaire
   group: Setting creature conversions
+  encounter_theme: Constructs & workshops
   id: converted-gearforged-legionnaire
   meta: Medium construct, unaligned
   size: Medium

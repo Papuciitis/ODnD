@@ -2,6 +2,7 @@ section: monsters
 entries:
 - name: Earth Elemental Servant
   group: Tarta Homebrewery - Summons
+  encounter_theme: Earth & crystal realms
   id: homebrewery-earth-elemental-servant
   meta: Large elemental, neutral
   size: Large
@@ -111,6 +112,7 @@ entries:
   condition_immunities: Fatigue; Paralyzed; Petrified; Poisoned; Unconscious
 - name: Awakened Earth
   group: Tarta Homebrewery - Summons
+  encounter_theme: Earth & crystal realms
   id: homebrewery-awakened-earth
   meta: Colossal elemental, unaligned
   size: Colossal
@@ -224,6 +226,7 @@ entries:
   condition_immunities: Fatigue; Paralyzed; Petrified; Poisoned; Unconscious
 - name: Stone Servant
   group: Tarta Homebrewery - Summons
+  encounter_theme: Constructs & workshops
   id: homebrewery-stone-servant
   meta: Large construct, unaligned
   size: Large
@@ -323,6 +326,7 @@ entries:
   condition_immunities: Charmed; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified; Poisoned
 - name: Colossal Sand Golem
   group: Tarta Homebrewery - Summons
+  encounter_theme: Deserts & canyons
   id: homebrewery-colossal-sand-golem
   meta: Huge elemental, neutral
   size: Huge
@@ -444,6 +448,7 @@ entries:
   condition_immunities: Fatigue; Paralyzed; Petrified; Poisoned; Unconscious
 - name: Thorn Spitter
   group: Tarta Homebrewery - Summons
+  encounter_theme: Forests & wilds
   id: homebrewery-thorn-spitter
   meta: Medium plant, unaligned
   size: Medium
@@ -524,6 +529,7 @@ entries:
       CR.
 - name: Rockplica duplicate
   group: Tarta Homebrewery - Summons
+  encounter_theme: Constructs & workshops
   id: homebrewery-rockplica-duplicate
   meta: Medium construct, unaligned
   size: Medium
@@ -662,6 +668,7 @@ entries:
     note: Default-body scores are completed values, not previously supplied fixed template statistics.
 - name: Stone illusion duplicate
   group: Tarta Homebrewery - Summons
+  encounter_theme: Constructs & workshops
   id: homebrewery-stone-illusion-duplicate
   meta: Medium construct, unaligned
   size: Medium

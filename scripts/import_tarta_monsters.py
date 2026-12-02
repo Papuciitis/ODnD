@@ -9,10 +9,16 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import re
+import sys
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from compiler import RulesLoader, collection_documents, name_text, named_records
+
 SOURCE = ROOT / 'data/monsters/source/tarta-wiki.json'
 OUTPUT = ROOT / 'data/monsters/tarta-wiki.yaml'
 NO_BLOCK = ' This saving-throw-only effect cannot be Blocked.'
@@ -121,15 +127,30 @@ def complete_specials(entry, page):
 
 def build(source=SOURCE):
     snapshot = json.loads(Path(source).read_text(encoding='utf-8'))
+    themes = {}
+    if OUTPUT.is_file():
+        try:
+            previous = yaml.load(OUTPUT.read_text(encoding='utf-8-sig'), Loader=RulesLoader)
+            for collection in collection_documents(previous):
+                if collection['section'] != 'monsters':
+                    continue
+                for _, _, name, fields in named_records('monsters', collection['entries']):
+                    if isinstance(fields, dict) and 'id' in fields and 'encounter_theme' in fields:
+                        identity = name_text(fields['id'], f'{name}: id')
+                        themes[identity] = name_text(fields['encounter_theme'], f'{name}: encounter_theme')
+        except (KeyError, TypeError, ValueError, yaml.YAMLError) as exc:
+            raise ValueError(f'{OUTPUT}: {exc}') from exc
     entries = []
     printed_specials = {'Aetherium Alloy dragon', 'Cerithal Stone dragon', 'Neodrakite dragon', 'Ytriun Metal dragon'}
     for raw in snapshot['entries']:
         fields = raw['fields']
         size, creature_type, alignment = [part.strip() for part in fields['type'].split(',', 2)]
         dexterity = (int(raw['abilities']['dex']) - 10) // 2
+        entry_id = 'tarta-' + re.sub(r'[^a-z0-9]+', '-', raw['title'].lower()).strip('-')
         entry = {
             'name': raw['title'], 'group': 'Tarta wiki - Mythos dragons',
-            'id': 'tarta-' + re.sub(r'[^a-z0-9]+', '-', raw['title'].lower()).strip('-'),
+            **({'encounter_theme': themes[entry_id]} if entry_id in themes else {}),
+            'id': entry_id,
             'meta': f'{size} {creature_type.lower()}, {alignment.lower()}',
             'size': size, 'type': creature_type.lower(), 'alignment': alignment.lower(),
             'cr': raw['cr'], 'ac': fields['armor_class'], 'hp': re.match(r'\d+', fields['hit_points'])[0],

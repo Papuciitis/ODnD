@@ -8,6 +8,7 @@ monster_overrides:
   entry:
     name: Blade-Tailed Drake
     group: Chronica · Enemies/forest/night
+    encounter_theme: Dragons & their lairs
     id: chronica-15903
     meta: Medium dragon
     ac: '14'
@@ -142,6 +143,7 @@ monster_overrides:
   entry:
     name: Minotaur Halberd Berserker
     group: 'Chronica · Mercenary group #1 - The Shieldwrights'
+    encounter_theme: Orc & gnoll warbands
     id: chronica-15892
     meta: Humanoid
     ac: '15'
@@ -340,6 +342,7 @@ monster_overrides:
   entry:
     name: Camelfolk Pyromancer
     group: 'Chronica · Mercenary group #1 - The Shieldwrights'
+    encounter_theme: Deserts & canyons
     id: chronica-15893
     meta: Humanoid/Beast
     ac: '10'
@@ -1675,6 +1678,7 @@ monster_overrides:
   entry:
     name: Half-Orc Spellbinder
     group: 'Chronica · Mercenary group #2'
+    encounter_theme: Orc & gnoll warbands
     id: chronica-15887
     meta: Humanoid
     ac: '13'
@@ -2242,6 +2246,7 @@ monster_overrides:
   entry:
     name: Gray Orc Raider
     group: 'Chronica · Mercenary group #2'
+    encounter_theme: Orc & gnoll warbands
     id: chronica-15888
     meta: Humanoid
     ac: 13 (hide armor)
@@ -2347,6 +2352,7 @@ monster_overrides:
   entry:
     name: Wilderness Berserker
     group: 'Chronica · Mercenary group #4'
+    encounter_theme: Forests & wilds
     id: chronica-15899
     meta: Medium humanoid (any race), any chaotic alignment
     ac: 13 (hide armor)
@@ -3545,6 +3551,7 @@ monster_overrides:
   entry:
     name: Armored Lancer
     group: Chronica · Dastow city guards
+    encounter_theme: Cities, guards & outlaws
     id: chronica-15908
     meta: Humanoid
     ac: '21'
@@ -3708,6 +3715,7 @@ monster_overrides:
   entry:
     name: Gnoll Spear Raider
     group: Chronica · Enemies/gnolls
+    encounter_theme: Orc & gnoll warbands
     id: chronica-15910
     meta: Medium humanoid (gnoll), chaotic evil
     ac: '15'
@@ -3856,6 +3864,7 @@ monster_overrides:
   entry:
     name: Sand Shifter Scout
     group: 'Chronica · Mercenary group #3'
+    encounter_theme: Deserts & canyons
     id: chronica-15895
     meta: Medium humanoid (any race), any alignment
     ac: 13 (leather armor)
@@ -3952,6 +3961,7 @@ monster_overrides:
   entry:
     name: Forest Child Shaman
     group: 'Chronica · Mercenary group #3'
+    encounter_theme: Forests & wilds
     id: chronica-15894
     meta: Medium humanoid (any race), any alignment
     ac: 11 (16 with barkskin)
@@ -4315,6 +4325,7 @@ monster_overrides:
   entry:
     name: Formicid Spear Guard
     group: 'Chronica · Mercenary group #3'
+    encounter_theme: Caverns & lost ruins
     id: chronica-15896
     meta: Medium humanoid (any race), any alignment
     ac: 16 (chain shirt, shield)
@@ -4512,6 +4523,7 @@ monster_overrides:
   entry:
     name: Aetherium Alloy Dragon Sovereign
     group: Tarta wiki - Mythos dragons
+    encounter_theme: Dragons & their lairs
     id: tarta-aurumathar
     meta: Colossal dragon, true neutral
     size: Colossal

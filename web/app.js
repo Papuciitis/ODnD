@@ -860,8 +860,8 @@
     });
     for (const [key, raw] of orderedFields) {
       const item = /^(?:requirements|requires)$/i.test(key) && Array.isArray(raw)
-        ? raw.map(clause => clause && typeof clause.confirm === "string" ? clause.confirm : clause)
-        : raw;
+        ? raw.map(clause => clause?.text ?? clause?.confirm ?? clause)
+        : /^(?:requirements|requires)$/i.test(key) ? raw?.text ?? raw?.confirm ?? raw : raw;
       if ((key === "name" && item === entry.name) || (key === "group" && item === entry.group)) continue;
       if (key === "id") continue;
       if ((entry.source?.startsWith("magic-items/") || /(?:^|\/)tarta-/.test(entry.source || "")) && /^(?:original_|source_|conversion_notes$)/.test(key)) {

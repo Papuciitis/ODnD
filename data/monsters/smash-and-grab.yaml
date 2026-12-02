@@ -2,6 +2,7 @@ section: monsters
 entries:
 - name: Infernal Commando
   group: Smash and grab
+  encounter_theme: Infernal invasions
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -161,6 +162,7 @@ entries:
   hp_max_variant: 120
 - name: Infernal Reaver
   group: Smash and grab
+  encounter_theme: Infernal invasions
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -247,6 +249,7 @@ entries:
   hp_max_variant: 88
 - name: Infernal Technomancer
   group: Smash and grab
+  encounter_theme: Infernal invasions
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -347,6 +350,7 @@ entries:
   hp_max_variant: 72
 - name: Infernal Saboteur
   group: Smash and grab
+  encounter_theme: Infernal invasions
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -478,6 +482,7 @@ entries:
   hp_max_variant: 80
 - name: Infernal Behemoth
   group: Smash and grab
+  encounter_theme: Infernal invasions
   meta: Large fiend (Infernal Descendant), chaotic evil
   size: Large
   type: fiend
@@ -607,6 +612,7 @@ entries:
   hp_max_variant: 210
 - name: Infernal Hound
   group: Smash and grab
+  encounter_theme: Infernal invasions
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -714,6 +720,7 @@ entries:
   hp_max_variant: 70
 - name: Infernal Healer
   group: Smash and grab
+  encounter_theme: Infernal invasions
   meta: Medium fiend (Infernal Descendant), chaotic evil
   size: Medium
   type: fiend
@@ -907,6 +914,7 @@ entries:
   hp_max_variant: 154
 - name: Infernal Portal
   group: Smash and grab
+  encounter_theme: Infernal invasions
   meta: Object, unaligned
   type: object
   alignment: unaligned
@@ -1059,6 +1067,7 @@ entries:
       waves change encounter difficulty.
 - name: Magical Guard
   group: Smash and grab
+  encounter_theme: Cities, guards & outlaws
   meta: Medium humanoid (any race), any alignment
   size: Medium
   type: humanoid
@@ -1227,6 +1236,7 @@ entries:
   hp_max_variant: 100
 - name: Event Guard
   group: Smash and grab
+  encounter_theme: Cities, guards & outlaws
   meta: Medium humanoid (any race), any alignment
   size: Medium
   type: humanoid

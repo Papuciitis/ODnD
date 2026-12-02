@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-02 - Source collections and prerequisite decisions
+
+- Removed the eight filename-specific catalog loaders. Content uses ordinary collections at any source path, with related collections in one file and explicit rule details where names/groups overlap.
+- Creature themes now live on their own statblocks and survive regeneration; the separate 302-name assignment registry is gone. Existing classifications and creature rules are preserved.
+- Feat casting requirements use declared facts, while uncertain damage, summoning, HP-cost and similar clauses use player confirmations. Printed requirements and their independent score/level/identity conditions remain intact.
+- Corrected future-source and secondary-caster eligibility, self-sacrifice stability and typed requirement display. Reader/importer handling is consistent across the supported source forms.
+
 ## 2026-12-02 - Class lists in their owning YAML
 
 - Replaced the remaining named class-list constructors with local counts, prerequisites, automatic correspondences, nested options and alternatives. Existing option text is reused, including Occultist's independently chosen pairs. Earlier-list routes use ordinary declared grants.

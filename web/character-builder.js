@@ -16,6 +16,7 @@
   };
 
   function create({rules, show, onFinish, onCancel = () => {}, renderRule = value => `<p>${escape(typeof value === "string" ? value : JSON.stringify(value))}</p>`}) {
+    const renderSource=renderRule;renderRule=value=>renderSource(globalThis.CharacterPrerequisites.readableDetails(value));
     let draft = null, stage = "Ancestry", open = false, isNew = false, itemToAdd = "", itemQuery = "", itemCategory = "";
     let spellToAdd = '', spellQuery = '', spellLevel = '', spellKind = 'spells', spellLimit = 48,spellWorkspace='library';
     let focusedTask = '', focusedOption = '', featureQuery = '', showLocked = false, optionLimit = 36;

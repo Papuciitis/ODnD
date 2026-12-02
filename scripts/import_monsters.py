@@ -162,19 +162,34 @@ def monster_collection(workbook):
 def _canonical_spells(data_dir):
     spells = {}
     for path in sorted(data_dir.rglob("*")):
-        if path.suffix.lower() not in (".yaml", ".yml"):
+        if not path.is_file() or path.suffix.lower() not in (".yaml", ".yml"):
             continue
         data = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
-        if isinstance(data, dict) and data.get("section") == "spells":
-            entries = data.get("entries", [])
-        elif path.name == "arcane_cantrips.yaml" and isinstance(data, list):
-            entries = [dict(entry, group="Arcane cantrips") for entry in data]
-        else:
-            continue
-        for entry in entries:
-            identity = (entry["name"].strip().casefold(), entry.get("group", "").strip().casefold())
-            spells[identity] = (entry["name"], entry.get("group", ""))
+        for collection in data if isinstance(data, list) else [data]:
+            if not isinstance(collection, dict) or collection.get("section") != "spells":
+                continue
+            for entry in collection.get("entries", []):
+                identity = (entry["name"].strip().casefold(), entry.get("group", "").strip().casefold())
+                spells[identity] = (entry["name"], entry.get("group", ""))
     return spells
+
+
+def retain_encounter_themes(document, path):
+    """Keep the staged collection's editable themes when regenerating workbook rules."""
+    if not path.is_file():
+        return
+    previous = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
+    themes = {}
+    for collection in previous if isinstance(previous, list) else [previous]:
+        if not isinstance(collection, dict) or collection.get("section") != "monsters":
+            continue
+        for entry in collection.get("entries", []):
+            fields = entry.get("details", entry)
+            if isinstance(fields, dict) and "encounter_theme" in fields:
+                themes[entry["name"]] = fields["encounter_theme"]
+    for entry in document["entries"]:
+        if entry["name"] in themes:
+            entry["encounter_theme"] = themes[entry["name"]]
 
 
 def summon_links(workbook, data_dir):
@@ -217,6 +232,7 @@ def main(argv=None):
         parser.error("The source workbook cannot be an output file")
     workbook = read_workbook(args.workbook)
     monsters = monster_collection(workbook)
+    retain_encounter_themes(monsters, args.output_dir / "monsters.yaml")
     links, unmapped = summon_links(workbook, args.catalog_dir)
     digest = hashlib.sha256(args.workbook.read_bytes()).hexdigest()
     header = f"# Imported read-only from {SOURCE_LABEL}; SHA-256: {digest}\n# Existing Git spell and background rules take priority.\n"

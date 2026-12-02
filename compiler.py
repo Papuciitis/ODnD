@@ -4,8 +4,8 @@ from pathlib import Path
 
 import yaml
 
-from geomancy_review import SNAPSHOT_DIRECTORY, apply_geomancy_review, resolve_review_builders
-from monster_themes import apply_monster_themes
+from geomancy_review import apply_geomancy_review, resolve_review_builders
+from monster_themes import validate_monster_themes
 from monster_names import apply_monster_reference_names
 
 
@@ -59,82 +59,44 @@ def name_text(value, label):
     return value.strip()
 
 
-def named_maps(items, label):
-    """Yield all named records in a YAML sequence of mappings."""
-    for record in sequence(items, label):
-        if not mapping(record, label):
-            raise ValueError(f"empty record in {label}")
-        yield from record.items()
-
-
-def named_records(section, records, default_group=""):
+def named_records(section, records):
     for record in sequence(records, "entries"):
         fields = mapping(record, "entry").copy()
         name = fields.pop("name")
-        group = fields.pop("group", default_group)
-        yield section, group, name, fields
-
-
-def weapon_records(data):
-    """Convert weapons and their notation glossary without hiding glossary introductions."""
-    for group, records in named_maps(data["weapons"], "weapon families"):
-        for name, attributes in named_maps(records, group):
-            yield "items", group, name, mapping(attributes, name)
-
-    for section_name, content in data.items():
-        if section_name == "weapons":
-            continue
-        glossary = mapping(content, section_name).copy()
-        group = section_name.rstrip(":").replace("_", " ").capitalize()
-        if "list" in glossary:
-            definitions = list(named_maps(glossary.pop("list"), section_name))
-            if glossary:
-                yield "weapon-rules", group, group, glossary
+        group = fields.pop("group", "")
+        if "details" in fields:
+            if fields.keys() != {"details"}:
+                raise ValueError("entry details cannot be mixed with flat rule fields")
+            details = fields["details"]
+            if not isinstance(details, dict) and not (isinstance(details, str) and details.strip()):
+                raise ValueError("entry details must be a mapping or nonempty text")
         else:
-            definitions = glossary.items()
-        for name, definition in definitions:
-            yield "weapon-rules", group, name, definition
+            details = fields
+        yield section, group, name, details
 
 
-def source_records(path, data):
-    # An explicit section works in every directory, including future collections.
-    if isinstance(data, dict) and "section" in data:
+def collection_documents(data):
+    """A source owns one ordinary collection or an ordered list of collections."""
+    documents = data if isinstance(data, list) else [data]
+    if not documents:
+        raise ValueError("source documents require a section and an entries list")
+    for document in documents:
+        if not isinstance(document, dict) or not {"section", "entries"} <= document.keys():
+            raise ValueError("source documents require a section and an entries list")
+        section = document["section"]
+        if not isinstance(section, str) or section not in SECTIONS:
+            raise ValueError(f"unknown section {section!r}")
         allowed = {"section", "entries"}
-        if data["section"] == "monsters":
+        if document["section"] == "monsters":
             allowed.add("monster_overrides")
-        if data.keys() - allowed:
+        if document.keys() - allowed:
             raise ValueError("collection documents must contain only section and entries")
-        yield from named_records(data["section"], data["entries"])
-    elif path == "weapons.yaml":
-        yield from weapon_records(mapping(data, "weapons document"))
-    elif path == "conditions.yaml":
-        for group, records in unwrapped(data, "conditions").items():
-            for name, details in mapping(records, group).items():
-                yield "conditions", group, name, details
-    elif path == "feats.yaml":
-        for name, details in unwrapped(data, "feats").items():
-            yield "feats", "", name, details
-    elif path == "races.yml":
-        yield from named_records("races", data)
-    elif path == "spells/arcane_cantrips.yaml":
-        yield from named_records("spells", data, "Arcane cantrips")
-    elif path == "class_occultist.yaml":
-        for name, details in mapping(data, "class document").items():
-            yield "classes", "Base class", name, details
-    elif path == "arch_spellblade.yaml":
-        yield "classes", "Occultist archetype", "Spellblade", mapping(data, "archetype")
-    elif path == "maneuver-notes.yaml":
-        fields = mapping(data, "design notes").copy()
-        name = fields.pop("name")
-        yield "design-notes", "Prototype", name, fields
-    else:
-        raise ValueError("new files require a section and an entries list")
+        yield document
 
 
-def unwrapped(data, key):
-    if mapping(data, key).keys() != {key}:
-        raise ValueError(f"expected one top-level {key!r} key")
-    return mapping(data[key], key)
+def source_records(data):
+    for document in collection_documents(data):
+        yield from named_records(document["section"], document["entries"])
 
 
 def normalize_spell_upgrades(entry):
@@ -199,11 +161,12 @@ def apply_monster_overrides(documents, sections):
                 if identity in targets:
                     raise ValueError(f"duplicate monster override target {identity!r}")
                 targets.add(identity)
-                fields = mapping(record["entry"], "monster override entry").copy()
-                new_name = name_text(fields.pop("name", None), "monster override entry name")
-                new_group = fields.pop("group", "")
+                replacement = mapping(record["entry"], "monster override entry")
+                _, new_group, new_name, fields = next(named_records("monsters", [replacement]))
+                new_name = name_text(new_name, "monster override entry name")
                 if not isinstance(new_group, str):
                     raise ValueError("monster override entry group must be text")
+                fields = mapping(fields, "monster override entry details")
                 if fields.keys() & {"section", "source", "monster_target", "monster_overrides"}:
                     raise ValueError("monster override entry cannot replace section or source identity")
                 index = originals[identity]
@@ -245,11 +208,13 @@ def extract_embedded_summons(sections):
                         raise ValueError("unknown summon fields")
                     if not isinstance(reference.get("monster"), dict):
                         continue
-                    fields = reference["monster"].copy()
-                    name = name_text(fields.pop("name", None), "summon name")
-                    group = fields.pop("group", "Summoned creatures")
+                    monster_record = reference["monster"].copy()
+                    monster_record.setdefault("group", "Summoned creatures")
+                    _, group, name, fields = next(named_records("monsters", [monster_record]))
+                    name = name_text(name, "summon name")
                     if not isinstance(group, str):
                         raise ValueError("summon group must be text")
+                    fields = mapping(fields, "summon monster details")
                     if name.casefold() in names:
                         raise ValueError(f"duplicate embedded monster {name!r}")
                     names.add(name.casefold())
@@ -308,12 +273,12 @@ def compile_data(data_dir: Path) -> list[dict]:
 
 def _compile_data(data_dir: Path) -> list[dict]:
     """Build entries in source order, reporting the filename on any invalid record."""
+    from character_prerequisites import validate_requirements
+    from rules_configuration import tradition_ids
+
     sections = {key: {"key": key, "title": title, "entries": []} for key, title in SECTIONS.items()}
     seen = set()
     monster_overrides = []
-    monster_theme_document = None
-    has_monster_themes = False
-    geomancy_snapshots = []
     files = sorted(path for path in data_dir.rglob("*")
                    if path.is_file() and path.suffix.lower() in (".yml", ".yaml"))
     if not files:
@@ -324,16 +289,7 @@ def _compile_data(data_dir: Path) -> list[dict]:
             data = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
             if path == 'rules-config.yaml':
                 continue  # Validated before any source/declaration compilation.
-            if path.startswith(SNAPSHOT_DIRECTORY):
-                geomancy_snapshots.append((path, data))
-                continue
-            if path == "monster-themes.yaml":
-                monster_theme_document = data
-                has_monster_themes = True
-                continue
-            for section, group, name, details in source_records(path, data):
-                if section not in sections:
-                    raise ValueError(f"unknown section {section!r}")
+            for section, group, name, details in source_records(data):
                 name = name_text(name, "entry name")
                 if not isinstance(group, str):
                     raise ValueError(f"group for {name!r} must be text")
@@ -343,22 +299,25 @@ def _compile_data(data_dir: Path) -> list[dict]:
                     raise ValueError(f"duplicate entry {name!r} in {section!r}, group {group!r}")
                 seen.add(identity)
                 entry = {"name": name, "group": group, "details": details, "source": path}
+                if section == "monsters":
+                    mapping(details, f"{name} monster details")
+                if section == "feats" and isinstance(details, dict):
+                    for field in ("requirements", "requires"):
+                        if field in details:
+                            validate_requirements(details[field], tradition_ids(), f"{name}.{field}")
                 if section == "spells":
                     normalize_spell_upgrades(entry)
                 sections[section]["entries"].append(entry)
-            if isinstance(data, dict) and data.get("section") == "monsters" and "monster_overrides" in data:
-                monster_overrides.append((path, data["monster_overrides"]))
+            for document in collection_documents(data):
+                if document["section"] == "monsters" and "monster_overrides" in document:
+                    monster_overrides.append((path, document["monster_overrides"]))
         except (KeyError, ValueError, TypeError, yaml.YAMLError) as exc:
             raise ValueError(f"{path}: {exc}") from exc
     extract_embedded_summons(sections)
     apply_monster_overrides(monster_overrides, sections)
-    if has_monster_themes:
-        try:
-            apply_monster_themes(monster_theme_document, sections)
-        except (KeyError, ValueError, TypeError) as exc:
-            raise ValueError(f"monster-themes.yaml: {exc}") from exc
+    validate_monster_themes(sections)
     sections["classes"]["entries"].sort(key=lambda entry: entry["group"] != "Base class")
-    apply_geomancy_review(geomancy_snapshots, None, sections)
+    apply_geomancy_review([], None, sections)
     apply_monster_reference_names(sections)
     resolve_summon_references(sections)
     from rule_identities import current_references

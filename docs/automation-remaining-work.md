@@ -6,12 +6,14 @@ The audited class-list name handlers, count tables and reader supplement map hav
 
 | Area | Remaining boundary | Useful next step |
 | --- | --- | --- |
-| Legacy class file wrappers | `compiler.py` still recognizes the original unwrapped `class_occultist.yaml` and `arch_spellblade.yaml` filenames. | These could become ordinary `section`/`entries` collections in an editorial cleanup. New classes and archetypes already use the standard collection format without a new loader branch. |
-| Prerequisite wording | Some capability requirements still recognize specific spell/damage/cost phrases. | Keep useful existing checks; use source-owned `confirm` for uncertain eligibility instead of adding feat-name handlers or an exhaustive taxonomy. |
+| Shared requirement wording | Common ability, level, class, ancestry, background, feature and proficiency strings still use their shared finite checks. | Actual casting uses typed source fields; uncertain spell/ability qualities use confirmations. An unrecognized capability phrase stays unresolved. See [requirements](character-prerequisites.md). |
+| Target-picker curation | Some owned-target candidate filters still use narrow compatibility text tests alongside structured fields. | These curate a player's target options and do not authorize a feat prerequisite. Prefer explicit supported data or a player record when a new interpretation would require an exhaustive classifier. |
 | Exceptional transformations | Adversary's Darkened path correspondence, special talents and open-ended spell alterations remain printed/player-managed. | Use player records and table adjustments unless a small existing operation clearly represents the rule. |
 | Source questions | Improved warmage method's later pick, incomplete Scholar/Shadow entries, Wildshaper passages and embedded Oath of power require editorial decisions. | Preserve the rules pending clarification; Warmage's separate ordinary method cadence is explicit and now supported. |
 
 Generic arithmetic, dice types, standard UI controls and casting pool models are common client operations. They do not need a content-specific handler when a new rule uses an already supported field.
+
+All eight legacy catalog loaders now use [standard collections](source-collections.md) at arbitrary paths. Creature themes are local fields rather than a separate name registry, and the unused snapshot-directory bypass is gone. Global `rules-config.yaml` remains a typed configuration service for shared game settings; it is not an entry-name dispatch table.
 
 Further spell-capability prerequisites can use the existing source-owned `confirm` item where inferring eligibility from prose is too uncertain. Do not introduce an exhaustive spell taxonomy or history tracker for one prerequisite.
 

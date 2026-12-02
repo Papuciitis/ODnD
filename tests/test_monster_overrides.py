@@ -57,6 +57,40 @@ class MonsterOverrideTests(unittest.TestCase):
         self.assertNotIn("monster_target", monsters["Moth"])
         self.assertEqual((self.root / "z-source.yaml").read_bytes(), original)
 
+    def test_nested_override_details_compile_like_the_equivalent_flat_entry(self):
+        flat = self.override(encounter_theme="Airships")
+        self.export([flat])
+        expected = self.monsters()
+        self.export([{"target": flat["target"], "entry": {
+            "name": "Ash imp", "group": "Campaign fiends", "details": {"hp": "24", "encounter_theme": "Airships"},
+        }}])
+        self.assertEqual(self.monsters(), expected)
+
+    def test_nested_override_details_receive_theme_and_mixed_shape_validation(self):
+        for theme in ([], ""):
+            with self.subTest(theme=theme):
+                record = self.override()
+                record["entry"] = {"name": "Ash imp", "details": {"hp": "9", "encounter_theme": theme}}
+                self.export([record])
+                with self.assertRaisesRegex(ValueError, "Ash imp: encounter_theme must be nonempty text"):
+                    self.monsters()
+        record = self.override()
+        record["entry"] = {"name": "Ash imp", "details": {"hp": "9"}, "hp": "10"}
+        self.export([record])
+        with self.assertRaisesRegex(ValueError, "a-custom.yaml:.*details.*flat"):
+            self.monsters()
+
+    def test_monster_details_require_a_statblock_mapping_in_sources_and_overrides(self):
+        self.write("a-text.yaml", {"section": "monsters", "entries": [{"name": "Text moth", "details": "Printed note."}]})
+        with self.assertRaisesRegex(ValueError, "a-text.yaml:.*Text moth.*must be a mapping"):
+            self.monsters()
+        (self.root / "a-text.yaml").unlink()
+        record = self.override()
+        record["entry"] = {"name": "Ash imp", "details": "Printed note."}
+        self.export([record])
+        with self.assertRaisesRegex(ValueError, "a-custom.yaml:.*details must be a mapping"):
+            self.monsters()
+
     def test_repeated_renames_keep_original_target_across_rebuilds(self):
         self.export([self.override()])
         first = next(entry for entry in self.monsters() if entry["name"] == "Ash imp")

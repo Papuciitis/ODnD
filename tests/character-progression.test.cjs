@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
 function setup(className='Fighter',raceName='Human',level=1){const context=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation', 'character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);const rules=context.CharacterRules.create(metadata,catalog),c=rules.enable(context.CharacterState.normalizeCharacter({level}));c.build.classId=metadata.classes.find(cls=>cls.name===className).id;c.build.raceId=metadata.races.find(race=>race.name===raceName).id;return {context,rules,c};}
-function learn(h,name){const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name===name),entryId=JSON.stringify(['spells',entry.group,entry.name]);h.c.spells.push({id:name,entryId,name,prepared:true,classId:''});return entryId;}
+function learn(h,name,classId=''){const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name===name),entryId=JSON.stringify(['spells',entry.group,entry.name]);h.c.spells.push({id:name,entryId,name,prepared:true,classId});return entryId;}
 function choose(h,name){const group=h.rules.derive(h.c).choices.find(group=>group.options.some(item=>item.name===name));assert.ok(group,name+' must be selectable');const item=group.options.find(item=>item.name===name),selected=[];function add(option){for(const id of option.requires || [])add(group.options.find(item=>item.id===id));if(!selected.includes(option.id))selected.push(option.id);}add(item);h.c.build.choices[group.id]=selected;return group;}
 function decisions(h,source,values){h.c.build.featChoices[source.id]=Object.fromEntries(Object.entries(values).map(([key,value])=>[key,Array.isArray(value)?value:[value]]));}
 function spellUpgradeControls(d,name){return d.featPlan.sources.filter(source=>source.name===name).flatMap(source=>{
@@ -142,8 +142,8 @@ test('a renamed native spell option uses its declared effect at character level 
  assert.equal(h.rules.derive(h.c).deathSaveBonus,0);
 });
 
-function strengthUpgradeFixture(h){
- const entryId=learn(h,'ward'),fixture=JSON.parse(JSON.stringify(metadata));
+function strengthUpgradeFixture(h,classId=''){
+ const entryId=learn(h,'ward',classId),fixture=JSON.parse(JSON.stringify(metadata));
  const profile=fixture.spellProgressions.find(item=>item.entryId===entryId),option=profile.options[3];
  fixture.automation.sources[option.automationId].effects=[{add:{abilities:{str:5}}}];
  h.rules=h.context.CharacterRules.create(fixture,catalog);
@@ -167,7 +167,7 @@ test('a level-5 native spell choice cannot qualify an ancestry feat acquired at 
 });
 
 test('an earlier bonus spell-upgrade pick preserves its source when the level-5 native slot opens',()=>{
- const h=setup('Fighter','Human',1),{profile,option}=strengthUpgradeFixture(h);
+ const h=setup('Wizard','Human',1),{profile,option}=strengthUpgradeFixture(h,h.c.build.classId);
  const grantingFeat=takeFeat(h,'Extra cantrip upgrade');
  decisions(h,grantingFeat,{cantrip:profile.entryId,ability:'dex'});
  h.c.build.choices[profile.id]=[option.id];
@@ -195,7 +195,7 @@ test('an earlier bonus spell-upgrade pick preserves its source when the level-5 
 });
 
 test('withdrawing and restoring the early Ward bonus preserves the native choice and its effects',()=>{
- const h=setup('Fighter','Human',1),entryId=learn(h,'ward');
+ const h=setup('Wizard','Human',1),entryId=learn(h,'ward',h.c.build.classId);
  const feat=takeFeat(h,'Extra cantrip upgrade'),profile=metadata.spellProgressions.find(item=>item.entryId===entryId);
  const bonus=profile.options[3].id,native=profile.options[0].id;
  decisions(h,feat,{cantrip:entryId,ability:'dex'});
@@ -224,7 +224,7 @@ test('withdrawing and restoring the early Ward bonus preserves the native choice
 });
 
 test('the builder writes and removes spell upgrades in the displayed owner slots',()=>{
- const h=setup('Fighter','Human',1),entryId=learn(h,'ward');
+ const h=setup('Wizard','Human',1),entryId=learn(h,'ward',h.c.build.classId);
  const feat=takeFeat(h,'Extra cantrip upgrade'),profile=metadata.spellProgressions.find(item=>item.entryId===entryId);
  const bonus=profile.options[3].id,native=profile.options[0].id;
  decisions(h,feat,{cantrip:entryId,ability:'dex'});
@@ -253,7 +253,7 @@ test('Truly Inspiring grants a usable Bard upgrade outside the ASI schedule and 
 });
 
 test('cantrip repeats share one cap across normal, feat and class grants and survive backups',()=>{
- const h=setup('Druid','Human',7),entryId=learn(h,'Soulfire'),feat=takeFeat(h,'Extra cantrip upgrade');decisions(h,feat,{cantrip:entryId,ability:'wis'});let group=h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId),repeat=group.options[1].id;h.c.build.choices[group.id]=[repeat,repeat,repeat];group=h.rules.derive(h.c).choices.find(item=>item.id===group.id);assert.equal(group.count,3);assert.equal(group.selected.length,2);assert.ok(group.invalid);h.c.build.choices[group.id][2]=group.options[0].id;const State=h.context.CharacterState,saved=State.importCharacter(State.exportCharacter(h.rules.reconcile(h.c)));assert.equal(h.rules.derive(saved).choices.find(item=>item.id===group.id).selected.length,3);assert.equal(h.rules.derive(saved).spellProgressions.find(profile=>profile.entryId===entryId).selected.filter(id=>id===repeat).length,2);
+ const h=setup('Druid','Human',7),entryId=learn(h,'Soulfire',h.c.build.classId),feat=takeFeat(h,'Extra cantrip upgrade');decisions(h,feat,{cantrip:entryId,ability:'wis'});let group=h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId),repeat=group.options[1].id;h.c.build.choices[group.id]=[repeat,repeat,repeat];group=h.rules.derive(h.c).choices.find(item=>item.id===group.id);assert.equal(group.count,3);assert.equal(group.selected.length,2);assert.ok(group.invalid);h.c.build.choices[group.id][2]=group.options[0].id;const State=h.context.CharacterState,saved=State.importCharacter(State.exportCharacter(h.rules.reconcile(h.c)));assert.equal(h.rules.derive(saved).choices.find(item=>item.id===group.id).selected.length,3);assert.equal(h.rules.derive(saved).spellProgressions.find(profile=>profile.entryId===entryId).selected.filter(id=>id===repeat).length,2);
 });
 
 test('an explicitly repeatable hex target can receive both upgrades, including two identical upgrades',()=>{

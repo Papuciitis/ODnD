@@ -484,7 +484,8 @@
         for(const item of timedEffects)if(beforeGroup(item.level,item.sourceFeat,group))for(const [skill,rank] of Object.entries(item.effect.skills || {}))scopedSkills[skill]=Math.max(scopedSkills[skill] || 0,rank);
         for(const item of (featPlan.training || []).filter(item=>beforeGroup(item.level,item.source,group))){for(const [key,values] of Object.entries(item.acquisitionProficiencies || item.proficiencies))if(values.length)scopedProficiencies[key]=[scopedProficiencies[key],...values].filter(Boolean).join('; ');scopedGroups.push(...item.weaponGroups);for(const skill of item.removedSkills)scopedSkills[skill]=0;}
         const trainingContext={...result,abilities:scores,proficiencies:scopedProficiencies};
-        const makeFacts=()=>globalThis.CharacterPrerequisites?.context(c,{...result,skillRanks:scopedSkills,proficiencies:scopedProficiencies,weaponGroups:scopedGroups},catalog,Math.min(c.level,group.level),scores);
+        const availableSource=(level,source)=>beforeGroup(level,source,group) || features.some(feature=>feature.parent==='Feat' && feature.id===(acquisitionOwner(source)?.id || source));
+        const makeFacts=()=>globalThis.CharacterPrerequisites?.context(c,{...result,skillRanks:scopedSkills,proficiencies:scopedProficiencies,weaponGroups:scopedGroups},catalog,Math.min(c.level,group.level),scores,metadata,availableSource);
         let facts=makeFacts();
         const candidates=group.options,evaluate=option=>{
           const tier=globalThis.CharacterFeats?.tierRequirements(option,taken.get(option.id) || 0,trainingContext),entry=tier?{...option,details:{...option.details,requirements:[...globalThis.CharacterPrerequisites.requirements(option),tier]}}:option;

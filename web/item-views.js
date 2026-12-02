@@ -21,8 +21,7 @@
     if (/^(?:light|medium|heavy) (?:armou?r|shields?)$/.test(group)
       || details["Base AC"] !== undefined || details["AC bonus"] !== undefined) return "armor-shields";
     if (group === "ammunition" || type === "ammunition") return "items";
-    if (entry?.source === "weapons.yaml"
-      || (["simple", "martial"].includes(type) && details.damage !== undefined)) return "weapons";
+    if (["simple", "martial", "weapon"].includes(type) && details.damage !== undefined) return "weapons";
     if (group === "special flora and fungus" || group === "special plants & fungi") return "plants-fungi";
     if (materialGroups.has(group) || materialPieces.has(normalize(entry?.name))) return "materials";
     if (consumableGroups.has(group) || type === "potion" || normalize(entry?.name) === "vial of mosa") return "consumables";
