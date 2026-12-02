@@ -14,6 +14,7 @@
     meta: # the meta information about the list provided is instead stored inside the list.
       name: upgrades!                                                       # the name of the upgrade list.
       id: upg_list_1                                                        # the id of the upgrade list. if not given, should be generated as "<spell_id>_upg" or just "upg_<num>" if they are stored relative to the lists.
+      type: upgrade_list                                                    # tentative. I dont know if this is necessary, but theoretically this may be used to give alternate information.
       desc: this is the description you should see before the upgrade list. # the description given fits inside the list.
 
     items:
