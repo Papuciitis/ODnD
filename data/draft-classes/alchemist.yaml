@@ -713,13 +713,12 @@ entries:
       * Soul serum - you can sacrifice a +2 or higher soulgem and spend 1 AP during a rest to create a soul serum - potion. Grants the consumer an extra day of natural lifespan, increasing to year at +3, and decade at +4, as well as 1d8 arcane health per soulgem bonus.
       * Profane bomb - you can sacrifice a soulgem during a rest by spending 1 AP to modify a bomb (any alchemical item you can create with the word "bomb" in its name) transforming it from a ranged attack to a dexterity save, increasing the DC by 2, and in case of no AOE, applying the bombs effect in a 10 ft radius per soulgem bonus, or otherwise increasing its area affected by 10 ft per soulgem bonus. All damage dealt is changed to necrotic. Cannot be applied more than once to a bomb.
 # https://sites.google.com/view/dnd5plus/home/classes/alchemist-x/a2-engineer
-  choice_layouts:
-  - feature: Soulgem secrets II
-    groups:
-    - label: Upgrade list
-      count: 1
-      options:
-      - name: '1 extra: Soulgem secrets'
+    choice_layout:
+      groups:
+      - label: Upgrade list
+        count: 1
+        options:
+        - name: '1 extra: Soulgem secrets'
   automation_rules:
   - feature: Soulgem secrets II
     level: 6

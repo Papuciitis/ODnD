@@ -49,9 +49,9 @@ For a complete existing example, Geochemical Golem's pending spell, creature, tw
 
 ## Keep useful client fields beside their rule
 
-An entry can include `automation:` for supported fixed bonuses or ordinary choices. A class can include `class_mechanics:` beside its sections for simple casting and progression data. `automation_rules:` attaches supported mechanics to a named feature or option within that same entry, without repeating the owning entry in another file.
+An entry can include `automation:` for supported fixed bonuses or ordinary choices. A class can include `class_mechanics:` beside its sections for simple casting and progression data. Put a feature or option's `automation:` beside its own `rules`, description or section body. Its source location supplies the owner and feature; there is no second record repeating its own name. Relative `automation_rules:` remains available for source structures that cannot be attached locally without changing their printed text.
 
-These are optional client aids. The readable rule remains authoritative. See [the field reference](character-automation.md) and [class fields](character-class-profiles.md) when a straightforward calculation is useful.
+These are optional client aids. The readable rule remains authoritative. Start with the short [bonuses and choices examples](character-automation.md). The [field reference](character-automation-reference.md) and [class fields](character-class-profiles.md) cover less common declarations.
 
 ## Record open-ended choices
 

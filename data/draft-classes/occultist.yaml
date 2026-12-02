@@ -431,15 +431,6 @@ entries:
 - name: Shadow mage
   group: Occultist archetypes
   description: Shadow no jutsu
-  choice_layouts:
-  - feature: Shadow mage upgrade tree
-    groups:
-    - label: Choose features
-      countByLevel:
-      - {level: 9, count: 2}
-      - {level: 10, count: 3}
-      - {level: 11, count: 4}
-      - {level: 12, count: 5}
   sections:
   - heading: Shadow magic points
     body: |-
@@ -487,6 +478,18 @@ entries:
         * Dark-flame mastery - The dark-flame condition you apply now deals 1d10 necrotic damage at the start of creatures rounds.
           * Dire dark-flame - The dark-flame condition you apply now deals 1d12 necrotic damage and can no longer be dispelled with radiant damage if it is less than 20.
         * Weave dark-flame - You may spend 1 rest die to imbue dark-flame into a weapon, granting it an extra 1d8 necrotic damage on hit, and causing it to apply the dark-flame condition on a critical hit.
+    choice_layout:
+      groups:
+      - label: Choose features
+        countByLevel:
+        - level: 9
+          count: 2
+        - level: 10
+          count: 3
+        - level: 11
+          count: 4
+        - level: 12
+          count: 5
   - heading: Secret shadow mage art
     body: |-
       At 10th occultist level, you can learn one of the following abilities:

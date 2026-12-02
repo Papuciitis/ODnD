@@ -995,19 +995,18 @@ entries:
     body: At 12th fighter level, you deal an extra 1d6 damage to creatures below half health.
   - heading: Final slayer trait
     body: At 12th fighter level, either choose an extra slayer traits or greater adrenaline surge upgrade.
+    choice_layout:
+      groups:
+      - label: Upgrade list
+        count: 1
+        options:
+        - name: '1 extra: Slayer traits'
+        - name: '1 extra: Greater adrenaline surge'
   - heading: Put it to rest
     body: |-
       At 12th fighter level, your attacks ignore regeneration, undead fortitude, or similar "ignore dropping to 0 HP" effects.
 
       If at 12th fighter level you slay a creature with an attuned weapon, and the weapon is a +3, the slain creature must make a charisma check vs a DC of 20 + your insight bonus. On a failure, it is slain and all prepared revivification spells, resurrection effects, or similar magic is severed from the target, and its remains are consecrated with the same DC, preventing them for any use with necromancy or bio-alchemical forms of necromantic effects.
-  choice_layouts:
-  - feature: Final slayer trait
-    groups:
-    - label: Upgrade list
-      count: 1
-      options:
-      - name: '1 extra: Slayer traits'
-      - name: '1 extra: Greater adrenaline surge'
   automation_rules:
   - feature: Final slayer trait
     level: 12

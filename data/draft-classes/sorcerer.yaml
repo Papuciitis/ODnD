@@ -648,6 +648,18 @@ entries:
       * Smith-mage - Gain proficiency with smiths tools. You can spend 1 MP during a rest to restore 1 charge to an item or weapon in your possession.
 
       Gain another 2 upgrades at 6th, and then another one at 7th, and 8th sorcerer level.
+    choice_layout:
+      groups:
+      - label: Choose features
+        countByLevel:
+        - level: 5
+          count: 1
+        - level: 6
+          count: 3
+        - level: 7
+          count: 4
+        - level: 8
+          count: 5
   - heading: Power training
     body: At 6th sorcerer level, your MP maximum and maximum rest dice are increased by 1.
   - heading: Improved warmage method
@@ -671,43 +683,34 @@ entries:
       * Smith-mage+ - The number of charges restored is increased to 1d3. Weapons, ammunition, and items you create or enchant deal 1 extra damage, grant 1 extra block, and have a +2 to any DCs.
 
       At 8th level, choose another.
+    choice_layout:
+      groups:
+      - label: Current upgrades
+        bullets: true
+        automaticFrom:
+          feature: Warmage method
+          group: Choose features
+        matches:
+          Aura-consumption+: Aura-consumption
+          Arcane Armor+: Arcane armor
+          Arcane blade+: Arcane blade
+          Arcane blink+: Arcane blink
+          Arcane constitution conditioning+: Arcane constitution conditioning
+          Arcane shield+: Arcane shield
+          Battle arcana+: Battle arcana
+          Dispel energy+: Dispel energy
+          Force counterspell+: Force counterspell
+          Magebow+: Magebow
+          Mana-burn+: Mana-burn
+          Runes of protection+: Runes of protection
+          Spellsword casting+: Spellsword casting
+          Warmage channeling+: Warmage channeling
+          Smith-mage+: Smith-mage
   - heading: Power casting
     body: At 8th sorcerer level overcharge increases the spells level by an extra level when used.
   - heading: Siphon arcana
     body: At 8th sorcerer level you can spend MP to use overcharge, spending 3MP per rest dice cost.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/graymage
-  choice_layouts:
-  - feature: Warmage method
-    groups:
-    - label: Choose features
-      countByLevel:
-      - {level: 5, count: 1}
-      - {level: 6, count: 3}
-      - {level: 7, count: 4}
-      - {level: 8, count: 5}
-  - feature: Improved warmage method
-    groups:
-    - label: Current upgrades
-      bullets: true
-      automaticFrom:
-        feature: Warmage method
-        group: Choose features
-      matches:
-        Aura-consumption+: Aura-consumption
-        Arcane Armor+: Arcane armor
-        Arcane blade+: Arcane blade
-        Arcane blink+: Arcane blink
-        Arcane constitution conditioning+: Arcane constitution conditioning
-        Arcane shield+: Arcane shield
-        Battle arcana+: Battle arcana
-        Dispel energy+: Dispel energy
-        Force counterspell+: Force counterspell
-        Magebow+: Magebow
-        Mana-burn+: Mana-burn
-        Runes of protection+: Runes of protection
-        Spellsword casting+: Spellsword casting
-        Warmage channeling+: Warmage channeling
-        Smith-mage+: Smith-mage
   automation_rules:
   - feature: Power training
     level: 6
@@ -988,6 +991,12 @@ entries:
       * Chaos spark - You can spend an action to cause a chaos spark at a target location within 40 ft, dealing 1d8 + charisma damage. Roll 1d6 to determine the damage: fire, cold, lightning, sonic, acid, necrotic.
       * Wild-reconstruction - When you cast a healing spell, or trigger a wild magic effect that heals, you may spend an additional movement action to attempt a wild-reconstruction: Target yourself or a creature within 20 ft, Roll 1d20 - 1d8, healing the target if the value is positive, or dealing that much damage if the value is negative. On the maximum possible heal, you may also restore up to 1 severely damaged or missing limb.
       * Wyrd arcana - Learn 3 occult spells of a level you can cast. You count as undead for the purposes of divination spells.
+    choice_layout:
+      groups:
+      - label: Choose features
+        count: 1
+        options:
+        - name: '1 extra: Wild traits'
   - heading: Wild magic shroud
     body: |-
       At 8th sorcerer level, you may spend 1 rest die to envelop yourself in a wild magic shroud for the next 3d4 minutes.
@@ -999,13 +1008,6 @@ entries:
       * BLINK - Blink to a stable location of choice within 40 ft.
       * BOLT - Cause a lightning bolt to arc from you to a target creature within 60 ft, forcing them to make a (DC 12 + prof + your charisma bonus) dex save, taking 6d6 lightning damage on a failure, and half on a success, while also being stunned for one round on a critical failure.
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/evoker
-  choice_layouts:
-  - feature: Wildmage traits III
-    groups:
-    - label: Choose features
-      count: 1
-      options:
-      - name: '1 extra: Wild traits'
   automation_rules:
   - feature: Wildmage traits III
     level: 8
@@ -1197,6 +1199,28 @@ entries:
       * Odd aura - You can become ethereal at will as either a bonus action or reaction, granting you immunity to non-magical attacks and damage, aurasight at a range of 300 ft, ability to walk through solid objects (but not walls of force) but also susceptibility to magical damage (disadvantage on mental saves, magical damage is increased by 1/2 (rounded down.) You can exit this state as a bonus action or reaction. Rematerializing in a solid object displaces you to the nearest free space and deals 1d6 force damage per 5 ft traveled to the target location.
       * Serpentine blood - You gain a +2 bonus to dex. You either learn draconic, or if already proficient, you also can communicate with all serpents and reptiles. You gain resistance to acid and fire damage.
       * Arcane ascension - Your spell slot progression is further advanced by 1 level (learn your 1st level 6 spell at sorcerer level 10.) but your number of spells known is reduced by 1. Upgrade one cantrip you know once. Gain an extra level 6 spell slot at level 12.
+    choice_layout:
+      groups:
+      - label: Current upgrades
+        bullets: true
+        automaticFrom:
+          feature: Innate magic
+          group: Choose features
+          entry:
+          - classes
+          - Base class
+          - Sorcerer
+        matches:
+          Arcane dreams: Arcane dreams
+          Arcane intuition: Arcane intuition
+          Blood-infused: Blood-infused
+          Determination: Determination
+          Elder blood: Elder blood
+          Elemental soul: Elemental soul
+          Mana-symbiosis: Mana-symbiosis
+          Odd aura: Odd aura
+          Serpentine blood: Serpentine blood
+          Arcane ascension: Arcane ascension
   - heading: The power to overcome
     body: At 9th sorcerer level, whenever a spell or magical ability that you cast/use would incur a penalty or deal damage
       to you, you may roll a 1d6<2 chance dice. On a success, you ignore the negative condition, damage, or effect.
@@ -1249,6 +1273,16 @@ entries:
       \ descend from several sorcerers, magi, and arcane scholars. \n\nGain a +3 bonus to social checks with other wizards,\
       \ sorcerers, magical entities, and arcane constructs and intelligences. Gain a +3 bonus to checks made to interact\
       \ with magical items and arcane artifacts. \n\nYou learn 2 extra arcane spells."
+    choice_layout:
+      groups:
+      - label: Choose features
+        count: 1
+        bullets: true
+      - label: Special cantrip upgrades
+        count: 2
+        nestedUnder:
+          group: Choose features
+          option: Cantrip mastery
   - heading: Elite sorcerer traits II
     body: At 11th sorcerer level, whenever you use rest dice to restore spell slots, the cost is reduced by 1 (min 1.)
   - heading: Elite sorcerer traits III
@@ -1256,34 +1290,6 @@ entries:
   - heading: Sorcerer Prince
     body: At 12th sorcerer level, your spells no longer require concentration. If a spell’s duration depends solely
       on you maintaining concentration, then they become indefinite until you choose to dispel them.
-  choice_layouts:
-  - feature: Maturated sorcerer traits
-    groups:
-    - label: Current upgrades
-      bullets: true
-      automaticFrom:
-        feature: Innate magic
-        group: Choose features
-        entry: [classes, Base class, Sorcerer]
-      matches:
-        Arcane dreams: Arcane dreams
-        Arcane intuition: Arcane intuition
-        Blood-infused: Blood-infused
-        Determination: Determination
-        Elder blood: Elder blood
-        Elemental soul: Elemental soul
-        Mana-symbiosis: Mana-symbiosis
-        Odd aura: Odd aura
-        Serpentine blood: Serpentine blood
-        Arcane ascension: Arcane ascension
-  - feature: Elite sorcerer traits
-    groups:
-    - label: Choose features
-      count: 1
-      bullets: true
-    - label: Special cantrip upgrades
-      count: 2
-      nestedUnder: {group: Choose features, option: Cantrip mastery}
   automation_rules:
   - feature: Maturated sorcerer traits
     level: 9

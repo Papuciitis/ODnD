@@ -569,166 +569,36 @@ entries:
       Can be taken multiple times.
     automation:
       repeatLimit: 100
-      choices:
-      - key: bundle
-        label: Hex grant
-        type: select
-        options:
-        - id: minor2
-          name: Two minor hexes
-        - id: minor-ability
-          name: One minor hex and +1 ability
-        - id: major-minor
-          name: One major and one minor hex
-          when:
-            knownCountDifference:
-              left:
-                hexTier: minor
-              right:
-                hexTier: major
-              minimum: 2
-              excludeSource: true
-        - id: major-ability
-          name: One major hex and +1 ability
-          when:
-            knownCountDifference:
-              left:
-                hexTier: minor
-              right:
-                hexTier: major
-              minimum: 2
-              excludeSource: true
-        - id: greater-minor2
-          name: One greater and two minor hexes
-          when:
-            knownCountDifference:
-              left:
-                hexTier: major
-              right:
-                hexTier: greater
-              minimum: 2
-              excludeSource: true
-        - id: greater-major
-          name: One greater and one major hex
-          when:
-            knownCountDifference:
-              left:
-                hexTier: major
-              right:
-                hexTier: greater
-              minimum: 2
-              excludeSource: true
-        - id: greater-ability
-          name: One greater hex and +1 ability
-          when:
-            knownCountDifference:
-              left:
-                hexTier: major
-              right:
-                hexTier: greater
-              minimum: 2
-              excludeSource: true
-      - key: casting-ability
-        label: Hex casting ability (defaults to Wisdom)
-        type: ability
-        abilities:
-        - dex
-        - wis
-        optional: true
-      - key: hex-Minor
-        label: Learn minor hexes
-        type: hex
-        tier: minor
-        when:
-          any:
-          - choice: bundle
-            includes: minor2
-          - choice: bundle
-            includes: minor-ability
-          - choice: bundle
-            includes: major-minor
-          - choice: bundle
-            includes: greater-minor2
-        countByChoice:
-          choice: bundle
-          counts:
-            minor2: 2
-            minor-ability: 1
-            major-minor: 1
-            greater-minor2: 2
-          default: 0
-        grantSpell:
-          ability: wis
-          abilityChoice: casting-ability
-          resource: manual
-      - key: hex-Major
-        label: Learn major hexes
-        type: hex
-        tier: major
-        when:
-          any:
-          - choice: bundle
-            includes: major-minor
-          - choice: bundle
-            includes: major-ability
-          - choice: bundle
-            includes: greater-major
-        countByChoice:
-          choice: bundle
-          counts:
-            major-minor: 1
-            major-ability: 1
-            greater-major: 1
-          default: 0
-        grantSpell:
-          ability: wis
-          abilityChoice: casting-ability
-          resource: manual
-      - key: hex-Greater
-        label: Learn greater hexes
-        type: hex
-        tier: greater
-        when:
-          any:
-          - choice: bundle
-            includes: greater-minor2
-          - choice: bundle
-            includes: greater-major
-          - choice: bundle
-            includes: greater-ability
-        countByChoice:
-          choice: bundle
-          counts:
-            greater-minor2: 1
-            greater-major: 1
-            greater-ability: 1
-          default: 0
-        grantSpell:
-          ability: wis
-          abilityChoice: casting-ability
-          resource: manual
-      - key: ability
-        label: Ability score +1
-        type: ability
-        abilities:
-        - str
-        - dex
-        - con
-        - int
-        - wis
-        - cha
-        when:
-          any:
-          - choice: bundle
-            includes: minor-ability
-          - choice: bundle
-            includes: major-ability
-          - choice: bundle
-            includes: greater-ability
-      effects:
-      - target: abilities
-        choice: ability
-        amount: 1
+      hex_grants:
+        casting_ability:
+          choices: [dex, wis]
+          default: wis
+        tiers:
+          minor:
+            options:
+            - name: Two minor hexes
+              hexes: {minor: 2}
+            - name: One minor hex and +1 ability
+              hexes: {minor: 1}
+              ability_bonus: 1
+          major:
+            requires: {more: minor, than: major, by: 2}
+            options:
+            - name: One major and one minor hex
+              hexes: {major: 1, minor: 1}
+            - name: One major hex and +1 ability
+              hexes: {major: 1}
+              ability_bonus: 1
+          greater:
+            requires: {more: major, than: greater, by: 2}
+            options:
+            - name: One greater and two minor hexes
+              hexes: {greater: 1, minor: 2}
+            - name: One greater and one major hex
+              hexes: {greater: 1, major: 1}
+            - name: One greater hex and +1 ability
+              hexes: {greater: 1}
+              ability_bonus: 1
       notes:
       - Resolve each hex's costs, cooldowns and components using its full rules.
       - The shared rule upgrading known hexes when a feat is gained remains manual because acquisition history

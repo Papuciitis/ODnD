@@ -275,6 +275,7 @@ def _compile_data(data_dir: Path) -> list[dict]:
     """Build entries in source order, reporting the filename on any invalid record."""
     from character_prerequisites import validate_requirements
     from rules_configuration import tradition_ids
+    from source_local_annotations import normalize as normalize_local_annotations
 
     sections = {key: {"key": key, "title": title, "entries": []} for key, title in SECTIONS.items()}
     seen = set()
@@ -299,6 +300,7 @@ def _compile_data(data_dir: Path) -> list[dict]:
                     raise ValueError(f"duplicate entry {name!r} in {section!r}, group {group!r}")
                 seen.add(identity)
                 entry = {"name": name, "group": group, "details": details, "source": path}
+                normalize_local_annotations(section, entry)
                 if section == "monsters":
                     mapping(details, f"{name} monster details")
                 if section == "feats" and isinstance(details, dict):
@@ -331,4 +333,6 @@ def _compile_data(data_dir: Path) -> list[dict]:
     from class_mechanics import attach as attach_class_profiles
     attach_class_profiles(sections)
     resolve_review_builders(sections)
+    from source_local_annotations import resolve as resolve_local_annotations
+    resolve_local_annotations(list(sections.values()))
     return list(sections.values())

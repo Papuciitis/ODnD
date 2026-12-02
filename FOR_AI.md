@@ -4,6 +4,8 @@
 ## Authoring priorities before version 1
 
 - This is a tabletop RPG compendium with a useful character client. Human-readable rules and authoring take priority over exhaustive simulation.
+- N is the intended audience for editing the data without programming knowledge; V is a programmer. Keep author-facing rules, numbers and choices straightforward. The compiler, character builder and tabletop implementation may be more complex, with clear modules and explanations.
+- Remove repeated author bookkeeping where the build can derive it. Moving a program into nested YAML is not by itself a readability improvement. Keep a feature or option's supported mechanics beside its own printed rules when the source structure permits it.
 - Keep an entry's rules, straightforward mechanical fields, choices and spell-specific summons together in its source YAML. Generate indexes and client metadata during the build instead of maintaining duplicate authoring registries.
 - Simple stat effects such as AC, Block and Bulk belong with the rule or item that provides them.
 - Open-ended exceptions may use player-selected options, free text, notes and table adjustments. Do not build a universal rules engine to enforce every interpretation.

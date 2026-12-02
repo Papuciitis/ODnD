@@ -413,6 +413,11 @@ entries:
       * You gain a +3 bonus on checks made to appease, calm, or pacify a creature, entity, or group.
       * You gain a +4 bonus on death saves. +4 max HP.
       * You gain advantage on checks made to identify and study diseases and curses.
+    choice_layout:
+      groups:
+      - label: Choose features
+        count: 1
+        bullets: true
   - heading: Hope
     body: At 4th cleric level, your rest dice maximum is increased by 1.
   - heading: Diligence
@@ -426,12 +431,6 @@ entries:
 
       The DC is equal to the level of the creature + 8 + number of rounds it has been dead. On a success, the creature is restored to life with one remaining death save, unconsciousness, and 0 hp.
 # https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-pilgrim
-  choice_layouts:
-  - feature: Power of light
-    groups:
-    - label: Choose features
-      count: 1
-      bullets: true
   automation_rules:
   - feature: Hope
     level: 4

@@ -327,6 +327,12 @@ entries:
       * proficiency with 1 weapon group of choice.
       * proficiency with 1 tool of choice and a +1 bonus to that tools checks.
       * learn a cantrip of a class of magic that you know the least cantrips from. Use wisdom as the casting attribute. If you know equal amounts of cantrips from all classes, you may learn a major hex instead.
+    choice_layout:
+      groups:
+      - label: Choose features
+        count: 3
+        bullets: true
+        repeatLimit: 100
   - heading: Prepare for the worst
     body: |-
       At 4th ranger level, you have access to prepared moves. You can have a maximum of your wisdom bonus +1 prepared moves that you can make. You reset all uses every rest. A prepared move is a maneuver that can be done as a free action at any time, if it is appropriate. A prepared move does not have to be specified when prepared. The following prepared moves are available:
@@ -372,13 +378,6 @@ entries:
 
       Gain a +1 bonus to checks made to examine maps, charts, and diagrams.
 # https://sites.google.com/view/dnd5plus/home/classes/ranger-x/monster-slayer
-  choice_layouts:
-  - feature: Experience
-    groups:
-    - label: Choose features
-      count: 3
-      bullets: true
-      repeatLimit: 100
   automation_rules:
   - feature: Loose ends, rumors, and connections
     level: 6
@@ -542,6 +541,11 @@ entries:
       You deal 1d4 extra damage and a +1 bonus to DCs vs creatures of the chosen kind (Subject to GM.)
 
       You don't need to spend a bonus action when making maneuvers vs your enemy of choice.
+    choice_layout:
+      groups:
+      - label: Choose features
+        count: 1
+        bullets: true
   - heading: Monster slayer lodge
     body: |-
       At 7th ranger level, choose one monster slayer lodge to belong to (Subject to GM):
@@ -590,12 +594,6 @@ entries:
         * Your max AP is increased by 1.
         * Your rest dice maximum is increased by 1.
         * Gain a +1 bonus to nature checks.
-  choice_layouts:
-  - feature: Enemy of choice
-    groups:
-    - label: Choose features
-      count: 1
-      bullets: true
   automation_rules:
   - feature: Extra ranger training
     level: 8

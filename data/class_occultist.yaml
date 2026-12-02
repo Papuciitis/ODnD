@@ -35,23 +35,173 @@ entries:
         desc: At 1st level, choose one mark and one reward from the lists below.
         Mark:
           - Heal 1 HP less (min. 1)
-          - -5 ft movement speed
-          - -1 to weapon attack rolls
-          - -1 to spell attack rolls
-          - -1 to AC
-          - -1 to physical saves
-          - -1 to mental saves
-          - -1 to social skill checks (Subject to GM.)
-          - -1 to physical skill checks (Subject to GM.)
-          - -1 to mental skill checks (Subject to GM.)
+          - rules: -5 ft movement speed
+            automation:
+              effects:
+              - add:
+                  speed: -5
+          - rules: -1 to weapon attack rolls
+            automation:
+              effects:
+              - add:
+                  weaponAttack: -1
+          - rules: -1 to spell attack rolls
+            automation:
+              effects:
+              - add:
+                  spellAttack: -1
+          - rules: -1 to AC
+            automation:
+              effects:
+              - add:
+                  ac: -1
+          - rules: -1 to physical saves
+            automation:
+              effects:
+              - add:
+                  saveBonuses:
+                    str: -1
+                    dex: -1
+                    con: -1
+          - rules: -1 to mental saves
+            automation:
+              effects:
+              - add:
+                  saveBonuses:
+                    int: -1
+                    wis: -1
+                    cha: -1
+          - rules: -1 to social skill checks (Subject to GM.)
+            automation:
+              choices:
+              - key: mark-skills
+                label: Social skills subject to the GM’s −1 mark
+                type: text
+                optional: true
+          - rules: -1 to physical skill checks (Subject to GM.)
+            automation:
+              choices:
+              - key: mark-skills
+                label: Physical skills subject to the GM’s −1 mark
+                type: text
+                optional: true
+          - rules: -1 to mental skill checks (Subject to GM.)
+            automation:
+              choices:
+              - key: mark-skills
+                label: Mental skills subject to the GM’s −1 mark
+                type: text
+                optional: true
         Reward:
-          - Resistance to two types of damage of choice.
+          - rules: Resistance to two types of damage of choice.
+            automation:
+              choices:
+              - key: resistances
+                label: Damage resistances
+                type: select
+                count: 2
+                options:
+                - id: bludgeoning
+                  name: Bludgeoning
+                  effects:
+                    resistances:
+                    - bludgeoning
+                - id: piercing
+                  name: Piercing
+                  effects:
+                    resistances:
+                    - piercing
+                - id: slashing
+                  name: Slashing
+                  effects:
+                    resistances:
+                    - slashing
+                - id: fire
+                  name: Fire
+                  effects:
+                    resistances:
+                    - fire
+                - id: cold
+                  name: Cold
+                  effects:
+                    resistances:
+                    - cold
+                - id: acid
+                  name: Acid
+                  effects:
+                    resistances:
+                    - acid
+                - id: lightning
+                  name: Lightning
+                  effects:
+                    resistances:
+                    - lightning
+                - id: sonic
+                  name: Sonic
+                  effects:
+                    resistances:
+                    - sonic
+                - id: poison
+                  name: Poison
+                  effects:
+                    resistances:
+                    - poison
+                - id: necrotic
+                  name: Necrotic
+                  effects:
+                    resistances:
+                    - necrotic
+                - id: radiant
+                  name: Radiant
+                  effects:
+                    resistances:
+                    - radiant
+                - id: psychic
+                  name: Psychic
+                  effects:
+                    resistances:
+                    - psychic
+                - id: force
+                  name: Force
+                  effects:
+                    resistances:
+                    - force
           - +2 max occult slots.
-          - All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.
-          - Your rest dice maximum is increased by 2.
-          - Expertise with a skill that you are proficient with.
-          - Gain a feat that does not grant an increase to ability scores.
+          - rules: All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.
+            automation:
+              choices:
+              - key: damage-type
+                label: Permanent damage type for the extra 1d4
+                type: text
+              notes:
+              - Apply the extra 1d4 with the recorded damage type when resolving damage. Follow the printed permanent choice.
+          - rules: Your rest dice maximum is increased by 2.
+            automation:
+              effects:
+              - add:
+                  restDice: 2
+          - rules: Expertise with a skill that you are proficient with.
+            automation:
+              choices:
+              - key: expertise
+                label: Skill already proficient at this grant
+                type: skill
+                rankAtLeast: 1
+              effects:
+              - choice: expertise
+                target: skills
+                amount: 2
+          - rules: Gain a feat that does not grant an increase to ability scores.
+            automation:
+              grantsFeat: 1
+              featRestriction: no-ability-increase
 
+        choice_layout:
+          groups:
+          - label: Mark
+            paired: true
+          - label: Reward
+            paired: true
     lvl 2:
       Dark ritual: >-
         At 2nd level, you can perform a ritual during a rest at the cost of 2 rest dice. When doing so, you must make a DC 17 arcana check. A natural 1 is always a failure. 
@@ -79,13 +229,33 @@ entries:
             check. The DC is reduced by 1 per difference in level past 1.
 
     lvl 3:
-      Ability Score Improvement: >-
-        At 3rd, 7th, and 11th level, you gain an ability score improvement, allowing you to permanently increase one ability score by 2, or two ability scores by 1. 
-        Alternatively, gain a feat.
+      Ability Score Improvement:
+        rules: >-
+          At 3rd, 7th, and 11th level, you gain an ability score improvement, allowing you to permanently increase one ability score by 2, or two ability scores by 1. 
+          Alternatively, gain a feat.
 
-        Additionally, whenever you have the option of taking an ability score improvement, you can choose to also take an extra mark (1st level ability) to gain an extra reward.
-        You can choose the same mark multiple times and the same reward multiple times.
+          Additionally, whenever you have the option of taking an ability score improvement, you can choose to also take an extra mark (1st level ability) to gain an extra reward.
+          You can choose the same mark multiple times and the same reward multiple times.
 
+        choice_layout:
+          allLevels: true
+          optionalPair:
+            label: Extra mark and reward (optional)
+            option: Take an extra mark and reward
+            details: Choose both a mark and a reward. The mark applies along with its reward.
+          groups:
+          - label: Extra Mark
+            count: 1
+            copyFrom:
+              feature: Mark & reward
+              group: Mark
+            paired: true
+          - label: Extra Reward
+            count: 1
+            copyFrom:
+              feature: Mark & reward
+              group: Reward
+            paired: true
     lvl 4:
       Improved Dark Ritual:
         desc: At 4th level, choose three dark ritual upgrades from below.
@@ -100,8 +270,31 @@ entries:
           invoke power: As one of the ritual success options, you may restore 1d4 points of charge to a wand or similar charged item.
           black page: As one of the ritual success options, you may produce a black page, which is a magical consumable, which can be used to either boost the level of a spell being cast
             by 1, or can be consumed to temporarily upgrade a cantrip for 1d20 minutes.
-          cryptic cyphers: As one of the ritual success options, you may gain a cypher insight from a magical tome or spellbook. Once you have obtained 3 cypher insights, you may learn a
-            new occult cantrip. This cantrip does not upgrade with your levels, but instead is upgraded every 3 additional cypher insights you gain, up to a max of 5.
+          cryptic cyphers:
+            rules: As one of the ritual success options, you may gain a cypher insight from a magical tome or spellbook. Once you have obtained 3 cypher insights, you may learn a
+              new occult cantrip. This cantrip does not upgrade with your levels, but instead is upgraded every 3 additional cypher insights you gain, up to a max of 5.
+            automation:
+              choices:
+              - key: insights
+                label: Cypher insights obtained
+                type: text
+                optional: true
+              - key: learn-cantrip
+                label: Occult cantrip learned with three insights
+                type: spell
+                level: 0
+                traditions:
+                - occult
+                optional: true
+              - key: cypher-upgrades
+                label: Cypher upgrade earned for three additional insights
+                type: text
+                count: 5
+                repeat: true
+                optional: true
+              notes:
+              - Record cypher learning and upgrades here. The cantrip gains up to five upgrades from insights instead of normal level
+                progression.
           burrow power: As one of the ritual success options, you may temporarily boost a cantrip you know, granting it 1 temporary upgrade until the next rest. Only one such upgrade may be active
             at a time.
           
@@ -113,240 +306,6 @@ entries:
       2nd archetype: >-
         At 9th level, pick your second occultist archetype.
     related_entries: [[classes, Additional class features, Occultist ritual options]]
-    choice_layouts:
-    - feature: Mark & reward
-      groups:
-      - label: Mark
-        paired: true
-      - label: Reward
-        paired: true
-    - feature: Ability Score Improvement
-      allLevels: true
-      optionalPair:
-        label: Extra mark and reward (optional)
-        option: Take an extra mark and reward
-        details: Choose both a mark and a reward. The mark applies along with its reward.
-      groups:
-      - label: Extra Mark
-        count: 1
-        copyFrom: {feature: Mark & reward, group: Mark}
-        paired: true
-      - label: Extra Reward
-        count: 1
-        copyFrom: {feature: Mark & reward, group: Reward}
-        paired: true
-    automation_rules:
-    - feature: Mark & reward
-      level: 1
-      group: Reward
-      option: Gain a feat that does not grant an increase to ability scores.
-      mechanics:
-        grantsFeat: 1
-        featRestriction: no-ability-increase
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -5 ft movement speed
-      mechanics:
-        effects:
-        - add:
-            speed: -5
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -1 to weapon attack rolls
-      mechanics:
-        effects:
-        - add:
-            weaponAttack: -1
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -1 to spell attack rolls
-      mechanics:
-        effects:
-        - add:
-            spellAttack: -1
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -1 to AC
-      mechanics:
-        effects:
-        - add:
-            ac: -1
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -1 to physical saves
-      mechanics:
-        effects:
-        - add:
-            saveBonuses:
-              str: -1
-              dex: -1
-              con: -1
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -1 to mental saves
-      mechanics:
-        effects:
-        - add:
-            saveBonuses:
-              int: -1
-              wis: -1
-              cha: -1
-    - feature: Mark & reward
-      level: 1
-      group: Reward
-      option: Your rest dice maximum is increased by 2.
-      mechanics:
-        effects:
-        - add:
-            restDice: 2
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -1 to social skill checks (Subject to GM.)
-      mechanics:
-        choices:
-        - key: mark-skills
-          label: Social skills subject to the GM’s −1 mark
-          type: text
-          optional: true
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -1 to physical skill checks (Subject to GM.)
-      mechanics:
-        choices:
-        - key: mark-skills
-          label: Physical skills subject to the GM’s −1 mark
-          type: text
-          optional: true
-    - feature: Mark & reward
-      level: 1
-      group: Mark
-      option: -1 to mental skill checks (Subject to GM.)
-      mechanics:
-        choices:
-        - key: mark-skills
-          label: Mental skills subject to the GM’s −1 mark
-          type: text
-          optional: true
-    - feature: Mark & reward
-      level: 1
-      group: Reward
-      option: Resistance to two types of damage of choice.
-      mechanics:
-        choices:
-        - key: resistances
-          label: Damage resistances
-          type: select
-          count: 2
-          options:
-          - id: bludgeoning
-            name: Bludgeoning
-            effects:
-              resistances: [bludgeoning]
-          - id: piercing
-            name: Piercing
-            effects:
-              resistances: [piercing]
-          - id: slashing
-            name: Slashing
-            effects:
-              resistances: [slashing]
-          - id: fire
-            name: Fire
-            effects:
-              resistances: [fire]
-          - id: cold
-            name: Cold
-            effects:
-              resistances: [cold]
-          - id: acid
-            name: Acid
-            effects:
-              resistances: [acid]
-          - id: lightning
-            name: Lightning
-            effects:
-              resistances: [lightning]
-          - id: sonic
-            name: Sonic
-            effects:
-              resistances: [sonic]
-          - id: poison
-            name: Poison
-            effects:
-              resistances: [poison]
-          - id: necrotic
-            name: Necrotic
-            effects:
-              resistances: [necrotic]
-          - id: radiant
-            name: Radiant
-            effects:
-              resistances: [radiant]
-          - id: psychic
-            name: Psychic
-            effects:
-              resistances: [psychic]
-          - id: force
-            name: Force
-            effects:
-              resistances: [force]
-    - feature: Mark & reward
-      level: 1
-      group: Reward
-      option: Expertise with a skill that you are proficient with.
-      mechanics:
-        choices:
-        - key: expertise
-          label: Skill already proficient at this grant
-          type: skill
-          rankAtLeast: 1
-        effects:
-        - choice: expertise
-          target: skills
-          amount: 2
-    - feature: Mark & reward
-      level: 1
-      group: Reward
-      option: All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.
-      mechanics:
-        choices:
-        - key: damage-type
-          label: Permanent damage type for the extra 1d4
-          type: text
-        notes:
-        - Apply the extra 1d4 with the recorded damage type when resolving damage. Follow the printed permanent choice.
-    - feature: Improved Dark Ritual
-      level: 4
-      group: dark ritual upgrades
-      option: cryptic cyphers
-      mechanics:
-        choices:
-        - key: insights
-          label: Cypher insights obtained
-          type: text
-          optional: true
-        - key: learn-cantrip
-          label: Occult cantrip learned with three insights
-          type: spell
-          level: 0
-          traditions: [occult]
-          optional: true
-        - key: cypher-upgrades
-          label: Cypher upgrade earned for three additional insights
-          type: text
-          count: 5
-          repeat: true
-          optional: true
-        notes:
-        - Record cypher learning and upgrades here. The cantrip gains up to five upgrades from insights instead of normal level progression.
     class_mechanics:
       multiclassTraining:
         armor: light armor

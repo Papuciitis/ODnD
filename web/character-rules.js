@@ -4,6 +4,7 @@
   const State = globalThis.CharacterState;
   const codes = globalThis.RulesConfig.abilityCodes;
   const skillAbilities = globalThis.RulesConfig.skillAbilities;
+  const groupLabel = globalThis.RuleIdentity.groupLabel;
   const unique = values => [...new Set(values)];
   const mod = value => State.abilityModifier(value);
   const numeric = value => typeof value === "number" && Number.isFinite(value) ? value : 0;
@@ -11,6 +12,13 @@
     const pair = [...groups.values()].filter(group => group.pairedSet === set);
     return pair.length === 2 && pair.every(group => group.selected.length > 0 && group.selected.length >= group.count);
   };
+  function choicePresentation(group,feature,singleList) {
+    // A sole source-key list needs no programming label beside its feature.
+    const sourceKey=/^[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+$/.test(group.label);
+    const displayLabel=!group.displayLabel && singleList && sourceKey
+      ?globalThis.RuleIdentity.label(feature):groupLabel(group);
+    return displayLabel!==group.label?{displayLabel}:{};
+  }
 
   // Allocate constrained bonus picks independently of click order. When a level
   // adds an ordinary slot, an existing eligible pick can move into its bonus slot.
@@ -180,8 +188,9 @@
         }
         if(groups.some(group=>group.id===feature.id+':asi')) groups.push({id:feature.id+':feat-choice',label:'Feat',kind:'feat',count:1,options:featOptions,
           requiresChoice:{groupId:feature.id+':asi',optionId:feature.id+':feat'}});
+        const singleList=groups.filter(group=>group.kind!=='feat').length===1;
         for (const sourceGroup of groups) {
-          definitions.push({...sourceGroup,parent,...(feature.displayParent?{displayParent:feature.displayParent}:{}),featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level,...(feature.grantedBy?{grantedBy:feature.grantedBy}:{})});
+          definitions.push({...sourceGroup,...choicePresentation(sourceGroup,feature,singleList),parent,...(feature.displayParent?{displayParent:feature.displayParent}:{}),featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level,...(feature.grantedBy?{grantedBy:feature.grantedBy}:{})});
         }
       }
       // Borrowed selections retain the native group's identity and mechanics,
@@ -189,11 +198,20 @@
       const coreGrants=(featPlan.grants || []).filter(grant=>grant.coreGroup);
       if(coreGrants.length){
         const nativeGroups=new Map();
-        for(const [kind,owners] of [['class',classes],['archetype',archetypes],['race',races]])for(const owner of owners)for(const feature of owner.features || owner.traits || [])for(const group of feature.choices || [])nativeGroups.set(group.id,{...group,parent:owner.name,featureId:feature.id,featureName:feature.name,ownerId:owner.id,ownerKind:kind,level:feature.level || 1,details:feature.details});
+        for(const [kind,owners] of [['class',classes],['archetype',archetypes],['race',races]]) {
+          for(const owner of owners)for(const feature of owner.features || owner.traits || []) {
+            const singleList=(feature.choices || []).filter(group=>group.kind!=='feat').length===1;
+            for(const group of feature.choices || [])nativeGroups.set(group.id,{
+              ...group,...choicePresentation(group,feature,singleList),parent:owner.name,
+              featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,
+              ownerId:owner.id,ownerKind:kind,level:feature.level || 1,details:feature.details});
+          }
+        }
         const borrowGroup=(definition,id,level)=>{
           const existing=definitions.find(group=>group.id===id);if(existing){if(existing.borrowed)existing.level=Math.min(existing.level,level);return;}
           const {countByLevel,additionalGrants,automatic,grantsFeat,...borrowed}=definition;
-          definitions.push({...borrowed,id,count:0,optional:true,borrowed:true,level});
+          const native=nativeGroups.get(id),displayLabel=borrowed.displayLabel || native?.displayLabel;
+          definitions.push({...borrowed,label:borrowed.label ?? native?.label ?? '',...(displayLabel?{displayLabel}:{}),...(native?.featureDisplayName?{featureDisplayName:native.featureDisplayName}:{}),id,count:0,optional:true,borrowed:true,level});
           // Native upgrade nodes can grant another specific list. Only that
           // reachable list is seeded, and its own ordinary allowance stays zero.
           for(const option of definition.options || [])for(const grant of option.choiceGrants || []){
@@ -333,8 +351,8 @@
       for(const group of resolved.values())if(group.pairedSet)group.pairComplete=pairComplete(resolved,group.pairedSet);
       for(const group of resolved.values()) {
           choices.push(group);
-          if (!group.optional && group.selected.length<group.count) warnings.push(`${group.parent}: choose ${group.count} for ${group.label}.`);
-          if(group.invalid) warnings.push(`${group.parent}: review unavailable or repeated selections for ${group.label}.`);
+          if (!group.optional && group.selected.length<group.count) warnings.push(`${group.parent}: choose ${group.count} for ${groupLabel(group)}.`);
+          if(group.invalid) warnings.push(`${group.parent}: review unavailable or repeated selections for ${groupLabel(group)}.`);
           if(group.pairComplete===false) continue;
           for (const [slot,id] of group.selectedSlots.entries()) {
             if(!id)continue;const {source='',level=group.level || 1}=group.slotOrigins?.[slot] || {};
@@ -524,7 +542,7 @@
         const evaluated=candidates.map(evaluate);
         group.options=evaluated.filter(option=>group.selected.includes(option.id)||option.eligibility.eligible&&(taken.get(option.id) || 0)<(option.repeatLimit || 1)).map(option=>({...option,unavailableReason:option.eligibility.eligible?option.unavailableReason:option.eligibility.unmet.join('; ')})).sort((a,b)=>a.name.localeCompare(b.name));
         for(const id of (build.choices[group.id] || []).filter(id=>id&&!group.selected.includes(id)&&!group.unavailableSelected.some(option=>option.id===id))){const option=evaluated.find(option=>option.id===id);if(option)group.unavailableSelected.push(option);}
-        if(group.selected.length<group.count && !result.warnings.includes(`${group.parent}: choose ${group.count} for ${group.label}.`))result.warnings.push(`${group.parent}: choose ${group.count} for ${group.label}.`);
+        if(group.selected.length<group.count && !result.warnings.includes(`${group.parent}: choose ${group.count} for ${groupLabel(group)}.`))result.warnings.push(`${group.parent}: choose ${group.count} for ${groupLabel(group)}.`);
       }
       result.spellProgressions=(metadata.spellProgressions || []).filter(profile=>features.some(feature=>feature.spellEntryId===profile.entryId)).map(profile=>({...profile,count:choices.find(group=>group.spellEntryId===profile.entryId)?.count || 0,selected:choices.find(group=>group.spellEntryId===profile.entryId)?.selected || [],active:profile.automatic.map(rule=>({...rule,activeLevels:rule.levels.filter(level=>level<=c.level)})).filter(rule=>rule.activeLevels.length)}));
       result.progressionNotes=[];

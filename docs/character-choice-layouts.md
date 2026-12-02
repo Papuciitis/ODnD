@@ -1,21 +1,30 @@
 # Optional class-list layouts
 
-Keep the complete rule in its class or archetype YAML. Use `choice_layouts:` beside `automation_rules:` when the ordinary source layout needs a small annotation for the character client. It references the existing text; it does not duplicate the full options in another file.
+Keep the complete rule in its class or archetype YAML. Put `choice_layout:` beside the feature it describes when its printed list needs a small annotation for the character client. The build obtains the owner, feature and level from that location. You do not need a second record repeating its heading elsewhere in the entry.
 
 ## Describe a printed list
 
 ```yaml
-choice_layouts:
-  - feature: Printed feature heading
-    groups:
-      - label: Choose features
-        count: 2
-        bullets: true
+sections:
+  - heading: Printed feature heading
+    body: |
+      Choose two upgrades from this list.
+      * First option - Its full printed rule.
+      * Second option - Its full printed rule.
+    choice_layout:
+      groups:
+        - label: Choose features
+          count: 2
+          bullets: true
 ```
 
 This is a format example, not a game rule. `bullets: true` accepts named bullets and plain sentence options. Without it, a group keeps the ordinary parsed options with the same label. The listed groups are the feature's complete native menu; ordinary ability-score improvement controls remain separate. A missing or ambiguous feature, group or option fails the build.
 
-Use `level: N` to select one occurrence of a recurring feature, or `allLevels: true` to apply the layout to its recurring grants. A source section may have `level: 6` beside `heading` and `body` when its feature level cannot be read from the printed wording. Mycologist uses that field without rewriting its malformed sentence.
+The layout normally applies to the feature where it is written. `allLevels: true` applies it to that heading's recurring grants. A source section may have `level: 6` beside `heading` and `body` when its feature level cannot be read from the printed wording. Mycologist uses that field without rewriting its malformed sentence.
+
+Inside an existing `lvl 1` block, the local layout and ordinary bonuses belong to that level. Mentioning a later improvement in the printed text does not grant the original bonus again. Use `allLevels` when the layout should intentionally apply across the heading's recurring grants.
+
+For a feature written as a single text value inside a level's named features, wrap that value with `rules:` and put `choice_layout:` beside it. Both forms keep the original printed rule intact. Existing relative declarations remain available for cases whose source location is ambiguous; ordinary edits can use the local form.
 
 `countByLevel: [{level: 9, count: 2}, {level: 10, count: 3}]` supplies a native class-level schedule. Levels must be unique and increasing. `repeatLimit` sets a whole group's repeat limit; `repeatLimitByOption` maps an exact option name to its level/count schedule. Bard and Shadow mage provide examples. Put normal passive benefits in existing automation declarations.
 
@@ -30,7 +39,18 @@ These are ordinary current-choice relationships. They do not model arbitrary tra
 
 ## Add a route to an earlier list
 
-A group's `options` appends short literal options to its existing menu, or creates the menu when there is no printed list. Each has `name` and optional `details`; details default to the name. Attach the normal `automation_rules`/`baseGrants` declaration to that option to grant the earlier list's allowance. The route and the local options share the same group count. Soulgem secrets II and Wildmage traits III provide mixed-menu examples.
+A group's `options` appends short literal options to its existing menu, or creates the menu when there is no printed list. Each has `name` and optional `details`; details default to the name. Put its supported mechanics in that option's `automation:` field:
+
+```yaml
+options:
+  - name: One extra earlier upgrade
+    automation:
+      baseGrants:
+        - target: {feature: Earlier feature heading, group: Choose features}
+          count: 1
+```
+
+The source and destination names express the actual rule relationship. The option's own owner, feature and group come from where it is written. The route and the local options share the same group count. Spellblade, Soulgem secrets II and Wildmage traits III provide existing examples.
 
 Literal options can carry `cappedAbility: {ability: str, amount: 1, maximum: 24}` for a supported capped increase. Barbarian's three physical ability options keep those values beside their source rule. The cap applies to that increase; it does not reduce a score raised by another source.
 

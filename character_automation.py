@@ -61,7 +61,7 @@ def number(value, label, minimum=-1000000, maximum=1000000):
         raise ValueError(f"{label} must be an integer")
     try:
         result = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         raise ValueError(f"{label} must be an integer") from None
     if str(result) != str(value) or not minimum <= result <= maximum:
         raise ValueError(f"{label} must be an integer from {minimum} to {maximum}")
@@ -277,6 +277,9 @@ def selector(value, label):
 
 
 def mechanics(value, label):
+    if isinstance(value, dict) and "hex_grants" in value:
+        from character_hex_grants import expand_hex_grants
+        value = expand_hex_grants(value, label)
     keys(value, {"label", "choices", "effects", "contextRules", "resources", "actions", "castingClass", "spellModifiers", "targetable", "grants", "baseGrants", "featGrants", "grantsFeat", "featRestriction", "notes", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites", "abilityIncrease", "manual", "facets", "trainingProgressions"}, label)
     result = deepcopy(value)
     if "facets" in result:

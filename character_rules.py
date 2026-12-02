@@ -325,10 +325,10 @@ def _progression_levels(name, progression):
                 re.sub(r"[^a-z0-9]", "", part.lower()) == needle for part in str(value).split(","))]
 
 
-def _features(entry_id, details, progression=(), default_level=1):
+def _features(entry_id, details, progression=(), default_level=1, origins=None):
     features = []
     occurrences = {}
-    for name, body, authored_levels in _sections(details):
+    for position, (name, body, authored_levels) in enumerate(_sections(details)):
         if isinstance(body, dict) and "columns" in body and "rows" in body:
             continue
         if re.search(r"proficienc|equipment|reference", name, re.I):
@@ -345,6 +345,8 @@ def _features(entry_id, details, progression=(), default_level=1):
             features.append({"id": feature_id, "name": name, "level": level, "details": body,
                              "choices": choices,
                              "levelSource": "explicit" if explicit else "progression" if table_levels else "fallback"})
+            if origins is not None:
+                origins.setdefault(position, []).append(features[-1])
     return features
 
 
@@ -391,10 +393,10 @@ def _notes(details):
     return "\n".join(str(details[key]) for key in ("draft_note", "notes", "note") if details.get(key))
 
 
-def _class(entry_id, entry):
+def _class(entry_id, entry, origins=None):
     details = entry["details"]
     progression = _progression(details)
-    features = _features(entry_id, details, progression)
+    features = _features(entry_id, details, progression, origins=origins)
     settings = entry.get("classMechanics", {})
     table_levels = [row["level"] for row in progression
                     if any("archetype" in str(value).lower() for key, value in row["values"].items() if key.lower() == "features")]
@@ -419,18 +421,20 @@ def _class(entry_id, entry):
             "notes": notes, "warnings": warnings}
 
 
-def _race(entry_id, entry):
+def _race(entry_id, entry, origins=None):
     details = entry["details"]
     fixed, choices = _race_bonuses(entry_id, details.get("attribute_bonuses", []))
     traits = []
     occurrences = {}
-    for trait in details.get("traits", []):
+    for position, trait in enumerate(details.get("traits", [])):
         name = trait.get("name", "")
         occurrence = occurrences.get(name, 0)
         occurrences[name] = occurrence + 1
         feature_id = _id(entry_id, "trait", name, occurrence)
         traits.append({"id": feature_id, "name": name, "level": 1, "details": trait,
                        "choices": _choices(feature_id, trait)})
+        if origins is not None:
+            origins[position] = [traits[-1]]
     speed = re.search(r"\d+(?:\.\d+)?", str(details.get("speed", "")))
     return {"id": entry_id, "entryId": entry_id, "name": entry["name"], "description": details.get("description", ""),
             "speed": float(speed.group()) if speed else None, "size": str(details.get("size", "")).lower(),
@@ -512,20 +516,21 @@ def compile_character_rules(sections):
         return _compile_character_rules(sections)
 
 
-def _compile_character_rules(sections):
-    """Return portable, deterministic metadata using compendium entry identities."""
-    from character_automation import apply, number
+def compile_owners(sections, origins=None):
+    """Build the actual class, archetype and ancestry rows, optionally tracing their source positions."""
+    from character_automation import number
 
     result = {"races": [], "classes": [], "archetypes": []}
     archetypes = []
     for section in sections:
         for entry in section["entries"]:
             source_id = rule_entry_id(section["key"], entry)
+            trace = origins.setdefault(source_id, {}) if origins is not None else None
             if section["key"] == "races":
-                result["races"].append(_race(source_id, entry))
+                result["races"].append(_race(source_id, entry, origins=trace))
             elif section["key"] == "classes":
                 if entry["group"] == "Base class":
-                    result["classes"].append(_class(source_id, entry))
+                    result["classes"].append(_class(source_id, entry, origins=trace))
                 elif re.search(r" archetypes?$", entry["group"], re.I):
                     archetypes.append((source_id, entry))
     classes = {item['name'].lower(): item for item in result['classes']}
@@ -536,7 +541,8 @@ def _compile_character_rules(sections):
             raise ValueError(f"Archetype {entry['name']!r} has no base class {parent_name!r}")
         fallback = min(parent["archetypeLevels"], default=1)
         details = entry["details"]
-        features = _features(entry_id, details, default_level=fallback)
+        trace = origins.setdefault(entry_id, {}) if origins is not None else None
+        features = _features(entry_id, details, default_level=fallback, origins=trace)
         explicit = [feature["level"] for feature in features if feature["levelSource"] == "explicit"]
         minimum_level = min(explicit, default=fallback)
         level_source = "explicit" if explicit else "parent fallback"
@@ -550,6 +556,14 @@ def _compile_character_rules(sections):
                                      "status": str(details.get("status", "")), "notes": notes,
                                      "description": details.get("description", ""),
                                      "warnings": ["No explicit starting level; using the parent's earliest archetype level. Review source status."] if level_source == "parent fallback" else []})
+    return result
+
+
+def _compile_character_rules(sections):
+    """Return portable, deterministic metadata using compendium entry identities."""
+    from character_automation import apply
+
+    result = compile_owners(sections)
     result['spellProgressions'] = _spell_progressions(sections)
     from class_list_layouts import apply_layouts
     from class_mechanics import apply_recurring, resolve_modifiers

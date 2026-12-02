@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-02 - Readable rule authoring
+
+- Hex casting lists its actual bundles and tier requirements once; the build generates repeated controls, conditions and internal references.
+- Class-list layouts sit beside their features, and unambiguous option mechanics sit beside the option's original rules. Existing numerical effects, choices and manual boundaries remain available.
+- Builder navigation, choice headings and review warnings use readable names for native and borrowed lists while retaining distinct list names and explicit display titles.
+- Author documentation starts with short bonus, choice, confirmation, inline-option and hex examples. The detailed operation reference remains available for implementation work.
+
 ## 2026-12-02 - Source collections and prerequisite decisions
 
 - Removed the eight filename-specific catalog loaders. Content uses ordinary collections at any source path, with related collections in one file and explicit rule details where names/groups overlap.
