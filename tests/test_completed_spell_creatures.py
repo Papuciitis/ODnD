@@ -44,15 +44,15 @@ class CompletedSpellCreatureTests(unittest.TestCase):
                 self.assertTrue(all(action.get('name') and action.get('description') for action in details['actions']))
                 self.assertRegex(json.dumps(details.get('notes', '')), re.compile('provisional', re.I))
 
-    def test_each_complete_creature_keeps_its_exact_printed_spell_profile_visible(self):
-        for name, spell in CREATORS.items():
+    def test_printed_history_is_preserved_without_repeating_the_active_statblock(self):
+        for name in CREATORS:
             with self.subTest(creature=name):
                 details = self.monsters[name]['details']
                 printed = details['source_original']['statistics']
-                profile = next((trait for trait in details.get('traits', [])
-                                if trait['name'] == f'Statistics when created by {spell}'), None)
-                self.assertIsNotNone(profile)
-                self.assertIn(printed, profile['description'])
+                self.assertTrue(printed)
+                for trait in details.get('traits', []):
+                    self.assertNotIn(printed, trait.get('description', ''), name)
+                    self.assertNotEqual(trait['name'], 'Standalone reference', name)
 
     def test_each_creating_spell_resolves_the_same_current_canonical_creature(self):
         for name, spell in CREATORS.items():
@@ -79,6 +79,14 @@ class CompletedSpellCreatureTests(unittest.TestCase):
             for field, value in fields.items():
                 with self.subTest(creature=name, field=field):
                     self.assertEqual(self.monsters[name]['details'][field], value)
+
+        # HP uses "casting attribute bonus" while damage/skills say "casting bonus".
+        # Both standalone inputs must be stated without defining those source terms as equal.
+        for name in ('Dark spirit', 'Necrofungus undead'):
+            with self.subTest(reference_inputs=name):
+                notes = self.monsters[name]['details']['notes']
+                self.assertIn('casting bonus +3', notes)
+                self.assertIn('casting attribute bonus +3', notes)
 
 
 if __name__ == '__main__':

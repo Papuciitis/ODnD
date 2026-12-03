@@ -544,27 +544,16 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Wilderness
   notes: |-
-    Complete encounter profile with reconstructed abilities and provisional CR 0. Creation, control, lifetime, caster-triggered explosions and upgrades remain governed by Spawn spiderlings.
+    Encounter profile with reconstructed Tiny beast classification and abilities, and provisional CR 0. For an unsummoned encounter only, use Block 0 pool / +0 check. Creation, control, lifetime, caster-triggered explosions and upgrades remain governed by Spawn spiderlings.
 
     Source review: Bite has no printed reach.
   actions:
   - name: Bite
-    description: +1 1d3 piercing damage bite attack that cannot be blocked.
+    description: |-
+      +1 1d3 piercing damage bite attack that cannot be blocked. Standalone encounter only: reach 5 ft., one target.
   traits:
   - name: Frail Spiderling
     description: |-
       A spiderling is frail, acts after your turn, has no check bonuses, and ignores difficult terrain.
   - name: Shared Space
     description: Two spiderlings can occupy one tile.
-  - name: Standalone reference
-    description: |-
-      Tiny beast classification and the ability scores are reconstructed encounter defaults. Use Block 0 pool / +0 check and Bite reach 5 ft., one target, for an unsummoned encounter. The printed automatic saving-throw failures and lack of check bonuses remain in force. CR 0 is provisional for 1 HP and a +1 bite dealing only 1d3 piercing damage; explosions require the creating spell's caster to activate them.
-  - name: Statistics when created by Spawn spiderlings
-    description: |-
-      When created by Spawn spiderlings, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      A poisoned spiderling is tiny, has a move speed of 30, spiderclimb, 13 AC, 1HP, and a +1 1d3 piercing damage bite attack that cannot be blocked.
-
-      A spiderling automatically fails saves, is frail, acts after your turn, and has no check bonuses, ignores difficult terrain, and is immune to poison damage.
-
-      Two spiderlings can occupy one tile.

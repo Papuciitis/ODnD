@@ -893,44 +893,7 @@ entries:
       Only the existing Mud servant spell or another explicit effect grants control. While under that spell, the caster may dismiss it as an action; it crumbles. If concentration ends, it gains independent will and cannot be dismissed by that former controller.
   - name: Caster Scaling
     description: |-
-      When created by the current Mud servant spell, replace the standalone defaults with its caster's values: AC 9 + casting bonus; HP 3d4 + casting bonus; Block max(1, casting modifier − 2); Slam uses the caster's spell attack bonus, damage 1d6 + casting bonus, Block DC 10 + casting bonus. Keep its current ability scores, special saves/skills and languages. The creating spell is authoritative.
-  - name: Statistics when created by Mud servant
-    description: |-
-      When created by Mud servant, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      The golem has the following stats: Once the golem takes at least 1 fire damage, it becomes able to speak common. Before that, it cannot speak, but can understand any language the caster speaks (subject to the GM)
-
-      Mud servant
-
-      Small humanoid elemental, construct
-
-      HP: 3d4 + casting bonus
-      Block: casting modifier - 2 (min 1)
-      AC: 9 + casting bonus.
-
-      Speed: 25 feet
-
-      Attacks:
-
-      * Slam + [spell attack bonus]: deal 1d6 + casting bonus damage. Block DC: 10 + casting bonus.
-
-      Proficiency bonus: 1
-
-      Skills:
-
-      * athletics & insight: 2 + casting bonus
-      * all other: -1
-
-      Saves & checks:
-
-      * Strength & constitution: 1 + casting bonus
-      * All other: -1
-
-      Properties:
-
-      * Immunity to poison
-      * Damage resistance to cold, slashing, necrotic
-      * Vulnerable to fire damage
+      When created by the current Mud servant spell, replace the standalone defaults with its caster's values: AC 9 + casting bonus; HP 3d4 + casting bonus; Block max(1, casting modifier − 2); Slam uses the caster's spell attack bonus, damage 1d6 + casting bonus, Block DC 10 + casting bonus. Keep its current ability scores, special saves/skills and languages. The creating spell is authoritative. When created by Mud servant, it also counts as humanoid.
   actions:
   - name: Slam
     description: |-
@@ -998,40 +961,9 @@ entries:
   traits:
   - name: Traits
     description: athletics +4, perception +1, construct immunities
-  - name: Statistics when created by Animate arcane golem
+  - name: Animate arcane golem differences
     description: |-
-      When created by Animate arcane golem, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      HP: 3d8 + 3 + 1d6 per casting bonus
-      Block: +1 / 3
-      AC: 14
-      Movement: 20 feet
-
-      Resistances: non-magical physical damage.
-      Immunities: poison, sleep, sickened, poisoned
-      Saves: con and wis +2
-
-      STR: 14
-      DEX: 14
-      CON: 14
-      INT: 9
-      WIS: 8
-      CHA: 7
-
-      Proficiency: +3
-
-      Skills:
-
-      * Athletics +4
-      * Perception +1
-
-      Actions:
-
-      * Slam +5, 1d8 + 4 bludgeoning damage. DC 15.
-
-      Special:
-
-      * Counts as golem and construct.
+      When created by Animate arcane golem: HP 3d8 + 3 + 1d6 per casting bonus; Block +1 / 3; proficiency +3; Con and Wis saves +2; immunities poison, sleep, sickened and poisoned. It also counts as a golem.
   properties: 'Resistant: has resistance to non-magical physical damage'
   actions:
   - name: Slam +5
@@ -1062,23 +994,17 @@ entries:
     cha: '1'
   ability_score_status: reconstructed
   traits:
-  - name: Standalone reference
-    description: |-
-      The standalone encounter assumes one Small striking tool with 20 ft. ground movement and the reconstructed abilities above. Its Item Strike uses Strength +1 and the printed +2 item (prof) bonus. AC 18, HP 10, no Block and +1 to every save remain fixed; the ability scores do not replace these printed values. The actual Animate item spell animates the chosen wand, tool, tool-set or weapon; this reference form and its movement and damage are not extra capabilities granted by that spell.
   - name: Item Function
     description: |-
       Can perform the animated item's own function, subject to the GM and Animate item. The spell governs its orders, duration, operating boundary and higher-level bonuses. The source does not specify movement, attack ability, damage or how a wand uses charges; use the actual item's rules and resolve source omissions with the GM rather than treating Item Strike as a universal spell attack.
-  - name: Statistics when created by Animate item
-    description: |-
-      When created by Animate item, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      It has 18 AC, 10 HP, no block, +1 to all saves, and a +2 item (prof) bonus.
   actions:
   - name: Item Strike (standalone tool only)
     description: |-
-      Standalone encounter only; this attack is not supplied by an actual Animate item casting. Tool attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d6 + 1 bludgeoning damage. This is the chosen encounter tool's attack; actual items retain their own functions and require their own weapon or wand rules.
+      Standalone encounter only; this attack is not supplied by an actual Animate item casting. Tool attack (Strength +1 and the printed +2 item (prof) bonus): +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d6 + 1 bludgeoning damage. This is the chosen encounter tool's attack; actual items retain their own functions and require their own weapon or wand rules.
   notes: |-
-    Provisional CR 1/4 rates the Small standalone striking tool above: high AC, 10 HP, no Block and one modest attack. Its reconstructed abilities, size, movement and attack are encounter assumptions. The creating spell and the actual item's capabilities remain authoritative; unprinted spell rulings remain open.
+    Provisional CR 1/4; its reconstructed abilities and Small striking-tool form are encounter assumptions. For this standalone encounter only, use 20 ft. ground movement; this movement and Item Strike are not extra capabilities granted by Animate item. Printed AC, HP, Block and save bonuses remain fixed rather than recalculated from reconstructed scores.
+
+    Source review: The spell animates the chosen wand, tool, tool-set or weapon but does not specify movement, attack ability, damage or wand-charge handling. The actual item's rules and the GM remain authoritative; unprinted spell rulings remain open.
 - name: Siege golem
   group: Spell creature profiles
   reference: data/draft-spells/lvl-5-arcane-spells.yaml / Siege golem
@@ -1110,30 +1036,20 @@ entries:
   - name: Reconstructed Ability Scores
     description: |-
       The source's CON +10 and STR +10 are represented by reconstructed CON 30 and STR 30. The remaining ability scores are standalone assumptions. The fixed Athletics +15, automatic failure of Dexterity saves and immunity to mental saves remain in force; do not derive replacements from the reconstructed scores.
-  - name: Standalone reference
-    description: |-
-      For this standalone encounter only, reference creator AC 18 and an assumed Arcana bonus +7 give AC 13 and a Block check of +8, with the printed pool of 8 Block, HP 200 and 40 ft. movement. The wider reference assumptions are casting bonus +3, casting attribute total 16 and save DC 15. This encounter uses a wheeled battering ram's standalone Ram attack below and assumes an eligible pilot; it assumes no optional spell upgrades. The actual spell retains the transformed engine's own attack, the caster's actual AC and the applicable Arcana bonus; the source does not identify whose Arcana bonus that is. It does not grant this standalone ram weapon.
   - name: Piloted Siege Engine
     description: |-
       The caster can pilot it; another creature must succeed on the spell's DC 25 Arcana check. The pilot has partial cover and advantage on physical saves while inside, and can spend any action to have the golem perform it instead. It retains the original siege engine's attack and, while powered, supplies ammunition, reloads, winds up or charges, and manifests fuel as necessary. This profile grants no independent extra actions. Creation, duration and becoming inert remain governed by Siege golem.
   - name: Selected Spell Upgrade
     description: |-
       An actual casting grants the one upgrade chosen under Siege golem, with that option's printed costs and restrictions. Spider legs, Golem hands, Shielding dome, Arcane turret, Furnace engine and Shielded aura are choices, not powers automatically granted by this creature profile. In particular, Ram does not grant Golem hands or a crossbow turret.
-  - name: Statistics when created by Siege golem
-    description: |-
-      When created by Siege golem, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      * Has construct immunities and is resistant to physical damage.
-      * HP 200, AC [ casters AC - 5 ], 8 block, block bonus of [ arcana bonus +1 ]
-      * CON +10, STR +10, automatically fails dex saves. Immune to mental saves.
-      * Has a +15 athletics bonus.
-      * Movement speed of 40 ft.
   actions:
   - name: Ram (standalone chassis only)
     description: |-
       Standalone encounter only; this attack is not supplied by an actual Siege golem casting. The eligible pilot spends an action for this engine attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 3d8 + 10 bludgeoning damage. The attack and damage are fixed encounter assumptions for this battering ram, with one strike per pilot action. Actual summoned frames use their retained engine attack and chosen spell upgrade; this attack grants neither Golem hands nor throwing ability.
   notes: |-
-    Provisional CR 8 rates the piloted standalone ram with reference AC 13, 200 HP, physical resistance, eight Blocks at +8 and one 3d8 + 10 attack per pilot action. Its low AC and automatic Dexterity-save failure offset part of that durability; an engine with a different weapon or a selected upgrade needs its own encounter assessment. The source does not define the complete list meant by construct immunities or whose Arcana bonus supplies the Block check, and the casting field says three full-round actions while the effect says one; these questions are not resolved here.
+    Provisional CR 8 for an eligible pilot using the standalone wheeled battering ram without optional spell upgrades. Reference inputs: creator AC 18 and Arcana bonus +7 give AC 13 and a Block check of +8; casting bonus +3, casting attribute total 16 and save DC 15. Different engine weapons or selected upgrades need their own encounter assessment.
+
+    Source review: The source does not define the complete list meant by construct immunities or whose Arcana bonus supplies the Block check, and the casting field says three full-round actions while the effect says one; these questions are not resolved here.
 - name: Alchemical Homunculus
   group: Homunculi
   reference: Let's call this location _The Shimmering Hollows_.docx / Homunculus Bartender

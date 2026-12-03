@@ -30,3 +30,7 @@
 - [x] Review provisional ratings and source questions; update data report and patch notes.
 - [x] Build and run affected source/browser/export checks (73 Python, 150 JavaScript).
 - Delivery uses the existing CI/deployment gate; the final reply records its observed result on the pushed commit.
+
+## Follow-up presentation correction
+
+The later user screenshot rejects the repeated full-profile traits. The spec's presentation correction now controls: remove the twenty full copies, retain actual differences, place original text in closed source history, and verify exact spells, scalars/types, links, peers and golem configuration before delivery. This is a finite correction to the displayed statblocks, not a new cleanup programme.

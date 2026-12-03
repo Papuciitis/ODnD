@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-03 - Remove repeated spell-creature statblocks
+
+- Removed twenty full copied statblocks from creature properties. Each creature now shows its organized stats and powers once; genuine spell-specific differences remain visible as concise notes.
+- Moved reference inputs to closed Notes and kept standalone defaults beside the relevant powers. Exact original profiles remain available in closed source history.
+- Preserved existing mechanical values, provisional CRs, creating spells, summon links and Geochemical Golem configuration.
+
 ## 2026-12-03 - Complete spell-creature encounter profiles
 
 - Completed the eleven partial spell-creature records with size/type, reconstructed abilities, provisional CRs and named powers. Standalone assumptions are labeled on each creature.

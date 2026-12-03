@@ -37,12 +37,16 @@ class MonsterCompletionTests(unittest.TestCase):
                 self.assertTrue(any(key in donor['fields'] and donor['source'] and donor['link'] for donor in completion['donors']))
             printed_profiles = {'raised undead': 'Create undead', 'undead warrior': 'Create undead warrior'}
             if name in printed_profiles:
-                # Only the one newly relocated profile is outside the frozen original hash.
-                entry['traits'] = list(entry['traits'])
-                profile = entry['traits'].pop()
-                self.assertEqual(profile['name'], 'Statistics when created by ' + printed_profiles[name])
-                self.assertTrue(profile['description'].startswith('When created by ' + printed_profiles[name] + ','))
+                # The original whole profile is history; only actual differences are live.
+                spell = printed_profiles[name]
+                profile = entry.pop('source_spell_profiles')[spell]
+                self.assertEqual(profile['name'], 'Statistics when created by ' + spell)
+                self.assertTrue(profile['description'].startswith('When created by ' + spell + ','))
                 self.assertIn('HP:', profile['description'])
+                difference, = [trait for trait in entry['traits'] if trait['name'] == spell + ' differences']
+                self.assertTrue(difference['description'].startswith('When created by ' + spell + ':'))
+                self.assertNotIn(profile['description'], difference['description'])
+                entry['traits'] = [trait for trait in entry['traits'] if trait is not difference]
             actual=hashlib.sha256(json.dumps(entry,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
             self.assertEqual(actual,expected,name)
 

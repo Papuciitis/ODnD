@@ -35,7 +35,7 @@ test('type and challenge filters intersect, include exact zero and fractions, an
   assert.deepEqual(copy(views.metadata(entry({type:'Object'})).types),['object']);
 });
 
-test('completed spell creatures show their CR and type in the list and keep spell profiles visible',()=>{
+test('completed spell creatures show one combat profile and keep printed history in closed source notes',()=>{
   const {views,helpers}=setup(),section=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters');
   const names=['Animated item','Bound wraith','Dark spirit','Greater elemental','Lesser skeleton','Minor wisp','Necrofungus undead','Poisoned spiderling','Servant wisp','Shadow apparition','Siege golem'];
   for(const name of names){
@@ -46,7 +46,26 @@ test('completed spell creatures show their CR and type in the list and keep spel
     assert.ok(!list.byClass('monster-list-type')[0].textContent.includes('Unknown'),name);
     list.children[0].toggle(true);
     assert.equal(list.byClass('monster-score').length,6,name);
-    assert.ok(list.byClass('monster-stat-body')[0].textContent.includes('Statistics when created by'),name);
+    const normalize=text=>text.replace(/\s+/g,'');
+    const printed=normalize(creature.details.source_original.statistics),body=list.byClass('monster-stat-body')[0];
+    assert.ok(!normalize(body.textContent).includes(printed),name+' must not repeat the archived statblock in combat');
+    const history=list.byClass('monster-source-notes')[0];assert.ok(history,name);assert.equal(history.open,false,name);
+    assert.ok(normalize(history.textContent).includes(printed),name+' must retain its exact printed history');
+  }
+});
+
+test('older summon variants expose only live differences and fold their whole printed profiles into source history',()=>{
+  const {views,helpers}=setup(),section=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters');
+  const creators={'Mud Servant':'Mud servant','animated golem':'Animate arcane golem','summoned arcane elemental':'Summon elemental','cosmic trigon':'Summon cosmic trigon','Resilient Plant':'Bloomguard','raised undead':'Create undead','undead warrior':'Create undead warrior','shambling undead':'Raise zombies','skeleton servant':'Skeletal servant'};
+  const normalize=text=>text.replace(/\s+/g,'');
+  for(const [name,spell] of Object.entries(creators)){
+    const creature=section.entries.find(item=>item.name===name);assert.ok(creature,name);
+    assert.ok(!creature.details.traits.some(trait=>trait.name.startsWith('Statistics when created by ')),name+' repeats the entire sheet');
+    const list=views.expandableList([{section,entry:creature}],helpers);list.children[0].toggle(true);
+    const printed=normalize(creature.details.source_spell_profiles[spell].description);
+    assert.ok(!normalize(list.byClass('monster-stat-body')[0].textContent).includes(printed),name+' duplicates its printed history in combat');
+    const history=list.byClass('monster-source-notes')[0];assert.ok(history,name);assert.equal(history.open,false,name);
+    assert.ok(normalize(history.textContent).includes(printed),name+' loses its exact source profile');
   }
 });
 

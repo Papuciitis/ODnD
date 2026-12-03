@@ -4757,6 +4757,12 @@
       "source_ability_scores": {
         "method": "reconstructed",
         "note": "User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing creature baseline supplies missing attributes."
+      },
+      "source_spell_profiles": {
+        "Mud servant": {
+          "name": "Statistics when created by Mud servant",
+          "description": "When created by Mud servant, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.\n\nThe golem has the following stats: Once the golem takes at least 1 fire damage, it becomes able to speak common. Before that, it cannot speak, but can understand any language the caster speaks (subject to the GM)\n\nMud servant\n\nSmall humanoid elemental, construct\n\nHP: 3d4 + casting bonus\nBlock: casting modifier - 2 (min 1)\nAC: 9 + casting bonus.\n\nSpeed: 25 feet\n\nAttacks:\n\n* Slam + [spell attack bonus]: deal 1d6 + casting bonus damage. Block DC: 10 + casting bonus.\n\nProficiency bonus: 1\n\nSkills:\n\n* athletics & insight: 2 + casting bonus\n* all other: -1\n\nSaves & checks:\n\n* Strength & constitution: 1 + casting bonus\n* All other: -1\n\nProperties:\n\n* Immunity to poison\n* Damage resistance to cold, slashing, necrotic\n* Vulnerable to fire damage"
+        }
       }
     },
     {
@@ -4765,7 +4771,13 @@
     },
     {
       "reference": "dnd spreadsheet.xlsx / creatures!A5:P5",
-      "source_ref": "dnd spreadsheet.xlsx / creatures!A5:P5"
+      "source_ref": "dnd spreadsheet.xlsx / creatures!A5:P5",
+      "source_spell_profiles": {
+        "Animate arcane golem": {
+          "name": "Statistics when created by Animate arcane golem",
+          "description": "When created by Animate arcane golem, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.\n\nHP: 3d8 + 3 + 1d6 per casting bonus\nBlock: +1 / 3\nAC: 14\nMovement: 20 feet\n\nResistances: non-magical physical damage.\nImmunities: poison, sleep, sickened, poisoned\nSaves: con and wis +2\n\nSTR: 14\nDEX: 14\nCON: 14\nINT: 9\nWIS: 8\nCHA: 7\n\nProficiency: +3\n\nSkills:\n\n* Athletics +4\n* Perception +1\n\nActions:\n\n* Slam +5, 1d8 + 4 bludgeoning damage. DC 15.\n\nSpecial:\n\n* Counts as golem and construct."
+        }
+      }
     },
     {
       "reference": "data/draft-spells/lvl-4-arcane-spells.yaml / Animate item",
@@ -8748,7 +8760,13 @@
     },
     {
       "reference": "dnd spreadsheet.xlsx / creatures!A7:P7",
-      "source_ref": "dnd spreadsheet.xlsx / creatures!A7:P7"
+      "source_ref": "dnd spreadsheet.xlsx / creatures!A7:P7",
+      "source_spell_profiles": {
+        "Summon elemental": {
+          "name": "Statistics when created by Summon elemental",
+          "description": "When created by Summon elemental, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.\n\nHP: 4d8\nBlock: 3 ( +5)\nMovement: 40 feet\n\nResistances: physical, mundane\nImmunities: poison, sickened, sleep, prone\nProperties: regeneration 3\n\nSTR: +3\nDEX: +3\nCON: +3\nINT: +2\nWIS: +2\nCHA: +2\n\nSkills:\n\n* Arcana +5\n* Athletics +5\n* Nature +5\n* Perception +5\n\nAttacks: +6 melee, 1d4 per native element of its kind of damage, DC 16"
+        }
+      }
     },
     {
       "reference": "dnd spreadsheet.xlsx / creatures!A13:P13",
@@ -8787,7 +8805,13 @@
     },
     {
       "reference": "dnd spreadsheet.xlsx / creatures!A18:P18",
-      "source_ref": "dnd spreadsheet.xlsx / creatures!A18:P18"
+      "source_ref": "dnd spreadsheet.xlsx / creatures!A18:P18",
+      "source_spell_profiles": {
+        "Summon cosmic trigon": {
+          "name": "Statistics when created by Summon cosmic trigon",
+          "description": "When created by Summon cosmic trigon, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.\n\nType: Large, Elemental, Eldritch\nHP: 88, BLOCK +8, 8 block.\nAC: 18\nAll saves +8.\n\nFly speed 80 ft, levitates\n\nEnergy beam - As an action, deal 8d8 radiant damage in a 100 ft line.\nOverloading resonance - As an action, cause an 20 ft sphere area within 200 ft to detonate, dealing 8d8 sonic damage to all creatures within range.\nStasis - Cause all moving small or large objects to stop in a 20 ft area around the cosmic trigon as a reaction, creatures movements are interrupted, ranged attacks are interrupted, and collapsing structures are dampened. Deals 2d8 cold damage to creatures caught in the effect.\nDrain magic - Cause a magical object or item within 80 ft to acquire a -1 penalty as an action and take 2d8 radiant damage. Heal 4d10 health.\n\nImmune to psychic, necrotic, and fire damage.\n\nDoes not make skill checks."
+        }
+      }
     },
     {
       "reference": "data/draft-spells/lvl-1-arcane-spells.yaml / Conjure minor wisp",
@@ -16864,7 +16888,13 @@
         "The stationary/actionless restriction takes precedence over optional companion command timing. Cover and passage blocking are fixed by placement; commanding it does not allow movement.",
         "Any duration is set by an existing effect or the GM. Source CR 0 and XP are preserved even though this is exceptionally resilient stationary cover."
       ],
-      "source_bloomguard_author_answer": "As an action, using a staff, wand, polearm, or stick, tap a piece of dirt, soil, or mud, forcing a fungal or floral strain or microbe to mutate into a rapidly growing large organism. Its growth, size, and direction can be directed by the caster so long as they maintain the focus tool(staff, wand, polearm, or stick) used for this spell.\n  The plant grows up to 3d4 rounds. \n  Each round plant grows, the caster can use an action to direct the new plant, allowing it to grow up to a 5ft cube worth of mass in an area of the casters choice.\n  The caster may attempt a bonus action to also do it but that should be a DC 17 arcana or nature check.\n  The caster may sacrifice a rest dice to force a 5ft area of the plant into a shape or function.\n  If the caster is preoccupied and does not direct the plants growth, the GM decides (Subject to GM.)\n  The plant has 200HP, AC 0, cannot block, fails all saves, but has resistance to all non-magical damage, regeneration 20, and if a a segment of it is destroyed, it will attempt to regrow and reconnect with itself within 1d3+1 rounds.\n  The plant lasts up to 8 hours, after which it begins to suffer the adverse effects of its accelerated growth, becoming frail and rapidly mutating.\n  Technically, due to its magically altered nature, it is closer to an algae or lychen, though its exact appearance and shape will adapt to the macroscopic world, resembling a weird tree, mushroom, or sponge-like structure.\n\nPlease attempt to reincorporate this into a new spell."
+      "source_bloomguard_author_answer": "As an action, using a staff, wand, polearm, or stick, tap a piece of dirt, soil, or mud, forcing a fungal or floral strain or microbe to mutate into a rapidly growing large organism. Its growth, size, and direction can be directed by the caster so long as they maintain the focus tool(staff, wand, polearm, or stick) used for this spell.\n  The plant grows up to 3d4 rounds. \n  Each round plant grows, the caster can use an action to direct the new plant, allowing it to grow up to a 5ft cube worth of mass in an area of the casters choice.\n  The caster may attempt a bonus action to also do it but that should be a DC 17 arcana or nature check.\n  The caster may sacrifice a rest dice to force a 5ft area of the plant into a shape or function.\n  If the caster is preoccupied and does not direct the plants growth, the GM decides (Subject to GM.)\n  The plant has 200HP, AC 0, cannot block, fails all saves, but has resistance to all non-magical damage, regeneration 20, and if a a segment of it is destroyed, it will attempt to regrow and reconnect with itself within 1d3+1 rounds.\n  The plant lasts up to 8 hours, after which it begins to suffer the adverse effects of its accelerated growth, becoming frail and rapidly mutating.\n  Technically, due to its magically altered nature, it is closer to an algae or lychen, though its exact appearance and shape will adapt to the macroscopic world, resembling a weird tree, mushroom, or sponge-like structure.\n\nPlease attempt to reincorporate this into a new spell.",
+      "source_spell_profiles": {
+        "Bloomguard": {
+          "name": "Statistics when created by Bloomguard",
+          "description": "For Bloomguard's pending draft, use these author-supplied statistics instead of differing converted-reference defaults.\n\nThe organism has the following statistics:\n\n* HP: 200.\n* AC: 0.\n* It cannot block and automatically fails all saves.\n* It has resistance to all nonmagical damage.\n* Regeneration: 20.\n* If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds."
+        }
+      }
     },
     {
       "reference": "Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28879",
@@ -22631,6 +22661,12 @@
           }
         ],
         "note": "The linked Create undead spell also omits movement. Use the existing Create skeleton walking speed for this humanoid undead reference variant. All rolled abilities, HP, AC, Block, attacks and original source notes are retained; Create undead remains authoritative for its summoned creature."
+      },
+      "source_spell_profiles": {
+        "Create undead": {
+          "name": "Statistics when created by Create undead",
+          "description": "When created by Create undead, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.\n\nHP: 1d8 + con bonus\nUnarmored AC: 12 + dex\n\nSTR: 12 + 1d6\nDEX: 8 + 1d6\nCON: 12 + 1d4\nINT: 6 + 1d4\nWIS: 6 + 1d4\nCHA: 6 + 1d4\n\nSAVES: none\n\nPROFICIENCY BONUS: 3\n\nProficiencies: Up to as many proficiencies of the original creature as INT (your intelligence bonus. min 1.) In case the original creature did not have any proficiencies, up to as many proficiencies as 1/2 INT, that you also have. Creature is always proficient with any armor it is wearing, and any weapon the original creature was proficient with, as well as any weapon you are proficient with.\n\nUndead fortitude: When reduced to 0 health, make a constitution save vs the damage taken +10. On a success, remain at 1 hp."
+        }
       }
     },
     {
@@ -22650,15 +22686,33 @@
           }
         ],
         "note": "The linked Create undead warrior omits AC. Apply the existing unarmored undead formula 10 + Dexterity modifier to the preserved DEX 16, giving 13. Armor proficiency does not imply equipped armor; no equipment is added. Known warrior statistics and source identity remain unchanged."
+      },
+      "source_spell_profiles": {
+        "Create undead warrior": {
+          "name": "Statistics when created by Create undead warrior",
+          "description": "When created by Create undead warrior, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.\n\nHP: 2d8 + 1d6 * casting bonus\nBlock: +3 / casting bonus\nMovement: 30 feet\n\nResistances: cold, fire\nImmunities: poison, charm, sleep, sickened, poisoned\nSaves: con and wis +2\n\nSTR: +3\nDEX: +3\nCON: +3\nINT: 4d4 total\nWIS: -1\nCHA: +2\n\nSkills:\n\n* Athletics +6\n* Survival +2\n* Perception +4\n* Other +1\n\nActions:\n\n* 2 Attacks, +5, uses any weapon wielded, or claw\n* 1d4 + 3 slashing claw\n\nSpecial:\n\n* Has 2 reactions\n* has 2 feats of caster's choice"
+        }
       }
     },
     {
       "reference": "dnd spreadsheet.xlsx / creatures!A8:P8",
-      "source_ref": "dnd spreadsheet.xlsx / creatures!A8:P8"
+      "source_ref": "dnd spreadsheet.xlsx / creatures!A8:P8",
+      "source_spell_profiles": {
+        "Raise zombies": {
+          "name": "Statistics when created by Raise zombies",
+          "description": "When created by Raise zombies, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.\n\nType: Medium, Elemental, Undead 4\n\nBase stats:\nHP: 1d12 + casting bonus\nBLOCK: -\nAC: 10\nAll saves, all skills +0\n\nMove speed 20 ft, undead immunities and resistances, keen scent, no skills\n\nCannibalism - Can eat a corpse to restore 1d8 HP and extend its lifetime by 1 day.\n\nAttacks:\n\n* Melee claw attack +4 - 1d6 + 3 piercing damage, DC 15 to block. grapple if not blocked.\n* Bite grappled target +6 - 1d6 + 3 piercing, DC 16 to block, inflicts bleed if not blocked."
+        }
+      }
     },
     {
       "reference": "dnd spreadsheet.xlsx / creatures!A9:P9",
-      "source_ref": "dnd spreadsheet.xlsx / creatures!A9:P9"
+      "source_ref": "dnd spreadsheet.xlsx / creatures!A9:P9",
+      "source_spell_profiles": {
+        "Skeletal servant": {
+          "name": "Statistics when created by Skeletal servant",
+          "description": "When created by Skeletal servant, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.\n\nType: Medium, Undead\n\nBase stats:\nHP: 5d12 +20\nBLOCK: +5 / 2\nAC: 16\nAll saves +4\n\nMove speed 30 ft, physical damage resistance, undead resistances and immunities.\n\nReconstitution 1d4: When destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore 1 block.\n\nSkills: +4 to arcana, religion, and perception.\n\nFeat: A skeletal servant starts with 1 feat of the caster's choice (ability scores treated as 16 baseline)\n\nAttacks:\n\n* +4 baseline to weapon attacks and damage.\n* Has 2 attacks."
+        }
+      }
     },
     {
       "reference": "data/draft-spells/lvl-3-occult-spells.yaml / Meld to the void",

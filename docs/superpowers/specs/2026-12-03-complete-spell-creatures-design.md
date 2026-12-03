@@ -13,3 +13,7 @@ Source omissions may receive labeled standalone defaults. Unclear printed rules 
 No spell source edits, new summoning mechanics, stat-selector engine, identity aliases or duplicate creature entries are needed. All other creatures, the provenance archive, character metadata and the Geochemical Golem's twelve-material configuration must remain unchanged.
 
 Validation combines per-profile completion checks, exact original-profile readback, full source/spell/link comparisons, unchanged-peer and golem comparisons, editor/export checks, build and CI.
+
+## Presentation correction after user review
+
+The user reported that the active `Statistics when created by` traits duplicate the organized creature sheet. This supersedes the earlier requirement to repeat the complete source profile in a combat trait. Show one current statblock; keep only genuine spell differences active on the same creature. Put reference inputs in closed Notes and unique standalone defaults beside their named powers. Preserve exact historical profiles in closed source notes through the existing provenance archive. Apply this correction to the eleven recent profiles and the nine older full-copy variants; do not change their mechanical values, spell definitions, links, identities or Geochemical Golem. The nine older full traits require additive same-reference archive records; existing evidence remains exact.

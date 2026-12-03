@@ -2122,27 +2122,9 @@ entries:
   traits:
   - name: Traits
     description: darkvision 60ft, undead fortitude
-  - name: Statistics when created by Create undead
+  - name: Create undead differences
     description: |-
-      When created by Create undead, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      HP: 1d8 + con bonus
-      Unarmored AC: 12 + dex
-
-      STR: 12 + 1d6
-      DEX: 8 + 1d6
-      CON: 12 + 1d4
-      INT: 6 + 1d4
-      WIS: 6 + 1d4
-      CHA: 6 + 1d4
-
-      SAVES: none
-
-      PROFICIENCY BONUS: 3
-
-      Proficiencies: Up to as many proficiencies of the original creature as INT (your intelligence bonus. min 1.) In case the original creature did not have any proficiencies, up to as many proficiencies as 1/2 INT, that you also have. Creature is always proficient with any armor it is wearing, and any weapon the original creature was proficient with, as well as any weapon you are proficient with.
-
-      Undead fortitude: When reduced to 0 health, make a constitution save vs the damage taken +10. On a success, remain at 1 hp.
+      When created by Create undead: HP 1d8 + con bonus; unarmored AC 12 + dex; CON 12 + 1d4; SAVES: none; proficiency bonus 3. Use the creating spell's proficiency rules instead of Proficient minion. Undead fortitude: when reduced to 0 health, make a Constitution save against the damage taken +10; on success remain at 1 HP.
   properties: |-
     Proficient minion: if a raised undead retains 1 random proficiency from its past life, and the caster can grant it proficiency with one skill that the caster is proficient with.
   actions:
@@ -2174,41 +2156,9 @@ entries:
   - name: Traits
     description: |-
       undead immunities, darkvision 100ft, cold resistance, fire resistance, +3 to perception survival and athletics.
-  - name: Statistics when created by Create undead warrior
+  - name: Create undead warrior differences
     description: |-
-      When created by Create undead warrior, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      HP: 2d8 + 1d6 * casting bonus
-      Block: +3 / casting bonus
-      Movement: 30 feet
-
-      Resistances: cold, fire
-      Immunities: poison, charm, sleep, sickened, poisoned
-      Saves: con and wis +2
-
-      STR: +3
-      DEX: +3
-      CON: +3
-      INT: 4d4 total
-      WIS: -1
-      CHA: +2
-
-      Skills:
-
-      * Athletics +6
-      * Survival +2
-      * Perception +4
-      * Other +1
-
-      Actions:
-
-      * 2 Attacks, +5, uses any weapon wielded, or claw
-      * 1d4 + 3 slashing claw
-
-      Special:
-
-      * Has 2 reactions
-      * has 2 feats of caster's choice
+      When created by Create undead warrior: HP 2d8 + 1d6 * casting bonus; Block +3 / casting bonus; INT uses the creating spell's roll instead of the standalone score; CHA modifier +2; Con and Wis saves +2; Athletics +6, Survival +2, Perception +4, all other skills +1; immunities poison, charm, sleep, sickened and poisoned. Attacks with wielded weapons or claws use +5 to hit.
   properties: |-
     Warrior proficiencies: Is proficient with light and medium armor, all shields, and all weapons | Extra attack: the undead warrior can make two attack actions when attacking.|Extra reaction: the undead warrior can make an extra reaction per round.
   actions:
@@ -2242,26 +2192,9 @@ entries:
   traits:
   - name: Traits
     description: undead immunities, keen scent, piercing damage resistance
-  - name: Statistics when created by Raise zombies
+  - name: Raise zombies differences
     description: |-
-      When created by Raise zombies, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      Type: Medium, Elemental, Undead 4
-
-      Base stats:
-      HP: 1d12 + casting bonus
-      BLOCK: -
-      AC: 10
-      All saves, all skills +0
-
-      Move speed 20 ft, undead immunities and resistances, keen scent, no skills
-
-      Cannibalism - Can eat a corpse to restore 1d8 HP and extend its lifetime by 1 day.
-
-      Attacks:
-
-      * Melee claw attack +4 - 1d6 + 3 piercing damage, DC 15 to block. grapple if not blocked.
-      * Bite grappled target +6 - 1d6 + 3 piercing, DC 16 to block, inflicts bleed if not blocked.
+      When created by Raise zombies: printed type Medium, Elemental, Undead 4; HP 1d12 + casting bonus; all saves and all skills +0; no skills; undead resistances. Claw uses +4 to hit, 1d6 + 3 piercing damage, Block DC 15, and grapples if not blocked. Bite against a grappled target uses +6 to hit, 1d6 + 3 piercing damage and Block DC 16, and inflicts bleed if not blocked.
   properties: |-
     Cannibalism: Can consume a corpse to extend lifetime by 1 day and restore 1d8 health.| Unnatural life: When reaching 0HP while receiving less than 12 damage, the undead has a 1 in 4 chance to remain at 3HP.
   actions:
@@ -2290,30 +2223,9 @@ entries:
   traits:
   - name: Traits
     description: skeletal immunities, darkvision 300ft
-  - name: Statistics when created by Skeletal servant
+  - name: Skeletal servant differences
     description: |-
-      When created by Skeletal servant, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      Type: Medium, Undead
-
-      Base stats:
-      HP: 5d12 +20
-      BLOCK: +5 / 2
-      AC: 16
-      All saves +4
-
-      Move speed 30 ft, physical damage resistance, undead resistances and immunities.
-
-      Reconstitution 1d4: When destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore 1 block.
-
-      Skills: +4 to arcana, religion, and perception.
-
-      Feat: A skeletal servant starts with 1 feat of the caster's choice (ability scores treated as 16 baseline)
-
-      Attacks:
-
-      * +4 baseline to weapon attacks and damage.
-      * Has 2 attacks.
+      When created by Skeletal servant: printed type Medium, Undead; HP 5d12 +20; all saves +4; physical damage resistance; undead resistances and immunities; Arcana, Religion and Perception +4. Weapon attacks and damage use a +4 baseline, and it has 2 attacks.
   properties: 'Skeletal reconstitution: when destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore 1 block.'
   actions:
   - name: Claw +5
@@ -2347,16 +2259,7 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional Vara CR 0: a fragile utility spirit with 2 HP and no printed damaging attack. Tiny size, abilities and zero Block are reconstructed standalone defaults; its printed AC, HP and floating speed remain unchanged. Creation, control, use as an HP component, consumption to restore rest dice and the critical-failure variant remain in Meld to the void.
-  traits:
-  - name: Standalone reference
-    description: |-
-      Standalone only: use Tiny size, the reconstructed abilities and 0 Block with a +0 check. Carry or tend uses one action. These encounter defaults do not add an attack, grant a controller or replace the creating spell's rules.
-  - name: Statistics when created by Meld to the void
-    description: |-
-      When created by Meld to the void, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      AC of 10, 2 health, a float speed of 20 feet
+    Provisional Vara CR 0. Reference inputs (standalone only): Tiny size, reconstructed abilities and zero Block. Printed AC, HP and floating speed remain unchanged. Meld to the void retains creation, control, use as an HP component, consumption to restore rest dice and the critical-failure variant; the encounter defaults add no attack or controller.
   actions:
   - name: Carry or tend
     description: |-
@@ -2383,32 +2286,14 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional Vara CR 1/4: 7 reference HP, AC 15, two Block instances and a single +4 attack dealing 1d4 +2 damage; Reconstitute gives a one-in-four chance to return at half HP. Medium size and abilities are reconstructed. The printed physical and mental saves and all-skills bonus remain separate from those scores. Creation, commands, proficiencies, duration and Lesser necromancy remain in Lesser skeleton.
+    Provisional Vara CR 1/4. Reference inputs (standalone only): casting bonus +3; 7 HP from the rounded-down mean of 1d8 +3; Medium size and reconstructed abilities. Printed saves, skills and tool proficiency remain independent of those abilities. Lesser skeleton retains creation, commands, proficiencies, duration and Lesser necromancy; spell-created HP uses the caster's bonus and explicit modifications.
   skills: +1 to all
   traits:
-  - name: Standalone reference
-    description: |-
-      Standalone only: casting bonus +3 gives 7 HP from the rounded-down mean of 1d8 +3. Use Medium size, one claw attack as an action, 5-ft. melee reach and Block DC 12 for that claw; the DC follows the current ordinary-attack convention of attack bonus +8. The chosen tool retains the printed +3 proficiency. Reconstructed abilities do not replace the printed saves or skills; a creating spell still uses its caster's bonus and explicit modifications.
+  - name: Tool proficiency
+    description: Proficiency of +3 to one tool of choice.
   - name: Reconstitute
     description: |-
       When reduced to 0 health, roll 1d4. On a 1, the creature reassembles at 1/2 HP and restores 1 block.
-  - name: Statistics when created by Lesser skeleton
-    description: |-
-      When created by Lesser skeleton, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      HP: 1d8 + casting bonus
-      AC: 15
-      Block: +4 / 2
-      Physical saves: +3
-      Mental saves: +1
-
-      Movement speed 30 ft, immune to poison damage.
-
-      Skills: +1 to all, proficiency of +3 to one tool of choice.
-
-      Reconstitute: When reduced to 0 health, roll 1d4. On a 1, the creature reassembles at 1/2 HP and restores 1 block.
-
-      Attack: has 1 attack at +4 bonus with 1d4 +2 slashing claws or weapons it wields.
   actions:
   - name: Claw or wielded weapon
     description: |-
@@ -2436,42 +2321,16 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional Vara CR 3: 42 reference HP, two Block instances, +5 claws with DC 17 Block and a grab leading to a DC 17 bite, bleed and infection; corpse-eating can restore HP and Block. Small size is the unmodified encounter reference for the printed d4 attack dice; the creating spell determines the actual corpse's size and its Multi-form changes. Abilities are reconstructed, while the printed physical and mental saves remain unchanged. Necrofungus governs infection, generations, obedience, limited lifespan and the conditional Anti-magic growth; none of that growth is included by default.
+    Provisional Vara CR 3. Reference inputs (standalone only): casting bonus +3 and casting attribute bonus +3; 42 HP from the rounded-down mean of 6d10 +9; Perception and Investigation +3; Small size and reconstructed abilities. Small size uses the printed d4 attack dice; Necrofungus determines the corpse's actual size and Multi-form changes. Printed saves and caster-dependent formulas remain unchanged. Necrofungus retains infection, generations, obedience, limited lifespan and conditional Anti-magic growth; no feat, doubled bonuses or larger-corpse upgrade is assumed.
 
-    Source question: Limited-lifespan tells the reader to roll 1d6 each hour without assigning a result to that roll. The standalone profile does not invent an effect for it; the creating spell retains that unresolved wording.
+    Source question: Limited-lifespan requires 1d6 each hour without assigning an outcome; this remains unresolved in the creating spell.
   skills: casting bonus to perception and investigation
   traits:
-  - name: Standalone reference
-    description: |-
-      Standalone only: casting attribute bonus +3 gives 42 HP from the rounded-down mean of 6d10 +9; Perception and Investigation are +3. Claw damage is 2d4 +3 and Bite damage is 3d4 +3. Use Small size, 5-ft. melee reach and one action for either listed attack. The printed formulas remain caster-dependent when created by Necrofungus; no feat, doubled bonuses or larger-corpse upgrade is assumed.
   - name: Corpse-eater
     description: |-
       Restores 1d20 HP and 1 block upon consuming a tiny or larger corpse.
   - name: Anti-magic
     description: Has a +2 bonus to saves vs spells and magical effects.
-  - name: Statistics when created by Necrofungus
-    description: |-
-      When created by Necrofungus, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      Type: undead, fungal
-
-      Base stats:
-      HP: 6d10 + casting attribute bonus * 3
-      BLOCK: +5 / 2
-      AC: 15
-      Physical saves: +2
-      Mental saves: +1
-
-      Walk speed 25, echolocation, keen scent, aura-sight, blind, poison immunity.
-
-      Skills: + casting bonus to perception and investigation.
-
-      Corpse-eater: Restored 1d20 HP and 1 block upon consuming a tiny or larger corpse.
-
-      Attacks & actions:
-
-      * Claw attack +5 - DC 17 block, 2d4 + casting bonus slashing damage. Grab on success.
-      * Bite - Grabbed target makes DC 17 dexterity save. On a failure they take 3d4 + casting bonus piercing damage and an instance of bleed, and the target is infected with necrofungus for 1d12 hours.
   actions:
   - name: Claw
     description: |-
@@ -2506,46 +2365,14 @@ entries:
   - Horror & hauntings
   - Elemental forces
   notes: |-
-    Provisional Vara CR 6: only 36 reference HP, but AC 20, three +7 Block checks, immunity to non-magical attacks, two high-damage claws, rapid movement and disruptive powers; radiant vulnerability and light damage remain major weaknesses. Abilities are reconstructed; all printed saves remain +5. Creation, control, decay, Feed and the spell-duration changes from Consume power, Consume light and Possess remain in Shadow apparition.
+    Provisional Vara CR 6. Reference inputs (standalone only): casting bonus +3; 36 HP from the rounded-down mean of 6d10 +3; reconstructed abilities. Printed saves remain +5. Shadow apparition retains creation, control, decay, Feed and the spell-duration changes from Consume power, Consume light and Possess.
 
-    Source questions: Haunt does not say who chooses Constitution or Wisdom, and Feed says 'expends' the spell's duration. Consume light and Possess omit ranges, Curse omits its duration, and several attacks omit DCs or activation costs. The defaults labeled standalone only do not settle those omissions for the spell-created apparition.
+    Source questions: Haunt does not specify who chooses Constitution or Wisdom; Feed says 'expends' the spell's duration. Consume light and Possess omit ranges, Curse omits duration, and several attacks omit DCs or activation costs. Defaults beside the named abilities apply only to standalone encounters and do not resolve those spell-source omissions.
   traits:
-  - name: Standalone reference
-    description: |-
-      Standalone only: casting bonus +3 gives 36 HP from the rounded-down mean of 6d10 +3. Use DC 15 for Haunt, Curse and Shriek, with the Haunt target choosing Constitution or Wisdom. Two claws, Haunt, Curse, Consume light, Possess and Shriek each use one action; Claws have 5-ft. reach and Block DC 14. Consume light and Possess have a 30-ft. range, and Curse lasts until the encounter ends. Shadowwalk keeps its printed move action, Consume power its bonus action and cursed blinking its reaction. These encounter defaults leave the source spell's omissions and duration wording unchanged.
   - name: Light sensitivity
     description: Takes 1d6 damage when exposed to sunlight or intense light.
   - name: Shadowwalk
     description: Can move between two points within 400 ft that are in darkness as a move action.
-  - name: Statistics when created by Shadow apparition
-    description: |-
-      When created by Shadow apparition, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      Type: Medium, Elemental, Undead
-
-      Base stats:
-      HP: 6d10 + casting bonus
-      BLOCK: +7 / 3
-      AC: 20
-      All saves +5.
-
-      Move speed 100, immune to non-magical attacks. Takes 1d6 damage when exposed to sunlight or intense light. Vulnerable to radiant damage.
-
-      Shadowwalk - Can move between two points within 400 ft that are in darkness as a move action.
-
-      Feed - Slaying a small or larger creature expends the spell's duration by 1d10 rounds.
-
-      Skills: +10 to stealth.
-
-      Attacks:
-
-      * 2 Claws +6 - 2d8 + 5 slashing + 2d8 psychic.
-      * Haunt - Target within 10 ft must make a con or wisdom save. On a failure, they are blinded and afraid for 1d4 rounds.
-      * Curse - Target within 30 ft must make an intelligence save. On a failure, any time they cast a spell or cantrip, they take 1d10 psychic damage, and the shadow apparition can blink to a tile adjacent to the creature as a reaction.
-      * Consume power -As a bonus action, mute a magical item within 15 ft for 1d4 rounds. Extends the duration of the spell by 1 round.
-      * Consume light - Target fire, light, engine, or energy crystal is extinguished, and the shadow apparition heals 2d10 HP, and the spell's duration is increased by 1d12 rounds.
-      * Possess - Target item or object is possessed for 1d4 rounds, pausing the duration of the spell and becoming hidden and untargetable for the duration.
-      * Shriek - Deal 4d8 +3 sonic damage to creatures within 30 ft and force them to make a constitution save. On a success, the damage is halved. On a failure, creature are deafened, distracted, and shaken for 1d3 rounds.
   actions:
   - name: Two claws
     description: |-
@@ -2597,48 +2424,19 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional Vara CR 2: 22 reference HP, AC 18 and three +6 Block checks support a modest cold touch, while Haunt disrupts actions at a real HP cost and Regards punishes its slayer. Beguile still requires an unaware Medium or smaller target, and sunlight remains dangerous. Abilities are reconstructed; printed physical and mental saves remain unchanged. Creation, commands, duration and loss of control remain in Rile dark spirits. The type label and Ethereal walk do not add unprinted damage immunities or attacks.
+    Provisional Vara CR 2. Reference inputs (standalone only): casting bonus +3 and casting attribute bonus +3; 22 HP from the rounded-down mean of 3d8 +9; Stealth and Intimidation +3; reconstructed abilities. Printed saves, caster-dependent formulas and source DCs remain unchanged. Rile dark spirits retains creation, commands, duration and loss of control. The type label and standalone Ethereal walk add no unprinted immunity or attacks.
 
-    Source questions: Ethereal walk is named without its own procedure, Haunt omits a range, and the sunlight Constitution save omits a DC. The labeled standalone defaults do not supply a new rule to the creating spell.
+    Source questions: Ethereal walk has no printed procedure, Haunt omits range, and the sunlight Constitution save omits a DC. Defaults beside those named abilities apply only to standalone encounters and do not supply rules to the creating spell.
   traits:
-  - name: Standalone reference
-    description: |-
-      Standalone only: casting attribute bonus +3 gives 22 HP from the rounded-down mean of 3d8 +9; Stealth and Intimidation are +3, Cold touch deals 2d4 +3 cold damage, and Regards deals 1d10 +3 cold damage. Cold touch uses one action and 5-ft. reach; Beguile uses one action. Use DC 15 for the sunlight Constitution save and 30-ft. range for Haunt. Ethereal walk permits movement through creatures and solid obstacles as difficult terrain, ending movement in an unoccupied space outside solid objects; this is a movement default and grants no damage immunity. Printed caster-dependent formulas and source DCs remain unchanged.
   - name: Ethereal walk
     description: |-
-      Ethereal walk. Standalone only: use the movement procedure in Standalone reference; it does not grant the general Ethereal condition.
+      Standalone only: move through creatures and solid obstacles as difficult terrain, ending movement in an unoccupied space outside solid objects. This movement default grants no damage immunity and does not grant the general Ethereal condition; the creating spell names Ethereal walk without a procedure.
   - name: Regards
     description: |-
       If slain by a spell or weapon, the creature that slays a dark spirit takes 1d10 + casting bonus cold damage.
   - name: Hated by the light
     description: |-
       When exposed to direct open sunlight, make a constitution save. On a failure, the dark spirit burns and takes 2d10 radiant damage. It cannot willingly enter the light unless commanded. Standalone only: the Constitution save is DC 15.
-  - name: Statistics when created by Rile dark spirits
-    description: |-
-      When created by Rile dark spirits, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      Type: small, undead, ethereal
-
-      Base stats:
-      HP: 3d8 + casting attribute bonus * 3
-      BLOCK: +6 / 3
-      AC: 18
-      Physical saves: +2
-      Mental saves: +5
-
-      Fly speed 60, ethereal walk, true-sight
-
-      Regards - If slain by a spell or weapon, the creature that slays a dark spirit takes 1d10 + casting bonus cold damage.
-
-      Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the dark spirit burns and takes 2d10 radiant damage, It cannot willingly enter the light unless commanded.
-
-      Skills: + casting bonus to stealth and intimidation.
-
-      Attacks & actions:
-
-      * Cold touch attack +5 - DC 16 block, 2d4 + casting bonus cold damage. Paralyze for 1 round on crit.
-      * Beguile - Cause an unaware medium or smaller creature within 30 ft to make a DC 18 wisdom save. On a failure, the creature is convinced of a fact of the dark spirits or caster's choice.
-      * Haunt - As a reaction to a spell, wand, or scroll being cast or a rest die being used, lose 1d6 HP to force the target to make a DC 18 concentration check. On a failure, it loses the action.
   actions:
   - name: Cold touch
     description: |-
@@ -2673,13 +2471,10 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional Vara CR 5: 48 reference HP, AC 19, three +6 Block checks, regeneration and reconstitution make a durable pursuer; its +8 touch bypasses Block, and invisibility, Suppress and teleportation compensate for moderate damage. Abilities are reconstructed; printed physical and mental saves remain unchanged. Creation, purpose, servitude and recall remain in Bind wraith. The ethereal type label adds no unprinted immunity or movement power.
+    Provisional Vara CR 5. Reference inputs (standalone only): casting attribute total 16; 48 HP from the rounded-down mean of 5d12 +16; reconstructed abilities. Printed physical and mental saves remain unchanged. Bind wraith retains creation, purpose, servitude and recall. The ethereal type label adds no unprinted immunity or movement power.
 
-    Source questions: Suppress says 'in range' without a distance or save DC; Seek gives no target-selection or range procedure; sunlight says the wraith 'burns' without damage or a save DC; regeneration has no printed timing. These remain unresolved for the spell-created wraith. The labeled encounter defaults use the current On-fire/Burning condition rather than adding an invented sunlight damage roll.
+    Source questions: Suppress omits distance and save DC; Seek omits target selection and range; sunlight says the wraith 'burns' without damage or a save DC; regeneration omits timing. Defaults beside the named abilities apply only to standalone encounters and leave those spell-source omissions unresolved.
   traits:
-  - name: Standalone reference
-    description: |-
-      Standalone only: casting attribute total 16 gives 48 HP from the rounded-down mean of 5d12 +16. Wraith touch uses one action and 5-ft. reach; Suppress, Seek, Fade and Apparate each use one action. Suppress has 30-ft. range and DC 15. Use DC 15 for the sunlight Constitution save; a failure applies the current On-fire/Burning condition, which deals 1d6 damage at the start of each Medium creature turn and uses its normal ending rules. Regeneration restores 10 HP at the start of the wraith's turn while it has at least 1 HP. Seek uses the encounter's designated known target. These defaults do not resolve omitted rules for Bind wraith.
   - name: Regeneration
     description: |-
       Regeneration 10. Standalone only: restore 10 HP at the start of its turn while it has at least 1 HP.
@@ -2689,34 +2484,6 @@ entries:
   - name: Hated by the light
     description: |-
       When exposed to direct open sunlight, make a constitution save. On a failure, the wraith burns. It cannot willingly enter the light unless commanded. Standalone only: use DC 15 and the current On-fire/Burning condition; its Medium-size damage is 1d6 at the start of each turn, with the condition's normal ending rules.
-  - name: Statistics when created by Bind wraith
-    description: |-
-      When created by Bind wraith, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      Type: medium, undead, ethereal
-
-      Base stats:
-      HP: 5d12 + casting attribute total
-      BLOCK: +6 / 3
-      AC: 19
-      Physical saves: +3
-      Mental saves: +6
-
-      Move speed 40, regeneration 10
-
-      reconstitute 1d4 - When reduced to 0 health, roll 1d4. On a 1, the creature is recorporated at 1/2 hp and regains 1 block.
-
-      Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the wraith burns, It cannot willingly enter the light unless commanded.
-
-      Skills: +5 to insight and intimidation.
-
-      Attacks & actions:
-
-      * Wraith touch attack +8 - unblockable, 3d8 cold damage. Paralyze for 1d3 rounds on crit.
-      * Suppress - target in range makes wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds.
-      * Seek - Immediately know the path to your target.
-      * Fade - Become invisible until dispelled or making an attack.
-      * Apparate - Teleport 100 ft. Increases to 300 ft when invisible.
   actions:
   - name: Wraith touch
     description: |-

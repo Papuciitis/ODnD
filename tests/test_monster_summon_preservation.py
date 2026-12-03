@@ -87,34 +87,51 @@ class MonsterSummonPreservationTests(unittest.TestCase):
                 self.assertIn(spell, actual)
                 self.assertEqual(actual[spell], targets)
 
-    def test_printed_spell_profiles_remain_visible_beside_standalone_defaults(self):
-        """Archived conversion history must not swallow a spell's different live stats."""
+    def test_spell_differences_stay_live_without_a_second_complete_statblock(self):
+        """Keep real summon overrides usable without printing every common stat twice."""
         profiles = [
             ('Mud Servant', 'Mud servant', ['3d4 + casting bonus', '9 + casting bonus',
-                                          'Block DC: 10 + casting bonus']),
+                                          'Block DC 10 + casting bonus', 'humanoid']),
             ('animated golem', 'Animate arcane golem', ['3d8 + 3 + 1d6 per casting bonus',
-                                                       'AC: 14', 'Slam +5']),
-            ('summoned arcane elemental', 'Summon elemental', ['HP: 4d8', 'regeneration 3',
-                                                              '1d4 per native element']),
-            ('cosmic trigon', 'Summon cosmic trigon', ['HP: 88', 'AC: 18', '8d8 radiant',
-                                                     '80 ft', 'Heal 4d10']),
-            ('Resilient Plant', 'Bloomguard', ['HP: 200', 'AC: 0', 'Regeneration: 20',
-                                             '1d3+1 rounds', 'automatically fails all saves']),
+                                                       'Block +1 / 3', 'Con and Wis saves +2']),
+            ('summoned arcane elemental', 'Summon elemental', ['HP 4d8', 'speed 40 feet',
+                                                              '1d4 per native element', 'STR modifier +3']),
+            ('cosmic trigon', 'Summon cosmic trigon', ['HP 88', '8d8 sonic',
+                                                     '80 ft', 'heals 4d10']),
+            ('Resilient Plant', 'Bloomguard', ['AC 0', 'Regeneration 20',
+                                             '1d3+1 rounds', 'automatically fails all saves', 'cannot block']),
             ('raised undead', 'Create undead', ['1d8 + con bonus', '12 + dex',
-                                                'constitution save vs the damage taken +10']),
+                                                'damage taken +10', 'CON 12 + 1d4']),
             ('undead warrior', 'Create undead warrior', ['2d8 + 1d6 * casting bonus',
-                                                        '4d4 total', '2 reactions']),
-            ('shambling undead', 'Raise zombies', ['1d12 + casting bonus', 'AC: 10',
-                                                  'extend its lifetime by 1 day']),
-            ('skeleton servant', 'Skeletal servant', ['HP: 5d12 +20', 'AC: 16',
-                                                      'restore 1 block', 'Has 2 attacks']),
+                                                        'Block +3 / casting bonus', '+5 to hit']),
+            ('shambling undead', 'Raise zombies', ['1d12 + casting bonus', 'Block DC 15',
+                                                  'Block DC 16', 'inflicts bleed', 'undead resistances']),
+            ('skeleton servant', 'Skeletal servant', ['HP 5d12 +20', 'all saves +4',
+                                                      'physical damage resistance', '2 attacks']),
         ]
         for creature, spell, fragments in profiles:
             with self.subTest(creature=creature, spell=spell):
-                traits = self.by_name[creature]['details']['traits']
-                trait, = [row for row in traits if row['name'] == 'Statistics when created by ' + spell]
+                details = self.by_name[creature]['details']
+                traits = details['traits']
+                self.assertFalse(any(row['name'].startswith('Statistics when created by ') for row in traits))
+                archived = details['source_spell_profiles'][spell]
+                self.assertEqual(archived['name'], 'Statistics when created by ' + spell)
+                live = '\n'.join(row['description'] for row in traits)
+                self.assertNotIn(archived['description'], live)
                 for fragment in fragments:
-                    self.assertIn(fragment, trait['description'])
+                    self.assertIn(fragment, live)
+
+        # Common facts stay in the current fields/powers, rather than being repeated in overrides.
+        self.assertEqual(self.by_name['animated golem']['details']['ac'], '14')
+        self.assertEqual(self.by_name['cosmic trigon']['details']['ac'], '18')
+        self.assertEqual(self.by_name['Resilient Plant']['details']['hp'], '200')
+        self.assertEqual(self.by_name['shambling undead']['details']['ac'], '10')
+        self.assertEqual(self.by_name['skeleton servant']['details']['ac'], '16')
+        warrior_spell = next(entry for entry in self.catalog['spells']['entries']
+                             if entry['name'] == 'Create undead warrior')
+        self.assertIn('4d4', json.dumps(warrior_spell['details']))
+        self.assertIn('an extra reaction per round', self.by_name['undead warrior']['details']['properties'])
+        self.assertIn('restore 1 block', self.by_name['skeleton servant']['details']['properties'])
 
     def test_golem_keeps_all_material_choices_and_their_live_effects(self):
         """Losing nested option IDs or numeric metadata silently disables configured effects."""

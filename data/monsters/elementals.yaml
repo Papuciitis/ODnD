@@ -331,33 +331,9 @@ entries:
   traits:
   - name: Traits
     description: regeneration 3, elemental immunities
-  - name: Statistics when created by Summon elemental
+  - name: Summon elemental differences
     description: |-
-      When created by Summon elemental, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      HP: 4d8
-      Block: 3 ( +5)
-      Movement: 40 feet
-
-      Resistances: physical, mundane
-      Immunities: poison, sickened, sleep, prone
-      Properties: regeneration 3
-
-      STR: +3
-      DEX: +3
-      CON: +3
-      INT: +2
-      WIS: +2
-      CHA: +2
-
-      Skills:
-
-      * Arcana +5
-      * Athletics +5
-      * Nature +5
-      * Perception +5
-
-      Attacks: +6 melee, 1d4 per native element of its kind of damage, DC 16
+      When created by Summon elemental: HP 4d8; speed 40 feet; STR modifier +3, WIS and CHA modifiers +2; Arcana and Perception +5; resistances: physical, mundane; immunities: poison, sickened, sleep and prone. Melee damage is 1d4 per native element of its kind.
   properties: |-
     Elemental knowledge: A summoned arcane elemental has a +5 bonus to nature, insight, and athletics, and can speak with creatures that communicate in primordial.
   actions:
@@ -556,25 +532,9 @@ entries:
   - name: Traits
     description: |-
       elemental immunities, resistance to non-enchanted physical damage, resistance to spell damage, true-sight 200ft, Immune to psychic, immune to necrotic, immune to fire
-  - name: Statistics when created by Summon cosmic trigon
+  - name: Summon cosmic trigon differences
     description: |-
-      When created by Summon cosmic trigon, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      Type: Large, Elemental, Eldritch
-      HP: 88, BLOCK +8, 8 block.
-      AC: 18
-      All saves +8.
-
-      Fly speed 80 ft, levitates
-
-      Energy beam - As an action, deal 8d8 radiant damage in a 100 ft line.
-      Overloading resonance - As an action, cause an 20 ft sphere area within 200 ft to detonate, dealing 8d8 sonic damage to all creatures within range.
-      Stasis - Cause all moving small or large objects to stop in a 20 ft area around the cosmic trigon as a reaction, creatures movements are interrupted, ranged attacks are interrupted, and collapsing structures are dampened. Deals 2d8 cold damage to creatures caught in the effect.
-      Drain magic - Cause a magical object or item within 80 ft to acquire a -1 penalty as an action and take 2d8 radiant damage. Heal 4d10 health.
-
-      Immune to psychic, necrotic, and fire damage.
-
-      Does not make skill checks.
+      When created by Summon cosmic trigon: size Large; HP 88; BLOCK +8, 8 block; all saves +8; fly speed 80 ft. and levitates; does not make skill checks. Overloading resonance deals 8d8 sonic damage. Drain magic also heals 4d10 health.
   properties: |-
     Mage-eater: When a cosmic trigon slays a spellcaster, it can break one rule of choice of one of their ongoing spells.|Arcanoentropovore: When a spell is broken or distorted within 20ft of the cosmic trigon, it restores 1d10 HP.
   actions:
@@ -616,28 +576,20 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Elemental forces
   notes: |-
-    Complete encounter profile with reconstructed abilities and provisional CR 1/8. Creation, target assignment, duration and higher-level effects remain governed by Conjure minor wisp.
+    Complete encounter profile with reconstructed abilities and provisional CR 1/8. For an unsummoned encounter only, use Block 0 pool / +0 check. Creation, target assignment, duration and higher-level effects remain governed by Conjure minor wisp.
 
     Source review: Protect a creature has no printed duration.
   traits:
   - name: Limited Actions and Target Awareness
     description: |-
       A wisp cannot make any other actions. A creature can attempt to target the wisp with an attack. The wisp is always aware of its target.
-  - name: Standalone reference
-    description: |-
-      For an unsummoned encounter, use the reconstructed ability scores, Block 0 pool / +0 check and save DC 15 for Bother a creature. These encounter defaults do not replace the printed AC 20, HP 4 or automatic saving-throw failures, and grant no actions beyond Follow, Bother and Protect. CR 1/8 is provisional, reflecting its distraction and protection despite having no damaging attack.
-  - name: Statistics when created by Conjure minor wisp
-    description: |-
-      When created by Conjure minor wisp, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      A wisp cannot make any other actions. A creature can attempt to target the wisp with an attack. The wisp is always aware of its target, has an AC of 20, and an HP of 4. The wisp automatically fails all saves.
   actions:
   - name: Follow a creature
     description: |-
       Follow a creature the controlling caster can see or is keenly aware of, flying 25 feet per round for 1d12 minutes.
   - name: Bother a creature
     description: |-
-      Pursue a creature the controlling caster can see or is keenly aware of at 60 feet per round for 1 minute. Once reached, it makes a Dexterity save every round for the next 1d6 rounds. On a failure, it is distracted for that round and must remake any concentration check. Use the controlling caster's spell save DC; the standalone reference is DC 15.
+      Pursue a creature the controlling caster can see or is keenly aware of at 60 feet per round for 1 minute. Once reached, it makes a Dexterity save every round for the next 1d6 rounds. On a failure, it is distracted for that round and must remake any concentration check. Use the controlling caster's spell save DC; for an unsummoned encounter only, use DC 15.
   - name: Protect a creature
     description: |-
       Pursue a creature the controlling caster can see or is keenly aware of at 60 feet per round. Once reached, grant disadvantage to one incoming attack per turn.
@@ -666,7 +618,7 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Elemental forces
   notes: |-
-    Complete encounter profile with reconstructed abilities and provisional CR 6. Creation, control, rest-die lock and the chosen elemental type's modifications remain governed by Summon greater elemental.
+    Complete encounter profile with reconstructed abilities and provisional CR 6. For a standalone encounter, use casting attribute total 16 and HP 49 (the rounded-down mean); the printed HP formula remains authoritative for spell creation. Reconstructed abilities do not recalculate printed attack, damage, Block, save or skill bonuses. Choose an elemental damage type for a standalone encounter. Creation, control, rest-die lock and the chosen elemental type's modifications remain governed by Summon greater elemental.
 
     Source review: The printed profile does not state Slam reach or either attack's Block DC. Regeneration timing and the amount and timing of healing from its own elemental damage type are not specified.
   traits:
@@ -676,39 +628,13 @@ entries:
     description: Heals from the elemental damage of its own type.
   - name: Death Saves
     description: A greater elemental has 2 death save slots and a +2 bonus to death saves.
-  - name: Standalone reference
-    description: |-
-      For an unsummoned encounter, use casting attribute total 16 and HP 49 (the rounded-down mean of 6d10 + 16). The printed HP formula remains authoritative when created by a spell. Reconstructed ability scores do not recalculate its printed attack, damage, Block, save or skill bonuses. Choose an elemental damage type for its printed attacks and healing; the creating spell alone supplies its listed type-specific modifications.
-
-      Standalone attack defaults are Slam reach 5 ft., one target, Block DC 15; ranged attack one target, Block DC 16, retaining its printed 30/60 ft. range. These fill source omissions for encounters. CR 6 is provisional, comparable to the existing greater elemental variants with its regeneration, six Block and immunity to non-magical attacks.
-  - name: Statistics when created by Summon greater elemental
-    description: |-
-      When created by Summon greater elemental, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
-
-      Type: Large, Elemental, Golem
-
-      Base stats:
-      HP: 6d10 + casting attribute total, BLOCK +6, 6 block.
-      AC: 18
-      All saves +6.
-
-      Move speed 40, Regeneration 10, Immune to non-magical attacks.
-
-      Skills: +5 to athletics and arcana.
-
-      Attacks:
-
-      * +7 slam attack, dealing 3d6 + 7 damage of its elemental type.
-      * 30/60 ft +8 ranged attack, dealing 2d8 + 7 damage of its elemental type.
-
-      Heals from the elemental damage of its own type.
-
-      A greater elemental has 2 death save slots and a +2 bonus to death saves.
   actions:
   - name: Slam
-    description: +7 slam attack, dealing 3d6 + 7 damage of its elemental type.
+    description: |-
+      +7 slam attack, dealing 3d6 + 7 damage of its elemental type. Standalone encounter only: reach 5 ft., one target; Block DC 15.
   - name: Elemental Ranged Attack
-    description: 30/60 ft +8 ranged attack, dealing 2d8 + 7 damage of its elemental type.
+    description: |-
+      30/60 ft +8 ranged attack, dealing 2d8 + 7 damage of its elemental type. Standalone encounter only: one target; Block DC 16.
 - name: Djinn Enchanter
   group: Djinn
   reference: Let's call this location _The Shimmering Hollows_.docx / Djinn Beats
