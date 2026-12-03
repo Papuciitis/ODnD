@@ -733,3 +733,75 @@ entries:
   description: |-
     Eyeless, tentacled, jawlike aberrations that infest areas rich in active magic. Magic sustains their individual reproduction, while permanent item auras lure and confuse them. The swarm is a cunning predator rather than a trained or automatically controllable pet.
   encounter_theme: Magic & artifice
+- name: Aether-Warped Elf Elder
+  group: Elven specialists
+  reference: Elven resource batch / 2026-12-03 / Aether-Warped Elf Elder
+  encounter_theme: Horror & hauntings
+  description: A rare magical transformation has turned this individual into a massive, slow body borne by tentacles.
+    Its altered mind and anatomy do not describe the natural fate of elderly elves.
+  meta: Huge aberration (transformed elf), any alignment
+  size: Huge
+  type: aberration (transformed elf)
+  alignment: any alignment
+  cr: '16'
+  ac: '26'
+  hp: '303'
+  speed: 10 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '34'
+    dex: '6'
+    con: '30'
+    int: '18'
+    wis: '20'
+    cha: '30'
+  proficiency_bonus: '+5'
+  senses: blindsight 60 ft., passive Perception 20
+  languages: Elvish, Common, Deep Speech; telepathy 120 ft. with creatures sharing a language
+  traits:
+  - name: Altered Regeneration
+    description: At the start of its turn while above 0 HP, restores 10 missing HP, capped at 303. Does not regrow
+      a slain body, restore resources, create temporary HP or work at 0 HP.
+  - name: Alien Mind
+    description: Resistance to psychic damage. Advantage on saves against enchantment magic; this is transformed
+      physiology, not an ordinary elf trait. No sleep, charm or poison immunity is implied.
+  - name: Massive Body
+    description: Occupies a 20-ft. square, with 15-ft. tentacle reach. Its natural armor and magical presence account
+      for fixed AC 26. It has no armor/shield, no rest-die ancestry pool and no equipment Block. Dexterity −2 gives
+      Block maximum 0 and Block check −2; its regeneration supplies no Block.
+  actions:
+  - name: Multiattack
+    description: Make three Tentacle attacks; may replace one with Ego Whip when available. It cannot cast an extra
+      spell or take a full additional turn through this routine.
+  - name: Tentacle
+    description: 'Melee attack: +17 to hit, reach 15 ft., one target; Block DC 25. Unblocked strike: 3d8 +12 bludgeoning.
+      May Grapple one Large or smaller target on an unblocked strike (escape action: DC 22 Athletics or Acrobatics).
+      At most two grappled creatures; each uses one tentacle. Grappled ends when elder is incapacitated, releases
+      it without an action, or target leaves 15-ft. reach. Grappled prevents move actions and imposes disadvantage
+      on Block checks; it does not prevent other actions.'
+  - name: Ego Whip (Recharge 5–6)
+    description: One visible creature within 60 ft. makes a DC 23 Wisdom save, taking 6d8 psychic damage on failure
+      or half on success. Failure also causes Dazed (cannot use bonus actions) until the end of its next turn; it
+      may spend an action grounding itself to end Dazed early. Does not change ability scores. This save-only mental
+      assault cannot be Blocked. Roll a d6 at the start of the elder’s turn while spent; 5–6 restores it.
+  - name: Aether Collapse (2/day)
+    description: Action. Choose a visible point within 90 ft.; creatures in a 20-ft.-radius sphere make DC 23 Constitution
+      saves, taking 8d8 force damage on failure or half on success. Failure also pushes them up to 10 ft. directly
+      away from the point, ending in the nearest legal space before an obstacle; no movement through solids or occupied
+      spaces. Area effect cannot be Blocked. Recover after 24 hours.
+  ability_score_status: sourced
+  block_rules: 'Rested Block maximum 0: Dexterity 0 + equipment 0. Block check -2 (Dexterity -2, no armor/shield
+    training bonus). After an attack hits, spend one Block as a free action before damage and check against its
+    Block DC; a successful Block prevents damage and attached unblocked-strike riders. The instance is spent on
+    success or failure; critical hits impose disadvantage. Rest restores the pool. At initiative, equipment Block
+    is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
+    Natural armor grants neither equipment Block nor proficiency.'
+  equipment:
+  - name: Travel clothes
+    description: No armor or shield; no equipment Block.
+  skills: Arcana +9, Insight +10, Perception +10
+  saves: Con +15, Wis +10, Cha +15
+  reactions:
+  - name: Thought Bulwark (3/day)
+    description: After failing a mental save it is able to make, add 1d8 to the result, possibly succeeding. Does
+      not create a save while Paralyzed or negate an effect with no save. Recover after 24 hours.

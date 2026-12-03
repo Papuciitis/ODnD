@@ -672,3 +672,229 @@ entries:
     previous_names:
     - Gypsosphinx
     note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Stormcrowned Sky Titan
+  group: Epic sky titans
+  reference: Elven resource batch / 2026-12-03 / Stormcrowned Sky Titan
+  encounter_theme: Wilderness
+  description: An immense crested bird whose passage breaks storm fronts. Its wind and voice can devastate a battlefield;
+    this exceptional encounter exceeds ordinary level-12 play.
+  meta: Gargantuan monstrosity, neutral
+  size: Gargantuan
+  type: monstrosity
+  alignment: neutral
+  cr: '30'
+  ac: '22'
+  hp: 700 (40d20 + 280)
+  speed: 30 ft., fly 90 ft.
+  block: 10 / +10 check
+  abilities:
+    str: '22'
+    dex: '30'
+    con: '24'
+    int: '16'
+    wis: '20'
+    cha: '26'
+  proficiency_bonus: '+9'
+  senses: sight to 1 mile in clear conditions, passive Perception 15
+  languages: —
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Legendary action budget
+    description: 3 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
+      end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
+  - name: Legendary Resistance (3/day)
+    description: When it fails a saving throw, it may choose to succeed instead; each choice consumes one daily
+      use.
+  - name: Titanic anatomy
+    description: Occupies a 40-ft. square. Claws and beak use Dexterity; wings use Strength, as reflected in their
+      printed totals. Its natural attacks are magical. It has advantage on saves against spells and magical abilities.
+  - name: Eagle Eye
+    description: In clear conditions it can resolve creature-sized detail within 1 mile. Dim light does not impose
+      disadvantage on its sight-based Perception; darkness and solid barriers still prevent sight.
+  actions:
+  - name: Multiattack
+    description: Use Torrential Winds once, then make one Beak, two Wing and two Claw attacks. Resolve each attack
+      and Block separately.
+  - name: Claw
+    description: 'Melee attack: +19 to hit, reach 10 ft., one target; Block DC 27. Unblocked strike: 4d12 + 10 slashing
+      damage. A Large or smaller target is Grappled (escape action: DC 20 Athletics or Acrobatics). Each of its
+      two claws holds at most one creature and cannot attack another while holding. Grapple ends if it releases
+      the target (free on its turn), is Incapacitated, or the target leaves its reach.'
+  - name: Beak
+    description: 'Melee attack: +19 to hit, reach 10 ft., one target; Block DC 27. Unblocked strike: 4d12 + 10 piercing
+      damage.'
+  - name: Wing
+    description: 'Melee attack: +15 to hit, reach 20 ft., one target; Block DC 23. Unblocked strike: 2d12 + 6 bludgeoning
+      damage.'
+  - name: Torrential Winds
+    description: 'Each other creature in a 50-ft. cone makes a DC 20 Strength save. Failure: 2d12 bludgeoning damage
+      and Prone. Success: half damage and no Prone. Cannot be Blocked. A Prone creature can spend a bonus action
+      to stand and end Prone.'
+  - name: Sky-Rending Cry (1/day)
+    description: 'Each other creature within 100 ft. makes a DC 20 Dexterity save. Failure: 10d12 sonic damage and
+      Prone. Success: half damage and no Prone. Cannot be Blocked. A Prone creature can spend a bonus action to
+      stand and end Prone.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +19, Con +16, Wis +14
+  damage_resistances: bludgeoning, piercing
+  condition_immunities: Charmed, Afraid, Terrified, Exhausted
+  legendary_actions:
+  - name: Wing (1 action)
+    description: Make one Wing attack.
+  - name: Typhoon (2 actions)
+    description: Each other creature within 60 ft. makes a DC 20 Dexterity save, taking 6d12 lightning damage on
+      failure or half on success. Cannot be Blocked.
+- name: Thornback Land Titan
+  group: Living land titans
+  reference: Elven resource batch / 2026-12-03 / Thornback Land Titan
+  encounter_theme: Wilderness
+  description: A forest-crowned quadruped can be mistaken for a wooded hill. Some willingly bear enormous riders,
+    but this profile supplies no rider, automatic bond or summon.
+  meta: Gargantuan monstrosity, unaligned
+  size: Gargantuan
+  type: monstrosity
+  alignment: unaligned
+  cr: '13'
+  ac: '18'
+  hp: 247 (15d20 + 90)
+  speed: 80 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '25'
+    dex: '9'
+    con: '22'
+    int: '5'
+    wis: '16'
+    cha: '11'
+  proficiency_bonus: '+5'
+  senses: darkvision 120 ft., truesight 30 ft., passive Perception 18
+  languages: understands Giant; communicates simple ideas with plants
+  traits:
+  - name: Living hill
+    description: Occupies a 30-ft. square. Ignores nonmagical difficult terrain and can pass through nonmagical
+      plants without slowing or damage from their thorns. It can communicate simple ideas and emotions with plants,
+      without commanding them.
+  - name: Regeneration
+    description: At the start of its turn regain 10 HP, up to maximum, unless its next regeneration check is suppressed
+      or it is currently Burning. Whenever it takes magical fire damage, suppress its next start-of-turn regeneration
+      check; clear that suppression only after that check has been skipped. This includes magical fire taken during
+      its own turn. At 0 HP it falls Prone and is Incapacitated; regeneration at its next turn ends that Incapacitated
+      state. If it starts a turn at 0 HP and regeneration is suppressed by magical fire or Burning, it dies. Restoring
+      HP does not automatically stand it up.
+  - name: Temporal Lapse
+    description: When first subjected to Charmed, Deafened, Paralyzed or Stunned, delay that one application until
+      the end of its next turn. Its original duration continues running, and any allowed end-turn recovery save
+      is resolved before activation while it can still make saves. If the effect has already ended, it never activates.
+      Only one application can be delayed at a time; each application can be delayed once, and continuing sources
+      or repeated applications never restart its delay. Once active, Paralyzed prevents all saves under current
+      rules; expiry or an eligible external cure still ends it.
+  - name: Trampling Charge
+    description: After moving at least 20 ft. straight toward a target and landing an unblocked Gore against it
+      on the same turn, the target makes a DC 20 Strength save or falls Prone. It may then spend its bonus action
+      for one Stomp against that Prone target. A Prone creature can spend a bonus action to stand and end Prone.
+  actions:
+  - name: Multiattack
+    description: Make two Gore attacks. Resolve each attack and Block separately.
+  - name: Gore
+    description: 'Melee attack: +12 to hit, reach 15 ft., one target; Block DC 20. Unblocked strike: 4d8 + 7 piercing
+      damage.'
+  - name: Stomp
+    description: 'Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 4d10 + 7 bludgeoning
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +4, Con +11, Int +2, Wis +8
+  skills: Athletics +12, Perception +8, Intimidation +5
+  damage_immunities: poison
+  condition_immunities: Blinded, Exhausted, Afraid, Terrified, Poisoned
+  bonus_actions:
+  - name: Trampling Stomp
+    description: Make the one Stomp permitted by Trampling Charge; this consumes its bonus action.
+- name: Horror Hare
+  group: Leaping pack horrors
+  reference: Elven resource batch / 2026-12-03 / Horror Hare
+  encounter_theme: Wilderness
+  description: A long-limbed carnivorous hare hunts in shrieking packs, bounding through brush to topple prey.
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '3'
+  ac: '14'
+  hp: '45'
+  speed: 60 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '14'
+    dex: '18'
+    con: '13'
+    int: '4'
+    wis: '13'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 120 ft., passive Perception 13
+  languages: —
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Keen Hearing and Smell
+    description: Has advantage on Perception checks relying on hearing or smell.
+  - name: Pack Tactics
+    description: Has advantage on an attack against a target while another non-Incapacitated hare ally is within
+      5 ft. of that target.
+  - name: Longjump
+    description: Can cover up to its remaining movement in a straight leap without a running start; jumping spends
+      movement and does not grant extra distance or flight. After leaping at least 20 ft. straight toward a creature
+      and landing an unblocked Claw against it that turn, the target makes a DC 12 Strength save or falls Prone.
+      A Prone creature can spend a bonus action to stand and end Prone.
+  actions:
+  - name: Multiattack
+    description: Make two Claw attacks. It may then use its one bonus action for Bite only if an eligible Prone
+      target is in reach. Resolve each attack and Block separately.
+  - name: Claw
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 slashing
+      damage.'
+  - name: Shrill Screech (recharge 5–6)
+    description: 'Each other creature in a 30-ft. cone makes a DC 13 Constitution save. Failure: 5d4 sonic damage,
+      Disoriented and Deafened for up to 1 minute. Success: half damage and no conditions. An affected creature
+      repeats the Constitution save at the end of each turn, ending both conditions on success; it can also spend
+      an action on a DC 13 Wisdom (Perception) check to end both early (this orientation check does not require
+      hearing). Uses the current Disoriented condition: attack/Block disadvantage and cannot target beyond 15 ft.
+      Cannot be Blocked.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +6
+  skills: Acrobatics +6, Perception +3, Stealth +6
+  bonus_actions:
+  - name: Dash
+    description: Take Dash, spending its bonus action.
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 piercing
+      damage. Can target only a Prone creature; this is a bonus-action attack.'
+  - name: Thump
+    description: Each other creature standing on the same connected ground surface within 30 ft. makes a DC 12 Dexterity
+      save or falls Prone. Cannot be Blocked. A Prone creature can spend a bonus action to stand and end Prone.
+      Shares its single bonus action with Dash and Bite.

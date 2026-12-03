@@ -23585,6 +23585,3432 @@
           "Phase II!H59": "He’s plotting to publicly challenge Duke Reiner Falk tonight—right in front of the Prince’s loyalists."
         }
       }
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Bladesworn Elf Duelist",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Bladesworn; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Bladesworn Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Strength +1",
+        "ancestry_features": [
+          "One d6 superiority die and one chosen maneuver; renewed on short or long rest.",
+          "Training with a broad set of swords, daggers, sickles and lances."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Source superiority die becomes a defined, once-per-rest rest-die trip maneuver; ordinary source weapon proficiencies are represented by current weapon-group training.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml",
+        "Arcane cantrips / minor illusion"
+      ],
+      "source_references": [
+        "T:Bladesworn",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Corrupted Elf Avenger",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Corrupted; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Corrupted Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Strength +1",
+        "ancestry_features": [
+          "An ally falling within 30 feet can trigger weapon-damage bonus equal to proficiency until the end of the next turn, once per short or long rest.",
+          "Advantage on Intimidation directed at fey and elves."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Frenzy is finite and only improves unblocked weapon damage. The personal corruption does not change all elves or make an evil alignment mandatory.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Corrupted",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Mountain Elf Axeguard",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Mountain; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Mountain Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Strength +1",
+        "ancestry_features": [
+          "Advantage against disease and fear.",
+          "Training with handaxes, battleaxes, shortbows and longbows."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Fae luck is the one ancestry trait. Disease/fear hardiness and cliff travel are learned regional adaptations; unused source bow proficiencies do not require extra attacks.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Mountain",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Titanblood Elf Hauler",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Titanborne; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Titanborne Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Strength +1",
+        "ancestry_features": [
+          "Counts one size larger for carrying, pushing, dragging and lifting.",
+          "Athletics proficiency.",
+          "Additional maximum HP tied to source character level."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Eladrii horns, +1 Strength and the rest-die check boost are fully included. Authored HP represents the tough worker without treating CR or Hit Dice as source character level.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Titanborne",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Wild Elf Hunter",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Wild; N:Wild elves; image:2; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces; https://nerdarchy.com/dd-subraces-for-elves-winged-wild-and-fierce/",
+      "original_name": "Wild Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Strength +1 on Tumblr and Nerdarchy; Constitution or Wisdom +1 on the supplemental wild-elf sheet",
+        "ancestry_features": [
+          "Tumblr wild elves have piercing claws, increased running jumps and a proficiency-sized additional passive-Perception bonus.",
+          "Nerdarchy adds ignoring the first square of difficult terrain on each move action, selected weapon training and a druid cantrip.",
+          "The illustrated sheet adds Survival and limited animal communication plus nature magic and weapon training."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Consolidates Tumblr Wild, Nerdarchy wild elves and image 2 without importing their standard D&D elf traits. Animal Cant is a bounded NPC adaptation rather than an added player spell or permanent beast control. Fae-blooded +2 Charisma is included.",
+        "Natural AC is ordinary unarmored AC, 10 + Dexterity; claws/leaping are local physiology, not an additional existing elven trait.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Wild",
+        "N:Wild elves",
+        "image:2",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+        "https://nerdarchy.com/dd-subraces-for-elves-winged-wild-and-fierce/"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Alluvium Elf Slinker",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Alluvium; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Alluvium Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Constitution +1",
+        "ancestry_features": [
+          "Acid resistance.",
+          "Can fit through spaces sized for Small creatures and has Acrobatics proficiency."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Malleability is a local magical bodily change, explicitly not incorporeality. Caustic Palm and the finite escape technique are authored NPC abilities.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Alluvium",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Mire Elf Netguard",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Mire; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Mire Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Constitution +1",
+        "ancestry_features": [
+          "Poison damage resistance and advantage on saves against poison.",
+          "Training with spear, pike, morningstar and net."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Current Snared and explicit recovery replace the imported net’s older condition shorthand. Poison resilience is a local adaptation; Heavy soul is the sole selected elven trait.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Mire",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Planewalker Elf Envoy",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Planewalker; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Planewalker Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Constitution +1",
+        "ancestry_features": [
+          "Primordial language.",
+          "Prestidigitation; later once-per-long-rest Spider Climb and Elemental Weapon, using Intelligence."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Source travel spells become fully defined finite Threshold Climb and Elemental Edge creature abilities; no unsupported current-catalog spell name or planar-transport ability is asserted. Both enhancements require concentration and therefore cannot overlap.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml",
+        "Arcane cantrips / prestidigitation"
+      ],
+      "source_references": [
+        "T:Planewalker",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Silt Elf Wayfarer",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Silt; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Silt Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Constitution +1",
+        "ancestry_features": [
+          "Survival and a selected practical tool proficiency.",
+          "Half normal food and drink; no fast-pace Perception penalty.",
+          "Source forced-march exhaustion immunity."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Unlimited source forced-march immunity is bounded to two prevented Fatigue levels. Four d8 rest dice include +1 Tracing and +1 Moon-blooded.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Silt",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Snow Elf Scout",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Snow; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Snow Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Constitution +1",
+        "ancestry_features": [
+          "Advantage hiding in snow, cold resistance, extreme-cold weather tolerance.",
+          "Sight through fog and mist, including snowstorms, to 60 feet."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Weather sight is a limited local adaptation, not universal elven sight. The current Longbow uses Strength damage and paid Reload I.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Snow",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Bowsworn Elf Hunter",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Bowsworn; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Bowsworn Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Wisdom +1",
+        "ancestry_features": [
+          "Critical ranged-weapon hits add one more weapon die.",
+          "Training with longbows, shortbows and both ordinary crossbow weights."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Intelligence damage is included exactly once on both ranged attack profiles. Longbow Overdraw uses Strength damage, with Dexterity still used for accuracy; the two-shot action explicitly pays intervening Reload I.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Bowsworn",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Grave Elf Watcher",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Grave; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Grave Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Wisdom +1",
+        "ancestry_features": [
+          "Necrotic resistance and advantage on saves against necromancy spells.",
+          "Source extends assumed darkvision to 120 feet."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "No assumed standard elf darkvision is imported. Heavy soul replaces the source school-specific advantage with the actual setting-wide selected trait; necrotic resistance is a local adaptation. Quiet the Restless is authored, bounded NPC magic.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Grave",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Green Elf Speaker",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Green; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Green Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Wisdom +1",
+        "ancestry_features": [
+          "Speak with Plants once per long rest, using Wisdom."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Green Tongue is a self-contained bounded adaptation of the source communication spell; it is not a new player spell and grants no plant control. Local learned woodland magic supplies Bramble Rebuke. Fae-blooded Charisma is included and Nature may use it.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Green",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Silver Elf Exorcist",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Silver; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Silver Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Wisdom +1",
+        "ancestry_features": [
+          "Religion proficiency and advantage against fear.",
+          "Once-per-long-rest progression of Protection from Evil and Good, Protection from Poison and Magic Circle; Wisdom casting."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Three named NPC rites fully define the source’s protective themes without asserting that imported spell names are current player spells. The two concentration wards cannot overlap.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Silver",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Shadow-Line Elf Infiltrator",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Shadowsworn; image:1:shadow; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Shadowsworn Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Wisdom +1 on the Tumblr ancestry; no further increase is added to the image 1 final array",
+        "ancestry_features": [
+          "Stealth and light-armor training; can hide when obscured only by darkness.",
+          "Source extends assumed darkvision to 120 feet.",
+          "Image 1 supplies the Wood Elf Shadow role and complete six-score array, plus legacy class/background hints."
+        ],
+        "image_1_shadow_ability_scores": [
+          8,
+          17,
+          14,
+          12,
+          14,
+          10
+        ],
+        "image_1_build": {
+          "role": "The Wood Elf Shadow",
+          "lineage": "Wood Elf",
+          "class": "Rogue (Thief)",
+          "background": "Criminal (Alert)",
+          "source_build_claim": "From level 5 hides the whole party with Pass without Trace; not imported as a creature power."
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 8,
+          "dex": 17,
+          "con": 14,
+          "int": 12,
+          "wis": 14,
+          "cha": 10
+        },
+        "basis": "The Wood Elf Shadow role in image 1 prints this complete final array; preserved without another ancestry bonus."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Preserves image 1’s six printed scores, 8/17/14/12/14/10; the remainder is an authored reusable NPC profile, not a supplied complete monster statblock.",
+        "Setting Shadow-lineage replaces assumed source darkvision with 160 ft., grants all Agile training and the Dexterity casting substitution. No source class package, Pass without Trace, universal sleep immunity or free background feat is imported.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Shadowsworn",
+        "image:1:shadow",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Bone Elf Carver",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Bone; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Bone Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Intelligence +1",
+        "ancestry_features": [
+          "Natural AC 13 plus Dexterity, compatible with a shield.",
+          "During a short rest, suitable harvested remains and tools produce a mundane shield, club, javelin or small batch of darts/needles."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Natural armor provides no free equipment Block or training. The trained shield is actual carried equipment; crafting uses current catalog items and finite material rather than unconstrained creature-type harvesting. Splinter Guard is an authored local magical technique.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Bone",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Bronze Elf Artisan",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Bronze; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Bronze Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Intelligence +1 in the source ancestry concept",
+        "ancestry_features": [
+          "No need to eat, drink or breathe; disease immunity.",
+          "Expertise with a chosen artisan’s tool."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored construct NPC scores, not reconstructed from modifiers. No elf or Relic ancestry modifiers are assumed."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Rebuilt as an independent construct, not an ordinary elf ancestry. Shell, boiler, HP, movement and the limited repair/vent actions are authored mechanics. The listed tool expertise preserves the source identity; no Relic player-ancestry package is imported.",
+        "Bronze is a construct and gains neither Tracing nor a player elven trait. Its construct properties are stated individually.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Bronze",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Omen Elf Hexer",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Omen; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Omen Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Intelligence +1",
+        "ancestry_features": [
+          "Source progression includes Hex, Blindness/Deafness and Bestow Curse, once each per long rest.",
+          "A limited fear-inducing gaze uses Charisma and allows end-of-turn Wisdom recovery saves."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Selected setting Outcast minor hex explicitly uses Wisdom per current race automation; its level-2 upgrade is named and included. The source curse spell progression is represented by that hex and bounded NPC gaze/sense curse, without importing unavailable player spell rules.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml",
+        "Minor hexes / Hex of distraction"
+      ],
+      "source_references": [
+        "T:Omen",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Star Elf Mindseer",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Star; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Star Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Intelligence +1",
+        "ancestry_features": [
+          "Deep Speech language.",
+          "Advantage on saves against curses and blindness.",
+          "One-at-a-time telepathy to 30 feet, requiring a shared language."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Short-range language-limited communication and curse/blindness resilience are explicit local mental adaptations. Attack techniques and study resources are authored; this profile has no unsupported nondetection or interplanar sanctuary powers.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Star",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Wandsworn Elf Mage",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Wandsworn; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Wandsworn Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Intelligence +1",
+        "ancestry_features": [
+          "Arcana proficiency, Mage Hand, and once-per-long-rest Nystul’s Magic Aura and Dispel Magic.",
+          "Once per long rest can conserve an eligible spell slot or source daily casting, subject to a source character-level threshold."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Arcane intuition is precisely declared at equivalent level 9; selected damage, launch-action and range upgrades are included once. The normal conjure action is not skipped.",
+        "Unweave is a bounded, self-contained NPC adaptation of the source dispelling theme. Extensive Charge can conserve only that one daily use once, with an absolute two-attempt cap. No item-charge restoration or free optional spell upgrades are granted.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml",
+        "Arcane cantrips / arcane dart"
+      ],
+      "source_references": [
+        "T:Wandsworn",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Radiant Elf Healer",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Aether; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Aether Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Charisma +1",
+        "ancestry_features": [
+          "Celestial language and radiant resistance.",
+          "Light and once-per-long-rest Prayer of Healing and Remove Curse, using Charisma."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Source light, healing and curse relief become fully defined limited NPC abilities; no absent player spell is introduced. Fae-blooded +2 Charisma is included, and its Nature option is stated. The healer is an ordinary humanoid/fae elf, distinct from the aberrant aether elder.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Aether",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Beach Elf Mariner",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Beach; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Beach Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Charisma +1",
+        "ancestry_features": [
+          "Extra language, swimming speed 30 feet and water-vehicle proficiency.",
+          "Once per long rest, extra healing when finishing a short rest equal to twice source character level.",
+          "Extreme-heat weather tolerance."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Fey Leisure uses a declared finite six-HP NPC amount rather than equating CR to source level. Swimming does not confer water breathing. Fae luck applies to checks/chance dice twice per rest.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Beach",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Blood Elf Ancestorcaller",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Blood; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Blood Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Charisma +1",
+        "ancestry_features": [
+          "Thaumaturgy and later Spiritual Weapon and Commune, once each per long rest, using Charisma.",
+          "Reaction to non-poison/non-necrotic/non-psychic damage burns nearby creatures for proficiency-sized fire damage."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Ancestral Counsel and Call the Spirit Weapon are bounded self-contained adaptations of the source rites. Spirit Weapon is an effect rather than a summoned creature and has explicit duration, concentration, movement, range and attack timing.",
+        "Blood retaliation is capped to three uses, excludes self-triggering chains, and spends the ordinary reaction. Noble-line proficiencies, language, tool, game, instrument, Persuasion bonus and actual allowed cantrip are all specified.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml",
+        "Arcane cantrips / arcane inscription"
+      ],
+      "source_references": [
+        "T:Blood",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Horned Elf Pact Envoy",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Hell; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Hell Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Charisma +1",
+        "ancestry_features": [
+          "Infernal and Abyssal language and Insight proficiency.",
+          "Horns can deal 1d4 plus Strength piercing.",
+          "Source pact changes resurrection material prices according to source level."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Current setting Tiefling supplies the occult cantrip, two declared damage upgrades and helmet restriction. Horn attack is local physiology. The source universal resurrection-price rule is replaced by a specific optional personal bargain with no changes to global resurrection rules.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml",
+        "Occult cantrips / Eldritch blast"
+      ],
+      "source_references": [
+        "T:Hell",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Wyrmscale Elf Skirmisher",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "T:Wyrmscale; https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+      "original_name": "Wyrmscale Elf",
+      "original_5e": {
+        "monster_statblock_supplied": false,
+        "ancestry_ability_increase": "Charisma +1",
+        "ancestry_features": [
+          "Draconic language.",
+          "Natural AC 13 plus Dexterity, compatible with a shield.",
+          "Draconic wings grant 30-foot flight without medium or heavy armor."
+        ]
+      },
+      "source_ability_scores": {
+        "status": "reconstructed",
+        "supplied_array": null,
+        "method": "Newly authored NPC scores, not reconstructed from attack/save modifiers. Elf arrays already reflect +2 Dexterity and a non-Dexterity ancestry allocation; selected trait bonuses are included."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "status": "complete ancestry-to-NPC adaptation",
+        "authored_monster_statistics": true
+      },
+      "conversion_notes": [
+        "HP, AC, CR, proficiency, attacks, resource sizes, equipment loadout and other monster statistics are authored for this NPC. The webpage supplies ancestry traits, not a D&D monster statblock.",
+        "Flight and natural armor are explicit local transformation. Added load/clearance/falling limits make flight table-ready. Attuned form retains both extra worn-item slots and its +1 magical-item interaction bonus without granting unseen equipment.",
+        "Only the manifest-selected existing elven trait is granted. Additional regional physiology or learned techniques are separately identified; no universal D&D elf package is imported.",
+        "Current weapon dice, properties, Block DCs and equipment Block/training are used. CR remains a provisional encounter estimate."
+      ],
+      "replacement_sources": [
+        "data/races.yml",
+        "data/weapons.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/draft-reference/progression.yaml"
+      ],
+      "source_references": [
+        "T:Wyrmscale",
+        "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces"
+      ],
+      "source_original_system": "D&D 5e homebrew ancestry concepts"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Elven Evoker",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:1 / codex-clipboard-6ea99e6d-b910-4782-ba2d-867c1c29f682.png",
+      "original_name": "The High Elf Evoker",
+      "original_5e": {
+        "source_system": "D&D 5e character-build inspiration",
+        "lineage": "High Elf",
+        "class": "Wizard (Evoker)",
+        "background": "Sage (Magic Initiate)",
+        "printed_ability_scores": {
+          "str": 8,
+          "dex": 14,
+          "con": 14,
+          "int": 17,
+          "wis": 12,
+          "cha": 10
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 8,
+          "dex": 14,
+          "con": 14,
+          "int": 17,
+          "wis": 12,
+          "cha": 10
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Source supplies six final ability scores and role/background only, no monster HP, AC or CR. All other numbers are authored. Source first-level six-cantrip package and free Misty Step are not imported.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:1",
+          "attachment_filename": "codex-clipboard-6ea99e6d-b910-4782-ba2d-867c1c29f682.png"
+        }
+      ],
+      "source_original_system": "D&D 5e character-build inspiration"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Moonwolf Elf Scout",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "image:2 / codex-clipboard-090afc38-73c1-4ecc-80a4-d6bcfde85516.png; N:Lythari elves / https://nerdarchy.com/dd-subraces-for-elves-winged-wild-and-fierce/",
+      "original_name": "Lythari",
+      "original_5e": {
+        "source_system": "D&D 5e ancestry homebrew",
+        "source_kind": "Ancestry rules, not a complete monster statblock",
+        "wolf_form_source_physical_array": [
+          14,
+          14,
+          14
+        ],
+        "wolf_shape_image_ac": "12 + Dexterity",
+        "wolf_walk_ft": 40,
+        "visible_creator_credit": "TheArenaGuy / Heroes of the Gauntlet; image2 includes Wizards of the Coast and Star Vault art credits."
+      },
+      "source_ability_scores": {
+        "status": "authored",
+        "scores": null,
+        "note": "No complete six-score monster array supplied. All final scores are authored NPC statistics, not reconstructed from printed modifiers."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "All six final scores, HP, AC and combat resources are authored. Nerdarchy provides only three wolf physical scores; these are not misrepresented as a six-score NPC array. Image 2 single shared-stat form is preferred over a fresh Wildshape HP pool.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:2",
+          "attachment_filename": "codex-clipboard-090afc38-73c1-4ecc-80a4-d6bcfde85516.png"
+        },
+        {
+          "source": "N:Lythari elves",
+          "url": "https://nerdarchy.com/dd-subraces-for-elves-winged-wild-and-fierce/"
+        }
+      ],
+      "source_original_system": "D&D 5e ancestry homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Veiled Star Elf Warden",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "image:2 / codex-clipboard-090afc38-73c1-4ecc-80a4-d6bcfde85516.png",
+      "original_name": "Star Elf / Mithral Elf",
+      "original_5e": {
+        "source_system": "D&D 5e ancestry homebrew",
+        "source_kind": "Ancestry-only rules",
+        "source_powers": [
+          "Arcane Veil",
+          "minor illusion",
+          "alarm",
+          "Nystul’s magic aura"
+        ],
+        "visible_creator_credit": "TheArenaGuy / Heroes of the Gauntlet; image2 includes Wizards of the Coast and Star Vault art credits."
+      },
+      "source_ability_scores": {
+        "status": "authored",
+        "scores": null,
+        "note": "No complete six-score monster array supplied. All final scores are authored NPC statistics, not reconstructed from printed modifiers."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Complete numbers are authored. Unlimited immunity to divination becomes a finite 30-foot ward; alarm/aura are represented by self-contained NPC wards. Imported planes and invasion history are omitted.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:2",
+          "attachment_filename": "codex-clipboard-090afc38-73c1-4ecc-80a4-d6bcfde85516.png"
+        }
+      ],
+      "source_original_system": "D&D 5e ancestry homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Winged Elf Skirmisher",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "image:2 / codex-clipboard-090afc38-73c1-4ecc-80a4-d6bcfde85516.png; N:Winged Elves / https://nerdarchy.com/dd-subraces-for-elves-winged-wild-and-fierce/",
+      "original_name": "Avariel / Winged Elves",
+      "original_5e": {
+        "source_system": "D&D 5e ancestry homebrew",
+        "source_kind": "Two ancestry sources, no complete monster array",
+        "flight_ft": 30,
+        "flight_restrictions": "No medium/heavy armor; Nerdarchy additionally forbids flight while encumbered",
+        "image_creator_credit": "TheArenaGuy / Heroes of the Gauntlet; art credit Wizards of the Coast"
+      },
+      "source_ability_scores": {
+        "status": "authored",
+        "scores": null,
+        "note": "No complete six-score monster array supplied. All final scores are authored NPC statistics, not reconstructed from printed modifiers."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "All monster statistics authored. Image 2 warlike weapon training and Nerdarchy bird communication are retained as NPC training/local physiology; no compulsory ancestral war or cultural hostility.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:2",
+          "attachment_filename": "codex-clipboard-090afc38-73c1-4ecc-80a4-d6bcfde85516.png"
+        },
+        {
+          "source": "N:Winged Elves",
+          "url": "https://nerdarchy.com/dd-subraces-for-elves-winged-wild-and-fierce/"
+        }
+      ],
+      "source_original_system": "D&D 5e ancestry homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Bright Elf Lightbearer",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "image:3 / codex-clipboard-dfd3efcf-6e06-447e-a7e4-207cd4494bf3.png",
+      "original_name": "Bright Elf",
+      "original_5e": {
+        "source_system": "D&D 5e ancestry homebrew",
+        "source_kind": "Ancestry-only rules",
+        "source_features": [
+          "radiant resistance",
+          "advantage against blindness caused by radiant damage or light",
+          "humanoid and celestial types"
+        ],
+        "visible_creator_credit": "D&D Unleashed / The Elements and Beyond v1.0; The Benevolent Evil (@EvilBenevolent)"
+      },
+      "source_ability_scores": {
+        "status": "authored",
+        "scores": null,
+        "note": "No complete six-score monster array supplied. All final scores are authored NPC statistics, not reconstructed from printed modifiers."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "All NPC statistics authored, including HP 54 before Sun-blooded +4. Chosen existing Sun-blooded replaces the imported ancestry package; celestial is an explicit individual transformation. Source Light manifestation is self-contained rather than a new player spell."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:3",
+          "attachment_filename": "codex-clipboard-dfd3efcf-6e06-447e-a7e4-207cd4494bf3.png"
+        }
+      ],
+      "source_original_system": "D&D 5e ancestry homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Woodshaper Elf Militia",
+      "source_system": "Level-based d20 source adapted to a six-score creature profile",
+      "source_ref": "image:4 / codex-clipboard-5e618339-8772-4244-93ab-5028acb0bec4.png",
+      "original_name": "Woodshaper Elf Militia",
+      "original_5e": {
+        "source_system": "D&D 4e homebrew minion",
+        "printed_hp": 1,
+        "printed_ac": 16,
+        "printed_cr": "Level 2 Skirmisher Minion / XP31",
+        "printed_speed": "6 squares",
+        "printed_ability_scores": {
+          "str": 18,
+          "dex": 15,
+          "con": 12,
+          "int": 10,
+          "wis": 13,
+          "cha": 10
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 18,
+          "dex": 15,
+          "con": 12,
+          "int": 10,
+          "wis": 13,
+          "cha": 10
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Printed six array retained: STR 18 DEX 15 CON 12 INT 10 WIS 13 CHA 10. Source 4 e modifiers include its own level arithmetic and are not copied as current modifiers. HP 1 and minion damage rules replaced with authored ordinary HP 13; Elven Accuracy reroll replaced by chosen Fae luck ability/chance rerolls, not a free attack reroll. Fixed source AC 16 retained although current leather math differs.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:4",
+          "attachment_filename": "codex-clipboard-5e618339-8772-4244-93ab-5028acb0bec4.png"
+        }
+      ],
+      "source_original_system": "D&D 4e homebrew minion"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Elven Spellblade Master",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:6 / codex-clipboard-ad0a36dc-e580-4341-90b0-96f1ba66ed97.png",
+      "original_name": "Elite Bladesinger",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp": 120,
+        "printed_ac": "15; 20 during Bladesong",
+        "printed_cr": 9,
+        "printed_speed": "30 ft.; 40 during Bladesong",
+        "printed_ability_scores": {
+          "str": 10,
+          "dex": 16,
+          "con": 16,
+          "int": 20,
+          "wis": 16,
+          "cha": 12
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 10,
+          "dex": 16,
+          "con": 16,
+          "int": 20,
+          "wis": 16,
+          "cha": 12
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves source array and HP 120 (16d8+48). Ordinary walking becomes 35, blade-song 45. Source AC 15/20 retained as fixed statistics despite current armor math. Removes imported 14 th-level spell list; self-contained NPC powers and verified minor illusion replace it. Source darkvision/Fey Ancestry omitted; no universal racial protection. Shortsword base uses current weapon, with source Brute extra die explicitly a personal technique.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:6",
+          "attachment_filename": "codex-clipboard-ad0a36dc-e580-4341-90b0-96f1ba66ed97.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Elven Arcane Archer",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:7 / codex-clipboard-90a6993d-9eaa-4b43-a78c-782a3d87a948.png",
+      "original_name": "Arcane Archer",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp": 55,
+        "printed_ac": 15,
+        "printed_cr": 3,
+        "printed_speed": "35 ft.",
+        "printed_ability_scores": {
+          "str": 10,
+          "dex": 17,
+          "con": 12,
+          "int": 14,
+          "wis": 14,
+          "cha": 12
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 10,
+          "dex": 17,
+          "con": 12,
+          "int": 14,
+          "wis": 14,
+          "cha": 12
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves source 55 HP (10d8+10) and all six scores. Inconsistent source +8 attacks corrected to DEX 3+PB 2=+5. Current Longbow damage 1d10+STR 0+INT 2=1d10+2; marksmanship included once. Source two shots require a separately paid Reload I between them. Source AC 15 is retained despite current studded-leather arithmetic.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific.",
+        "This NPC uses Strength instead of Dexterity for Longbow Overdraw damage, retaining Dexterity for accuracy. The global Overdraw wording is unresolved; this is a consistent explicit batch ruling, not a change to player equipment rules. Any Intelligence marksmanship damage is then added once."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:7",
+          "attachment_filename": "codex-clipboard-90a6993d-9eaa-4b43-a78c-782a3d87a948.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Elven Chamberlain",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:8 / codex-clipboard-f7cc17f1-c09c-4ee1-bee3-b8d96ec8b9ae.png",
+      "original_name": "Elven Chamberlain",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp": 45,
+        "printed_ac": 13,
+        "printed_cr": "1/2",
+        "printed_speed": "35 ft.",
+        "printed_ability_scores": {
+          "str": 10,
+          "dex": 14,
+          "con": 10,
+          "int": 13,
+          "wis": 16,
+          "cha": 12
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 10,
+          "dex": 14,
+          "con": 10,
+          "int": 13,
+          "wis": 16,
+          "cha": 12
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves source six scores and 45 HP (10d8). Source CR 1/2 with a 10 th-level cleric list is inconsistent; replaces that list with bounded court utility and provisional CR 2. No class level or unlimited high-level divination is retained.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:8",
+          "attachment_filename": "codex-clipboard-f7cc17f1-c09c-4ee1-bee3-b8d96ec8b9ae.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Aether-Warped Elf Elder",
+      "source_system": "Legacy d20 source adapted to a six-score creature profile",
+      "source_ref": "image:9 / codex-clipboard-abf1cd88-8c66-4c28-a495-54e3f4f20288.png",
+      "original_name": "Aether Elf Elder",
+      "original_5e": {
+        "source_system": "D&D 3.5e homebrew",
+        "space_ft": 20,
+        "reach_ft": 15,
+        "printed_tentacle_bonus": 31,
+        "printed_tentacle_damage": "3d8+12",
+        "printed_regeneration": "Fast Healing10",
+        "printed_ego_whip": "1d8 Charisma damage; Will DC20 half",
+        "printed_sorcerer_level": 20,
+        "printed_spell_resistance": 53,
+        "printed_damage_reduction": "10/epic",
+        "printed_hp": 303,
+        "printed_ac": 26,
+        "printed_cr": 16,
+        "printed_speed": "10 ft.",
+        "printed_ability_scores": {
+          "str": 34,
+          "dex": 6,
+          "con": 30,
+          "int": 18,
+          "wis": 20,
+          "cha": 30
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 34,
+          "dex": 6,
+          "con": 30,
+          "int": 18,
+          "wis": 20,
+          "cha": 30
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves full printed array, HP 303 (42d6+168), AC 26 and slow 10-ft. movement. Source Huge fae becomes an explicit transformed aberration. The 42d6 expression reflects legacy rules and is archived rather than recalculated as current CON 10 per die. Source 20 th-level sorcery, SR 53, DR 10/epic and Charisma drain are removed in favor of bounded NPC actions, resistance and psychic damage. Source tentacle +31 becomes current STR 12+PB 5=+17; natural armor grants no Block or proficiency. CR 16 remains provisional; exceptional AC and fixed STR/CHA 30+ exceed ordinary player bounds."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:9",
+          "attachment_filename": "codex-clipboard-abf1cd88-8c66-4c28-a495-54e3f4f20288.png"
+        }
+      ],
+      "source_original_system": "D&D 3.5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Sea Elf Sentinel",
+      "source_system": "Legacy d20 source adapted to a six-score creature profile",
+      "source_ref": "image:10 / codex-clipboard-fcfbc8f9-1f63-423f-a9a0-253bddd4f431.png; image:12 / codex-clipboard-3db00b6b-1b52-45b0-8b8e-b2ab29fc285b.png",
+      "original_name": "Aquatic Elf",
+      "original_5e": {
+        "source_system": "D&D 3.5e ancestry references",
+        "source_kind": "Ancestry-only rules",
+        "source_image10_land_grace": "1 hour per Constitution point",
+        "source_image12_land_grace": "2 rounds per Constitution point; cannot breathe air",
+        "source_swim_ft": 40
+      },
+      "source_ability_scores": {
+        "status": "authored",
+        "scores": null,
+        "note": "No complete six-score monster array supplied. All final scores are authored NPC statistics, not reconstructed from printed modifiers."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Both supplied aquatic references are ancestry text, not monster statistics; all NPC numbers are authored. Sources disagree: image 10 grants one hour out of water per Constitution point, image 12 only two rounds per point and no air breathing. Uses the restrictive image 12 limit, with explicit grace and suffocation procedure. Walk 35 follows current elf ancestry; source swim 40 retained. Imported sleep/enchantment defenses and universal low-light vision are omitted.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:10",
+          "attachment_filename": "codex-clipboard-fcfbc8f9-1f63-423f-a9a0-253bddd4f431.png"
+        },
+        {
+          "source": "image:12",
+          "attachment_filename": "codex-clipboard-3db00b6b-1b52-45b0-8b8e-b2ab29fc285b.png"
+        }
+      ],
+      "source_original_system": "D&D 3.5e ancestry references"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Ember Elf Warden",
+      "source_system": "Legacy d20 source adapted to a six-score creature profile",
+      "source_ref": "image:11 / codex-clipboard-5a2d8889-27ad-4bfd-890f-248eb50c765f.png",
+      "original_name": "Fire Elf,1st level warrior",
+      "original_5e": {
+        "source_system": "D&D 3.5e homebrew",
+        "printed_hp": 4,
+        "printed_ac": 17,
+        "printed_cr": "1/2",
+        "printed_speed": "30 ft.",
+        "printed_ability_scores": {
+          "str": 13,
+          "dex": 17,
+          "con": 10,
+          "int": 10,
+          "wis": 9,
+          "cha": 10
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 13,
+          "dex": 17,
+          "con": 10,
+          "int": 10,
+          "wis": 9,
+          "cha": 10
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Printed final array retained, including Wisdom 9; no racial score bonuses added. Source HP 4 becomes 8 solely for the required Sun-blooded +4 HP. Provisional CR 1 replaces proposed CR 3 because preserving the fragile source HP matters more than fitting a target tier. Source side-sword maps to current Short sword; attack +4 becomes DEX 3+PB 2=+5. Fire resistance 15 becomes resistance; cold vulnerability retained. Source at-will Heat Metal omitted, source 3/day burning-hands/fire-breath language consolidated into 2/day bounded 6d8 breath; heat aura flat 1 replaces per-HD fatigue/exhaustion scaling. Source AC 17 retained with current equipment benefits explicitly separated.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific.",
+        "This NPC uses Strength instead of Dexterity for Longbow Overdraw damage, retaining Dexterity for accuracy. The global Overdraw wording is unresolved; this is a consistent explicit batch ruling, not a change to player equipment rules. Any Intelligence marksmanship damage is then added once."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:11",
+          "attachment_filename": "codex-clipboard-5a2d8889-27ad-4bfd-890f-248eb50c765f.png"
+        }
+      ],
+      "source_original_system": "D&D 3.5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Desert Elf Rider",
+      "source_system": "Legacy d20 source adapted to a six-score creature profile",
+      "source_ref": "image:13 / codex-clipboard-f09c42dc-655d-468b-b304-35861f496895.png",
+      "original_name": "Desert Elves",
+      "original_5e": {
+        "source_system": "D&D 3.5e ancestry reference",
+        "source_kind": "Ancestry-only rules",
+        "source_heat_endurance_bonus": 4,
+        "source_mount_skills_bonus": 2
+      },
+      "source_ability_scores": {
+        "status": "authored",
+        "scores": null,
+        "note": "No complete six-score monster array supplied. All final scores are authored NPC statistics, not reconstructed from printed modifiers."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "All six scores and monster numbers authored. Current marksmanship adds INT 1 once to ranged damage. Source racial ability shifts and elf sleep/low-light package replaced by current ancestry. No free horse or mounted combat benefits; no appropriate separate mount is assumed.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:13",
+          "attachment_filename": "codex-clipboard-f09c42dc-655d-468b-b304-35861f496895.png"
+        }
+      ],
+      "source_original_system": "D&D 3.5e ancestry reference"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Jungle Elf Ruinkeeper",
+      "source_system": "Legacy d20 source adapted to a six-score creature profile",
+      "source_ref": "image:14 / codex-clipboard-70ae95f4-98ba-4b96-af1c-03984831168e.png",
+      "original_name": "Jungle Elves",
+      "original_5e": {
+        "source_system": "D&D 3.5e ancestry reference",
+        "source_kind": "Ancestry-only rules",
+        "source_history_bonus": 2
+      },
+      "source_ability_scores": {
+        "status": "authored",
+        "scores": null,
+        "note": "No complete six-score monster array supplied. All final scores are authored NPC statistics, not reconstructed from printed modifiers."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "All NPC statistics authored. Source ancestry-only six-score modifiers do not supply a monster array. Canopy speed and ruin expertise authored; no anti-rapier taboo, universal secret-door detection or imported racial defenses.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:14",
+          "attachment_filename": "codex-clipboard-70ae95f4-98ba-4b96-af1c-03984831168e.png"
+        }
+      ],
+      "source_original_system": "D&D 3.5e ancestry reference"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Elven Severed Blade Dancer",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:15 / codex-clipboard-43e3681d-c54a-4a15-9704-dbcd6e28a0cd.png; image:15-replacement / codex-clipboard-19f272b2-fd06-4f94-ac8c-313a29296606.png",
+      "original_name": "Bladedancer, Elven Elite",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp_expression": "13d8+13",
+        "source_saves": "STR+3,DEX+6",
+        "source_skills": "Athletics+3,Acrobatics+6,History+6,Perception+5",
+        "source_attacks": "+6 Longsword1d8+4; Shortsword1d6+4; Shortbow1d6+4",
+        "source_traits": [
+          "Weapon Master",
+          "Weave Severance",
+          "Mobile"
+        ],
+        "source_variant": "Far Traveler, one d6 roll per century in original",
+        "printed_hp": 71,
+        "printed_ac": 16,
+        "printed_cr": 4,
+        "printed_speed": "40 ft.",
+        "printed_ability_scores": {
+          "str": 12,
+          "dex": 18,
+          "con": 12,
+          "int": 18,
+          "wis": 16,
+          "cha": 11
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 12,
+          "dex": 18,
+          "con": 12,
+          "int": 18,
+          "wis": 16,
+          "cha": 11
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Readable replacement image 15-replacement supersedes original tiny image 15. Exact source array, 71 HP, AC 16 and 40-ft. movement retained. Printed HP expression 13d8+13 averages 71.5 and rounds down to the explicit 71; both are retained, with no numerical repair claimed. Current weapon names/ranges/dice, Reload and Swift used; no three un-reloaded bow shots. Personal Longsword finesse supplies source DEX-based +6 without changing the catalog weapon. Source universal Fey Ancestry and darkvision removed; actual Weave Severance retained. Far Traveler bounded tozero/one package, not per-century accumulation.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [
+        {
+          "source": "image:15-replacement",
+          "replaces": "image:15",
+          "attachment_filename": "codex-clipboard-19f272b2-fd06-4f94-ac8c-313a29296606.png",
+          "reason": "Readable complete replacement supplied by user."
+        }
+      ],
+      "source_references": [
+        {
+          "source": "image:15",
+          "attachment_filename": "codex-clipboard-43e3681d-c54a-4a15-9704-dbcd6e28a0cd.png"
+        },
+        {
+          "source": "image:15-replacement",
+          "attachment_filename": "codex-clipboard-19f272b2-fd06-4f94-ac8c-313a29296606.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Woodland Elf Nurturer",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:16 / codex-clipboard-097bde34-3984-417e-a487-e25b056fe34e.png",
+      "original_name": "Wood Elf Nurturer",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp": 97,
+        "printed_ac": 13,
+        "printed_cr": 3,
+        "printed_speed": "30 ft., climb30 ft.",
+        "printed_ability_scores": {
+          "str": 14,
+          "dex": 16,
+          "con": 16,
+          "int": 16,
+          "wis": 15,
+          "cha": 12
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 14,
+          "dex": 16,
+          "con": 16,
+          "int": 16,
+          "wis": 15,
+          "cha": 12
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves source array and 97 HP (13d8+39). Printed CHA 12 has incorrect +0 modifier; current CHA +1 used without changing score, and selected Fae-blooded +2 is included in final 12. Walk becomes 35; climb 30 retained as local training. Removes imported Fey Ancestry/darkvision 120. Livewood bow becomes current Longbow, bramble strikes remain an explicit NPC natural/magical weapon. Entreat Nature remains limited by the ally’s one reaction. Blightbirth consumes corpse once, captwo, durationone day, command bonus action and supporting Thornbound Sapling replace uncapped permanent Vine Blights. Enrich the Soil limited 3/day; source raw HP loss becomes block-unavailable necrotic damage.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific.",
+        "This NPC uses Strength instead of Dexterity for Longbow Overdraw damage, retaining Dexterity for accuracy. The global Overdraw wording is unresolved; this is a consistent explicit batch ruling, not a change to player equipment rules. Any Intelligence marksmanship damage is then added once.",
+        "Entreat Nature does not bypass a summoned creature or mount's normal controller-command cost; that cost must already be paid for the round."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:16",
+          "attachment_filename": "codex-clipboard-097bde34-3984-417e-a487-e25b056fe34e.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Elven Grove Sage",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:20 / codex-clipboard-da3f5f62-5fdb-46f0-8c41-151027ef3b03.png",
+      "original_name": "Delphirus Sagewood",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_spellcasting": "9th-level spellcaster, Intelligence; DC14,+6",
+        "printed_sight": "darkvision60 ft.,truesight30 ft.",
+        "visible_creator_credit": "Homebrew Design by /u/Phylea; Art from Might & Magic X: Legacy; creation tool The Homebrewery",
+        "printed_hp": 40,
+        "printed_ac": "11;16 with barkskin",
+        "printed_cr": 6,
+        "printed_speed": "35 ft.",
+        "printed_ability_scores": {
+          "str": 9,
+          "dex": 14,
+          "con": 10,
+          "int": 13,
+          "wis": 17,
+          "cha": 12
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 9,
+          "dex": 14,
+          "con": 10,
+          "int": 13,
+          "wis": 17,
+          "cha": 12
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves source 40 HP (9d8), all six scores, 35-ft. movement and fixed AC 11/16 despite source AC 11 not matching DEX 14. Source truesight 30 is retained explicitly as personal initiation; normal darkvision/Fey Ancestry replaced by Moon-blooded. Source text says Intelligence spellcasting but gives DC 14/+6 compatible with WIS 17+PB 3; current self-contained nature powers explicitly use Wisdom. Imported 9 th-level list replaced with bounded nature abilities; giant-owl bond is not summoning. Source staff die 1d6/1d8 becomes current Quarterstaff 1d3; personal Verdant Staff adds its own damage. Creator credit u/Phylea; art credit Might & Magic X: Legacy.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:20",
+          "attachment_filename": "codex-clipboard-da3f5f62-5fdb-46f0-8c41-151027ef3b03.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Woodland Elf Thornfletcher",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:21 / codex-clipboard-3794a6f7-e78b-41b7-b6c1-212ccdc57e28.png",
+      "original_name": "Wood Elf Thornfletcher",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "source_bow": "Lorekeeper Greatbow,+7,80/320,2d8+4",
+        "source_preparation": "Grow Arrow can replace attacks;next shot within1 minute;source did not supply stock cap",
+        "source_reaction": "Slipshot moves10 ft.and fires when a creature ends movement within5 ft.",
+        "printed_hp": 120,
+        "printed_ac": 15,
+        "printed_cr": 5,
+        "printed_speed": "30 ft.,climb30 ft.",
+        "printed_ability_scores": {
+          "str": 17,
+          "dex": 19,
+          "con": 16,
+          "int": 13,
+          "wis": 16,
+          "cha": 12
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 17,
+          "dex": 19,
+          "con": 16,
+          "int": 13,
+          "wis": 16,
+          "cha": 12
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves six scores and 120 HP (16d8+48). Source Ironleaf fixed AC 15 retained with explicit current armor equivalent. Source Lorekeeper Greatbow 2d8 becomes current Great-bow 2d6; current Reload III and very inaccurate replace an impossible two-shots-every-action routine. Marksmanship INT 1 added once to ranged damage. Grow Arrow becomes finite prepared stock, one rider per arrow, no stacking; Alarm Pheromone becomes bounded guidance to willing allies rather than compelled arbitrary hostility. Snared has action escape and finite duration.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:21",
+          "attachment_filename": "codex-clipboard-3794a6f7-e78b-41b7-b6c1-212ccdc57e28.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Woodland Elf Owlbound",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:21 / codex-clipboard-3794a6f7-e78b-41b7-b6c1-212ccdc57e28.png",
+      "original_name": "Wood Elf Owlbonded",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp": 120,
+        "printed_ac": 17,
+        "printed_cr": 6,
+        "printed_speed": "30 ft.,climb30 ft.",
+        "printed_ability_scores": {
+          "str": 18,
+          "dex": 19,
+          "con": 16,
+          "int": 13,
+          "wis": 16,
+          "cha": 12
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 18,
+          "dex": 19,
+          "con": 16,
+          "int": 13,
+          "wis": 16,
+          "cha": 12
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves array, 120 HP and fixed AC 17; STR 18 already includes the selected ancestry’s +1, not increased to 19. Source inaccurate +5 weapons become +7 from fixed ability 4+PB 3. Source 3d6+4 lacquered blade becomes current Longsword 1d8+4 with explicit 2d6 NPC lacquer; livewood 2d8+4 bow becomes current Longbow with Overdraw. Sky-drop damage is capped and requires an unblocked strike, using actual Giant Riding Owl, no personal flight. Source unrestricted smaller-target advantage narrowed to once per turn while mounted. Canopy’s Shroud supplies range and ordinary Hide requirements.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific.",
+        "This NPC uses Strength instead of Dexterity for Longbow Overdraw damage, retaining Dexterity for accuracy. The global Overdraw wording is unresolved; this is a consistent explicit batch ruling, not a change to player equipment rules. Any Intelligence marksmanship damage is then added once."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:21",
+          "attachment_filename": "codex-clipboard-3794a6f7-e78b-41b7-b6c1-212ccdc57e28.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Sun Elf Outrider",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:22 / codex-clipboard-b782d47c-79ab-4f86-935d-cc0d5a9c943c.png",
+      "original_name": "Sun Elf Outrider",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp_expression": "3d8+6",
+        "source_melee": "Storied Cullblade group attack,+6,flat7 slashing,+2vsfey",
+        "source_ranged": "New Sun’s Glory group attack,+5,range30,flat6radiant",
+        "printed_hp": 19,
+        "printed_ac": 16,
+        "printed_cr": "M6(460XP)",
+        "printed_speed": "30 ft.,climb30 ft.",
+        "printed_ability_scores": {
+          "str": 10,
+          "dex": 16,
+          "con": 14,
+          "int": 14,
+          "wis": 13,
+          "cha": 15
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 10,
+          "dex": 16,
+          "con": 14,
+          "int": 14,
+          "wis": 13,
+          "cha": 15
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "All six scores retained; source HP 19+Sun-blooded 4=23. Source M 6 minion/group rules removed in favor of a normal single creature; group-attacks become individual attacks. No automatic bonus against fae or blanket racial immunity. Walking 35 follows current ancestry despite heavy equipment; retained mobile training is a fixed NPC movement exception. Local climb 30 retained. Source AC 16 retained despite current chain arithmetic.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:22",
+          "attachment_filename": "codex-clipboard-b782d47c-79ab-4f86-935d-cc0d5a9c943c.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Sun Elf Loremaster",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:22 / codex-clipboard-b782d47c-79ab-4f86-935d-cc0d5a9c943c.png",
+      "original_name": "Sun Elf Loremaster",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp_expression": "22d8+66",
+        "source_memory_torrent": "+7,range60,3d10psychic,DC15Int,BlindedandDeafened",
+        "source_echoes": "Five spectral Sun Elf Outriders;Recharge5–6,concentration",
+        "source_refuge": "Consign to Myth,stableharmlessdemiplane;actionDC15CHAreturn",
+        "printed_hp": 165,
+        "printed_ac": 16,
+        "printed_cr": 8,
+        "printed_speed": "30 ft.,climb30 ft.",
+        "printed_ability_scores": {
+          "str": 12,
+          "dex": 17,
+          "con": 16,
+          "int": 18,
+          "wis": 14,
+          "cha": 14
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 12,
+          "dex": 17,
+          "con": 16,
+          "int": 18,
+          "wis": 14,
+          "cha": 14
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves source six scores and 165 HP, then adds Sun-blooded 4 for 169. Source 22d8+66 archived. Fixed AC 16, sourceclimb 30 retained; ordinary walking 35 is a trained fixed NPC exception to equipment Slow. Source Branchgold 1d6 becomes current Quarterstaff 1d3 with explicit intelligence enchantment. Keeper’s blanket 19–20 critical aura against non-elves and Corellon sunlight advantage removed; no compulsory deity. Memory Torrent uses actual unblocked strike before its save. Echoes one/day, concentration, maxfive, current Sun Elf Outriders, no mounts/equipment. Refuge timed/willing only, returns at expiry; no helpless-target ability-save loop.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:22",
+          "attachment_filename": "codex-clipboard-b782d47c-79ab-4f86-935d-cc0d5a9c943c.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Blue Elf Spellcatcher",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "image:27 / codex-clipboard-f955871f-0ccc-416f-b8bf-72b9dc848b34.png",
+      "original_name": "Blue Elf",
+      "original_5e": {
+        "source_system": "D&D 5e homebrew",
+        "printed_hp_expression": "16d6+64",
+        "source_reflection_uses_per_day": 5,
+        "source_reflection": "Charisma savevs casterDC;reflectatcasterusingDC18/attack+10;couldincludeadditionaleffectssource",
+        "visible_creator_credit": "BoltNine Homebrew;Statblock Source:u/FallenWyvern;ImageSource:JaceBelerenbyAleksiBriclot",
+        "printed_hp": 120,
+        "printed_ac": "13;16withmagearmor",
+        "printed_cr": 13,
+        "printed_speed": "30 ft.",
+        "printed_ability_scores": {
+          "str": 10,
+          "dex": 16,
+          "con": 18,
+          "int": 14,
+          "wis": 12,
+          "cha": 20
+        }
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "scores": {
+          "str": 10,
+          "dex": 16,
+          "con": 18,
+          "int": 14,
+          "wis": 12,
+          "cha": 20
+        },
+        "note": "Printed final six-score array retained; racial ability bonuses are not added again."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "Preserves source array, 120 HP (16d6+64)and AC 13. Source walk 30 becomescurrent 35. Source 10 th-level sorcerer list is replaced by bounded self-contained NPC powers; no free arbitrary casting. Reflect Spell 5/day retained as finite pool but changed from Charisma save to trained Arcana check per approved design, eligibleone-targetspells only, 60-ft. castingvisibility/15-ft. protection, validroute, declared DC 18/attack +10 andnonreflectionmarker. Beneficial, self-only, areaandmulti-targetspells excluded. Source Staff +3 becomes current PB 5+STR 0=+5, current Quarterstaff 1d3. Source Fey Ancestry omitted; Heavy Soul supplies actual school saves. Creator Bolt Nine Homebrew, statblocksource /u/Fallen Wyvern, image source Jace Beleren by Aleksi Briclot.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:27",
+          "attachment_filename": "codex-clipboard-f955871f-0ccc-416f-b8bf-72b9dc848b34.png"
+        }
+      ],
+      "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Swamp Elf Charmwright",
+      "source_system": "Six-score authored NPC profile from ancestry concepts",
+      "source_ref": "image:32 / codex-clipboard-d17dbe45-1100-4676-b424-6ccc60846209.png",
+      "original_name": "Swamp Elf",
+      "original_5e": {
+        "source_system": "D&D 5e ancestry homebrew",
+        "source_kind": "Ancestry-only rules",
+        "source_ability_modifier": "Charisma+1",
+        "source_features": [
+          "onecommonmagicitemofchoiceatDMdiscretion",
+          "advantageonsavesagainstdisease"
+        ]
+      },
+      "source_ability_scores": {
+        "status": "authored",
+        "scores": null,
+        "note": "No complete six-score monster array supplied. All final scores are authored NPC statistics, not reconstructed from printed modifiers."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, resources, action costs, durations, recovery, equipment and source gaps completed for this NPC."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; source CR retained separately."
+      },
+      "conversion_notes": [
+        "All six scores and monster numbers are authored; source has no complete monster array. Selected Attuned Formfullyimplemented; source CHA +1 subracebonustreatsassourceflavor, notasecondfreeancestrytrait. One explicit minor daily charm replaces a random permanent magic item grant; no new player item/spell added. Disease save advantage is distinct from poison immunity.",
+        "Uses the existing Varis elf ancestry, exactly one selected elven trait, and an authored finite rest-die pool; no universal D&D Fey Ancestry, sleep immunity, Trance or darkvision is imported. Source class and local magical powers remain NPC-specific."
+      ],
+      "replacement_sources": [],
+      "source_references": [
+        {
+          "source": "image:32",
+          "attachment_filename": "codex-clipboard-d17dbe45-1100-4676-b424-6ccc60846209.png"
+        }
+      ],
+      "source_original_system": "D&D 5e ancestry homebrew"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Scrapwork Elf",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 5 / codex-clipboard-dd06501b-acf7-43f8-9aff-cf88116dcfc7.png",
+      "original_name": "Machine Elf",
+      "original_5e": {
+        "printed_name": "Machine Elf",
+        "printed_cr": "1/4",
+        "printed_ac": 15,
+        "printed_hp": 5,
+        "printed_speed": "35 ft.",
+        "printed_ability_scores": {
+          "str": "10",
+          "dex": "18",
+          "con": "12",
+          "int": "11",
+          "wis": "13",
+          "cha": "12"
+        },
+        "printed_hp_expression": "1d8 + 1",
+        "printed_arm_blades": "+4 to hit, 1d6 + 4 piercing"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "10",
+          "dex": "18",
+          "con": "12",
+          "int": "11",
+          "wis": "13",
+          "cha": "12"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Arm-blade accuracy repaired from printed +4 to Dexterity +4 and PB +2 = +6. The printed 5 HP is retained. Construct identity excludes Tracing and all elf racial traits."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 5,
+        "attachment": "codex-clipboard-dd06501b-acf7-43f8-9aff-cf88116dcfc7.png"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Stormcrowned Sky Titan",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 17 / codex-clipboard-fd2d0ef2-7381-4b93-9d70-bb4925f79626.png / Giant Bird Creature by draken40",
+      "original_name": "Zyz, Scourge of the Skies",
+      "original_5e": {
+        "printed_name": "Zyz, Scourge of the Skies",
+        "printed_cr": "30",
+        "printed_ac": 22,
+        "printed_hp": "700 (40d20 + 280)",
+        "printed_speed": "30 ft., fly 90 ft.",
+        "printed_ability_scores": {
+          "str": "22",
+          "dex": "30",
+          "con": "24",
+          "int": "16",
+          "wis": "20",
+          "cha": "26"
+        },
+        "printed_size_type": "Colossal beast",
+        "printed_con_save": 18,
+        "printed_attacks": {
+          "claw": "+19; reach 10 ft.; 4d12 + 10 slashing; grapple escape DC 20",
+          "beak": "+19; reach 10 ft.; 4d12 + 10 piercing",
+          "wing": "+19; reach 20 ft.; 2d12 + 6 bludgeoning"
+        },
+        "printed_torrential_winds": "DC 20 Strength, 50 ft. directional effect, 2d12 bludgeoning and prone, half on success",
+        "printed_sonic_shout": "1/day; 10d12 thunder; 10-ft creatures automatically damaged; 100-ft Dexterity DC 20 half/prone",
+        "printed_legendary_resistance": 3,
+        "printed_legendary_budget": 3
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "22",
+          "dex": "30",
+          "con": "24",
+          "int": "16",
+          "wis": "20",
+          "cha": "26"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Supported Gargantuan size replaces Colossal; authored occupied space is 40 ft. square. Dexterity-based claws/beak and Strength-based wings reproduce printed modifiers. Wing accuracy is repaired from +19 to +15 (STR +6 + PB 9); CON save +18 is repaired to +16.",
+        "The source CR 30 is retained only as a provisional exceptional-encounter rating. Automatic near-field sonic damage is replaced by one consistent save-based radius. Directional winds receive an explicit cone and action cost."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 17,
+        "attachment": "codex-clipboard-fd2d0ef2-7381-4b93-9d70-bb4925f79626.png",
+        "visible_credit": "Giant Bird Creature by draken40"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Pale Elf Bloodfeeder",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 18 / codex-clipboard-f217f7f9-8a0a-47c8-b7cc-002ddad733da.png / Artist: Jerad S Marantz",
+      "original_name": "Sekdraka",
+      "original_5e": {
+        "printed_name": "Sekdraka",
+        "printed_cr": "5",
+        "printed_ac": 16,
+        "printed_hp": 97,
+        "printed_speed": "40 ft.",
+        "printed_ability_scores": {
+          "str": "17",
+          "dex": "13",
+          "con": "14",
+          "int": "12",
+          "wis": "10",
+          "cha": "8"
+        },
+        "printed_hp_expression": "10d8 + 20",
+        "printed_claw": "+6, 4d4 + 3; printed average 12",
+        "printed_bite": "+6, 5d4 + 3; printed average 14; recharge 5–6; heals damage dealt",
+        "printed_visage": "Wisdom DC 18, frightened 1 minute; repeat save each round; immunity 24 hours after success/expiry",
+        "printed_blood_reaction": "Blood of Fradrik, 2d10 necrotic after melee hit"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "17",
+          "dex": "13",
+          "con": "14",
+          "int": "12",
+          "wis": "10",
+          "cha": "8"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Preserves explicit 97 HP; printed 10d8 + 20 averages 65 and is not retained as a repaired/sourced HP expression. Damage dice are retained rather than the mismatched printed averages.",
+        "Horrifying Visage uses the current Afraid condition. The death-survival feature is an explicit Constitution save before falling, not a standard-5e death-save subsystem. Bite healing is limited to actual living-enemy HP lost and missing HP; retaliation cannot loop."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 18,
+        "attachment": "codex-clipboard-f217f7f9-8a0a-47c8-b7cc-002ddad733da.png",
+        "visible_credit": "Artist: Jerad S Marantz"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Thornback Land Titan",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 19 / codex-clipboard-f1680295-402d-4aae-b11e-b0bdf7b3c2f0.png / TheArenaGuy; art credit Wizards of the Coast",
+      "original_name": "Onak",
+      "original_5e": {
+        "printed_name": "Onak",
+        "printed_cr": "13",
+        "printed_ac": 18,
+        "printed_hp": "247 (15d20 + 90)",
+        "printed_speed": "80 ft.",
+        "printed_ability_scores": {
+          "str": "25",
+          "dex": "9",
+          "con": "22",
+          "int": "5",
+          "wis": "16",
+          "cha": "11"
+        },
+        "printed_condition_immunities": [
+          "blinded",
+          "exhaustion",
+          "frightened",
+          "petrified",
+          "poisoned"
+        ],
+        "printed_regeneration": "10 HP at turn start; suppressed next turn by magical fire; dies at turn-start zero only if no regeneration",
+        "printed_temporal_lapse": "charmed, deafened, paralyzed, stunned delayed until end of next turn; end-turn saves before onset"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "25",
+          "dex": "9",
+          "con": "22",
+          "int": "5",
+          "wis": "16",
+          "cha": "11"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Preserves Gargantuan size, six scores, HP, speed and attack dice. Occupied space (30-ft. square) is an authored encounter footprint.",
+        "The unavailable source petrified condition immunity is omitted rather than inventing a global condition. Temporal Lapse is limited to one delayed application at a time, never extends duration and never restarts from reapplication. Regeneration is also suppressed while Burning, making its documented fire counterplay operational.",
+        "Magical fire suppresses the next regeneration check regardless of whose turn dealt it, preserving the source counterplay; the suppression clears only after that check is skipped."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 19,
+        "attachment": "codex-clipboard-f1680295-402d-4aae-b11e-b0bdf7b3c2f0.png",
+        "visible_credit": "TheArenaGuy; art credit Wizards of the Coast"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Orc Butcher",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 23 / codex-clipboard-a8fdeaa7-5c6c-46eb-a461-d9e201237f60.png / PATREON | HOMEBREWINN",
+      "original_name": "Orc Butcher",
+      "original_5e": {
+        "printed_name": "Orc Butcher",
+        "printed_cr": "8",
+        "printed_ac": 15,
+        "printed_hp": "171 (18d8 + 90)",
+        "printed_speed": "30 ft.",
+        "printed_ability_scores": {
+          "str": "20",
+          "dex": "10",
+          "con": "20",
+          "int": "7",
+          "wis": "15",
+          "cha": "10"
+        },
+        "printed_passive_perception": 12,
+        "printed_cleaver": "+8, 2d8 + 5 slashing",
+        "printed_kitchen_knife": "+8, 1d4 + 5 piercing, throw 20/60",
+        "printed_hunger": "1d8 extra damage against smaller creatures",
+        "printed_legendary_budget": 3,
+        "printed_taste_test": "bite gives temporary HP equal to damage"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "20",
+          "dex": "10",
+          "con": "20",
+          "int": "7",
+          "wis": "15",
+          "cha": "10"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "The source cleaver becomes an extraordinary creature-specific War cleaver profile with 2d8 base damage instead of the ordinary 2d4, retaining Two-handed, Inaccurate and Unwieldy. This changes no player weapon. Setting it aside is required to free a grappling hand.",
+        "The current agile Dagger uses DEX +0: accuracy +3, damage 1d4, range 20/40, replacing the source knife's STR-based numbers. Perception passive repaired from 12 to 15. Hunger is restricted to once per turn; temporary HP uses actual enemy HP lost and cannot self-trigger."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 23,
+        "attachment": "codex-clipboard-a8fdeaa7-5c6c-46eb-a461-d9e201237f60.png",
+        "visible_credit": "PATREON | HOMEBREWINN"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Goblin Tyrant",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 24 / codex-clipboard-e5a61f7a-c167-4ce6-881b-78d7359f257b.png / The Dungeon Master's Book of Homebrew; illustration credits visible: \"Bugbar war\" by Vincent Proce",
+      "original_name": "Goblin King",
+      "original_5e": {
+        "printed_name": "Goblin King",
+        "printed_cr": "5",
+        "printed_ac": 16,
+        "printed_hp": "78 (12d8 + 24)",
+        "printed_speed": "30 ft.",
+        "printed_ability_scores": {
+          "str": "17",
+          "dex": "14",
+          "con": "15",
+          "int": "12",
+          "wis": "9",
+          "cha": "14"
+        },
+        "printed_armor": "breastplate",
+        "printed_javelin": "+6, 1d6 + 3 piercing, range 30/120",
+        "printed_sacrifice": "one Redirect Attack reaction every turn",
+        "printed_legendary_budget": 2
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "17",
+          "dex": "14",
+          "con": "15",
+          "int": "12",
+          "wis": "9",
+          "cha": "14"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Source AC 16 remains a fixed monster statistic; it differs from current Metal breastplate AC math. Actual armor Block 1 and Protection 2 apply, with STR +3 and PB +3 giving Block check +8.",
+        "Current javelin uses 1d4 and range 30/60. Source extra-reaction-per-turn Sacrifice is replaced by the normal one-reaction budget and a willing ally's reaction. Legendary commands also consume the ally's normal reaction."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 24,
+        "attachment": "codex-clipboard-e5a61f7a-c167-4ce6-881b-78d7359f257b.png",
+        "visible_credit": "The Dungeon Master's Book of Homebrew; illustration credits visible: \"Bugbar war\" by Vincent Proce"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Graveyard Golem",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 25 / codex-clipboard-d9adbbe4-6057-4560-8c83-e1b0bd0197f3.png / Creature design u/Javier10092003; artwork Edward Delandre",
+      "original_name": "Graveyard Golem",
+      "original_5e": {
+        "printed_name": "Graveyard Golem",
+        "printed_cr": "8",
+        "printed_ac": 17,
+        "printed_hp": 167,
+        "printed_speed": "15 ft.",
+        "printed_ability_scores": {
+          "str": "23",
+          "dex": "8",
+          "con": "18",
+          "int": "6",
+          "wis": "11",
+          "cha": "5"
+        },
+        "printed_hp_expression": "15d10 + 83",
+        "printed_saves": "STR +10, CON +8",
+        "printed_nature": 4,
+        "printed_attacks": "+10; shovel 2d6 + 6, backhand 1d6 + 6",
+        "printed_camouflage": "1 hour to rebury outside combat; emergence action; CON DC 18 prone within 5 ft.; immediate subsequent attacks advantaged"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "23",
+          "dex": "8",
+          "con": "18",
+          "int": "6",
+          "wis": "11",
+          "cha": "5"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Preserves explicit 167 HP. Printed 15d10 + 83 has an inconsistent average and CON contribution; no repaired expression is falsely sourced. CR 8 PB +3 repairs attack/saves/Nature from the printed PB +4 calculations.",
+        "Burial setup cannot be repeated in combat; revealing shock costs an action and grants only the next-turn attack window. Petrified immunity is omitted because no such current named condition exists. Backhand forced movement uses a bounded Strength save and legal spaces."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 25,
+        "attachment": "codex-clipboard-d9adbbe4-6057-4560-8c83-e1b0bd0197f3.png",
+        "visible_credit": "Creature design u/Javier10092003; artwork Edward Delandre"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Storm Ginasi Druid",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 26 / codex-clipboard-6306270f-14c9-4d43-9a58-64581ca839b6.png / TheDungeonGeek.net / Christopher Ginn; #creatuary2024; art includes generative prompting",
+      "original_name": "Storm Druid",
+      "original_5e": {
+        "printed_name": "Storm Druid",
+        "printed_cr": "7",
+        "printed_ac": 15,
+        "printed_hp": "65 (10d8 + 20)",
+        "printed_speed": "30 ft., fly 30 ft. (hover)",
+        "printed_ability_scores": {
+          "str": "10",
+          "dex": "18",
+          "con": "14",
+          "int": "12",
+          "wis": "18",
+          "cha": "11"
+        },
+        "printed_type": "humanoid (Air Genasi)",
+        "printed_resistances": [
+          "lightning",
+          "thunder"
+        ],
+        "printed_sickle": "+7, 1d8 + 4 slashing plus 1d8 lightning",
+        "printed_spellcasting": "10th-level druid, WIS, DC 15, +7 spell attacks; cantrips and spell slots through 5th level",
+        "printed_legacy": "levitate once per long rest without material components",
+        "printed_storm_fury": "reaction on taking damage, attacker DEX DC 15, 3d6 lightning, half on success"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "10",
+          "dex": "18",
+          "con": "14",
+          "int": "12",
+          "wis": "18",
+          "cha": "11"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Uses actual current Ginasi ancestry: types humanoid and elemental, Elemental affinity lightning, Ginasi lineage Dual-elemental choosing sonic; one skill (Perception) and language (Primordial) training are included. No imported air-genasi Levitate racial grant, elf trait or Tracing.",
+        "Preserves source six scores, 65 HP, walking/flying speeds and fixed AC 15 despite current Leather armor producing different AC math. A creature-specific storm Sickle retains the source 1d8 slashing instead of ordinary Sickle 1d4; it keeps Agile, Light and Tool. Its extra 1d8 lightning is druidic, not Temple guardian ancestry.",
+        "Imported level-10 spell slots and foreign spell list are replaced by explicit finite druid abilities. Soaring Lift replaces the source long-rest Levitate and remains once per long rest. No new player spells or free optional spell upgrades."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 26,
+        "attachment": "codex-clipboard-6306270f-14c9-4d43-9a58-64581ca839b6.png",
+        "visible_credit": "TheDungeonGeek.net / Christopher Ginn; #creatuary2024; art includes generative prompting"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Storm Elemental",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 28 / codex-clipboard-0687d851-35be-4b2d-8ef0-796675f7dfb7.png / D&D Unleashed v1.0, The Elements and Beyond; Benevolent Evil (@EvilBenevolent); art Air Colossus by Kosa Zsolt",
+      "original_name": "Storm Elemental",
+      "original_5e": {
+        "printed_name": "Storm Elemental",
+        "printed_cr": "12",
+        "printed_ac": 16,
+        "printed_hp": "152 (16d12 + 48)",
+        "printed_speed": "0 ft., swim 60 ft., fly 60 ft. (hover)",
+        "printed_ability_scores": {
+          "str": "18",
+          "dex": "21",
+          "con": "17",
+          "int": "9",
+          "wis": "10",
+          "cha": "13"
+        },
+        "printed_dex_save": 10,
+        "printed_type": "Huge elemental (air/fire/water)",
+        "printed_condition_immunities": [
+          "exhaustion",
+          "grappled",
+          "paralyzed",
+          "petrified",
+          "poisoned",
+          "prone",
+          "restrained",
+          "unconscious"
+        ],
+        "printed_tempest_contact": "2d8 lightning for touching/metal melee hit, entering its space first time on a turn, and ending turn inside",
+        "printed_shock": "+9, reach 0 ft., 5d8 lightning; advantage vs metal armor",
+        "printed_slam": "+9, 2d8 + 5 bludgeoning plus 1d8 lightning plus 1d8 thunder"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "18",
+          "dex": "21",
+          "con": "17",
+          "int": "9",
+          "wis": "10",
+          "cha": "13"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "DEX save repaired from printed +10 to +9 (DEX +5 and PB +4). Natural attacks explicitly use DEX. Thunder becomes sonic. Petrified immunity omitted because that condition is absent; unconscious protection represented by Incapacitated immunity, a deliberate broader adaptation.",
+        "Tempest contact is limited to one application per target per turn, whichever trigger first occurs. A successfully Blocked metal-weapon strike does not trigger contact. Arc Lightning is bounded with recharge instead of the unlimited printed use. Forced movement respects legal spaces."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 28,
+        "attachment": "codex-clipboard-0687d851-35be-4b2d-8ef0-796675f7dfb7.png",
+        "visible_credit": "D&D Unleashed v1.0, The Elements and Beyond; Benevolent Evil (@EvilBenevolent); art Air Colossus by Kosa Zsolt"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Emberhorn Satyr",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 29 / codex-clipboard-ee8596d7-0bc3-45db-8d10-bfb2c1d0728d.png / Chapter 7: Bestiary of Azeroth, p.252; illustration Concepts of Warcraft: Furutopia",
+      "original_name": "Felsworn Satyr",
+      "original_5e": {
+        "printed_name": "Felsworn Satyr",
+        "printed_cr": "4",
+        "printed_ac": 15,
+        "printed_hp": "78 (12d8 + 24)",
+        "printed_speed": "30 ft.",
+        "printed_ability_scores": {
+          "str": "16",
+          "dex": "15",
+          "con": "14",
+          "int": "12",
+          "wis": "13",
+          "cha": "15"
+        },
+        "printed_type": "Medium fiend",
+        "printed_firebolt": "+4 ranged, 100 ft., 2d12 fire",
+        "printed_claw": "+5, 2d6 + 3 slashing plus 1d6 fire",
+        "printed_fireball": "1/day, CHA spellcasting, DC 12, no material components"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "16",
+          "dex": "15",
+          "con": "14",
+          "int": "12",
+          "wis": "13",
+          "cha": "15"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Warcraft names, cosmic factions and languages are genericized. Darkvision is a local fiend physiology, not an ordinary elf racial grant. The 1/day source Fireball is represented by a self-contained smaller Ember Burst; it is not an imported or newly authored player spell."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 29,
+        "attachment": "codex-clipboard-ee8596d7-0bc3-45db-8d10-bfb2c1d0728d.png",
+        "visible_credit": "Chapter 7: Bestiary of Azeroth, p.252; illustration Concepts of Warcraft: Furutopia"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Gloamknife Satyr",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 29 / codex-clipboard-ee8596d7-0bc3-45db-8d10-bfb2c1d0728d.png / Chapter 7: Bestiary of Azeroth, p.252; illustration Concepts of Warcraft: Furutopia",
+      "original_name": "Shadowstalker Satyr",
+      "original_5e": {
+        "printed_name": "Shadowstalker Satyr",
+        "printed_cr": "2",
+        "printed_ac": 15,
+        "printed_hp": "55 (10d8 + 10)",
+        "printed_speed": "30 ft.",
+        "printed_ability_scores": {
+          "str": "12",
+          "dex": "17",
+          "con": "13",
+          "int": "11",
+          "wis": "13",
+          "cha": "14"
+        },
+        "printed_fel_blade": "+5 melee 5 ft. or ranged 30 ft., 1d6 + 3 piercing plus 1d4 necrotic",
+        "printed_shadow_stealth": "bonus-action Hide in dim light or darkness"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "12",
+          "dex": "17",
+          "con": "13",
+          "int": "11",
+          "wis": "13",
+          "cha": "14"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "The physical blade follows current Short sword, including balanced, light, Swift and versatile damage. Ranged blade use becomes a specified innate projection using Dexterity rather than inventing a thrown Short sword weapon property. Warcraft cosmology/languages are genericized."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 29,
+        "attachment": "codex-clipboard-ee8596d7-0bc3-45db-8d10-bfb2c1d0728d.png",
+        "visible_credit": "Chapter 7: Bestiary of Azeroth, p.252; illustration Concepts of Warcraft: Furutopia"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Celestial Storm Dragon",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 30 / codex-clipboard-eac7abf6-277e-42e0-9488-71022b750faa.png / TheDungeonGeek.net / Christopher Ginn; #creatuary2024; art includes generative prompting",
+      "original_name": "Celestial Tempest Dragon",
+      "original_5e": {
+        "printed_name": "Celestial Tempest Dragon",
+        "printed_cr": "16",
+        "printed_ac": 20,
+        "printed_hp": "287 (23d12 + 138)",
+        "printed_speed": "40 ft., climb 40 ft., fly 80 ft., swim 40 ft.",
+        "printed_ability_scores": {
+          "str": "20",
+          "dex": "14",
+          "con": "22",
+          "int": "16",
+          "wis": "18",
+          "cha": "20"
+        },
+        "printed_storm_form": "enter another creature's space first time per turn: 1d8 fire + 1d8 lightning + 1d8 thunder, STR DC 18 prone",
+        "printed_breath": "recharge 5–6, 90-ft. line 10-ft. wide; DC 18 DEX; 6d6 each lightning/thunder/fire; deafened 1 minute; concentration check at disadvantage",
+        "printed_legendary_resistance": 3
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "20",
+          "dex": "14",
+          "con": "22",
+          "int": "16",
+          "wis": "18",
+          "cha": "20"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "All six scores, movement, explicit HP, natural attacks and source CR 16 retained. Thunder becomes sonic. Legendary Resistance is finite; the source has no legendary-action options, and none are invented.",
+        "Storm passage is once per target per turn with legal paths. Breath's undefined concentration check receives an explicit Constitution save and current Confused outcome; Deafened receives end-turn recovery."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 30,
+        "attachment": "codex-clipboard-eac7abf6-277e-42e0-9488-71022b750faa.png",
+        "visible_credit": "TheDungeonGeek.net / Christopher Ginn; #creatuary2024; art includes generative prompting"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Half-Elf Vigilant Monk",
+      "source_system": "Six-score authored NPC profile from card inspiration",
+      "source_ref": "User-supplied image 31 / codex-clipboard-1bd77eba-e689-4035-8321-7beea74b1124.png / Magic: The Gathering, Adventures in the Forgotten Realms, 010/281 C, 2021 Wizards of the Coast; artist Zoltan Boros",
+      "original_name": "Half-Elf Monk",
+      "original_5e": {
+        "card_title": "Half-Elf Monk",
+        "card_type": "Creature — Human Elf Monk",
+        "card_keywords": [
+          "Vigilance",
+          "Stunning Strike"
+        ],
+        "card_power_toughness": "1/4",
+        "card_mana": "3W",
+        "card_ability_cost": "1W and tap; tap target creature",
+        "dnd_statistics_supplied": false
+      },
+      "source_ability_scores": {
+        "method": "Authored complete NPC statistics from the card's visual and role inspiration; no source D&D scores or score modifiers exist.",
+        "scores": {
+          "str": "12",
+          "dex": "18",
+          "con": "14",
+          "int": "11",
+          "wis": "16",
+          "cha": "10"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Entire playable numerical profile and operational abilities authored for this batch."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Entire D&D statblock is authored. Card mana, tap and 1/4 are archived card data only, not CR, HP, ability scores or spell points.",
+        "Uses current Half-elf humanoid ancestry, Talented d3/d4/d6, Perception expertise, calligrapher tool training and Elvish language. Final array includes ancestry INT +1 and DEX +2. No Tracing, full elf trait, fae type or racial darkvision.",
+        "The 40-ft. walking speed is authored monk training over the Half-elf 30-ft. base. Discipline is a finite NPC pool, not imported player class progression.",
+        "Uses actual current monk Flow (WIS to Block and 2 Block at combat start), not standard-5e Wisdom-to-AC. AC 14 is unarmored 10 + DEX; rested Block 4, combat-start grant 2, Block check +7."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        },
+        {
+          "name": "Current Half-elf ancestry and monk Flow",
+          "description": "data/races.yml:749; data/classes/monk/base.yaml:144"
+        }
+      ],
+      "source_references": {
+        "image": 31,
+        "attachment": "codex-clipboard-1bd77eba-e689-4035-8321-7beea74b1124.png",
+        "visible_credit": "Magic: The Gathering, Adventures in the Forgotten Realms, 010/281 C, 2021 Wizards of the Coast; artist Zoltan Boros"
+      },
+      "source_original_system": "Magic: The Gathering card"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Elder Grove Shepherd",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 33 / codex-clipboard-ee3052dd-c494-428b-9639-8b4727bdd76b.png / D&D Unleashed v1.0, The Elements and Beyond; Chapter 3 The Dungeon Master's Chest, p.212; fanmade homebrew",
+      "original_name": "Elder Treant",
+      "original_5e": {
+        "printed_name": "Elder Treant",
+        "printed_cr": "17",
+        "printed_ac": 17,
+        "printed_hp": "264 (16d20 + 96)",
+        "printed_speed": "40 ft.",
+        "printed_ability_scores": {
+          "str": "26",
+          "dex": "6",
+          "con": "23",
+          "int": "15",
+          "wis": "23",
+          "cha": "14"
+        },
+        "printed_spellcasting": "15th-level druid, WIS DC 20, +12 attack; spell slots through 8th; imports/new spells in list",
+        "printed_animate_trees": "3/day, one or two trees within 60 ft., treant-like stats with INT/CHA 1, up to one day, two active maximum, 120-ft separation limit",
+        "printed_legendary_budget": 3,
+        "printed_heal_flora_fauna": "15 HP to beast or plant within 60 ft.; extinguish fire on a plant"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "26",
+          "dex": "6",
+          "con": "23",
+          "int": "15",
+          "wis": "23",
+          "cha": "14"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Printed six-score array, HP, AC, movement and main attacks retained. Imported level-15 druid list is replaced by finite self-contained nature powers with no added player spells. Elder's Presence communicates rather than granting an unseen spell.",
+        "Tree animation uses exact Awakened Grove Tree support, maximum two, concentration 1 minute, command bonus action and 120-ft leash instead of source day-long free attackers. Three uses remain daily. Legendary healing has a finite 90-HP daily reserve, preventing unlimited between-turn healing."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 33,
+        "attachment": "codex-clipboard-ee3052dd-c494-428b-9639-8b4727bdd76b.png",
+        "visible_credit": "D&D Unleashed v1.0, The Elements and Beyond; Chapter 3 The Dungeon Master's Chest, p.212; fanmade homebrew"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Spellward Grove Sentinel",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 34 / codex-clipboard-ea264ab8-5bec-421d-bcd3-91abefaa39bc.png / PATREON | MONKEYDM; art Zack Stella",
+      "original_name": "Forest Guardian",
+      "original_5e": {
+        "printed_name": "Forest Guardian",
+        "printed_cr": "8",
+        "printed_ac": 14,
+        "printed_hp": "136 (13d12 + 52)",
+        "printed_speed": "20 ft.",
+        "printed_ability_scores": {
+          "str": "26",
+          "dex": "10",
+          "con": "18",
+          "int": "2",
+          "wis": "15",
+          "cha": "11"
+        },
+        "printed_guardians_protection": "magical fire reflected, automatic failed saves against fire; magical acid heals half incoming damage and excess becomes up to 20 temporary HP, automatic failed acid saves; magical radiant calls CON DC 18 or blinded until end next turn",
+        "printed_guardians_reach": "opportunity attack even after Disengage within 15 ft.; hit sets speed zero until end next turn",
+        "printed_multiattack": "three Sharp Tree attacks, +11, 3d8 + 8 slashing",
+        "printed_razor_leaves": "recharge 5–6, 15-ft. radius, DEX DC 16, 8d4 slashing half on success"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "26",
+          "dex": "10",
+          "con": "18",
+          "int": "2",
+          "wis": "15",
+          "cha": "11"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "This new plant profile is named Spellward Grove Sentinel so the existing CR 4 elemental Forest Guardian is preserved.",
+        "Source fire response is bounded to one normal reaction, direct identifiable spell source within 120 ft., and damage actually prevented capped at 40. Reflection cannot itself reflect or retaliate. Environmental fire remains normal damage. Acid conversion gains explicit per-trigger healing and temporary-HP caps, without stacking. Magical radiant triggers brief current Blinded with fixed expiry. Guardian's Reach requires an unblocked strike for its rider."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 34,
+        "attachment": "codex-clipboard-ea264ab8-5bec-421d-bcd3-91abefaa39bc.png",
+        "visible_credit": "PATREON | MONKEYDM; art Zack Stella"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Horror Hare",
+      "source_system": "Six-score creature profile conversion",
+      "source_ref": "User-supplied image 35 / codex-clipboard-b15e6811-ab6b-4535-a3c9-e36386d420d5.png / Trove of Lore, Creatures p.12; illustration credit visible on supplied page",
+      "original_name": "Horror Hare",
+      "original_5e": {
+        "printed_name": "Horror Hare",
+        "printed_cr": "3",
+        "printed_ac": 14,
+        "printed_hp": 45,
+        "printed_speed": "60 ft.",
+        "printed_ability_scores": {
+          "str": "14",
+          "dex": "18",
+          "con": "13",
+          "int": "4",
+          "wis": "13",
+          "cha": "6"
+        },
+        "printed_hp_expression": "9d10 + 7",
+        "printed_dex_save": 8,
+        "printed_longjump": "straight leap up to speed; after 20-ft. leap claw hit, STR DC 12 prone",
+        "printed_shriek": "recharge 5–6, 30-ft. cone, CON DC 13, 5d4 thunder plus 1-minute custom disorientation; action WIS (Perception) DC 13 recovery",
+        "printed_thump": "bonus action, all standing creatures within 30 ft., DEX DC 12 prone"
+      },
+      "source_ability_scores": {
+        "method": "All six final numerical scores are printed in the supplied image and preserved; no racial bonuses added again.",
+        "scores": {
+          "str": "14",
+          "dex": "18",
+          "con": "13",
+          "int": "4",
+          "wis": "13",
+          "cha": "6"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Current Block, action costs, recovery, resource limits and counterplay."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "Preserves explicit 45 HP rather than claiming printed 9d10 + 7 (average 56) is consistent. DEX save repaired from +8 to +6 (DEX +4 + PB +2). Natural attacks use Dexterity.",
+        "Thunder becomes sonic. The source's custom disorientation is replaced by current Disoriented and Deafened with fixed duration, repeat save and an active recovery action. Ground thump targets creatures sharing its ground surface, respecting legal spaces."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "image": 35,
+        "attachment": "codex-clipboard-b15e6811-ab6b-4535-a3c9-e36386d420d5.png",
+        "visible_credit": "Trove of Lore, Creatures p.12; illustration credit visible on supplied page"
+      },
+      "source_original_system": "User-supplied 5e homebrew statblock"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Giant Riding Owl",
+      "source_system": "Six-score authored supporting creature",
+      "source_ref": "Authored supporting profile",
+      "original_name": "Authored Giant Riding Owl",
+      "original_5e": {
+        "dnd_statistics_supplied": false
+      },
+      "source_ability_scores": {
+        "method": "Authored complete supporting monster statistics; these are deliberate NPC scores, not reconstruction from source modifiers.",
+        "scores": {
+          "str": "16",
+          "dex": "15",
+          "con": "14",
+          "int": "8",
+          "wis": "15",
+          "cha": "10"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Entire playable numerical profile and operational abilities authored for this batch."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "All statistics are authored supporting content, independent of any unsupplied standard giant owl statblock. Its controlled mount action economy is explicit and requires one rider bonus action for an attack."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "authored_supporting_profile": true
+      },
+      "source_original_system": "Authored Varis supporting monster"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Thornbound Sapling",
+      "source_system": "Six-score authored supporting creature",
+      "source_ref": "Authored supporting profile",
+      "original_name": "Authored Thornbound Sapling",
+      "original_5e": {
+        "dnd_statistics_supplied": false
+      },
+      "source_ability_scores": {
+        "method": "Authored complete supporting monster statistics; these are deliberate NPC scores, not reconstruction from source modifiers.",
+        "scores": {
+          "str": "14",
+          "dex": "10",
+          "con": "13",
+          "int": "3",
+          "wis": "10",
+          "cha": "5"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Entire playable numerical profile and operational abilities authored for this batch."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "All statistics are authored. Its HP and five d6 monster Hit Dice are authored support statistics, not class levels or ancestry resources. Its duration/commands mirror the approved nurturer conversion.",
+        "The supporting profile and Corpse Seed agree: a sapling is destroyed immediately on its nurturer's death."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "authored_supporting_profile": true
+      },
+      "source_original_system": "Authored Varis supporting monster"
+    },
+    {
+      "reference": "Elven resource batch / 2026-12-03 / Awakened Grove Tree",
+      "source_system": "Six-score authored supporting creature",
+      "source_ref": "Authored supporting profile",
+      "original_name": "Authored Awakened Grove Tree",
+      "original_5e": {
+        "dnd_statistics_supplied": false
+      },
+      "source_ability_scores": {
+        "method": "Authored complete supporting monster statistics; these are deliberate NPC scores, not reconstruction from source modifiers.",
+        "scores": {
+          "str": "19",
+          "dex": "6",
+          "con": "15",
+          "int": "1",
+          "wis": "10",
+          "cha": "1"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-03-elven-creatures",
+        "fields": [
+          "Entire playable numerical profile and operational abilities authored for this batch."
+        ],
+        "cr_status": "Provisional Varis encounter estimate; not a balance certification."
+      },
+      "conversion_notes": [
+        "Original names and creator credits are retained only as archive evidence. All creature abilities below are self-contained conversions, not additions to player spell lists.",
+        "All numerical statistics are authored support for the approved animation contract; not copied from an unseen source treant. INT and CHA 1 follow the source's animated-tree concept. A lower attack/HP budget than the shepherd prevents the support from inheriting its whole CR 17 profile."
+      ],
+      "replacement_sources": [
+        {
+          "name": "Current combat, conditions, weapons, armor and rests",
+          "description": "data/draft-reference/combat.yaml; data/conditions.yaml; data/weapons.yaml; data/draft-reference/armor-and-shields.yaml; data/draft-reference/defense-properties.yaml; data/draft-reference/progression.yaml"
+        },
+        {
+          "name": "Approved batch design",
+          "description": "docs/superpowers/specs/2026-12-03-elven-creatures-design.md"
+        }
+      ],
+      "source_references": {
+        "authored_supporting_profile": true
+      },
+      "source_original_system": "Authored Varis supporting monster"
     }
   ]
 }

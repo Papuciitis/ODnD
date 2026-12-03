@@ -1196,3 +1196,166 @@ entries:
   encounter_theme:
   - Magic & artifice
   - Wilderness
+- name: Bronze Elf Artisan
+  group: Workshop constructs
+  reference: Elven resource batch / 2026-12-03 / Bronze Elf Artisan
+  encounter_theme: Magic & artifice
+  description: Bronze artisans are crafted people in an elven likeness, built to remember a workshop’s methods across
+    generations. Their makers often leave the face unfinished until the artisan chooses its own expression and trade
+    mark.
+  meta: Medium construct, any alignment
+  size: Medium
+  type: construct
+  alignment: any alignment
+  cr: '1'
+  ac: '15'
+  hp: '40'
+  speed: 30 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '16'
+    int: '16'
+    wis: '12'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 11
+  languages: Common, Elvish, Dwarvish
+  ability_score_status: reconstructed
+  traits:
+  - name: Elven Construct
+    description: Does not need food, drink, or air, and is immune to disease. It is a construct with its own workings;
+      it gains no elven ancestry trait, Tracing, special sight, sleep immunity, or general immunity to poison.
+  - name: Magnum Opus
+    description: 'Proficient with smith’s tools and doubles proficiency for checks using them: Intelligence-based
+      smith’s tools checks are +7. Mundane crafting still requires time, materials and appropriate facilities.'
+  - name: Bronze Shell
+    description: Natural AC 14 + Dexterity, included. The shell grants no armor training, Protection, or equipment
+      Block.
+  actions:
+  - name: Multiattack
+    description: Makes two smiths hammer attacks.
+  - name: smiths hammer
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 bludgeoning
+      damage. Unwieldy: a natural 2 is also a critical failure.'
+  - name: Workshop Repair (1/long rest)
+    description: Over 1 minute with smith’s tools, spare metal and oil, restores 2d8 + 3 missing HP to itself or
+      an adjacent willing construct. Interrupted work restores no HP and still consumes the use. Cannot restore
+      a destroyed creature, repair a magic item, or exceed maximum HP. One use returns after a long rest.
+  - name: Pressure Vent (Recharge 5–6)
+    description: Roll recharge at the start of its turn. Exhales hot vapor in a 10-ft. cone; creatures there make
+      a DC 13 Dexterity save, taking 2d6 fire damage on failure or half on success. This area effect cannot be Blocked.
+      Requires the artisan to have filled its boiler with mundane water since its last long rest; one filling suffices
+      for the encounter.
+  block_rules: Rested Block maximum 1 = max(0, Dexterity modifier +1). Block check +1 uses Dexterity only; natural
+    armor gives no equipment Block or training bonus. After a hit but before its damage, spend one Block and make
+    the check against that attack’s Block DC; success negates its blockable damage and unblocked-strike riders.
+    Spent Block returns after a rest. Temporary Block is spent first and does not stack; use the higher grant.
+  equipment:
+  - name: smiths hammer
+    description: Tool, Unwieldy; 1d4 bludgeoning. A natural 2 is also a critical failure.
+  - name: Workshop pack
+    description: Smith’s tools, repair metal and oil for one Workshop Repair, water reservoir. No construct immunity
+      or armor training is granted by carrying tools.
+  skills: Investigation +5, smith’s tools +7
+- name: Scrapwork Elf
+  group: Scrapwork imitations
+  reference: Elven resource batch / 2026-12-03 / Scrapwork Elf
+  encounter_theme: Magic & artifice
+  description: A conspicuously mechanical imitation with a narrow metal face, spring-driven legs and folding arm
+    blades. Its resemblance to an elf grants no ancestry powers.
+  meta: Medium construct, neutral evil
+  size: Medium
+  type: construct
+  alignment: neutral evil
+  cr: 1/4
+  ac: '15'
+  hp: '5'
+  speed: 35 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '10'
+    dex: '18'
+    con: '12'
+    int: '11'
+    wis: '13'
+    cha: '12'
+  proficiency_bonus: '+2'
+  senses: darkvision 90 ft., passive Perception 11
+  languages: Common, Elvish
+  traits:
+  - name: Construct body
+    description: Does not need food, drink, air or sleep. Its fragile scrap shell supplies fixed AC 15 and no equipment
+      Block.
+  actions:
+  - name: Arm Blades
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  skills: Acrobatics +6, Athletics +2
+  damage_vulnerabilities: fire
+  damage_immunities: lightning
+- name: Graveyard Golem
+  group: Buried stone guardians
+  reference: Elven resource batch / 2026-12-03 / Graveyard Golem
+  encounter_theme: Horror & hauntings
+  description: Carved stones and grave soil conceal a slow cemetery guardian. It buries itself deliberately, then
+    rises when a protected tomb is disturbed.
+  meta: Large construct, unaligned
+  size: Large
+  type: construct
+  alignment: unaligned
+  cr: '8'
+  ac: '17'
+  hp: '167'
+  speed: 15 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '23'
+    dex: '8'
+    con: '18'
+    int: '6'
+    wis: '11'
+    cha: '5'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 10
+  languages: understands its creator's languages but cannot speak
+  traits:
+  - name: Stone body
+    description: Does not need food, air, drink or sleep. Its stone armor grants no equipment Block or training.
+  - name: Buried Camouflage
+    description: Spend 1 uninterrupted hour outside combat burying itself in loose ground deep enough to conceal
+      all but its gravestones. While motionless there, ordinary sight cannot distinguish it from graves; physical
+      investigation or magic can reveal it. Moving or attacking reveals it. It cannot rebury with a combat action.
+  actions:
+  - name: Emerge
+    description: While buried, rise into an unoccupied legal space. Each other creature within 5 ft. makes a DC
+      18 Constitution save or falls Prone. Cannot be Blocked. Its first attack before the end of its next turn has
+      advantage; this grants no immediate extra attack. A Prone creature can spend a bonus action to stand and end
+      Prone.
+  - name: Shovel
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d6 + 6 bludgeoning
+      damage. This oversized integrated tool is an extraordinary construct attack, not a player shovel profile.'
+  - name: Backhand
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d6 + 6 bludgeoning
+      damage. A Medium or smaller target makes a DC 18 Strength save (Small or smaller has disadvantage). Failure:
+      push up to 15 ft. away in the golem''s chosen legal direction. Success: target may choose to move up to 10
+      ft. away. Movement stops before solid obstacles or occupied spaces; this grants no movement through them.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: Stone body; integrated oversized shovel (creature-specific tool/weapon, not ordinary equipment).
+  ability_score_status: sourced
+  saving_throws: Str +9, Con +7
+  skills: Nature +3
+  damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
+  condition_immunities: Charmed, Exhausted, Afraid, Terrified, Paralyzed, Poisoned

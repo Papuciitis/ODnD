@@ -1365,3 +1365,89 @@ entries:
   encounter_theme:
   - Settlements & roads
   - Magic & artifice
+- name: Storm Ginasi Druid
+  group: Storm druids
+  reference: Elven resource batch / 2026-12-03 / Storm Ginasi Druid
+  encounter_theme: Wilderness
+  description: An air-descended Ginasi draws storm winds into a hovering mantle. Its lineage has two elemental affinities;
+    flight, wind wards and storm strikes are trained druidic powers.
+  meta: Medium humanoid elemental (ginasi), any alignment
+  size: Medium
+  type: humanoid elemental (ginasi)
+  alignment: any alignment
+  cr: '7'
+  ac: '15'
+  hp: 65 (10d8 + 20)
+  speed: 30 ft., fly 30 ft. (hover)
+  block: 4 / +7 check
+  abilities:
+    str: '10'
+    dex: '18'
+    con: '14'
+    int: '12'
+    wis: '18'
+    cha: '11'
+  proficiency_bonus: '+3'
+  senses: passive Perception 17
+  languages: Common, Primordial (Auran dialect)
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: 'Ginasi: Elemental affinity and Dual-elemental'
+    description: Elemental affinity grants lightning resistance and allows spells that heal elementals to heal it.
+      Its selected Ginasi lineage, Dual-elemental, adds sonic resistance. Its printed final scores already include
+      ancestry. It has humanoid and elemental types, a 30-ft. base walk, Perception proficiency and Primordial language
+      proficiency.
+  - name: Storm Mantle
+    description: Its 30-ft. hover flight is an individual druidic adaptation, not a universal Ginasi lineage effect.
+      It can hover while conscious and not Incapacitated; losing this ability while aloft makes it fall.
+  - name: Storm-imbued Sickle
+    description: A creature-specific enchanted Sickle uses 1d8 slashing instead of the ordinary 1d4, plus the listed
+      lightning rider. It is Agile and Light; its Tool property adds +1 to appropriate noncombat cutting/harvesting
+      checks. It is not Swift.
+  actions:
+  - name: Multiattack
+    description: Make two Storm Sickle attacks. Resolve each attack and Block separately.
+  - name: Storm Sickle
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 4 slashing
+      plus 1d8 lightning damage.'
+  - name: Lightning Strike (recharge 5–6)
+    description: Choose a visible point within 60 ft. Each creature within 5 ft. of it makes a DC 15 Dexterity save,
+      taking 4d10 lightning damage on failure or half on success. Cannot be Blocked.
+  - name: Briar Binding (2/day)
+    description: Choose a visible 15-ft. square of ground within 60 ft. Creatures there make a DC 15 Strength save
+      or are Snared by roots for up to 1 minute. A Snared creature can use an action for a DC 15 Athletics or Acrobatics
+      check to escape. Growth ends if the druid is Incapacitated or uses this ability again. Cannot be Blocked.
+  - name: Restoring Rain (2/day)
+    description: One willing creature within 30 ft. regains 3d8 + 4 HP, capped by missing HP. Requires voice and
+      a free hand holding the focus.
+  - name: Soaring Lift (1/long rest)
+    description: With a free hand and spoken invocation, touch one willing Large or smaller creature or unattended
+      object up to 500 lb. Lift it vertically up to 20 ft. and suspend it for up to 1 minute while the druid concentrates.
+      Once on each of its turns it may spend its move action to move the target up or down up to 20 ft. within 60
+      ft. of itself; no horizontal movement. Ending concentration lowers the target safely 20 ft. per round. Concentration
+      ends when Incapacitated, voluntarily dismissed, or after failing a Constitution save (DC 10 or half damage
+      taken, whichever is higher) on taking damage.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked. Leather armor adds no equipment Block or Protection; training adds PB +3 to Dexterity +4
+    for +7.
+  equipment: Leather armor (trained); storm-imbued Sickle (creature-specific profile below); druidic focus; no shield.
+  ability_score_status: sourced
+  saving_throws: Dex +7, Wis +7
+  skills: Arcana +4, Nature +4, Perception +7
+  damage_resistances: lightning, sonic
+  bonus_actions:
+  - name: Wind Shield
+    description: Until the start of its next turn, the next melee or ranged attack against the druid has disadvantage.
+      Applies to one attack and does not stack with itself.
+  reactions:
+  - name: Storm's Fury
+    description: After taking damage from an identifiable creature it can see within 60 ft., that creature makes
+      a DC 15 Dexterity save, taking 3d6 lightning damage on failure or half on success. Cannot be Blocked. Cannot
+      trigger from reflected or retaliatory damage, and this damage cannot trigger reflection or retaliation.

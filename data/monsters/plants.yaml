@@ -401,3 +401,304 @@ entries:
   xp: '10'
   condition_immunities: Blinded; Deafened; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified; Poisoned;
     Unconscious
+- name: Elder Grove Shepherd
+  group: Elder living groves
+  reference: Elven resource batch / 2026-12-03 / Elder Grove Shepherd
+  encounter_theme: Wilderness
+  description: An ancient tree guardian counsels woodland creatures and briefly rouses nearby trees to defend a
+    grove. Its magic is individual power, independent of any universal elven history.
+  meta: Gargantuan plant, chaotic good
+  size: Gargantuan
+  type: plant
+  alignment: chaotic good
+  cr: '17'
+  ac: '17'
+  hp: 264 (16d20 + 96)
+  speed: 40 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '26'
+    dex: '6'
+    con: '23'
+    int: '15'
+    wis: '23'
+    cha: '14'
+  proficiency_bonus: '+6'
+  senses: darkvision 120 ft., passive Perception 22
+  languages: Celestial, Common, Druidic, Elvish, Sylvan
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Legendary action budget
+    description: 3 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
+      end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
+  - name: Elder's Presence
+    description: The shepherd and other plants within 60 ft. have advantage on saves. It can exchange simple ideas
+      with plants and beasts within 60 ft.; willing plants there can do likewise with nearby plants and beasts.
+      This grants no commands, intelligence increase or control.
+  - name: False Appearance
+    description: While motionless it resembles an ordinary enormous tree; physical examination or observing it act
+      reveals its nature.
+  - name: Siege Monster
+    description: Deals double damage to objects and structures, after rolling its normal damage.
+  - name: Healing Reserve
+    description: 90 HP of restorative power per day. Each Heal Flora or Fauna restores up to 15 actual missing HP
+      and subtracts that many from this shared reserve. At zero reserve the option can still extinguish Burning
+      on a plant, but restores no HP.
+  actions:
+  - name: Multiattack
+    description: Make two Slam attacks. Resolve each attack and Block separately.
+  - name: Slam
+    description: 'Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 4d6 + 8 bludgeoning
+      damage.'
+  - name: Rock
+    description: 'Ranged attack: +14 to hit, range 90/270 ft., one target; Block DC 22. Unblocked strike: 5d10 +
+      8 bludgeoning damage. Must have a loose rock to throw; not a player weapon profile.'
+  - name: Animate Grove Trees (3/day)
+    description: Choose one or two ordinary, nonmagical Huge trees rooted in earth within 60 ft., only up to the
+      two-tree active limit. Each uses the exact Awakened Grove Tree profile for up to 1 minute while the shepherd
+      concentrates; no additional trees can be animated at the limit and a failed use consumes nothing. They act
+      immediately after the shepherd on the same initiative. One bonus action commands both to move and attack;
+      otherwise each defends itself and takes Dodge, remaining near its rooted location if safe. The effect ends
+      on a tree at 0 HP, more than 120 ft. from the shepherd, or when concentration/duration ends; any surviving
+      tree returns to an ordinary tree at its current position. This never heals the shepherd or produces permanent
+      creatures/equipment. Concentration is limited to one such ability and ends when Incapacitated, dismissed,
+      or after failing a Constitution save on damage (DC 10 or half damage, whichever is higher). Animated trees
+      cannot animate or summon anything.
+  - name: Binding Roots (3/day)
+    description: Choose a 20-ft.-radius patch of ground within 90 ft. Each creature of its choice there makes a
+      DC 20 Strength save or is Snared for up to 1 minute. An affected creature can spend an action to make a DC
+      20 Athletics or Acrobatics check to escape. Roots end if the shepherd is Incapacitated or uses Binding Roots
+      again. Cannot be Blocked.
+  - name: Briar Wall (1/day)
+    description: Create a wall of thorny vegetation on visible ground within 90 ft., up to 30 ft. long, 10 ft. high
+      and 5 ft. thick, in unoccupied spaces. It lasts 1 minute, blocks sight and is difficult terrain. A creature
+      entering it the first time on a turn or starting there takes 4d8 piercing damage, at most once per turn; automatic
+      damage cannot be Blocked. Each 5-ft. section has AC 12, 20 HP and fire vulnerability. Ends early if the shepherd
+      is Incapacitated; no concentration, summons or permanent materials are created.
+  - name: Grove Counsel
+    description: Spend 1 minute listening to plants within 60 ft. Learn one simple fact they could have perceived
+      during the last day, such as a traveler's direction, recent fire or water location. Plants cannot supply facts
+      outside their senses, and this grants no remote vision.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +4, Con +12, Int +8, Wis +12
+  skills: Insight +12, Nature +8, Perception +12
+  damage_vulnerabilities: fire
+  damage_resistances: bludgeoning, piercing, radiant
+  damage_immunities: poison
+  condition_immunities: Charmed, Afraid, Terrified, Poisoned
+  bonus_actions:
+  - name: Command Trees
+    description: Issue one shared move/attack command to its active Awakened Grove Trees, following Animate Grove
+      Trees. Consumes its one bonus action.
+  legendary_actions:
+  - name: Detect (1 action)
+    description: Make one Nature, Perception or Survival check using its printed ability/proficiency; Survival is
+      +6.
+  - name: Heal Flora or Fauna (1 action)
+    description: One visible beast or plant within 60 ft. regains up to 15 missing HP from the remaining daily Healing
+      Reserve. If that target is a plant, also end its Burning condition. Healing cannot exceed missing HP and grants
+      no temporary HP.
+  - name: Hurl Rock (2 actions)
+    description: Make one Rock attack. This attack ignores disadvantage caused solely by a hostile creature being
+      within 5 ft.; all other disadvantage and normal Block still apply.
+  related_entries:
+  - - monsters
+    - Temporary grove growths
+    - Awakened Grove Tree
+- name: Spellward Grove Sentinel
+  group: Spellward living groves
+  reference: Elven resource batch / 2026-12-03 / Spellward Grove Sentinel
+  encounter_theme: Wilderness
+  description: A long-limbed plant guardian shields a threatened woodland. Its spell-reactive bark distinguishes
+    it from the separate elemental Forest Guardian already in the catalog.
+  meta: Huge plant, lawful neutral
+  size: Huge
+  type: plant
+  alignment: lawful neutral
+  cr: '8'
+  ac: '14'
+  hp: 136 (13d12 + 52)
+  speed: 20 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '26'
+    dex: '10'
+    con: '18'
+    int: '2'
+    wis: '15'
+    cha: '11'
+  proficiency_bonus: '+3'
+  senses: darkvision 120 ft., passive Perception 15
+  languages: —
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Magic Resistance
+    description: Has advantage on saves against spells and magical abilities, except it deliberately fails saves
+      against damaging magical fire and acid as described below.
+  - name: Magical Branches
+    description: Its Sharp Branch attacks are magical.
+  - name: Acid-Drinking Bark
+    description: When a spell or other magical acid effect would damage it, it automatically fails that effect's
+      damage save, then converts the acid portion instead of taking it. Heal half the acid damage it would take,
+      rounded down, maximum 30 HP per triggering effect and no more than missing HP. Any unused portion of that
+      same maximum-30 healing becomes temporary HP, maximum 20; these do not stack and expire after 1 hour. Non-acid
+      riders resolve normally. Nonmagical acid damages it normally. This cannot restore daily/recharge uses or trigger
+      from self-inflicted/reflected damage.
+  - name: Radiant Dazzle
+    description: After it takes magical radiant damage, make a DC 18 Constitution save; failure makes it Blinded
+      until the end of its next turn. Repeated triggers do not extend an existing blindness beyond that expiry.
+  - name: Guardian's Reach
+    description: It can spend its normal reaction for an opportunity attack with Sharp Branch when a visible hostile
+      creature leaves its 15-ft. reach, even after Disengage. Only an unblocked strike makes that target Snared
+      until the end of the target's next turn. Fixed expiry requires no recovery save; teleportation or the sentinel
+      becoming Incapacitated ends this Snared early. Shares its reaction with Fire Reversal.
+  actions:
+  - name: Multiattack
+    description: Make three Sharp Branch attacks. Resolve each attack and Block separately.
+  - name: Sharp Branch
+    description: 'Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 3d8 + 8 slashing
+      damage.'
+  - name: Razor Leaves (recharge 5–6)
+    description: Each other creature within 15 ft. makes a DC 16 Dexterity save, taking 8d4 slashing damage on failure
+      or half on success. Cannot be Blocked.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Con +7, Wis +5
+  skills: Athletics +11, Perception +5
+  damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
+  condition_immunities: Charmed, Exhausted, Afraid, Terrified, Poisoned
+  reactions:
+  - name: Fire Reversal
+    description: When magical fire from a visible identifiable creature within 120 ft. and clear line of effect
+      would damage it, it automatically fails any damage save and may spend its reaction to prevent up to 40 of
+      that fire damage. Deal the prevented amount as fire damage to that source, which can make a DC 16 Dexterity
+      save for half. Remaining fire damage and non-fire effects resolve normally. This automatic/save-based damage
+      cannot be Blocked or reflect/retaliate, and cannot be triggered by an already reflected or retaliatory effect.
+      Environmental or unidentifiable fire is not reversed. Shares its normal reaction with Guardian's Reach.
+- name: Thornbound Sapling
+  group: Temporary grove growths
+  reference: Elven resource batch / 2026-12-03 / Thornbound Sapling
+  encounter_theme: Wilderness
+  description: A short-lived thorny plant grown by Woodland Elf Nurturer corpse-seed magic. It cannot plant seeds,
+    reproduce, cast spells or summon more creatures.
+  meta: Small plant, unaligned
+  size: Small
+  type: plant
+  alignment: unaligned
+  cr: 1/2
+  ac: '13'
+  hp: 22 (5d6 + 5)
+  speed: 25 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '14'
+    dex: '10'
+    con: '13'
+    int: '3'
+    wis: '10'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: blindsight 30 ft. (blind beyond), passive Perception 10
+  languages: understands its creator's simple commands but cannot speak
+  traits:
+  - name: Bounded Growth
+    description: 'Only the nurturer''s specified corpse-seed action creates this creature: one actual corpse is
+      consumed once, fire before emergence destroys the seed, and a nurturer can have at most two active saplings.
+      This profile grants no independent creation ability.'
+  - name: Temporary Life
+    description: Lasts no more than one day from emergence, then withers into ordinary nonviable plant matter. At
+      0 HP it is destroyed. It cannot leave viable seeds, spawn creatures, furnish permanent equipment or resurrect
+      the consumed corpse. It immediately withers and is destroyed if its nurturer dies.
+  - name: Commanded Turn
+    description: Acts immediately after its nurturer on the same initiative. The nurturer spends one bonus action
+      to command its active saplings to move and take an attack or other action; otherwise each takes Dodge and
+      moves only to defend itself or avoid immediate danger. Each sapling still has just its own normal action and
+      movement; no command grants an extra turn. On its nurturer's death it immediately withers and is destroyed,
+      ending its turn and this profile.
+  actions:
+  - name: Thorn Lash
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: reconstructed
+  damage_vulnerabilities: fire
+  damage_immunities: poison
+  condition_immunities: Poisoned
+- name: Awakened Grove Tree
+  group: Temporary grove growths
+  reference: Elven resource batch / 2026-12-03 / Awakened Grove Tree
+  encounter_theme: Wilderness
+  description: An ordinary tree briefly awakened by Elder Grove Shepherd animation. This support creature has no
+    casting, tree animation, creature creation or summoning powers.
+  meta: Huge plant, unaligned
+  size: Huge
+  type: plant
+  alignment: unaligned
+  cr: '5'
+  ac: '16'
+  hp: 85 (10d12 + 20)
+  speed: 20 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '19'
+    dex: '6'
+    con: '15'
+    int: '1'
+    wis: '10'
+    cha: '1'
+  proficiency_bonus: '+3'
+  senses: blindsight 60 ft. (blind beyond), passive Perception 10
+  languages: understands the shepherd's simple commands but cannot speak
+  traits:
+  - name: Temporary Awakening
+    description: 'Exists as a creature only under Elder Grove Shepherd''s Animate Grove Trees: at most two at a
+      time, up to 1 minute of the shepherd''s concentration, and no farther than 120 ft. from it. Acts immediately
+      after the shepherd. One shepherd bonus action commands both active trees to move/attack; otherwise it Dodges
+      and defends itself. It cannot animate trees, cast spells or summon.'
+  - name: Return to Roots
+    description: When animation ends, a surviving tree becomes an ordinary stationary tree at its current location,
+      retaining damage. At 0 HP it is destroyed. Ending or renewing animation never heals the shepherd, makes a
+      new tree, or produces permanent equipment. A reanimated damaged tree retains its prior missing HP.
+  - name: Siege Branches
+    description: Deals double damage to objects and structures.
+  actions:
+  - name: Multiattack
+    description: Make two Slam attacks. Resolve each attack and Block separately.
+  - name: Slam
+    description: 'Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 3d6 + 4 bludgeoning
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: reconstructed
+  damage_vulnerabilities: fire
+  damage_resistances: bludgeoning, piercing
+  damage_immunities: poison
+  condition_immunities: Charmed, Afraid, Terrified, Poisoned

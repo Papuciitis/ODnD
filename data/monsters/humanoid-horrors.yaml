@@ -326,3 +326,74 @@ entries:
   - name: Gnawing Maw — Rend
     description: |-
       Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 8 (1d8 + 4) piercing plus 1d4 necrotic damage. An unblocked strike applies one stack of current Bleeding.
+- name: Pale Elf Bloodfeeder
+  group: Transformed bloodfeeders
+  reference: Elven resource batch / 2026-12-03 / Pale Elf Bloodfeeder
+  encounter_theme: Wilderness
+  description: Pallid transformed predators hunt in packs, feeding to mend their wounds. This altered body is neither
+    an ordinary elf lineage nor the inevitable result of elven age.
+  meta: Medium humanoid monstrosity, chaotic evil
+  size: Medium
+  type: humanoid monstrosity
+  alignment: chaotic evil
+  cr: '5'
+  ac: '16'
+  hp: '97'
+  speed: 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '17'
+    dex: '13'
+    con: '14'
+    int: '12'
+    wis: '10'
+    cha: '8'
+  proficiency_bonus: '+3'
+  senses: passive Perception 10
+  languages: Common, Elvish
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Pack Tactics
+    description: Has advantage on an attack against a creature while another non-Incapacitated ally of the bloodfeeder
+      is within 5 ft. of that target.
+  - name: Deathless Fortitude
+    description: Once per turn, when damage would reduce it from at least 1 HP to 0 HP, it may make a Constitution
+      save (+2) against DC 5 + that damage. Success leaves it at 1 HP. It cannot use this against radiant damage
+      or a critical hit, or while unable to make saves. This is a creature-specific survival check; it grants no
+      extra death-save slots.
+  - name: Altered natural weapons
+    description: Its claws and bite are magical. Its transformation supplies fixed AC 16 and its listed resistances,
+      not ordinary elven ancestry traits.
+  actions:
+  - name: Multiattack
+    description: Make two Claw attacks, or one Claw and one available Bite. Resolve each attack and Block separately.
+  - name: Claw
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 4d4 + 3 slashing
+      damage.'
+  - name: Bite (recharge 5–6)
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 5d4 + 3 piercing
+      damage. If the target is a living hostile creature, regain HP up to the actual HP it lost to this bite, capped
+      by the bloodfeeder''s missing HP. Temporary HP damage does not count.'
+  - name: Horrifying Visage
+    description: Choose creatures within 60 ft. that can see it. Each makes a DC 18 Wisdom save or is Afraid of
+      it for 1 minute. An affected creature repeats the save at the end of each of its turns, ending the effect
+      on success. Success on either save, or the duration expiring, makes that creature immune to this bloodfeeder's
+      Visage for 24 hours. Cannot be Blocked.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  damage_resistances: cold, necrotic; bludgeoning, piercing and slashing from nonmagical attacks
+  condition_immunities: Afraid, Terrified
+  reactions:
+  - name: Necrotic Blood
+    description: After taking damage from an unblocked melee strike by a creature within 5 ft., deal 2d10 necrotic
+      damage to that attacker. Automatic damage cannot be Blocked. Cannot trigger from reflected, retaliatory or
+      self-inflicted damage, and this damage cannot trigger reflection or retaliation.
