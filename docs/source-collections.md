@@ -29,6 +29,8 @@ A file can hold a list of these same collections when related material belongs t
       details: Full printed property rules.
 ```
 
+Magic-item collections can additionally declare `rarity` and an optional default `attunement`. Their entries inherit those values and use individual overrides only when needed. The build supplies their compendium group, internal identity and linked source history. See [readable magic-item sources](magic-items.md).
+
 `name` and `group` outside `details` identify the compendium entry. The optional `details` holds the rule's own mapping or text, including its own `name`/`group` fields when necessary. Use either flat rule fields or nested `details` in an entry; mixing them is rejected. This keeps weapon catalog families distinct from their training groups without renaming either one.
 
 Creature statblocks require a mapping of their fields. Embedded summon statblocks and complete monster replacement entries use the same name/group/details separation as ordinary entries.

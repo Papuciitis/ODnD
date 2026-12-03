@@ -1,55 +1,64 @@
-# Converted magic items
+# Authoring magic items
 
-The Magic items section contains 303 items: 300 converted workbook items and three alchemical drugs from the supplied Shimmering Hollows document. There are 44 Common, 68 Uncommon, 76 Rare, 63 Very Rare, 48 Legendary, and 4 Artifact items. The displayed description is the playable Varis version. Original source text and conversion notes are collapsed reference material.
+Edit the six rarity collections in `data/magic-items/`. The build generates the internal identities, resolves defaults and attaches historical source material. The character sheet keeps the same supported equipment calculations and printed special abilities.
 
-## Browse by category
+## A readable entry
 
-All 303 descriptions have one reviewed primary category:
+```yaml
+section: magic-items
+rarity: Common
+attunement: 'No'
+entries:
+- name: The Hornbreaker Mace
+  reference: DnD_Notes_Organized.xlsx / Items & Magic!L4:P4
+  category: weapons
+  base_item: mace
+  price: 80 gp
+  desc: |-
+    On an unblocked critical strike, the target must succeed
+    on a DC 12 Strength save or become Prone.
+```
 
-| Category | Items |
-| --- | ---: |
-| Weapons & ammunition | 110 |
-| Armor & shields | 15 |
-| Wearables & jewelry | 77 |
-| Staves, wands & rods | 6 |
-| Scrolls | 7 |
-| Potions & consumables | 36 |
-| Miscellaneous | 52 |
+This abbreviated example demonstrates the format; the published item retains its complete wording. Put full rules in `desc`, using a literal block so paragraphs and punctuation are easy to edit. `|-` preserves text without adding a trailing newline; `|` retains one.
 
-The opening page shows these categories with counts and example items. Category, rarity, item type, and text search work together; their selections remain in the page address. Rarity links and old rarity bookmarks still work. Results and entry breadcrumbs show the category, and Previous/Next stays within both the category and rarity collection.
+Set `rarity` once on the collection. An individual item can override it with its own `rarity`. `attunement` defaults to `No` and can likewise be overridden, including requirements such as `Yes, by a spellcaster`. The compendium's group follows the effective rarity; do not repeat `group` on each item.
 
-Categories describe an item's primary use. Weapon attachments such as Protective Basket Hilt join weapons; finite doses and expendable powers such as Alchemical Reagent Set and Necklace of fireballs join consumables. Worn clothing, jewelry and implants join wearables. Reusable bags, tools and generators stay miscellaneous. Staff-type items join spellcasting implements even when they can also use Quarterstaff attacks. Origami Armor remains with armor despite its initial scroll form. These choices do not change an item's rules, equipment statistics, printed type, rarity, stable ID, or original workbook fields.
+Each entry keeps its name, price, reviewed category, any base equipment, full rules and meaningful mechanical overrides. Current category keys are `weapons`, `armor-shields`, `wearables`, `spellcasting`, `scrolls`, `consumables` and `misc`. Browse filters, counts and equipment pickers derive from these current entries.
 
-Each source entry stores its reviewed `category` key. **Edit this item** offers a Category dropdown; category edits are included in backups and source exports. Older browser edits and backups that lack this field inherit the current reviewed category while retaining their edited name and rules. The character sheet's equipment picker also offers **Magic category**, including **All magic items**, and searches category labels and common variants such as armor/armour and jewelry/jewellery.
+## Equipment and special effects
 
-All item sources live in `data/magic-items/`, separately from ordinary equipment and class or spell definitions. The six rarity YAML files are editable, tracked source files. Each item has a stable ID based on its workbook tab and row, so changing its displayed name does not break a magic-item inventory reference. Keep those IDs when editing.
+Use `base_item` to name one ordinary weapon, armor or shield. It supplies its normal damage, properties, maneuvers, armor numbers and training. A normal Weapon/Armor/Shield type can also be inferred from that base. Keep an explicit `type` for an unusual role such as Staff.
 
-The original workbook is preserved in `data/magic-items/source/Magic-item-generator.xlsx`. `source/workbook.json` is an exact cell snapshot of its six item tabs. The unrelated `covidsuds` tab is retained only in the original workbook and is excluded from the item snapshot and compendium. Run `python scripts/extract-magic-workbook.py` to reproduce the snapshot; this does not overwrite any converted rules.
+Write only the fields that differ: for example `damage`, `properties`, `Base AC`, `block` or `protection`. `magic_bonus` retains its existing attack/armor behavior. `weapon_type` and `weapon_group` are explicit training overrides and remain beside the item's rules. Base references must identify one current item unambiguously.
 
-## Conversion decisions
+The sheet calculates supported attacks, damage, AC, Block and attunement effects. Owned items can follow the source bonus or use a player override. Shield enhancements improve AC; special Bash bonuses remain manual. Conditional damage, charges, summons, curses and timed effects remain printed rules to resolve at the table. `manual_attack` still marks items whose unusual attack cannot use the ordinary calculation.
 
-Dreamdust, Levitation Powder and Phasing Elixir retain their document prices of 30, 50 and 100 GP. Dreamdust is Uncommon, Levitation Powder is Common, and Phasing Elixir is Rare; these are assigned conversion values recorded on each item. Their dose, activation, durations and drawbacks are complete printed rules; effects and spending remain manual under the existing item conventions.
+Named current spells, conditions, rest dice, Fatigue, Block and weapon rules retain their Varis definitions. Dawn and dusk recharge remain distinct from the one-day short rest and one-week long rest. Specific item text takes precedence over the shared conversion conventions in `data/magic-items/conversion-rules.yaml`.
 
-Each workbook item has a complete converted description, its source price and attunement requirement, original text, exact cell range, and a note explaining its conversion. The seven source rows without descriptions have newly authored playable effects identified in their notes. Initial prices and rarity assignments retain the workbook values rather than recalculating them from a different game's economy. You can edit the current name, price, rarity, and rules; the separate `source_*` fields preserve the original workbook values and remain unchanged in the page editor.
+## Original sources and IDs
 
-The separate Rules entries under **Magic items** state this collection's common attunement, activation, recharge, enhancement, Block, and item-casting conventions. They are newly adopted conversion rules for this collection. Specific item text takes precedence over these conventions.
+Imported items keep one `reference`: their readable original source coordinate. The full original descriptions, original names/prices/rarities/attunement and conversion notes live in `reference/magic-items/provenance.json`. The build joins them to that reference for the collapsed source comparisons. Renaming or changing an item's current price or rarity does not change its historical evidence.
 
-Conversions use current Varis base equipment and maneuvers, Block and unblocked-strike triggers, Fatigue, rest dice, current conditions, and the campaign's casting system. Named current spells use their Varis definitions. Powers without an appropriate spell use a self-contained converted effect. Dawn and dusk recharge remain distinct from a one-day short rest and one-week long rest.
+Keep the reference when renaming an imported item. An unknown reference is a source error, not permission to discard its history. A newly authored item without external evidence can omit `reference`.
 
-## Editing in the page
+Internal item IDs are generated during the build. Imported identities derive from their reference and remain the same when the displayed name, rarity or file location changes. An original item without a reference derives its identity from its current rarity and name. An optional short explicit `id` is available for a deliberate author-defined identity; ordinary imported entries need none. No identity registry or registration command is required. Pre-version-1 save migrations are outside this authoring change.
 
-Open **Magic items**, choose an item, and expand **Edit this item** below its rules to change the converted text. Long descriptions use smaller paragraphs and emphasized mechanics while preserving the original wording and numerical values. Page edits are saved in this browser, so the item can be adjusted during play. Original workbook text remains available for comparison. Editing the page cannot directly commit a file to Git.
+This first conversion regenerates the former handwritten IDs. Older saved magic-item links may need reselecting once; subsequent imported-item renames retain the reference-based identity.
 
-Open **Item tools** for backup export and import to move browser edits between devices. In an item's editor, open **Source tools** and export the complete source collection when an edit should become the shared rule, replace the corresponding file under `data/magic-items/`, rebuild, then commit that source file. Source export first validates and saves the current form, then includes all entries from that source file with their current edits. It uses JSON syntax that is also valid YAML. Keep the file's existing `.yaml` name.
+The original 300-row workbook and its reproducible cell snapshot remain under `data/magic-items/source/`. `scripts/extract-magic-workbook.py` reproduces the snapshot without overwriting current rules. Other document and spreadsheet evidence is retained in the provenance archive.
 
-Character equipment uses a converted item's `base_item`, explicit damage and property overrides, and `magic_bonus` for supported attacks, AC, and weapon Block DC. Mark required attunement before its magical statistics apply. Custom weapon type and group preserve the correct training requirements. Shield enhancements improve AC; any special Bash bonuses remain manual.
+## Browser edits and source export
 
-Newly added magic items use **Follow source** for their bonus. Source bonus edits then affect owned copies after the updated rules are loaded, including weapon attacks and armor/shield AC. Both the builder and saved sheet's equipment editor offer **Use my bonus** for an explicit local override; zero and negative overrides are retained. Switching from source to an override starts with the currently effective source value.
+Open an item and expand **Edit this item**. Change its name, the single Rarity control, category, price or printed rules. Source references, historical evidence and conversion history are read-only comparisons. Changes save in the current browser; the page does not commit Git files.
 
-Older inventory records cannot distinguish a copied default from an intentional adjustment. They keep their saved value under **Keep saved bonus**. When that value differs from the current source, the equipment breakdown identifies both values; choose Follow source or Use my bonus explicitly. Backups preserve the choice as `magicBonusMode: source` or `override`, with no mode for untouched historical records. Attunement continues to gate magical bonuses in every mode.
+**Item tools** exports/imports browser backups as JSON. These backups contain runtime identities and complete edited records for the browser.
 
-Conditional bonuses, extra damage, charges, summons, curses, and timed powers remain explicit rules to resolve and track manually. Volantes Vitaelum and Pay to Win explicitly use manual attacks because their separate or variable bonuses do not fit the ordinary attack calculation. Read the description before activating a power.
+For shared source changes, use **Source tools → Export source file** inside an item's editor. It first saves the current form, then downloads every item from that owning source in readable YAML. The export keeps collection defaults, original evidence references, explicit exceptions and literal rule blocks. Generated IDs, attached archival text and generated summon-link IDs stay out of authoring files. Replace the matching rarity file, rebuild and commit. The referenced archive remains with the project.
+
+Browser renames and per-item rarity edits retain the owning file's defaults; exported exceptions preserve the edited result on rebuild. Explicit author IDs remain explicit. Ordinary generic collections without compact defaults remain supported by the general source loader.
 
 ## Validation
 
-`tests/test_magic_items.py` reconciles all 300 source IDs, original names and prices, original descriptions, cell references, and source rarity counts against the snapshot, verifies current base-item references, and reproduces the snapshot from the preserved workbook. Converted names, prices, rarity and rules remain editable. Browser and equipment checks cover editing, import/export, stable item identity, and supported equipment calculations.
+Compiler tests cover defaults, overrides, evidence references, generated identities, inferred equipment types and source errors. Workbook tests independently reconcile all 300 original rows and exact original text against the preserved snapshot. The current authored inventory is checked without a fixed catalog total.
+
+Browser tests cover editing, backups, exact YAML readback, preserved source comparisons, source exports, equipment training and supported calculations. Migration checks compare every active rule and original evidence mapping, all item counts and the character-sheet metadata; removing copied base values must leave derived equipment behavior unchanged.

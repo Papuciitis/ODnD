@@ -40,7 +40,7 @@ class MagicItemTests(unittest.TestCase):
             if document.get("section") != "magic-items":
                 continue
             source = path.relative_to(ROOT / "data").as_posix()
-            authored.update((source, entry.get("group", document.get("group", "")).strip(),
+            authored.update((source, entry.get("rarity", document.get("rarity", entry.get("group", ""))).strip(),
                              entry["name"].strip())
                             for entry in document["entries"])
         self.assertEqual(Counter((entry["source"], entry["group"], entry["name"])
@@ -52,6 +52,8 @@ class MagicItemTests(unittest.TestCase):
         self.assertNotIn(None, by_id)
         self.assertNotIn("", by_id)
         self.assertGreaterEqual(len(self.items), 300)
+        by_reference = {entry['details']['source_ref']: entry for entry in self.items}
+        self.assertEqual(len(by_reference), len(self.items))
         for sheet in self.source:
             rarity = sheet["name"]
             self.assertIn(rarity, EXPECTED)
@@ -60,9 +62,9 @@ class MagicItemTests(unittest.TestCase):
             for row in rows:
                 name_cell = next(key for key in row if re.fullmatch(r"A\d+", key))
                 number = name_cell[1:]
-                identity = f"mi-{rarity.lower().replace(' ', '-')}-{int(number):03}"
-                with self.subTest(item=identity):
-                    entry = by_id[identity]
+                reference = f"Magic item generator.xlsx — {rarity}!A{number}:D{number}"
+                with self.subTest(item=reference):
+                    entry = by_reference[reference]
                     details = entry["details"]
                     # Current names, prices and rarity remain editable; provenance does not.
                     self.assertEqual(details["source_name"], row[name_cell])
@@ -88,6 +90,22 @@ class MagicItemTests(unittest.TestCase):
             if details.get("magic_bonus") is not None:
                 with self.subTest(item=entry["name"]):
                     self.assertRegex(str(details["magic_bonus"]), r"^-?\d+$")
+
+    def test_imported_authoring_rows_keep_only_rules_and_one_evidence_reference(self):
+        count = 0
+        for path in sorted((ROOT / 'data/magic-items').glob('*.yaml')):
+            text = path.read_text(encoding='utf-8-sig')
+            document = yaml.safe_load(text)
+            if document.get('section') != 'magic-items':
+                continue
+            self.assertTrue(document['rarity'])
+            for entry in document['entries']:
+                count += 1
+                self.assertTrue(entry['reference'], entry['name'])
+                self.assertFalse({'id', 'group', 'original_5e', 'conversion_notes'} & entry.keys(), entry['name'])
+                self.assertFalse(any(key.startswith('source_') for key in entry), entry['name'])
+            self.assertEqual(text.count('desc: |'), len(document['entries']))
+        self.assertEqual(count, len(self.items))
 
     def test_every_converted_item_has_a_reviewed_category(self):
         categories = {"weapons", "armor-shields", "wearables", "spellcasting", "scrolls", "consumables", "misc"}

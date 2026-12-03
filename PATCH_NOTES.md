@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-03 - Readable magic-item YAML
+
+- Simplified all 332 magic items: rarity/default attunement live on the collection, internal IDs are generated, and rule text uses literal blocks. Base equipment supplies identical ordinary profiles; meaningful overrides remain beside each item's rules.
+- Moved original source material and conversion history into the reference archive, linked by one readable reference per imported item. Source comparisons remain available in the compendium.
+- The editor has one Rarity control. Source export returns the same clean YAML with complete rules, references and exceptions; browser backups retain their runtime format. Character-sheet equipment behavior is preserved.
+- Editable rarity YAML shrank from 9,964 to 3,404 lines. The build, all 472 Python tests and 885 JavaScript tests pass; complete item/equipment/export comparisons and independent review are clear.
+
 ## 2026-12-03 - Crafted equipment in Magic items
 
 - Moved the eight named craftsmanship weapons, breastplate and tower shield into Magic items, under Weapons or Armor & shields. Each is Common and requires no attunement. Their descriptions, prices, equipment statistics and source evidence are retained.

@@ -62,8 +62,27 @@ test('source export preserves top-level identity even for an unexpected reserved
   section.entries[0].details.group='Wrong';
   const result=copy(api.sourceCollection(section,'magic-items/rare.yaml'));
   assert.equal(result.entries[0].name,'One');
-  assert.equal(result.entries[0].group,'Rare');
+  assert.equal(result.rarity,'Rare');assert.equal(result.entries[0].group,undefined);
   assert.equal(result.entries.length,2);
+});
+
+test('edits, backups and reloaded saves preserve compiled source metadata and archived conversion notes',()=>{
+  const original={...item('Original','one'),magicSource:{defaults:{rarity:'Rare',attunement:'No'},reference:'Workbook — Rare!A2:D2',inferredType:'Weapon'},
+    details:{id:'one',rarity:'Rare',attunement:'No',conversion_notes:['Archived conversion decision.'],original_extra:{cells:['Native evidence.']}}};
+  const edited={...copy(original),name:'Edited name',magicSource:{defaults:{rarity:'Common',attunement:'Yes'},reference:'Forged',authoredId:'forged'},
+    details:{...original.details,conversion_notes:'Forged notes.',original_extra:'Forged evidence.',desc:'Current rules.'}};
+  const {api,section,storage}=setup({entries:[copy(original)]});
+  const assertOriginal=entry=>{
+    assert.deepEqual(copy(entry.magicSource),original.magicSource);assert.deepEqual(copy(entry.details.conversion_notes),original.details.conversion_notes);
+    assert.deepEqual(copy(entry.details.original_extra),original.details.original_extra);assert.equal(entry.name,'Edited name');assert.equal(entry.details.desc,'Current rules.');
+  };
+  api.save(original,edited);api.apply(section);assertOriginal(section.entries[0]);
+  api.importBackup({kind:'vara.magic-items',version:1,entries:[{id:'one',entry:edited}]});api.apply(section);assertOriginal(section.entries[0]);assertOriginal(api.backup().entries[0].entry);
+  storage.set('vara.magic-items.v1',JSON.stringify({version:1,entries:[{id:'one',entry:edited}]}));
+  const fresh=setup({entries:[copy(original)],storage});assertOriginal(fresh.section.entries[0]);
+  const generic={...item('Generic','two'),magicSource:{defaults:{rarity:'Common',attunement:'No'},reference:'Forged'}};
+  const other=setup({entries:[item('Generic','two')]});other.api.save(other.section.entries[0],generic);other.api.apply(other.section);
+  assert.equal(other.section.entries[0].magicSource,undefined);
 });
 
 test('category edits normalize labels, survive backup and export, and reject invalid batches atomically',()=>{
@@ -118,7 +137,7 @@ test('the category editor offers canonical choices and saves the selection with 
     addEventListener(type,listener){this.listeners[type]=listener;}
   }
   const walk=node=>[node,...node.children.flatMap(walk)];
-  const original={...item('Blade','one'),details:{id:'one',category:'weapons',desc:'Source rules.'}};
+  const original={...item('Blade','one'),details:{id:'one',category:'weapons',rarity:'Rare',desc:'Source rules.',conversion_notes:'Archived decision.'}};
   const {api,section}=setup({entries:[original],document:{createElement:tag=>new Node(tag)}});
   let updated;
   const editor=api.editor(section,section.entries[0],entry=>updated=entry);
@@ -128,10 +147,16 @@ test('the category editor offers canonical choices and saves the selection with 
   assert.equal(select.value,'weapons');
   assert.equal(select.children.length,8);
   assert.ok(select.children.some(option=>option.value==='armor-shields'&&option.textContent==='Armor & shields'));
+  const fieldLabels=walk(editor).filter(node=>node.tag==='label').map(node=>node.children[0]?.textContent);
+  assert.equal(fieldLabels.includes('Collection'),false);assert.equal(fieldLabels.filter(title=>title==='Rarity').length,1);
+  assert.equal(fieldLabels.includes('Conversion notes'),false);
+  const rarity=walk(editor).find(node=>node.tag==='label'&&node.children[0]?.textContent==='Rarity').children.find(node=>node.tag==='input');
+  rarity.value='  Legendary  ';
   select.value='wearables';
   const form=walk(editor).find(node=>node.tag==='form');
   form.listeners.submit({preventDefault(){}});
   assert.equal(updated.details.category,'wearables');
+  assert.equal(updated.group,'Legendary');assert.equal(updated.details.rarity,'Legendary');
   assert.equal(updated.details.desc,'Source rules.');
   assert.equal(api.backup().entries[0].entry.details.category,'wearables');
 });
