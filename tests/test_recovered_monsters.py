@@ -36,16 +36,17 @@ class RecoveredMonsterTests(unittest.TestCase):
                         if 'source_recovery' in entry}
             expected = {entry['id'] for entry in self.index['entries'] if entry['file'] == collection['file']}
             # An originally spell-owned profile now resolves from that same spell source.
-            linked = {by_id[link['entryId']]['details']['id']
+            linked_names = {by_id[link['entryId']]['name']
                       for spell in self.catalog['spells']['entries']
                       if spell['source'] == collection['file']
                       for link in spell['details'].get('summons', [])
                       if 'source_recovery' in by_id[link['entryId']]['details']}
+            linked = {record['id'] for record in self.index['entries'] if record['name'] in linked_names}
             documented = archived | (linked & expected)
             self.assertEqual(documented, expected)
             self.assertEqual(len(documented), collection['count'])
         for record in self.index['entries']:
-            self.assertEqual(self.recovered[record['name']]['id'], record['id'])
+            self.assertRegex(self.recovered[record['name']]['id'], r'^mon-[a-f0-9]{20}$')
         for name in ('Sprig Nip', 'Base Orc', 'Hecat', 'Omari', 'Loki', 'Willow', 'Hands'):
             self.assertNotIn(name, self.recovered)
 

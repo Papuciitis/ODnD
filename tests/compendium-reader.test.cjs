@@ -301,8 +301,7 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   familyTool.querySelectorAll('button').find(button => button.textContent === 'Export source file').click();
   assert.equal(h.downloads[0].name, 'guards.yaml');
   const yaml = await h.downloads[0].blob.text();
-  assert.match(yaml, /name: "Lantern wisp"/);
-  assert.match(yaml, /name: "City guard"/);
+  assert.deepEqual(Array.from(h.context.MonsterEditor.parseYaml(yaml).entries,row=>row.name).sort(),['City guard','Lantern wisp']);
   assert.match(familyTool.textContent, /data\/monsters\/guards\.yaml/);
   const reloaded = boot({monsters:[original]}, '#section=monsters&view=list', {storage});
   await settle();
@@ -423,7 +422,7 @@ test('a spell-owned creature downloads an inline YAML fragment with its owner pa
   buttons.find(button=>button.textContent==='Export inline statblock').click();
   assert.match(h.downloads[0].name,/inline-statblock\.yaml$/);
   const text=await h.downloads[0].blob.text();
-  assert.match(text,/#.*summons\[\]\.monster/);assert.match(text,/name: "Lantern sprite"/);assert.doesNotMatch(text,/^section:|^entries:/m);
+  assert.match(text,/#.*summons\[\]\.monster/);assert.equal(h.context.MonsterEditor.parseYaml(text).name,'Lantern sprite');assert.doesNotMatch(text,/^section:|^entries:/m);
 });
 const leveledSpells = [entry('Alpha third', 'Arcane', {lvl:'3'}), entry('Zeta first', 'Arcane', {level:1}), entry('Élan first', 'Arcane', {lvl:'1'}), entry('Beta second', 'Mystic', {lvl:'2'}), entry('Zing', 'Arcane cantrips', {description:'A cantrip'}), entry('A missing', 'Arcane', {description:'No stated spell level'})];
 
@@ -475,7 +474,8 @@ test('source export validates and saves the unsaved editor draft before download
   const exportButton=form.querySelectorAll('button').find(node=>node.textContent==='Export source file');
   field('Name').value='Campaign version';field('Converted rules').value='Unsaved converted burst.';exportButton.click();
   assert.equal(h.downloads.length,1);assert.equal(h.downloads[0].name,'rare.yaml');assert.equal(storage.size,1);
-  const exported=JSON.parse(await h.downloads[0].blob.text());assert.equal(exported.entries.length,2);assert.equal(exported.entries[0].name,'Campaign version');assert.equal(exported.entries[0].desc,'Unsaved converted burst.');assert.equal(exported.entries[0].source_name,'One');assert.equal(exported.entries[1].name,'Two');
+  const yaml=await h.downloads[0].blob.text();assert.match(yaml,/desc: \|-/);assert.match(h.downloads[0].blob.type,/yaml/);
+  const exported=h.context.MonsterEditor.parseYaml(yaml);assert.equal(exported.entries.length,2);assert.equal(exported.entries[0].name,'Campaign version');assert.equal(exported.entries[0].desc,'Unsaved converted burst.');assert.equal(exported.entries[0].source_name,'One');assert.equal(exported.entries[1].name,'Two');
   field('Name').value='';exportButton.click();assert.equal(h.downloads.length,1);assert.match(form.textContent,/Each item needs a name/);
   field('Name').value='Two';exportButton.click();assert.equal(h.downloads.length,1);assert.match(form.textContent,/already has this name/);
 });
@@ -486,7 +486,7 @@ test('source export recovers current editor changes when browser storage cannot 
   const form=h.reader.querySelector('.magic-editor').querySelector('form');
   form.querySelectorAll('label').find(node=>node.querySelector('span')?.textContent==='Converted rules').querySelector('textarea').value='Recovered current rules.';
   form.querySelectorAll('button').find(node=>node.textContent==='Export source file').click();
-  assert.equal(h.downloads.length,1);assert.equal(JSON.parse(await h.downloads[0].blob.text()).entries[0].desc,'Recovered current rules.');assert.match(form.textContent,/Source file exported.*could not save/);
+  assert.equal(h.downloads.length,1);assert.equal(h.context.MonsterEditor.parseYaml(await h.downloads[0].blob.text()).entries[0].desc,'Recovered current rules.');assert.match(form.textContent,/Source file exported.*could not save/);
 });
 
 test('hex source tiers order within level zero without changing their spell level', async () => {
@@ -906,7 +906,8 @@ test('magic categories combine with rarity, type and search while legacy rarity 
 });
 
 test('editing a magic category refreshes browsing and search, persists through reload and exports with stable source identity', async () => {
-  const storage=new Map(),original={...entry('Crystal charm','Rare',{id:'crystal',type:'Wondrous item',category:'misc',rarity:'Rare',desc:'A reusable charm.'}),source:'magic-items/rare.yaml'};
+  const reference='Workbook — Rare!A2:D2',storage=new Map(),original={...entry('Crystal charm','Rare',{id:'crystal',type:'Wondrous item',category:'misc',rarity:'Rare',attunement:'No',desc:'A reusable charm.',source_ref:reference,original_5e:'Archived charm.'}),source:'magic-items/rare.yaml',
+    magicSource:{defaults:{rarity:'Rare',attunement:'No'},reference}};
   const h=boot({'magic-items':[JSON.parse(JSON.stringify(original))]},'',{storage});await h.route('#section=magic-items&entry=Crystal+charm&group=Rare');
   let form=h.reader.querySelector('.magic-editor').querySelector('form');
   let category=form.querySelectorAll('label').find(label=>label.querySelector('span')?.textContent==='Category').querySelector('select');
@@ -916,8 +917,12 @@ test('editing a magic category refreshes browsing and search, persists through r
   const reloaded=boot({'magic-items':[JSON.parse(JSON.stringify(original))]},'#section=magic-items&category=wearables',{storage});await settle();assert.deepEqual(names(reloaded),['Crystal charm']);
   await h.route('#section=magic-items&entry=Crystal+charm&group=Rare');form=h.reader.querySelector('.magic-editor').querySelector('form');
   form.querySelectorAll('button').find(button=>button.textContent==='Export source file').click();
-  const exported=JSON.parse(await h.downloads[0].blob.text());
-  assert.equal(exported.entries[0].category,'wearables');assert.equal(exported.entries[0].id,'crystal');assert.equal(exported.entries[0].group,'Rare');
+  const exported=h.context.MonsterEditor.parseYaml(await h.downloads[0].blob.text());
+  assert.equal(exported.entries[0].category,'wearables');assert.equal(exported.entries[0].id,undefined);assert.equal(exported.entries[0].group,undefined);
+  assert.equal(exported.rarity,'Rare');assert.equal(exported.entries[0].reference,reference);assert.equal(exported.entries[0].original_5e,undefined);
+  await h.route('#section=magic-items&category=wearables');
+  h.reader.querySelectorAll('button').find(button=>button.textContent==='Export item edits').click();
+  const backup=JSON.parse(await h.downloads[1].blob.text());assert.equal(backup.kind,'vara.magic-items');assert.equal(backup.entries[0].entry.details.id,'crystal');
 });
 
 test('magic item entry navigation never crosses its category even within the same rarity collection', async () => {

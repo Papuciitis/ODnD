@@ -24,24 +24,24 @@ test('all reviewed generic profiles export directly in their current families wi
   assert(data.entries.every(entry=>/^monsters\/.+\.ya?ml$/.test(entry.source)));
   for(const record of records){
     const entry=data.entries.find(entry=>entry.name===record.to);assert(entry,record.to);
-    assert.doesNotThrow(()=>editor.validate(entry));assert.equal(entry.details.id,record.id);
+    assert.doesNotThrow(()=>editor.validate(entry));assert.match(entry.details.id,/^mon-[a-f0-9]{20}$/);
     const naming=entry.details.source_naming;
     assert([naming.original_name,...(naming.previous_names||[])].includes(record.from),record.from);
     assert(entry.details.encounter_theme);assert.equal(entry.monster_target,undefined);
     const exported=exports.get(entry.source);
     assert.equal(exported.monster_overrides,undefined);
-    assert.equal(familyRows.filter(row=>row.id===record.id).length,1);
-    assert.deepEqual(exported.entries.find(row=>row.id===record.id),copy(entry.sourceRecord??{name:entry.name,group:entry.group,...entry.details}));
+    assert.equal(familyRows.filter(row=>row.reference===entry.monsterSource.reference).length,1);
+    assert.deepEqual(exported.entries.find(row=>row.reference===entry.monsterSource.reference),copy(entry.sourceRecord));
   }
 });
 
-test('canonical family import accepts a campaign rename by stable ID and preserves the reviewed original name fields',()=>{
+test('canonical family import accepts a campaign rename by reference and preserves the reviewed original name fields',()=>{
   const record=records.find(r=>r.to==='Lionfolk Greataxe Captain');
   const editor=boot().MonsterEditor,data=copy(section);editor.apply(data);
-  const current=data.entries.find(entry=>entry.details.id===record.id);
-  const draft={...copy(current.details),name:'My spear captain',group:current.group,hp:'198'};delete draft.source_naming;
+  const current=data.entries.find(entry=>entry.name===record.to);
+  const draft={...copy(current.sourceRecord),name:'My spear captain',hp:'198'};delete draft.source_naming;
   editor.importCollection({section:'monsters',entries:[draft]},data,current.source);
-  const imported=data.entries.find(entry=>entry.details.id===record.id);
+  const imported=data.entries.find(entry=>entry.details.id===current.details.id);
   assert.equal(imported.name,'My spear captain');assert.equal(imported.details.hp,'198');assert.equal(imported.source,current.source);
   assert.deepEqual(copy(imported.details.source_naming),copy(current.details.source_naming));
 });

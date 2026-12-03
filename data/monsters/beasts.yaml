@@ -1,10 +1,11 @@
 section: monsters
 entries:
-
 - name: Camelfolk Pyromancer
   group: 'Chronica · Mercenary group #1 - The Shieldwrights'
-  encounter_theme: [Wilderness, Magic & artifice]
-  id: chronica-15893
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15893'
+  encounter_theme:
+  - Wilderness
+  - Magic & artifice
   meta: Humanoid/Beast
   ac: '10'
   hp: '48'
@@ -40,20 +41,16 @@ entries:
 
       Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
   - name: Heart of Fire
-    description: >-
-      A creature touching the pyromancer, or landing an unblocked melee strike against it while within 5 ft.,
-      takes 5 (1d10) fire damage. This contact damage has no separate attack roll.
+    description: |-
+      A creature touching the pyromancer, or landing an unblocked melee strike against it while within 5 ft., takes 5 (1d10) fire damage. This contact damage has no separate attack roll.
   - name: Fire in the Veins
-    description: you gain resistance to fire damage. In addition spells you cast ignore resistance to fire
-      damage.
+    description: you gain resistance to fire damage. In addition spells you cast ignore resistance to fire damage.
   - name: Twinned Spell
-    description: >-
-      When casting a spell that targets one creature, spend 3 MP to target one additional creature within
-      the spell's range. Reduce the cost by 1 for an Enchantment spell.
+    description: |-
+      When casting a spell that targets one creature, spend 3 MP to target one additional creature within the spell's range. Reduce the cost by 1 for an Enchantment spell.
   - name: Flash Recall
-    description: >-
-      When casting a known spell, spend 2 MP to cast it as a bonus action instead of an action. Reduce the
-      cost by 1 for a Divination spell. Shares the same Metamagic pool.
+    description: |-
+      When casting a known spell, spend 2 MP to cast it as a bonus action instead of an action. Reduce the cost by 1 for a Divination spell. Shares the same Metamagic pool.
   actions:
   - name: Battleaxe
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d8+1 (1d10+1) Slashing.'
@@ -107,174 +104,18 @@ entries:
       Creatures in the square have disadvantage on this save and must also make a Constitution save. On a failed Constitution save, they gain Burning. The enchanted oil sets the ongoing damage from this spell to 1d6 fire damage at the start of each affected creature’s turn.
 
       Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Papaya's unrecorded sorcerer level cannot supply Heart of Fire damage. The existing Azer Heated Body trait
-    supplies a complete fire-themed alternative. Her current Metamagic options use the printed current class
-    formula and share one six-point pool. Food storage uses the published Camel Constitution 14 as an explicit
-    capacity baseline compatible with her +2 modifier, without claiming that exact source score is known.
-  - >-
-    CR 3 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
-    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
-    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
-    upcasts.
-  - >-
-    Naming-only override: generic encounter title and neutral creature references replace personal names and
-    gender labels. Original source identity and all combat statistics are retained.
-  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15893'
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98583':
-      - 388 pounds
-      '98582':
-      - 8 feet 10 inches
-      '98557':
-      - '+1'
-      '98558':
-      - '-1'
-      '98559':
-      - '+2'
-      '98560':
-      - '+1'
-      '98561':
-      - '+1'
-      '98562':
-      - '+3'
-      '98564':
-      - '10'
-      '98565':
-      - '25'
-      '98596': []
-      '98595': []
-      '98590':
-      - Battleaxe
-      - '+4'
-      - 5 ft
-      - 1d8+1 (1d10+1)
-      - Slashing
-      '98589':
-      - Fire Bolt
-      - '+6'
-      - 120 ft
-      - 2d10
-      - Fire
-      '98588':
-      - Burning Hands (4x)
-      - DEX (14)
-      - 15 foot cone
-      - 3d6
-      - Fire
-      '98587':
-      - Flaming Sphere (4x)
-      - DEX (14)
-      - 60 ft
-      - 3d6
-      - ' Fire'
-      '98645':
-      - '+1'
-      - '-1'
-      - '+5'
-      - '+1'
-      - '+1'
-      - '+6'
-      '98593': []
-      '98592': []
-      '98591':
-      - Extreme Heat; Fire
-      '98651':
-      - Food storage
-      - >-
-        You are able to store fat into your humps to keep yourself from suffering fatigue from not eating
-        or drinking. You can go a number of days without food equal to your Constitution score and can survive
-        without water for half as long.
-      '98650':
-      - Control Flames
-      - >-
-        You choose nonmagical flame that you can see within range and that fits within a 5-foot cube. You
-        affect it in one of the following ways:  You instantaneously expand the flame 5 feet in one direction
-        provided that wood or other fuel is present in the new location. You instantaneously extinguish the
-        flames within the cube. You double or halve the area of bright light and dim light cast by the flame
-        change its color or both. The change lasts for 1 hour. You cause simple shapes—such as the vague form
-        of a creature an inanimate object or a location—to appear within the flames and animate as you like.
-        The shapes last for 1 hour.
-      '98649':
-      - Heart of Fire
-      - >-
-        At 1st level whenever you start casting a spell of 1st level or higher that deals fire damage fiery
-        magic erupts from you. This eruption causes creatures of your choice that you can see within 10 feet
-        of you to take fire damage equal to half your sorcerer level (minimum of 1).
-      '98648':
-      - Fire in the Veins
-      - you gain resistance to fire damage. In addition spells you cast ignore resistance to fire damage.
-      '98647':
-      - Twinned Spell (6x)
-      - >-
-        When you cast a spell that targets only one creature and doesn't have a range of self you can spend
-        a number of sorcery points equal to the spell's level to target a second creature in range with the
-        same spell
-      '98646':
-      - Flash Recall
-      - >-
-        You've developed the ability to instantly recall an unprepared spell in moments of sudden necessity.  As
-        a bonus action you prepare a spell of 1st level or higher from your spellbook (if you're a wizard)
-        or from your class spell list (if you're not a wizard). This spell must be of a level for which you
-        have spell slots and it replaces another spell of an equal or higher level that you had previously
-        prepared.
-      '98563':
-      - '48'
   immunities: Extreme Heat; Fire
   saving_throws: STR +1; DEX -1; CON +5; INT +1; WIS +1; CHA +6
   height: 8 feet 10 inches
   weight: 388 pounds
   metamagic: 6 MP maximum; restore 1d4+1 MP each rest and all MP after a long rest.
   cr: '3'
-  replacement_sources:
-  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-a
-  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-c
-  - data/classes/sorcerer/base.yaml / Metamagic
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15893'
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+1'
-      dex: '-1'
-      con: '+2'
-      int: '+1'
-      wis: '+1'
-      cha: '+3'
   senses: passive Perception 11 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 0 pool / -1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   casting_ability: CHA +3
   spell_attack: '+6'
   spell_save_dc: '14'
@@ -283,9 +124,8 @@ entries:
     name: Fire flask
     group: Occult spells
     source: draft-spells/lvl-2-occult-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '2'
     current_rule: |-
       Casting: 1 action.
@@ -302,9 +142,8 @@ entries:
     name: minor pyromancy
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -325,9 +164,8 @@ entries:
     name: Cone of fire
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action.
@@ -342,9 +180,8 @@ entries:
     name: minor pyromancy
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -361,22 +198,19 @@ entries:
       * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
-  limited_spell_uses: >-
-    Burning Hands (4x); Flaming Sphere (4x). Each activation uses the current replacement spell's casting
-    time and spends one printed use. These are separate source use pools, not spell slots.
+  limited_spell_uses: |-
+    Burning Hands (4x); Flaming Sphere (4x). Each activation uses the current replacement spell's casting time and spends one printed use. These are separate source use pools, not spell slots.
   type: humanoid/beast
   source_naming:
     original_name: Camelfolk female sorcerer - Papaya
     generic_name: Camelfolk Pyromancer
     changed_on: '2026-11-27'
-    note: >-
-      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
-      and mechanics are unchanged.
-
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
 - name: Hyena
   group: Chronica · Enemies/gnolls
+  reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15912
   encounter_theme: Wilderness
-  id: chronica-15912
   meta: Medium beast, unaligned
   ac: '11'
   hp: 1d8+1
@@ -390,107 +224,25 @@ entries:
     cha: '5'
   traits:
   - name: Pack tactics
-    description: >-
-      The hyena has advantage on an attack roll against a creature if at least one of the hyena's allies is
-      within 5 feet of the creature and the ally isn't incapacitated.
+    description: |-
+      The hyena has advantage on an attack roll against a creature if at least one of the hyena's allies is within 5 feet of the creature and the ally isn't incapacitated.
   actions:
   - name: Bite
     description: 'Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d6 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15912
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+0'
-      '98558':
-      - '+1'
-      '98559':
-      - '+1'
-      '98560':
-      - '-4'
-      '98561':
-      - '+1'
-      '98562':
-      - '-3'
-      '98563':
-      - 1d8+1
-      '98564':
-      - '11'
-      '98565':
-      - '50'
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+2'
-      - 5 ft
-      - 1d6
-      - Piercing
-      '98589': []
-      '98588': []
-      '98587': []
-      '98645': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Pack tactics
-      - >-
-        The hyena has advantage on an attack roll against a creature if at least one of the hyena's allies
-        is within 5 feet of the creature and the ally isn't incapacitated.
-      '98650': []
-      '98649': []
-      '98648': []
-      '98647': []
-      '98646': []
   cr: '0'
   senses: passive Perception 13
   languages: —
-  source_original_meta: Beast
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Hyena
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-h
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+0'
-      dex: '+1'
-      con: '+1'
-      int: '-4'
-      wis: '+1'
-      cha: '-3'
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: beast
   alignment: unaligned
-
 - name: Canyon Viper
   group: Chronica · Creatures/Desert
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28881
   encounter_theme: Wilderness
-  id: chronica-28881
   meta: Medium beast
   ac: '14'
   hp: '80'
@@ -504,92 +256,14 @@ entries:
     cha: '1'
   traits:
   - name: Infrared
-    description: >-
-      The canyon viper can sense the heat signatures of all creatures within a 30 foot radius not behind at
-      least 5 feet of cover even if they are magically hidden.
+    description: |-
+      The canyon viper can sense the heat signatures of all creatures within a 30 foot radius not behind at least 5 feet of cover even if they are magically hidden.
   - name: Keen Smell
     description: The canyon viper has advantage on Wisdom (Perception) checks that rely on smell.
   actions:
   - name: Bite
-    description: >-
-      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+4 piercing damage; DC 12 Constitution
-      save or 3d6 poison damage, half on success. Existing SRD Giant Poisonous Snake supplies the missing
-      save outcome.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28881
-  original_5e:
-    description: ''
-    notes: |-
-      Senses passive Perception 14
-      Languages —
-      Challenge 1 (200 XP)
-    stats:
-      '98557':
-      - '+1'
-      '98558':
-      - '+4'
-      '98559':
-      - '+2'
-      '98560':
-      - '-4'
-      '98561':
-      - '+2'
-      '98562':
-      - '-5'
-      '98563':
-      - '80'
-      '98564':
-      - '14'
-      '98565':
-      - 30 ft; swim 20 ft
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+6'
-      - 10 ft
-      - 1d6+4 (DC 12 CON (3d6))
-      - Piercing (Poison)
-      '98589': []
-      '98588': []
-      '98587': []
-      '98645':
-      - '+1'
-      - '+5'
-      - '+2'
-      - '-4'
-      - '+3'
-      - '-5'
-      '98593': []
-      '98592': []
-      '98591':
-      - poison; poisoned
-      '98651':
-      - Infrared
-      - >-
-        The canyon viper can sense the heat signatures of all creatures within a 30 foot radius not behind
-        at least 5 feet of cover even if they are magically hidden.
-      '98650':
-      - Keen Smell
-      - The canyon viper has advantage on Wisdom (Perception) checks that rely on smell.
-      '98649': []
-      '98648': []
-      '98647': []
-      '98646': []
+    description: |-
+      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+4 piercing damage; DC 12 Constitution save or 3d6 poison damage, half on success. Existing SRD Giant Poisonous Snake supplies the missing save outcome.
   additional_rules: |-
     Senses passive Perception 14
     Languages —
@@ -599,34 +273,15 @@ entries:
   immunities: poison; poisoned
   saving_throws: STR +1; DEX +5; CON +2; INT -4; WIS +3; CHA -5
   cr: '1'
-  replacement_sources:
-  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28881
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+1'
-      dex: '+4'
-      con: '+2'
-      int: '-4'
-      wis: '+2'
-      cha: '-5'
   block: 4 pool / +4 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: beast
-
 - name: Bull Shapeshifter
   group: Chronica · Creatures/Desert
-  id: chronica-26579
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26579
   meta: Large beast, chaotic neutral
   ac: '14'
   hp: 8d12+32
@@ -640,112 +295,15 @@ entries:
     cha: '8'
   traits:
   - name: Charge
-    description: >-
-      If the bull moves at least 20 feet straight toward a target and then lands an unblocked strike against
-      it with a ram attack on the same turn the target takes an extra 16(4d8) damage. If the target is a creature
-      it must succeed on a DC 15 Strength saving throw or be thrown in the air 10 ft and then fall knocked
-      prone dealing extra 1d6 bludgeoning fall damage.
+    description: |-
+      If the bull moves at least 20 feet straight toward a target and then lands an unblocked strike against it with a ram attack on the same turn the target takes an extra 16(4d8) damage. If the target is a creature it must succeed on a DC 15 Strength saving throw or be thrown in the air 10 ft and then fall knocked prone dealing extra 1d6 bludgeoning fall damage.
   actions:
   - name: Gore
     description: 'Attack +10 to hit; Block DC 18. Reach/range: 5 ft. Unblocked strike: 2d8+7 Piercing.'
   - name: Hooves
     description: 'Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d6+2 Bludgeoning.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26579
-  original_5e:
-    description: >-
-      The Sirian Werebull is a very dangerous and fast enemy that primarily attacks by charging into the target
-      and ramming it with their horns.
-    notes: |-
-      Senses: passive perception 12
-      Languages: ---
-      Challenge: 4
-    stats:
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98593': []
-      '98557':
-      - '+7'
-      '98558':
-      - '+2'
-      '98559':
-      - '+4'
-      '98560':
-      - '-4'
-      '98561':
-      - '-2'
-      '98562':
-      - '-1'
-      '98563':
-      - 8d12+32
-      '98564':
-      - '14'
-      '98565':
-      - 60 ft
-      '98590':
-      - Gore
-      - '+10'
-      - 5 ft
-      - 2d8+7
-      - Piercing
-      '98589':
-      - Hooves
-      - '+2'
-      - 5 ft
-      - 1d6+2
-      - Bludgeoning
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98645':
-      - '+7'
-      - '+5'
-      - '+7'
-      - '-4'
-      - '-2'
-      - '-1'
-      '98592':
-      - Slowed
-      '98591':
-      - Grappled
-      '98650':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
-      '98651':
-      - Charge
-      - >-
-        If the bull moves at least 20 feet straight toward a target and then hits it with a ram attack on
-        the same turn the target takes an extra 16(4d8) damage. If the target is a creature it must succeed
-        on a DC 15 Strength saving throw or be thrown in the air 10 ft and then fall knocked prone dealing
-        extra 1d6 bludgeoning fall damage.
-  description: >-
-    The Bull Shapeshifter is a very dangerous and fast enemy that primarily attacks by charging into the target
-    and ramming it with their horns.
+  description: |-
+    The Bull Shapeshifter is a very dangerous and fast enemy that primarily attacks by charging into the target and ramming it with their horns.
   additional_rules: |-
     Senses: passive perception 12
     Languages: ---
@@ -757,25 +315,9 @@ entries:
   saving_throws: STR +7; DEX +5; CON +7; INT -4; WIS -2; CHA -1
   cr: '4'
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26579
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+7'
-      dex: '+2'
-      con: '+4'
-      int: '-4'
-      wis: '-2'
-      cha: '-1'
   block: 2 pool / +2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Large
   type: beast
   alignment: chaotic neutral
@@ -785,10 +327,9 @@ entries:
     previous_names:
     - Sirian Werebull
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Armored Marsh Behemoth
   group: Chronica · Creatures/Desert
-  id: chronica-30150
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30150
   meta: Huge beast
   ac: '15'
   hp: '135'
@@ -804,142 +345,27 @@ entries:
   - name: Hold breath
     description: The Armored Marsh Behemoth can hold its breath for 30 minutes
   - name: Charge
-    description: >-
-      moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with
-      a gore attack on the same turn that target must succeed on a DC 12 Strength saving throw or be knocked
-      prone. If the target is prone the elephant can make one bite attack against it as a bonus action.
+    description: |-
+      moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with a gore attack on the same turn that target must succeed on a DC 12 Strength saving throw or be knocked prone. If the target is prone the elephant can make one bite attack against it as a bonus action.
   actions:
   - name: Gore (1x)
     description: 'Attack +9 to hit; Block DC 17. Reach/range: 5 ft. Unblocked strike: 3d8+6 Piercing.'
   - name: Bite (1x)
     description: 'Attack +9 to hit; Block DC 17. Reach/range: 5 ft. Unblocked strike: 3d10+5 Piercing.'
   - name: Tail (1x)
-    description: >-
-      Attack +9 to hit; Block DC 17. Additional save: DC 16 STR. Reach/range: 10 ft. Unblocked strike: 2d8+5
-      Bludgeoning (Knocked prone).
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30150
-  original_5e:
-    description: CR 6
-    notes: ''
-    stats:
-      '98557':
-      - '+6'
-      '98558':
-      - '-1'
-      '98559':
-      - '+3'
-      '98560':
-      - '-4'
-      '98561':
-      - '+0'
-      '98562':
-      - '-2'
-      '98563':
-      - '135'
-      '98564':
-      - '15'
-      '98565':
-      - 40 ft; burrow 50 ft
-      '98583':
-      - 17600 pounds
-      '98582':
-      - Length 40 feet
-      '98596': []
-      '98595': []
-      '98590':
-      - Gore (1x)
-      - '+9'
-      - 5 ft
-      - 3d8+6
-      - Piercing
-      '98589':
-      - Bite (1x)
-      - '+9'
-      - 5 ft
-      - 3d10+5
-      - Piercing
-      '98588':
-      - Tail (1x)
-      - +9 (DC 16 STR)
-      - 10 ft
-      - '2d8+5 '
-      - Bludgeoning (Knocked prone)
-      '98645':
-      - '+5'
-      - '-1'
-      - '+3'
-      - '-4'
-      - '+0'
-      - '-2'
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Hold breath
-      - The Rocktor can hold its breath for 30 minutes
-      '98650':
-      - Charge
-      - >-
-        moves at least 20 feet straight toward a creature and then hits it with a gore attack on the same
-        turn that target must succeed on a DC 12 Strength saving throw or be knocked prone. If the target
-        is prone the elephant can make one bite attack against it as a bonus action.
-      '98587':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
+    description: |-
+      Attack +9 to hit; Block DC 17. Additional save: DC 16 STR. Reach/range: 10 ft. Unblocked strike: 2d8+5 Bludgeoning (Knocked prone).
   description: CR 6
   saving_throws: STR +5; DEX -1; CON +3; INT -4; WIS +0; CHA -2
   height: Length 40 feet
   weight: 17600 pounds
   cr: '6'
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30150
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+6'
-      dex: '-1'
-      con: '+3'
-      int: '-4'
-      wis: '+0'
-      cha: '-2'
   senses: passive Perception 10 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 0 pool / -1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Huge
   type: beast
   encounter_theme: Wilderness
@@ -948,11 +374,12 @@ entries:
     previous_names:
     - Rocktor
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Bark Lizard
   group: Chronica · Creatures/Desert
-  encounter_theme: [Wilderness, Waters & shores]
-  id: chronica-30147
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30147
+  encounter_theme:
+  - Wilderness
+  - Waters & shores
   meta: Large beast
   ac: '16'
   hp: '138'
@@ -968,134 +395,23 @@ entries:
   - name: Water walk
     description: Bark lizard can move across water without sinking. The creature can't be drowned or sunk.
   - name: Tremorsense
-    description: >-
-      When stationary for atleast 3 turns creature can root itself into the ground and sense creatures up
-      to 60 ft away.
+    description: |-
+      When stationary for atleast 3 turns creature can root itself into the ground and sense creatures up to 60 ft away.
   - name: Osmosis
-    description: >-
-      When creature is damaged by cold damage it's immune to that and heals itself for half of the damage
-      and grows by 3 inches. The healing cap is 900 hit points.
+    description: |-
+      When creature is damaged by cold damage it's immune to that and heals itself for half of the damage and grows by 3 inches. The healing cap is 900 hit points.
   - name: Camouflage
-    description: >-
-      When stationary for atleast 3 turns the creature becomes dead tree like and camouflaged from others.
-      WIth DC 20 perception check person can understand that it's not just a dead tree.
+    description: |-
+      When stationary for atleast 3 turns the creature becomes dead tree like and camouflaged from others. WIth DC 20 perception check person can understand that it's not just a dead tree.
   actions:
   - name: Bite (1x)
-    description: >-
-      Melee attack +7, reach 10 ft., Block DC 15. Unblocked strike: 2d6+4 piercing damage; DC 13 Constitution
-      save or 1d4 poison damage, half on success. Poison save outcome uses existing SRD Giant Poisonous Snake.
+    description: |-
+      Melee attack +7, reach 10 ft., Block DC 15. Unblocked strike: 2d6+4 piercing damage; DC 13 Constitution save or 1d4 poison damage, half on success. Poison save outcome uses existing SRD Giant Poisonous Snake.
   - name: Claw (2x)
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d6 +4 Slashing.'
   - name: Vine throw (Recharge 5-6)
-    description: >-
-      Action; existing alternative: SRD Giant Spider Web with the source's 60-ft. range and DC 15. Use its
-      +5 ranged attack, Block DC 13; an unblocked strike Pins the target in vines. The target can spend an
-      action and make DC 15 Strength check to escape. The vines can be destroyed: AC 10, HP 5, vulnerable
-      to fire; immune to bludgeoning, poison and psychic damage. These are explicit replacements for the source's
-      unspecified attack/save mode.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    The source's Huge/Gargantuan Osmosis damage increases are not fully specified. For those advanced forms
-    use the existing SRD Enlarge effect: double size and add 1d4 weapon damage, retaining the source's stated
-    3d10 poison rider only at the 760-HP threshold. This is a sourced provisional growth alternative, not
-    an invented dice progression.
-  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30147
-  original_5e:
     description: |-
-      Osmosis
-      When gained 380 hitpoints, the size is now huge and and attacks now deal extra dice damage. When gained 760 hitpoints, the size is now gargantuan and all attacks deal extra 3d10 poison damage on failed DC 17 CON save.
-      CR 5 ; 12 ; 18
-    notes: ''
-    stats:
-      '98557':
-      - '+4'
-      '98558':
-      - '+0'
-      '98559':
-      - '+3'
-      '98560':
-      - '-3'
-      '98561':
-      - '-3'
-      '98562':
-      - '-1'
-      '98563':
-      - '138'
-      '98564':
-      - '16'
-      '98565':
-      - 35 ft; burrow 20 ft; fly 70 ft
-      '98583':
-      - 1200 pounds
-      '98582':
-      - 10 ft
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite (1x)
-      - +7 (DC 13 CON)
-      - 10 ft
-      - 2d6+4 (1d4)
-      - Piercing (Poison)
-      '98589':
-      - Claw (2x)
-      - '+7'
-      - 5 ft
-      - 1d6 +4
-      - Slashing
-      '98588':
-      - Vine throw (Recharge 5-6)
-      - DC 15
-      - 60 ft
-      - ''
-      - Grappled and restrained
-      '98645':
-      - '+4'
-      - '+3'
-      - '+6'
-      - '-3'
-      - '-3'
-      - '-1'
-      '98593':
-      - Fire
-      '98592': []
-      '98591':
-      - Cold
-      '98651':
-      - Water walk
-      - Bark lizard can move across water without sinking. The creature can't be drowned or sunk.
-      '98649':
-      - Osmosis
-      - 'When creature is damaged by cold damage it''s immune to that and heals itself for half of the damage
-        and grows by 3 inches. The healing cap is 900 hit points. '
-      '98587':
-      - ''
-      '98650':
-      - Tremorsense
-      - >-
-        When stationary for atleast 3 turns creature can root itself into the ground and sense creatures up
-        to 60 ft away.
-      '98648':
-      - Camouflage
-      - >-
-        When stationary for atleast 3 turns the creature becomes dead tree like and camouflaged from others.
-        WIth DC 20 perception check person can understand that it's not just a dead tree.
-      '98647':
-      - ''
-      '98646':
-      - ''
+      Action; existing alternative: SRD Giant Spider Web with the source's 60-ft. range and DC 15. Use its +5 ranged attack, Block DC 13; an unblocked strike Pins the target in vines. The target can spend an action and make DC 15 Strength check to escape. The vines can be destroyed: AC 10, HP 5, vulnerable to fire; immune to bludgeoning, poison and psychic damage. These are explicit replacements for the source's unspecified attack/save mode.
   description: |-
     Osmosis
     When gained 380 hitpoints, the size is now huge and and attacks now deal extra dice damage. When gained 760 hitpoints, the size is now gargantuan and all attacks deal extra 3d10 poison damage on failed DC 17 CON save.
@@ -1106,46 +422,20 @@ entries:
   height: 10 ft
   weight: 1200 pounds
   cr: '5'
-  replacement_sources:
-  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
-  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30147
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+4'
-      dex: '+0'
-      con: '+3'
-      int: '-3'
-      wis: '-3'
-      cha: '-1'
   senses: passive Perception 7 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 0 pool / +0 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
-  multiattack: >-
-    The source permits repeated physical attacks: Claw (2x). Each listed physical (Nx) option uses its printed
-    number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule
-    specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  multiattack: |-
+    The source permits repeated physical attacks: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
   size: Large
   type: beast
-
 - name: Kongamato
   group: Chronica · Creatures/Desert
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26578
   encounter_theme: Wilderness
-  id: chronica-26578
   meta: Large beast, unaligned
   ac: '14'
   hp: 7d10+14
@@ -1163,122 +453,18 @@ entries:
   - name: Keen Sight
     description: The kongamato has advantage on Wisdom (Perception) checks that rely on sight.
   - name: Swoop
-    description: >-
-      If the kongamato flies at least 30 feet straight toward a creature and then lands an unblocked strike
-      against it with a bite attack on the same turn it can use a bonus action to try to bowl the creature
-      over. The creature must succeed on a DC 14 Strength saving throw or be knocked prone.
+    description: |-
+      If the kongamato flies at least 30 feet straight toward a creature and then lands an unblocked strike against it with a bite attack on the same turn it can use a bonus action to try to bowl the creature over. The creature must succeed on a DC 14 Strength saving throw or be knocked prone.
   - name: Soar
-    description: >-
-      When the kongamato grapples a prone creature with its talons it can use its reaction to fly up to half
-      its flying speed.
+    description: |-
+      When the kongamato grapples a prone creature with its talons it can use its reaction to fly up to half its flying speed.
   actions:
   - name: Bite
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 2d6+4 Piercing.'
   - name: Talons
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d8 +4 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26578
-  original_5e:
-    description: >-
-      First described and named by Frank Welland In Witchbound Africa (1932) as a large beaked, reddish creature
-      with leathery wings, much of the writing about the kongamato points to locals identifying illustrations
-      of a pterodactyl as the same creature. He also notes that “[locals] do not consider it to be an unnatural
-      thing like a mulombe (demon) only a very awful thing, like a man-eating lion or a rogue elephant, but
-      infinitely worse”. However the kongamato is a proper cryptid if there ever was one, there are many stories
-      about it, and in truth it resembles a variety of airborne mythical creatures
-    notes: |-
-      Senses passive Perception 13
-      Languages —
-      Challenge 3 (700 XP)
-    stats:
-      '98557':
-      - '+4'
-      '98558':
-      - '+2'
-      '98559':
-      - '+2'
-      '98560':
-      - '-4'
-      '98561':
-      - '+1'
-      '98562':
-      - '-2'
-      '98563':
-      - 7d10+14
-      '98564':
-      - '14'
-      '98565':
-      - 15 ft; fly 60 ft
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+6'
-      - 5 ft
-      - 2d6+4
-      - Piercing
-      '98589':
-      - Talons
-      - '+6'
-      - 5 ft
-      - 1d8 +4
-      - Piercing
-      '98645':
-      - '+4'
-      - '+2'
-      - '+2'
-      - '-4'
-      - '+3'
-      - '-2'
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Flyby
-      - The kongamato doesn’t provoke an opportunity attack when it flies out of an enemy’s reach.
-      '98650':
-      - Keen Sight
-      - The kongamato has advantage on Wisdom (Perception) checks that rely on sight.
-      '98649':
-      - Swoop
-      - >-
-        If the kongamato flies at least 30 feet straight toward a creature and then hits it with a bite attack
-        on the same turn it can use a bonus action to try to bowl the creature over. The creature must succeed
-        on a DC 14 Strength saving throw or be knocked prone.
-      '98648':
-      - Soar
-      - >-
-        When the kongamato grapples a prone creature with its talons it can use its reaction to fly up to
-        half its flying speed.
-      '98647':
-      - ''
-      '98646':
-      - ''
-      '98588':
-      - ''
-      '98587':
-      - ''
-  description: >-
-    First described and named by Frank Welland In Witchbound Africa (1932) as a large beaked, reddish creature
-    with leathery wings, much of the writing about the kongamato points to locals identifying illustrations
-    of a pterodactyl as the same creature. He also notes that “[locals] do not consider it to be an unnatural
-    thing like a mulombe (demon) only a very awful thing, like a man-eating lion or a rogue elephant, but
-    infinitely worse”. However the kongamato is a proper cryptid if there ever was one, there are many stories
-    about it, and in truth it resembles a variety of airborne mythical creatures
+  description: |-
+    First described and named by Frank Welland In Witchbound Africa (1932) as a large beaked, reddish creature with leathery wings, much of the writing about the kongamato points to locals identifying illustrations of a pterodactyl as the same creature. He also notes that “[locals] do not consider it to be an unnatural thing like a mulombe (demon) only a very awful thing, like a man-eating lion or a rogue elephant, but infinitely worse”. However the kongamato is a proper cryptid if there ever was one, there are many stories about it, and in truth it resembles a variety of airborne mythical creatures
   additional_rules: |-
     Senses passive Perception 13
     Languages —
@@ -1288,35 +474,18 @@ entries:
   saving_throws: STR +4; DEX +2; CON +2; INT -4; WIS +3; CHA -2
   cr: '3'
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Kongamato
-    source: https://spiralworlds.com/bestiary/dragon/monster-kongamato/
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    matching_evidence: All six modifiers, HP52(7d10+14), AC14, 15ft/fly60, Flyby/KeenSight/Swoop/Soar and
-      attacks match.
-    original_modifiers:
-      str: '+4'
-      dex: '+2'
-      con: '+2'
-      int: '-4'
-      wis: '+1'
-      cha: '-2'
   block: 2 pool / +2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Large
   type: beast
   alignment: unaligned
-
 - name: Dread Rat
   group: Chronica · The Fuckening Start
-  encounter_theme: [Dungeons & lairs, Wilderness]
-  id: chronica-25844
+  reference: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25844
+  encounter_theme:
+  - Dungeons & lairs
+  - Wilderness
   meta: Large beast, unaligned
   ac: '13'
   hp: 3d10+6 (22)
@@ -1332,109 +501,15 @@ entries:
   - name: Keen Smell
     description: The rat has advantage on Wisdom (Perception) checks that rely on smell.
   - name: Pack Tactics
-    description: >-
-      The rat has advantage on an attack roll against a creature if at least one of the rat's allies is within
-      5 feet of the creature and the ally isn't incapacitated.
+    description: |-
+      The rat has advantage on an attack roll against a creature if at least one of the rat's allies is within 5 feet of the creature and the ally isn't incapacitated.
   actions:
   - name: Bite
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d8+3 Piercing.'
   - name: Claws
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d6+3 Slashing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25844
-  original_5e:
-    description: >-
-      Strong and extremely large, dread rats are opportunistic omnivores that can eat almost anything. They
-      prefer to eat easy meals, such as carcasses left by predators, but a pack of dread rats might hunt a
-      flock of sheep or lone humanoid. Dread rats only attack dangerous creatures, such as bears and wolves,
-      if they feel they have a distinct advantage. Some goblinoids keep dread rats as pets or hunting companions,
-      though they can be trained as pack animals and mounts.
-    notes: |-
-      Senses: darkvision 60 ft., passive Perception 12
-      Languages: ---
-    stats:
-      '98557':
-      - '+2'
-      '98558':
-      - '+3'
-      '98559':
-      - '+2'
-      '98560':
-      - '-3'
-      '98561':
-      - '+0'
-      '98562':
-      - '-2'
-      '98563':
-      - 3d10+6 (22)
-      '98564':
-      - '13'
-      '98565':
-      - 30 ft
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+5'
-      - 5 ft
-      - 1d8+3
-      - Piercing
-      '98589':
-      - Claws
-      - '+5'
-      - 5 ft
-      - 1d6+3
-      - Slashing
-      '98645':
-      - '+2'
-      - '+3'
-      - '+2'
-      - '-3'
-      - '+0'
-      - '-2'
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Keen Smell
-      - The rat has advantage on Wisdom (Perception) checks that rely on smell.
-      '98650':
-      - Pack Tactics
-      - >-
-        The rat has advantage on an attack roll against a creature if at least one of the rat's allies is
-        within 5 feet of the creature and the ally isn't incapacitated.
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
-  description: >-
-    Strong and extremely large, dread rats are opportunistic omnivores that can eat almost anything. They
-    prefer to eat easy meals, such as carcasses left by predators, but a pack of dread rats might hunt a flock
-    of sheep or lone humanoid. Dread rats only attack dangerous creatures, such as bears and wolves, if they
-    feel they have a distinct advantage. Some goblinoids keep dread rats as pets or hunting companions, though
-    they can be trained as pack animals and mounts.
+  description: |-
+    Strong and extremely large, dread rats are opportunistic omnivores that can eat almost anything. They prefer to eat easy meals, such as carcasses left by predators, but a pack of dread rats might hunt a flock of sheep or lone humanoid. Dread rats only attack dangerous creatures, such as bears and wolves, if they feel they have a distinct advantage. Some goblinoids keep dread rats as pets or hunting companions, though they can be trained as pack animals and mounts.
   additional_rules: |-
     Senses: darkvision 60 ft., passive Perception 12
     Languages: ---
@@ -1443,34 +518,15 @@ entries:
   saving_throws: STR +2; DEX +3; CON +2; INT -3; WIS +0; CHA -2
   cr: '1'
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Dread Rat
-    source: https://www.dandwiki.com/wiki/Dread_Rat_(5e_Creature)
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    archive: https://a.osmarks.net/content/dandwiki_en_all_maxi_2021-03/A/Dread_Rat_(5e_Creature)
-    matching_evidence: All six modifiers, HP22(3d10+6), AC13, lore and attacks match.
-    original_modifiers:
-      str: '+2'
-      dex: '+3'
-      con: '+2'
-      int: '-3'
-      wis: '+0'
-      cha: '-2'
   block: 3 pool / +3 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Large
   type: beast
   alignment: unaligned
-
 - name: Mindleech Mole
   group: Cross-system creature conversions
-  id: converted-brain-mole
+  reference: User-supplied statblock screenshot / Brain Mole
   meta: Tiny beast, neutral
   size: Tiny
   type: beast
@@ -1492,94 +548,23 @@ entries:
   languages: —
   traits:
   - name: Burrow Cover
-    description: While entirely inside a burrow, gains +10 to DEX (Stealth) checks. It cannot attack through
-      solid earth.
+    description: While entirely inside a burrow, gains +10 to DEX (Stealth) checks. It cannot attack through solid
+      earth.
   - name: Cascade Flu
-    description: >-
-      After an unblocked Bite, the target makes a DC 13 CON save. Failure: Diseased after 24 hours. Once each
-      day while diseased, its first spell/power use requires a DC 13 CON save after resolution; failure adds
-      1 Fatigue (maximum 3 from this infection). A daily successful save ends the disease. Normal Diseased
-      recovery also applies; removing it does not itself remove Fatigue.
+    description: |-
+      After an unblocked Bite, the target makes a DC 13 CON save. Failure: Diseased after 24 hours. Once each day while diseased, its first spell/power use requires a DC 13 CON save after resolution; failure adds 1 Fatigue (maximum 3 from this infection). A daily successful save ends the disease. Normal Diseased recovery also applies; removing it does not itself remove Fatigue.
   actions:
   - name: Bite
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1 piercing
-      damage. '
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1 piercing damage. '
   - name: Mind Thrust (Recharge 5–6)
-    description: >-
-      One creature with a mind within 30 ft. makes a DC 12 WIS save. Failure: 1d6 psychic damage and Distracted
-      until the end of its next turn; success: no effect.
+    description: |-
+      One creature with a mind within 30 ft. makes a DC 12 WIS save. Failure: 1d6 psychic damage and Distracted until the end of its next turn; success: no effect.
   - name: Detect Active Magic
-    description: >-
-      Senses whether active magical or psionic effects are within 30 ft., without learning their school, owner
-      or exact location. This is a creature sense, not a new player spell.
+    description: |-
+      Senses whether active magical or psionic effects are within 30 ft., without learning their school, owner or exact location. This is a creature sense, not a new player spell.
   ability_score_status: sourced
-  source_system: Legacy d20 reference
-  source_ref: User-supplied statblock screenshot / Brain Mole
-  original_5e:
-    source_system: Legacy d20 reference
-    name: Brain Mole
-    printed_scores:
-    - '3'
-    - '15'
-    - '10'
-    - '2'
-    - '14'
-    - '4'
-    printed_cr: 1/3
-    printed_ac: '16'
-    printed_hp: 1/4 d8 (no total)
-    printed_speed: 10 ft., burrow 5 ft.
-    printed_size: Diminutive
-    printed_attack: Bite +0; 1d2-4 (ambiguous screenshot)
-    printed_psionics: at will burst, detect psionics, distract (as 10th-level psion); mind thrust/empty mind
-    printed_disease: 'Cascade flu: Fort DC 13, incubation one day; Concentration DC 16 when manifesting'
-    legacy_saves: Fort +2, Ref +4, Will +2
-    alignment: neutral
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Tiny is the nearest supported size; HP 1, burrow 5 ft. and minimum bite damage 1 complete the partial
-      profile.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Caverns & lost ruins
-    attack_profiles:
-    - name: Bite
-      ability: dex
-      bonus: '4'
-      block_dc: '12'
-      dc_adjustment: '0'
-      damage_modifier: '0'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    Legacy psion levels, attack/defense modes and psionic cascade are replaced by the explicit bounded creature
-    powers above. Bite deals 1 rather than a negative result.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR -4, DEX +2, CON +0, INT -4, WIS +2, CHA -3
   casting_ability: WIS
   spell_attack: '+4'
@@ -1587,29 +572,18 @@ entries:
   bonus_actions:
   - name: Psionic Burst (1/day)
     description: Moves up to 10 ft. using its normal movement rules. Grants no additional attack.
-  source_ability_scores:
-    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-    scores:
-      str: '3'
-      dex: '15'
-      con: '10'
-      int: '2'
-      wis: '14'
-      cha: '4'
-    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-  encounter_theme: [Dungeons & lairs, Magic & artifice]
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
   source_naming:
     original_name: Brain Mole
     previous_names:
     - Brain Mole
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Grizzly Mastodon
   group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Grizzly Mastodon
   encounter_theme: Wilderness
-  id: converted-grizzly-mastodon
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -1634,111 +608,25 @@ entries:
   - name: Multiattack
     description: Makes one Slam and two Stomp attacks, or one Gore attack. Trample replaces this entire action.
   - name: Slam
-    description: 'Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 2d6 +
-      12 bludgeoning damage. '
+    description: "Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 2d6 + 12 bludgeoning\
+      \ damage. "
   - name: Stomp
-    description: 'Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 2d6 +
-      6 bludgeoning damage. '
+    description: 'Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 2d6 + 6 bludgeoning
+      damage. '
   - name: Gore
-    description: 'Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 4d8 +
-      12 piercing damage. '
+    description: 'Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 4d8 + 12 piercing
+      damage. '
   - name: Trample
-    description: >-
-      Spends its action and normal movement to cross spaces of Large or smaller creatures. Each crossed creature
-      once this turn makes a DC 25 DEX save: 4d8 + 18 bludgeoning on failure, half on success. Does not grant
-      extra movement or free Stomp attacks; normal reactions still apply.
+    description: |-
+      Spends its action and normal movement to cross spaces of Large or smaller creatures. Each crossed creature once this turn makes a DC 25 DEX save: 4d8 + 18 bludgeoning on failure, half on success. Does not grant extra movement or free Stomp attacks; normal reactions still apply.
   ability_score_status: sourced
-  source_system: Legacy d20 / creature reference volume 2
-  source_ref: User-supplied statblock screenshot / Grizzly Mastodon
-  original_5e:
-    source_system: Legacy d20 / creature reference volume 2
-    name: Grizzly Mastodon
-    printed_scores:
-    - 35
-    - 10
-    - 23
-    - 2
-    - 15
-    - 7
-    printed_cr: 13
-    printed_ac: 16
-    printed_hp: 172
-    printed_speed: 40 ft.
-    printed_attacks: slam +21 (2d6+12), two stomps +16 (2d6+6), or gore +21 (4d8+12)
-    printed_trample: 4d8+18, Reflex DC 29 half; optional attack of opportunity at -4
-    legacy_saves: Fort +15, Ref +9, Will +7
-    alignment: neutral
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Frozen wastes
-    attack_profiles:
-    - name: Slam
-      ability: str
-      bonus: 17
-      block_dc: 25
-      dc_adjustment: 0
-      damage_modifier: 12
-      offset: 0
-    - name: Stomp
-      ability: str
-      bonus: 12
-      block_dc: 20
-      dc_adjustment: 0
-      damage_modifier: 6
-      offset: -5
-    - name: Gore
-      ability: str
-      bonus: 17
-      block_dc: 25
-      dc_adjustment: 0
-      damage_modifier: 12
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    Legacy trample Reflex DC 29 and the special -4 attack option become one current DEX save and normal reactions.
-    The source's +18 trample damage remains a fixed creature exception.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +12, DEX +0, CON +6, INT -4, WIS +2, CHA -2
-  source_ability_scores:
-    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-    scores:
-      str: '35'
-      dex: '10'
-      con: '23'
-      int: '2'
-      wis: '15'
-      cha: '7'
-    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-
 - name: Burrow Hound Juggernaut
   group: Cross-system creature conversions
+  reference: User-provided armored burrowing-beast statblock image
   encounter_theme: Dungeons & lairs
-  id: converted-burrow-hound-juggernaut
   meta: Large beast, neutral
   size: Large
   type: beast
@@ -1761,140 +649,44 @@ entries:
   senses: blindsight 30 ft., scent 60 ft. (imprecise), passive Perception 13
   languages: —
   equipment: Patchwork mail barding (current Chain shirt profile)
-  block_rules: >-
-    Trained Chain shirt barding adds 1 Block to DEX +2, for 3. Medium armor allows STR: +8 STR +3 proficiency
-    = +11 check. Natural hide grants no Block or armor training. Successful Block negates blockable damage
-    and attached strike riders. Saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  block_rules: |-
+    Trained Chain shirt barding adds 1 Block to DEX +2, for 3. Medium armor allows STR: +8 STR +3 proficiency = +11 check. Natural hide grants no Block or armor training. Successful Block negates blockable damage and attached strike riders. Saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   traits:
   - name: Dense Hide and Barding
-    description: >-
-      Natural hide adds +5 AC, already included. Current Chain shirt: base AC 13, Bulk 1, Block 1, Slow 1;
-      with DEX +2 and STR +8 this gives AC 19. Without barding, AC is 17, Block 2 and check +2. Natural hide
-      grants no extra Block.
+    description: |-
+      Natural hide adds +5 AC, already included. Current Chain shirt: base AC 13, Bulk 1, Block 1, Slow 1; with DEX +2 and STR +8 this gives AC 19. Without barding, AC is 17, Block 2 and check +2. Natural hide grants no extra Block.
   - name: Soft-Earth Burrow
-    description: >-
-      Burrows through soil and loose rubble, leaving a usable tunnel 10 ft. in diameter. Cannot burrow through
-      solid rock. Its movement is paid normally and does not damage creatures or collapse occupied structures
-      automatically.
+    description: |-
+      Burrows through soil and loose rubble, leaving a usable tunnel 10 ft. in diameter. Cannot burrow through solid rock. Its movement is paid normally and does not damage creatures or collapse occupied structures automatically.
   - name: Powerful Build
-    description: >-
-      Counts as Huge when checking size limits for carrying, pushing, shoving, grappling and resisting those
-      maneuvers. This grants no automatic success, extra reach, smaller squeezing space or AC bonus.
+    description: |-
+      Counts as Huge when checking size limits for carrying, pushing, shoving, grappling and resisting those maneuvers. This grants no automatic success, extra reach, smaller squeezing space or AC bonus.
   - name: Ferocity (1/day)
-    description: >-
-      When reduced to 0 HP without being killed outright, remains at 1 HP instead and is Dazed until the end
-      of its next turn. Further damage resolves normally. This does not grant actions while Incapacitated
-      or extra death saves.
+    description: |-
+      When reduced to 0 HP without being killed outright, remains at 1 HP instead and is Dazed until the end of its next turn. Further damage resolves normally. This does not grant actions while Incapacitated or extra death saves.
   actions:
   - name: Multiattack
     description: Makes one Bite and two Claw attacks.
   - name: Bite
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 +
-      8 piercing damage.'
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 + 8 piercing
+      damage.'
   - name: Claw
-    description: >-
-      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 4 slashing
-      damage. The fixed +4 claw damage is a secondary-natural-weapon exception.
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 4 slashing damage. The fixed +4 claw damage is a secondary-natural-weapon exception.
   bonus_actions:
   - name: Wormkiller Frenzy (1/day)
-    description: >-
-      After it deals or takes HP damage in combat with an underground worm, insect, spider or other invertebrate,
-      enters a frenzy for 6 rounds. Gains 18 temporary HP (nonstacking, removed when the frenzy ends), +2
-      on STR/CON checks and saves, +2 natural-weapon attack rolls, damage and Block DC, and +2 to its trained
-      STR Block check; AC decreases by 2. It cannot end the frenzy voluntarily while that triggering enemy
-      is alive and visible. Ends if Incapacitated or when its duration expires. These are explicit creature
-      bonuses, not a character class grant.
+    description: |-
+      After it deals or takes HP damage in combat with an underground worm, insect, spider or other invertebrate, enters a frenzy for 6 rounds. Gains 18 temporary HP (nonstacking, removed when the frenzy ends), +2 on STR/CON checks and saves, +2 natural-weapon attack rolls, damage and Block DC, and +2 to its trained STR Block check; AC decreases by 2. It cannot end the frenzy voluntarily while that triggering enemy is alive and visible. Ends if Incapacitated or when its duration expires. These are explicit creature bonuses, not a character class grant.
   ability_score_status: sourced
-  source_ability_scores:
-    method: All six numerical scores are supplied in the provided image.
-    scores:
-    - 26
-    - 14
-    - 20
-    - 2
-    - 10
-    - 2
-  source_system: Legacy d20
-  source_ref: User-provided armored burrowing-beast statblock image
   source_naming:
     original_name: Dogmole Juggernaut
     previous_names:
     - Dogmole Juggernaut
     note: Reusable creature title.
-  original_5e:
-    source_system: Legacy d20
-    name: Dogmole Juggernaut
-    cr: 6
-    xp: 2400
-    size: Large
-    type: animal
-    alignment: neutral
-    ac: 20; touch 11, flat-footed 18 (+4 armor, +2 DEX, +5 natural, -1 size)
-    hp: 85 (9d8+45)
-    speed: 30 ft., burrow 10 ft., swim 10 ft.
-    reach: 10 ft.
-    abilities:
-    - 26
-    - 14
-    - 20
-    - 2
-    - 10
-    - 2
-    saves: Fort +13, Ref +8, Will +3
-    attacks:
-    - bite +13 (1d8+8)
-    - two claws +10 (2d6+4)
-    burrow: soil/rubble, not rock; 10-ft.-diameter tunnel
-    ferocity: Fights while disabled or dying.
-    powerful_build: Counts one size larger for advantageous maneuvers, not squeezing or AC.
-    rage: +4 STR/CON, -2 AC for 1 + CON-modifier rounds when bloodied against underground invertebrates.
-  source_completion:
-    fields:
-    - Current Chain shirt barding, AC calculation, trained Block and six saves
-    - Current proficiency replaces old accuracy and size adjustments
-    - Ferocity uses a finite 1-HP survival trigger
-    - Frenzy uses explicit derived bonuses, finite uses and temporary HP instead of changing maximum HP
-    cr_status: Assigned CR 6 encounter estimate for the completed profile.
-  source_conversion:
-    theme: Caverns & lost ruins
-    batch: 2026-11-28-cross-system
-    attack_profiles:
-    - name: Bite
-      ability: str
-      bonus: 11
-      block_dc: 19
-      dc_adjustment: 0
-      damage_modifier: 8
-      offset: 0
-    - name: Claw
-      ability: str
-      bonus: 11
-      block_dc: 19
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-  conversion_notes:
-  - >-
-    Uses current Varis equipment, Block, action timing and conditions. Printed HP and six scores are retained.
-    Armor is converted rather than importing old size/armor arithmetic.
-  - >-
-    The frenzy replaces legacy temporary ability-score changes with explicit current bonuses. Ferocity is
-    bounded to one survival trigger per day.
-  - >-
-    Daily uses recover after 24 hours; short rests take one day and long rests one week. CR 6 is an encounter
-    estimate to refine in play.
-  replacement_sources:
-  - name: Current creature guide
-    description: docs/monsters.md
-  - name: Equipment, combat, conditions and recovery
-    description: >-
-      data/draft-reference/armor-and-shields.yaml; data/draft-reference/combat.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
-
 - name: Ruby Dawn-Crier
   group: Recovered farm fauna
+  reference: GPT discussion / 2023-06-15 / Ruby Dawn-Crier; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Wilderness
-  id: recovered-ruby-dawn-crier
   meta: Small beast, unaligned
   size: Small
   type: beast
@@ -1919,79 +711,15 @@ entries:
     description: Advantage on Wisdom (Perception) checks during dawn.
   actions:
   - name: Peck
-    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d4 + 1
-      piercing damage.'
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d4 + 1 piercing
+      damage.'
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Ruby Dawn-Crier
-    date: '2023-06-15'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Ruby Dawn-Crier
-    date: '2023-06-15'
-    recorded_statistics:
-      ac: '10'
-      hp: 7 (2d6)
-      speed: 20 ft., fly 30 ft.
-      scores:
-      - '6'
-      - '13'
-      - '8'
-      - '2'
-      - '12'
-      - '6'
-      cr: 1/8
-      attack:
-      - Peck
-      - '3'
-      - 1d4 + 1 piercing damage
-    recovered_summary: Domestic farm-animal designs. Emerald Twilight-Hen is a year-round egg layer, not a
-      ritual creature.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2023-06-15 / Ruby Dawn-Crier; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - beast type and unaligned disposition
-    - current Block and complete attack format
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded farm-animal numbers are retained; omitted type/alignment use the fitting beast/unaligned baseline.
-    These are low-threat fauna rather than combat-trained NPCs.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
 - name: Emerald Twilight-Hen
   group: Recovered farm fauna
+  reference: GPT discussion / 2023-06-16 / Emerald Twilight-Hen; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Settlements & roads
-  id: recovered-emerald-twilight-hen
   meta: Small beast, unaligned
   size: Small
   type: beast
@@ -2016,81 +744,19 @@ entries:
     description: Advantage on Dexterity (Stealth) checks during twilight.
   actions:
   - name: Peck
-    description: >-
-      Melee attack: +2 to hit, reach 5 ft., one target; Block DC 10. Unblocked strike: 1d4 − 2 piercing damage
-      (minimum 1).
+    description: |-
+      Melee attack: +2 to hit, reach 5 ft., one target; Block DC 10. Unblocked strike: 1d4 − 2 piercing damage (minimum 1).
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Emerald Twilight-Hen
-    date: '2023-06-16'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Emerald Twilight-Hen
-    date: '2023-06-16'
-    recorded_statistics:
-      ac: '10'
-      hp: 5 (2d6 − 2)
-      speed: 20 ft.
-      scores:
-      - '2'
-      - '10'
-      - '8'
-      - '2'
-      - '11'
-      - '5'
-      cr: '0'
-      attack:
-      - Peck
-      - '2'
-      - 1d4 − 2 piercing damage (minimum 1)
-    recovered_summary: Domestic farm-animal designs. Emerald Twilight-Hen is a year-round egg layer, not a
-      ritual creature.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2023-06-16 / Emerald Twilight-Hen; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - beast type and unaligned disposition
-    - current Block and complete attack format
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded farm-animal numbers are retained; omitted type/alignment use the fitting beast/unaligned baseline.
-    These are low-threat fauna rather than combat-trained NPCs.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   description: A gentle farm bird with emerald feathers and blue eggs. Valued for year-round laying.
-
 - name: Gelatinous Leafhopper
   group: Recovered aquatic fauna
-  encounter_theme: [Wilderness, Waters & shores]
-  id: recovered-gelatinous-leafhopper
+  reference: |-
+    GPT discussion / 2023-07-29 / Gelatinous Leafhopper; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme:
+  - Wilderness
+  - Waters & shores
   meta: Small beast, unaligned
   size: Small
   type: beast
@@ -2119,78 +785,16 @@ entries:
     description: Can jump up to 20 ft. without a running start; jumping spends its movement.
   actions:
   - name: Sting
-    description: >-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing damage.
-      The target makes a DC 11 Constitution save, taking 2d6 poison damage on failure or half on success.
-      Both damage parts belong to the unblocked strike.
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing damage. The target makes a DC 11 Constitution save, taking 2d6 poison damage on failure or half on success. Both damage parts belong to the unblocked strike.
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Gelatinous Leafhopper
-    date: '2023-07-29'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Gelatinous Leafhopper
-    date: '2023-07-29'
-    recorded_statistics:
-      speed: Swim 20 ft., Jump 20 ft.
-      scores:
-      - '6'
-      - '14'
-      - '12'
-      - '2'
-      - '10'
-      - '4'
-      ac: '12'
-      hp: '18'
-    recovered_summary: Jellyfish/leafbug/toad hybrid with Amphibious, aquatic/forest Camouflage and poison
-      Sting.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2023-07-29 / Gelatinous Leafhopper; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    The source's Jump 20 ft. is completed as a standing-jump feature plus a 20-ft. walking baseline; swim
-    speed remains 20 ft.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Stealth +4
-
 - name: Quirkbeak
   group: Recovered aquatic fauna
+  reference: GPT discussion / 2025-09-17 / Quirkbeak; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Wilderness
-  id: recovered-quirkbeak
   meta: Tiny beast, unaligned
   size: Tiny
   type: beast
@@ -2215,79 +819,20 @@ entries:
     description: Advantage on sight-based Wisdom (Perception) checks.
   actions:
   - name: Beak Peck
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 1
-      piercing damage.'
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 1 piercing
+      damage.'
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Quirkbeak
-    date: '2025-09-17'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Quirkbeak
-    date: '2025-09-17'
-    recorded_statistics:
-      ac: '12'
-      hp: '5'
-      scores:
-      - '6'
-      - '14'
-      - '10'
-      - '2'
-      - '12'
-      - '6'
-      cr: 1/8
-    recovered_summary: Accepted revised natural-beast version; the earlier monstrosity/CR 1 proposal was rejected.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2025-09-17 / Quirkbeak; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded AC, HP and six scores are retained where available. Equipment, incomplete powers and missing
-    fields use the documented current-rule completion.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Perception +3, Stealth +4
   bonus_actions:
   - name: Mocking Squawk (1/day)
-    description: >-
-      When threatened, choose one creature within 15 ft. that can hear it. DC 10 Wisdom save; failure imposes
-      disadvantage on the target's next attack before the end of its next turn.
-
+    description: |-
+      When threatened, choose one creature within 15 ft. that can hear it. DC 10 Wisdom save; failure imposes disadvantage on the target's next attack before the end of its next turn.
 - name: Bone Crab
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=7
   encounter_theme: Waters & shores
-  id: converted-bone-crab
   meta: Small beast, unaligned
   size: Small
   type: beast
@@ -2309,117 +854,28 @@ entries:
   languages: —; empathic hive-link 90 ft. with bone crabs
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
   actions:
   - name: Claws
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2
-      slashing damage. The target makes a DC 12 CON save. Failure: Diseased. After 24 hours, one failed CON
-      save against this DC adds 1 Fatigue; a success ends the infection. It cannot cause more than 3 Fatigue.
-      Normal Diseased recovery also applies. '
+    description: "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing\
+      \ damage. The target makes a DC 12 CON save. Failure: Diseased. After 24 hours, one failed CON save against\
+      \ this DC adds 1 Fatigue; a success ends the infection. It cannot cause more than 3 Fatigue. Normal Diseased\
+      \ recovery also applies. "
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=7
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Bone Crab
-    page: 7
-    abilities:
-      Communication: 0
-      Constitution: 2
-      Cunning: 0
-      Dexterity: 3
-      Magic: 0
-      Perception: 3
-      Strength: 2
-      Willpower: 1
-    speed_yards: 8
-    other_speed: ''
-    health: 27
-    defense: 13
-    armor_rating: 3
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Claws
-      attack_bonus: 4
-      damage: 1d6+2
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Seas & coasts
-    attack_profiles:
-    - name: Claws
-      ability: str
-      bonus: 4
-      block_dc: 12
-      dc_adjustment: 0
-      damage_modifier: 2
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    eight-attribute ally-attack stunts use the ally's reaction and cannot chain. Three failed disease tests
-    no longer cause automatic death; the infection uses current Fatigue and Diseased recovery.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +2, DEX +3, CON +2, INT +0, WIS +3, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: 0
-      Constitution: 2
-      Cunning: 0
-      Dexterity: 3
-      Magic: 0
-      Perception: 3
-      Strength: 2
-      Willpower: 1
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   bonus_actions:
   - name: Leaping Scuttle
     description: Jumps up to 10 ft., using its remaining movement. Grants no extra attack.
   - name: Hive Opening
-    description: >-
-      One allied bone crab within 10 ft. that can sense it may use its reaction to make one Claws attack against
-      a target the caller just damaged with Claws. This granted strike cannot trigger Hive Opening again.
-
+    description: |-
+      One allied bone crab within 10 ft. that can sense it may use its reaction to make one Claws attack against a target the caller just damaged with Claws. This granted strike cannot trigger Hive Opening again.
 - name: Carrion Beetle
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=9
   encounter_theme: Dungeons & lairs
-  id: converted-carrion-beetle
   meta: Large beast, unaligned
   size: Large
   type: beast
@@ -2441,128 +897,31 @@ entries:
   languages: —
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 6 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 6 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Armor Etching
-    description: >-
-      After an unblocked Acid Spit damages a wearer of nonmagical armor, it makes a DC 14 CON save; on failure
-      the armor provides -1 AC, nonstacking, until washed with 1 gallon of water as an action. This bounded
-      penalty replaces permanent eight-attribute Armor Rating erosion.
+    description: |-
+      After an unblocked Acid Spit damages a wearer of nonmagical armor, it makes a DC 14 CON save; on failure the armor provides -1 AC, nonstacking, until washed with 1 gallon of water as an action. This bounded penalty replaces permanent eight-attribute Armor Rating erosion.
   actions:
   - name: Mandible Crush
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5
-      piercing damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 15). Holds only
-      one target with this limb and releases it if Incapacitated or separated beyond 5 ft.. '
+    description: "Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing\
+      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 15). Holds only one target\
+      \ with this limb and releases it if Incapacitated or separated beyond 5 ft.. "
   - name: Acid Spit
-    description: 'Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 3d6
-      acid damage. A creature damaged makes a DC 14 CON save or takes 1d6 acid at the start of each turn for
-      1 minute. Repeat the save at the end of each turn, ending it on success. An action and 1 gallon of water
-      also end it. Reapplication refreshes without stacking. '
+    description: "Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 3d6 acid\
+      \ damage. A creature damaged makes a DC 14 CON save or takes 1d6 acid at the start of each turn for 1 minute.\
+      \ Repeat the save at the end of each turn, ending it on success. An action and 1 gallon of water also end\
+      \ it. Reapplication refreshes without stacking. "
   - name: Acid Spray (Recharge 5–6)
     description: 'Creatures in a 15-ft. cone make a DC 14 DEX save: 3d6 + 4 acid on failure or half on success.
       No Block.'
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=9
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Carrion Beetle
-    page: 9
-    abilities:
-      Communication: -1
-      Constitution: 4
-      Cunning: -2
-      Dexterity: 3
-      Magic: -2
-      Perception: 0
-      Strength: 5
-      Willpower: 2
-    speed_yards: 12
-    other_speed: (6 Burrow)
-    health: 70
-    defense: 13
-    armor_rating: 6
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Acid Spit
-      attack_bonus: 5
-      damage: 3d6
-    - name: Mandible Crush
-      attack_bonus: 5
-      damage: 2d6+5
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Caverns & lost ruins
-    attack_profiles:
-    - name: Mandible Crush
-      ability: str
-      bonus: 7
-      block_dc: 15
-      dc_adjustment: 0
-      damage_modifier: 5
-      offset: 0
-    - name: Acid Spit
-      ability: dex
-      bonus: 5
-      block_dc: 13
-      dc_adjustment: 0
-      damage_modifier: 0
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +5, DEX +3, CON +4, INT -2, WIS +2, CHA -1
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: -1
-      Constitution: 4
-      Cunning: -2
-      Dexterity: 3
-      Magic: -2
-      Perception: 0
-      Strength: 5
-      Willpower: 2
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-
 - name: Burrow Hound
   group: Setting creature conversions
-  id: converted-dogmole
+  reference: https://www.scribd.com/document/590183663#page=17
   meta: Medium beast, unaligned
   size: Medium
   type: beast
@@ -2585,130 +944,28 @@ entries:
   traits: []
   actions:
   - name: Bite
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
-      piercing damage. '
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
+      damage. '
   - name: Claw
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
-      slashing damage. '
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 slashing
+      damage. '
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=17
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Dogmole
-    page: '17'
-    abilities:
-      Communication: '-2'
-      Constitution: '3'
-      Cunning: '-1'
-      Dexterity: '4'
-      Magic: '-1'
-      Perception: '2'
-      Strength: '3'
-      Willpower: '0'
-    speed_yards: '14'
-    other_speed: (4 Burrow)
-    health: '24'
-    defense: '14'
-    armor_rating: '0'
-    challenge: No Varis CR in source
-    juggernaut_sidebar: Mentions a Juggernaut advanced template; no complete numerical profile supplied.
-    printed_attacks:
-    - name: Bite
-      attack_bonus: '6'
-      damage: 1d6+3
-    - name: Claw
-      attack_bonus: '5'
-      damage: 1d6+3
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Caverns & lost ruins
-    attack_profiles:
-    - name: Bite
-      ability: str
-      bonus: '5'
-      block_dc: '13'
-      dc_adjustment: '0'
-      damage_modifier: '3'
-      offset: '0'
-    - name: Claw
-      ability: str
-      bonus: '5'
-      block_dc: '13'
-      dc_adjustment: '0'
-      damage_modifier: '3'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    The original sidebar is a variant hook; the separately supplied complete Burrow Hound Juggernaut profile
-    is also available in the manual.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +3, DEX +4, CON +3, INT -1, WIS +2, CHA -2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '-2'
-      Constitution: '3'
-      Cunning: '-1'
-      Dexterity: '4'
-      Magic: '-1'
-      Perception: '2'
-      Strength: '3'
-      Willpower: '0'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   bonus_actions:
   - name: Blood Frenzy (1/day)
-    description: >-
-      After it deals or takes HP damage, gains +1 melee damage and -2 AC for 3 rounds. Ends early if no hostile
-      creature remains visible. This is a creature-specific frenzy, not the player Rage feature.
+    description: |-
+      After it deals or takes HP damage, gains +1 melee damage and -2 AC for 3 rounds. Ends early if no hostile creature remains visible. This is a creature-specific frenzy, not the player Rage feature.
   encounter_theme: Dungeons & lairs
   source_naming:
     original_name: Dogmole
     previous_names:
     - Dogmole
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Shore Scavenger Swarm
   group: Setting creature conversions
-  id: converted-wharfling-swarm
+  reference: https://www.scribd.com/document/590183663#page=50
   meta: Medium beast, unaligned
   size: Medium
   type: beast
@@ -2730,127 +987,33 @@ entries:
   languages: —
   traits:
   - name: Swarm Body
-    description: >-
-      Medium swarm of Tiny wharflings. Can occupy other creatures' spaces and pass 1-inch gaps; has resistance
-      to bludgeoning, piercing and slashing damage from attacks except area effects. Cannot grapple or be
-      Grappled.
+    description: |-
+      Medium swarm of Tiny wharflings. Can occupy other creatures' spaces and pass 1-inch gaps; has resistance to bludgeoning, piercing and slashing damage from attacks except area effects. Cannot grapple or be Grappled.
   actions:
   - name: Multiattack
     description: Makes one Swarming Bite against each creature sharing its space, at most once per target.
   - name: Swarming Bite
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 piercing
-      damage. 1d3 wharflings attach to the target (maximum 3 per target, use higher count). At the start of
-      its turn, it takes 1 piercing per attached wharfling. A bonus action STR check DC 14 removes one; an
-      action removes all. They are riders, not separate attacking creatures. '
+    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 piercing\
+      \ damage. 1d3 wharflings attach to the target (maximum 3 per target, use higher count). At the start of its\
+      \ turn, it takes 1 piercing per attached wharfling. A bonus action STR check DC 14 removes one; an action\
+      \ removes all. They are riders, not separate attacking creatures. "
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=50
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Wharfling Swarm
-    page: '50'
-    abilities:
-      Communication: '-2'
-      Constitution: '3'
-      Cunning: '-1'
-      Dexterity: '4'
-      Magic: '-1'
-      Perception: '2'
-      Strength: '0'
-      Willpower: '0'
-    speed_yards: '10'
-    other_speed: ''
-    health: '43'
-    defense: '14'
-    armor_rating: '0'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Swarm
-      attack_bonus: '6'
-      damage: 1d6 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - Swimming 30 ft. is completed from its aquatic anatomy; the source lists only one speed.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Seas & coasts
-    attack_profiles:
-    - name: Swarming Bite
-      ability: dex
-      bonus: '6'
-      block_dc: '14'
-      dc_adjustment: '0'
-      damage_modifier: '0'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Source 1d6 theft checks become one opposed check; attached animals have a finite count and explicit removal.
-    The swarm receives no additional turns or autonomous bite chains.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +0, DEX +4, CON +3, INT -1, WIS +2, CHA -2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '-2'
-      Constitution: '3'
-      Cunning: '-1'
-      Dexterity: '4'
-      Magic: '-1'
-      Perception: '2'
-      Strength: '0'
-      Willpower: '0'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   bonus_actions:
   - name: Pilfer
-    description: >-
-      Makes one DEX (Sleight of Hand) check opposed by one adjacent creature's WIS (Perception). Success steals
-      one exposed, unattended small metal trinket or 1d3 loose coins. Cannot remove worn armor, a held weapon
-      or an activated magic item. One check per bonus action.
+    description: |-
+      Makes one DEX (Sleight of Hand) check opposed by one adjacent creature's WIS (Perception). Success steals one exposed, unattended small metal trinket or 1d3 loose coins. Cannot remove worn armor, a held weapon or an activated magic item. One check per bonus action.
   encounter_theme: Waters & shores
   source_naming:
     original_name: Wharfling Swarm
     previous_names:
     - Wharfling Swarm
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: baseline eidolon
   group: Workbook reference creatures
+  reference: dnd spreadsheet.xlsx / creatures!A19:P19
   encounter_theme: Horror & hauntings
   meta: small cosmic beast
   cr: '5'
@@ -2868,24 +1031,19 @@ entries:
   traits:
   - name: Traits
     description: immune to charm and sleep, immune to domination or compulsion effects.
-  properties: >-
-    eternally summoned: a lesser eidolon is a small shard of the true creature, and thus it simply dematerializes
-    when reduced to 0 HP, and is not considered dead.
+  properties: |-
+    eternally summoned: a lesser eidolon is a small shard of the true creature, and thus it simply dematerializes when reduced to 0 HP, and is not considered dead.
   actions:
   - name: Native spell caster
-    description: An eidolon knows 2 cantrips of choice, though these can vary based on the instance of the
-      eidolon.
+    description: An eidolon knows 2 cantrips of choice, though these can vary based on the instance of the eidolon.
   - name: Attack + 6
     description: 2d6 + 3, considered magical.
   notes:
-  - >-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-    where they differ.
-  source_ref: dnd spreadsheet.xlsx / creatures!A19:P19
-
+  - |-
+    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
 - name: Stirge
-  id: stirge
   group: Flying vermin
+  reference: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-s#Stirge
   meta: Tiny beast, unaligned
   size: Tiny
   type: beast
@@ -2907,45 +1065,15 @@ entries:
   languages: None
   traits:
   - name: Attached Feeding
-    description: Can remain attached to only one living creature at a time. While attached it makes no attacks;
-      at the start of its turn, deal 1d4 +3 piercing damage to that host from blood loss. This ongoing automatic
-      damage cannot be Blocked. Track blood-loss HP actually dealt; after ten in total, or when the host dies,
-      detach. It can voluntarily detach by spending 5 ft. of movement. Any creature within reach, including
-      the host, can use an action to pull it off without a check. Incapacitating the stirge ends attachment.
-      It cannot attach to a creature without blood.
+    description: |-
+      Can remain attached to only one living creature at a time. While attached it makes no attacks; at the start of its turn, deal 1d4 +3 piercing damage to that host from blood loss. This ongoing automatic damage cannot be Blocked. Track blood-loss HP actually dealt; after ten in total, or when the host dies, detach. It can voluntarily detach by spending 5 ft. of movement. Any creature within reach, including the host, can use an action to pull it off without a check. Incapacitating the stirge ends attachment. It cannot attach to a creature without blood.
   actions:
   - name: Blood Drain
-    description: Melee attack +5, reach 5 ft., one living creature; Block DC 13. Unblocked strike deals 1d4
-      +3 piercing and attaches the stirge. A successful Block prevents both damage and attachment.
-  block_rules: Rested Block equals DEX +3; natural armor grants no equipment Block or training. Temporary Block
-    does not stack. Attached automatic blood loss cannot be Blocked, but the initial attack can.
+    description: |-
+      Melee attack +5, reach 5 ft., one living creature; Block DC 13. Unblocked strike deals 1d4 +3 piercing and attaches the stirge. A successful Block prevents both damage and attachment.
+  block_rules: |-
+    Rested Block equals DEX +3; natural armor grants no equipment Block or training. Temporary Block does not stack. Attached automatic blood loss cannot be Blocked, but the initial attack can.
   ability_score_status: sourced
-  source_system: Six-score SRD creature reference
-  source_ref: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-s#Stirge
-  original_5e:
-    name: Stirge
-    ac: 14
-    hp: 2 (1d4)
-    speed: 10 ft., fly 40 ft.
-    scores:
-    - 4
-    - 16
-    - 11
-    - 2
-    - 8
-    - 6
-    cr: 1/8
-    attack: +5; 1d4+3 piercing; attachment; subsequent blood loss; release after ten HP
-  source_completion:
-    status: Supplies the independently playable body for the name-only companion on the supplied Ranger sheet.
-    cr_status: Source rating retained provisionally.
-  conversion_notes:
-  - The supplied workbook names a Stirge companion but gives no body statistics. Core values use the official
-    Basic Rules/SRD baseline, with newly written Varis attack/Block text. Attachment requires an unblocked
-    strike. Removal, feeding limit and independent action ownership are explicit; this entry alone grants no
-    companion control or player class feature.
-  - SRD 5.1 numerical reference under CC BY 4.0; see docs/monsters.md attribution. Printed totals and source
-    challenge are retained; the current Block convention supplies DEX-based pool/check and attack+8 DC.
   encounter_theme:
   - Wilderness
   - Dungeons & lairs

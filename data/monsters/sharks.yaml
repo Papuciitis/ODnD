@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Goblin Shark
   group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Goblin Shark
   encounter_theme: Waters & shores
-  id: converted-goblin-shark
   meta: Large beast, unaligned
   size: Large
   type: beast
@@ -22,9 +21,8 @@ entries:
     wis: '16'
     cha: '4'
   proficiency_bonus: '+3'
-  senses: >-
-    electrolocation 20 ft. (precise for living creatures underwater), scent 100 ft. (imprecise), blood scent
-    1 mile underwater, passive Perception 13
+  senses: |-
+    electrolocation 20 ft. (precise for living creatures underwater), scent 100 ft. (imprecise), blood scent 1 mile underwater, passive Perception 13
   languages: —
   traits:
   - name: Aquatic
@@ -32,116 +30,24 @@ entries:
   - name: Underwater Camouflage
     description: May attempt to Hide underwater without cover; it still must be unseen when the check succeeds.
   - name: Grasping Jaws
-    description: >-
-      A creature that escapes the jaws receives one stack of current Bleeding. The escape itself does not
-      deal a second bite's damage. Use current Bleeding timing and removal.
+    description: |-
+      A creature that escapes the jaws receives one stack of current Bleeding. The escape itself does not deal a second bite's damage. Use current Bleeding timing and removal.
   actions:
   - name: Jaws
-    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d8 + 6
-      piercing damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 17). Only
-      one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target
-      leaves its reach. '
+    description: "Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d8 + 6 piercing\
+      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 17). Only one creature\
+      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. "
   - name: Lunging Bite
-    description: >-
-      Spends its action and up to 10 ft. of its normal movement to swim straight, then makes one Jaws attack
-      with reach 10 ft. It cannot use Multiattack in the same action.
+    description: |-
+      Spends its action and up to 10 ft. of its normal movement to swim straight, then makes one Jaws attack with reach 10 ft. It cannot use Multiattack in the same action.
   ability_score_status: reconstructed
-  source_system: Level-based d20 / aquatic reference
-  source_ref: User-supplied statblock screenshot / Goblin Shark
-  original_5e:
-    source_system: Level-based d20 / aquatic reference
-    name: Goblin Shark
-    printed_scores:
-    - 22
-    - 18
-    - 20
-    - 2
-    - 16
-    - 4
-    printed_cr: not supplied; source uses creature level
-    printed_ac: 21
-    printed_hp: 85
-    printed_speed: swim 20 ft.
-    creature_level: 5
-    printed_modifiers:
-    - 6
-    - 4
-    - 5
-    - -4
-    - 3
-    - -3
-    printed_saves:
-      fort: 16
-      ref: 11
-      will: 10
-    printed_attack: +13 jaws [MAP +8/+3], 2d8+6 piercing and Grab
-    printed_grasping_jaws: 1d6 persistent bleed when a held creature escapes
-    printed_skills:
-      athletics: 13
-      stealth: 15
-      survival: 10
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Six scores reconstructed as 10 + 2 × level-based d20 modifier; AC = source AC minus level (16). Level
-      5 is only the starting CR estimate.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Seas & coasts
-    attack_profiles:
-    - name: Jaws
-      ability: str
-      bonus: 9
-      block_dc: 17
-      dc_adjustment: 0
-      damage_modifier: 6
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    level-based d20 level-based attacks, saves, skills and MAP are removed. Jaws use STR + current proficiency;
-    persistent bleed becomes current Bleeding; two-action Lunging Bite becomes one action plus paid movement.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +6, DEX +4, CON +5, INT -4, WIS +3, CHA -3
-  source_ability_scores:
-    method: >-
-      The entry's source/completion panel identifies every inferred score, absent mental score or modifier
-      reconstruction.
-    scores:
-      str: '22'
-      dex: '18'
-      con: '20'
-      int: '2'
-      wis: '16'
-      cha: '4'
-    note: >-
-      The entry's source/completion panel identifies every inferred score, absent mental score or modifier
-      reconstruction.
-
 - name: Great White Shark
   group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Great White Shark
   encounter_theme: Waters & shores
-  id: converted-great-white-shark
   meta: Large beast, unaligned
   size: Large
   type: beast
@@ -166,117 +72,25 @@ entries:
     description: Breathes water, not air; outside water it uses the current suffocation rules.
   actions:
   - name: Jaws
-    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d12 +
-      8 piercing damage. '
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d12 + 8 piercing
+      damage. '
   - name: Breach
-    description: >-
-      Spends its action and normal movement to swim up to its speed and leap up to 25 ft. vertically out of
-      the water. Makes one Jaws attack against a creature along the jump within 30 ft. of the surface, then
-      falls back into water. The leap grants no second move or attack.
+    description: |-
+      Spends its action and normal movement to swim up to its speed and leap up to 25 ft. vertically out of the water. Makes one Jaws attack against a creature along the jump within 30 ft. of the surface, then falls back into water. The leap grants no second move or attack.
   - name: Savage
-    description: >-
-      Only if it dealt damage with Jaws earlier this turn and the target remains within reach: deals 1d12
-      slashing damage to that target. Costs its action, so it requires a separately granted earlier attack;
-      it is not a free rider and does not grant another action.
+    description: |-
+      Only if it dealt damage with Jaws earlier this turn and the target remains within reach: deals 1d12 slashing damage to that target. Costs its action, so it requires a separately granted earlier attack; it is not a free rider and does not grant another action.
   - name: Strafing Chomp
-    description: >-
-      Spends its action and normal movement: swims up to half its speed, makes one Jaws attack dealing half
-      its normal damage (round down), then swims up to half its speed. Total movement is at most its speed.
+    description: |-
+      Spends its action and normal movement: swims up to half its speed, makes one Jaws attack dealing half its normal damage (round down), then swims up to half its speed. Total movement is at most its speed.
   ability_score_status: reconstructed
-  source_system: Level-based d20 / creature reference
-  source_ref: User-supplied statblock screenshot / Great White Shark
-  original_5e:
-    source_system: Level-based d20 / creature reference
-    name: Great White Shark
-    printed_scores:
-    - 22
-    - 14
-    - 18
-    - 2
-    - 12
-    - 2
-    printed_cr: not supplied; source uses creature level
-    printed_ac: 21
-    printed_hp: 60
-    printed_speed: swim 40 ft.
-    creature_level: 4
-    printed_modifiers:
-    - 6
-    - 2
-    - 4
-    - -4
-    - 1
-    - -4
-    printed_attack: +14 jaws [MAP +9/+4], 1d12+8 piercing
-    printed_saves:
-      fort: 12
-      ref: 10
-      will: 9
-    printed_skills:
-      athletics: 14
-      stealth: 12
-      survival: 9
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - Six scores reconstructed as 10 + 2 × level-based d20 modifier; AC = source AC minus level (17).
-    - The printed +8 natural-weapon damage is a fixed creature exception, independent of STR +6.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Seas & coasts
-    attack_profiles:
-    - name: Jaws
-      ability: str
-      bonus: 8
-      block_dc: 16
-      dc_adjustment: 0
-      damage_modifier: 8
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    level-based d20 action counts, level bonuses and MAP are replaced with Varis actions and current proficiency;
-    Savage explicitly costs an action.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +6, DEX +2, CON +4, INT -4, WIS +1, CHA -4
-  source_ability_scores:
-    method: >-
-      The entry's source/completion panel identifies every inferred score, absent mental score or modifier
-      reconstruction.
-    scores:
-      str: '22'
-      dex: '14'
-      con: '18'
-      int: '2'
-      wis: '12'
-      cha: '2'
-    note: >-
-      The entry's source/completion panel identifies every inferred score, absent mental score or modifier
-      reconstruction.
-
 - name: Crocshark
   group: Recovered aquatic fauna
+  reference: GPT discussion / 2025-09-17 / Crocshark; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Waters & shores
-  id: recovered-crocshark
   meta: Medium beast, unaligned
   size: Medium
   type: beast
@@ -303,70 +117,8 @@ entries:
     description: Can hold its breath for 30 minutes if a breathing hazard suppresses its normal respiration.
   actions:
   - name: Bite
-    description: >-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d8 + 3 piercing damage.
-      A Large or smaller target is Grappled (escape DC 13: spend an action to make a Strength (Athletics)
-      or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves
-      its reach. It cannot bite another target until it releases this grapple (free action).
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d8 + 3 piercing damage. A Large or smaller target is Grappled (escape DC 13: spend an action to make a Strength (Athletics) or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves its reach. It cannot bite another target until it releases this grapple (free action).
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Crocshark
-    date: '2025-09-17'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Crocshark
-    date: '2025-09-17'
-    recorded_statistics:
-      ac: '14'
-      hp: '27'
-      speed: 20 ft., swim 40 ft.
-      scores:
-      - '16'
-      - '12'
-      - '13'
-      - '2'
-      - '12'
-      - '7'
-      bite: +5, 2d8+3; grapple escape DC 13
-    recovered_summary: Amphibious crocodile/shark ambush beast with Hold Breath 30 minutes; only one bite
-      grapple at a time.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2025-09-17 / Crocshark; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded AC, HP and six scores are retained where available. Equipment, incomplete powers and missing
-    fields use the documented current-rule completion.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.

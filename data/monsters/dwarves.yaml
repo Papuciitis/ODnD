@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Dwarf Axe Siegebreaker
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=23
   encounter_theme: Settlements & roads
-  id: converted-dwarf-axe-siegebreaker
   meta: Medium humanoid, unaligned
   size: Medium
   type: humanoid
@@ -26,133 +25,17 @@ entries:
   languages: Common, Dwarvish
   traits:
   - name: Iron Stance
-    description: >-
-      While standing on solid ground and conscious, has advantage on saves/checks against being pushed, pulled
-      or knocked Prone. This requires no action but does not prevent teleportation.
+    description: |-
+      While standing on solid ground and conscious, has advantage on saves/checks against being pushed, pulled or knocked Prone. This requires no action but does not prevent teleportation.
   actions:
   - name: Battle Axe
-    description: >-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 slashing damage.
-      Versatile 1d10 with both hands; while using two hands the shield is set aside (AC -2).
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 slashing damage. Versatile 1d10 with both hands; while using two hands the shield is set aside (AC -2).
   - name: Heavy Crossbow
-    description: >-
-      Ranged attack: +4 to hit, range 150/300 ft., one target; Block DC 12. Unblocked strike: 1d10 + 2 piercing
-      damage. Two-handed, Reload IV (two of any actions), Bolt DC 12 (STR check per reload). Must set aside
-      its Round shield to fire: AC 15 instead of 17; Block pool/check remain unchanged through its trained
-      armor.
+    description: |-
+      Ranged attack: +4 to hit, range 150/300 ft., one target; Block DC 12. Unblocked strike: 1d10 + 2 piercing damage. Two-handed, Reload IV (two of any actions), Bolt DC 12 (STR check per reload). Must set aside its Round shield to fire: AC 15 instead of 17; Block pool/check remain unchanged through its trained armor.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=23
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Free Canton Siegebreaker
-    page: 23
-    abilities:
-      Communication: 1
-      Constitution: 4
-      Cunning: 1
-      Dexterity: 2
-      Magic: 0
-      Perception: 2
-      Strength: 5
-      Willpower: 3
-    speed_yards: 6
-    other_speed: ''
-    health: 41
-    defense: 14
-    armor_rating: 10
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Battle Axe
-      attack_bonus: 7
-      damage: 2d6+5
-    - name: Crossbow
-      attack_bonus: 4
-      damage: 2d6+3
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - >-
-      The described shield is completed as a current Round shield, not an extra assumed eight-attribute Armor
-      Rating.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Cities, guards & outlaws
-    attack_profiles:
-    - name: Battle Axe
-      ability: str
-      bonus: 7
-      block_dc: 15
-      dc_adjustment: 0
-      damage_modifier: 5
-      offset: 0
-    - name: Heavy Crossbow
-      ability: dex
-      bonus: 4
-      block_dc: 12
-      dc_adjustment: 0
-      damage_modifier: 2
-      offset: 0
-    equipment:
-      name: Metal breastplate
-      baseAC: 15
-      bulk: 4
-      block: 1
-      protection: 2
-      shield:
-        name: Round shield
-        ac: 2
-        block: 0
-        heavy: false
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Trained Metal breastplate and Round shield. Rested Block = max(0, DEX modifier) + 1 armor Block + 0 shield
-    Block. Check +9 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment
-    Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot
-    be Blocked. Temporary Block does not stack.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    The described heavy crossbow uses the current Heavy crossbow item with Reload IV, Bolt DC 12 and the shield
-    set aside.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Trained Metal breastplate and Round shield. Rested Block = max(0, DEX modifier) + 1 armor Block + 0 shield Block. Check +9 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +5, DEX +2, CON +4, INT +1, WIS +3, CHA +1
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: 1
-      Constitution: 4
-      Cunning: 1
-      Dexterity: 2
-      Magic: 0
-      Perception: 2
-      Strength: 5
-      Willpower: 3
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   equipment: Metal breastplate; Round shield; Battle axe; Heavy crossbow; Short sword

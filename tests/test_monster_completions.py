@@ -4,7 +4,7 @@ import hashlib
 import json
 import unittest
 import yaml
-from catalog_expectations import authored_monster_records
+from catalog_expectations import authored_monster_profiles
 
 ROOT=Path(__file__).resolve().parents[1]
 ORIGINAL_HASHES={'raised undead': '87fb05023c26b54c0110254f75b2e347ad4d6a8457101d475af27de8c1863f80', 'undead warrior': '4e5a5d6bd3ac968c7d1a8ac6ba961f917f75cc881118f2e88ba5fa054b157d23', 'False wisp': '9779627e082032dcf3c53c46d3016ed28d50034487b53b10c3431f1451abb413', 'greater wind elemental': 'c46cdf91a99b849aef78d7926e511d212b59b106b17174877a43afe4be22f255'}
@@ -12,7 +12,7 @@ ORIGINAL_HASHES={'raised undead': '87fb05023c26b54c0110254f75b2e347ad4d6a8457101
 class MonsterCompletionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries=[entry for source,entry in authored_monster_records(ROOT/'data')
+        cls.entries=[entry for source,entry in authored_monster_profiles(ROOT/'data')
                      if entry['group']=='Workbook reference creatures'
                      and entry.get('source_ref','').startswith('dnd spreadsheet.xlsx / creatures!')]
         cls.by_name={entry['name']:entry for entry in cls.entries}
@@ -67,7 +67,7 @@ class MonsterCompletionTests(unittest.TestCase):
         donor=next(entry for entry in spell['entries'] if entry['name']=='Conjure minor wisp')
         for fragment in ['25 feet','60 feet','1d12 minutes','1d6 rounds']:
             self.assertIn(fragment,donor['effect'])
-        profiles = {entry['id']: entry for _, entry in authored_monster_records(ROOT/'data') if 'id' in entry}
+        profiles = {entry['name']: entry for _, entry in authored_monster_profiles(ROOT/'data')}
         self.assertEqual(len(donor['summon_links']), 1)
         profile = profiles[donor['summon_links'][0]]
         self.assertEqual(profile['name'], 'Minor wisp')

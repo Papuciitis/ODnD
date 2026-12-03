@@ -1,9 +1,8 @@
 section: monsters
 entries:
-
 - name: Elephantfolk Warhammer Priest
   group: 'Chronica · Mercenary group #1 - The Shieldwrights'
-  id: chronica-15890
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15890'
   meta: Humanoid
   ac: '16'
   hp: '61'
@@ -43,30 +42,17 @@ entries:
 
       Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
   - name: Keen Smell
-    description: >-
-      Thanks to your sensitive trunk you have advantage on Wisdom (Perception) Wisdom (Survival) and Intelligence
-      (Investigation) checks that involve smell.
+    description: |-
+      Thanks to your sensitive trunk you have advantage on Wisdom (Perception) Wisdom (Survival) and Intelligence (Investigation) checks that involve smell.
   - name: 'Channel Divinity: Battle Blessing (1x)'
-    description: >-
-      One shared Channel Divinity use, restored after a short or long rest (existing base SRD Channel Divinity
-      recharge). After seeing your Strength attack roll, ability check or save but before its outcome is declared,
-      spend the use for +10 to that roll. Alternatively, as a reaction after a creature within 30 ft. makes
-      such a Strength roll, grant it +10 before the outcome is declared. These are the source's fixed effects;
-      both options share the same use with Destroy Undead.
+    description: |-
+      One shared Channel Divinity use, restored after a short or long rest (existing base SRD Channel Divinity recharge). After seeing your Strength attack roll, ability check or save but before its outcome is declared, spend the use for +10 to that roll. Alternatively, as a reaction after a creature within 30 ft. makes such a Strength roll, grant it +10 before the outcome is declared. These are the source's fixed effects; both options share the same use with Destroy Undead.
   - name: Destroy Undead (1x)
-    description: >-
-      Action; spend the same Channel Divinity use as Rhonas' Blessing and present your holy symbol. Undead
-      that can see or hear you within 30 ft. make a DC 14 Wisdom save, using the creature's printed spell
-      save DC. On failure, an undead of CR 1/2 or lower is destroyed, as explicitly printed in the source.
-      Other failed targets are turned for 1 minute or until they take damage: move as far away as possible,
-      do not willingly approach within 30 ft., take no reactions, and use actions only to Dash or escape an
-      effect preventing movement (Dodge if no escape route exists). This saving-throw effect cannot be Blocked.
-      The shared use returns after a short or long rest.
+    description: |-
+      Action; spend the same Channel Divinity use as Rhonas' Blessing and present your holy symbol. Undead that can see or hear you within 30 ft. make a DC 14 Wisdom save, using the creature's printed spell save DC. On failure, an undead of CR 1/2 or lower is destroyed, as explicitly printed in the source. Other failed targets are turned for 1 minute or until they take damage: move as far away as possible, do not willingly approach within 30 ft., take no reactions, and use actions only to Dash or escape an effect preventing movement (Dodge if no escape route exists). This saving-throw effect cannot be Blocked. The shared use returns after a short or long rest.
   - name: Angry Tank
-    description: >-
-      When a creature hit you with an attack using a non-magical melee weapon the attacker must roll a d20.
-      On a roll of 10 or lower the weapon breaks. Non-magical projectiles and improvised weapons break automatically
-      (no roll required).
+    description: |-
+      When a creature hit you with an attack using a non-magical melee weapon the attacker must roll a d20. On a roll of 10 or lower the weapon breaks. Non-magical projectiles and improvised weapons break automatically (no roll required).
   actions:
   - name: War-Hammer
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d8+2(1d10+2) Bludgeoning.'
@@ -99,175 +85,18 @@ entries:
       Upcast: Per spell slot level above 1st, increase damage by 1d6.
 
       Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Both printed 1x Channel Divinity options share the existing single base Channel Divinity pool and SRD
-    short/long-rest recharge, rather than receiving independent unlimited uses. Destroy Undead uses the already
-    printed spell DC 14 and source CR 1/2 threshold; no cleric level is inferred.
-  - >-
-    CR 3 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
-    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
-    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
-    upcasts.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15890'
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98583':
-      - 588 pounds
-      '98557':
-      - '+2'
-      '98558':
-      - '-2'
-      '98559':
-      - '+3'
-      '98560':
-      - '0'
-      '98561':
-      - '+3'
-      '98562':
-      - '+1'
-      '98563':
-      - '61'
-      '98564':
-      - '16'
-      '98565':
-      - '30'
-      '98582':
-      - 8 feet 3 inches
-      '98596': []
-      '98595': []
-      '98591': []
-      '98590':
-      - War-Hammer
-      - '+5'
-      - 5 ft
-      - 1d8+2(1d10+2)
-      - Bludgeoning
-      '98589':
-      - Trunk
-      - '+5'
-      - 5 ft
-      - '3'
-      - Bludgeoning
-      '98588':
-      - Sacred Flame
-      - DEX 14
-      - 60 ft
-      - 2d8
-      - Radiant
-      '98587':
-      - Inflict wounds (4x)
-      - '+6'
-      - 5 ft
-      - 3d10
-      - Necrotic
-      '98645':
-      - '+2'
-      - '-2'
-      - '+3'
-      - '0'
-      - '+6'
-      - '+4'
-      '98593':
-      - Stealth
-      '98592':
-      - Charmed; Frightened
-      '98651':
-      - Cure Wounds (3x)
-      - >-
-        A creature you touch regains a number of hit points equal to 2d8+3. This spell has no effect on undead
-        or constructs.
-      '98650':
-      - Create Food and Water (3x)
-      - >-
-        You create 45 pounds of food and 30 gallons of water on the ground or in containers within range enough
-        to sustain up to fifteen humanoids or five steeds for 24 hours. The food is bland but nourishing and
-        spoils if uneaten after 24 hours. The water is clean and doesn’t go bad.
-      '98649':
-      - Keen Smell
-      - >-
-        Thanks to your sensitive trunk you have advantage on Wisdom (Perception) Wisdom (Survival) and Intelligence
-        (Investigation) checks that involve smell.
-      '98648':
-      - 'Channel Divinity: Rhonas'' Blessing (1x)'
-      - >-
-        At 2nd level you can use your Channel Divinity to enhance your physical might. When you make an attack
-        roll ability check or saving throw using Strength you can use your Channel Divinity to gain a +10
-        bonus to the roll. You make this choice after you see the roll but before the DM says whether the
-        roll succeeds or fails. At 6th level when a creature within 30 feet of you makes an attack roll ability
-        check or saving throw using Strength you can use your reaction to grant that creature a +10 bonus
-        to the roll using your Channel Divinity. You make this choice after you see the roll but before the
-        DM says whether the roll succeeds or fail.
-      '98647':
-      - Destroy Undead (1x)
-      - 'As an action you present your holy symbol and speak a prayer censuring the undead. Each undead that
-        can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its
-        saving throw it is turned for 1 minute or until it takes any damage.  A turned creature must spend
-        its turns trying to move as far away from you as it can and it can''t willingly move to a space within
-        30 feet of you. It also can''t take reactions. For its action it can use only the Dash action or try
-        to escape from an effect that prevents it from moving. If there''s nowhere to move the creature can
-        use the Dodge action. Starting at 5th level when an undead fails its saving throw against your Turn
-        Undead feature the creature is instantly destroyed if its challenge rating is at or below 1/2. '
-      '98646':
-      - Angry Tank
-      - >-
-        When a creature hit you with an attack using a non-magical melee weapon the attacker must roll a d20.
-        On a roll of 10 or lower the weapon breaks. Non-magical projectiles and improvised weapons break automatically
-        (no roll required).
   resistances: Charmed; Afraid
   vulnerabilities: Stealth
   saving_throws: STR +2; DEX -2; CON +3; INT 0; WIS +6; CHA +4
   height: 8 feet 3 inches
   weight: 588 pounds
   cr: '3'
-  replacement_sources:
-  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15890'
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+2'
-      dex: '-2'
-      con: '+3'
-      int: '0'
-      wis: '+3'
-      cha: '+1'
   senses: passive Perception 13 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 0 pool / -2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   casting_ability: WIS +3
   spell_attack: '+6'
   spell_save_dc: '14'
@@ -276,9 +105,8 @@ entries:
     name: Feast
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action.
@@ -292,9 +120,8 @@ entries:
     name: Harm
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: action.
@@ -309,9 +136,8 @@ entries:
     name: Purifying fire
     group: Oath cantrips
     source: draft-spells/oath-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -325,9 +151,8 @@ entries:
     name: Heal
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: action.
@@ -337,9 +162,8 @@ entries:
       Components: verbal, somatic.
 
       Heal a creature for 1d8 + your casting modifier damage.
-  limited_spell_uses: >-
-    Inflict wounds (4x). Each activation uses the current replacement spell's casting time and spends one
-    printed use. These are separate source use pools, not spell slots.
+  limited_spell_uses: |-
+    Inflict wounds (4x). Each activation uses the current replacement spell's casting time and spends one printed use. These are separate source use pools, not spell slots.
   type: humanoid
   source_naming:
     original_name: Loxodon male cleric - Chandruuv
@@ -348,4 +172,6 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Loxodon Warhammer Priest
-  encounter_theme: [Settlements & roads, Magic & artifice]
+  encounter_theme:
+  - Settlements & roads
+  - Magic & artifice

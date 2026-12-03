@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Red Sundew
   group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Red Sundew
   encounter_theme: Wilderness
-  id: converted-red-sundew
   meta: Huge plant, neutral
   size: Huge
   type: plant
@@ -27,106 +26,28 @@ entries:
   languages: —
   traits:
   - name: Sticky Acid
-    description: >-
-      An unblocked Slam coats the target in acid: 6 acid damage immediately and at the start of each of its
-      turns for 1d4 + 1 rounds. Repeated coating refreshes duration without stacking. Any creature can spend
-      an action and 1 gallon of water within reach to wash it off. Merely Blocked slams do not coat. Contacting
-      its body directly applies the same coating once; a weapon touching it can be withdrawn without coating
-      its wielder.
+    description: |-
+      An unblocked Slam coats the target in acid: 6 acid damage immediately and at the start of each of its turns for 1d4 + 1 rounds. Repeated coating refreshes duration without stacking. Any creature can spend an action and 1 gallon of water within reach to wash it off. Merely Blocked slams do not coat. Contacting its body directly applies the same coating once; a weapon touching it can be withdrawn without coating its wielder.
   - name: Acid and Objects
-    description: >-
-      A nonmagical wood or metal object continuously coated takes 6 acid damage each round. Washing it ends
-      this. Use the current object's AC/HP; this does not introduce a new permanent armor-rating or Block
-      penalty.
+    description: |-
+      A nonmagical wood or metal object continuously coated takes 6 acid damage each round. Washing it ends this. Use the current object's AC/HP; this does not introduce a new permanent armor-rating or Block penalty.
   actions:
   - name: Multiattack
     description: Makes four Slam attacks, distributing them among free tendrils and their held targets.
   - name: Slam
-    description: 'Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 2d6 +
-      9 bludgeoning damage. A Large or smaller target may be Grappled (escape action STR or DEX DC 22). Each
-      of its four tendrils holds at most one target and cannot strike another target while holding. The target
-      also suffers Sticky Acid. '
+    description: "Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 2d6 + 9 bludgeoning\
+      \ damage. A Large or smaller target may be Grappled (escape action STR or DEX DC 22). Each of its four tendrils\
+      \ holds at most one target and cannot strike another target while holding. The target also suffers Sticky\
+      \ Acid. "
   ability_score_status: sourced
-  source_system: Legacy d20 / creature reference volume 2
-  source_ref: User-supplied statblock screenshot / Red Sundew
-  original_5e:
-    source_system: Legacy d20 / creature reference volume 2
-    name: Red Sundew
-    printed_scores:
-    - 29
-    - 8
-    - 21
-    - 2
-    - 13
-    - 8
-    printed_cr: 13
-    printed_ac: 11
-    printed_hp: 142
-    printed_speed: 20 ft.
-    printed_attacks: four slams +18 (2d6+9 plus acid)
-    printed_acid: 6 acid damage each round for 1d4+1 rounds; wash with one gallon and full-round action
-    printed_senses: low-light vision, woodsense 60 ft.
-    legacy_saves: Fort +14, Ref +4, Will +6
-    alignment: neutral
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Forests & wilds
-    attack_profiles:
-    - name: Slam
-      ability: str
-      bonus: 14
-      block_dc: 22
-      dc_adjustment: 0
-      damage_modifier: 9
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    Old plant immunity to all mind-affecting effects, critical hits and flanking does not import an undefined
-    immunity umbrella. Specific current conditions are listed; equipment uses object damage, and four grappling
-    limbs have explicit capacity.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +9, DEX -1, CON +5, INT -4, WIS +1, CHA -1
   damage_immunities: fire, acid, poison
   condition_immunities: Poisoned, Paralyzed, Stunned, Charmed, Afraid
-  source_ability_scores:
-    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-    scores:
-      str: '29'
-      dex: '8'
-      con: '21'
-      int: '2'
-      wis: '13'
-      cha: '8'
-    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-
 - name: Luminous Strangler Moss
   group: Setting creature conversions
-  id: converted-cavelight-moss
+  reference: https://www.scribd.com/document/590183663#page=11
   meta: Large plant, unaligned
   size: Large
   type: plant
@@ -148,122 +69,31 @@ entries:
   languages: —
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 5 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 5 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Cavelight
     description: Sheds dim light within 15 ft.; can suppress or resume the glow as a bonus action.
   actions:
   - name: Mossy Tendril
-    description: 'Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d6 +
-      6 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 16). Holds
-      only one target with this limb and releases it if Incapacitated or separated beyond 10 ft.. '
+    description: "Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d6 + 6 bludgeoning\
+      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 16). Holds only one target\
+      \ with this limb and releases it if Incapacitated or separated beyond 10 ft.. "
   - name: Drain the Held (Recharge 5–6)
-    description: >-
-      One creature Grappled by a tendril makes a DC 14 CON save. Failure: 2d6 necrotic and the moss heals
-      half the actual HP damage dealt; success: half damage and no healing. This costs its whole action and
-      does not include a Tendril attack.
+    description: |-
+      One creature Grappled by a tendril makes a DC 14 CON save. Failure: 2d6 necrotic and the moss heals half the actual HP damage dealt; success: half damage and no healing. This costs its whole action and does not include a Tendril attack.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=11
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Cavelight Moss
-    page: '11'
-    abilities:
-      Communication: '-2'
-      Constitution: '4'
-      Cunning: '-2'
-      Dexterity: '0'
-      Magic: '-1'
-      Perception: '1'
-      Strength: '6'
-      Willpower: '2'
-    speed_yards: '4'
-    other_speed: ''
-    health: '45'
-    defense: '10'
-    armor_rating: '5'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Mossy Tendril
-      attack_bonus: '8'
-      damage: 2d6+6
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - Glow radius, one-limb grapple limit and drain recharge/healing cap are completed.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Caverns & lost ruins
-    attack_profiles:
-    - name: Mossy Tendril
-      ability: str
-      bonus: '8'
-      block_dc: '16'
-      dc_adjustment: '0'
-      damage_modifier: '6'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +6, DEX +0, CON +4, INT -2, WIS +2, CHA -2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '-2'
-      Constitution: '4'
-      Cunning: '-2'
-      Dexterity: '0'
-      Magic: '-1'
-      Perception: '1'
-      Strength: '6'
-      Willpower: '2'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   encounter_theme: Dungeons & lairs
   source_naming:
     original_name: Cavelight Moss
     previous_names:
     - Cavelight Moss
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Sporebound Thrall
   group: Setting creature conversions
-  id: converted-mindrot-thrall
+  reference: https://www.scribd.com/document/590183663#page=37
   meta: Medium plant, unaligned
   size: Medium
   type: plant
@@ -285,133 +115,25 @@ entries:
   languages: Common
   traits:
   - name: Fungal Aura
-    description: >-
-      A creature starting its turn within 5 ft. takes 3 acid damage and makes a Spore Infection save. Each
-      target makes at most one infection save per turn from this thrall, regardless of attack/aura overlap.
+    description: |-
+      A creature starting its turn within 5 ft. takes 3 acid damage and makes a Spore Infection save. Each target makes at most one infection save per turn from this thrall, regardless of attack/aura overlap.
   - name: Spore Infection
-    description: >-
-      Exposure requires a DC 11 CON save. Failure: Diseased. At each dawn repeat the save; one success ends
-      it. A failed dawn save adds 1 Fatigue (maximum 3 from this disease). After 3 failed dawn saves, it is
-      Weakened until cured; it does not lose its character or become an NPC automatically. Normal Diseased
-      recovery applies. A creature administering magical affliction-removal ends the infection normally; mundane
-      treatment during a short rest can grant advantage on the next dawn save with a DC 15 WIS (Medicine)
-      check.
+    description: |-
+      Exposure requires a DC 11 CON save. Failure: Diseased. At each dawn repeat the save; one success ends it. A failed dawn save adds 1 Fatigue (maximum 3 from this disease). After 3 failed dawn saves, it is Weakened until cured; it does not lose its character or become an NPC automatically. Normal Diseased recovery applies. A creature administering magical affliction-removal ends the infection normally; mundane treatment during a short rest can grant advantage on the next dawn save with a DC 15 WIS (Medicine) check.
   actions:
   - name: Fist
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 1
-      bludgeoning damage. '
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 1 bludgeoning
+      damage. '
   - name: Spore Breath
-    description: 'Ranged attack: +6 to hit, range 10/20 ft., one target; Block DC 14. Unblocked strike: 2d6
-      + 1 acid damage. If it deals HP damage, the target is exposed to Spore Infection. '
+    description: "Ranged attack: +6 to hit, range 10/20 ft., one target; Block DC 14. Unblocked strike: 2d6 + 1\
+      \ acid damage. If it deals HP damage, the target is exposed to Spore Infection. "
   - name: Spore Cloud (Recharge 5–6)
-    description: >-
-      Creatures in a 10-ft.-radius area within 20 ft. make a DC 11 DEX save. Failure: 2d6 + 1 acid and exposure
-      to Spore Infection; success: half damage, no infection.
+    description: |-
+      Creatures in a 10-ft.-radius area within 20 ft. make a DC 11 DEX save. Failure: 2d6 + 1 acid and exposure to Spore Infection; success: half damage, no infection.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=37
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Mindrot Thrall
-    page: '37'
-    abilities:
-      Communication: '-2'
-      Constitution: '1'
-      Cunning: '3'
-      Dexterity: '4'
-      Magic: '0'
-      Perception: '2'
-      Strength: '1'
-      Willpower: '3'
-    speed_yards: '14'
-    other_speed: ''
-    health: '45'
-    defense: '14'
-    armor_rating: '0'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Fist
-      attack_bonus: '6'
-      damage: 1d6+1
-    - name: Spore Breath
-      attack_bonus: '6'
-      damage: 2d6+1 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Eldritch nightmares
-    attack_profiles:
-    - name: Fist
-      ability: dex
-      bonus: '6'
-      block_dc: '14'
-      dc_adjustment: '0'
-      damage_modifier: '1'
-      offset: '0'
-    - name: Spore Breath
-      ability: dex
-      bonus: '6'
-      block_dc: '14'
-      dc_adjustment: '0'
-      damage_modifier: '1'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    The three-day automatic transformation into a controlled thrall becomes recoverable Diseased/Fatigue/Weakened.
-    Ordinary infection and magical removal are explicit, without adding a new cure spell.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +1, DEX +4, CON +1, INT +3, WIS +3, CHA -2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
-    ratings:
-      Communication: '-2'
-      Constitution: '1'
-      Cunning: '3'
-      Dexterity: '4'
-      Magic: '0'
-      Perception: '2'
-      Strength: '1'
-      Willpower: '3'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
   casting_ability: INT
   spell_attack: '+5'
   spell_save_dc: '13'
@@ -422,10 +144,9 @@ entries:
     previous_names:
     - Mindrot Thrall
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Deathcap Fungal Guardian
   group: Setting creature conversions
-  id: converted-deathcap-mycolid
+  reference: https://www.scribd.com/document/590183663#page=38 / Deathcap Fungal Guardian
   meta: Medium plant, unaligned
   size: Medium
   type: plant
@@ -447,124 +168,31 @@ entries:
   languages: Undercommon; empathic spore communication 30 ft.
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Contact Poison
-    description: >-
-      A living creature starting its turn within 5 ft. makes a DC 14 CON save: 1d6 poison damage on failure,
-      half on success. Other mycolids are immune to this aura.
+    description: |-
+      A living creature starting its turn within 5 ft. makes a DC 14 CON save: 1d6 poison damage on failure, half on success. Other mycolids are immune to this aura.
   actions:
   - name: Debilitating Touch
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5
-      poison damage. '
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 poison
+      damage. '
   - name: Paralytic Spores (Recharge 5–6)
-    description: >-
-      Living creatures within 20 ft. make a DC 14 CON save. Failure: Paralyzed until the end of their next
-      turn; success: unaffected. A creature recovering from or succeeding against these spores is immune for
-      24 hours.
+    description: |-
+      Living creatures within 20 ft. make a DC 14 CON save. Failure: Paralyzed until the end of their next turn; success: unaffected. A creature recovering from or succeeding against these spores is immune for 24 hours.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=38
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Mycolid
-    page: '38'
-    abilities:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '1'
-      Dexterity: '2'
-      Magic: '1'
-      Perception: '3'
-      Strength: '5'
-      Willpower: '2'
-    speed_yards: '10'
-    other_speed: ''
-    health: '47'
-    defense: '12'
-    armor_rating: '3'
-    challenge: No Varis CR in source
-    variant: deathcap
-    printed_attacks:
-    - name: Debilitating Touch
-      attack_bonus: '7'
-      damage: 1d6+5 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - The two printed spore packages become separate editable variants sharing the source's base statistics.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Caverns & lost ruins
-    attack_profiles:
-    - name: Debilitating Touch
-      ability: str
-      bonus: '7'
-      block_dc: '15'
-      dc_adjustment: '0'
-      damage_modifier: '5'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +5, DEX +2, CON +4, INT +1, WIS +3, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '1'
-      Dexterity: '2'
-      Magic: '1'
-      Perception: '3'
-      Strength: '5'
-      Willpower: '2'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   encounter_theme: Dungeons & lairs
   source_naming:
     original_name: Deathcap Mycolid
     previous_names:
     - Deathcap Mycolid
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Hallucinogenic Fungal Guardian
   group: Setting creature conversions
-  id: converted-psilocybe-mycolid
+  reference: https://www.scribd.com/document/590183663#page=38 / Hallucinogenic Fungal Guardian
   meta: Medium plant, unaligned
   size: Medium
   type: plant
@@ -586,133 +214,36 @@ entries:
   languages: Undercommon; empathic spore communication 30 ft.
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Hallucinogenic Haze
-    description: >-
-      Other living creatures starting within 5 ft. make a DC 14 CON save; failure: Disoriented until the start
-      of their next turn, success: unaffected. It gains no extra free forced movement from this haze.
+    description: |-
+      Other living creatures starting within 5 ft. make a DC 14 CON save; failure: Disoriented until the start of their next turn, success: unaffected. It gains no extra free forced movement from this haze.
   actions:
   - name: Debilitating Touch
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5
-      poison damage. '
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 poison
+      damage. '
   - name: Hallucinogenic Spores (Recharge 5–6)
-    description: >-
-      Living creatures within 30 ft. make a DC 14 WIS save. On failure, they perceive three illusory copies
-      for up to 1 minute, requiring the mycolid's concentration. Copies appear within 20 ft., share its AC
-      and vanish when hit; they have no attacks, turns or object interactions. When an affected creature attacks
-      the mycolid, randomly assign the attack among it and visible copies. A successful WIS save at the end
-      of each turn ends the effect for that creature. Initial success sees through the copies immediately.
+    description: |-
+      Living creatures within 30 ft. make a DC 14 WIS save. On failure, they perceive three illusory copies for up to 1 minute, requiring the mycolid's concentration. Copies appear within 20 ft., share its AC and vanish when hit; they have no attacks, turns or object interactions. When an affected creature attacks the mycolid, randomly assign the attack among it and visible copies. A successful WIS save at the end of each turn ends the effect for that creature. Initial success sees through the copies immediately.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=38
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Mycolid
-    page: '38'
-    abilities:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '1'
-      Dexterity: '2'
-      Magic: '1'
-      Perception: '3'
-      Strength: '5'
-      Willpower: '2'
-    speed_yards: '10'
-    other_speed: ''
-    health: '47'
-    defense: '12'
-    armor_rating: '3'
-    challenge: No Varis CR in source
-    variant: psilocybe
-    printed_attacks:
-    - name: Debilitating Touch
-      attack_bonus: '7'
-      damage: 1d6+5 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - The two printed spore packages become separate editable variants sharing the source's base statistics.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Caverns & lost ruins
-    attack_profiles:
-    - name: Debilitating Touch
-      ability: str
-      bonus: '7'
-      block_dc: '15'
-      dc_adjustment: '0'
-      damage_modifier: '5'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +5, DEX +2, CON +4, INT +1, WIS +3, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '1'
-      Dexterity: '2'
-      Magic: '1'
-      Perception: '3'
-      Strength: '5'
-      Willpower: '2'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   bonus_actions:
   - name: Spore Swap
-    description: >-
-      While its Hallucinogenic Spores are active, may teleport to one copy within 20 ft.; that copy takes
-      its old position. Once per turn, using its sole bonus action, with no attack granted. Creatures that
-      see through the illusion still see the teleport.
+    description: |-
+      While its Hallucinogenic Spores are active, may teleport to one copy within 20 ft.; that copy takes its old position. Once per turn, using its sole bonus action, with no attack granted. Creatures that see through the illusion still see the teleport.
   encounter_theme: Dungeons & lairs
   source_naming:
     original_name: Psilocybe Mycolid
     previous_names:
     - Psilocybe Mycolid
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Thorn Spitter
   group: Tarta Homebrewery - Summons
+  reference: draft2.pdf / PDF page 71
   encounter_theme: Wilderness
-  id: homebrewery-thorn-spitter
   meta: Medium plant, unaligned
   size: Medium
   type: plant
@@ -730,82 +261,25 @@ entries:
     cha: '7'
   traits:
   - name: Optional controlled companion
-    description: >-
-      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration,
-      active limit and command rules. If command timing is not supplied, it shares the controller's initiative,
-      acts immediately afterward and receives a free verbal command on the controller's turn. Without a command
-      it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently
-      on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action
-      or reaction. This statblock grants no ability to create or summon it.
+    description: |-
+      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: Rooted plant
-    description: >-
-      Cannot move from the space where it is placed. It can still take actions and reactions, but has only
-      the attacks listed here.
+    description: |-
+      Cannot move from the space where it is placed. It can still take actions and reactions, but has only the attacks listed here.
   actions:
   - name: Thorn Spit
-    description: >-
-      Ranged spell attack +4; range 60 ft.; one creature; Block DC 12. Unblocked strike: 4d10 piercing damage.
-      If an existing effect or the GM assigns a controller and calls for its casting statistics, use that
-      controller's spell attack bonus instead of +4, and Block DC 8 + that spell attack bonus. This action
-      makes one attack, not one attack against every creature in range.
-  source_ref: draft2.pdf / PDF page 71
-  original_5e:
-    spell_name: Thorn Spitter
-    level: '7'
-    casting_time: 1 bonus action
-    range: 20 feet
-    components: V, S
-    duration: Concentration, up to 1 minute
-    classes: Cleric, Druid, Ranger, Warlock
-    effect: >-
-      You summon a plant that spits thorns at a creature within 60 feet radius of the plant, dealing 4d10
-      piercing damage.
-    higher_levels: When cast with an 8th-level slot or higher, damage increases by 1d10 for each slot level
-      above 7th.
-  conversion_notes:
-  - >-
-    Converted from the user's Homebrewery export draft2.pdf. Original stat fields and ability text are preserved
-    below. Numerical source HP, AC, attack bonuses and damage expressions remain fixed monster values unless
-    explicitly controller-scaled.
-  - >-
-    Use the current Dexterity-derived Block pool and check. Natural armor grants no equipment training or
-    extra Block. Ordinary attack Block DC is attack bonus plus 8. Damage and on-strike riders require an unblocked
-    strike; saving-throw-only and automatic effects cannot be Blocked.
-  - >-
-    Published as a separate optional monster, not a new spell or class feature. Original creation text is
-    archived only as source context. When used as a controlled companion, an existing effect or the GM supplies
-    its duration, active limit and control rules; this statblock grants no casting or creation ability. Independent
-    creatures act normally.
-  - >-
-    The source supplies a persistent plant and damage but no defenses, ability scores, hit resolution or attack
-    frequency. Use the existing Rootbound Stalker chassis as an explicitly selected completion, with speed
-    0 and only Thorn Spit. CR 2 is provisional; source does not print a creature CR.
-  - >-
-    The independent creature uses ranged spell attack +4 and Block DC 12. An existing effect or the GM may
-    instead assign a controller's spell attack bonus; do not add the plant's Dexterity or proficiency again,
-    and set Block DC to that attack bonus plus 8. No spell-level or resource scaling is granted.
+    description: |-
+      Ranged spell attack +4; range 60 ft.; one creature; Block DC 12. Unblocked strike: 4d10 piercing damage. If an existing effect or the GM assigns a controller and calls for its casting statistics, use that controller's spell attack bonus instead of +4, and Block DC 8 + that spell attack bonus. This action makes one attack, not one attack against every creature in range.
   block: 2 pool / +2 check
   senses: darkvision 60 ft., passive Perception 13
   languages: understands its controller's languages but cannot speak
   damage_vulnerabilities: fire
   damage_resistances: piercing from nonmagical attacks
   condition_immunities: Charmed; Shaken, Afraid and Terrified
-  source_completion:
-    baseline: Rootbound Stalker / data/monsters/template.yaml
-    fields: >-
-      AC 12, HP 27 (5d8+5), six scores 15/14/13/6/12/7, defensive traits and senses from the existing plant;
-      speed set to 0 for a rooted spitter.
-    attack: >-
-      Source 4d10 damage retained. Missing resolution completed as one ranged spell attack per action, range
-      60 ft., +4 to hit and Block DC 12 independently; an explicitly assigned controller's casting bonus can
-      replace +4.
-    challenge: Provisional CR 2 estimate for stationary 27 HP plant with one 4d10 ranged attack; not a source
-      CR.
-
 - name: Rootbound Stalker
   group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 7
   encounter_theme: Wilderness
-  id: template-rootbound-stalker
   meta: Medium plant, neutral evil
   cr: '1'
   ac: 12 (natural armor)
@@ -830,66 +304,18 @@ entries:
   - name: Forest Camouflage
     description: Advantage on Dexterity (Stealth) checks in forest terrain.
   - name: Predatory Stillness
-    description: >-
-      If it has not moved since the end of its last turn, creatures have disadvantage on Wisdom (Perception)
-      checks to notice it.
+    description: |-
+      If it has not moved since the end of its last turn, creatures have disadvantage on Wisdom (Perception) checks to notice it.
   actions:
   - name: Multiattack
     description: Make two Claw attacks.
   - name: Claw
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 6 (1d6
-      + 2) slashing damage.'
-  conversion_notes:
-  - >-
-    Legacy frightened immunity maps to the existing Vara fear-effect family. Source Block 2 is retained; natural
-    armor grants no additional Block.
-  - >-
-    Uses the current Vara Block pool/check and conditions. Damage and attached attack effects below require
-    an unblocked strike; saving-throw-only effects cannot be Blocked.
-  - >-
-    Printed source HP, AC, attacks, speeds and saves are retained except for the explicitly identified existing-rule
-    replacements. Source CR is an encounter reference, not a new balance assessment.
-  source_ref: Faila DnD 5e StyleTemplate kopija.docx / page 7
-  original_5e: |-
-    Rootbound Stalker
-         Medium plant, neutral evil
-
-       Armor Class 12 (natural armor)
-       Hit Points 27 (5d8+5)
-       Speed 30ft.
-          STR       DEX        CON        INT       WIS       CHA
-         15 (+2)   14 (+2)    13 (+1)    6 (-2)    12 (+1)    7 (-2)
-
-       Saving Throws Dex +4
-       Skills Perception +3, Stealth +6
-       Damage Vulnerabilities fire
-       Damage Resistances piercing from nonmagical attacks
-       Condition Immunities charmed, frightened
-       Senses darkvision 60 ft., passive Perception 13
-       Languages understands Common and Sylvan but can’t speak
-       Challenge 1 (200 XP)
-
-       Block. 2 (from Dexterity)
-       Forest Camouflage. The Rootbound Stalker has advantage
-       on Dexterity (Stealth) checks made in forested terrain.
-       Predatory Stillness. If the Rootbound Stalker hasn’t moved
-       since the end of its last turn, creatures have disadvantage
-       on Wisdom (Perception) checks to notice it.
-
-       Actions
-       Multiattack. The Rootbound Stalker makes two Claw attacks.
-       Claw. Melee Weapon Attack: +4 to hit, reach 5 ft., one target.
-       Hit: 6 (1d6 + 2) slashing damage.
-
-
-
-
-                                                                        7
-
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 6 (1d6 + 2) slashing
+      damage.'
 - name: Sprig Buddy
   group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 8
   encounter_theme: Wilderness
-  id: template-sprig-buddy
   meta: Tiny plant, neutral
   cr: '0'
   ac: 12 (natural armor)
@@ -909,58 +335,19 @@ entries:
   languages: understands Common and Sylvan but cannot speak
   traits:
   - name: Just a Little Guy
-    description: May occupy the same space as a Medium or larger creature. It is not hostile unless threatened
-      or attacked.
+    description: May occupy the same space as a Medium or larger creature. It is not hostile unless threatened or
+      attacked.
   - name: Forest Pal
-    description: >-
-      Within 5 ft. of a friendly creature, it has advantage on Dexterity (Stealth) checks and saves against
-      fear effects.
+    description: |-
+      Within 5 ft. of a friendly creature, it has advantage on Dexterity (Stealth) checks and saves against fear effects.
   actions:
   - name: Twig Tap
-    description: >-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 − 2 bludgeoning
-      damage (source lists 1 as its fixed damage).
-  source_ref: Faila DnD 5e StyleTemplate kopija.docx / page 8
-  original_5e: |-
-    Sprig Buddy
-
-      Tiny plant, neutral
-    Armor Class 12 (natural armor)
-    Hit Points 5 (2d4)
-    Speed 20ft., climb 20 ft.
-
-      STR         DEX        CON       INT       WIS       CHA
-      6 (-2)     14 (+2)    10 (+0)   6 (-2)    11 (+0)   10 (+0)
-
-    Skills Perception +2, Stealth +4
-    Damage Vulnerabilities fire
-    Senses darkvision 30 ft., passive Perception 12
-    Languages understands Common and Sylvan but can’t speak
-    Challenge 0 (10 XP)
-    Block. 2 (from Dexterity)
-    Just a Little Guy. The Sprig Buddy can occupy the same
-    space as a Medium or larger creature. It is not considered
-    hostile unless attacked or threatened.
-    Forest Pal. While within 5 feet of a friendly creature, the
-    Sprig Buddy has advantage on Dexterity (Stealth) checks
-    and saving throws against being frightened.
-
-    Actions
-    Twig Tap. Melee Weapon Attack: +4 to hit, reach 5 ft., one
-    target.
-    Hit: 1 (1d4 - 2) bludgeoning damage.
-  conversion_notes:
-  - >-
-    Uses the current Vara Block pool/check and conditions. Damage and attached attack effects below require
-    an unblocked strike; saving-throw-only effects cannot be Blocked.
-  - >-
-    Printed source HP, AC, attacks, speeds and saves are retained except for the explicitly identified existing-rule
-    replacements. Source CR is an encounter reference, not a new balance assessment.
-
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 − 2 bludgeoning damage (source lists 1 as its fixed damage).
 - name: Resilient Plant
   group: Tarta Homebrewery - Summons
+  reference: draft2.pdf / PDF page 59
   encounter_theme: Wilderness
-  id: homebrewery-resilient-plant
   meta: Huge plant, unaligned
   size: Huge
   type: plant
@@ -978,25 +365,19 @@ entries:
     cha: '1'
   traits:
   - name: Optional controlled companion
-    description: When an existing effect or the GM assigns it a controller, that effect or the GM sets its
-      duration, active limit and command rules. If command timing is not supplied, it shares the controller's
-      initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without
-      a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts
-      independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action,
-      bonus action or reaction. This statblock grants no ability to create or summon it.
+    description: |-
+      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: False Appearance
     description: While the resilient plant remains motionless, it is indistinguishable from an ordinary, inanimate
       plant.
   - name: Regeneration
-    description: The resilient plant regains 10 hit points at the start of its turn if it has at least 1 hit
-      point.
+    description: The resilient plant regains 10 hit points at the start of its turn if it has at least 1 hit point.
   - name: Rooted barrier
-    description: It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage
-      according to its occupied space; it makes no attacks. It still has a turn for Regeneration.
+    description: |-
+      It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage according to its occupied space; it makes no attacks. It still has a turn for Regeneration.
   - name: Controller-linked vitality (optional)
-    description: If an existing effect or the GM uses the source controller-linked variant, add its assigned
-      controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use
-      the printed 200 HP.
+    description: |-
+      If an existing effect or the GM uses the source controller-linked variant, add its assigned controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use the printed 200 HP.
   - name: Statistics when created by Bloomguard
     description: |-
       For Bloomguard's pending draft, use these author-supplied statistics instead of differing converted-reference defaults.
@@ -1012,59 +393,6 @@ entries:
   actions:
   - name: None
     description: Cannot take actions. This is a stationary created plant, not a combat attacker.
-  source_ref: draft2.pdf / PDF page 59
-  original_5e:
-    name: Resilient Plant
-    page: 59
-    meta: Huge plant, unaligned
-    ac: 20 (natural armor)
-    hp: 200 (24d12 + 48 + spellcasting modifier)
-    speed: 0 ft.
-    abilities:
-      str: '1'
-      dex: '1'
-      con: '22'
-      int: '1'
-      wis: '3'
-      cha: '1'
-    damage_resistances: bludgeoning, piercing and slashing from magical attacks
-    damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
-    condition_immunities: blinded, deafened, exhaustion, frightened, paralyzed, petrified, poisoned, unconscious
-    senses: blindsight 30 ft. (blind beyond this radius), passive Perception 6
-    languages: —
-    cr: '0'
-    xp: '10'
-    traits:
-    - name: False Appearance
-      description: While the resilient plant remains motionless, it is indistinguishable from an ordinary,
-        inanimate plant.
-    - name: Regeneration
-      description: The resilient plant regains 10 hit points at the start of its turn if it has at least 1
-        hit point.
-    actions:
-    - name: None
-      description: The resilient plant cannot take actions or move. It serves purely as a barrier or cover.
-    notes: The resilient plant is stationary and cannot move from the spot it was grown. It follows the commands
-      of the spellcaster who grew it, providing cover and blocking passage as directed.
-  conversion_notes:
-  - Converted from the user's Homebrewery export draft2.pdf. Original stat fields and ability text are preserved
-    below. Numerical source HP, AC, attack bonuses and damage expressions remain fixed monster values unless
-    explicitly controller-scaled.
-  - Use the current Dexterity-derived Block pool and check. Natural armor grants no equipment training or extra
-    Block. Ordinary attack Block DC is attack bonus plus 8. Damage and on-strike riders require an unblocked
-    strike; saving-throw-only and automatic effects cannot be Blocked.
-  - Published as a separate optional monster, not a new spell or class feature. Original creation text is archived
-    only as source context. When used as a controlled companion, an existing effect or the GM supplies its
-    duration, active limit and control rules; this statblock grants no casting or creation ability. Independent
-    creatures act normally.
-  - The source printed 200 HP and also added an undefined spellcasting modifier in its dice expression. Use
-    200 HP independently; the optional controller-linked variant adds an assigned controller's spellcasting
-    modifier once (minimum total 1). The inconsistent original dice expression is archived, not used to reroll
-    HP.
-  - The stationary/actionless restriction takes precedence over optional companion command timing. Cover and
-    passage blocking are fixed by placement; commanding it does not allow movement.
-  - Any duration is set by an existing effect or the GM. Source CR 0 and XP are preserved even though this
-    is exceptionally resilient stationary cover.
   block: 0 pool / -5 check
   damage_resistances: bludgeoning, piercing and slashing from magical attacks
   damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
@@ -1073,18 +401,3 @@ entries:
   xp: '10'
   condition_immunities: Blinded; Deafened; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified; Poisoned;
     Unconscious
-  source_bloomguard_author_answer: "As an action, using a staff, wand, polearm, or stick, tap a piece of dirt,\
-    \ soil, or mud, forcing a fungal or floral strain or microbe to mutate into a rapidly growing large organism.\
-    \ Its growth, size, and direction can be directed by the caster so long as they maintain the focus tool(staff,\
-    \ wand, polearm, or stick) used for this spell.\n  The plant grows up to 3d4 rounds. \n  Each round plant\
-    \ grows, the caster can use an action to direct the new plant, allowing it to grow up to a 5ft cube worth\
-    \ of mass in an area of the casters choice.\n  The caster may attempt a bonus action to also do it but\
-    \ that should be a DC 17 arcana or nature check.\n  The caster may sacrifice a rest dice to force a 5ft\
-    \ area of the plant into a shape or function.\n  If the caster is preoccupied and does not direct the plants\
-    \ growth, the GM decides (Subject to GM.)\n  The plant has 200HP, AC 0, cannot block, fails all saves,\
-    \ but has resistance to all non-magical damage, regeneration 20, and if a a segment of it is destroyed,\
-    \ it will attempt to regrow and reconnect with itself within 1d3+1 rounds.\n  The plant lasts up to 8 hours,\
-    \ after which it begins to suffer the adverse effects of its accelerated growth, becoming frail and rapidly\
-    \ mutating.\n  Technically, due to its magically altered nature, it is closer to an algae or lychen, though\
-    \ its exact appearance and shape will adapt to the macroscopic world, resembling a weird tree, mushroom,\
-    \ or sponge-like structure.\n\nPlease attempt to reincorporate this into a new spell."

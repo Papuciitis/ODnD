@@ -1,5 +1,20 @@
 # Patch notes
 
+## 2026-12-03 - Readable creature YAML
+
+- Simplified all 330 creatures in their 40 existing families. Source history lives in a linked archive, generated creature IDs leave the authoring files, and long rules use literal prose. Editable creature YAML shrinks from 46,755 to 18,700 lines.
+- Changed fourteen spell/review summon selectors to current creature names. Current statistics, spell-specific profiles, variants, themes and source evidence remain intact.
+- Geochemical Golem retains all twelve material IDs/effects, its four-material limit, component pricing and review builder. Family source exports preserve compact references and native current values through browser saves, backups and imports.
+- Browser renames keep spell/review links connected through existing creature naming metadata. Import proposals retain current encounter themes by source reference.
+- Validation: build, all 493 Python tests and 895 JavaScript tests pass. Independent comparisons preserve every creature rule and source value; all 40 families and the configured/renamed golem pass browser export/rebuild checks.
+
+## 2026-12-03 - Readable magic-item YAML
+
+- Simplified all 332 magic items: rarity/default attunement live on the collection, internal IDs are generated, and rule text uses literal blocks. Base equipment supplies identical ordinary profiles; meaningful overrides remain beside each item's rules.
+- Moved original source material and conversion history into the reference archive, linked by one readable reference per imported item. Source comparisons remain available in the compendium.
+- The editor has one Rarity control. Source export returns the same clean YAML with complete rules, references and exceptions; browser backups retain their runtime format. Character-sheet equipment behavior is preserved.
+- Editable rarity YAML shrank from 9,964 to 3,404 lines. The build, all 472 Python tests and 885 JavaScript tests pass; complete item/equipment/export comparisons and independent review are clear.
+
 ## 2026-12-03 - Crafted equipment in Magic items
 
 - Moved the eight named craftsmanship weapons, breastplate and tower shield into Magic items, under Weapons or Armor & shields. Each is Common and requires no attunement. Their descriptions, prices, equipment statistics and source evidence are retained.

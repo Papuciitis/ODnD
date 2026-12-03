@@ -10,7 +10,7 @@ const identities=entries=>Array.from(entries,entry=>JSON.stringify([entry.source
 test('all cross-system profiles survive editor YAML export/import with original system notes',()=>{
   const section=copy(catalog.find(s=>s.key==='monsters'));
   const originalIdentities=identities(section.entries);
-  const authoredThemes=new Map(section.entries.filter(entry=>names.has(entry.name)).map(entry=>[entry.details.id,copy(entry.sourceRecord.encounter_theme)]));
+  const authoredThemes=new Map(section.entries.filter(entry=>names.has(entry.name)).map(entry=>[entry.name,copy(entry.sourceRecord.encounter_theme)]));
   const context=vm.createContext({localStorage:{getItem:()=>null,setItem:()=>{}}});
   vm.runInContext(fs.readFileSync(path.join(root,'web/monster-editor.js'),'utf8'),context);
   const editor=context.MonsterEditor;editor.apply(section);
@@ -27,9 +27,9 @@ test('all cross-system profiles survive editor YAML export/import with original 
   assert.deepEqual(identities(section.entries),originalIdentities);
   for(const record of records){
     const entry=section.entries.find(e=>e.name===record.name);
-    assert.equal(entry.details.id,record.id);
+    assert.match(entry.details.id,/^mon-[a-f0-9]{20}$/);
     assert.equal(entry.details.original_5e.source_system,record.source_system);
-    assert.deepEqual(copy(entry.details.encounter_theme),authoredThemes.get(record.id));
+    assert.deepEqual(copy(entry.details.encounter_theme),authoredThemes.get(record.name));
   }
   const original=section.entries.find(e=>e.name==='Goblin Shark'),edited=copy(original);
   edited.details.hp='87';editor.save(section,original,edited);

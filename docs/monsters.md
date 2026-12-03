@@ -14,6 +14,8 @@ Chronica records ability modifiers rather than exact scores. The playable blocks
 
 Original text, source locations, repairs and donor references remain available in collapsed source panels. The extracted documents and sanitized monster-only Chronica export are tracked under `reference/monsters/source/`. Original unrelated campaign secrets are excluded.
 
+Current family YAML keeps rules separate from historical evidence through one fixed `reference` per imported creature. `reference/monsters/provenance.json` retains the exact original values and conversion notes; the build restores them for source panels and generates creature identity. Renames and family moves keep the same reference. Current copying profiles, spell profiles, variants and material configurations remain in the creature YAML. Spell and review `summon_links` use current creature names.
+
 The 55 recovered profiles use historical chat-search extracts rather than complete transcripts. With the user's explicit authorization, missing scores and mechanics are completed from current rules and compatible monster templates. Personal names become reusable enemy archetypes; the original aliases, recovered numbers, reconstructed values and provisional CRs remain in source notes. The [recovered inventory](recovered-monsters.md) maps every new profile to its source. No new player spells or class grants accompany these entries.
 
 The 69 reviewed generic creature titles now live directly in their canonical family definitions. Original aliases and all combat mechanics remain in the same statblock's source notes; the [name mapping](generic-monster-names.md) remains reference material. New titles should identify species, role, distinctive anatomy or equipment.
@@ -30,7 +32,7 @@ For repository changes, select a source file in the collection tools and export 
 
 Spell and pending-review creatures use the same complete family export. Keep the spell's `summon_links` reference and its spell-specific rules. Generic nonspell tooling may still export an inline fragment for a genuinely embedded nonspell record; current spell source does not use that form.
 
-Imports of family files exported by this editor merge into browser edits after validation. Hand-authored YAML is edited in the code editor; the browser importer accepts its own exported format and a limited ordinary YAML subset. A file cannot silently move an existing creature from another source. Invalid imports leave the prior changes intact. Source notes and original numerical evidence remain preserved when editing a creature.
+Imports of family files exported by this editor merge into browser edits after validation. Hand-authored YAML is edited in the code editor; the browser importer accepts its own exported format and a limited ordinary YAML subset. Compact exports preserve known evidence references, omit generated creature IDs and expanded history, and use readable literal prose. A file cannot silently move an existing creature from another source or replace its evidence reference. Unknown evidence references must be authored with their archive record in the repository. Invalid imports leave the prior changes intact. Source notes and original numerical evidence remain preserved when editing a creature.
 
 Importer commands stage proposed historical conversions for review; they never overwrite the authored family files by default. Import snapshots under `reference/monsters/` document provenance and repeatable conversion, rather than supplying a second routine editing location.
 

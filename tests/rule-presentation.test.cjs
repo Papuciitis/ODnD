@@ -46,8 +46,10 @@ test('every catalog item retains every rule character and original order in its 
   }
 });
 
-test('Abyssal Harpoon exposes its three stages without changing damage, saves, or restrictions',()=>{
-  const {render}=setup(),entry=catalog().find(entry=>entry.details.id==='mi-rare-066');
+test('Abyssal Harpoon exposes its three stages by source reference after its runtime identity changes',()=>{
+  const {render}=setup(),source=catalog().find(entry=>entry.details.source_ref==='Magic item generator.xlsx — Rare!A66:D66');
+  assert.ok(source);
+  const entry={...source,name:'Renamed harpoon',details:{...source.details,id:'generated-reference-id'}};
   const host=render(entry.details.desc,entry);
   assert.deepEqual(host.byClass('rule-section-heading').map(node=>node.textContent),['Throw','Tether','Pull']);
   assert.equal(rulesText(host),entry.details.desc);
@@ -58,7 +60,7 @@ test('Abyssal Harpoon exposes its three stages without changing damage, saves, o
 });
 
 test('custom edits do not inherit stale item-specific headings',()=>{
-  const {render}=setup(),entry={name:'New harpoon',details:{id:'mi-rare-066'}};
+  const {render}=setup(),entry={name:'New harpoon',details:{source_ref:'Magic item generator.xlsx — Rare!A66:D66'}};
   const text='This is a completely edited rule. You can carry a light.';
   const host=render(text,entry);
   assert.equal(host.byClass('rule-section-heading').length,0);

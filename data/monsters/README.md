@@ -30,6 +30,14 @@ The browser discovers labels from creature YAML. Prefer the existing eight broad
 
 Spell-specific creatures and pending-review creatures also belong in these family files. Spells and reviews use `summon_links` by current name or ID. Keep each spell's duration, commands, costs and modifications in the spell; put base creature statistics here. A clearly labelled spell profile can accompany a differing converted reference profile on the same monster.
 
+Imported creatures have one `reference` linking their source history in `reference/monsters/provenance.json`. Edit current stats and rules here; use the archive for original text, attribution and conversion evidence. The build restores those collapsed source panels and derives an internal identity from the reference. Keep the reference fixed when renaming, regrouping or moving a creature. Two creatures printed on the same source page have separate references with their original creature names appended.
+
+New creatures need no reference or ID unless they have archived evidence or an explicit authored identity. Prefer the creature's current unique name in a spell's `summon_links`. Do not copy a generated ID from the website into YAML. Keep `source_naming` and `source_template` with the creature: they support name resolution and copying profiles. Active spell profiles, variants, Block rules and configurations remain beside the current stats.
+
+Browser renames retain the prior title in `source_naming.previous_names`; spell links and same-family review builders resolve that title to the renamed creature. For a hand-authored rename, retain the previous title there or update its named links. Ambiguous names and repeated links still fail validation. A review builder's explicit source-file/group target must be updated if its creature moves to a different file or group.
+
+The Geochemical Golem's nested material IDs identify selectable materials. Keep those IDs, full option effects, `material_configuration`, `material_rules` and any saved `material_selection` together. They have a different role from generated creature IDs.
+
 Browser **Source file** selection and family export use these same source files. A complete family export retains its untouched peers. Replace that family file and rebuild. A browser backup is for restoring browser work, not an additional published rule source.
 
 Old import collections and source snapshots are under `reference/monsters/`. Importer output is review staging; it does not overwrite these hand-edited family files. See [source organization](../../docs/monster-organization.md) and [the editor guide](../../docs/monsters.md).

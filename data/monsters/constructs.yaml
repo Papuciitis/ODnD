@@ -1,10 +1,12 @@
 section: monsters
 entries:
-
 - name: Aberrant Juggernaut
   group: Recovered aberrations and horrors
-  encounter_theme: [Magic & artifice, Horror & hauntings]
-  id: recovered-aberrant-juggernaut
+  reference: |-
+    GPT discussion / 2025-09-16 / The Aberrant Juggernaut; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme:
+  - Magic & artifice
+  - Horror & hauntings
   meta: Large aberration construct, chaotic evil
   size: Large
   type: aberration construct
@@ -26,107 +28,33 @@ entries:
   languages: understands Deep Speech and its maker's language but cannot speak
   traits:
   - name: Regenerating Flesh
-    description: >-
-      Regain 10 HP at the start of its turn unless it took acid, fire or radiant damage since the end of its
-      previous turn. No regeneration at 0 HP.
+    description: |-
+      Regain 10 HP at the start of its turn unless it took acid, fire or radiant damage since the end of its previous turn. No regeneration at 0 HP.
   - name: Fused Bio-Weapon
-    description: >-
-      The cannon is part of its body; regrows over 1d4 hours if severed. This does not grant a second cannon
-      or restore HP.
+    description: |-
+      The cannon is part of its body; regrows over 1d4 hours if severed. This does not grant a second cannon or restore HP.
   - name: Aberrant Physiology
-    description: >-
-      When critically hit, roll 1d6: 1–3 normal; 4–5 after damage it may spend its reaction to make one Tentacle
-      Slam against the attacker if in reach; 6 halve the triggering damage as flesh shifts. No retaliation
-      can trigger another retaliation from this trait.
+    description: |-
+      When critically hit, roll 1d6: 1–3 normal; 4–5 after damage it may spend its reaction to make one Tentacle Slam against the attacker if in reach; 6 halve the triggering damage as flesh shifts. No retaliation can trigger another retaliation from this trait.
   - name: Legendary action budget
-    description: >-
-      2 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another
-      creature's turn. Each listed cost is deducted from this shared budget.
+    description: |-
+      2 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another creature's turn. Each listed cost is deducted from this shared budget.
   actions:
   - name: Multiattack
-    description: >-
-      Make two Tentacle Slams, or one Tentacle Slam and one charged Bio-Cannon. Resolve each attack and Block
-      separately.
+    description: |-
+      Make two Tentacle Slams, or one Tentacle Slam and one charged Bio-Cannon. Resolve each attack and Block separately.
   - name: Tentacle Slam
-    description: >-
-      Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 3d10 + 6 bludgeoning
-      damage. DC 18 Strength save or Prone.
+    description: |-
+      Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 3d10 + 6 bludgeoning damage. DC 18 Strength save or Prone.
   - name: Bio-Cannon (recharge 5-6)
-    description: >-
-      A 90-ft. line 10 ft. wide; DC 17 Dexterity save. Failure: 5d8 force plus 5d8 necrotic damage. Success:
-      half damage and no other effect. Saving-throw-only damage cannot be Blocked.
+    description: |-
+      A 90-ft. line 10 ft. wide; DC 17 Dexterity save. Failure: 5d8 force plus 5d8 necrotic damage. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   - name: Flesh Quake (recharge 6)
-    description: >-
-      Creatures on the ground within 20 ft.; DC 17 Strength save. Failure: no initial damage; Snared by flesh
-      for 1 minute; an action and DC 17 Strength (Athletics) or Dexterity (Acrobatics) check ends it. Each
-      affected creature takes 4d8 bludgeoning at its turn's start until freed. Success: no effect. Saving-throw-only
-      damage cannot be Blocked. The growth ends if the juggernaut is Incapacitated or creates another Flesh
-      Quake; automatic ongoing damage cannot be Blocked.
+    description: |-
+      Creatures on the ground within 20 ft.; DC 17 Strength save. Failure: no initial damage; Snared by flesh for 1 minute; an action and DC 17 Strength (Athletics) or Dexterity (Acrobatics) check ends it. Each affected creature takes 4d8 bludgeoning at its turn's start until freed. Success: no effect. Saving-throw-only damage cannot be Blocked. The growth ends if the juggernaut is Incapacitated or creates another Flesh Quake; automatic ongoing damage cannot be Blocked.
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: The Aberrant Juggernaut
-    date: '2025-09-16'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: The Aberrant Juggernaut
-    date: '2025-09-16'
-    recorded_statistics:
-      ac: '17'
-      hp: '178'
-      scores:
-      - '22'
-      - '12'
-      - '20'
-      - '6'
-      - '12'
-      - '6'
-      bio_cannon: 10d8force+necrotic; split unspecified
-      legendary: budget,Swipe stats,Overcharge DC/type missing
-    recovered_summary: Techno-organic body with fused cannon, regeneration and tentacle limbs.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2025-09-16 / The Aberrant Juggernaut; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Bio-Cannon10d8 is completed as5d8force+5d8necrotic, not doubled. Legendary budget2; Swipe uses Tentacle
-    Slam, Overcharge DC17force. Flesh Quake restraining movement uses current Snared.
-  - >-
-    Renamed from The Aberrant Juggernaut to a reusable enemy or species profile. Personal names remain only
-    in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   saving_throws: Str+10, Con+9
   skills: Intimidation +2
   damage_resistances: bludgeoning, piercing, slashing from nonmagical attacks
@@ -139,11 +67,12 @@ entries:
     description: Move half its speed without opportunity attacks.
   - name: Overcharge Blast (2 actions)
     description: A 30-ft. cone; DC 17 Dexterity save, 4d8 force on failure, half on success. Cannot be Blocked.
-
 - name: Frostbound Wraith
   group: Recovered frost encounters
-  encounter_theme: [Magic & artifice, Horror & hauntings]
-  id: recovered-frostbound-wraith
+  reference: GPT discussion / 2024-12-25 / Frostbound Wraith; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme:
+  - Magic & artifice
+  - Horror & hauntings
   meta: Large undead construct, neutral evil
   size: Large
   type: undead construct
@@ -166,88 +95,21 @@ entries:
   traits: []
   actions:
   - name: Claw Strike
-    description: >-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d8 slashing plus 1d6
-      cold damage.
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d8 slashing plus 1d6 cold damage.
   - name: Frozen Gaze (recharge 5-6)
-    description: >-
-      One visible creature within 30 ft.; DC 13 Constitution save. Failure: 3d6 cold damage; Snared until
-      the end of its next turn. Success: half damage and no other effect. Saving-throw-only damage cannot
-      be Blocked.
+    description: |-
+      One visible creature within 30 ft.; DC 13 Constitution save. Failure: 3d6 cold damage; Snared until the end of its next turn. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: numerical profile
-    original_name: Frostbound Wraith
-    date: '2024-12-25'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Frostbound Wraith
-    date: '2024-12-25'
-    recorded_statistics:
-      ac: '15'
-      hp: '45'
-      speed: 30 ft.
-      attack:
-      - Claw Strike
-      - '5'
-      - 2d8 slashing plus1d6 cold damage
-      power: Frozen Gaze (recharge 5-6)
-    recovered_summary: Everlasting Freeze one-shot encounter card. Six scores/CR and parts of the action text
-      were absent.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2024-12-25 / Frostbound Wraith; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - all six ability scores,size/type where absent and provisionalCR
-    - save outcomes,area dimensions,escape/condition timing
-    - finite wolf creation and normal initiative
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Source AC/HP/attack numbers and damage dice are preserved. New scores and provisionalCR complete the encounter
-    card; source-only restraints become current Snared.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 3 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   damage_resistances: bludgeoning, piercing, slashing from nonmagical weapons
   damage_immunities: cold
   damage_vulnerabilities: fire
-
 - name: Tentacle Clockwork Panther
   group: Recovered creature concepts
+  reference: GPT discussion / 2024-10-26 / Loki; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Magic & artifice
-  id: recovered-tentacle-clockwork-panther
   meta: Large construct, neutral
   size: Large
   type: construct
@@ -269,118 +131,37 @@ entries:
   languages: understands its maker's languages but cannot speak
   traits:
   - name: Heat Vision
-    description: >-
-      Detects heat-emitting creatures through fog, smoke and nonmagical darkness within 60 ft.; solid barriers
-      block the sense.
+    description: |-
+      Detects heat-emitting creatures through fog, smoke and nonmagical darkness within 60 ft.; solid barriers block the sense.
   - name: Skulker
     description: May attempt to Hide while lightly obscured; still spends the normal action.
   - name: Avoidance
-    description: >-
-      On a save against an effect that normally deals half damage on success, it instead takes no damage on
-      success and half on failure.
+    description: |-
+      On a save against an effect that normally deals half damage on success, it instead takes no damage on success and half on failure.
   - name: Rake
     description: Once per turn, an unblocked Claw strike against a Prone creature adds 1d4 slashing damage.
   actions:
   - name: Multiattack
-    description: Make one Bite and two Claw attacks, or two Tentacle attacks. Resolve each attack and Block
-      separately.
+    description: Make one Bite and two Claw attacks, or two Tentacle attacks. Resolve each attack and Block separately.
   - name: Bite
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4
-      piercing damage.'
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing
+      damage.'
   - name: Claw
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4
-      slashing damage.'
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 slashing
+      damage.'
   - name: Tentacle
-    description: >-
-      Melee attack: +6 to hit, reach 15 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 bludgeoning
-      plus 1d6 piercing damage.
+    description: |-
+      Melee attack: +6 to hit, reach 15 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 bludgeoning plus 1d6 piercing damage.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: partial robotic-companion profile
-    original_name: Loki
-    date: '2024-10-26'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Loki
-    date: '2024-10-26'
-    recorded_statistics:
-      ac: '16'
-      hp: '130'
-      speed: '40'
-      modifiers:
-        str: '4'
-        dex: '2'
-        con: '3'
-        int: '-2'
-        wis: '1'
-        cha: '-1'
-      attacks: +6;tentacles1d4+4+1d6;bite1d4+4;claws1d4+4(2x)
-      body: Cat-like robot10ft.,2000lb
-      traits: infrared,skulker,rake,avoidance
-    recovered_summary: Large robotic hunting cat with tentacles, bite and claws.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2024-10-26 / Loki; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - six exact scores preserving original modifiers
-    - trait timing,reach and damage-type completion
-    - provisionalCR and initiative/control defaults
-    basis: >-
-      User-authorized 2026-11-27 reconstruction from the recovered description and existing monster/weapon
-      templates. New numerical fields are not claimed as recovered originals.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recovered modifiers are converted to exact scores; AC16,HP130,speed40 and all printed attack numbers/dice
-    are retained. This is a cat-like robot, not a hound.
-  - >-
-    Renamed from Loki to a reusable enemy or species profile. Personal names remain only in collapsed source
-    notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 6 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
-    modifiers:
-      str: '4'
-      dex: '2'
-      con: '3'
-      int: '-2'
-      wis: '1'
-      cha: '-1'
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Perception +3, Stealth +4
   damage_immunities: poison
   condition_immunities: Poisoned, Exhausted
-
 - name: Spellguard Clockwork Panther
   group: Recovered creature concepts
+  reference: GPT discussion / 2024-10-26 / Willow; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Magic & artifice
-  id: recovered-spellguard-clockwork-panther
   meta: Large construct, neutral
   size: Large
   type: construct
@@ -404,117 +185,34 @@ entries:
   - name: Skulker
     description: May Hide while lightly obscured, using the normal action.
   - name: Nondetection
-    description: >-
-      A divination effect attempting to locate or remotely observe it requires the caster to pass a DC 15
-      Arcana check; failure reveals nothing about this creature. Does not defeat ordinary sight, truesight
-      or attack spells.
+    description: |-
+      A divination effect attempting to locate or remotely observe it requires the caster to pass a DC 15 Arcana check; failure reveals nothing about this creature. Does not defeat ordinary sight, truesight or attack spells.
   - name: Pounce
-    description: >-
-      After moving 20 ft. straight toward a target and landing an unblocked Claw strike, the target makes
-      a DC 15 Strength save or falls Prone. It may spend its bonus action for one Bite against that prone
-      target.
+    description: |-
+      After moving 20 ft. straight toward a target and landing an unblocked Claw strike, the target makes a DC 15 Strength save or falls Prone. It may spend its bonus action for one Bite against that prone target.
   actions:
   - name: Multiattack
     description: Make one Bite and two Claw attacks. Resolve each attack and Block separately.
   - name: Bite
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 3
-      piercing damage.'
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 3 piercing
+      damage.'
   - name: Claw
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d10 +
-      3 slashing damage.'
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d10 + 3 slashing
+      damage.'
   ability_score_status: reconstructed
-  source_recovery:
-    kind: partial robotic-companion profile
-    original_name: Willow
-    date: '2024-10-26'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Willow
-    date: '2024-10-26'
-    recorded_statistics:
-      ac: '16'
-      hp: '130'
-      speed: '40'
-      modifiers:
-        str: '3'
-        dex: '4'
-        con: '3'
-        int: '-3'
-        wis: '2'
-        cha: '-1'
-      attacks: +6;bite1d8+3;claws1d10+3(2x);PounceDC15
-      body: Cat-like robot9ft6,1800lb
-      traits: skulker,spell turning,pounce,nondetection
-    recovered_summary: Large robotic feline with magical concealment and spell turning.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2024-10-26 / Willow; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - exact scores preserving original modifiers
-    - bounded spell-turning/nondetection and summon ownership
-    - provisionalCR
-    basis: >-
-      User-authorized 2026-11-27 reconstruction from the recovered description and existing monster/weapon
-      templates. New numerical fields are not claimed as recovered originals.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Source AC/HP/speed and attacks retained. Spell Turning is completed as a1/day reaction against a missed
-    single-target spell attack, not unlimited reflection of all magic.
-  - >-
-    Renamed from Willow to a reusable enemy or species profile. Personal names remain only in collapsed source
-    notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 6 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
-    modifiers:
-      str: '3'
-      dex: '4'
-      con: '3'
-      int: '-3'
-      wis: '2'
-      cha: '-1'
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Perception +5, Stealth +7
   damage_immunities: poison
   condition_immunities: Poisoned, Exhausted
   reactions:
   - name: Spell Turning (1/day)
-    description: >-
-      When a single-target spell attack misses it, redirect that same attack roll against the visible original
-      caster within 60 ft. Compare to that caster's AC; on a hit they may Block against the original spell's
-      Block DC if it was blockable. Area and saving-throw-only effects cannot be redirected.
-
+    description: |-
+      When a single-target spell attack misses it, redirect that same attack roll against the visible original caster within 60 ft. Compare to that caster's AC; on a hit they may Block against the original spell's Block DC if it was blockable. Area and saving-throw-only effects cannot be redirected.
 - name: Six-Handed Surgical Automaton
   group: Recovered creature concepts
+  reference: GPT discussion / 2024-10-26 / Hands; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Magic & artifice
-  id: recovered-six-handed-surgical-automaton
   meta: Large construct, neutral
   size: Large
   type: construct
@@ -536,112 +234,36 @@ entries:
   languages: understands Common and its maker's language
   traits:
   - name: Stationary Chassis
-    description: >-
-      Cannot move itself; may be carried or transported using normal carrying rules. Its arms do not grant
-      locomotion.
+    description: |-
+      Cannot move itself; may be carried or transported using normal carrying rules. Its arms do not grant locomotion.
   - name: Articulated Arms
     description: Uses Dexterity for Hand attacks; this is included in its printed attack and damage.
   actions:
   - name: Multiattack
-    description: >-
-      Make six Hand attacks; each hand can target a creature within reach. Resolve each attack and Block separately.
+    description: Make six Hand attacks; each hand can target a creature within reach. Resolve each attack and Block
+      separately.
   - name: Hand
-    description: 'Melee attack: +8 to hit, reach 15 ft., one target; Block DC 16. Unblocked strike: 1d6 +
-      5 bludgeoning damage.'
+    description: 'Melee attack: +8 to hit, reach 15 ft., one target; Block DC 16. Unblocked strike: 1d6 + 5 bludgeoning
+      damage.'
   - name: Surgical Repair (3/day)
-    description: >-
-      Touch one living creature or construct within 15 ft.; restore 3d8 + 5 HP. Requires one prepared medical/repair
-      kit per use, consumed.
+    description: |-
+      Touch one living creature or construct within 15 ft.; restore 3d8 + 5 HP. Requires one prepared medical/repair kit per use, consumed.
   - name: Laboratory Tools
-    description: >-
-      Use integrated tools for an Arcana or Medicine check at+8. This grants no automatic crafting success
-      or free items.
+    description: |-
+      Use integrated tools for an Arcana or Medicine check at+8. This grants no automatic crafting success or free items.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: partial robotic-companion profile
-    original_name: Hands
-    date: '2024-10-26'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Hands
-    date: '2024-10-26'
-    recorded_statistics:
-      ac: '17'
-      hp: '180'
-      speed: '0'
-      modifiers:
-        str: '-2'
-        dex: '5'
-        con: '0'
-        int: '5'
-        wis: '2'
-        cha: '-2'
-      attacks: six hands,+8,1d6+5bludgeoning,reach15ft.
-      body: 9ft.,870lb,multiplehanded laboratory/healing robot
-    recovered_summary: Stationary multi-armed medical and laboratory automaton.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2024-10-26 / Hands; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - exact scores preserving modifiers
-    - explicit hand articulation,repair uses and proficiency
-    - provisionalCR
-    basis: >-
-      User-authorized 2026-11-27 reconstruction from the recovered description and existing monster/weapon
-      templates. New numerical fields are not claimed as recovered originals.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +5. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Retains stationary speed0,HP180,AC17 and six hand attacks rather than being converted into a mobile hand
-    swarm. Dexterity controls its precision arms.
-  - >-
-    Renamed from Hands to a reusable enemy or species profile. Personal names remain only in collapsed source
-    notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 8 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
-    modifiers:
-      str: '-2'
-      dex: '5'
-      con: '0'
-      int: '5'
-      wis: '2'
-      cha: '-2'
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +5. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Medicine +8, Arcana +8
   damage_immunities: poison
   condition_immunities: Poisoned, Exhausted, Prone
-
 - name: Stitched Flesh Hulk
   group: Recovered creature concepts
-  encounter_theme: [Magic & artifice, Horror & hauntings]
-  id: recovered-stitched-flesh-hulk
+  reference: |-
+    GPT discussion / 2025-09-24 / Renkov's stitched abomination; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme:
+  - Magic & artifice
+  - Horror & hauntings
   meta: Large construct, neutral
   size: Large
   type: construct
@@ -663,92 +285,30 @@ entries:
   languages: understands its creator's language but cannot speak
   traits:
   - name: Patchwork Fortitude
-    description: >-
-      When reduced to 0 HP by damage other than fire or a critical hit, make a Constitution save DC 5+damage
-      taken; success leaves 1 HP.
+    description: |-
+      When reduced to 0 HP by damage other than fire or a critical hit, make a Constitution save DC 5+damage taken; success leaves 1 HP.
   actions:
   - name: Multiattack
     description: Make two Slam attacks. Resolve each attack and Block separately.
   - name: Slam
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d8 + 5
-      bludgeoning damage.'
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d8 + 5 bludgeoning
+      damage.'
   - name: Rending Stitch
-    description: >-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 slashing damage.
-      An unblocked strike applies one stack of Bleeding using the current condition.
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 slashing damage. An unblocked strike applies one stack of Bleeding using the current condition.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: lore-only or fragmentary source
-    original_name: Renkov's stitched abomination
-    date: '2025-09-24'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Renkov's stitched abomination
-    date: '2025-09-24'
-    recorded_statistics:
-      concept: Stitched flesh abominations from the surgeon's laboratory
-    recovered_summary: Large grafted laboratory guardian.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2025-09-24 / Renkov's stitched abomination; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - all absent core statistics and six ability scores
-    - provisional challenge, attacks and encounter mechanics
-    - current Block, conditions and explicit equipment/resource rules
-    basis: >-
-      Existing animated-golem/Ogre Ghoul roles and current construct/condition vocabulary; all statistics
-      completed.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded AC, HP and six scores are retained where available. Equipment, incomplete powers and missing
-    fields use the documented current-rule completion.
-  - >-
-    Renamed from Renkov's stitched abomination to a reusable enemy or species profile. Personal names remain
-    only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 6 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Exhausted
   summoned_by:
   - name: Fleshweaver Surgeon
     section: monsters
     group: Recovered creature concepts
-
 - name: Clockwork Hound
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=12
   encounter_theme: Magic & artifice
-  id: converted-clockwork-hound
   meta: Medium construct, unaligned
   size: Medium
   type: construct
@@ -770,117 +330,29 @@ entries:
   languages: understands Common commands but cannot speak
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Construct Nature
     description: Does not need air, food, drink or sleep.
   - name: Tireless Tracker
-    description: >-
-      Has advantage on WIS (Survival) checks to follow a trail it has smelled within the last hour. This completes
-      its tracking role without importing eight-attribute focus bonuses.
+    description: |-
+      Has advantage on WIS (Survival) checks to follow a trail it has smelled within the last hour. This completes its tracking role without importing eight-attribute focus bonuses.
   actions:
   - name: Bite
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
-      piercing damage. '
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
+      damage. '
   - name: Whip Tongue
-    description: >-
-      Melee attack: +4 to hit, reach 10 ft., one held object; Block DC 12. On an unblocked strike, the holder
-      makes a DC 12 STR save, dropping it on failure. Deals no damage. It cannot steal armor, shields strapped
-      on, or objects larger than itself.
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one held object; Block DC 12. On an unblocked strike, the holder makes a DC 12 STR save, dropping it on failure. Deals no damage. It cannot steal armor, shields strapped on, or objects larger than itself.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=12
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Clockwork Hound
-    page: 12
-    abilities:
-      Communication: 0
-      Constitution: 3
-      Cunning: -2
-      Dexterity: 2
-      Magic: 0
-      Perception: 2
-      Strength: 3
-      Willpower: 0
-    speed_yards: 12
-    other_speed: ''
-    health: 25
-    defense: 12
-    armor_rating: 3
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Bite
-      attack_bonus: 4
-      damage: 1d6+3
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Constructs & workshops
-    attack_profiles:
-    - name: Bite
-      ability: str
-      bonus: 5
-      block_dc: 13
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +3, DEX +2, CON +3, INT -2, WIS +2, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: 0
-      Constitution: 3
-      Cunning: -2
-      Dexterity: 2
-      Magic: 0
-      Perception: 2
-      Strength: 3
-      Willpower: 0
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased
-
 - name: Flamejet Clockwork Sentinel
   group: Setting creature conversions
-  id: converted-clockwork-myrmidon
+  reference: https://www.scribd.com/document/590183663#page=13
   meta: Medium construct, unaligned
   size: Medium
   type: construct
@@ -902,135 +374,32 @@ entries:
   languages: understands Common commands
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 8 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 8 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Construct Nature
     description: Does not need air, food, drink or sleep.
   - name: Fuel and Grease
-    description: >-
-      Begins with 3 fuel charges and 1 grease charge, restored by one hour of workshop service with fuel/oil.
-      All flame powers share the fuel. Refilling grants no extra actions.
+    description: |-
+      Begins with 3 fuel charges and 1 grease charge, restored by one hour of workshop service with fuel/oil. All flame powers share the fuel. Refilling grants no extra actions.
   - name: Fuel Explosion
-    description: >-
-      When destroyed, each creature within 10 ft. makes a DC 14 DEX save, taking 2d6 fire per remaining fuel
-      charge on failure, half on success. Spent charges do not explode; 0 fuel means 0 explosion damage.
+    description: |-
+      When destroyed, each creature within 10 ft. makes a DC 14 DEX save, taking 2d6 fire per remaining fuel charge on failure, half on success. Spent charges do not explode; 0 fuel means 0 explosion damage.
   actions:
   - name: Heavy Pick
-    description: >-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing damage.
-      Integrated natural implement; fixed source dice, not a player heavy-pick item.
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing damage. Integrated natural implement; fixed source dice, not a player heavy-pick item.
   - name: Flame Jet (1 fuel charge)
-    description: 'Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 2d6
-      + 3 fire damage. '
+    description: 'Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3
+      fire damage. '
   - name: Flame Fan (1 fuel charge)
-    description: 'Creatures in a 15-ft. cone make a DC 14 DEX save: 2d6 + 3 fire damage on failure, half on
-      success.'
+    description: 'Creatures in a 15-ft. cone make a DC 14 DEX save: 2d6 + 3 fire damage on failure, half on success.'
   - name: Grease Discharge (1 grease charge)
-    description: >-
-      Coats a 10-ft. square within 30 ft. for 1 minute. It is difficult terrain; a creature entering or starting
-      there makes a DC 13 DEX save, at most once per turn, falling Prone on failure. There is no ongoing fire
-      rider unless another effect actually ignites the area.
+    description: |-
+      Coats a 10-ft. square within 30 ft. for 1 minute. It is difficult terrain; a creature entering or starting there makes a DC 13 DEX save, at most once per turn, falling Prone on failure. There is no ongoing fire rider unless another effect actually ignites the area.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=13
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Clockwork Myrmidon
-    page: '13'
-    abilities:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '0'
-      Dexterity: '3'
-      Magic: '1'
-      Perception: '3'
-      Strength: '5'
-      Willpower: '3'
-    speed_yards: '10'
-    other_speed: ''
-    health: '45'
-    defense: '13'
-    armor_rating: '8'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Flame Jets
-      attack_bonus: '5'
-      damage: 2d6+3
-    - name: Heavy Pick
-      attack_bonus: '7'
-      damage: 2d6+5
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Constructs & workshops
-    attack_profiles:
-    - name: Heavy Pick
-      ability: str
-      bonus: '7'
-      block_dc: '15'
-      dc_adjustment: '0'
-      damage_modifier: '5'
-      offset: '0'
-    - name: Flame Jet (1 fuel charge)
-      ability: dex
-      bonus: '5'
-      block_dc: '13'
-      dc_adjustment: '0'
-      damage_modifier: '3'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +5, DEX +3, CON +4, INT +0, WIS +3, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '0'
-      Dexterity: '3'
-      Magic: '1'
-      Perception: '3'
-      Strength: '5'
-      Willpower: '3'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Afraid
   encounter_theme: Magic & artifice
@@ -1039,11 +408,10 @@ entries:
     previous_names:
     - Clockwork Myrmidon
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Eye Golem
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=20
   encounter_theme: Magic & artifice
-  id: converted-eye-golem
   meta: Large construct, unaligned
   size: Large
   type: construct
@@ -1065,144 +433,40 @@ entries:
   languages: understands its creator's commands
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 7 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 7 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Construct Nature
     description: Does not need air, food, drink or sleep.
   - name: Many Eyes
-    description: >-
-      Cannot be surprised while conscious and has advantage on sight-based WIS (Perception) checks. An unseen
-      attacker gains no advantage from invisibility alone while in its 60-ft. blindsight, but cover still
-      applies.
+    description: |-
+      Cannot be surprised while conscious and has advantage on sight-based WIS (Perception) checks. An unseen attacker gains no advantage from invisibility alone while in its 60-ft. blindsight, but cover still applies.
   actions:
   - name: Multiattack
     description: Makes two Crushing Fist attacks, or one Eye Beam attack.
   - name: Crushing Fist
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d6 +
-      9 bludgeoning damage. '
+    description: "Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d6 + 9 bludgeoning\
+      \ damage. "
   - name: Eye Beam
-    description: 'Ranged attack: +8 to hit, range 35/70 ft., one target; Block DC 16. Unblocked strike: 2d6
-      + 5 radiant damage. '
+    description: 'Ranged attack: +8 to hit, range 35/70 ft., one target; Block DC 16. Unblocked strike: 2d6 + 5
+      radiant damage. '
   - name: Gaze of Ancient Light (Recharge 5–6)
-    description: >-
-      Creatures within 20 ft. that can see it make a DC 16 CON save. Failure: 3d6 radiant damage, Prone and
-      Dazed until the end of their next turn. Success: 2d6 radiant damage, no conditions.
+    description: |-
+      Creatures within 20 ft. that can see it make a DC 16 CON save. Failure: 3d6 radiant damage, Prone and Dazed until the end of their next turn. Success: 2d6 radiant damage, no conditions.
   - name: Sweeping Beam (Recharge 5–6)
-    description: >-
-      Creatures in a 20-ft. line 5 ft. wide make a DC 16 DEX save: 2d6 + 5 radiant on failure or half on success.
-      Replaces the whole action; it does not add a free Eye Beam.
+    description: |-
+      Creatures in a 20-ft. line 5 ft. wide make a DC 16 DEX save: 2d6 + 5 radiant on failure or half on success. Replaces the whole action; it does not add a free Eye Beam.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=20
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Eye Golem
-    page: 20
-    abilities:
-      Communication: 0
-      Constitution: 8
-      Cunning: 0
-      Dexterity: 3
-      Magic: 5
-      Perception: 6
-      Strength: 9
-      Willpower: 3
-    speed_yards: 15
-    other_speed: ''
-    health: 110
-    defense: 13
-    armor_rating: 7
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Crushing Fist
-      attack_bonus: 9
-      damage: 3d6+9
-    - name: Eye Beam
-      attack_bonus: 7
-      damage: 2d6+5 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - >-
-      Eye Beam range retains yards conversion; Many Eyes uses a completed 60-ft. special sense rather than
-      automatically defeating all stealth.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Constructs & workshops
-    attack_profiles:
-    - name: Crushing Fist
-      ability: str
-      bonus: 12
-      block_dc: 20
-      dc_adjustment: 0
-      damage_modifier: 9
-      offset: 0
-    - name: Eye Beam
-      ability: int
-      bonus: 8
-      block_dc: 16
-      dc_adjustment: 0
-      damage_modifier: 5
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +9, DEX +3, CON +8, INT +5, WIS +6, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
-    ratings:
-      Communication: 0
-      Constitution: 8
-      Cunning: 0
-      Dexterity: 3
-      Magic: 5
-      Perception: 6
-      Strength: 9
-      Willpower: 3
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased
   casting_ability: INT
   spell_attack: '+8'
   spell_save_dc: '16'
-
 - name: Wraithbound Automaton
   group: Setting creature conversions
-  id: converted-fellforged
+  reference: https://www.scribd.com/document/590183663#page=21
   meta: Medium construct, unaligned
   size: Medium
   type: construct
@@ -1224,137 +488,41 @@ entries:
   languages: Common
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 5 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 5 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Construct Nature
     description: Does not need air, food, drink or sleep.
   - name: Unnatural Aura
-    description: >-
-      Beasts within 30 ft. that can sense it make a DC 14 WIS save. Failure: Afraid until the end of their
-      next turn; success grants immunity to this aura for 24 hours. Rolls only on first entry or first starting
-      a turn there; a recovered beast is also immune for 24 hours.
+    description: |-
+      Beasts within 30 ft. that can sense it make a DC 14 WIS save. Failure: Afraid until the end of their next turn; success grants immunity to this aura for 24 hours. Rolls only on first entry or first starting a turn there; a recovered beast is also immune for 24 hours.
   actions:
   - name: Draining Strike
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
-      necrotic damage. '
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 necrotic
+      damage. '
   - name: Violent Escapement (Recharge 5–6)
-    description: >-
-      Creatures within 10 ft. make a DC 14 DEX save: 2d6 + 3 piercing damage on failure or half on success.
-      The wraithbound automaton then takes a cumulative -1 to AC, attack and damage rolls, -1 physical reduction,
-      and -5 ft. speed (minimum 0; damage/reduction minimum 0). At speed 0 it becomes Incapacitated until
-      repaired. One hour of workshop repairs restores these penalties; they do not heal HP.
+    description: |-
+      Creatures within 10 ft. make a DC 14 DEX save: 2d6 + 3 piercing damage on failure or half on success. The wraithbound automaton then takes a cumulative -1 to AC, attack and damage rolls, -1 physical reduction, and -5 ft. speed (minimum 0; damage/reduction minimum 0). At speed 0 it becomes Incapacitated until repaired. One hour of workshop repairs restores these penalties; they do not heal HP.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=21
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Fellforged
-    page: '21'
-    abilities:
-      Communication: '-2'
-      Constitution: '4'
-      Cunning: '0'
-      Dexterity: '2'
-      Magic: '3'
-      Perception: '1'
-      Strength: '3'
-      Willpower: '4'
-    speed_yards: '10'
-    other_speed: ''
-    health: '36'
-    defense: '12'
-    armor_rating: '5'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Draining Strike
-      attack_bonus: '5'
-      damage: 1d6+3 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Constructs & workshops
-    attack_profiles:
-    - name: Draining Strike
-      ability: str
-      bonus: '5'
-      block_dc: '13'
-      dc_adjustment: '0'
-      damage_modifier: '3'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Self-damaging escapement tracks cumulative penalties with explicit floors and repair. Animal panic becomes
-    a current fear condition with a save and immunity window.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +3, DEX +2, CON +4, INT +0, WIS +4, CHA -2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, WIS also includes max(existing rating,
-      Magic).
-    ratings:
-      Communication: '-2'
-      Constitution: '4'
-      Cunning: '0'
-      Dexterity: '2'
-      Magic: '3'
-      Perception: '1'
-      Strength: '3'
-      Willpower: '4'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, WIS also includes max(existing rating,
-      Magic).
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Afraid
   casting_ability: WIS
   spell_attack: '+6'
   spell_save_dc: '14'
-  encounter_theme: [Magic & artifice, Horror & hauntings]
+  encounter_theme:
+  - Magic & artifice
+  - Horror & hauntings
   source_naming:
     original_name: Fellforged
     previous_names:
     - Fellforged
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Steam Golem
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=48
   encounter_theme: Magic & artifice
-  id: converted-steam-golem
   meta: Large construct, unaligned
   size: Large
   type: construct
@@ -1376,145 +544,39 @@ entries:
   languages: understands creator commands
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 8 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 8 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Construct Nature
     description: Does not need air, food, drink or sleep.
   - name: Steam Powered
-    description: >-
-      An effect dealing cold damage deals an additional 1d6 cold once per effect. An action that douses its
-      boiler with 1 gallon of water deals 1d6 damage; becoming Soaked alone does not cause repeated damage.
+    description: |-
+      An effect dealing cold damage deals an additional 1d6 cold once per effect. An action that douses its boiler with 1 gallon of water deals 1d6 damage; becoming Soaked alone does not cause repeated damage.
   actions:
   - name: Multiattack
-    description: >-
-      Makes two Arm Blade attacks or one Integrated Great Axe attack; cannot use combined and separate blades
-      in the same action.
+    description: |-
+      Makes two Arm Blade attacks or one Integrated Great Axe attack; cannot use combined and separate blades in the same action.
   - name: Integrated Great Axe
-    description: >-
-      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 21. Unblocked strike: 1d12 + 9 slashing
-      damage. Two-handed (both arm blades combine), Very Inaccurate (disadvantage if it moved since the start
-      of its previous turn), DC+ included.
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 21. Unblocked strike: 1d12 + 9 slashing damage. Two-handed (both arm blades combine), Very Inaccurate (disadvantage if it moved since the start of its previous turn), DC+ included.
   - name: Arm Blade
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d6 +
-      9 slashing damage. '
+    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d6 + 9 slashing
+      damage. '
   - name: Steam Vent (Recharge 5–6)
-    description: >-
-      Creatures in a 10-ft. radius around it, or a 25-ft. cone 5 ft. wide, make a DC 19 DEX save: 3d6 + 6
-      fire damage on failure or half on success. Extinguishes unprotected nonmagical flames smaller than a
-      bonfire in the area.
+    description: |-
+      Creatures in a 10-ft. radius around it, or a 25-ft. cone 5 ft. wide, make a DC 19 DEX save: 3d6 + 6 fire damage on failure or half on success. Extinguishes unprotected nonmagical flames smaller than a bonfire in the area.
   - name: Disrupting Whistle (Recharge 5–6)
-    description: >-
-      Creatures within 30 ft. that can hear it and can cast make a DC 14 WIS save. Failure: Distracted until
-      the end of their next turn; success: unaffected. The whistle cannot counter an already resolved spell
-      or alter undefined eight-attribute spell target numbers.
+    description: |-
+      Creatures within 30 ft. that can hear it and can cast make a DC 14 WIS save. Failure: Distracted until the end of their next turn; success: unaffected. The whistle cannot counter an already resolved spell or alter undefined eight-attribute spell target numbers.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=48
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Steam Golem
-    page: 48
-    abilities:
-      Communication: -2
-      Constitution: 8
-      Cunning: -1
-      Dexterity: 1
-      Magic: 0
-      Perception: 2
-      Strength: 9
-      Willpower: 3
-    speed_yards: 12
-    other_speed: ''
-    health: 90
-    defense: 11
-    armor_rating: 8
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Great Axe
-      attack_bonus: 11
-      damage: 3d6+9
-    - name: Arm Blade
-      attack_bonus: 11
-      damage: 2d6+9
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Constructs & workshops
-    attack_profiles:
-    - name: Integrated Great Axe
-      ability: str
-      bonus: 12
-      block_dc: 21
-      dc_adjustment: 1
-      damage_modifier: 9
-      offset: 0
-    - name: Arm Blade
-      ability: str
-      bonus: 12
-      block_dc: 20
-      dc_adjustment: 0
-      damage_modifier: 9
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    eight-attribute spellcasting-TN penalties map to the current Distracted condition. The integrated axe
-    uses current Greataxe dice/properties; the separate arm blades remain creature natural weapons.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +9, DEX +1, CON +8, INT -1, WIS +3, CHA -2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: -2
-      Constitution: 8
-      Cunning: -1
-      Dexterity: 1
-      Magic: 0
-      Perception: 2
-      Strength: 9
-      Willpower: 3
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Afraid
-
 - name: Weaving Spider
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=49
   encounter_theme: Magic & artifice
-  id: converted-weaving-spider
   meta: Small construct, unaligned
   size: Small
   type: construct
@@ -1536,138 +598,35 @@ entries:
   languages: understands Common commands
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Construct Nature
     description: Does not need air, food, drink or sleep.
   - name: Unmaking (Recharge 5–6)
-    description: >-
-      On an unblocked Flensing Blade strike against worn nonmagical armor, may reduce that armor's AC contribution
-      by 1 (maximum -2 from this spider) until repaired. Does not reduce Block, attack bonus or armor training.
-      One hour with suitable tools and a DC 12 smithing/leatherworking check repairs 1 penalty. Does not destroy
-      armor. Declare the use before the strike; it is expended only if the strike deals damage.
+    description: |-
+      On an unblocked Flensing Blade strike against worn nonmagical armor, may reduce that armor's AC contribution by 1 (maximum -2 from this spider) until repaired. Does not reduce Block, attack bonus or armor training. One hour with suitable tools and a DC 12 smithing/leatherworking check repairs 1 penalty. Does not destroy armor. Declare the use before the strike; it is expended only if the strike deals damage.
   actions:
   - name: Flensing Blade
-    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d6 + 1
-      slashing damage. May choose to apply Unmaking if its recharge is available. '
+    description: "Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d6 + 1 slashing\
+      \ damage. May choose to apply Unmaking if its recharge is available. "
   - name: Shuttle Shot (Recharge 5–6)
-    description: 'Ranged attack: +9 to hit, range 30/60 ft., one target; Block DC 17. Unblocked strike: 1d4
-      piercing damage. The target makes a DC 11 CON save; failure: Stunned for 1 minute, success: unaffected.
-      Repeat the save at the end of each turn, ending it on success. After recovering, it is immune to this
-      creature''s stun for 24 hours. A thread remains attached until cut (AC 10, HP 1) or the victim leaves
-      60 ft.. '
+    description: "Ranged attack: +9 to hit, range 30/60 ft., one target; Block DC 17. Unblocked strike: 1d4 piercing\
+      \ damage. The target makes a DC 11 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the\
+      \ save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun\
+      \ for 24 hours. A thread remains attached until cut (AC 10, HP 1) or the victim leaves 60 ft.. "
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=49
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Weaving Spider
-    page: 49
-    abilities:
-      Communication: -2
-      Constitution: 1
-      Cunning: 0
-      Dexterity: 7
-      Magic: 1
-      Perception: 2
-      Strength: 1
-      Willpower: 2
-    speed_yards: 15
-    other_speed: (15 climb)
-    health: 33
-    defense: 17
-    armor_rating: 3
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Flensing Blade
-      attack_bonus: 7
-      damage: 1d6+1 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Constructs & workshops
-    attack_profiles:
-    - name: Flensing Blade
-      ability: dex
-      bonus: 9
-      block_dc: 17
-      dc_adjustment: 0
-      damage_modifier: 1
-      offset: 0
-    - name: Shuttle Shot (Recharge 5–6)
-      ability: dex
-      bonus: 9
-      block_dc: 17
-      dc_adjustment: 0
-      damage_modifier: 0
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    The source's unlimited permanent Armor Rating stripping becomes a capped repairable AC penalty with recharge;
-    natural armor and magical gear are unaffected.
-  - >-
-    Sustained legacy paralysis becomes current Stunned, allowing the listed repeat CON recovery saves. Current
-    Paralyzed forbids saves; fixed one-turn paralysis elsewhere ends automatically instead.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +1, DEX +7, CON +1, INT +0, WIS +2, CHA -2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: -2
-      Constitution: 1
-      Cunning: 0
-      Dexterity: 7
-      Magic: 1
-      Perception: 2
-      Strength: 1
-      Willpower: 2
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased
   bonus_actions:
   - name: Thread Climb
-    description: >-
-      If a Shuttle thread is intact, climbs up to 30 ft. along it using its normal remaining movement. The
-      victim is not pulled and it gains no extra move action.
-
+    description: |-
+      If a Shuttle thread is intact, climbs up to 30 ft. along it using its normal remaining movement. The victim is not pulled and it gains no extra move action.
 - name: Clockwork Legionnaire
   group: Setting creature conversions
-  id: converted-gearforged-legionnaire
+  reference: https://www.scribd.com/document/590183663#page=51
   meta: Medium construct, unaligned
   size: Medium
   type: construct
@@ -1691,143 +650,28 @@ entries:
   - name: Construct Nature
     description: Does not need air, food, drink or sleep.
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 7 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 7 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Shield and Metal Body
-    description: >-
-      Fixed body AC 13 plus Round shield +2 = 15. Using its Greatsword or crossbow requires setting aside
-      the shield: AC 13, Block check +3. Its natural physical reduction remains 7; it does not also wear an
-      extra layer of eight-attribute Armor Rating.
+    description: |-
+      Fixed body AC 13 plus Round shield +2 = 15. Using its Greatsword or crossbow requires setting aside the shield: AC 13, Block check +3. Its natural physical reduction remains 7; it does not also wear an extra layer of eight-attribute Armor Rating.
   actions:
   - name: Multiattack
-    description: >-
-      Makes two Bastard Sword attacks or one Greatsword attack. The shield must be set aside for the Greatsword
-      or crossbow.
+    description: |-
+      Makes two Bastard Sword attacks or one Greatsword attack. The shield must be set aside for the Greatsword or crossbow.
   - name: Bastard Sword
-    description: >-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 5 slashing damage.
-      Current Longsword equivalent, Versatile 1d10 when the shield is set aside.
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 5 slashing damage. Current Longsword equivalent, Versatile 1d10 when the shield is set aside.
   - name: Greatsword
-    description: >-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d6 + 5 slashing damage.
-      Two-handed, Unwieldy (natural 2 critical failure), DC+++ included; uses defenses without shield.
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d6 + 5 slashing damage. Two-handed, Unwieldy (natural 2 critical failure), DC+++ included; uses defenses without shield.
   - name: Light Crossbow
-    description: >-
-      Ranged attack: +5 to hit, range 100/200 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
-      damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload
-      is not free.
+    description: |-
+      Ranged attack: +5 to hit, range 100/200 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=51
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Zobeck Legionnaire
-    page: '51'
-    abilities:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '0'
-      Dexterity: '3'
-      Magic: '1'
-      Perception: '3'
-      Strength: '5'
-      Willpower: '3'
-    speed_yards: '10'
-    other_speed: ''
-    health: '34'
-    defense: '15'
-    armor_rating: '7'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Bastard Sword
-      attack_bonus: '7'
-      damage: 2d6+6
-    - name: Crossbow
-      attack_bonus: '5'
-      damage: 2d6+4
-    - name: Two-Handed Sword
-      attack_bonus: '7'
-      damage: 3d6+5
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Constructs & workshops
-    attack_profiles:
-    - name: Bastard Sword
-      ability: str
-      bonus: '7'
-      block_dc: '15'
-      dc_adjustment: '0'
-      damage_modifier: '5'
-      offset: '0'
-    - name: Greatsword
-      ability: str
-      bonus: '7'
-      block_dc: '18'
-      dc_adjustment: '3'
-      damage_modifier: '5'
-      offset: '0'
-    - name: Light Crossbow
-      ability: dex
-      bonus: '5'
-      block_dc: '13'
-      dc_adjustment: '0'
-      damage_modifier: '3'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is DEX +3; the Round shield grants +2 AC but no extra rested Block. While the shield is equipped,
-    its trained Block check is DEX +3 + proficiency +2 = +5. Without the shield the check is +3. Natural metal
-    body grants no armor training or equipment Block. Success negates blockable damage and attached strike
-    effects; saving throws/automatic damage cannot be Blocked. Temporary Block does not stack.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is DEX +3; the Round shield grants +2 AC but no extra rested Block. While the shield is equipped, its trained Block check is DEX +3 + proficiency +2 = +5. Without the shield the check is +3. Natural metal body grants no armor training or equipment Block. Success negates blockable damage and attached strike effects; saving throws/automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +5, DEX +3, CON +4, INT +0, WIS +3, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '0'
-      Dexterity: '3'
-      Magic: '1'
-      Perception: '3'
-      Strength: '5'
-      Willpower: '3'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased, Afraid
   equipment: Round shield; Longsword (bastard sword); Greatsword; Light crossbow
@@ -1837,11 +681,10 @@ entries:
     previous_names:
     - Gearforged Legionnaire
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Stone Servant
   group: Tarta Homebrewery - Summons
+  reference: draft2.pdf / PDF page 63
   encounter_theme: Magic & artifice
-  id: homebrewery-stone-servant
   meta: Large construct, unaligned
   size: Large
   type: construct
@@ -1859,98 +702,31 @@ entries:
     cha: '1'
   traits:
   - name: Optional controlled companion
-    description: >-
-      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration,
-      active limit and command rules. If command timing is not supplied, it shares the controller's initiative,
-      acts immediately afterward and receives a free verbal command on the controller's turn. Without a command
-      it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently
-      on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action
-      or reaction. This statblock grants no ability to create or summon it.
+    description: |-
+      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: Immutable Form
     description: The golem is immune to any spell or effect that would alter its form.
   - name: Magic Resistance
     description: The golem has advantage on saving throws against spells and other magical effects.
   - name: Noncombat servant
-    description: >-
-      Cannot make attacks, opportunity attacks, cast spells or activate offensive magic items. It can carry,
-      clean, mend, build, break unattended objects, dig or defend without attacking. When used as a controlled
-      companion, it stops and does nothing beyond 60 feet from its controller until within 60 feet again.
-      An independent servant has no controller-distance restriction.
+    description: |-
+      Cannot make attacks, opportunity attacks, cast spells or activate offensive magic items. It can carry, clean, mend, build, break unattended objects, dig or defend without attacking. When used as a controlled companion, it stops and does nothing beyond 60 feet from its controller until within 60 feet again. An independent servant has no controller-distance restriction.
   actions:
   - name: Work or Help
-    description: >-
-      Perform one mundane task or take the current Help action on a nonattack task within reach. Work obeys
-      normal ability checks, object durability and tool requirements; it grants no automatic success.
+    description: |-
+      Perform one mundane task or take the current Help action on a nonattack task within reach. Work obeys normal ability checks, object durability and tool requirements; it grants no automatic success.
   - name: Guard
-    description: >-
-      Take Dodge, or position its body as cover for another creature using normal cover rules. Guard does
-      not make an attack or automatically redirect damage.
-  source_ref: draft2.pdf / PDF page 63
-  original_5e:
-    name: Stone Servant
-    page: 63
-    meta: Large construct, unaligned
-    ac: 15 (natural armor)
-    hp: 86 (8d10 + 42)
-    speed: 30 ft.
-    abilities:
-      str: '15'
-      dex: '13'
-      con: '16'
-      int: '3'
-      wis: '13'
-      cha: '1'
-    damage_immunities: Poison, Psychic; Bludgeoning, Piercing and Slashing from Nonmagical Attacks That Are
-      Not Adamantine
-    condition_immunities: Charmed, Exhaustion, Frightened, Paralyzed, Petrified, Poisoned
-    senses: Darkvision 120 ft., passive Perception 11
-    languages: Understands the languages of its creator but cannot speak
-    cr: '4'
-    xp: 1,100
-    traits:
-    - name: Immutable Form
-      description: The golem is immune to any spell or effect that would alter its form.
-    - name: Magic Resistance
-      description: The golem has advantage on saving throws against spells and other magical effects.
-    - name: Magic Weapons
-      description: The golem's weapon attacks are magical.
-    actions:
-    - name: Slam
-      description: 'Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: (1d8 + 2) bludgeoning damage.'
-    parent_spell_restriction: 'Geomorpher''s Stone Servant: The servant cannot attack, but it can use its
-      action to defend itself or others.'
-  conversion_notes:
-  - >-
-    Converted from the user's Homebrewery export draft2.pdf. Original stat fields and ability text are preserved
-    below. Numerical source HP, AC, attack bonuses and damage expressions remain fixed monster values unless
-    explicitly controller-scaled.
-  - >-
-    Use the current Dexterity-derived Block pool and check. Natural armor grants no equipment training or
-    extra Block. Ordinary attack Block DC is attack bonus plus 8. Damage and on-strike riders require an unblocked
-    strike; saving-throw-only and automatic effects cannot be Blocked.
-  - >-
-    Published as a separate optional monster, not a new spell or class feature. Original creation text is
-    archived only as source context. When used as a controlled companion, an existing effect or the GM supplies
-    its duration, active limit and control rules; this statblock grants no casting or creation ability. Independent
-    creatures act normally.
-  - >-
-    The original creation text explicitly says the servant cannot attack. That restriction defines this utility
-    option despite the contradictory source Slam/Magic Weapons block. Offensive Slam and Magic Weapons are
-    archived. Work/Help/Guard complete its utility role without offensive actions.
-  - >-
-    Source CR 4 is retained for provenance, not a promise of combat threat; this is a nonattacking utility
-    servant. No equipment or spell slots are copied or created.
+    description: |-
+      Take Dodge, or position its body as cover for another creature using normal cover rules. Guard does not make an attack or automatically redirect damage.
   block: 1 pool / +1 check
-  damage_immunities: Poison, Psychic; Bludgeoning, Piercing and Slashing from Nonmagical Attacks That Are
-    Not Adamantine
+  damage_immunities: Poison, Psychic; Bludgeoning, Piercing and Slashing from Nonmagical Attacks That Are Not Adamantine
   senses: Darkvision 120 ft., passive Perception 11
   languages: Understands the languages of its creator but cannot speak
   xp: 1,100
   condition_immunities: Charmed; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified; Poisoned
-
 - name: Stoneform Duplicate
   group: Tarta Homebrewery - Summons
-  id: homebrewery-rockplica-duplicate
+  reference: draft2.pdf / PDF page 57
   meta: Medium construct, unaligned
   size: Medium
   type: construct
@@ -1971,119 +747,33 @@ entries:
   languages: Controller's spoken languages when created; can provide verbal components
   traits:
   - name: Optional controlled companion
-    description: >-
-      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration,
-      active limit and command rules. If command timing is not supplied, it shares the controller's initiative,
-      acts immediately afterward and receives a free verbal command on the controller's turn. Without a command
-      it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently
-      on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action
-      or reaction. This statblock grants no ability to create or summon it.
+    description: |-
+      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: Template setup
-    description: >-
-      Default profile: Boulder Guardian model, with half its HP (17), otherwise its printed base scores and
-      actions; no second Block or resource pool. The GM may instead choose a model creature, including an
-      NPC, before the encounter and replace the template fields using the archived setup. Record the model
-      statistics and its CR on that variant. Merely selecting a model neither creates a creature nor grants
-      control. The model supplies statistics and shared resources even if a different controller is assigned.
+    description: |-
+      Default profile: Boulder Guardian model, with half its HP (17), otherwise its printed base scores and actions; no second Block or resource pool. The GM may instead choose a model creature, including an NPC, before the encounter and replace the template fields using the archived setup. Record the model statistics and its CR on that variant. Merely selecting a model neither creates a creature nor grants control. The model supplies statistics and shared resources even if a different controller is assigned.
   - name: Shared finite resources
-    description: >-
-      Copies the model creature's available action options when configured, subject to their ordinary requirements.
-      Any spell slot, MP, HP cost, item charge, ammunition or limited-use resource is spent from the model
-      creature's existing supply, recorded as the Controller profile. It creates no extra items, ammunition,
-      slots, charges or class-feature uses. Costs cannot be paid if that shared resource is unavailable. Its
-      spell actions use that creature's current spell attack and save DC. Concentration belongs to that same
-      creature; the duplicate gains no independent concentration capacity. If that creature is already maintaining
-      concentration, the duplicate cannot cast a spell that requires concentration without ending it normally.
-      Block points are shared with that creature, not copied into a second pool.
+    description: |-
+      Copies the model creature's available action options when configured, subject to their ordinary requirements. Any spell slot, MP, HP cost, item charge, ammunition or limited-use resource is spent from the model creature's existing supply, recorded as the Controller profile. It creates no extra items, ammunition, slots, charges or class-feature uses. Costs cannot be paid if that shared resource is unavailable. Its spell actions use that creature's current spell attack and save DC. Concentration belongs to that same creature; the duplicate gains no independent concentration capacity. If that creature is already maintaining concentration, the duplicate cannot cast a spell that requires concentration without ending it normally. Block points are shared with that creature, not copied into a second pool.
   - name: Bound duplicate
-    description: >-
-      Cannot move farther than 30 feet from its assigned controller, or its model creature if independent;
-      if forced beyond that distance, it disappears. It ends at 0 HP, at the end of any duration set by an
-      existing effect or the GM, or when its controller dismisses it as an action. Use one duplicate per model
-      creature by default; a replacement ends the previous duplicate. It cannot create another duplicate or
-      summon through a copied action.
+    description: |-
+      Cannot move farther than 30 feet from its assigned controller, or its model creature if independent; if forced beyond that distance, it disappears. It ends at 0 HP, at the end of any duration set by an existing effect or the GM, or when its controller dismisses it as an action. Use one duplicate per model creature by default; a replacement ends the previous duplicate. It cannot create another duplicate or summon through a copied action.
   - name: Challenge and chosen models
-    description: >-
-      The listed CR applies to the default body. If a different model is selected, use that model's CR as
-      the provisional encounter estimate and record it for the configured variant; never treat a copied powerful
-      creature as the low-CR default. A harmless decoy that retains no attacks remains CR 0.
+    description: |-
+      The listed CR applies to the default body. If a different model is selected, use that model's CR as the provisional encounter estimate and record it for the configured variant; never treat a copied powerful creature as the low-CR default. A harmless decoy that retains no attacks remains CR 0.
   actions:
   - name: Multiattack
-    description: >-
-      In the default stone body, makes one Slam and one Swipe attack. This replaces, rather than adds to,
-      a copied action.
+    description: |-
+      In the default stone body, makes one Slam and one Swipe attack. This replaces, rather than adds to, a copied action.
   - name: Slam
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 bludgeoning
       damage.'
   - name: Swipe
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 4
-      slashing damage.'
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 4 slashing
+      damage.'
   - name: Copied action
-    description: >-
-      Take one action available to the model creature when configured, using that action's printed attack
-      bonus, Block DC, damage and save DC. Attacks and their riders require an unblocked strike; saving-throw-only
-      effects cannot be Blocked. Pay all costs from the recorded shared finite resources. No extra action,
-      bonus action or reaction is gained.
-  source_ref: draft2.pdf / PDF page 57
-  original_5e:
-    spell_name: Rockplica
-    level: '4'
-    casting_time: 1 action
-    range: Self
-    components: V, S
-    duration: Concentration, up to 1 minute
-    classes: Artificer, Sorcerer, Wizard
-    effect: >-
-      You create a stone duplicate of yourself. The duplicate has half your hit points and can perform any
-      action you can, but it cannot move more than 30 feet from you. The duplicate disappears when it reaches
-      0 hit points or when the spell ends.
-    higher_levels: When cast with a 5th-level slot or higher, the duplicate gains 10 hit points for each slot
-      level above 4th.
-  conversion_notes:
-  - >-
-    Converted from the user's Homebrewery export draft2.pdf. Original stat fields and ability text are preserved
-    below. Numerical source HP, AC, attack bonuses and damage expressions remain fixed monster values unless
-    explicitly controller-scaled.
-  - >-
-    Use the current Dexterity-derived Block pool and check. Natural armor grants no equipment training or
-    extra Block. Ordinary attack Block DC is attack bonus plus 8. Damage and on-strike riders require an unblocked
-    strike; saving-throw-only and automatic effects cannot be Blocked.
-  - >-
-    Published as a separate optional monster, not a new spell or class feature. Original creation text is
-    archived only as source context. When used as a controlled companion, an existing effect or the GM supplies
-    its duration, active limit and control rules; this statblock grants no casting or creation ability. Independent
-    creatures act normally.
-  - >-
-    This is a variable creature-profile template. Choose an actual model creature, including an NPC, and replace
-    each Controller field with its recorded value before use. No independent six-score profile or XP reward
-    is invented, and no spell is required by this statblock.
-  - >-
-    For missing template defenses, use a snapshot of the model creature's AC, size, movement speeds, ordinary
-    senses, six ability scores and base Block pool/check. Ongoing spell effects and equipment inventory are
-    not copied. It has its own HP but shares remaining Block with the recorded resource provider; it grants
-    no extra copy of finite resources.
-  - >-
-    The source half-your-HP wording is completed as half the model creature's maximum HP when configured,
-    rounded down to minimum 1. This template grants no spell-level HP scaling.
-  - >-
-    Copied actions share the controller's finite resources and cannot recursively create duplicates/summons.
-    These are explicit limits completing the source's otherwise unlimited action-copy wording.
-  - >-
-    The duplicate may provide verbal components but uses the recorded resource provider's concentration. If
-    that creature already maintains concentration, casting another concentration spell follows the ordinary
-    replacement rule; the duplicate has no independent concentration capacity. Remaining Block is one shared
-    pool, and configuring this option does not refill it.
-  - >-
-    Completed the standard body with numeric defenses, six ability scores and a default challenge. Optional
-    model configuration and all existing shared-resource/control restrictions remain available.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_completion:
-    default_model: Boulder Guardian
-    fields:
-    - Complete default body and numeric challenge; optional model substitution remains available.
-    cr_status: Assigned default encounter CR; configured variants record their chosen model and challenge.
+    description: |-
+      Take one action available to the model creature when configured, using that action's printed attack bonus, Block DC, damage and save DC. Attacks and their riders require an unblocked strike; saving-throw-only effects cannot be Blocked. Pay all costs from the recorded shared finite resources. No extra action, bonus action or reaction is gained.
   source_template:
     meta: Controller-sized construct, unaligned
     size: Same as controller
@@ -2099,8 +789,7 @@ entries:
       int: Controller INT when created
       wis: Controller WIS when created
       cha: Controller CHA when created
-    senses: Controller's ordinary senses when created; no independently created magic items or ongoing spell
-      effects
+    senses: Controller's ordinary senses when created; no independently created magic items or ongoing spell effects
     languages: Controller's spoken languages when created; can provide verbal components
   encounter_theme: Magic & artifice
   source_naming:
@@ -2109,14 +798,10 @@ entries:
     - Rockplica duplicate
     note: Reusable encounter title; stable identity and combat statistics retained.
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: Documented complete default body; the optional model fields are retained separately under source_template.
-    note: Default-body scores are completed values, not previously supplied fixed template statistics.
-
 - name: Stone illusion duplicate
   group: Tarta Homebrewery - Summons
+  reference: draft2.pdf / PDF page 34
   encounter_theme: Magic & artifice
-  id: homebrewery-stone-illusion-duplicate
   meta: Medium construct, unaligned
   size: Medium
   type: construct
@@ -2137,83 +822,24 @@ entries:
   languages: understands its controller's languages but cannot speak
   traits:
   - name: Optional controlled companion
-    description: >-
-      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration,
-      active limit and command rules. If command timing is not supplied, it shares the controller's initiative,
-      acts immediately afterward and receives a free verbal command on the controller's turn. Without a command
-      it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently
-      on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action
-      or reaction. This statblock grants no ability to create or summon it.
+    description: |-
+      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: Template setup
-    description: >-
-      Default profile: Medium unarmored humanoid-shaped decoy: AC 10, HP 1, Block 0, walking speed 30 ft.,
-      six scores 10; no damaging actions or spellcasting. The GM may instead choose a model creature, including
-      an NPC, before the encounter and replace the template fields using the archived setup. Record the model
-      statistics and its CR on that variant. Merely selecting a model neither creates a creature nor grants
-      control. The model supplies statistics and shared resources even if a different controller is assigned.
+    description: |-
+      Default profile: Medium unarmored humanoid-shaped decoy: AC 10, HP 1, Block 0, walking speed 30 ft., six scores 10; no damaging actions or spellcasting. The GM may instead choose a model creature, including an NPC, before the encounter and replace the template fields using the archived setup. Record the model statistics and its CR on that variant. Merely selecting a model neither creates a creature nor grants control. The model supplies statistics and shared resources even if a different controller is assigned.
   - name: Noncombat illusion
-    description: >-
-      Cannot attack, make opportunity attacks, cast spells or activate offensive magic items. It can move,
-      distract, take Dodge or Help on a nonattack task.
+    description: |-
+      Cannot attack, make opportunity attacks, cast spells or activate offensive magic items. It can move, distract, take Dodge or Help on a nonattack task.
   - name: Bound duplicate
-    description: >-
-      Place within 30 feet of its assigned controller, or its model creature if independent. It crumbles if
-      more than 60 feet away, reduced to 0 HP or dismissed by its controller as an action. An existing effect
-      or the GM sets its duration and active limit; if none are specified, use 1 minute and one duplicate
-      per model creature, with a replacement ending the previous one.
+    description: |-
+      Place within 30 feet of its assigned controller, or its model creature if independent. It crumbles if more than 60 feet away, reduced to 0 HP or dismissed by its controller as an action. An existing effect or the GM sets its duration and active limit; if none are specified, use 1 minute and one duplicate per model creature, with a replacement ending the previous one.
   - name: Challenge and chosen models
-    description: >-
-      The listed CR applies to the default body. If a different model is selected, use that model's CR as
-      the provisional encounter estimate and record it for the configured variant; never treat a copied powerful
-      creature as the low-CR default. A harmless decoy that retains no attacks remains CR 0.
+    description: |-
+      The listed CR applies to the default body. If a different model is selected, use that model's CR as the provisional encounter estimate and record it for the configured variant; never treat a copied powerful creature as the low-CR default. A harmless decoy that retains no attacks remains CR 0.
   actions:
   - name: Distract or Help
-    description: >-
-      Perform a harmless visible distraction or use Help for a nonattack ability check within reach, subject
-      to ordinary task requirements. It causes no damage and creates no additional spellcasting.
-  source_ref: draft2.pdf / PDF page 34
-  original_5e:
-    feature: Stone's Illusion
-    class: Earthbound Illusionist rogue, level 13
-    text: >-
-      At 13th level, you can use your action to create an illusory duplicate of yourself made of stone. The
-      duplicate appears in an unoccupied space you can see within 30 feet of you. The duplicate can move and
-      act as you direct, but it cannot attack or cast spells. If the duplicate is more than 60 feet away from
-      you, it crumbles to dust.
-  conversion_notes:
-  - >-
-    Converted from the user's Homebrewery export draft2.pdf. Original stat fields and ability text are preserved
-    below. Numerical source HP, AC, attack bonuses and damage expressions remain fixed monster values unless
-    explicitly controller-scaled.
-  - >-
-    Use the current Dexterity-derived Block pool and check. Natural armor grants no equipment training or
-    extra Block. Ordinary attack Block DC is attack bonus plus 8. Damage and on-strike riders require an unblocked
-    strike; saving-throw-only and automatic effects cannot be Blocked.
-  - >-
-    Published as a separate optional monster, not a new spell or class feature. Original creation text is
-    archived only as source context. When used as a controlled companion, an existing effect or the GM supplies
-    its duration, active limit and control rules; this statblock grants no casting or creation ability. Independent
-    creatures act normally.
-  - >-
-    This is a variable noncombat creature-profile template. Choose an actual model creature, including an
-    NPC, and replace each Controller field with its recorded value before use. No independent six-score profile
-    or XP reward is invented, and this statblock grants no creation ability.
-  - >-
-    For missing template defenses, use a snapshot of the model creature's AC, size, walking speed, ordinary
-    senses, six ability scores and base Block pool/check. Ongoing spell effects and equipment inventory are
-    not copied. It has its own 1 HP and remaining Block; it grants no extra copy of finite action resources.
-  - >-
-    The source gives no duration, HP or instance cap. Completed as 1 HP; when an existing effect or the GM
-    supplies no duration or limit, use 1 minute and one instance per model creature. Voluntary controller
-    dismissal takes an action. The source no-attack/no-spell restriction and 60-foot separation limit are
-    retained.
-  - >-
-    Completed the standard body with numeric defenses, six ability scores and a default challenge. Optional
-    model configuration and all existing shared-resource/control restrictions remain available.
-  source_completion:
-    fields:
-    - Complete default body and numeric challenge; optional model substitution remains available.
-    cr_status: Assigned default encounter CR; configured variants record their chosen model and challenge.
+    description: |-
+      Perform a harmless visible distraction or use Help for a nonattack ability check within reach, subject to ordinary task requirements. It causes no damage and creates no additional spellcasting.
   source_template:
     meta: Controller-sized construct, unaligned
     size: Same as controller
@@ -2229,18 +855,16 @@ entries:
       int: Controller INT when created
       wis: Controller WIS when created
       cha: Controller CHA when created
-    senses: Controller's ordinary senses when created; no independently created magic items or ongoing spell
-      effects
+    senses: Controller's ordinary senses when created; no independently created magic items or ongoing spell effects
     languages: understands its controller's languages but cannot speak
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: Documented complete default body; the optional model fields are retained separately under source_template.
-    note: Default-body scores are completed values, not previously supplied fixed template statistics.
-
 - name: Mud Servant
   group: Recovered summon creatures
-  encounter_theme: [Magic & artifice, Elemental forces]
-  id: recovered-mud-servant
+  reference: |-
+    GPT discussion / 2024-03-31; 2024-04-17 / Mud Servant; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme:
+  - Magic & artifice
+  - Elemental forces
   meta: Small elemental construct, unaligned
   size: Small
   type: elemental construct
@@ -2262,17 +886,14 @@ entries:
   languages: understands its creator's languages; see Fired Voice
   traits:
   - name: Fired Voice
-    description: Initially cannot speak. After taking at least 1 fire damage it can speak Common; understands
-      languages its creator speaks, subject to GM.
+    description: |-
+      Initially cannot speak. After taking at least 1 fire damage it can speak Common; understands languages its creator speaks, subject to GM.
   - name: Created Will
-    description: Only the existing Mud servant spell or another explicit effect grants control. While under
-      that spell, the caster may dismiss it as an action; it crumbles. If concentration ends, it gains independent
-      will and cannot be dismissed by that former controller.
+    description: |-
+      Only the existing Mud servant spell or another explicit effect grants control. While under that spell, the caster may dismiss it as an action; it crumbles. If concentration ends, it gains independent will and cannot be dismissed by that former controller.
   - name: Caster Scaling
-    description: 'When created by the current Mud servant spell, replace the standalone defaults with its caster''s
-      values: AC 9 + casting bonus; HP 3d4 + casting bonus; Block max(1, casting modifier − 2); Slam uses the
-      caster''s spell attack bonus, damage 1d6 + casting bonus, Block DC 10 + casting bonus. Keep its current
-      ability scores, special saves/skills and languages. The creating spell is authoritative.'
+    description: |-
+      When created by the current Mud servant spell, replace the standalone defaults with its caster's values: AC 9 + casting bonus; HP 3d4 + casting bonus; Block max(1, casting modifier − 2); Slam uses the caster's spell attack bonus, damage 1d6 + casting bonus, Block DC 10 + casting bonus. Keep its current ability scores, special saves/skills and languages. The creating spell is authoritative.
   - name: Statistics when created by Mud servant
     description: |-
       When created by Mud servant, use the following printed profile instead of differing standalone reference defaults. The spell's explicit modifications still apply.
@@ -2312,70 +933,11 @@ entries:
       * Vulnerable to fire damage
   actions:
   - name: Slam
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
-      bludgeoning damage. These are standalone defaults; Caster Scaling replaces them when an actual creating
-      spell is used.'
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 bludgeoning damage. These are standalone defaults; Caster Scaling replaces them when an actual creating spell is used.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: numerical profile
-    original_name: Mud Servant
-    date: 2024-03-31; 2024-04-17
-    note: Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Mud Servant
-    date: 2024-03-31; 2024-04-17
-    recorded_statistics:
-      ac: 9+castingbonus
-      hp: 3d4+castingbonus
-      block: castingmod−2(min1)
-      slam: spellattack,1d6+castingbonus,BlockDC10+castingbonus
-    recovered_summary: Current Mud servant summon template, distinct from fixed workbook mud golem.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published statblock.
-  source_ref: GPT discussion / 2024-03-31; 2024-04-17 / Mud Servant; recovered summaries in the 2026-11-27
-    monster conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: Existing monster templates and current combat rules; new completion values are conversions rather
-      than recovered source claims.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: Uses the current Mud servant spell's explicit Block pool max(1, casting modifier−2). The completed
-    DEX 9 supplies an ordinary −1 Block check, without armor training. Its special Strength/Constitution save/check
-    bonuses do not replace Dexterity Block checks. Use the creating effect's casting bonus and spell attack
-    bonus; standalone default casting bonus+3/spell attack+5.
-  conversion_notes:
-  - Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - The current spell supplies all scaling core/combat rules; fixed mud-golem attributes provide the previously
-    unrecorded six scores. For standalone use default casting bonus+3 and spell attack+5 gives AC12,3d4+3HP,Block1
-    and Slam+5/1d6+3/BlockDC13. Explicit source attackDC overrides normal8+attack because the spell says so.
-  - Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused conditions
-    where applicable; legacy thunder damage is sonic. New completion values are not advertised as recovered
-    source facts.
-  - CR 1/2 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  - The primary defenses and attack show complete standalone defaults so an unlinked tabletop token is immediately
-    usable; Caster Scaling preserves the spell's authoritative variable profile.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Current spell
-    description: Current compendium / Occult spells / Mud servant
-  - name: Scaling profile
-    description: data/draft-spells/lvl-1-occult-spells.yaml / Mud servant; data/monsters.yaml / mud golem /
-      six attributes only
-  source_ability_scores:
-    method: reconstructed
-    note: User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Uses the current Mud servant spell's explicit Block pool max(1, casting modifier−2). The completed DEX 9 supplies an ordinary −1 Block check, without armor training. Its special Strength/Constitution save/check bonuses do not replace Dexterity Block checks. Use the creating effect's casting bonus and spell attack bonus; standalone default casting bonus+3/spell attack+5.
   saving_throws: 'Str and Con: 1+casting bonus; all others−1'
   skills: 'Athletics and Insight: 2+casting bonus; all others−1'
   damage_resistances: cold, slashing, necrotic
@@ -2385,10 +947,12 @@ entries:
   - name: Mud servant
     section: spells
     group: Occult spells
-
 - name: mud golem
   group: Workbook reference creatures
-  encounter_theme: [Magic & artifice, Elemental forces]
+  reference: dnd spreadsheet.xlsx / creatures!A20:P20
+  encounter_theme:
+  - Magic & artifice
+  - Elemental forces
   meta: small humanoid, elemental, construct
   cr: 1/2
   ac: '9'
@@ -2405,18 +969,18 @@ entries:
   traits:
   - name: Traits
     description: poison & psychic immune, resist to cold & necrotic, vulnerable to fire.
-  properties: 'Pittiful existence: bonus and prof with insight ( +5 )|Toiler: bonus and prof with athletics
-    and str checks made to toil  ( +3 )'
+  properties: |-
+    Pittiful existence: bonus and prof with insight ( +5 )|Toiler: bonus and prof with athletics and str checks made to toil  ( +3 )
   actions:
   - name: Slam +1
     description: 1d6 bludgeoning. DC 9.
   notes:
-  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where
-    they differ.
+  - |-
+    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
   - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
-  source_ref: dnd spreadsheet.xlsx / creatures!A20:P20
 - name: animated golem
   group: Workbook reference creatures
+  reference: dnd spreadsheet.xlsx / creatures!A5:P5
   encounter_theme: Magic & artifice
   meta: medium construct
   cr: '3'
@@ -2473,29 +1037,22 @@ entries:
   - name: Slam +5
     description: 1d8 +4b. DC 15.
   notes:
-  - Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where
-    they differ.
-  source_ref: dnd spreadsheet.xlsx / creatures!A5:P5
-
+  - |-
+    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
 - name: Animated item
-  id: summon_animated_item
   group: Spell creature profiles
+  reference: data/draft-spells/lvl-4-arcane-spells.yaml / Animate item
   ac: 18
   hp: 10
   block: none
   saving_throws: +1 to all
   proficiency_bonus: +2 item (prof) bonus
   encounter_theme: Magic & artifice
-  source_original:
-    spell: Animate item
-    statistics: It has 18 AC, 10 HP, no block, +1 to all saves, and a +2 item (prof) bonus.
-  source_ref: data/draft-spells/lvl-4-arcane-spells.yaml / Animate item
-  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
-    spell-specific changes are in Animate item.
-
+  notes: |-
+    Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and spell-specific changes are in Animate item.
 - name: Siege golem
-  id: summon_siege_golem
   group: Spell creature profiles
+  reference: data/draft-spells/lvl-5-arcane-spells.yaml / Siege golem
   hp: 200
   ac: casters AC - 5
   block: 8 block; block bonus arcana bonus +1
@@ -2503,27 +1060,19 @@ entries:
   skills: Athletics +15
   speed: 40 ft
   encounter_theme: Magic & artifice
-  source_original:
-    spell: Siege golem
-    statistics: |-
-      * Has construct immunities and is resistant to physical damage.
-      * HP 200, AC [ casters AC - 5 ], 8 block, block bonus of [ arcana bonus +1 ]
-      * CON +10, STR +10, automatically fails dex saves. Immune to mental saves.
-      * Has a +15 athletics bonus.
-      * Movement speed of 40 ft.
-  source_ref: data/draft-spells/lvl-5-arcane-spells.yaml / Siege golem
-  notes: Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and
-    spell-specific changes are in Siege golem.
+  notes: |-
+    Partial printed creature profile. Unspecified statistics remain unspecified; creation, control and spell-specific changes are in Siege golem.
   traits:
   - name: Printed creature rules
     description: Has construct immunities and is resistant to physical damage.
   - name: Printed ability bonuses
     description: CON +10, STR +10. These are the printed bonuses; no ability scores are supplied.
-
 - name: Alchemical Homunculus
   group: Homunculi
-  encounter_theme: [Magic & artifice, Settlements & roads]
-  id: alchemical-homunculus
+  reference: Let's call this location _The Shimmering Hollows_.docx / Homunculus Bartender
+  encounter_theme:
+  - Magic & artifice
+  - Settlements & roads
   meta: Small construct, neutral
   size: Small
   type: construct
@@ -2548,82 +1097,36 @@ entries:
   languages: Understands its creator's languages; speaks languages retained by Linguistic Memory
   traits:
   - name: Linguistic Memory
-    description: While Language Study is active, the homunculus can speak languages it hears. It retains the
-      ability to speak those languages indefinitely. Hearing speech does not reveal ciphers, secret passwords
-      or information the speaker did not express.
+    description: |-
+      While Language Study is active, the homunculus can speak languages it hears. It retains the ability to speak those languages indefinitely. Hearing speech does not reveal ciphers, secret passwords or information the speaker did not express.
   - name: Evasion
-    description: When a DEX save would allow half damage, a successful save instead deals no damage and a failed
-      save deals half damage. This does not allow Block against a saving-throw effect.
+    description: |-
+      When a DEX save would allow half damage, a successful save instead deals no damage and a failed save deals half damage. This does not allow Block against a saving-throw effect.
   - name: Creator Link
-    description: The homunculus and its creator can communicate telepathically while on the same plane. The
-      creator can issue instructions through this link. It does not share senses, transfer spell effects or
-      grant the creator extra actions; the homunculus acts on its own turn.
+    description: |-
+      The homunculus and its creator can communicate telepathically while on the same plane. The creator can issue instructions through this link. It does not share senses, transfer spell effects or grant the creator extra actions; the homunculus acts on its own turn.
   - name: Workshop Recipes
-    description: 'The homunculus can prepare ordinary nonmagical drinks from supplied ingredients. Mix Elixir
-      has two magical recipes: a basic healing draught costing 10 GP in ingredients, or Antitoxin costing 50
-      GP. It cannot produce arbitrary potions or magic items.'
+    description: |-
+      The homunculus can prepare ordinary nonmagical drinks from supplied ingredients. Mix Elixir has two magical recipes: a basic healing draught costing 10 GP in ingredients, or Antitoxin costing 50 GP. It cannot produce arbitrary potions or magic items.
   - name: Shared Innate Magic
-    description: Language Study and Levitation share one use, regained 24 hours after spending it. Each costs
-      an action and requires no components or spell slot. The homunculus can concentrate on only one power
-      at a time, using current concentration rules.
+    description: |-
+      Language Study and Levitation share one use, regained 24 hours after spending it. Each costs an action and requires no components or spell slot. The homunculus can concentrate on only one power at a time, using current concentration rules.
   actions:
   - name: Mix Elixir (3/24h)
-    description: Spend an action and consume the ingredients for one Workshop Recipe to create one dose. As
-      an action, a creature can drink it or administer it to a creature within reach. The healing draught restores
-      1d6 HP; Antitoxin ends Poisoned and ongoing poison effects, but restores no damage and removes no disease
-      or curse. The dose is consumed on use and loses potency after 24 hours. At most three unused magical
-      doses made by this homunculus can exist; creating another spoils the oldest. Each spent brewing use recovers
-      after 24 hours.
+    description: |-
+      Spend an action and consume the ingredients for one Workshop Recipe to create one dose. As an action, a creature can drink it or administer it to a creature within reach. The healing draught restores 1d6 HP; Antitoxin ends Poisoned and ongoing poison effects, but restores no damage and removes no disease or curse. The dose is consumed on use and loses potency after 24 hours. At most three unused magical doses made by this homunculus can exist; creating another spoils the oldest. Each spent brewing use recovers after 24 hours.
   - name: Language Study (Shared 1/24h)
-    description: For 1 hour, understand the literal meaning of spoken languages heard and writing touched,
-      and use Linguistic Memory. This decodes no cipher and reveals no hidden writing. This power needs no
-      concentration.
+    description: |-
+      For 1 hour, understand the literal meaning of spoken languages heard and writing touched, and use Linguistic Memory. This decodes no cipher and reveals no hidden writing. This power needs no concentration.
   - name: Levitation (Shared 1/24h)
-    description: Concentrate for up to 10 minutes to rise up to 20 ft. or descend, changing altitude by up
-      to 20 ft. as a move action. While levitating, horizontal travel uses its flying speed or a surface it
-      can push against. When the power ends, descend safely to the ground. This power targets only the homunculus.
-  block_rules: Rested Block equals the DEX modifier, minimum 0; natural armor grants no equipment Block or
-    training. Temporary Block is spent first and does not stack. Saving-throw-only damage cannot be Blocked.
+    description: |-
+      Concentrate for up to 10 minutes to rise up to 20 ft. or descend, changing altitude by up to 20 ft. as a move action. While levitating, horizontal travel uses its flying speed or a surface it can push against. When the power ends, descend safely to the ground. This power targets only the homunculus.
+  block_rules: |-
+    Rested Block equals the DEX modifier, minimum 0; natural armor grants no equipment Block or training. Temporary Block is spent first and does not stack. Saving-throw-only damage cannot be Blocked.
   ability_score_status: sourced
-  source_system: Six-score campaign homebrew
-  conversion_notes:
-  - One reusable support-construct profile covers the three named bartenders. Printed AC 12, HP 20, speed,
-    six scores and skills are preserved. Source 4d6 + 8 averages 22; the playable profile uses the explicit
-    20 HP total. CR 1/2 is the source estimate, not a balance certification.
-  - Source Evasion and Creator Link are traits rather than actions. Legacy exhaustion immunity covers current
-    Exhausted and Fatigue; no global condition is changed. Natural armor supplies no extra Block.
-  - Replaced the unlimited, externally defined basic-potion-table action with two complete recipes, three brewing
-    uses per 24 hours, ingredient costs, a three-dose stock limit and the source 24-hour shelf life. Healing
-    uses the lowest current healing-potion value; Antitoxin uses its current converted effect.
-  - The source permits one of two innate spells once per day; the converted actions share a single 24-hour
-    use. Language retention remains permanent. Levitation has explicit movement and ending rules.
-  replacement_sources:
-  - name: Basic healing potion
-    description: data/draft-reference/items.yaml / Potions of healing
-  - name: Antitoxin recipe
-    description: data/magic-items/uncommon.yaml / Antitoxin
-  - name: Current conditions and Block
-    description: data/conditions.yaml; data/draft-reference/combat.yaml
-  source_ref: Let's call this location _The Shimmering Hollows_.docx / Homunculus Bartender
-  original_5e: "Homunculus Bartender (Fizz, Bubbles, and Pop)\nSmall construct, neutral\nArmor Class: 12 (natural\
-    \ armor)\nHit Points: 20 (4d6 + 8) (32 max)\nSpeed: 20 ft., fly 30 ft.\nSTR 4 (-3) | DEX 15 (+2) | CON\
-    \ 14 (+2) | INT 10 (+0) | WIS 12 (+1) | CHA 14 (+2)\nSkills: Perception +3, Performance +4\nDamage Immunities:\
-    \ poison\nCondition Immunities: charmed, exhaustion, poisoned\nSenses: darkvision 60 ft., passive Perception\
-    \ 13\nLanguages: understands the languages of its creator \nChallenge: 1/2 (100 XP)\nSpecial Traits\nLinguistic\
-    \ Memory: The homunculi can speak any language they have heard while their comprehend languages spell is\
-    \ active. They retain the ability to speak these languages indefinitely.\nActions\nMix Elixir: The homunculus\
-    \ can create a magical elixir as an action. The elixir duplicates the effect of a single potion from the\
-    \ basic potion table in the Dungeon Master's Guide. Once created, the elixir remains potent for 24 hours\
-    \ or until used.\nInnate Spellcasting (1/Day): The homunculus can innately cast one of the following spells,\
-    \ requiring no material components:\nlevitate (as a self-only target)\ncomprehend languages\nEvasion: If\
-    \ the homunculus is subjected to an effect that allows it to make a Dexterity saving throw to take only\
-    \ half damage, it instead takes no damage if it succeeds on the saving throw, and only half damage if it\
-    \ fails.\nCreator Link: The homunculus has a telepathic link with its creator as long as they are on the\
-    \ same plane of existence. Through this link, the creator can issue commands to the homunculus."
-
 - name: Clockwork Kobold Ranger
-  id: clockwork-kobold-ranger
   group: Clockwork scouts
+  reference: Vienuma GSheet v1.4 kopija.xlsx / v1.4!C12:AL64
   meta: Small construct (kobold-shaped), any alignment
   size: Small
   type: construct
@@ -2654,119 +1157,42 @@ entries:
   - name: Sunlight Sensitivity
     description: In direct sunlight, attack rolls and sight-based Perception checks have disadvantage.
   - name: Evasion (1/24h)
-    description: When a DEX save normally permits half damage, spend this use after rolling to take no damage
-      on a success or half on a failure. No Block check is made; this is not general immunity to areas.
+    description: |-
+      When a DEX save normally permits half damage, spend this use after rolling to take no damage on a success or half on a failure. No Block check is made; this is not general immunity to areas.
   - name: Beast Companion
-    description: May begin an encounter with one already-bonded Stirge, using its independent canonical statblock.
-      It takes its turn immediately after the ranger. A bonus-action command permits it to use its own action
-      to attack or perform another simple task; otherwise it follows and defends itself. A command never grants
-      an extra turn or duplicates an action. This trait creates no animal, grants no free replacement after
-      death and does not require the ranger to have a companion in every encounter.
+    description: |-
+      May begin an encounter with one already-bonded Stirge, using its independent canonical statblock. It takes its turn immediately after the ranger. A bonus-action command permits it to use its own action to attack or perform another simple task; otherwise it follows and defends itself. A command never grants an extra turn or duplicates an action. This trait creates no animal, grants no free replacement after death and does not require the ranger to have a companion in every encounter.
   actions:
   - name: Multiattack
-    description: Make two weapon attacks. Loading and ammunition still apply; neither Lantern Splash nor Distracting
-      Cower can replace an attack.
+    description: |-
+      Make two weapon attacks. Loading and ammunition still apply; neither Lantern Splash nor Distracting Cower can replace an attack.
   - name: Hand Crossbow
-    description: Ranged attack +9, range 30/60 ft., one target; Block DC 17. Unblocked strike deals 1d6 +4
-      piercing. Uses current Hand crossbow Reload II and a free loading hand. Source accuracy and oversized
-      1d6 damage remain fixed; printed 30/120 range is retained only as original evidence. Multiattack does
-      not bypass Reload; loaded spare weapons or paid reload actions are required for repeated shots.
+    description: |-
+      Ranged attack +9, range 30/60 ft., one target; Block DC 17. Unblocked strike deals 1d6 +4 piercing. Uses current Hand crossbow Reload II and a free loading hand. Source accuracy and oversized 1d6 damage remain fixed; printed 30/120 range is retained only as original evidence. Multiattack does not bypass Reload; loaded spare weapons or paid reload actions are required for repeated shots.
   - name: Dagger
-    description: Melee or thrown attack +7, reach 5 ft. or range 20/40 ft., one target; Block DC 15. Unblocked
-      strike deals 1d4 +4 piercing. A thrown dagger leaves its hand and must be retrieved or replaced to throw
-      again.
+    description: |-
+      Melee or thrown attack +7, reach 5 ft. or range 20/40 ft., one target; Block DC 15. Unblocked strike deals 1d4 +4 piercing. A thrown dagger leaves its hand and must be retrieved or replaced to throw again.
   - name: Javelin
-    description: Melee or thrown attack +7, reach 5 ft. or range 30/60 ft., one target; Block DC 15. Unblocked
-      strike deals 1d6 +4 piercing. Its DEX-based accuracy/damage are fixed creature exceptions; thrown weapons
-      must be retrieved or replaced. Source attack/damage are retained, range is a documented completion.
+    description: |-
+      Melee or thrown attack +7, reach 5 ft. or range 30/60 ft., one target; Block DC 15. Unblocked strike deals 1d6 +4 piercing. Its DEX-based accuracy/damage are fixed creature exceptions; thrown weapons must be retrieved or replaced. Source attack/damage are retained, range is a documented completion.
   - name: Lantern Splash (Recharge 5-6)
-    description: 'Use the carried Searing Lantern as an action: a 15-ft. cone, DC 13 DEX save, 4d6 fire damage
-      on failure or half on success. This save-only area cannot be Blocked. Recharge belongs to the physical
-      item, rolled once at the start of its holder''s turn while expended, at most once per round; handing
-      it off grants no extra roll. Losing the lantern removes this action.'
+    description: |-
+      Use the carried Searing Lantern as an action: a 15-ft. cone, DC 13 DEX save, 4d6 fire damage on failure or half on success. This save-only area cannot be Blocked. Recharge belongs to the physical item, rolled once at the start of its holder's turn while expended, at most once per round; handing it off grants no extra roll. Losing the lantern removes this action.
   - name: Distracting Cower (1/24h)
-    description: Distract visible enemies within 10 ft. that can see the ranger. Until the end of its next
-      turn, allies other than the ranger have advantage on attacks against those enemies. This is a tactical
-      distraction, not magical Compulsion, and grants no free attacks or turns.
+    description: |-
+      Distract visible enemies within 10 ft. that can see the ranger. Until the end of its next turn, allies other than the ranger have advantage on attacks against those enemies. This is a tactical distraction, not magical Compulsion, and grants no free attacks or turns.
   bonus_actions:
   - name: Command Companion
-    description: Give the already-bonded Stirge one simple command as described in Beast Companion; it acts
-      on its own turn.
+    description: Give the already-bonded Stirge one simple command as described in Beast Companion; it acts on its
+      own turn.
   summons:
   - monster: Stirge
     label: Optional beast companion
-    notes: An existing trained companion, not created or summoned by reading this profile; see Beast Companion
-      for commands.
-  block_rules: Rested Block equals DEX +4; fixed AC and construct body grant no equipment Block or armor training.
-    Temporary Block is spent first and does not stack; saving-throw-only damage cannot be Blocked.
+    notes: |-
+      An existing trained companion, not created or summoned by reading this profile; see Beast Companion for commands.
+  block_rules: |-
+    Rested Block equals DEX +4; fixed AC and construct body grant no equipment Block or armor training. Temporary Block is spent first and does not stack; saving-throw-only damage cannot be Blocked.
   ability_score_status: sourced
-  source_system: Six-score character-sheet reference
-  conversion_notes:
-  - Printed AC 14, maximum HP 60, walking/flying speeds, six scores, poison/psychic immunity and nonmagical
-    bludgeoning resistance are retained. A Small kobold-shaped construct is an explicit generic-body completion;
-    the sheet only says Kobold-ish and does not establish a player ancestry.
-  - Crossbow +9/1d6+4, dagger +7/1d4+4, javelin +7/1d6+4 and lantern DC13/4d6/15-ft./recharge5-6 are retained.
-    Native hand-crossbow range and Reload II take priority. Archery is already included in +9 and is not added
-    again. Extra Attack becomes two attacks without a free Reload. Other name-only traits gain finite local
-    procedures; no Ranger subclass, Kobold race or Construct player immunity is added.
-  - Spell names and Beast Master references are historical character-build evidence. Only the supported independent
-    companion option is used in this simple scout profile; player spell slots are not imported.
-  source_ref: Vienuma GSheet v1.4 kopija.xlsx / v1.4!C12:AL64
-  source_original:
-    file_sha256: c0d832216efccc68d4ed0c58eed46bdfe61b669d101f37a9f0055d96bb495528
-    v1.4:
-      T5: Ranger
-      AL6: '6.0'
-      T7: Kobold-ish
-      R12: '14'
-      U16: '60.0'
-      Z12: '30.0'
-      C15: '6.0'
-      C20: '18.0'
-      C25: '9.0'
-      C30: '6.0'
-      C35: '13.0'
-      C40: '11.0'
-      R32: Hand Crossbow
-      Y32: '9'
-      AC32: 1d6+4 Piercing
-      R33: Dagger
-      Y33: '7'
-      AC33: 1d4+4 Piercing
-      R34: Javelin
-      Y34: '7'
-      AC34: 1d6+4 Piercing
-      R35: Lantern Splash (5-6)
-      Y35: DC 13 DEX
-      AC35: 4d6 fire
-      C53: 'Damage immunities: poison, psychic'
-      C54: 'Damage resistances: bludgeoning from nonmagical'
-      Z45: Fighting Style - Archery
-      Z46: Favored Enemy - Fiend
-      Z47: Beast Master Conclave
-      Z48: Companion - Stirge
-      Z49: Pack Tactics
-      Z50: Darkvision 60 ft
-      Z51: Grovel, Cower and Beg
-      Z52: Sunlight Sensitivity
-      Z53: Natural Explorer - Desert
-      Z54: Natural Explorer - Grassland
-      Z55: Extra Attack
-      AH45: Flight 30 ft
-      AH46: Evasion (1x)
-      J60: Unlimited Lantern
-      J61: 'You can as action open its '
-      J62: miner’s lantern and splashes
-      J63: ' burning oil in a 15-foot cone.'
-      J64: Recharges on 5-6
-    formula_reading: 'Stored numeric values/formulas were read without evaluating or repairing the many unrelated
-      #REF! cells.'
-  source_completion:
-    status: Source-backed generic creature with explicit fixed-resource and body completions.
-    cr_status: Provisional Varis estimate.
-    fields:
-    - Construct body, size, languages, trait actions/recovery, companion command procedure, current crossbow
-      handling
   encounter_theme:
   - Magic & artifice
   - Wilderness
