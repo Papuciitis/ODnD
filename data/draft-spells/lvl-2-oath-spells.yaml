@@ -167,6 +167,7 @@ entries:
 - name: Stillness
   id: oath_stillness
   group: oath
+  lvl: '2'
   types: [enchantment]
   casting: action
   components: verbal, somatic
@@ -183,6 +184,7 @@ entries:
 - name: Battle prayer
   id: oath_war_prayer
   group: oath
+  lvl: '2'
   types: [enchantment]
   casting: action
   components: verbal, somatic
@@ -196,6 +198,7 @@ entries:
 - name: Lesser curse
   id: oath_lesser_curse
   group: oath
+  lvl: '2'
   types: [necromancy, enchantment]
   casting: action
   components: verbal, somatic

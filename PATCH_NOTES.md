@@ -13,6 +13,7 @@
 - Applied four missing printed benefits: Power source's two maximum rest dice, Small infiltrator's Stealth bonus, Child of Og's Intimidation/Block bonuses and Wildspeech's acquisition-time training/Wisdom tier. Existing unresolved ancestry and rule questions remain for the author.
 - Independent verification covers all 156 feats across 2,496 fresh contexts and 11,479 choice branches, plus focused chronological creation/removal checks. Unrelated rules and configuration remain unchanged.
 - Validation: build, all 502 Python tests and 909 JavaScript tests pass. Complete review found no Critical or Important issues.
+- Preserved the author's new upstream spell edits during integration. Added the three missing level fields in the level-2 Oath collection; the combined build and 80 affected Python / 165 JavaScript checks pass. Stillness's conflicting upcast-level wording remains documented for the author.
 
 ## 2026-12-03 - Readable creature YAML
 
