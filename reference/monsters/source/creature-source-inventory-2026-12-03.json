@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 36 profiles are added across three incremental batches, and 291 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 52 profiles are added across four incremental batches, and 275 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -2641,7 +2641,9 @@
       "family_file": "data/monsters/oozes.yaml",
       "new_family": false,
       "naming_reason": "The generic name describes an ooze that copies nearby forms.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Adaptive Ooze",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Beholder-kin, Orachunid",
@@ -2808,7 +2810,9 @@
       "new_family": false,
       "naming_reason": "Describes the ooze's feeding, growth, and division.",
       "rename_reason": "Describes the ooze's feeding, growth, and division.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodspawn Ooze",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Bog Giant",
@@ -3038,7 +3042,9 @@
       "new_family": false,
       "naming_reason": "Names the spider-bodied horror by its skull head and crawling silhouette.",
       "rename_reason": "Names the spider-bodied horror by its skull head and crawling silhouette.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Death Crawler",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Draconda",
@@ -3135,7 +3141,9 @@
       "new_family": false,
       "naming_reason": "Names the predatory plant by its dragonlike jaws and grasping thorn vines.",
       "rename_reason": "Names the predatory plant by its dragonlike jaws and grasping thorn vines.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dragontrap",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Dread Willow",
@@ -3167,7 +3175,9 @@
       "family_file": "data/monsters/plants.yaml",
       "new_family": false,
       "naming_reason": "The generic name identifies this predatory tree as a malign willow.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dread Willow",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Eldritch Nihilator",
@@ -4235,7 +4245,9 @@
       "family_file": "data/monsters/oozes.yaml",
       "new_family": false,
       "naming_reason": "The generic name identifies the aquatic pudding ooze.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Water Pudding",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Werewolf, Frostfang",
@@ -4637,7 +4649,9 @@
       "family_file": "data/monsters/plants.yaml",
       "new_family": false,
       "naming_reason": "The generic name describes a creeping fungus-and-vine ambusher.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=15 / Fungal Creeper",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Giant Snake, Anaconda",
@@ -5007,7 +5021,9 @@
       "family_file": "data/monsters/oozes.yaml",
       "new_family": false,
       "naming_reason": "The generic name describes the upright ooze and how it moves.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=26 / Jelly Walker",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Killer Frog",
@@ -5367,7 +5383,9 @@
       "family_file": "data/monsters/oozes.yaml",
       "new_family": false,
       "naming_reason": "The generic name describes the ooze's electrical nature.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=37 / Static Ooze",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Thought Render",
@@ -6185,7 +6203,9 @@
       "family_file": "data/monsters/plants.yaml",
       "new_family": false,
       "naming_reason": "The descriptive name identifies the predatory tree and its feeding behavior.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=24 / Fleshdrinker Tree",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Forest Trapper",
@@ -6216,7 +6236,9 @@
       "family_file": "data/monsters/plants.yaml",
       "new_family": false,
       "naming_reason": "The generic name describes the plant creature's forest ambush behavior.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=25 / Forest Trapper",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Giant Spider, Black Widow",
@@ -6249,7 +6271,9 @@
       "new_family": false,
       "naming_reason": "Keeps the ordinary species name and giant size in readable title order.",
       "rename_reason": "Keeps the ordinary species name and giant size in readable title order.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=26 / Giant Spider, Black Widow",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Giant Spider, Brown Recluse",
@@ -6282,7 +6306,9 @@
       "new_family": false,
       "naming_reason": "Keeps the ordinary species name and giant size in readable title order.",
       "rename_reason": "Keeps the ordinary species name and giant size in readable title order.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=27 / Giant Spider, Brown Recluse",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Giant Spider, Goliath",
@@ -6314,7 +6340,9 @@
       "new_family": false,
       "naming_reason": "Keeps the goliath spider designation and giant size in readable title order.",
       "rename_reason": "Keeps the goliath spider designation and giant size in readable title order.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=28 / Giant Spider, Goliath",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Giant Spider, Huntsman",
@@ -6346,7 +6374,9 @@
       "new_family": false,
       "naming_reason": "Keeps the ordinary spider name and giant size in readable title order.",
       "rename_reason": "Keeps the ordinary spider name and giant size in readable title order.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=29 / Giant Spider, Huntsman",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Giant Spider, Trapdoor",
@@ -6379,7 +6409,9 @@
       "new_family": false,
       "naming_reason": "Keeps the ordinary spider name and giant size in readable title order.",
       "rename_reason": "Keeps the ordinary spider name and giant size in readable title order.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=30 / Giant Spider, Trapdoor",
+      "addition_batch": "2026-12-03-webs-spores-slime"
     },
     {
       "name": "Golem, Arcane",
@@ -9502,7 +9534,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 433,
+  "current_creature_count": 449,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9523,9 +9555,15 @@
       "label": "Wild hybrids and ambush predators",
       "order": 5,
       "count": 14
+    },
+    {
+      "id": "2026-12-03-webs-spores-slime",
+      "label": "Webs, spores and living slime",
+      "order": 6,
+      "count": 16
     }
   ],
-  "added_count": 36,
-  "queued_candidate_count": 291,
+  "added_count": 52,
+  "queued_candidate_count": 275,
   "pre_batch_creature_count": 397
 }

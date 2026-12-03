@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 3 December 2026 after the naming review. **36 profiles are added** across **Urban hunters and strange menageries**, **Wild beasts and venomous predators**, and **Wild hybrids and ambush predators**. The other **291 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 3 December 2026 after the naming review. **52 profiles are added** across **Urban hunters and strange menageries**, **Wild beasts and venomous predators**, **Wild hybrids and ambush predators**, and **Webs, spores and living slime**. The other **275 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -10,9 +10,9 @@ Proposed names identify species, anatomy, role or equipment. Named characters, g
 
 Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk Lich**, Daiel → **Butterfly Fey Sovereign**, X → **Unseen Claw Horror**, and River Troll → **Bilefen Troll**. The complete [naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) covers all 329 records, including the two cross-references. Titles are checked for collisions against the 397 creatures that preceded these batches and against one another.
 
-A family is the proposed compendium section; subgroup identifies the kind or role within it. Encounter themes use the existing eight labels and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. These are proposed future families rather than new active files in these first three batches.
+A family is the proposed compendium section; subgroup identifies the kind or role within it. Encounter themes use the existing eight labels and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. These are proposed future families rather than new active files in these first four batches.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 36 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 52 currently integrated profiles.
 
 ## Source coverage
 
@@ -20,9 +20,9 @@ A family is the proposed compendium section; subgroup identifies the kind or rol
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 0 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
-| [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 14 |
-| [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 11 |
-| [S5](#s5-forgotten-bestiary-volume-iv) Forgotten Bestiary Volume IV | 43 | 0 | 0 | 1 | 2 |
+| [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
+| [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
+| [S5](#s5-forgotten-bestiary-volume-iv) Forgotten Bestiary Volume IV | 43 | 0 | 0 | 1 | 9 |
 | [S6](#s6-missing-monsters) Missing Monsters | 16 | 0 | 0 | 0 | 0 |
 | [S7](#s7-more-monsters-of-ravnica) More Monsters of Ravnica | 8 | 1 | 0 | 0 | 9 |
 | [S8](#s8-horrors-of-drakkenheim) Horrors of Drakkenheim | 42 | 0 | 0 | 0 | 0 |
@@ -58,13 +58,13 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Mistfolk](#mistfolk) (proposed) | 3 | 0 | `data/monsters/mistfolk.yaml` |
 | [Monstrosities](#monstrosities) | 73 | 15 | [data/monsters/monstrosities.yaml](../data/monsters/monstrosities.yaml) |
 | [Ogres](#ogres) | 10 | 0 | [data/monsters/ogres.yaml](../data/monsters/ogres.yaml) |
-| [Oozes](#oozes) | 8 | 2 | [data/monsters/oozes.yaml](../data/monsters/oozes.yaml) |
+| [Oozes](#oozes) | 8 | 7 | [data/monsters/oozes.yaml](../data/monsters/oozes.yaml) |
 | [Orcs](#orcs) | 1 | 0 | [data/monsters/orcs.yaml](../data/monsters/orcs.yaml) |
-| [Plants](#plants) | 11 | 0 | [data/monsters/plants.yaml](../data/monsters/plants.yaml) |
+| [Plants](#plants) | 11 | 5 | [data/monsters/plants.yaml](../data/monsters/plants.yaml) |
 | [Raccoonfolk](#raccoonfolk) (proposed) | 1 | 0 | `data/monsters/raccoonfolk.yaml` |
 | [Ratfolk](#ratfolk) (proposed) | 12 | 0 | `data/monsters/ratfolk.yaml` |
 | [Sharks](#sharks) | 1 | 1 | [data/monsters/sharks.yaml](../data/monsters/sharks.yaml) |
-| [Spiders](#spiders) | 9 | 0 | [data/monsters/spiders.yaml](../data/monsters/spiders.yaml) |
+| [Spiders](#spiders) | 9 | 6 | [data/monsters/spiders.yaml](../data/monsters/spiders.yaml) |
 | [Trolls](#trolls) (proposed) | 2 | 0 | `data/monsters/trolls.yaml` |
 | [Undead](#undead) | 32 | 1 | [data/monsters/undead.yaml](../data/monsters/undead.yaml) |
 
@@ -441,14 +441,14 @@ The existing River Troll remains in Giants. Bilefen Troll is the proposed distin
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Adaptive Ooze | Adaptive Ooze | Adaptive oozes | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Water Pudding | Water Pudding | Aquatic oozes | Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Bloodfed Ooze | Bloodspawn Ooze | Blood oozes | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Adaptive Ooze | Adaptive Ooze | Adaptive oozes | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
+| Water Pudding | Water Pudding | Aquatic oozes | Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
+| Bloodfed Ooze | Bloodspawn Ooze | Blood oozes | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Broodforming Ooze | Biogenic Ooze | Broodforming oozes | Magic & artifice; Settlements & roads; Dungeons & lairs | [S7](#s7-more-monsters-of-ravnica) PDF 4 | **Added** — Full statblock |
 | Broodforming Ooze Bud | Biogenic Ooze (replicated offspring) | Broodforming oozes | Magic & artifice; Settlements & roads; Dungeons & lairs | [S7](#s7-more-monsters-of-ravnica) PDF 4 | **Added** — Defined variant |
-| Static Ooze | Static Ooze | Energized oozes | Magic & artifice; Elemental forces | [S4](#s4-forgotten-bestiary-volume-v) p. 37 | Full statblock |
+| Static Ooze | Static Ooze | Energized oozes | Magic & artifice; Elemental forces | [S4](#s4-forgotten-bestiary-volume-v) p. 37 | **Added** — Full statblock |
 | Prismatic Ooze | Prismatic Ooze | Prismatic oozes | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 41 | Full statblock |
-| Jelly Walker | Jelly Walker | Walking oozes | Dungeons & lairs | [S4](#s4-forgotten-bestiary-volume-v) p. 26 | Full statblock |
+| Jelly Walker | Jelly Walker | Walking oozes | Dungeons & lairs | [S4](#s4-forgotten-bestiary-volume-v) p. 26 | **Added** — Full statblock |
 
 ### Orcs
 
@@ -460,15 +460,15 @@ The existing River Troll remains in Giants. Bilefen Troll is the proposed distin
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Dragon-Mawed Thorn Plant | Dragontrap | Carnivorous plants | Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Dread Willow | Dread Willow | Carnivorous trees | Wilderness; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Fleshdrinker Tree | Fleshdrinker Tree | Carnivorous trees | Wilderness; Horror & hauntings | [S5](#s5-forgotten-bestiary-volume-iv) p. 24 | Full statblock |
+| Dragon-Mawed Thorn Plant | Dragontrap | Carnivorous plants | Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
+| Dread Willow | Dread Willow | Carnivorous trees | Wilderness; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
+| Fleshdrinker Tree | Fleshdrinker Tree | Carnivorous trees | Wilderness; Horror & hauntings | [S5](#s5-forgotten-bestiary-volume-iv) p. 24 | **Added** — Full statblock |
 | Corpse Bramble | Dark Growth | Contaminated plants | Horror & hauntings; Dungeons & lairs | [S8](#s8-horrors-of-drakkenheim) PDF 10 | Full statblock |
 | Corpse Bramble Shambler | Dark Growth Shambler | Contaminated plants | Horror & hauntings; Dungeons & lairs | [S8](#s8-horrors-of-drakkenheim) PDF 11 | Full statblock |
 | Crystal-Veined Hunting Tree | Octarine Tree | Contaminated plants | Horror & hauntings; Wilderness | [S8](#s8-horrors-of-drakkenheim) PDF 24 | Full statblock |
 | Spell-Reflecting Blossom | Hypnotic Eldritch Blossom | Contaminated plants | Horror & hauntings; Magic & artifice | [S8](#s8-horrors-of-drakkenheim) PDF 20 | Full statblock |
-| Forest Trapper | Forest Trapper | Forest ambushers | Wilderness | [S5](#s5-forgotten-bestiary-volume-iv) p. 25 | Full statblock |
-| Fungal Creeper | Fungal Creeper | Fungal predators | Wilderness; Dungeons & lairs | [S4](#s4-forgotten-bestiary-volume-v) p. 15 | Full statblock |
+| Forest Trapper | Forest Trapper | Forest ambushers | Wilderness | [S5](#s5-forgotten-bestiary-volume-iv) p. 25 | **Added** — Full statblock |
+| Fungal Creeper | Fungal Creeper | Fungal predators | Wilderness; Dungeons & lairs | [S4](#s4-forgotten-bestiary-volume-v) p. 15 | **Added** — Full statblock |
 | Lure-Stump Ambusher | Wolf-in-Sheep’s-Clothing | Luring ambush plants | Wilderness | [S2](#s2-five-weird-monsters-article) article heading: Wolf-in-Sheep’s-Clothing | Lore only |
 | Sewer Weed Ambusher | Sewer Thing | Sewer horrors | Waters & shores; Dungeons & lairs; Horror & hauntings | [S8](#s8-horrors-of-drakkenheim) PDF 28 | Full statblock |
 
@@ -507,12 +507,12 @@ The existing River Troll remains in Giants. Bilefen Troll is the proposed distin
 | --- | --- | --- | --- | --- | --- |
 | Colossal Siege Spider | Arachnarok | Colossal forest spiders | Wilderness; Dungeons & lairs | [S1](#s1-ionus-compendium) p. 5 | Full statblock |
 | Fire-Spitting Crab Spider | Cragspider | Fire-spitting swamp mutants | Waters & shores; Elemental forces; Fiends & cults | [S1](#s1-ionus-compendium) p. 12 | Full statblock |
-| Giant Black Widow Spider | Giant Spider, Black Widow | Giant spiders | Wilderness; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 26 | Full statblock |
-| Giant Brown Recluse Spider | Giant Spider, Brown Recluse | Giant spiders | Wilderness; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 27 | Full statblock |
-| Giant Goliath Spider | Giant Spider, Goliath | Giant spiders | Wilderness | [S5](#s5-forgotten-bestiary-volume-iv) p. 28 | Full statblock |
-| Giant Huntsman Spider | Giant Spider, Huntsman | Giant spiders | Wilderness | [S5](#s5-forgotten-bestiary-volume-iv) p. 29 | Full statblock |
-| Giant Trapdoor Spider | Giant Spider, Trapdoor | Giant spiders | Wilderness; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 30 | Full statblock |
-| Skull-Headed Crawler | Death Crawler | Horror arachnids | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Giant Black Widow Spider | Giant Spider, Black Widow | Giant spiders | Wilderness; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 26 | **Added** — Full statblock |
+| Giant Brown Recluse Spider | Giant Spider, Brown Recluse | Giant spiders | Wilderness; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 27 | **Added** — Full statblock |
+| Giant Goliath Spider | Giant Spider, Goliath | Giant spiders | Wilderness | [S5](#s5-forgotten-bestiary-volume-iv) p. 28 | **Added** — Full statblock |
+| Giant Huntsman Spider | Giant Spider, Huntsman | Giant spiders | Wilderness | [S5](#s5-forgotten-bestiary-volume-iv) p. 29 | **Added** — Full statblock |
+| Giant Trapdoor Spider | Giant Spider, Trapdoor | Giant spiders | Wilderness; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 30 | **Added** — Full statblock |
+| Skull-Headed Crawler | Death Crawler | Horror arachnids | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Purple Skullback Spider | Purple Skullback Spider | Ritual spiders | Wilderness; Fiends & cults | [S1](#s1-ionus-compendium) p. 4 | Lore only |
 
 ### Trolls

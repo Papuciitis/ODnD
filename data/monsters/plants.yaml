@@ -693,3 +693,297 @@ entries:
   damage_resistances: bludgeoning, piercing
   damage_immunities: poison
   condition_immunities: Charmed, Afraid, Terrified, Poisoned
+- name: Dragon-Mawed Thorn Plant
+  group: Carnivorous plants
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dragontrap
+  encounter_theme:
+  - Wilderness
+  meta: Large plant, unaligned
+  size: Large
+  type: plant
+  alignment: unaligned
+  cr: '9'
+  ac: '15'
+  hp: '161'
+  speed: 20 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '20'
+    dex: '10'
+    con: '17'
+    int: '2'
+    wis: '6'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: movement detection 90 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: STR +9, CON +7
+  damage_resistances: Bludgeoning, Piercing
+  damage_immunities: Poison
+  damage_vulnerabilities: Fire
+  condition_immunities: Blinded, Deafened, Poisoned
+  source_naming:
+    original_name: Dragontrap
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A rooted carnivore with toothed plant jaws and six thorn-covered vines.
+  traits:
+  - name: Tremorsense
+    description: |-
+      Detects movement within a 90-ft. radius.
+  - name: Rooted Defense
+    description: |-
+      While motionless, has advantage on Dexterity saves and checks.
+  - name: Chlorophyll Regeneration
+    description: |-
+      At the start of its turn, regains 10 HP if in sunlight and at least 1 HP remains. If it took fire damage since the start of its previous turn, it gains no HP from this trait this turn.
+  - name: Mouth and Vine Holds
+    description: |-
+      Its mouth holds one creature, with no size cap. Each of its six vines holds one Medium or smaller creature. An occupied appendage cannot attack a different target until released. Escape costs an action: DC 17 Strength or Dexterity check. Grappled and Snared from each hold end together when the hold ends, including release without an action, the plant becoming Incapacitated or separation beyond that appendage’s reach.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and two Thorn Vine attacks. It may replace one of these three attacks with Thorn Darts, subject to occupied appendages.
+  - name: Bite
+    description: |-
+      Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 22 (3d10 + 5) piercing damage. A creature is Grappled and Snared by the mouth, without an initial save.
+  - name: Thorn Vine
+    description: |-
+      Melee attack: +9 to hit, reach 15 ft., one target; Block DC 17. Unblocked strike: 13 (2d6 + 5) piercing damage. A Medium or smaller creature is Grappled and Snared by that vine, without an initial save.
+  - name: Thorn Darts
+    description: |-
+      Ranged attack: +9 to hit, range 30/120 ft., one target; Block DC 17. Unblocked strike: 13 (2d6 + 5) piercing damage.
+  - name: Spore Spray (Recharge 5–6)
+    description: |-
+      Creatures in a 30-ft. cone make a DC 15 Constitution save, taking 35 (10d6) poison damage on failure or half on success. A failure also causes Poisoned for 1 minute; repeat the save at the end of each affected turn, ending this poison on success. Current Poisoned applies to those recovery saves. No Block. Roll recharge at the start of its turn.
+  reactions:
+  - name: Spiked Retribution
+    description: |-
+      When a creature within 10 ft. lands a melee hit against it, even if the plant Blocks that hit, it may spend its reaction to make one Thorn Vine attack against that creature using an available vine. This is a normal blockable attack, with its normal unblocked-strike rider.
+- name: Dread Willow
+  group: Carnivorous trees
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dread Willow
+  encounter_theme:
+  - Wilderness
+  - Horror & hauntings
+  meta: Large plant, chaotic evil
+  size: Large
+  type: plant
+  alignment: chaotic evil
+  cr: '4'
+  ac: '17'
+  hp: '105'
+  speed: 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '20'
+    dex: '8'
+    con: '21'
+    int: '2'
+    wis: '6'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: tremorsense 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  damage_resistances: Bludgeoning, Piercing
+  damage_vulnerabilities: Fire
+  description: |-
+    A walking willow with grasping roots and a hidden biting mouth beneath its branches.
+  traits:
+  - name: False Appearance
+    description: |-
+      While motionless, is indistinguishable from an ordinary tree.
+  - name: Root Hold
+    description: |-
+      Can hold one creature with Entangling Roots. At the start of each of its turns, that creature can make a DC 16 Strength check without an action, ending the root hold on success. Snared from this hold also ends on release without an action, the willow becoming Incapacitated or separation beyond 30 ft. Occupied roots cannot attack another target.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Entangling Roots attack and one Bite attack, each against a target in its own reach. It may spend its normal bonus action on Reel between these attacks.
+  - name: Entangling Roots
+    description: |-
+      Melee attack: +5 to hit, reach 30 ft., one target; Block DC 13. Unblocked strike: no damage; the target makes a DC 16 Dexterity save or is Snared by the roots.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 10 (3d4 + 6) piercing damage.
+  - name: Dreadful Scream (Recharge 6)
+    description: |-
+      The scream is audible to 100 ft. Each other creature within 30 ft. makes a DC 16 Constitution save, taking 5d8 thunder damage and becoming Deafened for 1 minute on failure, or half damage with no deafening on success. A target need not hear it to suffer the blast. No Block. Roll recharge at the start of its turn; only a 6 restores it.
+  bonus_actions:
+  - name: Reel
+    description: |-
+      Pulls the creature held by Entangling Roots up to 30 ft. toward the willow, stopping at an obstacle or the nearest available space. This uses its bonus action and grants no free Bite.
+- name: Fungal Creeper
+  group: Fungal predators
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=15 / Fungal Creeper
+  encounter_theme:
+  - Wilderness
+  - Dungeons & lairs
+  meta: Small plant, unaligned
+  size: Small
+  type: plant
+  alignment: unaligned
+  cr: 1/2
+  ac: '12'
+  hp: '27'
+  speed: 20 ft., climb 10 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '10'
+    dex: '14'
+    con: '12'
+    int: '3'
+    wis: '10'
+    cha: '3'
+  proficiency_bonus: '+2'
+  senses: tremorsense 30 ft., passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +4
+  saving_throws: Dex +4
+  damage_resistances: bludgeoning; piercing from nonmagical weapons
+  condition_immunities: Poisoned
+  description: |-
+    A creeping fungus with grasping vines and a narrow blood-draining proboscis.
+  traits:
+  - name: Fungal Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks to hide in natural terrain, especially forests, caves and damp places.
+  - name: Spider Climb
+    description: |-
+      Climbs difficult surfaces, including upside down on ceilings, without an ability check.
+  - name: Attached Proboscis
+    description: |-
+      Can attach to one creature at a time. At the start of that creature’s turn it may make a DC 12 Strength check without an action to detach the proboscis; after a failed check it takes 1d4 piercing damage automatically. Attachment does not Grapple or Snare it or reduce its movement. It ends on release without an action, the creeper becoming Incapacitated or separation beyond 5 ft. No Block against the recurring damage.
+  actions:
+  - name: Vine Lash
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 7 (2d4 + 2) bludgeoning damage. A creature makes a DC 12 Strength save or is pulled 5 ft. toward the creeper, stopping at an obstacle or available space.
+  - name: Proboscis
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (1d4 + 2) piercing damage. A creature makes a DC 12 Dexterity save or the proboscis attaches. An occupied proboscis can attack only its captive until detached.
+  - name: Spore Burst (Recharge 5–6)
+    description: |-
+      Each other creature within 15 ft. takes 2d4 poison damage automatically and makes a DC 12 Constitution save or is Poisoned for 1 minute. The save does not reduce the initial damage. Repeat the save at the end of each affected turn, ending this poison on success; current Poisoned applies. No Block. Roll recharge at the start of the creeper’s turn.
+- name: Fleshdrinker Tree
+  group: Carnivorous trees
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=24 / Fleshdrinker Tree
+  encounter_theme:
+  - Wilderness
+  - Horror & hauntings
+  meta: Huge plant, unaligned
+  size: Huge
+  type: plant
+  alignment: unaligned
+  cr: '6'
+  ac: '16'
+  hp: '136'
+  speed: 10 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '23'
+    dex: '8'
+    con: '18'
+    int: '2'
+    wis: '14'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: tremorsense 90 ft., passive Perception 15
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +5, Stealth +2 (advantage in forested terrain)
+  saving_throws: Con +7, Wis +5
+  damage_resistances: bludgeoning, piercing
+  damage_vulnerabilities: fire
+  condition_immunities: Blinded, Deafened, Prone
+  description: |-
+    An immense hunting tree that draws prey through the soil with long roots and feeds through acidic sap.
+  traits:
+  - name: False Appearance
+    description: |-
+      While motionless, is indistinguishable from an ordinary tree.
+  - name: Grasping Roots
+    description: |-
+      Can hold up to three creatures with roots extending underground to 90 ft. It senses creatures walking on that ground. Root Grab supplies the actual grapple procedure; this trait grants no free grapple. Each captive repeats a DC 16 Strength save at the start of its turn, ending its hold on success. A hold also ends on release without an action, the tree becoming Incapacitated or separation beyond 90 ft.
+  - name: Root Pull and Acidic Sap
+    description: |-
+      At the start of the tree’s turn, first pull each Root Grab captive up to 20 ft. closer, stopping at an obstacle or available space. Then every Grappled creature within 10 ft. of its trunk takes 14 (4d6) acid damage automatically, including creatures grappled by someone else. No Block.
+  - name: Flesh Feeding
+    description: |-
+      When a creature dies within 5 ft. of its trunk, the tree absorbs the corpse and regains 15 (3d10) HP, up to its maximum, provided it has at least 1 HP. Each corpse can be absorbed only once; this destroys those remains and does not revive the tree.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Root Slam attacks against targets within 15 ft.
+  - name: Root Slam
+    description: |-
+      Melee attack: +9 to hit, reach 15 ft., one target; Block DC 17. Unblocked strike: 18 (2d10 + 6) bludgeoning damage. A creature makes a DC 16 Strength save or falls Prone.
+  - name: Root Grab (Recharge 5–6)
+    description: |-
+      One creature it can locate within 90 ft. makes a DC 16 Strength save or is Grappled by a root, subject to the three-captive limit. Roots can pass through the ground and around obstacles; direct sight is not required. This grants no Snared condition. No Block. Roll recharge at the start of its turn.
+- name: Forest Trapper
+  group: Forest ambushers
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=25 / Forest Trapper
+  encounter_theme:
+  - Wilderness
+  meta: Medium plant, neutral evil
+  size: Medium
+  type: plant
+  alignment: neutral evil
+  cr: 1/2
+  ac: '13'
+  hp: '27'
+  speed: 20 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '14'
+    dex: '12'
+    con: '12'
+    int: '5'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 30 ft. (blind beyond this radius), passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +5
+  damage_resistances: piercing and slashing from nonmagical attacks
+  condition_immunities: Blinded, Deafened, Prone
+  description: |-
+    A low mound of flowers and grass that conceals feeding folds beneath its vines.
+  traits:
+  - name: Ambush Camouflage
+    description: |-
+      While motionless, resembles a mound of grass and flowers; a DC 13 Wisdom (Perception) check detects it.
+  - name: Ground Sense
+    description: |-
+      Detects and pinpoints things moving on the same ground within 20 ft.; this is separate from its 30-ft. blindsight.
+  - name: Vine Hold
+    description: |-
+      Can hold one creature with Vine Lash. At the start of its turn the captive repeats a DC 12 Dexterity save without an action, ending the grapple on success. The hold also ends on release without an action, the trapper becoming Incapacitated or separation beyond 20 ft.
+  - name: Engulfed Prey
+    description: |-
+      Capacity is two Small or Tiny creatures, or one Medium or Large creature, with no mixed-size combination. A captive is Snared and moves with the trapper, but gains no added blindness, suffocation or total cover. At the start of the captive’s turn, first make a DC 12 Strength or Dexterity check without an action; success escapes Prone into an available space within 5 ft. and ends this engulfment and its earlier vine hold. If still engulfed after that check, it takes 7 (2d6) acid damage automatically, without Block. Engulfment ends when the trapper is Incapacitated; it can also release a captive without an action, placing it within 5 ft.
+  actions:
+  - name: Vine Lash
+    description: |-
+      Melee attack: +4 to hit, reach 20 ft., one target; Block DC 12. Unblocked strike: 6 (1d8 + 2) bludgeoning damage. A creature makes a DC 12 Dexterity save or is Grappled by the vine.
+  - name: Engulf
+    description: |-
+      One creature already held by Vine Lash within 5 ft., and fitting the remaining engulf capacity, makes a DC 12 Dexterity save. On failure it is engulfed and the outside vine becomes free; success has no effect and leaves that grapple unchanged. This save-only action cannot be Blocked.
+  bonus_actions:
+  - name: Reel
+    description: |-
+      Pulls its Vine Lash captive 5 ft. closer, stopping at an obstacle or available space. This uses its bonus action and grants no attack.

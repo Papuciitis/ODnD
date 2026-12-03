@@ -557,3 +557,310 @@ entries:
       A spiderling is frail, acts after your turn, has no check bonuses, and ignores difficult terrain.
   - name: Shared Space
     description: Two spiderlings can occupy one tile.
+- name: Skull-Headed Crawler
+  group: Horror arachnids
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Death Crawler
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Large monstrosity, chaotic evil
+  size: Large
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '2'
+  ac: '14'
+  hp: '33'
+  speed: 30 ft., climb 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '12'
+    int: '8'
+    wis: '11'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., tremorsense 60 ft., passive Perception 12
+  languages: Common, Infernal
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  source_naming:
+    original_name: Death Crawler
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A skull-faced arachnid that sweeps a numbing gaze over prey before striking with its legs.
+  traits:
+  - name: Spider Climb
+    description: |-
+      Climbs difficult surfaces, including upside down on ceilings, without an ability check.
+  - name: Ground Tremorsense
+    description: |-
+      Its leg nettles sense ground vibrations within 60 ft.; this sense cannot detect flying or incorporeal creatures.
+  - name: Paralytic Gaze
+    description: |-
+      Projects a 30-ft. cone. Declare its initial facing; at the start of its turn it may choose a new facing, which remains fixed until its next turn while the cone’s origin moves with it. A creature first exposed in the cone, including through the crawler’s movement or reorientation, makes a DC 14 Constitution save. On failure it is Paralyzed by this gaze; it makes no repeat saves while affected. This paralysis ends immediately when it leaves the cone, loses line of sight to the crawler, or the crawler becomes Incapacitated; check again at the start of the victim’s turn. A successful initial save grants immunity to this crawler’s gaze for the rest of the combat. A creature is tested at most once per turn and already affected creatures are not tested again. The crawler is immune to its own gaze. No Block.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Leg Nettles attack.
+  - name: Bite
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (2d6 + 4) piercing damage.
+  - name: Leg Nettles
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 7 (2d6 + 4) piercing damage. The target makes a DC 14 Constitution save, taking 3d4 poison plus 3d4 necrotic damage on failure or half of each on success. All damage belongs to this unblocked strike.
+- name: Giant Black Widow Spider
+  group: Giant spiders
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=26 / Giant Spider, Black Widow
+  encounter_theme:
+  - Wilderness
+  - Dungeons & lairs
+  meta: Medium beast, unaligned
+  size: Medium
+  type: beast
+  alignment: unaligned
+  cr: '2'
+  ac: '13'
+  hp: '45'
+  speed: 30 ft., climb 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '16'
+    int: '2'
+    wis: '12'
+    cha: '3'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., tremorsense 30 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +5, Perception +3
+  source_naming:
+    original_name: Giant Spider, Black Widow
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A broad-bodied spider that relies on webs and a disabling venomous bite.
+  traits:
+  - name: Spider Climb
+    description: |-
+      Climbs difficult surfaces, including upside down on ceilings, without an ability check.
+  - name: Web Sense
+    description: |-
+      While touching a web, knows the exact location of other creatures touching the same web.
+  - name: Web Walker
+    description: |-
+      Ignores movement restrictions caused by webbing.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) piercing damage. The target makes a DC 13 Constitution save. On failure it takes 10 (3d6) poison damage and is Poisoned for 1 minute; while Poisoned by this bite it is also Stunned. Repeat the Constitution save at the end of each affected turn, ending both effects on success. Success on the initial save causes no poison damage or condition. Current Poisoned applies to the recovery saves.
+- name: Giant Brown Recluse Spider
+  group: Giant spiders
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=27 / Giant Spider, Brown Recluse
+  encounter_theme:
+  - Wilderness
+  - Dungeons & lairs
+  meta: Medium beast, unaligned
+  size: Medium
+  type: beast
+  alignment: unaligned
+  cr: '2'
+  ac: '13'
+  hp: '33'
+  speed: 30 ft., climb 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '12'
+    int: '1'
+    wis: '10'
+    cha: '2'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., darkvision 60 ft., passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +5
+  source_naming:
+    original_name: Giant Spider, Brown Recluse
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A quiet hunting spider whose bite can leave a slowly worsening wound.
+  traits:
+  - name: Spider Climb
+    description: |-
+      Climbs difficult surfaces, including upside down on ceilings, without an ability check.
+  - name: Web Sense
+    description: |-
+      While touching a web, knows the exact location of other creatures touching the same web.
+  - name: Web Walker
+    description: |-
+      Ignores movement restrictions caused by webbing.
+  - name: Necrotic Wound
+    description: |-
+      A creature infected by this Bite loses 1d4 maximum HP each dawn, to a minimum of 1, with current HP capped accordingly. It cannot regain HP from nonmagical healing and has disadvantage on its own Medicine checks to treat this wound. At each dawn, after the loss, it may make one DC 13 Constitution check; three consecutive daily successes cure the infection, while a failed check resets the streak. Receiving a magical healing effect cures it even if no HP could be restored. Current Lesser restoration instead permits a retry of the initial DC 13 Constitution save to end the infection on success, following that spell’s own casting and yearly-target limits; it does not guarantee a cure. Multiple infections from this species do not stack or reset an existing success streak. Lost maximum HP returns after the next long rest following cure; restoring the maximum does not itself heal HP.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) piercing damage. The target makes a DC 13 Constitution save, taking 12 (3d6) poison damage and gaining Necrotic Wound on failure, or half that poison damage with no infection on success. This bite does not impose Poisoned.
+- name: Giant Goliath Spider
+  group: Giant spiders
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=28 / Giant Spider, Goliath
+  encounter_theme:
+  - Wilderness
+  meta: Huge beast, unaligned
+  size: Huge
+  type: beast
+  alignment: unaligned
+  cr: '3'
+  ac: '14'
+  hp: '85'
+  speed: 40 ft., climb 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '14'
+    int: '2'
+    wis: '12'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., darkvision 60 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +5
+  source_naming:
+    original_name: Giant Spider, Goliath
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    An immense spider with a painful venom that locks muscles and disrupts spellcasting gestures.
+  traits:
+  - name: Spider Climb
+    description: |-
+      Climbs difficult surfaces, including upside down on ceilings, without an ability check.
+  - name: Web Sense
+    description: |-
+      While touching a web, knows the exact location of other creatures touching the same web.
+  - name: Web Walker
+    description: |-
+      Ignores movement restrictions caused by webbing.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) piercing damage. The target makes a DC 14 Constitution save, taking 14 (4d6) poison damage on failure or half on success. Failure also causes Poisoned for 1 minute. While Poisoned by this bite, it takes 7 (2d6) poison damage automatically at the start of its turn, has disadvantage on melee/ranged attacks and Dexterity checks/saves, and cannot cast spells requiring somatic components. It repeats the Constitution save at the end of each affected turn, ending this entire venom effect on success; current Poisoned applies to these saves. Reapplication refreshes duration without stacking recurring damage. The recurring damage cannot be Blocked.
+- name: Giant Huntsman Spider
+  group: Giant spiders
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=29 / Giant Spider, Huntsman
+  encounter_theme:
+  - Wilderness
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '3'
+  ac: '14'
+  hp: '75'
+  speed: 50 ft., climb 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '16'
+    dex: '17'
+    con: '15'
+    int: '2'
+    wis: '12'
+    cha: '3'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 14
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +6, Perception +4
+  source_naming:
+    original_name: Giant Spider, Huntsman
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A fast, long-legged wall hunter that knocks prey down before biting.
+  traits:
+  - name: Spider Climb
+    description: |-
+      Climbs difficult surfaces, including upside down on ceilings, without an ability check.
+  - name: Wall Skirmisher
+    description: |-
+      Does not provoke opportunity attacks when it climbs out of a creature’s reach.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Leg Strike and one Bite attack.
+  - name: Leg Strike
+    description: |-
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 9 (2d6 + 2) bludgeoning damage. A creature makes a DC 13 Strength save or falls Prone.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 11 (2d8 + 2) piercing plus 7 (2d6) poison damage. The target makes a DC 13 Constitution save or is Poisoned for 1 minute; while Poisoned by this bite it also has disadvantage on Dexterity checks and saves. Repeat the Constitution save at the end of each affected turn, ending this venom effect on success. The initial poison damage does not depend on the save. Current Poisoned applies to recovery saves.
+  bonus_actions:
+  - name: Blinding Speed
+    description: |-
+      Takes Dash or Disengage, using its one bonus action.
+  - name: Sudden Pounce (Recharge 5–6)
+    description: |-
+      Jumps up to 20 ft. in a straight line toward a visible creature, spending that distance from its remaining movement and stopping at obstacles or a legal landing space. It may make one Leg Strike against that creature if within the attack’s 10-ft. reach; this is a normal blockable attack. An unblocked strike also gives the target disadvantage on its next attack before the end of its next turn. This uses the same bonus action as Blinding Speed. Roll recharge at the start of its turn.
+- name: Giant Trapdoor Spider
+  group: Giant spiders
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=30 / Giant Spider, Trapdoor
+  encounter_theme:
+  - Wilderness
+  - Dungeons & lairs
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '2'
+  ac: '14'
+  hp: '60'
+  speed: 20 ft., burrow 10 ft., climb 20 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '15'
+    dex: '14'
+    con: '12'
+    int: '2'
+    wis: '12'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: tremorsense 30 ft., darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +4, Perception +3
+  source_naming:
+    original_name: Giant Spider, Trapdoor
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A burrowing spider that waits beneath a disguised entrance and drags passing prey into its lair.
+  traits:
+  - name: Spider Climb
+    description: |-
+      Climbs difficult surfaces, including upside down on ceilings, without an ability check.
+  - name: Camouflaged Lair
+    description: |-
+      A DC 15 Wisdom (Perception) check notices the disguised trapdoor. The spider has advantage on Dexterity (Stealth) checks while inside its burrow.
+  - name: Ground Tremorsense
+    description: |-
+      Detects vibrations through surfaces within 30 ft.
+  - name: Trapdoor Ambush
+    description: |-
+      If hidden in its burrow and it surprises a creature, it can act in the surprise round by spending its action on one Bite against that creature, with advantage. This grants no extra action beyond that surprise-round action. After an unblocked strike, a Large or smaller target makes a DC 13 Dexterity save or is Grappled and pulled up to 5 ft. into an available burrow space within 5 ft. of the spider that can fit it; if no such space exists it remains Grappled outside instead. It can hold one creature this way. Escape costs an action: DC 13 Strength or Dexterity check. The hold ends on release without an action, the spider becoming Incapacitated or separation beyond 5 ft. While the ambushed victim and spider both remain inside that burrow, the spider has advantage on attacks against that victim, even after the grapple ends.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 9 (2d6 + 2) piercing plus 7 (2d6) poison damage. The target makes a DC 12 Constitution save or is Poisoned for 1 minute; all its movement speeds are halved while Poisoned by this bite. Repeat the save at the end of each affected turn, ending this venom effect on success. The initial poison damage does not depend on the save. Current Poisoned applies to recovery saves.

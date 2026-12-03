@@ -1,0 +1,2068 @@
+{
+  "batch": {
+    "id": "2026-12-03-webs-spores-slime",
+    "label": "Webs, spores and living slime",
+    "order": 6
+  },
+  "sources": [
+    {
+      "id": "forgotten-bestiary-1",
+      "title": "Forgotten Bestiary",
+      "url": "https://www.scribd.com/document/963637010/Forgotten-Bestiary"
+    },
+    {
+      "id": "forgotten-bestiary-5",
+      "title": "Forgotten Bestiary Volume V",
+      "url": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5"
+    },
+    {
+      "id": "forgotten-bestiary-4",
+      "title": "Forgotten Bestiary Volume IV",
+      "url": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "Dragon-Mawed Thorn Plant",
+      "source_name": "Dragontrap",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          979,
+          1013
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "source_type": "Large plant, Unaligned",
+      "size": "Large",
+      "type": "plant",
+      "alignment": "Unaligned",
+      "ac": 15,
+      "ac_qualifier": "natural armor",
+      "hp": 161,
+      "hp_expression": "17d10 + 45",
+      "speed": "20 ft",
+      "scores": [
+        20,
+        10,
+        17,
+        2,
+        6,
+        6
+      ],
+      "printed_ability_modifiers": [
+        "+5",
+        "+0",
+        "+3",
+        "-4",
+        "-2",
+        "-2"
+      ],
+      "cr": "9",
+      "xp": 5000,
+      "proficiency_bonus": 2,
+      "saving_throws": [
+        "STR +9",
+        "CON +7"
+      ],
+      "skills": [],
+      "senses": "Passive Perception 11",
+      "languages": "- -",
+      "damage_resistances": [
+        "Bludgeoning",
+        "Piercing"
+      ],
+      "damage_immunities": [
+        "Poison"
+      ],
+      "condition_immunities": [
+        "Blinded",
+        "Deafened",
+        "Poisoned"
+      ],
+      "damage_vulnerabilities": [
+        "Fire"
+      ],
+      "ability_and_action_facts": [
+        {
+          "kind": "trait",
+          "name": "Tremorsense",
+          "source_line_ranges": [
+            [
+              979,
+              980
+            ]
+          ],
+          "text": "The Dragontrap can detect movement within a 90 foot radius. The source prints this as a separate trait, not in the Senses entry."
+        },
+        {
+          "kind": "trait",
+          "name": "Rooted Defense",
+          "source_line_ranges": [
+            [
+              1005,
+              1006
+            ]
+          ],
+          "text": "While the dragontrap remains motionless, it has advantage on Dexterity saving throws and checks."
+        },
+        {
+          "kind": "trait",
+          "name": "Chlorophyll Regeneration",
+          "source_line_ranges": [
+            [
+              1008,
+              1011
+            ]
+          ],
+          "text": "While in sunlight, the dragontrap regains 10 hit points at the start of its turn. If it takes fire damage, this trait does not function at the start of the dragontrap's next turn."
+        },
+        {
+          "kind": "action",
+          "name": "Multiattack",
+          "source_line_ranges": [
+            [
+              984,
+              986
+            ]
+          ],
+          "text": "Makes three attacks: one with its bite and two with its vines. It may substitute one of these attacks with a thorn dart."
+        },
+        {
+          "kind": "action",
+          "name": "Bite",
+          "source_line_ranges": [
+            [
+              988,
+              992
+            ]
+          ],
+          "text": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 5) piercing damage. If the target is a creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the dragontrap cannot bite another target. No target size limit is printed."
+        },
+        {
+          "kind": "action",
+          "name": "Thorn Vine",
+          "source_line_ranges": [
+            [
+              993,
+              998
+            ]
+          ],
+          "text": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 13 (2d6 + 5) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 17) and restrained until the grapple ends. The dragontrap has six vines, each of which can grapple one target."
+        },
+        {
+          "kind": "action",
+          "name": "Spore Spray",
+          "source_line_ranges": [
+            [
+              999,
+              1006
+            ]
+          ],
+          "text": "Recharge 5-6. Exhales toxic spores in a 30-foot cone. Each creature in the area makes a DC 15 Constitution saving throw, taking 35 (10d6) poison damage on failure or half as much on success. A creature that fails is also poisoned for 1 minute. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on success."
+        },
+        {
+          "kind": "action",
+          "name": "Thorn Darts",
+          "source_line_ranges": [
+            [
+              1007,
+              1008
+            ]
+          ],
+          "text": "Ranged Weapon Attack: +9 to hit, range 30 ft/120 ft, one target. Hit: 13 (2d6 + 5) piercing damage."
+        },
+        {
+          "kind": "reaction",
+          "name": "Spiked Retribution",
+          "source_line_ranges": [
+            [
+              1011,
+              1013
+            ]
+          ],
+          "text": "When a creature within 10 feet of the dragontrap hits it with a melee attack, the dragontrap can use its reaction to make a vine attack against that creature."
+        }
+      ]
+    },
+    {
+      "name": "Dread Willow",
+      "source_name": "Dread Willow",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          1037,
+          1061
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "source_type": "Large plant, Chaotic Evil",
+      "size": "Large",
+      "type": "plant",
+      "alignment": "Chaotic Evil",
+      "ac": 17,
+      "ac_qualifier": "natural armor",
+      "hp": 105,
+      "hp_expression": "8d10 + 60",
+      "speed": "30 ft",
+      "scores": [
+        20,
+        8,
+        21,
+        2,
+        6,
+        6
+      ],
+      "printed_ability_modifiers": [
+        "+5",
+        "-1",
+        "+5",
+        "-4",
+        "-2",
+        "-2"
+      ],
+      "cr": "4",
+      "xp": 1100,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "skills": [],
+      "senses": "Tremorsense.* 60’, Passive Perception 13",
+      "languages": "–",
+      "damage_resistances": [
+        "Bludgeoning",
+        "Piercing"
+      ],
+      "damage_immunities": [],
+      "condition_immunities": [],
+      "damage_vulnerabilities": [
+        "Fire"
+      ],
+      "ability_and_action_facts": [
+        {
+          "kind": "trait",
+          "name": "False Appearance",
+          "source_line_ranges": [
+            [
+              1059,
+              1060
+            ]
+          ],
+          "text": "While the dread willow remains motionless, it is indistinguishable from a normal tree."
+        },
+        {
+          "kind": "action",
+          "name": "Multiattack",
+          "source_line_ranges": [
+            [
+              1038,
+              1039
+            ]
+          ],
+          "text": "Source wording is 'The dread willow two makes attacks; one with its branches and one with its bite.' It specifies two attacks, naming branches and bite."
+        },
+        {
+          "kind": "action",
+          "name": "Entangling Roots",
+          "source_line_ranges": [
+            [
+              1041,
+              1047
+            ]
+          ],
+          "text": "Melee Weapon Attack: +5 to hit, reach 30’. The target must make a successful DC 16 Dexterity saving throw or become restrained. The restrained creature can then be dragged to the mouth to be bitten. The victim can make a Strength check at the beginning of each of its turns to escape. No damage, target count, Strength escape-check DC, or size limit is printed for this action."
+        },
+        {
+          "kind": "action",
+          "name": "Bite",
+          "source_line_ranges": [
+            [
+              1048,
+              1049
+            ]
+          ],
+          "text": "Melee Weapon Attack: +5 to hit, reach 5’, one target. Hit: 10 (3d4+6) piercing damage."
+        },
+        {
+          "kind": "action",
+          "name": "Dreadful Scream",
+          "source_line_ranges": [
+            [
+              1051,
+              1057
+            ]
+          ],
+          "text": "Recharge (6). Lets loose a scream that can be heard out to 100’. All creatures within a 30’ radius make a DC 16 Constitution saving throw. Failure causes 5d8 thunder damage and deafened. Success halves the damage and avoids deafening. No fixed damage amount or duration of deafened is printed."
+        },
+        {
+          "kind": "bonus_action",
+          "name": "Reel",
+          "source_line_ranges": [
+            [
+              1058,
+              1061
+            ]
+          ],
+          "text": "If a creature is caught in the roots, the Dread Willow can use a bonus action to pull the victim up to 30’ towards itself."
+        }
+      ]
+    },
+    {
+      "name": "Fungal Creeper",
+      "source_name": "Fungal Creeper",
+      "source_location": {
+        "page": 15,
+        "line_range": [
+          620,
+          647
+        ],
+        "page_basis": "printed source page"
+      },
+      "source_type": "Small plant, unaligned",
+      "size": "Small",
+      "type": "plant",
+      "alignment": "unaligned",
+      "ac": 12,
+      "ac_qualifier": "natural armor",
+      "hp": 27,
+      "hp_expression": "6d6 + 6",
+      "speed": "20 ft., climb 10 ft.",
+      "scores": [
+        10,
+        14,
+        12,
+        3,
+        10,
+        3
+      ],
+      "printed_ability_modifiers": [
+        "+0",
+        "+2",
+        "+1",
+        "−4",
+        "+0",
+        "−4"
+      ],
+      "cr": "½",
+      "xp": 100,
+      "proficiency_bonus": 2,
+      "saving_throws": [
+        "Dex +4"
+      ],
+      "skills": [
+        "Stealth +4"
+      ],
+      "senses": "tremorsense 30 ft., passive Perception 10",
+      "languages": "—",
+      "damage_resistances": [
+        "bludgeoning; piercing from nonmagical weapons"
+      ],
+      "damage_immunities": [],
+      "condition_immunities": [
+        "poisoned"
+      ],
+      "damage_vulnerabilities": [],
+      "ability_and_action_facts": [
+        {
+          "kind": "trait",
+          "name": "Fungal Camouflage",
+          "source_line_ranges": [
+            [
+              620,
+              623
+            ]
+          ],
+          "text": "Has advantage on Dexterity (Stealth) checks made to hide in natural terrain, especially forests, caves, or damp environments. The opening clause is at line 620, before the creature heading."
+        },
+        {
+          "kind": "trait",
+          "name": "Climbing",
+          "source_line_ranges": [
+            [
+              624,
+              626
+            ]
+          ],
+          "text": "Can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+        },
+        {
+          "kind": "action",
+          "name": "Vine Lash",
+          "source_line_ranges": [
+            [
+              629,
+              632
+            ]
+          ],
+          "text": "Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage. If the target is a creature, it must succeed on a DC 12 Strength saving throw or be pulled 5 feet closer to the fungal creeper."
+        },
+        {
+          "kind": "action",
+          "name": "Proboscis",
+          "source_line_ranges": [
+            [
+              633,
+              640
+            ]
+          ],
+          "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (1d4 + 2) piercing damage. If the target is a creature, it makes a DC 12 Dexterity saving throw. On failure, the proboscis attaches to the creature and deals 1d4 piercing damage each turn as the creeper drains blood. The target can make a DC 12 Strength check at the beginning of its turn to break free."
+        },
+        {
+          "kind": "action",
+          "name": "Spore Burst",
+          "source_line_ranges": [
+            [
+              642,
+              647
+            ]
+          ],
+          "text": "Recharge 5-6. Releases a cloud of spores. Each creature in a 15-foot radius suffers 2d4 poison damage and makes a DC 12 Constitution saving throw or is poisoned for 1 minute. A poisoned creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on success. No fixed poison damage or save-based damage reduction is printed."
+        }
+      ]
+    },
+    {
+      "name": "Fleshdrinker Tree",
+      "source_name": "Fleshdrinker Tree",
+      "source_location": {
+        "page": 24,
+        "line_range": [
+          1102,
+          1127
+        ],
+        "page_basis": "printed source page"
+      },
+      "source_type": "Huge Plant, Unaligned",
+      "size": "Huge",
+      "type": "Plant",
+      "alignment": "Unaligned",
+      "ac": 16,
+      "ac_qualifier": "natural armor",
+      "hp": 136,
+      "hp_expression": "13d12 + 52",
+      "speed": "10 ft.",
+      "scores": [
+        23,
+        8,
+        18,
+        2,
+        14,
+        5
+      ],
+      "printed_ability_modifiers": [
+        "+6",
+        "-1",
+        "+4",
+        "-4",
+        "+2",
+        "-3"
+      ],
+      "cr": "6",
+      "xp": 2300,
+      "proficiency_bonus": 2,
+      "saving_throws": [
+        "Con +7",
+        "Wis +5"
+      ],
+      "skills": [
+        "Perception +5",
+        "Stealth +2 (advantage in forested terrain)"
+      ],
+      "senses": "tremorsense 90 ft., passive Perception 15",
+      "languages": "—",
+      "damage_resistances": [
+        "bludgeoning",
+        "piercing"
+      ],
+      "damage_immunities": [],
+      "condition_immunities": [
+        "blinded",
+        "deafened",
+        "prone"
+      ],
+      "damage_vulnerabilities": [
+        "fire"
+      ],
+      "ability_and_action_facts": [
+        {
+          "kind": "trait",
+          "name": "False Appearance",
+          "source_line_ranges": [
+            [
+              1122,
+              1123
+            ]
+          ],
+          "text": "While motionless, the Fleshdrinker Tree is indistinguishable from an ordinary tree."
+        },
+        {
+          "kind": "trait",
+          "name": "Grasping Roots",
+          "source_line_ranges": [
+            [
+              1125,
+              1126
+            ],
+            [
+              1102,
+              1103
+            ]
+          ],
+          "text": "Can have up to three targets grappled by its roots at a time. The roots extend underground up to 90 feet. These roots can sense creatures walking on the ground and erupt to grapple. The final two sentences continue above the right-column Acidic Sap trait, at lines 1102-1103."
+        },
+        {
+          "kind": "trait",
+          "name": "Acidic Sap",
+          "source_line_ranges": [
+            [
+              1105,
+              1108
+            ]
+          ],
+          "text": "Once a target is within 10 feet of the trunk, the tree begins dripping acidic sap from above. At the start of each of the tree's turns, any grappled creature within 10 feet of the trunk takes 14 (4d6) acid damage."
+        },
+        {
+          "kind": "trait",
+          "name": "Flesh Feeding",
+          "source_line_ranges": [
+            [
+              1109,
+              1111
+            ]
+          ],
+          "text": "When a creature dies within 5 feet of the trunk, its body is quickly dissolved and absorbed. The tree regains 15 (3d10) hit points."
+        },
+        {
+          "kind": "action",
+          "name": "Multiattack",
+          "source_line_ranges": [
+            [
+              1114,
+              1115
+            ]
+          ],
+          "text": "Makes two Root Slam attacks against targets within 15 feet."
+        },
+        {
+          "kind": "action",
+          "name": "Root Slam",
+          "source_line_ranges": [
+            [
+              1117,
+              1120
+            ]
+          ],
+          "text": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 18 (2d10 + 6) bludgeoning damage, and the target must succeed on a DC 16 Strength saving throw or be knocked prone."
+        },
+        {
+          "kind": "action",
+          "name": "Root Grab",
+          "source_line_ranges": [
+            [
+              1121,
+              1127
+            ]
+          ],
+          "text": "Recharge 5-6 (printed 'Recharge 5–6.'). One creature within 90 feet must succeed on a DC 16 Strength saving throw or be grappled. While grappled, it is pulled 20 feet closer to the trunk at the start of each of the tree's turns. The victim can repeat the save at the beginning of each of its turns, ending the effect on success. The roots can pass through the ground and around obstacles. No attack roll is printed."
+        }
+      ]
+    },
+    {
+      "name": "Forest Trapper",
+      "source_name": "Forest Trapper",
+      "source_location": {
+        "page": 25,
+        "line_range": [
+          1145,
+          1169
+        ],
+        "page_basis": "printed source page"
+      },
+      "source_type": "Medium plant, neutral evil",
+      "size": "Medium",
+      "type": "plant",
+      "alignment": "neutral evil",
+      "ac": 13,
+      "ac_qualifier": "natural armor",
+      "hp": 27,
+      "hp_expression": "5d8 + 5",
+      "speed": "20 ft.",
+      "scores": [
+        14,
+        12,
+        12,
+        5,
+        12,
+        6
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "+1",
+        "+1",
+        "-3",
+        "+1",
+        "-2"
+      ],
+      "cr": "1/2",
+      "xp": 100,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "skills": [
+        "Stealth +5"
+      ],
+      "senses": "blindsight 30 ft. (blind beyond this radius), passive Perception 11",
+      "languages": "—",
+      "damage_resistances": [
+        "piercing and slashing from nonmagical attacks"
+      ],
+      "damage_immunities": [],
+      "condition_immunities": [
+        "blinded",
+        "deafened",
+        "prone"
+      ],
+      "damage_vulnerabilities": [],
+      "ability_and_action_facts": [
+        {
+          "kind": "trait",
+          "name": "Ambush Camouflage",
+          "source_line_ranges": [
+            [
+              1167,
+              1169
+            ],
+            [
+              1145,
+              1146
+            ]
+          ],
+          "text": "Is indistinguishable from a mound of grass and flowers while motionless. Creatures must succeed on a DC 13 Wisdom (Perception) check to detect it. The detection-check sentence continues before the heading at lines 1145-1146."
+        },
+        {
+          "kind": "trait",
+          "name": "Tremorsense",
+          "source_line_ranges": [
+            [
+              1148,
+              1150
+            ]
+          ],
+          "text": "Can detect and pinpoint the location of anything that moves on the ground within 20 feet, as long as it is in contact with the same ground. This trait is separate from the Senses entry's 30-foot blindsight."
+        },
+        {
+          "kind": "action",
+          "name": "Vine Lash",
+          "source_line_ranges": [
+            [
+              1153,
+              1159
+            ]
+          ],
+          "text": "Melee Weapon Attack: +4 to hit, reach 20 ft., one target. Hit: 6 (1d8 + 2) bludgeoning damage, and the target must succeed on a DC 12 Dexterity saving throw or become grappled. A grappled creature can repeat the save at the beginning of its turn to attempt to escape."
+        },
+        {
+          "kind": "bonus_action",
+          "name": "Vine Lash pull rider (unnamed)",
+          "source_line_ranges": [
+            [
+              1156,
+              1158
+            ]
+          ],
+          "text": "The Forest Trapper can use a bonus action during its turn to pull a grappled creature 5 feet closer to itself. This is printed within Vine Lash rather than under a separate Bonus Actions heading."
+        },
+        {
+          "kind": "action",
+          "name": "Engulf",
+          "source_line_ranges": [
+            [
+              1160,
+              1168
+            ]
+          ],
+          "text": "If the Forest Trapper has grappled a creature, that creature must succeed on a DC 12 Dexterity saving throw or be engulfed (printed '*engulfed'). While engulfed, the creature takes 7 (2d6) acid damage at the start of the creature's turns. An engulfed creature can attempt to escape with a DC 12 Strength or Dexterity check at the beginning of its turn. The trapper can have up to two small-sized creatures, or one medium or large-sized creature engulfed at any given time."
+        }
+      ]
+    },
+    {
+      "name": "Adaptive Ooze",
+      "source_name": "Adaptive Ooze",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          191,
+          221
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Medium",
+      "type": "ooze",
+      "alignment": "unaligned",
+      "ac": 7,
+      "ac_qualifier": "Natural Armor",
+      "hp": 90,
+      "hp_expression": "12d8 + 48",
+      "speed": "20 ft., climb 20 ft..",
+      "scores": [
+        15,
+        5,
+        16,
+        6,
+        5,
+        1
+      ],
+      "printed_ability_modifiers": [
+        "+3",
+        "-3",
+        "+3",
+        "-2",
+        "-3",
+        "-5"
+      ],
+      "cr": "6",
+      "xp": 2300,
+      "proficiency_bonus": null,
+      "saving_throws": [],
+      "skills": [],
+      "senses": [
+        "Blindsight 60 ft. (Blind beyond this radius)",
+        "Passive Perception 7"
+      ],
+      "languages": "–",
+      "damage_resistances": [],
+      "damage_immunities": [
+        "Bludgeoning, Piercing, and Slashing from Nonmagical Attacks"
+      ],
+      "condition_immunities": [
+        "Blinded",
+        "Charmed",
+        "Deafened",
+        "Exhaustion",
+        "Frightened",
+        "Prone"
+      ],
+      "damage_vulnerabilities": [],
+      "ability_and_action_facts": [
+        {
+          "name": "Amorphous",
+          "kind": "trait",
+          "source_lines": [
+            217,
+            218
+          ],
+          "text": "The copycat ooze can move through a space as narrow as 1 inch wide without squeezing. The source calls this creature the 'copycat ooze' here."
+        },
+        {
+          "name": "Adaptability",
+          "kind": "trait using reaction",
+          "source_lines": [
+            [
+              220,
+              221
+            ],
+            [
+              191,
+              196
+            ]
+          ],
+          "text": "When the Adaptive Ooze makes physical contact with a creature, it can use its reaction to mimic that creature's physical form, natural attacks, and defenses. It gains the creature's AC, attack bonuses, and 'defense and damage types' for 1 minute or until it switches forms. It cannot mimic special abilities such as spellcasting or breath weapons. The conclusion of this trait is the leading right-column continuation at lines 191–196."
+        },
+        {
+          "name": "Engulf",
+          "kind": "trait / Pseudopod hit rider",
+          "source_lines": [
+            198,
+            208
+          ],
+          "text": "The ooze can attempt to engulf a Medium or smaller creature it has successfully hit with Pseudopod. The target must succeed on a DC 15 Strength saving throw or be engulfed. An engulfed creature is restrained, cannot breathe, and takes 14 (4d6) acid damage at the start of each of the ooze's turns. It moves with the ooze. At the end of each of its turns it can make a DC 15 Strength check, freeing itself on a success. No capacity is stated."
+        },
+        {
+          "name": "Corrosive Form",
+          "kind": "trait",
+          "source_lines": [
+            210,
+            215
+          ],
+          "text": "Any nonmagical weapon made of metal or wood that hits the ooze corrodes. After dealing damage, it takes a permanent cumulative −1 penalty to damage rolls; at −5 the weapon is destroyed. Nonmagical ammunition that hits the ooze is destroyed after dealing damage."
+        },
+        {
+          "name": "Pseudopod",
+          "kind": "action",
+          "source_lines": [
+            218,
+            220
+          ],
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 13,
+              "dice": "2d8 + 4",
+              "type": "bludgeoning"
+            },
+            {
+              "fixed": 7,
+              "dice": "2d6",
+              "type": "acid"
+            }
+          ],
+          "text": "On a hit, deals 13 (2d8 + 4) bludgeoning damage plus 7 (2d6) acid damage; see Engulf for its optional hit rider."
+        }
+      ]
+    },
+    {
+      "name": "Bloodfed Ooze",
+      "source_name": "Bloodspawn Ooze",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          478,
+          503
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "ooze",
+      "alignment": "unaligned",
+      "ac": 7,
+      "ac_qualifier": "Natural armor",
+      "hp": 55,
+      "hp_expression": "5d10 + 30",
+      "speed": "20 feet, climb 20 feet",
+      "scores": [
+        15,
+        5,
+        16,
+        1,
+        5,
+        1
+      ],
+      "printed_ability_modifiers": [
+        "+3",
+        "-3",
+        "+3",
+        "-5",
+        "-3",
+        "-5"
+      ],
+      "cr": "4",
+      "xp": 1100,
+      "proficiency_bonus": null,
+      "saving_throws": [],
+      "skills": [],
+      "senses": [
+        "Blindsight 60’ (blind beyond this radius)",
+        "Passive Perception 8"
+      ],
+      "languages": "–",
+      "damage_resistances": [
+        "Bludgeoning, Slashing, Piercing from non-magical attacks"
+      ],
+      "damage_immunities": [],
+      "condition_immunities": [],
+      "damage_vulnerabilities": [],
+      "ability_and_action_facts": [
+        {
+          "name": "Amorphous",
+          "kind": "trait",
+          "source_lines": [
+            499,
+            500
+          ],
+          "text": "Can move through a space as narrow as 1 inch wide without squeezing."
+        },
+        {
+          "name": "False Appearance",
+          "kind": "trait",
+          "source_lines": [
+            501,
+            503
+          ],
+          "text": "While motionless it is indistinguishable from a pool of blood, bones, and any possessions of its former victims."
+        },
+        {
+          "name": "Regenerate",
+          "kind": "trait",
+          "source_lines": [
+            478,
+            491
+          ],
+          "text": "Each time the blood ooze deals damage, it adds that damage to its current HP. If the increase makes its current HP exceed its maximum, it splits into two different oozes, each with half the original ooze's current HP and with the original's maximum HP. The new oozes are one size smaller than the original until reaching their HP maximum, at which point they become Large. The source's example states an ooze is 'at 42 max hit points', inflicts 18 damage and splits into two oozes with 21 current HP each and 42 maximum HP each. Preserve the example as a contradictory example rather than replacing the general rule with it."
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            494,
+            495
+          ],
+          "text": "Can make up to four attacks per round with its pseudopods."
+        },
+        {
+          "name": "Pseudopods",
+          "kind": "action",
+          "source_lines": [
+            497,
+            503
+          ],
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 3,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 10,
+              "dice": "3d6 + 1",
+              "type": "necrotic"
+            }
+          ],
+          "text": "Hit: 10 (3d6 + 1) necrotic damage. On a hit, target must succeed on a DC 15 Dexterity saving throw or the ooze engulfs and restrains it, dealing 3d6 necrotic damage at the end of each of its turns. The target may attempt another saving throw at the beginning of each of its turns to escape. No size limit or engulf capacity is printed; no inability to breathe is printed. The pronoun in the ongoing-damage timing ('its turns') is ambiguous."
+        }
+      ]
+    },
+    {
+      "name": "Water Pudding",
+      "source_name": "Water Pudding",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          2766,
+          2795
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "ooze",
+      "alignment": "unaligned",
+      "ac": 8,
+      "ac_qualifier": null,
+      "hp": 45,
+      "hp_expression": "6d10 + 12",
+      "speed": "20 ft., swim 40 ft.",
+      "scores": [
+        16,
+        15,
+        15,
+        1,
+        6,
+        1
+      ],
+      "printed_ability_modifiers": [
+        "+3",
+        "+2",
+        "+2",
+        "-5",
+        "-2",
+        "-5"
+      ],
+      "cr": "3",
+      "xp": 700,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "skills": [],
+      "senses": [
+        "Blindsight 60 ft. (blind beyond this radius)",
+        "Passive Perception 8"
+      ],
+      "languages": "–",
+      "damage_resistances": [
+        "Acid"
+      ],
+      "damage_immunities": [
+        "Fire",
+        "poison"
+      ],
+      "condition_immunities": [
+        "Blinded",
+        "Charmed",
+        "Deafened",
+        "Exhaustion",
+        "Frightened",
+        "Prone"
+      ],
+      "damage_vulnerabilities": [],
+      "ability_and_action_facts": [
+        {
+          "name": "Camouflage",
+          "kind": "trait",
+          "source_lines": [
+            2790,
+            2792
+          ],
+          "text": "Can change color to perfectly blend with the color of the water it currently inhabits, giving advantage on Stealth checks. No numeric Stealth skill bonus is printed."
+        },
+        {
+          "name": "Aquatic",
+          "kind": "trait",
+          "source_lines": [
+            2794,
+            2794
+          ],
+          "text": "Can breathe underwater."
+        },
+        {
+          "name": "Amorphous",
+          "kind": "trait",
+          "source_lines": [
+            2766,
+            2767
+          ],
+          "text": "Can move through a space as narrow as 1 inch wide without squeezing."
+        },
+        {
+          "name": "Water Form",
+          "kind": "trait",
+          "source_lines": [
+            2769,
+            2771
+          ],
+          "text": "Can enter a hostile creature's space and stop there. Can move through a space as narrow as 1 inch wide without squeezing."
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            2774,
+            2775
+          ],
+          "text": "Can attack with up to three pseudopods."
+        },
+        {
+          "name": "Pseudopod",
+          "kind": "action",
+          "source_lines": [
+            2777,
+            2782
+          ],
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 5,
+          "reach_ft": 10,
+          "targets": "one creature",
+          "damage": [
+            {
+              "fixed": 10,
+              "dice": "2d6 + 3",
+              "type": null
+            }
+          ],
+          "text": "Hit: 10 (2d6 + 3), with no damage type printed. If the target is a creature it must succeed on a DC 13 Strength saving throw or be grappled (escape DC 13). While grappled it is restrained, and the water pudding cannot use its pseudopod on another target."
+        },
+        {
+          "name": "Dehydrate",
+          "kind": "action-section feature triggered by entering a creature's space",
+          "source_lines": [
+            2784,
+            2795
+          ],
+          "text": "Whenever the pudding enters a creature's space, that creature must make a DC 13 Dexterity saving throw or be engulfed. An engulfed creature is blinded, restrained, and cannot breathe or speak. If engulfed at the beginning of the pudding's turn it takes 4d6 necrotic damage and must make a DC 15 Constitution saving throw (printed 'Constution') or have its maximum HP reduced by an amount equal to the damage taken. The creature may repeat the Dexterity saving throw at the beginning of its turn to escape. No fixed damage value, size limit, or engulf capacity is printed."
+        }
+      ]
+    },
+    {
+      "name": "Jelly Walker",
+      "source_name": "Jelly Walker",
+      "source_location": {
+        "page": 26,
+        "line_range": [
+          1124,
+          1155
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Medium",
+      "type": "ooze",
+      "alignment": "neutral evil",
+      "ac": 13,
+      "ac_qualifier": "natural armor",
+      "hp": 58,
+      "hp_expression": "9d8 + 18",
+      "speed": "25 ft.",
+      "scores": [
+        15,
+        10,
+        15,
+        6,
+        11,
+        7
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "+0",
+        "+2",
+        "-2",
+        "+0",
+        "-2"
+      ],
+      "cr": "2",
+      "xp": 450,
+      "proficiency_bonus": 2,
+      "saving_throws": [
+        "Con +4"
+      ],
+      "skills": [
+        "Stealth +4"
+      ],
+      "senses": [
+        "blindsight 60 ft. (blind beyond this radius)",
+        "passive Perception 10"
+      ],
+      "languages": "—",
+      "damage_resistances": [
+        "acid"
+      ],
+      "damage_immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "poisoned",
+        "prone"
+      ],
+      "damage_vulnerabilities": [],
+      "ability_and_action_facts": [
+        {
+          "name": "Amorphous",
+          "kind": "trait",
+          "source_lines": [
+            1153,
+            1154
+          ],
+          "text": "Can move through a space as narrow as 1 inch wide without squeezing."
+        },
+        {
+          "name": "Slime Trail",
+          "kind": "trait",
+          "source_lines": [
+            1124,
+            1131
+          ],
+          "text": "Leaves sticky corrosive slime wherever it moves. Any creature entering a space the walker has occupied during the same turn must succeed on a DC 13 Dexterity saving throw or have its movement reduced by half until the start of its next turn and take 1d8 acid damage. The slime persists for 1 minute or until washed away by flowing water. The trait starts in a leading right-column line before the creature heading."
+        },
+        {
+          "name": "Caustic Body",
+          "kind": "trait",
+          "source_lines": [
+            1132,
+            1134
+          ],
+          "text": "A creature that touches the walker, or hits it with a melee attack while within 5 feet, takes 4 (1d8) acid damage."
+        },
+        {
+          "name": "Relentless Advance",
+          "kind": "trait",
+          "source_lines": [
+            1136,
+            1137
+          ],
+          "text": "Difficult terrain composed of rubble, debris, or organic matter costs no extra movement."
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            1139,
+            1139
+          ],
+          "text": "Makes two pseudopod attacks."
+        },
+        {
+          "name": "Pseudopod",
+          "kind": "action",
+          "source_lines": [
+            1141,
+            1143
+          ],
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 4,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 7,
+              "dice": "1d10 + 2",
+              "type": "bludgeoning"
+            },
+            {
+              "fixed": 4,
+              "dice": "1d8",
+              "type": "acid"
+            }
+          ],
+          "text": "Hit: 7 (1d10 + 2) bludgeoning damage plus 4 (1d8) acid damage."
+        },
+        {
+          "name": "Engulf",
+          "kind": "action",
+          "source_lines": [
+            1144,
+            1152
+          ],
+          "text": "Can move up to its speed and enter the space of a Medium or smaller creature. The target must succeed on a DC 12 Dexterity saving throw or be engulfed. An engulfed creature is restrained, cannot breathe, and takes 7 (2d6) acid damage at the start of each of the walker's turns. It can use its action to attempt a DC 12 Strength check to escape, emerging in a space within 5 feet of the walker on success. No capacity is stated."
+        },
+        {
+          "name": "Viscous Lurch",
+          "kind": "bonus action",
+          "source_lines": [
+            1153,
+            1155
+          ],
+          "text": "Moves up to 10 feet without provoking opportunity attacks."
+        }
+      ]
+    },
+    {
+      "name": "Static Ooze",
+      "source_name": "Static Ooze",
+      "source_location": {
+        "page": 37,
+        "line_range": [
+          1640,
+          1664
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Medium",
+      "type": "ooze",
+      "alignment": "unaligned",
+      "ac": 12,
+      "ac_qualifier": "natural armor",
+      "hp": 45,
+      "hp_expression": "6d8 + 18",
+      "speed": "20 ft., climb 20 ft.",
+      "scores": [
+        14,
+        8,
+        16,
+        1,
+        10,
+        3
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "−1",
+        "+3",
+        "−5",
+        "+0",
+        "−4"
+      ],
+      "cr": "2",
+      "xp": 450,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "skills": [],
+      "senses": [
+        "blindsight 60 ft. (blind beyond this radius)",
+        "passive Perception 10"
+      ],
+      "languages": "—",
+      "damage_resistances": [
+        "lightning",
+        "bludgeoning, piercing, and slashing from nonmagical attacks"
+      ],
+      "damage_immunities": [
+        "poison"
+      ],
+      "condition_immunities": [
+        "blinded",
+        "charmed",
+        "deafened",
+        "exhaustion",
+        "frightened",
+        "prone",
+        "poisoned"
+      ],
+      "damage_vulnerabilities": [],
+      "ability_and_action_facts": [
+        {
+          "name": "Electrified Body",
+          "kind": "trait",
+          "source_lines": [
+            1642,
+            1644
+          ],
+          "text": "A creature that touches the ooze, or hits it with a melee attack while within 5 feet, takes 4 (1d8) lightning damage."
+        },
+        {
+          "name": "Conductive Mass",
+          "kind": "trait",
+          "source_lines": [
+            1646,
+            1649
+          ],
+          "text": "When the ooze takes lightning damage, it instead regains HP equal to half the lightning damage dealt and its next attack deals an extra 4 (1d8) lightning damage. No duration, stacking rule, or rounding rule is printed."
+        },
+        {
+          "name": "Amorphous",
+          "kind": "trait",
+          "source_lines": [
+            1651,
+            1652
+          ],
+          "text": "Can move through a space as narrow as 1 inch wide without squeezing."
+        },
+        {
+          "name": "Pseudopod",
+          "kind": "action",
+          "source_lines": [
+            1655,
+            1657
+          ],
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 4,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 10,
+              "dice": "2d6 + 2",
+              "type": "bludgeoning"
+            },
+            {
+              "fixed": 4,
+              "dice": "1d8",
+              "type": "lightning"
+            }
+          ],
+          "text": "Hit: 10 (2d6 + 2) bludgeoning damage plus 4 (1d8) lightning damage."
+        },
+        {
+          "name": "Static Surge",
+          "kind": "action",
+          "source_lines": [
+            1659,
+            1664
+          ],
+          "recharge": "5–6",
+          "text": "Each creature within 10 feet makes a DC 13 Dexterity saving throw, taking 13 (3d8) lightning damage on a failure or half on a success. Creatures wearing metal armor have disadvantage on this saving throw."
+        }
+      ]
+    },
+    {
+      "name": "Skull-Headed Crawler",
+      "source_name": "Death Crawler",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          821,
+          847
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "Chaotic Evil",
+      "ac": 14,
+      "ac_qualifier": "natural armor",
+      "hp": 33,
+      "hp_expression": "5d10 + 5",
+      "speed": "30 ft, climb 30 ft",
+      "scores": [
+        14,
+        16,
+        12,
+        8,
+        11,
+        8
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "+3",
+        "+1",
+        "-1",
+        "+0",
+        "-1"
+      ],
+      "cr": "2",
+      "xp": 450,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "damage_resistances": [],
+      "damage_immunities": [],
+      "condition_immunities": [],
+      "damage_vulnerabilities": [],
+      "skills": [],
+      "senses": "Darkvision 60 ft., Tremorsense 60’, Passive Perception 12",
+      "languages": "Common, Infernal",
+      "ability_and_action_facts": [
+        {
+          "name": "Paralytic Gaze",
+          "kind": "trait",
+          "source_line_range": [
+            821,
+            831
+          ],
+          "mechanics": "Projects a gaze in a 30’ cone in front of it. All creatures that enter this area must make a DC 14 Constitution saving throw or be paralyzed for as long as they remain within the cone. If a paralyzed creature starts its turn outside the 30’ range or no longer in the crawler’s line of sight, paralysis is removed. A creature that succeeds on its save is no longer susceptible to the gaze for the remainder of combat. The Death Crawler is immune to its own gaze."
+        },
+        {
+          "name": "Spider Climb",
+          "kind": "trait",
+          "source_line_range": [
+            838,
+            842
+          ],
+          "mechanics": "Can climb difficult surfaces, including upside down on ceilings, without an ability check."
+        },
+        {
+          "name": "Tremorsense",
+          "kind": "trait",
+          "source_line_range": [
+            844,
+            847
+          ],
+          "mechanics": "Leg nettles sense vibrations from the ground up to 60’ away. Cannot detect flying or incorporeal creatures."
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_line_range": [
+            833,
+            834
+          ],
+          "mechanics": "Two attacks per round: one Bite and one Leg Nettles."
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_line_range": [
+            836,
+            837
+          ],
+          "mechanics": "Melee Weapon Attack: +4 to hit, reach 5 ft., 1 target. Hit: 7 (2d6 + 4) piercing damage.",
+          "attack_bonus": 4,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "fixed": 7,
+              "dice": "2d6 + 4",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Leg Nettles",
+          "kind": "action",
+          "source_line_range": [
+            839,
+            845
+          ],
+          "mechanics": "Melee Weapon Attack: +4 to hit, reach 10 ft., 1 target. Hit: 7 (2d6 + 4) piercing damage. Target makes DC 14 Constitution saving throw, taking 3d4 poison damage and 3d4 necrotic damage on failure, or half as much on success.",
+          "attack_bonus": 4,
+          "reach_ft": 10,
+          "targets": 1,
+          "damage": [
+            {
+              "fixed": 7,
+              "dice": "2d6 + 4",
+              "type": "piercing"
+            },
+            {
+              "fixed": null,
+              "dice": "3d4",
+              "type": "poison",
+              "save": "DC 14 Constitution; half on success"
+            },
+            {
+              "fixed": null,
+              "dice": "3d4",
+              "type": "necrotic",
+              "save": "DC 14 Constitution; half on success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giant Black Widow Spider",
+      "source_name": "Giant Spider, Black Widow",
+      "source_location": {
+        "page": 26,
+        "line_range": [
+          1194,
+          1214
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Medium",
+      "type": "Beast",
+      "alignment": "Unaligned",
+      "ac": 13,
+      "ac_qualifier": "natural armor",
+      "hp": 45,
+      "hp_expression": "6d8 + 18",
+      "speed": "30 ft., climb 30 ft.",
+      "scores": [
+        12,
+        16,
+        16,
+        2,
+        12,
+        3
+      ],
+      "printed_ability_modifiers": [
+        "+1",
+        "+3",
+        "+3",
+        "-4",
+        "+1",
+        "-4"
+      ],
+      "cr": "2",
+      "xp": 450,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "damage_resistances": [],
+      "damage_immunities": [],
+      "condition_immunities": [],
+      "damage_vulnerabilities": [],
+      "skills": "Stealth +5, Perception +3",
+      "senses": "darkvision 60 ft., tremorsense 30 ft., passive Perception 13",
+      "languages": "—",
+      "ability_and_action_facts": [
+        {
+          "name": "Spider Climb",
+          "kind": "trait",
+          "source_line_range": [
+            1195,
+            1197
+          ],
+          "mechanics": "Can climb difficult surfaces, including upside down on ceilings, without an ability check."
+        },
+        {
+          "name": "Web Sense",
+          "kind": "trait",
+          "source_line_range": [
+            1199,
+            1202
+          ],
+          "mechanics": "While in contact with a web, knows the exact location of any other creature in contact with the same web."
+        },
+        {
+          "name": "Web Walker",
+          "kind": "trait",
+          "source_line_range": [
+            1204,
+            1205
+          ],
+          "mechanics": "Ignores movement restrictions caused by webbing."
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_line_range": [
+            1208,
+            1214
+          ],
+          "mechanics": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d10 + 3) piercing damage. Target must succeed on DC 13 Constitution saving throw or take 10 (3d6) poison damage and be poisoned for 1 minute. While poisoned in this way, the target is paralyzed. The target can repeat the saving throw at the end of each of its turns, ending the effect on success.",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "fixed": 8,
+              "dice": "1d10 + 3",
+              "type": "piercing"
+            },
+            {
+              "fixed": 10,
+              "dice": "3d6",
+              "type": "poison",
+              "save": "DC 13 Constitution; no poison damage on success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giant Brown Recluse Spider",
+      "source_name": "Giant Spider, Brown Recluse",
+      "source_location": {
+        "page": 27,
+        "line_range": [
+          1240,
+          1259
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Medium",
+      "type": "Beast",
+      "alignment": "Unaligned",
+      "ac": 13,
+      "ac_qualifier": "natural armor",
+      "hp": 33,
+      "hp_expression": "6d8 + 6",
+      "speed": "30 ft., climb 30 ft.",
+      "scores": [
+        12,
+        16,
+        12,
+        1,
+        10,
+        2
+      ],
+      "printed_ability_modifiers": [
+        "+1",
+        "+3",
+        "+1",
+        "−5",
+        "+0",
+        "−4"
+      ],
+      "cr": "2",
+      "xp": 450,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "damage_resistances": [],
+      "damage_immunities": [],
+      "condition_immunities": [],
+      "damage_vulnerabilities": [],
+      "skills": "Stealth +5",
+      "senses": "blindsight 10 ft., darkvision 60 ft., passive Perception 10",
+      "languages": "—",
+      "ability_and_action_facts": [
+        {
+          "name": "Spider Climb",
+          "kind": "trait",
+          "source_line_range": [
+            [
+              1257,
+              1258
+            ],
+            [
+              1240,
+              1240
+            ]
+          ],
+          "mechanics": "Can climb difficult surfaces, including upside down on ceilings, without an ability check. The word “check.” is the right-column continuation printed beside the creature heading at line 1240."
+        },
+        {
+          "name": "Web Sense",
+          "kind": "trait",
+          "source_line_range": [
+            1241,
+            1243
+          ],
+          "mechanics": "While in contact with a web, knows the exact location of any other creature in contact with the same web."
+        },
+        {
+          "name": "Web Walker",
+          "kind": "trait",
+          "source_line_range": [
+            1244,
+            1245
+          ],
+          "mechanics": "Ignores movement restrictions caused by webbing."
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_line_range": [
+            1247,
+            1259
+          ],
+          "mechanics": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 7 (1d8 + 3) piercing damage. Target makes DC 13 Constitution saving throw. Failure: 12 (3d6) “posion” damage and an infected wound. Until cured by magical healing or the victim succeeds on three consecutive DC 13 Constitution checks made once per day, the target loses 1d4 hit point maximum each dawn, cannot regain hit points from non-magical healing, and suffers disadvantage on Medicine checks to treat the wound. Successful initial save: half damage and no lasting effects. Lesser restoration or similar magic cures the condition instantly.",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": "one creature",
+          "damage": [
+            {
+              "fixed": 7,
+              "dice": "1d8 + 3",
+              "type": "piercing"
+            },
+            {
+              "fixed": 12,
+              "dice": "3d6",
+              "type": "posion",
+              "save": "DC 13 Constitution; half on success",
+              "source_type_note": "Printed typo: posion."
+            }
+          ],
+          "infection": {
+            "daily_max_hp_loss": "1d4 each dawn",
+            "nonmagical_healing": "cannot regain hit points",
+            "medicine": "target suffers disadvantage on Medicine checks to treat the wound",
+            "recovery": "magical healing; three consecutive DC 13 Constitution checks, once per day; lesser restoration or similar magic"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Giant Goliath Spider",
+      "source_name": "Giant Spider, Goliath",
+      "source_location": {
+        "page": 28,
+        "line_range": [
+          1281,
+          1299
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Huge",
+      "type": "Beast",
+      "alignment": "Unaligned",
+      "ac": 14,
+      "ac_qualifier": "natural armor",
+      "hp": 85,
+      "hp_expression": "10d12 + 20",
+      "speed": "40 ft., climb 40 ft.",
+      "scores": [
+        18,
+        14,
+        14,
+        2,
+        12,
+        4
+      ],
+      "printed_ability_modifiers": [
+        "+4",
+        "+2",
+        "+2",
+        "−4",
+        "+1",
+        "−3"
+      ],
+      "cr": "3",
+      "xp": 700,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "damage_resistances": [],
+      "damage_immunities": [],
+      "condition_immunities": [],
+      "damage_vulnerabilities": [],
+      "skills": "Stealth +5",
+      "senses": "blindsight 10 ft., darkvision 60 ft., passive Perception 11",
+      "languages": "—",
+      "ability_and_action_facts": [
+        {
+          "name": "Spider Climb",
+          "kind": "trait",
+          "source_line_range": [
+            [
+              1298,
+              1299
+            ],
+            [
+              1281,
+              1281
+            ]
+          ],
+          "mechanics": "Can climb difficult surfaces, including upside down on ceilings, without an ability check. The word “check.” is the right-column continuation printed beside the heading at line 1281."
+        },
+        {
+          "name": "Web Sense",
+          "kind": "trait",
+          "source_line_range": [
+            1282,
+            1284
+          ],
+          "mechanics": "While in contact with a web, knows the exact location of any other creature in contact with the same web."
+        },
+        {
+          "name": "Web Walker",
+          "kind": "trait",
+          "source_line_range": [
+            1285,
+            1286
+          ],
+          "mechanics": "Ignores movement restrictions caused by webbing."
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_line_range": [
+            1288,
+            1299
+          ],
+          "mechanics": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 11 (2d6 + 4) piercing damage “plus venom damage, plus the bite injects venom that causes muscle spasms and intense pain.” Target must succeed on DC 14 Constitution saving throw or take 14 (4d6) poison damage and be poisoned. While poisoned this way, the victim takes an additional 7 (2d6) poison damage at the beginning of each of its turns, suffers disadvantage on all melee and ranged attacks, Dexterity checks and saving throws, and cannot cast spells requiring somatic components. On successful save, target takes half damage and is not poisoned.",
+          "attack_bonus": 6,
+          "reach_ft": 5,
+          "targets": "one creature",
+          "damage": [
+            {
+              "fixed": 11,
+              "dice": "2d6 + 4",
+              "type": "piercing"
+            },
+            {
+              "fixed": 14,
+              "dice": "4d6",
+              "type": "poison",
+              "save": "DC 14 Constitution; half on success"
+            },
+            {
+              "fixed": 7,
+              "dice": "2d6",
+              "type": "poison",
+              "timing": "beginning of each of poisoned victim's turns"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Giant Huntsman Spider",
+      "source_name": "Giant Spider, Huntsman",
+      "source_location": {
+        "page": 29,
+        "line_range": [
+          1319,
+          1345
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Large",
+      "type": "Beast",
+      "alignment": "Unaligned",
+      "ac": 14,
+      "ac_qualifier": "natural armor",
+      "hp": 75,
+      "hp_expression": "10d10 + 20",
+      "speed": "50 ft., climb 40 ft.",
+      "scores": [
+        16,
+        17,
+        15,
+        2,
+        12,
+        3
+      ],
+      "printed_ability_modifiers": [
+        "+3",
+        "+3",
+        "+2",
+        "-4",
+        "+1",
+        "-4"
+      ],
+      "cr": "3",
+      "xp": 700,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "damage_resistances": [],
+      "damage_immunities": [],
+      "condition_immunities": [],
+      "damage_vulnerabilities": [],
+      "skills": "Stealth +6, Perception +4",
+      "senses": "darkvision 60 ft., passive Perception 14",
+      "languages": "—",
+      "ability_and_action_facts": [
+        {
+          "name": "Blinding Speed",
+          "kind": "trait",
+          "source_line_range": [
+            1337,
+            1338
+          ],
+          "mechanics": "Can take Dash or Disengage as a bonus action on each of its turns."
+        },
+        {
+          "name": "Wall Skirmisher",
+          "kind": "trait",
+          "source_line_range": [
+            1340,
+            1342
+          ],
+          "mechanics": "Does not provoke opportunity attacks when it climbs out of an enemy’s reach."
+        },
+        {
+          "name": "Spider Climb",
+          "kind": "trait",
+          "source_line_range": [
+            [
+              1344,
+              1345
+            ],
+            [
+              1319,
+              1319
+            ]
+          ],
+          "mechanics": "Can climb difficult surfaces, including upside down on ceilings, without an ability check. The word “check.” is the right-column continuation printed beside the heading at line 1319."
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_line_range": [
+            1321,
+            1323
+          ],
+          "mechanics": "Makes two melee attacks: one Leg Strike and one Bite."
+        },
+        {
+          "name": "Leg Strike",
+          "kind": "action",
+          "source_line_range": [
+            1325,
+            1328
+          ],
+          "mechanics": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage. If target is a creature it must succeed on DC 13 Strength saving throw or be knocked prone.",
+          "attack_bonus": 5,
+          "reach_ft": 10,
+          "targets": 1,
+          "damage": [
+            {
+              "fixed": 9,
+              "dice": "2d6 + 2",
+              "type": "bludgeoning"
+            }
+          ]
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_line_range": [
+            1329,
+            1335
+          ],
+          "mechanics": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 11 (2d8 + 2) piercing damage plus 7 (2d6) poison damage. Target must succeed on DC 13 Constitution saving throw or become poisoned for 1 minute. While poisoned this way, target has disadvantage on Dexterity checks and saving throws. Target repeats the save at the end of each of its turns, ending the effect on success.",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "fixed": 11,
+              "dice": "2d8 + 2",
+              "type": "piercing"
+            },
+            {
+              "fixed": 7,
+              "dice": "2d6",
+              "type": "poison",
+              "save": "none for damage; DC 13 Constitution governs Poisoned condition only"
+            }
+          ]
+        },
+        {
+          "name": "Sudden Pounce",
+          "kind": "bonus action",
+          "source_line_range": [
+            1337,
+            1343
+          ],
+          "mechanics": "Recharge 5–6. Leaps up to 20 feet in a straight line toward a creature it can see and makes a Leg Strike as part of the same action. On a hit, target has disadvantage on its next attack roll before the end of its next turn."
+        }
+      ]
+    },
+    {
+      "name": "Giant Trapdoor Spider",
+      "source_name": "Giant Spider, Trapdoor",
+      "source_location": {
+        "page": 30,
+        "line_range": [
+          1362,
+          1385
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Large",
+      "type": "Beast",
+      "alignment": "Unaligned",
+      "ac": 14,
+      "ac_qualifier": "natural armor",
+      "hp": 60,
+      "hp_expression": "9d10 + 9",
+      "speed": "20 ft., burrow 10 ft., climb 20 ft.",
+      "scores": [
+        15,
+        14,
+        12,
+        2,
+        12,
+        4
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "+2",
+        "+1",
+        "-4",
+        "+1",
+        "-3"
+      ],
+      "cr": "2",
+      "xp": 450,
+      "proficiency_bonus": 2,
+      "saving_throws": [],
+      "damage_resistances": [],
+      "damage_immunities": [],
+      "condition_immunities": [],
+      "damage_vulnerabilities": [],
+      "skills": "Stealth +4, Perception +3",
+      "senses": "tremorsense 30 ft., darkvision 60 ft., passive Perception 13",
+      "languages": "—",
+      "ability_and_action_facts": [
+        {
+          "name": "Trapdoor Ambush",
+          "kind": "trait",
+          "source_line_range": [
+            [
+              1381,
+              1384
+            ],
+            [
+              1362,
+              1365
+            ]
+          ],
+          "mechanics": "If hidden in its burrow and it surprises a creature, can make one Bite attack as part of the surprise round and has advantage on that attack. Target must also make DC 13 Dexterity saving throw or be grappled and pulled into the burrow. While victim remains in the burrow with the spider, spider has advantage on attacks against it. The beginning of the right column, lines 1362–1365, completes the trait."
+        },
+        {
+          "name": "Camouflaged Lair",
+          "kind": "trait",
+          "source_line_range": [
+            1366,
+            1370
+          ],
+          "mechanics": "Trapdoor is expertly hidden. Creature must succeed on DC 15 Wisdom (Perception) check to notice that something isn’t quite right. Spider has advantage on Dexterity (Stealth) checks while inside its burrow."
+        },
+        {
+          "name": "Tremorsense",
+          "kind": "trait",
+          "source_line_range": [
+            1371,
+            1372
+          ],
+          "mechanics": "Detects vibrations through surfaces within 30 feet."
+        },
+        {
+          "name": "Spider Climb",
+          "kind": "trait",
+          "source_line_range": [
+            1373,
+            1375
+          ],
+          "mechanics": "Can climb difficult surfaces, including upside down on ceilings, without an ability check."
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_line_range": [
+            1379,
+            1385
+          ],
+          "mechanics": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) piercing damage plus 7 (2d6) poison damage. Target must succeed on DC 12 Constitution saving throw or be poisoned for 1 minute. While poisoned this way, creature’s speed is halved. Target can repeat the saving throw at the end of each of its turns, ending the effect early on success.",
+          "attack_bonus": 4,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "fixed": 9,
+              "dice": "2d6 + 2",
+              "type": "piercing"
+            },
+            {
+              "fixed": 7,
+              "dice": "2d6",
+              "type": "poison",
+              "save": "none for damage; DC 12 Constitution governs Poisoned condition only"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

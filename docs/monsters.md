@@ -79,3 +79,7 @@ The next reviewed source step adds 13 beasts: two hounds, a crow, a beetle, an a
 ## Wild hybrids and ambush predators
 
 The third source step adds 14 reviewed hybrids and ambushers, including a coastal Crab Shark and 13 monstrosities. Their source numbers, current Block/condition handling, explicit swallow/hold limits and original names are recorded in the [addition guide](creature-source-additions.md#wild-hybrids-and-ambush-predators).
+
+## Webs, spores and living slime
+
+The fourth source step adds five plants, five oozes and six spiders. Their source numbers and explicit copying, splitting, engulf, root, gaze, poison and maximum-HP completions are recorded in the [addition guide](creature-source-additions.md#webs-spores-and-living-slime).

@@ -1,8 +1,8 @@
 # Creature source additions
 
-The first three incremental source batches add **36 profiles**: nine urban creatures, 13 wild beasts and 14 wild hybrids. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+The first four incremental source batches add **52 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids and 16 plants, oozes and spiders. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **433 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 291 ideas and their readiness.
+The current manual has **449 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 275 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 252 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 236 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -115,3 +115,40 @@ Ice-Burrowing Worm’s Frost Spit has one target measured from the worm, distinc
 Killer Frog’s skin and Thornback Canopy Ape’s thorns are contact-triggered retaliation and can apply even when they Block the incoming hit, as allowed by current Block’s hit-trigger distinction. Their automatic damage cannot be Blocked. Attached riders on the hybrids’ own attacks require unblocked strikes. Normal fear escalation applies. Lunge/wing-buffet movement is bounded within its paid action; leaps use the ordinary movement budget. Separate dragon-hound recharge actions do not share a pool or join Multiattack.
 
 Verification for the third batch passed 65 targeted Python tests and 80 JavaScript catalog/editor/view checks. Following the independent review’s voluntary-regurgitation completion, 11 affected Python batch/content checks and all 80 JavaScript checks passed again. The final build contains 433 creatures. All 419 previous canonical profiles, compiled profiles and links, and archive records match the saved baseline. The review confirmed all fourteen source cores, bonuses, attacks, damage choices and defenses.
+
+## Webs, spores and living slime
+
+This fourth step adds 16 profiles under batch order 6. Their [source snapshot](../reference/monsters/source/web-spore-slime-source-2026-12-03.json) retains all printed numbers/modifiers and mechanical source facts; the [batch manifest](../reference/monsters/source/web-spore-slime-batch-2026-12-03.json) records placement and explicit conversions.
+
+| Creature | Original source identity | CR | Editable family |
+| --- | --- | ---: | --- |
+| Dragon-Mawed Thorn Plant | Dragontrap | 9 | [plants](../data/monsters/plants.yaml) |
+| Dread Willow | Dread Willow | 4 | [plants](../data/monsters/plants.yaml) |
+| Fungal Creeper | Fungal Creeper | 1/2 | [plants](../data/monsters/plants.yaml) |
+| Fleshdrinker Tree | Fleshdrinker Tree | 6 | [plants](../data/monsters/plants.yaml) |
+| Forest Trapper | Forest Trapper | 1/2 | [plants](../data/monsters/plants.yaml) |
+| Adaptive Ooze | Adaptive Ooze | 6 | [oozes](../data/monsters/oozes.yaml) |
+| Bloodfed Ooze | Bloodspawn Ooze | 4 | [oozes](../data/monsters/oozes.yaml) |
+| Water Pudding | Water Pudding | 3 | [oozes](../data/monsters/oozes.yaml) |
+| Jelly Walker | Jelly Walker | 2 | [oozes](../data/monsters/oozes.yaml) |
+| Static Ooze | Static Ooze | 2 | [oozes](../data/monsters/oozes.yaml) |
+| Skull-Headed Crawler | Death Crawler | 2 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Black Widow Spider | Giant Spider, Black Widow | 2 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Brown Recluse Spider | Giant Spider, Brown Recluse | 2 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Goliath Spider | Giant Spider, Goliath | 3 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Huntsman Spider | Giant Spider, Huntsman | 3 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Trapdoor Spider | Giant Spider, Trapdoor | 2 | [spiders](../data/monsters/spiders.yaml) |
+
+Sources: [Forgotten Bestiary I](https://www.scribd.com/document/963637010/Forgotten-Bestiary) supplies six profiles using extraction headings/line ranges because page numbers were not retained. [Volume V](https://www.scribd.com/document/978541541/Forgotten-Bestiary-5) supplies Fungal Creeper p. 15, Jelly Walker p. 26 and Static Ooze p. 37. [Volume IV](https://www.scribd.com/document/998809930/Forgotten-Bestiary-4) supplies the two hunting plants pp. 24–25 and five spider variants pp. 26–30.
+
+Printed cores, attacks and source contradictions remain. Dragon-Mawed Thorn Plant keeps PB +2 at CR 9; Fleshdrinker Tree keeps PB +2 at CR 6. Adaptive and Bloodfed Ooze retain STR 15 while preserving the printed +3 as evidence. Water Pudding receives bludgeoning as its missing Pseudopod damage type. Dread Willow’s undefined branches attack becomes its printed Entangling Roots in Multiattack, with no invented branch damage.
+
+Bloodfed Ooze uses the general split rule instead of the contradictory source example. A lineage has at most two living bodies and shares one action, bonus action and reaction, with at most four Pseudopods attacks per round. Split current HP divides after feeding, maximum HP stays fixed, size shrinks with a Medium floor and returns to Large at full HP, and splitting never refreshes resources. Adaptive Ooze’s copied AC, intrinsic damage defenses and one natural attack have explicit exclusions; it gains no copied items, turns, spellcasting or special features.
+
+Engulf/hold effects have capacities, transportation, escape timing and release procedures. Existing Sea Elf Sentinel Gills supplies the local airless-enclosure completion where a source says the captive cannot breathe. Bloodfed Ooze and Forest Trapper gain no unprinted suffocation. Poison damage immunity does not automatically grant Poisoned condition immunity; Bloodfed Ooze receives no generic ooze condition immunities.
+
+Spider variants remain distinct. Black Widow’s recovering paralysis becomes Stunned so its printed Constitution retry works. Goliath’s indefinite venom gains a one-minute limit and end-turn recovery. Brown Recluse keeps its infected wound, dawn loss, daily Constitution checks and magical-healing cure; maximum HP returns after a post-cure long rest, and current Lesser restoration gives its permitted retry rather than the source’s instant cure. Huntsman and Trapdoor retain direct on-hit poison damage before the condition save. No spider receives an unprinted Web attack.
+
+Skull-Headed Crawler keeps fixed conditional Paralyzed without impossible recovery saves, plus explicit gaze facing/exposure/release. Jelly Walker’s trail remains active for its full minute with one test per creature per turn. Static Ooze’s lightning replacement/healing order and next-attack charge have a defined cap and duration. Owner exclusions for the centered willow scream, fungal burst and static surge are explicit conversion choices. Contact effects can follow blocked incoming hits; these monsters’ own attached attack riders require an unblocked strike.
+
+Verification for the fourth batch passed 69 targeted Python tests and 80 JavaScript catalog/editor/view checks. The build contains 449 creatures. The independent review found no Critical, Important or Minor issues and confirmed all 16 source/evidence joins and exact preservation of the 433 previous canonical profiles, compiled profiles/links and archive records. Printed CRs remain source encounter estimates.
