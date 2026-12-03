@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 52 profiles are added across four incremental batches, and 275 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 63 profiles are added across five incremental batches, and 264 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -539,7 +539,7 @@
       "kind": "statblock",
       "source_type": "Huge monstrosity (dragon ogre), neutral evil",
       "family": "ogres",
-      "group": "Dragon ogres",
+      "group": "Storm ogres",
       "themes": [
         "Wilderness",
         "Elemental forces",
@@ -557,7 +557,9 @@
       "new_family": false,
       "naming_reason": "Mountain ogre kin with a reptilian body that is roused and restored by lightning.",
       "rename_reason": "Mountain ogre kin with a reptilian body that is roused and restored by lightning.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 17 / Dragon Ogre",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Dragon Ogre Shaggoth",
@@ -565,7 +567,7 @@
       "kind": "statblock",
       "source_type": "Gargantuan monstrosity (dragon ogre), neutral evil",
       "family": "ogres",
-      "group": "Dragon ogres",
+      "group": "Storm ogres",
       "themes": [
         "Wilderness",
         "Elemental forces",
@@ -583,7 +585,9 @@
       "new_family": false,
       "naming_reason": "Gargantuan elder of the lightning-fed Storm Ogre lineage with its own profile.",
       "rename_reason": "Gargantuan elder of the lightning-fed Storm Ogre lineage with its own profile.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 18 / Dragon Ogre Shaggoth",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Dread Saurian",
@@ -1543,7 +1547,7 @@
       "page": "50",
       "kind": "printed statblock",
       "family": "ogres",
-      "group": "Rat ogres and Ratborn ogre variants",
+      "group": "Ratborn ogres",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
@@ -1561,14 +1565,16 @@
       "source_type": "The hulking monstrosities known as Rat Ogres of one the",
       "naming_reason": "Surgically bred hybrid with ratlike traits and ogre strength.",
       "rename_reason": "Surgically bred hybrid with ratlike traits and ogre strength.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 50 / Rat Ogre",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Stormfiend with Doomflayer Gauntlets",
       "page": "52",
       "kind": "mechanically defined variant",
       "family": "ogres",
-      "group": "Rat ogres and Ratborn ogre variants",
+      "group": "Ratborn ogres",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
@@ -1586,14 +1592,16 @@
       "source_type": "Uses Rat Ogre: Large monstrosity (skaven), neutral evil",
       "naming_reason": "Armored Ratborn Ogre that rushes into melee and bludgeons with heavy gauntlets.",
       "rename_reason": "Armored Ratborn Ogre that rushes into melee and bludgeons with heavy gauntlets.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Doomflayer Gauntlets",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Stormfiend with Shock Gauntlets",
       "page": "52",
       "kind": "mechanically defined variant",
       "family": "ogres",
-      "group": "Rat ogres and Ratborn ogre variants",
+      "group": "Ratborn ogres",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
@@ -1611,14 +1619,16 @@
       "source_type": "Uses Rat Ogre: Large monstrosity (skaven), neutral evil",
       "naming_reason": "Armored Ratborn Ogre loadout distinguished by electrified gauntlet attacks.",
       "rename_reason": "Armored Ratborn Ogre loadout distinguished by electrified gauntlet attacks.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Shock Gauntlets",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Stormfiend with Grinder Fists",
       "page": "52",
       "kind": "mechanically defined variant",
       "family": "ogres",
-      "group": "Rat ogres and Ratborn ogre variants",
+      "group": "Ratborn ogres",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
@@ -1636,14 +1646,16 @@
       "source_type": "Uses Rat Ogre: Large monstrosity (skaven), neutral evil",
       "naming_reason": "Burrowing Ratborn Ogre loadout that tunnels and fights using powered drills.",
       "rename_reason": "Burrowing Ratborn Ogre loadout that tunnels and fights using powered drills.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Grinder Fists",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Stormfiend with Ratling Cannons",
       "page": "52",
       "kind": "mechanically defined variant",
       "family": "ogres",
-      "group": "Rat ogres and Ratborn ogre variants",
+      "group": "Ratborn ogres",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
@@ -1661,14 +1673,16 @@
       "source_type": "Uses Rat Ogre: Large monstrosity (skaven), neutral evil",
       "naming_reason": "Ratborn Ogre loadout with rapid-fire rotary cannons.",
       "rename_reason": "Ratborn Ogre loadout with rapid-fire rotary cannons.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Ratling Cannons",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Stormfiend with Globe Launchers",
       "page": "52",
       "kind": "mechanically defined variant",
       "family": "ogres",
-      "group": "Rat ogres and Ratborn ogre variants",
+      "group": "Ratborn ogres",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
@@ -1686,14 +1700,16 @@
       "source_type": "Uses Rat Ogre: Large monstrosity (skaven), neutral evil",
       "naming_reason": "Ratborn Ogre loadout that launches poison globes.",
       "rename_reason": "Ratborn Ogre loadout that launches poison globes.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Globe Launchers",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Stormfiend with Warpfire Projectors",
       "page": "52",
       "kind": "mechanically defined variant",
       "family": "ogres",
-      "group": "Rat ogres and Ratborn ogre variants",
+      "group": "Ratborn ogres",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
@@ -1711,7 +1727,9 @@
       "source_type": "Uses Rat Ogre: Large monstrosity (skaven), neutral evil",
       "naming_reason": "Ratborn Ogre loadout that projects blasts of magical fire.",
       "rename_reason": "Ratborn Ogre loadout that projects blasts of magical fire.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Warpfire Projectors",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Stormvermin",
@@ -2238,7 +2256,7 @@
       "page": "72",
       "kind": "mechanically defined variant",
       "family": "trolls",
-      "group": "Stone trolls",
+      "group": "Stonehide trolls",
       "themes": [
         "Wilderness",
         "Dungeons & lairs"
@@ -2252,18 +2270,20 @@
       "existing_name_matches": [],
       "source_page": "72",
       "family_file": "data/monsters/trolls.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Base Troll required; type not reprinted",
       "naming_reason": "Troll variant distinguished by rock-hard skin, climbing, and resistance to magic.",
       "rename_reason": "Troll variant distinguished by rock-hard skin, climbing, and resistance to magic.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / Stone Troll",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "River Troll",
       "page": "72",
       "kind": "mechanically defined variant",
       "family": "trolls",
-      "group": "River trolls",
+      "group": "Wetland trolls",
       "themes": [
         "Waters & shores",
         "Wilderness"
@@ -2282,11 +2302,13 @@
       ],
       "source_page": "72",
       "family_file": "data/monsters/trolls.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Base Troll required; type not reprinted",
       "naming_reason": "Swamp troll variant with vomit attack, kept distinct from the existing River Troll.",
       "rename_reason": "Swamp troll variant with vomit attack, kept distinct from the existing River Troll.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / River Troll",
+      "addition_batch": "2026-12-03-ogres-trolls"
     },
     {
       "name": "Ushabti",
@@ -9534,7 +9556,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 449,
+  "current_creature_count": 460,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9561,9 +9583,15 @@
       "label": "Webs, spores and living slime",
       "order": 6,
       "count": 16
+    },
+    {
+      "id": "2026-12-03-ogres-trolls",
+      "label": "Storm ogres, armed brutes and trolls",
+      "order": 7,
+      "count": 11
     }
   ],
-  "added_count": 52,
-  "queued_candidate_count": 275,
+  "added_count": 63,
+  "queued_candidate_count": 264,
   "pre_batch_creature_count": 397
 }

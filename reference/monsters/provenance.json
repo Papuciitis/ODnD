@@ -36048,6 +36048,2764 @@
         "The current repository already uses a surprise round. This trait permits one paid Bite action in that round rather than creating a free additional attack or turn. Its pull/grapple requires an unblocked strike.",
         "One Large-or-smaller captive, DC 13 Strength/Dexterity action escape, a bounded 5-ft. pull into a fitting available burrow space and release conditions complete missing procedures. The victim-specific in-burrow advantage persists while both remain inside, independently of the grapple."
       ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 17 / Dragon Ogre",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=17",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=17"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          17
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Dragon Ogre",
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "subtype": "dragon ogre",
+        "alignment": "neutral evil",
+        "ac": 17,
+        "ac_qualifier": "natural armor",
+        "hp": 195,
+        "hp_expression": "17d12 + 85",
+        "speed": "40 ft.",
+        "scores": [
+          24,
+          14,
+          20,
+          13,
+          17,
+          8
+        ],
+        "printed_ability_modifiers": [
+          "+7",
+          "+2",
+          "+5",
+          "+1",
+          "+3",
+          "-1"
+        ],
+        "cr": "12",
+        "xp": 8400,
+        "proficiency_bonus": null,
+        "saving_throws": "Int +5, Wis +7",
+        "skills": "Athletics +11, Intimidation +11",
+        "senses": "darkvision 30 ft., passive Perception 13",
+        "languages": "Common, Dragon Ogre, Giant",
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "lightning"
+        ],
+        "condition_immunities": [
+          "frightened",
+          "stunned"
+        ],
+        "damage_vulnerabilities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Storm Rage",
+              "trigger": "Whenever the dragon ogre is subject to lightning damage.",
+              "effect": "It takes no damage and instead regains hit points equal to the lightning damage dealt.",
+              "uses": "No limit printed.",
+              "action_cost": "None printed; triggered trait.",
+              "source_page": 17
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "effect": "Makes two melee weapon attacks.",
+              "attack_count": 2,
+              "source_page": 17
+            },
+            {
+              "name": "Thunderhammer",
+              "attack_type": "Melee Weapon Attack",
+              "attack_bonus": 11,
+              "reach_ft": 10,
+              "targets": "one target",
+              "hit": {
+                "fixed_damage": 34,
+                "dice_expression": "5d10+7",
+                "damage_type": "bludgeoning"
+              },
+              "independent_shockwave": {
+                "trigger": "Whether this attack hits or not.",
+                "affected_creatures": "All Large or smaller size creatures within five feet of the target.",
+                "maximum_size": "Large",
+                "radius_from_target_ft": 5,
+                "save": {
+                  "ability": "Strength",
+                  "dc": 18
+                },
+                "failure": "Knocked prone.",
+                "success": "No effect printed.",
+                "duration": "No separate duration printed."
+              },
+              "uses": "No limit printed.",
+              "source_page": 17
+            },
+            {
+              "name": "Frightful Presence",
+              "affected_creatures": "Each creature of the dragon ogre's choice within 60 feet that is aware of it.",
+              "range_ft": 60,
+              "awareness_required": true,
+              "save": {
+                "ability": "Wisdom",
+                "dc": 18
+              },
+              "failure": "Frightened for 1 minute.",
+              "duration_minutes": 1,
+              "repeat_save": "At the end of each of the affected creature's turns; success ends the effect on that creature.",
+              "immunity": "If the creature's saving throw succeeds or the effect ends for it, it is immune to this dragon ogre's Frightful Presence for the next 24 hours.",
+              "immunity_hours": 24,
+              "uses": "No limit or recharge printed.",
+              "source_page": 17
+            }
+          ],
+          "bonus_actions": [],
+          "reactions": [],
+          "legendary_actions": null,
+          "lair_actions": null,
+          "regional_effects": null,
+          "lair_rule_applicability": "The page 16 headings and procedures explicitly identify Dragon Ogre Shaggoth. They belong to the separate Elder Storm Ogre profile, not to this Dragon Ogre profile."
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          24,
+          14,
+          20,
+          13,
+          17,
+          8
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Retain all printed core values, skills and attack bonuses, including the unusual Intimidation total. Proficiency +4 is derived from source challenge and consistent printed bonuses, not a printed PB line. Formal type remains monstrosity despite the Ogre family placement.",
+        "Source lightning immunity and healing coexist: Storm Renewal determines incoming lightning before that immunity, caps healing at maximum and cannot resurrect the dead. Source Frightened maps to current Afraid and fear immunity covers all three stages.",
+        "The weapon shockwave explicitly occurs on hit or miss. It is a separate save-only effect, still occurring after a Block, with the printed size/radius/DC and no target/ally exemption. Multiattack does not add Frightful Presence."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 18 / Dragon Ogre Shaggoth",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=18",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=18"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          16,
+          18
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Dragon Ogre Shaggoth",
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "monstrosity",
+        "subtype": "dragon ogre",
+        "alignment": "neutral evil",
+        "ac": 19,
+        "ac_qualifier": "natural armor",
+        "hp": 351,
+        "hp_expression": "19d20 + 152",
+        "speed": "60 ft.",
+        "scores": [
+          30,
+          14,
+          26,
+          15,
+          19,
+          9
+        ],
+        "printed_ability_modifiers": [
+          "+10",
+          "+2",
+          "+8",
+          "+2",
+          "+4",
+          "-1"
+        ],
+        "cr": "20",
+        "xp": 25000,
+        "proficiency_bonus": null,
+        "saving_throws": "Int +8, Wis +10",
+        "skills": "Athletics +16, Intimidation +16",
+        "senses": "darkvision 30 ft., passive Perception 14",
+        "languages": "Common, Dragon Ogre, Giant",
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "lightning"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "frightened",
+          "stunned"
+        ],
+        "damage_vulnerabilities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Storm Rage",
+              "trigger": "Whenever the dragon ogre shaggoth is subject to lightning damage.",
+              "effect": "It takes no damage and instead regains hit points equal to the lightning damage dealt.",
+              "uses": "No limit printed.",
+              "action_cost": "None printed; triggered trait.",
+              "source_page": 18
+            },
+            {
+              "name": "Legendary Resistance (3/Day)",
+              "uses_per_day": 3,
+              "trigger": "Fails a saving throw.",
+              "effect": "Can choose to succeed instead.",
+              "action_cost": "None printed; triggered trait.",
+              "source_page": 18
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "effect": "Makes two melee weapon attacks.",
+              "attack_count": 2,
+              "source_page": 18
+            },
+            {
+              "name": "Starcrusher",
+              "attack_type": "Melee Weapon Attack",
+              "attack_bonus": 16,
+              "reach_ft": 15,
+              "targets": "one target",
+              "hit": {
+                "fixed_damage": 55,
+                "dice_expression": "7d12+10",
+                "damage_type": "bludgeoning"
+              },
+              "independent_shockwave": {
+                "trigger": "Whether this attack hits or not.",
+                "affected_creatures": "All Huge or smaller size creatures within ten feet of the target.",
+                "maximum_size": "Huge",
+                "radius_from_target_ft": 10,
+                "save": {
+                  "ability": "Strength",
+                  "dc": 21
+                },
+                "failure": "Knocked prone.",
+                "success": "No effect printed.",
+                "duration": "No separate duration printed."
+              },
+              "uses": "No limit printed.",
+              "source_page": 18
+            },
+            {
+              "name": "Frightful Presence",
+              "affected_creatures": "Each creature of the dragon ogre shaggoth's choice within 120 feet that is aware of it.",
+              "range_ft": 120,
+              "awareness_required": true,
+              "save": {
+                "ability": "Wisdom",
+                "dc": 21
+              },
+              "failure": "Frightened for 1 minute.",
+              "duration_minutes": 1,
+              "repeat_save": "At the end of each of the affected creature's turns; success ends the effect on that creature.",
+              "immunity": "If the creature's saving throw succeeds or the effect ends for it, it is immune to this dragon ogre shaggoth's Frightful Presence for the next 24 hours.",
+              "immunity_hours": 24,
+              "uses": "No limit or recharge printed.",
+              "source_page": 18
+            }
+          ],
+          "bonus_actions": [],
+          "reactions": [],
+          "legendary_actions": {
+            "source_page": 18,
+            "pool": 3,
+            "timing": "Only at the end of another creature's turn.",
+            "choice_limit": "Only one legendary action can be used at a time.",
+            "regain": "Regains spent legendary actions at the start of its turn.",
+            "options": [
+              {
+                "name": "Call Lightning",
+                "cost_explicitly_printed": null,
+                "targets": "A creature within 300 feet of the dragon ogre shaggoth.",
+                "range_ft": 300,
+                "save": {
+                  "ability": "Dexterity",
+                  "dc": 21
+                },
+                "failure": {
+                  "fixed_damage": 17,
+                  "dice_expression": "3d10",
+                  "damage_type": "lightning"
+                },
+                "success": "No damage or other effect printed.",
+                "stormy_conditions_increase": {
+                  "fixed_damage": 5,
+                  "dice_expression": "1d10",
+                  "damage_type": "lightning"
+                },
+                "stormy_conditions_wording": "Damage is increased by 5 (1d10) if this legendary action is used in stormy conditions.",
+                "sight_requirement": "Not printed.",
+                "source_page": 18
+              },
+              {
+                "name": "Indomitable",
+                "cost_explicitly_printed": null,
+                "effect": "Ends one condition or spell affecting the dragon ogre shaggoth.",
+                "number_of_conditions_or_spells_ended": 1,
+                "save_or_check": "None printed.",
+                "source_page": 18
+              }
+            ]
+          },
+          "lair_actions": {
+            "source_page": 16,
+            "applies_to": "Dragon Ogre Shaggoth (proposed Elder Storm Ogre), not the Dragon Ogre profile.",
+            "timing": "On initiative count 20, losing initiative ties.",
+            "initiative_count": 20,
+            "procedure": "Can take a lair action to cause one of the listed effects; printed lead-in contains a grammatical omission ('cause of the following effects').",
+            "repeat_option_restriction": "None printed.",
+            "options": [
+              {
+                "name": "Torrential Winds and Rain",
+                "name_is_editorial": true,
+                "effects": [
+                  "All ranged attacks within 300 feet of the dragon ogre shaggoth have disadvantage.",
+                  "Wind disperses gases and vapors.",
+                  "Unprotected flames are extinguished.",
+                  "Protected flames, such as lanterns, have a 50 percent chance of being extinguished."
+                ],
+                "ranged_attack_radius_ft": 300,
+                "protected_flame_extinguish_chance_percent": 50,
+                "duration": "Not printed.",
+                "source_page": 16
+              },
+              {
+                "name": "Mountain-Shaking Roar",
+                "name_is_editorial": true,
+                "affected_creatures": "All creatures within 120 feet of the dragon ogre shaggoth.",
+                "radius_ft": 120,
+                "save": {
+                  "ability": "Strength",
+                  "dc": 15
+                },
+                "failure": "Knocked prone.",
+                "success": "No effect printed.",
+                "duration": "No separate duration printed.",
+                "source_page": 16
+              },
+              {
+                "name": "Falling Lightning",
+                "name_is_editorial": true,
+                "affected_creatures": "Each creature within 120 feet of the dragon ogre shaggoth, including the shaggoth itself.",
+                "radius_ft": 120,
+                "includes_shaggoth": true,
+                "save": {
+                  "ability": "Dexterity",
+                  "dc": 15
+                },
+                "failure": {
+                  "fixed_damage": 5,
+                  "dice_expression": "1d10",
+                  "damage_type": "lightning",
+                  "condition": "deafened"
+                },
+                "success": "No damage or other effect printed.",
+                "deafened_duration": "Not printed.",
+                "source_page": 16
+              }
+            ]
+          },
+          "regional_effects": {
+            "source_page": 16,
+            "applies_to": "The region containing a Dragon Ogre Shaggoth's lair.",
+            "effect_selection": "Magic creates one or more of the listed effects.",
+            "effects": [
+              {
+                "name": "Permanent Thunderstorm",
+                "name_is_editorial": true,
+                "radius_from_lair_miles": 5,
+                "weather": "Always thunderstorming.",
+                "visibility": "Everything is lightly obscured by rain.",
+                "terrain": "All slopes are difficult terrain.",
+                "traveler_lightning": {
+                  "affected_creatures": "Creatures travelling through the region.",
+                  "chance_percent": 5,
+                  "check_interval_minutes": 10,
+                  "effect": "Struck by lightning.",
+                  "damage": "Not printed.",
+                  "saving_throw": "Not printed.",
+                  "individual_or_group_chance": "Not specified."
+                },
+                "source_page": 16
+              },
+              {
+                "name": "Lightning-Touched Growth",
+                "name_is_editorial": true,
+                "affected_entities": "Wild beasts and plants within 5 miles of the lair.",
+                "radius_from_lair_miles": 5,
+                "growth": "Up to twice as large as normal.",
+                "maximum_size_multiplier": 2,
+                "damage_immunity": "lightning",
+                "stat_changes_beyond_immunity": "Not printed.",
+                "source_page": 16
+              },
+              {
+                "name": "Alter Weather",
+                "name_is_editorial": true,
+                "uses_per_day": 1,
+                "radius_miles": 5,
+                "center": "Its lair.",
+                "choices": [
+                  "driving hail",
+                  "a blizzard"
+                ],
+                "outdoors_required": false,
+                "procedure": "Otherwise identical to the control weather spell.",
+                "spell_procedure_reprinted": false,
+                "source_page": 16
+              }
+            ],
+            "after_death": "If the Dragon Ogre Shaggoth dies, these effects fade over 1d10 days.",
+            "fade_duration_expression": "1d10 days"
+          },
+          "lore_only_individual": "Krakanrok the Black is mentioned only in descriptive lore on page 16; there is no separate stat block or mechanically defined individual to import."
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          30,
+          14,
+          26,
+          15,
+          19,
+          9
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/monsters/elementals.yaml / Djinn Enchanter / Shape Weather"
+      ],
+      "conversion_notes": [
+        "Retain all printed core values, skills and attack bonuses, including the unusual Intimidation total. Proficiency +6 is derived from source challenge and consistent printed bonuses, not a printed PB line. Formal type remains monstrosity despite the Ogre family placement.",
+        "Source lightning immunity and healing coexist: Storm Renewal determines incoming lightning before that immunity, caps healing at maximum and cannot resurrect the dead. Source Frightened maps to current Afraid and fear immunity covers all three stages.",
+        "The weapon shockwave explicitly occurs on hit or miss. It is a separate save-only effect, still occurring after a Block, with the printed size/radius/DC and no target/ally exemption. Multiattack does not add Frightful Presence.",
+        "Only the elder receives page 16 lair/regional rules. Unannotated legendary costs become 1 point each; self-targeting Sky Bolt is allowed but does not permit choosing to fail a save. Its printed 17 (3d10) and storm increase remain.",
+        "Wind lasts to the next initiative 20, and lair Deafened has the same endpoint. No consecutive-option restriction is invented. Lair tremor and lightning retain their self inclusion.",
+        "Regional strike procedure is completed per traveller with DC 15 and 5 (1d10), borrowed explicitly from the lair bolt; normal cover applies. Growth changes appearance and grants source lightning immunity only, not a new enlarged statblock. Fade ends by the rolled 1d10-day deadline.",
+        "The external control-weather reference is replaced with Djinn Enchanter’s existing 10-minute/8-hour concentration Shape Weather procedure, retaining the source’s lair center, 5-mile range, hail/blizzard choices and no-outdoors exception."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 50 / Rat Ogre",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=50",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=50"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          50
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Rat Ogre",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "subtype": "skaven",
+        "alignment": "neutral evil",
+        "ac": 13,
+        "ac_qualifier": "natural armour",
+        "hp": 162,
+        "hp_expression": "13d12 + 78",
+        "speed": "40 ft.",
+        "scores": [
+          24,
+          14,
+          22,
+          5,
+          11,
+          3
+        ],
+        "printed_ability_modifiers": [
+          "+7",
+          "+2",
+          "+6",
+          "-3",
+          "+0",
+          "-4"
+        ],
+        "cr": "8",
+        "xp": 3900,
+        "proficiency_bonus": null,
+        "saving_throws": "DEX +5, CON +9",
+        "skills": "",
+        "senses": "darkvision 90 ft., passive Perception 10",
+        "languages": "Queekish (understands but cannot speak)",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "other_immunities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Charge",
+              "minimum_movement_ft": 20,
+              "movement_constraint": "straight line towards a target",
+              "trigger": "first melee weapon attack that hits that target this turn",
+              "additional_damage": {
+                "average": 7,
+                "dice": "2d6",
+                "type": null
+              },
+              "save": null,
+              "uses_per_turn": "first qualifying hit only",
+              "source_page": 50
+            },
+            {
+              "name": "Keen Nose",
+              "effect": "Advantage on Wisdom (Perception) checks relying on smell.",
+              "source_page": 50
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "sequence": [
+                {
+                  "action": "Claw",
+                  "count": 2
+                },
+                {
+                  "action": "Bite",
+                  "count": 1
+                }
+              ],
+              "total_attacks": 3,
+              "source_page": 50
+            },
+            {
+              "name": "Claw",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 16,
+                  "dice": "2d8+7",
+                  "type": "slashing"
+                }
+              ],
+              "source_page": 50
+            },
+            {
+              "name": "Bite",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 12,
+                  "dice": "2d4+7",
+                  "type": "piercing"
+                }
+              ],
+              "source_page": 50
+            }
+          ],
+          "source_context_review": {
+            "pages_reviewed": [
+              50,
+              51,
+              52
+            ],
+            "page_51": "Narrative context only; no generic Stormfiend statblock, numerical traits, or additional conversion rules."
+          }
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          24,
+          14,
+          22,
+          5,
+          11,
+          3
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +3 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "The printed base routine remains two Claws plus one Bite. No packmaster control, allied turn or self-damage mechanic is invented from the narrative."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Doomflayer Gauntlets",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=52",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=52"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          50,
+          52
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Stormfiend with Doomflayer Gauntlets",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "subtype": "skaven",
+        "alignment": "neutral evil",
+        "ac": 18,
+        "ac_qualifier": "heavy warpplate armour",
+        "hp": 162,
+        "hp_expression": "13d12 + 78",
+        "speed": "40 ft.",
+        "scores": [
+          26,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "printed_ability_modifiers": [
+          null,
+          "+2",
+          "+6",
+          null,
+          "+0",
+          "-4"
+        ],
+        "cr": "11",
+        "xp": 7200,
+        "proficiency_bonus": null,
+        "saving_throws": "DEX +5, CON +9",
+        "skills": "",
+        "senses": "darkvision 90 ft., passive Perception 10",
+        "languages": "Queekish (understands but cannot speak)",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "other_immunities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Charge",
+              "minimum_movement_ft": 20,
+              "movement_constraint": "straight line towards a target",
+              "trigger": "first melee weapon attack that hits that target this turn",
+              "additional_damage": {
+                "average": 7,
+                "dice": "2d6",
+                "type": null
+              },
+              "save": null,
+              "uses_per_turn": "first qualifying hit only",
+              "source_page": 52,
+              "also_printed_on_page": 50
+            },
+            {
+              "name": "Keen Nose",
+              "effect": "Advantage on Wisdom (Perception) checks relying on smell.",
+              "source_page": 50
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "sequence": [
+                {
+                  "action": "Doomflayer Gauntlet",
+                  "count": 2
+                }
+              ],
+              "total_attacks": 2,
+              "source_page": 52
+            },
+            {
+              "name": "Doomflayer Gauntlet",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 13,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 27,
+                  "dice": "4d8+9",
+                  "type": "bludgeoning"
+                }
+              ],
+              "source_page": 52
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          26,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml / Plated armor suit"
+      ],
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "This melee loadout replaces all base attack options. The printed attack and damage bonuses remain even where changed STR/proficiency would give different arithmetic.",
+        "Source plating is actual worn gear. Heavy armor training and 2 equipment Block are borrowed from the matching current armor donor, with a matching initiative floor; only those Block rules are imported. Printed AC/speed stay fixed and no unprinted reduction is added."
+      ],
+      "original_variant": {
+        "base_source_name": "Rat Ogre",
+        "base_source_page": 50,
+        "global_printed_override": {
+          "int": 8,
+          "modifier": null
+        },
+        "printed_overrides": {
+          "strength": 26,
+          "armor_class": {
+            "value": 18,
+            "source": "heavy warpplate armour"
+          },
+          "challenge_rating": 11,
+          "xp": 7200,
+          "charge": {
+            "additional_damage_average": 7,
+            "dice": "2d6",
+            "same_as_base": true
+          }
+        },
+        "inherited_from_base": [
+          "size",
+          "type",
+          "subtype",
+          "alignment",
+          "hit_points",
+          "hit_dice",
+          "walk speed 40 ft.",
+          "DEX 14 (+2)",
+          "CON 22 (+6)",
+          "WIS 11 (+0)",
+          "CHA 3 (-4)",
+          "saving throws Dex +5, Con +9",
+          "no listed skills",
+          "darkvision 90 ft.",
+          "passive Perception 10",
+          "Queekish (understands but cannot speak)",
+          "no listed resistances or ordinary damage/condition immunities",
+          "Keen Nose",
+          "Charge, except that Doomflayer's identical printed trait is the same trait, not an additional stack"
+        ],
+        "printed_modifier_provenance": "Page 52 prints no ability modifiers. Unchanged ability scores retain modifiers printed on page 50. Changed INT 8 (all variants), and changed STR 26 (Doomflayer only), have null printed modifiers: none are recalculated.",
+        "attack_options_behavior": "Replaces the normal Rat Ogre attack options. Do not retain normal Multiattack, Claw, or Bite.",
+        "page_51_mechanical_overrides": "None. Page 51 has narrative context only.",
+        "source_omissions": "No new HP, size, type, alignment, walking speed, other ability scores, saves, skills, senses, languages, or proficiency bonus are printed."
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Shock Gauntlets",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=52",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=52"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          50,
+          52
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Stormfiend with Shock Gauntlets",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "subtype": "skaven",
+        "alignment": "neutral evil",
+        "ac": 18,
+        "ac_qualifier": "heavy warpplate armour",
+        "hp": 162,
+        "hp_expression": "13d12 + 78",
+        "speed": "40 ft.",
+        "scores": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "printed_ability_modifiers": [
+          "+7",
+          "+2",
+          "+6",
+          null,
+          "+0",
+          "-4"
+        ],
+        "cr": "10",
+        "xp": 5900,
+        "proficiency_bonus": null,
+        "saving_throws": "DEX +5, CON +9",
+        "skills": "",
+        "senses": "darkvision 90 ft., passive Perception 10",
+        "languages": "Queekish (understands but cannot speak)",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "other_immunities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Charge",
+              "minimum_movement_ft": 20,
+              "movement_constraint": "straight line towards a target",
+              "trigger": "first melee weapon attack that hits that target this turn",
+              "additional_damage": {
+                "average": 7,
+                "dice": "2d6",
+                "type": null
+              },
+              "save": null,
+              "uses_per_turn": "first qualifying hit only",
+              "source_page": 50
+            },
+            {
+              "name": "Keen Nose",
+              "effect": "Advantage on Wisdom (Perception) checks relying on smell.",
+              "source_page": 50
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "sequence": [
+                {
+                  "action": "Shock Gauntlet",
+                  "count": 2
+                }
+              ],
+              "total_attacks": 2,
+              "source_page": 52
+            },
+            {
+              "name": "Shock Gauntlet",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 12,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 17,
+                  "dice": "2d8+8",
+                  "type": "bludgeoning"
+                },
+                {
+                  "average": 7,
+                  "dice": "2d6",
+                  "type": "lightning"
+                }
+              ],
+              "on_hit_rider": {
+                "trigger": "If the target is hit",
+                "select_targets": "up to three enemies within 30 feet of the target",
+                "maximum_targets": 3,
+                "radius_from": "the primary attack target",
+                "distance_ft": 30,
+                "save": {
+                  "ability": "dex",
+                  "dc": 16
+                },
+                "failed_save_damage": {
+                  "average": 7,
+                  "dice": "2d6",
+                  "type": "lightning"
+                },
+                "successful_save_damage": 0,
+                "successful_save_effect": "No damage specified on a successful save.",
+                "primary_target_also_makes_save": false,
+                "source_does_not_explicitly_say_other_enemies": true
+              },
+              "source_page": 52
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml / Plated armor suit"
+      ],
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "This melee loadout replaces all base attack options. The printed attack and damage bonuses remain even where changed STR/proficiency would give different arithmetic.",
+        "Source plating is actual worn gear. Heavy armor training and 2 equipment Block are borrowed from the matching current armor donor, with a matching initiative floor; only those Block rules are imported. Printed AC/speed stay fixed and no unprinted reduction is added.",
+        "The arc chooses at most three distinct enemies within 30 ft. of the primary target. Because the source does not say other enemies, the primary target may occupy one of those three slots. The arcs require an unblocked primary strike and allow their own Dexterity saves without Block."
+      ],
+      "original_variant": {
+        "base_source_name": "Rat Ogre",
+        "base_source_page": 50,
+        "global_printed_override": {
+          "int": 8,
+          "modifier": null
+        },
+        "printed_overrides": {
+          "strength": 24,
+          "armor_class": {
+            "value": 18,
+            "source": "heavy warpplate armour"
+          },
+          "challenge_rating": 10,
+          "xp": 5900
+        },
+        "inherited_from_base": [
+          "size",
+          "type",
+          "subtype",
+          "alignment",
+          "hit_points",
+          "hit_dice",
+          "walk speed 40 ft.",
+          "DEX 14 (+2)",
+          "CON 22 (+6)",
+          "WIS 11 (+0)",
+          "CHA 3 (-4)",
+          "saving throws Dex +5, Con +9",
+          "no listed skills",
+          "darkvision 90 ft.",
+          "passive Perception 10",
+          "Queekish (understands but cannot speak)",
+          "no listed resistances or ordinary damage/condition immunities",
+          "Keen Nose",
+          "Charge, except that Doomflayer's identical printed trait is the same trait, not an additional stack"
+        ],
+        "printed_modifier_provenance": "Page 52 prints no ability modifiers. Unchanged ability scores retain modifiers printed on page 50. Changed INT 8 (all variants), and changed STR 26 (Doomflayer only), have null printed modifiers: none are recalculated.",
+        "attack_options_behavior": "Replaces the normal Rat Ogre attack options. Do not retain normal Multiattack, Claw, or Bite.",
+        "page_51_mechanical_overrides": "None. Page 51 has narrative context only.",
+        "source_omissions": "No new HP, size, type, alignment, walking speed, other ability scores, saves, skills, senses, languages, or proficiency bonus are printed."
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Grinder Fists",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=52",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=52"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          50,
+          52
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Stormfiend with Grinder Fists",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "subtype": "skaven",
+        "alignment": "neutral evil",
+        "ac": 16,
+        "ac_qualifier": "warpplate armour",
+        "hp": 162,
+        "hp_expression": "13d12 + 78",
+        "speed": "40 ft., burrow 15 ft.",
+        "scores": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "printed_ability_modifiers": [
+          "+7",
+          "+2",
+          "+6",
+          null,
+          "+0",
+          "-4"
+        ],
+        "cr": "10",
+        "xp": 5900,
+        "proficiency_bonus": null,
+        "saving_throws": "DEX +5, CON +9",
+        "skills": "",
+        "senses": "darkvision 90 ft., passive Perception 10",
+        "languages": "Queekish (understands but cannot speak)",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "other_immunities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Charge",
+              "minimum_movement_ft": 20,
+              "movement_constraint": "straight line towards a target",
+              "trigger": "first melee weapon attack that hits that target this turn",
+              "additional_damage": {
+                "average": 7,
+                "dice": "2d6",
+                "type": null
+              },
+              "save": null,
+              "uses_per_turn": "first qualifying hit only",
+              "source_page": 50
+            },
+            {
+              "name": "Keen Nose",
+              "effect": "Advantage on Wisdom (Perception) checks relying on smell.",
+              "source_page": 50
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "sequence": [
+                {
+                  "action": "Grinder Fist",
+                  "count": 2
+                }
+              ],
+              "total_attacks": 2,
+              "source_page": 52
+            },
+            {
+              "name": "Grinder Fist",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 12,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 24,
+                  "dice": "4d8+6",
+                  "type": "bludgeoning"
+                },
+                {
+                  "average": 5,
+                  "dice": "d8",
+                  "type": "necrotic"
+                }
+              ],
+              "source_page": 52
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml / Chain coat"
+      ],
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "This melee loadout replaces all base attack options. The printed attack and damage bonuses remain even where changed STR/proficiency would give different arithmetic.",
+        "Source plating is actual worn gear. Heavy armor training and 1 equipment Block are borrowed from the matching current armor donor, with a matching initiative floor; only those Block rules are imported. Printed AC/speed stay fixed and no unprinted reduction is added.",
+        "The printed 5 (d8) necrotic expression is normalized typographically to 5 (1d8), retaining the fixed value. Burrow 15 ft. supplies no unprinted solid-rock tunneling or tunnel dimensions."
+      ],
+      "original_variant": {
+        "base_source_name": "Rat Ogre",
+        "base_source_page": 50,
+        "global_printed_override": {
+          "int": 8,
+          "modifier": null
+        },
+        "printed_overrides": {
+          "armor_class": {
+            "value": 16,
+            "source": "warpplate armour"
+          },
+          "burrow_speed_ft": 15,
+          "challenge_rating": 10,
+          "xp": 5900
+        },
+        "inherited_from_base": [
+          "size",
+          "type",
+          "subtype",
+          "alignment",
+          "hit_points",
+          "hit_dice",
+          "walk speed 40 ft.",
+          "DEX 14 (+2)",
+          "CON 22 (+6)",
+          "WIS 11 (+0)",
+          "CHA 3 (-4)",
+          "saving throws Dex +5, Con +9",
+          "no listed skills",
+          "darkvision 90 ft.",
+          "passive Perception 10",
+          "Queekish (understands but cannot speak)",
+          "no listed resistances or ordinary damage/condition immunities",
+          "Keen Nose",
+          "Charge, except that Doomflayer's identical printed trait is the same trait, not an additional stack",
+          "STR 24 (+7)"
+        ],
+        "printed_modifier_provenance": "Page 52 prints no ability modifiers. Unchanged ability scores retain modifiers printed on page 50. Changed INT 8 (all variants), and changed STR 26 (Doomflayer only), have null printed modifiers: none are recalculated.",
+        "attack_options_behavior": "Replaces the normal Rat Ogre attack options. Do not retain normal Multiattack, Claw, or Bite.",
+        "page_51_mechanical_overrides": "None. Page 51 has narrative context only.",
+        "source_omissions": "No new HP, size, type, alignment, walking speed, other ability scores, saves, skills, senses, languages, or proficiency bonus are printed."
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Ratling Cannons",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=52",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=52"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          50,
+          52
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Stormfiend with Ratling Cannons",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "subtype": "skaven",
+        "alignment": "neutral evil",
+        "ac": 13,
+        "ac_qualifier": "natural armour",
+        "hp": 162,
+        "hp_expression": "13d12 + 78",
+        "speed": "40 ft.",
+        "scores": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "printed_ability_modifiers": [
+          "+7",
+          "+2",
+          "+6",
+          null,
+          "+0",
+          "-4"
+        ],
+        "cr": "11",
+        "xp": 7200,
+        "proficiency_bonus": null,
+        "saving_throws": "DEX +5, CON +9",
+        "skills": "",
+        "senses": "darkvision 90 ft., passive Perception 10",
+        "languages": "Queekish (understands but cannot speak)",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "other_immunities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Charge",
+              "minimum_movement_ft": 20,
+              "movement_constraint": "straight line towards a target",
+              "trigger": "first melee weapon attack that hits that target this turn",
+              "additional_damage": {
+                "average": 7,
+                "dice": "2d6",
+                "type": null
+              },
+              "save": null,
+              "uses_per_turn": "first qualifying hit only",
+              "source_page": 50
+            },
+            {
+              "name": "Keen Nose",
+              "effect": "Advantage on Wisdom (Perception) checks relying on smell.",
+              "source_page": 50
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "sequence": [
+                {
+                  "action": "Claw",
+                  "count": 2
+                },
+                {
+                  "action": "Bite",
+                  "count": 1
+                }
+              ],
+              "total_attacks": 3,
+              "source_page": 50
+            },
+            {
+              "name": "Claw",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 16,
+                  "dice": "2d8+7",
+                  "type": "bludgeoning"
+                }
+              ],
+              "source_page": 50,
+              "damage_type_override_source_page": 52
+            },
+            {
+              "name": "Bite",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 12,
+                  "dice": "2d4+7",
+                  "type": "piercing"
+                }
+              ],
+              "source_page": 50
+            },
+            {
+              "name": "Ranged Multiattack",
+              "sequence": [
+                {
+                  "action": "Ratling Cannon",
+                  "count": 3
+                }
+              ],
+              "total_attacks": 3,
+              "source_page": 52,
+              "printed_grammar_omission": "The sentence omits the verb 'makes': 'The stormfiend three ratling cannon attacks.'"
+            },
+            {
+              "name": "Ratling Cannon",
+              "attack_kind": "save-only area",
+              "attack_bonus": null,
+              "area": {
+                "shape": "line",
+                "length_ft": 60,
+                "width_ft": 5
+              },
+              "targets": "each creature in the line",
+              "save": {
+                "ability": "dex",
+                "dc": 16
+              },
+              "failed_save_damage": [
+                {
+                  "average": 21,
+                  "dice": "6d6",
+                  "type": "piercing",
+                  "magical": true
+                }
+              ],
+              "successful_save_damage": "half as much",
+              "source_page": 52
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "Ranged options are added, retaining the natural routine with Claw changed to bludgeoning. Each area burst is save-only and separately resolved; no extra recharge, lingering effect, ammo economy or player weapon is invented."
+      ],
+      "original_variant": {
+        "base_source_name": "Rat Ogre",
+        "base_source_page": 50,
+        "global_printed_override": {
+          "int": 8,
+          "modifier": null
+        },
+        "printed_overrides": {
+          "challenge_rating": 11,
+          "xp": 7200,
+          "claw_damage_type": "bludgeoning"
+        },
+        "inherited_from_base": [
+          "size",
+          "type",
+          "subtype",
+          "alignment",
+          "hit_points",
+          "hit_dice",
+          "walk speed 40 ft.",
+          "DEX 14 (+2)",
+          "CON 22 (+6)",
+          "WIS 11 (+0)",
+          "CHA 3 (-4)",
+          "saving throws Dex +5, Con +9",
+          "no listed skills",
+          "darkvision 90 ft.",
+          "passive Perception 10",
+          "Queekish (understands but cannot speak)",
+          "no listed resistances or ordinary damage/condition immunities",
+          "Keen Nose",
+          "Charge, except that Doomflayer's identical printed trait is the same trait, not an additional stack",
+          "STR 24 (+7)",
+          "AC 13 (natural armour), no armor override printed"
+        ],
+        "printed_modifier_provenance": "Page 52 prints no ability modifiers. Unchanged ability scores retain modifiers printed on page 50. Changed INT 8 (all variants), and changed STR 26 (Doomflayer only), have null printed modifiers: none are recalculated.",
+        "attack_options_behavior": "Adds attack options. Retain normal Multiattack (two Claws and one Bite), Claw, and Bite; change Claw damage type from slashing to bludgeoning.",
+        "page_51_mechanical_overrides": "None. Page 51 has narrative context only.",
+        "source_omissions": "No new HP, size, type, alignment, walking speed, other ability scores, saves, skills, senses, languages, or proficiency bonus are printed."
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Globe Launchers",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=52",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=52"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          50,
+          52
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Stormfiend with Globe Launchers",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "subtype": "skaven",
+        "alignment": "neutral evil",
+        "ac": 13,
+        "ac_qualifier": "natural armour",
+        "hp": 162,
+        "hp_expression": "13d12 + 78",
+        "speed": "40 ft.",
+        "scores": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "printed_ability_modifiers": [
+          "+7",
+          "+2",
+          "+6",
+          null,
+          "+0",
+          "-4"
+        ],
+        "cr": "11",
+        "xp": 7200,
+        "proficiency_bonus": null,
+        "saving_throws": "DEX +5, CON +9",
+        "skills": "",
+        "senses": "darkvision 90 ft., passive Perception 10",
+        "languages": "Queekish (understands but cannot speak)",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "other_immunities": [
+          "gas-based attacks (Gas Mask)"
+        ],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Charge",
+              "minimum_movement_ft": 20,
+              "movement_constraint": "straight line towards a target",
+              "trigger": "first melee weapon attack that hits that target this turn",
+              "additional_damage": {
+                "average": 7,
+                "dice": "2d6",
+                "type": null
+              },
+              "save": null,
+              "uses_per_turn": "first qualifying hit only",
+              "source_page": 50
+            },
+            {
+              "name": "Keen Nose",
+              "effect": "Advantage on Wisdom (Perception) checks relying on smell.",
+              "source_page": 50
+            },
+            {
+              "name": "Gas Mask",
+              "effect": "Immune to gas-based attacks.",
+              "damage_type_immunity": "Not specified; this is not blanket poison damage immunity.",
+              "source_page": 52
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "sequence": [
+                {
+                  "action": "Claw",
+                  "count": 2
+                },
+                {
+                  "action": "Bite",
+                  "count": 1
+                }
+              ],
+              "total_attacks": 3,
+              "source_page": 50
+            },
+            {
+              "name": "Claw",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 16,
+                  "dice": "2d8+7",
+                  "type": "bludgeoning"
+                }
+              ],
+              "source_page": 50,
+              "damage_type_override_source_page": 52
+            },
+            {
+              "name": "Bite",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 12,
+                  "dice": "2d4+7",
+                  "type": "piercing"
+                }
+              ],
+              "source_page": 50
+            },
+            {
+              "name": "Ranged Multiattack",
+              "sequence": [
+                {
+                  "action": "Globe Launcher",
+                  "count": 2
+                }
+              ],
+              "total_attacks": 2,
+              "source_page": 52,
+              "printed_grammar_omission": "The sentence omits the verb 'makes': 'The stormfiend two globe launcher attacks.'"
+            },
+            {
+              "name": "Globe Launcher",
+              "attack_kind": "save-only area",
+              "attack_bonus": null,
+              "target_point_range_ft": 90,
+              "area": {
+                "shape": "radius",
+                "radius_ft": 15,
+                "center": "selected point within 90 ft."
+              },
+              "targets": "all creatures within the radius",
+              "save": {
+                "ability": "con",
+                "dc": 16
+              },
+              "failed_save_damage": [
+                {
+                  "average": 23,
+                  "dice": "5d8",
+                  "type": "poison"
+                }
+              ],
+              "successful_save_damage": "half as much",
+              "duration": null,
+              "source_page": 52
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "Ranged options are added, retaining the natural routine with Claw changed to bludgeoning. Each area burst is save-only and separately resolved; no extra recharge, lingering effect, ammo economy or player weapon is invented.",
+        "Gas Mask retains immunity to gas-based attacks rather than expanding into universal poison damage/Poisoned immunity. Launcher 23 (5d8) preserves its printed arithmetic discrepancy."
+      ],
+      "original_variant": {
+        "base_source_name": "Rat Ogre",
+        "base_source_page": 50,
+        "global_printed_override": {
+          "int": 8,
+          "modifier": null
+        },
+        "printed_overrides": {
+          "challenge_rating": 11,
+          "xp": 7200,
+          "claw_damage_type": "bludgeoning",
+          "gas_mask": "Immune to gas-based attacks."
+        },
+        "inherited_from_base": [
+          "size",
+          "type",
+          "subtype",
+          "alignment",
+          "hit_points",
+          "hit_dice",
+          "walk speed 40 ft.",
+          "DEX 14 (+2)",
+          "CON 22 (+6)",
+          "WIS 11 (+0)",
+          "CHA 3 (-4)",
+          "saving throws Dex +5, Con +9",
+          "no listed skills",
+          "darkvision 90 ft.",
+          "passive Perception 10",
+          "Queekish (understands but cannot speak)",
+          "no listed resistances or ordinary damage/condition immunities",
+          "Keen Nose",
+          "Charge, except that Doomflayer's identical printed trait is the same trait, not an additional stack",
+          "STR 24 (+7)",
+          "AC 13 (natural armour), no armor override printed"
+        ],
+        "printed_modifier_provenance": "Page 52 prints no ability modifiers. Unchanged ability scores retain modifiers printed on page 50. Changed INT 8 (all variants), and changed STR 26 (Doomflayer only), have null printed modifiers: none are recalculated.",
+        "attack_options_behavior": "Adds attack options. Retain normal Multiattack (two Claws and one Bite), Claw, and Bite; change Claw damage type from slashing to bludgeoning.",
+        "page_51_mechanical_overrides": "None. Page 51 has narrative context only.",
+        "source_omissions": "No new HP, size, type, alignment, walking speed, other ability scores, saves, skills, senses, languages, or proficiency bonus are printed. The additional Gas Mask immunity is printed and is the sole immunity override."
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Warpfire Projectors",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=52",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=52"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          50,
+          52
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Stormfiend with Warpfire Projectors",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "subtype": "skaven",
+        "alignment": "neutral evil",
+        "ac": 13,
+        "ac_qualifier": "natural armour",
+        "hp": 162,
+        "hp_expression": "13d12 + 78",
+        "speed": "40 ft.",
+        "scores": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "printed_ability_modifiers": [
+          "+7",
+          "+2",
+          "+6",
+          null,
+          "+0",
+          "-4"
+        ],
+        "cr": "11",
+        "xp": 7200,
+        "proficiency_bonus": null,
+        "saving_throws": "DEX +5, CON +9",
+        "skills": "",
+        "senses": "darkvision 90 ft., passive Perception 10",
+        "languages": "Queekish (understands but cannot speak)",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "other_immunities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Charge",
+              "minimum_movement_ft": 20,
+              "movement_constraint": "straight line towards a target",
+              "trigger": "first melee weapon attack that hits that target this turn",
+              "additional_damage": {
+                "average": 7,
+                "dice": "2d6",
+                "type": null
+              },
+              "save": null,
+              "uses_per_turn": "first qualifying hit only",
+              "source_page": 50
+            },
+            {
+              "name": "Keen Nose",
+              "effect": "Advantage on Wisdom (Perception) checks relying on smell.",
+              "source_page": 50
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "sequence": [
+                {
+                  "action": "Claw",
+                  "count": 2
+                },
+                {
+                  "action": "Bite",
+                  "count": 1
+                }
+              ],
+              "total_attacks": 3,
+              "source_page": 50
+            },
+            {
+              "name": "Claw",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 16,
+                  "dice": "2d8+7",
+                  "type": "bludgeoning"
+                }
+              ],
+              "source_page": 50,
+              "damage_type_override_source_page": 52
+            },
+            {
+              "name": "Bite",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "average": 12,
+                  "dice": "2d4+7",
+                  "type": "piercing"
+                }
+              ],
+              "source_page": 50
+            },
+            {
+              "name": "Ranged Multiattack",
+              "sequence": [
+                {
+                  "action": "Warpfire Projector",
+                  "count": 2
+                }
+              ],
+              "total_attacks": 2,
+              "source_page": 52
+            },
+            {
+              "name": "Warpfire Projector",
+              "attack_kind": "save-only area",
+              "attack_bonus": null,
+              "area": {
+                "shape": "cone",
+                "length_ft": 30
+              },
+              "targets": "each creature in the area",
+              "save": {
+                "ability": "dex",
+                "dc": 16
+              },
+              "failed_save_damage": [
+                {
+                  "average": 14,
+                  "dice": "4d6",
+                  "type": "fire"
+                },
+                {
+                  "average": 9,
+                  "dice": "2d8",
+                  "type": "necrotic"
+                }
+              ],
+              "successful_save_damage": "half as much of the printed damage",
+              "source_page": 52
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "status": "source scores plus explicit variant overrides",
+        "supplied_array": [
+          24,
+          14,
+          22,
+          8,
+          11,
+          3
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "Ranged options are added, retaining the natural routine with Claw changed to bludgeoning. Each area burst is save-only and separately resolved; no extra recharge, lingering effect, ammo economy or player weapon is invented."
+      ],
+      "original_variant": {
+        "base_source_name": "Rat Ogre",
+        "base_source_page": 50,
+        "global_printed_override": {
+          "int": 8,
+          "modifier": null
+        },
+        "printed_overrides": {
+          "challenge_rating": 11,
+          "xp": 7200,
+          "claw_damage_type": "bludgeoning"
+        },
+        "inherited_from_base": [
+          "size",
+          "type",
+          "subtype",
+          "alignment",
+          "hit_points",
+          "hit_dice",
+          "walk speed 40 ft.",
+          "DEX 14 (+2)",
+          "CON 22 (+6)",
+          "WIS 11 (+0)",
+          "CHA 3 (-4)",
+          "saving throws Dex +5, Con +9",
+          "no listed skills",
+          "darkvision 90 ft.",
+          "passive Perception 10",
+          "Queekish (understands but cannot speak)",
+          "no listed resistances or ordinary damage/condition immunities",
+          "Keen Nose",
+          "Charge, except that Doomflayer's identical printed trait is the same trait, not an additional stack",
+          "STR 24 (+7)",
+          "AC 13 (natural armour), no armor override printed"
+        ],
+        "printed_modifier_provenance": "Page 52 prints no ability modifiers. Unchanged ability scores retain modifiers printed on page 50. Changed INT 8 (all variants), and changed STR 26 (Doomflayer only), have null printed modifiers: none are recalculated.",
+        "attack_options_behavior": "Adds attack options. Retain normal Multiattack (two Claws and one Bite), Claw, and Bite; change Claw damage type from slashing to bludgeoning.",
+        "page_51_mechanical_overrides": "None. Page 51 has narrative context only.",
+        "source_omissions": "No new HP, size, type, alignment, walking speed, other ability scores, saves, skills, senses, languages, or proficiency bonus are printed."
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / Stone Troll",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=72",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=72",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=351"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          72
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "Stone Troll",
+      "original_5e": {
+        "size": "Large",
+        "type": "giant",
+        "alignment": "chaotic evil",
+        "ac": 17,
+        "ac_qualifier": "natural armor",
+        "hp": 84,
+        "hp_expression": "8d10 + 40",
+        "speed": "30 ft., climb 30 ft.",
+        "scores": [
+          18,
+          13,
+          20,
+          7,
+          9,
+          7
+        ],
+        "printed_ability_modifiers": [
+          "+4",
+          "+1",
+          "+5",
+          "-2",
+          "-1",
+          "-2"
+        ],
+        "cr": "6",
+        "xp": 2300,
+        "proficiency_bonus": null,
+        "saving_throws": "CON +8",
+        "skills": "Perception +2",
+        "senses": "darkvision 60 ft., passive Perception 12",
+        "languages": "Giant",
+        "damage_resistances": [
+          {
+            "damage_types": "all",
+            "source_qualifier": "spells and other magical effects"
+          }
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "condition_resistances": [],
+        "damage_vulnerabilities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Keen Smell",
+              "inherited": true,
+              "facts_ref": "donor_original.traits[0]",
+              "benefit": "advantage on Wisdom (Perception) checks relying on smell"
+            },
+            {
+              "name": "Regeneration",
+              "inherited": true,
+              "facts_ref": "donor_original.traits[1]",
+              "healing_hp": 10,
+              "timing": "start of own turn",
+              "works_at_0_hp": true,
+              "requires_at_least_1_hp": false,
+              "suppression_damage_types": [
+                "acid",
+                "fire"
+              ],
+              "suppression_duration": "next own turn start only",
+              "death_condition": "starts own turn at 0 HP and does not regenerate"
+            },
+            {
+              "name": "Stone-old Hide",
+              "inherited": false,
+              "ac_bonus": 2,
+              "damage_resistance": {
+                "damage_types": "all",
+                "source_qualifier": "spells and other magical effects"
+              },
+              "save_advantage_granted": false
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "inherited": true,
+              "action_cost": "action",
+              "attack_count": 3,
+              "routine": [
+                {
+                  "attack": "Bite",
+                  "count": 1
+                },
+                {
+                  "attack": "Claw",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "name": "Bite",
+              "inherited": true,
+              "kind": "melee weapon attack",
+              "attack_bonus": 7,
+              "reach_ft": 5,
+              "targets": 1,
+              "average_damage": 7,
+              "damage_expression": "1d6 + 4",
+              "damage_type": "piercing",
+              "attached_riders": []
+            },
+            {
+              "name": "Claw",
+              "inherited": true,
+              "kind": "melee weapon attack",
+              "attack_bonus": 7,
+              "reach_ft": 5,
+              "targets": 1,
+              "average_damage": 11,
+              "damage_expression": "2d6 + 4",
+              "damage_type": "slashing",
+              "attached_riders": []
+            }
+          ],
+          "optional_greatclub": {
+            "source_page": 72,
+            "applies_to_source_names": [
+              "Stone Troll",
+              "River Troll"
+            ],
+            "condition": "troll armed with greatclub",
+            "mandatory_equipment": false,
+            "multiattack": {
+              "name": "Multiattack",
+              "action_cost": "action",
+              "attack_count": 2,
+              "printed_attack_category": "melee weapon attacks"
+            },
+            "greatclub": {
+              "name": "Greatclub",
+              "kind": "melee weapon attack",
+              "attack_bonus": 7,
+              "reach_ft": 5,
+              "targets": 1,
+              "average_damage": 15,
+              "damage_expression": "2d10 + 4",
+              "damage_type": "bludgeoning",
+              "attached_riders": []
+            },
+            "routine_note": "Greatclub-equipped option provides the two-attack routine. Keeping the inherited three natural attacks as the unarmed routine is an explicit complete-profile presentation; the two routines are alternatives, never cumulative.",
+            "source_limit": "The box prints two melee weapon attacks, not an exact named attack combination. Two Greatclub attacks is the direct loadout use, while any broader mix of natural and manufactured attacks is a separate conversion interpretation."
+          }
+        }
+      },
+      "source_ability_scores": {
+        "status": "inherited from verified SRD Troll",
+        "supplied_array": [
+          18,
+          13,
+          20,
+          7,
+          9,
+          7
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=351"
+      ],
+      "conversion_notes": [
+        "This is a completed source variant: the verified SRD 5.1 Troll supplies size, type, alignment, HP 84, scores, speed 30, senses/language, Keen Smell, Regeneration and natural attacks; Ionus page 72 supplies the listed variant changes and CR 6. These base numbers are inherited, not claimed as printed on the variant page.",
+        "Keep the donor’s explicit zero-HP regeneration and death timing; do not apply the generic at-least-1-HP regeneration completion. Acid/fire suppression requires damage actually taken. No swamp-only regeneration, amphibious breathing or extra save proficiency is invented.",
+        "The optional greatclub uses the source’s separate two-attack routine. Natural and club loadouts remain alternatives; a move-action switch and occupied-claw handling complete equipment procedure. Printed club attacks are NPC statistics, not a new player weapon profile.",
+        "Stonehide has AC 17, climb 30 and CON save +8 from the printed changes. Its resistance is to damage from spells and other magical effects, not save advantage or all physical damage."
+      ],
+      "original_variant": {
+        "challenge": {
+          "cr": "6",
+          "xp": 2300
+        },
+        "speed_line": "climb 30 ft.",
+        "saving_throws_line": "Con +8",
+        "trait_name": "Stone-old Hide",
+        "ac_adjustment": 2,
+        "damage_resistance_qualifier": "damage from spells and other magical effects",
+        "optional_greatclub": {
+          "ref": "optional_greatclub_loadout"
+        },
+        "base_values_not_reprinted": [
+          "size",
+          "type",
+          "alignment",
+          "base AC",
+          "HP",
+          "hit dice",
+          "walk speed",
+          "six scores and modifiers",
+          "skills",
+          "senses",
+          "languages",
+          "Keen Smell",
+          "Regeneration",
+          "Bite",
+          "Claw",
+          "default Multiattack"
+        ]
+      },
+      "original_donor": {
+        "name": "Troll",
+        "size": "Large",
+        "type": "giant",
+        "alignment": "chaotic evil",
+        "ac": 15,
+        "ac_qualifier": "natural armor",
+        "hp": 84,
+        "hp_expression": "8d10 + 40",
+        "speed": "30 ft.",
+        "speed_ft": {
+          "walk": 30
+        },
+        "scores": [
+          18,
+          13,
+          20,
+          7,
+          9,
+          7
+        ],
+        "printed_mods": [
+          4,
+          1,
+          5,
+          -2,
+          -1,
+          -2
+        ],
+        "cr": "5",
+        "xp": 1800,
+        "proficiency_bonus": 3,
+        "proficiency_bonus_status": "Derived from CR 5; no separate proficiency-bonus line is printed in this stat block.",
+        "saving_throws_printed": {},
+        "saving_throws_untrained_derived": {
+          "str": 4,
+          "dex": 1,
+          "con": 5,
+          "int": -2,
+          "wis": -1,
+          "cha": -2
+        },
+        "skills": {
+          "Perception": 2
+        },
+        "senses": "darkvision 60 ft., passive Perception 12",
+        "darkvision_ft": 60,
+        "passive_perception": 12,
+        "languages": [
+          "Giant"
+        ],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [],
+        "condition_resistances": [],
+        "traits": [
+          {
+            "name": "Keen Smell",
+            "roll": "Wisdom (Perception)",
+            "benefit": "advantage",
+            "qualifier": "checks relying on smell"
+          },
+          {
+            "name": "Regeneration",
+            "healing_hp": 10,
+            "timing": "start of own turn",
+            "suppression_damage_types": [
+              "acid",
+              "fire"
+            ],
+            "suppression_trigger": "takes damage of either listed type",
+            "suppression_duration": "regeneration does not function at the start of its next turn",
+            "requires_at_least_1_hp": false,
+            "works_at_0_hp": true,
+            "death_condition": "starts its turn at 0 HP and does not regenerate",
+            "conversion_invariant": "Retain the explicit 0-HP exception: at 0 HP an unsuppressed troll regenerates 10 HP at its next turn start. Do not add a 1-HP minimum or automatic death upon reaching 0 HP."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "action_cost": "action",
+            "attack_count": 3,
+            "routine": [
+              {
+                "attack": "Bite",
+                "count": 1
+              },
+              {
+                "attack": "Claw",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "name": "Bite",
+            "action_cost": "action",
+            "kind": "melee weapon attack",
+            "attack_bonus": 7,
+            "reach_ft": 5,
+            "targets": 1,
+            "average_damage": 7,
+            "damage_expression": "1d6 + 4",
+            "damage_type": "piercing",
+            "attached_riders": []
+          },
+          {
+            "name": "Claw",
+            "action_cost": "action",
+            "kind": "melee weapon attack",
+            "attack_bonus": 7,
+            "reach_ft": 5,
+            "targets": 1,
+            "average_damage": 11,
+            "damage_expression": "2d6 + 4",
+            "damage_type": "slashing",
+            "attached_riders": []
+          }
+        ],
+        "not_printed_or_granted": [
+          "saving-throw proficiencies",
+          "bonus actions",
+          "reactions",
+          "legendary actions",
+          "amphibious breathing",
+          "poison damage resistance",
+          "poisoned immunity"
+        ]
+      },
+      "source_donor": {
+        "title": "System Reference Document 5.1",
+        "publisher": "Wizards of the Coast LLC",
+        "edition": "Original 2014 fifth-edition rules, SRD 5.1; not SRD 5.2",
+        "monster": "Troll",
+        "url": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "alternate_official_url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "official_srd_landing_url": "https://dnd.wizards.com/resources/systems-reference-document",
+        "source_page": 351,
+        "pdf_page_number": 351,
+        "pdf_page_index": 350,
+        "pdf_sha256": "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0",
+        "verification": "Official PDF text checked online and complete printed page 351 rendered with Poppler and visually inspected. Temporary PDF and render removed after verification; URL and checked PDF hash retained.",
+        "license": "CC-BY-4.0",
+        "inheritance_status": "Standard Troll selected as the external donor for the Ionus variant instructions. Ionus page 72 does not itself name the SRD or reproduce these base values. This donor selection is explicit research provenance, not a claim that the variant page prints them."
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / River Troll",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf#page=72",
+      "source_references": [
+        "Ionus' Compendium of Strange Creatures 2021.pdf#page=72",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=351"
+      ],
+      "source_document": {
+        "title": "Ionus' Compendium of Strange Creatures 2021",
+        "file": "Ionus' Compendium of Strange Creatures 2021.pdf",
+        "pages": [
+          72
+        ],
+        "verification": "Relevant rendered source pages were visually inspected; OCR was used only as a text aid."
+      },
+      "original_name": "River Troll",
+      "original_5e": {
+        "size": "Large",
+        "type": "giant",
+        "alignment": "chaotic evil",
+        "ac": 15,
+        "ac_qualifier": "natural armor",
+        "hp": 84,
+        "hp_expression": "8d10 + 40",
+        "speed": "30 ft., swim 30 ft.",
+        "scores": [
+          18,
+          13,
+          20,
+          7,
+          9,
+          7
+        ],
+        "printed_ability_modifiers": [
+          "+4",
+          "+1",
+          "+5",
+          "-2",
+          "-1",
+          "-2"
+        ],
+        "cr": "6",
+        "xp": 2300,
+        "proficiency_bonus": null,
+        "saving_throws": "",
+        "skills": "Perception +2",
+        "senses": "darkvision 60 ft., passive Perception 12",
+        "languages": "Giant",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "condition_resistances": [
+          "poisoned"
+        ],
+        "damage_vulnerabilities": [],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Keen Smell",
+              "inherited": true,
+              "facts_ref": "donor_original.traits[0]",
+              "benefit": "advantage on Wisdom (Perception) checks relying on smell"
+            },
+            {
+              "name": "Regeneration",
+              "inherited": true,
+              "facts_ref": "donor_original.traits[1]",
+              "healing_hp": 10,
+              "timing": "start of own turn",
+              "works_at_0_hp": true,
+              "requires_at_least_1_hp": false,
+              "suppression_damage_types": [
+                "acid",
+                "fire"
+              ],
+              "suppression_duration": "next own turn start only",
+              "death_condition": "starts own turn at 0 HP and does not regenerate"
+            },
+            {
+              "name": "Stench",
+              "inherited": false,
+              "action_cost": "none; automatic trait",
+              "trigger": "another creature starts its turn within 5 ft.",
+              "radius_ft": 5,
+              "excluded_creatures": "all trolls",
+              "save_ability": "con",
+              "save_dc": 12,
+              "failure_condition": "poisoned",
+              "failure_duration": "until start of affected creature's next turn",
+              "success_grants_immunity_to": "Stench of all River Trolls",
+              "success_immunity_duration_hours": 1,
+              "failure_grants_immunity": false,
+              "repeat_save_at_turn_end": false
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "inherited": true,
+              "action_cost": "action",
+              "attack_count": 3,
+              "routine": [
+                {
+                  "attack": "Bite",
+                  "count": 1
+                },
+                {
+                  "attack": "Claw",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "name": "Bite",
+              "inherited": true,
+              "kind": "melee weapon attack",
+              "attack_bonus": 7,
+              "reach_ft": 5,
+              "targets": 1,
+              "average_damage": 7,
+              "damage_expression": "1d6 + 4",
+              "damage_type": "piercing",
+              "attached_riders": []
+            },
+            {
+              "name": "Claw",
+              "inherited": true,
+              "kind": "melee weapon attack",
+              "attack_bonus": 7,
+              "reach_ft": 5,
+              "targets": 1,
+              "average_damage": 11,
+              "damage_expression": "2d6 + 4",
+              "damage_type": "slashing",
+              "attached_riders": []
+            },
+            {
+              "name": "Troll Vomit",
+              "inherited": false,
+              "action_cost": "action",
+              "uses_per_day": 1,
+              "area_shape": "cone",
+              "area_ft": 15,
+              "targets": "each creature in area",
+              "save_ability": "dex",
+              "save_dc": 14,
+              "average_damage": 21,
+              "damage_expression": "6d6",
+              "damage_type": "acid",
+              "successful_save": "half damage",
+              "failed_save": "full damage",
+              "attack_roll": false,
+              "condition_rider": null,
+              "equipment_damage": null
+            }
+          ],
+          "optional_greatclub": {
+            "source_page": 72,
+            "applies_to_source_names": [
+              "Stone Troll",
+              "River Troll"
+            ],
+            "condition": "troll armed with greatclub",
+            "mandatory_equipment": false,
+            "multiattack": {
+              "name": "Multiattack",
+              "action_cost": "action",
+              "attack_count": 2,
+              "printed_attack_category": "melee weapon attacks"
+            },
+            "greatclub": {
+              "name": "Greatclub",
+              "kind": "melee weapon attack",
+              "attack_bonus": 7,
+              "reach_ft": 5,
+              "targets": 1,
+              "average_damage": 15,
+              "damage_expression": "2d10 + 4",
+              "damage_type": "bludgeoning",
+              "attached_riders": []
+            },
+            "routine_note": "Greatclub-equipped option provides the two-attack routine. Keeping the inherited three natural attacks as the unarmed routine is an explicit complete-profile presentation; the two routines are alternatives, never cumulative.",
+            "source_limit": "The box prints two melee weapon attacks, not an exact named attack combination. Two Greatclub attacks is the direct loadout use, while any broader mix of natural and manufactured attacks is a separate conversion interpretation."
+          }
+        }
+      },
+      "source_ability_scores": {
+        "status": "inherited from verified SRD Troll",
+        "supplied_array": [
+          18,
+          13,
+          20,
+          7,
+          9,
+          7
+        ],
+        "method": "Use the supplied scores. Original printed modifiers remain separately; null means that changed variant score has no printed modifier."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-ogres-trolls",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-ogres-trolls",
+        "label": "Storm ogres, armed brutes and trolls",
+        "order": 7
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=351"
+      ],
+      "conversion_notes": [
+        "This is a completed source variant: the verified SRD 5.1 Troll supplies size, type, alignment, HP 84, scores, speed 30, senses/language, Keen Smell, Regeneration and natural attacks; Ionus page 72 supplies the listed variant changes and CR 6. These base numbers are inherited, not claimed as printed on the variant page.",
+        "Keep the donor’s explicit zero-HP regeneration and death timing; do not apply the generic at-least-1-HP regeneration completion. Acid/fire suppression requires damage actually taken. No swamp-only regeneration, amphibious breathing or extra save proficiency is invented.",
+        "The optional greatclub uses the source’s separate two-attack routine. Natural and club loadouts remain alternatives; a move-action switch and occupied-claw handling complete equipment procedure. Printed club attacks are NPC statistics, not a new player weapon profile.",
+        "The source’s undefined condition resistance becomes advantage on saves to avoid/end current Poisoned, explicitly not damage resistance or immunity. Stench retains all-troll exemption, start-turn timing and one-hour success immunity to all Bilefen Troll stenches. Daily spray becomes 1/24 hours.",
+        "The existing River Troll in Giants is a distinct creature and remains unchanged. Its name is not introduced as a broad alias for this variant; original River Troll identity stays in evidence and the naming map."
+      ],
+      "original_variant": {
+        "challenge": {
+          "cr": "6",
+          "xp": 2300
+        },
+        "speed_line": "swim 30 ft.",
+        "condition_resistances_line": "poisoned",
+        "stench": {
+          "range_ft": 5,
+          "trigger": "creature turn start",
+          "excluded_creatures": "trolls",
+          "save": "DC 12 Constitution",
+          "failure": "poisoned until start of affected creature's next turn",
+          "success": "immunity to Stench of all River Trolls for 1 hour"
+        },
+        "additional_action": {
+          "name": "Troll Vomit",
+          "uses": "1/day",
+          "area": "15 foot cone",
+          "save": "DC 14 Dexterity",
+          "failure_damage": "21 (6d6) acid",
+          "success_damage": "half"
+        },
+        "optional_greatclub": {
+          "ref": "optional_greatclub_loadout"
+        },
+        "base_values_not_reprinted": [
+          "size",
+          "type",
+          "alignment",
+          "AC",
+          "HP",
+          "hit dice",
+          "walk speed",
+          "six scores and modifiers",
+          "skills",
+          "senses",
+          "languages",
+          "Keen Smell",
+          "Regeneration",
+          "Bite",
+          "Claw",
+          "default Multiattack"
+        ]
+      },
+      "original_donor": {
+        "name": "Troll",
+        "size": "Large",
+        "type": "giant",
+        "alignment": "chaotic evil",
+        "ac": 15,
+        "ac_qualifier": "natural armor",
+        "hp": 84,
+        "hp_expression": "8d10 + 40",
+        "speed": "30 ft.",
+        "speed_ft": {
+          "walk": 30
+        },
+        "scores": [
+          18,
+          13,
+          20,
+          7,
+          9,
+          7
+        ],
+        "printed_mods": [
+          4,
+          1,
+          5,
+          -2,
+          -1,
+          -2
+        ],
+        "cr": "5",
+        "xp": 1800,
+        "proficiency_bonus": 3,
+        "proficiency_bonus_status": "Derived from CR 5; no separate proficiency-bonus line is printed in this stat block.",
+        "saving_throws_printed": {},
+        "saving_throws_untrained_derived": {
+          "str": 4,
+          "dex": 1,
+          "con": 5,
+          "int": -2,
+          "wis": -1,
+          "cha": -2
+        },
+        "skills": {
+          "Perception": 2
+        },
+        "senses": "darkvision 60 ft., passive Perception 12",
+        "darkvision_ft": 60,
+        "passive_perception": 12,
+        "languages": [
+          "Giant"
+        ],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "damage_vulnerabilities": [],
+        "condition_immunities": [],
+        "condition_resistances": [],
+        "traits": [
+          {
+            "name": "Keen Smell",
+            "roll": "Wisdom (Perception)",
+            "benefit": "advantage",
+            "qualifier": "checks relying on smell"
+          },
+          {
+            "name": "Regeneration",
+            "healing_hp": 10,
+            "timing": "start of own turn",
+            "suppression_damage_types": [
+              "acid",
+              "fire"
+            ],
+            "suppression_trigger": "takes damage of either listed type",
+            "suppression_duration": "regeneration does not function at the start of its next turn",
+            "requires_at_least_1_hp": false,
+            "works_at_0_hp": true,
+            "death_condition": "starts its turn at 0 HP and does not regenerate",
+            "conversion_invariant": "Retain the explicit 0-HP exception: at 0 HP an unsuppressed troll regenerates 10 HP at its next turn start. Do not add a 1-HP minimum or automatic death upon reaching 0 HP."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "action_cost": "action",
+            "attack_count": 3,
+            "routine": [
+              {
+                "attack": "Bite",
+                "count": 1
+              },
+              {
+                "attack": "Claw",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "name": "Bite",
+            "action_cost": "action",
+            "kind": "melee weapon attack",
+            "attack_bonus": 7,
+            "reach_ft": 5,
+            "targets": 1,
+            "average_damage": 7,
+            "damage_expression": "1d6 + 4",
+            "damage_type": "piercing",
+            "attached_riders": []
+          },
+          {
+            "name": "Claw",
+            "action_cost": "action",
+            "kind": "melee weapon attack",
+            "attack_bonus": 7,
+            "reach_ft": 5,
+            "targets": 1,
+            "average_damage": 11,
+            "damage_expression": "2d6 + 4",
+            "damage_type": "slashing",
+            "attached_riders": []
+          }
+        ],
+        "not_printed_or_granted": [
+          "saving-throw proficiencies",
+          "bonus actions",
+          "reactions",
+          "legendary actions",
+          "amphibious breathing",
+          "poison damage resistance",
+          "poisoned immunity"
+        ]
+      },
+      "source_donor": {
+        "title": "System Reference Document 5.1",
+        "publisher": "Wizards of the Coast LLC",
+        "edition": "Original 2014 fifth-edition rules, SRD 5.1; not SRD 5.2",
+        "monster": "Troll",
+        "url": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "alternate_official_url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+        "official_srd_landing_url": "https://dnd.wizards.com/resources/systems-reference-document",
+        "source_page": 351,
+        "pdf_page_number": 351,
+        "pdf_page_index": 350,
+        "pdf_sha256": "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0",
+        "verification": "Official PDF text checked online and complete printed page 351 rendered with Poppler and visually inspected. Temporary PDF and render removed after verification; URL and checked PDF hash retained.",
+        "license": "CC-BY-4.0",
+        "inheritance_status": "Standard Troll selected as the external donor for the Ionus variant instructions. Ionus page 72 does not itself name the SRD or reproduce these base values. This donor selection is explicit research provenance, not a claim that the variant page prints them."
+      }
     }
   ]
 }

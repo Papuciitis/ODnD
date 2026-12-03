@@ -83,3 +83,7 @@ The third source step adds 14 reviewed hybrids and ambushers, including a coasta
 ## Webs, spores and living slime
 
 The fourth source step adds five plants, five oozes and six spiders. Their source numbers and explicit copying, splitting, engulf, root, gaze, poison and maximum-HP completions are recorded in the [addition guide](creature-source-additions.md#webs-spores-and-living-slime).
+
+## Storm ogres, armed brutes and trolls
+
+The fifth source step adds nine ogre-family profiles and two completed troll variants in a new Trolls family. The [addition guide](creature-source-additions.md#storm-ogres-armed-brutes-and-trolls) records PDF verification, inherited chassis/overrides, the SRD Troll donor and current Block/condition/lair conversions. The existing River Troll in Giants remains separate.

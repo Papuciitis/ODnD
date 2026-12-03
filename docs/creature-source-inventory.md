@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 3 December 2026 after the naming review. **52 profiles are added** across **Urban hunters and strange menageries**, **Wild beasts and venomous predators**, **Wild hybrids and ambush predators**, and **Webs, spores and living slime**. The other **275 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 3 December 2026 after the naming review. **63 profiles are added** across five incremental batches, most recently **Storm ogres, armed brutes and trolls**. The other **264 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -10,15 +10,15 @@ Proposed names identify species, anatomy, role or equipment. Named characters, g
 
 Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk Lich**, Daiel → **Butterfly Fey Sovereign**, X → **Unseen Claw Horror**, and River Troll → **Bilefen Troll**. The complete [naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) covers all 329 records, including the two cross-references. Titles are checked for collisions against the 397 creatures that preceded these batches and against one another.
 
-A family is the proposed compendium section; subgroup identifies the kind or role within it. Encounter themes use the existing eight labels and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. These are proposed future families rather than new active files in these first four batches.
+A family is the proposed compendium section; subgroup identifies the kind or role within it. Encounter themes use the existing eight labels and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. These are proposed future families rather than new active files in these first five batches.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 52 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 63 currently integrated profiles.
 
 ## Source coverage
 
 | Source | Full statblocks | Defined variants | Contents only | Lore only | Added now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 0 |
+| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 11 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
 | [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
 | [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
@@ -57,7 +57,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Minotaurs](#minotaurs) | 1 | 0 | [data/monsters/minotaurs.yaml](../data/monsters/minotaurs.yaml) |
 | [Mistfolk](#mistfolk) (proposed) | 3 | 0 | `data/monsters/mistfolk.yaml` |
 | [Monstrosities](#monstrosities) | 73 | 15 | [data/monsters/monstrosities.yaml](../data/monsters/monstrosities.yaml) |
-| [Ogres](#ogres) | 10 | 0 | [data/monsters/ogres.yaml](../data/monsters/ogres.yaml) |
+| [Ogres](#ogres) | 10 | 9 | [data/monsters/ogres.yaml](../data/monsters/ogres.yaml) |
 | [Oozes](#oozes) | 8 | 7 | [data/monsters/oozes.yaml](../data/monsters/oozes.yaml) |
 | [Orcs](#orcs) | 1 | 0 | [data/monsters/orcs.yaml](../data/monsters/orcs.yaml) |
 | [Plants](#plants) | 11 | 5 | [data/monsters/plants.yaml](../data/monsters/plants.yaml) |
@@ -65,10 +65,10 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Ratfolk](#ratfolk) (proposed) | 12 | 0 | `data/monsters/ratfolk.yaml` |
 | [Sharks](#sharks) | 1 | 1 | [data/monsters/sharks.yaml](../data/monsters/sharks.yaml) |
 | [Spiders](#spiders) | 9 | 6 | [data/monsters/spiders.yaml](../data/monsters/spiders.yaml) |
-| [Trolls](#trolls) (proposed) | 2 | 0 | `data/monsters/trolls.yaml` |
+| [Trolls](#trolls) | 2 | 2 | [data/monsters/trolls.yaml](../data/monsters/trolls.yaml) |
 | [Undead](#undead) | 32 | 1 | [data/monsters/undead.yaml](../data/monsters/undead.yaml) |
 
-The existing River Troll remains in Giants. Bilefen Troll is the proposed distinct addition. No new dwarf statblocks were found in these sources.
+The existing River Troll remains in Giants. Bilefen Troll is now a distinct addition in the Trolls family. No new dwarf statblocks were found in these sources.
 
 ## Creature list by proposed family
 
@@ -426,16 +426,16 @@ The existing River Troll remains in Giants. Bilefen Troll is the proposed distin
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Elder Storm Ogre | Dragon Ogre Shaggoth | Dragon ogres | Wilderness; Elemental forces; Fiends & cults | [S1](#s1-ionus-compendium) p. 18 | Full statblock |
+| Elder Storm Ogre | Dragon Ogre Shaggoth | Storm ogres | Wilderness; Elemental forces; Fiends & cults | [S1](#s1-ionus-compendium) p. 18 | **Added** — Full statblock |
 | Primeval Storm Ogre | Krakanrok the Black | Dragon ogres | Wilderness; Elemental forces; Fiends & cults | [S1](#s1-ionus-compendium) p. 16 | Lore only |
-| Storm Ogre | Dragon Ogre | Dragon ogres | Wilderness; Elemental forces; Fiends & cults | [S1](#s1-ionus-compendium) p. 17 | Full statblock |
-| Ratborn Ogre | Rat Ogre | Rat ogres and Ratborn ogre variants | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 50 | Full statblock |
-| Ratborn Ogre with Crushing Gauntlets | Stormfiend with Doomflayer Gauntlets | Rat ogres and Ratborn ogre variants | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | Defined variant |
-| Ratborn Ogre with Drill Fists | Stormfiend with Grinder Fists | Rat ogres and Ratborn ogre variants | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | Defined variant |
-| Ratborn Ogre with Flame Projectors | Stormfiend with Warpfire Projectors | Rat ogres and Ratborn ogre variants | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | Defined variant |
-| Ratborn Ogre with Lightning Gauntlets | Stormfiend with Shock Gauntlets | Rat ogres and Ratborn ogre variants | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | Defined variant |
-| Ratborn Ogre with Poison Launchers | Stormfiend with Globe Launchers | Rat ogres and Ratborn ogre variants | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | Defined variant |
-| Ratborn Ogre with Rotary Cannons | Stormfiend with Ratling Cannons | Rat ogres and Ratborn ogre variants | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | Defined variant |
+| Storm Ogre | Dragon Ogre | Storm ogres | Wilderness; Elemental forces; Fiends & cults | [S1](#s1-ionus-compendium) p. 17 | **Added** — Full statblock |
+| Ratborn Ogre | Rat Ogre | Ratborn ogres | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 50 | **Added** — Full statblock |
+| Ratborn Ogre with Crushing Gauntlets | Stormfiend with Doomflayer Gauntlets | Ratborn ogres | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | **Added** — Defined variant |
+| Ratborn Ogre with Drill Fists | Stormfiend with Grinder Fists | Ratborn ogres | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | **Added** — Defined variant |
+| Ratborn Ogre with Flame Projectors | Stormfiend with Warpfire Projectors | Ratborn ogres | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | **Added** — Defined variant |
+| Ratborn Ogre with Lightning Gauntlets | Stormfiend with Shock Gauntlets | Ratborn ogres | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | **Added** — Defined variant |
+| Ratborn Ogre with Poison Launchers | Stormfiend with Globe Launchers | Ratborn ogres | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | **Added** — Defined variant |
+| Ratborn Ogre with Rotary Cannons | Stormfiend with Ratling Cannons | Ratborn ogres | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 52 | **Added** — Defined variant |
 
 ### Oozes
 
@@ -519,8 +519,8 @@ The existing River Troll remains in Giants. Bilefen Troll is the proposed distin
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Bilefen Troll | River Troll | River trolls | Waters & shores; Wilderness | [S1](#s1-ionus-compendium) p. 72 | Defined variant |
-| Stonehide Troll | Stone Troll | Stone trolls | Wilderness; Dungeons & lairs | [S1](#s1-ionus-compendium) p. 72 | Defined variant |
+| Bilefen Troll | River Troll | Wetland trolls | Waters & shores; Wilderness | [S1](#s1-ionus-compendium) p. 72 | **Added** — Defined variant |
+| Stonehide Troll | Stone Troll | Stonehide trolls | Wilderness; Dungeons & lairs | [S1](#s1-ionus-compendium) p. 72 | **Added** — Defined variant |
 
 ### Undead
 

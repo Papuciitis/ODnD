@@ -113,3 +113,541 @@ entries:
   bonus_actions:
   - name: Bulwark Brace
     description: With its shield raised, gain +2 to Block checks until the start of its next turn.
+- name: Storm Ogre
+  group: Storm ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 17 / Dragon Ogre
+  encounter_theme:
+  - Wilderness
+  - Elemental forces
+  - Fiends & cults
+  meta: Huge monstrosity, neutral evil
+  size: Huge
+  type: monstrosity
+  alignment: neutral evil
+  cr: '12'
+  ac: '17'
+  hp: '195'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '20'
+    int: '13'
+    wis: '17'
+    cha: '8'
+  proficiency_bonus: '+4'
+  senses: darkvision 30 ft., passive Perception 13
+  languages: Common, Storm Ogre, Giant
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: Int +5, Wis +7
+  skills: Athletics +11, Intimidation +11
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: lightning
+  condition_immunities: Shaken, Afraid, Terrified, Stunned
+  source_naming:
+    original_name: Dragon Ogre
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A towering, reptilian-bodied ogre that carries a heavy storm maul into battle.
+  traits:
+  - name: Storm Renewal
+    description: |-
+      When it is subject to lightning damage, determine the damage after saves and other defenses but before its lightning immunity. It takes none and instead regains that many HP, up to maximum HP. This can heal a living creature at 0 HP but cannot return a dead creature to life. No action or Block is involved.
+  - name: Impact Shockwave
+    description: |-
+      After each Storm Maul attack resolves, whether it hits, misses or is Blocked, every Large or smaller creature within 5 ft. of the chosen attack target makes a DC 18 Strength save or falls Prone. The attack target and allies are included if eligible. This is separate from the strike, deals no damage and cannot be Blocked.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Storm Maul attacks. Frightful Presence is a separate action.
+  - name: Storm Maul
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 34 (5d10 + 7) bludgeoning damage. Resolve Impact Shockwave after the attack even on a miss or successful Block.
+  - name: Frightful Presence
+    description: |-
+      Each chosen creature within 60 ft. that is aware of it makes a DC 18 Wisdom save. On failure it is Afraid of this ogre for 1 minute. Repeat the save at the end of each affected turn, ending this effect on success. A success, or this effect ending by any means, grants immunity to this ogre’s Frightful Presence for 24 hours. Current Afraid rules, including repeated-fear escalation, apply. No Block.
+- name: Elder Storm Ogre
+  group: Storm ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 18 / Dragon Ogre Shaggoth
+  encounter_theme:
+  - Wilderness
+  - Elemental forces
+  - Fiends & cults
+  meta: Gargantuan monstrosity, neutral evil
+  size: Gargantuan
+  type: monstrosity
+  alignment: neutral evil
+  cr: '20'
+  ac: '19'
+  hp: '351'
+  speed: 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '30'
+    dex: '14'
+    con: '26'
+    int: '15'
+    wis: '19'
+    cha: '9'
+  proficiency_bonus: '+6'
+  senses: darkvision 30 ft., passive Perception 14
+  languages: Common, Storm Ogre, Giant
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: Int +8, Wis +10
+  skills: Athletics +16, Intimidation +16
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: lightning
+  condition_immunities: Charmed, Shaken, Afraid, Terrified, Stunned
+  source_naming:
+    original_name: Dragon Ogre Shaggoth
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A mountain-sized elder with a crushing maul, roused and renewed by violent storms.
+  traits:
+  - name: Storm Renewal
+    description: |-
+      When it is subject to lightning damage, determine the damage after saves and other defenses but before its lightning immunity. It takes none and instead regains that many HP, up to maximum HP. This can heal a living creature at 0 HP but cannot return a dead creature to life. No action or Block is involved.
+  - name: Impact Shockwave
+    description: |-
+      After each Mountain Maul attack resolves, whether it hits, misses or is Blocked, every Huge or smaller creature within 10 ft. of the chosen attack target makes a DC 21 Strength save or falls Prone. The attack target and allies are included if eligible. This is separate from the strike, deals no damage and cannot be Blocked.
+  - name: Legendary Resistance (3/24 hours)
+    description: |-
+      When it fails a saving throw, it may choose to succeed instead, without an action or reaction. Each expended use returns after 24 hours.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Mountain Maul attacks. Frightful Presence is a separate action.
+  - name: Mountain Maul
+    description: |-
+      Melee attack: +16 to hit, reach 15 ft., one target; Block DC 24. Unblocked strike: 55 (7d12 + 10) bludgeoning damage. Resolve Impact Shockwave after the attack even on a miss or successful Block.
+  - name: Frightful Presence
+    description: |-
+      Each chosen creature within 120 ft. that is aware of it makes a DC 21 Wisdom save. On failure it is Afraid of this ogre for 1 minute. Repeat the save at the end of each affected turn, ending this effect on success. A success, or this effect ending by any means, grants immunity to this ogre’s Frightful Presence for 24 hours. Current Afraid rules, including repeated-fear escalation, apply. No Block.
+  legendary_actions:
+  - name: Legendary Action Pool
+    description: |-
+      Has 3 legendary actions. At the end of another creature’s turn, use one option, spending 1 point. Regains the pool at the start of its own turn. It cannot use these while Incapacitated; only one option is used at a given turn end.
+  - name: Sky Bolt (1 action)
+    description: |-
+      One creature it can locate within 300 ft. makes a DC 21 Dexterity save, taking 17 (3d10) lightning damage on failure and none on success. In stormy conditions add 5 (1d10) lightning damage on failure. No Block. It may target itself but must roll the save normally; a failure then heals it through Storm Renewal.
+  - name: Shed Affliction (1 action)
+    description: |-
+      Ends one condition or one spell affecting it, without a check. It must be able to take the legendary action; this does not let it act while Incapacitated.
+  lair_actions:
+  - name: Lair Action Timing
+    description: |-
+      Only in its lair, on initiative count 20 losing ties, choose one of the following options. It must not be Incapacitated. These are separate from its ordinary and legendary actions. The same option may be used on consecutive rounds.
+  - name: Torrential Wind
+    description: |-
+      Until the next initiative count 20, ranged attacks made within 300 ft. of the elder have disadvantage. On use, disperse gases/vapors in that area and extinguish unprotected flames; each protected flame has a 50% chance to go out, rolled once per use.
+  - name: Mountain Tremor
+    description: |-
+      Every creature within 120 ft., including the elder, makes a DC 15 Strength save or falls Prone. No Block.
+  - name: Falling Lightning
+    description: |-
+      Every creature within 120 ft., explicitly including the elder, makes a DC 15 Dexterity save. Failure: 5 (1d10) lightning damage and Deafened until the next initiative count 20. Success: no effect. The elder’s lightning damage becomes healing, but it can still be Deafened. No Block.
+  regional_effects:
+  - name: Storm Region
+    description: |-
+      Its lair can have one or more of these regional effects within 5 miles, chosen by the GM. When the elder dies, roll 1d10 days; the effects fade gradually and end by that deadline.
+  - name: Permanent Thunderstorm
+    description: |-
+      Rain lightly obscures the region and all slopes are difficult terrain. For each creature travelling there, roll a percentile every 10 minutes: 01–05 causes a lightning strike. The traveller makes a DC 15 Dexterity save, taking 5 (1d10) lightning damage on failure or none on success; normal total cover prevents a strike that cannot physically reach it. This save-only hazard cannot be Blocked.
+  - name: Lightning-Touched Growth
+    description: |-
+      Wild beasts and plants in the region can grow to twice their usual physical dimensions and are immune to lightning damage while there. This grants no automatic change to size category, HP, abilities, attacks or CR. The immunity ends on leaving the region or when the regional magic finishes fading.
+  - name: Shape Lair Weather (1/24 hours)
+    description: |-
+      Spend 10 minutes shaping weather, then concentrate for up to 8 hours on driving hail or a blizzard within 5 miles centered on the lair. It need not be outdoors. Every 10 minutes change one ordinary weather feature one step toward the chosen conditions, using the existing Shape Weather procedure. This adds no direct combat damage or extra lightning beyond the separately listed regional hazard. The change eases gradually back toward the region’s baseline weather when concentration or duration ends. Expended use returns after 24 hours.
+- name: Ratborn Ogre
+  group: Ratborn ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 50 / Rat Ogre
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '8'
+  ac: '13'
+  hp: '162'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '22'
+    int: '5'
+    wis: '11'
+    cha: '3'
+  proficiency_bonus: '+3'
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Understands Ratfolk cant but cannot speak
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: DEX +5, CON +9
+  source_naming:
+    original_name: Rat Ogre
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A hulking, ratlike brute shaped by surgery and harsh training.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Charge
+    description: |-
+      After moving at least 20 ft. straight toward a target, its first melee hit against that target this turn adds 7 (2d6) damage of the weapon’s primary physical type if unblocked. A Block on that first hit negates and expends this bonus; it does not carry to a later hit. Only one Charge bonus applies per turn, even if a loadout repeats the trait.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Claw attacks and one Bite attack. Any ranged volley is a separate action.
+  - name: Claw
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 16 (2d8 + 7) slashing damage.
+  - name: Bite
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 12 (2d4 + 7) piercing damage.
+- name: Ratborn Ogre with Crushing Gauntlets
+  group: Ratborn ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Doomflayer Gauntlets
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '11'
+  ac: '18'
+  hp: '162'
+  speed: 40 ft.
+  block: 4 / +12 check
+  abilities:
+    str: '26'
+    dex: '14'
+    con: '22'
+    int: '8'
+    wis: '11'
+    cha: '3'
+  proficiency_bonus: '+4'
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Understands Ratfolk cant but cannot speak
+  ability_score_status: sourced
+  block_rules: |-
+    Rested maximum Block is DEX +2 plus 2 from worn armor = 4. Check +12 uses STR +8 and armor proficiency +4. At initiative, if remaining Block is below 2, raise it to 2 once; this is not an additive refill. The chosen armor-Block donor and training are explicit NPC conversion assumptions. Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked.
+  saving_throws: DEX +5, CON +9
+  source_naming:
+    original_name: Stormfiend with Doomflayer Gauntlets
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A ratlike war brute fitted with crushing gauntlets.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Charge
+    description: |-
+      After moving at least 20 ft. straight toward a target, its first melee hit against that target this turn adds 7 (2d6) damage of the weapon’s primary physical type if unblocked. A Block on that first hit negates and expends this bonus; it does not carry to a later hit. Only one Charge bonus applies per turn, even if a loadout repeats the trait.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Crushing Gauntlet attacks. These replace its base Bite/Claw options.
+  - name: Crushing Gauntlet
+    description: |-
+      Melee attack: +13 to hit, reach 5 ft., one target; Block DC 21. Unblocked strike: 27 (4d8 + 9) bludgeoning damage.
+  armor_reference: |-
+    Reinforced plate harness: source AC 18; current Plated armor suit supplies the Block-2 donor.
+  equipment:
+  - name: Reinforced plate harness
+    description: |-
+      Heavy NPC armor with 2 equipment Block. The loadout is trained: use Strength + proficiency for Block checks. Fixed printed AC and movement already include this gear; no additional AC, movement penalty or unprinted damage reduction is added. Without the harness use AC 13, rested Block 2 and check +2.
+- name: Ratborn Ogre with Lightning Gauntlets
+  group: Ratborn ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Shock Gauntlets
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '10'
+  ac: '18'
+  hp: '162'
+  speed: 40 ft.
+  block: 4 / +11 check
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '22'
+    int: '8'
+    wis: '11'
+    cha: '3'
+  proficiency_bonus: '+4'
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Understands Ratfolk cant but cannot speak
+  ability_score_status: sourced
+  block_rules: |-
+    Rested maximum Block is DEX +2 plus 2 from worn armor = 4. Check +11 uses STR +7 and armor proficiency +4. At initiative, if remaining Block is below 2, raise it to 2 once; this is not an additive refill. The chosen armor-Block donor and training are explicit NPC conversion assumptions. Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked.
+  saving_throws: DEX +5, CON +9
+  source_naming:
+    original_name: Stormfiend with Shock Gauntlets
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A ratlike war brute fitted with lightning gauntlets.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Charge
+    description: |-
+      After moving at least 20 ft. straight toward a target, its first melee hit against that target this turn adds 7 (2d6) damage of the weapon’s primary physical type if unblocked. A Block on that first hit negates and expends this bonus; it does not carry to a later hit. Only one Charge bonus applies per turn, even if a loadout repeats the trait.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Lightning Gauntlet attacks. These replace its base Bite/Claw options.
+  - name: Lightning Gauntlet
+    description: |-
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 17 (2d8 + 8) bludgeoning plus 7 (2d6) lightning damage. Choose up to three distinct enemies within 30 ft. of the struck target, which may include that target. Each makes a DC 16 Dexterity save, taking 7 (2d6) lightning damage on failure and none on success. These arcs require this unblocked primary strike but are then save-only effects with no separate Block.
+  armor_reference: |-
+    Reinforced plate harness: source AC 18; current Plated armor suit supplies the Block-2 donor.
+  equipment:
+  - name: Reinforced plate harness
+    description: |-
+      Heavy NPC armor with 2 equipment Block. The loadout is trained: use Strength + proficiency for Block checks. Fixed printed AC and movement already include this gear; no additional AC, movement penalty or unprinted damage reduction is added. Without the harness use AC 13, rested Block 2 and check +2.
+- name: Ratborn Ogre with Drill Fists
+  group: Ratborn ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Grinder Fists
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '10'
+  ac: '16'
+  hp: '162'
+  speed: 40 ft., burrow 15 ft.
+  block: 3 / +11 check
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '22'
+    int: '8'
+    wis: '11'
+    cha: '3'
+  proficiency_bonus: '+4'
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Understands Ratfolk cant but cannot speak
+  ability_score_status: sourced
+  block_rules: |-
+    Rested maximum Block is DEX +2 plus 1 from worn armor = 3. Check +11 uses STR +7 and armor proficiency +4. At initiative, if remaining Block is below 1, raise it to 1 once; this is not an additive refill. The chosen armor-Block donor and training are explicit NPC conversion assumptions. Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked.
+  saving_throws: DEX +5, CON +9
+  source_naming:
+    original_name: Stormfiend with Grinder Fists
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A ratlike war brute fitted with drill fists.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Charge
+    description: |-
+      After moving at least 20 ft. straight toward a target, its first melee hit against that target this turn adds 7 (2d6) damage of the weapon’s primary physical type if unblocked. A Block on that first hit negates and expends this bonus; it does not carry to a later hit. Only one Charge bonus applies per turn, even if a loadout repeats the trait.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Drill Fist attacks. These replace its base Bite/Claw options.
+  - name: Drill Fist
+    description: |-
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 24 (4d8 + 6) bludgeoning plus 5 (1d8) necrotic damage.
+  armor_reference: |-
+    Drilling plate harness: source AC 16; current Chain coat supplies the Block-1 donor.
+  equipment:
+  - name: Drilling plate harness
+    description: |-
+      Heavy NPC armor with 1 equipment Block. The loadout is trained: use Strength + proficiency for Block checks. Fixed printed AC and movement already include this gear; no additional AC, movement penalty or unprinted damage reduction is added. Without the harness use AC 13, rested Block 2 and check +2.
+- name: Ratborn Ogre with Rotary Cannons
+  group: Ratborn ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Ratling Cannons
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '11'
+  ac: '13'
+  hp: '162'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '22'
+    int: '8'
+    wis: '11'
+    cha: '3'
+  proficiency_bonus: '+4'
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Understands Ratfolk cant but cannot speak
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: DEX +5, CON +9
+  source_naming:
+    original_name: Stormfiend with Ratling Cannons
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A ratlike war brute fitted with rotary cannons.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Charge
+    description: |-
+      After moving at least 20 ft. straight toward a target, its first melee hit against that target this turn adds 7 (2d6) damage of the weapon’s primary physical type if unblocked. A Block on that first hit negates and expends this bonus; it does not carry to a later hit. Only one Charge bonus applies per turn, even if a loadout repeats the trait.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Claw attacks and one Bite attack. Any ranged volley is a separate action.
+  - name: Claw
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+  - name: Bite
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 12 (2d4 + 7) piercing damage.
+  - name: Ranged Volley
+    description: |-
+      Uses Rotary Cannon three times as one action, resolving each burst separately. It cannot combine this with its melee Multiattack.
+  - name: Rotary Cannon
+    description: |-
+      Choose a 60-ft.-long, 5-ft.-wide line originating from the ogre. Every creature in the line makes a DC 16 Dexterity save, taking 21 (6d6) magical piercing damage on failure or half on success. Each burst has its own area and save. No attack roll or Block.
+- name: Ratborn Ogre with Poison Launchers
+  group: Ratborn ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Globe Launchers
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '11'
+  ac: '13'
+  hp: '162'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '22'
+    int: '8'
+    wis: '11'
+    cha: '3'
+  proficiency_bonus: '+4'
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Understands Ratfolk cant but cannot speak
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: DEX +5, CON +9
+  source_naming:
+    original_name: Stormfiend with Globe Launchers
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A ratlike war brute fitted with poison launchers.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Charge
+    description: |-
+      After moving at least 20 ft. straight toward a target, its first melee hit against that target this turn adds 7 (2d6) damage of the weapon’s primary physical type if unblocked. A Block on that first hit negates and expends this bonus; it does not carry to a later hit. Only one Charge bonus applies per turn, even if a loadout repeats the trait.
+  - name: Gas Mask
+    description: |-
+      Immune to gas-based attacks, including poison-cloud bursts. This is neither blanket poison-damage immunity nor Poisoned condition immunity; it does not protect against injected/liquid poison or a lack of breathable air.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Claw attacks and one Bite attack. Any ranged volley is a separate action.
+  - name: Claw
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+  - name: Bite
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 12 (2d4 + 7) piercing damage.
+  - name: Ranged Volley
+    description: |-
+      Uses Poison Launcher twice as one action, resolving each burst separately. It cannot combine this with its melee Multiattack.
+  - name: Poison Launcher
+    description: |-
+      Choose a point within 90 ft. Every creature in a 15-ft. radius of that point makes a DC 16 Constitution save, taking 23 (5d8) poison damage on failure or half on success. This is an instantaneous gas burst, not a lingering cloud or a Poisoned condition. No attack roll or Block.
+- name: Ratborn Ogre with Flame Projectors
+  group: Ratborn ogres
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Warpfire Projectors
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '11'
+  ac: '13'
+  hp: '162'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '22'
+    int: '8'
+    wis: '11'
+    cha: '3'
+  proficiency_bonus: '+4'
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Understands Ratfolk cant but cannot speak
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: DEX +5, CON +9
+  source_naming:
+    original_name: Stormfiend with Warpfire Projectors
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A ratlike war brute fitted with flame projectors.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Charge
+    description: |-
+      After moving at least 20 ft. straight toward a target, its first melee hit against that target this turn adds 7 (2d6) damage of the weapon’s primary physical type if unblocked. A Block on that first hit negates and expends this bonus; it does not carry to a later hit. Only one Charge bonus applies per turn, even if a loadout repeats the trait.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Claw attacks and one Bite attack. Any ranged volley is a separate action.
+  - name: Claw
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+  - name: Bite
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 12 (2d4 + 7) piercing damage.
+  - name: Ranged Volley
+    description: |-
+      Uses Flame Projector twice as one action, resolving each cone separately. It cannot combine this with its melee Multiattack.
+  - name: Flame Projector
+    description: |-
+      Creatures in a 30-ft. cone make a DC 16 Dexterity save, taking 14 (4d6) fire damage plus 9 (2d8) necrotic damage on failure or half of each on success. No attack roll or Block.

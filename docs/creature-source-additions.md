@@ -1,8 +1,8 @@
 # Creature source additions
 
-The first four incremental source batches add **52 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids and 16 plants, oozes and spiders. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Five incremental source batches add **63 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, and eleven ogres/trolls. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **449 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 275 ideas and their readiness.
+The current manual has **460 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 264 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 236 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 225 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -152,3 +152,35 @@ Spider variants remain distinct. Black Widow’s recovering paralysis becomes St
 Skull-Headed Crawler keeps fixed conditional Paralyzed without impossible recovery saves, plus explicit gaze facing/exposure/release. Jelly Walker’s trail remains active for its full minute with one test per creature per turn. Static Ooze’s lightning replacement/healing order and next-attack charge have a defined cap and duration. Owner exclusions for the centered willow scream, fungal burst and static surge are explicit conversion choices. Contact effects can follow blocked incoming hits; these monsters’ own attached attack riders require an unblocked strike.
 
 Verification for the fourth batch passed 69 targeted Python tests and 80 JavaScript catalog/editor/view checks. The build contains 449 creatures. The independent review found no Critical, Important or Minor issues and confirmed all 16 source/evidence joins and exact preservation of the 433 previous canonical profiles, compiled profiles/links and archive records. Printed CRs remain source encounter estimates.
+
+## Storm ogres, armed brutes and trolls
+
+The fifth source step adds eleven profiles under batch order 7. Nine join [Ogres](../data/monsters/ogres.yaml), and two complete variants activate the ordinary [Trolls](../data/monsters/trolls.yaml) family. The [source snapshot](../reference/monsters/source/ogre-troll-source-2026-12-03.json) distinguishes original printed values, inherited chassis and exact variant overrides; the [batch manifest](../reference/monsters/source/ogre-troll-batch-2026-12-03.json) records the conversions.
+
+| Creature | Original source identity | CR | Source page |
+| --- | --- | ---: | --- |
+| Storm Ogre | Dragon Ogre | 12 | 17 |
+| Elder Storm Ogre | Dragon Ogre Shaggoth | 20 | 16, 18 |
+| Ratborn Ogre | Rat Ogre | 8 | 50 |
+| Ratborn Ogre with Crushing Gauntlets | Stormfiend with Doomflayer Gauntlets | 11 | 50, 52 |
+| Ratborn Ogre with Lightning Gauntlets | Stormfiend with Shock Gauntlets | 10 | 50, 52 |
+| Ratborn Ogre with Drill Fists | Stormfiend with Grinder Fists | 10 | 50, 52 |
+| Ratborn Ogre with Rotary Cannons | Stormfiend with Ratling Cannons | 11 | 50, 52 |
+| Ratborn Ogre with Poison Launchers | Stormfiend with Globe Launchers | 11 | 50, 52 |
+| Ratborn Ogre with Flame Projectors | Stormfiend with Warpfire Projectors | 11 | 50, 52 |
+| Stonehide Troll | Stone Troll | 6 | 72 |
+| Bilefen Troll | River Troll | 6 | 72 |
+
+Source: the supplied Ionus’ Compendium of Strange Creatures 2021 PDF. Pages 16–18, 50–52 and 72 were rendered and visually checked. The base Ratborn Ogre’s six scores are 24/14/22/5/11/3; OCR had omitted or misplaced some mental scores. Every armed loadout inherits HP 162, movement, saves and senses, but uses INT 8 and its own explicit overrides. Gauntlet/drill routines replace the natural attacks; three ranged loadouts add their volleys and retain the natural routine with bludgeoning Claw damage. Duplicate Charge does not stack.
+
+Both storm weapons produce a separate knockdown shockwave whether their attack hits, misses or is Blocked. That save-only effect retains the printed target-centered radius and size limit. Frightful Presence remains a separate action. Only Elder Storm Ogre receives legendary actions and the lair/regional rules from page 16. Missing legendary costs, wind/deafness endpoints and regional strike procedure are documented completions. Its external control-weather reference uses the current Djinn Enchanter’s Shape Weather procedure, retaining the source’s lair-centered range, weather choices and indoor permission.
+
+Actual plate armor supplies the three armored loadouts’ Block assumptions: the two AC-18 gauntlet profiles use 2 armor Block and trained Strength checks; the AC-16 drill profile uses 1 armor Block. Matching initiative floors are explicit. Fixed AC/speed stay printed, and no unprinted reduction is imported. Ranged loadouts retain natural AC 13 and DEX-only Block. Their lines, clouds and cones are save-only with no Block, not new player weapon profiles.
+
+The two troll variants use the [official SRD 5.1 Troll](https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=351) as their declared donor, because Ionus reprints only variant changes. WotC’s SRD 5.1 is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); existing attribution is in [the monster guide](monsters.md#attribution). Both keep HP 84, donor scores and the explicit regeneration-at-zero exception. Stonehide’s CON +8 is a save bonus, not a score change; magical-damage resistance is not save advantage. Bilefen’s undefined Poisoned condition resistance becomes advantage on avoidance/recovery saves, while Stench keeps its all-troll exemption and one-hour success immunity. Its spray remains 1/24 hours.
+
+Optional clubs use an alternative two-attack routine with explicit equipment handling, not extra attacks on top of the three natural attacks. The existing River Troll in Giants is unchanged; Bilefen’s original source identity is evidence-only rather than an alias that could rewrite that creature. Lore-only Primeval Storm Ogre remains awaiting mechanics.
+
+Verification for the fifth batch passed 74 targeted Python tests and 80 JavaScript catalog/editor/view checks. The build contains 460 creatures. Exact comparisons preserve all 449 previous canonical profiles, compiled profiles/links and provenance entries. Printed CRs remain source encounter estimates.
+
+The independent review found no Critical, Important or Minor issues after visually checking the source pages and confirming inheritance, source joins, inventory totals and prior-record preservation. Encounter balance and printed arithmetic were not reassessed.
