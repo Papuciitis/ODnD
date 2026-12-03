@@ -2715,3 +2715,71 @@ entries:
   description: |-
     An immense foglike undead amalgam, speaking with its victims' overlapping voices. It stalks prey through buildings and dreams, absorbing bodies and trapping souls; surviving captives can make it a dangerous source of forgotten knowledge.
   encounter_theme: Horror & hauntings
+- name: Rooftop Blooddrinker
+  group: Urban blooddrinkers
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=2 / Haunt of Hightower
+  encounter_theme:
+  - Settlements & roads
+  - Horror & hauntings
+  description: |-
+    A long-limbed night hunter clings to roof beams and bridge arches, weakening prey before closing to feed.
+  meta: Medium undead, neutral evil
+  size: Medium
+  type: undead
+  alignment: neutral evil
+  cr: '6'
+  ac: '15'
+  hp: '102'
+  speed: 30 ft., fly 60 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '15'
+    dex: '18'
+    con: '20'
+    int: '9'
+    wis: '13'
+    cha: '14'
+  proficiency_bonus: '+3'
+  senses: darkvision 120 ft., passive Perception 14
+  languages: Understands Common but cannot speak
+  traits:
+  - name: Wall Climber
+    description: It climbs difficult surfaces and hangs beneath ceilings without an ability check.
+  - name: Sunlight Aversion
+    description: In sunlight, it has disadvantage on attacks and on Wisdom (Perception) checks using sight.
+  - name: Night Regeneration
+    description: |-
+      At the start of its turn, it regains 5 HP if it has at least 1 HP and is outside sunlight. It regains no HP from this trait on a turn if it took radiant damage since the start of its previous turn.
+  - name: Innate Reserves
+    description: |-
+      Hunting Dread, Shadow Skip and Essence Drain each have three uses. Expended uses return after 24 hours.
+  actions:
+  - name: Multiattack
+    description: As an action, make one Bite and one Claws attack.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d8 + 2) piercing damage plus 12 (4d6) necrotic damage.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d8 + 2) slashing damage. A creature struck makes a DC 14 Constitution save; on failure it is Stunned for up to 1 minute. It repeats the Constitution save at the end of each of its turns, ending the effect on success.
+  - name: Hunting Dread (3/day)
+    description: |-
+      As an action, choose one creature within 30 ft. that can see it. The target makes a DC 13 Intelligence save. On failure it is Afraid of the blooddrinker for up to 1 minute, following the current fear movement rules. It repeats this save at the end of each of its turns, ending the effect on success. This save-only effect cannot be Blocked.
+  - name: Essence Drain (3/day)
+    description: |-
+      As an action, choose one creature within 30 ft. It makes a DC 13 Charisma save. On failure it takes 4d6 necrotic damage and the blooddrinker regains 1d10 HP, up to its maximum. On success the target takes 1d6 necrotic damage and gains 1 Fatigue. This save-only effect cannot be Blocked.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Haunt of Hightower
+    method: Reusable species or role title; original identity retained in evidence.
+  saving_throws: Str +5, Dex +7, Cha +5
+  skills: Perception +4, Stealth +7
+  damage_resistances: Necrotic; bludgeoning, piercing and slashing from nonmagical weapons
+  damage_immunities: Poison
+  condition_immunities: Charmed, Fatigue, Shaken, Afraid, Terrified, Poisoned
+  bonus_actions:
+  - name: Shadow Skip (3/day)
+    description: |-
+      Teleport up to 30 ft. between two areas of dim light or darkness. It must see the unoccupied destination.

@@ -1,0 +1,140 @@
+{
+  "batch": {
+    "id": "2026-12-03-urban-creatures",
+    "label": "Urban hunters and strange menageries",
+    "order": 3
+  },
+  "source_url": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica",
+  "original_public_source": "https://homebrewery.naturalcrit.com/share/B18hoAlHE",
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Rooftop Blooddrinker",
+      "source_name": "Haunt of Hightower",
+      "source_kind": "printed statblock",
+      "source_page": 2,
+      "family": "undead",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=2 / Haunt of Hightower",
+      "cr": "6",
+      "conversion_notes": [
+        "Source AC, fixed HP, six scores, movement, saves, skills, attack bonuses, damage expressions and CR are retained. The source INT 9 (+0) modifier and HP/damage averages disagree with its scores/dice; current derived modifiers use the scores, and the original expressions remain evidence.",
+        "Recovering minute-long paralysis becomes Stunned so the current Paralyzed condition cannot prevent its own recovery save. Source fear immunity maps to the three current fear stages; source exhaustion immunity maps to Fatigue.",
+        "Undefined innate spell references become self-contained monster abilities: Hunting Dread adapts Enchant: Fear with a bounded recovery save; Shadow Skip uses the current shadow-to-shadow restriction; Essence Drain uses Essence leech. Each keeps its separate three-per-day budget. These are conversions rather than claims about the source spells.",
+        "Regeneration requires at least 1 HP, avoiding automatic revival after a creature has died."
+      ]
+    },
+    {
+      "name": "Illusionweaver Tentacle Lurker",
+      "source_name": "Mesmerizing Benthid",
+      "source_kind": "printed statblock",
+      "source_page": 3,
+      "family": "aberrations",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=3 / Mesmerizing Benthid",
+      "cr": "2",
+      "conversion_notes": [
+        "The source core numbers are retained; its HP expression does not match fixed HP 70 and remains evidence. Source Restrained becomes current Snared alongside Grappled. The source prints CHA 5 (-2); the score stays 5 and new checks use its derived -3 modifier.",
+        "Missing Mirror Image/Major Image spell entries are replaced by explicit monster illusion actions with finite concentration/durations and no independent creature turns. Defensive Doubles uses an authored d6 interception procedure; Greater Lure supplies a limited moving self-image. These are new conversions, not verbatim source spell mechanics.",
+        "Minor Phantasm follows current minor illusion limits and action maintenance. The source backlash remains save-only with a once-per-creature-per-turn cap.",
+        "Minor Phantasm retains the current minor illusion sensory ceilings: at most scream volume, at most dim emitted light, and no added sound/smell on the image."
+      ]
+    },
+    {
+      "name": "Broodforming Ooze",
+      "source_name": "Biogenic Ooze",
+      "source_kind": "printed statblock",
+      "source_page": 4,
+      "family": "oozes",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=4 / Biogenic Ooze",
+      "cr": "4",
+      "conversion_notes": [
+        "Printed cold immunity and regeneration suppression conflict. Both source facts are preserved; the playable conversion suppresses regeneration when cold would deal damage before immunity. This is an explicit conversion choice.",
+        "A bud retains half-current-parent HP and Medium size. Population is capped at two, lifespan at 1 minute, and the brood shares action/bonus/reaction budgets. These limits complete the source’s unbounded replication and vague short life. No new player summoning rule is granted.",
+        "Bud CR 2 and its 48-HP standalone example are authored encounter estimates. When created, its maximum/current HP follow the parent’s current HP, not the default example. The source HP expression is retained separately from its fixed 96 HP."
+      ]
+    },
+    {
+      "name": "Civic Patrol Drone",
+      "source_name": "Azorius Patrol Drone",
+      "source_kind": "printed statblock",
+      "source_page": 5,
+      "family": "constructs",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=5 / Azorius Patrol Drone",
+      "cr": "1/4",
+      "conversion_notes": [
+        "The source drone columns are kept distinct: this is Small, CR 1/4, HP 15, with the 3/17/10/16/14/8 array, fly 40 ft. and Perception +8. The printed Perception bonus is retained despite its inconsistent lens arithmetic.",
+        "Fixed one-turn paralysis ends automatically; the current Paralyzed condition does not need to make a recovery save. Exhaustion/fear/sleep wording becomes current Fatigue/Exhausted, the three fear stages, and magical-sleep immunity.",
+        "Viewing is concentration with the observer’s own vision and hearing suppressed; source any-language comprehension is retained. The source HP expression remains evidence."
+      ]
+    },
+    {
+      "name": "Spybeetle Drone",
+      "source_name": "Dimir Spybug",
+      "source_kind": "printed statblock",
+      "source_page": 5,
+      "family": "constructs",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=5 / Dimir Spybug",
+      "cr": "1/2",
+      "conversion_notes": [
+        "This is the separate Tiny CR 1/2 drone, with HP 12, 2/18/11/12/16/12 scores, Perception +6 and Stealth +7. Fly 40 ft. was verified from the original public Homebrewery text because Scribd extraction converted 40ft.fly into an unreadable link.",
+        "Source skill and attack bonuses remain fixed despite not matching ordinary proficiency arithmetic. Source HP and damage expressions remain evidence.",
+        "Record keeps the one-hour limit and lost-on-destruction rule. An explicit action-based retrieval/playback/erase procedure replaces the undefined special playback device; it grants no spell or permanent new equipment option.",
+        "The source loss-on-destruction rule applies to recordings on a removed bead as well as an installed one; removal does not preserve the recording if the drone is destroyed."
+      ]
+    },
+    {
+      "name": "Emberhoof Warsteed",
+      "source_name": "Hellsteed",
+      "source_kind": "printed statblock",
+      "source_page": 6,
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=6 / Hellsteed",
+      "cr": "1",
+      "conversion_notes": [
+        "Core source values remain fixed. CON 15 is retained while its printed +3 modifier and HP expression remain in evidence; use the actual modifier from score 15 for new checks.",
+        "Source Frightened becomes current Afraid, including its movement rules. Charge and all attached strike effects require an unblocked strike."
+      ]
+    },
+    {
+      "name": "Cinderhide Lion",
+      "source_name": "Inferno Lion",
+      "source_kind": "printed statblock",
+      "source_page": 6,
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=6 / Inferno Lion",
+      "cr": "2",
+      "conversion_notes": [
+        "The source prints no Multiattack for this lion; it retains a single selected attack per action rather than borrowing the adjacent horse routine. Fixed HP 56 and all other source numbers remain; its inconsistent HP expression stays in evidence.",
+        "Leap distance spends normal movement; pounce requires an unblocked Claw strike. Fear immunity maps to the three current fear stages."
+      ]
+    },
+    {
+      "name": "Firebreathing Siege Mammoth",
+      "source_name": "Rakdos Mammoth",
+      "source_kind": "printed statblock",
+      "source_page": 7,
+      "family": "fiends",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=7 / Rakdos Mammoth",
+      "cr": "7",
+      "conversion_notes": [
+        "Core numbers, fixed attack bonuses and printed damage choices remain. The source’s fixed averages do not always match its dice expressions; both remain visible as alternatives rather than silently recalculating the source. It prints no Multiattack.",
+        "Stomp is assigned bludgeoning from its crushing hoof; the source omits the damage type. Source blessing loses the personal/setting name and maps Restrained/unconscious to current Snared/magical sleep, preserving the saving-throw restriction.",
+        "Recharge is rolled at the start of its turn, and its breath is a save-only area effect. Charge knockdown requires an unblocked Gore."
+      ]
+    },
+    {
+      "name": "Broodforming Ooze Bud",
+      "source_name": "Biogenic Ooze (replicated offspring)",
+      "source_kind": "defined offspring variant",
+      "source_page": 4,
+      "family": "oozes",
+      "reference": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=4 / Biogenic Ooze (replicated offspring)",
+      "cr": "2",
+      "conversion_notes": [
+        "Printed cold immunity and regeneration suppression conflict. Both source facts are preserved; the playable conversion suppresses regeneration when cold would deal damage before immunity. This is an explicit conversion choice.",
+        "A bud retains half-current-parent HP and Medium size. Population is capped at two, lifespan at 1 minute, and the brood shares action/bonus/reaction budgets. These limits complete the source’s unbounded replication and vague short life. No new player summoning rule is granted.",
+        "Bud CR 2 and its 48-HP standalone example are authored encounter estimates. When created, its maximum/current HP follow the parent’s current HP, not the default example. The source HP expression is retained separately from its fixed 96 HP.",
+        "Default HP 48 is derived from source parent HP 96. CR 2 is a provisional authored encounter estimate; the source does not assign a separate offspring challenge."
+      ]
+    }
+  ]
+}

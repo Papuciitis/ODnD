@@ -348,3 +348,114 @@ entries:
   encounter_theme:
   - Dungeons & lairs
   - Horror & hauntings
+- name: Broodforming Ooze
+  group: Broodforming oozes
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=4 / Biogenic Ooze
+  encounter_theme:
+  - Magic & artifice
+  - Dungeons & lairs
+  description: |-
+    This unstable alchemical organism pulls spare bodies from its own shifting mass. Its buds remain part of a short-lived, coordinated brood.
+  meta: Large ooze, unaligned
+  size: Large
+  type: ooze
+  alignment: unaligned
+  cr: '4'
+  ac: '8'
+  hp: '96'
+  speed: 30 ft., climb 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '16'
+    dex: '8'
+    con: '18'
+    int: '1'
+    wis: '6'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 8
+  languages: None
+  traits:
+  - name: Amorphous
+    description: It passes through gaps as narrow as 1 inch without squeezing.
+  - name: Wall Climber
+    description: It climbs difficult surfaces and hangs beneath ceilings without an ability check.
+  - name: Cold-Suppressed Regeneration
+    description: |-
+      At the start of its turn, it regains 10 HP if it has at least 1 HP. It regains no HP from this trait on a turn if, since the start of its previous turn, an effect would have dealt it cold damage before applying its cold immunity.
+  - name: Shared Brood Turn
+    description: |-
+      The parent and its attached brood act on the parent’s initiative. Each body may move up to its own speed, but together they share one action, one bonus action and one reaction per round. Choose which body spends each. An independently placed bud uses its own turn. The shared action and reaction budgets refresh at the start of the parent’s turn.
+  actions:
+  - name: Pseudopod
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (3d6) acid damage.
+  - name: Brood Budding
+    description: |-
+      As an action, create a Broodforming Ooze Bud in an unoccupied space within 5 ft. Set its current and maximum HP to half the parent’s current hit points, rounded down, with a minimum of 1. It can have at most two active buds. Each bud lasts 1 minute, or until reduced to 0 HP or its parent dies, then becomes inert slime. Buds obey the parent as part of Shared Brood Turn and cannot create further buds. A new bud has no separate action on the round it is created. The printed bud profile uses 48 HP as the full-health-parent example.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Biogenic Ooze
+    method: Reusable species or role title; original identity retained in evidence.
+  damage_immunities: Acid, cold
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Exhausted, Shaken, Afraid, Terrified, Prone
+  related_entries:
+  - - monsters
+    - Broodforming oozes
+    - Broodforming Ooze Bud
+- name: Broodforming Ooze Bud
+  group: Broodforming oozes
+  reference: |-
+    https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=4 / Biogenic Ooze (replicated offspring)
+  encounter_theme:
+  - Magic & artifice
+  - Dungeons & lairs
+  description: |-
+    A temporary offshoot of a broodforming ooze carries the same corrosive body and regenerative instincts, but cannot produce young of its own.
+  meta: Medium ooze, unaligned
+  size: Medium
+  type: ooze
+  alignment: unaligned
+  cr: '2'
+  ac: '8'
+  hp: '48'
+  speed: 30 ft., climb 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '16'
+    dex: '8'
+    con: '18'
+    int: '1'
+    wis: '6'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 8
+  languages: None
+  traits:
+  - name: Amorphous
+    description: It passes through gaps as narrow as 1 inch without squeezing.
+  - name: Wall Climber
+    description: It climbs difficult surfaces and hangs beneath ceilings without an ability check.
+  - name: Cold-Suppressed Regeneration
+    description: |-
+      At the start of its turn, it regains 10 HP if it has at least 1 HP. It regains no HP from this trait on a turn if, since the start of its previous turn, an effect would have dealt it cold damage before applying its cold immunity.
+  - name: Temporary Offshoot
+    description: |-
+      It cannot create more buds. When created by Brood Budding, current and maximum HP equal half the parent’s current HP at creation, rounded down, minimum 1; it expires after 1 minute, at 0 HP or when its parent dies. It follows the parent’s Shared Brood Turn. The printed 48 HP is the default standalone example. An independently placed bud has its own normal turn and still expires 1 minute after the encounter starts.
+  - name: Brood Bond
+    description: |-
+      A parent-created bud shares its parent’s one action, one bonus action and one reaction per round; it may move on that initiative up to its speed.
+  actions:
+  - name: Pseudopod
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (3d6) acid damage.
+  ability_score_status: source scores inherited by defined offspring
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Biogenic Ooze (replicated offspring)
+    method: Reusable species or role title; original identity retained in evidence.
+  damage_immunities: Acid, cold
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Exhausted, Shaken, Afraid, Terrified, Prone

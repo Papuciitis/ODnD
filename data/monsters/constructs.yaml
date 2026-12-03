@@ -1342,3 +1342,104 @@ entries:
   skills: Nature +3
   damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
   condition_immunities: Charmed, Exhausted, Afraid, Terrified, Paralyzed, Poisoned
+- name: Civic Patrol Drone
+  group: Observation drones
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=5 / Azorius Patrol Drone
+  encounter_theme:
+  - Settlements & roads
+  - Magic & artifice
+  description: |-
+    A floating surveillance construct scans streets and relays its senses through a paired viewing bead. Its narrow shock ray arrests fleeing suspects.
+  meta: Small construct, lawful neutral
+  size: Small
+  type: construct
+  alignment: lawful neutral
+  cr: 1/4
+  ac: '13'
+  hp: '15'
+  speed: 0 ft., fly 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '3'
+    dex: '17'
+    con: '10'
+    int: '16'
+    wis: '14'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 120 ft., passive Perception 18
+  languages: All
+  traits:
+  - name: Unliving Frame
+    description: It needs no air, food, drink or sleep, and magic cannot put it to sleep.
+  - name: Paired Viewer
+    description: |-
+      A creature holding its paired viewing bead can use an action to see and hear through the drone while concentrating. During this connection the observer is Blinded and Deafened to its own surroundings, and it uses the drone’s senses and fixed Perception +8. The connection ends if concentration ends, either object is destroyed, the observer releases the bead or they leave the same plane. It can end the connection freely on its turn.
+  - name: Precision Lens
+    description: |-
+      The printed Perception +8 already includes the lens’s improvement; do not add another proficiency bonus.
+  actions:
+  - name: Detention Ray
+    description: |-
+      Ranged attack: +3 to hit, range 30 ft., one target; Block DC 11. Unblocked strike: 5 (1d4 + 3) lightning damage. A creature struck makes a DC 12 Constitution save; on failure it is Paralyzed until the end of its next turn. This fixed-duration paralysis ends automatically and requires no recovery save.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Azorius Patrol Drone
+    method: Reusable species or role title; original identity retained in evidence.
+  skills: Perception +8
+  damage_resistances: Psychic, necrotic
+  damage_immunities: Poison
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
+- name: Spybeetle Drone
+  group: Observation drones
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=5 / Dimir Spybug
+  encounter_theme:
+  - Settlements & roads
+  - Magic & artifice
+  description: |-
+    A metal insect waits among eaves and drains, storing nearby sights and sounds in a fragile memory bead before returning to its handler.
+  meta: Tiny construct, lawful neutral
+  size: Tiny
+  type: construct
+  alignment: lawful neutral
+  cr: 1/2
+  ac: '14'
+  hp: '12'
+  speed: 10 ft., fly 40 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '2'
+    dex: '18'
+    con: '11'
+    int: '12'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+2'
+  senses: darkvision 120 ft., passive Perception 16
+  languages: Understands all languages but cannot speak
+  traits:
+  - name: Unliving Frame
+    description: It needs no air, food, drink or sleep, and magic cannot put it to sleep.
+  - name: Wall Climber
+    description: It climbs difficult surfaces and hangs beneath ceilings without an ability check.
+  - name: Insect Disguise
+    description: It has advantage on Charisma (Deception) checks to pass as an ordinary insect.
+  actions:
+  - name: Stinger
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2 (1d4) piercing damage plus 6 (2d6) poison damage.
+  - name: Record
+    description: |-
+      As an action, begin or stop recording visible and audible events onto its memory bead. Recording stops when the bead holds 1 hour of material. A creature adjacent to an incapacitated or willing drone can remove the bead as an action; this also stops recording. A creature holding an intact bead can use an action to begin reviewing the stored sights and sounds through its own senses, freely ending playback on its turn. During playback its own vision and hearing are suppressed. Destruction of this drone erases every recording it made on its memory bead, including a bead that has already been removed. An action can erase an intact bead for reuse.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Dimir Spybug
+    method: Reusable species or role title; original identity retained in evidence.
+  skills: Perception +6, Stealth +7
+  damage_resistances: Psychic, necrotic
+  damage_immunities: Poison
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned

@@ -266,3 +266,10 @@ Entries still requiring a complete design decision:
 - Necrofungus rolls an hourlyd6 without assigning its outcome a role. Keep its exact lifespan, Multi-form and conditional Anti-magic rules; the Small reference body does not replace corpse-size scaling.
 - Shadow apparition's Feed says expends duration; whether that means extending or consuming time remains unresolved. Haunt's Constitution-or-Wisdom choice and omitted power ranges/timing remain source questions. The original text and spell-duration modifiers are preserved.
 - Dark spirit and Bound wraith omit some ranges/DCs; Bound sunlight burning has no explicit damage amount. Standalone references supply labeled encounter parameters, including the existing Medium On-fire/Burning rule for the wraith. They do not rewrite the original summoned profile or settle omitted spell rulings.
+
+
+## 2026-12-03 Urban creature source arithmetic
+
+The eight printed More Monsters of Ravnica blocks contain fixed HP/dice inconsistencies and some inaccurate printed modifiers or skill totals. Rooftop Blooddrinker’s INT 9 is printed with +0; Emberhoof Warsteed’s CON 15 is printed with +3; the drone skills and several attack bonuses are not ordinary proficiency calculations. Their supplied scores, fixed HP and fixed bonuses remain in the playable conversions; original expressions remain in reference/monsters/source/urban-creature-source-2026-12-03.json and provenance. Do not silently normalize these numbers. Broodforming Ooze’s source cold immunity conflicts with cold-stopped regeneration: this conversion explicitly checks cold before immunity, preserving both intended source features. Mammoth Stomp omits damage type; bludgeoning is an identified completion.
+
+The Illusionweaver Tentacle Lurker source likewise prints CHA 5 with a -2 modifier; the playable score remains 5 and its derived modifier is -3. All eight printed modifier arrays and challenge XP values are retained as source facts.

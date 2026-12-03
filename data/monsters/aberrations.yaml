@@ -805,3 +805,63 @@ entries:
   - name: Thought Bulwark (3/day)
     description: After failing a mental save it is able to make, add 1d8 to the result, possibly succeeding. Does
       not create a save while Paralyzed or negate an effect with no save. Recover after 24 hours.
+- name: Illusionweaver Tentacle Lurker
+  group: Aquatic illusion hunters
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=3 / Mesmerizing Benthid
+  encounter_theme:
+  - Waters & shores
+  - Magic & artifice
+  description: |-
+    A patient aquatic ambusher hides among its own false images, drawing prey into reach of four grasping tentacles.
+  meta: Large aberration, unaligned
+  size: Large
+  type: aberration
+  alignment: unaligned
+  cr: '2'
+  ac: '13'
+  hp: '70'
+  speed: 10 ft., swim 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '17'
+    dex: '14'
+    con: '15'
+    int: '14'
+    wis: '11'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: None
+  traits:
+  - name: Water Breather
+    description: It breathes underwater.
+  - name: Submerged Camouflage
+    description: It has advantage on Dexterity (Stealth) checks while underwater.
+  - name: Illusion Backlash
+    description: |-
+      A creature that destroys or dispels one of its illusions makes a DC 12 Wisdom save; on failure it is Stunned until the end of its next turn. Each creature makes at most one such save per turn. The save-only backlash cannot be Blocked.
+  - name: One Illusion Concentration
+    description: |-
+      Minor Phantasm, Defensive Doubles and Greater Lure each require concentration; starting another ends the previous effect. Images are sensory effects without physical bodies or actions.
+  actions:
+  - name: Multiattack
+    description: As an action, make two Tentacles attacks.
+  - name: Tentacles
+    description: |-
+      Melee attack: +6 to hit, reach 15 ft., one target; Block DC 14. Unblocked strike: 9 (2d6 + 3) bludgeoning damage. A creature struck is Grappled and Snared (escape DC 16 Strength check as an action). These conditions end when the grapple ends. It can hold at most four creatures; a grapple also ends if it is incapacitated or the captive leaves its reach.
+  - name: Minor Phantasm (at will)
+    description: |-
+      As an action, create or maintain one silent, stationary image within 30 ft., occupying at most a 5-foot cube, or a sound from a point in that range at most as loud as a scream. The image emits no more than dim light and cannot add smell or sound. Maintaining it on later turns uses an action and concentration, up to 10 minutes. A creature can use an action to examine it and make a DC 13 Intelligence save; on success it recognizes the illusion. Physical interaction reveals an image as insubstantial. This uses the current minor illusion image/sound limits.
+  - name: Defensive Doubles (at will)
+    description: |-
+      As an action, form three illusory copies around its body for up to 1 minute with concentration. Copies stay beside it and do not occupy separate spaces. Before an attack against it, roll a d6: the attack instead targets a copy on 3–6 with three copies, 4–6 with two, or 5–6 with one. A copy has AC 12 and vanishes if hit. It cannot Block. An attacker using a nonvisual precise sense, or one that sees through illusions, ignores the copies. An area effect does not target or destroy individual copies. Recasting replaces the copies.
+  - name: Greater Lure (2/day)
+    description: |-
+      As an action, create one moving, sounding image of itself at a point within 60 ft. for up to 1 minute with concentration. It occupies at most a 10-foot cube and cannot deal damage or hold creatures. The lurker uses an action on later turns to move it up to 30 ft. within range. A creature can use an action to examine it and make a DC 13 Intelligence save; on success it recognizes the illusion. Physical interaction reveals its insubstantial nature. The two uses return after 24 hours.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Mesmerizing Benthid
+    method: Reusable species or role title; original identity retained in evidence.
+  skills: Stealth +5, Perception +3

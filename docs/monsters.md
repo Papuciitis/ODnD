@@ -66,3 +66,8 @@ These additions are standalone monster options. **Tarta creature options**, in `
 The Geochemical Golem has twelve optional material configurations, with accessible checkboxes, a four-material limit, material-cost preview and active-effect summary. The base profile remains visible; only selected materials contribute to the preview. Material names link to full rules. Per-material golem, weapon and Bastion effects remain separate contexts in `data/draft-reference/tarta-materials.yaml`, alongside the configuration rule and Moissanite. Configuring a preview does not rewrite the source creature or silently alter a saved character. Normal monster editing and YAML export remain available for permanent variants.
 
 All source and completion notes are collapsed outside the combat text. Choosing a creature option does not create or summon it automatically. Standalone NPCs use normal turns; companion control applies only when the GM or an existing effect makes the creature a controlled companion. Magnetite Guardian, Resilient Plant and the utility Stone Servant retain their noncombat roles. Saving-throw-only effects and automatic damage cannot be Blocked; attacks use the printed attack bonus and ordinary Block DC of bonus plus 8 unless a specific rule says otherwise.
+
+
+## Urban hunters and strange menageries
+
+The first reviewed creature-source addition step adds nine profiles with reusable creature titles, including a separate bounded ooze offspring. Their original identities, preserved numbers and conversions are recorded in the [addition guide](creature-source-additions.md). The [complete inventory and naming map](creature-source-inventory.md) tracks later batches, with contents-only and lore-only candidates kept separate from playable additions.
