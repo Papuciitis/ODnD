@@ -75,3 +75,7 @@ The first reviewed creature-source addition step adds nine profiles with reusabl
 ## Wild beasts and venomous predators
 
 The next reviewed source step adds 13 beasts: two hounds, a crow, a beetle, an ape, a water-running steed, five giant snakes, a musk bear and a rat swarm. All live in Beasts and have their own Newest additions heading. The [addition guide](creature-source-additions.md#wild-beasts-and-venomous-predators) records the source identities, preserved numbers and explicit conversion rulings.
+
+## Wild hybrids and ambush predators
+
+The third source step adds 14 reviewed hybrids and ambushers, including a coastal Crab Shark and 13 monstrosities. Their source numbers, current Block/condition handling, explicit swallow/hold limits and original names are recorded in the [addition guide](creature-source-additions.md#wild-hybrids-and-ambush-predators).

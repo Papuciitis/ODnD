@@ -1003,3 +1003,775 @@ entries:
   skills: Perception +3, Stealth +5
   damage_resistances: Fire
   condition_immunities: Shaken, Afraid, Terrified
+- name: Alligator-Jawed Frog
+  group: Amphibious predators
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Croagator
+  encounter_theme:
+  - Wilderness
+  - Waters & shores
+  meta: Large monstrosity, chaotic evil
+  size: Large
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '6'
+  ac: '15'
+  hp: '136'
+  speed: 30 ft., swim 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '20'
+    dex: '12'
+    con: '18'
+    int: '3'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  source_naming:
+    original_name: Croagator
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A long-tailed marsh predator with a frog’s powerful legs and a broad, toothed jaw.
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Standing Leap
+    description: |-
+      Can jump up to 20 ft. horizontally or 10 ft. vertically, with or without a running start; jumping spends that distance from its remaining movement.
+  - name: Swamp Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks to hide in swampy terrain.
+  - name: Jaw Hold
+    description: |-
+      Can hold one Medium or smaller creature in its jaws. That target can use an action for a DC 16 Strength or Dexterity check to escape. Grappled and Snared from this hold end together when the hold ends, including release without an action, the frog becoming Incapacitated or separation beyond 5 ft.
+  - name: Swallowed Prey
+    description: |-
+      Stomach capacity is one Medium or smaller creature. A swallowed creature is Blinded and Snared, has total cover from attacks and effects outside the frog, and cannot target anything outside except the frog itself. It can attack the stomach using the frog’s AC and ordinary attack/Block rules. At the start of the frog’s turn it takes 10 (3d6) acid damage automatically, without Block. If it deals at least 20 damage to the frog in one turn, the frog makes a DC 15 Constitution save at that turn’s end; on failure it regurgitates the captive Prone in a space within 10 ft. Teleporting out also escapes. When the frog dies, its swallowing effects end and the captive can exit Prone by spending 15 ft. of movement.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Tail attack.
+  - name: Bite
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 18 (3d8 + 5) piercing damage. A Medium or smaller creature is Grappled and Snared, without an initial save, until the jaw hold ends. While holding it, the frog cannot bite another target.
+  - name: Tail
+    description: |-
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 15 (2d8 + 5) bludgeoning damage.
+  - name: Regurgitate
+    description: |-
+      As an action, expels its current swallowed creature or remains into an unoccupied space within 10 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects. It restores no HP and does not change whether the expelled creature is alive, dead or dying.
+
+  bonus_actions:
+  - name: Swallow
+    description: |-
+      If its stomach is empty, makes one Bite attack against a Medium or smaller creature held in its jaws within 5 ft. An unblocked strike deals the Bite damage and swallows the target instead of applying another jaw hold. The outside grapple ends. A blocked strike does not swallow or end the existing hold.
+- name: Tentacled Crab
+  group: Aquatic hybrids
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Octocrab
+  encounter_theme:
+  - Waters & shores
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '3'
+  ac: '17'
+  hp: '60'
+  speed: 30 ft., swim 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '15'
+    int: '4'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  damage_resistances: Bludgeoning from nonmagical attacks
+  source_naming:
+    original_name: Octocrab
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A heavy-shelled coastal hunter that holds prey with crushing pincers and a mass of suction-lined tentacles.
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks to hide.
+  - name: Sticky Grip
+    description: |-
+      Advantage on Strength (Athletics) checks to maintain a grapple. A creature held by its tentacles has disadvantage on checks to escape that tentacle hold; this penalty does not apply to a pincer hold.
+  - name: Three Holds
+    description: |-
+      Each of its two pincers can hold one Large or smaller creature; its tentacles can hold one further Large or smaller creature in total. An occupied appendage can attack its captive but cannot attack a different target until released. Escape costs an action: DC 14 Strength or Dexterity check. A hold ends on release without an action, the crab becoming Incapacitated or separation beyond that appendage’s reach.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Pincer attacks and one Tentacle attack, subject to occupied appendages.
+  - name: Pincer
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) bludgeoning damage. A Large or smaller creature makes a DC 14 Dexterity save or is Grappled by that pincer.
+  - name: Tentacle
+    description: |-
+      Melee attack: +6 to hit, reach 15 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) bludgeoning damage. A Large or smaller creature makes a DC 14 Dexterity save or is Grappled by the tentacles.
+  - name: Ink Cloud (Recharge 5–6)
+    description: |-
+      While underwater, releases a stationary 20-ft.-radius sphere of ink centered on its current position. It lasts 1 minute or until a strong current disperses it. Sight through, into or out of the ink is blocked; nonvisual senses work normally. After releasing it, the crab may take Dash as its bonus action on that same turn. Roll recharge at the start of its turn.
+- name: Terrorhowl Ravager
+  group: Savage predators
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ravager
+  encounter_theme:
+  - Wilderness
+  - Horror & hauntings
+  meta: Large monstrosity, chaotic evil
+  size: Large
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '3'
+  ac: '15'
+  hp: '52'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '15'
+    int: '8'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Intimidation +2
+  damage_resistances: Piercing and slashing from nonmagical attacks
+  source_naming:
+    original_name: Ravager
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A hulking, clawed hunter whose howl scatters prey and whose wounds drive it into a brief frenzy.
+  traits:
+  - name: Frenzied Rage (1/24 hours)
+    description: |-
+      When damage reduces it to 20 HP or fewer, it automatically gains advantage on all attack rolls and resistance to all damage until the end of its next turn. This spends no action or reaction and restores no HP. Its resistances do not stack with each other. It regains this trigger 24 hours after use.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and two Claws attacks.
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 9 (1d10 + 4) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) slashing damage.
+  - name: Howl of Terror (Recharge 5–6)
+    description: |-
+      Each creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the ravager for 1 minute. Repeat the save at the end of each affected turn, with disadvantage if the ravager is in the target’s line of sight; success ends this howl’s effect. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of the ravager’s turn. No Block.
+  bonus_actions:
+  - name: Savage Assault
+    description: |-
+      After landing an unblocked melee strike on its turn, it can spend its bonus action to make one Bite attack. This uses the ordinary one bonus action; it grants no additional bonus action and cannot recursively grant another Bite.
+- name: Sand Swimmer
+  group: Desert predators
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Sand Swimmer
+  encounter_theme:
+  - Wilderness
+  meta: Small monstrosity, unaligned
+  size: Small
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  ac: '11'
+  hp: '19'
+  speed: 30 ft., burrow 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '8'
+    dex: '14'
+    con: '10'
+    int: '6'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: tremorsense 60 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +2
+  description: |-
+    A small, broad-eyed desert hunter that swims through loose sand and erupts beneath wounded prey.
+  traits:
+  - name: Blood Frenzy
+    description: |-
+      Advantage on melee attack rolls against a creature below its maximum HP.
+  - name: Peripheral Vision
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on sight.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d4 + 2 piercing damage.
+- name: Swamp Octopus
+  group: Swamp predators
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Swamptopus
+  encounter_theme:
+  - Wilderness
+  - Waters & shores
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  ac: '14'
+  hp: '75'
+  speed: 20 ft., swim 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '15'
+    dex: '15'
+    con: '11'
+    int: '3'
+    wis: '10'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 12
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +2, Stealth +4
+  damage_resistances: Bludgeoning, fire
+  source_naming:
+    original_name: Swamptopus
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A mud-colored, single-eyed marsh hunter that anchors prey with barbed tentacles.
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks while underwater or in thick mud. A creature examining the motionless, concealed octopus’s position can notice its presence with a DC 18 Wisdom (Perception) check; this does not let it see through opaque obstacles.
+  - name: Tentacle Holds
+    description: |-
+      Can hold up to three Medium or smaller creatures, one per attacking tentacle. An occupied tentacle can attack its captive but cannot attack another target. Once on each of its turns a captive may use an action for a DC 14 Strength check to escape. Each hold ends on release without an action, the octopus becoming Incapacitated or separation beyond 10 ft.
+  - name: Blood Drain
+    description: |-
+      At the end of a creature’s turn, if it is still Grappled by these tentacles, it takes 12 (3d6 + 2) piercing damage automatically. Each captive takes this damage at most once per round, regardless of how many tentacles hold it. No Block.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes three Tentacles attacks, subject to occupied tentacles.
+  - name: Tentacles
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 10 (2d6 + 4) bludgeoning damage. A Medium or smaller creature is Grappled, without an initial save, while the tentacle holds it.
+- name: Hawk-Winged Tiger
+  group: Winged hybrids
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Tigerhawk
+  encounter_theme:
+  - Wilderness
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '6'
+  ac: '15'
+  hp: '102'
+  speed: 50 ft., fly 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '16'
+    int: '8'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 17
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +6, Stealth +7
+  source_naming:
+    original_name: Tigerhawk
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A striped, beaked cat with broad wings and talons built to seize prey from above.
+  traits:
+  - name: Keen Sight and Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on sight or smell.
+  - name: Flyby
+    description: |-
+      Its flight does not provoke opportunity attacks when it leaves a creature’s reach.
+  - name: Pounce
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Claw strike against it on the same turn, the target makes a DC 15 Strength save or falls Prone. If that target is Prone, the tiger can make one Beak attack against it as its bonus action.
+  - name: Diving Grab
+    description: |-
+      If both Claw strikes of one Multiattack land unblocked on the same Medium or smaller creature while the tiger is flying, that creature makes a DC 16 Dexterity save or is Grappled. It can hold only one creature this way; occupied claws cannot attack a different target. A captive can use an action for a DC 16 Strength or Dexterity check to escape and has disadvantage on attacks against this tiger. The hold ends on release without an action, the tiger becoming Incapacitated or separation beyond 5 ft. Beginning on its next turn, the tiger can carry its captive during flight within its ordinary carrying capacity. Whenever it takes damage while carrying the captive, it makes a DC 15 Constitution save, immediately dropping the captive on failure; a released airborne creature falls normally.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Beak and two Claw attacks, subject to occupied claws.
+  - name: Beak
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 12 (2d6 + 5) piercing damage.
+  - name: Claw
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 10 (2d4 + 5) slashing damage.
+- name: Ice-Burrowing Worm
+  group: Arctic burrowers
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Vyrmix
+  encounter_theme:
+  - Wilderness
+  - Elemental forces
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '4'
+  ac: '15'
+  hp: '68'
+  speed: 30 ft., burrow 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '18'
+    dex: '16'
+    con: '16'
+    int: '2'
+    wis: '10'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: tremorsense 60 ft., darkvision 60 ft., passive Perception 12
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +2
+  saving_throws: CON +5
+  damage_resistances: Cold
+  source_naming:
+    original_name: Vyrmix
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A frost-sheathed tunneler that drives through packed snow and solid ice, spitting freezing saliva at prey.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Burrower
+    description: |-
+      Can burrow through snow, solid ice and loose earth, leaving a tunnel 10 ft. in diameter.
+  - name: Cold Aura
+    description: |-
+      Each other creature that starts its turn within 10 ft. makes a DC 13 Constitution save, taking 5 (1d10) cold damage on failure and none on success. Allies are not exempt. No Block.
+  - name: Ice Encasement
+    description: |-
+      Near Frost Spit encases a target in ice, making it Snared and unable to breathe for 1 minute or until the ice breaks. The coating has AC 10 and 36 HP, no Block, and can be attacked from inside or outside. It provides no additional cover or resistance. One coating per creature; reapplication refreshes duration without restoring damaged ice HP. A creature that needs to breathe has grace equal to twice its Constitution score in rounds, counted across uninterrupted encasement. After that grace it makes a DC 10 Constitution save at each turn’s end, increasing DC by 1 for each previous check; failure reduces it to 0 HP and begins dying. It cannot regain HP until it can breathe again. Breathing resumes when the ice breaks or melts. Creatures that need no breath ignore this suffocation procedure.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Tail attack.
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 15 (2d8 + 4) piercing plus 5 (1d10) cold damage.
+  - name: Tail
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 12 (2d6 + 4) bludgeoning plus 5 (1d10) cold damage. The target makes a DC 13 Strength save or falls Prone.
+  - name: Frost Spit (Recharge 5–6)
+    description: |-
+      Choose one creature within 60 ft. and measure distance from the worm. Within 10 ft., the target must be Medium or smaller: it makes a DC 13 Dexterity save, becoming encased by Ice Encasement on failure. Beyond 10 ft., any size target makes a DC 13 Dexterity save, taking 25 (6d6) bludgeoning damage and falling Prone on failure. Either success has no effect. This is a save-only attack; no Block. Roll recharge at the start of the worm’s turn.
+- name: Wolf-Rabbit Pouncer
+  group: Predatory hybrids
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Wabbit
+  encounter_theme:
+  - Wilderness
+  - Horror & hauntings
+  meta: Medium monstrosity, chaotic evil
+  size: Medium
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '2'
+  ac: '14'
+  hp: '37'
+  speed: 40 ft., burrow 10 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '16'
+    int: '6'
+    wis: '14'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 14
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +4, Stealth +6
+  source_naming:
+    original_name: Wabbit
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A long-eared, fanged burrower that strikes with a wolf’s jaws and a rabbit’s sudden acceleration.
+  traits:
+  - name: Keen Hearing and Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on hearing or smell.
+  - name: Pounce
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Claws strike against it on the same turn, the target makes a DC 13 Strength save or falls Prone. If that target is Prone, the pouncer can make one Bite attack against it as its bonus action.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Claws attack.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) slashing damage.
+  - name: Terrifying Howl (Recharge 5–6)
+    description: |-
+      Each creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the pouncer for 1 minute. Repeat the save at the end of each affected turn, ending this howl’s effect on success. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of its turn. No Block.
+  bonus_actions:
+  - name: Nimble Escape
+    description: |-
+      Takes Disengage or Hide, spending its one bonus action. It cannot also take the Pounce bonus Bite on the same turn.
+- name: Killer Frog
+  group: Amphibious predators
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=27 / Killer Frog
+  encounter_theme:
+  - Wilderness
+  - Waters & shores
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '4'
+  ac: '15'
+  hp: '85'
+  speed: 30 ft., swim 50 ft., jump 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '18'
+    int: '3'
+    wis: '12'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., tremorsense 20 ft., passive Perception 14
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +4, Stealth +6
+  damage_resistances: poison
+  description: |-
+    A huge-mouthed swamp frog that waits among rotting reeds before lashing prey with its sticky tongue.
+  condition_immunities: Poisoned
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Horrid Stillness
+    description: |-
+      While motionless in water or swamp terrain, resembles a mound of rot, reeds and algae. A creature must succeed on a DC 15 Wisdom (Perception) check to notice it before it attacks.
+  - name: Long Jump
+    description: |-
+      Its printed jump 40 ft. is a maximum horizontal jump, without a running start. Jumping spends that distance from its remaining movement and grants no separate movement pool.
+  - name: Poisonous Skin
+    description: |-
+      A creature that touches the frog from outside, or lands a melee hit against it while within 5 ft., makes a DC 15 Constitution save. On failure it takes 10 (3d6) poison damage and is Poisoned until the end of its next turn; success has no effect. This contact trigger still occurs if the frog Blocks that melee strike. In addition, a creature that starts its turn Grappled by Sticky Tongue automatically fails this save and suffers its effects. Apply the skin effect at most once per creature per turn; swallowed creatures are not held by Sticky Tongue. This is automatic/save-only damage; no Block.
+  - name: Sticky Tongue
+    description: |-
+      An unblocked Tongue Lash Grapples and Snares its target, pulling it up to 15 ft. toward the frog once as part of that strike. It can hold one creature with its tongue, with no outside target-size cap; it cannot lash a different target while the tongue is occupied. Escape costs an action: DC 15 Strength or Dexterity check. Both conditions end together when the hold ends, including release without an action, the frog becoming Incapacitated or separation beyond 30 ft.
+  - name: Swallowed Prey
+    description: |-
+      Stomach capacity is one Large or smaller creature. A swallowed creature is Blinded and Snared, has total cover from attacks outside the frog, and cannot target anything outside except the frog itself. It may attack the stomach using the frog’s AC and ordinary attack/Block rules. At the start of the frog’s turn it takes 21 (6d6) acid damage automatically, without Block. If it deals at least 30 damage to the frog in one turn, the frog makes a DC 15 Constitution save at that turn’s end; on failure it regurgitates the captive Prone in a space within 10 ft. Teleporting out also escapes. On the frog’s death, its swallowing effects end and the captive can exit Prone by spending 5 ft. of movement.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Tongue Lash attack, subject to the occupied tongue.
+  - name: Bite
+    description: |-
+      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 19 (2d10 + 5) piercing damage.
+  - name: Tongue Lash
+    description: |-
+      Melee attack: +7 to hit, reach 30 ft., one target; Block DC 15. Unblocked strike: 14 (2d8 + 5) bludgeoning damage. The target is held and pulled by Sticky Tongue, without an initial save.
+  - name: Swallow (Recharge 5–6)
+    description: |-
+      If its stomach is empty, makes one Bite attack against a Large or smaller creature held by Sticky Tongue within the Bite’s 10-ft. reach. An unblocked strike deals Bite damage and swallows the target; the outside tongue hold ends and the tongue becomes free. A blocked strike does not swallow or end that hold. This is a separate action, not part of Multiattack. Roll recharge at the start of the frog’s turn.
+  - name: Regurgitate
+    description: |-
+      As an action, expels its current swallowed creature or remains into an unoccupied space within 10 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects. It restores no HP and does not change whether the expelled creature is alive, dead or dying.
+
+  reactions:
+  - name: Convulsive Clamp
+    description: |-
+      When a creature attempts to escape its Sticky Tongue hold, the frog can spend its reaction to deal 10 (3d6) bludgeoning damage to that creature after the attempt resolves, whether it succeeds or fails. This is automatic damage; no Block. This reaction does not trigger on escape from inside the stomach.
+- name: Boulder Ambusher
+  group: Stone mimics
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=28 / Krag-Jaw
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Huge monstrosity, unaligned
+  size: Huge
+  type: monstrosity
+  alignment: unaligned
+  cr: '6'
+  ac: '17'
+  hp: '136'
+  speed: 20 ft., burrow 30 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '22'
+    dex: '12'
+    con: '18'
+    int: '3'
+    wis: '14'
+    cha: '5'
+  proficiency_bonus: '+4'
+  senses: darkvision 60 ft., tremorsense 30 ft., passive Perception 16
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +6, Stealth +5
+  damage_resistances: bludgeoning from nonmagical attacks
+  source_naming:
+    original_name: Krag-Jaw
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A broad-mouthed burrower that conceals itself as a broken boulder before engulfing passing creatures.
+  condition_immunities: Prone, Shaken, Afraid, Terrified
+  traits:
+  - name: Stone Camouflage
+    description: |-
+      While motionless, resembles a jagged boulder or rock formation. A creature must succeed on a DC 16 Wisdom (Perception) check to detect it before it attacks.
+  - name: Jaw of the Earth
+    description: |-
+      Can swallow one Large or smaller creature. Inside, the captive is Blinded and Snared, has total cover from attacks outside the ambusher, and cannot target anything outside except the ambusher itself. It may attack the stomach using the ambusher’s AC and ordinary attack/Block rules. At the start of the ambusher’s turn it takes 18 (4d8) acid damage automatically, without Block. If it deals at least 30 damage to the ambusher in one turn, the ambusher makes a DC 17 Constitution save at that turn’s end; on failure it regurgitates the captive Prone within 10 ft. Teleporting out also escapes. On the ambusher’s death its swallowing effects end, and the captive can exit Prone by spending 5 ft. of movement.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite attack. If it lands unblocked on a Large or smaller creature within 10 ft. on this turn, it may then use Swallow against that same creature as part of this action, if its stomach is empty.
+  - name: Bite
+    description: |-
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 21 (3d10 + 6) piercing damage.
+  - name: Swallow
+    description: |-
+      If its stomach is empty, one Large or smaller creature within 10 ft. makes a DC 17 Strength save. On failure it is swallowed; success has no effect. Used as its own action, this needs no earlier Bite or grapple. Used during Multiattack, it requires that action’s qualifying unblocked Bite. This save-only effect cannot be Blocked.
+  - name: Tongue Slam (Recharge 5–6)
+    description: |-
+      Choose a point on the ground up to 15 ft. in front of it. Each creature within a separate 15-ft. radius of that point makes a DC 18 Dexterity save, taking 18 (4d8) force damage and falling Prone on failure; success has no effect. No ally or self exemption is granted if they are in the area. No Block. Roll recharge at the start of its turn.
+  - name: Regurgitate
+    description: |-
+      As an action, expels its current swallowed creature or remains into an unoccupied space within 10 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects. It restores no HP and does not change whether the expelled creature is alive, dead or dying.
+
+- name: Thornback Canopy Ape
+  group: Jungle horrors
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=39 / Thornback
+  encounter_theme:
+  - Wilderness
+  - Horror & hauntings
+  meta: Medium monstrosity, chaotic evil
+  size: Medium
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '3'
+  ac: '14'
+  hp: '68'
+  speed: 30 ft., climb 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '15'
+    con: '18'
+    int: '6'
+    wis: '13'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Athletics +5, Perception +3, Stealth +6
+  saving_throws: Dex +4, Con +6
+  damage_resistances: poison
+  source_naming:
+    original_name: Thornback
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A lean forest climber with hooked claws and a ridge of barbed thorns along its back.
+  traits:
+  - name: Forest Stalker
+    description: |-
+      Advantage on Dexterity (Stealth) checks in jungle terrain.
+  - name: Thorned Back
+    description: |-
+      A creature that lands a melee hit against the ape while within 5 ft. takes 5 (1d10) piercing damage, unless it used a reach weapon. This contact retaliation still occurs if the ape Blocks the triggering strike. The retaliation is automatic damage and cannot be Blocked.
+  - name: Predatory Climber
+    description: |-
+      Moves along vertical surfaces and tree limbs using its climb speed without an ability check.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Claws and one Bite attack.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 9 (1d10 + 3) slashing damage.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 11 (2d6 + 3) piercing damage.
+  - name: Piercing Screech (Recharge 5–6)
+    description: |-
+      Each chosen creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the ape for 1 minute; repeat the save at the end of each affected turn, ending this screech’s effect on success. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of the ape’s turn. No Block.
+  bonus_actions:
+  - name: Branch Leap
+    description: |-
+      Jumps up to 20 ft. to a visible, unoccupied space on a surface it can cling to, spending that distance from its remaining movement. This jump does not provoke opportunity attacks. It cannot leap to a destination without that landing surface.
+- name: Tendril Whip Ambusher
+  group: Forest ambushers
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=41 / Whipsnare
+  encounter_theme:
+  - Wilderness
+  meta: Medium monstrosity, unaligned
+  size: Medium
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  ac: '13'
+  hp: '45'
+  speed: 30 ft., climb 20 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '14'
+    dex: '15'
+    con: '16'
+    int: '3'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +4
+  source_naming:
+    original_name: Whipsnare
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A low, spine-backed forest hunter that catches passing creatures with thick, barbed tendrils.
+  traits:
+  - name: Ambush Predator
+    description: |-
+      On its first attack roll of a combat, it has advantage if the target cannot see it. Becoming hidden again does not renew this benefit.
+  - name: Flexible Anatomy
+    description: |-
+      Its tendrils reach 10 ft.; Bite retains its separately printed 5-ft. reach.
+  - name: Tendril Holds
+    description: |-
+      Can hold at most two creatures, one per tendril, with no target-size cap. An occupied tendril can attack its captive but cannot attack a different target until released. A target held by Tendril Whip is Grappled and cannot move. Escape costs an action: DC 12 Strength or Dexterity check. The movement restriction ends with that grapple, including release without an action, the ambusher becoming Incapacitated or separation beyond 10 ft.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Tendril Whip attacks, or one Tendril Whip and one Bite, subject to occupied tendrils.
+  - name: Tendril Whip
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 6 (1d6 + 2) piercing damage. The target makes a DC 12 Strength save or is held by a tendril.
+  - name: Bite
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (1d8 + 2) piercing damage.
+  - name: Reel
+    description: |-
+      As its action, pulls one creature held by Tendril Whip up to 10 ft. toward it, stopping at an obstacle or the nearest unoccupied space. If that target is then within 5 ft., makes one normal Bite attack against that same target. The pull has no save or Block; the Bite is blockable. Reel is separate from Multiattack and grants no bonus action.
+- name: Winged Dragon Hound
+  group: Draconic hounds
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=42 / Wyrmhound
+  encounter_theme:
+  - Wilderness
+  - Magic & artifice
+  meta: Medium monstrosity, neutral good
+  size: Medium
+  type: monstrosity
+  alignment: neutral good
+  cr: '2'
+  ac: '14'
+  hp: '52'
+  speed: 40 ft., climb 20 ft., fly 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '15'
+    dex: '16'
+    con: '14'
+    int: '6'
+    wis: '13'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Draconic (understands but can’t speak)
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Acrobatics +5, Perception +3, Stealth +5
+  saving_throws: Dex +5
+  damage_resistances: fire
+  source_naming:
+    original_name: Wyrmhound
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A scaled, winged hound that tracks by scent and turns fiercely on creatures threatening its companions.
+  traits:
+  - name: Aerial Agility
+    description: |-
+      Opportunity attacks against it have disadvantage while it is flying.
+  - name: Draconic Scent
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Forest Glide
+    description: |-
+      While flying in forested or overgrown terrain, moves through nonmagical plants and tree branches without treating them as difficult terrain; that flight does not provoke opportunity attacks.
+  - name: Guardian Bond
+    description: |-
+      On its first attack roll of any turn, it has advantage if it can see a friendly creature within 10 ft. and the attack’s target has damaged that friend since the hound’s last turn. This does not grant an additional attack, reaction, permanent bond or controller.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Claws attack.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 10 (2d6 + 3) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (2d4 + 3) slashing damage.
+  - name: Wing Buffet (Recharge 5–6)
+    description: |-
+      Each creature within 10 ft. makes a DC 13 Strength save or falls Prone; success has no effect. Regardless of those saves, the hound may then fly up to half its current flying speed without provoking opportunity attacks. This bounded flight is part of the action in addition to ordinary movement. No Block. Roll this action’s recharge at the start of its turn, separately from Ember Breath.
+  - name: Ember Breath (Recharge 5–6)
+    description: |-
+      Creatures in a 15-ft. cone make a DC 13 Dexterity save, taking 14 (4d6) fire damage on failure or half on success. Unattended flammable objects in the cone ignite. This grants no additional damage-over-time effect against creatures. No Block. Roll this action’s recharge at the start of its turn, separately from Wing Buffet.

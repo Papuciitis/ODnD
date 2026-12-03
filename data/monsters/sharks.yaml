@@ -122,3 +122,66 @@ entries:
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+- name: Crab Shark
+  group: Amphibious hybrids
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=10 / Crab Shark
+  encounter_theme:
+  - Waters & shores
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '4'
+  ac: '14'
+  hp: '85'
+  speed: 30 ft., swim 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '18'
+    dex: '12'
+    con: '16'
+    int: '3'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., blood sense 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +3
+  saving_throws: Str +6, Con +5
+  description: |-
+    An amphibious shore hunter with a shark’s jaws and a crab’s armored limbs, drawn toward injured prey.
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Shore Ambusher
+    description: |-
+      While partially submerged in water or surf, has advantage on Dexterity (Stealth) checks and attack rolls during the first round of combat.
+  - name: Scent of Weakness
+    description: |-
+      Senses the presence and location of any creature below its maximum HP within 60 ft., in air or water, unless that creature is behind total cover. This does not rely on sight. It has advantage on attacks against creatures detected this way and prioritizes the detected creature with the lowest current HP.
+  - name: Jaw Hold
+    description: |-
+      Can hold one Medium or smaller creature in its jaws, and cannot use Bite and Devour against another target while holding it. Escape costs an action: DC 14 Strength or Dexterity check. Grappled and Snared from this hold end together when the hold ends, including release without an action, the shark becoming Incapacitated or separation beyond 5 ft.
+  - name: Devoured Prey
+    description: |-
+      Stomach capacity is one Medium or smaller creature. A creature swallowed by Bite and Devour is Blinded and Snared, has total cover from outside, and cannot target anything outside except the shark itself. It may attack the stomach using the shark’s AC and ordinary attack/Block rules. While a captive is inside, walking and swimming speeds are each reduced by 10 ft. If still inside at the end of the shark’s next turn after swallowing, the captive dies: this is the source creature’s explicit lethal deadline. Regurgitation or escape before then cancels that deadline and restores the shark’s speeds; it does not restore HP or change the captive’s prior dying state. If one creature within 5 ft. deals at least 20 damage to the shark during one turn while a captive is inside, the shark makes a DC 14 Constitution save at that turn’s end; on failure it regurgitates the captive in an unoccupied space within 5 ft. Teleporting out also escapes. When the shark dies, the deadline ends and the captive can exit Prone by spending 5 ft. of movement.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and Devour attack and one Claw attack, subject to its jaw hold.
+  - name: Bite and Devour
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 15 (2d10 + 4) piercing damage. If this damage reduces a Medium or smaller creature to 0 HP and the stomach is empty, the target is swallowed and the outside jaw hold ends. Otherwise, a Medium or smaller target makes a DC 14 Strength save or is Grappled and Snared in its jaws.
+  - name: Claw
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) slashing damage.
+  - name: Surging Lunge (Recharge 5–6)
+    description: |-
+      Moves up to 20 ft. without provoking opportunity attacks, in addition to its ordinary movement, and can make one Bite and Devour attack against each chosen creature that comes within 5 ft. during that movement, at most once per creature. Each is a normal blockable attack with its full riders. A held creature must be released before biting a different target; the stomach capacity still applies. This whole procedure uses one action. Roll recharge at the start of its turn.
+  - name: Regurgitate
+    description: |-
+      As an action, expels its current swallowed creature or remains into an unoccupied space within 5 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects, including the pending lethal deadline and the shark’s speed reduction. It restores no HP and does not change whether the expelled creature is alive, dead or dying.

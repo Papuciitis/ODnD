@@ -1,8 +1,8 @@
 # Creature source additions
 
-The first two incremental source batches add **22 profiles**: nine urban creatures and 13 wild beasts. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+The first three incremental source batches add **36 profiles**: nine urban creatures, 13 wild beasts and 14 wild hybrids. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **419 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 305 ideas and their readiness.
+The current manual has **433 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 291 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 266 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 252 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -80,3 +80,38 @@ Conversion rulings complete these missing procedures:
 Black-Eyed Hound’s two fear effects retain separate success immunities and use current Afraid rules, including repeated fear. Polar Ape’s display and Cobra Threat Display remain narrow attack penalties rather than global fear conditions. Current Poisoned affects recovery saves. Swarm of Famine Rats retains the source’s unrestricted fire and physical resistances; it has one HP pool and normal turn, reduced bites at half HP, and no disease-on-hit or controller.
 
 Verification for the second batch passed 61 targeted Python tests and 80 JavaScript catalog/editor/view checks. After review corrections, the 15 Python batch/content checks and all 80 JavaScript checks passed again. The rebuilt catalog contains 419 creatures. All 406 prior canonical profiles, compiled profiles and links, and archive records match the saved baseline. The independent review confirmed all 13 printed cores, attack bonuses and damage choices; its two important and three minor findings were corrected.
+
+## Wild hybrids and ambush predators
+
+This third incremental batch adds 14 profiles, shown first in Newest additions as batch order 5. Their original names and all numerical evidence remain traceable in the [source snapshot](../reference/monsters/source/wild-hybrid-source-2026-12-03.json) and [batch manifest](../reference/monsters/source/wild-hybrid-batch-2026-12-03.json).
+
+| Creature | Original source identity | CR | Editable family |
+| --- | --- | ---: | --- |
+| Alligator-Jawed Frog | Croagator | 6 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Tentacled Crab | Octocrab | 3 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Terrorhowl Ravager | Ravager | 3 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Sand Swimmer | Sand Swimmer | 1 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Swamp Octopus | Swamptopus | 1 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Hawk-Winged Tiger | Tigerhawk | 6 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Ice-Burrowing Worm | Vyrmix | 4 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Wolf-Rabbit Pouncer | Wabbit | 2 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Crab Shark | Crab Shark | 4 | [sharks](../data/monsters/sharks.yaml) |
+| Killer Frog | Killer Frog | 4 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Boulder Ambusher | Krag-Jaw | 6 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Thornback Canopy Ape | Thornback | 3 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Tendril Whip Ambusher | Whipsnare | 1 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Winged Dragon Hound | Wyrmhound | 2 | [monstrosities](../data/monsters/monstrosities.yaml) |
+
+Sources: eight profiles come from [Forgotten Bestiary I](https://www.scribd.com/document/963637010/Forgotten-Bestiary), where extraction headings and numbered line ranges replace unavailable page numbers. Six come from [Volume V](https://www.scribd.com/document/978541541/Forgotten-Bestiary-5): Crab Shark p. 10, Killer Frog p. 27, Boulder Ambusher p. 28, Thornback Canopy Ape p. 39, Tendril Whip Ambusher p. 41 and Winged Dragon Hound p. 42.
+
+Source AC, fixed HP, six scores, movement, skills, saves, attack bonuses, damage choices and CR stay fixed. Alligator-Jawed Frog keeps printed proficiency +2 at CR 6; Boulder Ambusher keeps +4 at CR 6. Sand Swimmer keeps its printed +8 Bite and 1d4 + 2 damage: one target completes its literal # target placeholder, and no fabricated fixed damage average is shown. Hawk-Winged Tiger’s undefined bonus Bite uses its actual Beak profile.
+
+Grapples have explicit capacities, occupied-limb rules, escape costs and paired-condition release. Swamp Octopus holds three Medium-or-smaller captives; blood drain is once per captive per round and receives piercing as its missing damage type. Tentacled Crab’s escape disadvantage applies only to its tentacle hold. Hawk-Winged Tiger retains delayed carrying, target-specific attack disadvantage and the printed damage-triggered drop save.
+
+Swallowers have one stomach captive each, internal attack and cover rules, regurgitation timing and a corpse exit. Each can also use an action to regurgitate living prey or remains, clearing stomach capacity and its swallow effects without changing HP or life state. Crab Shark only swallows a creature its bite reduces to 0 HP. Its printed end-of-next-turn death deadline remains an explicit creature ability; rescue or shark death cancels that deadline and preserves the victim’s actual HP/life state. Boulder Ambusher’s standalone Swallow uses a Strength save within 10 ft.; the efficient Multiattack version requires its qualifying unblocked Bite.
+
+Ice-Burrowing Worm’s Frost Spit has one target measured from the worm, distinct near/far branches, and a 36-HP encasement. AC 10, one-minute duration and nonstacking coatings are completions. Its local breathing procedure adapts Sea Elf Sentinel’s existing Gills completion, with twice-Constitution rounds of grace followed by escalating saves; it grants no new global suffocation rule. The aura’s stray source name refers to this worm, and the conversion excludes the worm itself.
+
+Killer Frog’s skin and Thornback Canopy Ape’s thorns are contact-triggered retaliation and can apply even when they Block the incoming hit, as allowed by current Block’s hit-trigger distinction. Their automatic damage cannot be Blocked. Attached riders on the hybrids’ own attacks require unblocked strikes. Normal fear escalation applies. Lunge/wing-buffet movement is bounded within its paid action; leaps use the ordinary movement budget. Separate dragon-hound recharge actions do not share a pool or join Multiattack.
+
+Verification for the third batch passed 65 targeted Python tests and 80 JavaScript catalog/editor/view checks. Following the independent review’s voluntary-regurgitation completion, 11 affected Python batch/content checks and all 80 JavaScript checks passed again. The final build contains 433 creatures. All 419 previous canonical profiles, compiled profiles and links, and archive records match the saved baseline. The review confirmed all fourteen source cores, bonuses, attacks, damage choices and defenses.

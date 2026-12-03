@@ -501,3 +501,9 @@ Added the nine-profile Urban hunters and strange menageries batch to six canonic
 ## 2026-12-03 Wild beasts and venomous predators
 
 Added 13 reviewed profiles to data/monsters/beasts.yaml: Black-Eyed Hound, Sawtooth Crow, Ghost Beetle, Moor Hound, Polar Ape, Water-Running Steed, Giant Anaconda, Giant Pit Viper, Giant Python, Giant Rattlesnake, Giant Spitting Cobra, Striped Musk Bear and Swarm of Famine Rats. Source AC, fixed HP, scores, speeds, printed bonuses and CR remain. Explicit conversions cover current conditions and Block, missing pounce and escape procedures, the capped crow formation, glow, gallop and water support, constriction ordering and musk action cost. Numerical evidence, source locations and conversion choices are archived, and the inventory/naming map marks only these 13 additional profiles as added. The manual now has 419 creatures; the prior 406 profiles are preserved.
+
+## 2026-12-03 Wild hybrids and ambush predators
+
+Added 14 reviewed profiles: Alligator-Jawed Frog, Tentacled Crab, Terrorhowl Ravager, Sand Swimmer, Swamp Octopus, Hawk-Winged Tiger, Ice-Burrowing Worm, Wolf-Rabbit Pouncer, Killer Frog, Boulder Ambusher, Thornback Canopy Ape, Tendril Whip Ambusher and Winged Dragon Hound in monstrosities.yaml; Crab Shark in sharks.yaml. Preserved printed cores, attacks and source contradictions; applied current Block/conditions and explicit hold, swallow, movement, ice, source-placeholder and trigger completions. Archived original numeric/ability evidence and notes, attached batch order 5, and updated the reviewed naming/inventory records. No player spells or grants accompany these profiles.
+
+The hybrid-batch review added an explicit action to regurgitate living prey or remains for Alligator-Jawed Frog, Crab Shark, Killer Frog and Boulder Ambusher. It clears stomach capacity and swallowing effects, cancels the shark’s pending deadline and speed penalty, and grants no healing or change of life state.

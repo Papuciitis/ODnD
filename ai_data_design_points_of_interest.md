@@ -277,3 +277,15 @@ The Illusionweaver Tentacle Lurker source likewise prints CHA 5 with a -2 modifi
 ## 2026-12-03 Wild beast source arithmetic and missing procedures
 
 Forgotten Bestiary I, IV and V include conflicting fixed HP, hit dice, damage averages and modifiers. Examples: Black-Eyed Hound HP 27 vs 6d8 + 6; Ghost Beetle HP 8 vs 2d6 + 6 and Bite 2 vs 1d6; Moor Hound passive Perception 15 vs printed Perception +3 and damage 9 vs 2d6 + 4; Giant Python HP 90 vs 12d12 + 24; Giant Rattlesnake HP 65 vs 10d10 + 20. Other attacks also have mismatched fixed/dice choices. Preserve both in reference/monsters/source/wild-beast-source-2026-12-03.json; do not silently normalize them. Missing flock, glow, pounce, jaw escape, gallop, water-support, constriction timing and musk activation procedures receive identified Vara rulings in provenance and docs/creature-source-additions.md. The source constrictors have no Swallow; duplicated cobra/python lore does not grant extra abilities. Rat bites have no disease rider or controller.
+
+## 2026-12-03 Hybrid source ambiguities
+
+Forgotten Bestiary I/V include Sand Swimmer’s literal # target/# damage placeholders and unusual +8 Bite; Alligator-Jawed Frog’s PB +2 at CR 6; Boulder Ambusher’s PB +4 at CR 6; several inconsistent HP/damage expressions; Hawk-Winged Tiger’s undefined bonus Bite; Ice-Burrowing Worm’s aura naming a different worm; and incomplete hold/swallow/ice procedures. Source originals remain in reference/monsters/source/wild-hybrid-source-2026-12-03.json. The conversions explicitly bound capacities and fill procedures rather than normalizing those cores. Crab Shark retains its printed one-turn death deadline for a 0-HP swallowed victim, with defined rescue cancellation; it is an explicit creature ability. Contact-triggered skin/thorn retaliation can occur on a blocked incoming hit under the current Block rule, whereas riders on these monsters’ own attacks require an unblocked strike.
+
+## 2026-12-03 Future GM creature customization and elf review
+
+V.'s feedback is that the elf expansion produced too many separate creatures. A future review may remove or consolidate many of those entries while retaining useful special abilities and other distinctive ideas. **Do not delete, consolidate or replace any existing creatures yet.** The user requested a note for future work, not implementation or a removal list.
+
+The proposed direction is a GM tool built around base creatures, especially humanoids such as elves, dwarves, orcs and goblins. The GM would choose a base and click abilities or other customization options; the displayed creature sheet/statblock would update to reflect those selections. Use Geochemical Golem's selectable configuration as the interaction reference.
+
+Useful abilities from the current elf profiles could become reusable options, allowing varied enemies without maintaining a separate full creature entry for every combination. Preserve those ideas for the later review. Which profiles remain, which abilities become options, selection limits and any resulting stat or CR changes are still undecided and require future design work with the user and V.
