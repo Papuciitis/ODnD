@@ -357,7 +357,8 @@
     const reviewCounts = review && geomancyReview ? geomancyReview.counts(section.entries).filter(({count}) => count) : [];
     const compareEntries = ["races", "feats", "backgrounds", "geomancy-review"].includes(section.key);
     const listView = compareEntries && (params.view === "list" || ["races", "geomancy-review"].includes(section.key) && params.view !== "pages");
-    const monsterList = section.key === "monsters" && monsterViews && params.view !== "pages";
+    const monsterNewest = section.key === "monsters" && params.newest === "1";
+    const monsterList = section.key === "monsters" && monsterViews && (monsterNewest || params.view !== "pages");
     const monsterHome = monsterList && monsterViews.isFamilyOverview(params);
     const monsterTheme = section.key === "monsters" ? params.theme || "" : "";
     const monsterFamily = section.key === "monsters" ? params.family || "" : "";
@@ -479,7 +480,7 @@
       const options = section.key === "monsters" ? [["families", "Creature families"], ["list", "Expandable list"], ["pages", "Pages"]] : compareEntries ? [["pages", "Pages"], ["list", "Expandable list"]] : [["tree", "Weapon groups"], ["pages", "Pages"]];
       for (const [value, text] of options) select.append(new Option(text, value));
       select.value = section.key === "monsters" ? monsterHome ? "families" : monsterList ? "list" : "pages" : compareEntries ? listView ? "list" : "pages" : weaponTree ? "tree" : "pages";
-      select.addEventListener("change", () => openFilters(section.key === "monsters" && select.value === "families" ? base : {...params, view: select.value, page: "", browse: "all"}));
+      select.addEventListener("change", () => openFilters(section.key === "monsters" && select.value === "families" ? base : {...params, ...(section.key === "monsters" ? {newest:""} : {}), view: select.value, page: "", browse: "all"}));
       secondary.append(field);
     }
     if (section.key === "spells") {
@@ -569,6 +570,10 @@
       crSelect.value = params.cr || "";
       crSelect.addEventListener("change", () => openFilters({...params, cr:crSelect.value, page:"", browse:"all"}));
       form.append(crField);
+      const newestLabel = el("label", "monster-newest-toggle"), newest = el("input");
+      newest.type = "checkbox"; newest.id = "monster-newest"; newest.checked = monsterNewest;
+      newest.addEventListener("change", () => openFilters({...params, newest:newest.checked ? "1" : "", page:""}));
+      newestLabel.append(newest, el("span", "", "Newest additions"));form.append(newestLabel);
     }
     if (advanced) form.append(advanced);
     reader.append(form);
@@ -648,7 +653,7 @@
       const matches = matching(rows, filter, sort);
       if (matches.length && monsterList) {
         const count = countText(matches.length); byId("announcement").textContent = count;
-        reader.append(el("p", "result-count", count), monsterViews.expandableList(matches, {
+        reader.append(el("p", "result-count", count), (monsterNewest ? monsterViews.additionList : monsterViews.expandableList)(matches, {
           el, link, entryRoute, renderDetails:(entry, body)=>body.append(monsterBlock(entry)),
           editor:(currentSection, entry)=>globalThis.MonsterEditor?.editor(currentSection, entry, updated=>{
             indexSection(currentSection); if (updated) openFilters(entryRoute(currentSection, updated)); else draw();

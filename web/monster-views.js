@@ -73,7 +73,28 @@
   const themesFor=entries=>groupsFor(entries,themes);
   const familiesFor=entries=>groupsFor(entries,family);
   function isFamilyOverview(params={}){
-    return !params.family&&!params.theme&&!params.group&&!params.filter&&!params.type&&!params.cr&&!params.browse&&!params.sort&&!['list','pages'].includes(params.view);
+    return params.newest!=="1"&&!params.family&&!params.theme&&!params.group&&!params.filter&&!params.type&&!params.cr&&!params.browse&&!params.sort&&!['list','pages'].includes(params.view);
+  }
+  function additionGroups(rows){
+    const groups=new Map(),collate=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
+    for(const row of rows){
+      const batch=row.entry?.details?.source_addition_batch;
+      const valid=object(batch)&&typeof batch.id==="string"&&batch.id.trim()&&typeof batch.label==="string"&&batch.label.trim()&&
+        ["number","string"].includes(typeof batch.order)&&String(batch.order).trim()!==""&&Number.isSafeInteger(Number(batch.order))&&Number(batch.order)>=0;
+      const id=valid?batch.id.trim():null;
+      if(!groups.has(id))groups.set(id,{id,title:valid?batch.label.trim():"Earlier additions",order:valid?Number(batch.order):-Infinity,rows:[]});
+      groups.get(id).rows.push(row);
+    }
+    return [...groups.values()].sort((a,b)=>b.order-a.order||collate.compare(a.title,b.title)||collate.compare(a.id||"",b.id||"")).map(group=>({...group,count:group.rows.length}));
+  }
+  function additionList(rows,helpers){
+    const {el}=helpers,list=el("div","monster-additions");
+    for(const group of additionGroups(rows)){
+      const section=el("section","monster-addition-batch"),header=el("header","monster-batch-header");
+      header.append(el("h2","monster-batch-heading",group.title),el("span","monster-batch-count",group.count+" "+(group.count===1?"creature":"creatures")));
+      section.append(header,expandableList(group.rows,helpers));list.append(section);
+    }
+    return list;
   }
   function familyDirectory(entries,helpers){
     const {el,link}=helpers,grid=el('div','groups monster-families');
@@ -315,6 +336,7 @@
     if(present(d.notes))fold(notes,"Notes",d.notes);
     if(present(d.block_rules)){known.add("block_rules");fold(notes,"How this creature blocks",d.block_rules);}
     for(const[key,value]of Object.entries(d)){
+      if(key==="source_addition_batch")continue;
       if(provenance(key)){known.add(key);fold(sourceNotes,key==="original_5e"?"Original source statblock":label(key),value,"monster-provenance");}
       if(known.has(key)||!present(value))continue;
       const section=el("section","monster-stat-section monster-additional-rule");section.append(el(heading(depth+1),"monster-section-heading",label(key)),(typeof value==="string"?linked(value):renderValue(value,label(key))));body.append(section);
@@ -338,5 +360,5 @@
       item.addEventListener("toggle",()=>{if(item.open){expanded.add(key);render();}else expanded.delete(key);});item.append(summary,body);if(expanded.has(key)){item.open=true;render();}list.append(item);
     }return list;
   }
-  globalThis.MonsterViews=Object.freeze({presentation,materialConfiguration,configuredEntry,types,titles,metadata,matches,challenge,ability,statblock,expandableList,themes,theme,themesFor,family,familiesFor,familyDirectory,isFamilyOverview});
+  globalThis.MonsterViews=Object.freeze({presentation,materialConfiguration,configuredEntry,types,titles,metadata,matches,challenge,ability,statblock,expandableList,additionGroups,additionList,themes,theme,themesFor,family,familiesFor,familyDirectory,isFamilyOverview});
 })();

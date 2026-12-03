@@ -18,6 +18,36 @@ function setup(){
 }
 const entry=(details={})=>({name:'Steel wyrmling',group:'Dragons',source:'monsters/steel-dragons.yaml',details:{meta:'Medium dragon, lawful neutral',cr:'1/2',ac:'16 (natural armor)',hp:'30 (4d8 + 12)',block:'2 / +4',speed:'30 ft., fly 60 ft.',abilities:{str:'15',dex:'10',con:'16',int:'12',wis:'11',cha:'13'},...details}});
 
+test('addition groups use explicit membership newest first and preserve the selected row order',()=>{
+  const {views}=setup(),section={key:'monsters'},row=(name,batch,extra={})=>({section,entry:{...entry({source_addition_batch:batch,...extra}),name}});
+  const old={id:'old',label:'Earlier creature conversions',order:'1'},latest={id:'latest',label:'Elven creatures & other monsters',order:2};
+  const rows=[row('Unmarked',null,{original_5e:{date:'2099-01-01'}}),row('Old',old),row('Latest B',latest),row('Latest A',latest),row('Invalid',{id:'bad',label:'Broken',order:'nope'})],before=JSON.stringify(rows);
+  const groups=views.additionGroups(rows);
+  assert.deepEqual(copy(groups.map(group=>[group.title,group.count,group.rows.map(row=>row.entry.name)])),[
+    ['Elven creatures & other monsters',2,['Latest B','Latest A']],['Earlier creature conversions',1,['Old']],['Earlier additions',2,['Unmarked','Invalid']]
+  ]);
+  assert.equal(JSON.stringify(rows),before);
+  assert.deepEqual(copy(views.additionGroups(rows.filter(row=>row.entry.name==='Latest A')).map(group=>[group.title,group.count])),[['Elven creatures & other monsters',1]]);
+  assert.deepEqual(copy(views.additionGroups([])),[]);
+  assert.equal(views.isFamilyOverview({newest:'1'}),false);
+});
+
+test('addition headings render labels as text and retain lazy canonical creature tools',()=>{
+  const {views,helpers}=setup(),creature=entry({source_addition_batch:{id:'private-id',label:'<b>New creatures</b>',order:3}}),before=JSON.stringify(creature);
+  const list=views.additionList([{section:{key:'monsters'},entry:creature}],helpers);
+  assert.equal(list.all('h2')[0].textContent,'<b>New creatures</b>');assert.equal(list.all('b').length,0);
+  assert.match(list.byClass('monster-batch-count')[0].textContent,/1 creature/);
+  assert.doesNotMatch(list.textContent,/private-id|order/);
+  const disclosure=list.byClass('monster-disclosure')[0];assert.equal(list.byClass('stat-block').length,0);disclosure.toggle(true);
+  assert.equal(list.byClass('stat-block').length,1);assert.match(list.all('a')[0].href,/entry=Steel\+wyrmling/);
+  assert.equal(JSON.stringify(creature),before);
+});
+
+test('batches with equal order stay separate in a deterministic label order',()=>{
+  const {views}=setup(),row=(id,label)=>({section:{key:'monsters'},entry:entry({source_addition_batch:{id,label,order:2}})});
+  assert.deepEqual(copy(views.additionGroups([row('b','Birch creatures'),row('a','Ash creatures')]).map(group=>group.title)),['Ash creatures','Birch creatures']);
+});
+
 test('metadata normalizes sizes, hybrid types, fractions and structured edits without changing source',()=>{
   const{views}=setup(),source=entry({meta:'small humanoid fiend elemental',cr:'1 / 4'}),before=JSON.stringify(source),meta=views.metadata(source);
   assert.deepEqual(copy(meta.types),['elemental','fiend','humanoid']);assert.equal(meta.size,'Small');assert.equal(meta.challenge,.25);assert.equal(meta.summary,source.details.meta);

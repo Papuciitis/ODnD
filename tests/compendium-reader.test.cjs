@@ -615,6 +615,48 @@ test('monster manual starts with creature families and combines family theme typ
   await h.route('#q=Seas+%26+coasts&scope=monsters');assert.deepEqual(names(h),['Reef shark','Sea guardian']);assert.doesNotMatch(h.reader.querySelector('.result-meta').textContent,/Workbook|Recovered/);
 });
 
+test('newest additions toggle groups filtered creatures and survives URL navigation without dates',async()=>{
+  const latest={id:'2026-12-03-test',label:'Elven creatures & other monsters',order:2},old={id:'older',label:'Earlier creature conversions',order:1};
+  const h=boot({monsters:[
+    {...entry('Old guard','Source',{type:'humanoid',cr:'1',source_addition_batch:old}),source:'monsters/guards.yaml'},
+    {...entry('New guard','Source',{type:'humanoid',cr:'4',encounter_theme:'Wilderness',source_addition_batch:latest}),source:'monsters/guards.yaml'},
+    {...entry('New owl','Source',{type:'beast',cr:'2',source_addition_batch:latest}),source:'monsters/owls.yaml'},
+    {...entry('Unmarked guard','Source',{type:'humanoid',cr:'3'}),source:'monsters/guards.yaml'}
+  ]});
+  await h.route('#section=monsters');assert.equal(h.reader.querySelectorAll('.monster-family-card').length,2);
+  let toggle=h.document.getElementById('monster-newest');assert.ok(toggle);assert.equal(toggle.type,'checkbox');assert.equal(toggle.checked,false);
+  toggle.click();await h.route(h.hash);
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('newest'),'1');assert.equal(h.document.getElementById('monster-newest').checked,true);
+  assert.deepEqual(names(h),['New owl','New guard','Old guard','Unmarked guard']);
+  assert.deepEqual(h.reader.querySelectorAll('.monster-batch-heading').map(node=>node.textContent),['Elven creatures & other monsters','Earlier creature conversions','Earlier additions']);
+  assert.deepEqual(h.reader.querySelectorAll('.monster-batch-count').map(node=>node.textContent),['2 creatures','1 creature','1 creature']);
+  assert.doesNotMatch(h.reader.textContent,/2026-12-03-test/);
+  await h.change('monster-family','Guards');await h.change('monster-cr','2-5');
+  assert.deepEqual(names(h),['New guard','Unmarked guard']);assert.equal(h.reader.querySelectorAll('.monster-batch-heading').length,2);
+  const humanoid=h.reader.querySelectorAll('.monster-type-chip').find(node=>node.textContent==='Humanoid');await h.route(humanoid.href);
+  await h.change('monster-theme','Wilderness');
+  const input=h.document.getElementById('section-search');input.value='new';input.dispatch('input');await settle();await h.route(h.hash);
+  assert.deepEqual(names(h),['New guard']);assert.equal(h.reader.querySelector('.monster-batch-count').textContent,'1 creature');
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('newest'),'1');
+  const open=h.reader.querySelector('.monster-disclosure');open.querySelector('summary').click();
+  assert.match(h.link('Open monster page').href,/entry=New\+guard/);
+  toggle=h.document.getElementById('monster-newest');toggle.click();await h.route(h.hash);
+  const params=new URLSearchParams(h.hash.slice(1));assert.equal(params.has('newest'),false);assert.equal(params.get('family'),'Guards');assert.equal(params.get('theme'),'Wilderness');assert.equal(params.get('cr'),'2-5');assert.equal(params.get('type'),'humanoid');assert.equal(params.get('filter'),'new');
+  assert.equal(h.reader.querySelectorAll('.monster-batch-heading').length,0);assert.deepEqual(names(h),['New guard']);
+  await h.route('#section=monsters&newest=1');h.document.getElementById('monster-newest').click();await h.route(h.hash);
+  assert.equal(h.reader.querySelectorAll('.monster-family-card').length,2);
+});
+
+test('newest mode restores pages when switched off and explicit display selection exits batch view',async()=>{
+  const h=boot({monsters:[{...entry('Guard','Source',{type:'humanoid',cr:'1'}),source:'monsters/guards.yaml'}]});
+  await h.route('#section=monsters&view=pages');h.document.getElementById('monster-newest').click();await h.route(h.hash);
+  assert.equal(h.reader.querySelectorAll('.monster-disclosure').length,1);assert.equal(h.document.getElementById('entry-view').value,'list');
+  h.document.getElementById('monster-newest').click();await h.route(h.hash);
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('view'),'pages');assert.equal(h.reader.querySelectorAll('.monster-disclosure').length,0);
+  await h.route('#section=monsters&newest=1');await h.change('entry-view','pages');
+  assert.equal(new URLSearchParams(h.hash.slice(1)).has('newest'),false);assert.equal(h.document.getElementById('monster-newest').checked,false);
+});
+
 test('multi-theme filters count shared monsters once and find their secondary theme in search',async()=>{
   const h=boot({monsters:[
     {...entry('Reef shark','Beasts',{type:'beast',cr:'2',encounter_theme:['Seas & coasts','Night encounters']}),source:'monsters/sharks.yaml'},

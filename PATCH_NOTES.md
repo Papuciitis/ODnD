@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-03 - Browse newest creature batches
+
+- Added a visible **Newest additions** toggle to the Monster manual. Batches appear newest first with descriptive headings, counts and clear dividers, without timestamps.
+- The latest 67 elven creatures and other monsters appear together; the earlier recorded conversion batch and unmarked earlier additions remain separate. Existing filters work across batches and sorting applies within each batch.
+- The reader URL preserves the toggle. Current creature statistics, source evidence and family exports are unchanged; future batch assignment is documented in the monster organization guide.
+
 ## 2026-12-03 - Remove repeated spell-creature statblocks
 
 - Removed twenty full copied statblocks from creature properties. Each creature now shows its organized stats and powers once; genuine spell-specific differences remain visible as concise notes.

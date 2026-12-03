@@ -434,6 +434,10 @@ td p + p { margin-top: .4rem !important; }
 .monster-spell-list > li { margin: .35rem 0; }
 .monster-spell-list a { color: var(--monster-red); font-weight: 650; }
 .monster-directory { display: grid; gap: .45rem; margin-block: 1rem; }
+.monster-addition-batch + .monster-addition-batch { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--line); }
+.monster-batch-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+.monster-batch-heading { margin: 0; font-size: 1.3rem; overflow-wrap: anywhere; }
+.monster-batch-count { color: var(--muted); font: .85rem var(--sans); white-space: nowrap; }
 .monster-disclosure { min-width: 0; border: 1px solid #d2c8b2; background: #fffdf7; border-radius: 4px; }
 .monster-disclosure-heading { display: grid; grid-template-columns: .55rem minmax(0,1fr) 5.3rem minmax(8rem,15rem); align-items: baseline; gap: .7rem; padding: .75rem 1rem; cursor: pointer; list-style: none; color: #34271e; }
 .monster-disclosure-heading::-webkit-details-marker { display: none; }
@@ -481,6 +485,11 @@ td p + p { margin-top: .4rem !important; }
 .monster-filters .local-search { flex: 1 1 14rem; }
 .monster-filters > .select-field { flex: 0 1 12rem; }
 .monster-filters > .monster-family-filter { flex: 1 1 18rem; }
+.monster-filters .monster-newest-toggle { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 4px; color: var(--teal); font: 600 .9rem var(--sans); cursor: pointer; }
+.monster-filters .monster-newest-toggle span { font-size: .9rem; }
+.monster-newest-toggle:has(input:checked) { background: #edf0e7; border-color: var(--green); color: var(--green); }
+.monster-newest-toggle:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+.monster-filters .monster-newest-toggle input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--green); }
 .monster-families { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: .75rem; }
 .monster-families .monster-family-card { min-height: 8.3rem; align-content: start; border-top: 3px solid #b39a77; }
 .monster-families .panel-name { font-size: 1.05rem; }
