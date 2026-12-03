@@ -88,10 +88,13 @@ test('a renamed Adult Steel Dragon imports by its source reference without a dup
   assert.equal(freshEditor.originalName(renamed),'Adult Steel Dragon');
 });
 
-test('built Chronica profiles expose six numeric ability scores with traceable reconstruction status', () => {
-  const entries=builtCatalog().find(section=>section.key==='monsters').entries.filter(entry=>entry.details.source_ref?.startsWith('Chronica'));
+test('archived Chronica profiles expose six numeric ability scores with traceable reconstruction status', () => {
+  const references=readAuthored('[record["source_ref"] for _,record in authored_monster_records("reference/monsters/collections",["monsters/chronica.yaml"])]'),archived=new Set(references);
+  const entries=builtCatalog().find(section=>section.key==='monsters').entries.filter(entry=>archived.has(entry.monsterSource?.reference));
   assert.equal(entries.length,66);
+  assert.deepEqual(entries.map(entry=>entry.monsterSource.reference).sort(),references.slice().sort());
   for (const entry of entries) {
+    assert.ok(entry.details.source_ref?.startsWith('Chronica'),entry.name);
     for (const key of ['str','dex','con','int','wis','cha']) {
       const value=entry.details.abilities[key];
       assert(/^\d+$/.test(String(value)) && Number(value)>=1,entry.name+' '+key+': '+value);

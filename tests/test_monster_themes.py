@@ -24,13 +24,19 @@ class MonsterThemeTests(unittest.TestCase):
             return values
         for source, entry in authored:
             with self.subTest(source=source, name=entry['name']):
-                labels(entry.get('encounter_theme'))
+                if 'encounter_theme' in entry:
+                    labels(entry['encounter_theme'])
         monsters = next(s for s in compile_data(ROOT / 'data') if s['key'] == 'monsters')['entries']
         self.assertEqual(compiled_monster_inventory(monsters), authored_monster_inventory(ROOT / 'data'))
         by_source = {(source, entry['group'], entry['name']): entry for source, entry in authored}
         for monster in monsters:
             original = by_source[(monster['source'], monster['group'], monster['name'])]
-            self.assertEqual(monster['details']['encounter_theme'], original['encounter_theme'])
+            if 'encounter_theme' in original:
+                expected = normalize_theme(original['encounter_theme'],
+                                           f"{monster['source']}: {monster['name']}: encounter_theme")
+                self.assertEqual(monster['details'].get('encounter_theme'), expected)
+            else:
+                self.assertNotIn('encounter_theme', monster['details'])
         by_name = {e['name']: e for e in monsters}
         for name in ('Skeleton', 'animated skeleton', 'Death Titan'):
             self.assertIn('Horror & hauntings', labels(by_name[name]['details']['encounter_theme']))

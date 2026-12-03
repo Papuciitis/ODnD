@@ -4,7 +4,7 @@ import unittest
 
 import yaml
 
-from catalog_expectations import authored_monster_profiles
+from catalog_expectations import authored_monster_profiles, authored_relocated_monsters
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,8 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 class HomebrewerySummonsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries = [entry for _, entry in authored_monster_profiles(ROOT / 'data')
-                       if entry['group'] == 'Tarta Homebrewery - Summons']
+        cls.entries = authored_relocated_monsters(ROOT / 'data', {'monsters/tarta-summons.yaml'})
+        cls.entries.extend(entry for _, entry in authored_monster_profiles(ROOT / 'data')
+                           if entry['name'] in {'Resilient Plant', 'Geochemical Golem'})
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
     def test_six_source_blocks_and_three_completed_templates_have_stable_identities(self):

@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-03 - Tests allow valid catalog additions
+
+- Removed checks tied to current catalog totals, eligible-feat limits and closed lists of summoning spells. Current-source coverage and individual rule checks remain in place.
+- Picker ordering uses a controlled catalog; a larger fixture verifies every added spell remains accessible through pagination and filtered search. Item and creature tests respect optional source references and encounter themes, while frozen import inventories keep their exact checks.
+
 ## 2026-12-03 - Complete paragraphs in recent compendium entries
 
 - Repaired soft line wrapping in 27 recent magic-item descriptions, including Warden's Breastplate, so sentences render as complete paragraphs. Item wording, statistics, intended paragraph breaks and source evidence remain unchanged.

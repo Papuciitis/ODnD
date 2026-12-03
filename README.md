@@ -184,6 +184,8 @@ git diff
 
 The JavaScript checks use Node 24 and read the built catalog, so build before running them. Catalog inventory tests should derive expected membership and totals from the current YAML sources; centralize any unavoidable shared inventory values rather than repeating fixed whole-catalog spell or monster counts in individual tests. Documentation counts describe the current snapshot and are not a test contract.
 
+Use controlled catalogs for picker ordering, filtering and pagination tests. Live-catalog checks must allow valid additions without assuming a named entry is on the first page, limiting the number of eligible choices, or requiring optional import history and encounter themes. Exact inventories belong to fixed fixtures or archived source batches selected by their original references; keep rule values, identity uniqueness and reference validation strict.
+
 Add the specific source files you changed with `git add`, commit them with `git commit -m "Describe the change"`, and publish your branch with `git push -u origin HEAD`. Open a pull request for review. Generated `site/` and character backups do not belong in commits.
 
 ## GitHub Pages

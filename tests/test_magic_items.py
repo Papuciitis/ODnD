@@ -8,11 +8,23 @@ import re
 import unittest
 import yaml
 
-from compiler import compile_data
+from compiler import RulesLoader, compile_data
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"Common": 43, "Uncommon": 67, "Rare": 75, "Very Rare": 63, "Legendary": 48, "Artifact": 4}
+
+
+def authored_magic_item_records():
+    data_root = ROOT / "data"
+    for path in sorted(data_root.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in {".yaml", ".yml"}:
+            continue
+        document = yaml.load(path.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
+        for collection in document if isinstance(document, list) else [document]:
+            if isinstance(collection, dict) and collection.get("section") == "magic-items":
+                for entry in collection["entries"]:
+                    yield path.relative_to(data_root).as_posix(), collection, entry
 
 
 class MagicItemTests(unittest.TestCase):
@@ -35,25 +47,25 @@ class MagicItemTests(unittest.TestCase):
 
     def test_catalog_covers_every_authored_item_without_a_fixed_total(self):
         authored = Counter()
-        for path in sorted((ROOT / "data/magic-items").glob("*.yaml")):
-            document = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
-            if document.get("section") != "magic-items":
-                continue
-            source = path.relative_to(ROOT / "data").as_posix()
-            authored.update((source, entry.get("rarity", document.get("rarity", entry.get("group", ""))).strip(),
-                             entry["name"].strip())
-                            for entry in document["entries"])
+        for source, document, entry in authored_magic_item_records():
+            group = (entry.get("details", entry).get("rarity", document["rarity"])
+                     if "rarity" in document else entry.get("group", ""))
+            authored[(source, group.strip(), entry["name"].strip())] += 1
         self.assertEqual(Counter((entry["source"], entry["group"], entry["name"])
                                  for entry in self.items), authored)
+        identities = [entry["entryId"] for entry in self.items]
+        self.assertTrue(all(isinstance(identity, str) and identity.strip() for identity in identities))
+        self.assertEqual(len(identities), len(set(identities)), "Every item needs a unique entry reference")
 
     def test_every_workbook_item_has_one_conversion_and_verbatim_provenance(self):
-        by_id = {entry["details"].get("id"): entry for entry in self.items}
-        self.assertEqual(len(by_id), len(self.items), "Every item needs a unique stable ID")
+        referenced = [entry for entry in self.items if entry["details"].get("source_ref")]
+        by_id = {entry["details"].get("id"): entry for entry in referenced}
+        self.assertEqual(len(by_id), len(referenced), "Every imported item needs a unique stable ID")
         self.assertNotIn(None, by_id)
         self.assertNotIn("", by_id)
-        self.assertGreaterEqual(len(self.items), 300)
-        by_reference = {entry['details']['source_ref']: entry for entry in self.items}
-        self.assertEqual(len(by_reference), len(self.items))
+        self.assertGreaterEqual(len(referenced), 300)
+        by_reference = {entry['details']['source_ref']: entry for entry in referenced}
+        self.assertEqual(len(by_reference), len(referenced))
         for sheet in self.source:
             rarity = sheet["name"]
             self.assertIn(rarity, EXPECTED)
@@ -93,19 +105,19 @@ class MagicItemTests(unittest.TestCase):
 
     def test_imported_authoring_rows_keep_only_rules_and_one_evidence_reference(self):
         count = 0
-        for path in sorted((ROOT / 'data/magic-items').glob('*.yaml')):
-            text = path.read_text(encoding='utf-8-sig')
-            document = yaml.safe_load(text)
-            if document.get('section') != 'magic-items':
+        for source, document, entry in authored_magic_item_records():
+            fields = entry.get('details', entry)
+            if 'rarity' not in document or not fields.get('reference'):
                 continue
-            self.assertTrue(document['rarity'])
-            for entry in document['entries']:
+            with self.subTest(source=source, item=entry['name']):
                 count += 1
-                self.assertTrue(entry['reference'], entry['name'])
-                self.assertFalse({'id', 'group', 'original_5e', 'conversion_notes'} & entry.keys(), entry['name'])
-                self.assertFalse(any(key.startswith('source_') for key in entry), entry['name'])
-            self.assertEqual(text.count('desc: |'), len(document['entries']))
-        self.assertEqual(count, len(self.items))
+                self.assertTrue(document['rarity'])
+                self.assertTrue(fields['reference'])
+                self.assertFalse({'id', 'group', 'original_5e', 'conversion_notes'} & fields.keys())
+                self.assertFalse(any(key.startswith('source_') for key in fields))
+                self.assertIsInstance(fields.get('desc'), str)
+                self.assertTrue(fields['desc'].strip())
+        self.assertEqual(count, sum(bool(entry.get('magicSource', {}).get('reference')) for entry in self.items))
 
     def test_every_converted_item_has_a_reviewed_category(self):
         categories = {"weapons", "armor-shields", "wearables", "spellcasting", "scrolls", "consumables", "misc"}

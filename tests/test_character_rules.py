@@ -283,8 +283,6 @@ entries:
         for kind, ids in expected.items():
             self.assertEqual([item["entryId"] for item in catalog[kind]], ids)
             self.assertEqual([item["id"] for item in catalog[kind]], ids)
-        self.assertEqual(len(catalog["races"]), 14)
-        self.assertEqual(len(catalog["classes"]), 12)
         classes = {item["name"] for item in catalog["classes"]}
         self.assertTrue(all(item["className"] in classes for item in catalog["archetypes"]))
 

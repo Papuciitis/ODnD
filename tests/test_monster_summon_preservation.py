@@ -82,7 +82,10 @@ class MonsterSummonPreservationTests(unittest.TestCase):
                         self.assertEqual(link['monster'], target['name'])
                         targets.append((target['name'], target['source']))
                 actual[(section, spell['name'])] = targets
-        self.assertEqual(actual, expected)
+        for spell, targets in expected.items():
+            with self.subTest(section=spell[0], spell=spell[1]):
+                self.assertIn(spell, actual)
+                self.assertEqual(actual[spell], targets)
 
     def test_printed_spell_profiles_remain_visible_beside_standalone_defaults(self):
         """Archived conversion history must not swallow a spell's different live stats."""

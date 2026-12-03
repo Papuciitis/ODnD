@@ -469,18 +469,41 @@ test('owned catalog equipment shares compendium categories including Vial of mos
 });
 
 test('spell picker defaults to level order and supports level filters and A-Z',()=>{
- storage.clear();const h=boot();h.action('catalog','[data-kind="spells"]').click();
+ const spells=[
+  {name:'Alpha seal',group:'Arcane spells',details:{lvl:'2',effect:'Seal the gate.'}},
+  {name:'Zeta spark',group:'Arcane cantrips',details:{lvl:'0',effect:'Create a spark.'}},
+  {name:'Beta ward',group:'Arcane spells',details:{lvl:'1',effect:'Ward the gate.'}}
+ ];
+ storage.clear();const h=boot({catalog:[{key:'spells',title:'Spells',entries:spells}]});h.action('catalog','[data-kind="spells"]').click();
+ const byId=new Map(spells.map(entry=>[h.context.RuleIdentity.entryId('spells',entry),entry.name]));
+ const names=()=>h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]').map(node=>byId.get(node.dataset.entryId));
  assert.equal(h.q('#catalog-sort').value,'level-asc');assert.ok(h.q('#catalog-level'));
+ assert.deepEqual(names(),['Zeta spark','Beta ward','Alpha seal']);
  h.set(h.q('#catalog-level'),'2');
- const rows=h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]');assert.ok(rows.length);
- const spells=catalog.find(section=>section.key==='spells').entries;
- for(const row of rows){const entry=spells.find(entry=>h.context.RuleIdentity.entryId('spells',entry)===row.dataset.entryId);assert.ok(entry,'Every displayed ID must resolve to its source spell');assert.equal(Number(entry.details.lvl),2);}
- const earthClaw=spells.find(entry=>entry.name==='Earth-claw');assert.ok(earthClaw);
- h.set(h.q('#catalog-query'),earthClaw.name,false);
- const matchingRows=h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]');
- assert.ok(matchingRows.some(row=>row.dataset.entryId===h.context.RuleIdentity.entryId('spells',earthClaw)));
- h.set(h.q('#catalog-query'),'',false);
+ assert.deepEqual(names(),['Alpha seal']);
+ assert.equal(h.q('#catalog-results').querySelector('[data-action="add-catalog"]').dataset.entryId,h.context.RuleIdentity.entryId('spells',spells[0]));
  h.set(h.q('#catalog-sort'),'name');assert.equal(h.q('#catalog-level').value,'2');
+ h.set(h.q('#catalog-level'),'');assert.deepEqual(names(),['Alpha seal','Beta ward','Zeta spark'],'Name sorting must order spells across levels');
+ storage.clear();
+});
+
+test('a growing spell catalog keeps later results accessible through pagination and filtered search',()=>{
+ const spell=(name,level)=>({name,group:level?'Arcane spells':'Arcane cantrips',details:{lvl:String(level),effect:name+' rules.'}});
+ const target=spell('Zeta beacon',2),levelTwo=[...Array.from({length:75},(_,index)=>spell('Page spell '+String(index+1).padStart(3,'0'),2)),target];
+ const spells=[spell('Alpha cantrip',0),...levelTwo,spell('Beta ward',1)];
+ storage.clear();const h=boot({catalog:[{key:'spells',title:'Spells',entries:spells}]});h.action('catalog','[data-kind="spells"]').click();
+ h.set(h.q('#catalog-level'),'2');
+ const rows=()=>h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]'),id=entry=>h.context.RuleIdentity.entryId('spells',entry);
+ const expected=new Set(levelTwo.map(id));let shown=rows().length;
+ assert.ok(shown>0 && shown<expected.size);assert.ok(!rows().some(row=>row.dataset.entryId===id(target)));
+ for(let page=0;h.document.querySelector('[data-action="catalog-more"]');page++){
+  assert.ok(page<expected.size,'pagination must finish');h.action('catalog-more').click();
+  const next=rows();assert.ok(next.length>shown,'Show more must reveal additional entries');shown=next.length;
+  assert.ok(next.every(row=>expected.has(row.dataset.entryId)),'pagination must retain the level filter');
+ }
+ assert.deepEqual(rows().map(row=>row.dataset.entryId).sort(),[...expected].sort());
+ h.set(h.q('#catalog-query'),target.name,false);assert.deepEqual(rows().map(row=>row.dataset.entryId),[id(target)],'Search must find a later spell without including unrelated results');
+ h.set(h.q('#catalog-query'),'Beta ward',false);assert.equal(rows().length,0,'search must retain the level filter');
  storage.clear();
 });
 

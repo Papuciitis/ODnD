@@ -27,18 +27,18 @@ function remove(h,source){h.c.build.choices[source.groupId]=[];}
 function restore(h,source){h.c.build.choices[source.groupId]=[source.entryId];}
 function projected(h,source){return h.derive().featPlan.effects.find(effect=>effect.sourceFeat===source.feat.id)?.effect || {};}
 
-test('all 156 current feats supply authoritative ability and repeat metadata to fresh creation',()=>{
+test('all current feats supply authoritative ability and repeat metadata to fresh creation',()=>{
   const h=setup(),Feats=h.context.CharacterFeats,entries=catalog.find(section=>section.key==='feats').entries;
   const repeats={'Eviscerate':2,'Hex casting':100,'Meta-break: Greater chance':100,'Armor proficiency':100,'Bowmanship':3,'Improved sneak attack':2,'Dual wielding':3,'Rapid reload':100};
-  assert.equal(entries.length,156);let abilityCount=0;
+  assert.ok(entries.length>0);
   for(const entry of entries){
-    assert.equal(typeof entry.automation.abilityIncrease,'boolean',entry.name);assert.equal(entry.automation.repeatLimit,repeats[entry.name] || 1,entry.name);
-    assert.equal(Feats.grantsAbility(entry),entry.automation.abilityIncrease,entry.name);assert.equal(Feats.repeatLimit(entry),repeats[entry.name] || 1,entry.name);
+    assert.equal(typeof entry.automation.abilityIncrease,'boolean',entry.name);assert.ok(Number.isSafeInteger(entry.automation.repeatLimit) && entry.automation.repeatLimit>=1,entry.name);
     const compiled=metadata.automation.sources[entry.entryId];assert.ok(compiled,entry.name+' compiles as a current source');assert.equal(compiled.abilityIncrease,entry.automation.abilityIncrease);assert.equal(compiled.repeatLimit,entry.automation.repeatLimit);
+    assert.equal(Feats.grantsAbility(entry),compiled.abilityIncrease,entry.name);assert.equal(Feats.repeatLimit(entry),compiled.repeatLimit,entry.name);
     assert.ok(!metadata.automation.coverage.some(row=>row.source===entry.entryId && row.status==='legacy'),entry.name);
-    abilityCount+=Number(Feats.grantsAbility(entry));
   }
-  assert.equal(abilityCount,50);assert.equal(Feats.grantsAbility(entries.find(entry=>entry.name==='Wildspeech')),true);
+  for(const [name,limit] of Object.entries(repeats)){const entry=entries.find(entry=>entry.name===name);assert.ok(entry,name);assert.equal(Feats.repeatLimit(entry),limit,name);}
+  assert.equal(Feats.grantsAbility(entries.find(entry=>entry.name==='Wildspeech')),true);
 });
 test('feat creation rejects uncompiled entries instead of inferring flags from their prose',()=>{
   const {CharacterFeats:Feats}=setup().context;

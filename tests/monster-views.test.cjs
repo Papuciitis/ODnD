@@ -69,15 +69,18 @@ test('monster names and literal mechanics remain text, including markup-looking 
   assert.match(block.textContent,/<Dragon & kin>/);assert.match(block.textContent,/<script>literal attack<\/script>/);assert.equal(block.all('script').length,0);
 });
 
-test('all recovered profiles render complete combat blocks with source aliases kept in collapsed notes',()=>{
+test('archived recovered profiles render complete combat blocks with source aliases kept in collapsed notes',()=>{
   const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
-  const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>entry.details.source_recovery);
-  assert.equal(entries.length,55);
+  const references=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'..','reference/monsters/provenance.json'),'utf8')).entries.filter(entry=>entry.source_recovery).map(entry=>entry.reference));
+  const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>references.has(entry.monsterSource?.reference));
+  assert.ok(references.size>0);assert.equal(entries.length,references.size);
+  assert.deepEqual(entries.map(entry=>entry.monsterSource.reference).sort(),[...references].sort());
   const servant=entries.find(entry=>entry.name==='Mud Servant');
   assert.equal(servant.source,'monsters/constructs.yaml');
   const creator=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Mud servant');
   assert.ok(creator.details.summons.some(link=>link.entryId===servant.entryId));
   for(const source of entries){
+    assert.ok(source.details.source_recovery,source.name);
     const block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],notes=block.byClass('monster-stat-notes')[0];
     assert.equal(block.byClass('monster-score').length,6,source.name);
     assert.match(body.textContent,/Block DC/,source.name);
@@ -176,11 +179,13 @@ test('multi-theme monsters match either label and count once on each theme',()=>
  assert.equal(JSON.stringify(shared),before);
 });
 
-test('every built monster appears once on each of its authored encounter themes',()=>{
+test('every built monster appears once on each authored encounter theme or the unthemed fallback',()=>{
  const {views}=setup(),entries=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);
- assert.equal(new Set(groups.flatMap(group=>group.entries)).size,entries.length);assert.equal(groups.some(group=>group.title==='Other encounters'),false);
- for(const item of entries){const labels=[].concat(item.details.encounter_theme);assert.deepEqual(copy(groups.filter(group=>group.entries.includes(item)).map(group=>group.title).sort()),labels.slice().sort(),item.name);}
- assert.equal(groups.reduce((total,group)=>total+group.count,0),entries.reduce((total,item)=>total+[].concat(item.details.encounter_theme).length,0));
+ const authoredThemes=item=>Object.hasOwn(item.details,'encounter_theme')?[].concat(item.details.encounter_theme):['Other encounters'];
+ const themeKey=label=>label.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+ assert.equal(new Set(groups.flatMap(group=>group.entries)).size,entries.length);
+ for(const item of entries){const labels=authoredThemes(item);assert.deepEqual(copy(groups.filter(group=>group.entries.includes(item)).map(group=>themeKey(group.title)).sort()),labels.map(themeKey).sort(),item.name);}
+ assert.equal(groups.reduce((total,group)=>total+group.count,0),entries.reduce((total,item)=>total+authoredThemes(item).length,0));
 });
 
 test('all mixed-system profiles render six scores and keep system facts in closed source notes',()=>{
