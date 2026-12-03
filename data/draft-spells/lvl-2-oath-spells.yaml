@@ -194,6 +194,7 @@ entries:
     As an action, do one of the following effects:
     * Dire calling - In combat, grant a creature a +1d10 bonus to initiative. If this causes the targets turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.
     * Foretell victory - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.
+    * Promise death - Force enemies in a cone to make a charisma save, becoming exposed ( An exposed enemy grants the next attack against it advantage. This also ends the condition.) 
 
 - name: Lesser curse
   id: oath_lesser_curse
