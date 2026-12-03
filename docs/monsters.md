@@ -71,3 +71,7 @@ All source and completion notes are collapsed outside the combat text. Choosing 
 ## Urban hunters and strange menageries
 
 The first reviewed creature-source addition step adds nine profiles with reusable creature titles, including a separate bounded ooze offspring. Their original identities, preserved numbers and conversions are recorded in the [addition guide](creature-source-additions.md). The [complete inventory and naming map](creature-source-inventory.md) tracks later batches, with contents-only and lore-only candidates kept separate from playable additions.
+
+## Wild beasts and venomous predators
+
+The next reviewed source step adds 13 beasts: two hounds, a crow, a beetle, an ape, a water-running steed, five giant snakes, a musk bear and a rat swarm. All live in Beasts and have their own Newest additions heading. The [addition guide](creature-source-additions.md#wild-beasts-and-venomous-predators) records the source identities, preserved numbers and explicit conversion rulings.

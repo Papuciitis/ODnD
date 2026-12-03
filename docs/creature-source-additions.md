@@ -1,10 +1,10 @@
-# Urban creature additions
+# Creature source additions
 
-The first incremental source batch adds **nine profiles**: eight printed creatures and one completed offspring variant. All use reusable species or role names. They appear under **Urban hunters and strange menageries** in Newest additions and remain in their normal creature families.
+The first two incremental source batches add **22 profiles**: nine urban creatures and 13 wild beasts. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **406 creatures**, up from 397. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 318 ideas and their readiness.
+The current manual has **419 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 305 ideas and their readiness.
 
-## Added profiles
+## Urban hunters and strange menageries
 
 | Creature | Original source identity | CR | Editable family |
 | --- | --- | ---: | --- |
@@ -36,10 +36,47 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 279 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 266 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
 Source: [More Monsters of Ravnica](https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica), cross-checked against the [original public Homebrewery version](https://homebrewery.naturalcrit.com/share/B18hoAlHE). No artwork or setting lore is imported. The [batch manifest](../reference/monsters/source/urban-creature-batch-2026-12-03.json) maps every profile to its family, source page and conversion notes.
 
-Verification covers canonical membership, source-number retention, the two drone blocks, neutral combat text, Block DCs, evidence joins and the resolved parent/offspring link. The final run passed 517 Python tests; all 917 JavaScript tests passed, with 142 monster reader/editor/catalog checks rerun after the review corrections. The rebuilt catalog contains 406 creatures. Every one of the prior 397 compiled profiles and their links matches the pre-batch catalog.
+Verification covers canonical membership, source-number retention, the two drone blocks, neutral combat text, Block DCs, evidence joins and the resolved parent/offspring link. After that first batch, the final run passed 517 Python tests; all 917 JavaScript tests passed, with 142 monster reader/editor/catalog checks rerun after review corrections. That build contained 406 creatures. Every one of the prior 397 compiled profiles and their links matched its pre-batch catalog.
+
+## Wild beasts and venomous predators
+
+This second incremental batch adds 13 printed beast profiles, all editable in [beasts.yaml](../data/monsters/beasts.yaml). It appears first in Newest additions as batch order 4.
+
+| Creature | Original source identity | CR | Source |
+| --- | --- | ---: | --- |
+| Black-Eyed Hound | Black-Eyed Hound | 1 | text heading |
+| Sawtooth Crow | Bloodcrow | 1 | text heading |
+| Ghost Beetle | Ghost Beetle | 1/8 | text heading |
+| Moor Hound | Moor Hound | 1 | text heading |
+| Polar Ape | Polar Ape | 3 | text heading |
+| Water-Running Steed | Velocimare | 3 | text heading |
+| Giant Anaconda | Giant Snake, Anaconda | 3 | p. 16 |
+| Giant Pit Viper | Giant Snake, Pit Viper | 2 | p. 17 |
+| Giant Python | Giant Snake, Python | 4 | p. 18 |
+| Giant Rattlesnake | Giant Snake, Rattlesnake | 2 | p. 19 |
+| Giant Spitting Cobra | Giant Snake, Spitting Cobra | 1 | p. 20 |
+| Striped Musk Bear | Skunkbear | 2 | p. 45 |
+| Swarm of Famine Rats | Swarm of Famine Rats | 1 | p. 46 |
+
+Sources: [Forgotten Bestiary I](https://www.scribd.com/document/963637010/Forgotten-Bestiary) supplies the six hound, bird, beetle, ape and steed profiles; [Volume V](https://www.scribd.com/document/978541541/Forgotten-Bestiary-5) supplies the five snakes (pp. 16–20); [Volume IV](https://www.scribd.com/document/998809930/Forgotten-Bestiary-4) supplies the musk bear and rat swarm (pp. 45–46). The accessible Volume I text did not retain page numbers, so its headings and extraction line ranges are recorded without invented pages.
+
+The [numerical and ability snapshot](../reference/monsters/source/wild-beast-source-2026-12-03.json) retains fixed values, dice, printed modifiers and XP. The [batch manifest](../reference/monsters/source/wild-beast-batch-2026-12-03.json) records per-creature conversions. Printed core statistics stay fixed even where their arithmetic disagrees. Natural armor adds no Block training; attacks use bonus + 8 for Block DC. Automatic constriction and save-only displays or sprays cannot be Blocked.
+
+Conversion rulings complete these missing procedures:
+
+- Sawtooth Crow keeps its individual turn and HP in a tight three-to-six-crow formation; its source count-based damage bonus is capped at +6. Each crow benefits from one flock, and must leave a shared target space using normal movement before attacking after formation breaks. No merged swarm profile or extra attacks are created.
+- Ghost Beetle glows with dim light for 10 ft.; new light exposure replaces its stored duration. Radius, brightness and nonaccumulating storage are completions.
+- Moor Hound holds one target. Its missing escape DC becomes 14, and Pounce uses a +4 body check, no damage, the printed DC 14 knockdown save and normal movement.
+- Water-Running Steed activates Full Gallop as a bonus action, once per 24 hours. Continued running supports it over quiet water; stopping, inability to move or expiry removes that support.
+- Giant Anaconda and Giant Python resolve the start-of-turn escape save before crushing damage. They hold one target each, with Grappled and Snared, and have no Swallow.
+- Cobra Spit’s successful-save next-attack penalty expires at the end of the target’s next turn. Striped Musk Bear uses an action for its otherwise unspecified spray activation.
+
+Black-Eyed Hound’s two fear effects retain separate success immunities and use current Afraid rules, including repeated fear. Polar Ape’s display and Cobra Threat Display remain narrow attack penalties rather than global fear conditions. Current Poisoned affects recovery saves. Swarm of Famine Rats retains the source’s unrestricted fire and physical resistances; it has one HP pool and normal turn, reduced bites at half HP, and no disease-on-hit or controller.
+
+Verification for the second batch passed 61 targeted Python tests and 80 JavaScript catalog/editor/view checks. After review corrections, the 15 Python batch/content checks and all 80 JavaScript checks passed again. The rebuilt catalog contains 419 creatures. All 406 prior canonical profiles, compiled profiles and links, and archive records match the saved baseline. The independent review confirmed all 13 printed cores, attack bonuses and damage choices; its two important and three minor findings were corrected.

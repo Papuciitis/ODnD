@@ -28601,6 +28601,1740 @@
         "order": 3
       },
       "source_original_system": "D&D 5e homebrew"
+    },
+    {
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Black-Eyed Hound",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+      "source_references": [
+        "https://www.scribd.com/document/963637010/Forgotten-Bestiary"
+      ],
+      "original_name": "Black-Eyed Hound",
+      "original_5e": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 13,
+        "ac_note": "natural armor",
+        "hp": 27,
+        "hp_expression": "27 (6d8 + 6)",
+        "speed": "40 ft.",
+        "scores": [
+          14,
+          15,
+          12,
+          12,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          "+2",
+          "+2",
+          "+1",
+          "+1",
+          "+1",
+          "-2"
+        ],
+        "cr": "1",
+        "xp": 200,
+        "proficiency_bonus": "+2",
+        "saving_throws": null,
+        "skills": "Perception +3, Stealth +4",
+        "senses": "Darkvision 60 ft., Passive Perception 13",
+        "languages": "–",
+        "damage_immunities": [],
+        "damage_resistances": [],
+        "condition_immunities": [],
+        "attacks": [
+          {
+            "name": "Bite",
+            "bonus": 4,
+            "reach": 5,
+            "targets": 1,
+            "damage_type": "piercing",
+            "damage": "8 (1d8 + 4)"
+          },
+          {
+            "name": "Claws",
+            "bonus": 4,
+            "reach": 5,
+            "targets": 1,
+            "damage_type": "slashing",
+            "damage": "7 (1d6 + 4)"
+          }
+        ],
+        "ability_and_action_facts": [
+          {
+            "name": "Darkvision",
+            "kind": "trait",
+            "facts": "Within 60 ft., treats dim light as bright and darkness as dim. Sees only shades of gray in darkness."
+          },
+          {
+            "name": "Keen Senses",
+            "kind": "trait",
+            "facts": "Advantage on Wisdom (Perception) checks using smell or hearing."
+          },
+          {
+            "name": "Wicked Grin",
+            "kind": "trait",
+            "facts": "Any creature starting its turn within 10 ft. that can see the hound makes a DC 11 Wisdom save. Failure frightens it until the end of its next turn. Success grants that creature immunity to Wicked Grin from this hound for 24 hours."
+          },
+          {
+            "name": "Pack Tactics",
+            "kind": "trait",
+            "facts": "Advantage on attacks against a creature if a non-incapacitated ally of the hound is within 5 ft. of the target."
+          },
+          {
+            "name": "Shadow Stealth",
+            "kind": "trait",
+            "facts": "Advantage on Stealth checks in shadows or darkness."
+          },
+          {
+            "name": "Multiattack",
+            "kind": "action",
+            "facts": "One Bite and one Claws attack."
+          },
+          {
+            "name": "Terrifying Howl",
+            "kind": "action",
+            "facts": "Recharge 5–6. Each creature within 30 ft. that can hear the hound makes a DC 12 Wisdom save. Failure frightens it for 1 minute. Repeat at the end of each affected turn, ending on success. A success grants immunity to Terrifying Howl from this hound for 24 hours."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          14,
+          15,
+          12,
+          12,
+          12,
+          6
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": null,
+        "line_range": [
+          361,
+          420
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Printed AC, fixed HP 27, scores, speeds, skills, attack bonuses, damage choices and CR remain. Source HP 27 conflicts with 6d8 + 6 (mean 33); both are preserved separately.",
+        "Source Frightened becomes current Afraid. Grin and Howl retain their separate 24-hour success immunities and different save timings. No damage or strike is needed for either save-only effect. Reapplication uses current Afraid escalation rather than introducing a separate fear-stacking exception."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodcrow",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+      "source_references": [
+        "https://www.scribd.com/document/963637010/Forgotten-Bestiary"
+      ],
+      "original_name": "Bloodcrow",
+      "original_5e": {
+        "size": "Small",
+        "type": "beast",
+        "alignment": "Unaligned",
+        "ac": 14,
+        "ac_note": "Natural Armor",
+        "hp": 22,
+        "hp_expression": "22 (4d6 + 8)",
+        "speed": "10 ft., fly 60 ft.",
+        "scores": [
+          8,
+          18,
+          14,
+          3,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          "-1",
+          "+4",
+          "+2",
+          "-4",
+          "+1",
+          "-2"
+        ],
+        "cr": "1",
+        "xp": 200,
+        "proficiency_bonus": "+2",
+        "saving_throws": null,
+        "skills": "Perception +3, Stealth +6",
+        "senses": "Darkvision 60 ft., Passive Perception 13",
+        "languages": "–",
+        "damage_immunities": [],
+        "damage_resistances": [],
+        "condition_immunities": [],
+        "attacks": [
+          {
+            "name": "Toothed-Beak",
+            "bonus": 6,
+            "reach": 5,
+            "targets": 1,
+            "damage_type": "slashing",
+            "damage": "7 (1d6 + 4)"
+          }
+        ],
+        "ability_and_action_facts": [
+          {
+            "name": "Pack Tactics",
+            "kind": "trait",
+            "facts": "Advantage on attacks against a creature if a non-incapacitated ally of the crow is within 5 ft. of the target."
+          },
+          {
+            "name": "Blood Frenzy",
+            "kind": "trait",
+            "facts": "Advantage on melee attacks against any target below its maximum HP."
+          },
+          {
+            "name": "Swarm Instinct",
+            "kind": "trait",
+            "facts": "Three or more crows within 5 ft. of one another may occupy the same space as a Medium or larger creature and attack as a swarm. Extra damage equals the number of participating crows."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          8,
+          18,
+          14,
+          3,
+          12,
+          6
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": null,
+        "line_range": [
+          421,
+          477
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "The source Bloodcrow becomes Sawtooth Crow. Core statistics and both advantage traits remain.",
+        "The source permits a swarm of at least three crows but gives no turn, HP or population procedure. The conversion keeps individual profiles and normal turns, permits shared target space, and caps each tight flock at six (+6 damage). The cap is authored; the source has none. Each crow benefits from one flock; losing formation requires leaving a shared target space with normal movement before attacking again. These exit rules are authored completions."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ghost Beetle",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+      "source_references": [
+        "https://www.scribd.com/document/963637010/Forgotten-Bestiary"
+      ],
+      "original_name": "Ghost Beetle",
+      "original_5e": {
+        "size": "Small",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 14,
+        "ac_note": "natural armor",
+        "hp": 8,
+        "hp_expression": "8 (2d6 + 6)",
+        "speed": "30 ft., fly 30 ft.",
+        "scores": [
+          10,
+          10,
+          12,
+          1,
+          7,
+          3
+        ],
+        "printed_ability_modifiers": [
+          "+0",
+          "+0",
+          "+1",
+          "-5",
+          "-2",
+          "-4"
+        ],
+        "raw_ability_line": "10 (+0)) 10 (+0 12 (+1) 1 (-5) 7 (-2) 3 (-4)",
+        "cr": "1/8",
+        "xp": 25,
+        "proficiency_bonus": null,
+        "saving_throws": null,
+        "skills": null,
+        "senses": null,
+        "languages": null,
+        "damage_immunities": [],
+        "damage_resistances": [],
+        "condition_immunities": [],
+        "attacks": [
+          {
+            "name": "Bite",
+            "bonus": 1,
+            "reach": 5,
+            "targets": 1,
+            "damage_type": "slashing",
+            "damage": "2 (1d6)"
+          }
+        ],
+        "ability_and_action_facts": [
+          {
+            "name": "Phosphorescent Carapace",
+            "kind": "trait",
+            "facts": "After being exposed to light for more than 1 hour, the shell glows in darkness for the same length of time as the exposure."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          10,
+          10,
+          12,
+          1,
+          7,
+          3
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": null,
+        "line_range": [
+          1231,
+          1254
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Fixed HP 8 and Bite 2 (1d6) remain despite inconsistent source dice. Six scores remain; CON 12 does not explain its printed +6 HP bonus.",
+        "The source gives glow charging and equal exposure/glow duration but no radius or brightness. Dim light 10 ft. and replacement rather than accumulating stored exposure are authored completions. Passive Perception 8, no languages and standard +2 proficiency complete omitted fields without adding special senses."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Moor Hound",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+      "source_references": [
+        "https://www.scribd.com/document/963637010/Forgotten-Bestiary"
+      ],
+      "original_name": "Moor Hound",
+      "original_5e": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "neutral",
+        "ac": 13,
+        "ac_note": "natural armor",
+        "hp": 16,
+        "hp_expression": "16 (3d8 + 4)",
+        "speed": "40 ft, swim 30 ft, climb 30 ft",
+        "scores": [
+          12,
+          15,
+          12,
+          3,
+          14,
+          5
+        ],
+        "printed_ability_modifiers": [
+          "+1",
+          "+2",
+          "+1",
+          "-4",
+          "+2",
+          "-3"
+        ],
+        "cr": "1",
+        "xp": 200,
+        "proficiency_bonus": "+2",
+        "saving_throws": null,
+        "skills": "Perception +3, Stealth +3",
+        "senses": "Passive Perception 15",
+        "languages": "–",
+        "damage_immunities": [],
+        "damage_resistances": [],
+        "condition_immunities": [],
+        "attacks": [
+          {
+            "name": "Locking Bite",
+            "bonus": 4,
+            "reach": 5,
+            "targets": 1,
+            "damage_type": "piercing",
+            "damage": "9 (2d6 + 4)",
+            "raw_damage_type": "[piercing]",
+            "save": {
+              "ability": "Strength",
+              "dc": 14
+            }
+          },
+          {
+            "name": "Rip and Tear",
+            "bonus": null,
+            "reach": null,
+            "targets": 1,
+            "damage_type": "slashing",
+            "damage": "9 (2d6 + 4)",
+            "automatic": true
+          }
+        ],
+        "ability_and_action_facts": [
+          {
+            "name": "Pack Tactics",
+            "kind": "trait",
+            "facts": "Advantage on attacks against a creature if a non-incapacitated ally of the hound is within 5 ft. of the target."
+          },
+          {
+            "name": "Keen Hearing and Smell",
+            "kind": "trait",
+            "facts": "Advantage on Wisdom (Perception) checks using hearing or smell."
+          },
+          {
+            "name": "Camouflage",
+            "kind": "trait",
+            "facts": "Advantage on Dexterity (Stealth) checks while concealed by foliage or dense vegetation."
+          },
+          {
+            "name": "Locking Bite",
+            "kind": "action",
+            "facts": "A struck Medium or smaller creature makes a DC 14 Strength save or is Grappled by the hound’s locked jaws. The victim may spend an action at the beginning of each of its turns to attempt a Strength check to free itself. The source gives no escape DC or opposition roll."
+          },
+          {
+            "name": "Rip and Tear",
+            "kind": "action",
+            "facts": "If the hound starts its turn holding a victim in its jaws, it may spend its action to deal that victim automatic slashing damage, printed 9 (2d6 + 4)."
+          },
+          {
+            "name": "Pounce",
+            "kind": "bonus action",
+            "facts": "The hound may leap up to 10 ft. forward or 10 ft. downward. If it hits a Medium or smaller creature, that creature makes a DC 14 Strength (Athletics) save or falls Prone. On a missed downward pounce the hound takes no fall damage. The source gives no pounce attack bonus, reach, damage or hit procedure."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          12,
+          15,
+          12,
+          3,
+          14,
+          5
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": null,
+        "line_range": [
+          1734,
+          1779
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Printed HP 16 (3d8 + 4), damage 9 (2d6 + 4), Perception +3 and passive Perception 15 disagree arithmetically. Fixed printed numbers and source expressions are retained rather than recalculated.",
+        "The source jaw-prying action lacks a DC/contest. A DC 14 Strength check (matching the initial save) and one held target complete it; the check may be taken as an action during the target’s turn rather than only at its beginning.",
+        "Pounce lacks an attack procedure. The conversion uses the bite’s +4 attack bonus, no damage, a DC 14 Strength save after an unblocked body check, and ordinary movement for its 10-ft. jump. Miss protection covers only the printed 10-ft. downward leap."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Polar Ape",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+      "source_references": [
+        "https://www.scribd.com/document/963637010/Forgotten-Bestiary"
+      ],
+      "original_name": "Polar Ape",
+      "original_5e": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "Unaligned",
+        "ac": 14,
+        "ac_note": "Natural Armor",
+        "hp": 45,
+        "hp_expression": "45 (6d8 + 18)",
+        "speed": "30 ft., climb 30 ft.",
+        "scores": [
+          16,
+          14,
+          16,
+          6,
+          12,
+          7
+        ],
+        "printed_ability_modifiers": [
+          "+3",
+          "+2",
+          "+3",
+          "-2",
+          "+1",
+          "-2"
+        ],
+        "cr": "3",
+        "xp": 700,
+        "proficiency_bonus": null,
+        "saving_throws": null,
+        "skills": "Perception +3, Stealth +4",
+        "senses": "Darkvision 60 ft., Passive Perception 13",
+        "languages": "—",
+        "damage_immunities": [],
+        "damage_resistances": [
+          "cold"
+        ],
+        "condition_immunities": [],
+        "attacks": [
+          {
+            "name": "Bite",
+            "bonus": 5,
+            "reach": 5,
+            "targets": 1,
+            "damage_type": "piercing",
+            "damage": "8 (1d8 + 3)"
+          },
+          {
+            "name": "Claws",
+            "bonus": 5,
+            "reach": 5,
+            "targets": 1,
+            "damage_type": "slashing",
+            "damage": "10 (2d6 + 3)"
+          }
+        ],
+        "ability_and_action_facts": [
+          {
+            "name": "Keen Smell",
+            "kind": "trait",
+            "facts": "Advantage on Wisdom (Perception) checks using smell."
+          },
+          {
+            "name": "Snow Camouflage",
+            "kind": "trait",
+            "facts": "Advantage on Dexterity (Stealth) checks to hide in snowy terrain."
+          },
+          {
+            "name": "Snow Walk",
+            "kind": "trait",
+            "facts": "Treats snowy and icy terrain as normal terrain for movement."
+          },
+          {
+            "name": "Multiattack",
+            "kind": "action",
+            "facts": "One Bite and two Claws attacks."
+          },
+          {
+            "name": "Intimidating Stance",
+            "kind": "action",
+            "facts": "The ape roars and pounds its chest. Each creature within 60 ft. that can both see and hear it makes a DC 14 Wisdom save. On failure it has disadvantage on melee attacks against this ape for 1 minute. It can repeat the save at the beginning of its turn to end the effect. No success immunity, periodic use limit or recharge is printed."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          16,
+          14,
+          16,
+          6,
+          12,
+          7
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": null,
+        "line_range": [
+          1954,
+          2009
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Printed beast type is retained despite lore calling it a monstrosity. Source Bite 8 (1d8 + 3) retains both the fixed value and dice. Standard +2 proficiency completes an omitted field.",
+        "Intimidating Stance retains its target-specific melee disadvantage and start-of-turn recovery. It does not inflict Afraid or global Weakened. Snow Walk grants no other ice or cold hazard immunity."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Velocimare",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+      "source_references": [
+        "https://www.scribd.com/document/963637010/Forgotten-Bestiary"
+      ],
+      "original_name": "Velocimare",
+      "original_5e": {
+        "size": "Large",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 12,
+        "ac_note": null,
+        "hp": 19,
+        "hp_expression": "19 (3d10 + 3)",
+        "speed": "60 ft.",
+        "scores": [
+          18,
+          15,
+          14,
+          10,
+          12,
+          8
+        ],
+        "printed_ability_modifiers": [
+          "+4",
+          "+2",
+          "+2",
+          "+0",
+          "+1",
+          "-1"
+        ],
+        "cr": "3",
+        "xp": 700,
+        "proficiency_bonus": "+2",
+        "saving_throws": null,
+        "skills": "Perception +3",
+        "senses": "Darkvision, 60 ft., Passive Perception 13",
+        "languages": "- -",
+        "damage_immunities": [],
+        "damage_resistances": [],
+        "condition_immunities": [],
+        "attacks": [
+          {
+            "name": "Hooves",
+            "bonus": 6,
+            "reach": 5,
+            "targets": 1,
+            "damage_type": "bludgeoning",
+            "damage": "11 (2d6 + 4)"
+          }
+        ],
+        "ability_and_action_facts": [
+          {
+            "name": "Sure-Footed",
+            "kind": "trait",
+            "facts": "Advantage on Strength and Dexterity saves against effects that would knock the steed Prone."
+          },
+          {
+            "name": "Full Gallop",
+            "kind": "trait",
+            "facts": "Doubles movement speed, up to 1 hour, once per day. Activation timing and cost are unspecified."
+          },
+          {
+            "name": "Tread Water",
+            "kind": "trait",
+            "facts": "While at full gallop, the steed may travel across calm or slow-moving water as if it were solid ground."
+          },
+          {
+            "name": "Trampling Charge",
+            "kind": "trait",
+            "facts": "Moving at least 20 ft. straight toward a creature and hitting it with Hooves in the same turn forces that target to make a DC 14 Strength save or fall Prone. If the target is Prone, the steed may make another Hooves attack against that target as a bonus action. No size restriction is printed."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          18,
+          15,
+          14,
+          10,
+          12,
+          8
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": null,
+        "line_range": [
+          2557,
+          2603
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Velocimare becomes Water-Running Steed. Source CR 3, fixed HP 19, attack, charge save and all scores remain, even though its HP expression uses +3 while CON 14 implies +2 per die.",
+        "Full Gallop’s missing activation cost becomes a bonus action, sharing that budget with the bonus Hooves attack. Its source daily use becomes one use per 24 hours, with doubled walking speed for 1 hour.",
+        "Water support requires continued running during Full Gallop. The conversion defines loss of support on stopping, inability to move or expiry, rather than granting indefinite water standing or a swim speed."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=16 / Giant Snake, Anaconda",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=16",
+      "source_references": [
+        "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5"
+      ],
+      "original_name": "Giant Snake, Anaconda",
+      "original_5e": {
+        "size": "Huge",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 15,
+        "ac_note": "natural armor",
+        "hp": 85,
+        "hp_expression": "85 (10d12 + 20)",
+        "speed": "30 ft., swim 40 ft.",
+        "scores": [
+          20,
+          14,
+          15,
+          2,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          "+5",
+          "+2",
+          "+2",
+          "-4",
+          "+1",
+          "-2"
+        ],
+        "cr": "3",
+        "xp": 700,
+        "proficiency_bonus": null,
+        "saving_throws": {},
+        "skills": {
+          "perception": 3,
+          "stealth": 4
+        },
+        "senses": {
+          "blindsight_ft": 10,
+          "passive_perception": 13
+        },
+        "languages": "—",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "ability_and_action_facts": [
+          {
+            "name": "Keen Smell",
+            "kind": "trait",
+            "mechanics": "Advantage on Wisdom (Perception) checks that depend on smell."
+          },
+          {
+            "name": "Ambusher",
+            "kind": "trait",
+            "mechanics": "Advantage on attack rolls against creatures the snake surprises."
+          },
+          {
+            "name": "Bite and Constrict",
+            "kind": "melee attack",
+            "attack_bonus": 8,
+            "reach_ft": 10,
+            "targets": "one target",
+            "hit_damage": [
+              {
+                "printed_average": 15,
+                "dice": "2d8 + 5",
+                "type": "piercing"
+              }
+            ],
+            "rider_save": {
+              "ability": "str",
+              "dc": 16
+            },
+            "ongoing_damage": {
+              "printed_average": 17,
+              "dice": "2d10 + 5",
+              "type": "bludgeoning"
+            },
+            "mechanics": "On a hit, the target saves or becomes Grappled and Restrained. The target takes the recurring damage at the start of each of its turns while Restrained and can repeat the Strength save at the start of each turn to end the grapple. The anaconda can constrict only one target at a time."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          20,
+          14,
+          15,
+          2,
+          12,
+          6
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": 16,
+        "line_range": [
+          669,
+          718
+        ],
+        "page_basis": "printed source page"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Source core numbers and both damage choices remain. Fixed attack bonus is retained rather than rebuilt from Strength and proficiency. Printed HP/damage expressions with inconsistent averages remain evidence. Standard +2 proficiency completes an omitted field.",
+        "Source Grappled plus Restrained becomes current Grappled plus Snared. One held target, reach-based release and release on Incapacitated are explicit. The source gives a start-of-turn save and damage without ordering them; this conversion resolves the save first, with damage only after failure.",
+        "No Swallow, venom or other ability is borrowed from duplicated source lore."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=17 / Giant Snake, Pit Viper",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=17",
+      "source_references": [
+        "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5"
+      ],
+      "original_name": "Giant Snake, Pit Viper",
+      "original_5e": {
+        "size": "Large",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 14,
+        "ac_note": "natural armor",
+        "hp": 60,
+        "hp_expression": "60 (8d10 + 16)",
+        "speed": "30 ft., climb 20 ft., swim 30 ft.",
+        "scores": [
+          16,
+          16,
+          14,
+          2,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          "+3",
+          "+3",
+          "+2",
+          "-4",
+          "+1",
+          "-2"
+        ],
+        "cr": "2",
+        "xp": 450,
+        "proficiency_bonus": null,
+        "saving_throws": {},
+        "skills": {
+          "perception": 3,
+          "stealth": 5
+        },
+        "senses": {
+          "darkvision_ft": 60,
+          "blindsight_ft": 10,
+          "passive_perception": 13
+        },
+        "languages": "—",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "ability_and_action_facts": [
+          {
+            "name": "Keen Smell",
+            "kind": "trait",
+            "mechanics": "Advantage on Wisdom (Perception) checks that depend on smell."
+          },
+          {
+            "name": "Ambusher",
+            "kind": "trait",
+            "mechanics": "Advantage on attack rolls against creatures the snake surprises."
+          },
+          {
+            "name": "Pit Senses",
+            "kind": "trait",
+            "heat_detection_ft": 30,
+            "mechanics": "Senses nearby creatures by heat through cover. It has advantage on attacks against heat-detected creatures it otherwise cannot see."
+          },
+          {
+            "name": "Bite",
+            "kind": "melee attack",
+            "attack_bonus": 6,
+            "reach_ft": 5,
+            "targets": "one target",
+            "hit_damage": [
+              {
+                "printed_average": 12,
+                "dice": "2d6 + 3",
+                "type": "piercing"
+              },
+              {
+                "printed_average": 14,
+                "dice": "4d6",
+                "type": "poison"
+              }
+            ],
+            "rider_save": {
+              "ability": "con",
+              "dc": 15
+            },
+            "maximum_duration_minutes": 1,
+            "mechanics": "Both damage types occur on a hit. The failed Constitution save applies Poisoned for 1 minute. A repeat save at the end of each of the target's turns ends Poisoned on success."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          16,
+          16,
+          14,
+          2,
+          12,
+          6
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": 17,
+        "line_range": [
+          719,
+          752
+        ],
+        "page_basis": "printed source page"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Source damage 12 (2d6 + 3), fixed +6 attack, poison damage, DC 15 and all core values remain. The poison damage has no save; only the separate Poisoned rider has a save. Standard +2 proficiency completes an omitted field.",
+        "Pit Senses retains heat detection and advantage within 30 ft. but cannot bypass a physical barrier. Current Poisoned includes disadvantage on the recovery Constitution saves."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=18 / Giant Snake, Python",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=18",
+      "source_references": [
+        "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5"
+      ],
+      "original_name": "Giant Snake, Python",
+      "original_5e": {
+        "size": "Huge",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 15,
+        "ac_note": "natural armor",
+        "hp": 90,
+        "hp_expression": "90 (12d12 + 24)",
+        "speed": "30 ft., swim 40 ft.",
+        "scores": [
+          22,
+          14,
+          15,
+          2,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          "+6",
+          "+2",
+          "+2",
+          "-4",
+          "+1",
+          "-2"
+        ],
+        "cr": "4",
+        "xp": 1100,
+        "proficiency_bonus": null,
+        "saving_throws": {},
+        "skills": {
+          "perception": 3,
+          "stealth": 4
+        },
+        "senses": {
+          "blindsight_ft": 10,
+          "passive_perception": 13
+        },
+        "languages": "—",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "ability_and_action_facts": [
+          {
+            "name": "Keen Smell",
+            "kind": "trait",
+            "mechanics": "Advantage on Wisdom (Perception) checks that depend on smell."
+          },
+          {
+            "name": "Ambusher",
+            "kind": "trait",
+            "mechanics": "Advantage on attack rolls against creatures the snake surprises."
+          },
+          {
+            "name": "Bite and Constrict",
+            "kind": "melee attack",
+            "attack_bonus": 9,
+            "reach_ft": 10,
+            "targets": "one target",
+            "hit_damage": [
+              {
+                "printed_average": 17,
+                "dice": "2d10 + 6",
+                "type": "piercing"
+              }
+            ],
+            "rider_save": {
+              "ability": "str",
+              "dc": 17
+            },
+            "ongoing_damage": {
+              "printed_average": 18,
+              "dice": "2d12 + 5",
+              "type": "bludgeoning"
+            },
+            "mechanics": "On a hit, the target saves or becomes Grappled and Restrained. The target takes the recurring damage at the start of each of its turns while Grappled and can repeat the Strength save at the start of each turn to escape. The python can constrict only one target at a time."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          22,
+          14,
+          15,
+          2,
+          12,
+          6
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": 18,
+        "line_range": [
+          753,
+          795
+        ],
+        "page_basis": "printed source page"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Source core numbers and both damage choices remain. Fixed attack bonus is retained rather than rebuilt from Strength and proficiency. Printed HP/damage expressions with inconsistent averages remain evidence. Standard +2 proficiency completes an omitted field.",
+        "Source Grappled plus Restrained becomes current Grappled plus Snared. One held target, reach-based release and release on Incapacitated are explicit. The source gives a start-of-turn save and damage without ordering them; this conversion resolves the save first, with damage only after failure.",
+        "No Swallow, venom or other ability is borrowed from duplicated source lore."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=19 / Giant Snake, Rattlesnake",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=19",
+      "source_references": [
+        "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5"
+      ],
+      "original_name": "Giant Snake, Rattlesnake",
+      "original_5e": {
+        "size": "Large",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 14,
+        "ac_note": "natural armor",
+        "hp": 65,
+        "hp_expression": "65 (10d10 + 20)",
+        "speed": "30 ft., climb 20 ft., swim 30 ft.",
+        "scores": [
+          16,
+          16,
+          14,
+          2,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          "+3",
+          "+3",
+          "+2",
+          "-4",
+          "+1",
+          "-2"
+        ],
+        "cr": "2",
+        "xp": 450,
+        "proficiency_bonus": null,
+        "saving_throws": {},
+        "skills": {
+          "perception": 3,
+          "stealth": 5
+        },
+        "senses": {
+          "darkvision_ft": 60,
+          "blindsight_ft": 10,
+          "passive_perception": 13
+        },
+        "languages": "—",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "ability_and_action_facts": [
+          {
+            "name": "Keen Smell",
+            "kind": "trait",
+            "mechanics": "Advantage on Wisdom (Perception) checks that depend on smell."
+          },
+          {
+            "name": "Ambusher",
+            "kind": "trait",
+            "mechanics": "Advantage on attack rolls against creatures the snake surprises."
+          },
+          {
+            "name": "Rattle Warning",
+            "kind": "bonus action",
+            "range_ft": 30,
+            "targets": "chosen creatures in range that can hear the snake",
+            "save": {
+              "ability": "wis",
+              "dc": 13
+            },
+            "mechanics": "Failed save gives disadvantage on all attack rolls until the start of the rattlesnake's next turn."
+          },
+          {
+            "name": "Bite",
+            "kind": "melee attack",
+            "attack_bonus": 6,
+            "reach_ft": 5,
+            "targets": "one target",
+            "hit_damage": [
+              {
+                "printed_average": 12,
+                "dice": "2d6 + 3",
+                "type": "piercing"
+              },
+              {
+                "printed_average": 14,
+                "dice": "4d6",
+                "type": "poison"
+              }
+            ],
+            "rider_save": {
+              "ability": "con",
+              "dc": 14
+            },
+            "maximum_duration_minutes": 1,
+            "mechanics": "Both damage types occur on a hit. The failed Constitution save applies Poisoned for 1 minute. A repeat save at the end of each of the target's turns ends Poisoned on success."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          16,
+          16,
+          14,
+          2,
+          12,
+          6
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": 19,
+        "line_range": [
+          796,
+          838
+        ],
+        "page_basis": "printed source page"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Fixed HP 65 remains despite source 10d10 + 20 (mean 75). Bite 12 (2d6 + 3) retains both conflicting choices. The source’s repeated python lore does not add constriction. Standard +2 proficiency completes an omitted field.",
+        "Rattle Warning’s disadvantage on all attack rolls becomes current Weakened for the same duration, rather than a fear condition. Current Poisoned applies to the bite’s recovery saves."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=20 / Giant Snake, Spitting Cobra",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=20",
+      "source_references": [
+        "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5"
+      ],
+      "original_name": "Giant Snake, Spitting Cobra",
+      "original_5e": {
+        "size": "Large",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 14,
+        "ac_note": "natural armor",
+        "hp": 45,
+        "hp_expression": "45 (6d10 + 12)",
+        "speed": "30 ft., swim 30 ft.",
+        "scores": [
+          16,
+          14,
+          14,
+          2,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          "+3",
+          "+2",
+          "+2",
+          "-4",
+          "+1",
+          "-2"
+        ],
+        "cr": "1",
+        "xp": 200,
+        "proficiency_bonus": null,
+        "saving_throws": {},
+        "skills": {
+          "perception": 3,
+          "stealth": 4
+        },
+        "senses": {
+          "blindsight_ft": 10,
+          "passive_perception": 13
+        },
+        "languages": "—",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "ability_and_action_facts": [
+          {
+            "name": "Keen Smell",
+            "kind": "trait",
+            "mechanics": "Advantage on Wisdom (Perception) checks that depend on smell."
+          },
+          {
+            "name": "Threat Display",
+            "kind": "bonus action",
+            "range_ft": 10,
+            "targets": "chosen creatures in range that can see the snake",
+            "save": {
+              "ability": "wis",
+              "dc": 12
+            },
+            "mechanics": "On a failed save, the creature has disadvantage on its next attack against the cobra before the end of the creature's next turn."
+          },
+          {
+            "name": "Bite",
+            "kind": "melee attack",
+            "attack_bonus": 5,
+            "reach_ft": 10,
+            "targets": "one target",
+            "hit_damage": [
+              {
+                "printed_average": 8,
+                "dice": "1d10 + 3",
+                "type": "piercing"
+              }
+            ],
+            "rider_save": {
+              "ability": "con",
+              "dc": 12
+            },
+            "rider_damage": {
+              "printed_average": 14,
+              "dice": "4d6",
+              "type": "poison"
+            },
+            "mechanics": "On hit, the target makes the Constitution save, taking full poison damage on failure and half poison damage on success."
+          },
+          {
+            "name": "Venom Spit",
+            "kind": "ranged attack",
+            "attack_bonus": 4,
+            "range_ft": {
+              "normal": 20,
+              "long": 40
+            },
+            "targets": "one creature",
+            "hit_damage": [
+              {
+                "printed_average": 10,
+                "dice": "3d6",
+                "type": "poison"
+              }
+            ],
+            "rider_save": {
+              "ability": "con",
+              "dc": 12
+            },
+            "recharge": [
+              5,
+              6
+            ],
+            "mechanics": "On hit the creature takes poison damage. A failed Constitution save Blinds it until the end of its next turn. On a successful save it instead has disadvantage on its next attack roll. The success effect has no printed expiration."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          16,
+          14,
+          14,
+          2,
+          12,
+          6
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": 20,
+        "line_range": [
+          839,
+          892
+        ],
+        "page_basis": "printed source page"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Source fixed HP, scores, reach 10 ft. bite, range 20/40 ft. spit, damage, attack bonuses and DCs remain. Neither attack gains an unprinted Poisoned condition. Standard +2 proficiency completes an omitted field.",
+        "Spit’s successful-save next-attack penalty has no source expiry; the conversion ends it at the end of the target’s next turn, matching the failure duration. Threat Display affects only the next attack against this snake, without adding global Weakened or fear. All attack damage and riders require an unblocked strike."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=45 / Skunkbear",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=45",
+      "source_references": [
+        "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4"
+      ],
+      "original_name": "Skunkbear",
+      "original_5e": {
+        "size": "Medium",
+        "type": "beast",
+        "alignment": "unaligned",
+        "ac": 12,
+        "ac_note": "natural armor",
+        "hp": 45,
+        "hp_expression": "45 (6d8 + 18)",
+        "speed": "40 ft., climb 20 ft.",
+        "scores": [
+          16,
+          12,
+          16,
+          2,
+          12,
+          7
+        ],
+        "printed_ability_modifiers": [
+          "+3",
+          "+1",
+          "+3",
+          "-4",
+          "+1",
+          "-2"
+        ],
+        "cr": "2",
+        "xp": 450,
+        "proficiency_bonus": 2,
+        "saving_throws": {},
+        "skills": {
+          "perception": 3
+        },
+        "senses": {
+          "darkvision_ft": 60,
+          "passive_perception": 13
+        },
+        "languages": "—",
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "ability_and_action_facts": [
+          {
+            "name": "Keen Smell",
+            "kind": "trait",
+            "mechanics": "Advantage on Wisdom (Perception) checks that depend on smell."
+          },
+          {
+            "name": "Stink Spray",
+            "kind": "save-only recharging feature",
+            "area": {
+              "shape": "cone",
+              "length_ft": 15
+            },
+            "targets": "each creature in the cone",
+            "save": {
+              "ability": "con",
+              "dc": 13
+            },
+            "maximum_duration_minutes": 1,
+            "recharge": [
+              5,
+              6
+            ],
+            "mechanics": "Failed save applies Poisoned for 1 minute. While Poisoned by the musk, the target is also Blinded and has disadvantage on Wisdom (Perception) checks relying on smell. A repeat Constitution save at the end of each affected target's turns ends all spray effects on success. No damage is printed. Its placement precedes the Actions heading and no explicit action cost is stated."
+          },
+          {
+            "name": "Multiattack",
+            "kind": "action",
+            "attacks": [
+              {
+                "name": "Bite",
+                "count": 1
+              },
+              {
+                "name": "Claws",
+                "count": 1
+              }
+            ],
+            "mechanics": "One bite and one claw attack."
+          },
+          {
+            "name": "Bite",
+            "kind": "melee attack",
+            "attack_bonus": 5,
+            "reach_ft": 5,
+            "targets": "one target",
+            "hit_damage": [
+              {
+                "printed_average": 7,
+                "dice": "1d8 + 3",
+                "type": "piercing"
+              }
+            ],
+            "mechanics": "One bite deals piercing damage."
+          },
+          {
+            "name": "Claws",
+            "kind": "melee attack",
+            "attack_bonus": 5,
+            "reach_ft": 5,
+            "targets": "one target",
+            "hit_damage": [
+              {
+                "printed_average": 9,
+                "dice": "2d4 + 3",
+                "type": "slashing"
+              }
+            ],
+            "mechanics": "One claw strike deals slashing damage."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          16,
+          12,
+          16,
+          2,
+          12,
+          7
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": 45,
+        "line_range": [
+          2037,
+          2077
+        ],
+        "page_basis": "printed source page"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Skunkbear becomes Striped Musk Bear. Source fixed numbers remain, including Claws 9 (2d4 + 3), whose dice average is 8. The source explicitly prints proficiency +2, which is retained.",
+        "The source places Stink Spray among traits without an activation cost. It becomes a standard action, replacing rather than accompanying Multiattack. Blindness and smell penalty end with this spray’s Poisoned effect; its Constitution recovery saves use current Poisoned disadvantage."
+      ]
+    },
+    {
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=46 / Swarm of Famine Rats",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "D&D 5e homebrew",
+      "source_ref": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=46",
+      "source_references": [
+        "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4"
+      ],
+      "original_name": "Swarm of Famine Rats",
+      "original_5e": {
+        "size": "Small",
+        "type": "beast swarm (fiendish)",
+        "alignment": "unaligned",
+        "ac": 12,
+        "ac_note": null,
+        "hp": 36,
+        "hp_expression": "36 (8d6 + 8)",
+        "speed": "30 ft., climb 20 ft., swim 20 ft.",
+        "scores": [
+          6,
+          14,
+          13,
+          2,
+          10,
+          3
+        ],
+        "printed_ability_modifiers": [
+          "-2",
+          "+2",
+          "+1",
+          "-4",
+          "+0",
+          "-4"
+        ],
+        "cr": "1",
+        "xp": 200,
+        "proficiency_bonus": 2,
+        "saving_throws": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 60,
+          "passive_perception": 10
+        },
+        "languages": "—",
+        "damage_resistances": [
+          "fire",
+          "bludgeoning",
+          "piercing",
+          "slashing"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [
+          "charmed",
+          "frightened",
+          "grappled",
+          "paralyzed",
+          "petrified",
+          "prone",
+          "restrained",
+          "stunned"
+        ],
+        "ability_and_action_facts": [
+          {
+            "name": "Swarm",
+            "kind": "trait",
+            "mechanics": "The swarm and other creatures can occupy and move through one another's spaces. It fits through any opening a small rat can use. It cannot regain HP or gain temporary HP."
+          },
+          {
+            "name": "Infestation Instinct",
+            "kind": "trait",
+            "mechanics": "Advantage on attack rolls against Prone or Restrained creatures."
+          },
+          {
+            "name": "Vermin Resilience",
+            "kind": "trait",
+            "mechanics": "Advantage on saves to avoid becoming Poisoned and immunity to disease."
+          },
+          {
+            "name": "Crop Ravagers",
+            "kind": "trait",
+            "mechanics": "One swarm can consume an entire harvest in one night. The source supplies no combat action, damage or area for this trait."
+          },
+          {
+            "name": "Bites",
+            "kind": "melee attack",
+            "attack_bonus": 4,
+            "reach_ft": 0,
+            "targets": "one target in the swarm's space",
+            "hit_damage": [
+              {
+                "printed_average": 10,
+                "dice": "4d4",
+                "type": "piercing"
+              }
+            ],
+            "hit_damage_at_half_hp_or_less": [
+              {
+                "printed_average": 5,
+                "dice": "2d4",
+                "type": "piercing"
+              }
+            ],
+            "mechanics": "Dealing reduced piercing damage at half of its HP or less is the only printed change to the bite. The attack has no additional effect."
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "status": "sourced",
+        "supplied_array": [
+          6,
+          14,
+          13,
+          2,
+          10,
+          3
+        ],
+        "method": "Printed six scores retained; current derived modifiers use these scores. Printed modifiers remain separately in original_5e."
+      },
+      "source_completion": {
+        "batch": "2026-12-03-wild-beasts",
+        "status": "converted profile",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-03-wild-beasts",
+        "label": "Wild beasts and venomous predators",
+        "order": 4
+      },
+      "source_location": {
+        "page": 46,
+        "line_range": [
+          2078,
+          2122
+        ],
+        "page_basis": "printed source page"
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Source Small size, unaligned alignment, beast basis, DEX save +4, all core numbers and unrestricted fire/physical resistances remain. Fiendish evil is source flavor, not a change to fiend type. The source explicitly prints proficiency +2, which is retained.",
+        "Source Frightened immunity maps to Shaken, Afraid and Terrified; Restrained immunity maps to Snared. Petrification immunity stays an explicit trait rather than a new global condition. Disease immunity includes current Diseased.",
+        "The swarm is one creature; its half-HP bite is 5 (2d4). There is no disease-on-hit, summoned controller or rat command feature. Crop feeding stays an encounter consequence without an invented combat multiplier."
+      ]
     }
   ]
 }

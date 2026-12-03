@@ -1131,3 +1131,647 @@ entries:
   equipment: Fitted riding harness, if trained; no armor or shield.
   ability_score_status: reconstructed
   skills: Perception +6, Stealth +4
+- name: Black-Eyed Hound
+  group: Hounds
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Black-Eyed Hound
+  encounter_theme:
+  - Wilderness
+  - Horror & hauntings
+  meta: Medium beast, unaligned
+  size: Medium
+  type: beast
+  alignment: unaligned
+  cr: '1'
+  ac: 13 (natural armor)
+  hp: '27'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '14'
+    dex: '15'
+    con: '12'
+    int: '12'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  description: |-
+    A hairless pack hunter with glossy black eyes unsettles prey with its stare and carries its howls over empty moorland.
+  traits:
+  - name: Keen Hearing and Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on hearing or smell.
+  - name: Pack Tactics
+    description: |-
+      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
+  - name: Shadow Stealth
+    description: |-
+      Advantage on Dexterity (Stealth) checks in shadows or darkness.
+  - name: Wicked Grin
+    description: |-
+      A creature that starts its turn within 10 ft. and can see the hound makes a DC 11 Wisdom save. On failure it is Afraid of the hound until the end of its next turn. On success it is immune to this hound’s Wicked Grin for 24 hours. Repeated fear follows the current Afraid condition, including its escalation save.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Claws attack.
+  - name: Bite
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 8 (1d8 + 4) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (1d6 + 4) slashing damage.
+  - name: Terrifying Howl (Recharge 5–6)
+    description: |-
+      Each creature within 30 ft. that can hear the hound makes a DC 12 Wisdom save. On failure it is Afraid of the hound for 1 minute; repeat the save at the end of each of its turns, ending the effect on success. A success on either the initial or a repeat save grants immunity to this hound’s Terrifying Howl for 24 hours. This immunity is separate from Wicked Grin. Roll recharge at the start of the hound’s turn. No Block.
+- name: Sawtooth Crow
+  group: Birds
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodcrow
+  encounter_theme:
+  - Wilderness
+  meta: Small beast, Unaligned
+  size: Small
+  type: beast
+  alignment: Unaligned
+  cr: '1'
+  ac: 14 (natural armor)
+  hp: '22'
+  speed: 10 ft., fly 60 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '8'
+    dex: '18'
+    con: '14'
+    int: '3'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +6
+  source_naming:
+    original_name: Bloodcrow
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A hooked-beak scavenger that gathers with its flock around wounded animals.
+  traits:
+  - name: Pack Tactics
+    description: |-
+      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
+  - name: Blood Frenzy
+    description: |-
+      Advantage on melee attack rolls against a creature that has fewer than its maximum HP.
+  - name: Flock Instinct
+    description: |-
+      Three to six crows can form a tight flock while every participating crow is within 5 ft. of every other participant. They may share the space of a Medium or larger creature. Each participating crow adds damage equal to the number of participants (maximum +6) to its own unblocked Toothed Beak strike. Each crow keeps its own HP, Block and ordinary turn; forming a flock grants no additional attacks. A crow loses the benefit as soon as the formation requirements are no longer met. A crow can benefit from only one flock at a time. If the formation breaks, it must leave the larger creature’s space using normal movement before making another attack.
+  actions:
+  - name: Toothed Beak
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 7 (1d6 + 4) slashing damage.
+- name: Ghost Beetle
+  group: Beetles
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ghost Beetle
+  encounter_theme:
+  - Dungeons & lairs
+  - Wilderness
+  meta: Small beast, unaligned
+  size: Small
+  type: beast
+  alignment: unaligned
+  cr: 1/8
+  ac: 14 (natural armor)
+  hp: '8'
+  speed: 30 ft., fly 30 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '10'
+    dex: '10'
+    con: '12'
+    int: '1'
+    wis: '7'
+    cha: '3'
+  proficiency_bonus: '+2'
+  senses: passive Perception 8
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  description: |-
+    A pale beetle whose shell stores daylight and releases a faint glow after dusk.
+  traits:
+  - name: Phosphorescent Carapace
+    description: |-
+      After more than 1 hour exposed to light, its shell sheds dim light in a 10-ft. radius when taken out of that light. The glow lasts as long as that exposure lasted. A new qualifying exposure replaces the stored duration; durations do not accumulate.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +1 to hit, reach 5 ft., one target; Block DC 9. Unblocked strike: 2 (1d6) slashing damage.
+- name: Moor Hound
+  group: Swamp hounds
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Moor Hound
+  encounter_theme:
+  - Wilderness
+  - Waters & shores
+  meta: Medium beast, neutral
+  size: Medium
+  type: beast
+  alignment: neutral
+  cr: '1'
+  ac: 13 (natural armor)
+  hp: '16'
+  speed: 40 ft., swim 30 ft., climb 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '12'
+    dex: '15'
+    con: '12'
+    int: '3'
+    wis: '14'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: passive Perception 15
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +3
+  description: |-
+    An agile marsh predator that uses reeds, branches and shallow water to close on its prey.
+  traits:
+  - name: Pack Tactics
+    description: |-
+      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
+  - name: Keen Hearing and Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on hearing or smell.
+  - name: Foliage Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks made to hide in foliage.
+  - name: Locked Jaws
+    description: |-
+      Can hold only one creature with Locking Bite. While holding it, the hound cannot use Locking Bite against another target. The target can use an action to make a DC 14 Strength check, ending the grapple on success. The hound can release it at any time without an action. The grapple also ends if the hound is Incapacitated or the target leaves its 5-ft. reach.
+  actions:
+  - name: Locking Bite
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 9 (2d6 + 4) piercing damage. A Medium or smaller target makes a DC 14 Strength save or is Grappled.
+  - name: Rip and Tear
+    description: |-
+      If the hound started its turn holding a creature with Locking Bite and still holds it, it can use its action to deal 9 (2d6 + 4) slashing damage to that creature automatically. No attack roll or Block.
+  bonus_actions:
+  - name: Pounce
+    description: |-
+      The hound jumps up to 10 ft. forward or down, spending that distance from its remaining movement, and can make one body-check attack against a Medium or smaller creature it reaches: Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: no damage; the target makes a DC 14 Strength save or falls Prone. On a miss during this downward jump, the hound takes no falling damage from the first 10 ft. of that jump.
+- name: Polar Ape
+  group: Arctic apes
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Polar Ape
+  encounter_theme:
+  - Wilderness
+  meta: Medium beast, Unaligned
+  size: Medium
+  type: beast
+  alignment: Unaligned
+  cr: '3'
+  ac: 14 (natural armor)
+  hp: '45'
+  speed: 30 ft., climb 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '16'
+    int: '6'
+    wis: '12'
+    cha: '7'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  description: |-
+    A thick-furred climber that blends into snow and challenges intruders with a booming display.
+  damage_resistances: cold
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Snow Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks to hide in snowy terrain.
+  - name: Snow Walk
+    description: |-
+      Ignores difficult terrain caused by snow or ice.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and two Claws attacks.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d8 + 3) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 10 (2d6 + 3) slashing damage.
+  - name: Intimidating Stance
+    description: |-
+      Each creature within 60 ft. that can both see and hear the ape makes a DC 14 Wisdom save. On failure its melee attack rolls against this ape have disadvantage for 1 minute. Repeat the save at the start of each affected creature’s turn, ending the effect on success. This penalty affects only melee attacks against this ape. No Block.
+- name: Water-Running Steed
+  group: Swift mounts
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Velocimare
+  encounter_theme:
+  - Wilderness
+  - Settlements & roads
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '3'
+  ac: '12'
+  hp: '19'
+  speed: 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '18'
+    dex: '15'
+    con: '14'
+    int: '10'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3
+  source_naming:
+    original_name: Velocimare
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A long-legged horse that can sustain a burst of speed across quiet water.
+  traits:
+  - name: Sure-Footed
+    description: |-
+      Advantage on Strength and Dexterity saves against being knocked Prone.
+  - name: Tread Water
+    description: |-
+      While Full Gallop is active and the steed keeps running, it can travel across calm or slow-moving water as solid ground. It can remain supported between its turns if it continues running on its next turn. If it stops, cannot move, or Full Gallop ends while it is over water, it enters the water and uses the ordinary swimming rules; this trait grants no swim speed.
+  - name: Trampling Charge
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Hooves strike against it on the same turn, that creature makes a DC 14 Strength save or falls Prone. If that target is Prone, the steed can make one Hooves attack against it as a bonus action.
+  actions:
+  - name: Hooves
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) bludgeoning damage.
+  bonus_actions:
+  - name: Full Gallop (1/24 hours)
+    description: |-
+      Its walking speed becomes 120 ft. for 1 hour. It may end this effect at any time without an action. Movement still spends its normal movement budget; this ability grants no extra action or attack. Regains the use 24 hours after activation.
+- name: Giant Anaconda
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=16 / Giant Snake, Anaconda
+  encounter_theme:
+  - Wilderness
+  - Waters & shores
+  meta: Huge beast, unaligned
+  size: Huge
+  type: beast
+  alignment: unaligned
+  cr: '3'
+  ac: 15 (natural armor)
+  hp: '85'
+  speed: 30 ft., swim 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '15'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  source_naming:
+    original_name: Giant Snake, Anaconda
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A massive river snake that waits in cover before wrapping its prey in heavy coils.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Ambusher
+    description: |-
+      Advantage on attack rolls against a creature surprised by this snake.
+  - name: One Constricted Target
+    description: |-
+      Can hold only one creature with Bite and Constrict. While holding it, the snake cannot use that attack against another target. It can release the held creature at any time without an action. Both conditions end when this grapple ends, including if the snake is Incapacitated or the target leaves its 10-ft. reach.
+  actions:
+  - name: Bite and Constrict
+    description: |-
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 15 (2d8 + 5) piercing damage. The target makes a DC 16 Strength save or becomes Grappled and Snared. At the start of each of its turns, it first repeats the DC 16 Strength save, ending both conditions on success. If it fails and is still Grappled and Snared by this hold, it takes 17 (2d10 + 5) bludgeoning damage automatically. The recurring damage cannot be Blocked.
+- name: Giant Pit Viper
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=17 / Giant Snake, Pit Viper
+  encounter_theme:
+  - Wilderness
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '2'
+  ac: 14 (natural armor)
+  hp: '60'
+  speed: 30 ft., climb 20 ft., swim 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '14'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +5
+  source_naming:
+    original_name: Giant Snake, Pit Viper
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A broad-headed ambusher that detects body heat through darkness and concealing cover.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Ambusher
+    description: |-
+      Advantage on attack rolls against a creature surprised by this snake.
+  - name: Pit Senses
+    description: |-
+      Detects a creature’s body heat within 30 ft., including behind cover, and has advantage on attacks against a detected creature it cannot otherwise see. Detection does not let attacks pass through solid cover; its bite must still physically reach the target.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 12 (2d6 + 3) piercing plus 14 (4d6) poison damage. The target makes a DC 15 Constitution save or is Poisoned for 1 minute. Repeat the save at the end of each of its turns, ending the condition on success.
+- name: Giant Python
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=18 / Giant Snake, Python
+  encounter_theme:
+  - Wilderness
+  - Waters & shores
+  meta: Huge beast, unaligned
+  size: Huge
+  type: beast
+  alignment: unaligned
+  cr: '4'
+  ac: 15 (natural armor)
+  hp: '90'
+  speed: 30 ft., swim 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '22'
+    dex: '14'
+    con: '15'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  source_naming:
+    original_name: Giant Snake, Python
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A huge ambush snake that grips prey in its jaws and tightens its coils around it.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Ambusher
+    description: |-
+      Advantage on attack rolls against a creature surprised by this snake.
+  - name: One Constricted Target
+    description: |-
+      Can hold only one creature with Bite and Constrict. While holding it, the snake cannot use that attack against another target. It can release the held creature at any time without an action. Both conditions end when this grapple ends, including if the snake is Incapacitated or the target leaves its 10-ft. reach.
+  actions:
+  - name: Bite and Constrict
+    description: |-
+      Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 17 (2d10 + 6) piercing damage. The target makes a DC 17 Strength save or becomes Grappled and Snared. At the start of each of its turns, it first repeats the DC 17 Strength save, ending both conditions on success. If it fails and is still Grappled by this hold, it takes 18 (2d12 + 5) bludgeoning damage automatically. The recurring damage cannot be Blocked.
+- name: Giant Rattlesnake
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=19 / Giant Snake, Rattlesnake
+  encounter_theme:
+  - Wilderness
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '2'
+  ac: 14 (natural armor)
+  hp: '65'
+  speed: 30 ft., climb 20 ft., swim 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '14'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +5
+  source_naming:
+    original_name: Giant Snake, Rattlesnake
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A thick-bodied venomous snake that warns approaching animals with a dry tail rattle.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Ambusher
+    description: |-
+      Advantage on attack rolls against a creature surprised by this snake.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 12 (2d6 + 3) piercing plus 14 (4d6) poison damage. The target makes a DC 14 Constitution save or is Poisoned for 1 minute. Repeat the save at the end of each of its turns, ending the condition on success.
+  bonus_actions:
+  - name: Rattle Warning
+    description: |-
+      Each chosen creature within 30 ft. that can hear the snake makes a DC 13 Wisdom save. On failure it is Weakened until the start of the snake’s next turn. No Block.
+- name: Giant Spitting Cobra
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=20 / Giant Snake, Spitting Cobra
+  encounter_theme:
+  - Wilderness
+  - Dungeons & lairs
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '1'
+  ac: 14 (natural armor)
+  hp: '45'
+  speed: 30 ft., swim 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '14'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  source_naming:
+    original_name: Giant Snake, Spitting Cobra
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A raised-hood serpent that sprays blinding venom before striking with long fangs.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) piercing damage. The target also makes a DC 12 Constitution save, taking 14 (4d6) poison damage on failure or half on success. Both damage parts require an unblocked strike.
+  - name: Venom Spit (Recharge 5–6)
+    description: |-
+      Ranged attack: +4 to hit, range 20/40 ft., one target; Block DC 12. Unblocked strike: 10 (3d6) poison damage. The target makes a DC 12 Constitution save. On failure it is Blinded until the end of its next turn. On success its next attack roll before the end of its next turn has disadvantage instead. Roll recharge at the start of the snake’s turn.
+  bonus_actions:
+  - name: Threat Display
+    description: |-
+      Each chosen creature within 10 ft. that can see the snake makes a DC 12 Wisdom save. On failure its next attack roll against this snake before the end of its next turn has disadvantage. No Block.
+- name: Striped Musk Bear
+  group: Forest mammals
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=45 / Skunkbear
+  encounter_theme:
+  - Wilderness
+  meta: Medium beast, unaligned
+  size: Medium
+  type: beast
+  alignment: unaligned
+  cr: '2'
+  ac: 12 (natural armor)
+  hp: '45'
+  speed: 40 ft., climb 20 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '16'
+    int: '2'
+    wis: '12'
+    cha: '7'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3
+  source_naming:
+    original_name: Skunkbear
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A stocky woodland forager with pale stripes and a blinding defensive musk.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Claws attack.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 9 (2d4 + 3) slashing damage.
+  - name: Stink Spray (Recharge 5–6)
+    description: |-
+      Each creature in a 15-ft. cone makes a DC 13 Constitution save. On failure it is Poisoned for 1 minute; while Poisoned by this spray it is also Blinded and has disadvantage on Wisdom (Perception) checks that rely on smell. Repeat the save at the end of each of its turns, ending all effects of this spray on success. Reapplication refreshes the duration without stacking. Roll recharge at the start of the bear’s turn. No Block.
+- name: Swarm of Famine Rats
+  group: Rat swarms
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=46 / Swarm of Famine Rats
+  encounter_theme:
+  - Settlements & roads
+  - Fiends & cults
+  - Horror & hauntings
+  meta: Small swarm of rats (beasts), unaligned
+  size: Small
+  type: beast
+  alignment: unaligned
+  cr: '1'
+  ac: '12'
+  hp: '36'
+  speed: 30 ft., climb 20 ft., swim 20 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '6'
+    dex: '14'
+    con: '13'
+    int: '2'
+    wis: '10'
+    cha: '3'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  description: |-
+    A hungry mass of rats that strips stored grain and unguarded crops during the night.
+  saving_throws: DEX +4
+  damage_resistances: fire, bludgeoning, piercing, slashing
+  condition_immunities: Charmed, Shaken, Afraid, Terrified, Grappled, Paralyzed, Prone, Snared, Stunned, Diseased
+  traits:
+  - name: Swarm
+    description: |-
+      The swarm can occupy another creature’s space and vice versa, and pass through openings large enough for a rat. It cannot regain HP or gain temporary HP. It is one creature with one HP pool, Block pool and ordinary turn; individual rats gain no separate actions.
+  - name: Infestation Instinct
+    description: |-
+      Advantage on attack rolls against a Prone or Snared creature.
+  - name: Vermin Resilience
+    description: |-
+      Advantage on saves to avoid becoming Poisoned. Immune to diseases and effects that turn it to stone.
+  - name: Crop Ravagers
+    description: |-
+      Can ruin an unguarded harvest during a night of uninterrupted feeding. This feeding gives no special combat damage or additional actions.
+  actions:
+  - name: Bites
+    description: |-
+      Melee attack: +4 to hit, reach 0 ft., one creature in the swarm’s space; Block DC 12. Unblocked strike: 10 (4d4) piercing damage, or 5 (2d4) piercing damage while the swarm has 18 HP or fewer.

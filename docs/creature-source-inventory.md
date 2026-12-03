@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 3 December 2026 after the naming review. **Nine profiles are added** in the first batch, **Urban hunters and strange menageries**. The other **318 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 3 December 2026 after the naming review. **22 profiles are added** across **Urban hunters and strange menageries** and **Wild beasts and venomous predators**. The other **305 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -10,9 +10,9 @@ Proposed names identify species, anatomy, role or equipment. Named characters, g
 
 Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk Lich**, Daiel → **Butterfly Fey Sovereign**, X → **Unseen Claw Horror**, and River Troll → **Bilefen Troll**. The complete [naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) covers all 329 records, including the two cross-references. Titles are checked for collisions against the 397 creatures that preceded this batch and against one another.
 
-A family is the proposed compendium section; subgroup identifies the kind or role within it. Encounter themes use the existing eight labels and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. These are proposed future families rather than new active files in this first batch.
+A family is the proposed compendium section; subgroup identifies the kind or role within it. Encounter themes use the existing eight labels and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. These are proposed future families rather than new active files in these first two batches.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the nine currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 22 currently integrated profiles.
 
 ## Source coverage
 
@@ -20,9 +20,9 @@ A family is the proposed compendium section; subgroup identifies the kind or rol
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 0 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
-| [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 0 |
-| [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 0 |
-| [S5](#s5-forgotten-bestiary-volume-iv) Forgotten Bestiary Volume IV | 43 | 0 | 0 | 1 | 0 |
+| [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 6 |
+| [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 5 |
+| [S5](#s5-forgotten-bestiary-volume-iv) Forgotten Bestiary Volume IV | 43 | 0 | 0 | 1 | 2 |
 | [S6](#s6-missing-monsters) Missing Monsters | 16 | 0 | 0 | 0 | 0 |
 | [S7](#s7-more-monsters-of-ravnica) More Monsters of Ravnica | 8 | 1 | 0 | 0 | 9 |
 | [S8](#s8-horrors-of-drakkenheim) Horrors of Drakkenheim | 42 | 0 | 0 | 0 | 0 |
@@ -37,7 +37,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | --- | ---: | ---: | --- |
 | [Aberrations](#aberrations) | 54 | 1 | [data/monsters/aberrations.yaml](../data/monsters/aberrations.yaml) |
 | [Apefolk](#apefolk) (proposed) | 2 | 0 | `data/monsters/apefolk.yaml` |
-| [Beasts](#beasts) | 17 | 0 | [data/monsters/beasts.yaml](../data/monsters/beasts.yaml) |
+| [Beasts](#beasts) | 17 | 13 | [data/monsters/beasts.yaml](../data/monsters/beasts.yaml) |
 | [Bogfolk](#bogfolk) (proposed) | 1 | 0 | `data/monsters/bogfolk.yaml` |
 | [Celestials](#celestials) (proposed) | 1 | 0 | `data/monsters/celestials.yaml` |
 | [Constructs](#constructs) | 14 | 2 | [data/monsters/constructs.yaml](../data/monsters/constructs.yaml) |
@@ -142,23 +142,23 @@ The existing River Troll remains in Giants. Bilefen Troll is the proposed distin
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Polar Ape | Polar Ape | Arctic apes | Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Ghost Beetle | Ghost Beetle | Beetles | Dungeons & lairs; Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Sawtooth Crow | Bloodcrow | Birds | Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Polar Ape | Polar Ape | Arctic apes | Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
+| Ghost Beetle | Ghost Beetle | Beetles | Dungeons & lairs; Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
+| Sawtooth Crow | Bloodcrow | Birds | Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Swarm of Blighted Insects | Swarm of Contaminated Insects | Contaminated swarms | Horror & hauntings; Dungeons & lairs | [S8](#s8-horrors-of-drakkenheim) PDF 6 | Full statblock |
-| Swarm of Famine Rats | Swarm of Famine Rats | Fiendish swarms | Settlements & roads; Fiends & cults; Horror & hauntings | [S5](#s5-forgotten-bestiary-volume-iv) p. 46 | Full statblock |
+| Swarm of Famine Rats | Swarm of Famine Rats | Rat swarms | Settlements & roads; Fiends & cults; Horror & hauntings | [S5](#s5-forgotten-bestiary-volume-iv) p. 46 | **Added** — Full statblock |
 | Crestwing Pterosaur Companion | Dragonnel Companion | Flying dinosaur companions | Wilderness; Waters & shores | [S10](#s10-monsters-unleashed) 5 | Defined variant |
 | Crestwing Pterosaur | Dinosaur, Dragonnel | Flying dinosaurs | Wilderness; Waters & shores | [S10](#s10-monsters-unleashed) 5 | Full statblock |
-| Striped Musk Bear | Skunkbear | Forest mammals | Wilderness | [S5](#s5-forgotten-bestiary-volume-iv) p. 45 | Full statblock |
-| Giant Anaconda | Giant Snake, Anaconda | Giant snakes | Wilderness; Waters & shores | [S4](#s4-forgotten-bestiary-volume-v) p. 16 | Full statblock |
-| Giant Pit Viper | Giant Snake, Pit Viper | Giant snakes | Wilderness | [S4](#s4-forgotten-bestiary-volume-v) p. 17 | Full statblock |
-| Giant Python | Giant Snake, Python | Giant snakes | Wilderness; Waters & shores | [S4](#s4-forgotten-bestiary-volume-v) p. 18 | Full statblock |
-| Giant Rattlesnake | Giant Snake, Rattlesnake | Giant snakes | Wilderness | [S4](#s4-forgotten-bestiary-volume-v) p. 19 | Full statblock |
-| Giant Spitting Cobra | Giant Snake, Spitting Cobra | Giant snakes | Wilderness; Dungeons & lairs | [S4](#s4-forgotten-bestiary-volume-v) p. 20 | Full statblock |
-| Black-Eyed Hound | Black-Eyed Hound | Hounds | Wilderness; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Striped Musk Bear | Skunkbear | Forest mammals | Wilderness | [S5](#s5-forgotten-bestiary-volume-iv) p. 45 | **Added** — Full statblock |
+| Giant Anaconda | Giant Snake, Anaconda | Giant snakes | Wilderness; Waters & shores | [S4](#s4-forgotten-bestiary-volume-v) p. 16 | **Added** — Full statblock |
+| Giant Pit Viper | Giant Snake, Pit Viper | Giant snakes | Wilderness | [S4](#s4-forgotten-bestiary-volume-v) p. 17 | **Added** — Full statblock |
+| Giant Python | Giant Snake, Python | Giant snakes | Wilderness; Waters & shores | [S4](#s4-forgotten-bestiary-volume-v) p. 18 | **Added** — Full statblock |
+| Giant Rattlesnake | Giant Snake, Rattlesnake | Giant snakes | Wilderness | [S4](#s4-forgotten-bestiary-volume-v) p. 19 | **Added** — Full statblock |
+| Giant Spitting Cobra | Giant Snake, Spitting Cobra | Giant snakes | Wilderness; Dungeons & lairs | [S4](#s4-forgotten-bestiary-volume-v) p. 20 | **Added** — Full statblock |
+| Black-Eyed Hound | Black-Eyed Hound | Hounds | Wilderness; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Foul-Gas Barking Toad | Blot Toad | Jungle amphibians | Wilderness | [S1](#s1-ionus-compendium) p. 43 | Lore only |
-| Moor Hound | Moor Hound | Swamp hounds | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Water-Running Steed | Velocimare | Swift mounts | Wilderness; Settlements & roads | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Moor Hound | Moor Hound | Swamp hounds | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
+| Water-Running Steed | Velocimare | Swift mounts | Wilderness; Settlements & roads | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 
 ### Bogfolk
 
