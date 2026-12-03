@@ -475,7 +475,11 @@ test('spell picker defaults to level order and supports level filters and A-Z',(
  const rows=h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]');assert.ok(rows.length);
  const spells=catalog.find(section=>section.key==='spells').entries;
  for(const row of rows){const entry=spells.find(entry=>h.context.RuleIdentity.entryId('spells',entry)===row.dataset.entryId);assert.ok(entry,'Every displayed ID must resolve to its source spell');assert.equal(Number(entry.details.lvl),2);}
- const earthClaw=spells.find(entry=>entry.name==='Earth-claw');assert.ok(earthClaw);assert.ok([...rows].some(row=>row.dataset.entryId===h.context.RuleIdentity.entryId('spells',earthClaw)));
+ const earthClaw=spells.find(entry=>entry.name==='Earth-claw');assert.ok(earthClaw);
+ h.set(h.q('#catalog-query'),earthClaw.name,false);
+ const matchingRows=h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]');
+ assert.ok(matchingRows.some(row=>row.dataset.entryId===h.context.RuleIdentity.entryId('spells',earthClaw)));
+ h.set(h.q('#catalog-query'),'',false);
  h.set(h.q('#catalog-sort'),'name');assert.equal(h.q('#catalog-level').value,'2');
  storage.clear();
 });
