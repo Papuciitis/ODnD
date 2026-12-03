@@ -8,6 +8,8 @@ This project is before version 1. Renames and structural changes can reset old c
 
 ## Find the owning file
 
+Feats live alphabetically in `data/feats.yaml`. Their current fields keep bonuses, choices and repeat rules directly beside their descriptions. See [feat YAML](feat-yaml.md); there is no separate draft feat collection or authored feat automation wrapper.
+
 Classes use `data/classes/<class>/base.yaml`, with each subclass in the same folder in its own YAML. Keep subclass-specific options in that subclass file. Existing archetype groups link them to the base class; see [adding classes and subclasses](../data/classes/README.md).
 
 Creatures use named family files under `data/monsters/`, such as `orcs.yaml`, `gnolls.yaml`, `goblins.yaml` and `dragons.yaml`. Each creature has one active definition, including spell summons and pending-review creatures. Spells use `summon_links` to those definitions. Original import collections and snapshots live under `reference/monsters/`, outside published rules. See [adding creatures](../data/monsters/README.md).
@@ -52,7 +54,7 @@ For a complete existing example, Geochemical Golem's pending spell and material 
 
 ## Keep useful client fields beside their rule
 
-An entry can include `automation:` for supported fixed bonuses or ordinary choices. A class can include `class_mechanics:` beside its sections for simple casting and progression data. Put a feature or option's `automation:` beside its own `rules`, description or section body. Its source location supplies the owner and feature; there is no second record repeating its own name. Relative `automation_rules:` remains available for source structures that cannot be attached locally without changing their printed text.
+Feats use direct fields such as `bonuses`, `choices` and `repeat`; their compiler generates the shared character mechanics. Other entry kinds can include `automation:` for supported fixed bonuses or ordinary choices. A class can include `class_mechanics:` beside its sections for simple casting and progression data. Put a class or ancestry feature/option's `automation:` beside its own `rules`, description or section body. Its source location supplies the owner and feature; there is no second record repeating its own name. Relative `automation_rules:` remains available for those source structures when they cannot be attached locally without changing their printed text.
 
 These are optional client aids. The readable rule remains authoritative. Start with the short [bonuses and choices examples](character-automation.md). The [field reference](character-automation-reference.md) and [class fields](character-class-profiles.md) cover less common declarations.
 

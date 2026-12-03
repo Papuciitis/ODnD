@@ -307,6 +307,9 @@ def _compile_data(data_dir: Path) -> list[dict]:
                         raise ValueError(f"{name}.summons: use summon_links to reference creatures in data/monsters")
                     if section == "spells":
                         normalize_spell(entry)
+                    if section == 'feats':
+                        from feat_source import normalize as normalize_feat
+                        normalize_feat(entry)
                     group = entry["group"]
                     identity = (section, group.casefold(), name.casefold())
                     if identity in seen:

@@ -12,6 +12,8 @@ entries:
 
 This is a format example. Adding another file needs its `section` and `entries`, without a filename handler or registration step. Existing source paths remain useful for navigation and evidence, but do not determine the rule's type.
 
+Current feats live together in `data/feats.yaml` with root bonuses, choices and repeat rules. Their source fields compile to the shared current character mechanics; no authored `automation` compatibility form is retained. See [feat authoring](feat-yaml.md).
+
 A file can hold a list of these same collections when related material belongs together. `weapons.yaml` contains its item records and its property/maneuver glossary this way:
 
 ```yaml
