@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-03 - Complete spell-creature encounter profiles
+
+- Completed the eleven partial spell-creature records with size/type, reconstructed abilities, provisional CRs and named powers. Standalone assumptions are labeled on each creature.
+- Preserved all existing spell-facing statistics and formulas, every creating spell and summon link, and the exact printed source profiles. Optional spell upgrades, pilot costs and caster-triggered effects remain governed by their spells.
+- Added source-preservation and rendered-list checks. The other 386 creatures, character metadata and Geochemical Golem's material configuration remain unchanged.
+
 ## 2026-12-03 - Tests allow valid catalog additions
 
 - Removed checks tied to current catalog totals, eligible-feat limits and closed lists of summoning spells. Current-source coverage and individual rule checks remain in place.

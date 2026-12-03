@@ -35,6 +35,21 @@ test('type and challenge filters intersect, include exact zero and fractions, an
   assert.deepEqual(copy(views.metadata(entry({type:'Object'})).types),['object']);
 });
 
+test('completed spell creatures show their CR and type in the list and keep spell profiles visible',()=>{
+  const {views,helpers}=setup(),section=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters');
+  const names=['Animated item','Bound wraith','Dark spirit','Greater elemental','Lesser skeleton','Minor wisp','Necrofungus undead','Poisoned spiderling','Servant wisp','Shadow apparition','Siege golem'];
+  for(const name of names){
+    const creature=section.entries.find(item=>item.name===name);assert.ok(creature,name);
+    const list=views.expandableList([{section,entry:creature}],helpers),meta=views.metadata(creature);
+    assert.ok(meta.size,name);assert.notEqual(meta.type,'Unknown',name);assert.notEqual(meta.challenge,null,name);
+    assert.equal(list.byClass('monster-list-cr')[0].textContent,'CR '+creature.details.cr,name);
+    assert.ok(!list.byClass('monster-list-type')[0].textContent.includes('Unknown'),name);
+    list.children[0].toggle(true);
+    assert.equal(list.byClass('monster-score').length,6,name);
+    assert.ok(list.byClass('monster-stat-body')[0].textContent.includes('Statistics when created by'),name);
+  }
+});
+
 test('ability presentation calculates numeric scores and keeps modifier-only and variable sources truthful',()=>{
   const{views}=setup();assert.equal(views.ability(entry(),'str').text,'15 (+2)');assert.equal(views.ability(entry(),'dex').text,'10 (+0)');
   assert.equal(views.ability(entry({abilities:{str:'+4 modifier (score not recorded)'}}),'str').text,'— (+4)');

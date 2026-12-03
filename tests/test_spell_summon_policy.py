@@ -113,19 +113,20 @@ class PublishedSpellSummonTests(unittest.TestCase):
         self.assertIn('material', self.spells['Animate arcane golem']['details']['components'].lower())
         self.assertIn('increase all ability scores by 1', self.spells['Animate arcane golem']['details']['higher_levels'])
 
-    def test_prose_only_creatures_keep_exact_known_values_without_invented_scores(self):
+    def test_completed_creatures_keep_exact_fixed_printed_hp_and_ac(self):
         by_name = {row['name']: row for row in self.monsters.values()}
         for name, hp, ac in [('Minor wisp', '4', '20'), ('Servant wisp', '2', '10'),
                              ('Poisoned spiderling', '1', '13'), ('Animated item', '10', '18')]:
             with self.subTest(name=name):
                 details = by_name[name]['details']
                 self.assertEqual((details['hp'], details['ac']), (hp, ac))
-                self.assertNotIn('abilities', details)
-                self.assertNotIn('cr', details)
+                self.assertIn('abilities', details)
+                self.assertIn('cr', details)
+                self.assertEqual(details['ability_score_status'], 'reconstructed')
                 self.assertIn('statistics', details['source_original'])
         self.assertIn('cannot be blocked', by_name['Poisoned spiderling']['details']['actions'][0]['description'])
 
-    def test_partial_profile_summaries_use_the_editor_fields_without_reinterpreting_bonuses(self):
+    def test_summon_profiles_keep_printed_block_and_special_saves(self):
         by_name = {row['name']: row['details'] for row in self.monsters.values()}
         for name, pool, check in [('Lesser skeleton', 2, 4), ('Necrofungus undead', 2, 5),
                                   ('Shadow apparition', 3, 7), ('Dark spirit', 3, 6),

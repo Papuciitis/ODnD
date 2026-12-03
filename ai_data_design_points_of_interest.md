@@ -256,3 +256,13 @@ Entries still requiring a complete design decision:
 ## 2026-12-03 - New upstream Oath spell metadata
 
 - Stillness was added without a level in the level-2 Oath collection, but its higher-level rule says "per spell slot above 1st". Added the explicit level-2 metadata needed by the current source format, following its collection placement, and retained that upcast wording. The author should confirm whether the base level or the upcast reference is intended to change; no scaling ruling was made during delivery integration.
+
+
+## 2026-12-03 - Spell-creature completion questions
+
+- Animate item omits object movement, attack ability/damage and wand-charge handling. The Small tool,20ft movement and strike are labeled standalone-only. Actual spell-created items retain their own functions and the spell's rules.
+- Siege golem has a three-full-round casting field but one-full-round effect text, does not identify whose Arcana supplies Block, and leaves construct immunities undefined. Its piloted reference ram and referenceAC13/check+8 do not grant an actual animated engine a new attack or optional upgrade. Source text remains unchanged.
+- Conjure minor wisp omits Protect duration. Greater elemental omits regeneration timing, own-element healing calculation and attack details; standalone defaults are labeled, while all elemental selection/upgrades stay in the spell.
+- Necrofungus rolls an hourlyd6 without assigning its outcome a role. Keep its exact lifespan, Multi-form and conditional Anti-magic rules; the Small reference body does not replace corpse-size scaling.
+- Shadow apparition's Feed says expends duration; whether that means extending or consuming time remains unresolved. Haunt's Constitution-or-Wisdom choice and omitted power ranges/timing remain source questions. The original text and spell-duration modifiers are preserved.
+- Dark spirit and Bound wraith omit some ranges/DCs; Bound sunlight burning has no explicit damage amount. Standalone references supply labeled encounter parameters, including the existing Medium On-fire/Burning rule for the wraith. They do not rewrite the original summoned profile or settle omitted spell rulings.
