@@ -42,8 +42,6 @@ entries:
   higher_levels: For every level above 3rd, increase all ability scores by 1 and HP by 1d10.
   summon_links:
   - monster: animated golem
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M57
 - name: Arcane runes
   id: arcane_runes
@@ -146,8 +144,6 @@ entries:
     The undead warrior has 2 feats of the caster's choice.
   summon_links:
   - monster: undead warrior
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M63
 - name: disregardment
   id: arcane_disregardment
@@ -338,8 +334,6 @@ entries:
     Note: An elemental created in this manner must roll a d100 if they are not dispelled or destroyed for a full day. On a 100, they remain alive in the current realm/plane, but are no longer bound to the caster or their will. On all other rolls they destabilize. Survivor elementals tend to undergo some form of arcane devolution for the sake of stabilization (subject to the GM).
   summon_links:
   - monster: summoned arcane elemental
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M73
 - name: Waypoint
   id: arcane_waypoint
