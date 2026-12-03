@@ -20,6 +20,8 @@ The 55 recovered profiles use historical chat-search extracts rather than comple
 
 The 69 reviewed generic creature titles now live directly in their canonical family definitions. Original aliases and all combat mechanics remain in the same statblock's source notes; the [name mapping](generic-monster-names.md) remains reference material. New titles should identify species, role, distinctive anatomy or equipment.
 
+The December 3 elven source batch adds 67 profiles, including supporting mounts and growth creatures and the other supplied monsters. Ordinary elves use the setting's existing ancestry traits; named individuals become reusable creature roles. The [coverage and conversion guide](elven-creatures.md) lists the profiles, editable families and source mapping.
+
 ## Add and edit on the webpage
 
 The manual opens with **creature families**. Choose a family to open expandable statblocks, or **Browse all** for the complete list. Family, CR, type and text filters can be combined. Encounter **Theme / setting** is optional under **More filters**. Breadcrumbs and previous/next navigation follow the creature family, independently of themes.

@@ -634,3 +634,119 @@ entries:
   notes:
   - |-
     Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
+- name: Emberhorn Satyr
+  group: Corrupted horned fiends
+  reference: Elven resource batch / 2026-12-03 / Emberhorn Satyr
+  encounter_theme:
+  - Magic & artifice
+  - Wilderness
+  description: A horned pact-fiend wields heat through claw and gesture. Some were transformed horned elves; this
+    origin is optional and says nothing about ordinary satyrs or elven houses.
+  meta: Medium fiend, chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '4'
+  ac: '15'
+  hp: 78 (12d8 + 24)
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '15'
+    con: '14'
+    int: '12'
+    wis: '13'
+    cha: '15'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Common, Elvish, Infernal, Orcish
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Fiendish transformation
+    description: Its fixed AC, darkvision and fiery claws are individual fiend powers. It has no elf trait, Tracing
+      or racial rest-die pool.
+  actions:
+  - name: Multiattack
+    description: Make two attacks in any combination of Claw and Fire Bolt. Resolve each attack and Block separately.
+  - name: Claw
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 slashing
+      plus 1d6 fire damage.'
+  - name: Fire Bolt
+    description: 'Ranged attack: +4 to hit, range 100 ft., one target; Block DC 12. Unblocked strike: 2d12 fire
+      damage.'
+  - name: Ember Burst (1/day)
+    description: Choose a visible point within 100 ft. Each creature within 20 ft. makes a DC 12 Dexterity save,
+      taking 6d6 fire damage on failure or half on success. Requires a spoken invocation and free hand, no material
+      component. Cannot be Blocked. Ignites unattended flammable objects, not worn equipment or creatures automatically.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  skills: Stealth +4
+- name: Gloamknife Satyr
+  group: Corrupted horned fiends
+  reference: Elven resource batch / 2026-12-03 / Gloamknife Satyr
+  encounter_theme:
+  - Magic & artifice
+  - Wilderness
+  description: A transformed horned infiltrator shapes a dark blade and uses broken light to disappear. Its corruption
+    is an individual history, not a universal ancestral alignment.
+  meta: Medium fiend, chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '2'
+  ac: '15'
+  hp: 55 (10d8 + 10)
+  speed: 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '12'
+    dex: '17'
+    con: '13'
+    int: '11'
+    wis: '13'
+    cha: '14'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Common, Elvish, Infernal, Orcish
+  traits:
+  - name: Fiendish shadows
+    description: Fixed AC 15 and darkvision are individual fiend adaptations. The physical Short sword's attacks
+      are magical; it adds 1d4 necrotic damage only on an unblocked strike. No ordinary elf racial resources apply.
+  actions:
+  - name: Multiattack
+    description: Make two Gloam Blade attacks, choosing physical strikes or projections. Resolve each attack and
+      Block separately.
+  - name: Gloam Blade
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
+      plus 1d4 necrotic damage. Current Short sword: Balanced, Light, Swift; in two hands physical damage is 1d8
+      + 3 piercing instead. No shield is carried.'
+  - name: Gloam Projection
+    description: 'Ranged attack: +5 to hit, range 30 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
+      plus 1d4 necrotic damage. A creature-specific magical projection using Dexterity, not a thrown weapon; requires
+      wielding its Short sword.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: Short sword (trained, darkly enchanted); no armor or shield.
+  ability_score_status: sourced
+  saving_throws: Dex +5
+  skills: Perception +3, Stealth +7
+  bonus_actions:
+  - name: Shadow Stealth
+    description: Attempt Hide while in dim light or darkness, following ordinary cover/concealment requirements;
+      darkvision or other senses can still defeat concealment.
+  - name: Swift Short Sword
+    description: While wielding its Short sword in two hands, make one physical Gloam Blade attack. Shares its one
+      bonus action with Shadow Stealth.

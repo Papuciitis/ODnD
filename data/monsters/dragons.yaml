@@ -1425,3 +1425,73 @@ entries:
   - name: Wing Attack (2 actions)
     description: |-
       Each creature within 10 ft. makes a DC 22 Dexterity save. Failure: 15 (2d6 + 8) bludgeoning damage and Prone. The dragon may then fly up to half its flying speed. Saving-throw-only damage cannot be Blocked.
+- name: Celestial Storm Dragon
+  group: Celestial storm dragons
+  reference: Elven resource batch / 2026-12-03 / Celestial Storm Dragon
+  encounter_theme: Wilderness
+  description: An independent celestial dragon flows between cloud and flesh, carrying fire, lightning and sonic
+    force through its wake.
+  meta: Huge celestial dragon, chaotic good
+  size: Huge
+  type: celestial dragon
+  alignment: chaotic good
+  cr: '16'
+  ac: '20'
+  hp: 287 (23d12 + 138)
+  speed: 40 ft., climb 40 ft., fly 80 ft., swim 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '22'
+    int: '16'
+    wis: '18'
+    cha: '20'
+  proficiency_bonus: '+5'
+  senses: blindsight 30 ft., darkvision 120 ft., passive Perception 24
+  languages: Celestial, Common, Draconic
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Legendary Resistance (3/day)
+    description: When it fails a saving throw, it may choose to succeed instead; each choice expends one daily use.
+  - name: Divine Awareness
+    description: Knows when a deliberate spoken statement it hears is a lie. This does not read thoughts, reveal
+      the truth, defeat honest mistakes or identify unspoken omissions.
+  - name: Storm Form
+    description: Can enter and end movement in another creature's space while moving, but cannot pass through solid
+      objects. The first time per turn it enters a particular creature's space, that creature takes 1d8 fire, 1d8
+      lightning and 1d8 sonic damage and makes a DC 18 Strength save or falls Prone. A creature can suffer this
+      passage damage only once per turn; damage is automatic and cannot be Blocked. It cannot trigger reflection
+      or retaliation. A Prone creature can spend a bonus action to stand and end Prone.
+  actions:
+  - name: Multiattack
+    description: Make one Bite and two Claw attacks. Resolve each attack and Block separately.
+  - name: Bite
+    description: 'Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 2d10 + 5 piercing
+      plus 2d6 fire plus 2d6 lightning damage.'
+  - name: Claw
+    description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 + 5 slashing
+      damage.'
+  - name: Storm Breath (recharge 5–6)
+    description: 'Exhale a 90-ft. line 10 ft. wide. Each creature in it makes a DC 18 Dexterity save. Failure: 6d6
+      lightning, 6d6 sonic and 6d6 fire damage, and Deafened for 1 minute. Success: half damage and no Deafened.
+      A Deafened target repeats a DC 18 Constitution save at the end of each turn, ending it on success. After resolving
+      damage, each target maintaining concentration makes a DC 18 Constitution save with disadvantage; failure makes
+      it Confused until the end of its next turn, immediately ending concentration under the current condition.
+      Success avoids Confused. This creature-specific additional check does not duplicate any concentration check
+      already required for the same damage: use this check instead. Cannot be Blocked.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Wis +9, Cha +10
+  skills: Perception +14, Stealth +7
+  damage_immunities: fire, lightning, sonic
+  condition_immunities: Charmed, Afraid, Terrified

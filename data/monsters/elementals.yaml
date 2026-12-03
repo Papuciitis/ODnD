@@ -736,3 +736,81 @@ entries:
   block_rules: |-
     Rested Block equals the DEX modifier, minimum 0; natural armor grants no equipment Block or training. Temporary Block is spent first and does not stack. A successful Block negates Slam damage. Saving-throw-only damage and effects cannot be Blocked.
   ability_score_status: sourced
+- name: Storm Elemental
+  group: Tempest elementals
+  reference: Elven resource batch / 2026-12-03 / Storm Elemental
+  encounter_theme: Wilderness
+  description: A churning mass of wind, rain and lightning fills the spaces between its enemies. Its currents pull
+    prey inward before a sonic pulse throws them clear.
+  meta: Huge elemental, neutral
+  size: Huge
+  type: elemental
+  alignment: neutral
+  cr: '12'
+  ac: '16'
+  hp: 152 (16d12 + 48)
+  speed: 0 ft., swim 60 ft., fly 60 ft. (hover)
+  block: 5 / +5 check
+  abilities:
+    str: '18'
+    dex: '21'
+    con: '17'
+    int: '9'
+    wis: '10'
+    cha: '13'
+  proficiency_bonus: '+4'
+  senses: blindsight 120 ft., passive Perception 10
+  languages: Primordial
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Tempest Form
+    description: Can pass through openings at least 1 inch wide and enter or end movement in other creatures' spaces,
+      without passing through solid barriers. A creature takes 2d8 lightning damage when it first directly touches
+      the elemental, lands an unblocked metal-weapon melee strike against it, or first enters or ends its turn in
+      its space. Each creature can take this contact damage at most once per turn across all these triggers. A successfully
+      Blocked strike does not trigger it. Automatic contact damage cannot be Blocked and cannot trigger reflection
+      or retaliation.
+  - name: Grounding
+    description: Halve lightning damage this elemental deals to earth elementals and to creatures fully buried or
+      burrowing in earth. Apply this reduction once; it is not resistance.
+  - name: Tempest Attacks
+    description: Its natural attacks are magical and use Dexterity +5, included in their printed numbers.
+  actions:
+  - name: Multiattack
+    description: Make two attacks chosen from Shock and Slam. Resolve each attack and Block separately.
+  - name: Shock
+    description: 'Melee attack: +9 to hit, reach 0 ft. (a target sharing its space), one target; Block DC 17. Unblocked
+      strike: 5d8 lightning damage. Has advantage against a target wearing metal armor.'
+  - name: Slam
+    description: 'Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 2d8 + 5 bludgeoning
+      plus 1d8 lightning plus 1d8 sonic damage.'
+  - name: Arc Lightning (recharge 5–6)
+    description: Choose one visible creature or object within 120 ft. and up to three different visible creatures
+      or objects within 30 ft. of the first, with a clear path between targets. Each makes a DC 16 Dexterity save,
+      taking 8d6 lightning damage on failure or half on success. A target is affected once. Cannot be Blocked.
+  - name: Sonic Pulse
+    description: 'Each other creature sharing its space makes a DC 16 Constitution save. Failure: 2d8 + 5 bludgeoning
+      plus 3d8 sonic damage, Prone, and pushed up to 30 ft. in one chosen direction. Success: no effect. Unsecured
+      unattended objects in its space are pushed the same direction. Forced movement stops at obstacles and occupied
+      spaces. Cannot be Blocked. A Prone creature can spend a bonus action to stand and end Prone.'
+  - name: Vortex (recharge 5–6)
+    description: 'Each other creature within 60 ft. makes a DC 16 Strength save. Failure: 5d8 + 5 bludgeoning damage,
+      Prone, and pulled up to 60 ft. toward the center of the elemental''s space. Success: no effect. Unsecured
+      unattended objects in range are pulled similarly. Movement stops before obstacles or occupied spaces other
+      than the elemental''s own space. Cannot be Blocked. A Prone creature can spend a bonus action to stand and
+      end Prone.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +9, Con +7
+  damage_resistances: fire, acid; bludgeoning, piercing and slashing from nonmagical attacks
+  damage_immunities: cold, lightning, poison, sonic
+  condition_immunities: Exhausted, Grappled, Paralyzed, Poisoned, Prone, Snared, Pinned, Incapacitated

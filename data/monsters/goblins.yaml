@@ -389,3 +389,80 @@ entries:
   - name: Lunging Bite
     description: |-
       After it makes an unblocked Bonesword strike, makes one Voracious Bite against the same target. This is its only bonus action and cannot trigger itself.
+- name: Goblin Tyrant
+  group: Goblin commanders
+  reference: Elven resource batch / 2026-12-03 / Goblin Tyrant
+  encounter_theme:
+  - Settlements & roads
+  - Wilderness
+  description: A powerful goblin ruler bullies followers into fighting and interposing themselves. Its bodyguard
+    tactics need actual willing allies, rather than producing free defenders.
+  meta: Medium humanoid (goblin), neutral evil
+  size: Medium
+  type: humanoid (goblin)
+  alignment: neutral evil
+  cr: '5'
+  ac: '16'
+  hp: 78 (12d8 + 24)
+  speed: 30 ft.
+  block: 3 / +8 check
+  abilities:
+    str: '17'
+    dex: '14'
+    con: '15'
+    int: '12'
+    wis: '9'
+    cha: '14'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 9
+  languages: Common, Goblin
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Legendary action budget
+    description: 2 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
+      end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
+  - name: Breastplate training
+    description: Uses the listed armor benefits. Its printed AC 16 is a fixed monster defense; Protection adds to
+      Block checks, not AC.
+  actions:
+  - name: Multiattack
+    description: Make three Scimitar attacks, or throw two available javelins. Resolve each attack and Block separately.
+  - name: Scimitar
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 slashing
+      damage. Balanced; if wielded in two hands instead deals 2d4 + 3 slashing. No shield is carried.'
+  - name: javelin
+    description: 'Ranged attack: +6 to hit, range 30/60 ft., one target; Block DC 14. Unblocked strike: 1d4 + 3
+      piercing damage. Thrown, Balanced; the same attack can be made in melee with 5-ft. reach. Each thrown attack
+      expends one of its six carried javelins until recovered.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked. Maximum 3 = Dexterity +2 and Metal breastplate Block 1; trained armor permits Strength +3,
+    PB +3 and Protection +2 for the printed +8 check. No shield.
+  equipment: Metal breastplate (trained; Block 1, Protection 2); Scimitar; six javelins; no shield.
+  ability_score_status: sourced
+  saving_throws: Con +5
+  skills: Intimidation +5, Persuasion +5
+  condition_immunities: Afraid, Terrified
+  bonus_actions:
+  - name: Nimble Escape
+    description: Take Disengage or attempt Hide using normal concealment requirements.
+  reactions:
+  - name: Redirect Attack
+    description: When a visible attack targets the tyrant before its roll, choose a willing non-Incapacitated goblin
+      ally within 5 ft. Both spend their reactions and swap positions into spaces each can legally occupy. The ally
+      becomes the target only if still within the attack's reach/range and line of effect. Resolve the original
+      attack once against the ally's AC and Block; otherwise no swap or reaction expenditure occurs. Cannot redirect
+      an already-redirected attack or an area effect.
+  legendary_actions:
+  - name: Slash (1 action)
+    description: Make one Scimitar attack.
+  - name: Command (1 action)
+    description: One willing goblin ally it can see within 30 ft. that can hear it may spend its reaction to make
+      one normal attack or move up to 15 ft. without opportunity attacks. It cannot receive this command without
+      a reaction; the command grants no Multiattack, spell, summoning or extra reaction.

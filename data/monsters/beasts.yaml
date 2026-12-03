@@ -1077,3 +1077,57 @@ entries:
   encounter_theme:
   - Wilderness
   - Dungeons & lairs
+- name: Giant Riding Owl
+  group: Trained woodland mounts
+  reference: Elven resource batch / 2026-12-03 / Giant Riding Owl
+  encounter_theme: Wilderness
+  description: A large owl trained to carry a willing Medium or smaller rider. A bond is a relationship with a real
+    creature, not a summoning ability.
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '1'
+  ac: '12'
+  hp: '38'
+  speed: 10 ft., fly 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '15'
+    con: '14'
+    int: '8'
+    wis: '15'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: darkvision 120 ft., passive Perception 16
+  languages: understands simple commands in Common and Elvish; cannot speak
+  traits:
+  - name: Keen Hearing and Sight
+    description: Has advantage on Perception checks relying on hearing or sight.
+  - name: Flyby
+    description: Its flight does not provoke opportunity attacks when it flies out of a creature's reach. This does
+      not protect its rider from separately triggered attacks.
+  - name: Willing Riding Mount
+    description: Can carry one Medium or smaller rider and equipment within its normal carrying capacity (240 lb.);
+      heavier loads prevent flight. Mounting requires its consent or appropriate handling, not mere ownership of
+      this profile. A bonded owl is not automatically summoned, replaced or resurrected.
+  - name: Mount Turn
+    description: When independent, it has its own initiative and acts normally. When trained and willingly ridden,
+      choose before its turn to act immediately after its rider on the same initiative. It has its own movement,
+      action, bonus action and reaction. The rider may direct its movement verbally; one rider bonus action commands
+      one Talons action that turn. Without that command it takes Dodge or, if needed to reach safety, Dash or Disengage,
+      and cannot attack. One command grants no extra action. A rider cannot command more than one controlled companion
+      with that bonus action unless an explicit feature says so.
+  actions:
+  - name: Talons
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 slashing
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: Fitted riding harness, if trained; no armor or shield.
+  ability_score_status: reconstructed
+  skills: Perception +6, Stealth +4
