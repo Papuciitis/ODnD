@@ -26,9 +26,7 @@ function setup() {
 }
 
 function catalog() {
-  const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-  const section=manifest.sections.find(section=>section.key==='magic-items');
-  return JSON.parse(fs.readFileSync(path.join(root,'site',section.url),'utf8')).entries;
+  return require('./helpers/catalog.cjs')().find(section=>section.key==='magic-items').entries;
 }
 
 const rulesText=host=>host.byClass('rule-copy').map(node=>node.textContent).join('');
@@ -43,6 +41,17 @@ test('every catalog item retains every rule character and original order in its 
       assert.equal(rulesText(host),original,entry.name);
       assert.equal(JSON.stringify(entry),before,entry.name+' source was mutated');
     }
+  }
+});
+
+test('organized-notes items render complete rule sentences rather than source wrapping fragments',()=>{
+  const {render}=setup();
+  const entries=catalog().filter(entry=>entry.details?.source_ref?.startsWith('DnD_Notes_Organized.xlsx / '));
+  assert.ok(entries.some(entry=>entry.name==="Warden's Breastplate"));
+  for(const entry of entries) {
+    const paragraphs=render(entry.details.desc,entry).byClass('rule-copy').map(node=>node.textContent.trim()).filter(Boolean);
+    assert.ok(paragraphs.length,entry.name);
+    for(const paragraph of paragraphs)assert.match(paragraph,/[.!?]["'’”)]?$/,entry.name+': '+paragraph);
   }
 });
 

@@ -1,5 +1,19 @@
 # Patch notes
 
+## 2026-12-03 - Complete paragraphs in recent compendium entries
+
+- Repaired soft line wrapping in 27 recent magic-item descriptions, including Warden's Breastplate, so sentences render as complete paragraphs. Item wording, statistics, intended paragraph breaks and source evidence remain unchanged.
+- Applied the same formatting correction to 24 feat entries. Lists, option headings and statblock lines remain separate. Added rendered-item and feat-reader regression checks and documented how to write paragraph breaks.
+- Validation: fresh build, all 909 JavaScript tests and 23 focused source tests pass. Item rules, mechanics and intended paragraph boundaries match their pre-formatting values.
+
+## 2026-12-03 - Clean feat data and fresh character creation
+
+- Consolidated all 156 feats into alphabetical `data/feats.yaml`. Root bonuses, choices and repeat fields replace feat automation wrappers; local upgrade rules/bonuses and numeric ranges remove repeated author bookkeeping.
+- Updated fresh character creation to consume the compiled current definitions directly. Removed feat prose fallback, duplicate prerequisite handling, the retired requirement alias and unused feat-benefit storage/cache handling. No old-sheet migration, alias registry or compatibility backend was added.
+- Applied four missing printed benefits: Power source's two maximum rest dice, Small infiltrator's Stealth bonus, Child of Og's Intimidation/Block bonuses and Wildspeech's acquisition-time training/Wisdom tier. Existing unresolved ancestry and rule questions remain for the author.
+- Independent verification covers all 156 feats across 2,496 fresh contexts and 11,479 choice branches, plus focused chronological creation/removal checks. Unrelated rules and configuration remain unchanged.
+- Validation: build, all 502 Python tests and 909 JavaScript tests pass. Complete review found no Critical or Important issues.
+
 ## 2026-12-03 - Readable creature YAML
 
 - Simplified all 330 creatures in their 40 existing families. Source history lives in a linked archive, generated creature IDs leave the authoring files, and long rules use literal prose. Editable creature YAML shrinks from 46,755 to 18,700 lines.

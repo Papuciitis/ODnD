@@ -326,9 +326,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
                         from monster_provenance import prepare as prepare_monster
                         prepare_monster(entry)
                     if section == "feats" and isinstance(details, dict):
-                        for field in ("requirements", "requires"):
-                            if field in details:
-                                validate_requirements(details[field], tradition_ids(), f"{name}.{field}")
+                        if 'requirements' in details:
+                            validate_requirements(details['requirements'], tradition_ids(), f'{name}.requirements')
                     sections[section]["entries"].append(entry)
             for document in collection_documents(data):
                 if document["section"] == "monsters" and "monster_overrides" in document:

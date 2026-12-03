@@ -20,6 +20,8 @@ Spells use the existing tradition and level collections under `data/spells/` and
 
 Use the existing entry's `description`, `effect`, or `sections` for the actual game rule. Costs, exceptions, GM decisions and examples belong there. A rule is useful even when the character client does not execute it.
 
+Keep each prose paragraph on one physical line inside literal (`|-`) blocks. The compendium renders newlines as paragraph breaks, so wrapping a sentence across source lines splits it on the page. Keep deliberate list entries, option headings and statblock fields on their own lines.
+
 Do not rewrite a tabletop rule merely to fit an automatic calculation. Open-ended exceptions can use notes and player decisions.
 
 ## Put simple numbers with the item

@@ -68,7 +68,7 @@ class ReadableHexGrantTests(unittest.TestCase):
     def test_unregistered_source_and_renamed_labels_do_not_change_grant_identity(self):
         grants = readable_grants()
         grants["tiers"]["minor"]["options"][0]["name"] = "Memories of the two little curses"
-        document = {"section": "feats", "entries": [{"name": "Unregistered gift", "description": "The original printed rule.", "automation": {"hex_grants": grants}}]}
+        document = {"section": "feats", "entries": [{"name": "Unregistered gift", "description": "The original printed rule.", "hex_grants": grants}]}
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "unregistered.yaml"
             source.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")

@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),built=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
 const present=choice=>({choice,minimumSelected:1}),ready=()=>({all:[present('sacrificed-cantrip'),present('sacrificed-upgrades')]}),upgrade=id=>({choice:'mana-upgrades',includes:id});
-function refusalRule(){return {repeatLimit:1,choices:[
+function refusalRule(){return {repeatLimit:1,abilityIncrease:false,choices:[
   {key:'sacrificed-cantrip',label:'Sacrificed cantrip',type:'spell',count:1,level:0,traditions:['arcane','occult'],knownOnly:true},
   {key:'sacrificed-upgrades',label:'Historical upgrade count',type:'select',count:1,options:Array.from({length:21},(_,n)=>({id:String(n),name:String(n)}))},
   {key:'mana-upgrades',label:'Sacrifice upgrades',type:'select',countFrom:{choice:'sacrificed-upgrades',offset:1,minimum:1,maximum:4},options:['ally-save','defensive-rest','saves','spell-sacrifice'].map(id=>({id,name:id}))},
@@ -20,7 +20,7 @@ function setup(actual=false){
   const spells=catalog.find(section=>section.key==='spells').entries,cantrip=spells.find(entry=>entry.name==='ward'),giftCantrip=spells.find(entry=>entry.name==='arcane inscription'),first=spells.find(entry=>entry.group==='Arcane spells'&&String(entry.details.lvl)==='1'),unknown=spells.find(entry=>entry.group==='Arcane spells'&&String(entry.details.lvl)==='1'&&entry!==first);
   const main=actual?plain(catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Mana-refusal')):{name:'Unregistered sacrifice',group:'Fixtures',entryId:'fixture-sacrifice',details:{description:'Fixture sacrifice'},automation:refusalRule()};
   if(actual)assert.ok(main.automation,'Mana-refusal must declare all sacrifice controls');
-  const gift={name:'Unregistered gift',group:'Fixtures',entryId:'fixture-gift',details:{description:'Fixture gift'},automation:{choices:[{key:'learn',label:'Granted cantrip',type:'spell',count:1,level:0,traditions:['arcane'],grantSpell:{ability:'int',resource:'free'}}]}};
+  const gift={name:'Unregistered gift',group:'Fixtures',entryId:'fixture-gift',details:{description:'Fixture gift'},automation:{repeatLimit:1,abilityIncrease:false,choices:[{key:'learn',label:'Granted cantrip',type:'spell',count:1,level:0,traditions:['arcane'],grantSpell:{ability:'int',resource:'free'}}]}};
   const cls=plain(built.classes.find(owner=>owner.name==='Wizard'));cls.features=[{id:'fixture-feats',name:'Fixture feats',level:1,grantsFeat:2,details:'',choices:[]}];cls.archetypeLevels=[];
   const metadata={classes:[cls],races:[],archetypes:[],spellProgressions:plain(built.spellProgressions.filter(profile=>[cantrip.entryId,giftCantrip.entryId].includes(profile.entryId)))};
   const data=[{key:'spells',entries:[cantrip,giftCantrip,first,unknown]},{key:'feats',entries:[main,gift]}],State=context.CharacterState,engine=context.CharacterRules.create(metadata,data),c=engine.enable(State.normalizeCharacter({level:3,abilities:{con:11,int:16}}));c.build.classId=cls.id;

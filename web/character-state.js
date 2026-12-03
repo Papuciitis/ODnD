@@ -223,9 +223,6 @@
       });
       build.featChoices=record(build.featChoices,'Feat choices');
       for(const id of Object.keys(build.featChoices)){build.featChoices[id]=record(build.featChoices[id],'Feat decisions');for(const key of Object.keys(build.featChoices[id]))build.featChoices[id][key]=array(build.featChoices[id][key],'Feat decision values').map(value=>text(value,'Feat decision'));}
-      build.featBenefits=record(build.featBenefits,'Feat benefits');
-      const benefitKeys=['','spell','occult-slot','death-bonus','rest-die','learning-sacrifice','cantrip-sacrifice','defensive-rest','spell-sacrifice'];
-      for(const id of Object.keys(build.featBenefits))build.featBenefits[id]=array(build.featBenefits[id],'Feat benefit choices').map(value=>{if(!benefitKeys.includes(value))throw new Error('Unknown feat benefit.');return value;});
       for (const key of Object.keys(build.choices)) build.choices[key] = array(build.choices[key], key).map(value => text(value, key));
       build.abilityChoices = record(build.abilityChoices, "Ability choices");
       for (const key of Object.keys(build.abilityChoices)) {

@@ -15,7 +15,7 @@
       enabled: build.enabled, classId: build.classId, raceId: build.raceId,
       archetypes: build.archetypes, classOrder:build.classOrder,classArchetypes:build.classArchetypes,classSkills:build.classSkills,classTools:build.classTools, choices: build.choices, abilityChoices: build.abilityChoices,
       adjustments: build.adjustments, baseRestDice: build.health?.baseRestDice,
-      backgroundId:build.backgroundId,featBenefits:build.featBenefits,featChoices:build.featChoices,qualifications:build.qualifications,restMode:build.health?.restMode,restAdjustment:build.health?.restAdjustment,
+      backgroundId:build.backgroundId,featChoices:build.featChoices,qualifications:build.qualifications,restMode:build.health?.restMode,restAdjustment:build.health?.restAdjustment,
       spells: character.spells, training:character.training, conditions:character.conditions,
       casting: {enabled: ledger.enabled ?? !(character.spellSlots?.length || character.customResources?.length), maxSlotLevel: ledger.maxSlotLevel, maxLearnLevel:ledger.maxLearnLevel,classId:ledger.classId},
       proficiency: character.combat?.proficiencyOverride, restMaximum: character.restDice?.max});

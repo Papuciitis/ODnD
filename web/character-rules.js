@@ -590,8 +590,8 @@
         let facts=makeFacts();
         const candidates=group.options,evaluate=option=>{
           const tier=globalThis.CharacterFeats?.tierRequirements(option,taken.get(option.id) || 0,trainingContext),entry=tier?{...option,details:{...option.details,requirements:[...globalThis.CharacterPrerequisites.requirements(option),tier]}}:option;
-          const legacy=facts?globalThis.CharacterPrerequisites.evaluate(entry,facts):{eligible:false,requirements:[],unmet:['Prerequisite rules are unavailable.'],unresolved:[]},declared=facts&&globalThis.CharacterAutomation?.prerequisites(entry,facts);
-          return {...option,eligibility:declared?{eligible:legacy.eligible&&declared.eligible,requirements:[...legacy.requirements,...declared.requirements],unmet:[...legacy.unmet,...declared.unmet],unresolved:legacy.unresolved}:legacy};
+          const eligibility=facts?globalThis.CharacterPrerequisites.evaluate(entry,facts):{eligible:false,requirements:[],unmet:['Prerequisite rules are unavailable.'],unresolved:[]};
+          return {...option,eligibility};
         };
         group.unavailableSelected=[];
         for(const [slot,id] of group.selectedSlots.entries()) {

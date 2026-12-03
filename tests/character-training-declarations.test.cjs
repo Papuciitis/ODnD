@@ -4,18 +4,19 @@ const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')
 const identity=name=>JSON.stringify(['feats','Training fixtures',name]);
 const skill=(key,label,extra={})=>({key,label,type:'skill',count:1,rankAtLeast:1,...extra});
 function expertiseRule(extreme=false){return {
+  repeatLimit:1,abilityIncrease:extreme,
   choices:[...(extreme?[{key:'ability',label:'Ability',type:'ability',count:1},skill('lose-skill','Lose training')]:[]),
     skill('expertise','Expertise',{excludeChoices:extreme?['lose-skill']:[],satisfiedBy:['expert-tool']}),
     {key:'expert-tool',label:'Tool expertise',type:'text',count:1,optional:true}],
   effects:[...(extreme?[{target:'abilities',choice:'ability',amount:1},{target:'removedSkills',choice:'lose-skill'}]:[]),
     {target:'skills',choice:'expertise',amount:2},...(!extreme?[{target:'skillBonuses',choice:'expertise',amount:1}]:[]),
     {target:'proficiencies.tools',choice:'expert-tool',suffix:' (expertise)'}]};}
-function weaponRule(){return {choices:[{key:'ability',label:'Physical ability',type:'ability',abilities:['str','dex','con'],count:1},{key:'weapon-groups',label:'Two groups',type:'weapon-group',count:2}],effects:[{target:'abilities',choice:'ability',amount:1},{target:'weaponGroups',choice:'weapon-groups'}]};}
+function weaponRule(){return {repeatLimit:1,abilityIncrease:true,choices:[{key:'ability',label:'Physical ability',type:'ability',abilities:['str','dex','con'],count:1},{key:'weapon-groups',label:'Two groups',type:'weapon-group',count:2}],effects:[{target:'abilities',choice:'ability',amount:1},{target:'weaponGroups',choice:'weapon-groups'}]};}
 function setup({rules=[['Unregistered expert',expertiseRule()]],grants=null,level=3,skills={Arcana:1,Nature:1}}={}){
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});
   for(const name of ['character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);
   const allItems=catalog.find(section=>section.key==='items').entries,items=[allItems.find(entry=>entry.name==='Dagger'),allItems.find(entry=>entry.details?.damage&&entry.details.type==='martial')];
-  const entries=rules.map(([name,automation,requirements='none'])=>({name,group:'Training fixtures',details:{description:'Fixture rules',requirements},automation}));
+  const entries=rules.map(([name,automation,requirements='none'])=>({name,group:'Training fixtures',details:{description:'Fixture rules',requirements},automation:{repeatLimit:1,abilityIncrease:false,...automation}}));
   const features=(grants || [{id:'grant',level:1,count:entries.length,names:entries.map(entry=>entry.name)}]).map(grant=>({id:grant.id,name:'Fixture grants',level:grant.level,details:'',choices:[],grantsFeat:grant.count}));
   const metadata={races:[],classes:[{id:'class',name:'Unregistered class',hitDie:'d8',saves:[],proficiencies:{},castingAbilities:[],archetypeLevels:[],features}],archetypes:[]};
   const data=[{key:'items',entries:items},{key:'feats',entries}],State=context.CharacterState,engine=context.CharacterRules.create(metadata,data),c=engine.enable(State.normalizeCharacter({level,training:{skills}}));c.build.classId='class';

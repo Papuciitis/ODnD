@@ -23,6 +23,16 @@ test('ordinary armor numbers remain visible together with its basic stats',async
   assert.equal(h.document.getElementById('chapter-picker'),null);
 });
 
+test('Small infiltrator keeps its secret-door sentence continuous in the reader',async()=>{
+  const feat=require('./helpers/catalog.cjs')().find(section=>section.key==='feats').entries.find(entry=>entry.name==='Small infiltrator');
+  assert.ok(feat);
+  const h=boot({feats:[feat]});
+  await h.route('#'+new URLSearchParams({section:'feats',entryId:feat.entryId}));
+  const paragraphs=h.reader.querySelectorAll('.rule-paragraph').map(node=>node.textContent);
+  assert.ok(paragraphs.some(text=>text.includes('open and detect ducts, small passages, and small secret doors.')));
+  assert.ok(paragraphs.some(text=>text==='You gain 5 ft of climb speed.'));
+});
+
 function boot(data = {classes: classData}, initial = '', options = {}) {
   let document;
   const downloads=[],objectUrls=new Map();

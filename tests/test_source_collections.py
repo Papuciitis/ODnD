@@ -161,13 +161,13 @@ class SourceCollectionTests(unittest.TestCase):
                 self.assertTrue(all(not entries for entries in self.catalog().values()))
 
     def test_requirement_declarations_are_validated_in_their_arbitrary_source(self):
-        for field in ('requirements', 'requires'):
+        for field, error in (('requirements', 'tradition'), ('requires', 'retired feat fields requires')):
             with self.subTest(field=field):
                 self.write('future/benefits.yml', {'section': 'feats', 'entries': [{
                     'name': 'Local qualification', field: [{'text': 'Original eligibility wording.',
                         'casting': {'kind': 'spell', 'traditions': ['unconfigured']}}],
                 }]})
-                with self.assertRaisesRegex(ValueError, 'future/benefits.yml:.*Local qualification.*tradition'):
+                with self.assertRaisesRegex(ValueError, 'future/benefits.yml:.*Local qualification.*' + error):
                     self.catalog()
 
 

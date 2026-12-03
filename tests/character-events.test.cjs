@@ -93,20 +93,20 @@ function contextualSheet(contextRules,character={}){
 test('sheet rule views and builder review display original requirement text without typed evaluator fields',()=>{
  storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
  const fixtureCatalog=JSON.parse(JSON.stringify(catalog)),feat=fixtureCatalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Arcane ritual circle'),literal='ability to cast arcane or occult spells';
- const single={name:'Renamed single-root reader fixture',entryId:'reader-single',group:'Reader fixtures',source:'reader.yaml',details:{requires:{text:'Original single-root requirement.',casting:{kind:'spell',traditions:['arcane']}},description:'Fixture rules.'}};fixtureCatalog.find(section=>section.key==='feats').entries.push(single);
+ const single={name:'Renamed single-root reader fixture',entryId:'reader-single',group:'Reader fixtures',source:'reader.yaml',details:{requirements:{text:'Original single-root requirement.',casting:{kind:'spell',traditions:['arcane']}},description:'Fixture rules.'},automation:{repeatLimit:1,abilityIncrease:false}};fixtureCatalog.find(section=>section.key==='feats').entries.push(single);
  const State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixtureCatalog);let c=rules.enable(State.normalizeCharacter({id:'requirements-reader',level:1}));c.build.classId=metadata.classes.find(cls=>cls.name==='Sorcerer').id;c.build.raceId=metadata.races.find(race=>race.name==='Human').id;
  const group=rules.derive(c).choices.find(group=>group.kind==='feat');c.build.choices[group.id]=[feat.entryId];c.features=[{id:'manual-reader',entryId:single.entryId,name:single.name}];storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
  const h=boot({catalog:fixtureCatalog,metadata}),card=h.q('#pane-features').querySelectorAll('.list-card').find(node=>node.querySelector('summary')?.textContent.includes(feat.name));assert.ok(card);assert.equal(card.textContent.split(literal).length-1,1);assert.doesNotMatch(card.textContent,/Traditions|Kind|Casting|Text/);
- h.q('[data-tab="features"]').click();h.action('read-rule','[data-entry-id="reader-single"]').click();assert.equal(h.q('#dialog-body').textContent.split(single.details.requires.text).length-1,1);assert.doesNotMatch(h.q('#dialog-body').textContent,/Traditions|Kind|Casting|Text/);h.action('close-dialog').click();
+ h.q('[data-tab="features"]').click();h.action('read-rule','[data-entry-id="reader-single"]').click();assert.equal(h.q('#dialog-body').textContent.split(single.details.requirements.text).length-1,1);assert.doesNotMatch(h.q('#dialog-body').textContent,/Traditions|Kind|Casting|Text/);h.action('close-dialog').click();
  h.action('builder').click();h.q('[data-builder-step="Review"]').click();assert.equal(h.q('#dialog-body').textContent.split(literal).length-1,1);assert.doesNotMatch(h.q('#dialog-body').textContent,/Traditions|Kind|Casting|Text/);
 });
 
-function actionSheet({match={field:'roll.kind',equals:'skill'},contextRules=[],choices=[],featBenefits={},character={}}={}){
+function actionSheet({match={field:'roll.kind',equals:'skill'},contextRules=[],choices=[],character={}}={}){
  storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
  const cls=metadata.classes.find(item=>item.name==='Fighter');
  cls.features.push({id:'fixture-paid-feature',entryId:'fixture-entry',name:'Unregistered focus',level:1,details:'Fixture focus rules.',choices:[]});
  metadata.automation.sources['fixture-paid-feature']={contextRules,choices,resources:[{key:'focus',label:'Focus charges',maximum:2,restoreOn:['long']}],actions:[{key:'boost',label:'Focused effort',costs:[{resource:{kind:'declared',key:'focus'},amount:1},{resource:{kind:'restDice'},amount:1}],roll:{match,effects:{rollDice:[{count:1,sides:6}]}}}]};
- const c=seed.context.CharacterState.normalizeCharacter({id:'paid-ui',level:4,restDice:{current:3,max:4},...character,build:{enabled:true,classId:cls.id,featBenefits,...character.build}});
+ const c=seed.context.CharacterState.normalizeCharacter({id:'paid-ui',level:4,restDice:{current:3,max:4},...character,build:{enabled:true,classId:cls.id,...character.build}});
  storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
  return boot({metadata,crypto:{randomUUID:()=>crypto.randomUUID(),getRandomValues:array=>{array.fill(0);return array;}}});
 }

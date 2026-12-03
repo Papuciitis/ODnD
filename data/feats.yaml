@@ -73,8 +73,7 @@ entries:
           traditions: [arcane, occult]
     description: |-
       You may spend 10 minutes to form an arcane circle using chalk, salt, or fine sand, allowing you to cast a spell without paying its cost.
-      The spell must not directly deal damage to other creatures, must be below the maximum level of spell you can cast, and must not involve
-      material components worth more than 1 gold.
+      The spell must not directly deal damage to other creatures, must be below the maximum level of spell you can cast, and must not involve material components worth more than 1 gold.
 
       When doing so, you must make a DC 13 + spell lvl + casting lvl arcana check. On a failure, the spell fizzles.
   - name: Armor proficiency
@@ -142,8 +141,7 @@ entries:
       If you are a half-elf, gain proficiency with arcana, light blades and martial light bows.
       If you are a half-orc, gain proficiency with religion, martial axes and medium martial blades.
 
-      Gain a 1d8 ancestor die. You may add the dice to a d20 or damage roll you are proficient with,
-      but doing so reduces its size by 1 die size category. (1d8 > 1d6 > 1d4 > 1d3 > 1d2 > 1 > 0)
+      Gain a 1d8 ancestor die. You may add the dice to a d20 or damage roll you are proficient with, but doing so reduces its size by 1 die size category. (1d8 > 1d6 > 1d4 > 1d3 > 1d2 > 1 > 0)
 
       The ancestor die is restored by 2d4 size categories every long rest, up to a max of 1d8.
   - name: Bloody talons
@@ -217,6 +215,9 @@ entries:
     description: |-
       Gain a +2 bonus to intimidation checks, block checks, and checks made to rally, inspire, or command troops.
       Reduce the unwieldy property of weapons you wield by 1 (removes unwieldy, and treats "unwieldy+" as "unwieldy", etc.)
+    bonuses:
+      skillBonuses: {Intimidation: 2}
+      blockCheck: 2
   - name: Combat dice
     requirements: [proficiency with a martial weapon group, 12 dexterity, 12 strength]
     description: |-
@@ -285,8 +286,7 @@ entries:
   - name: Dragons breath mastery
     requirements: [draconid]
     description: |-
-      Your dragon's breath ability has its range increased by 5 ft, its damage increased by 1d6, its DC increased by 1,
-      and the recharge dice reduced by 1 size category (1d8 -> 1d6  -> 1d4 -> 1d3)
+      Your dragon's breath ability has its range increased by 5 ft, its damage increased by 1d6, its DC increased by 1, and the recharge dice reduced by 1 size category (1d8 -> 1d6  -> 1d4 -> 1d3)
   - name: Dual wielding
     requirements: [13/15/17 dexterity]
     description: |-
@@ -336,9 +336,7 @@ entries:
     description: |-
       When crafting items, you may increase one property (one value in its properties or effect) by 1.
 
-      When enchanting a weapon, you may improve one maneuver on the weapon (improve "attack-" to "attack",
-      "block+" to "block"(regular) to "block-", removing "unwieldy" or "inaccurate", or reducing "unwieldy+"
-      and "very inaccurate" to their weaker counterparts.)
+      When enchanting a weapon, you may improve one maneuver on the weapon (improve "attack-" to "attack", "block+" to "block"(regular) to "block-", removing "unwieldy" or "inaccurate", or reducing "unwieldy+" and "very inaccurate" to their weaker counterparts.)
   - name: Dwarven veteran
     requirements: [dwarf]
     description: |-
@@ -929,8 +927,7 @@ entries:
     description: |-
       You gain 1 temporary rest dice whenever you rest, which is lost upon exiting a rest.
 
-      If you start combat and are first in initiative, your excitement is so great that you restore 1 rest die, heal 1 failed death save,
-      and restore 1 damage to fatigue.
+      If you start combat and are first in initiative, your excitement is so great that you restore 1 rest die, heal 1 failed death save, and restore 1 damage to fatigue.
   - name: Great determination
     requirements: [human, lvl 3]
     description: |-
@@ -981,9 +978,7 @@ entries:
   - name: Grimness
     requirements: ['barbarian, rogue, or occultist']
     description: |-
-      When applying extra damage to a weapon attack in the form of extra die (ex: 2d6 sneak attack, +1d6 battle die to damage,
-      +2d6 damage to a weapon attack) you may spend a rest die to roll it and add it to the damage dealt. You can only do so once
-      per turn.
+      When applying extra damage to a weapon attack in the form of extra die (ex: 2d6 sneak attack, +1d6 battle die to damage, +2d6 damage to a weapon attack) you may spend a rest die to roll it and add it to the damage dealt. You can only do so once per turn.
 
       Choose one extra upgrade from the list below:
         * +1 to deception, intimidation, and disguise checks.
@@ -1025,8 +1020,7 @@ entries:
   - name: Grudgebearer
     requirements: [goblin or dwarf]
     description: |-
-      You can hold one very strong grudge at a time against a creature that outperforms, humiliates, or harms you,
-      gaining a +1d4 bonus to checks, saves, and attacks made against it, to destroy its creations, or to trick it.
+      You can hold one very strong grudge at a time against a creature that outperforms, humiliates, or harms you, gaining a +1d4 bonus to checks, saves, and attacks made against it, to destroy its creations, or to trick it.
       A grudge lasts until a new one is made, and only one such grudge per rest can be made.
     choices:
       - key: grudge
@@ -1103,16 +1097,14 @@ entries:
     requirements:
       - apprentice alchemist, brewers apprentice, hermit, physician, or woodsman background, or ranger or alchemist
     description: |-
-      During a rest, if in a location where you can gather herbs, and if in possession of a set of herbalists, alchemists, or brewers tools,
-      you may spend 1 rest die and make a nature check. Per 4 points above 13 in the result, you can create 1 herbal potion.
+      During a rest, if in a location where you can gather herbs, and if in possession of a set of herbalists, alchemists, or brewers tools, you may spend 1 rest die and make a nature check. Per 4 points above 13 in the result, you can create 1 herbal potion.
 
       Pick an herbology potion recipe upgrade from the list below when picking the feat:
       * herbal healing potion - When consumed, heal 1d4 HP and gain regeneration 1 for 3 rounds.
       * herbal endurance potion - When consumed, gain resistance to cold and hot environments, and environmental effects and saves for 1 hour.
       * herbal antidote potion - When consumed, remake saves vs ongoing mundane diseases and poisons, and gain a +1d3 bonus to those saves.
       Reduce duration of ongoing poisons by 2d6 rounds.
-      * herbal vigor potion - When consumed, reduce duration of ongoing shocked, dazed, disoriented, sickened, poisoned, weakened, confused
-      and hobbled conditions by 1d4 rounds.
+      * herbal vigor potion - When consumed, reduce duration of ongoing shocked, dazed, disoriented, sickened, poisoned, weakened, confused and hobbled conditions by 1d4 rounds.
     choices:
       - key: upgrade
         label: Choose an upgrade
@@ -1269,8 +1261,7 @@ entries:
           traditions: []
       - lvl 4
     description: |-
-      Learn a lvl 1, lvl 2, and lvl 3 occult spell. You may spend 1d4 HP, 1 rest die, or 1 point of damage to fatigue per spell level
-      to cast them. Use your highest attribute as the casting modifier.
+      Learn a lvl 1, lvl 2, and lvl 3 occult spell. You may spend 1d4 HP, 1 rest die, or 1 point of damage to fatigue per spell level to cast them. Use your highest attribute as the casting modifier.
 
       Also, upgrade the cantrip upgraded by your tiefling trait an additional time.
     choices:
@@ -1394,8 +1385,7 @@ entries:
         psion, sorcerers child, or warlock devotee background
       - wisdom 13
     description: |-
-      Learn a mystic cantrip. Learn either a mystic, occult, or arcane spell. It must be either
-      lvl 1 or of a level you could cast. You can use wisdom as the casting modifier.
+      Learn a mystic cantrip. Learn either a mystic, occult, or arcane spell. It must be either lvl 1 or of a level you could cast. You can use wisdom as the casting modifier.
 
       Pick a method in which it can be cast:
         spend 1 rest die per lvl of the spell.
@@ -1765,9 +1755,7 @@ entries:
   - name: Moment of glory
     requirements: ['barbarian, fighter, or ranger']
     description: |-
-      You may spend 2 rest dice as a free action to gain 1d3+1 rounds of glory, allowing you to ignore
-      fear effects, stuns, and being winded or exhausted. After the effect ends, for each
-      turn the effect lasted, you gain 1 fatigue.
+      You may spend 2 rest dice as a free action to gain 1d3+1 rounds of glory, allowing you to ignore fear effects, stuns, and being winded or exhausted. After the effect ends, for each turn the effect lasted, you gain 1 fatigue.
   - name: Moon-blood
     requirements: [shadowling]
     description: |-
@@ -1877,9 +1865,7 @@ entries:
   - name: More upgrades
     requirements: [At least 10 in all ability scores.]
     description: |-
-      Choose two different feats, cantrips, class features, background or race abilities that allow you to choose permanent upgrades from a list
-      (when it says "choose an upgrade from the list below..." or simply "choose one" but not when it calls them "abilities") and choose an additional
-      upgrade from those lists.
+      Choose two different feats, cantrips, class features, background or race abilities that allow you to choose permanent upgrades from a list (when it says "choose an upgrade from the list below..." or simply "choose one" but not when it calls them "abilities") and choose an additional upgrade from those lists.
 
       This only applies to "upgrades", not abilities or other features.
       This cannot result in granting additional feats.
@@ -1905,24 +1891,21 @@ entries:
           - id: troglodyte
             name: Troglodyte
             rules: |-
-              Gain a -2 penalty to intelligence. Your unarmed and bite attacks deal an extra 1d4 slashing damage. You gain
-              +60 ft of darkvision.
+              Gain a -2 penalty to intelligence. Your unarmed and bite attacks deal an extra 1d4 slashing damage. You gain +60 ft of darkvision.
             bonuses:
               abilities:
                 int: -2
           - id: drakeling
             name: Drakeling
             rules: |-
-              Gain a -2 penalty to wisdom. Gain the "fire breath" draconid racial ability, but reduce its range to
-              "5 ft per 2 constitution bonus" and its chance dice to 1d4.
+              Gain a -2 penalty to wisdom. Gain the "fire breath" draconid racial ability, but reduce its range to "5 ft per 2 constitution bonus" and its chance dice to 1d4.
             bonuses:
               abilities:
                 wis: -2
           - id: cavebold
             name: Cavebold
             rules: |-
-              Gain a -2 penalty to charisma. Gain rough fur covering (resistance to cold, bleed, and fire damage) and
-              echosight at a range of 100 ft.
+              Gain a -2 penalty to charisma. Gain rough fur covering (resistance to cold, bleed, and fire damage) and echosight at a range of 100 ft.
             bonuses:
               abilities:
                 cha: -2
@@ -1930,8 +1913,7 @@ entries:
           - id: rokold
             name: Rokold
             rules: |-
-              Gain a -2 penalty to constitution. You may spend 2 rest dice to attempt to stun a target within 20 ft by looking
-              in their eyes, requiring a wisdom save vs a DC of 8 + your insight bonus. On a failure, they are stunned for 1d3 rounds.
+              Gain a -2 penalty to constitution. You may spend 2 rest dice to attempt to stun a target within 20 ft by looking in their eyes, requiring a wisdom save vs a DC of 8 + your insight bonus. On a failure, they are stunned for 1d3 rounds.
             bonuses:
               abilities:
                 con: -2
@@ -1947,13 +1929,11 @@ entries:
           - id: kobolid
             name: Kobolid
             rules: |-
-              Gain small wings, barring you from wearing heavy or non-specialized armor, and granting you a glide speed of 40 ft,
-              and reducing fall damage by 3d6.
+              Gain small wings, barring you from wearing heavy or non-specialized armor, and granting you a glide speed of 40 ft, and reducing fall damage by 3d6.
           - id: kobolisk
             name: Kobolisk
             rules: |-
-              Gain a -5 ft penalty to movement speed. Gain resistance to acid and slashing damage, and adding 1d3 poison damage
-              to unarmed and bite attacks. You may spend 2 rest dice during a rest to produce 4 vials worth of basic poison.
+              Gain a -5 ft penalty to movement speed. Gain resistance to acid and slashing damage, and adding 1d3 poison damage to unarmed and bite attacks. You may spend 2 rest dice during a rest to produce 4 vials worth of basic poison.
             bonuses:
               speed: -5
               resistances: [acid, slashing]
@@ -1962,9 +1942,7 @@ entries:
       - confirm: Ability to cast necromancy spells
       - lvl 5
     description: |-
-      You may spend 10 minutes to create a necromantic circle around a creature, made from bone dust, blood, or iron filings. When doing so, the caster must make
-      a DC 14 + spell lvl arcana check, allowing you to cast a necromancy spell without paying its cost (rest dice, spell slots, etc.) and incinerating the circle
-      on a success.
+      You may spend 10 minutes to create a necromantic circle around a creature, made from bone dust, blood, or iron filings. When doing so, the caster must make a DC 14 + spell lvl arcana check, allowing you to cast a necromancy spell without paying its cost (rest dice, spell slots, etc.) and incinerating the circle on a success.
 
       On a failure, you roll 1d4 to determine the outcome:
       * 1 - spell fizzles, circle destroyed.
@@ -2106,8 +2084,7 @@ entries:
     requirements:
       - shadowling or has the arcane experiment, mutant, sorcerers child, or test subject background.
     description: |-
-      Your blood is rare. Creatures that can consume it heal 1 extra HP, and spell components and magical effects that have
-      an HP cost have it reduced by 3 (min 1.)
+      Your blood is rare. Creatures that can consume it heal 1 extra HP, and spell components and magical effects that have an HP cost have it reduced by 3 (min 1.)
 
       +1 constitution.
     bonuses:
@@ -2214,8 +2191,7 @@ entries:
         components: verbal, somatic, focus (talisman, sacred symbol, or ring.)
         target: self
         duration: 2 rounds.
-        effect: grant the next skill check you make within 2 rounds to have a +1d3 bonus, or modify the next cantrip you cast
-        within the next 2 rounds by granting it a +1d3 bonus to a property of choice.
+        effect: grant the next skill check you make within 2 rounds to have a +1d3 bonus, or modify the next cantrip you cast within the next 2 rounds by granting it a +1d3 bonus to a property of choice.
         (5 ft of range per bonus, duration, damage, number of creatures affected, etc. Subject to GM.)
     bonuses:
       abilities:
@@ -2241,9 +2217,9 @@ entries:
 
       Choose one additional upgrade from the list:
         Arcane engine - May sacrifice a scroll, regaining 1 rest die per 2 lvls of the scroll (rounded up.)
-        Give power - May spend 2 rest dice as an action to restore one charge to a wand or similar item
-        which has charges.
+        Give power - May spend 2 rest dice as an action to restore one charge to a wand or similar item which has charges.
         Polarity - When taking more than 20 lightning damage, restore 1 rest die.
+    bonuses: {restDice: 2}
     choices:
       - key: upgrade
         label: Choose an upgrade
@@ -2260,11 +2236,9 @@ entries:
     description: |-
       You have a natural bond to the primordial world. You gain a 1d12 primordial die.
 
-      A primordial die can be rolled and its bonus applied to handle animal, nature, and arcana checks, increasing the
-      result by the rolled amount, but also reducing the size of the primordial dice by 2 die size categories.
+      A primordial die can be rolled and its bonus applied to handle animal, nature, and arcana checks, increasing the result by the rolled amount, but also reducing the size of the primordial dice by 2 die size categories.
 
-      A primordial die may also be applied to the damage of enchanted or magical weapons you wield,
-      but this reduces its size by 1 size category, and it's not multiplied on a critical hit.
+      A primordial die may also be applied to the damage of enchanted or magical weapons you wield, but this reduces its size by 1 size category, and it's not multiplied on a critical hit.
 
       The primordial die is restored by 1d3 size categories every long rest (max 1d12)
       (1d12 > 1d10 > 1d8 > 1d6 > 1d4 > 1d3 > 1d2 > 1 > 0)
@@ -2440,18 +2414,14 @@ entries:
 
       Gain one of the following upgrades:
 
-      * Rite spell - Learn a lvl 2 oath spell. You can cast it by spending 2 rest dice. The spell uses wisdom as the casting modifier
-        and has a 1d3 HP material component.
+      * Rite spell - Learn a lvl 2 oath spell. You can cast it by spending 2 rest dice. The spell uses wisdom as the casting modifier and has a 1d3 HP material component.
 
-      * Rite slot - You regain a rite slot every rest, which can be used in place of other spell slots (if applicable) and is treated as
-        a lvl 3 spell slot. It is treated as a lvl 4 spell slot if used for an oath spell.
+      * Rite slot - You regain a rite slot every rest, which can be used in place of other spell slots (if applicable) and is treated as a lvl 3 spell slot. It is treated as a lvl 4 spell slot if used for an oath spell.
         It can be spent to grant a character within 20 ft a +1d8 bonus to a save as a reaction.
 
       * Minor rites - Learn 2 oath or mystic cantrips. They use wisdom as the casting modifier. They cannot be upgraded.
 
-      * Rite dice - You regain a 1d6 rite die. You may spend it during a rest, rolling it and granting it as a temporary bonus to a
-        skill you are proficient with, or to modify a spell you know and increase one of its property or effect values by the result
-        (if range or area, 5 ft per bonus.) The bonus lasts for 1 day.
+      * Rite dice - You regain a 1d6 rite die. You may spend it during a rest, rolling it and granting it as a temporary bonus to a skill you are proficient with, or to modify a spell you know and increase one of its property or effect values by the result (if range or area, 5 ft per bonus.) The bonus lasts for 1 day.
     bonuses:
       hpFlat: -1
     choices:
@@ -2498,8 +2468,7 @@ entries:
           traditions: [oath, occult]
       - lvl 5
     description: |-
-      You may spend 10 minutes creating a runed circle from salt/silver dust/bone dust/blood, allowing a DC 14 + spell level religion check, allowing the casting of an
-      oath or occult spell without paying its cost (rest dice or spell slots.) The spell is cast at its lowest possible level.
+      You may spend 10 minutes creating a runed circle from salt/silver dust/bone dust/blood, allowing a DC 14 + spell level religion check, allowing the casting of an oath or occult spell without paying its cost (rest dice or spell slots.) The spell is cast at its lowest possible level.
 
       It cannot be a spell that creates undead or conjures creatures, or an evocation spell.
   - name: Scavenger
@@ -2554,12 +2523,9 @@ entries:
 
       * reconstitution - Gain a +1 bonus to a physical attribute and a -1 penalty to another physical attribute. May not reduce an attribute below 7.
 
-      * weapon-integration - Sacrifice a melee weapon, applying one of its maneuvers to your unarmed attacks. Up to two such maneuvers may be stored
-        in your unarmed attacks at a time. You may swap old ones out for new ones, but doing so requires new weapons.
+      * weapon-integration - Sacrifice a melee weapon, applying one of its maneuvers to your unarmed attacks. Up to two such maneuvers may be stored in your unarmed attacks at a time. You may swap old ones out for new ones, but doing so requires new weapons.
 
-      * crossbow-integration - Sacrifice a crossbow or launcher weapon, storing it in your wrist slot (bracer, arm-band) and either granting it or
-        increasing its ammo capacity by 4. You may spend a bonus action to fire the weapon, or an action to use one of the weapon's maneuvers. It must
-        otherwise still be reloaded as normal, but you gain advantage on any "bolt DC" related checks (strength checks needed to reload the weapon.)
+      * crossbow-integration - Sacrifice a crossbow or launcher weapon, storing it in your wrist slot (bracer, arm-band) and either granting it or increasing its ammo capacity by 4. You may spend a bonus action to fire the weapon, or an action to use one of the weapon's maneuvers. It must otherwise still be reloaded as normal, but you gain advantage on any "bolt DC" related checks (strength checks needed to reload the weapon.)
         The stored weapon applies 1 bulk if it is not light.
   - name: Shield proficiency
     requirements: [none]
@@ -2659,8 +2625,7 @@ entries:
   - name: Small infiltrator
     requirements: ['dwarf, gnome, goblin, or kobold']
     description: |-
-      You gain a +3 bonus to stealth. You gain a +3 bonus to checks made to open and detect ducts,
-      small passages, and small secret doors.
+      You gain a +3 bonus to stealth. You gain a +3 bonus to checks made to open and detect ducts, small passages, and small secret doors.
 
       You gain 5 ft of climb speed.
 
@@ -2668,6 +2633,7 @@ entries:
     bonuses:
       abilities:
         dex: 1
+      skillBonuses: {Stealth: 3}
   - name: Sprint
     requirements: [16 dexterity, 10 constitution]
     description: |-
@@ -2705,8 +2671,7 @@ entries:
       - 15 intelligence
       - confirm: ability to summon or conjure creatures
     description: |-
-      When you summon, conjure, or materialize a creature by magical means, you may spend 1 rest die to
-      increase its HP by 1/2, and may grant it a +1 bonus to AC and all its ability scores.
+      When you summon, conjure, or materialize a creature by magical means, you may spend 1 rest die to increase its HP by 1/2, and may grant it a +1 bonus to AC and all its ability scores.
   - name: Swift
     requirements: [12 dexterity]
     description: |-
@@ -3015,8 +2980,7 @@ entries:
     description: |-
       Per enemy slain, gain 1 temporary health at the start of your next rest, which lasts until rest.
 
-      Either gain proficiency with a weapon and shield group of choice,
-      or gain a +1 bonus to strength.
+      Either gain proficiency with a weapon and shield group of choice, or gain a +1 bonus to strength.
     choices:
       - key: warpath-mode
         label: Benefit
@@ -3113,6 +3077,17 @@ entries:
       You can speak with elementals and beasts.
       Gain a +1 bonus to checks made to interact with magical plants and fungi.
     ability_increase: true
+    effects:
+      - add: {skills: {Animal Handling: 1}}
+        when:
+          not: {skill: Animal Handling, rank: 1}
+      - add: {skills: {Animal Handling: 2}}
+        when:
+          all:
+            - {skill: Animal Handling, rank: 1}
+            - not: {skill: Animal Handling, rank: 2}
+      - add: {abilities: {wis: 1}}
+        when: {skill: Animal Handling, rank: 2}
   - name: Will to power
     requirements: [16 intelligence, 16 wisdom]
     description: |-

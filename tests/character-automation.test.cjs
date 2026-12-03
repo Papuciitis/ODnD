@@ -6,7 +6,7 @@ const pick=(key='paths',count=1)=>({key,label:'Choose a path',type:'select',coun
 function setup({feats=[],background=null,features=[],archetypes=[],level=3,sources={}}={}){
  const context=vm.createContext({crypto:require('node:crypto').webcrypto});
  for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules','character-builder'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);
- const entries=feats.map(([name,automation])=>({name,group:'Test fixtures',details:{description:'Test rules'},automation}));
+ const entries=feats.map(([name,automation,requirements=[]])=>({name,group:'Test fixtures',details:{description:'Test rules',requirements},automation:{repeatLimit:1,abilityIncrease:false,...automation}}));
  const data=[...catalog.filter(section=>!['feats','backgrounds'].includes(section.key)),{key:'feats',entries},{key:'backgrounds',entries:background?[{name:background[0],group:'Test fixtures',details:{description:'Test background'},automation:background[1]}]:[]}];
  const metadata={races:[],classes:[{id:'test-class',name:'Test class',hitDie:'d8',description:'Test class',saves:[],proficiencies:{},castingAbilities:[],archetypeLevels:[2],features:[{id:'test-feats',name:'Test feat grants',level:1,grantsFeat:entries.length,choices:[],details:''},...features]}],archetypes,automation:{version:1,sources}};
  const State=context.CharacterState,rules=context.CharacterRules.create(metadata,data),c=rules.enable(State.normalizeCharacter({level,restDice:{current:level,max:level}}));c.build.classId='test-class';
@@ -83,7 +83,7 @@ test('repeating an upgrade adds independent followups and preserves the survivin
 });
 
 test('new structured prerequisites filter feat choices at the level of the grant',()=>{
- const h=setup({feats:[['Unregistered restricted craft',{prerequisites:{all:[{class:'Test class',level:2},{ability:'wis',minimum:13}]},choices:[],effects:[{add:{hpFlat:2}}]}]]});
+ const h=setup({feats:[['Unregistered restricted craft',{choices:[],effects:[{add:{hpFlat:2}}]},{text:'Test class 2 and Wisdom 13',all:['Test class 2','Wisdom 13']}]]});
  // Its only feat grant was received at level 1, so current level 3 cannot qualify it.
  let d=h.rules.derive(h.c);assert.equal(d.features.some(feature=>feature.name==='Unregistered restricted craft'),false);
  h.metadata.classes[0].features[0].level=2;h.c.abilities.wis=13;d=h.rules.derive(h.c);assert.equal(d.features.some(feature=>feature.name==='Unregistered restricted craft'),true);assert.equal(d.effects.hpFlat,2);
@@ -96,7 +96,7 @@ test('new constant proficiencies are granted and removed without parsing their p
 });
 
 test('multiple copies of a repeatable feat from one grant retain separate answers and tier requirements',()=>{
- const rule={repeatLimit:3,repeatRequirements:['Wisdom 10','Wisdom 12','Wisdom 14'],choices:[{key:'ability',label:'Ability',type:'ability',abilities:['str','dex'],count:1}],effects:[{target:'abilities',choice:'ability',amount:1}]};
+ const rule={repeatLimit:3,abilityIncrease:true,repeatRequirements:['Wisdom 10','Wisdom 12','Wisdom 14'],choices:[{key:'ability',label:'Ability',type:'ability',abilities:['str','dex'],count:1}],effects:[{target:'abilities',choice:'ability',amount:1}]};
  const h=setup({feats:[['Unregistered repeatable craft',rule],['Unused fixture A',{choices:[]}],['Unused fixture B',{choices:[]}]]});h.c.abilities.wis=12;
  let d=h.rules.derive(h.c),group=d.choices.find(group=>group.kind==='feat'),id=identity('feats','Unregistered repeatable craft');h.c.build.choices[group.id]=[id,id,id];d=h.rules.derive(h.c);const copies=d.features.filter(source=>source.name==='Unregistered repeatable craft');assert.equal(copies.length,2);assert.equal(new Set(copies.map(source=>source.id)).size,2);assert.match(d.choices.find(item=>item.id===group.id).options.find(item=>item.id===id).unavailableReason,/Wisdom 14/);
  h.decide(copies[0],'ability','str');h.decide(copies[1],'ability','dex');d=h.rules.derive(h.c);assert.equal(d.abilities.str,h.c.abilities.str+1);assert.equal(d.abilities.dex,h.c.abilities.dex+1);
@@ -111,8 +111,8 @@ test('feat grants nested beyond eight levels resolve without increasing the lega
  h.c.build.backgroundId='';d=h.rules.derive(h.c);assert.equal(d.features.filter(source=>source.parent==='Feat').length,0);assert.equal(d.restMaximum,3);
 });
 
-test('ability boosts in a new upgrade list participate in no-ability-increase feat restrictions',()=>{
- const h=setup();assert.equal(h.context.CharacterFeats.grantsAbility({name:'Unknown feat',automation:{choices:[{options:[{effects:{abilities:{wis:1}}}]}]}}),true);assert.equal(h.context.CharacterFeats.grantsAbility({name:'Unknown feat',automation:{choices:[{options:[{effects:{abilities:{wis:-1}}}]}]}}),false);
+test('compiled ability-increase flags control feat restrictions independently of prose',()=>{
+ const h=setup();assert.equal(h.context.CharacterFeats.grantsAbility({name:'Unknown feat',details:{description:'No ability bonus is printed here.'},automation:{repeatLimit:1,abilityIncrease:true}}),true);assert.equal(h.context.CharacterFeats.grantsAbility({name:'Unknown feat',details:{description:'Increase an ability score by 1.'},automation:{repeatLimit:1,abilityIncrease:false}}),false);
 });
 
 test('optional manual records stay source-owned through builder editing and backups without projecting effects',()=>{

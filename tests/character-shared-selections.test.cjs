@@ -9,7 +9,7 @@ function setup(choice={},rules={}){
   {id:'ordinary',name:'Ordinary technique'},{id:'extra',name:'Additional technique'},
   {id:'repeat',name:'Repeatable technique',repeatLimit:2},{id:'advanced',name:'Advanced technique',requires:['ordinary']},
   {id:'feat-grant',name:'Ancestor gift',grantsFeat:1}]};
- const definition={choices:[{key:'selection',label:'Additional technique',type:'core-option',count:1,groups:[group],availability:'owned',excludeOwned:true,...choice}],grants:[{from:'selection',count:1,select:true}],...rules};
+ const definition={repeatLimit:1,abilityIncrease:false,choices:[{key:'selection',label:'Additional technique',type:'core-option',count:1,groups:[group],availability:'owned',excludeOwned:true,...choice}],grants:[{from:'selection',count:1,select:true}],...rules};
  const source={id:'granting-source',name:'Unregistered grant',parent:'Feat',entryId:'granting-entry',automation:definition};
  const c={level:3,build:{featChoices:{}},conditions:[],spells:[],features:[],combat:{spellAbility:'wis'}};
  const ctx={c,d:{abilities:{wis:16,str:10},skillRanks:{},features:[],choices:[{...group,id:'core-list',baseCount:1,count:1,selectedSlots:['ordinary'],selected:['ordinary']}],classProgressions:[]},metadata:{automation:{sources:{}}},catalog:[],spells:[],ownedSources:[source],selectedSources:[]};
@@ -245,15 +245,16 @@ test('a renamed inline allowance reaches the native list and the same borrowed f
  const script=`
 import json
 from character_automation import apply, attach
+from feat_source import normalize as normalize_feat
 
 foreign = ["classes", "Base class", "Renamed host"]
 source = {"feature": "Renamed entry", "group": "Preparations"}
 target = {"feature": "Renamed follow-up", "group": "Finishing choices"}
 borrow = {"name": "Borrowing feat", "source": "fixture", "group": "Fixtures", "details": {
     "requirements": "None", "description": "Fixture",
-    "automation": {"choices": [{"key": "pick", "label": "Pick", "type": "core-option",
+    "choices": [{"key": "pick", "label": "Pick", "type": "core-option",
         "availability": "catalog", "query": [{"entry": foreign, **source}]}],
-        "grants": [{"from": "pick", "select": True}]}}}
+    "grants": [{"from": "pick", "select": True}]}}
 host = {"name": foreign[2], "group": foreign[1], "source": "fixture", "details": {
     "automation_rules": [{**source, "option": "Retitled option", "mechanics": {
         "baseGrants": [{"target": target, "count": 2}]}}]}}
@@ -271,6 +272,7 @@ metadata = {"classes": [{"id": "borrower", "name": "Borrowing class", "hitDie": 
                 {"id": "retained", "name": "Retained choice"}]}]}]}], "archetypes": [], "races": []}
 metadata["classes"][0]["entryId"] = '["classes","Base class","Borrowing class"]'
 sections[1]["entries"].append({"name": "Borrowing class", "source": "fixture", "group": "Base class", "details": {}})
+normalize_feat(borrow)
 attach({section["key"]: section for section in sections})
 apply(metadata, sections)
 print(json.dumps([metadata, sections]))
