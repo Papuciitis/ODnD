@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Blood Boar
   group: Chronica · Enemies/forest/day
+  reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28875
   encounter_theme: Wilderness
-  id: chronica-28875
   meta: Large beast
   ac: '14'
   hp: '107'
@@ -18,99 +17,14 @@ entries:
     cha: '5'
   traits:
   - name: Berserk
-    description: >-
-      At the start of its turn the boar can gain advantage on all melee weapon attack rolls during that turn
-      but attack rolls against it have advantage until the start of its next turn.
+    description: |-
+      At the start of its turn the boar can gain advantage on all melee weapon attack rolls during that turn but attack rolls against it have advantage until the start of its next turn.
   - name: Charge
-    description: >-
-      If the boar moves at least 20 feet straight toward a target and then lands an unblocked strike against
-      it with a tusk attack on the same turn the target takes an extra 7 (2d6) slashing damage. If the target
-      is a creature it must succeed on a DC 14 Strength saving throw or be knocked prone.
+    description: |-
+      If the boar moves at least 20 feet straight toward a target and then lands an unblocked strike against it with a tusk attack on the same turn the target takes an extra 7 (2d6) slashing damage. If the target is a creature it must succeed on a DC 14 Strength saving throw or be knocked prone.
   actions:
   - name: Tusks
-    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 2d8+4 + 2d6 slashing
-      + acid.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28875
-  original_5e:
-    description: ''
-    notes: |-
-      Senses passive Perception 9
-      Languages —
-      Challenge 4 (1,100 XP)
-    stats:
-      '98563':
-      - '107'
-      '98557':
-      - '+4'
-      '98558':
-      - '+0'
-      '98559':
-      - '+3'
-      '98560':
-      - '-4'
-      '98561':
-      - '-1'
-      '98562':
-      - '-3'
-      '98564':
-      - '14'
-      '98565':
-      - '40'
-      '98596': []
-      '98595': []
-      '98590':
-      - Tusks
-      - '+6'
-      - 5 ft
-      - 2d8+4 + 2d6
-      - slashing + acid
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Berserk
-      - >-
-        At the start of its turn the boar can gain advantage on all melee weapon attack rolls during that
-        turn but attack rolls against it have advantage until the start of its next turn.
-      '98650':
-      - Charge
-      - >-
-        If the boar moves at least 20 feet straight toward a target and then hits it with a tusk attack on
-        the same turn the target takes an extra 7 (2d6) slashing damage. If the target is a creature it must
-        succeed on a DC 14 Strength saving throw or be knocked prone.
-      '98583':
-      - 1600 pounds
-      '98582':
-      - 6 feet 5 inches
-      '98589':
-      - ''
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98645':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 2d8+4 + 2d6 slashing + acid.'
   additional_rules: |-
     Senses passive Perception 9
     Languages —
@@ -121,36 +35,15 @@ entries:
   weight: 1600 pounds
   cr: '4'
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Blood Boar
-    source: https://www.dandwiki.com/wiki/Blood_Boar_(5e_Creature)
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    archive: https://a.osmarks.net/content/dandwiki_en_all_maxi_2021-03/A/Blood_Boar_(5e_Creature)
-    matching_evidence: >-
-      All six modifiers, AC14, 40ft speed, Berserk/Charge and acid Tusks match. Donor HP68 differs from campaign107;
-      preserve campaignHP.
-    original_modifiers:
-      str: '+4'
-      dex: '+0'
-      con: '+3'
-      int: '-4'
-      wis: '-1'
-      cha: '-3'
   block: 0 pool / +0 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Large
   type: beast
-
 - name: Boar
   group: Chronica · Enemies/forest/day
+  reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28876
   encounter_theme: Wilderness
-  id: chronica-28876
   meta: Medium beast
   ac: '11'
   hp: '18'
@@ -164,98 +57,14 @@ entries:
     cha: '5'
   traits:
   - name: Charge
-    description: >-
-      If the boar moves at least 20 ft. straight toward a target and then lands an unblocked strike against
-      it with a tusk attack on the same turn the target takes an extra 3 (1d6) slashing damage. If the target
-      is a creature it must succeed on a DC 11 Strength saving throw or be knocked prone.
+    description: |-
+      If the boar moves at least 20 ft. straight toward a target and then lands an unblocked strike against it with a tusk attack on the same turn the target takes an extra 3 (1d6) slashing damage. If the target is a creature it must succeed on a DC 11 Strength saving throw or be knocked prone.
   - name: Relentless
-    description: >-
-      (Recharges after a Short or Long Rest): If the boar takes 7 damage or less that would reduce it to 0
-      Hit Points it is reduced to 1 hit point instead.
+    description: |-
+      (Recharges after a Short or Long Rest): If the boar takes 7 damage or less that would reduce it to 0 Hit Points it is reduced to 1 hit point instead.
   actions:
   - name: Tusk
     description: 'Attack +3 to hit; Block DC 11. Reach/range: 5 ft. Unblocked strike: 1d6+1 Slashing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28876
-  original_5e:
-    description: ''
-    notes: |-
-      Senses Passive Perception 9
-      Languages --
-      Challenge 1/4 (50 XP)
-    stats:
-      '98583':
-      - 285 pounds
-      '98582':
-      - 3 feet
-      '98589':
-      - ''
-      '98588':
-      - ''
-      '98557':
-      - '+1'
-      '98558':
-      - '+0'
-      '98559':
-      - '+1'
-      '98560':
-      - '-4'
-      '98561':
-      - '-1'
-      '98562':
-      - '-3'
-      '98563':
-      - '18'
-      '98564':
-      - '11'
-      '98565':
-      - 40 ft
-      '98596': []
-      '98595': []
-      '98590':
-      - Tusk
-      - '+3'
-      - 5 ft
-      - 1d6+1
-      - Slashing
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Charge
-      - >-
-        If the boar moves at least 20 ft. straight toward a target and then hits it with a tusk attack on
-        the same turn the target takes an extra 3 (1d6) slashing damage. If the target is a creature it must
-        succeed on a DC 11 Strength saving throw or be knocked prone.
-      '98650':
-      - Relentless
-      - >-
-        (Recharges after a Short or Long Rest): If the boar takes 7 damage or less that would reduce it to
-        0 Hit Points it is reduced to 1 hit point instead.
-      '98587':
-      - ''
-      '98645':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
   additional_rules: |-
     Senses Passive Perception 9
     Languages --
@@ -266,32 +75,15 @@ entries:
   weight: 285 pounds
   cr: 1/4
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Boar
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-b
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+1'
-      dex: '+0'
-      con: '+1'
-      int: '-4'
-      wis: '-1'
-      cha: '-3'
   block: 0 pool / +0 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: beast
-
 - name: Dire Boar
   group: Chronica · Enemies/forest/day
+  reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28877
   encounter_theme: Wilderness
-  id: chronica-28877
   meta: Large Beast
   ac: '12'
   hp: '65'
@@ -305,98 +97,14 @@ entries:
     cha: '5'
   traits:
   - name: Charge
-    description: >-
-      If the boar moves at least 20 ft. straight toward a target and then lands an unblocked strike against
-      it with a tusk attack on the same turn the target takes an extra 7 (2d6) slashing damage. If the target
-      is a creature it must succeed on a DC 13 Strength saving throw or be knocked prone.
+    description: |-
+      If the boar moves at least 20 ft. straight toward a target and then lands an unblocked strike against it with a tusk attack on the same turn the target takes an extra 7 (2d6) slashing damage. If the target is a creature it must succeed on a DC 13 Strength saving throw or be knocked prone.
   - name: Relentless
-    description: >-
-      (Recharges after a Short or Long Rest). If the boar takes 10 damage or less that would reduce it to
-      0 hit points it is reduced to 1 hit point instead.
+    description: |-
+      (Recharges after a Short or Long Rest). If the boar takes 10 damage or less that would reduce it to 0 hit points it is reduced to 1 hit point instead.
   actions:
   - name: Tusk
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 2d6+3 Slashing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28877
-  original_5e:
-    description: ''
-    notes: |-
-      Senses Passive Perception 8
-      Languages --
-      Challenge 2 (450 XP)
-    stats:
-      '98557':
-      - '+3'
-      '98558':
-      - '+0'
-      '98596': []
-      '98595': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98559':
-      - '+3'
-      '98560':
-      - '-4'
-      '98561':
-      - '-2'
-      '98562':
-      - '-3'
-      '98563':
-      - '65'
-      '98564':
-      - '12'
-      '98565':
-      - '40'
-      '98583':
-      - 1200 pounds
-      '98582':
-      - 6 feet
-      '98590':
-      - Tusk
-      - '+5'
-      - 5 ft
-      - 2d6+3
-      - Slashing
-      '98589':
-      - ''
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98645':
-      - ''
-      '98651':
-      - Charge
-      - >-
-        If the boar moves at least 20 ft. straight toward a target and then hits it with a tusk attack on
-        the same turn the target takes an extra 7 (2d6) slashing damage. If the target is a creature it must
-        succeed on a DC 13 Strength saving throw or be knocked prone.
-      '98650':
-      - Relentless
-      - >-
-        (Recharges after a Short or Long Rest). If the boar takes 10 damage or less that would reduce it to
-        0 hit points it is reduced to 1 hit point instead.
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
   additional_rules: |-
     Senses Passive Perception 8
     Languages --
@@ -407,32 +115,15 @@ entries:
   weight: 1200 pounds
   cr: '2'
   ability_score_status: sourced
-  source_ability_scores:
-    method: compatible_donor
-    profile: Dire Boar
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+3'
-      dex: '+0'
-      con: '+3'
-      int: '-4'
-      wis: '-2'
-      cha: '-3'
   block: 0 pool / +0 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Large
   type: beast
-
 - name: Golden Sow
   group: Recovered farm fauna
+  reference: GPT discussion / 2023-06-15 / Golden Sow; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Wilderness
-  id: recovered-golden-sow
   meta: Medium beast, unaligned
   size: Medium
   type: beast
@@ -457,70 +148,8 @@ entries:
     description: Advantage on smell-based Wisdom (Perception) checks to find truffles.
   actions:
   - name: Tusk
-    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 2d4 + 1
-      slashing damage.'
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 2d4 + 1 slashing
+      damage.'
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Golden Sow
-    date: '2023-06-15'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Golden Sow
-    date: '2023-06-15'
-    recorded_statistics:
-      ac: '10'
-      hp: 11 (2d8 + 2)
-      speed: 30 ft.
-      scores:
-      - '13'
-      - '8'
-      - '12'
-      - '4'
-      - '9'
-      - '5'
-      cr: 1/4
-      attack:
-      - Tusk
-      - '3'
-      - 2d4 + 1 slashing damage
-    recovered_summary: Domestic farm-animal designs. Emerald Twilight-Hen is a year-round egg layer, not a
-      ritual creature.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2023-06-15 / Golden Sow; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - beast type and unaligned disposition
-    - current Block and complete attack format
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded farm-animal numbers are retained; omitted type/alignment use the fitting beast/unaligned baseline.
-    These are low-threat fauna rather than combat-trained NPCs.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.

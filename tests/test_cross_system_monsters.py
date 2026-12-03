@@ -30,11 +30,11 @@ class CrossSystemMonsterTests(unittest.TestCase):
         sources = {r['file'] for r in self.records}
         self.assertEqual({(source, e['id']) for source, e in archived_monster_records(sources)},
                          {(r['file'], r['id']) for r in self.records})
-        authored = {entry['id']: entry for _, entry in authored_monster_records(ROOT / 'data') if 'id' in entry}
+        authored = {entry['name']: entry for _, entry in authored_monster_records(ROOT / 'data')}
         for record in self.records:
             entry = self.all[record['name']]
-            self.assertEqual(entry['details']['id'], record['id'])
-            self.assertEqual(entry['details']['encounter_theme'], authored[record['id']]['encounter_theme'])
+            self.assertRegex(entry['details']['id'], r'^mon-[a-f0-9]{20}$')
+            self.assertEqual(entry['details']['encounter_theme'], authored[record['name']]['encounter_theme'])
             self.assertTrue(entry['details']['source_completion'])
             self.assertEqual(entry['details']['original_5e']['source_system'], record['source_system'])
             for key in ('str', 'dex', 'con', 'int', 'wis', 'cha'):

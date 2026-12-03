@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Death Giant
   group: Chronica · The Fuckening Start
+  reference: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25843
   encounter_theme: Horror & hauntings
-  id: chronica-25843
   meta: Huge Giant
   ac: 17 (splint)
   hp: 12d12+72(150)
@@ -18,148 +17,24 @@ entries:
     cha: '16'
   traits:
   - name: Collect Soul
-    description: >-
-      As a bonus action the giant can target one creature it can see within 5 feet of it that has 0 hit points
-      and is still alive. The target must succeed on a DC 15 Constitution saving throw against this magic
-      or die. If the target dies the giant collects its soul (see Release Soul below). If a creature whose
-      soul is collected by the giant is restored to life the giant loses its soul. The giant can only collect
-      seven souls at one time.
+    description: |-
+      As a bonus action the giant can target one creature it can see within 5 feet of it that has 0 hit points and is still alive. The target must succeed on a DC 15 Constitution saving throw against this magic or die. If the target dies the giant collects its soul (see Release Soul below). If a creature whose soul is collected by the giant is restored to life the giant loses its soul. The giant can only collect seven souls at one time.
   - name: Death's Sight
     description: Magical darkness doesn't impede the giant's darkvision.
   - name: Innate Spellcasting
     description: The giant's innate spellcasting ability is Charisma (spell save DC 15).
   actions:
   - name: Greataxe (2x)
-    description: 'Attack +11 to hit; Block DC 19. Reach/range: 10 ft. Unblocked strike: 3d12+7 + 2d6 Slashing
-      + necrotic.'
+    description: 'Attack +11 to hit; Block DC 19. Reach/range: 10 ft. Unblocked strike: 3d12+7 + 2d6 Slashing +
+      necrotic.'
   - name: Death Shard (1x)
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 60/240 ft. Unblocked strike: 2d10 Necrotic.'
   - name: Release Soul
-    description: >-
-      Action; expend one collected soul and choose one source benefit. Guide: advantage on attack rolls until
-      the end of its next turn. Harm: make one Death Shard attack; an unblocked strike deals an additional
-      2d10 necrotic damage and forces a DC 15 Constitution save or Paralyzed until the end of the target's
-      next turn. Heal: regain 4d10 HP. Trap: create one soul stone containing that soul; only one soul stone
-      can exist at a time. The current Resurrect spell is the identified existing alternative to the unavailable
-      Wish spell for restoring a soul trapped this way; on successful restoration the stone is destroyed.
-      Source benefits, dice and durations are retained.
+    description: |-
+      Action; expend one collected soul and choose one source benefit. Guide: advantage on attack rolls until the end of its next turn. Harm: make one Death Shard attack; an unblocked strike deals an additional 2d10 necrotic damage and forces a DC 15 Constitution save or Paralyzed until the end of the target's next turn. Heal: regain 4d10 HP. Trap: create one soul stone containing that soul; only one soul stone can exist at a time. The current Resurrect spell is the identified existing alternative to the unavailable Wish spell for restoring a soul trapped this way; on successful restoration the stone is destroyed. Source benefits, dice and durations are retained.
   - name: Consume Soul (existing alternative)
-    description: >-
-      Action; spend one collected soul, or one soul stone held by the giant (destroying the stone as specified
-      by the source). Use the existing current Occult Harvest burn-soul option: restore 3d10 HP to yourself
-      or one undead within 10 ft. The soul is consumed. This supplies the omitted Consume Soul effect with
-      an identified existing rule.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Release Soul benefits were already present in the supplied HTML notes and are promoted without changing
-    their dice. Standard action timing makes the source activation explicit. The undefined Consume Soul uses
-    the existing Occult Harvest burn-soul alternative, and the absent Wish reference uses existing Resurrect
-    with its current costs and requirements.
-  - >-
-    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
-    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
-    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
-    upcasts.
-  source_ref: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25843
-  original_5e:
-    description: ''
-    notes: |-
-      Senses: darkvision 120 ft.; passive Perception 16
-      Languages: Common, Giant, Primordial
-      The giant can innately cast the following spells, requiring no material components:
-      At will: darkness, detect magic, speak with dead (the giant doesn't need a corpse to speak with a creature whose soul it has collected or trapped in a soul stone)
-      3/day each: animate dead, blight
-      Release Soul. If the giant has collected at least one soul, it can expend one soul to gain one of the following benefits.
-      Guide. The giant gains advantage on each attack roll it makes before the end of its next turn.
-      Harm. The giant makes one Death Shard attack. If the attack hits, it deals an additional 11 (2d10) necrotic damage and if the target is a creature, it must succeed on a DC 15 Constitution saving throw or be paralyzed until the end of its next turn.
-      Heal. The giant regains 22 (4d10) hit points.
-      Trap. The giant creates a soul stone. A creature whose soul is trapped in a soul stone can't be restored to life by any means short of a wish spell, whereupon the soul stone is destroyed. While the giant is holding a soul stone, it can use its Consume Soul without expending one of its collected souls. The soul stone is then destroyed. The giant can't create more than one soul stone at a time.
-    stats:
-      '98557':
-      - '+7'
-      '98558':
-      - '+0'
-      '98559':
-      - '+6'
-      '98560':
-      - '+2'
-      '98561':
-      - '+2'
-      '98562':
-      - '+3'
-      '98563':
-      - 12d12+72(150)
-      '98564':
-      - 17 (splint)
-      '98565':
-      - 40 ft
-      '98583':
-      - 2000 pounds
-      '98582':
-      - 15 ft
-      '98596': []
-      '98595': []
-      '98590':
-      - Greataxe (2x)
-      - '+11'
-      - 10 ft
-      - 3d12+7 + 2d6
-      - Slashing + necrotic
-      '98589':
-      - Death Shard (1x)
-      - '+7'
-      - 60/240 ft
-      - 2d10
-      - Necrotic
-      '98645':
-      - '+7'
-      - '+0'
-      - '+10'
-      - '+6'
-      - '+6'
-      - '+3'
-      '98593':
-      - radiant
-      '98592':
-      - bludgeoning NM; piercing NM; slashing NM
-      '98591':
-      - necrotic; poison; posioned
-      '98651':
-      - Collect Soul
-      - >-
-        As a bonus action the giant can target one creature it can see within 5 feet of it that has 0 hit
-        points and is still alive. The target must succeed on a DC 15 Constitution saving throw against this
-        magic or die. If the target dies the giant collects its soul (see Release Soul below). If a creature
-        whose soul is collected by the giant is restored to life the giant loses its soul. The giant can only
-        collect seven souls at one time.
-      '98650':
-      - Death's Sight
-      - Magical darkness doesn't impede the giant's darkvision.
-      '98649':
-      - Innate Spellcasting
-      - The giant's innate spellcasting ability is Charisma (spell save DC 15).
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
+    description: |-
+      Action; spend one collected soul, or one soul stone held by the giant (destroying the stone as specified by the source). Use the existing current Occult Harvest burn-soul option: restore 3d10 HP to yourself or one undead within 10 ft. The soul is consumed. This supplies the omitted Consume Soul effect with an identified existing rule.
   additional_rules: |-
     Senses: darkvision 120 ft.; passive Perception 16
     Languages: Common, Giant, Primordial
@@ -174,37 +49,13 @@ entries:
   saving_throws: STR +7; DEX +0; CON +10; INT +6; WIS +6; CHA +3
   height: 15 ft
   weight: 2000 pounds
-  armor_rules: >-
-    Source splint uses existing Vara Splint armor suit: Block 1, Protection 3, Physical reduction 1, Bulk
-    8, Slow 3. Source AC 17 and speed 40 ft. are retained as fixed creature statistics.
-  replacement_sources:
-  - data/draft-reference/armor-and-shields.yaml
-  - Chronica campaign notes for this same entity / Release Soul
-  - data/draft-spells/lvl-4-occult-spells.yaml / Occult Harvest
-  - data/draft-spells/lvl-6-oath-spells.yaml / Resurrect
+  armor_rules: |-
+    Source splint uses existing Vara Splint armor suit: Block 1, Protection 3, Physical reduction 1, Bulk 8, Slow 3. Source AC 17 and speed 40 ft. are retained as fixed creature statistics.
   cr: '9'
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Death Giant
-    source: https://www.dandwiki.com/wiki/Death_Giant_(5e_Creature)
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    archive: https://a.osmarks.net/content/dandwiki_en_all_maxi_2021-03/A/Death_Giant_(5e_Creature)
-    matching_evidence: All six modifiers, HP150(12d12+72), AC17(splint), attacks and Release Soul match.
-    original_modifiers:
-      str: '+7'
-      dex: '+0'
-      con: '+6'
-      int: '+2'
-      wis: '+2'
-      cha: '+3'
   block: 1 pool / +14 check (STR +7, trained armor +4, Protection 3); armor floor 1
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   spell_attack: '+7'
   spell_save_dc: 15
   spell_references:
@@ -212,9 +63,8 @@ entries:
     name: Question evil
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: action.
@@ -231,9 +81,8 @@ entries:
     name: arcane eye
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -249,9 +98,8 @@ entries:
     name: Raise zombies
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
     current_rule: |-
       Casting: 1 full round action..
@@ -269,9 +117,8 @@ entries:
     name: Darkness
     group: Occult cantrips
     source: draft-spells/occult-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -286,9 +133,8 @@ entries:
     name: Wither
     group: Arcane spells
     source: draft-spells/lvl-2-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '2'
     current_rule: |-
       Casting: action.
@@ -300,17 +146,14 @@ entries:
       Components: somatic, verbal.
 
       As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage.
-  multiattack: >-
-    The source permits repeated physical attacks: Greataxe (2x). Each listed physical (Nx) option uses its
-    printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack
-    rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: |-
+    The source permits repeated physical attacks: Greataxe (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
   size: Huge
   type: giant
-
 - name: Death Titan
   group: Chronica · The Fuckening Start
+  reference: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25839
   encounter_theme: Horror & hauntings
-  id: chronica-25839
   meta: Gargantuan giant, neutral evil
   ac: '18'
   hp: 16d20+112 (280)
@@ -324,161 +167,30 @@ entries:
     cha: '20'
   traits:
   - name: Collect Soul
-    description: >-
-      As a bonus action the giant can target one creature it can see within 5 feet of it that has 0 hit points
-      and is still alive. The target must succeed on a DC 20 Constitution saving throw against this magic
-      or die. If the target dies the giant collects its soul (see Release Soul below). If a creature whose
-      soul is collected by the giant is restored to life the giant loses its soul. The giant can only collect
-      thirteen souls at one time.
+    description: |-
+      As a bonus action the giant can target one creature it can see within 5 feet of it that has 0 hit points and is still alive. The target must succeed on a DC 20 Constitution saving throw against this magic or die. If the target dies the giant collects its soul (see Release Soul below). If a creature whose soul is collected by the giant is restored to life the giant loses its soul. The giant can only collect thirteen souls at one time.
   - name: Death's Sight
     description: Magical darkness doesn't impede the giant's darkvision.
   - name: Innate Spellcasting
     description: The giant's innate spellcasting ability is Charisma (spell save DC 20).
   - name: Fall Undead
-    description: Every time when he got's hit by more than 10% of his current HP 1 dead creature falls from
-      his body.
+    description: Every time when he got's hit by more than 10% of his current HP 1 dead creature falls from his
+      body.
   actions:
   - name: Greatsword (2x)
-    description: 'Attack +15 to hit; Block DC 23. Reach/range: 15 ft.. Unblocked strike: 4d12+8 + 4d6 Slashing
-      + necrotic.'
+    description: 'Attack +15 to hit; Block DC 23. Reach/range: 15 ft.. Unblocked strike: 4d12+8 + 4d6 Slashing +
+      necrotic.'
   - name: Death Shard (1x)
     description: 'Attack +12 to hit; Block DC 20. Reach/range: 60/240 ft. Unblocked strike: 4d10 Necrotic.'
   - name: Release Soul
-    description: >-
-      Action; expend one collected soul and choose one source benefit. Guide: advantage on attack rolls until
-      the end of its next turn. Harm: make one Death Shard attack; an unblocked strike deals an additional
-      4d10 necrotic damage and forces a DC 20 Constitution save or Paralyzed until the end of the target's
-      next turn. Heal: regain 8d10 HP. Trap: create one soul stone containing that soul; only one soul stone
-      can exist at a time. The current Resurrect spell is the identified existing alternative to the unavailable
-      Wish spell for restoring a soul trapped this way; on successful restoration the stone is destroyed.
-      Source benefits, dice and durations are retained.
-  - name: Consume Soul (existing alternative)
-    description: >-
-      Action; spend one collected soul, or one soul stone held by the giant (destroying the stone as specified
-      by the source). Use the existing current Occult Harvest burn-soul option: restore 3d10 HP to yourself
-      or one undead within 10 ft. The soul is consumed. This supplies the omitted Consume Soul effect with
-      an identified existing rule.
-  - name: Summon Wraith (1/day)
-    description: >-
-      Action; summon one Wraith into an unoccupied space within 60 ft. It acts as an ally and remains for
-      10 minutes, until it dies, or until dismissed by the titan as an action. This complete ability is already
-      supplied in the campaign notes.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Release Soul benefits were already present in the supplied HTML notes and are promoted without changing
-    their dice. Standard action timing makes the source activation explicit. The undefined Consume Soul uses
-    the existing Occult Harvest burn-soul alternative, and the absent Wish reference uses existing Resurrect
-    with its current costs and requirements.
-  - >-
-    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
-    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
-    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
-    upcasts.
-  source_ref: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25839
-  original_5e:
     description: |-
-      Death titans are dastardly giants that are feared as masters of undeath and necromantic lore. A death titan is constantly surrounded by wisps of translucent smoke that grow thicker the more souls it has gathered. Within the smoke, the tormented faces of those whose souls it has taken can be seen.
-      This titan wields the power of death and darkness. He's huge (about 50 ft/15m tall), muscular, and armed with black plate armor (though its open around his ribs and stomach) and a jagged greatsword, ornamented with dangling human and not-so-human skulls. His chest cavity is stuffed with various corpses, that slowly fall from his exposed rib cage as he moves.. and army of undead that fall from him.
-    notes: |-
-      Senses: darkvision 120 ft, passive Perception 20
-      Languages: Common, Giant, Primordial
-      The giant can innately cast the following spells, requiring no material components:
-      At will: darkness, detect magic, speak with dead (the giant doesn't need a corpse to speak with a creature whose soul it has collected or trapped in a soul stone)
-      3/day each: animate dead, blight, circle of death
-      1/day: create undead
-      Release Soul. If the giant has collected at least one soul, it can expend one soul to gain one of the following benefits.
-      Guide. The giant gains advantage on each attack roll it makes before the end of its next turn.
-      Harm. The giant makes one Death Shard attack. If the attack hits, it deals an additional 22 (4d10) necrotic damage and if the target is a creature, it must succeed on a DC 20 Constitution saving throw or be paralyzed until the end of its next turn.
-      Heal. The giant regains 44 (8d10) hit points.
-      Trap. The giant creates a soul stone. A creature whose soul is trapped in a soul stone can't be restored to life by any means short of a wish spell, whereupon the soul stone is destroyed. While the giant is holding a soul stone, it can use its Consume Soul without expending one of its collected souls. The soul stone is then destroyed. The giant can't create more than one soul stone at a time.
-      Summon Wraith (1/Day). The giant summons a wraith. The summoned wraith appears in an unoccupied space within 60 feet of its summoner and acts as an ally of the summoner. It remains for 10 minutes, until it dies, or until its summoner dismisses it as an action.
-    stats:
-      '98557':
-      - '+8'
-      '98558':
-      - '+0'
-      '98559':
-      - '+7'
-      '98560':
-      - '+3'
-      '98561':
-      - '+3'
-      '98562':
-      - '+5'
-      '98563':
-      - 16d20+112 (280)
-      '98564':
-      - '18'
-      '98565':
-      - 40 ft
-      '98596': []
-      '98595': []
-      '98645':
-      - '+8'
-      - '+7'
-      - '+14'
-      - '+10'
-      - '+10'
-      - '+5'
-      '98593':
-      - radiant
-      '98592':
-      - bludgeoning NM; piercing NM; slashing NM
-      '98591':
-      - necrotic; poison; poisoned
-      '98649':
-      - Innate Spellcasting
-      - The giant's innate spellcasting ability is Charisma (spell save DC 20).
-      '98648':
-      - Fall Undead
-      - Every time when he got's hit by more than 10% of his current HP 1 dead creature falls from his body.
-      '98583':
-      - 20000 pounds
-      '98582':
-      - 50 ft
-      '98590':
-      - Greatsword (2x)
-      - '+15'
-      - 15 ft.
-      - 4d12+8  +  4d6
-      - Slashing + necrotic
-      '98651':
-      - Collect Soul
-      - >-
-        As a bonus action the giant can target one creature it can see within 5 feet of it that has 0 hit
-        points and is still alive. The target must succeed on a DC 20 Constitution saving throw against this
-        magic or die. If the target dies the giant collects its soul (see Release Soul below). If a creature
-        whose soul is collected by the giant is restored to life the giant loses its soul. The giant can only
-        collect thirteen souls at one time.
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
-      '98589':
-      - Death Shard (1x)
-      - '+12'
-      - 60/240 ft
-      - 4d10
-      - Necrotic
-      '98650':
-      - Death's Sight
-      - Magical darkness doesn't impede the giant's darkvision.
+      Action; expend one collected soul and choose one source benefit. Guide: advantage on attack rolls until the end of its next turn. Harm: make one Death Shard attack; an unblocked strike deals an additional 4d10 necrotic damage and forces a DC 20 Constitution save or Paralyzed until the end of the target's next turn. Heal: regain 8d10 HP. Trap: create one soul stone containing that soul; only one soul stone can exist at a time. The current Resurrect spell is the identified existing alternative to the unavailable Wish spell for restoring a soul trapped this way; on successful restoration the stone is destroyed. Source benefits, dice and durations are retained.
+  - name: Consume Soul (existing alternative)
+    description: |-
+      Action; spend one collected soul, or one soul stone held by the giant (destroying the stone as specified by the source). Use the existing current Occult Harvest burn-soul option: restore 3d10 HP to yourself or one undead within 10 ft. The soul is consumed. This supplies the omitted Consume Soul effect with an identified existing rule.
+  - name: Summon Wraith (1/day)
+    description: |-
+      Action; summon one Wraith into an unoccupied space within 60 ft. It acts as an ally and remains for 10 minutes, until it dies, or until dismissed by the titan as an action. This complete ability is already supplied in the campaign notes.
   description: |-
     Death titans are dastardly giants that are feared as masters of undeath and necromantic lore. A death titan is constantly surrounded by wisps of translucent smoke that grow thicker the more souls it has gathered. Within the smoke, the tormented faces of those whose souls it has taken can be seen.
     This titan wields the power of death and darkness. He's huge (about 50 ft/15m tall), muscular, and armed with black plate armor (though its open around his ribs and stomach) and a jagged greatsword, ornamented with dangling human and not-so-human skulls. His chest cavity is stuffed with various corpses, that slowly fall from his exposed rib cage as he moves.. and army of undead that fall from him.
@@ -497,35 +209,11 @@ entries:
   saving_throws: STR +8; DEX +7; CON +14; INT +10; WIS +10; CHA +5
   height: 50 ft
   weight: 20000 pounds
-  replacement_sources:
-  - Chronica campaign notes for this same entity / Release Soul
-  - data/draft-spells/lvl-4-occult-spells.yaml / Occult Harvest
-  - data/draft-spells/lvl-6-oath-spells.yaml / Resurrect
   cr: '21'
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Death Titan
-    source: https://www.dandwiki.com/wiki/Death_Titan_(5e_Creature)
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    archive: https://a.osmarks.net/content/dandwiki_en_all_maxi_2021-03/A/Death_Titan_(5e_Creature)
-    matching_evidence: >-
-      All six modifiers, HP280(16d20+112), AC18, attacks and Release Soul match. Campaign greatsword replaces
-      donor greataxe; preserve campaign weapon.
-    original_modifiers:
-      str: '+8'
-      dex: '+0'
-      con: '+7'
-      int: '+3'
-      wis: '+3'
-      cha: '+5'
   block: 0 pool / +0 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   spell_attack: '+12'
   spell_save_dc: 20
   spell_references:
@@ -533,9 +221,8 @@ entries:
     name: Question evil
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: action.
@@ -552,9 +239,8 @@ entries:
     name: Necrotic pulse
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
     current_rule: |-
       Casting: 1 action.
@@ -570,9 +256,8 @@ entries:
     name: Create greater undead
     group: Arcane spells
     source: draft-spells/lvl-6-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '6'
     current_rule: |-
       Casting: 1 full round action.
@@ -599,9 +284,8 @@ entries:
     name: arcane eye
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -617,9 +301,8 @@ entries:
     name: Raise zombies
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
     current_rule: |-
       Casting: 1 full round action..
@@ -637,9 +320,8 @@ entries:
     name: Darkness
     group: Occult cantrips
     source: draft-spells/occult-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -654,9 +336,8 @@ entries:
     name: Wither
     group: Arcane spells
     source: draft-spells/lvl-2-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '2'
     current_rule: |-
       Casting: action.
@@ -668,18 +349,16 @@ entries:
       Components: somatic, verbal.
 
       As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage.
-  multiattack: >-
-    The source permits repeated physical attacks: Greatsword (2x). Each listed physical (Nx) option uses its
-    printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack
-    rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: |-
+    The source permits repeated physical attacks: Greatsword (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
   size: Gargantuan
   type: giant
   alignment: neutral evil
-
 - name: Anchor Butcher
   group: Recovered creature concepts
+  reference: |-
+    GPT discussion / 2023-07-26 / Nautilus, the Sea-Monster Butcher; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Waters & shores
-  id: recovered-anchor-butcher
   meta: Large giant, chaotic neutral
   size: Large
   type: giant
@@ -701,101 +380,34 @@ entries:
   languages: Common, Giant, Orc
   traits:
   - name: Anchor Grip
-    description: >-
-      While it holds a creature with its anchor, it cannot use the anchor against a different target; release
-      costs a free action.
+    description: |-
+      While it holds a creature with its anchor, it cannot use the anchor against a different target; release costs a free action.
   actions:
   - name: Multiattack
     description: Make two Anchor attacks. Resolve each attack and Block separately.
   - name: Anchor
-    description: >-
-      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 3d6 + 7 bludgeoning
-      damage. A Large or smaller target makes a DC 18 Strength save or is Grappled (escape DC 18 with an action
-      and Athletics/Acrobatics). Two-handed, Inaccurate (disadvantage if moved this turn), Unwieldy (natural
-      2 also critically fails).
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 3d6 + 7 bludgeoning damage. A Large or smaller target makes a DC 18 Strength save or is Grappled (escape DC 18 with an action and Athletics/Acrobatics). Two-handed, Inaccurate (disadvantage if moved this turn), Unwieldy (natural 2 also critically fails).
   ability_score_status: reconstructed
-  source_recovery:
-    kind: lore-only or fragmentary source
-    original_name: Nautilus, the Sea-Monster Butcher
-    date: '2023-07-26'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Nautilus, the Sea-Monster Butcher
-    date: '2023-07-26'
-    recorded_statistics:
-      concept: 12ft.StormGiant/Orc hybrid;anchor,blood-stained apron;sea-monster butcher
-    recovered_summary: A giant sea-hunter wielding an oversized anchor.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2023-07-26 / Nautilus, the Sea-Monster Butcher; recovered summaries in the 2026-11-27
-    monster conversation
-  source_completion:
-    fields:
-    - all absent core statistics and six ability scores
-    - provisional challenge, attacks and encounter mechanics
-    - current Block, conditions and explicit equipment/resource rules
-    basis: >-
-      User-authorized 2026-11-27 reconstruction from the recovered description and existing monster/weapon
-      templates. New numerical fields are not claimed as recovered originals.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    All numbers are newly completed; retains the anchor and storm-giant/orc hybrid role. Anchor is a source-specific
-    oversized War Maul profile, with its own hook and grappling limitations.
-  - >-
-    Renamed from Nautilus, the Sea-Monster Butcher to a reusable enemy or species profile. Personal names
-    remain only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 10 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Athletics +11, Survival +5
   damage_resistances: lightning
   equipment:
   - name: Oversized anchor
-    description: >-
-      Two-handed, Inaccurate, Unwieldy; uses current War Maul handling with the creature's explicitly oversized3d6
-      dice.
+    description: |-
+      Two-handed, Inaccurate, Unwieldy; uses current War Maul handling with the creature's explicitly oversized3d6 dice.
   bonus_actions:
   - name: Haul the Catch
-    description: >-
-      Against one creature grappled by its anchor, contest Athletics +11 against the target's Athletics or
-      Acrobatics. On success pull it 10 ft. toward the butcher; cannot pull it through a solid barrier.
+    description: |-
+      Against one creature grappled by its anchor, contest Athletics +11 against the target's Athletics or Acrobatics. On success pull it 10 ft. toward the butcher; cannot pull it through a solid barrier.
   reactions:
   - name: Anchor Guard
-    description: >-
-      When hit, gain 2 temporary Block before choosing whether to Block that attack. It still spends one Block
-      and uses its ordinary check; does not stack with another temporary source.
-
+    description: |-
+      When hit, gain 2 temporary Block before choosing whether to Block that attack. It still spends one Block and uses its ordinary check; does not stack with another temporary source.
 - name: River Troll
   group: Setting creature conversions
-  id: converted-merrow
+  reference: https://www.scribd.com/document/590183663#page=35
   meta: Large giant, unaligned
   size: Large
   type: giant
@@ -817,149 +429,36 @@ entries:
   languages: Giant, Aquan
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 4 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 4 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Amphibious
     description: Breathes air and water.
   - name: Aquatic Regeneration
-    description: >-
-      Regains 4 HP at the start of its turn while at least partly submerged and at 1 HP or more. Fire or acid
-      damage prevents this until the end of its next turn. A dead river troll can return with 1 HP after 1
-      hour submerged unless its corpse is burned or dissolved; removing it from water prevents this.
+    description: |-
+      Regains 4 HP at the start of its turn while at least partly submerged and at 1 HP or more. Fire or acid damage prevents this until the end of its next turn. A dead river troll can return with 1 HP after 1 hour submerged unless its corpse is burned or dissolved; removing it from water prevents this.
   - name: Water Weakness
-    description: >-
-      Whenever an external effect deals fire or acid damage, takes 1d6 additional damage of that type, once
-      per effect.
+    description: |-
+      Whenever an external effect deals fire or acid damage, takes 1d6 additional damage of that type, once per effect.
   - name: Underwater Stalker
     description: Has +1 on DEX (Stealth) checks underwater.
   actions:
   - name: Multiattack
     description: Makes one Claw and one Trident attack, or uses Barbed Net.
   - name: Claw
-    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6
-      slashing damage. '
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 slashing
+      damage. '
   - name: Trident
-    description: >-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 piercing damage.
-      Versatile 2d4 in two hands; Throw 20/40. Only one hand is available while holding the net.
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 piercing damage. Versatile 2d4 in two hands; Throw 20/40. Only one hand is available while holding the net.
   - name: Barbed Net
-    description: 'Ranged attack: +5 to hit, range 10/20 ft., one target; Block DC 13. Unblocked strike: 1d6
-      piercing damage. A Medium or smaller creature is Snared. Escape action: STR or DEX DC 13. At the start
-      of each of its turns it takes 1d6 piercing until freed. An adjacent ally can use an action to cut the
-      net (AC 10, HP 5), freeing it. One net/target at a time. Successful Block prevents the snare and its
-      ongoing damage. '
+    description: "Ranged attack: +5 to hit, range 10/20 ft., one target; Block DC 13. Unblocked strike: 1d6 piercing\
+      \ damage. A Medium or smaller creature is Snared. Escape action: STR or DEX DC 13. At the start of each of\
+      \ its turns it takes 1d6 piercing until freed. An adjacent ally can use an action to cut the net (AC 10, HP\
+      \ 5), freeing it. One net/target at a time. Successful Block prevents the snare and its ongoing damage. "
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=35
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Merrow
-    page: '35'
-    abilities:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '2'
-      Dexterity: '3'
-      Magic: '0'
-      Perception: '2'
-      Strength: '6'
-      Willpower: '3'
-    speed_yards: '13'
-    other_speed: (15 Swim)
-    health: '41'
-    defense: '14'
-    armor_rating: '4'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Claw
-      attack_bonus: '6'
-      damage: 1d6+6
-    - name: Trident
-      attack_bonus: '8'
-      damage: 2d6+6
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Seas & coasts
-    attack_profiles:
-    - name: Claw
-      ability: str
-      bonus: '8'
-      block_dc: '16'
-      dc_adjustment: '0'
-      damage_modifier: '6'
-      offset: '0'
-    - name: Trident
-      ability: str
-      bonus: '8'
-      block_dc: '16'
-      dc_adjustment: '0'
-      damage_modifier: '6'
-      offset: '0'
-    - name: Barbed Net
-      ability: dex
-      bonus: '5'
-      block_dc: '13'
-      dc_adjustment: '0'
-      damage_modifier: '0'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    eight-attribute net paralysis becomes current Snared with an object/escape procedure. Water-only regeneration
-    and source bonus fire/acid damage remain explicit creature exceptions; no full double vulnerability is
-    assumed.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +6, DEX +3, CON +4, INT +2, WIS +3, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '0'
-      Constitution: '4'
-      Cunning: '2'
-      Dexterity: '3'
-      Magic: '0'
-      Perception: '2'
-      Strength: '6'
-      Willpower: '3'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   equipment: Trident; one barbed net
   encounter_theme: Waters & shores
   source_naming:

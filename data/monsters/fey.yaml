@@ -1,9 +1,8 @@
 section: monsters
 entries:
-
 - name: Antlered Forest Hunter
   group: Setting creature conversions
-  id: converted-alseid-hunter
+  reference: https://www.scribd.com/document/590183663#page=3
   meta: Medium fey, unaligned
   size: Medium
   type: fey
@@ -28,123 +27,15 @@ entries:
     description: Ignores difficult terrain caused by nonmagical undergrowth.
   actions:
   - name: Longspear
-    description: >-
-      Melee attack: +3 to hit, reach 10 ft., one target; Block DC 11. Unblocked strike: 1d8 + 1 piercing damage.
-      Two-handed, Reach I. Must set aside a shield; subtract its AC and equipment Block until re-equipped.
+    description: |-
+      Melee attack: +3 to hit, reach 10 ft., one target; Block DC 11. Unblocked strike: 1d8 + 1 piercing damage. Two-handed, Reach I. Must set aside a shield; subtract its AC and equipment Block until re-equipped.
   - name: Short Bow
-    description: >-
-      Ranged attack: +5 to hit, range 60/180 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 piercing
-      damage. Two-handed, Reload I (any action), critical range +1.
+    description: |-
+      Ranged attack: +5 to hit, range 60/180 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 piercing damage. Two-handed, Reload I (any action), critical range +1.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=3
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Alseid Hunter
-    page: '3'
-    abilities:
-      Communication: '0'
-      Constitution: '1'
-      Cunning: '1'
-      Dexterity: '3'
-      Magic: '2'
-      Perception: '3'
-      Strength: '1'
-      Willpower: '2'
-    speed_yards: '17'
-    other_speed: ''
-    health: '21'
-    defense: '13'
-    armor_rating: '3'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Longspear
-      attack_bonus: '3'
-      damage: 2d6+1
-    - name: Short Bow
-      attack_bonus: '5'
-      damage: 1d6+4
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - >-
-      Forest Stride completes its forest-scout role; source equipment converts to current Leather and bow/spear
-      profiles.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Forests & wilds
-    attack_profiles:
-    - name: Longspear
-      ability: str
-      bonus: '3'
-      block_dc: '11'
-      dc_adjustment: '0'
-      damage_modifier: '1'
-      offset: '0'
-    - name: Short Bow
-      ability: dex
-      bonus: '5'
-      block_dc: '13'
-      dc_adjustment: '0'
-      damage_modifier: '3'
-      offset: '0'
-    equipment:
-      name: Leather
-      baseAC: '13'
-      bulk: '0'
-      block: '0'
-      protection: '0'
-      shield: 'null'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +5 includes proficiency +2
-    and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable
-    damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +5 includes proficiency +2 and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +1, DEX +3, CON +1, INT +1, WIS +3, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: '0'
-      Constitution: '1'
-      Cunning: '1'
-      Dexterity: '3'
-      Magic: '2'
-      Perception: '3'
-      Strength: '1'
-      Willpower: '2'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   equipment: Leather; Longspear; Short bow
   encounter_theme: Wilderness
   source_naming:
@@ -152,11 +43,12 @@ entries:
     previous_names:
     - Alseid Hunter
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Feyblade Exile
   group: Setting creature conversions
-  encounter_theme: [Wilderness, Magic & artifice]
-  id: converted-feyblade-exile
+  reference: https://www.scribd.com/document/590183663#page=4
+  encounter_theme:
+  - Wilderness
+  - Magic & artifice
   meta: Medium fey, unaligned
   size: Medium
   type: fey
@@ -178,176 +70,34 @@ entries:
   languages: Elvish, Sylvan, Common
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 2 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 2 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Spellblade Channel
-    description: >-
-      May describe one of its linked spells as traveling through its blade. This changes no range, action,
-      components, concentration, uses or targets; it does not combine a full spell and weapon attack.
+    description: |-
+      May describe one of its linked spells as traveling through its blade. This changes no range, action, components, concentration, uses or targets; it does not combine a full spell and weapon attack.
   actions:
   - name: Multiattack
-    description: >-
-      Makes one Longsword and one Short Sword attack. Cannot use Multiattack for a spell, a bow shot or Arcane
-      Lance.
+    description: |-
+      Makes one Longsword and one Short Sword attack. Cannot use Multiattack for a spell, a bow shot or Arcane Lance.
   - name: Longsword
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3
-      slashing damage. '
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 slashing
+      damage. '
   - name: Short Sword
-    description: >-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage.
-      Balanced, Light, Swift, Versatile 1d8.
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Balanced, Light, Swift, Versatile 1d8.
   - name: Longbow
-    description: >-
-      Ranged attack: +6 to hit, range 180/340 ft., one target; Block DC 14. Unblocked strike: 1d10 + 3 piercing
-      damage. Two-handed, Reload I, Overdraw (STR damage).
+    description: |-
+      Ranged attack: +6 to hit, range 180/340 ft., one target; Block DC 14. Unblocked strike: 1d10 + 3 piercing damage. Two-handed, Reload I, Overdraw (STR damage).
   - name: Arcane Lance
-    description: 'Ranged attack: +5 to hit, range 60/120 ft., one target; Block DC 13. Unblocked strike: 1d6
-      + 3 force damage. '
+    description: 'Ranged attack: +5 to hit, range 60/120 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
+      force damage. '
   - name: Innate Spellcasting (3/day total)
-    description: >-
-      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration
-      and effects. The listed uses are shared across the whole list; casting consumes a use in addition to
-      any conditions or resources specified by the current spell. No source Mana or fast-casting action is
-      granted. These are monster-only permissions, not character spell grants.
+    description: |-
+      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=4
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Arbonesse Exile
-    page: 4
-    abilities:
-      Communication: 2
-      Constitution: 1
-      Cunning: 3
-      Dexterity: 4
-      Magic: 2
-      Perception: 2
-      Strength: 3
-      Willpower: 2
-    speed_yards: 14
-    other_speed: ''
-    health: 54
-    defense: 14
-    armor_rating: 7
-    challenge: No Varis CR in source
-    spells:
-    - Arcane Lance
-    - Frost Weapons
-    - Heal
-    - Lightning Bolt
-    - Shock
-    - Stone Fist
-    - Winter's Grasp
-    mana: 52
-    spellpower: 14
-    printed_attacks:
-    - name: Arcane Lance
-      attack_bonus: 4
-      damage: 1d6+2
-    - name: Long Bow
-      attack_bonus: 6
-      damage: 1d6+5
-    - name: Long Sword
-      attack_bonus: 6
-      damage: 2d6+3
-    - name: Short Sword
-      attack_bonus: 5
-      damage: 1d6+5
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - Converted Lamellar Slow IV exceeds STR +3 by 1, reducing the converted 40-ft. base speed to 35 ft.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Forests & wilds
-    attack_profiles:
-    - name: Longsword
-      ability: str
-      bonus: 5
-      block_dc: 13
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    - name: Short Sword
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-    - name: Longbow
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    - name: Arcane Lance
-      ability: int
-      bonus: 5
-      block_dc: 13
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    equipment:
-      name: Lamellar
-      baseAC: 17
-      bulk: 7
-      block: 1
-      protection: 2
-      shield: null
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Trained Lamellar. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +8 includes proficiency +2
-    and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates
-    blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does
-    not stack.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Trained Lamellar. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +8 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +3, DEX +4, CON +1, INT +3, WIS +2, CHA +2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
-    ratings:
-      Communication: 2
-      Constitution: 1
-      Cunning: 3
-      Dexterity: 4
-      Magic: 2
-      Perception: 2
-      Strength: 3
-      Willpower: 2
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
   casting_ability: INT
   spell_attack: '+5'
   spell_save_dc: '13'
@@ -359,11 +109,12 @@ entries:
     group: Arcane spells
   - name: Healing wish
     group: Mystic spells
-
 - name: Death Butterfly Swarm
   group: Setting creature conversions
-  encounter_theme: [Wilderness, Horror & hauntings]
-  id: converted-death-butterfly-swarm
+  reference: https://www.scribd.com/document/590183663#page=15
+  encounter_theme:
+  - Wilderness
+  - Horror & hauntings
   meta: Medium fey, unaligned
   size: Medium
   type: fey
@@ -385,120 +136,28 @@ entries:
   languages: —
   traits:
   - name: Swarm Body
-    description: >-
-      A Medium swarm of Tiny butterflies; can occupy other creatures' spaces and pass 1-inch gaps. Has resistance
-      to bludgeoning, piercing and slashing damage from attacks, except area effects. It cannot grapple or
-      be Grappled.
+    description: |-
+      A Medium swarm of Tiny butterflies; can occupy other creatures' spaces and pass 1-inch gaps. Has resistance to bludgeoning, piercing and slashing damage from attacks, except area effects. It cannot grapple or be Grappled.
   actions:
   - name: Multiattack
     description: Makes one Souleaters attack against each creature sharing its space, at most once per target.
   - name: Souleaters
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3
-      necrotic damage. '
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 necrotic
+      damage. '
   - name: Weight of Wings (Recharge 5–6)
-    description: >-
-      Creates one 5-ft.-radius swarm zone centered within 10 ft. for up to 1 minute, requiring concentration.
-      A creature starting its turn there takes 3 necrotic damage. A Prone creature must pass a DC 13 CON save
-      to stand; failure wastes only that bonus action, not its whole turn. A bonus action sustains the zone;
-      without it the zone ends at the end of the swarm's turn. The zone is not a second creature and grants
-      no extra attacks.
+    description: |-
+      Creates one 5-ft.-radius swarm zone centered within 10 ft. for up to 1 minute, requiring concentration. A creature starting its turn there takes 3 necrotic damage. A Prone creature must pass a DC 13 CON save to stand; failure wastes only that bonus action, not its whole turn. A bonus action sustains the zone; without it the zone ends at the end of the swarm's turn. The zone is not a second creature and grants no extra attacks.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=15
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Death Butterfly Swarm
-    page: 15
-    abilities:
-      Communication: -2
-      Constitution: 1
-      Cunning: 0
-      Dexterity: 4
-      Magic: 3
-      Perception: 2
-      Strength: -2
-      Willpower: 2
-    speed_yards: 12
-    other_speed: (Fly)
-    health: 21
-    defense: 13
-    armor_rating: 0
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Swarm of Souleaters
-      attack_bonus: 6
-      damage: 2d6+3 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Forests & wilds
-    attack_profiles:
-    - name: Souleaters
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR -2, DEX +4, CON +1, INT +3, WIS +2, CHA -2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
-    ratings:
-      Communication: -2
-      Constitution: 1
-      Cunning: 0
-      Dexterity: 4
-      Magic: 3
-      Perception: 2
-      Strength: -2
-      Willpower: 2
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
   casting_ability: INT
   spell_attack: '+5'
   spell_save_dc: '13'
-
 - name: Eel Hound
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=19
   encounter_theme: Waters & shores
-  id: converted-eel-hound
   meta: Medium fey, unaligned
   size: Medium
   type: fey
@@ -523,113 +182,24 @@ entries:
     description: Breathes air and water.
   actions:
   - name: Bite
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3
-      piercing damage. '
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing
+      damage. '
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=19
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Eel Hound
-    page: 19
-    abilities:
-      Communication: 3
-      Constitution: 1
-      Cunning: -2
-      Dexterity: 4
-      Magic: 1
-      Perception: 1
-      Strength: 3
-      Willpower: 1
-    speed_yards: 14
-    other_speed: (12 Swim)
-    health: 23
-    defense: 14
-    armor_rating: 0
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Bite
-      attack_bonus: 6
-      damage: 1d6+3
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - >-
-      Cold-iron vulnerability comes from the described weakness; pack stunts consume ally reactions and do
-      not chain.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Seas & coasts
-    attack_profiles:
-    - name: Bite
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +3, DEX +4, CON +1, INT -2, WIS +1, CHA +3
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: 3
-      Constitution: 1
-      Cunning: -2
-      Dexterity: 4
-      Magic: 1
-      Perception: 1
-      Strength: 3
-      Willpower: 1
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   damage_vulnerabilities: damage from cold-iron weapons
   bonus_actions:
   - name: Pack Shift
-    description: >-
-      One allied eel hound within 10 ft. can use its reaction to move up to 10 ft. This provokes normal opportunity
-      attacks and grants no strike.
+    description: |-
+      One allied eel hound within 10 ft. can use its reaction to move up to 10 ft. This provokes normal opportunity attacks and grants no strike.
   - name: Slithering Bite
-    description: >-
-      After an unblocked Bite, one allied eel hound within 10 ft. can use its reaction to Bite the same target
-      if within reach. This granted strike cannot trigger Slithering Bite again.
-
+    description: |-
+      After an unblocked Bite, one allied eel hound within 10 ft. can use its reaction to Bite the same target if within reach. This granted strike cannot trigger Slithering Bite again.
 - name: Shadow Fey Courtier
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=46
   encounter_theme: Wilderness
-  id: converted-shadow-fey-courtier
   meta: Medium fey, unaligned
   size: Medium
   type: fey
@@ -651,132 +221,24 @@ entries:
   languages: Common, Elvish, Sylvan
   traits:
   - name: Ambush Damage
-    description: >-
-      Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage
-      on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage.
-      This is a creature trait, not a Rogue class grant.
+    description: |-
+      Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
   actions:
   - name: Rapier
-    description: >-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 piercing damage.
-      Agile, Swift.
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 piercing damage. Agile, Swift.
   - name: Longbow
-    description: >-
-      Ranged attack: +7 to hit, range 180/340 ft., one target; Block DC 15. Unblocked strike: 1d10 + 3 piercing
-      damage. Two-handed, Reload I, Overdraw (STR damage).
+    description: |-
+      Ranged attack: +7 to hit, range 180/340 ft., one target; Block DC 15. Unblocked strike: 1d10 + 3 piercing damage. Two-handed, Reload I, Overdraw (STR damage).
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=46
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Shadow Fey Courtier
-    page: 46
-    abilities:
-      Communication: 3
-      Constitution: 1
-      Cunning: 2
-      Dexterity: 5
-      Magic: 1
-      Perception: 2
-      Strength: 3
-      Willpower: 2
-    speed_yards: 13
-    other_speed: ''
-    health: 31
-    defense: 15
-    armor_rating: 4
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Long Bow
-      attack_bonus: 7
-      damage: 1d6+5
-    - name: Rapier
-      attack_bonus: 7
-      damage: 1d6+6
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Forests & wilds
-    attack_profiles:
-    - name: Rapier
-      ability: dex
-      bonus: 7
-      block_dc: 15
-      dc_adjustment: 0
-      damage_modifier: 5
-      offset: 0
-    - name: Longbow
-      ability: dex
-      bonus: 7
-      block_dc: 15
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    equipment:
-      name: Studded leather
-      baseAC: 13
-      bulk: 1
-      block: 0
-      protection: 2
-      shield: null
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Trained Studded leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +9 includes proficiency
-    +2 and Protection 2; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates
-    blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does
-    not stack.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Trained Studded leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +9 includes proficiency +2 and Protection 2; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +3, DEX +5, CON +1, INT +2, WIS +2, CHA +3
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: 3
-      Constitution: 1
-      Cunning: 2
-      Dexterity: 5
-      Magic: 1
-      Perception: 2
-      Strength: 3
-      Willpower: 2
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   equipment: Studded leather; Rapier; Longbow
   bonus_actions:
   - name: Bloody Reprisal
-    description: >-
-      Teleports to an unoccupied space within 5 ft. of a creature it is adjacent to, then may make a normal
-      DEX (Stealth) check only if the new position allows hiding. Grants no automatic advantage, free attack
-      or second bonus action.
+    description: |-
+      Teleports to an unoccupied space within 5 ft. of a creature it is adjacent to, then may make a normal DEX (Stealth) check only if the new position allows hiding. Grants no automatic advantage, free attack or second bonus action.
   - name: Flicker (Recharge 5–6)
-    description: >-
-      Teleports up to 50 ft. to a visible unoccupied space and may attempt Hide if normal requirements are
-      met. This is its bonus action, not a free follow-up Rapier attack.
+    description: |-
+      Teleports up to 50 ft. to a visible unoccupied space and may attempt Hide if normal requirements are met. This is its bonus action, not a free follow-up Rapier attack.

@@ -49,6 +49,21 @@ def authored_monster_inventory(data_root, sources=None):
                    for source, entry in authored_monster_records(data_root, sources))
 
 
+def authored_monster_profiles(data_root):
+    """Read current typed rules together with their independently linked evidence."""
+    archive_path = Path(data_root).parent / 'reference/monsters/provenance.json'
+    if archive_path.is_file():
+        import json
+        evidence = {row['reference']: {key: value for key, value in row.items() if key != 'reference'}
+                    for row in json.loads(archive_path.read_text(encoding='utf-8'))['entries']}
+    else:
+        evidence = {}
+    for source, raw in authored_monster_records(data_root):
+        fields = dict(raw)
+        reference = fields.pop('reference', None)
+        yield source, {**evidence.get(reference, {}), **fields}
+
+
 def compiled_monster_inventory(entries):
     """Resolve authored identities for both ordinary collections and override fixtures."""
     inventory = Counter()
@@ -71,7 +86,7 @@ def original_monster_name(entry):
 def authored_relocated_monsters(data_root, sources):
     """Find the active, typed records for archived creatures by their historical identities."""
     by_original = {(entry['group'], original_monster_name(entry)): entry
-                   for _, entry in authored_monster_records(data_root)}
+                   for _, entry in authored_monster_profiles(data_root)}
     return [by_original[(entry['group'], entry['name'])] for _, entry in archived_monster_records(sources)]
 
 

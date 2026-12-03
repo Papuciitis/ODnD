@@ -301,8 +301,7 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   familyTool.querySelectorAll('button').find(button => button.textContent === 'Export source file').click();
   assert.equal(h.downloads[0].name, 'guards.yaml');
   const yaml = await h.downloads[0].blob.text();
-  assert.match(yaml, /name: "Lantern wisp"/);
-  assert.match(yaml, /name: "City guard"/);
+  assert.deepEqual(Array.from(h.context.MonsterEditor.parseYaml(yaml).entries,row=>row.name).sort(),['City guard','Lantern wisp']);
   assert.match(familyTool.textContent, /data\/monsters\/guards\.yaml/);
   const reloaded = boot({monsters:[original]}, '#section=monsters&view=list', {storage});
   await settle();
@@ -423,7 +422,7 @@ test('a spell-owned creature downloads an inline YAML fragment with its owner pa
   buttons.find(button=>button.textContent==='Export inline statblock').click();
   assert.match(h.downloads[0].name,/inline-statblock\.yaml$/);
   const text=await h.downloads[0].blob.text();
-  assert.match(text,/#.*summons\[\]\.monster/);assert.match(text,/name: "Lantern sprite"/);assert.doesNotMatch(text,/^section:|^entries:/m);
+  assert.match(text,/#.*summons\[\]\.monster/);assert.equal(h.context.MonsterEditor.parseYaml(text).name,'Lantern sprite');assert.doesNotMatch(text,/^section:|^entries:/m);
 });
 const leveledSpells = [entry('Alpha third', 'Arcane', {lvl:'3'}), entry('Zeta first', 'Arcane', {level:1}), entry('Élan first', 'Arcane', {lvl:'1'}), entry('Beta second', 'Mystic', {lvl:'2'}), entry('Zing', 'Arcane cantrips', {description:'A cantrip'}), entry('A missing', 'Arcane', {description:'No stated spell level'})];
 

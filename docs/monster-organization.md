@@ -12,7 +12,7 @@ data/monsters/
   ...
 ```
 
-Each standalone creature has one complete definition in its family file. Its stats, actions, optional configurations and source notes are together. Orcs, gnolls and goblins are separate families. Do not edit an imported original and then maintain a second replacement in `custom.yaml`.
+Each standalone creature has one complete definition in its family file. Its current stats, actions, variants and optional configurations stay together. One readable `reference` links archived source notes. Orcs, gnolls and goblins are separate families. Do not edit an imported original and then maintain a second replacement in `custom.yaml`.
 
 All current creature definitions, including spell summons and pending-review creatures, live in canonical family files. Spells use `summon_links`; they retain commands, costs, duration and creature modifications.
 
@@ -33,3 +33,5 @@ Browser edits save locally. Export or save one complete family YAML to update th
 ## Import evidence
 
 `reference/monsters/` holds old converted collections and original source snapshots. They are historical evidence, outside published `data/`, and do not compete with the current editable definitions. Routine editing requires no knowledge of Chronica, Tarta, recovered-source or legacy import filenames. Importer commands stage proposals for review rather than overwriting the authored family files.
+
+`reference/monsters/provenance.json` holds the evidence linked by current creatures' `reference` fields. The compiler joins it for source panels and derives creature IDs without adding them to authoring YAML. Keep references fixed through renames and moves. `source_naming` and `source_template` remain live with their creatures, as do spell-specific profiles and all material configuration rules. Family exports preserve references and exact native current values; archived evidence remains in its linked file.

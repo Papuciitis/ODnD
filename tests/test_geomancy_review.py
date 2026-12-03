@@ -16,8 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PendingSummonOwnershipTests(unittest.TestCase):
     def test_pending_summon_spells_link_complete_canonical_creature_blocks(self):
-        creatures = {record['id']: (source, record) for source, record in authored_monster_records(ROOT / 'data')
-                     if 'id' in record}
+        creatures = {record['name']: (source, record) for source, record in authored_monster_records(ROOT / 'data')}
         for filename, spell, monster, identity, source in [
             ('source-55-60.yaml', 'Bloomguard', 'Resilient Plant',
              'homebrewery-resilient-plant', 'monsters/plants.yaml'),
@@ -27,8 +26,8 @@ class PendingSummonOwnershipTests(unittest.TestCase):
             document = yaml.load((ROOT / 'data/geomancy-review' / filename).read_text(encoding='utf-8'), Loader=RulesLoader)
             entry = next(row for row in document['entries'] if row['name'] == spell)
             self.assertNotIn('summons', entry)
-            self.assertEqual(entry['summon_links'], [identity])
-            actual_source, block = creatures[identity]
+            self.assertEqual(entry['summon_links'], [monster])
+            actual_source, block = creatures[monster]
             self.assertEqual(actual_source, source)
             self.assertEqual(block['name'], monster)
             self.assertTrue(block['hp'])
@@ -150,12 +149,11 @@ class GeomancyReviewTests(unittest.TestCase):
                 self.assertTrue(appearances[name]['text'].strip(), 'Each material needs its visual variation')
 
         profile = next(entry for entry in self.catalog['monsters']['entries']
-                       if entry['details'].get('id') == 'homebrewery-geochemical-golem')
+                       if entry['name'] == 'Geochemical Golem')
         self.assertEqual(profile['source'], 'monsters/earth-elementals.yaml')
         self.assertEqual(details['review_builder']['target'],
                          {key: profile[key] for key in ('source', 'group', 'name')})
-        source = yaml.load((ROOT / 'data' / profile['source']).read_text(encoding='utf-8'), Loader=RulesLoader)
-        creature = next(entry for entry in source['entries'] if entry.get('id') == 'homebrewery-geochemical-golem')
+        creature = profile['details']
         original = creature['original_5e']
         creature_reference = creature['source_spell_reference']
         self.assertEqual(len(creature_reference['tables']), 2)

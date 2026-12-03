@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Elven Hexblade Initiate
   group: Recovered enemy archetypes
+  reference: GPT discussion / 2024-11-28 / Hecat; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Magic & artifice
-  id: recovered-elven-hexblade-initiate
   meta: Medium humanoid (elf), neutral evil
   size: Medium
   type: humanoid (elf)
@@ -28,118 +27,33 @@ entries:
   - name: Rest Dice
     description: Three d6 rest dice, recovered after a long rest.
   - name: Flurry
-    description: >-
-      Once per turn, before or after its Attack action, spend 1 rest die as a free action to make one extra
-      Hex Dagger attack. If the attack does not miss, refund the die.
+    description: |-
+      Once per turn, before or after its Attack action, spend 1 rest die as a free action to make one extra Hex Dagger attack. If the attack does not miss, refund the die.
   - name: Occult Edge
     description: Hex Dagger strikes count as magical; their listed 1 necrotic rider is included in the unblocked
       strike.
   actions:
   - name: Hex Dagger
-    description: >-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing plus
-      1 necrotic damage.
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing plus 1 necrotic damage.
   - name: Subjugate (1/day)
-    description: >-
-      Charisma, spell save DC 14, casting bonus+4. Requires its current healing-potion material and an eligible
-      dying/recently dead creature; no alternate healthy-target domination is granted. Use the current spell's
-      casting time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace
-      slot expenditure; no optional upgrades are assumed.
+    description: |-
+      Charisma, spell save DC 14, casting bonus+4. Requires its current healing-potion material and an eligible dying/recently dead creature; no alternate healthy-target domination is granted. Use the current spell's casting time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure; no optional upgrades are assumed.
   - name: Devitalize
-    description: >-
-      Cast current Devitalize: verbal/somatic, 30 ft., up to 10-ft. sphere, 1d4 + 1 cold. DC 14 Constitution;
-      failure Weakened for 1 turn, success half damage. No optional upgrades; saving-throw-only effect cannot
-      be Blocked.
+    description: |-
+      Cast current Devitalize: verbal/somatic, 30 ft., up to 10-ft. sphere, 1d4 + 1 cold. DC 14 Constitution; failure Weakened for 1 turn, success half damage. No optional upgrades; saving-throw-only effect cannot be Blocked.
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Hecat
-    date: '2024-11-28'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Hecat
-    date: '2024-11-28'
-    recorded_statistics:
-      ac: '12'
-      hp: '19'
-      scores:
-      - '8'
-      - '14'
-      - '10'
-      - '13'
-      - '14'
-      - '18'
-      block: '4'
-      features: Occultist2/Monk1; Nullify2RD; Subjugate; free light-weapon attack
-    recovered_summary: Elven occultist/monk cult initiate.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2024-11-28 / Hecat; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Legacy Block4 becomes the current unarmored Dexterity pool2. The obsolete free extra attack uses current
-    Monk Flurry's cost/refund; source Nullify keeps2rest dice and the20ft.target area, completed with current
-    Scholar's check against effectDC.
-  - >-
-    Renamed from Hecat to a reusable enemy or species profile. Personal names remain only in collapsed source
-    notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 1 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Hex Dagger weapon conversion
-    description: data/weapons.yaml / Dagger; historical monster-only dice overrides are identified in conversion
-      notes.
-  - name: Current spell
-    description: Current compendium / Occult spells / Subjugate
-  - name: Current spell
-    description: Current compendium / Occult cantrips / Devitalize
-  - name: Current Nullify/Flurry
-    description: >-
-      data/classes/occultist/base.yaml / Nullify; data/classes/monk/base.yaml / Flurry; data/classes/wizard/scholar.yaml
-      / Scholar / Minor counterspell
-  skills: Arcana +3, Deception +6, Insight +4, Perception +4, Persuasion +6, Religion +3, Sleight of Hand
-    +4
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  skills: Arcana +3, Deception +6, Insight +4, Perception +4, Persuasion +6, Religion +3, Sleight of Hand +4
   equipment:
   - name: Dagger
-    description: >-
-      agile; light; throw 20/40; swift. Current weapon properties and listed maneuvers apply; its trained
-      loadout is included in the fixed monster statistics.
+    description: |-
+      agile; light; throw 20/40; swift. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   reactions:
   - name: Nullify
-    description: >-
-      Spend 2 rest dice when a visible caster casts a spell targeting the initiate or a point within 20 ft.
-      of it. Make an Arcana check +3 against the effect's spell save DC (scrolls use their printed DC). Success
-      negates the spell; failure does not. Requires seeing the casting; cannot affect a spell already resolved.
+    description: |-
+      Spend 2 rest dice when a visible caster casts a spell targeting the initiate or a point within 20 ft. of it. Make an Arcana check +3 against the effect's spell save DC (scrolls use their printed DC). Success negates the spell; failure does not. Requires seeing the casting; cannot affect a spell already resolved.
   spell_references:
   - name: Subjugate
     group: Occult spells

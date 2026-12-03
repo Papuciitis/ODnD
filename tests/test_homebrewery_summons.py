@@ -4,7 +4,7 @@ import unittest
 
 import yaml
 
-from catalog_expectations import authored_monster_records
+from catalog_expectations import authored_monster_profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class HomebrewerySummonsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries = [entry for _, entry in authored_monster_records(ROOT / 'data')
+        cls.entries = [entry for _, entry in authored_monster_profiles(ROOT / 'data')
                        if entry['group'] == 'Tarta Homebrewery - Summons']
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
@@ -20,7 +20,7 @@ class HomebrewerySummonsTests(unittest.TestCase):
         expected = {'Earth Elemental Servant', 'Resilient Plant', 'Awakened Earth', 'Geochemical Golem', 'Stone Servant', 'Colossal Sand Golem', 'Thorn Spitter', 'Stoneform Duplicate', 'Stone illusion duplicate'}
         self.assertEqual(set(self.by_name), expected)
         self.assertEqual(self.by_name['Stoneform Duplicate']['source_naming']['original_name'], 'Rockplica duplicate')
-        self.assertEqual(len({entry['id'] for entry in self.entries}), 9)
+        self.assertEqual(len({(entry['source_ref'], entry['name']) for entry in self.entries}), 9)
         self.assertTrue(all(entry['group'] == 'Tarta Homebrewery - Summons' for entry in self.entries))
         for entry in self.entries:
             self.assertTrue(entry['source_ref'].startswith('draft2.pdf / PDF page '))

@@ -1,10 +1,11 @@
 section: monsters
 entries:
-
 - name: Wilderness Berserker
   group: 'Chronica · Mercenary group #4'
-  encounter_theme: [Wilderness, Settlements & roads]
-  id: chronica-15899
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15899'
+  encounter_theme:
+  - Wilderness
+  - Settlements & roads
   meta: Medium humanoid (any race), any chaotic alignment
   ac: 13 (hide armor)
   hp: 67 (9d8 + 27)
@@ -18,90 +19,36 @@ entries:
     cha: '9'
   traits:
   - name: Reckless
-    description: >-
-      At the start of its turn, it may gain advantage on all melee weapon attack rolls that turn. Attack rolls
-      against it then have advantage until its next turn begins.
+    description: |-
+      At the start of its turn, it may gain advantage on all melee weapon attack rolls that turn. Attack rolls against it then have advantage until its next turn begins.
   actions:
   - name: Greataxe
-    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 9 (1d12 + 3) slashing
-      damage.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. The campaign record has only height and weight. The existing
-    Berserker supplies all missing combat statistics. Original modifier-only values remain in source_ability_scores
-    and original_5e. Current condition names use data/conditions.yaml; source durations, DCs and escape methods
-    remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Existing alternative: The campaign record has only height and weight. The existing Berserker supplies
-    all missing combat statistics. Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-  - >-
-    Naming-only override: generic encounter title and neutral creature references replace personal names and
-    gender labels. Original source identity and all combat statistics are retained.
-  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15899'
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557': []
-      '98558': []
-      '98559': []
-      '98560': []
-      '98561': []
-      '98562': []
-      '98563': []
-      '98564': []
-      '98565': []
-      '98583':
-      - 250 pounds
-      '98582':
-      - 6 feet 5 inches
+    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 9 (1d12 + 3) slashing damage.'
   height: 6 feet 5 inches
   weight: 250 pounds
   cr: '2'
   senses: passive Perception 10
   languages: any one language (usually Common)
-  fallback_reference:
-    baseline: Berserker
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    reason: >-
-      The campaign record has only height and weight. The existing Berserker supplies all missing combat statistics.
   ability_score_status: sourced
-  source_ability_scores:
-    method: srd_standin
-    profile: Berserker
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      The campaign record has only height and weight. The existing Berserker supplies all missing combat statistics.
-    original_modifiers: {}
   block: 1 pool / +3 check; armor floor 0
-  armor_reference: >-
-    Existing Vara Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published
-    armor. Fixed source AC/speed are retained as creature statistics.
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  armor_reference: |-
+    Existing Vara Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: humanoid
   source_naming:
     original_name: Wild Man barbarian
     generic_name: Wilderness Berserker
     changed_on: '2026-11-27'
-    note: >-
-      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
-      and mechanics are unchanged.
-
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
 - name: Sand Shifter Scout
   group: 'Chronica · Mercenary group #3'
-  encounter_theme: [Wilderness, Settlements & roads]
-  id: chronica-15895
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15895'
+  encounter_theme:
+  - Wilderness
+  - Settlements & roads
   meta: Medium humanoid (any race), any alignment
   ac: 13 (leather armor)
   hp: 16 (3d8 + 3)
@@ -120,91 +67,35 @@ entries:
   - name: Multiattack
     description: Make two melee attacks or two ranged attacks.
   - name: Shortsword
-    description: 'Block DC 12. +4 to hit; reach 5 ft.; one target. Unblocked strike: 5 (1d6 + 2) piercing
-      damage.'
+    description: 'Block DC 12. +4 to hit; reach 5 ft.; one target. Unblocked strike: 5 (1d6 + 2) piercing damage.'
   - name: Longbow
     description: 'Block DC 12. +4 to hit; range 150/600 ft.; one target. Unblocked strike: 6 (1d8 + 2) piercing
       damage.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. The campaign record has only height and weight. The existing
-    Scout supplies missing combat statistics; no sand-shifter racial mechanics are invented. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Existing alternative: The campaign record has only height and weight. The existing Scout supplies missing
-    combat statistics; no sand-shifter racial mechanics are invented. Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-  - >-
-    Naming-only override: generic encounter title and neutral creature references replace personal names and
-    gender labels. Original source identity and all combat statistics are retained.
-  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15895'
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557': []
-      '98558': []
-      '98559': []
-      '98560': []
-      '98561': []
-      '98562': []
-      '98563': []
-      '98564': []
-      '98565': []
-      '98583':
-      - 74 pounds
-      '98582':
-      - 3 feet 10 inches
   height: 3 feet 10 inches
   weight: 74 pounds
   cr: 1/2
   senses: passive Perception 15
   languages: any one language (usually Common)
   skills: Nature +4, Perception +5, Stealth +6, Survival +5
-  fallback_reference:
-    baseline: Scout
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    reason: >-
-      The campaign record has only height and weight. The existing Scout supplies missing combat statistics;
-      no sand-shifter racial mechanics are invented.
   ability_score_status: sourced
-  source_ability_scores:
-    method: srd_standin
-    profile: Scout
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      The campaign record has only height and weight. The existing Scout supplies missing combat statistics;
-      no sand-shifter racial mechanics are invented.
-    original_modifiers: {}
   block: 2 pool / +4 check; armor floor 0
-  armor_reference: >-
-    Existing Vara Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published
-    armor. Fixed source AC/speed are retained as creature statistics.
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  armor_reference: |-
+    Existing Vara Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: humanoid
   source_naming:
     original_name: Sand shifter female
     generic_name: Sand Shifter Scout
     changed_on: '2026-11-27'
-    note: >-
-      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
-      and mechanics are unchanged.
-
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
 - name: Battlefist Rifle Engineer
   group: Recovered enemy archetypes
+  reference: |-
+    GPT discussion / 2024-10-26 / Yudith Zephia / Yudit Zephania; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Magic & artifice
-  id: recovered-battlefist-rifle-engineer
   meta: Medium humanoid, neutral
   size: Medium
   type: humanoid
@@ -228,135 +119,41 @@ entries:
   - name: Infused Defense
     description: Its prostheses and wards provide the printed AC 19; they grant no armor-training Block bonus.
   - name: Rifle Capacity
-    description: >-
-      The rifle holds 3 shots. Reload II replaces the cartridge with one action, or a bonus plus move action.
-      Begin an encounter loaded.
+    description: |-
+      The rifle holds 3 shots. Reload II replaces the cartridge with one action, or a bonus plus move action. Begin an encounter loaded.
   - name: Construct Squad
-    description: >-
-      May be encountered with Tentacle Clockwork Panther, Spellguard Clockwork Panther and Six-Handed Surgical
-      Automaton. Each uses its own normal turn and resources; this trait creates no constructs or free attacks.
+    description: |-
+      May be encountered with Tentacle Clockwork Panther, Spellguard Clockwork Panther and Six-Handed Surgical Automaton. Each uses its own normal turn and resources; this trait creates no constructs or free attacks.
   actions:
   - name: Multiattack
     description: Make two Battlefist attacks, or fire one Rifle shot. Resolve each attack and Block separately.
   - name: Three-Shot Rifle
-    description: >-
-      Ranged attack: +7 to hit, range 100/300 ft., one target; Block DC 15. Unblocked strike: 3d10 + 3 piercing
-      damage. Consumes 1 shot; capacity 3, Reload II. Ranged attacks in melee follow current weapon rules.
+    description: |-
+      Ranged attack: +7 to hit, range 100/300 ft., one target; Block DC 15. Unblocked strike: 3d10 + 3 piercing damage. Consumes 1 shot; capacity 3, Reload II. Ranged attacks in melee follow current weapon rules.
   - name: Infused Battlefist
-    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d10 +
-      5 bludgeoning damage.'
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d10 + 5 bludgeoning
+      damage.'
   - name: Heat Clamp (3/day)
-    description: >-
-      One visible creature wearing or holding metal within 60 ft.; DC 17 Constitution save. Failure: 2d8 fire
-      damage; Shaken until the start of the engineer's next turn. Success: half damage and no other effect.
-      Saving-throw-only damage cannot be Blocked.
+    description: |-
+      One visible creature wearing or holding metal within 60 ft.; DC 17 Constitution save. Failure: 2d8 fire damage; Shaken until the start of the engineer's next turn. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   - name: Telekinesis (4/day)
-    description: >-
-      Intelligence, spell attacks+9 (Block DC 17), save DC 17. The projectile option deals the current 4d4
-      damage appropriate to its object, and requires an unblocked spell attack. Use the current spell's casting
-      time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure;
-      no optional upgrades are assumed.
+    description: |-
+      Intelligence, spell attacks+9 (Block DC 17), save DC 17. The projectile option deals the current 4d4 damage appropriate to its object, and requires an unblocked spell attack. Use the current spell's casting time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure; no optional upgrades are assumed.
   - name: Thunder Pulse
-    description: >-
-      Other creatures within 5 ft.; DC 17 Constitution save. Failure: 2d6 sonic damage. Success: no damage.
-      Saving-throw-only damage cannot be Blocked.
+    description: |-
+      Other creatures within 5 ft.; DC 17 Constitution save. Failure: 2d6 sonic damage. Success: no damage. Saving-throw-only damage cannot be Blocked.
   - name: Repair (3/day)
-    description: >-
-      Touch one construct or living ally; restore 2d8 + 5 HP. Requires its tools and an unused prepared repair
-      kit; each daily use consumes one kit.
+    description: |-
+      Touch one construct or living ally; restore 2d8 + 5 HP. Requires its tools and an unused prepared repair kit; each daily use consumes one kit.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: numerical profile
-    original_name: Yudith Zephia / Yudit Zephania
-    date: '2024-10-26'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Yudith Zephia / Yudit Zephania
-    date: '2024-10-26'
-    recorded_statistics:
-      ac: '19'
-      hp: '72'
-      speed: '30'
-      ability_modifiers:
-        str: '-1'
-        dex: '3'
-        con: '0'
-        int: '5'
-        wis: '1'
-        cha: '0'
-      rifle: +7,100/300ft.,3d10+3piercing
-      spells: HeatMetal3x Con17 2d8; Catapult4x Dex17 3d8; ThunderclapCon17 2d6; Fly2x
-    recovered_summary: Human Mastermaker artificer with Ron50 rifle, prosthetic battlefist, Flash of Genius
-      and robotic companions.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2024-10-26 / Yudith Zephia / Yudit Zephania; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Reconstructed scores preserve recorded modifiers. Fixed AC19 is its infused defense, not inferred armor
-    proficiency. Catapult maps to current Telekinesis. Other absent legacy spells are bounded device abilities,
-    not new player spells.
-  - >-
-    Renamed from Yudith Zephia / Yudit Zephania to a reusable enemy or species profile. Personal names remain
-    only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 6 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  - >-
-    Two original robotic cats and the stationary six-handed automaton now have their own generic, modifier-preserving
-    profiles. Construct Squad grants neither extra turns nor automatic creation.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Catapult replacement
-    description: Current compendium / Arcane spells / Telekinesis
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
-    modifiers:
-      str: '-1'
-      dex: '3'
-      con: '0'
-      int: '5'
-      wis: '1'
-      cha: '0'
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   saving_throws: Con+4, Int+9
   skills: Arcana +9, Medicine +5
   equipment:
   - name: Ron-pattern Rifle
-    description: Capacity 3, Reload II, range 100/300 ft.; the complete source-specific weapon is defined
-      in its attack.
+    description: Capacity 3, Reload II, range 100/300 ft.; the complete source-specific weapon is defined in its
+      attack.
   - name: Infused battlefist
     description: Integrated magical fist; the feature permits Intelligence for its attack and damage.
   spell_references:
@@ -365,19 +162,17 @@ entries:
     source_spell: Catapult
   bonus_actions:
   - name: Propulsion Harness (2/day)
-    description: >-
-      Gain fly 40 ft. for 1 minute. At duration end descend safely 30 ft.; any remaining fall follows normal
-      falling rules. A single active harness effect does not stack.
+    description: |-
+      Gain fly 40 ft. for 1 minute. At duration end descend safely 30 ft.; any remaining fall follows normal falling rules. A single active harness effect does not stack.
   reactions:
   - name: Flash of Genius (5/day)
-    description: >-
-      When it or a visible ally within 30 ft. makes a check or save, add 5 to that roll before the result
-      is resolved; one reaction per round.
-
+    description: |-
+      When it or a visible ally within 30 ft. makes a check or save, add 5 to that roll before the result is resolved; one reaction per round.
 - name: Obsidian Crystal Duelist
   group: Recovered enemy archetypes
+  reference: |-
+    GPT discussion / 2023-07-26 / The Unpredictable Challenger; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Settlements & roads
-  id: recovered-obsidian-crystal-duelist
   meta: Medium humanoid, unaligned
   size: Medium
   type: humanoid
@@ -399,115 +194,37 @@ entries:
   languages: —
   traits:
   - name: Crystal Guard
-    description: >-
-      Once per round when an attack hits it, it may gain 1 temporary Block before choosing whether to Block;
-      temporary grants do not stack.
+    description: |-
+      Once per round when an attack hits it, it may gain 1 temporary Block before choosing whether to Block; temporary grants do not stack.
   actions:
   - name: Multiattack
     description: Make two Obsidian Rapier attacks. Resolve each attack and Block separately.
   - name: Obsidian Rapier
-    description: >-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 4 piercing plus
-      1d6 force damage.
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 4 piercing plus 1d6 force damage.
   - name: Obsidian Bloom (recharge 5-6)
-    description: >-
-      Creatures in a 10-ft.-radius sphere within 60 ft.; DC 14 Dexterity save. Failure: 6d6 force damage;
-      Off-balance until the end of its next turn. Success: half damage and no other effect. Saving-throw-only
-      damage cannot be Blocked.
+    description: |-
+      Creatures in a 10-ft.-radius sphere within 60 ft.; DC 14 Dexterity save. Failure: 6d6 force damage; Off-balance until the end of its next turn. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: numerical profile
-    original_name: The Unpredictable Challenger
-    date: '2023-07-26'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: The Unpredictable Challenger
-    date: '2023-07-26'
-    recorded_statistics:
-      hp: '170'
-      str: '14'
-      dex: '14'
-      con: '14'
-      int: '15'
-      cha: '10'
-      mana: '30'
-      known_powers: Obsidian crystal summoning; heightened combat state; 20ft.DC14 disruptive ability
-    recovered_summary: >-
-      Alternate-format challenger profile. Luck/Generativity/Rating and personal jokes were not current DnD
-      mechanics.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2023-07-26 / The Unpredictable Challenger; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Missing Wisdom/AC/movement/attacks and encounter rating are authorized completions. The legacy mana, Rating1500
-    and personal jokes are replaced by finite monster powers, not player resources.
-  - >-
-    Renamed from The Unpredictable Challenger to a reusable enemy or species profile. Personal names remain
-    only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 7 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Obsidian Rapier weapon conversion
-    description: data/weapons.yaml / Rapier; historical monster-only dice overrides are identified in conversion
-      notes.
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Acrobatics +5, Arcana +5
   equipment:
   - name: Rapier
-    description: >-
-      agile; swift. Current weapon properties and listed maneuvers apply; its trained loadout is included
-      in the fixed monster statistics.
+    description: |-
+      agile; swift. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   - name: Obsidian edge
-    description: >-
-      The source-specific enchanted edge grants+2 to the Rapier's attack and damage; included in its printed
-      numbers.
+    description: |-
+      The source-specific enchanted edge grants+2 to the Rapier's attack and damage; included in its printed numbers.
   bonus_actions:
   - name: Disruptive Challenge (2/day)
-    description: >-
-      A creature within 20 ft. that can hear it makes a DC 14 Wisdom save. Failure: Distracted until the end
-      of its next turn. This completes the unclear 20 ft./DC 14 source effect without an automatic death ability.
-
+    description: |-
+      A creature within 20 ft. that can hear it makes a DC 14 Wisdom save. Failure: Distracted until the end of its next turn. This completes the unclear 20 ft./DC 14 source effect without an automatic death ability.
 - name: Warblade Avatar
   group: Recovered enemy archetypes
+  reference: |-
+    GPT discussion / 2024-10-25 / Aspect of Da'akhaste — Iden; recovered summaries in the 2026-11-27 monster conversation
   encounter_theme: Magic & artifice
-  id: recovered-warblade-avatar
   meta: Large humanoid, neutral
   size: Large
   type: humanoid
@@ -529,144 +246,59 @@ entries:
   languages: Auran, Celestial, Common, Sylvan
   traits:
   - name: Execution (1/day)
-    description: >-
-      After an unblocked Greatsword strike against a Large or smaller creature still below 10%of its maximum
-      HP, it may reduce that creature to 0 HP. No additional attack or save is granted.
+    description: |-
+      After an unblocked Greatsword strike against a Large or smaller creature still below 10%of its maximum HP, it may reduce that creature to 0 HP. No additional attack or save is granted.
   - name: Unyielding Will (1/long rest)
     description: When damage would reduce it to 0 HP, make a DC 15 Constitution save; success leaves 1 HP.
   actions:
   - name: Multiattack
     description: Make two War God's Greatsword attacks. Resolve each attack and Block separately.
   - name: War God's Greatsword
-    description: >-
-      Melee attack: +13 to hit, reach 10 ft., one target; Block DC 24. Unblocked strike: 2d10 + 7 slashing
-      plus 2d10 necrotic damage. A natural 2 is also a critical failure.
+    description: |-
+      Melee attack: +13 to hit, reach 10 ft., one target; Block DC 24. Unblocked strike: 2d10 + 7 slashing plus 2d10 necrotic damage. A natural 2 is also a critical failure.
   - name: Blur (1/day)
-    description: >-
-      Cast the current 1d4-round Blur on itself or an ally within 30 ft. Use the current spell's casting time,
-      components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure;
-      no optional upgrades are assumed.
+    description: |-
+      Cast the current 1d4-round Blur on itself or an ally within 30 ft. Use the current spell's casting time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure; no optional upgrades are assumed.
   - name: Elemental Edge (1/day)
-    description: >-
-      Ignite its greatsword as an action for 1 minute; its unblocked strikes add 1d6 fire damage. Ends if
-      it drops the weapon.
+    description: |-
+      Ignite its greatsword as an action for 1 minute; its unblocked strikes add 1d6 fire damage. Ends if it drops the weapon.
   - name: Celestial Surge (recharge 5-6)
-    description: >-
-      Other creatures within 30 ft.; DC 18 Dexterity save. Failure: 10d8 radiant damage. Success: half damage
-      and no other effect. Saving-throw-only damage cannot be Blocked.
+    description: |-
+      Other creatures within 30 ft.; DC 18 Dexterity save. Failure: 10d8 radiant damage. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   - name: Divine Retribution (recharge 5-6)
-    description: >-
-      Melee attack: +13 to hit, reach 10 ft., one target; Block DC 21. Unblocked strike: 10d8 radiant damage.
-      If this unblocked strike reduces its target to 0 HP, regain HP equal to half the damage actually dealt,
-      rounded down.
+    description: |-
+      Melee attack: +13 to hit, reach 10 ft., one target; Block DC 21. Unblocked strike: 10d8 radiant damage. If this unblocked strike reduces its target to 0 HP, regain HP equal to half the damage actually dealt, rounded down.
   - name: Apex Transformation (1/long rest)
-    description: >-
-      For 1 minute become Huge (reach+5 ft.), Strength 28 and Constitution 24. Strength/Constitution checks
-      and saves increase by 2; Greatsword attack+15, Block DC 26, 2d10 + 9 slashing+2d10 necrotic+1d8 necrotic.
-      Each kill restores 6 HP. Printed max HP remains 200; fixed saves use the stated modifier increases.
-      Ends early if Incapacitated.
+    description: |-
+      For 1 minute become Huge (reach+5 ft.), Strength 28 and Constitution 24. Strength/Constitution checks and saves increase by 2; Greatsword attack+15, Block DC 26, 2d10 + 9 slashing+2d10 necrotic+1d8 necrotic. Each kill restores 6 HP. Printed max HP remains 200; fixed saves use the stated modifier increases. Ends early if Incapacitated.
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Aspect of Da'akhaste — Iden
-    date: '2024-10-25'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Aspect of Da'akhaste — Iden
-    date: '2024-10-25'
-    recorded_statistics:
-      ac: '20'
-      hp: '200'
-      scores:
-      - '24'
-      - '18'
-      - '20'
-      - '14'
-      - '16'
-      - '15'
-      sword: +13,2d10+7slashing+2d10necrotic
-      execution: Large or smaller below10%HP; use limit ambiguous
-    recovered_summary: War-god greatsword avatar with curse, transformation, radiant attacks and evasive reaction.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2024-10-25 / Aspect of Da'akhaste — Iden; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Greatsword retains source oversized2d10dice; current DC+++ gives BlockDC24. Ambiguous execution is limited
-    to1/day on an unblocked strike. Transformation kill-healing uses proficiency6 instead of an undefined
-    NPC character level.
-  - >-
-    Renamed from Aspect of Da'akhaste — Iden to a reusable enemy or species profile. Personal names remain
-    only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: War God's Greatsword weapon conversion
-    description: data/weapons.yaml / Greatsword; historical monster-only dice overrides are identified in
-      conversion notes.
-  - name: Current spell
-    description: Current compendium / Arcane spells / Blur
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   saving_throws: Dex+10, Cha+8
-  skills: >-
-    Arcana +8, Athletics +13, Intimidation +14, Investigation +8, Perception +9, Performance +14, Stealth
-    +10, Survival +15
+  skills: |-
+    Arcana +8, Athletics +13, Intimidation +14, Investigation +8, Perception +9, Performance +14, Stealth +10, Survival +15
   damage_resistances: necrotic, radiant; bludgeoning, piercing and slashing from nonmagical attacks
   damage_immunities: psychic
   condition_immunities: Charmed, Afraid, Terrified
   equipment:
   - name: Greatsword
-    description: >-
-      two-handed; unwieldy; DC+++. Current weapon properties and listed maneuvers apply; its trained loadout
-      is included in the fixed monster statistics.
+    description: |-
+      two-handed; unwieldy; DC+++. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   bonus_actions:
   - name: Warblade Curse (1/short or long rest)
-    description: >-
-      Curse one creature within 30 ft. for 1 minute. Against it, add 6 damage to strikes and critically hit
-      on 19–20. Recover 20 HP if it dies. Ends if the avatar dies or becomes Incapacitated.
+    description: |-
+      Curse one creature within 30 ft. for 1 minute. Against it, add 6 damage to strikes and critically hit on 19–20. Recover 20 HP if it dies. Ends if the avatar dies or becomes Incapacitated.
   spell_references:
   - name: Blur
     group: Arcane spells
   reactions:
   - name: Phantom Retreat (1/short rest)
-    description: >-
-      When hit, add+2 AC against that triggering attack; if it now misses it deals no damage. Then move 15
-      ft. without opportunity attacks.
-
+    description: |-
+      When hit, add+2 AC against that triggering attack; if it now misses it deals no damage. Then move 15 ft. without opportunity attacks.
 - name: Shield-and-Spear Sellsword
   group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=45
   encounter_theme: Settlements & roads
-  id: converted-shield-and-spear-sellsword
   meta: Medium humanoid, unaligned
   size: Medium
   type: humanoid
@@ -689,147 +321,25 @@ entries:
   traits: []
   actions:
   - name: Multiattack
-    description: >-
-      Makes two Bastard Sword attacks or one Longspear attack. Cannot use the shield with the Longspear; subtract
-      2 AC and 1 rested Block until re-equipped.
+    description: |-
+      Makes two Bastard Sword attacks or one Longspear attack. Cannot use the shield with the Longspear; subtract 2 AC and 1 rested Block until re-equipped.
   - name: Bastard Sword
-    description: >-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 slashing damage.
-      Uses current Longsword: Versatile 1d10. Two-handed use requires setting aside shield (AC -2, rested
-      Block -1).
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 slashing damage. Uses current Longsword: Versatile 1d10. Two-handed use requires setting aside shield (AC -2, rested Block -1).
   - name: Longspear
-    description: >-
-      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 piercing damage.
-      Two-handed, Reach I. Must set aside a shield; subtract its AC and equipment Block until re-equipped.
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 piercing damage. Two-handed, Reach I. Must set aside a shield; subtract its AC and equipment Block until re-equipped.
   - name: Light Crossbow
-    description: >-
-      Ranged attack: +5 to hit, range 100/200 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
-      damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload
-      is not free.
+    description: |-
+      Ranged attack: +5 to hit, range 100/200 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=45
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Septime Sellsword
-    page: 45
-    abilities:
-      Communication: 0
-      Constitution: 3
-      Cunning: 1
-      Dexterity: 3
-      Magic: 0
-      Perception: 2
-      Strength: 4
-      Willpower: 3
-    speed_yards: 11
-    other_speed: ''
-    health: 31
-    defense: 15
-    armor_rating: 5
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Bastard Sword
-      attack_bonus: 6
-      damage: 2d6+5
-    - name: Crossbow
-      attack_bonus: 5
-      damage: 2d6+3
-    - name: Two-Handed Spear
-      attack_bonus: 4
-      damage: 2d6+4
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Cities, guards & outlaws
-    attack_profiles:
-    - name: Bastard Sword
-      ability: str
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-    - name: Longspear
-      ability: str
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-    - name: Light Crossbow
-      ability: dex
-      bonus: 5
-      block_dc: 13
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    equipment:
-      name: Metal breastplate
-      baseAC: 15
-      bulk: 4
-      block: 1
-      protection: 2
-      shield:
-        name: Kite shield
-        ac: 2
-        block: 1
-        heavy: true
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Trained Metal breastplate and Kite shield. Rested Block = max(0, DEX modifier) + 1 armor Block + 1 shield
-    Block. Check +8 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment
-    Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot
-    be Blocked. Temporary Block does not stack.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Trained Metal breastplate and Kite shield. Rested Block = max(0, DEX modifier) + 1 armor Block + 1 shield Block. Check +8 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +4, DEX +3, CON +3, INT +1, WIS +3, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: 0
-      Constitution: 3
-      Cunning: 1
-      Dexterity: 3
-      Magic: 0
-      Perception: 2
-      Strength: 4
-      Willpower: 3
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   equipment: Metal breastplate; Kite shield; Longsword (bastard sword); Longspear; Light crossbow
-
 - name: Goatfolk Forgemaster
-  id: goatfolk-forgemaster
   group: Warriors
+  reference: DnD_Notes_Organized.xlsx / Phase I!A72:A74; C75:F108
   meta: Medium humanoid (Caprin/goatfolk), any alignment
   size: Medium
   type: humanoid
@@ -852,236 +362,62 @@ entries:
   condition_immunities: Charmed
   senses: darkvision 60 ft., passive Perception 14
   languages: Common, Celestial, Elvish, Infernal
-  description: A sure-footed goatfolk master smith whose hammer, heated metal and workshop become weapons.
-    The same profile serves an honest artisan, a meticulous forger or a fiercely protective guild master.
+  description: |-
+    A sure-footed goatfolk master smith whose hammer, heated metal and workshop become weapons. The same profile serves an honest artisan, a meticulous forger or a fiercely protective guild master.
   traits:
   - name: Turn Budget
-    description: The forgemaster has one action, one bonus action, one move action and one reaction between
-      the starts of its turns. Its action makes one listed attack; it has no Multiattack. Ram's Charge spends
-      its bonus action and ordinary movement must supply the required run. Forge legendary actions are a separate
-      budget, available only in the active forge below.
+    description: |-
+      The forgemaster has one action, one bonus action, one move action and one reaction between the starts of its turns. Its action makes one listed attack; it has no Multiattack. Ram's Charge spends its bonus action and ordinary movement must supply the required run. Forge legendary actions are a separate budget, available only in the active forge below.
   - name: Sure-Footed
     description: The forgemaster has advantage on STR and DEX saving throws made to avoid being knocked Prone.
   - name: Master Forger
-    description: With 1 hour, appropriate tools, a model and proper materials, duplicate one written document
-      of up to ten pages with perfect visual accuracy, including handwriting, wax seals and the appearance
-      of magical script. This reproduces the writing and appearance, not an enchantment, spell, magical permission
-      or item power.
+    description: |-
+      With 1 hour, appropriate tools, a model and proper materials, duplicate one written document of up to ten pages with perfect visual accuracy, including handwriting, wax seals and the appearance of magical script. This reproduces the writing and appearance, not an enchantment, spell, magical permission or item power.
   - name: Calloused Grip
-    description: While conscious, the forgemaster cannot be forced to drop or be disarmed of a weapon or tool
-      it holds. It may release one willingly. This does not prevent damage to the item.
+    description: |-
+      While conscious, the forgemaster cannot be forced to drop or be disarmed of a weapon or tool it holds. It may release one willingly. This does not prevent damage to the item.
   - name: Active Forge
-    description: Forge legendary options require an active forge with a heated hearth, a fixed anvil and loose
-      heavy metal blocks. The forgemaster must be within 5 ft. of the anvil and within 15 ft. of the hearth
-      to use them. Molten Throw separately requires a heated loose metal piece within 5 ft. Each piece is consumed
-      as ammunition; a normal forge has ten usable pieces for an encounter unless the GM records another supply.
-      Outside the forge it retains all other statistics, Forgehammer Strike and Ram's Charge, but gains no
-      forge legendary actions or free heated ammunition.
+    description: |-
+      Forge legendary options require an active forge with a heated hearth, a fixed anvil and loose heavy metal blocks. The forgemaster must be within 5 ft. of the anvil and within 15 ft. of the hearth to use them. Molten Throw separately requires a heated loose metal piece within 5 ft. Each piece is consumed as ammunition; a normal forge has ten usable pieces for an encounter unless the GM records another supply. Outside the forge it retains all other statistics, Forgehammer Strike and Ram's Charge, but gains no forge legendary actions or free heated ammunition.
   actions:
   - name: Forgehammer Strike
-    description: 'Melee weapon attack: +7 to hit, reach 5 ft., one target; Block DC 15. An unblocked strike
-      deals 2d8 +4 bludgeoning damage. On an unblocked critical strike, also deal 1d8 fire damage; this additional
-      fire die is not multiplied again by the critical. A successful Block prevents the strike and extra fire
-      damage.'
+    description: |-
+      Melee weapon attack: +7 to hit, reach 5 ft., one target; Block DC 15. An unblocked strike deals 2d8 +4 bludgeoning damage. On an unblocked critical strike, also deal 1d8 fire damage; this additional fire die is not multiplied again by the critical. A successful Block prevents the strike and extra fire damage.
   - name: Molten Throw
-    description: 'Spend one heated metal piece within 5 ft. and make a ranged weapon attack: +6 to hit, range
-      30/60 ft., one creature; Block DC 14. Attacks beyond 30 ft. have disadvantage. An unblocked strike deals
-      2d6 +2 fire damage. A target wearing metal armor or other metal clothing then makes a DC 14 CON save.
-      On failure, it takes 1d6 automatic fire damage at the start of its next turn, then the lingering heat
-      ends. Becoming Soaked or spending an action to remove the hot piece before that turn prevents this tick.
-      Repeated applications from this forgemaster do not stack; keep one pending tick. A successful Block prevents
-      the strike and heat rider. The later automatic tick cannot be Blocked.'
+    description: |-
+      Spend one heated metal piece within 5 ft. and make a ranged weapon attack: +6 to hit, range 30/60 ft., one creature; Block DC 14. Attacks beyond 30 ft. have disadvantage. An unblocked strike deals 2d6 +2 fire damage. A target wearing metal armor or other metal clothing then makes a DC 14 CON save. On failure, it takes 1d6 automatic fire damage at the start of its next turn, then the lingering heat ends. Becoming Soaked or spending an action to remove the hot piece before that turn prevents this tick. Repeated applications from this forgemaster do not stack; keep one pending tick. A successful Block prevents the strike and heat rider. The later automatic tick cannot be Blocked.
   bonus_actions:
   - name: Ram's Charge (recharge 4-6)
-    description: 'After moving at least 20 ft. in a straight line toward a creature on this turn, make one
-      headbutt against that creature: melee weapon attack +7 to hit, reach 5 ft.; Block DC 15. An unblocked
-      strike deals 2d6 +4 bludgeoning damage, and the target makes a DC 15 STR save, falling Prone on failure.
-      This gives no extra movement. A successful Block prevents damage and the Prone save.'
+    description: |-
+      After moving at least 20 ft. in a straight line toward a creature on this turn, make one headbutt against that creature: melee weapon attack +7 to hit, reach 5 ft.; Block DC 15. An unblocked strike deals 2d6 +4 bludgeoning damage, and the target makes a DC 15 STR save, falling Prone on failure. This gives no extra movement. A successful Block prevents damage and the Prone save.
   legendary_actions:
   - name: Forge legendary pool
-    description: While meeting Active Forge, the forgemaster has 3 legendary points, regaining spent points
-      at the start of its turn. At the end of another creature's turn, while not Incapacitated, it may use
-      one option and pay its cost. It can use only one option at each turn end. Points are separate from its
-      action, bonus action and reaction. Leaving the forge prevents further uses; it does not grant another
-      pool when returning.
+    description: |-
+      While meeting Active Forge, the forgemaster has 3 legendary points, regaining spent points at the start of its turn. At the end of another creature's turn, while not Incapacitated, it may use one option and pay its cost. It can use only one option at each turn end. Points are separate from its action, bonus action and reaction. Leaving the forge prevents further uses; it does not grant another pool when returning.
   - name: Flames of the Forge (1 point)
-    description: Each other creature within 10 ft. makes a DC 15 CON save as the air shimmers and metal equipment
-      glows. On failure, it takes 2d8 fire damage; on success, no effect. The glow causes no additional ongoing
-      damage. This saving-throw area cannot be Blocked.
+    description: |-
+      Each other creature within 10 ft. makes a DC 15 CON save as the air shimmers and metal equipment glows. On failure, it takes 2d8 fire damage; on success, no effect. The glow causes no additional ongoing damage. This saving-throw area cannot be Blocked.
   - name: Anvil Crash (2 points)
-    description: Hurl one loose anvil-sized forge block at a visible point within 15 ft. Each creature in a
-      5-ft.-radius area there makes a DC 16 DEX save. On failure, it takes 3d8 bludgeoning damage and falls
-      Prone; on success, no effect. The thrown block is no longer available at its original location until
-      physically recovered. This saving-throw area cannot be Blocked.
+    description: |-
+      Hurl one loose anvil-sized forge block at a visible point within 15 ft. Each creature in a 5-ft.-radius area there makes a DC 16 DEX save. On failure, it takes 3d8 bludgeoning damage and falls Prone; on success, no effect. The thrown block is no longer available at its original location until physically recovered. This saving-throw area cannot be Blocked.
   - name: Hammering Sparks (3 points; recharge 5-6)
-    description: Strike the fixed anvil. Each other creature within 30 ft. makes a DC 17 STR save. On failure,
-      it is pushed up to 10 ft. directly away along the ground, stopping in the nearest legal space before
-      an obstacle, and is Stunned until the end of its next turn. On success, no effect. This saving-throw
-      area cannot be Blocked. This option also spends its own recharge; while expended, roll 1d6 at the start
-      of each turn and regain it on 5-6.
-  block_rules: Rested Block is 1, from DEX 12; the Block check is +1. The source apron provides fixed AC 16
-    but has no printed current armor statistics, so it grants no inferred armor training or extra Block. Spend
-    1 Block after an attack hits and before damage. Temporary Block is spent first and does not stack.
-  source_ability_scores:
-    method: sourced_six_scores
-    source: Phase I!D75:D80
-    note: All six printed scores and modifiers agree and are retained. Proficiency +3 is inferred from STR
-      +7, CON +6 and INT +5 saves. Printed Molten Throw +6 and passive Perception 14 remain fixed source statistics
-      even though they are not derived from this inferred proficiency.
-  conversion_notes:
-  - 'Current Varis Block applies: ordinary attacks use Block DC equal to attack bonus +8. Damage and attached
-    strike riders require an unblocked strike. Saving-throw-only and automatic damage cannot be Blocked.'
-  - A short rest takes one day and a long rest one week by default. Per-day uses return after 24 hours. An
-    expended Recharge X-Y power rolls 1d6 at the start of its own turn and returns on X-Y; a short or long
-    rest also restores it. Recharge powers begin available unless already expended.
-  - This is a user-authorized reusable monster completion. Exact workbook text is retained under source_original.
-    Reconstructed timings, limits and provisional challenge ratings are not claimed as original workbook rules.
-    No player spell, ancestry, class feature or magic item is added.
-  - Caprin is explicitly a goatfolk identity, retained in the creature subtype. Horns do not make this a minotaur.
-    Medium humanoid is a provisional generic size/type completion, not a new ancestry definition.
-  - Printed AC 16, HP 143, all six scores, saves, resistances, immunities, attack dice and bonuses are retained.
-    The apron receives no invented player armor statistics. Forgehammer damage is a source-specific monster
-    tool profile rather than current 1d4 smiths hammer or war hammer base damage; it grants no new player weapon.
-  - The source gives no Multiattack, speed, CR, headbutt attack bonus, legendary pool size, Anvil Crash area
-    radius or Hammering Sparks repeat limit. This proposal uses one attack per action, speed 30 ft., headbutt
-    +7, CR 7, a 3-point forge pool, 5-ft. crash radius and recharge 5-6 on the mass stun. These are reconstructed
-    provisional choices.
-  - Molten Throw's one-round ongoing 1d6 fire damage becomes a single next-turn tick, with removal/Soaked counterplay;
-    it does not apply the size-scaled Burning condition. Failed forge saves apply stated failure damage or
-    status, with no effect on a successful save.
-  - Ten hot metal pieces, anvil/hearth proximity, physical availability of thrown blocks, the ten-page document
-    boundary, and nonfunctional copied magical scripts complete source gaps. Provisional CR 7 assumes active-forge
-    options are available.
-  replacement_sources:
-  - name: Current monster conventions
-    description: docs/monsters.md / Conversion conventions; docs/cross-system-monsters.md / Conversion rules
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Current conditions
-    description: data/conditions.yaml / Snared; Grappled; Stunned; Prone; Charmed; Afraid; Terrified; compulsion
-  - name: Rest durations
-    description: data/draft-reference/progression.yaml / short and long rests
-  - name: Hammer/tool comparison
-    description: data/weapons.yaml / smiths hammer; war hammer. Printed creature-only Forgehammer dice are
-      retained as an explicit monster override, not a new base weapon.
-  source_system: Six-score homebrew / DnD_Notes_Organized.xlsx
-  source_ref: DnD_Notes_Organized.xlsx / Phase I!A72:A74; C75:F108
+    description: |-
+      Strike the fixed anvil. Each other creature within 30 ft. makes a DC 17 STR save. On failure, it is pushed up to 10 ft. directly away along the ground, stopping in the nearest legal space before an obstacle, and is Stunned until the end of its next turn. On success, no effect. This saving-throw area cannot be Blocked. This option also spends its own recharge; while expended, roll 1d6 at the start of each turn and regain it on 5-6.
+  block_rules: |-
+    Rested Block is 1, from DEX 12; the Block check is +1. The source apron provides fixed AC 16 but has no printed current armor statistics, so it grants no inferred armor training or extra Block. Spend 1 Block after an attack hits and before damage. Temporary Block is spent first and does not stack.
   ability_score_status: sourced
   source_naming:
     original_name: Vathros Ironhoof, The Forger of False Truths
     generic_name: Goatfolk Forgemaster
     canonical_family_proposal: data/monsters/warriors.yaml
-    note: Personal identity becomes a reusable creature role. Original aliases and setting context remain in
-      collapsed source notes.
-  source_completion:
-    status: Integrated user-authorized creature conversion; reconstructed details remain provisional.
-    date: '2026-12-02'
-    cr_status: CR 7 is a reconstructed provisional Varis encounter estimate, not a balance certification or
-      a recovered source CR.
-    fields:
-    - CR 7 (forge encounter); Medium humanoid default; 30-ft. speed; DEX-only Block; inferred proficiency +3
-    - One attack per action; headbutt +7 and Block DC 15; 3-point forge legendary budget
-    - Anvil Crash 5-ft. radius; Hammering Sparks recharge 5-6; hot metal supply and forge proximity
-    - Single delayed heat tick and removal; bounded nonmagical document forgery
-    provisional_rulings:
-    - No Multiattack is added because none is printed.
-    - The 30-ft. area Stunned power gains recharge 5-6 to bound repeated uses.
-    - Classify Caprin/goatfolk in Warriors, not Minotaurs.
-    - Keep source-specific hammer dice as an explicit monster-only override.
-  source_original:
-    workbook: DnD_Notes_Organized.xlsx
-    workbook_sha256: 6c04a12055002c7d3d8734f37e5a25ede08f7152c1c134a4cf8ca09c89b9234b
-    format: Exact nonempty workbook cell values from the supplied extraction; original newlines and numeric
-      types preserved. This source is homebrew, not an official 5e profile.
-    cells:
-      Phase I!A72: The Gilded Anvil
-      Phase I!A73: Vathros Ironhoof, The Forger of False Truths
-      Phase I!A74: Caprin Master Blacksmith & Forgery Specialist
-      Phase I!C75: STR
-      Phase I!D75: 18 (+4)
-      Phase I!E75: AC (Heavy Apron)
-      Phase I!F75: '16.0'
-      Phase I!C76: DEX
-      Phase I!D76: 12 (+1)
-      Phase I!E76: HP
-      Phase I!F76: '143.0'
-      Phase I!C77: CON
-      Phase I!D77: 17 (+3)
-      Phase I!E77: Sure-Footed
-      Phase I!F77: Vathros has advantage on Strength & Dexterity saving throws against being knocked prone.
-      Phase I!C78: INT
-      Phase I!D78: 15 (+2)
-      Phase I!E78: Master Forger
-      Phase I!F78: Given 1 hour and access to proper materials, Vathros can duplicate a written document with
-        perfect accuracy, including handwriting, wax seals, and magical scripts.
-      Phase I!C79: WIS
-      Phase I!D79: 14 (+2)
-      Phase I!C80: CHA
-      Phase I!D80: 10 (+0)
-      Phase I!E80: Calloused Grip
-      Phase I!F80: Years of working metal have made his grip unbreakable. He cannot be disarmed unless he wants
-        to let go of a weapon or tool.
-      Phase I!C81: Saving throws
-      Phase I!D81: STR +7
-      Phase I!E81: ACTIONS
-      Phase I!D82: CON +6
-      Phase I!D83: INT +5
-      Phase I!E83: Forgehammer Strike
-      Phase I!F83: Weapon Attack, +7 to hit, Reach 5 ft
-      Phase I!C84: Resistances
-      Phase I!D84: Fire
-      Phase I!F84: 'Hit: 2d8 + 4 bludgeoning damage
-
-        On Critical: The target takes an additional 1d8 fire damage as the hammer''s heat lingers.'
-      Phase I!D85: Cold
-      Phase I!D86: Force
-      Phase I!C87: Immunities
-      Phase I!E87: Molten Throw
-      Phase I!F87: Ranged Weapon Attack, +6 to hit, 30/60 ft
-      Phase I!D88: Charmed
-      Phase I!F88: 'Vathros hurls a white-hot piece of metal from his forge.
-
-        Hit: 2d6 + 2 fire damage
-
-        If Target is Wearing Metal: They must succeed on a DC 14 CON Save or take ongoing 1d6 fire damage for
-        1 round.'
-      Phase I!C91: Senses
-      Phase I!E91: BONUS ACTIONS
-      Phase I!D92: Darkvision 60 ft
-      Phase I!E92: Ram’s Charge
-      Phase I!F92: Bonus Action – Recharge 4-6
-      Phase I!D93: Passive Perception 14
-      Phase I!F93: 'If Vathros moves at least 20 feet straight toward a target, he can make a headbutt attack.
-
-        Hit: 2d6 + 4 bludgeoning damage
-
-        If Target Fails DC 15 STR Save: Knocked Prone'
-      Phase I!C94: Languages
-      Phase I!D94: Common
-      Phase I!D95: Celestial
-      Phase I!D96: Elvish
-      Phase I!E96: LEGENDARY ACTIONS
-      Phase I!D97: Infernal
-      Phase I!E97: If Encountered in His Forge
-      Phase I!E99: Flames of the Forge
-      Phase I!F99: Costs 1 Action
-      Phase I!F100: Vathros superheats the air within 10 feet, causing all metal weapons & armor to glow white-hot.
-        Creatures in range must succeed on a DC 15 Constitution Save or take 2d8 fire damage.
-      Phase I!E103: Anvil Crash
-      Phase I!F103: Costs 2 Actions
-      Phase I!F104: Vathros hurls a heavy anvil or forge block, targeting an area within 15 feet. Creatures
-        in the area must make a DC 16 Dexterity Save or take 3d8 bludgeoning damage and be knocked prone.
-      Phase I!E107: Hammering Sparks
-      Phase I!F107: 'Costs 3 Actions '
-      Phase I!F108: Vathros slams his hammer onto his anvil, releasing a shockwave of magical sparks. All creatures
-        within 30 feet must succeed on a DC 17 Strength Saving Throw or be pushed 10 feet away and stunned
-        until the end of their next turn.
+    note: |-
+      Personal identity becomes a reusable creature role. Original aliases and setting context remain in collapsed source notes.
   encounter_theme:
   - Settlements & roads
   - Magic & artifice
 - name: Saber Duelist
-  id: saber-duelist
   group: Warriors
+  reference: DnD_Notes_Organized.xlsx / Monsters & Encounters!A7:L9; Phase II!A59:H59
   meta: Medium humanoid (human), any alignment
   size: Medium
   type: humanoid
@@ -1104,233 +440,44 @@ entries:
   damage_resistances: slashing and piercing from nonmagical weapons
   senses: passive Perception 15
   languages: Common, Elvish
-  description: A loud, brash swordsman who treats personal honor as a public challenge and skill at arms as
-    the highest authority. Use the profile for an outlaw champion, a wandering fencing master or a fallen military
-    officer.
+  description: |-
+    A loud, brash swordsman who treats personal honor as a public challenge and skill at arms as the highest authority. Use the profile for an outlaw champion, a wandering fencing master or a fallen military officer.
   traits:
   - name: Turn Budget
-    description: The duelist has one action, one bonus action, one move action and one reaction between the
-      starts of its turns. Multiattack spends its action. Parry, Riposte and the stance counterattack all compete
-      for that same reaction. Relentless Duelist has a separate once-per-round legendary budget and grants
-      no extra turn.
+    description: |-
+      The duelist has one action, one bonus action, one move action and one reaction between the starts of its turns. Multiattack spends its action. Parry, Riposte and the stance counterattack all compete for that same reaction. Relentless Duelist has a separate once-per-round legendary budget and grants no extra turn.
   - name: Legendary Duelist (1/short or long rest)
-    description: When the duelist reduces a hostile creature to 0 HP in an unassisted duel, it may regain 30
-      HP, up to its maximum, and gain advantage on attack rolls until the end of its next turn, without an
-      action. The opponent must have been conscious and hostile at the start of the encounter, and no ally
-      of the duelist may have damaged or hindered that opponent or aided the duelist during the duel. Once
-      used, this feature returns after a short rest of one day or a long rest of one week. It cannot be triggered
-      by an ally, willing victim or helpless captive.
+    description: |-
+      When the duelist reduces a hostile creature to 0 HP in an unassisted duel, it may regain 30 HP, up to its maximum, and gain advantage on attack rolls until the end of its next turn, without an action. The opponent must have been conscious and hostile at the start of the encounter, and no ally of the duelist may have damaged or hindered that opponent or aided the duelist during the duel. Once used, this feature returns after a short rest of one day or a long rest of one week. It cannot be triggered by an ally, willing victim or helpless captive.
   actions:
   - name: Multiattack
-    description: Make two Dueling Saber attacks, or use Taunting Challenge if available and make one Dueling
-      Saber attack. The challenge still spends its recharge. Resolve every attack and Block separately.
+    description: |-
+      Make two Dueling Saber attacks, or use Taunting Challenge if available and make one Dueling Saber attack. The challenge still spends its recharge. Resolve every attack and Block separately.
   - name: Dueling Saber
-    description: 'Melee weapon attack: +9 to hit, reach 5 ft., one target; Block DC 17. An unblocked strike
-      deals 2d8 +4 slashing damage. If the target holds a melee weapon, the duelist may force it to make a
-      DC 15 STR check. On failure, one such weapon chosen by the duelist falls at the target''s feet. A successful
-      Block prevents damage and the disarm check.'
+    description: |-
+      Melee weapon attack: +9 to hit, reach 5 ft., one target; Block DC 17. An unblocked strike deals 2d8 +4 slashing damage. If the target holds a melee weapon, the duelist may force it to make a DC 15 STR check. On failure, one such weapon chosen by the duelist falls at the target's feet. A successful Block prevents damage and the disarm check.
   - name: Taunting Challenge (recharge 4-6)
-    description: 'Choose up to three visible creatures within 30 ft. that can hear and understand the duelist.
-      Each makes a DC 14 WIS save. On failure, it is under compulsion until the end of its next turn: the next
-      attack it chooses to make must target the duelist if the duelist is a legal target for that attack, after
-      which this compulsion ends. It does not have to make an attack or enter a hazard, and if the duelist
-      is not a legal target when it attacks, that attack is unrestricted and ends the compulsion. Success has
-      no effect. This saving-throw effect cannot be Blocked.'
+    description: |-
+      Choose up to three visible creatures within 30 ft. that can hear and understand the duelist. Each makes a DC 14 WIS save. On failure, it is under compulsion until the end of its next turn: the next attack it chooses to make must target the duelist if the duelist is a legal target for that attack, after which this compulsion ends. It does not have to make an attack or enter a hazard, and if the duelist is not a legal target when it attacks, that attack is unrestricted and ends the compulsion. Success has no effect. This saving-throw effect cannot be Blocked.
   bonus_actions:
   - name: Unbreakable Stance (1/24h)
-    description: Enter a duelist's trance for 1 minute (10 rounds), ending early if Incapacitated. AC becomes
-      18 and DEX saving throws have advantage. While conscious, the duelist cannot be knocked Prone or moved
-      against its will. While the stance lasts, when an enemy within 5 ft. misses it with an attack, it may
-      spend its reaction to make one Dueling Saber attack against that enemy if it is a legal target. This
-      grants no extra reaction or second attack on the same trigger. The use returns after 24 hours.
+    description: |-
+      Enter a duelist's trance for 1 minute (10 rounds), ending early if Incapacitated. AC becomes 18 and DEX saving throws have advantage. While conscious, the duelist cannot be knocked Prone or moved against its will. While the stance lasts, when an enemy within 5 ft. misses it with an attack, it may spend its reaction to make one Dueling Saber attack against that enemy if it is a legal target. This grants no extra reaction or second attack on the same trigger. The use returns after 24 hours.
   reactions:
   - name: Parry and Riposte
-    description: 'Choose one trigger and spend the duelist''s reaction. Parry: after a melee attack hits and
-      any Block has been resolved, but before damage, reduce damage from that attack by 1d10 +4, to a minimum
-      of 0; this does not change a hit into a miss. Riposte: when a melee attack against the duelist misses,
-      make one Dueling Saber attack against that attacker if it is within 5 ft. and a legal target. A successful
-      Block alone is not a miss and does not trigger Riposte. The reaction attack uses its normal attack roll,
-      Block DC, damage and disarm rider.'
+    description: |-
+      Choose one trigger and spend the duelist's reaction. Parry: after a melee attack hits and any Block has been resolved, but before damage, reduce damage from that attack by 1d10 +4, to a minimum of 0; this does not change a hit into a miss. Riposte: when a melee attack against the duelist misses, make one Dueling Saber attack against that attacker if it is within 5 ft. and a legal target. A successful Block alone is not a miss and does not trigger Riposte. The reaction attack uses its normal attack roll, Block DC, damage and disarm rider.
   legendary_actions:
   - name: Relentless Duelist (once per round)
-    description: Once between the starts of its turns, at the end of another creature's turn while not Incapacitated,
-      the duelist may move up to half its current speed (normally 20 ft.) without provoking opportunity attacks.
-      If it moves at least 5 ft. and finishes within 5 ft. of a creature, it may make one Dueling Saber attack
-      against a legal target there. The attack still needs its normal attack roll and permits Block; automatic
-      attack timing does not mean an automatic hit. This spends its sole legendary use for that round, not
-      its reaction.
-  block_rules: Rested Block is 3, from DEX 16; the Block check is +3. Fixed AC and the source helm do not by
-    themselves establish current armor training or extra Block. Spend 1 Block after an attack hits and before
-    damage; success negates blockable damage and unblocked-strike riders. Temporary Block is spent first and
-    does not stack.
-  source_ability_scores:
-    method: sourced_six_scores
-    source: Monsters & Encounters!G7:L7
-    note: All six printed scores and modifiers are retained. Proficiency +3 is inferred from printed saves
-      and skills. Dueling Saber +9 remains a fixed source monster attack rather than being recalculated as
-      STR +4 plus proficiency +3.
-  conversion_notes:
-  - 'Current Varis Block applies: ordinary attacks use Block DC equal to attack bonus +8. Damage and attached
-    strike riders require an unblocked strike. Saving-throw-only and automatic damage cannot be Blocked.'
-  - A short rest takes one day and a long rest one week by default. Per-day uses return after 24 hours. An
-    expended Recharge X-Y power rolls 1d6 at the start of its own turn and returns on X-Y; a short or long
-    rest also restores it. Recharge powers begin available unless already expended.
-  - This is a user-authorized reusable monster completion. Exact workbook text is retained under source_original.
-    Reconstructed timings, limits and provisional challenge ratings are not claimed as original workbook rules.
-    No player spell, ancestry, class feature or magic item is added.
-  - Printed Medium human identity, AC 16, HP 136, speed 40 ft., six scores, saves, skills, resistances, attack
-    +9, 2d8 +4 damage and save/check DCs are retained. Original Chaotic Neutral alignment and personal names
-    remain in source notes; the reusable profile allows any alignment.
-  - Parry and Riposte starts on a hit but then says if the attack misses. Damage reduction cannot make an attack
-    miss. This proposal treats Parry on a hit and Riposte on a miss as alternative triggers for the same single
-    reaction; no unprinted AC bonus or extra reaction is added. This is a provisional repair, not a claim about
-    author intent.
-  - Taunting Challenge uses current compulsion with a finite next-turn duration and legal-target boundary.
-    It constrains the next attack chosen, rather than forcing an unprinted movement or attack action. Hearing
-    and understanding complete targeting rules.
-  - Legendary movement grants at most one normal Saber attack after moving at least 5 ft. Its once-per-round
-    use refreshes at the start of the duelist's turn. Stance lasts ten rounds, shares the ordinary reaction
-    budget and recovers after 24 hours.
-  - The monster's Dueling Saber is a printed 2d8 +4 slashing profile, not the current 1d4 piercing Dueling
-    blade or 1d6 piercing Rapier. It remains a source-specific creature weapon and grants no new player equipment
-    or maneuver list.
-  - CR 8, DEX-only Block, the exact unassisted-duel eligibility boundary and the parry interpretation are reconstructed
-    provisional choices. The source leaves its CR cell blank.
-  replacement_sources:
-  - name: Current monster conventions
-    description: docs/monsters.md / Conversion conventions; docs/cross-system-monsters.md / Conversion rules
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Current conditions
-    description: data/conditions.yaml / Snared; Grappled; Stunned; Prone; Charmed; Afraid; Terrified; compulsion
-  - name: Rest durations
-    description: data/draft-reference/progression.yaml / short and long rests
-  - name: Current dueling weapon comparison
-    description: data/weapons.yaml / Dueling blade; Rapier. Printed 2d8 +4 slashing Saber is an explicit creature-only
-      source profile.
-  source_system: Six-score homebrew / DnD_Notes_Organized.xlsx
-  source_ref: DnD_Notes_Organized.xlsx / Monsters & Encounters!A7:L9; Phase II!A59:H59
+    description: |-
+      Once between the starts of its turns, at the end of another creature's turn while not Incapacitated, the duelist may move up to half its current speed (normally 20 ft.) without provoking opportunity attacks. If it moves at least 5 ft. and finishes within 5 ft. of a creature, it may make one Dueling Saber attack against a legal target there. The attack still needs its normal attack roll and permits Block; automatic attack timing does not mean an automatic hit. This spends its sole legendary use for that round, not its reaction.
+  block_rules: |-
+    Rested Block is 3, from DEX 16; the Block check is +3. Fixed AC and the source helm do not by themselves establish current armor training or extra Block. Spend 1 Block after an attack hits and before damage; success negates blockable damage and unblocked-strike riders. Temporary Block is spent first and does not stack.
   ability_score_status: sourced
   source_naming:
     original_name: Sir Garrick "The Red Storm" Varos
     generic_name: Saber Duelist
     canonical_family_proposal: data/monsters/warriors.yaml
-    note: Personal identity becomes a reusable creature role. Original aliases and setting context remain in
-      collapsed source notes.
-  source_completion:
-    status: Integrated user-authorized creature conversion; reconstructed details remain provisional.
-    date: '2026-12-02'
-    cr_status: CR 8 is a reconstructed provisional Varis encounter estimate, not a balance certification or
-      a recovered source CR.
-    fields:
-    - CR 8; DEX-only Block; inferred proficiency +3; generic alignment
-    - Complete one-action, one-reaction and once-per-round legendary budgets
-    - Bounded taunt compulsion and unassisted-duel trigger; stance duration/reset
-    - Parry-on-hit or Riposte-on-miss; normal roll/Block for legendary attack
-    provisional_rulings:
-    - Read contradictory Parry and Riposte wording as two alternative triggers sharing one reaction.
-    - Taunt governs the next voluntarily chosen attack before the end of the next turn.
-    - Do not infer player armor statistics from fixed AC or the red helm.
-    - Retain the printed creature-only Saber profile.
-  source_original:
-    workbook: DnD_Notes_Organized.xlsx
-    workbook_sha256: 6c04a12055002c7d3d8734f37e5a25ede08f7152c1c134a4cf8ca09c89b9234b
-    format: Exact nonempty workbook cell values from the supplied extraction; original newlines and numeric
-      types preserved. This source is homebrew, not an official 5e profile.
-    cells:
-      Monsters & Encounters!A7: Sir Garrick "The Red Storm" Varos
-      Monsters & Encounters!B7: Medium Human
-      Monsters & Encounters!C7: Chaotic Neutral
-      Monsters & Encounters!D7: '16.0'
-      Monsters & Encounters!E7: '136.0'
-      Monsters & Encounters!F7: 40 ft
-      Monsters & Encounters!G7: 18 (+4)
-      Monsters & Encounters!H7: 16 (+3)
-      Monsters & Encounters!I7: 16 (+3)
-      Monsters & Encounters!J7: 12 (+1)
-      Monsters & Encounters!K7: 14 (+2)
-      Monsters & Encounters!L7: 16 (+3)
-      Monsters & Encounters!A8: Saving Throws
-      Monsters & Encounters!B8: Skills
-      Monsters & Encounters!C8: Damage Resistances
-      Monsters & Encounters!D8: Damage Immunities
-      Monsters & Encounters!E8: Condition Immunities
-      Monsters & Encounters!F8: Senses
-      Monsters & Encounters!G8: Languages
-      Monsters & Encounters!H8: CR
-      Monsters & Encounters!I8: Abilities
-      Monsters & Encounters!J8: Actions
-      Monsters & Encounters!K8: Reactions
-      Monsters & Encounters!L8: Legendary Actions
-      Monsters & Encounters!A9: STR +7, DEX +6, CHA +6
-      Monsters & Encounters!B9: Athletics +7, Intimidation +6, Perception +5, Insight +5
-      Monsters & Encounters!C9: Slashing, Piercing from non-magical weapons
-      Monsters & Encounters!F9: passive Perception 15
-      Monsters & Encounters!G9: Common, Elvish
-      Monsters & Encounters!I9: 'Legendary Duelist (Recharges after Short or Long Rest)
-
-        If Garrick reduces a creature to 0 HP in single combat (without assistance), he regains 30 hit points
-        and gains advantage on all attack rolls until the end of his next turn.
-
-
-        Unbreakable Stance (1/Day)
-
-        As a bonus action, Garrick enters a duelist’s trance for 1 minute:
-
-
-        Gains +2 AC and advantage on Dexterity saving throws.
-
-        Can’t be knocked prone or moved against his will while conscious.
-
-        If an enemy within 5 feet misses him with an attack, he can make an immediate counterattack (reaction).'
-      Monsters & Encounters!J9: 'Multiattack.
-
-        Garrick makes two melee attacks or uses Taunting Challenge and one attack.
-
-
-        Dueling Saber. Melee Weapon Attack: +9 to hit, reach 5 ft., one target.
-
-        Hit: 13 (2d8 + 4) slashing damage.
-
-        If the target is wielding a melee weapon, Garrick can force them to make a DC 15 Strength check or
-        be disarmed.
-
-
-        Taunting Challenge. (Recharge 4-6)
-
-        Garrick picks up to 3 creatures within 30 feet and taunts them into attacking him. Each target makes
-        a DC 14 Wisdom save or must use their next attack to target Garrick, even if it would be unwise.'
-      Monsters & Encounters!K9: 'Parry and Riposte. (Reaction)
-
-        When a melee attack would hit Garrick, he can reduce the damage by 1d10 + 4. If the attack misses,
-        he can immediately make a melee attack against the attacker.'
-      Monsters & Encounters!L9: 'Relentless Duelist. (Legendary Action – Once per round)
-
-        At the end of another creature’s turn, Garrick can move up to half his speed without provoking opportunity
-        attacks. If he moves within melee range of a creature, he automatically makes a Dueling Saber attack.'
-      Phase II!A59: Sir Garrick “The Red Storm” Varos
-      Phase II!B59: 'Role: Former Knight-General turned bloodthirsty duelist.
-
-        Loyalty: To no one but himself.
-
-        Personality: Loud, brash, and honor-obsessed—will challenge anyone who “disrespects” him, no matter
-        how small the offense.
-
-        How He Messes with the Party:
-
-        Calls them out publicly for a duel—whether they want to or not.
-
-        Believes strength is the only true form of authority—mocking nobility for hiding behind wealth and
-        status.
-
-        If the party is dodging attention, too bad—he''s going to make a scene.'
-      Phase II!C59: A red-plated helm with a jagged scar across one side, designed to make him look battle-worn
-        and terrifying.
-      Phase II!D59: Killed 13 men in duels last year alone.
-      Phase II!E59: Has a bounty on his head in three different cities for “excessive murder.”
-      Phase II!F59: The Prince’s forces tried to kill him, but he slaughtered them instead.
-      Phase II!G59: The Prince himself is afraid of him—Sir Garrick was once his champion but turned against
-        him.
-      Phase II!H59: He’s plotting to publicly challenge Duke Reiner Falk tonight—right in front of the Prince’s
-        loyalists.
+    note: |-
+      Personal identity becomes a reusable creature role. Original aliases and setting context remain in collapsed source notes.
   encounter_theme: Settlements & roads

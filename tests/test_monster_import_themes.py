@@ -12,6 +12,42 @@ from test_monsters import workbook_bytes
 
 
 class MonsterImportThemeTests(unittest.TestCase):
+    def test_tarta_retains_themes_from_current_and_renamed_compact_family_exports(self):
+        family = tarta.ROOT / 'data/monsters/dragons.yaml'
+        current = yaml.safe_load(family.read_text(encoding='utf-8'))
+        expected = {entry['reference']: entry['encounter_theme'] for entry in current['entries']
+                    if entry.get('reference', '').startswith('https://tarta.fandom.com/')}
+        self.assertEqual(len(expected), 13)
+        with tempfile.TemporaryDirectory() as directory:
+            exported = Path(directory) / 'dragons.yaml'
+            for entry in current['entries']:
+                entry.update(name='Local ' + entry['name'], hp='999999')
+            exported.write_text(yaml.safe_dump(current, sort_keys=False), encoding='utf-8')
+            for source in (family, exported):
+                with self.subTest(source=source):
+                    proposed = tarta.build(themes_from=source)['entries']
+                    self.assertEqual({entry['source_ref']: entry.get('encounter_theme') for entry in proposed}, expected)
+                    self.assertTrue(all(entry['hp'] != '999999' for entry in proposed))
+
+    def test_chronica_retains_themes_from_current_and_renamed_compact_family_exports(self):
+        family = chronica.ROOT / 'data/monsters/orcs.yaml'
+        current = yaml.safe_load(family.read_text(encoding='utf-8'))
+        expected = {entry['reference']: entry['encounter_theme'] for entry in current['entries']
+                    if entry.get('reference', '').startswith('Chronica ')}
+        self.assertTrue(expected)
+        with tempfile.TemporaryDirectory() as directory:
+            exported = Path(directory) / 'orcs.yaml'
+            for entry in current['entries']:
+                entry.update(name='Local ' + entry['name'], hp='999999')
+            exported.write_text(yaml.safe_dump(current, sort_keys=False), encoding='utf-8')
+            for source in (family, exported):
+                with self.subTest(source=source):
+                    proposed = [{'id': f'proposal-{index}', 'name': f'Imported creature {index}',
+                                 'source_ref': reference, 'hp': 7} for index, reference in enumerate(expected)]
+                    chronica.retain_encounter_themes(proposed, source)
+                    self.assertEqual({entry['source_ref']: entry.get('encounter_theme') for entry in proposed}, expected)
+                    self.assertTrue(all(entry['hp'] == 7 for entry in proposed))
+
     def test_retention_helpers_preserve_scalar_or_list_shape_and_normalize_labels(self):
         for module in (workbook, chronica):
             for value, expected in (

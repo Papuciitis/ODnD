@@ -50,13 +50,14 @@ class GenericMonsterNameTests(unittest.TestCase):
         self.assertIn('Orc-Ogre Brute', self.monsters)
         self.assertIn('Orc-Ogre Club Brute', self.monsters)
 
-    def test_stable_ids_original_names_and_themes_survive_canonicalization(self):
+    def test_derived_identities_original_names_and_themes_survive_canonicalization(self):
         for record in self.records:
             entry = self.monsters[record['to']]
             self.assertNotEqual(entry['source'], record['source'])
             self.assertTrue(entry['source'].startswith('monsters/'))
             self.assertEqual(entry['group'], record['group'])
-            self.assertEqual(entry['details']['id'], record['id'])
+            self.assertRegex(entry['details']['id'], r'^mon-[a-f0-9]{20}$')
+            self.assertTrue(entry['monsterSource']['reference'])
             self.assertNotIn('monster_target', entry)
             self.assertEqual(entry['details']['source_naming']['original_name'], record['from'])
             self.assertTrue(entry['details']['encounter_theme'])

@@ -527,7 +527,7 @@ def convert(entity, fills, reviews, catalog, profiles):
 
 
 def retain_encounter_themes(entries, path):
-    """Keep each source creature's editable encounter theme by its stable source ID."""
+    """Keep local themes by compact source reference or a staged import's explicit ID."""
     if not path.is_file():
         return
     previous = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
@@ -537,11 +537,15 @@ def retain_encounter_themes(entries, path):
             continue
         for entry in collection.get("entries", []):
             fields = entry.get("details", entry)
-            if isinstance(fields, dict) and "id" in fields and "encounter_theme" in fields:
-                themes[fields["id"]] = normalize_theme(fields["encounter_theme"], f"{path}: {entry['name']}: encounter_theme")
+            if isinstance(fields, dict) and "encounter_theme" in fields:
+                theme = normalize_theme(fields["encounter_theme"], f"{path}: {entry['name']}: encounter_theme")
+                for key in ('id', 'reference', 'source_ref'):
+                    if key in fields:
+                        themes[('id' if key == 'id' else 'reference', fields[key])] = theme
     for entry in entries:
-        if entry["id"] in themes:
-            entry["encounter_theme"] = themes[entry["id"]]
+        theme = themes.get(('reference', entry.get('source_ref')), themes.get(('id', entry['id'])))
+        if theme is not None:
+            entry['encounter_theme'] = theme
 
 
 def build(source=SOURCE, fills=FILLS, output=None, *, themes_from=None):

@@ -59,6 +59,32 @@ class ReviewBuilderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'no author review'):
             apply_geomancy_review([], document, fixture())
 
+    def test_browser_renamed_canonical_creature_remains_the_same_review_builder_target(self):
+        sections = fixture()
+        profile = sections['monsters']['entries'][0]
+        del profile['monster_target']
+        profile['name'] = 'Renamed interactive construct'
+        profile['details']['source_naming'] = {'previous_names': ['Original construct']}
+        apply_geomancy_review([], decisions(), sections)
+        resolve_review_builders(sections)
+        builder = sections['geomancy-review']['entries'][0]['details']['review_builder']
+        self.assertEqual(builder['entry'], profile)
+        self.assertEqual(builder['target'], TARGET)
+
+    def test_previous_name_builder_matches_are_still_source_scoped_and_unambiguous(self):
+        for case in ('other-family', 'ambiguous'):
+            sections = fixture()
+            profile = sections['monsters']['entries'][0]
+            del profile['monster_target']
+            profile['details']['source_naming'] = {'previous_names': ['Original construct']}
+            if case == 'other-family':
+                profile['source'] = 'monsters/other-family.yaml'
+            else:
+                sections['monsters']['entries'].append(deepcopy(profile))
+            apply_geomancy_review([], decisions(), sections)
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError, 'builder target must resolve to one'):
+                resolve_review_builders(sections)
+
     def test_invalid_or_forged_profiles_are_rejected(self):
         valid = decisions()['geomancy_decisions'][0]['builder']
         invalid = [None, {}, {**valid, 'kind': 'execute-code'}, {**valid, 'entry': fixture()['monsters']['entries'][0]},

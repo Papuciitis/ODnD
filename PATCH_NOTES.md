@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-03 - Readable creature YAML
+
+- Simplified all 330 creatures in their 40 existing families. Source history lives in a linked archive, generated creature IDs leave the authoring files, and long rules use literal prose. Editable creature YAML shrinks from 46,755 to 18,700 lines.
+- Changed fourteen spell/review summon selectors to current creature names. Current statistics, spell-specific profiles, variants, themes and source evidence remain intact.
+- Geochemical Golem retains all twelve material IDs/effects, its four-material limit, component pricing and review builder. Family source exports preserve compact references and native current values through browser saves, backups and imports.
+- Browser renames keep spell/review links connected through existing creature naming metadata. Import proposals retain current encounter themes by source reference.
+- Validation: build, all 493 Python tests and 895 JavaScript tests pass. Independent comparisons preserve every creature rule and source value; all 40 families and the configured/renamed golem pass browser export/rebuild checks.
+
 ## 2026-12-03 - Readable magic-item YAML
 
 - Simplified all 332 magic items: rarity/default attunement live on the collection, internal IDs are generated, and rule text uses literal blocks. Base equipment supplies identical ordinary profiles; meaningful overrides remain beside each item's rules.

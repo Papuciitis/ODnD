@@ -205,7 +205,10 @@ def resolve_review_builders(sections):
             for monster in monsters:
                 original = monster.get("monster_target", monster)
                 actual = (original.get("source", monster["source"]), original["group"], original["name"])
-                if actual == identity:
+                naming = monster['details'].get('source_naming', {})
+                names = {monster['name'], original['name'], naming.get('original_name'),
+                         *naming.get('previous_names', [])} - {None}
+                if actual[:2] == identity[:2] and identity[2] in names:
                     matches.append(monster)
             if len(matches) != 1:
                 raise ValueError(f"builder target must resolve to one monster: {identity!r}")

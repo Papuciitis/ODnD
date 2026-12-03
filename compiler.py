@@ -205,7 +205,7 @@ def extract_embedded_summons(sections):
 
 def resolve_summon_references(sections):
     """Validate local and shared references after monster overrides have resolved."""
-    monsters, current_names, current_ids = {}, {}, {}
+    monsters, current_ids = {}, {}
     for entry in sections["monsters"]["entries"]:
         names = {entry["name"].casefold()}
         original = entry.get("monster_target", {}).get("name")
@@ -213,7 +213,6 @@ def resolve_summon_references(sections):
         names.update(name.casefold() for name in [original, naming.get("original_name"), *naming.get("previous_names", [])] if name)
         for name in names:
             monsters.setdefault(name, []).append(entry)
-        current_names.setdefault(entry["name"].casefold(), []).append(entry)
         for token in {entry_id("monsters", entry), entry["details"].get("id")} - {None}:
             current_ids.setdefault(token, []).append(entry)
 
@@ -253,7 +252,7 @@ def resolve_summon_references(sections):
                         for field in ("label", "notes"):
                             if field in reference:
                                 name_text(reference[field], location + "." + field)
-                        candidates = [*current_ids.get(monster, []), *current_names.get(monster.casefold(), [])]
+                        candidates = [*current_ids.get(monster, []), *monsters.get(monster.casefold(), [])]
                         matches = list({id(candidate): candidate for candidate in candidates}.values())
                         target = resolve(monster, matches, seen, location + ": ")
                         summons.append({**reference, "monster": target["name"], "entryId": entry_id("monsters", target)})
@@ -321,6 +320,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
                     normalize_local_annotations(section, entry)
                     if section == "monsters":
                         mapping(details, f"{name} monster details")
+                        from monster_provenance import prepare as prepare_monster
+                        prepare_monster(entry)
                     if section == "feats" and isinstance(details, dict):
                         for field in ("requirements", "requires"):
                             if field in details:
@@ -333,6 +334,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
             raise ValueError(f"{path}: {exc}") from exc
     from magic_item_source import complete as complete_magic_items
     complete_magic_items(sections, data_dir)
+    from monster_provenance import complete as complete_monsters
+    complete_monsters(sections, data_dir)
     extract_embedded_summons(sections)
     apply_monster_overrides(monster_overrides, sections)
     validate_monster_themes(sections)

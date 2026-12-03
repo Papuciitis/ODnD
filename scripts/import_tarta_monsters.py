@@ -138,9 +138,12 @@ def build(source=SOURCE, *, themes_from=ARCHIVED):
                 if collection['section'] != 'monsters':
                     continue
                 for _, _, name, fields in named_records('monsters', collection['entries']):
-                    if isinstance(fields, dict) and 'id' in fields and 'encounter_theme' in fields:
-                        identity = name_text(fields['id'], f'{name}: id')
-                        themes[identity] = normalize_theme(fields['encounter_theme'], f'{name}: encounter_theme')
+                    if isinstance(fields, dict) and 'encounter_theme' in fields:
+                        theme = normalize_theme(fields['encounter_theme'], f'{name}: encounter_theme')
+                        for key in ('id', 'reference', 'source_ref'):
+                            if key in fields:
+                                identity = name_text(fields[key], f'{name}: {key}')
+                                themes[('id' if key == 'id' else 'reference', identity)] = theme
         except (KeyError, TypeError, ValueError, yaml.YAMLError) as exc:
             raise ValueError(f'{themes_from}: {exc}') from exc
     entries = []
@@ -150,9 +153,10 @@ def build(source=SOURCE, *, themes_from=ARCHIVED):
         size, creature_type, alignment = [part.strip() for part in fields['type'].split(',', 2)]
         dexterity = (int(raw['abilities']['dex']) - 10) // 2
         entry_id = 'tarta-' + re.sub(r'[^a-z0-9]+', '-', raw['title'].lower()).strip('-')
+        theme = themes.get(('reference', raw['url']), themes.get(('id', entry_id)))
         entry = {
             'name': raw['title'], 'group': 'Tarta wiki - Mythos dragons',
-            **({'encounter_theme': themes[entry_id]} if entry_id in themes else {}),
+            **({'encounter_theme': theme} if theme is not None else {}),
             'id': entry_id,
             'meta': f'{size} {creature_type.lower()}, {alignment.lower()}',
             'size': size, 'type': creature_type.lower(), 'alignment': alignment.lower(),
