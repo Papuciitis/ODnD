@@ -1,5 +1,7 @@
 # Many Dudes: dwarf builder prototype
 
+Correction: the original request required building upon published dwarf/NPC statistics. Invented base arrays and automatic tier score increases below are superseded by the source-specific baselines and adaptation policy in docs/many-dudes.md and the 2026-12-04-dwarf-sourced-baselines plan. Tiers retain option budgets, while jobs supply actual cited starting blocks.
+
 ## Intent and authority
 
 Build the user's requested working prototype and push it when verified. The user has delegated the research and implementation choices; the decisions below are prototype defaults, not new ancestry rules approved by V. Keep existing creatures, especially Dwarf Axe Siegebreaker, unchanged. Save personal creations separately.

@@ -131,6 +131,18 @@ const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name')
 const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
 const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
 
+test('dwarf builder shows its starting statblock and adaptations beside the live sheet',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  let evidence=h.reader.querySelector('.many-dudes-benchmark');assert.ok(evidence);
+  assert.match(evidence.textContent,/Guard/);assert.match(evidence.textContent,/source CR.*1\/8/i);
+  assert.ok(evidence.querySelector('a').href.includes('SRD_CC_v5.1.pdf'));
+  const role=h.document.getElementById('dude-role');role.value='caster';role.dispatch('change');
+  evidence=h.reader.querySelector('.many-dudes-benchmark');assert.match(evidence.textContent,/Dwarf rune apprentice/);
+  assert.ok(evidence.querySelector('a').href.includes('koboldpress.com'));
+  assert.match(evidence.textContent,/already.*dwarf|dwarf.*already/i);
+  assert.match(evidence.textContent,/recalculated|re-estimated/i);
+});
+
 test('Siegebreaker example uses editable score boosts and a selectable stance',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   const example=h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build');assert.ok(example);example.click();

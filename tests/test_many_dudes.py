@@ -90,9 +90,9 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                 self.assertEqual(len({option['id'] for option in choices}), len(choices), 'Duplicate option IDs')
         for tier in tiers.values():
             with self.subTest(tier=tier['name']):
-                for field in ('level', 'hitDice', 'hitDie', 'attacks'):
-                    self.assertGreater(int(tier[field]), 0)
-                for field in ('featureLimit', 'burstCasts', 'abilityIncrease', 'boostSlots'):
+                self.assertNotIn('abilityIncrease', tier)
+                self.assertNotIn('hitDice', tier)
+                for field in ('featureLimit', 'boostSlots'):
                     self.assertGreaterEqual(int(tier[field]), 0)
         gear = {}
         for category, key in (('weapons', 'weapon'), ('armors', 'armor'), ('shields', 'shield')):
@@ -106,8 +106,20 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                     self.assertTrue(set(option['roles']) <= roles.keys())
         for role_id, role in roles.items():
             with self.subTest(role=role['name']):
-                self.assertEqual(set(role['abilities']), {'str', 'dex', 'con', 'int', 'wis', 'cha'})
-                self.assertIn(role['primary'], role['abilities'])
+                self.assertEqual(set(role['baselines']), set(tiers))
+                for baseline in role['baselines'].values():
+                    self.assertEqual(set(baseline['abilities']), {'str', 'dex', 'con', 'int', 'wis', 'cha'})
+                    self.assertIn(role['primary'], baseline['abilities'])
+                    self.assertTrue(baseline['name'] and baseline['source'] and baseline['hp'])
+                    self.assertTrue(baseline['url'].startswith('https://'))
+                    self.assertIn('cr', baseline)
+                    for field in ('hitDice', 'hitDie', 'proficiency'):
+                        self.assertGreater(int(baseline[field]), 0)
+                    if role_id == 'caster':
+                        self.assertGreater(int(baseline['casterLevel']), 0)
+                        self.assertGreater(int(baseline['burstCasts']), 0)
+                    else:
+                        self.assertGreater(int(baseline['attacks']), 0)
                 self.assertIn(role['ancestryBonus'], ('str', 'int', 'wis'))
                 for key in ('weapon', 'armor', 'shield'):
                     self.assertIn(role['defaults'][key], gear[key])
@@ -130,7 +142,7 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                 self.assertLessEqual(len(selection['features']), int(tiers[selection['tier']]['featureLimit']))
                 boosts = selection.get('abilityBoosts', [])
                 self.assertLessEqual(len(boosts), int(tiers[selection['tier']]['boostSlots']))
-                self.assertTrue(all(code in roles[selection['role']]['abilities'] for code in boosts))
+                self.assertTrue(all(code in roles[selection['role']]['baselines'][selection['tier']]['abilities'] for code in boosts))
                 self.assertIn(selection['rested'], ('true', 'false'))
                 if selection.get('spell'):
                     self.assertIn(selection['spell'], spells)
@@ -148,7 +160,7 @@ class ManyDudesDefinitionTests(unittest.TestCase):
 
     def test_stronger_tiers_retain_legal_loadouts_and_expand_recruit_choices(self):
         definition = self.definition()
-        tiers = sorted(definition['tiers'], key=lambda tier: int(tier['level']))
+        tiers = definition['tiers']
         for role in definition['roles']:
             menus = []
             for tier in tiers:

@@ -1,4 +1,4 @@
-# These are provisional NPC occupations and training benchmarks, not player classes.
+# NPC baselines reference published statblocks; tiers restrict builder options, not player classes.
 # Current ancestry, armor, shields, weapons and spells remain in their normal files.
 section: rules
 entries:
@@ -6,7 +6,7 @@ entries:
   group: Creature builders
   description: |-
     Build a dwarf by occupation, training, current equipment and two ancestry traits.
-    The training statistics and signature abilities are prototype NPC choices for playtesting.
+    Each job and tier starts from a cited published statblock. Equipment, ancestry traits and spell selections adapt it to the current rules.
     Save a finished creature to your browser's Monster manual; export its creature YAML to move it to another browser or the tabletop prototype.
   builder:
     kind: many-dudes
@@ -14,9 +14,9 @@ entries:
     version: 1
     race: Dwarf
     prototype_note: |-
-      The three training tiers are NPC benchmarks, not player class progression.
-      Base scores below receive the current dwarf +2 Constitution and +2 to the role's named Strength or Intelligence allocation.
-      Effective level governs proficiency, rest dice and Dwarven fortitude; hit dice govern only this NPC's health.
+      The three tiers select published starting blocks and restrict customization; they do not imply equal threat across jobs.
+      Generic NPC scores receive current dwarf ability bonuses. Already-dwarf sources retain their printed ability totals without another ancestry bonus.
+      Source proficiency is retained. For rest dice and Dwarven fortitude, use the printed caster level or, for martial NPCs, the hit-dice count as an explicit trait-scaling adaptation.
       The CR comparison uses one three-round routine, finite uses and no automatic rest recovery during combat.
     ancestry_count: 2
     ability_boosts:
@@ -30,58 +30,160 @@ entries:
     - id: recruit
       name: Recruit
       description: A lightly equipped worker or novice with one optional signature.
-      level: 1
-      hitDice: 2
-      hitDie: 8
-      abilityIncrease: 0
       boostSlots: 1
-      attacks: 1
       featureLimit: 1
-      burstCasts: 1
     - id: trained
       name: Trained
       description: A practiced guard, crossbow worker or rune apprentice.
-      level: 3
-      hitDice: 5
-      hitDie: 8
-      abilityIncrease: 2
       boostSlots: 2
-      attacks: 1
       featureLimit: 1
-      burstCasts: 2
     - id: veteran
       name: Veteran
-      description: An experienced specialist with two optional signatures and a two-attack weapon action.
-      level: 6
-      hitDice: 9
-      hitDie: 8
-      abilityIncrease: 4
+      description: An experienced specialist with two optional signatures. Its job's published baseline determines attacks and durability.
       boostSlots: 4
-      attacks: 2
       featureLimit: 2
-      burstCasts: 3
+    # Each baseline keeps printed source scores. Skill values multiply proficiency:
+    # 1 = trained, 2 = expertise. Listed saves also add the source proficiency.
     roles:
     - id: melee
       name: Tunnel guard
       description: A melee worker or soldier using one trained weapon loadout.
       primary: str
       ancestryBonus: str
-      abilities: {str: 12, dex: 10, con: 12, int: 10, wis: 10, cha: 8}
       defaults: {weapon: club, armor: Leather armor, shield: Buckler}
+      baselines:
+        recruit:
+          name: Guard
+          source: SRD 5.1, p. 400
+          url: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=400
+          cr: 1/8
+          hp: 11 (2d8 + 2)
+          abilities: {str: 13, dex: 12, con: 12, int: 10, wis: 11, cha: 10}
+          hitDice: 2
+          hitDie: 8
+          proficiency: 2
+          attacks: 1
+          skills: {Perception: 1}
+        trained:
+          name: Dwarf Pike Guard
+          source: Tome of Beasts 3; Open Design, reproduced by 5eSRD
+          url: https://www.5esrd.com/database/creature/dwarf-pike-guard
+          cr: 1/2
+          hp: 30 (4d8 + 12)
+          scoresIncludeAncestry: true
+          abilities: {str: 14, dex: 9, con: 16, int: 10, wis: 13, cha: 9}
+          hitDice: 4
+          hitDie: 8
+          proficiency: 2
+          attacks: 1
+          skills: {Intimidation: 1, Perception: 1}
+        veteran:
+          name: Veteran
+          source: SRD 5.1, p. 403
+          url: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=403
+          cr: 3
+          hp: 58 (9d8 + 18)
+          abilities: {str: 16, dex: 13, con: 14, int: 10, wis: 11, cha: 10}
+          hitDice: 9
+          hitDie: 8
+          proficiency: 2
+          attacks: 2
+          skills: {Athletics: 1, Perception: 1}
     - id: ranged
       name: Bolt keeper
       description: A ranged sentry whose routine includes the weapon's actual reload cost.
       primary: dex
       ancestryBonus: str
-      abilities: {str: 10, dex: 12, con: 12, int: 10, wis: 10, cha: 8}
       defaults: {weapon: Sling, armor: Leather armor, shield: None}
+      baselines:
+        recruit:
+          name: Bandit
+          source: SRD 5.1, p. 397
+          url: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=397
+          cr: 1/8
+          hp: 11 (2d8 + 2)
+          abilities: {str: 11, dex: 12, con: 12, int: 10, wis: 10, cha: 10}
+          hitDice: 2
+          hitDie: 8
+          proficiency: 2
+          attacks: 1
+        trained:
+          name: Scout
+          source: SRD 5.1, pp. 402-403
+          url: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=402
+          cr: 1/2
+          hp: 16 (3d8 + 3)
+          abilities: {str: 11, dex: 14, con: 12, int: 11, wis: 13, cha: 11}
+          hitDice: 3
+          hitDie: 8
+          proficiency: 2
+          attacks: 2
+          skills: {Nature: 2, Perception: 2, Stealth: 2, Survival: 2}
+        veteran:
+          name: Bandit Captain
+          source: SRD 5.1, p. 397; two ranged attacks
+          url: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=397
+          cr: 2
+          hp: 65 (10d8 + 20)
+          abilities: {str: 15, dex: 16, con: 14, int: 14, wis: 11, cha: 14}
+          hitDice: 10
+          hitDie: 8
+          proficiency: 2
+          attacks: 2
+          skills: {Athletics: 1, Deception: 1}
+          saves: [str, dex, wis]
     - id: caster
       name: Rune worker
       description: A novice or practiced caster with one basic cantrip effect and a finite first-level spell supply.
       primary: int
       ancestryBonus: int
-      abilities: {str: 8, dex: 10, con: 12, int: 12, wis: 10, cha: 8}
       defaults: {weapon: None, armor: Woven armor, shield: None}
+      baselines:
+        recruit:
+          name: Dwarf rune apprentice
+          source: Kobold Press, Hjalmar Dakassen - Northlands Wizard (genericized)
+          url: https://koboldpress.com/rogues-gallery-hjalmar-dakassen/
+          cr: 1/2
+          hp: 15 (2d8 + 6)
+          scoresIncludeAncestry: true
+          abilities: {str: 14, dex: 8, con: 16, int: 15, wis: 13, cha: 10}
+          hitDice: 2
+          hitDie: 8
+          proficiency: 2
+          casterLevel: 1
+          burstCasts: 2
+          skills: {Arcana: 1, History: 1, Intimidation: 1, Survival: 1}
+          saves: [int, wis]
+        trained:
+          name: Dwarf ring adept
+          source: Kobold Press, Hjalmar Dakassen - Ring Mage (genericized)
+          url: https://koboldpress.com/rogues-gallery-hjalmar-dakassen/
+          cr: 2
+          hp: 45 (6d8 + 18)
+          scoresIncludeAncestry: true
+          abilities: {str: 14, dex: 8, con: 16, int: 17, wis: 13, cha: 10}
+          hitDice: 6
+          hitDie: 8
+          proficiency: 2
+          casterLevel: 4
+          burstCasts: 4
+          skills: {Arcana: 1, History: 1, Intimidation: 1, Survival: 1}
+          saves: [int, wis]
+        veteran:
+          name: Dwarf rune warden
+          source: Kobold Press, Hjalmar Dakassen - Ring Warden (genericized)
+          url: https://koboldpress.com/rogues-gallery-hjalmar-dakassen/
+          cr: 6
+          hp: 120 (16d8 + 48)
+          scoresIncludeAncestry: true
+          abilities: {str: 14, dex: 8, con: 16, int: 19, wis: 13, cha: 10}
+          hitDice: 16
+          hitDie: 8
+          proficiency: 3
+          casterLevel: 9
+          burstCasts: 4
+          skills: {Arcana: 1, History: 1, Intimidation: 1, Survival: 1}
+          saves: [int, wis]
     equipment:
       weapons:
       - {name: club, tiers: [recruit, trained, veteran], roles: [melee]}

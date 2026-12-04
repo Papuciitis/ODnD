@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-04 - Published dwarf starting statblocks
+
+- Replaced invented dwarf job scores and tier stat increases with cited Guard, Pike Guard, Veteran, Bandit, Scout, Captain and published dwarf wizard baselines.
+- Starting scores, hit dice, proficiency, skill training and attack counts now follow those sources. Already-dwarf scores receive no duplicate ancestry bonus. Equipment, selected traits and spells still use the current catalog.
+- Added a source comparison beside the live sheet, separating printed source CR from the recalculated estimate. Boost slots and the editable STR 20 Siegebreaker remain available.
+
 ## 2026-12-04 - Upgrades for leveled spells
 
 - Regular spells can use the same named upgrade lists as cantrips and hexes. The builder's **Spell upgrades** workspace and the sheet show their choices and full rules.

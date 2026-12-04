@@ -53,7 +53,7 @@
     }
     function redrawFields(choices) {
       const activeId=document.activeElement?.id;fields.replaceChildren();
-      for(const [key,title,rows]of[["tier","Training",choices.tiers],["role","Job",choices.roles],["weapon","Weapon",choices.weapons],["armor","Armor",choices.armors],["shield","Shield",choices.shields]]){
+      for(const [key,title,rows]of[["tier","Tier",choices.tiers],["role","Job",choices.roles],["weapon","Weapon",choices.weapons],["armor","Armor",choices.armors],["shield","Shield",choices.shields]]){
         fields.append(field(title,"dude-"+key,rows,selection[key],value=>{selection[key]=value;update(true);}));
       }
       const tier=choices.tiers.find(row=>row.id===selection.tier),role=choices.roles.find(row=>row.id===selection.role);
@@ -108,8 +108,14 @@
         el("p","","Accuracy-adjusted comparison damage: "+n(m.adjustedDpr)+". Equivalent HP: "+n(m.effectiveHp)+". Expected successful Blocks: "+n(m.expectedBlocks)+"."),
         textList([...result.breakdown.routine,...e.assumptions,...e.warnings])));
       const b=result.breakdown;
+      const source=b.baseline,link=el("a","text-link",source.source);
+      if(/^https?:\/\//i.test(source.url)){link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";}
+      const evidence=disclosure("Starting statblock & adaptations",el("p","",source.name+" · source CR "+source.cr+" (reference only) · source HP "+source.hp),link,
+        el("p","","Printed scores: "+Object.entries(source.abilities).map(([code,value])=>code.toUpperCase()+" "+value).join(" · ")+"."),
+        el("p","",source.ancestryNote),el("p","","Current equipment, selected traits and limited current-catalog spells replace the source options. Source special powers and higher-level spells are not automatically granted. Changing tiers changes the starting statblock and can lower individual scores. The resulting CR is recalculated; tiers do not mean equal threat across jobs."));
+      evidence.classList.add("many-dudes-benchmark");preview.append(evidence);
       preview.append(disclosure("How this sheet was calculated",textList([
-        b.tier+" "+b.role+"; effective NPC level "+b.level+", proficiency +"+b.proficiency+".",
+        b.tier+" "+b.role+"; trait-scaling level "+b.level+", source proficiency +"+b.proficiency+".",
         "Ability boosts: "+b.abilityBoosts.used+" of "+b.abilityBoosts.slots+" slots used, +"+b.abilityBoosts.amount+" each; maximum score "+b.abilityBoosts.maximum+".",
         "HP: "+b.hp.hitDice+"d"+b.hp.hitDie+", Constitution "+b.hp.constitution+", Fortitude "+b.hp.fortitude+" → "+b.hp.total+".",
         "AC: base "+b.ac.base+", Dexterity after Bulk "+b.ac.dexterity+", Strength penalty −"+b.ac.strengthPenalty+", shield +"+b.ac.shield+", Ironbeard +"+b.ac.ironbeard+" → "+b.ac.total+".",
