@@ -44,7 +44,7 @@ The ally-save reaction and bonus to saves **against spells** remain manual. The 
 
 ## Owned targets and modifiers
 
-An `owned-target` choice declares `scope: sources` or `scope: spells`. Its optional `filter` tests native upgrade metadata: `upgradeable-cantrip`, `upgradeable-hex` or `upgradeable-spell`. The last accepts either kind of native cantrip/hex progression with selectable options; it does not invent upgrades for ordinary leveled spells. Filters can be one of these strings or nested nonempty `all`/`any` expressions.
+An `owned-target` choice declares `scope: sources` or `scope: spells`. Its optional `filter` tests native upgrade metadata: `upgradeable-cantrip`, `upgradeable-hex` or `upgradeable-spell`. The last accepts any native progression with selectable options, including leveled spells with authored upgrade lists. Cantrip-only and hex-only filters retain their respective scopes. Filters can be one of these strings or nested nonempty `all`/`any` expressions.
 
 Without a filter, the player can choose an actual owned target in that scope. Eligibility involving damage, duration, concentration, attack rolls, saving throws or rest costs is a player decision. The client does not search the target's prose for those concepts. Great warrior, Stable magic, Violent magic and Offensive magic ask the player to confirm the printed condition for their chosen target before its modifiers apply. Toxomancy can target any known spell or cantrip, including a utility spell; its separate printed prerequisite still applies.
 

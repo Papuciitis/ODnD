@@ -318,6 +318,9 @@ entries:
       name: Upgrades
       id: upgrades
       desc: 'Choose an upgrade once you reach a +7, +10, and +13 bonus to religion:'
+      unlock:
+        skill: Religion
+        bonuses: [7, 10, 13]
     items:
       - name: To overcame mine enemies
         id: upgrade_1

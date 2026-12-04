@@ -147,7 +147,7 @@
       return normalizeCharacter(c);
     }
 
-    function deriveCore(input,featPlan={}) {
+    function deriveCore(input,featPlan={},spellUnlocks={}) {
       const c = normalizeCharacter(input), build = c.build || {}, enabled = !!build.enabled;
       const race = enabled ? races.find(r=>r.id===build.raceId) : null;
       const cls = enabled ? classes.find(r=>r.id===build.classId) : null;
@@ -219,13 +219,14 @@
       const known=[...new Map([...c.spells.filter(row=>!row.featSource || (featPlan.spells || []).some(item=>item.id===row.id)),...(featPlan.spells || [])].map(row=>[row.id,row])).values()];
       const profiles=(metadata.spellProgressions || []).filter(profile=>!featPlan.sacrificedSpells?.includes(profile.entryId) && known.some(row=>row.entryId===profile.entryId && (!row.classId || classProgressions.some(owner=>owner.id===row.classId))));
       for(const profile of profiles) {
-        const slotLevels=profile.levels.filter(level=>level<=c.level),group={
-          id:profile.id,label:profile.label || (profile.kind==='hex'?'Hex upgrades':'Cantrip upgrades'),
+        const slotLevels=profile.skillUnlock?Array(spellUnlocks[profile.id] || 0).fill(1):profile.levels.filter(level=>level<=c.level),group={
+          id:profile.id,label:profile.label || (profile.kind==='hex'?'Hex upgrades':profile.kind==='spell'?'Spell upgrades':'Cantrip upgrades'),
           intro:profile.intro,spellEntryId:profile.entryId,count:slotLevels.length,slotLevels,
+          ...(profile.skillUnlock?{skillUnlock:profile.skillUnlock}:{}),
           options:profile.options.map(option=>option.repeatLimit===null?{...option,repeatLimit:Infinity}:option)
         };
         const title=profile.label?profile.name:profile.name+' upgrades';
-        addFeature({id:profile.id+':feature',name:title,level:1,spellEntryId:profile.entryId,details:profile.source,choices:profile.options.length?[group]:[]},'Cantrip');
+        addFeature({id:profile.id+':feature',name:title,level:1,spellEntryId:profile.entryId,details:profile.source,choices:profile.options.length?[group]:[]},profile.kind==='spell'?'Spell':'Cantrip');
       }
       const activeFeatures = new Set(features.map(feature=>feature.id));
       const featOptions = catalogOptions('feats').map(option=>({...option,repeatLimit:globalThis.CharacterFeats?.repeatLimit(option) || 1}));
@@ -634,14 +635,34 @@
       return result;
     }
 
+    function deriveSpellUnlocks(input,plan) {
+      let counts={},result=deriveCore(input,plan,counts);
+      const profiles=(result.spellProgressions || []).filter(profile=>profile.skillUnlock);
+      if(!profiles.length)return result;
+      const seen=new Set(),limit=1+profiles.reduce((sum,profile)=>sum+profile.skillUnlock.bonuses.length,0);
+      for(let pass=0;pass<=limit;pass++){
+        const next=Object.fromEntries(profiles.map(profile=>{
+          const {skill,bonuses}=profile.skillUnlock;
+          const total=mod(result.abilities[skillAbilities[skill]])+numeric(result.skillRanks[skill])*result.proficiency+numeric(result.skillBonuses[skill]);
+          return [profile.id,bonuses.filter(bonus=>total>=bonus).length];
+        }));
+        if(profiles.every(profile=>(counts[profile.id] || 0)===next[profile.id]))return result;
+        const signature=JSON.stringify(next);
+        if(seen.has(signature))break;
+        seen.add(signature);counts=next;result=deriveCore(input,plan,counts);
+      }
+      result.warnings.push('Check spell upgrade requirements: the skill bonuses did not settle.');
+      return result;
+    }
+
     function derive(input) {
-      input=normalizeCharacter(input);let result=deriveCore(input),signature='';
+      input=normalizeCharacter(input);let result=deriveSpellUnlocks(input),signature='';
       if(!result.enabled || !globalThis.CharacterFeats)return result;
       const declared=[...Object.values(metadata.automation?.sources || {}),...catalog.flatMap(section=>(section.entries || []).map(entry=>entry.automation).filter(Boolean))];
       const limit=Math.min(256,Math.max(8,declared.filter(rule=>rule.featGrants?.length).length+2));
       const seen=new Set();
       for(let pass=0;pass<limit;pass++){const plan=globalThis.CharacterFeats.plan(input,result,catalog,metadata);
-if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;result.warnings.push(...(plan.warnings || []));for(const feat of plan.sources){const spec=plan.specs[feat.id];if(spec?.missing.length)result.warnings.push(feat.name+': finish '+spec.missing.join(', ')+'.');}return result;}if(seen.has(plan.signature))break;seen.add(plan.signature);signature=plan.signature;result=deriveCore(input,plan);}
+if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;result.warnings.push(...(plan.warnings || []));for(const feat of plan.sources){const spec=plan.specs[feat.id];if(spec?.missing.length)result.warnings.push(feat.name+': finish '+spec.missing.join(', ')+'.');}return result;}if(seen.has(plan.signature))break;seen.add(plan.signature);signature=plan.signature;result=deriveSpellUnlocks(input,plan);}
       result.warnings.push('Review feat dependencies: the selected effects did not reach a stable result.');return result;
     }
 

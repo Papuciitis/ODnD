@@ -194,15 +194,16 @@ test('native target selectors require owned unsacrificed spells of the declared 
   h.metadata.spellProgressions=[
     {entryId:'spell-both',kind:'cantrip',options:[{id:'one'}]},
     {entryId:'spell-attack',kind:'hex',options:[{id:'two'}]},
-    {entryId:'spell-quiet',kind:'cantrip',options:[]},
+    {entryId:'spell-quiet',kind:'spell',options:[{id:'leveled-upgrade'}]},
     {entryId:'unowned',kind:'cantrip',options:[{id:'three'}]}
   ];
   const ctx={c:h.c,d,catalog:h.catalog,spells:h.spells,knownSpellRows:h.c.spells,metadata:h.metadata};
   const ids=capability=>plain(h.context.CharacterAutomation.ownedTargets(source,ctx,'spells',capability).map(item=>item.id));
   assert.deepEqual(ids('upgradeable-cantrip'),['spell-both']);
   assert.deepEqual(ids('upgradeable-hex'),['spell-attack']);
-  assert.deepEqual(ids('upgradeable-spell'),['spell-both','spell-attack']);
-  d.featPlan.sacrificedSpells=['spell-both'];assert.deepEqual(ids('upgradeable-cantrip'),[]);assert.deepEqual(ids('upgradeable-spell'),['spell-attack']);
+  assert.deepEqual(ids('upgradeable-spell'),['spell-both','spell-attack','spell-quiet']);
+  d.featPlan.sacrificedSpells=['spell-both'];assert.deepEqual(ids('upgradeable-cantrip'),[]);assert.deepEqual(ids('upgradeable-spell'),['spell-attack','spell-quiet']);
+  h.metadata.spellProgressions[2].options=[];assert.deepEqual(ids('upgradeable-spell'),['spell-attack']);
   h.metadata.spellProgressions=[];assert.deepEqual(ids('upgradeable-spell'),[]);
   assert.ok(!ids().includes('custom:handwritten'),'custom sources are excluded from spell scope');
   assert.ok(!ids().includes('unowned'),'unowned spells stay excluded even without a filter');

@@ -472,6 +472,9 @@ def _spell_progressions(sections):
                 continue
             entry_id = rule_entry_id('spells', entry)
             structured = entry.get("spellUpgrades", {})
+            # Ordinary slot-scaling prose is not a permanent upgrade list.
+            if kind == 'spell' and not structured:
+                continue
             profile = {"id": node_id(entry_id, 'upgrades'), "entryId": entry_id, "name": entry["name"],
                        "kind": kind, "source": raw}
             if "meta" in structured:
@@ -502,17 +505,24 @@ def _spell_progressions(sections):
                                     "repeatLimit": option.get("repeatLimit", _repeat_limit(own))})
             choice_clause = re.search(r"[^.\n]*(?:choose|pick)[^.\n]*upgrade[^.\n]*|[^.\n]*improved in one of two ways[^.\n]*", prefix, re.I)
             levels = []
-            if choices and choice_clause:
+            skill_unlock = structured.get('meta', {}).get('unlock')
+            if skill_unlock:
+                profile['skillUnlock'] = skill_unlock
+            if choices and choice_clause and not skill_unlock and not re.search(r'\bspell(?: slot)? levels?\b', choice_clause[0], re.I):
                 levels = sorted({int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", choice_clause[0])})
                 if not levels and re.search(r"those levels", choice_clause[0], re.I):
                     levels = sorted({int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", prefix)})
             automatic = []
             for paragraph in re.split(r"(?<=\.)\s+|\n\s*\n", prefix):
+                if kind == 'spell' and re.search(r'\bspell(?: slot)? levels?\b', paragraph, re.I):
+                    continue
                 if re.search(r"(?:choose|pick).*upgrade|improved in one of two ways", paragraph, re.I):
                     continue
                 schedule = sorted({int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", paragraph)})
                 if paragraph.strip():
                     automatic.append({"levels": schedule or [1], "text": paragraph.strip()})
+            if kind == 'spell' and not choices and not automatic:
+                continue
             profile.update(levels=levels, options=choices, automatic=automatic)
             profiles.append(profile)
     return profiles

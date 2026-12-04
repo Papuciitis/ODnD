@@ -8,7 +8,7 @@ import yaml
 
 from character_automation import items, keys, mechanics, number, text
 from rule_identities import entry_id, node_id
-from rules_configuration import configuration, load_configuration, using
+from rules_configuration import configuration, load_configuration, skill_names, using
 
 
 HEX_TIERS = {'minor', 'major', 'greater'}
@@ -22,6 +22,8 @@ def spell_progression_kind(group):
         return 'hex'
     if group == 'cantrips' or group.endswith(' cantrips'):
         return 'cantrip'
+    if group.endswith(' spells'):
+        return 'spell'
     return None
 
 
@@ -139,7 +141,7 @@ def normalize_upgrades(entry, raw):
     label = f"{entry['name']}.upgrades"
     keys(raw, {'meta', 'items'}, label)
     meta = raw.get('meta')
-    keys(meta, {'name', 'id', 'type', 'desc'}, f'{label}.meta')
+    keys(meta, {'name', 'id', 'type', 'desc', 'unlock'}, f'{label}.meta')
     name = text(meta.get('name'), f'{label}.meta.name').strip()
     list_id = node_id(entry_id('spells', entry), local_id(meta, f'{label}.meta', slug(name) or 'upgrades'))
     desc = meta.get('desc')
@@ -148,6 +150,19 @@ def normalize_upgrades(entry, raw):
     header = {'id': list_id, 'name': name, 'desc': desc}
     if 'type' in meta:
         header['type'] = text(meta['type'], f'{label}.meta.type')
+    if 'unlock' in meta:
+        location = f'{label}.meta.unlock'
+        unlock = meta['unlock']
+        keys(unlock, {'skill', 'bonuses'}, location)
+        raw_skill = text(unlock.get('skill'), f'{location}.skill')
+        skill = next((name for name in skill_names() if name.casefold() == raw_skill.casefold()), None)
+        if skill is None:
+            raise ValueError(f'{location}.skill: unknown skill {raw_skill!r}')
+        bonuses = [number(value, f'{location}.bonuses[{index}]')
+                   for index, value in enumerate(items(unlock.get('bonuses'), f'{location}.bonuses'), 1)]
+        if not bonuses or bonuses != sorted(set(bonuses)):
+            raise ValueError(f'{location}.bonuses: expected nonempty, increasing, unique skill bonuses')
+        header['unlock'] = {'skill': skill, 'bonuses': bonuses}
 
     options, pending = [], []
     by_id, by_name = {}, {}
@@ -224,5 +239,6 @@ def normalize_spell(entry):
             text(tag, f'{name}.types[{index}]')
         if 'upgrades' in details:
             normalize_upgrades(entry, raw)
-    elif isinstance(raw, dict) and spell_progression_kind(entry['group']):
+    elif isinstance(raw, dict) and spell_progression_kind(entry['group']) and (
+            spell_progression_kind(entry['group']) != 'spell' or {'description', 'options'} & raw.keys()):
         normalize_legacy_upgrades(entry, raw)

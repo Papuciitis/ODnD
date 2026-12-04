@@ -529,3 +529,9 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 04:12:2026 Buildable dwarf Siegebreaker
 
 - data/creature-builders/dwarves.yaml: Added +2 ability boost slots (1/2/4 by training tier, score cap 20), source-backed Iron Stance and an editable Siegebreaker recipe reaching STR 20. The original creature and ancestry rules are unchanged.
+
+## 2026-12-04 - Upgrade lists on leveled spells
+
+- data/draft-spells/lvl-1-oath-spells.yaml: added upgrades.meta.unlock with skill Religion and bonuses [7, 10, 13] to Seanse of prayer. These are the existing thresholds from V's commit 6e5a51d; all three item names, descriptions, repeat permissions and printed spell rules are retained. The client can now compile/select upgrades for regular spells as well as cantrips and hexes.
+- Checked V's Battle prayer introduction in 96d457c and its additional effect in a17a155: neither contains a permanent upgrade list. Its three current casting effects remain unchanged. No new spell or upgrade rule was invented.
+- Verification: normal/portable builds succeed; all 547 Python and 971 JavaScript tests pass. All 73 existing upgrade profiles and every other compiled character metadata field match the pre-fix snapshot. Five additional built-catalog scenarios verified ability modifiers, proficiency, expertise, level changes and explicit proficiency override for the Religion thresholds.

@@ -54,7 +54,7 @@
   function ruleFor(source,ctx) {const definition=definitionFor(source,ctx);return hasMechanics(definition)?definition:null;}
   function facetFor(source,name,ctx) {return definitionFor(source,ctx)?.facets?.[name] || null;}
   const prose=value=>typeof value==='string'?value:Array.isArray(value)?value.map(prose).join('\n'):value && typeof value==='object'?Object.values(value).map(prose).join('\n'):'';
-  const nativeUpgradeKinds={'upgradeable-cantrip':['cantrip'],'upgradeable-hex':['hex'],'upgradeable-spell':['cantrip','hex']};
+  const nativeUpgradeKinds={'upgradeable-cantrip':['cantrip'],'upgradeable-hex':['hex'],'upgradeable-spell':['cantrip','hex','spell']};
   // Only explicit native progression metadata can automatically qualify a
   // target. Other rule conditions use source-owned player confirmations.
   function targetCapability(target,capability,ctx) {

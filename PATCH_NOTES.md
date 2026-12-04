@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-04 - Upgrades for leveled spells
+
+- Regular spells can use the same named upgrade lists as cantrips and hexes. The builder's **Spell upgrades** workspace and the sheet show their choices and full rules.
+- Seanse of prayer's three original upgrades unlock at Religion bonuses of +7, +10 and +13. Skill-based thresholds can be declared next to the spell's printed introduction; level-based lists keep using their printed schedule.
+- Slot-based upcasting stays separate. General upgradeable-spell target menus include regular spells with upgrade choices; cantrip-only grants retain their scope.
+
 ## 2026-12-04 - More useful outdoor monster filters
 
 - Split the 145 Wilderness creatures into Forests, Jungles, Deserts, Grasslands & savannas, Mountains & highlands, Swamps & marshes, and Tundra & taiga.
