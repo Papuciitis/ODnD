@@ -41,11 +41,11 @@ Printed senses and languages are promoted from source notes into ordinary stat f
 
 Source AC, HP, speed and attack modifiers remain fixed creature statistics. Block is added from the recorded Dexterity modifier, with explicitly identified current armor Block and Protection where equipment is supplied. Natural armor grants neither armor training nor extra Block. Ordinary attacks identify their Block DC; damage and attached attack riders require an unblocked strike. Saving-throw-only effects do not use Block.
 
-Current Vara conditions apply: imported frightened uses **Afraid**, restrained uses **Pinned**, and exhaustion uses **Fatigue**. Printed DCs, durations and escape procedures remain specific creature rules. A repeated save expressly granted by a paralysis ability remains available even though the general Paralyzed condition prevents ordinary saves.
+Current conditions apply: imported frightened uses **Afraid**, restrained uses **Pinned**, and exhaustion uses **Fatigue**. Printed DCs, durations and escape procedures remain specific creature rules. A repeated save expressly granted by a paralysis ability remains available even though the general Paralyzed condition prevents ordinary saves.
 
 Named spells use identified current compendium alternatives. The converted rule text appears directly in the creature's action or feature. Original 5e spell text and dice remain in `original_5e`. Spellcasting stand-ins retain their published finite slots and casting modifiers; listed spells are regrouped by the current replacement spell's level. This is an NPC resource block, not an assertion that it follows the current player class's progression.
 
-Physical attacks annotated `(2x)` keep their repeated attacks. Spell annotations such as **Burning Hands (4x)** remain use counts and never grant four castings in one action. Source per-day limits remain per-day, recharge dice remain recharge dice, and explicit short/long rest recovery uses Vara's default one-day short rest and one-week long rest.
+Physical attacks annotated `(2x)` keep their repeated attacks. Spell annotations such as **Burning Hands (4x)** remain use counts and never grant four castings in one action. Source per-day limits remain per-day, recharge dice remain recharge dice, and explicit short/long rest recovery uses the default one-day short rest and one-week long rest.
 
 Source CRs are encounter references. Substitution and conversion change encounter strength, so an inherited CR is not a new balance calculation.
 

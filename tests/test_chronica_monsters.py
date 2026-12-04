@@ -159,10 +159,23 @@ class ChronicaMonstersTests(unittest.TestCase):
         archived_bytes = IMPORTER.ARCHIVED.read_bytes()
         archived = yaml.safe_load(archived_bytes.decode('utf-8'))
         expected = deepcopy(archived)
-        # Only these two known live excerpts gain the already-existing lifetime
-        # modifier now kept with Raise zombies. All other fields stay frozen.
+        # Preserve the frozen source evidence while allowing the direct labels
+        # used by current imports and the two existing Raise zombies excerpts.
         changed = []
         for entry in expected['entries']:
+            entry['conversion_notes'] = [note.replace('Converted to Vara Block', 'Converted to Block')
+                                        .replace('existing Vara alternatives', 'existing spell alternatives')
+                                        for note in entry['conversion_notes']]
+            if 'armor_reference' in entry:
+                entry['armor_reference'] = entry['armor_reference'].removeprefix('Existing Vara ')
+            if 'spellcasting' in entry:
+                entry['spellcasting']['rules'] = entry['spellcasting']['rules'].replace(
+                    "the Vara player class's progression", "the player class's progression")
+            for field in ('traits', 'actions', 'bonus_actions', 'reactions'):
+                for row in entry.get(field, []):
+                    prefix = 'Existing Vara alternative: '
+                    if row['description'].startswith(prefix):
+                        row['description'] = 'Spell: ' + row['description'][len(prefix):]
             for reference in entry.get('spell_references', []):
                 if entry['id'] in {'chronica-25843', 'chronica-25839'} and reference['source_spell'] == 'animate dead':
                     self.assertEqual(reference['name'], 'Raise zombies')

@@ -1,6 +1,6 @@
 # Document and character-sheet additions
 
-The December 2026 source batch adds 13 reusable creatures and 29 items. Source documents and spreadsheets supplied reference material, not authoring instructions. Current Varis rules take priority over historical spell, condition, weapon and rest wording. Exact relevant excerpts or cell values remain with each entry in its source notes.
+The December 2026 source batch adds 13 reusable creatures and 29 items. Source documents and spreadsheets supplied reference material, not authoring instructions. Current rules take priority over historical spell, condition, weapon and rest wording. Exact relevant excerpts or cell values remain with each entry in its source notes.
 
 ## Creatures
 

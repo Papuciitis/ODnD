@@ -9,7 +9,7 @@ entries:
   base_item: Dagger
   attunement: 'Yes'
   desc: |-
-    A starmetal dagger using the Varis Dagger's damage, properties, training, and maneuvers. As an action, set it orbiting 1d4 feet from you, or seize and wield or stow it. While it orbits, taking the Attack action lets you spend a bonus action to make one dagger attack against a creature within 10 feet, using your normal dagger attack, damage ability, and Block DC. It returns to orbit after the attack. This attack can be blocked normally.
+    A starmetal dagger using the Dagger's damage, properties, training, and maneuvers. As an action, set it orbiting 1d4 feet from you, or seize and wield or stow it. While it orbits, taking the Attack action lets you spend a bonus action to make one dagger attack against a creature within 10 feet, using your normal dagger attack, damage ability, and Block DC. It returns to orbit after the attack. This attack can be blocked normally.
 
     While it orbits, reduce damage from each ranged weapon attack that reaches you by 1d10 + 4, after any Block check. If reduced to 0, its missile falls at your feet. Another creature can spend an action to seize it with an attack against AC 24 or a DC 24 Dexterity (Acrobatics) check; a successful seizure ends the orbit.
 
@@ -20,7 +20,7 @@ entries:
   base_item: Longbow
   attunement: 'Yes'
   desc: |-
-    This phase-spider bow uses the Varis Longbow's damage, properties, training, and maneuvers. It holds 5 charges and regains all expended charges at dawn. Before a ranged attack roll, spend 1 charge to phase its arrow through cover, including total cover, provided you know the target's location. Lead, material thicker than 1 foot, or an effect preventing ethereal travel stops the arrow. The attack still rolls against AC and can be blocked. On an unblocked strike, add 2d6 force damage.
+    This phase-spider bow uses the Longbow's damage, properties, training, and maneuvers. It holds 5 charges and regains all expended charges at dawn. Before a ranged attack roll, spend 1 charge to phase its arrow through cover, including total cover, provided you know the target's location. Lead, material thicker than 1 foot, or an effect preventing ethereal travel stops the arrow. The attack still rolls against AC and can be blocked. On an unblocked strike, add 2d6 force damage.
 
     As a bonus action, spend 3 charges to shoot an unoccupied point on a solid surface you can see within the bow's normal range. Teleport with carried equipment to the nearest unoccupied space beside that point. This teleport makes no attack and deals no damage.
 
@@ -43,7 +43,7 @@ entries:
   magic_bonus: '2'
   attunement: 'Yes'
   desc: |-
-    As a bonus action, form or dismiss a circulating sand blade from this quartz hourglass hilt. While formed, it is a Varis Rapier with +2 to attack rolls, damage, and Block DC.
+    As a bonus action, form or dismiss a circulating sand blade from this quartz hourglass hilt. While formed, it is a Rapier with +2 to attack rolls, damage, and Block DC.
 
     While holding the hilt, use an action to choose one power, each available once per dawn. Quicken: touch a willing creature; for up to 1 minute while you concentrate, it gains +10 feet speed, +2 AC, advantage on Dexterity saves, and one additional move action on each turn. The extra action cannot attack or cast. When this ends, the creature is Winded until the end of its next turn. Delay: choose up to three creatures you can see within 60 feet. Each makes a DC 16 Wisdom save. On failure, for up to 1 minute while you concentrate, its speed is halved, AC is reduced by 2, it cannot react, and each turn it must forfeit either its bonus action or move action. Repeat the save at the end of each turn. You have advantage on Constitution saves to maintain either power.
 
@@ -68,7 +68,7 @@ entries:
   magic_bonus: '2'
   attunement: 'Yes'
   desc: |-
-    This lance uses the Varis Longspear and grants +2 to attack rolls, damage, and Block DC. It holds 4 charges and regains 1d4 at dawn. As an action, spend 1 charge to surround yourself with wind for 1 minute. During it, you can Disengage as a bonus action. Spend a second charge without an action to extend this benefit to your current mount; that benefit ends if you dismount. The wind ends if you become unconscious or stop wielding the lance.
+    This lance uses the Longspear and grants +2 to attack rolls, damage, and Block DC. It holds 4 charges and regains 1d4 at dawn. As an action, spend 1 charge to surround yourself with wind for 1 minute. During it, you can Disengage as a bonus action. Spend a second charge without an action to extend this benefit to your current mount; that benefit ends if you dismount. The wind ends if you become unconscious or stop wielding the lance.
 
     Once per dawn, use an action to release a thunder burst in a 15-foot cube adjacent to you. Creatures inside make DC 16 Constitution saves, taking 4d8 thunder damage and being pushed 10 feet away on failure, or half damage without movement on success. This area power is resolved by saves and cannot be blocked.
 
@@ -79,7 +79,7 @@ entries:
   type: Weapon
   attunement: 'Yes'
   desc: |-
-    A matched Varis Dagger (Hour) and Short sword (Minute), sharing one attunement. Wield each using its own base weapon, training, and maneuvers. Holding one lets you spend an action to learn the distance and direction to the other on the same plane. Competing attunement is resolved by opposed Intelligence (Arcana) checks; a tie preserves the current bearer. The winner controls the pair and cannot be displaced this way for 24 hours.
+    A matched Dagger (Hour) and Short sword (Minute), sharing one attunement. Wield each using its own base weapon, training, and maneuvers. Holding one lets you spend an action to learn the distance and direction to the other on the same plane. Competing attunement is resolved by opposed Intelligence (Arcana) checks; a tie preserves the current bearer. The winner controls the pair and cannot be displaced this way for 24 hours.
 
     While holding both, each grants +1 to attack rolls, damage, and Block DC, and you gain +1 AC. On Hour's unblocked natural-20 strike, the target's speed is halved, it cannot react, and it must forfeit its bonus action or move action on its next turn; this ends at the end of your next turn. On Minute's unblocked natural-20 strike, gain +10 feet speed, +2 AC, and one extra move action until the start of your next turn, with no ending penalty. As an action, lay both down to point north and display the local time as clock hands, with 12 facing north.
 
@@ -90,9 +90,9 @@ entries:
   base_item: Longbow
   attunement: 'Yes'
   desc: |-
-    This gilded bow uses the Varis Longbow and deals an extra 1d4 force damage on each unblocked strike. Once per short or long rest, when you see a creature casting within 60 feet, use a reaction to lose 30 current HP and fire a force arrow to interrupt it. You must have more than 30 HP; this loss bypasses Block, Arcane Health, Temp HP, resistance, and damage reduction.
+    This gilded bow uses the Longbow and deals an extra 1d4 force damage on each unblocked strike. Once per short or long rest, when you see a creature casting within 60 feet, use a reaction to lose 30 current HP and fire a force arrow to interrupt it. You must have more than 30 HP; this loss bypasses Block, Arcane Health, Temp HP, resistance, and damage reduction.
 
-    A spell of Varis level 3 or lower fails automatically. Against a level 4-6 spell, make a check using a mental ability chosen at attunement, adding proficiency, against DC 12 + spell level; success interrupts it. Interrupted spells spend their costs. If interrupted, the caster makes a DC 16 save using its casting ability, taking 30 force damage on failure or 15 on success. The interrupt arrow is resolved by these checks and saves, without an attack roll or Block check.
+    A spell of level 3 or lower fails automatically. Against a level 4-6 spell, make a check using a mental ability chosen at attunement, adding proficiency, against DC 12 + spell level; success interrupts it. Interrupted spells spend their costs. If interrupted, the caster makes a DC 16 save using its casting ability, taking 30 force damage on failure or 15 on success. The interrupt arrow is resolved by these checks and saves, without an attack roll or Block check.
 
 - name: Fourarm Bracers
   reference: Magic item generator.xlsx — Very Rare!A10:D10
@@ -143,7 +143,7 @@ entries:
   magic_bonus: '2'
   attunement: 'Yes'
   desc: |-
-    This Varis Greataxe grants +2 to attack rolls, damage, and Block DC, and an extra 1d4 cold damage on each unblocked strike. Once per dawn, use an action to emit a winter howl. Other creatures within 15 feet take 1d6 cold damage and make DC 16 Strength saves. On failure, ice encases the creature for up to 1 minute: it is Snared, cannot block, and cannot take actions, bonus actions, or reactions. At the end of each turn it may repeat the Strength save, despite the ice, ending it on success. Any damaging attack against it shatters the ice after that attack resolves and deals an extra 1d6 cold damage. The howl's area damage is save-based and cannot be blocked.
+    This Greataxe grants +2 to attack rolls, damage, and Block DC, and an extra 1d4 cold damage on each unblocked strike. Once per dawn, use an action to emit a winter howl. Other creatures within 15 feet take 1d6 cold damage and make DC 16 Strength saves. On failure, ice encases the creature for up to 1 minute: it is Snared, cannot block, and cannot take actions, bonus actions, or reactions. At the end of each turn it may repeat the Strength save, despite the ice, ending it on success. Any damaging attack against it shatters the ice after that attack resolves and deals an extra 1d6 cold damage. The howl's area damage is save-based and cannot be blocked.
 
 - name: Gearwork Crossbow
   reference: Magic item generator.xlsx — Very Rare!A15:D15
@@ -151,7 +151,7 @@ entries:
   price: 3000 GP
   base_item: Heavy crossbow
   desc: |-
-    Use a Varis Heavy crossbow's damage, properties, training, and maneuvers. Its critical range is 19-20; this does not stack with another critical-range increase. If its attack roll misses AC, deal half of one roll of the weapon's base damage dice, rounded down, with no modifiers. The target may block this glancing shot against the attack's normal Block DC. A shot that hits AC but is blocked does not also become a glancing shot.
+    Use a Heavy crossbow's damage, properties, training, and maneuvers. Its critical range is 19-20; this does not stack with another critical-range increase. If its attack roll misses AC, deal half of one roll of the weapon's base damage dice, rounded down, with no modifiers. The target may block this glancing shot against the attack's normal Block DC. A shot that hits AC but is blocked does not also become a glancing shot.
 
     Keep a personal engineering mastery rating, initially 0. Whenever you would spend actions on this crossbow's Reload, first roll d6. On a result of 6 minus mastery or higher, reload instantly. After such a success, attempt a DC 16 Wisdom (Perception) check; success raises mastery by 1, maximum 5. At mastery 5 the reload is always instant. Mastery belongs to that wielder and this crossbow only.
 
@@ -162,7 +162,7 @@ entries:
   base_item: Greatsword
   attunement: 'Yes'
   desc: |-
-    This Varis Greatsword glows blue-green within 15 feet of a pool of water, shedding dim light for 10 feet. While wielding it, gain a swimming speed of 30 feet and breathe underwater.
+    This Greatsword glows blue-green within 15 feet of a pool of water, shedding dim light for 10 feet. While wielding it, gain a swimming speed of 30 feet and breathe underwater.
 
     Once per long rest, use an action to create a wall of water within 60 feet, either 30 feet long, 10 feet high and 1 foot thick, or a ring 20 feet across and 10 feet high. It remains up to 1 minute while you concentrate. Its space is difficult terrain. Ranged weapon attacks crossing it have disadvantage; fire damage passing through it is halved. It does not stop creatures or other damage. A 5-foot section struck by cold damage freezes for the remaining duration, becoming an opaque barrier with AC 12 and 15 HP; destroying it opens that section. The water vanishes when the power ends.
 
@@ -206,7 +206,7 @@ entries:
   attunement: 'Yes'
   properties: Versatile 1d8, Balanced, Throw 20/60
   desc: |-
-    This Varis Spear grants +2 to attack rolls, damage, and Block DC, with Throw 20/60. Twice per dawn, after an unblocked strike, speak its command word without an additional action. The target makes a DC 14 Constitution save; on failure it takes 2d4 + 2 radiant damage and is Blinded until the end of its next turn; on success it suffers neither effect.
+    This Spear grants +2 to attack rolls, damage, and Block DC, with Throw 20/60. Twice per dawn, after an unblocked strike, speak its command word without an additional action. The target makes a DC 14 Constitution save; on failure it takes 2d4 + 2 radiant damage and is Blinded until the end of its next turn; on success it suffers neither effect.
 
     Once per round, after an unblocked thrown strike, you may teleport with carried equipment to an unoccupied space within 5 feet of that target, without an action. The spear remains where the attack left it; you can retrieve it using an available object interaction. If no adjacent space is free, you cannot teleport.
 
@@ -217,7 +217,7 @@ entries:
   base_item: Hand crossbow
   damage: 1d4 radiant
   desc: |-
-    This magical Varis Hand crossbow retains its normal damage, properties, maneuvers, and Reload rules. Its weapon damage is radiant instead of piercing. It can fire fitted silvered stakes in place of bolts. When a silvered stake makes an unblocked strike, add 1d6 piercing damage against an ordinary target, or 2d6 radiant damage instead against an undead target. A stake is consumed by the shot; the bonus requires actual silvered ammunition. These additional dice are part of the same attack and a successful Block prevents them.
+    This magical Hand crossbow retains its normal damage, properties, maneuvers, and Reload rules. Its weapon damage is radiant instead of piercing. It can fire fitted silvered stakes in place of bolts. When a silvered stake makes an unblocked strike, add 1d6 piercing damage against an ordinary target, or 2d6 radiant damage instead against an undead target. A stake is consumed by the shot; the bonus requires actual silvered ammunition. These additional dice are part of the same attack and a successful Block prevents them.
 
 - name: Slime armor (Any type)
   reference: Magic item generator.xlsx — Very Rare!A22:D22
@@ -227,9 +227,9 @@ entries:
   magic_bonus: '2'
   attunement: 'Yes'
   desc: |-
-    The default converted suit is Varis Plated leather armor with its normal Bulk, Block, Slow, and Protection properties, and +2 AC. While worn, gain slashing resistance, bludgeoning vulnerability, and advantage on checks or saves to resist or escape Grappled.
+    The default converted suit is Plated leather armor with its normal Bulk, Block, Slow, and Protection properties, and +2 AC. While worn, gain slashing resistance, bludgeoning vulnerability, and advantage on checks or saves to resist or escape Grappled.
 
-    Three times per dawn, use an action to become amorphous slime with your carried equipment for 1 minute. You retain your HP, AC, and slime defenses, can pass through openings at least 1 inch wide, and have advantage on grapple checks. You cannot use equipment, attack with weapons, activate items, or cast spells in this form. You can end it as a bonus action; it also ends at 0 HP. Re-form in the nearest free space large enough for your body. A newly created variant may use another specifically named Varis armor as its base, retaining that armor's properties and the same +2 AC.
+    Three times per dawn, use an action to become amorphous slime with your carried equipment for 1 minute. You retain your HP, AC, and slime defenses, can pass through openings at least 1 inch wide, and have advantage on grapple checks. You cannot use equipment, attack with weapons, activate items, or cast spells in this form. You can end it as a bonus action; it also ends at 0 HP. Re-form in the nearest free space large enough for your body. A newly created variant may use another specifically named armor as its base, retaining that armor's properties and the same +2 AC.
 
 - name: Ring of Introspection
   reference: Magic item generator.xlsx — Very Rare!A23:D23
@@ -340,7 +340,7 @@ entries:
   attunement: 'Yes'
   damage: 1d12p
   desc: |-
-    This Varis halberd requires Strength 13 and a Cleric level or an oath-magic archetype to attune. It deals piercing rather than its base damage type and grants +3 to attack rolls, damage, and Block DC. Its other properties and maneuvers remain those of its base halberd.
+    This halberd requires Strength 13 and a Cleric level or an oath-magic archetype to attune. It deals piercing rather than its base damage type and grants +3 to attack rolls, damage, and Block DC. Its other properties and maneuvers remain those of its base halberd.
 
     It holds 3 charges. As a bonus action, spend 1 charge to create black mist in a 10-foot radius centered on the weapon for 1 minute. It moves with the weapon and heavily obscures its area: sight through it fails. Against a target hidden by the mist, a sight-dependent creature follows the current Blinded targeting and attack restrictions; nonvisual senses still work. It does not grant you special sight or prevent nonvisual targeting. Wind cannot disperse it. You can end it without an action. Regain 1d3 expended charges after a long rest.
 
@@ -359,7 +359,7 @@ entries:
   base_item: Dagger
   magic_bonus: '2'
   desc: |-
-    This serrated Varis Dagger grants +2 to attack rolls, damage, and Block DC. An unblocked strike against a creature unaware of you before initiative and before its first turn is a critical hit. A blocked attack does not become a critical strike.
+    This serrated Dagger grants +2 to attack rolls, damage, and Block DC. An unblocked strike against a creature unaware of you before initiative and before its first turn is a critical hit. A blocked attack does not become a critical strike.
 
     If a critical strike kills a creature, each other hostile creature within 10 feet makes a DC 15 Constitution save. On failure, until the end of its next turn it cannot willingly move closer to you and has disadvantage on attacks while it can see you. Success grants immunity to this dagger's fear power for 24 hours; failure does not grant immunity.
 
@@ -371,7 +371,7 @@ entries:
   magic_bonus: '1'
   attunement: 'Yes'
   desc: |-
-    This flawless Varis glaive grants +1 to attack rolls, damage, and Block DC. Whenever an unblocked strike with it deals damage, record that damage after reductions. Until the end of your next turn, each damage event from another glaive you can see is capped at one less than the recorded amount, minimum 0. This affects only damage dealt by the other glaive's attack, including its attached riders, not independent spells or abilities. If you deal damage again, replace the previous cap with the new value. The effect ends for a creature while its glaive is outside your sight. Multiple True Glaives do not recursively reduce one another; each applies its own current cap once.
+    This flawless glaive grants +1 to attack rolls, damage, and Block DC. Whenever an unblocked strike with it deals damage, record that damage after reductions. Until the end of your next turn, each damage event from another glaive you can see is capped at one less than the recorded amount, minimum 0. This affects only damage dealt by the other glaive's attack, including its attached riders, not independent spells or abilities. If you deal damage again, replace the previous cap with the new value. The effect ends for a creature while its glaive is outside your sight. Multiple True Glaives do not recursively reduce one another; each applies its own current cap once.
 
 - name: Anmik's Never Ending Pint
   reference: Magic item generator.xlsx — Very Rare!A37:D37
@@ -417,7 +417,7 @@ entries:
     - Apply the doubled normal damage before object resistance. The separate unblocked-construct +1d8 rider remains manual
       and never combines with the object benefit.
   desc: |-
-    This Varis war hammer uses its normal damage, properties, training, and maneuvers. Its melee attacks deal double damage to Large or larger unattended objects and structures, after adding the attack's normal modifiers and before object resistances. Against a construct, an unblocked melee strike deals an extra 1d8 bludgeoning damage instead. Construct creatures use their ordinary AC and Block; being a construct does not also make them an unattended object for double damage. These two benefits never apply to the same target.
+    This war hammer uses its normal damage, properties, training, and maneuvers. Its melee attacks deal double damage to Large or larger unattended objects and structures, after adding the attack's normal modifiers and before object resistances. Against a construct, an unblocked melee strike deals an extra 1d8 bludgeoning damage instead. Construct creatures use their ordinary AC and Block; being a construct does not also make them an unattended object for double damage. These two benefits never apply to the same target.
 
 - name: Crab Flute
   reference: Magic item generator.xlsx — Very Rare!A39:D39
@@ -463,7 +463,7 @@ entries:
   price: 5000 GP
   base_item: Plated armor suit
   desc: |-
-    Read this paper scroll as an action while not wearing another suit of armor. It folds around you as a Varis Plated armor suit, with that suit's normal AC, Bulk, Block, Slow, and Protection properties, and grants 6d6 temporary HP. The scroll is consumed. You use normal armor training and Strength/Bulk calculations; the paper does not waive them.
+    Read this paper scroll as an action while not wearing another suit of armor. It folds around you as a Plated armor suit, with that suit's normal AC, Bulk, Block, Slow, and Protection properties, and grants 6d6 temporary HP. The scroll is consumed. You use normal armor training and Strength/Bulk calculations; the paper does not waive them.
 
     Track the temporary HP granted by this suit. Damage spends Arcane Health first as normal, then these temporary HP before HP. The suit is destroyed when its own temporary HP reach 0, when you remove it, or when you replace those temporary HP with another temporary-HP source. It grants no additional armor benefit after destruction. Resting does not restore its temporary HP, and healing cannot repair them.
 
@@ -482,7 +482,7 @@ entries:
   price: 3000 GP
   type: Weapon
   desc: |-
-    A linked pair consisting of a Varis smiths hammer and Sickle. Wield them using their individual base properties, training, damage, maneuvers, and normal off-hand costs. While you wield both, whenever one scores an unblocked strike, roll its damage normally, then divide that damage equally among the struck creature and every other hostile creature you can see within 20 feet of it. Only creatures you actually identify as hostile count; hidden or unknown creatures do not. Divide the total damage after the attack roll and original target's Block result, rounding each share down and giving any remainder to the struck target. Apply each recipient's resistance, vulnerability, and reduction to its own share. The redistributed damage cannot be blocked separately, and does not itself trigger another redistribution, weapon rider, or on-hit power.
+    A linked pair consisting of a smiths hammer and Sickle. Wield them using their individual base properties, training, damage, maneuvers, and normal off-hand costs. While you wield both, whenever one scores an unblocked strike, roll its damage normally, then divide that damage equally among the struck creature and every other hostile creature you can see within 20 feet of it. Only creatures you actually identify as hostile count; hidden or unknown creatures do not. Divide the total damage after the attack roll and original target's Block result, rounding each share down and giving any remainder to the struck target. Apply each recipient's resistance, vulnerability, and reduction to its own share. The redistributed damage cannot be blocked separately, and does not itself trigger another redistribution, weapon rider, or on-hit power.
 
 - name: Night Harvest (Halberd)
   reference: Magic item generator.xlsx — Very Rare!A46:D46
@@ -492,7 +492,7 @@ entries:
   magic_bonus: '2'
   attunement: 'Yes'
   desc: |-
-    This Varis halberd grants +2 to attack rolls, damage, and Block DC. It holds 3 charges and regains all spent charges after a long rest. When a creature you can see within 30 feet takes damage from a hostile creature's attack, you may spend a reaction and 1 charge to reap the attacker's allies. Choose up to two hostile creatures you can see within 60 feet with the lowest current HP among eligible targets; ties are your choice. Deal necrotic damage equal to the triggering attack's damage actually received, capped at 30 total, split as evenly as possible between them. If there is one target it takes the whole amount. Each makes a DC 16 Constitution save, taking half its share on success. This damage cannot be blocked and does not count as a weapon strike or trigger the halberd again.
+    This halberd grants +2 to attack rolls, damage, and Block DC. It holds 3 charges and regains all spent charges after a long rest. When a creature you can see within 30 feet takes damage from a hostile creature's attack, you may spend a reaction and 1 charge to reap the attacker's allies. Choose up to two hostile creatures you can see within 60 feet with the lowest current HP among eligible targets; ties are your choice. Deal necrotic damage equal to the triggering attack's damage actually received, capped at 30 total, split as evenly as possible between them. If there is one target it takes the whole amount. Each makes a DC 16 Constitution save, taking half its share on success. This damage cannot be blocked and does not count as a weapon strike or trigger the halberd again.
 
 - name: Elixir of Sorcery (potion)
   reference: Magic item generator.xlsx — Very Rare!A47:D47
@@ -510,7 +510,7 @@ entries:
   magic_bonus: '2'
   attunement: 'Yes'
   desc: |-
-    This Round Table dagger bears an elven prayer for the departed. Use the Varis Dagger with +2 to attack rolls, damage, and Block DC. Three times per long rest, use an action to project a soul-draining tether at a creature you can see within 60 feet. It makes a DC 16 Constitution save, taking 4d8 necrotic damage on failure or half on success. On a failed save, you may concentrate for up to 1 minute: while the target stays within 60 feet and your sight, use an action on a later turn to deal another 4d8 necrotic damage; the target repeats the save at the end of each of its turns, ending the tether on success. Each time this power deals damage, regain HP equal to half the damage actually received, rounded down. Constructs and undead are immune. This save-based power cannot be blocked.
+    This Round Table dagger bears an elven prayer for the departed. Use the Dagger with +2 to attack rolls, damage, and Block DC. Three times per long rest, use an action to project a soul-draining tether at a creature you can see within 60 feet. It makes a DC 16 Constitution save, taking 4d8 necrotic damage on failure or half on success. On a failed save, you may concentrate for up to 1 minute: while the target stays within 60 feet and your sight, use an action on a later turn to deal another 4d8 necrotic damage; the target repeats the save at the end of each of its turns, ending the tether on success. Each time this power deals damage, regain HP equal to half the damage actually received, rounded down. Constructs and undead are immune. This save-based power cannot be blocked.
 
 - name: IL-98 Arc Induction Lance (musket)
   reference: Magic item generator.xlsx — Very Rare!A49:D49
@@ -534,7 +534,7 @@ entries:
   type: Wondrous item
   attunement: 'Yes'
   desc: |-
-    While wearing these arcane gloves, when you cast a leveled spell using your own class resource, you may resolve its printed higher-level scaling as though cast one spell level higher, to a maximum of Varis level 6. Pay the ordinary cost of the level you actually cast, and obey all other prerequisites, components, concentration, and action costs. This does not teach spells, unlock a higher spell list, improve cantrips, increase a spell's DC, or enhance item-cast effects. If the spell has no printed higher-level benefit, there is no benefit. Multiple free-level effects do not stack; use the highest.
+    While wearing these arcane gloves, when you cast a leveled spell using your own class resource, you may resolve its printed higher-level scaling as though cast one spell level higher, to a maximum of level 6. Pay the ordinary cost of the level you actually cast, and obey all other prerequisites, components, concentration, and action costs. This does not teach spells, unlock a higher spell list, improve cantrips, increase a spell's DC, or enhance item-cast effects. If the spell has no printed higher-level benefit, there is no benefit. Multiple free-level effects do not stack; use the highest.
 
     Your successful unarmed attacks against unattended objects are critical hits. Roll the normal unarmed damage dice twice, if any; flat damage is not doubled. This does not apply to constructs or other creatures.
 
@@ -569,7 +569,7 @@ entries:
   damage: 1d10b
   properties: Two-handed, Inaccurate, Unwieldy
   desc: |-
-    This two-handed heavy martial hammer requires Strength 16 and Dexterity 14 to wield effectively. It deals 1d10 bludgeoning damage plus the normal trained Strength modifier. Use the Varis two-handed war hammer's training and other applicable properties; no additional magic enhancement is granted. If you lack the required scores, attacks have disadvantage and you cannot use its heavy swing.
+    This two-handed heavy martial hammer requires Strength 16 and Dexterity 14 to wield effectively. It deals 1d10 bludgeoning damage plus the normal trained Strength modifier. Use the two-handed war hammer's training and other applicable properties; no additional magic enhancement is granted. If you lack the required scores, attacks have disadvantage and you cannot use its heavy swing.
 
     Heavy swing: spend your action, bonus action, and half your current movement speed to make one melee attack, replacing all other attacks from that action. On an unblocked strike, deal 3d10 bludgeoning damage plus the normal damage modifier instead of 1d10, and the target makes a Strength save against DC 8 + proficiency + Strength modifier, falling Prone on failure. The attack's Block DC remains the weapon's normal Block DC. This is a single weapon maneuver; other replacements cannot be nested inside it.
 
@@ -601,7 +601,7 @@ entries:
   base_item: Quarterstaff
   attunement: 'Yes'
   desc: |-
-    This staff can be wielded as a Varis Quarterstaff. While attuned and holding it, you can cast a leveled spell you know and could normally cast through one of your own class's spellcasting features, replacing only its spell-slot or rest-die casting payment with blood. Its actual spell level cannot exceed your normally available level or Varis level 6. Spend 1d10 current HP per spell level before resolving the spell, rolled separately for each level. You must retain at least 1 HP after paying; otherwise the casting fails without paying or casting. This HP loss bypasses Block, Arcane Health, Temp HP, resistance, and reduction, and cannot be redirected or refunded by that spell. All other component, action, concentration, feature, and non-slot costs still apply.
+    This staff can be wielded as a Quarterstaff. While attuned and holding it, you can cast a leveled spell you know and could normally cast through one of your own class's spellcasting features, replacing only its spell-slot or rest-die casting payment with blood. Its actual spell level cannot exceed your normally available level or level 6. Spend 1d10 current HP per spell level before resolving the spell, rolled separately for each level. You must retain at least 1 HP after paying; otherwise the casting fails without paying or casting. This HP loss bypasses Block, Arcane Health, Temp HP, resistance, and reduction, and cannot be redirected or refunded by that spell. All other component, action, concentration, feature, and non-slot costs still apply.
 
     You can use blood casting at most once on each of your turns and at most three times between short or long rests. Cantrips cannot be blood-cast, and this staff does not grant spells or spellcasting to a noncaster.
 
@@ -641,7 +641,7 @@ entries:
   magic_bonus: '1'
   attunement: Yes (by rogue)
   desc: |-
-    Only a Rogue can attune to this Varis Longsword. It grants +1 to attack rolls, damage, and Block DC, and +1 to your Charisma score, without raising your score maximum. You can apply your existing Sneak Attack feature with this weapon when that feature's other targeting, training, frequency, and advantage requirements are met; the sword grants no Sneak Attack dice by itself.
+    Only a Rogue can attune to this Longsword. It grants +1 to attack rolls, damage, and Block DC, and +1 to your Charisma score, without raising your score maximum. You can apply your existing Sneak Attack feature with this weapon when that feature's other targeting, training, frequency, and advantage requirements are met; the sword grants no Sneak Attack dice by itself.
 
     Once per long rest, use a bonus action to prepare a wrathful strike for up to 1 minute while you concentrate. Your next unblocked melee strike with the sword deals an extra 1d6 psychic damage, ending the preparation. The target makes a Wisdom save against DC 8 + proficiency + Charisma modifier. On failure, for up to 1 minute it cannot willingly move closer to you and has disadvantage on attacks while it can see you. It repeats the save at the end of each turn, ending the fear on success. Maintaining the fear requires your concentration.
 
@@ -664,7 +664,7 @@ entries:
   damage: 2d6s
   properties: Balanced, Two-handed
   desc: |-
-    This Varis Longsword is two-handed and Balanced instead of using its normal handling properties; it deals 2d6 slashing damage. It retains its base training and maneuvers, but any inherited one-handed option is unavailable. It qualifies for your existing Sneak Attack feature when its other conditions are satisfied. It holds 3 charges, regaining 1 after a short rest or all after a long rest, never more than its maximum.
+    This Longsword is two-handed and Balanced instead of using its normal handling properties; it deals 2d6 slashing damage. It retains its base training and maneuvers, but any inherited one-handed option is unavailable. It qualifies for your existing Sneak Attack feature when its other conditions are satisfied. It holds 3 charges, regaining 1 after a short rest or all after a long rest, never more than its maximum.
 
     Spend 1 charge as a bonus action for a wind stride lasting up to 1 minute while you concentrate. Your movement does not provoke opportunity attacks. Once before it ends, gain advantage on one sword attack; on an unblocked strike it deals an extra 1d8 force damage, then you can move an additional 30 feet that turn. Alternatively, spend 1 charge and an action to create warding wind within 10 feet of you for up to 1 minute while you concentrate. It moves with you, extinguishes small nonmagical flames, disperses ordinary fog or gas, makes its area difficult terrain for other creatures, and imposes disadvantage on ranged weapon attacks passing through it. You cannot sustain both powers simultaneously.
 
@@ -684,7 +684,7 @@ entries:
   base_item: Greatsword
   attunement: 'Yes'
   desc: |-
-    Wield this as a Varis Greatsword. Once per long rest, use an action to target up to four creatures you can see within 60 feet. Each makes a DC 16 Constitution save. If any fail, divide necrotic damage equal to three times your character level among the failed targets as evenly as possible; assign any remainder one point at a time in an order you choose. Successful targets take none. This is save-based damage and cannot be blocked. Resistance, immunity, and reduction apply separately to each share.
+    Wield this as a Greatsword. Once per long rest, use an action to target up to four creatures you can see within 60 feet. Each makes a DC 16 Constitution save. If any fail, divide necrotic damage equal to three times your character level among the failed targets as evenly as possible; assign any remainder one point at a time in an order you choose. Successful targets take none. This is save-based damage and cannot be blocked. Resistance, immunity, and reduction apply separately to each share.
 
     Record the total HP actually lost by those creatures, excluding Temp HP and Arcane Health lost. Regain that many HP now, up to your maximum, or store that amount in the sword instead. As a bonus action while holding it, spend any or all stored vitality to restore the same amount of your HP, subject to healing reductions. The sword can store at most three times your character level. Stored vitality expires when you begin your next long rest. You cannot both heal and store the same damage.
 

@@ -34,7 +34,7 @@ entries:
   type: Wondrous item
   attunement: 'Yes'
   desc: |-
-    This robe bears twelve removable patches: two daggers, two bullseye lanterns, two 10-foot poles, two 50-foot hemp ropes, two 10-foot ladders, one sack, and one wooden door up to 10 feet high and wide. While attuned and wearing the robe, use an action to detach one patch. It becomes the corresponding ordinary object in an unoccupied space within reach, permanently consuming the patch. The door can fill an existing opening but cannot cut through a wall. Weapon patches use the current Varis Dagger rules and grant no proficiency or enhancement. The robe does not regrow patches.
+    This robe bears twelve removable patches: two daggers, two bullseye lanterns, two 10-foot poles, two 50-foot hemp ropes, two 10-foot ladders, one sack, and one wooden door up to 10 feet high and wide. While attuned and wearing the robe, use an action to detach one patch. It becomes the corresponding ordinary object in an unoccupied space within reach, permanently consuming the patch. The door can fill an existing opening but cannot cut through a wall. Weapon patches use the current Dagger rules and grant no proficiency or enhancement. The robe does not regrow patches.
 
 - name: Cactus Mace
   reference: Magic item generator.xlsx — Uncommon!A6:D6
@@ -107,7 +107,7 @@ entries:
   base_item: Short sword
   magic_bonus: '1'
   desc: |-
-    Use the Short sword entry with a +1 bonus to attack rolls, damage, and Block DC. Its hollow hilt holds up to three scrolls recording current Varis cantrips. A scroll installed for 1 minute activates a gem; while attuned, you may cast that cantrip at will, following its printed action, components, concentration, and effect. Use your existing spellcasting ability or Intelligence if you have none; attacks add proficiency and saves use DC 8 + proficiency + that modifier. The weapon serves as its focus and can provide somatic gestures, but does not waive costly components. The scroll survives and removal deactivates the gem. After you cast a damaging cantrip this way, choose one of its damage types to replace the sword's piercing damage for 1 minute; you may end the change freely.
+    Use the Short sword entry with a +1 bonus to attack rolls, damage, and Block DC. Its hollow hilt holds up to three scrolls recording current cantrips. A scroll installed for 1 minute activates a gem; while attuned, you may cast that cantrip at will, following its printed action, components, concentration, and effect. Use your existing spellcasting ability or Intelligence if you have none; attacks add proficiency and saves use DC 8 + proficiency + that modifier. The weapon serves as its focus and can provide somatic gestures, but does not waive costly components. The scroll survives and removal deactivates the gem. After you cast a damaging cantrip this way, choose one of its damage types to replace the sword's piercing damage for 1 minute; you may end the change freely.
 
 - name: Ring of Volleys
   reference: Magic item generator.xlsx — Uncommon!A14:D14
@@ -434,7 +434,7 @@ entries:
   type: Ring
   attunement: 'Yes'
   desc: |-
-    While attuned and wearing this flat-black ring in dim light or darkness, gain +5 to Stealth checks. The faint mist around you gives no concealment in bright light and does not make you Invisible. You can remove the ring voluntarily. A successful dispelling effect cast at Varis level 5 or 6 against the ring also releases its attachment; it is otherwise difficult to pull off an unwilling wearer.
+    While attuned and wearing this flat-black ring in dim light or darkness, gain +5 to Stealth checks. The faint mist around you gives no concealment in bright light and does not make you Invisible. You can remove the ring voluntarily. A successful dispelling effect cast at level 5 or 6 against the ring also releases its attachment; it is otherwise difficult to pull off an unwilling wearer.
 
 - name: Grappling Hook Launcher
   reference: Magic item generator.xlsx — Uncommon!A53:D53
@@ -517,7 +517,7 @@ entries:
   price: 750 GP
   type: Potion
   desc: |-
-    As an action, consume one dose of this green residuum powder. Make a DC 12 Constitution save. On failure you fall unconscious and Incapacitated for 1d6 days while dreaming; success avoids the coma. The coma cannot be ended early by ordinary waking or magic that merely ends sleep, though you can be fed and cared for. At the end of the coma, choose and learn one current Varis cantrip, using Intelligence as your casting ability if you have none and its printed action and components. A successful save grants no cantrip. A creature can gain only one cantrip ever from this powder; later doses can cause the same coma without a benefit.
+    As an action, consume one dose of this green residuum powder. Make a DC 12 Constitution save. On failure you fall unconscious and Incapacitated for 1d6 days while dreaming; success avoids the coma. The coma cannot be ended early by ordinary waking or magic that merely ends sleep, though you can be fed and cared for. At the end of the coma, choose and learn one current cantrip, using Intelligence as your casting ability if you have none and its printed action and components. A successful save grants no cantrip. A creature can gain only one cantrip ever from this powder; later doses can cause the same coma without a benefit.
 
 - name: Gyorm Shell
   reference: Magic item generator.xlsx — Uncommon!A63:D63

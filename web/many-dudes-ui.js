@@ -15,7 +15,7 @@
     const {el}=helpers,def=entry.details.builder,storageKey="vara.many-dudes."+def.id+".v1";
     const host=el("section","many-dudes-builder"),intro=el("div","many-dudes-intro");
     intro.append(el("p","eyebrow","Many Dudes · Prototype"),el("p","",entry.details.description));
-    const ruleLink=el("a","text-link","Read Vara’s dwarf ancestry");ruleLink.href="#"+new URLSearchParams({section:"races",entry:def.race});intro.append(ruleLink);
+    const ruleLink=el("a","text-link","Read dwarf ancestry");ruleLink.href="#"+new URLSearchParams({section:"races",entry:def.race});intro.append(ruleLink);
     host.append(intro);
     const status=el("p","many-dudes-status","Loading dwarf rules and equipment…");status.setAttribute("role","status");host.append(status);
     let catalog,selection,result,original,loadMessage="",manualConflict=false,draftStorageError="";
@@ -98,7 +98,7 @@
       estimateHost.replaceChildren(el("h2","","Estimated CR"),el("p","many-dudes-cr",e.rating===null?"Outside comparison range":"≈ "+e.rating),
         el("p","",e.range?"Comparison range "+e.range.join("–")+" · "+e.confidence+" confidence":"No reliable overall label for this configuration."),
         el("p","","Offense "+(e.offense??"unrated")+" · Defense "+(e.defense??"unrated")),
-        el("p","many-dudes-hint","Experimental Vara comparison. Party size, allies and encounter conditions need a separate judgment."));
+        el("p","many-dudes-hint","Experimental comparison. Party size, allies and encounter conditions need a separate judgment."));
       estimateHost.append(disclosure("Damage, durability & assumptions",
         el("p","","Three-round raw damage: "+result.facts.rounds.map(n).join(" / ")+"; average "+n(m.rawDpr)+" per round."),
         el("p","","Accuracy-adjusted comparison damage: "+n(m.adjustedDpr)+". Equivalent HP: "+n(m.effectiveHp)+". Expected successful Blocks: "+n(m.expectedBlocks)+"."),

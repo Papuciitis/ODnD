@@ -555,7 +555,7 @@
       });
       const casting=castings.find(item=>item.classId===build.casting?.classId) || castings.find(item=>item.classId===cls?.id) || castings[0] || globalThis.CharacterCasting?.derive(c,enabled?cls:null,{abilities,effects:combined,choices,features,proficiency,restMaximum});
       if (casting) warnings.push(...casting.warnings);
-      if(c.level>globalThis.RulesConfig.defaultMaximum && enabled) warnings.push('The current Varis progression ends at level '+globalThis.RulesConfig.defaultMaximum+'.');
+      if(c.level>globalThis.RulesConfig.defaultMaximum && enabled) warnings.push('Progression ends at level '+globalThis.RulesConfig.defaultMaximum+'.');
       const result={enabled,race,cls,classProgressions,trainingClasses,background,eligibleArchetypes,abilities,abilityBonuses,saves,skillRanks,skillBonuses,saveBonuses,proficiencies,proficiency,armorClass,speed,blockMaximum,blockCheck,combatFloor:gear.armorBlock+gear.shieldBlock+numeric(combined.combatBlock)+numeric(gear.combatBlockBonus),hpMaximum,hpExplanation,restMaximum,restPools,restBreakdown,deathSaveBonus:numeric(combined.deathSaveBonus),deathSaveSlots:Math.max(1,3+numeric(combined.deathSaveSlots)),castingAbility,castingAbilityOverride:c.combat.spellAbility,casting,castings,initiative:mod(abilities.dex)+c.combat.initiativeBonus+numeric(combined.initiative),features,choices,attacks,raceSkillCount,raceSkillOptions,reductions,resistances:unique([...gear.resistances,...combined.resistances]),immunities:combined.immunities,warnings:unique(warnings),gear,effects:combined};
       result.baseProficiencies=baseProficiencies;result.weaponGroups=weaponGroups;result.featPlan=featPlan;
       const trainingSkillsAt=at=>{

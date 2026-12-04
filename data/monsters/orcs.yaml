@@ -59,7 +59,7 @@ entries:
     description: 'Attack +3 to hit; Block DC 11. Reach/range: 5 ft. Unblocked strike: 1d10 Slashing.'
   - name: Thorn Whip
     description: |-
-      Existing Vara alternative: Claws (Mystic cantrips).
+      Spell: Claws (Mystic cantrips).
 
       Casting: action.
 
@@ -135,7 +135,7 @@ entries:
   traits:
   - name: Control flames
     description: |-
-      Existing Vara alternative: minor pyromancy (Arcane cantrips).
+      Spell: minor pyromancy (Arcane cantrips).
 
       Casting: action.
 
@@ -155,7 +155,7 @@ entries:
       Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
   - name: Sudden Awakening
     description: |-
-      Existing Vara alternative: Innervate (Mystic cantrips).
+      Spell: Innervate (Mystic cantrips).
 
       Casting: action.
 
@@ -168,7 +168,7 @@ entries:
       Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
   - name: Hold Person
     description: |-
-      Existing Vara alternative: Lock and chain (Arcane spells).
+      Spell: Lock and chain (Arcane spells).
 
       Casting: action.
 
@@ -190,7 +190,7 @@ entries:
       Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
   - name: Enlarge/Reduce
     description: |-
-      Existing Vara alternative: Power word: Grow (Mystic spells).
+      Spell: Power word: Grow (Mystic spells).
 
       Casting: action.
 
@@ -211,7 +211,7 @@ entries:
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d6+2 Slashing.'
   - name: Poison Spray
     description: |-
-      Existing Vara alternative: Corrode (Occult cantrips).
+      Spell: Corrode (Occult cantrips).
 
       Casting: action.
 
@@ -225,7 +225,7 @@ entries:
       Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
   - name: Ray of Sickness
     description: |-
-      Existing Vara alternative: Acid bolt (Arcane spells).
+      Spell: Acid bolt (Arcane spells).
 
       Casting: 1 action.
 
@@ -238,7 +238,7 @@ entries:
       Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
   - name: Cloud of Daggers
     description: |-
-      Existing Vara alternative: Dagger swarm (Arcane spells).
+      Spell: Dagger swarm (Arcane spells).
 
       Casting: 1 action.
 
@@ -433,7 +433,7 @@ entries:
   ability_score_status: sourced
   block: 1 pool / +3 check; armor floor 0
   armor_reference: |-
-    Existing Vara Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
+    Existing Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   type: humanoid

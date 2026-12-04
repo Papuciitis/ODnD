@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-04 - Cleaner rules wording
+
+- Removed repeated ruleset labels from magic items, creature rules, character-sheet help and the dwarf builder. Spell references now use a simple **Spell:** label.
+- Preserved mechanical values, spell links, item reading layouts and original source history. Updated current guides and authoring guidance to use direct rules wording.
+
 ## 2026-12-04 - Many Dudes dwarf builder prototype
 
 - Added a dwarf NPC builder under Monster manual → Many Dudes, with Recruit, Trained and Veteran tiers; Tunnel guard, Bolt keeper and Rune worker jobs; restricted loadouts; two supported ancestry choices; and bounded optional signatures.

@@ -184,7 +184,7 @@ entries:
   ability_score_status: sourced
   block: 2 pool / +8 check; armor floor 2
   armor_reference: |-
-    Existing Vara Plated armor suit; armor Block 2, Protection 3. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
+    Existing Plated armor suit; armor Block 2, Protection 3. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
@@ -241,13 +241,13 @@ entries:
       \ (1d6 +2) piercing damage. "
   - name: Wind Slash
     description: |-
-      Ranged attack: +6 to hit; range 60 ft.; one target; Block DC 14. On an unblocked strike, deal 12 (2d8 +3) slashing damage. This is the source's self-contained ranged spell attack, not an additional named Varis cantrip.
+      Ranged attack: +6 to hit; range 60 ft.; one target; Block DC 14. On an unblocked strike, deal 12 (2d8 +3) slashing damage. This is the source's self-contained ranged spell attack, not an additional named cantrip.
   damage_resistances: damage from spells
   saving_throws: INT +6, WIS +5
   spellcasting:
     name: Wizard-style spellcasting
     description: |-
-      6th-level Intelligence caster; spell save DC14, spell attack+6. Use current Varis spell entries with their actual levels, components, actions, ranges and costs. Slot pool: three1st-level, three2nd-level and two3rd-level slots, from the current Wizard6 table. Cantrips are listed as source NPC capabilities rather than a player-character build. Long rests permit preparing spells; use current Wizard Arcane recovery for slot restoration, without assuming an unstated automatic long-rest reset.
+      6th-level Intelligence caster; spell save DC14, spell attack+6. Use current spell entries with their actual levels, components, actions, ranges and costs. Slot pool: three1st-level, three2nd-level and two3rd-level slots, from the current Wizard6 table. Cantrips are listed as source NPC capabilities rather than a player-character build. Long rests permit preparing spells; use current Wizard Arcane recovery for slot restoration, without assuming an unstated automatic long-rest reset.
   spell_references:
   - name: arcane eye
     group: Arcane cantrips

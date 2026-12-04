@@ -125,12 +125,12 @@
     d.actions=records(d.actions);
     if(d.multiattack){
       if(!d.actions.some(row=>/multiattack/i.test(row.name||""))){
-        const repeated=d.actions.filter(row=>/\(\d+x\)/i.test(row.name||"")&&!/^Existing Vara alternative:/i.test(row.description||""));
+        const repeated=d.actions.filter(row=>/\(\d+x\)/i.test(row.name||"")&&!/^Spell:/i.test(row.description||""));
         const text=String(d.multiattack).startsWith("The source permits repeated physical attacks:")?repeated.map(row=>{const m=row.name.match(/^(.*?)\s*\((\d+)x\)/i);return `Make ${m[2]} ${m[1]} attacks as one Attack action.`;}).join(" ")+" Other attacks are alternatives.":d.multiattack;
         d.actions.unshift({name:"Multiattack",description:text});
       }
       for(const row of d.actions){
-        if(!/multiattack/i.test(row.name||"")&&/\(\d+x\)/i.test(row.name||"")&&!/^Existing Vara alternative:/i.test(row.description||"")){
+        if(!/multiattack/i.test(row.name||"")&&/\(\d+x\)/i.test(row.name||"")&&!/^Spell:/i.test(row.description||"")){
           row.name=row.name.replace(/\s*\(\d+x\)/i,"");
           row.description=String(row.description||"").replace(/^Make \w+ .*? attacks as one Attack action, each /i,"Attack ").replace(/Each unblocked strike deals /i,"Unblocked strike: ");
         }
@@ -242,7 +242,7 @@
     }
     for(const key of ["traits","actions","bonus_actions","reactions"]){
       d[key]=(d[key]||[]).filter(row=>{
-        const match=String(row.description||"").match(/^Existing Vara alternative: (.+?) \(([^)]+)\)\./);
+        const match=String(row.description||"").match(/^Spell: (.+?) \(([^)]+)\)\./);
         if(!match)return true;
         const ref=refs.find(ref=>normalize(ref.name)===normalize(match[1])&&normalize(ref.group)===normalize(match[2]));if(!ref)return true;
         const uses=String(row.name||"").match(/\((\d+x|[^)]*(?:day|rest)[^)]*)\)/i)?.[1]||"";

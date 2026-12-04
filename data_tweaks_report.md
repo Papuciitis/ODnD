@@ -515,3 +515,8 @@ Added 16 reviewed profiles to existing plants, oozes and spiders families: Drago
 ## 2026-12-03 Storm ogres, armed brutes and trolls
 
 Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre and six armed loadouts in ogres.yaml; Stonehide Troll and Bilefen Troll in the new ordinary trolls.yaml family. Visually checked the source pages and used a verified SRD 5.1 Troll donor for the two defined troll variants. Preserved printed cores/bonuses/weapon routines and distinct inherited values; current Block/conditions and explicit armor, shockwave, legendary/lair/weather, loadout and condition-resistance completions are documented in provenance and docs/creature-source-additions.md. The existing River Troll in Giants is unchanged. No player equipment/spells/class grants are added.
+
+## 2026-12-04 - Remove redundant ruleset attribution
+
+- Removed repeated Vara/Varis modifiers from the six magic-item rarity collections, shared magic-item rules and affected creature-family prose. Simplified the magic-item introduction and redundant rest-duration reminders. Existing creature spell substitutions now begin with `Spell:` while retaining their spell names, groups, rules and use counts.
+- This is a wording cleanup: numeric values, mechanical fields, creature/item names, spell definitions, summon links and original archived source history are preserved. The reader and importer use the same concise spell-reference label; current interface help and guides follow the same wording.

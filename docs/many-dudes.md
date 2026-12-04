@@ -2,11 +2,11 @@
 
 Open **Monster manual → Many Dudes — Dwarf builder** to make an ordinary dwarf NPC from a training tier, job, equipment, two ancestry choices, and a small set of optional features. The adjacent statblock is a live draft. Tier changes keep legal selections and explain replacements when a selection becomes unavailable.
 
-The editable definition is [data/creature-builders/dwarves.yaml](../data/creature-builders/dwarves.yaml). Its named tiers, jobs, limits, numeric NPC baselines, catalog references, and example recipes belong together in that file. These prototype choices are authoring defaults for testing; they do not amend V.'s ancestry rules.
+The editable definition is [data/creature-builders/dwarves.yaml](../data/creature-builders/dwarves.yaml). Its named tiers, jobs, limits, numeric NPC baselines, catalog references, and example recipes belong together in that file. These prototype choices are authoring defaults for testing; they do not amend the ancestry rules.
 
 ## Rules and examples
 
-Current Vara rules govern the result: [Dwarf ancestry](../data/races.yml), [weapons](../data/weapons.yaml), [armor and shields](../data/draft-reference/armor-and-shields.yaml), [combat](../data/draft-reference/combat.yaml), and the current spell catalog. The builder uses those names and equipment values. It does not import the 2014 dwarf's automatic darkvision or poison resistance: Vara grants the selected traits, including their armor and rest-die conditions. Each tier declares an effective NPC level and rest-dice assumption for traits that need them.
+The current rules govern the result: [Dwarf ancestry](../data/races.yml), [weapons](../data/weapons.yaml), [armor and shields](../data/draft-reference/armor-and-shields.yaml), [combat](../data/draft-reference/combat.yaml), and the current spell catalog. The builder uses those names and equipment values. It does not import the 2014 dwarf's automatic darkvision or poison resistance: the ancestry grants the selected traits, including their armor and rest-die conditions. Each tier declares an effective NPC level and rest-dice assumption for traits that need them.
 
 Choose **Recruit**, **Trained**, or **Veteran**, then **Tunnel guard**, **Bolt keeper**, or **Rune worker**. These jobs supply explicit training for the allowed loadout. Six current ancestry choices are supported; Dwarven Drunkard, Dwarven craftsmanship, and Dwarven weapon training need additional choices and remain outside this prototype.
 
@@ -26,19 +26,19 @@ Creature YAML export is the explicit handoff to the separately versioned tableto
 
 The CR display reports offense, defense, a comparison range, confidence, and its assumptions. It evaluates one legal three-round routine, finite Block, and bounded recovery; it does not add mutually exclusive attack routines together. Rest dice, reloads, spell uses, and action costs matter to that routine.
 
-These are provisional comparison bands for low-tier Vara NPCs, not an official 5e CR calculator or a guarantee of encounter difficulty. Control, support, area damage, and weapon effects that have no declared numeric model require judgment and are flagged for review. Unknown mechanics remain visible rules rather than numbers inferred from prose. Playtest the creature and consider the party, terrain, and allies before using the estimate to plan a fight.
+These are provisional comparison bands for low-tier NPCs, not an official 5e CR calculator or a guarantee of encounter difficulty. Control, support, area damage, and weapon effects that have no declared numeric model require judgment and are flagged for review. Unknown mechanics remain visible rules rather than numbers inferred from prose. Playtest the creature and consider the party, terrain, and allies before using the estimate to plan a fight.
 
 ## Research and adaptation
 
-External material informs roles and bounded abilities. Current Vara data remains the mechanical authority; no named source NPC is copied into the builder.
+External material informs roles and bounded abilities. The current catalog remains the mechanical authority; no named source NPC is copied into the builder.
 
 | Source | What it contributed |
 | --- | --- |
-| [Wizards, 2014 Basic Rules: NPCs](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters#NonplayerCharacters) | Generic guard, scout, veteran, priest, and mage jobs can represent nonhuman NPCs. This supports a role-first builder. Its ancestry and equipment math are not Vara rules. |
+| [Wizards, 2014 Basic Rules: NPCs](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters#NonplayerCharacters) | Generic guard, scout, veteran, priest, and mage jobs can represent nonhuman NPCs. This supports a role-first builder. Its ancestry and equipment math do not govern the builder. |
 | [Kobold Press monster index](https://koboldpress.com/tools/kobold-press-monsters/) | Published pike guards, captains, brewers, and ringmages demonstrate dwarf variety through occupations. The index establishes provenance and role/CR labels, not a balance guarantee. |
 | [Kobold Press: Beer Domain](https://koboldpress.com/welcome-to-midgard-beer-domain/) | Finite support draughts and a condition rally were considered as bounded support examples. The prototype uses current catalog spells and its explicitly described Work-gang rally instead of copying a domain. |
 | [sireacquired: The Enduring Guardian](https://homebrewery.naturalcrit.com/share/Ubls2ofxZJqz) | Defensive duty and a protected location can define a dwarf encounter. Its CR 14 defenses and repeated control are not ordinary dwarf defaults. |
 | [Dwarven Defender homebrew](https://marquesarthur.github.io/cronicas-rpg/fighter/defender) | A limited defensive stance and expended equipment runes suggest one clear defensive choice. This player subclass is inspiration, not a ready NPC block. |
-| [Giffyglyph's Monster Maker](https://giffyglyph.com/monstermaker/app) and [Forge of Foes](https://slyflourish.com/build_a_quick_monster_with_forge_of_foes.html) | Tier/role separation and a small number of signature powers inform the prototype's structure. Their benchmarks do not replace Vara playtesting. |
+| [Giffyglyph's Monster Maker](https://giffyglyph.com/monstermaker/app) and [Forge of Foes](https://slyflourish.com/build_a_quick_monster_with_forge_of_foes.html) | Tier/role separation and a small number of signature powers inform the prototype's structure. Their benchmarks do not replace playtesting with the current rules. |
 
 Saved encounter groups and encounter difficulty are future work. The prototype builds and saves individual creatures; it does not introduce another encounter database.

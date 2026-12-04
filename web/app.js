@@ -407,7 +407,7 @@
       head.append(link("Pending spell reviews", {section: "geomancy-review"}, "text-link"));
     }
     if (section.key === "magic-items" && globalThis.MagicItems) {
-      head.append(el("p", "index-intro", "Treasured finds and curious creations for the Varis rules."));
+      head.append(el("p", "index-intro", "Treasured finds and curious creations for your adventures."));
       const tools = globalThis.MagicItems.toolbar(section, () => {indexSection(section);draw();});
       tools.querySelector(".magic-tools-content")?.append(link("Using converted magic items",{section:"rules",group:"Magic items",entry:"Using converted magic items"},"text-link"));
       reader.append(tools);

@@ -344,7 +344,7 @@ def convert(entity, fills, reviews, catalog, profiles):
              "traits": [feature(stats[sid]) for sid in FEATURE_IDS if nonempty(stats.get(sid, []))],
              "actions": [source_attack(stats[sid]) for sid in ATTACK_IDS if nonempty(stats.get(sid, []))],
              "conversion_notes": [
-                 "Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references. AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred from AC alone.",
+                 "Converted to Block, unblocked-strike riders, current named conditions and current spell references. AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred from AC alone.",
                  "Chronica stores six ability modifiers, not ability scores. A printed '+2 modifier' remains +2; an exact score has not been invented. All condition names use data/conditions.yaml: 5e frightened becomes Afraid, restrained becomes Pinned, exhaustion becomes Fatigue. Source durations, DCs and escape methods remain in force.",
                  "Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day. Recharge X–Y is a d6 roll at the start of the creature's turn.",
              ],
@@ -422,7 +422,7 @@ def convert(entity, fills, reviews, catalog, profiles):
             strength = number(first(stats, 98557)) if first(stats, 98557) else (number(entry["abilities"].get("str", "10"), 10) - 10) // 2
             check = (max(strength, modifier) if heavy else modifier) + proficiency + protection
             entry["block"] = f"{max(0, modifier) + armor_block} pool / {check:+d} check; armor floor {armor_block}"
-            entry["armor_reference"] = f"Existing Vara {armor_name}; armor Block {armor_block}, Protection {protection}. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics."
+            entry["armor_reference"] = f"{armor_name}; armor Block {armor_block}, Protection {protection}. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics."
     entry["block_rules"] = "Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked."
     casting_abilities = {
         "Fiend Follower": "cha", "Camelfolk female sorcerer - Papaya": "cha",
@@ -484,7 +484,7 @@ def convert(entity, fills, reviews, catalog, profiles):
                     ability = casting_abilities.get(name)
                     casting_mod = number(first(stats, ABILITY_IDS[ability])) if ability else 0
                     modifiers.append(f"Use the current ordinary Dagger (data/weapons.yaml): 1d4 piercing. With this spell's +1 weapon bonus and recorded casting modifier {casting_mod:+d}, each dagger attacks at {attack_bonus+1:+d}, deals 1d4{casting_mod+1:+d} piercing, and has Block DC {9+attack_bonus}. The surround save is DC {save_dc}.")
-                row["description"] = ("Existing Vara alternative: " + reference["name"] + " (" + reference["group"] + ").\n\n" + reference["current_rule"]
+                row["description"] = ("Spell: " + reference["name"] + " (" + reference["group"] + ").\n\n" + reference["current_rule"]
                     + "\n\n" + " ".join(modifiers) + " Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.")
         if entry.get("spellcasting"):
             original_casting = deepcopy(entry["spellcasting"])
@@ -500,11 +500,11 @@ def convert(entity, fills, reviews, catalog, profiles):
                     if reference["name"] not in prepared[reference["level"]]:
                         prepared[reference["level"]].append(reference["name"])
             mapped["spells"] = prepared
-            mapped["rules"] = "Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the Vara player class's progression."
+            mapped["rules"] = "Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression."
             entry["source_spellcasting"] = original_casting
             entry["spellcasting"] = mapped
         entry["spell_references"] = refs
-        entry["conversion_notes"].append("Spell references below select existing Vara alternatives. Their current printed spell rules take priority over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level upcasts.")
+        entry["conversion_notes"].append("Spell references below select existing spell alternatives. Their current printed spell rules take priority over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level upcasts.")
         if entry.get("additional_rules"):
             active_notes = entry["additional_rules"]
             if any(row["name"] == "Release Soul" for row in entry.get("actions", [])):

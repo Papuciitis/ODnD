@@ -126,7 +126,7 @@
     const choices=options(def,input),selection=clone(choices.selection),notes=[...choices.notes],flags=new Set();
     const tier=choices.tiers.find(row=>row.id===selection.tier),role=choices.roles.find(row=>row.id===selection.role);
     const config=globalThis.RulesConfig;
-    if(!config?.values?.equipment)throw new Error("Load shared Vara rule configuration before resolving an NPC.");
+    if(!config?.values?.equipment)throw new Error("Load shared rule configuration before resolving an NPC.");
     const armorRules=config.values.equipment.armor,weaponRules=config.values.equipment.weapons;
     const level=num(tier.level,"Effective level"),hitDice=num(tier.hitDice,"Hit dice"),hitDie=num(tier.hitDie,"Hit die");
     const proficiency=config.values.proficiency.base+Math.floor((level-1)/config.values.proficiency.levelsPerIncrease);

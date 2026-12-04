@@ -33,7 +33,7 @@ Write only the fields that differ: for example `damage`, `properties`, `Base AC`
 
 The sheet calculates supported attacks, damage, AC, Block and attunement effects. Owned items can follow the source bonus or use a player override. Shield enhancements improve AC; special Bash bonuses remain manual. Conditional damage, charges, summons, curses and timed effects remain printed rules to resolve at the table. `manual_attack` still marks items whose unusual attack cannot use the ordinary calculation.
 
-Named current spells, conditions, rest dice, Fatigue, Block and weapon rules retain their Varis definitions. Dawn and dusk recharge remain distinct from the one-day short rest and one-week long rest. Specific item text takes precedence over the shared conversion conventions in `data/magic-items/conversion-rules.yaml`.
+Named current spells, conditions, rest dice, Fatigue, Block and weapon rules retain their current definitions. Dawn and dusk recharge remain distinct from the one-day short rest and one-week long rest. Specific item text takes precedence over the shared conversion conventions in `data/magic-items/conversion-rules.yaml`.
 
 ## Original sources and IDs
 

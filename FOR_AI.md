@@ -4,6 +4,7 @@
 ## Authoring priorities before version 1
 
 - This is a tabletop RPG compendium with a useful character client. Human-readable rules and authoring take priority over exhaustive simulation.
+- Write player-facing rules directly. Omit repeated Vara/Varis attribution and conversion labels from rules, equipment names, spell references and interface help. Keep project branding and original source evidence where they serve a purpose.
 - N is the intended audience for editing the data without programming knowledge; V is a programmer. Keep author-facing rules, numbers and choices straightforward. The compiler, character builder and tabletop implementation may be more complex, with clear modules and explanations.
 - Remove repeated author bookkeeping where the build can derive it. Moving a program into nested YAML is not by itself a readability improvement. Keep a feature or option's supported mechanics beside its own printed rules when the source structure permits it.
 - Keep an entry's rules, straightforward mechanical fields and choices together in its source YAML. Creature statblocks belong in canonical monster-family YAML; spells and pending spell reviews reference them only through `summon_links`. Keep control, duration, costs, selection, material alterations and higher-level modifications in the spell. Generate indexes and client metadata during the build instead of maintaining duplicate authoring registries.

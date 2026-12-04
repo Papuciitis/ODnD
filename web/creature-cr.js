@@ -2,12 +2,12 @@
 
 (() => {
   /*
-   * Author-created PROVISIONAL comparison centers for Vara NPC prototypes.
+   * Author-created PROVISIONAL comparison centers for NPC prototypes.
    * This is not an official challenge-rating table or a reproduced DMG model.
    * HP centers mean equivalent HP at AC13; DPR centers mean raw three-round
    * average damage at +4 to hit, or DC13 with zero damage on a successful save.
    * The deliberately broad progression prioritizes low-tier comparisons. It
-   * requires Vara playtesting; labels above the dwarves' tiers are only bounds.
+   * requires playtesting; labels above the dwarves' tiers are only bounds.
    * Custom bands must use this same benchmark, be ordered, and contain
    * {rating: string, hp: positive number, dpr: positive number} comparison centers.
    */
@@ -41,7 +41,7 @@
     return Number(top) / Number(bottom);
   };
   const assumptions = [
-    "Provisional author-created comparison bands; these are not official CR rules and require Vara playtesting.",
+    "Provisional author-created comparison bands; these are not official CR rules and require playtesting.",
     "Three-round raw damage totals describe one legal routine; costs, reloads, limited uses and area targets must already be included.",
     "Declared accuracyByRound modes adjust each round separately before averaging; without those modes, the aggregate attack/save facts apply to all rounds.",
     "Offense compares accuracy against AC14 or save +2; references are attack +4 and save DC13. Save mode assumes no damage on a successful save.",
