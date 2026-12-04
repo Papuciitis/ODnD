@@ -123,15 +123,38 @@ test('missing or malformed combat facts yield an unavailable estimate', () => {
   }
 });
 
-test('out-of-calibration damage or durability never becomes a confident maximum CR', () => {
+test('powerful creatures retain numeric offense, defense and overall estimates beyond calibration', () => {
   const cr = setup();
   for (const facts of [fixture({rounds: [500, 500, 500]}), fixture({hp: 1000}), fixture({ac: 40})]) {
     const result = cr.estimate(facts);
-    assert.equal(result.rating, null);
-    assert.equal(result.range, null);
+    assert.notEqual(result.rating, null);assert.notEqual(result.offense,null);assert.notEqual(result.defense,null);
+    assert.ok(result.range.length===2);assert.equal(result.extrapolated,true);
     assert.equal(result.confidence, 'low');
-    assert.ok(result.warnings.some(line => /outside|calibrat/i.test(line)));
+    assert.ok(result.warnings.some(line => /extrapolat/i.test(line)));
   }
+  const strong=cr.estimate(fixture({rounds:[500,500,500]}));
+  assert.equal(strong.offense,'58','Continue the last declared DPR trend, without silently clamping at CR10 or CR30.');
+  assert.equal(strong.rating,'29');assert.deepEqual(plain(strong.range),['26','32']);
+});
+
+test('crossing the final comparison center preserves continuity and higher damage never lowers CR',()=>{
+  const cr=setup(),results=[68.9,69,69.01,70,100,500,1000,10000].map(damage=>cr.estimate(fixture({hp:160,rounds:[damage,damage,damage]})));
+  assert.equal(results[1].rating,results[2].rating);
+  assert.equal(results[1].extrapolated,false);assert.equal(results[2].extrapolated,true);
+  for(let i=1;i<results.length;i++){
+    assert.ok(numeric(results[i].offense)>=numeric(results[i-1].offense));
+    assert.ok(numeric(results[i].rating)>=numeric(results[i-1].rating));
+    assert.ok(numeric(results[i].range[0])<=numeric(results[i].rating));assert.ok(numeric(results[i].range[1])>=numeric(results[i].rating));
+  }
+  assert.ok(numeric(results.at(-1).rating)>30);
+});
+
+test('extrapolation honors custom upper trends without mutating or filling the table',()=>{
+  const cr=setup(),bands=Object.freeze([Object.freeze({rating:'0',hp:4,dpr:1}),Object.freeze({rating:'1',hp:45,dpr:9}),Object.freeze({rating:'2',hp:100,dpr:30})]);
+  const before=JSON.stringify(bands),result=cr.estimate(fixture({rounds:[72,72,72]}),bands);
+  assert.equal(result.offense,'4');assert.equal(result.extrapolated,true);assert.equal(JSON.stringify(bands),before);
+  const fractional=[{rating:'0',hp:1,dpr:1},{rating:'1/2',hp:10,dpr:10}];
+  assert.equal(cr.estimate(fixture({hp:10,rounds:[10.01,10.01,10.01]}),fractional).offense,'1/2');
 });
 
 test('control and support widen uncertainty without inventing numeric damage from text', () => {

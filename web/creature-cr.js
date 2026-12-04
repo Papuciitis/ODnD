@@ -73,6 +73,25 @@
     }
     return best;
   }
+  // Continue the final metric slope without allocating an unbounded table.
+  // Virtual rows above the authored table use whole-number CR labels.
+  function ratingIndex(table, value) {
+    const last = table.length - 1, maximum = ratingNumber(table[last].rating);
+    if (value <= maximum) return nearest(table, value, "rating");
+    const lower = Math.max(maximum, Math.floor(value)), upper = Math.ceil(value);
+    const rounded = value - lower <= upper - value ? lower : upper;
+    return rounded === maximum ? last : table.length + rounded - Math.floor(maximum) - 1;
+  }
+  function metricIndex(table, value, key) {
+    const last = table.length - 1, top = table[last], previous = table[last - 1];
+    if (value <= top[key]) return nearest(table, value, key);
+    const maximum = ratingNumber(top.rating), step = maximum - ratingNumber(previous.rating);
+    return ratingIndex(table, maximum + (value - top[key]) / (top[key] - previous[key]) * step);
+  }
+  function ratingAt(table, index) {
+    return index < table.length ? table[index].rating
+      : String(Math.floor(ratingNumber(table.at(-1).rating)) + 1 + index - table.length);
+  }
   function flagWarning(flag) {
     if (/\b(?:stability|stance)\b/i.test(flag)) return "Stability against forced movement and Prone depends on enemy abilities; it is not included in equivalent HP.";
     if (/control|stun|prone|forced-move/i.test(flag)) return "Control effects can change enemy actions and group synergies; their value is not modelled.";
@@ -180,24 +199,26 @@
     if (!hasDamage) notes.push("No damage routine is declared; offense is CR0. Support and control still need table review.");
     if (facts.block === undefined) notes.push("No Block facts were supplied; the comparison assumes a pool of zero.");
     const max = table[table.length - 1];
-    const offenseIndex = nearest(table, adjustedDpr, "dpr"), defenseIndex = nearest(table, effectiveHp, "hp");
-    const offenseOutside = adjustedDpr > max.dpr, defenseOutside = effectiveHp > max.hp;
-    const offense = offenseOutside ? null : table[offenseIndex].rating;
-    const defense = defenseOutside ? null : table[defenseIndex].rating;
-    if (offenseOutside || defenseOutside) {
-      warnings.push("The " + [offenseOutside ? "offense" : "", defenseOutside ? "defense" : ""].filter(Boolean).join(" and ")
-        + " is outside the provisional calibration through CR" + max.rating + "; no overall rating is assigned.");
-      return {rating: null, range: null, offense, defense, confidence: "low", assumptions: notes, warnings, metrics};
+    const offenseIndex = metricIndex(table, adjustedDpr, "dpr"), defenseIndex = metricIndex(table, effectiveHp, "hp");
+    if (![offenseIndex, defenseIndex].every(index => Number.isSafeInteger(index) && index >= 0 && index <= Number.MAX_SAFE_INTEGER - 3)) {
+      return unavailable(["Combat totals exceed finite rating precision."]);
     }
-    const average = (ratingNumber(offense) + ratingNumber(defense)) / 2;
-    const index = nearest(table, average, "rating");
+    const offenseOutside = adjustedDpr > max.dpr, defenseOutside = effectiveHp > max.hp;
+    const offense = ratingAt(table, offenseIndex), defense = ratingAt(table, defenseIndex);
+    const extrapolated = offenseOutside || defenseOutside;
+    if (extrapolated) {
+      warnings.push("The " + [offenseOutside ? "offense" : "", defenseOutside ? "defense" : ""].filter(Boolean).join(" and ")
+        + " exceeds the provisional calibration through CR" + max.rating + ". This estimate extrapolates the final comparison trend; high-level accuracy is unverified.");
+    }
+    const average = ratingNumber(offense) / 2 + ratingNumber(defense) / 2;
+    const index = ratingIndex(table, average);
     const uneven = Math.abs(offenseIndex - defenseIndex) >= 3;
     if (uneven) warnings.push("Offense and defense differ substantially; their average can conceal encounter weaknesses or spikes.");
-    const uncertain = flags.length > 0 || uneven;
-    const width = uncertain ? 2 : 1;
-    return {rating: table[index].rating,
-      range: [table[Math.max(0, index - width)].rating, table[Math.min(table.length - 1, index + width)].rating],
-      offense, defense, confidence: uncertain ? "low" : "provisional", assumptions: notes, warnings, metrics};
+    const uncertain = flags.length > 0 || uneven || extrapolated;
+    const width = extrapolated ? 3 : uncertain ? 2 : 1;
+    return {rating: ratingAt(table, index),
+      range: [ratingAt(table, Math.max(0, index - width)), ratingAt(table, extrapolated ? index + width : Math.min(table.length - 1, index + width))],
+      offense, defense, extrapolated, confidence: uncertain ? "low" : "provisional", assumptions: notes, warnings, metrics};
   }
   globalThis.CreatureCR = Object.freeze({estimate, bands, benchmark});
 })();

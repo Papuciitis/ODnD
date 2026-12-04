@@ -123,7 +123,7 @@
         const resolved=globalThis.ManyDudes.resolve(def,selection,catalog),estimate=globalThis.CreatureCR.estimate(resolved.facts);
         result={...resolved,estimate};selection=clone(resolved.selection);
         result.entry.details.cr=estimate.rating??"unrated";
-        result.entry.details.cr_estimate="Prototype estimate "+(estimate.rating===null?"unavailable":"CR "+estimate.rating+" (range "+estimate.range.join("–")+")")+"; "+estimate.confidence+" confidence. Offensive CR "+(estimate.offense??"outside range")+", defensive CR "+(estimate.defense??"outside range")+". This is not a party encounter rating.";
+        result.entry.details.cr_estimate="Prototype estimate "+(estimate.rating===null?"unavailable":"CR "+estimate.rating+" (range "+estimate.range.join("–")+")")+"; "+estimate.confidence+" confidence."+(estimate.extrapolated?" Extrapolated beyond the comparison table.":"")+" Offensive CR "+(estimate.offense??"unavailable")+", defensive CR "+(estimate.defense??"unavailable")+". This is not a party encounter rating.";
         result.entry.details.notes.push(...estimate.assumptions,...estimate.warnings);
         if(redraw)redrawFields(globalThis.ManyDudes.options(def,selection));
         const live=el("p","many-dudes-live-summary","AC "+result.entry.details.ac+" · HP "+result.facts.hp+" · Block "+result.entry.details.block+" · Estimated CR "+(estimate.rating??"unavailable"));
@@ -139,10 +139,31 @@
     }
     function renderEstimate(){
       const e=result.estimate,m=e.metrics,n=value=>Number.isFinite(value)?Number(value.toFixed(1)):"—";
-      estimateHost.replaceChildren(el("h2","","Estimated CR"),el("p","many-dudes-cr",e.rating===null?"Outside comparison range":"≈ "+e.rating),
+      estimateHost.replaceChildren(el("h2","","Estimated CR"),el("p","many-dudes-cr",e.rating===null?"Estimate unavailable":"≈ "+e.rating),
         el("p","",e.range?"Comparison range "+e.range.join("–")+" · "+e.confidence+" confidence":"No reliable overall label for this configuration."),
         el("p","","Offense "+(e.offense??"unrated")+" · Defense "+(e.defense??"unrated")),
+        el("p","many-dudes-comparison-metrics","Comparison damage "+n(m.adjustedDpr)+" per round · Equivalent HP "+n(m.effectiveHp)),
         el("p","many-dudes-hint","Experimental comparison. Party size, allies and encounter conditions need a separate judgment."));
+      if(e.extrapolated)estimateHost.append(el("p","many-dudes-hint","Extrapolated beyond the comparison table · low confidence. The estimate continues the upper trend; it needs high-level playtesting."));
+      const signatureImpact=el("div","many-dudes-signature-impact"),chosen=globalThis.ManyDudes.options(def,selection).features.filter(row=>selection.features.includes(row.id));
+      signatureImpact.append(el("h3","","Signature contribution"),el("p","many-dudes-hint","CR uses rounded bands, so smaller numeric changes can leave the same rating."));
+      const effects=[];
+      for(const feature of chosen){
+        if(!["spell-damage","weapon-rider","resistance"].includes(feature.kind)){
+          effects.push(feature.name+" — situational effect; not assigned a numeric CR bonus. Review its combat conditions at the table.");continue;
+        }
+        const without=globalThis.ManyDudes.resolve(def,{...selection,features:selection.features.filter(id=>id!==feature.id)},catalog);
+        const alternate=globalThis.CreatureCR.estimate(without.facts),damage=m.adjustedDpr-alternate.metrics.adjustedDpr,hp=m.effectiveHp-alternate.metrics.effectiveHp;
+        if(!Number.isFinite(damage)||!Number.isFinite(hp)){
+          effects.push(feature.name+" — numeric contribution unavailable; check the damage and durability assumptions.");continue;
+        }
+        if(Math.abs(damage)<1e-8&&Math.abs(hp)<1e-8){
+          effects.push(feature.name+" — no numeric change in the chosen three-round routine. "+(feature.kind==="resistance"?"Resistance against the party's damage types remains situational.":"Its damage bonus matters only when the matching attack or spell is used."));continue;
+        }
+        const delta=value=>(value>=0?"+":"")+n(value);
+        effects.push(feature.name+" — comparison damage "+delta(damage)+" per round; equivalent HP "+delta(hp)+" versus this build without it. "+(e.rating===alternate.rating?"Same CR after rounding.":"Estimated CR "+e.rating+" with it, "+alternate.rating+" without it.")+(feature.kind==="resistance"?" Only its effect on modeled self-damage is included; other resistance benefits remain situational.":""));
+      }
+      signatureImpact.append(effects.length?textList(effects):el("p","many-dudes-hint","No signatures selected."));estimateHost.append(signatureImpact);
       estimateHost.append(disclosure("Damage, durability & assumptions",
         el("p","","Three-round raw damage: "+result.facts.rounds.map(n).join(" / ")+"; average "+n(m.rawDpr)+" per round."),
         el("p","","Accuracy-adjusted comparison damage: "+n(m.adjustedDpr)+". Equivalent HP: "+n(m.effectiveHp)+". Expected successful Blocks: "+n(m.expectedBlocks)+". Expected self-damage: "+n(m.selfDamage??result.breakdown.magic?.selfDamage??0)+" HP across three rounds."),

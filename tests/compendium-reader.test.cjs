@@ -246,6 +246,43 @@ test('dwarf source powers show their costs and expected self-damage without inve
   assert.ok(metric,'the comparison exposes the selected wave\'s own damage');assert.ok(Number(metric[1])>0);
 });
 
+test('strong dwarf builds display and save an extrapolated CR instead of losing the result',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  let targets=h.document.getElementById('dude-area-targets');targets.value='6';targets.dispatch('change');
+  const estimate=h.reader.querySelector('.many-dudes-estimate');
+  assert.match(estimate.querySelector('.many-dudes-cr').textContent,/≈ \d/);
+  assert.doesNotMatch(estimate.textContent,/Outside comparison range|Offense unrated/);
+  assert.match(estimate.textContent,/extrapolat/i);
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf ring mage');
+  assert.match(saved.details.cr,/^\d+$/);assert.match(saved.details.cr_estimate,/extrapolat/i);
+});
+
+test('signature feedback exposes numeric changes inside one CR band and unpriced situational defenses',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  const withRating=h.reader.querySelector('.many-dudes-cr').textContent,withMetrics=h.reader.querySelector('.many-dudes-comparison-metrics').textContent;
+  const impact=h.reader.querySelector('.many-dudes-signature-impact');assert.ok(impact);
+  assert.match(impact.textContent,/Bonded Staff/);assert.match(impact.textContent,/damage.*per round/i);assert.match(impact.textContent,/rounded|same CR/i);
+  h.document.getElementById('dude-feature-bonded-focus').click();
+  assert.equal(h.reader.querySelector('.many-dudes-cr').textContent,withRating,'The damage change need not cross a rounded rating band.');
+  assert.notEqual(h.reader.querySelector('.many-dudes-comparison-metrics').textContent,withMetrics);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build').click();
+  assert.match(h.reader.querySelector('.many-dudes-signature-impact').textContent,/Iron Stance.*situational.*not.*numeric/i);
+});
+
+test('unused signature bonuses are distinguished from resistance modeled in self-damage',async()=>{
+  const data=dwarfBuilderData();
+  data.rules.find(row=>row.details.builder?.kind==='many-dudes').details.builder.examples.find(row=>row.name==='Dwarf ring mage').selection.magic=[];
+  const h=boot(data);await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.match(h.reader.querySelector('.many-dudes-signature-impact').textContent,/Bonded Staff.*no numeric change.*matching attack or spell/i);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Firecracker').click();
+  assert.match(h.reader.querySelector('.many-dudes-signature-impact').textContent,/Fire Hardened.*equivalent HP \+[1-9]/);
+  assert.match(h.reader.querySelector('.many-dudes-signature-impact').textContent,/self-damage.*resistance benefits remain situational/i);
+});
+
 test('dwarf builder saves multiple creatures, updates the selected save and reopens its recipe',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   const name=h.document.getElementById('dude-name');assert.ok(name);name.value='Copper gate watch';name.dispatch('input');

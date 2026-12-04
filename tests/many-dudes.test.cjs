@@ -10,11 +10,12 @@ const fixture=JSON.parse(cp.execFileSync(python,['-c',[
 ].join('\n')],{cwd:root,encoding:'utf8',maxBuffer:30*1024*1024}));
 function setup(){
   const context=vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(root,'web/creature-cr.js'),'utf8'),context);
   const abilities=path.join(root,'web/creature-abilities.js');if(fs.existsSync(abilities))vm.runInContext(fs.readFileSync(abilities,'utf8'),context);
   const file=path.join(root,'web/many-dudes.js');if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context);
   assert.ok(context.ManyDudes,'ManyDudes must expose its pure builder API');
   assert.ok(fixture.definition,'The editable dwarf definition must be part of the ordinary rules catalog');
-  return {api:context.ManyDudes,def:plain(fixture.definition),catalog:plain(fixture.catalog)};
+  return {api:context.ManyDudes,cr:context.CreatureCR,def:plain(fixture.definition),catalog:plain(fixture.catalog)};
 }
 const resolve=(h,selection)=>h.api.resolve(h.def,selection,h.catalog);
 
@@ -318,6 +319,7 @@ test('every legal archetype magic combination resolves with finite resources and
       const magic=cards.filter((_,index)=>bits&(2**index)).map(row=>row.id);
       if(magic.length>choices.magicLimit)continue;
       const result=resolve(h,{...base,magic}),label=tier.id+'/'+role.id+'/'+magic.join(',');checked++;
+      assert.notEqual(h.cr.estimate(result.facts).rating,null,label+' must retain a numeric CR.');
       assert.deepEqual(plain(result.selection.magic),magic,label);
       assert.equal(result.facts.rounds.length,3,label);assert.equal(result.facts.accuracyByRound.length,3,label);
       assert.ok(result.facts.rounds.every(value=>Number.isFinite(value)&&value>=0),label);
@@ -342,10 +344,17 @@ test('every offered weapon and armor combination preserves feature prerequisites
       for(const shield of choices.shields){
         const result=resolve(h,{...base,weapon:weapon.id,armor:armor.id,shield:shield.id,features:choices.features.map(row=>row.id)});checked++;
         assert.ok(Number.isFinite(result.facts.ac)&&Number.isFinite(result.facts.hp));
+        assert.notEqual(h.cr.estimate(result.facts).rating,null,'Legal loadouts retain a numeric CR.');
         if(Number(weapon.hands||1)===2)assert.equal(result.selection.shield,'None');
         for(const id of result.selection.features){const feature=choices.features.find(row=>row.id===id);assert.ok(feature);if(feature.weapons)assert.ok(feature.weapons.includes(weapon.id));}
       }
     }
   }
   assert.ok(checked>200);t.diagnostic(checked+' legal loadouts');
+});
+
+
+test('Divine Strike changes the comparison whenever the priest uses its weapon routine',()=>{
+  const h=setup(),base={role:'priest',tier:'veteran',magic:[],features:[]},ordinary=resolve(h,base),striking=resolve(h,{...base,features:['divine-strike']});
+  assert.deepEqual(plain(striking.facts.rounds),plain(ordinary.facts.rounds).map(value=>value+18),'Two weapon hits each gain 2d8 radiant.');
 });
