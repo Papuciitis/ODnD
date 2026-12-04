@@ -305,3 +305,8 @@ The Forgotten Bestiaries retain contradictory HP/damage/modifier/proficiency ari
 ## 2026-12-03 Ionus ogre/troll inheritance and omitted procedures
 
 Ratborn armed loadouts use the p50 base plus p52 overrides: all INT 8; melee replacements differ from added ranged options, and only the stated three armor overrides apply. Printed attack/damage modifiers, Drill 5 (d8), Poison Launcher 23 (5d8), and elder lightning 17 (3d10) remain despite arithmetic oddities. Storm shockwaves occur regardless of hit/miss and are save-only, separate from Block. Elder-only lair/weather rules omit timings and regional lightning statistics, now explicitly completed from named existing/source donors. Troll variants inherit verified SRD Troll numbers and retain its explicit regeneration from 0 HP; condition resistance to Poisoned becomes an identified advantage-on-recovery/avoidance ruling rather than immunity. Stone magical-damage resistance is not advantage on saves. Originals and inheritance remain in reference/monsters/source/ogre-troll-source-2026-12-03.json.
+
+
+## 2026-12-05 - Dwarf builder: Cleanse save header
+
+The current Cleanse spell names a Constitution save in its header, while its effect describes condition removal and unblockable fire damage without a save resolution. The Brew priest card retains the printed damage cost and condition list, notes the missing resolution, and does not invent a failed/successful-save outcome. The source spell remains unchanged.

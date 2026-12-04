@@ -51,14 +51,53 @@
       for(const row of rows){const o=el("option","",row.name);o.value=row.id;select.append(o);}select.value=value;
       select.addEventListener("change",()=>changed(select.value));label.append(el("span","",title),select);return label;
     }
+    function appendSource(host,row){
+      if(!row.source)return;
+      const source=el(/^https?:\/\//i.test(row.url)?"a":"span","text-link",row.source);
+      if(source.localName==="a"){source.href=row.url;source.target="_blank";source.rel="noopener noreferrer";}
+      host.append(source);
+    }
     function redrawFields(choices) {
       const activeId=document.activeElement?.id;fields.replaceChildren();
-      for(const [key,title,rows]of[["tier","Tier",choices.tiers],["role","Job",choices.roles],["weapon","Weapon",choices.weapons],["armor","Armor",choices.armors],["shield","Shield",choices.shields]]){
-        fields.append(field(title,"dude-"+key,rows,selection[key],value=>{selection[key]=value;update(true);}));
+      for(const [key,title,rows]of[["tier","Tier",choices.tiers],["role","Archetype",choices.roles],["weapon","Weapon",choices.weapons],["armor","Armor",choices.armors],["shield","Shield",choices.shields]]){
+        fields.append(field(title,"dude-"+key,rows,selection[key],value=>{
+          if(key==="role"&&value!==selection.role){delete selection.magic;delete selection.features;}
+          selection[key]=value;update(true);
+        }));
       }
       const tier=choices.tiers.find(row=>row.id===selection.tier),role=choices.roles.find(row=>row.id===selection.role);
       fields.append(el("p","many-dudes-hint",tier.description+" "+role.description));
-      if(selection.role==="caster")fields.append(field("Basic magic","dude-spell",choices.spells,selection.spell,value=>{selection.spell=value;update(true);}));
+      if(choices.magicLimit>0){
+        const magic=el("fieldset","many-dudes-choice-group many-dudes-magic");
+        magic.append(el("legend","","Magic choices · "+selection.magic.length+" / "+choices.magicLimit));
+        magic.append(el("p","many-dudes-hint","Choose the effects this creature knows. Each leveled effect spends one shared slot of exactly its listed level; unselected effects and other spell modes are unavailable."));
+        const slots=Object.entries(choices.baseline.spellSlots||{}).sort(([a],[b])=>Number(a)-Number(b)),remaining=result.breakdown.magic?.slotsRemaining;
+        magic.append(el("p","many-dudes-hint many-dudes-slots",slots.length
+          ?"Shared spell slots: "+slots.map(([level,count])=>"Level "+level+": "+count+" slot"+(Number(count)===1?"":"s")+(remaining&&remaining[level]!==undefined?" ("+remaining[level]+" left after the comparison)":"")).join(" · ")+"."
+          :"This archetype has no spell slots; its powers use their listed source limits."));
+        for(const row of choices.magic){
+          const label=el("label","many-dudes-check"),input=el("input");input.type="checkbox";input.id="dude-magic-"+row.id;input.checked=selection.magic.includes(row.id);
+          input.disabled=!input.checked&&selection.magic.length>=choices.magicLimit;
+          input.addEventListener("change",()=>{selection.magic=input.checked?[...selection.magic,row.id]:selection.magic.filter(id=>id!==row.id);update(true);});
+          const action=({action:"Action",reaction:"Reaction",bonus:"Bonus action","full-round":"Full-round action"})[row.action]||row.action;
+          const cost=Number(row.level)>0?"one shared level "+row.level+" slot":"no spell slot";
+          const text=el("span");text.append(el("strong","",row.name),el("span","many-dudes-hint",action+" · "+cost+" · "+(row.spell?"Spell: "+row.spell:"Archetype power")),el("span","many-dudes-hint",row.description));
+          appendSource(text,row);
+          label.append(input,text);magic.append(label);
+        }
+        fields.append(magic);
+        const selected=choices.magic.filter(row=>selection.magic.includes(row.id));
+        if(selected.some(row=>row.kind==="heal"))fields.append(field("Comparison action plan","dude-routine",[
+          {id:"offense",name:"Offense — use actions for damage"},
+          {id:"recovery",name:"Recovery — use the first action to heal"}
+        ],selection.routine,value=>{selection.routine=value;update(true);}));
+        if(selected.some(row=>row.area))fields.append(field("Enemy targets in each damage area","dude-area-targets",Array.from({length:6},(_,i)=>({id:String(i+1),name:String(i+1)})),String(selection.areaTargets),value=>{selection.areaTargets=Number(value);update(true);}));
+        if(selected.some(row=>row.kind==="ward"&&row.action==="reaction"&&row.spell==="Shield")){
+          const label=el("label","many-dudes-check"),input=el("input");input.type="checkbox";input.id="dude-use-shield";input.checked=selection.useShield;
+          input.addEventListener("change",()=>{selection.useShield=input.checked;update(true);});
+          label.append(input,el("span","","Reserve one Shield reaction and its shared slot in the comparison"));fields.append(label);
+        }
+      }
       const boosts=el("fieldset","many-dudes-choice-group");boosts.append(el("legend","","Ability boosts · "+selection.abilityBoosts.filter(Boolean).length+" / "+choices.boostSlots+" slots"));
       boosts.append(el("p","many-dudes-hint","Each slot adds +"+choices.boostAmount+" to one score, up to "+choices.boostMaximum+". Slots may be left unspent; repeated picks stack up to the cap."));
       selection.abilityBoosts.forEach((value,i)=>boosts.append(field("Boost "+(i+1),"dude-boost-"+i,[{id:"",name:"Unspent"},...choices.boostCodes.map(code=>({id:code,name:code.toUpperCase()+" +"+choices.boostAmount}))],value,next=>{selection.abilityBoosts[i]=next;update(true);})));
@@ -67,11 +106,12 @@
       selection.ancestry.forEach((value,i)=>ancestry.append(field("Trait "+(i+1),"dude-ancestry-"+i,choices.ancestry.filter(row=>row.id===value||!selection.ancestry.includes(row.id)),value,next=>{selection.ancestry[i]=next;update(true);})));
       fields.append(ancestry);
       const signatures=el("fieldset","many-dudes-choice-group");signatures.append(el("legend","","Signatures · up to "+choices.featureLimit));
+      if(!choices.features.length)signatures.append(el("p","many-dudes-hint","No signatures are available for this archetype, tier and weapon."));
       for(const row of choices.features){
         const label=el("label","many-dudes-check"),input=el("input");input.type="checkbox";input.id="dude-feature-"+row.id;input.checked=selection.features.includes(row.id);
         input.disabled=!input.checked&&selection.features.length>=choices.featureLimit;
         input.addEventListener("change",()=>{selection.features=input.checked?[...selection.features,row.id]:selection.features.filter(id=>id!==row.id);update(true);});
-        const text=el("span");text.append(el("strong","",row.name),el("span","many-dudes-hint",row.description));label.append(input,text);signatures.append(label);
+        const text=el("span");text.append(el("strong","",row.name),el("span","many-dudes-hint",row.description));appendSource(text,row);label.append(input,text);signatures.append(label);
       }
       fields.append(signatures);
       const restLabel=el("label","many-dudes-check"),rest=el("input");rest.type="checkbox";rest.id="dude-rested";rest.checked=selection.rested;
@@ -105,14 +145,14 @@
         el("p","many-dudes-hint","Experimental comparison. Party size, allies and encounter conditions need a separate judgment."));
       estimateHost.append(disclosure("Damage, durability & assumptions",
         el("p","","Three-round raw damage: "+result.facts.rounds.map(n).join(" / ")+"; average "+n(m.rawDpr)+" per round."),
-        el("p","","Accuracy-adjusted comparison damage: "+n(m.adjustedDpr)+". Equivalent HP: "+n(m.effectiveHp)+". Expected successful Blocks: "+n(m.expectedBlocks)+"."),
+        el("p","","Accuracy-adjusted comparison damage: "+n(m.adjustedDpr)+". Equivalent HP: "+n(m.effectiveHp)+". Expected successful Blocks: "+n(m.expectedBlocks)+". Expected self-damage: "+n(m.selfDamage??result.breakdown.magic?.selfDamage??0)+" HP across three rounds."),
         textList([...result.breakdown.routine,...e.assumptions,...e.warnings])));
       const b=result.breakdown;
       const source=b.baseline,link=el("a","text-link",source.source);
       if(/^https?:\/\//i.test(source.url)){link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";}
       const evidence=disclosure("Starting statblock & adaptations",el("p","",source.name+" · source CR "+source.cr+" (reference only) · source HP "+source.hp),link,
         el("p","","Printed scores: "+Object.entries(source.abilities).map(([code,value])=>code.toUpperCase()+" "+value).join(" · ")+"."),
-        el("p","",source.ancestryNote),el("p","","Current equipment, selected traits and limited current-catalog spells replace the source options. Source special powers and higher-level spells are not automatically granted. Changing tiers changes the starting statblock and can lower individual scores. The resulting CR is recalculated; tiers do not mean equal threat across jobs."));
+        el("p","",source.ancestryNote),el("p","","Current equipment, selected traits and selected magic replace the source options. Each selected spell effect uses its current rules and the shared source slot supply; selected archetype powers retain their cited limits. Other source powers and higher-level spells are not automatically granted. Changing tiers changes the starting statblock and can lower individual scores. The resulting CR is recalculated; tiers do not mean equal threat across archetypes."));
       evidence.classList.add("many-dudes-benchmark");preview.append(evidence);
       preview.append(disclosure("How this sheet was calculated",textList([
         b.tier+" "+b.role+"; trait-scaling level "+b.level+", source proficiency +"+b.proficiency+".",

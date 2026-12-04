@@ -10,6 +10,7 @@ from compiler import RulesLoader, compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'creature-builders/dwarves.yaml'
+ABILITY_CODES = {'str', 'dex', 'con', 'int', 'wis', 'cha'}
 
 
 class ManyDudesDefinitionTests(unittest.TestCase):
@@ -22,6 +23,27 @@ class ManyDudesDefinitionTests(unittest.TestCase):
         self.assertEqual(len(entries), 1, 'The dwarf builder needs one owning rules entry in ' + SOURCE)
         return entries[0]['details']['builder']
 
+    @staticmethod
+    def baseline(role, tier_id):
+        return role.get('baselines', {}).get(tier_id) or role.get('baseline')
+
+    def assert_magic_selection(self, definition, role, tier_id, selected):
+        magic = {option['id']: option for option in definition['magic']}
+        self.assertEqual(len(selected), len(set(selected)), 'Magic choices must be distinct.')
+        self.assertLessEqual(len(selected), int(role.get('magicLimit', {}).get(tier_id, 0)))
+        self.assertTrue(set(selected) <= magic.keys())
+        slots = self.baseline(role, tier_id).get('spellSlots', {})
+        for magic_id in selected:
+            option = magic[magic_id]
+            with self.subTest(magic=magic_id):
+                self.assertIn(role['id'], option['roles'])
+                self.assertIn(tier_id, option['tiers'])
+                level = int(option['level'])
+                if level:
+                    self.assertEqual(role['kind'], 'caster')
+                    self.assertGreater(int(slots.get(str(level), slots.get(level, 0))), 0,
+                                       'A leveled choice must use an existing shared slot pool.')
+
     def test_editable_builder_publishes_as_one_rules_entry(self):
         definition = self.definition()
         source = yaml.load((ROOT / 'data' / SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
@@ -32,7 +54,7 @@ class ManyDudesDefinitionTests(unittest.TestCase):
         self.assertEqual(definition['race'], 'Dwarf')
         self.assertEqual(int(definition['ability_boosts']['amount']), 2)
         self.assertEqual(int(definition['ability_boosts']['maximum']), 20)
-        for field in ('tiers', 'roles', 'ancestry', 'features', 'examples'):
+        for field in ('tiers', 'roles', 'ancestry', 'magic', 'features', 'examples'):
             with self.subTest(field=field):
                 self.assertIsInstance(definition[field], list)
                 self.assertTrue(definition[field])
@@ -56,8 +78,7 @@ class ManyDudesDefinitionTests(unittest.TestCase):
             for option in definition['equipment'][category]:
                 with self.subTest(category=category, item=option['name']):
                     self.assertIn(option['name'], items | virtual)
-        referenced_spells = [option['name'] for option in definition['spells']]
-        referenced_spells.append(definition['burst']['spell'])
+        referenced_spells = [option['spell'] for option in definition['magic'] if option.get('spell')]
         referenced_spells.extend(option['spell'] for option in definition['features'] if option.get('spell'))
         for name in referenced_spells:
             with self.subTest(spell=name):
@@ -67,11 +88,109 @@ class ManyDudesDefinitionTests(unittest.TestCase):
             with self.subTest(premade=premade['name']):
                 self.assertIn(premade['name'], monsters)
         profiles = {entry['name']: entry for entry in self.sections['monsters']['entries']}
-        for feature in definition['features']:
-            if feature.get('kind') == 'trait':
-                self.assertIn(feature['sourceCreature'], profiles)
-                donor = profiles[feature['sourceCreature']]['details']
-                self.assertIn(feature['sourceTrait'], {trait['name'] for trait in donor['traits']})
+        for option in definition['magic'] + definition['features']:
+            with self.subTest(power=option['name']):
+                if option.get('sourceCreature'):
+                    self.assertIn(option['sourceCreature'], profiles)
+                    donor = profiles[option['sourceCreature']]['details']
+                    self.assertIn(option['sourceTrait'], {trait['name'] for trait in donor['traits']})
+                elif not option.get('spell'):
+                    self.assertTrue(option['source'], 'A source power needs its published citation.')
+                    self.assertTrue(option['url'].startswith('https://'))
+
+    def test_baselines_cover_only_supported_job_tiers_with_source_evidence(self):
+        definition = self.definition()
+        tiers = {option['id'] for option in definition['tiers']}
+        for role in definition['roles']:
+            supported = set(role.get('tiers', tiers))
+            with self.subTest(role=role['name']):
+                self.assertTrue(supported)
+                self.assertTrue(supported <= tiers)
+                self.assertIn(role['kind'], {'martial', 'caster', 'innate'})
+                self.assertIn(role['ancestryBonus'], ('str', 'int', 'wis'))
+                self.assertNotEqual('baseline' in role, 'baselines' in role,
+                                    'Use either one shared baseline or explicit per-tier baselines.')
+                if 'baselines' in role:
+                    self.assertEqual(set(role['baselines']), supported)
+            for tier_id in supported:
+                baseline = self.baseline(role, tier_id)
+                with self.subTest(role=role['name'], tier=tier_id):
+                    self.assertIsInstance(baseline, dict)
+                    self.assertEqual(set(baseline['abilities']), ABILITY_CODES)
+                    self.assertIn(role['primary'], baseline['abilities'])
+                    for score in baseline['abilities'].values():
+                        self.assertGreaterEqual(int(score), 1)
+                        self.assertLessEqual(int(score), 30)
+                    self.assertTrue(baseline['name'] and baseline['source'] and baseline['hp'])
+                    self.assertTrue(baseline['url'].startswith('https://'))
+                    self.assertIn('cr', baseline)
+                    for field in ('hitDice', 'hitDie', 'proficiency'):
+                        self.assertGreater(int(baseline[field]), 0)
+                    for training in baseline.get('skills', {}).values():
+                        self.assertIn(int(training), (1, 2))
+                    self.assertTrue(set(baseline.get('saves', [])) <= ABILITY_CODES)
+                    if role['kind'] == 'caster':
+                        self.assertGreater(int(baseline['casterLevel']), 0)
+                        self.assertTrue(baseline['spellSlots'])
+                        for level, count in baseline['spellSlots'].items():
+                            self.assertIn(int(level), range(1, 10))
+                            self.assertGreater(int(count), 0)
+                    else:
+                        self.assertGreater(int(baseline['attacks']), 0)
+                        self.assertNotIn('spellSlots', baseline,
+                                         'Martial and innate powers do not grant caster spell slots.')
+
+    def test_casters_retain_their_actual_shared_source_slot_pools(self):
+        roles = {option['id']: option for option in self.definition()['roles']}
+        expected = {
+            'caster': {'recruit': {1: 2}, 'trained': {1: 4, 2: 3}, 'veteran': {1: 4, 2: 3, 3: 3}},
+            'priest': {'recruit': {1: 3}, 'trained': {1: 4, 2: 3, 3: 2},
+                       'veteran': {1: 4, 2: 3, 3: 3, 4: 2}},
+        }
+        self.assertEqual({role_id for role_id, role in roles.items() if role['kind'] == 'caster'},
+                         set(expected))
+        for role_id, tiers in expected.items():
+            for tier_id, slots in tiers.items():
+                with self.subTest(role=role_id, tier=tier_id):
+                    baseline = self.baseline(roles[role_id], tier_id)
+                    self.assertEqual({int(level): int(count) for level, count in baseline['spellSlots'].items()},
+                                     slots)
+
+    def test_magic_choices_have_eligible_jobs_tiers_and_existing_shared_slots(self):
+        definition = self.definition()
+        tiers = {option['id'] for option in definition['tiers']}
+        roles = {option['id']: option for option in definition['roles']}
+        self.assertNotIn('spells', definition)
+        self.assertNotIn('burst', definition)
+        self.assertEqual(len({option['id'] for option in definition['magic']}), len(definition['magic']))
+        for option in definition['magic']:
+            with self.subTest(magic=option['name']):
+                self.assertTrue(option['roles'])
+                self.assertTrue(set(option['roles']) <= roles.keys())
+                self.assertTrue(option['tiers'])
+                self.assertTrue(set(option['tiers']) <= tiers)
+                self.assertIn(int(option['level']), range(10))
+                self.assertIn(option['action'], {'action', 'bonus', 'reaction', 'full-round'})
+                self.assertTrue(option['description'])
+                self.assertFalse({'spellSlots', 'slots', 'burstCasts'} & option.keys(),
+                                 'Cards spend the baseline pool rather than declaring independent slots.')
+                eligible = []
+                for role_id in option['roles']:
+                    role = roles[role_id]
+                    for tier_id in set(option['tiers']) & set(role.get('tiers', tiers)):
+                        eligible.append((role_id, tier_id))
+                        self.assert_magic_selection(definition, role, tier_id, [option['id']])
+                self.assertTrue(eligible, 'Every card needs a usable job and tier.')
+        for role in roles.values():
+            supported = set(role.get('tiers', tiers))
+            with self.subTest(role=role['name']):
+                self.assertTrue(set(role.get('magicLimit', {})) <= supported)
+                self.assertTrue(set(role.get('defaultMagic', {})) <= supported)
+            for tier_id in supported:
+                with self.subTest(role=role['name'], tier=tier_id):
+                    self.assertGreaterEqual(int(role.get('magicLimit', {}).get(tier_id, 0)), 0)
+                    self.assert_magic_selection(definition, role, tier_id,
+                                                role.get('defaultMagic', {}).get(tier_id, []))
 
     def test_equipment_restrictions_and_example_recipes_are_consistent(self):
         definition = self.definition()
@@ -79,7 +198,6 @@ class ManyDudesDefinitionTests(unittest.TestCase):
         roles = {option['id']: option for option in definition['roles']}
         ancestry = {option['id'] for option in definition['ancestry']}
         features = {option['id']: option for option in definition['features']}
-        spells = {option['name'] for option in definition['spells']}
         self.assertEqual(int(definition['ancestry_count']), 2)
         self.assertEqual(len(definition['default_ancestry']), 2)
         self.assertEqual(len(set(definition['default_ancestry'])), 2)
@@ -106,34 +224,32 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                     self.assertTrue(set(option['roles']) <= roles.keys())
         for role_id, role in roles.items():
             with self.subTest(role=role['name']):
-                self.assertEqual(set(role['baselines']), set(tiers))
-                for baseline in role['baselines'].values():
-                    self.assertEqual(set(baseline['abilities']), {'str', 'dex', 'con', 'int', 'wis', 'cha'})
-                    self.assertIn(role['primary'], baseline['abilities'])
-                    self.assertTrue(baseline['name'] and baseline['source'] and baseline['hp'])
-                    self.assertTrue(baseline['url'].startswith('https://'))
-                    self.assertIn('cr', baseline)
-                    for field in ('hitDice', 'hitDie', 'proficiency'):
-                        self.assertGreater(int(baseline[field]), 0)
-                    if role_id == 'caster':
-                        self.assertGreater(int(baseline['casterLevel']), 0)
-                        self.assertGreater(int(baseline['burstCasts']), 0)
-                    else:
-                        self.assertGreater(int(baseline['attacks']), 0)
-                self.assertIn(role['ancestryBonus'], ('str', 'int', 'wis'))
                 for key in ('weapon', 'armor', 'shield'):
                     self.assertIn(role['defaults'][key], gear[key])
                     self.assertIn(role_id, gear[key][role['defaults'][key]]['roles'])
+                    self.assertTrue(set(role.get('tiers', tiers)) <=
+                                    set(gear[key][role['defaults'][key]]['tiers']))
         for feature in features.values():
             with self.subTest(feature=feature['name']):
                 self.assertTrue(set(feature.get('tiers', tiers)) <= tiers.keys())
                 self.assertTrue(set(feature.get('roles', roles)) <= roles.keys())
+                if feature.get('weapons'):
+                    self.assertTrue(set(feature['weapons']) <= gear['weapon'].keys())
+                    for role_id in feature.get('roles', roles):
+                        role = roles[role_id]
+                        for tier_id in set(feature.get('tiers', tiers)) & set(role.get('tiers', tiers)):
+                            self.assertTrue(any(role_id in gear['weapon'][name]['roles'] and
+                                                tier_id in gear['weapon'][name]['tiers']
+                                                for name in feature['weapons']),
+                                            'A gear prerequisite must be available to its job and tier.')
         self.assertEqual(len({example['name'] for example in definition['examples']}), len(definition['examples']))
         for example in definition['examples']:
             selection = example['selection']
             with self.subTest(example=example['name']):
                 self.assertIn(selection['tier'], tiers)
                 self.assertIn(selection['role'], roles)
+                role = roles[selection['role']]
+                self.assertIn(selection['tier'], role.get('tiers', tiers))
                 self.assertEqual(len(selection['ancestry']), 2)
                 self.assertEqual(len(set(selection['ancestry'])), 2)
                 self.assertTrue(set(selection['ancestry']) <= ancestry)
@@ -142,21 +258,26 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                 self.assertLessEqual(len(selection['features']), int(tiers[selection['tier']]['featureLimit']))
                 boosts = selection.get('abilityBoosts', [])
                 self.assertLessEqual(len(boosts), int(tiers[selection['tier']]['boostSlots']))
-                self.assertTrue(all(code in roles[selection['role']]['baselines'][selection['tier']]['abilities'] for code in boosts))
+                baseline = self.baseline(role, selection['tier'])
+                self.assertTrue(all(code in baseline['abilities'] for code in boosts))
                 self.assertIn(selection['rested'], ('true', 'false'))
-                if selection.get('spell'):
-                    self.assertIn(selection['spell'], spells)
+                self.assertNotIn('spell', selection)
+                self.assert_magic_selection(definition, role, selection['tier'], selection.get('magic', []))
                 for key in ('weapon', 'armor', 'shield'):
                     self.assertIn(selection[key], gear[key])
                     option = gear[key][selection[key]]
                     self.assertIn(selection['tier'], option['tiers'])
                     self.assertIn(selection['role'], option['roles'])
+                if int(gear['weapon'][selection['weapon']].get('hands', 1)) >= 2:
+                    self.assertEqual(selection['shield'], 'None')
                 for feature_id in selection['features']:
                     feature = features[feature_id]
                     if feature.get('tiers'):
                         self.assertIn(selection['tier'], feature['tiers'])
                     if feature.get('roles'):
                         self.assertIn(selection['role'], feature['roles'])
+                    if feature.get('weapons'):
+                        self.assertIn(selection['weapon'], feature['weapons'])
 
     def test_stronger_tiers_retain_legal_loadouts_and_expand_recruit_choices(self):
         definition = self.definition()
@@ -164,6 +285,8 @@ class ManyDudesDefinitionTests(unittest.TestCase):
         for role in definition['roles']:
             menus = []
             for tier in tiers:
+                if tier['id'] not in role.get('tiers', {option['id'] for option in tiers}):
+                    continue
                 menu = {(category, option['name'])
                         for category, choices in definition['equipment'].items()
                         for option in choices
@@ -172,7 +295,21 @@ class ManyDudesDefinitionTests(unittest.TestCase):
             with self.subTest(role=role['name']):
                 for lower, higher in zip(menus, menus[1:]):
                     self.assertTrue(lower <= higher, 'Upgrading a tier must retain its legal equipment choices.')
-                self.assertLess(len(menus[0]), len(menus[-1]), 'Recruits need a smaller loadout list.')
+                if tiers[0]['id'] in role.get('tiers', {option['id'] for option in tiers}):
+                    self.assertLess(len(menus[0]), len(menus[-1]), 'Recruits need a smaller loadout list.')
+
+    def test_source_cr_is_baseline_evidence_not_a_builder_output_default(self):
+        definition = self.definition()
+        entry = next(entry for entry in self.sections['rules']['entries'] if entry['source'] == SOURCE)
+        self.assertNotIn('cr', entry['details'])
+        self.assertNotIn('cr', definition)
+        for option in definition['tiers'] + definition['roles'] + definition['magic'] + definition['features']:
+            with self.subTest(option=option['name']):
+                self.assertNotIn('cr', option, 'Only the cited baseline stores a source CR.')
+        for example in definition['examples']:
+            with self.subTest(example=example['name']):
+                self.assertNotIn('cr', example)
+                self.assertNotIn('cr', example['selection'], 'Recipes must receive a fresh estimate.')
 
     def test_builder_recipes_do_not_publish_duplicate_monster_statblocks(self):
         self.definition()

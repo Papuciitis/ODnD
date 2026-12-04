@@ -230,3 +230,124 @@ test('per-round accuracy is read without altering facts or their nested mode obj
   first.metrics.adjustedRounds[0] = 999;
   assert.equal(cr.estimate(facts).metrics.adjustedRounds[0], 10);
 });
+
+test('save success damage raises comparison damage against the existing failed-save benchmark', () => {
+  const cr = setup(), results = [0, 0.5, 1].map(saveSuccessFraction => cr.estimate(fixture({
+    accuracyByRound: Array.from({length: 3}, () => ({usesSaves: true, saveDC: 13, saveSuccessFraction}))
+  })));
+  // DC13 fails half the time versus +2: expected damage fractions are 1/2, 3/4, and 1.
+  // The original failed-save reference stays 1/2, so raw 9 becomes 9, 13.5, and 18.
+  assert.deepEqual(results.map(result => result.metrics.adjustedDpr), [9, 13.5, 18]);
+  assert.ok(results[1].metrics.adjustedDpr > results[0].metrics.adjustedDpr);
+  assert.deepEqual(plain(results[1].metrics.hitProbabilitiesByRound), [0.75, 0.75, 0.75]);
+  assert.deepEqual(plain(results[1].metrics.referenceAccuraciesByRound), [0.5, 0.5, 0.5]);
+});
+
+test('automatic round damage exceeds the same damage at benchmark attack accuracy', () => {
+  const cr = setup(), normal = cr.estimate(fixture()), automatic = cr.estimate(fixture({
+    attackBonus: null, accuracyByRound: [{automatic: true}, {automatic: true}, {automatic: true}]
+  }));
+  assert.notEqual(automatic.confidence, 'unavailable');
+  // +4 versus AC14 hits on 10..20: automatic raw 9 compares as 9 / 0.55.
+  assert.ok(Math.abs(automatic.metrics.adjustedDpr - 180 / 11) < 1e-10);
+  assert.ok(automatic.metrics.adjustedDpr > normal.metrics.adjustedDpr);
+  assert.deepEqual(plain(automatic.metrics.hitProbabilitiesByRound), [1, 1, 1]);
+  assert.deepEqual(plain(automatic.metrics.referenceAccuraciesByRound), [0.55, 0.55, 0.55]);
+});
+
+test('mixed attack, half-save, and automatic rounds apply their separate damage expectations once', () => {
+  const result = setup().estimate(fixture({rounds: [11, 10, 5.5], accuracyByRound: [
+    {usesSaves: false, attackBonus: 4},
+    {usesSaves: true, saveDC: 13, saveSuccessFraction: 0.5},
+    {automatic: true}
+  ]}));
+  assert.notEqual(result.confidence, 'unavailable');
+  assert.deepEqual(plain(result.metrics.adjustedRounds), [11, 15, 10]);
+  assert.equal(result.metrics.adjustedDpr, 12);
+  assert.ok(Math.abs(result.metrics.rawDpr - 53 / 6) < 1e-10);
+});
+
+test('save success fractions must be finite numbers from zero through one even in inactive rounds', () => {
+  const cr = setup(), invalid = [-0.01, 1.01, NaN, Infinity, -Infinity, '0.5', null, undefined, true, {}, []];
+  for (const saveSuccessFraction of invalid) {
+    for (const rounds of [[9, 9, 9], [0, 0, 0]]) {
+      const result = cr.estimate(fixture({rounds, accuracyByRound: [
+        {usesSaves: true, saveDC: 13, saveSuccessFraction},
+        {usesSaves: false, attackBonus: 4}, {usesSaves: false, attackBonus: 4}
+      ]}));
+      assert.equal(result.confidence, 'unavailable', 'Invalid save success fraction: ' + String(saveSuccessFraction));
+      assert.equal(result.rating, null);
+      assert.deepEqual(plain(result.metrics), {});
+    }
+  }
+});
+
+test('automatic and save success modes reject contradictory fields rather than silently ignoring them', () => {
+  const cr = setup(), attack = {usesSaves: false, attackBonus: 4}, invalid = [
+    {automatic: false}, {automatic: 1}, {automatic: 'true'}, {automatic: undefined},
+    {automatic: true, usesSaves: false}, {automatic: true, usesSaves: true},
+    {automatic: true, usesSaves: undefined}, {automatic: true, attackBonus: 4},
+    {automatic: true, attackBonus: null}, {automatic: true, saveDC: 13},
+    {automatic: true, saveDC: undefined}, {automatic: true, saveSuccessFraction: 0.5},
+    {usesSaves: false, attackBonus: 4, saveSuccessFraction: 0},
+    {usesSaves: false, attackBonus: 4, saveSuccessFraction: 0.5},
+    {usesSaves: true, saveDC: 13, automatic: false}
+  ];
+  for (const mode of invalid) {
+    const result = cr.estimate(fixture({accuracyByRound: [attack, mode, attack]}));
+    assert.equal(result.confidence, 'unavailable', 'Contradictory mode: ' + JSON.stringify(mode));
+    assert.equal(result.rating, null);
+    assert.ok(result.warnings.some(line => /round|accuracy/i.test(line)));
+  }
+});
+
+test('new per-round modes preserve frozen inputs and zero-damage rounds need no accuracy bonus', () => {
+  const cr = setup(), accuracyByRound = Object.freeze([
+    Object.freeze({usesSaves: true, saveSuccessFraction: 0.5}),
+    Object.freeze({automatic: true}),
+    Object.freeze({usesSaves: true, saveDC: 13, saveSuccessFraction: 0.5})
+  ]), facts = Object.freeze(fixture({rounds: Object.freeze([0, 5.5, 10]), accuracyByRound}));
+  const before = JSON.stringify(facts), first = cr.estimate(facts), again = cr.estimate(facts);
+  assert.notEqual(first.confidence, 'unavailable');
+  assert.deepEqual(plain(first.metrics.adjustedRounds), [0, 10, 15]);
+  assert.deepEqual(plain(first), plain(again));
+  assert.equal(JSON.stringify(facts), before);
+  first.metrics.adjustedRounds[1] = 999;
+  assert.deepEqual(plain(cr.estimate(facts).metrics.adjustedRounds), [0, 10, 15]);
+});
+
+test('declared self-damage reduces base HP before AC scaling without changing offense', () => {
+  const cr = setup(), results = [0, 5, 45, 100].map(selfDamage => cr.estimate(fixture({ac: 19, selfDamage})));
+  // AC19 doubles equivalent HP; expected self-damage reduces the 45 base HP first.
+  assert.deepEqual(results.map(result => result.metrics.effectiveHp), [90, 80, 0, 0]);
+  assert.deepEqual(results.map(result => result.metrics.selfDamage), [0, 5, 45, 100]);
+  assert.ok(results[1].metrics.effectiveHp < results[0].metrics.effectiveHp);
+  assert.ok(results.every(result => result.metrics.adjustedDpr === 9));
+  assert.equal(cr.estimate(fixture()).metrics.selfDamage, 0);
+});
+
+test('self-damage clamps remaining base HP before adding finite healing and Block protection', () => {
+  const result = setup().estimate(fixture({selfDamage: 100, healing: 6, block: {pool: 1, check: 100}}));
+  // Base HP clamps to zero before adding 6 healing + 8 blocked damage at reference AC.
+  assert.ok(Math.abs(result.metrics.effectiveHp - 14) < 1e-10);
+  assert.equal(result.metrics.healing, 6);
+  assert.equal(result.metrics.blockPrevented, 8);
+});
+
+test('self-damage rejects negative, nonfinite, and nonnumeric values', () => {
+  const cr = setup();
+  for (const selfDamage of [-1, NaN, Infinity, -Infinity, '5', null, true, [], {}]) {
+    const result = cr.estimate(fixture({selfDamage}));
+    assert.equal(result.confidence, 'unavailable', 'Invalid self-damage: ' + String(selfDamage));
+    assert.equal(result.rating, null);
+    assert.deepEqual(plain(result.metrics), {});
+  }
+});
+
+test('self-damage is read without altering frozen facts', () => {
+  const cr = setup(), facts = Object.freeze(fixture({selfDamage: 7})), before = JSON.stringify(facts);
+  const first = cr.estimate(facts), again = cr.estimate(facts);
+  assert.equal(first.metrics.effectiveHp, 38);
+  assert.deepEqual(plain(first), plain(again));
+  assert.equal(JSON.stringify(facts), before);
+});

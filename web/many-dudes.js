@@ -12,11 +12,17 @@
     return Number(value);
   };
   const rows=(def,field)=>list(def?.[field]).map(row=>({...clone(row),id:row.id||row.name}));
-  const allowed=(row,selection)=>(!row.tiers||list(row.tiers).includes(selection.tier))&&(!row.roles||list(row.roles).includes(selection.role));
+  const allowed=(row,selection)=>(!row.tiers||list(row.tiers).includes(selection.tier))&&(!row.roles||list(row.roles).includes(selection.role))&&(!row.weapons||list(row.weapons).some(name=>key(name)===key(selection.weapon)));
+  function abilityCard(row){
+    const card=clone(row);
+    for(const field of ["level","uses","attacks","rangeFeet","block"])if(card[field]!==undefined)card[field]=num(card[field],card.name+" "+field);
+    for(const field of ["abilityDamage","halfOnSave","area","selfInclusive","temporary"])if(card[field]!==undefined)card[field]=yes(card[field]);
+    return card;
+  }
   function options(def,input={}) {
     if(!def||def.kind!=="many-dudes"||!list(def.tiers).length||!list(def.roles).length)throw new Error("Choose a supported Many Dudes definition.");
     const source=input&&typeof input==="object"&&!Array.isArray(input)?input:{},notes=[];
-    const tiers=rows(def,"tiers"),roles=rows(def,"roles"),selection={};
+    const tiers=rows(def,"tiers"),selection={};
     const choose=(field,choices,fallback)=>{
       if(!choices.length)throw new Error("The builder has no legal "+field+" options.");
       const requested=source[field],found=choices.find(row=>row.id===requested),selected=found||choices.find(row=>row.id===fallback)||choices[0];
@@ -24,8 +30,8 @@
       if(requested!==undefined&&requested!==selected.id)notes.push(String(requested)+" is unavailable for this tier and role; "+field+" changed to "+selected.name+".");
       return selected;
     };
-    const tier=choose("tier",tiers,tiers[0].id),role=choose("role",roles,roles[0].id);
-    const baseline=role.baselines?.[tier.id];
+    const tier=choose("tier",tiers,tiers[0].id),roles=rows(def,"roles").filter(row=>!row.tiers||list(row.tiers).includes(tier.id)),role=choose("role",roles,roles[0].id);
+    const baseline=role.baselines?.[tier.id]||role.baseline;
     if(!baseline?.abilities||!baseline.name||!baseline.source||!baseline.url)throw new Error("This job and tier need a cited starting baseline.");
     const boostSlots=num(tier.boostSlots??0,"Ability boost slots"),boostAmount=num(def.ability_boosts?.amount??2,"Ability boost amount"),boostMaximum=num(def.ability_boosts?.maximum??20,"Ability score maximum");
     if(!Number.isInteger(boostSlots)||boostSlots<0||boostSlots>20||!Number.isInteger(boostAmount)||boostAmount<1||!Number.isInteger(boostMaximum)||boostMaximum<1)throw new Error("Ability boosts need bounded whole-number slots, amount and maximum.");
@@ -45,12 +51,19 @@
     if(selection.ancestry.length!==count)throw new Error("The definition needs enough distinct ancestry choices.");
     if(source.ancestry&&JSON.stringify(selection.ancestry)!==JSON.stringify(source.ancestry))notes.push("Ancestry choices were repaired to "+count+" distinct supported dwarf traits.");
     const features=rows(def,"features").filter(row=>allowed(row,selection)),featureLimit=num(tier.featureLimit,"Signature limit"),featureIds=new Set(features.map(row=>row.id));
-    selection.features=[...new Set(list(source.features).filter(id=>featureIds.has(id)))].slice(0,featureLimit);
+    selection.features=[...new Set(list(source.features??role.defaultFeatures).filter(id=>featureIds.has(id)))].slice(0,featureLimit);
     if(source.features&&JSON.stringify(selection.features)!==JSON.stringify(source.features))notes.push("Unavailable or excess signatures were removed; this tier allows "+featureLimit+".");
     selection.rested=source.rested===undefined?true:yes(source.rested);
-    const spells=rows(def,"spells");choose("spell",spells,spells[0]?.id);
+    const magicLimit=num(role.magicLimit?.[tier.id]??0,"Magic choice limit");
+    const magic=rows(def,"magic").filter(row=>magicLimit>0&&allowed(row,selection)&&(num(row.level,"Magic level")===0||num(baseline.spellSlots?.[row.level]??0,"Spell slots")>0)),magicIds=new Set(magic.map(row=>row.id));
+    const requested=list(source.magic??role.defaultMagic?.[tier.id]);
+    selection.magic=[...new Set(requested.filter(id=>magicIds.has(id)))].slice(0,magicLimit);
+    if(source.magic&&JSON.stringify(selection.magic)!==JSON.stringify(source.magic))notes.push("Unavailable or excess magic choices were removed; this archetype allows "+magicLimit+".");
+    selection.routine=source.routine==="recovery"?"recovery":"offense";
+    const targets=Number(source.areaTargets??2);selection.areaTargets=Number.isInteger(targets)&&targets>=1&&targets<=6?targets:2;
+    selection.useShield=source.useShield===undefined?true:yes(source.useShield);
     selection.name=typeof source.name==="string"&&source.name.trim()?source.name.trim().slice(0,300):"Dwarf "+role.name.toLowerCase();
-    return {selection,tiers,roles,baseline:clone(baseline),weapons,armors,shields,ancestry,features,spells,featureLimit,boostSlots,boostAmount,boostMaximum,boostCodes,notes};
+    return {selection,tiers,roles,baseline:clone(baseline),weapons,armors,shields,ancestry,features,magic,magicLimit,featureLimit,boostSlots,boostAmount,boostMaximum,boostCodes,notes};
   }
   const defaults=def=>options(def).selection;
   function find(catalog,section,name) {
@@ -181,8 +194,7 @@
     const strengthBlock=Boolean(armor&&/^(medium|heavy) armor$/i.test(armor.group)||shield&&/^heavy shields?$/i.test(shield.group));
     const blockAbility=strengthBlock&&mods.str>mods.dex?"str":"dex",protection=rating(armor,"protection")+rating(shield,"protection");
     const blockCheck=mods[blockAbility]+(armor||shield?proficiency:0)+protection+(armor?equipmentNumber(ironbeard,"blockCheck"):0);
-    const features=choices.features.filter(row=>selection.features.includes(row.id)),healer=features.find(row=>row.kind==="healing"),ward=features.find(row=>row.kind==="ward");
-    const healing=healer?num(healer.uses,"Healing uses")*Math.max(0,dice(healer.damage).average+mods[healer.ability]):0;
+    const features=choices.features.filter(row=>selection.features.includes(row.id));
     const details={meta:"Medium humanoid (dwarf)",size:race.details.size||"Medium",type:"humanoid",alignment:"unaligned",hp:hp+" ("+hitDice+"d"+hitDie+signed(hitDice*mods.con+hpBonus)+")",ac:String(ac),block:pool+" / "+signed(blockCheck)+" check",speed:speed+" ft.",abilities,proficiency_bonus:signed(proficiency),
       saving_throws:abilityCodes.map(code=>code.toUpperCase()+" "+signed(mods[code]+(list(baseline.saves).includes(code)?proficiency:0))).join(", "),senses:"passive Perception "+(10+mods.wis),languages:"Common, Dwarvish",equipment:[weapon?.name,armor?.name,shield?.name].filter(Boolean).join("; ")||"None",
       traits:selectedTraits.map(trait=>({name:trait.name,description:trait.rules})),actions:[],bonus_actions:[],reactions:[],notes:[],spell_references:[]};
@@ -210,65 +222,75 @@
     details.traits.push({name:"Loadout training",description:"This prototype NPC is trained with "+[weapon?.name,armor?.name,shield?.name].filter(Boolean).join(", ")+". This supplies only the named loadout's weapon and armor proficiency; no unlisted weapons, maneuvers or player class features are granted."});
     details.block_rules="Fresh encounter: "+pool+" Block = "+Math.max(0,mods.dex)+" Dexterity + "+armorBlock+" armor + "+shieldBlock+" shield + "+sturdyBlock+" Dwarven sturdiness. Assumed "+restDice+" rest dice remain from an effective level "+level+" pool. The rest-dice choice affects only conditional ancestry traits; it does not mark HP or Block as spent. Block check "+signed(blockCheck)+" uses "+blockAbility.toUpperCase()+", trained equipment and Protection "+protection+". Successful Block negates blockable damage and unblocked-strike riders; saving throws and automatic damage cannot be Blocked. Temporary Block does not stack; no recovery is assumed during the comparison.";
     const addReference=name=>{if(!details.spell_references.some(row=>key(row.name)===key(name)))details.spell_references.push(spellReference(catalog,name));};
-    const limited={};
-    let attackBonus,saveDC,usesSaves=false,rounds,routine,accuracyByRound;
-    if(role.id==="caster"){
-      const spell=choices.spells.find(row=>row.id===selection.spell),burst=def.burst,casting=mods.int;
-      addReference(spell.name);addReference(burst.spell);
-      attackBonus=proficiency+casting;saveDC=weaponRules.blockDCBase+proficiency+casting;usesSaves=spell.kind==="save";
-      for(const flag of list(spell.flags))flags.add(flag);
-      const atWill=dice(spell.damage),baseDamage=Math.max(0,atWill.average+(yes(spell.abilityDamage)?casting:0));
-      details.actions.push({name:spell.effectName+" (at will)",description:"Action. "+(usesSaves?spell.save+" save DC "+saveDC:"Spell attack "+signed(attackBonus)+"; Block DC "+(weaponRules.blockDCBase+attackBonus))+", range "+spell.rangeFeet+" ft.; "+(usesSaves?"on a failed save":"on an unblocked strike")+": "+atWill.notation+(yes(spell.abilityDamage)?" "+signed(casting):"")+" "+spell.damageType+" damage. "+spell.description});
-      const casts=num(baseline.burstCasts,"Source first-level slots"),burstDice=dice(burst.damage),burstDamage=Math.max(0,burstDice.average+(yes(burst.abilityDamage)?casting:0));
-      limited[burst.spell]=casts;details.spell_slots={"1":casts};
-      details.actions.push({name:burst.spell+" — "+burst.effectName+" ("+casts+" casts per rest)",description:"Action; spend one of "+casts+" first-level spell slots. Spell attack "+signed(attackBonus)+", range "+burst.rangeFeet+" ft.; Block DC "+(weaponRules.blockDCBase+attackBonus)+". Unblocked strike: "+burstDice.notation+(yes(burst.abilityDamage)?" "+signed(casting):"")+" damage. "+burst.description});
-      details.spellcasting="Intelligence; spell attack "+signed(attackBonus)+", save DC "+saveDC+". Only the listed basic cantrip effect is at will; "+casts+" first-level slots per rest, spent only on "+burst.spell+". No cantrip upgrades, other spell modes or in-combat slot recovery. Signature runes have their separate listed once-per-rest uses.";
-      rounds=[];routine=[];accuracyByRound=[];let remaining=casts,saveRounds=0,attackRounds=0;
-      for(let round=0;round<3;round++){
-        if(round===0&&healer){rounds.push(0);accuracyByRound.push({usesSaves:false,attackBonus});routine.push("Round 1: Heal self (action).");}
-        else if(remaining>0&&burstDamage>=baseDamage){remaining--;attackRounds++;rounds.push(burstDamage);accuracyByRound.push({usesSaves:false,attackBonus});routine.push("Round "+(round+1)+": "+burst.spell+" — "+burst.effectName+" (action, one first-level slot).");}
-        else{if(spell.kind==="save")saveRounds++;else attackRounds++;rounds.push(baseDamage);accuracyByRound.push(spell.kind==="save"?{usesSaves:true,saveDC}:{usesSaves:false,attackBonus});routine.push("Round "+(round+1)+": "+spell.effectName+" (action, at will).");}
-      }
-      usesSaves=saveRounds>attackRounds;
-      notes.push("Only the listed basic spell effects are known. Numeric dice in the definition declare the supported current effects; other modes and upgrades are excluded.");
-    }else{
-      if(!weapon)throw new Error("A weapon role requires its legal weapon.");
-      const props=properties(weapon),ability=/\bagile\b/i.test(props)?weaponRules.agileAbility:/\bbalanced\b/i.test(props)?weaponRules.balancedAbilities.reduce((best,code)=>mods[code]>mods[best]?code:best):/\brange\s+\d/i.test(props)?weaponRules.rangedAbility:weaponRules.meleeAbility;
-      const damageAbility=/\boverdraw\b/i.test(props)?weaponRules.overdrawAbility:ability,effort=/\beffort\b/i.test(props)?mods[weaponRules.effortAbility]:0,flat=mods[damageAbility]+effort,weaponDice=dice(weapon.details.damage),damage=Math.max(0,weaponDice.average+flat);
-      attackBonus=mods[ability]+proficiency;saveDC=weaponRules.blockDCBase+proficiency+mods[role.primary];
-      const dcSigns=props.match(/(?:^|[,;])\s*dc\s*([+-]+)/i)?.[1]||"",dcBonus=[...dcSigns].reduce((sum,sign)=>sum+(sign==="+"?1:-1),0),blockDC=weaponRules.blockDCBase+attackBonus+effort+dcBonus;
-      const range=props.match(/\brange\s+(\d+(?:\/\d+)?)/i)?.[1],reach=props.match(/\breach\s+(III|II|I)\b/i)?.[1]?.toUpperCase(),distance=range?"range "+range+" ft.":"reach "+(weaponRules.baseReach+(weaponRules.reachTiers[reach]||0))+" ft.";
-      details.actions.push({name:weapon.name,description:"Action. "+(range?"Ranged":"Melee")+" attack "+signed(attackBonus)+", "+distance+", one target; Block DC "+blockDC+". Unblocked strike: "+weaponDice.notation+" "+signed(flat)+(weaponDice.type?" "+weaponDice.type:"")+" damage. "+(props?"Properties: "+props+". ":"")+"Only this ordinary attack is included; no weapon maneuver is assumed.",block_dc:String(blockDC)});
-      const count=num(baseline.attacks,"Source attacks per action");
-      if(count>1)details.actions.unshift({name:"Weapon action",description:"As one action, make up to "+count+" attacks with "+weapon.name+". Each attack still requires a loaded weapon and its normal reload actions. This replaces a single weapon action; it does not add another action or bypass reload costs."});
-      const result=weaponRoutine(weapon,damage,count,Boolean(healer));rounds=result.rounds;routine=result.routine;
-      accuracyByRound=rounds.map(()=>({usesSaves:false,attackBonus}));
-      if(result.reload)notes.push("Start with a loaded weapon. The routine pays Reload "+result.reload+" costs; bonus and move actions used to reload cannot also support another activity.");
-      if(/bolt\s+dc\s+\d/i.test(props)){flags.add("reload-check");notes.push("Reload routine assumes successful Bolt DC Strength checks; failures consume the reload actions and reduce damage.");}
-      if(props){flags.add("weapon-properties");notes.push("Weapon maneuvers, critical properties and conditional accuracy are not priced as extra damage; resolve listed weapon properties at the table.");}
-    }
+    let spellDamageBonus=0;
+    const riders=features.filter(feature=>feature.kind==="weapon-rider");
     for(const feature of features){
-      if(feature.spell){addReference(feature.spell);limited[feature.spell]=num(feature.uses,"Signature uses");}
-      if(feature.kind==="trait"){
+      for(const flag of list(feature.flags))flags.add(flag);
+      if(feature.kind==="resistance")resistances.push(feature.resistance);
+      else if(feature.kind==="spell-damage")spellDamageBonus+=feature.bonus==="proficiency"?proficiency:num(feature.bonus,"Spell damage bonus");
+      if(feature.kind==="trait"&&feature.sourceCreature){
         const donor=find(catalog,"monsters",feature.sourceCreature),trait=list(donor.details.traits).find(row=>row.name===feature.sourceTrait);
         if(!trait)throw new Error(feature.sourceTrait+" is missing from "+feature.sourceCreature+".");
-        details.traits.push(clone(trait));for(const flag of list(feature.flags))flags.add(flag);
+        details.traits.push(clone(trait));
+      }else{
+        const dc=feature.save?" "+feature.save+" save DC "+(weaponRules.blockDCBase+proficiency+mods[feature.ability||role.primary])+".":"";
+        const record={name:feature.name,description:feature.description+dc};
+        (feature.kind==="reaction"?details.reactions:details.traits).push(record);
       }
-      else if(feature.kind==="ward")details.reactions.push({name:feature.name+" (1/rest)",description:"Reaction to an incoming attack; cast Shield at first level, granting 1 temporary Block for 1 turn. This use is separate from other slots and cannot be repeated before a rest. "+feature.description});
-      else if(feature.kind==="healing")details.actions.push({name:feature.name+" (1/rest)",description:"Action; cast Heal at first level, touch one creature and heal "+feature.damage+" "+signed(mods[feature.ability])+" HP. This separate rune use is spent once, even if it heals an ally. "+feature.description});
-      else if(feature.kind==="support"){details.bonus_actions.push({name:feature.name+" (1/rest)",description:feature.description});flags.add("support");}
     }
-    if(healer){flags.add("support");notes.push("The comparison spends the first action on self-healing (maximum "+healing+" average HP, limited by wounds). It does not also attack or cast a damaging spell that action.");}
-    if(ward)notes.push("The comparison includes one finite reaction Shield use (+1 temporary Block for one turn), never its action form or repeated recovery.");
-    if(Object.keys(limited).length)details.limited_spell_uses=limited;
+    if(resistances.length){details.damage_resistances=[...new Set(resistances)].join(", ");flags.add("resistance");}
+    let attackBonus=proficiency+mods[role.primary],saveDC=weaponRules.blockDCBase+attackBonus,usesSaves=false,rounds,routine,accuracyByRound,magicResult,weaponFacts;
+    let healing=0,blockBonus=0,selfDamage=0;
+    if(weapon){
+      const props=properties(weapon),ability=/\bagile\b/i.test(props)?weaponRules.agileAbility:/\bbalanced\b/i.test(props)?weaponRules.balancedAbilities.reduce((best,code)=>mods[code]>mods[best]?code:best):/\brange\s+\d/i.test(props)?weaponRules.rangedAbility:weaponRules.meleeAbility;
+      const damageAbility=/\boverdraw\b/i.test(props)?weaponRules.overdrawAbility:ability,effort=/\beffort\b/i.test(props)?mods[weaponRules.effortAbility]:0,flat=mods[damageAbility]+effort,weaponDice=dice(weapon.details.damage);
+      const riderDamage=riders.reduce((sum,row)=>sum+dice(row.damage).average,0),damage=Math.max(0,weaponDice.average+flat+riderDamage),weaponAttack=mods[ability]+proficiency;
+      const dcSigns=props.match(/(?:^|[,;])\s*dc\s*([+-]+)/i)?.[1]||"",dcBonus=[...dcSigns].reduce((sum,sign)=>sum+(sign==="+"?1:-1),0),blockDC=weaponRules.blockDCBase+weaponAttack+effort+dcBonus;
+      const range=props.match(/\brange\s+(\d+(?:\/\d+)?)/i)?.[1],reach=props.match(/\breach\s+(III|II|I)\b/i)?.[1]?.toUpperCase(),distance=range?"range "+range+" ft.":"reach "+(weaponRules.baseReach+(weaponRules.reachTiers[reach]||0))+" ft.";
+      const riderText=riders.map(row=>" plus "+row.damage+" "+row.damageType).join("");
+      details.actions.push({name:weapon.name,description:"Action. "+(range?"Ranged":"Melee")+" attack "+signed(weaponAttack)+", "+distance+", one target; Block DC "+blockDC+". Unblocked strike: "+weaponDice.notation+" "+signed(flat)+(weaponDice.type?" "+weaponDice.type:"")+riderText+" damage. "+(props?"Properties: "+props+". ":"")+"Resolve selected weapon riders separately. No weapon maneuver is assumed.",block_dc:String(blockDC)});
+      const count=num(baseline.attacks??1,"Source attacks per action");
+      if(count>1)details.actions.unshift({name:"Weapon action",description:"As one action, make up to "+count+" attacks with "+weapon.name+". Each attack still requires a loaded weapon and its normal reload actions. This replaces a single weapon action; it does not add another action or bypass reload costs."});
+      weaponFacts={name:weapon.name,damage,attackBonus:weaponAttack,count};
+      if(role.kind==="martial"){
+        attackBonus=weaponAttack;
+        const result=weaponRoutine(weapon,damage,count,false);rounds=result.rounds;routine=result.routine;
+        accuracyByRound=rounds.map(()=>({usesSaves:false,attackBonus}));
+        if(result.reload)notes.push("Start with a loaded weapon. The routine pays Reload "+result.reload+" costs; bonus and move actions used to reload cannot also support another activity.");
+        if(/bolt\s+dc\s+\d/i.test(props)){flags.add("reload-check");notes.push("Reload routine assumes successful Bolt DC Strength checks; failures consume the reload actions and reduce damage.");}
+      }
+      if(props){flags.add("weapon-properties");notes.push("Weapon maneuvers, critical properties and conditional accuracy are not priced as extra damage; resolve listed weapon properties at the table.");}
+    }
+    if(role.kind==="martial"){
+      if(!weaponFacts)throw new Error("A martial archetype requires its legal weapon.");
+    }else{
+      if(!globalThis.CreatureAbilities)throw new Error("Load creature ability rules before resolving magical archetypes.");
+      const slots=Object.fromEntries(Object.entries(baseline.spellSlots||{}).map(([level,count])=>[level,num(count,"Spell slots")]));
+      if(weapon&&/\breload\b/i.test(properties(weapon)))throw new Error("Magical archetypes require a weapon without reload costs.");
+      const cards=choices.magic.filter(row=>selection.magic.includes(row.id)).map(abilityCard);
+      magicResult=globalThis.CreatureAbilities.resolve(cards,{modifiers:mods,ability:role.primary,proficiency,dcBase:weaponRules.blockDCBase,slots,areaTargets:selection.areaTargets,recoverFirst:selection.routine==="recovery",useShield:selection.useShield,spellDamageBonus,weapon:weaponFacts,
+        selfSaveBonuses:Object.fromEntries(abilityCodes.map(code=>[code,mods[code]+(list(baseline.saves).includes(code)?proficiency:0)])),resistances});
+      for(const field of ["actions","bonus_actions","reactions"])details[field].push(...magicResult[field]);
+      magicResult.spellNames.forEach(addReference);
+      ({rounds,routine,accuracyByRound,healing,blockBonus,selfDamage}=magicResult);
+      for(const flag of magicResult.flags)flags.add(flag);
+      usesSaves=accuracyByRound.filter(row=>row.usesSaves).length>accuracyByRound.filter(row=>!row.usesSaves&&!row.automatic).length;
+      const abilityName={str:"Strength",dex:"Dexterity",con:"Constitution",int:"Intelligence",wis:"Wisdom",cha:"Charisma"}[role.primary];
+      if(Object.keys(slots).length)details.spell_slots=slots;
+      details.spellcasting=abilityName+"; spell attack "+signed(attackBonus)+", save DC "+saveDC+" unless a power names another ability. "+(Object.keys(slots).length?"All selected leveled spells spend the same listed slot pools at their printed level.":"Selected source powers use only their printed costs; no spell slots are granted.")+" Only selected effects are known; no other spell modes, automatic upcasts or in-combat slot recovery.";
+      notes.push("The comparison chooses one legal three-round routine from the selected effects and weapon. Support and control riders are shown for GM review; their benefit is not added as free damage.");
+      if(blockBonus)notes.push("Reserve one Shield reaction and its shared slot: +"+blockBonus+" temporary Block for one turn. No repeated Shield recovery is assumed.");
+      if(healing)notes.push("The recovery routine spends its first action on "+healing+" average self-recovery, limited by wounds or temporary HP stacking. It cannot also deal damage with that action.");
+      if(selfDamage)notes.push("The selected routine inflicts "+Number(selfDamage.toFixed(3))+" expected damage on the creature itself, including its own save and matching typed resistances.");
+    }
     if(!details.spell_references.length)delete details.spell_references;
     if(!details.bonus_actions.length)delete details.bonus_actions;
     if(!details.reactions.length)delete details.reactions;
     details.notes=[def.prototype_note,"Ancestry: "+selectedTraits.map(trait=>trait.name).join("; ")+". "+def.ancestry_scope,...notes,...routine];
     details.builder_recipe={kind:"many-dudes",builderId:def.id,version:Number(def.version),selection:clone(selection)};
     const evidence={...clone(baseline),abilities:Object.fromEntries(abilityCodes.map(code=>[code,num(baseline.abilities[code],code)])),cr:String(baseline.cr),ancestryNote};
-    const breakdown={tier:tier.name,role:role.name,baseline:evidence,level,proficiency,abilityBoosts:{base:baseAbilities,amount:choices.boostAmount,maximum:choices.boostMaximum,slots:choices.boostSlots,used:selection.abilityBoosts.filter(Boolean).length},hp:{hitDice,hitDie,constitution:hitDice*mods.con,fortitude:hpBonus,total:hp},ac:{base:armorBase,bulk,dexterity,strengthPenalty,shield:shieldAC,ironbeard:ironAC,total:ac},speed:{base:speedBase,penalty:speedPenalty,total:speed},restDice:{maximum:level,remaining:restDice},block:{dexterity:Math.max(0,mods.dex),armor:armorBlock,shield:shieldBlock,sturdiness:sturdyBlock,pool,check:blockCheck},routine};
-    return {selection,entry:{name:selection.name,group:"Many Dudes — Dwarves",source:"monsters/new-creatures.yaml",details},facts:{hp,ac,attackBonus,saveDC,usesSaves,rounds,accuracyByRound,block:{pool:pool+(ward?num(ward.block,"Ward Block")*num(ward.uses,"Ward uses"):0),check:blockCheck},healing,flags:[...flags]},notes,breakdown};
+    const breakdown={tier:tier.name,role:role.name,baseline:evidence,level,proficiency,abilityBoosts:{base:baseAbilities,amount:choices.boostAmount,maximum:choices.boostMaximum,slots:choices.boostSlots,used:selection.abilityBoosts.filter(Boolean).length},hp:{hitDice,hitDie,constitution:hitDice*mods.con,fortitude:hpBonus,total:hp},ac:{base:armorBase,bulk,dexterity,strengthPenalty,shield:shieldAC,ironbeard:ironAC,total:ac},speed:{base:speedBase,penalty:speedPenalty,total:speed},restDice:{maximum:level,remaining:restDice},block:{dexterity:Math.max(0,mods.dex),armor:armorBlock,shield:shieldBlock,sturdiness:sturdyBlock,pool,check:blockCheck},routine,...(magicResult?{magic:magicResult}:{})};
+    return {selection,entry:{name:selection.name,group:"Many Dudes — Dwarves",source:"monsters/new-creatures.yaml",details},facts:{hp,ac,attackBonus,saveDC,usesSaves,rounds,accuracyByRound,block:{pool:pool+blockBonus,check:blockCheck},healing,selfDamage,flags:[...flags]},notes,breakdown};
   }
   globalThis.ManyDudes=Object.freeze({defaults,options,resolve});
 })();

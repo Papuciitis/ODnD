@@ -120,7 +120,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8'),context,{filename:'magic-items.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-editor.js'),'utf8'),context,{filename:'monster-editor.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
-  for(const name of ['creature-cr','many-dudes','many-dudes-ui'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/'+name+'.js'),'utf8'),context,{filename:name+'.js'});
+  for(const name of ['creature-cr','creature-abilities','many-dudes','many-dudes-ui'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/'+name+'.js'),'utf8'),context,{filename:name+'.js'});
   vm.runInContext(source, context, {filename: 'app.js'});
   const reader = document.getElementById('reader');
   return {context, document, reader, calls, sections, downloads, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
@@ -167,6 +167,83 @@ test('dwarf builder loads its rules dependencies and offers a live bounded draft
   assert.equal(h.document.getElementById('dude-weapon').children.length,3);
   assert.ok(h.reader.textContent.includes('Estimated CR'));
   for(const key of ['races','items','spells','monsters'])assert.ok(h.calls.includes(key));
+});
+
+test('dwarf archetype controls bound magic choices and retain an intentionally empty selection',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  const role=h.document.getElementById('dude-role');
+  assert.equal(role.closest('label').querySelector('span').textContent,'Archetype');
+  assert.equal(h.document.getElementById('dude-magic-shield'),null,'martial archetypes have no spell checklist');
+  role.value='caster';role.dispatch('change');
+  const group=h.reader.querySelector('.many-dudes-magic');assert.ok(group);
+  assert.match(group.querySelector('legend').textContent,/3\s*\/\s*3/);
+  assert.equal(h.document.getElementById('dude-spell'),null,'one basic-spell dropdown cannot replace several chosen effects');
+  assert.equal(h.document.getElementById('dude-magic-flash-freeze').disabled,true);
+  h.document.getElementById('dude-magic-force-strike').click();
+  assert.equal(h.document.getElementById('dude-magic-flash-freeze').disabled,false);
+  h.document.getElementById('dude-magic-flash-freeze').click();
+  const card=h.document.getElementById('dude-magic-flash-freeze').closest('label');
+  assert.match(card.textContent,/Action.*level 1|level 1.*Action/i);assert.match(card.textContent,/Constitution.*2d6.*cold/i);
+  for(const id of ['ice-spike','shield','flash-freeze'])h.document.getElementById('dude-magic-'+id).click();
+  assert.match(h.reader.querySelector('.many-dudes-magic').querySelector('legend').textContent,/0\s*\/\s*3/);
+  const name=h.document.getElementById('dude-name');name.value='Unenchanted ring worker';name.dispatch('input');
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Unenchanted ring worker');assert.ok(saved);
+  assert.deepEqual(Array.from(saved.details.builder_recipe.selection.magic),[]);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.reader.querySelector('.many-dudes-magic').querySelectorAll('input').filter(node=>node.checked).length,0);
+  assert.equal(fresh.document.getElementById('dude-magic-shield').checked,false);
+  const newRole=fresh.document.getElementById('dude-role');newRole.value='priest';newRole.dispatch('change');
+  assert.equal(fresh.document.getElementById('dude-magic-bless').checked,true);
+  assert.equal(fresh.document.getElementById('dude-magic-heal').checked,true);
+  assert.equal(fresh.document.getElementById('dude-magic-shield'),null);
+});
+
+test('dwarf magic comparison choices persist exact target, recovery and Shield assumptions',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.match(h.reader.querySelector('.many-dudes-magic').querySelector('legend').textContent,/7\s*\/\s*7/);
+  assert.match(h.reader.querySelector('.many-dudes-slots').textContent,/level 1.*4/i);
+  assert.match(h.reader.querySelector('.many-dudes-slots').textContent,/level 2.*3/i);
+  assert.match(h.reader.querySelector('.many-dudes-slots').textContent,/level 3.*3/i);
+  assert.equal(h.document.getElementById('dude-routine'),null,'recovery choice requires selected healing');
+  let targets=h.document.getElementById('dude-area-targets');assert.ok(targets);assert.equal(targets.children.length,6);
+  targets.value='3';targets.dispatch('change');
+  h.document.getElementById('dude-use-shield').click();
+  assert.equal(h.document.getElementById('dude-use-shield').checked,false);
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  let saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf ring mage');assert.ok(saved);
+  assert.equal(saved.details.builder_recipe.selection.areaTargets,3);assert.equal(saved.details.builder_recipe.selection.useShield,false);
+  assert.match(h.reader.querySelector('.many-dudes-estimate').textContent,/3 enemy targets/);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Brew priest').click();
+  assert.equal(h.document.getElementById('dude-use-shield'),null,'Brew magic grants no Shield reaction');
+  assert.equal(h.document.getElementById('dude-area-targets'),null,'support ranges are not damage areas');
+  const routine=h.document.getElementById('dude-routine');assert.ok(routine);routine.value='recovery';routine.dispatch('change');
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Brew priest');assert.equal(saved.details.builder_recipe.selection.routine,'recovery');
+  assert.match(h.reader.querySelector('.many-dudes-estimate').textContent,/Round 1: Greater heal/);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.document.getElementById('dude-routine').value,'recovery');
+});
+
+test('changing dwarf archetype clears a signature even when the new archetype also permits it',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build').click();
+  assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,true);
+  const role=h.document.getElementById('dude-role');role.value='ranged';role.dispatch('change');
+  assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,false);
+  assert.equal(h.document.getElementById('dude-name').value,'Dwarf Siegebreaker build');
+  assert.equal(h.document.getElementById('dude-boost-0').value,'str');
+});
+
+test('dwarf source powers show their costs and expected self-damage without invented spell slots',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Firecracker').click();
+  const card=h.document.getElementById('dude-magic-combustion-wave').closest('label');
+  assert.match(card.textContent,/Action/i);assert.match(card.textContent,/including the firecracker/i);assert.match(card.textContent,/Recharge 5–6/);
+  assert.match(h.reader.querySelector('.many-dudes-slots').textContent,/no spell slots/i);
+  const metric=h.reader.querySelector('.many-dudes-estimate').textContent.match(/Expected self-damage:\s*([\d.]+)/i);
+  assert.ok(metric,'the comparison exposes the selected wave\'s own damage');assert.ok(Number(metric[1])>0);
 });
 
 test('dwarf builder saves multiple creatures, updates the selected save and reopens its recipe',async()=>{

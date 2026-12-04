@@ -10,12 +10,49 @@ const fixture=JSON.parse(cp.execFileSync(python,['-c',[
 ].join('\n')],{cwd:root,encoding:'utf8',maxBuffer:30*1024*1024}));
 function setup(){
   const context=vm.createContext({});
+  const abilities=path.join(root,'web/creature-abilities.js');if(fs.existsSync(abilities))vm.runInContext(fs.readFileSync(abilities,'utf8'),context);
   const file=path.join(root,'web/many-dudes.js');if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context);
   assert.ok(context.ManyDudes,'ManyDudes must expose its pure builder API');
   assert.ok(fixture.definition,'The editable dwarf definition must be part of the ordinary rules catalog');
   return {api:context.ManyDudes,def:plain(fixture.definition),catalog:plain(fixture.catalog)};
 }
 const resolve=(h,selection)=>h.api.resolve(h.def,selection,h.catalog);
+
+test('archetypes expose distinct magic and martial permissions rather than universal runes',()=>{
+  const h=setup(),mage=h.api.options(h.def,{role:'caster',tier:'trained'}),priest=h.api.options(h.def,{role:'priest',tier:'trained'}),guard=h.api.options(h.def,{role:'melee',tier:'trained',magic:['heal']});
+  assert.equal(mage.magicLimit,5);assert.ok(mage.magic.some(row=>row.id==='frost-spike'));
+  assert.ok(priest.magic.some(row=>row.id==='heal'));assert.ok(!priest.magic.some(row=>row.id==='frost-spike'));
+  assert.equal(guard.magic.length,0);assert.deepEqual(plain(guard.selection.magic),[]);
+  assert.ok(!guard.features.some(row=>['ward-rune','healing-rune','battle-call'].includes(row.id)));
+});
+
+test('real mage spells share slots with one Shield reaction and persist their selections',()=>{
+  const h=setup(),result=resolve(h,{role:'caster',tier:'recruit',magic:['force-strike','shield','flash-freeze'],areaTargets:2,useShield:true});
+  assert.deepEqual(plain(result.entry.details.spell_slots),{'1':2});
+  assert.equal(result.breakdown.magic.slotsRemaining['1'],0);
+  assert.equal(result.breakdown.magic.used.includes('shield'),true);
+  assert.equal(result.breakdown.routine.filter(row=>/Flash freeze/i.test(row)).length,1);
+  assert.match(result.entry.details.reactions.map(row=>row.description).join(' '),/temporary Block/);
+  assert.deepEqual(plain(result.entry.details.builder_recipe.selection.magic),['force-strike','shield','flash-freeze']);
+});
+
+test('Brew priest casts with Wisdom and recovery consumes an action and a shared slot',()=>{
+  const h=setup(),result=resolve(h,{role:'priest',tier:'recruit',magic:['heal','harm','bless'],routine:'recovery'});
+  assert.match(result.entry.details.spellcasting,/Wisdom/);
+  assert.equal(result.facts.rounds[0],0);assert.equal(result.facts.healing,7.5);
+  assert.deepEqual(plain(result.breakdown.magic.slotsRemaining),{'1':0});
+  assert.ok(result.entry.details.actions.some(row=>row.name==='Heal'));
+});
+
+test('Firecracker wave has one comparison use and includes its own typed damage',()=>{
+  const h=setup(),base={role:'firecracker',tier:'veteran',magic:['fire-blast','combustion-wave'],areaTargets:2,features:[]},plainFire=resolve(h,base),hardened=resolve(h,{...base,features:['fire-hardened']});
+  assert.equal(plainFire.breakdown.baseline.name,'Dwarven Firecracker');
+  assert.deepEqual(plain(plainFire.facts.rounds).sort((a,b)=>a-b),[25,25,42]);
+  assert.ok(plainFire.facts.selfDamage>hardened.facts.selfDamage);
+  assert.ok(Math.abs(hardened.facts.selfDamage-10.2375)<1e-10);
+  assert.equal(plainFire.entry.details.spell_slots,undefined);
+  assert.equal(resolve(h,{role:'firecracker',tier:'recruit'}).selection.role,'melee');
+});
 
 test('jobs start from published statblocks rather than invented tier score increases',()=>{
   const h=setup(),guard=resolve(h,{features:[]}),veteran=resolve(h,{tier:'veteran',features:[]});
@@ -96,7 +133,7 @@ test('Siegebreaker is an ordinary editable recipe with source-backed Iron Stance
 test('boosted Dexterity and casting abilities reach all affected stats and roll facts',()=>{
   const h=setup(),caster=resolve(h,{role:'caster'}),clever=resolve(h,{role:'caster',abilityBoosts:['int']});
   assert.equal(clever.facts.attackBonus,caster.facts.attackBonus+1);assert.equal(clever.facts.saveDC,caster.facts.saveDC+1);
-  assert.deepEqual(plain(clever.facts.rounds),[10,10,8]);
+  assert.deepEqual(plain(clever.facts.rounds),plain(caster.facts.rounds).map(value=>value+1));
   const ranged=resolve(h,{role:'ranged',ancestry:['table-manners','tunnel-sighted']}),quick=resolve(h,{role:'ranged',ancestry:['table-manners','tunnel-sighted'],abilityBoosts:['dex']});
   assert.equal(quick.facts.ac,ranged.facts.ac+1);assert.equal(quick.facts.block.pool,ranged.facts.block.pool+1);assert.equal(quick.facts.attackBonus,ranged.facts.attackBonus+1);
 });
@@ -117,7 +154,7 @@ test('tier downgrade replaces martial equipment, armor and excess signatures bef
   const h=setup(),selection={tier:'recruit',role:'melee',weapon:'Greataxe',armor:'Plated armor suit',shield:'Tower shield',features:['ward-rune','healing-rune']};
   const result=resolve(h,selection),choices=h.api.options(h.def,selection);
   assert.equal(result.selection.weapon,'club');assert.equal(result.selection.armor,'Leather armor');assert.equal(result.selection.shield,'Buckler');
-  assert.equal(result.selection.features.length,1);assert.equal(choices.featureLimit,1);
+  assert.equal(result.selection.features.length,0);assert.equal(choices.featureLimit,1);
   assert.ok(!choices.weapons.some(row=>row.id==='Battle axe'));
   assert.ok(result.notes.some(note=>/Greataxe/.test(note)));assert.ok(result.notes.some(note=>/signature/i.test(note)));
 });
@@ -201,47 +238,38 @@ test('veteran multiattack does not bypass a two-handed crossbow reload cost',()=
   assert.equal(result.selection.shield,'None');
 });
 
-test('novice caster uses its source two first-level slots and an at-will basic cantrip',()=>{
-  const h=setup(),result=resolve(h,{tier:'recruit',role:'caster',features:[]}),d=result.entry.details;
-  assert.deepEqual(plain(result.facts.rounds),[10,10,7]);
-  assert.equal(result.facts.attackBonus,4);assert.equal(result.facts.saveDC,12);assert.equal(result.facts.usesSaves,false);
-  assert.equal(d.spell_slots['1'],2);assert.equal(d.limited_spell_uses.Telekinesis,2);
-  assert.match(d.actions.find(row=>/propel object/i.test(row.name)).description,/4d4/);
-  assert.match(d.actions.find(row=>/Force strike/.test(row.name)).description,/2d4 \+\s*2/);
-  assert.equal(d.actions.some(row=>/club|Spear/.test(row.name)),false,'caster routine may not also grant a weapon attack');
-  assert.ok(d.spell_references.some(row=>row.name==='Minor telekinesis'));
+test('empty magic remains empty and source slots never grant unselected spells',()=>{
+  const h=setup(),result=resolve(h,{role:'caster',magic:[],useShield:false});
+  assert.deepEqual(plain(result.selection.magic),[]);assert.equal(result.entry.details.spell_references,undefined);
+  assert.deepEqual(plain(result.breakdown.magic.slotsRemaining),{'1':2});
+  assert.ok(result.entry.details.actions.some(row=>row.name==='Quarterstaff'));
+  assert.equal(result.entry.details.reactions,undefined);
 });
 
-test('mixed routine keeps the save cantrip distinct after its source spell slots are spent',()=>{
-  const h=setup(),result=resolve(h,{role:'caster',spell:'Minor telepathy',tier:'recruit',features:[]});
-  assert.deepEqual(plain(result.facts.rounds),[10,10,5.5]);assert.equal(result.facts.usesSaves,false);
-  assert.equal(result.facts.flags.includes('mixed-accuracy'),false);assert.ok(result.facts.flags.includes('control'));
-  assert.deepEqual(plain(result.facts.accuracyByRound),[
-    {usesSaves:false,attackBonus:4},
-    {usesSaves:false,attackBonus:4},
-    {usesSaves:true,saveDC:12}
-  ]);
-  assert.equal(result.entry.details.actions.filter(row=>/at will/i.test(row.name)).length,1);
+test('half-save area spells use explicit save accuracy after their slots run out',()=>{
+  const h=setup(),result=resolve(h,{role:'caster',magic:['force-strike','flash-freeze'],useShield:false});
+  assert.deepEqual(plain(result.facts.rounds).sort((a,b)=>a-b),[7,14,14]);
+  const saves=result.facts.accuracyByRound.filter(row=>row.usesSaves);
+  assert.equal(saves.length,2);assert.ok(saves.every(row=>row.saveDC===12&&row.saveSuccessFraction===0.5));
+  assert.deepEqual(plain(result.breakdown.magic.slotsRemaining),{'1':0});
 });
 
-test('accuracy facts follow spells actually used in the three-round routine',()=>{
-  const h=setup(),result=resolve(h,{role:'caster',spell:'Minor telepathy',tier:'veteran',features:[]});
-  assert.deepEqual(plain(result.facts.rounds),[10,10,10]);
-  assert.equal(result.facts.usesSaves,false,'three Telekinesis attacks must use attack accuracy, even when a save cantrip is known');
-  assert.equal(result.facts.flags.includes('mixed-accuracy'),false);
+test('Bonded Staff adds damage once per spell cast and cannot attach to martial weapons',()=>{
+  const h=setup(),base={role:'caster',tier:'veteran',magic:['fireball'],areaTargets:3,useShield:false,features:[]},ordinary=resolve(h,base),bonded=resolve(h,{...base,features:['bonded-focus']});
+  assert.deepEqual(plain(bonded.facts.rounds),plain(ordinary.facts.rounds).map(value=>value+3));
+  assert.ok(bonded.entry.details.traits.some(row=>row.name==='Bonded Staff'));
+  const rejected=resolve(h,{role:'melee',tier:'veteran',features:['bonded-focus'],magic:['fireball']});
+  assert.deepEqual(plain(rejected.selection.features),[]);assert.deepEqual(plain(rejected.selection.magic),[]);
 });
 
-test('finite healing replaces a damage action and a ward contributes at most one reaction Block',()=>{
-  const h=setup(),result=resolve(h,{tier:'veteran',role:'melee',weapon:'Battle axe',features:['healing-rune','ward-rune'],ancestry:['table-manners','tunnel-sighted']});
-  assert.deepEqual(plain(result.facts.rounds),[0,15,15]);assert.equal(result.facts.healing,4.5);
-  assert.equal(result.facts.block.pool,2);assert.equal(result.entry.details.limited_spell_uses.Heal,1);assert.equal(result.entry.details.limited_spell_uses.Shield,1);
-  assert.match(result.entry.details.reactions[0].description,/1 temporary [Bb]lock/);
-  assert.ok(Array.isArray(result.facts.accuracyByRound),'all three combat rounds need explicit accuracy facts');
-  assert.deepEqual(plain(result.facts.accuracyByRound),[
-    {usesSaves:false,attackBonus:6},
-    {usesSaves:false,attackBonus:6},
-    {usesSaves:false,attackBonus:6}
-  ],'even the zero-damage healing round keeps one explicit accuracy row');
+test('pike and demolition riders require their equipment and never grant an extra action',()=>{
+  const h=setup(),pike=resolve(h,{tier:'veteran',weapon:'pike',features:['brace-pike','formation-cover']}),axe=resolve(h,{tier:'trained',weapon:'Battle axe',features:['brace-pike','formation-cover']});
+  assert.ok(pike.entry.details.reactions.some(row=>row.name==='Brace Pike'));
+  assert.ok(pike.entry.details.traits.some(row=>row.name==='Forest of Pikes'));
+  assert.deepEqual(plain(axe.selection.features),[]);
+  const fire=resolve(h,{tier:'veteran',role:'firecracker',magic:[],features:['explosive-maul']}),plainFire=resolve(h,{tier:'veteran',role:'firecracker',magic:[],features:[]});
+  assert.deepEqual(plain(fire.facts.rounds),plain(plainFire.facts.rounds).map(value=>value+7));
+  assert.match(fire.entry.details.traits.find(row=>row.name==='Explosive Maul').description,/Strength save DC 13/);
 });
 
 test('Round shield and Kite shield expose their current Bolster action without free Block recovery',()=>{
@@ -266,7 +294,7 @@ test('Bolster reads the selected shield catalog rather than a fixed shield-name 
 });
 
 test('resolved entry survives the real monster validator and YAML export without changing catalogs',()=>{
-  const h=setup(),before=JSON.stringify({def:h.def,catalog:h.catalog}),name='<img src=x onerror=alert(1)>',result=resolve(h,{name,tier:'veteran',role:'caster',features:['healing-rune'],abilityBoosts:['int','con']});
+  const h=setup(),before=JSON.stringify({def:h.def,catalog:h.catalog}),name='<img src=x onerror=alert(1)>',result=resolve(h,{name,tier:'veteran',role:'caster',features:['bonded-focus'],magic:['frost-spike','shield'],abilityBoosts:['int','con']});
   const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(root,'web/monster-editor.js'),'utf8'),context);
   const valid=context.MonsterEditor.validate(result.entry),yaml=context.MonsterEditor.stringifyYaml({section:'monsters',entries:[{name:valid.name,group:valid.group,...valid.details}]}),loaded=context.MonsterEditor.parseYaml(yaml).entries[0];
   assert.equal(loaded.name,name);assert.deepEqual(plain(loaded.builder_recipe.selection),plain(result.selection));
@@ -276,6 +304,48 @@ test('resolved entry survives the real monster validator and YAML export without
 test('missing catalog references fail clearly instead of inventing gear or spell mechanics',()=>{
   const h=setup();h.catalog.items=h.catalog.items.filter(row=>row.name!=='Leather armor');
   assert.throws(()=>resolve(h,{}),/Leather armor.*catalog|catalog.*Leather armor/i);
-  const spells=setup();spells.catalog.spells=spells.catalog.spells.filter(row=>row.name!=='Telekinesis');
-  assert.throws(()=>resolve(spells,{role:'caster'}),/Telekinesis.*catalog|catalog.*Telekinesis/i);
+  const spells=setup();spells.catalog.spells=spells.catalog.spells.filter(row=>row.name!=='Minor telekinesis');
+  assert.throws(()=>resolve(spells,{role:'caster'}),/Minor telekinesis.*catalog|catalog.*Minor telekinesis/i);
+});
+
+
+test('every legal archetype magic combination resolves with finite resources and no foreign powers',t=>{
+  const h=setup();let checked=0;
+  const costs=new Set(['actions','bonus_actions','reactions']);
+  for(const tier of h.def.tiers)for(const role of h.api.options(h.def,{tier:tier.id}).roles){
+    const base={tier:tier.id,role:role.id,features:[]},choices=h.api.options(h.def,base),cards=choices.magic;
+    for(let bits=0;bits<2**cards.length;bits++){
+      const magic=cards.filter((_,index)=>bits&(2**index)).map(row=>row.id);
+      if(magic.length>choices.magicLimit)continue;
+      const result=resolve(h,{...base,magic}),label=tier.id+'/'+role.id+'/'+magic.join(',');checked++;
+      assert.deepEqual(plain(result.selection.magic),magic,label);
+      assert.equal(result.facts.rounds.length,3,label);assert.equal(result.facts.accuracyByRound.length,3,label);
+      assert.ok(result.facts.rounds.every(value=>Number.isFinite(value)&&value>=0),label);
+      assert.ok(Number.isFinite(result.facts.selfDamage)&&result.facts.selfDamage>=0,label);
+      for(const field of costs)for(const card of cards.filter(row=>magic.includes(row.id))){
+        const expected=card.action==='reaction'?'reactions':card.action==='bonus'?'bonus_actions':'actions';
+        if(field===expected)assert.ok(result.entry.details[field]?.some(row=>row.name===card.name),label+' missing '+card.name);
+      }
+      if(result.breakdown.magic)for(const count of Object.values(result.breakdown.magic.slotsRemaining))assert.ok(Number.isInteger(count)&&count>=0,label);
+      else assert.equal(magic.length,0,label);
+    }
+  }
+  assert.ok(checked>1000,'Exercise real legal subsets across all available tier/archetype pairs.');t.diagnostic(checked+' legal magic combinations');
+});
+
+test('every offered weapon and armor combination preserves feature prerequisites and two-hand restrictions',t=>{
+  const h=setup();let checked=0;
+  for(const tier of h.def.tiers)for(const role of h.api.options(h.def,{tier:tier.id}).roles){
+    const base={tier:tier.id,role:role.id,magic:[]},options=h.api.options(h.def,base);
+    for(const weapon of options.weapons)for(const armor of options.armors){
+      const choices=h.api.options(h.def,{...base,weapon:weapon.id,armor:armor.id});
+      for(const shield of choices.shields){
+        const result=resolve(h,{...base,weapon:weapon.id,armor:armor.id,shield:shield.id,features:choices.features.map(row=>row.id)});checked++;
+        assert.ok(Number.isFinite(result.facts.ac)&&Number.isFinite(result.facts.hp));
+        if(Number(weapon.hands||1)===2)assert.equal(result.selection.shield,'None');
+        for(const id of result.selection.features){const feature=choices.features.find(row=>row.id===id);assert.ok(feature);if(feature.weapons)assert.ok(feature.weapons.includes(weapon.id));}
+      }
+    }
+  }
+  assert.ok(checked>200);t.diagnostic(checked+' legal loadouts');
 });

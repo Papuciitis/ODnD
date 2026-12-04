@@ -1,5 +1,7 @@
 # Many Dudes: dwarf builder prototype
 
+Archetype correction (2026-12-05): shared signature runes are superseded by the Ring mage, Brew priest and Firecracker magic cards, shared slot pools, source powers and role/equipment constraints in docs/many-dudes.md and the 2026-12-05-dwarf-archetype-powers plan.
+
 Correction: the original request required building upon published dwarf/NPC statistics. Invented base arrays and automatic tier score increases below are superseded by the source-specific baselines and adaptation policy in docs/many-dudes.md and the 2026-12-04-dwarf-sourced-baselines plan. Tiers retain option budgets, while jobs supply actual cited starting blocks.
 
 ## Intent and authority

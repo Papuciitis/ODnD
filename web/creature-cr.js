@@ -44,11 +44,13 @@
     "Provisional author-created comparison bands; these are not official CR rules and require playtesting.",
     "Three-round raw damage totals describe one legal routine; costs, reloads, limited uses and area targets must already be included.",
     "Declared accuracyByRound modes adjust each round separately before averaging; without those modes, the aggregate attack/save facts apply to all rounds.",
-    "Offense compares accuracy against AC14 or save +2; references are attack +4 and save DC13. Save mode assumes no damage on a successful save.",
+    "Offense compares accuracy against AC14 or save +2; references are attack +4 and save DC13. Save damage defaults to zero on a successful save.",
+    "Per-round saveSuccessFraction includes successful-save damage against the unchanged failed-save reference; automatic damage uses an expected fraction of 1 against reference attack accuracy.",
     "Defense assumes one incoming +4 attack per round for 8 damage, Block DC12, over three rounds. Critical hits impose disadvantage on Block.",
     "Block attempts are capped by the finite pool and expected incoming hit count; this mean-based approximation does not simulate individual turns.",
     "AC adjusts equivalent HP once against reference AC13; attack or save accuracy adjusts damage once. Neither receives another rating adjustment.",
     "Healing is a finite three-round total applied to this creature, after action costs; no rest or Block recharge occurs during the routine.",
+    "Declared selfDamage is expected three-round HP loss after self-saves and resistances; it reduces base HP to a minimum of zero before healing, Block and AC scaling. No self-damage is inferred from text.",
     "Control, support, resistances, mobility, weapon riders, attacker Block and critical bonus damage are not assigned invented numerical values."
   ];
   function unavailable(warnings) {
@@ -81,6 +83,19 @@
     if (/manual|rider|conditional/i.test(flag)) return "Manual or conditional mechanics need table review; no numerical benefit is inferred from prose.";
     return "Unmodelled feature flag: " + flag + ". Check its costs and encounter effects at the table.";
   }
+  function validRoundMode(mode, damaging) {
+    if (!mode || typeof mode !== "object" || Array.isArray(mode)) return false;
+    if ("automatic" in mode) {
+      return mode.automatic === true
+        && !["usesSaves", "attackBonus", "saveDC", "saveSuccessFraction"].some(field => field in mode);
+    }
+    if (typeof mode.usesSaves !== "boolean") return false;
+    if ("saveSuccessFraction" in mode && (!mode.usesSaves || !finite(mode.saveSuccessFraction)
+      || mode.saveSuccessFraction < 0 || mode.saveSuccessFraction > 1)) return false;
+    return (mode.attackBonus == null || finite(mode.attackBonus))
+      && (mode.saveDC == null || nonnegative(mode.saveDC))
+      && (!damaging || (mode.usesSaves ? nonnegative(mode.saveDC) : finite(mode.attackBonus)));
+  }
   function estimate(facts, table = bands) {
     if (!validBands(table)) return unavailable(["Comparison bands must be finite, ordered, increasing HP/DPR/ratings beginning with CR0."]);
     if (!facts || typeof facts !== "object" || Array.isArray(facts)) return unavailable(["Combat facts are missing."]);
@@ -97,12 +112,9 @@
     const perRound = facts.accuracyByRound !== undefined;
     if (perRound) {
       const modes = facts.accuracyByRound;
-      if (!Array.isArray(modes) || modes.length !== 3 || !Array.from(modes).every((mode, i) =>
-        mode && typeof mode === "object" && !Array.isArray(mode) && typeof mode.usesSaves === "boolean"
-        && (mode.attackBonus == null || finite(mode.attackBonus))
-        && (mode.saveDC == null || nonnegative(mode.saveDC))
-        && (!(facts.rounds?.[i] > 0) || (mode.usesSaves ? nonnegative(mode.saveDC) : finite(mode.attackBonus))))) {
-        errors.push("Round accuracy requires exactly three attack/save modes with finite relevant bonuses for damaging rounds.");
+      if (!Array.isArray(modes) || modes.length !== 3
+        || !Array.from(modes).every((mode, i) => validRoundMode(mode, facts.rounds?.[i] > 0))) {
+        errors.push("Round accuracy requires exactly three valid attack/save or automatic modes; saveSuccessFraction must be a finite number from 0 to 1 on save modes only.");
       }
     } else {
       if (hasDamage && facts.usesSaves && !nonnegative(facts.saveDC)) errors.push("Save-based damage requires a finite nonnegative save DC.");
@@ -115,6 +127,8 @@
     }
     const healing = facts.healing === undefined ? 0 : facts.healing;
     if (!nonnegative(healing)) errors.push("Healing must be a finite nonnegative three-round total.");
+    const selfDamage = facts.selfDamage === undefined ? 0 : facts.selfDamage;
+    if (!nonnegative(selfDamage)) errors.push("Self-damage must be a finite nonnegative three-round total.");
     if (facts.flags !== undefined && (!Array.isArray(facts.flags) || !Array.from(facts.flags).every(flag => typeof flag === "string"))) {
       errors.push("Feature flags must be an array of strings.");
     }
@@ -124,8 +138,14 @@
     const rawDpr = facts.rounds.reduce((sum, damage) => sum + damage / 3, 0);
     const referenceHitProbability = hitChance(benchmark.referenceAttackBonus, benchmark.targetAC);
     const modes = perRound ? facts.accuracyByRound : facts.rounds.map(() => facts);
-    const hitProbabilitiesByRound = modes.map((mode, i) => facts.rounds[i] > 0
-      ? (mode.usesSaves ? failSaveChance(mode.saveDC) : hitChance(mode.attackBonus, benchmark.targetAC)) : 0);
+    // Save-mode values are expected damage fractions, including any successful-save damage.
+    const hitProbabilitiesByRound = modes.map((mode, i) => {
+      if (!(facts.rounds[i] > 0)) return 0;
+      if (perRound && mode.automatic === true) return 1;
+      if (!mode.usesSaves) return hitChance(mode.attackBonus, benchmark.targetAC);
+      const failureChance = failSaveChance(mode.saveDC);
+      return failureChance + (1 - failureChance) * (perRound ? mode.saveSuccessFraction ?? 0 : 0);
+    });
     const referenceAccuraciesByRound = modes.map(mode => mode.usesSaves
       ? failSaveChance(benchmark.referenceSaveDC) : referenceHitProbability);
     const adjustedRounds = facts.rounds.map((damage, i) => damage * (hitProbabilitiesByRound[i] / referenceAccuraciesByRound[i]));
@@ -145,9 +165,10 @@
     const expectedBlocks = blockAttempts * blockSuccessProbability;
     const blockPrevented = expectedBlocks * benchmark.incomingDamage;
     const referenceIncomingHitProbability = hitChance(benchmark.incomingAttackBonus, benchmark.referenceAC);
-    const effectiveHp = (facts.hp + healing + blockPrevented) * referenceIncomingHitProbability / incomingHitProbability;
+    const effectiveHp = (Math.max(0, facts.hp - selfDamage) + healing + blockPrevented)
+      * referenceIncomingHitProbability / incomingHitProbability;
     const metrics = {rawDpr, adjustedDpr, adjustedRounds, hitProbabilitiesByRound, referenceAccuraciesByRound,
-      effectiveHp, healing, hitProbability, referenceHitProbability,
+      effectiveHp, healing, selfDamage, hitProbability, referenceHitProbability,
       incomingHitProbability, incomingHits, blockAttempts, blockSuccessProbability, expectedBlocks, blockPrevented,
       benchmark: {...benchmark}};
     if (!Object.values(metrics).filter(value => typeof value === "number").every(Number.isFinite)) {
