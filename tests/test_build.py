@@ -55,6 +55,20 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(Assets(portable).external, [])
         self.assertIn("Character creation and spellcasting", portable)
 
+    def test_elven_reviews_are_published_as_hosted_and_portable_pages(self):
+        for name in ('elven-ability-review.html', 'elven-ability-reference.html'):
+            with self.subTest(page=name):
+                path = self.output / name
+                self.assertTrue(path.is_file(), name)
+                html = path.read_text(encoding='utf-8')
+                self.assertIn('Elven', html)
+                self.assertIn('index.html#section=monsters', Assets(html).links)
+                for asset in Assets(html).external:
+                    self.assertTrue((self.output / asset).is_file(), asset)
+                portable = (self.output / 'offline' / name).read_text(encoding='utf-8')
+                self.assertEqual(Assets(portable).external, [])
+                self.assertIn('Nullify', portable)
+
     def test_normal_pages_use_small_relative_assets_and_no_embedded_rules(self):
         manifest = json.loads((self.output / 'data/catalog-manifest.json').read_text(encoding='utf-8'))
         for page in ("index.html", "character.html"):

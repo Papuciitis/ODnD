@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-04 - Elf ability review on the website
+
+- Added **Elf ability review** to the Monster manual. The page presents 232 expandable entries with source-creature links, alongside a quick source list.
+- Published the review documents as hosted and portable pages, preserving distinct versions and their costs and limits. Creature definitions are unchanged.
+
 ## 2026-12-03 - Browse newest creature batches
 
 - Added a visible **Newest additions** toggle to the Monster manual. Batches appear newest first with descriptive headings, counts and clear dividers, without timestamps.

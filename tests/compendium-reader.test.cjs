@@ -593,6 +593,7 @@ test('monster manual starts with creature families and combines family theme typ
     {...entry('Sea guardian','Recovered fauna',{meta:'Large elemental',cr:'4',encounter_theme:'Seas & coasts'}),source:'monsters/elemental-guardians.yaml'}
   ]});
   await h.route('#section=monsters');
+  assert.equal(h.link('Elf ability review').href,'elven-ability-reference.html');
   assert.equal(h.document.getElementById('entry-view').value,'families');
   assert.equal(h.document.getElementById('group'),null);
   assert.deepEqual(h.reader.querySelectorAll('.panel-name').map(n=>n.textContent),['Elemental guardians','Sharks']);

@@ -421,8 +421,13 @@
       tools.querySelector(".utility-menu-content")?.append(link("Monster conversion and editing", {section:"rules", group:"Monsters", entry:"Using converted monsters"}, "text-link"));
       reader.append(tools);
     }
-    if (section.key === "monsters" && monsterViews && !monsterHome) {
-      head.append(link("Browse themes & settings", base, "text-link"));
+    if (section.key === "monsters") {
+      const references = el("nav", "related monster-reference-links");
+      references.setAttribute("aria-label", "Monster manual references");
+      if (monsterViews && !monsterHome) references.append(link("Browse themes & settings", base, "text-link"));
+      const review = el("a", "text-link", "Elf ability review");
+      review.href = "elven-ability-reference.html";
+      references.append(review);head.append(references);
     }
     let creatureTypes;
     if (section.key === "monsters" && monsterViews) {
