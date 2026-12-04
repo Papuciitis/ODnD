@@ -3,7 +3,7 @@ entries:
 - name: Monstrous Spiderling
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Monstrous Spiderling
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Tiny beast, neutral
   size: Tiny
   type: beast
@@ -45,7 +45,7 @@ entries:
 - name: Very Young Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Very Young Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Small beast, neutral
   size: Small
   type: beast
@@ -87,7 +87,7 @@ entries:
 - name: Young Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Young Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Medium beast, neutral
   size: Medium
   type: beast
@@ -129,7 +129,7 @@ entries:
 - name: Juvenile Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Juvenile Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Large beast, neutral
   size: Large
   type: beast
@@ -171,7 +171,7 @@ entries:
 - name: Young Adult Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Young Adult Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -216,7 +216,7 @@ entries:
 - name: Adult Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Adult Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -261,7 +261,7 @@ entries:
 - name: Mature Adult Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Mature Adult Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -305,7 +305,7 @@ entries:
 - name: Old Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Old Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -349,7 +349,7 @@ entries:
 - name: Very Old Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Very Old Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -393,7 +393,7 @@ entries:
 - name: Elder Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Elder Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -437,7 +437,7 @@ entries:
 - name: Ancient Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Ancient Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -481,7 +481,7 @@ entries:
 - name: Archaic Monstrous Spider
   group: Monstrous spider age variants
   reference: User-supplied Huge Monstrous Spider by Age screenshot / Archaic Monstrous Spider
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -542,7 +542,7 @@ entries:
     wis: '8'
     cha: '2'
   ability_score_status: reconstructed
-  encounter_theme: Wilderness
+  encounter_theme: [Forests, Jungles]
   notes: |-
     Encounter profile with reconstructed Tiny beast classification and abilities, and provisional CR 0. For an unsummoned encounter only, use Block 0 pool / +0 check. Creation, control, lifetime, caster-triggered explosions and upgrades remain governed by Spawn spiderlings.
 
@@ -613,9 +613,7 @@ entries:
 - name: Giant Black Widow Spider
   group: Giant spiders
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=26 / Giant Spider, Black Widow
-  encounter_theme:
-  - Wilderness
-  - Dungeons & lairs
+  encounter_theme: [Forests, Grasslands & savannas, Dungeons & lairs]
   meta: Medium beast, unaligned
   size: Medium
   type: beast
@@ -661,9 +659,7 @@ entries:
 - name: Giant Brown Recluse Spider
   group: Giant spiders
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=27 / Giant Spider, Brown Recluse
-  encounter_theme:
-  - Wilderness
-  - Dungeons & lairs
+  encounter_theme: [Forests, Dungeons & lairs]
   meta: Medium beast, unaligned
   size: Medium
   type: beast
@@ -712,8 +708,7 @@ entries:
 - name: Giant Goliath Spider
   group: Giant spiders
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=28 / Giant Spider, Goliath
-  encounter_theme:
-  - Wilderness
+  encounter_theme: Jungles
   meta: Huge beast, unaligned
   size: Huge
   type: beast
@@ -759,8 +754,7 @@ entries:
 - name: Giant Huntsman Spider
   group: Giant spiders
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=29 / Giant Spider, Huntsman
-  encounter_theme:
-  - Wilderness
+  encounter_theme: [Jungles, Deserts]
   meta: Large beast, unaligned
   size: Large
   type: beast
@@ -816,9 +810,7 @@ entries:
 - name: Giant Trapdoor Spider
   group: Giant spiders
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=30 / Giant Spider, Trapdoor
-  encounter_theme:
-  - Wilderness
-  - Dungeons & lairs
+  encounter_theme: [Forests, Grasslands & savannas, Dungeons & lairs]
   meta: Large beast, unaligned
   size: Large
   type: beast

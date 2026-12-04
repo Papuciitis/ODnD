@@ -83,9 +83,7 @@ entries:
   block: 2 pool / +2 check
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  encounter_theme:
-  - Dungeons & lairs
-  - Wilderness
+  encounter_theme: [Dungeons & lairs, Mountains & highlands]
   source_naming:
     original_name: Balckspawn Stalker
     previous_names:
@@ -266,9 +264,7 @@ entries:
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +7, DEX +1, CON +5, INT -5, WIS -2, CHA -5
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Swamps & marshes, Waters & shores]
   source_naming:
     original_name: Froghemoth
     previous_names:
@@ -318,7 +314,7 @@ entries:
   - name: Dire Mutation (1/day)
     description: |-
       After taking necrotic damage, becomes Gargantuan for 1 minute. Gains 20 temporary HP (nonstacking), +5-ft. melee reach and +2 natural-weapon damage. It retains the same current/max HP and ability scores; there is no second health bar. It then reverts. This completes the source's unspecified dire form.
-  encounter_theme: Wilderness
+  encounter_theme: [Grasslands & savannas, Mountains & highlands]
   source_naming:
     original_name: Borogon
     previous_names:
@@ -327,9 +323,7 @@ entries:
 - name: Frost Salamander
   group: Cross-system creature conversions
   reference: User-supplied statblock screenshot / Frost Salamander
-  encounter_theme:
-  - Wilderness
-  - Elemental forces
+  encounter_theme: [Tundra & taiga, Elemental forces]
   meta: Medium monstrosity, chaotic evil
   size: Medium
   type: monstrosity
@@ -422,7 +416,7 @@ entries:
   - name: Masterful Dodge
     description: |-
       When a visible attack targets it and it can move, gives that attack disadvantage. It may move 5 ft. using remaining movement after the attack; this does not cancel a hit already resolved.
-  encounter_theme: Wilderness
+  encounter_theme: Jungles
   source_naming:
     original_name: Gambol
     previous_names:
@@ -548,9 +542,7 @@ entries:
   group: Recovered creature concepts
   reference: |-
     GPT discussion / 2024-10-26 / Eubur Colli, the Great Turtle; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme:
-  - Waters & shores
-  - Wilderness
+  encounter_theme: [Waters & shores, Jungles, Swamps & marshes]
   meta: Colossal monstrosity, neutral
   size: Colossal
   type: monstrosity
@@ -666,7 +658,7 @@ entries:
   casting_ability: INT
   spell_attack: '+5'
   spell_save_dc: '13'
-  encounter_theme: Wilderness
+  encounter_theme: Deserts
   source_naming:
     original_name: Gypsosphinx
     previous_names:
@@ -675,7 +667,7 @@ entries:
 - name: Stormcrowned Sky Titan
   group: Epic sky titans
   reference: Elven resource batch / 2026-12-03 / Stormcrowned Sky Titan
-  encounter_theme: Wilderness
+  encounter_theme: Mountains & highlands
   description: An immense crested bird whose passage breaks storm fronts. Its wind and voice can devastate a battlefield;
     this exceptional encounter exceeds ordinary level-12 play.
   meta: Gargantuan monstrosity, neutral
@@ -757,7 +749,7 @@ entries:
 - name: Thornback Land Titan
   group: Living land titans
   reference: Elven resource batch / 2026-12-03 / Thornback Land Titan
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A forest-crowned quadruped can be mistaken for a wooded hill. Some willingly bear enormous riders,
     but this profile supplies no rider, automatic bond or summon.
   meta: Gargantuan monstrosity, unaligned
@@ -828,7 +820,7 @@ entries:
 - name: Horror Hare
   group: Leaping pack horrors
   reference: Elven resource batch / 2026-12-03 / Horror Hare
-  encounter_theme: Wilderness
+  encounter_theme: [Forests, Grasslands & savannas]
   description: A long-limbed carnivorous hare hunts in shrieking packs, bounding through brush to topple prey.
   meta: Large monstrosity, unaligned
   size: Large
@@ -1006,9 +998,7 @@ entries:
 - name: Alligator-Jawed Frog
   group: Amphibious predators
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Croagator
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Swamps & marshes, Waters & shores]
   meta: Large monstrosity, chaotic evil
   size: Large
   type: monstrosity
@@ -1134,9 +1124,7 @@ entries:
 - name: Terrorhowl Ravager
   group: Savage predators
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ravager
-  encounter_theme:
-  - Wilderness
-  - Horror & hauntings
+  encounter_theme: [Forests, Grasslands & savannas, Horror & hauntings]
   meta: Large monstrosity, chaotic evil
   size: Large
   type: monstrosity
@@ -1190,8 +1178,7 @@ entries:
 - name: Sand Swimmer
   group: Desert predators
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Sand Swimmer
-  encounter_theme:
-  - Wilderness
+  encounter_theme: Deserts
   meta: Small monstrosity, unaligned
   size: Small
   type: monstrosity
@@ -1231,9 +1218,7 @@ entries:
 - name: Swamp Octopus
   group: Swamp predators
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Swamptopus
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Swamps & marshes, Waters & shores]
   meta: Large monstrosity, unaligned
   size: Large
   type: monstrosity
@@ -1286,8 +1271,7 @@ entries:
 - name: Hawk-Winged Tiger
   group: Winged hybrids
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Tigerhawk
-  encounter_theme:
-  - Wilderness
+  encounter_theme: [Jungles, Mountains & highlands]
   meta: Large monstrosity, unaligned
   size: Large
   type: monstrosity
@@ -1342,9 +1326,7 @@ entries:
 - name: Ice-Burrowing Worm
   group: Arctic burrowers
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Vyrmix
-  encounter_theme:
-  - Wilderness
-  - Elemental forces
+  encounter_theme: [Tundra & taiga, Elemental forces]
   meta: Large monstrosity, unaligned
   size: Large
   type: monstrosity
@@ -1404,9 +1386,7 @@ entries:
 - name: Wolf-Rabbit Pouncer
   group: Predatory hybrids
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Wabbit
-  encounter_theme:
-  - Wilderness
-  - Horror & hauntings
+  encounter_theme: [Forests, Grasslands & savannas, Horror & hauntings]
   meta: Medium monstrosity, chaotic evil
   size: Medium
   type: monstrosity
@@ -1462,9 +1442,7 @@ entries:
 - name: Killer Frog
   group: Amphibious predators
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=27 / Killer Frog
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Swamps & marshes, Waters & shores]
   meta: Large monstrosity, unaligned
   size: Large
   type: monstrosity
@@ -1594,9 +1572,7 @@ entries:
 - name: Thornback Canopy Ape
   group: Jungle horrors
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=39 / Thornback
-  encounter_theme:
-  - Wilderness
-  - Horror & hauntings
+  encounter_theme: [Jungles, Horror & hauntings]
   meta: Medium monstrosity, chaotic evil
   size: Medium
   type: monstrosity
@@ -1657,8 +1633,7 @@ entries:
 - name: Tendril Whip Ambusher
   group: Forest ambushers
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=41 / Whipsnare
-  encounter_theme:
-  - Wilderness
+  encounter_theme: Forests
   meta: Medium monstrosity, unaligned
   size: Medium
   type: monstrosity
@@ -1713,9 +1688,7 @@ entries:
 - name: Winged Dragon Hound
   group: Draconic hounds
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=42 / Wyrmhound
-  encounter_theme:
-  - Wilderness
-  - Magic & artifice
+  encounter_theme: [Forests, Mountains & highlands, Magic & artifice]
   meta: Medium monstrosity, neutral good
   size: Medium
   type: monstrosity

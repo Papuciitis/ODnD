@@ -258,7 +258,7 @@ entries:
 - name: Cactus Goblin
   group: Goblin encounter variants
   reference: https://www.scribd.com/document/698529612/Goblin-Variants-PDF-sp-check / Cactus Goblin
-  encounter_theme: Wilderness
+  encounter_theme: Deserts
   meta: Small humanoid, neutral evil
   size: Small
   type: humanoid
@@ -296,7 +296,7 @@ entries:
 - name: Dust Goblin Scavenger
   group: Setting creature conversions
   reference: https://www.scribd.com/document/590183663#page=18
-  encounter_theme: Wilderness
+  encounter_theme: Deserts
   meta: Small humanoid, unaligned
   size: Small
   type: humanoid
@@ -392,9 +392,7 @@ entries:
 - name: Goblin Tyrant
   group: Goblin commanders
   reference: Elven resource batch / 2026-12-03 / Goblin Tyrant
-  encounter_theme:
-  - Settlements & roads
-  - Wilderness
+  encounter_theme: [Settlements & roads, Forests, Grasslands & savannas]
   description: A powerful goblin ruler bullies followers into fighting and interposing themselves. Its bodyguard
     tactics need actual willing allies, rather than producing free defenders.
   meta: Medium humanoid (goblin), neutral evil

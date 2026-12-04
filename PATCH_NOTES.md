@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-04 - More useful outdoor monster filters
+
+- Split the 145 Wilderness creatures into Forests, Jungles, Deserts, Grasslands & savannas, Mountains & highlands, Swamps & marshes, and Tundra & taiga.
+- Creatures can appear in several fitting habitats. Their other encounter themes, family organization and combat rules are preserved.
+
 ## 2026-12-04 - Cleaner rules wording
 
 - Removed repeated ruleset labels from magic items, creature rules, character-sheet help and the dwarf builder. Spell references now use a simple **Spell:** label.

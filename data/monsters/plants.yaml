@@ -3,7 +3,7 @@ entries:
 - name: Red Sundew
   group: Cross-system creature conversions
   reference: User-supplied statblock screenshot / Red Sundew
-  encounter_theme: Wilderness
+  encounter_theme: Swamps & marshes
   meta: Huge plant, neutral
   size: Huge
   type: plant
@@ -243,7 +243,7 @@ entries:
 - name: Thorn Spitter
   group: Tarta Homebrewery - Summons
   reference: draft2.pdf / PDF page 71
-  encounter_theme: Wilderness
+  encounter_theme: [Forests, Jungles]
   meta: Medium plant, unaligned
   size: Medium
   type: plant
@@ -279,7 +279,7 @@ entries:
 - name: Rootbound Stalker
   group: Creature template monsters
   reference: Faila DnD 5e StyleTemplate kopija.docx / page 7
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Medium plant, neutral evil
   cr: '1'
   ac: 12 (natural armor)
@@ -315,7 +315,7 @@ entries:
 - name: Sprig Buddy
   group: Creature template monsters
   reference: Faila DnD 5e StyleTemplate kopija.docx / page 8
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Tiny plant, neutral
   cr: '0'
   ac: 12 (natural armor)
@@ -347,7 +347,7 @@ entries:
 - name: Resilient Plant
   group: Tarta Homebrewery - Summons
   reference: draft2.pdf / PDF page 59
-  encounter_theme: Wilderness
+  encounter_theme: [Forests, Jungles]
   meta: Huge plant, unaligned
   size: Huge
   type: plant
@@ -395,7 +395,7 @@ entries:
 - name: Elder Grove Shepherd
   group: Elder living groves
   reference: Elven resource batch / 2026-12-03 / Elder Grove Shepherd
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: An ancient tree guardian counsels woodland creatures and briefly rouses nearby trees to defend a
     grove. Its magic is individual power, independent of any universal elven history.
   meta: Gargantuan plant, chaotic good
@@ -509,7 +509,7 @@ entries:
 - name: Spellward Grove Sentinel
   group: Spellward living groves
   reference: Elven resource batch / 2026-12-03 / Spellward Grove Sentinel
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A long-limbed plant guardian shields a threatened woodland. Its spell-reactive bark distinguishes
     it from the separate elemental Forest Guardian already in the catalog.
   meta: Huge plant, lawful neutral
@@ -588,7 +588,7 @@ entries:
 - name: Thornbound Sapling
   group: Temporary grove growths
   reference: Elven resource batch / 2026-12-03 / Thornbound Sapling
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A short-lived thorny plant grown by Woodland Elf Nurturer corpse-seed magic. It cannot plant seeds,
     reproduce, cast spells or summon more creatures.
   meta: Small plant, unaligned
@@ -642,7 +642,7 @@ entries:
 - name: Awakened Grove Tree
   group: Temporary grove growths
   reference: Elven resource batch / 2026-12-03 / Awakened Grove Tree
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: An ordinary tree briefly awakened by Elder Grove Shepherd animation. This support creature has no
     casting, tree animation, creature creation or summoning powers.
   meta: Huge plant, unaligned
@@ -696,8 +696,7 @@ entries:
 - name: Dragon-Mawed Thorn Plant
   group: Carnivorous plants
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dragontrap
-  encounter_theme:
-  - Wilderness
+  encounter_theme: Jungles
   meta: Large plant, unaligned
   size: Large
   type: plant
@@ -766,9 +765,7 @@ entries:
 - name: Dread Willow
   group: Carnivorous trees
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dread Willow
-  encounter_theme:
-  - Wilderness
-  - Horror & hauntings
+  encounter_theme: [Swamps & marshes, Horror & hauntings]
   meta: Large plant, chaotic evil
   size: Large
   type: plant
@@ -822,9 +819,7 @@ entries:
 - name: Fungal Creeper
   group: Fungal predators
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=15 / Fungal Creeper
-  encounter_theme:
-  - Wilderness
-  - Dungeons & lairs
+  encounter_theme: [Forests, Swamps & marshes, Dungeons & lairs]
   meta: Small plant, unaligned
   size: Small
   type: plant
@@ -876,9 +871,7 @@ entries:
 - name: Fleshdrinker Tree
   group: Carnivorous trees
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=24 / Fleshdrinker Tree
-  encounter_theme:
-  - Wilderness
-  - Horror & hauntings
+  encounter_theme: [Forests, Jungles, Horror & hauntings]
   meta: Huge plant, unaligned
   size: Huge
   type: plant
@@ -934,8 +927,7 @@ entries:
 - name: Forest Trapper
   group: Forest ambushers
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=25 / Forest Trapper
-  encounter_theme:
-  - Wilderness
+  encounter_theme: Forests
   meta: Medium plant, neutral evil
   size: Medium
   type: plant

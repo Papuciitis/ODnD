@@ -3,9 +3,7 @@ entries:
 - name: Wilderness Berserker
   group: 'Chronica · Mercenary group #4'
   reference: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15899'
-  encounter_theme:
-  - Wilderness
-  - Settlements & roads
+  encounter_theme: [Forests, Mountains & highlands, Settlements & roads]
   meta: Medium humanoid (any race), any chaotic alignment
   ac: 13 (hide armor)
   hp: 67 (9d8 + 27)
@@ -46,9 +44,7 @@ entries:
 - name: Sand Shifter Scout
   group: 'Chronica · Mercenary group #3'
   reference: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15895'
-  encounter_theme:
-  - Wilderness
-  - Settlements & roads
+  encounter_theme: [Deserts, Settlements & roads]
   meta: Medium humanoid (any race), any alignment
   ac: 13 (leather armor)
   hp: 16 (3d8 + 3)

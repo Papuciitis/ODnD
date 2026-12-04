@@ -3,7 +3,7 @@ entries:
 - name: Scorpion
   group: Chronica · Creatures/Desert
   reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28879
-  encounter_theme: Wilderness
+  encounter_theme: [Deserts, Grasslands & savannas]
   meta: Tiny beast
   ac: '11'
   hp: '3'
@@ -38,7 +38,7 @@ entries:
 - name: Giant Scorpion
   group: Chronica · Creatures/Desert
   reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28878
-  encounter_theme: Wilderness
+  encounter_theme: Deserts
   meta: Large beast
   ac: '15'
   hp: '84'
@@ -78,9 +78,7 @@ entries:
 - name: Girtablilu
   group: Chronica · Creatures/Desert
   reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28880
-  encounter_theme:
-  - Wilderness
-  - Dungeons & lairs
+  encounter_theme: [Deserts, Dungeons & lairs]
   meta: Large monstrosity
   ac: '14'
   hp: 150 (10d10+50)
@@ -201,7 +199,7 @@ entries:
 - name: Scarabscorpion
   group: Recovered desert fauna
   reference: GPT discussion / 2025-09-17 / Scarabscorpion; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: Wilderness
+  encounter_theme: Deserts
   meta: Small beast, unaligned
   size: Small
   type: beast
@@ -235,7 +233,7 @@ entries:
 - name: Scorpionfolk Glaive Tyrant
   group: Recovered enemy archetypes
   reference: GPT discussion / 2024-10-26 / Omari; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: Wilderness
+  encounter_theme: Deserts
   meta: Large monstrosity (scorpionfolk), neutral
   size: Large
   type: monstrosity (scorpionfolk)

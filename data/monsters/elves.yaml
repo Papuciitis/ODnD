@@ -210,7 +210,7 @@ entries:
 - name: Mountain Elf Axeguard
   group: High-pass guards
   reference: Elven resource batch / 2026-12-03 / Mountain Elf Axeguard
-  encounter_theme: Wilderness
+  encounter_theme: Mountains & highlands
   description: Mountain axeguards maintain switchback paths, rope bridges, and smoke beacons above the tree line.
     They prefer to hold a narrow approach and force intruders to explain themselves while travelers shelter behind
     their shields.
@@ -358,7 +358,7 @@ entries:
 - name: Wild Elf Hunter
   group: Wilderness trackers
   reference: Elven resource batch / 2026-12-03 / Wild Elf Hunter
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: Wild hunters learn the routes of feeding herds and nesting predators before they learn the roads
     between towns. Their clawed hands and quiet animal calls are local adaptations, and a patient hunter may guide
     visitors for days without showing more than a silhouette.
@@ -655,7 +655,7 @@ entries:
 - name: Silt Elf Wayfarer
   group: Dryland guides
   reference: Elven resource batch / 2026-12-03 / Silt Elf Wayfarer
-  encounter_theme: Wilderness
+  encounter_theme: Deserts
   description: Silt wayfarers read dry streambeds as other travelers read a road sign. Their water tallies, shaded
     rest stops, and painstaking maps make them valued guides when a caravan must reach the next well without gambling
     lives.
@@ -724,7 +724,7 @@ entries:
 - name: Snow Elf Scout
   group: Winter scouts
   reference: Elven resource batch / 2026-12-03 / Snow Elf Scout
-  encounter_theme: Wilderness
+  encounter_theme: Tundra & taiga
   description: Snow scouts maintain hidden cairns and bright rescue cords across white, wind-swept country. They
     watch through snow squalls for lost travelers and use patient concealment to avoid fights that would strand
     either side in the cold.
@@ -799,7 +799,7 @@ entries:
 - name: Bowsworn Elf Hunter
   group: Precision bow hunters
   reference: Elven resource batch / 2026-12-03 / Bowsworn Elf Hunter
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: Bowsworn hunters practice the same shot until wind, distance, and a target’s footwork become a single
     calculation. They serve as quarry wardens and patient sentries, usually seeking a clear warning shot before
     a lethal one.
@@ -948,7 +948,7 @@ entries:
 - name: Green Elf Speaker
   group: Living-wood mediators
   reference: Elven resource batch / 2026-12-03 / Green Elf Speaker
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: Green speakers negotiate pruning rights, read the distress of old orchards, and carry messages between
     isolated woodland households. Their gift makes a patient conversation possible, but a tree’s priorities seldom
     match the urgency of a traveler.
@@ -1157,7 +1157,7 @@ entries:
 - name: Bone Elf Carver
   group: Ossuary crafters
   reference: Elven resource batch / 2026-12-03 / Bone Elf Carver
-  encounter_theme: Wilderness
+  encounter_theme: Grasslands & savannas
   description: Bone carvers shape salvage into handles, braces, whistles, and memorial vessels. Their ridged skin
     is a localized magical adaptation; most wrap its sharper growths when meeting strangers and keep strict customs
     about whose remains may be worked.
@@ -1804,7 +1804,7 @@ entries:
 - name: Wyrmscale Elf Skirmisher
   group: Winged scale skirmishers
   reference: Elven resource batch / 2026-12-03 / Wyrmscale Elf Skirmisher
-  encounter_theme: Wilderness
+  encounter_theme: Mountains & highlands
   description: Wyrmscale skirmishers descend from households altered by old draconic workings, with broad wings
     and tough plates along the limbs. They patrol broken highlands in short flights, using ridge paths and landing
     shelves as carefully as any climber.
@@ -1943,7 +1943,7 @@ entries:
 - name: Moonwolf Elf Scout
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Moonwolf Elf Scout
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A moon-bonded scout whose voluntary pack rites permit one wolf shape. The bond is consensual and
     is not an infectious curse.
   meta: Medium humanoid fae (elf), any alignment
@@ -2088,7 +2088,7 @@ entries:
 - name: Winged Elf Skirmisher
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Winged Elf Skirmisher
-  encounter_theme: Wilderness
+  encounter_theme: [Forests, Mountains & highlands]
   description: A feather-winged border guard who trades altitude for light equipment. Wings are a particular inherited
     magical adaptation, not part of ordinary elf anatomy.
   meta: Medium humanoid fae (elf), any alignment
@@ -2242,7 +2242,7 @@ entries:
 - name: Woodshaper Elf Militia
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Woodshaper Elf Militia
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A village defender familiar with cultivated tree dwellings and narrow woodland paths. Settled forestry
     is a local practice rather than a universal elven creed.
   meta: Medium humanoid fae (elf), any alignment
@@ -2394,7 +2394,7 @@ entries:
 - name: Elven Arcane Archer
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Elven Arcane Archer
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: An arcane border guard who shapes arrows into narrow force paths. The enchanted shots are learned
     battlefield techniques.
   meta: Medium humanoid fae (elf), any alignment
@@ -2695,7 +2695,7 @@ entries:
 - name: Desert Elf Rider
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Desert Elf Rider
-  encounter_theme: Wilderness
+  encounter_theme: Deserts
   description: A caravan guard and animal handler who carries news and trade between dryland settlements. This baseline
     is unmounted; a purchased or bonded mount is a separate creature.
   meta: Medium humanoid fae (elf), any alignment
@@ -2764,7 +2764,7 @@ entries:
 - name: Jungle Elf Ruinkeeper
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Jungle Elf Ruinkeeper
-  encounter_theme: Wilderness
+  encounter_theme: Jungles
   description: A caretaker of overgrown archives and ruined cities. Its practical knowledge of old construction
     and canopy routes is learned local history.
   meta: Medium humanoid fae (elf), any alignment
@@ -2958,7 +2958,7 @@ entries:
 - name: Woodland Elf Nurturer
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Woodland Elf Nurturer
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A horticultural guardian whose bramble wraps protect living groves. Corpse-seed magic is a particular
     druidic practice and is never an automatic destiny for dead elves.
   meta: Medium humanoid fae (elf), any alignment
@@ -3055,7 +3055,7 @@ entries:
 - name: Elven Grove Sage
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Elven Grove Sage
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A senior woodland adviser who reads soil, tends difficult paths and sometimes bonds with a giant
     owl. Knowledge is shared through trust rather than a fixed named forest or patron.
   meta: Medium humanoid fae (elf), any alignment
@@ -3151,7 +3151,7 @@ entries:
 - name: Woodland Elf Thornfletcher
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Woodland Elf Thornfletcher
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A patient canopy archer who prepares a small stock of living arrows. Its broad bow requires deliberate
     loading.
   meta: Medium humanoid fae (elf), any alignment
@@ -3236,7 +3236,7 @@ entries:
 - name: Woodland Elf Owlbound
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Woodland Elf Owlbound
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A horned canopy knight who trains with one giant owl. It is an accomplished climber and rider; its
     own body has no wings.
   meta: Medium humanoid fae (elf), any alignment

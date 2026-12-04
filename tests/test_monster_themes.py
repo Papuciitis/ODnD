@@ -44,7 +44,7 @@ class MonsterThemeTests(unittest.TestCase):
             self.assertIn('Dungeons & lairs', labels(by_name[name]['details']['encounter_theme']))
         self.assertNotEqual(by_name['Skeleton']['group'], by_name['animated skeleton']['group'])
         self.assertIn('Waters & shores', labels(by_name['Sea Guardian']['details']['encounter_theme']))
-        self.assertIn('Wilderness', labels(by_name['High Forest Orc']['details']['encounter_theme']))
+        self.assertIn('Forests', labels(by_name['High Forest Orc']['details']['encounter_theme']))
         self.assertIn('Waters & shores', labels(by_name['Crystal Ooze']['details']['encounter_theme']))
         self.assertIn('Settlements & roads', labels(by_name['Goblin']['details']['encounter_theme']))
         self.assertEqual(set(labels(by_name['Storm Illusionist']['details']['encounter_theme'])),

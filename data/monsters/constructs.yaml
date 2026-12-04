@@ -1176,9 +1176,7 @@ entries:
   block_rules: |-
     Rested Block equals DEX +4; fixed AC and construct body grant no equipment Block or armor training. Temporary Block is spent first and does not stack; saving-throw-only damage cannot be Blocked.
   ability_score_status: sourced
-  encounter_theme:
-  - Magic & artifice
-  - Wilderness
+  encounter_theme: [Magic & artifice, Forests, Mountains & highlands]
 - name: Bronze Elf Artisan
   group: Workshop constructs
   reference: Elven resource batch / 2026-12-03 / Bronze Elf Artisan

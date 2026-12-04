@@ -37,7 +37,7 @@ entries:
     Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +5 includes proficiency +2 and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +1, DEX +3, CON +1, INT +1, WIS +3, CHA +0
   equipment: Leather; Longspear; Short bow
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   source_naming:
     original_name: Alseid Hunter
     previous_names:
@@ -46,9 +46,7 @@ entries:
 - name: Feyblade Exile
   group: Setting creature conversions
   reference: https://www.scribd.com/document/590183663#page=4
-  encounter_theme:
-  - Wilderness
-  - Magic & artifice
+  encounter_theme: [Forests, Magic & artifice]
   meta: Medium fey, unaligned
   size: Medium
   type: fey
@@ -112,9 +110,7 @@ entries:
 - name: Death Butterfly Swarm
   group: Setting creature conversions
   reference: https://www.scribd.com/document/590183663#page=15
-  encounter_theme:
-  - Wilderness
-  - Horror & hauntings
+  encounter_theme: [Forests, Horror & hauntings]
   meta: Medium fey, unaligned
   size: Medium
   type: fey
@@ -199,7 +195,7 @@ entries:
 - name: Shadow Fey Courtier
   group: Setting creature conversions
   reference: https://www.scribd.com/document/590183663#page=46
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Medium fey, unaligned
   size: Medium
   type: fey

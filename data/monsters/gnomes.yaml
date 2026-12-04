@@ -3,9 +3,7 @@ entries:
 - name: Infernal Gnome Enchanter
   group: Setting creature conversions
   reference: https://www.scribd.com/document/590183663#page=40
-  encounter_theme:
-  - Wilderness
-  - Magic & artifice
+  encounter_theme: [Forests, Magic & artifice]
   meta: Small humanoid, unaligned
   size: Small
   type: humanoid

@@ -751,9 +751,7 @@ entries:
 - name: Adult Erbion Essence dragon
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Erbion_Essence_dragon
-  encounter_theme:
-  - Dungeons & lairs
-  - Wilderness
+  encounter_theme: [Dungeons & lairs, Forests]
   meta: Huge dragon, lawful good
   size: Huge
   type: dragon
@@ -1162,9 +1160,7 @@ entries:
 - name: Adult Terbithal Resin dragon
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Terbithal_Resin_dragon
-  encounter_theme:
-  - Dungeons & lairs
-  - Wilderness
+  encounter_theme: [Dungeons & lairs, Forests]
   meta: Huge dragon, neutral good
   size: Huge
   type: dragon
@@ -1428,7 +1424,7 @@ entries:
 - name: Celestial Storm Dragon
   group: Celestial storm dragons
   reference: Elven resource batch / 2026-12-03 / Celestial Storm Dragon
-  encounter_theme: Wilderness
+  encounter_theme: [Grasslands & savannas, Mountains & highlands]
   description: An independent celestial dragon flows between cloud and flesh, carrying fire, lightning and sonic
     force through its wake.
   meta: Huge celestial dragon, chaotic good

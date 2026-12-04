@@ -112,9 +112,7 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Ondonti Scythe Shaman
-  encounter_theme:
-  - Wilderness
-  - Magic & artifice
+  encounter_theme: [Forests, Magic & artifice]
 - name: Half-Orc Spellbinder
   group: 'Chronica · Mercenary group #2'
   reference: 'Chronica Tales of Custead pt.2 / Mercenary group #2 / entity 15887'
@@ -544,9 +542,7 @@ entries:
 - name: High Forest Orc
   group: Recovered warbands
   reference: GPT discussion / 2025-02-09 / High Forest Orc; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme:
-  - Settlements & roads
-  - Wilderness
+  encounter_theme: [Settlements & roads, Forests]
   meta: Medium humanoid (orc), chaotic neutral
   size: Medium
   type: humanoid (orc)
@@ -609,9 +605,7 @@ entries:
 - name: Gray Orc
   group: Recovered warbands
   reference: GPT discussion / 2025-02-09 / Gray Orc; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme:
-  - Settlements & roads
-  - Wilderness
+  encounter_theme: [Settlements & roads, Forests]
   meta: Medium humanoid (orc), chaotic neutral
   size: Medium
   type: humanoid (orc)
@@ -904,9 +898,7 @@ entries:
 - name: Orc Butcher
   group: Orc close-combat leaders
   reference: Elven resource batch / 2026-12-03 / Orc Butcher
-  encounter_theme:
-  - Wilderness
-  - Settlements & roads
+  encounter_theme: [Forests, Grasslands & savannas, Settlements & roads]
   description: A brutal close-combat leader carries an oversized cleaver and drags victims into biting range.
   meta: Medium humanoid (orc), chaotic evil
   size: Medium

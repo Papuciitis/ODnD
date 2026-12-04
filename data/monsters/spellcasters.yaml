@@ -228,9 +228,7 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Elftaur Grove Druid
-  encounter_theme:
-  - Wilderness
-  - Magic & artifice
+  encounter_theme: [Forests, Magic & artifice]
 - name: Hellborn Battle Mage
   group: 'Chronica · Mercenary group #4'
   reference: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15900'
@@ -609,9 +607,7 @@ entries:
 - name: Forest Child Shaman
   group: 'Chronica · Mercenary group #3'
   reference: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15894'
-  encounter_theme:
-  - Wilderness
-  - Magic & artifice
+  encounter_theme: [Forests, Magic & artifice]
   meta: Medium humanoid (any race), any alignment
   ac: 11 (16 with barkskin)
   hp: 27 (5d8 + 5)
@@ -1368,7 +1364,7 @@ entries:
 - name: Storm Ginasi Druid
   group: Storm druids
   reference: Elven resource batch / 2026-12-03 / Storm Ginasi Druid
-  encounter_theme: Wilderness
+  encounter_theme: Mountains & highlands
   description: An air-descended Ginasi draws storm winds into a hovering mantle. Its lineage has two elemental affinities;
     flight, wind wards and storm strikes are trained druidic powers.
   meta: Medium humanoid elemental (ginasi), any alignment

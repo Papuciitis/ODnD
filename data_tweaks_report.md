@@ -520,3 +520,8 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 
 - Removed repeated Vara/Varis modifiers from the six magic-item rarity collections, shared magic-item rules and affected creature-family prose. Simplified the magic-item introduction and redundant rest-duration reminders. Existing creature spell substitutions now begin with `Spell:` while retaining their spell names, groups, rules and use counts.
 - This is a wording cleanup: numeric values, mechanical fields, creature/item names, spell definitions, summon links and original archived source history are preserved. The reader and importer use the same concise spell-reference label; current interface help and guides follow the same wording.
+
+## 2026-12-04 - Split Wilderness into specific habitats
+
+- Reassigned all 145 Wilderness profiles in 26 canonical family files to Forests (83), Jungles (16), Deserts (24), Grasslands & savannas (21), Mountains & highlands (18), Swamps & marshes (19), and Tundra & taiga (8). Counts overlap where several encounter habitats fit. Assignments are editorial encounter suggestions informed by current descriptions, traits and source context.
+- Only `encounter_theme` values changed in creature definitions. Every other source field, native value type, creature name, statistic, rule, reference, family and existing non-Wilderness theme is preserved. The existing browser discovers these labels directly; current authoring examples now use the specific habitats.

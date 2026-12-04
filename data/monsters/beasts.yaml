@@ -3,9 +3,7 @@ entries:
 - name: Camelfolk Pyromancer
   group: 'Chronica · Mercenary group #1 - The Shieldwrights'
   reference: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15893'
-  encounter_theme:
-  - Wilderness
-  - Magic & artifice
+  encounter_theme: [Deserts, Magic & artifice]
   meta: Humanoid/Beast
   ac: '10'
   hp: '48'
@@ -210,7 +208,7 @@ entries:
 - name: Hyena
   group: Chronica · Enemies/gnolls
   reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15912
-  encounter_theme: Wilderness
+  encounter_theme: [Deserts, Grasslands & savannas]
   meta: Medium beast, unaligned
   ac: '11'
   hp: 1d8+1
@@ -242,7 +240,7 @@ entries:
 - name: Canyon Viper
   group: Chronica · Creatures/Desert
   reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28881
-  encounter_theme: Wilderness
+  encounter_theme: [Deserts, Mountains & highlands]
   meta: Medium beast
   ac: '14'
   hp: '80'
@@ -321,7 +319,7 @@ entries:
   size: Large
   type: beast
   alignment: chaotic neutral
-  encounter_theme: Wilderness
+  encounter_theme: [Deserts, Grasslands & savannas]
   source_naming:
     original_name: Sirian Werebull
     previous_names:
@@ -368,7 +366,7 @@ entries:
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Huge
   type: beast
-  encounter_theme: Wilderness
+  encounter_theme: [Deserts, Swamps & marshes]
   source_naming:
     original_name: Rocktor
     previous_names:
@@ -377,9 +375,7 @@ entries:
 - name: Bark Lizard
   group: Chronica · Creatures/Desert
   reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30147
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Forests, Deserts, Swamps & marshes, Waters & shores]
   meta: Large beast
   ac: '16'
   hp: '138'
@@ -435,7 +431,7 @@ entries:
 - name: Kongamato
   group: Chronica · Creatures/Desert
   reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26578
-  encounter_theme: Wilderness
+  encounter_theme: [Jungles, Swamps & marshes]
   meta: Large beast, unaligned
   ac: '14'
   hp: 7d10+14
@@ -483,9 +479,7 @@ entries:
 - name: Dread Rat
   group: Chronica · The Fuckening Start
   reference: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25844
-  encounter_theme:
-  - Dungeons & lairs
-  - Wilderness
+  encounter_theme: [Dungeons & lairs, Forests]
   meta: Large beast, unaligned
   ac: '13'
   hp: 3d10+6 (22)
@@ -583,7 +577,7 @@ entries:
 - name: Grizzly Mastodon
   group: Cross-system creature conversions
   reference: User-supplied statblock screenshot / Grizzly Mastodon
-  encounter_theme: Wilderness
+  encounter_theme: [Forests, Mountains & highlands, Tundra & taiga]
   meta: Huge beast, neutral
   size: Huge
   type: beast
@@ -686,7 +680,7 @@ entries:
 - name: Ruby Dawn-Crier
   group: Recovered farm fauna
   reference: GPT discussion / 2023-06-15 / Ruby Dawn-Crier; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: Wilderness
+  encounter_theme: [Forests, Grasslands & savannas]
   meta: Small beast, unaligned
   size: Small
   type: beast
@@ -754,9 +748,7 @@ entries:
   group: Recovered aquatic fauna
   reference: |-
     GPT discussion / 2023-07-29 / Gelatinous Leafhopper; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Forests, Swamps & marshes, Waters & shores]
   meta: Small beast, unaligned
   size: Small
   type: beast
@@ -794,7 +786,7 @@ entries:
 - name: Quirkbeak
   group: Recovered aquatic fauna
   reference: GPT discussion / 2025-09-17 / Quirkbeak; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Tiny beast, unaligned
   size: Tiny
   type: beast
@@ -1074,13 +1066,11 @@ entries:
   block_rules: |-
     Rested Block equals DEX +3; natural armor grants no equipment Block or training. Temporary Block does not stack. Attached automatic blood loss cannot be Blocked, but the initial attack can.
   ability_score_status: sourced
-  encounter_theme:
-  - Wilderness
-  - Dungeons & lairs
+  encounter_theme: [Forests, Swamps & marshes, Dungeons & lairs]
 - name: Giant Riding Owl
   group: Trained woodland mounts
   reference: Elven resource batch / 2026-12-03 / Giant Riding Owl
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   description: A large owl trained to carry a willing Medium or smaller rider. A bond is a relationship with a real
     creature, not a summoning ability.
   meta: Large beast, unaligned
@@ -1134,9 +1124,7 @@ entries:
 - name: Black-Eyed Hound
   group: Hounds
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Black-Eyed Hound
-  encounter_theme:
-  - Wilderness
-  - Horror & hauntings
+  encounter_theme: [Grasslands & savannas, Horror & hauntings]
   meta: Medium beast, unaligned
   size: Medium
   type: beast
@@ -1191,8 +1179,7 @@ entries:
 - name: Sawtooth Crow
   group: Birds
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodcrow
-  encounter_theme:
-  - Wilderness
+  encounter_theme: [Forests, Grasslands & savannas]
   meta: Small beast, Unaligned
   size: Small
   type: beast
@@ -1238,9 +1225,7 @@ entries:
 - name: Ghost Beetle
   group: Beetles
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ghost Beetle
-  encounter_theme:
-  - Dungeons & lairs
-  - Wilderness
+  encounter_theme: [Dungeons & lairs, Forests]
   meta: Small beast, unaligned
   size: Small
   type: beast
@@ -1276,9 +1261,7 @@ entries:
 - name: Moor Hound
   group: Swamp hounds
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Moor Hound
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Swamps & marshes, Waters & shores]
   meta: Medium beast, neutral
   size: Medium
   type: beast
@@ -1331,8 +1314,7 @@ entries:
 - name: Polar Ape
   group: Arctic apes
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Polar Ape
-  encounter_theme:
-  - Wilderness
+  encounter_theme: Tundra & taiga
   meta: Medium beast, Unaligned
   size: Medium
   type: beast
@@ -1385,9 +1367,7 @@ entries:
 - name: Water-Running Steed
   group: Swift mounts
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Velocimare
-  encounter_theme:
-  - Wilderness
-  - Settlements & roads
+  encounter_theme: [Grasslands & savannas, Settlements & roads]
   meta: Large beast, unaligned
   size: Large
   type: beast
@@ -1437,9 +1417,7 @@ entries:
 - name: Giant Anaconda
   group: Giant snakes
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=16 / Giant Snake, Anaconda
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Jungles, Swamps & marshes, Waters & shores]
   meta: Huge beast, unaligned
   size: Huge
   type: beast
@@ -1485,8 +1463,7 @@ entries:
 - name: Giant Pit Viper
   group: Giant snakes
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=17 / Giant Snake, Pit Viper
-  encounter_theme:
-  - Wilderness
+  encounter_theme: [Forests, Jungles]
   meta: Large beast, unaligned
   size: Large
   type: beast
@@ -1532,9 +1509,7 @@ entries:
 - name: Giant Python
   group: Giant snakes
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=18 / Giant Snake, Python
-  encounter_theme:
-  - Wilderness
-  - Waters & shores
+  encounter_theme: [Jungles, Swamps & marshes, Waters & shores]
   meta: Huge beast, unaligned
   size: Huge
   type: beast
@@ -1580,8 +1555,7 @@ entries:
 - name: Giant Rattlesnake
   group: Giant snakes
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=19 / Giant Snake, Rattlesnake
-  encounter_theme:
-  - Wilderness
+  encounter_theme: [Deserts, Grasslands & savannas]
   meta: Large beast, unaligned
   size: Large
   type: beast
@@ -1628,9 +1602,7 @@ entries:
 - name: Giant Spitting Cobra
   group: Giant snakes
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=20 / Giant Snake, Spitting Cobra
-  encounter_theme:
-  - Wilderness
-  - Dungeons & lairs
+  encounter_theme: [Deserts, Grasslands & savannas, Dungeons & lairs]
   meta: Large beast, unaligned
   size: Large
   type: beast
@@ -1677,8 +1649,7 @@ entries:
 - name: Striped Musk Bear
   group: Forest mammals
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=45 / Skunkbear
-  encounter_theme:
-  - Wilderness
+  encounter_theme: [Forests, Tundra & taiga]
   meta: Medium beast, unaligned
   size: Medium
   type: beast

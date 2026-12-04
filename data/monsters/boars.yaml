@@ -3,7 +3,7 @@ entries:
 - name: Blood Boar
   group: Chronica · Enemies/forest/day
   reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28875
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Large beast
   ac: '14'
   hp: '107'
@@ -43,7 +43,7 @@ entries:
 - name: Boar
   group: Chronica · Enemies/forest/day
   reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28876
-  encounter_theme: Wilderness
+  encounter_theme: [Forests, Grasslands & savannas]
   meta: Medium beast
   ac: '11'
   hp: '18'
@@ -83,7 +83,7 @@ entries:
 - name: Dire Boar
   group: Chronica · Enemies/forest/day
   reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28877
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Large Beast
   ac: '12'
   hp: '65'
@@ -123,7 +123,7 @@ entries:
 - name: Golden Sow
   group: Recovered farm fauna
   reference: GPT discussion / 2023-06-15 / Golden Sow; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: Wilderness
+  encounter_theme: Forests
   meta: Medium beast, unaligned
   size: Medium
   type: beast

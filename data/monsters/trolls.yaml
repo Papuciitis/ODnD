@@ -3,9 +3,7 @@ entries:
 - name: Stonehide Troll
   group: Stonehide trolls
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / Stone Troll
-  encounter_theme:
-  - Wilderness
-  - Dungeons & lairs
+  encounter_theme: [Mountains & highlands, Dungeons & lairs]
   meta: Large giant, chaotic evil
   size: Large
   type: giant
@@ -65,9 +63,7 @@ entries:
 - name: Bilefen Troll
   group: Wetland trolls
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / River Troll
-  encounter_theme:
-  - Waters & shores
-  - Wilderness
+  encounter_theme: [Waters & shores, Swamps & marshes]
   meta: Large giant, chaotic evil
   size: Large
   type: giant

@@ -637,9 +637,7 @@ entries:
 - name: Emberhorn Satyr
   group: Corrupted horned fiends
   reference: Elven resource batch / 2026-12-03 / Emberhorn Satyr
-  encounter_theme:
-  - Magic & artifice
-  - Wilderness
+  encounter_theme: [Magic & artifice, Forests]
   description: A horned pact-fiend wields heat through claw and gesture. Some were transformed horned elves; this
     origin is optional and says nothing about ordinary satyrs or elven houses.
   meta: Medium fiend, chaotic evil
@@ -694,9 +692,7 @@ entries:
 - name: Gloamknife Satyr
   group: Corrupted horned fiends
   reference: Elven resource batch / 2026-12-03 / Gloamknife Satyr
-  encounter_theme:
-  - Magic & artifice
-  - Wilderness
+  encounter_theme: [Magic & artifice, Forests]
   description: A transformed horned infiltrator shapes a dark blade and uses broken light to disappear. Its corruption
     is an individual history, not a universal ancestral alignment.
   meta: Medium fiend, chaotic evil
