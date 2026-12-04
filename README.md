@@ -108,6 +108,8 @@ The reader's spell filter offers four classes of magic: Arcane, Oath, Occult and
 
 Open a result to read its stats and expand the features you need. The address of an entry can be bookmarked. The monster manual starts with creature families, with compact parchment statblocks and expandable rows. Combine family, creature type, exact or ranged CR, optional encounter theme and text filters; unknown CR stays separate from CR 0. Add, edit or duplicate statblocks in the reader, then export their complete owning family file. Spell-specific statblocks also live in their monster-family file; spells and reviews link through `summon_links`. Original and reconstructed numerical evidence stays in collapsed source notes. See [monster editing](docs/monsters.md).
 
+**Monster manual → Many Dudes — Dwarf builder** opens the dwarf NPC prototype. Choose training, job, gear and ancestry traits, inspect the live sheet and provisional CR range, then save a personal creature or export its resolved YAML. [Builder guide and research](docs/many-dudes.md).
+
 ## Rules sources
 
 The YAML is the sole rules source used by the site. The original Git rules take precedence wherever they define the same item, spell, class feature, or condition as the Google Sites draft. A distinct feature can modify a general rule when its text specifies how. Imported references use the current names and mechanics. Entries identify unresolved source gaps where a cost, effect, or other ruling still needs an author decision.

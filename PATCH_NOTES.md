@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-04 - Many Dudes dwarf builder prototype
+
+- Added a dwarf NPC builder under Monster manual → Many Dudes, with Recruit, Trained and Veteran tiers; Tunnel guard, Bolt keeper and Rune worker jobs; restricted loadouts; two supported ancestry choices; and bounded optional signatures.
+- The live creature sheet uses current Vara ancestry, equipment, Block and spell rules. Four example recipes and the existing Dwarf Axe Siegebreaker provide starting points. Existing creatures are unchanged.
+- Added a clearly provisional CR comparison with separate offense/defense estimates, a range, finite three-round routines and visible assumptions. This is not a party encounter rating.
+- Save multiple personal creatures in the existing browser monster store, reopen their builds, and export resolved creature YAML. Tabletop synchronization and saved encounter groups remain future work.
+- Builder definitions remain together in readable `data/creature-builders/dwarves.yaml`. See [the builder guide](docs/many-dudes.md).
+
 ## 2026-12-04 - Elf ability review on the website
 
 - Added **Elf ability review** to the Monster manual. The page presents 232 expandable entries with source-creature links, alongside a quick source list.

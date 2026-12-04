@@ -120,12 +120,70 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8'),context,{filename:'magic-items.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-editor.js'),'utf8'),context,{filename:'monster-editor.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
+  for(const name of ['creature-cr','many-dudes','many-dudes-ui'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/'+name+'.js'),'utf8'),context,{filename:name+'.js'});
   vm.runInContext(source, context, {filename: 'app.js'});
   const reader = document.getElementById('reader');
   return {context, document, reader, calls, sections, downloads, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
+
+const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
+const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
+test('dwarf builder loads its rules dependencies and offers a live bounded draft',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.ok(h.reader.querySelector('.many-dudes-builder'),'interactive builder must mount');
+  assert.ok(h.reader.querySelector('.many-dudes-preview').querySelector('.monster-parchment'));
+  assert.equal(h.document.getElementById('dude-weapon').children.length,3);
+  assert.ok(h.reader.textContent.includes('Estimated CR'));
+  for(const key of ['races','items','spells','monsters'])assert.ok(h.calls.includes(key));
+});
+
+test('dwarf builder saves multiple creatures, updates the selected save and reopens its recipe',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  const name=h.document.getElementById('dude-name');assert.ok(name);name.value='Copper gate watch';name.dispatch('input');
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  assert.equal(h.sections.find(s=>s.key==='monsters').entries.filter(e=>e.name==='Copper gate watch').length,1);
+  name.value='Copper gate captain';name.dispatch('input');h.reader.querySelector('[data-action="save-dude"]').click();
+  let saved=h.sections.find(s=>s.key==='monsters').entries.filter(e=>e.details.builder_recipe?.builderId==='dwarves');
+  assert.equal(saved.length,1);assert.equal(saved[0].name,'Copper gate captain');assert.ok(saved[0].details.cr);
+  name.value='Copper gate archer';name.dispatch('input');h.reader.querySelector('[data-action="save-copy-dude"]').click();
+  saved=h.sections.find(s=>s.key==='monsters').entries.filter(e=>e.details.builder_recipe?.builderId==='dwarves');assert.equal(saved.length,2);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.reader.querySelectorAll('.many-dudes-saved-row').length,2);
+  assert.equal(fresh.document.getElementById('dude-name').value,'Copper gate archer');
+  assert.equal(fresh.reader.querySelector('[data-action="save-dude"]').disabled,false);
+});
+
+test('dwarf draft export is resolved YAML without saving and names remain plain text',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  const name=h.document.getElementById('dude-name');assert.ok(name);name.value='<img src=x onerror=alert(1)> dwarf';name.dispatch('input');
+  const before=h.sections.find(s=>s.key==='monsters').entries.length;
+  h.reader.querySelector('[data-action="export-dude"]').click();assert.equal(h.downloads.length,1);
+  const data=h.context.MonsterEditor.parseYaml(await h.downloads[0].blob.text());assert.equal(data.entries.length,1);
+  assert.equal(data.entries[0].name,name.value);assert.ok(data.entries[0].hp);assert.ok(data.entries[0].ac);assert.ok(data.entries[0].actions.length);
+  assert.equal(h.sections.find(s=>s.key==='monsters').entries.length,before);
+  assert.equal(h.reader.querySelectorAll('img').length,0);
+});
+
+test('reopening a dwarf with freeform statblock edits protects those edits from regeneration',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  let name=h.document.getElementById('dude-name');name.value='Original hold guard';name.dispatch('input');h.reader.querySelector('[data-action="save-dude"]').click();
+  const section=h.sections.find(s=>s.key==='monsters'),saved=section.entries.find(e=>e.name==='Original hold guard');
+  h.context.MonsterEditor.save(section,saved,{...saved,name:'Renamed guard',details:{...saved.details,description:'Campaign lore',encounter_theme:'City watch'}});
+  await h.route('#section=monsters');await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(h.document.getElementById('dude-name').value,'Renamed guard');
+  assert.equal(h.reader.querySelector('[data-action="save-dude"]').disabled,true);
+  assert.match(h.reader.querySelector('.many-dudes-status').textContent,/outside.*builder|freeform/i);
+  assert.equal(section.entries.find(e=>e.name==='Renamed guard').details.description,'Campaign lore');
+});
+
+test('a missing dwarf equipment reference shows the actual failure instead of draft ready',async()=>{
+  const data=dwarfBuilderData();data.items=data.items.filter(e=>e.name!=='Leather armor');
+  const h=boot(data);await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.match(h.reader.querySelector('.many-dudes-status').textContent,/Cannot build.*Leather armor/);
+  assert.equal(h.reader.querySelector('[data-action="save-dude"]').disabled,true);
+});
 
 test('a class reader tree separates each skill rule and retains distinct prerequisite branches', async()=>{
   const fighter=entry('Fighter','Base class',{sections:[{heading:'Fighting skills',view:'skill-tree',body:'Original printed tree.',reader_tree:{intro:'Choose two skills.',nodes:[

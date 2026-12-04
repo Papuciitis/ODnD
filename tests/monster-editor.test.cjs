@@ -13,6 +13,18 @@ function compactCreature(){
     sourceRecord:{name:'Guard',group:'Humanoids',reference:'archive:guard',hp:20,ac:12,abilities:{str:16,dex:12},actions:[{name:'Spear',description:'Digs in.',block_dc:12}]}};
 }
 
+test('a stale tab cannot overwrite another tabs creature additions or removals',()=>{
+  const storage=new Map(),a=boot(storage),b=boot(storage),sa={key:'monsters',entries:[creature()]},sb=copy(sa);a.apply(sa);b.apply(sb);
+  b.save(sb,null,{name:'Other tab creature',group:'Custom monsters',details:{hp:10}});
+  assert.throws(()=>a.save(sa,null,{name:'Stale dwarf',group:'Custom monsters',details:{hp:20}}),/another tab|changed.*reload/i);
+  const fresh=boot(storage),section={key:'monsters',entries:[creature()]};fresh.apply(section);
+  assert.ok(section.entries.some(e=>e.name==='Other tab creature'));assert.ok(!section.entries.some(e=>e.name==='Stale dwarf'));
+  const c=boot(storage),sc={key:'monsters',entries:[creature()]};c.apply(sc);
+  fresh.reset(section,section.entries.find(e=>e.name==='Other tab creature'));
+  assert.throws(()=>c.save(sc,null,{name:'Late dwarf',group:'Custom monsters',details:{hp:30}}),/another tab|changed.*reload/i);
+  const after=boot(storage),last={key:'monsters',entries:[creature()]};after.apply(last);assert.equal(last.entries.length,1);
+});
+
 test('new statblocks persist across reloads, enter the catalog once, and can be removed',()=>{
   const storage=new Map(),editor=boot(storage),section={key:'monsters',entries:[creature()]};editor.apply(section);
   const added=editor.save(section,null,{name:'Custom wisp',group:'Custom monsters',details:{hp:'8',block:'0 / +2',actions:[{name:'Lightning Mote',description:'2 lightning damage.'}]}});

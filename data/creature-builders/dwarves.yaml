@@ -1,0 +1,211 @@
+# These are provisional NPC occupations and training benchmarks, not player classes.
+# Current ancestry, armor, shields, weapons and spells remain in their normal files.
+section: rules
+entries:
+- name: Many Dudes — Dwarf builder
+  group: Creature builders
+  description: |-
+    Build a dwarf by occupation, training, current equipment and two ancestry traits.
+    The training statistics and signature abilities are prototype NPC choices for playtesting.
+    Save a finished creature to your browser's Monster manual; export its creature YAML to move it to another browser or the tabletop prototype.
+  builder:
+    kind: many-dudes
+    id: dwarves
+    version: 1
+    race: Dwarf
+    prototype_note: |-
+      The three training tiers are NPC benchmarks, not player class progression.
+      Base scores below receive the current dwarf +2 Constitution and +2 to the role's named Strength or Intelligence allocation.
+      Effective level governs proficiency, rest dice and Dwarven fortitude; hit dice govern only this NPC's health.
+      The CR comparison uses one three-round routine, finite uses and no automatic rest recovery during combat.
+    ancestry_count: 2
+    default_ancestry: [fortitude, sturdiness]
+    ancestry_scope: |-
+      Six existing ancestry traits are supported. Dwarven Drunkard, Dwarven craftsmanship and Dwarven weapon training require further drinking, item-creation or weapon-group choices and are outside this first prototype.
+      Tier and role explicitly supply training with the selected loadout; no additional ancestry proficiency is assumed.
+    tiers:
+    - id: recruit
+      name: Recruit
+      description: A lightly equipped worker or novice with one optional signature.
+      level: 1
+      hitDice: 2
+      hitDie: 8
+      abilityIncrease: 0
+      attacks: 1
+      featureLimit: 1
+      burstCasts: 1
+    - id: trained
+      name: Trained
+      description: A practiced guard, crossbow worker or rune apprentice.
+      level: 3
+      hitDice: 5
+      hitDie: 8
+      abilityIncrease: 2
+      attacks: 1
+      featureLimit: 1
+      burstCasts: 2
+    - id: veteran
+      name: Veteran
+      description: An experienced specialist with two optional signatures and a two-attack weapon action.
+      level: 6
+      hitDice: 9
+      hitDie: 8
+      abilityIncrease: 4
+      attacks: 2
+      featureLimit: 2
+      burstCasts: 3
+    roles:
+    - id: melee
+      name: Tunnel guard
+      description: A melee worker or soldier using one trained weapon loadout.
+      primary: str
+      ancestryBonus: str
+      abilities: {str: 12, dex: 10, con: 12, int: 10, wis: 10, cha: 8}
+      defaults: {weapon: club, armor: Leather armor, shield: Buckler}
+    - id: ranged
+      name: Bolt keeper
+      description: A ranged sentry whose routine includes the weapon's actual reload cost.
+      primary: dex
+      ancestryBonus: str
+      abilities: {str: 10, dex: 12, con: 12, int: 10, wis: 10, cha: 8}
+      defaults: {weapon: Sling, armor: Leather armor, shield: None}
+    - id: caster
+      name: Rune worker
+      description: A novice or practiced caster with one basic cantrip effect and a finite first-level spell supply.
+      primary: int
+      ancestryBonus: int
+      abilities: {str: 8, dex: 10, con: 12, int: 12, wis: 10, cha: 8}
+      defaults: {weapon: None, armor: Woven armor, shield: None}
+    equipment:
+      weapons:
+      - {name: club, tiers: [recruit, trained, veteran], roles: [melee]}
+      - {name: Spear, tiers: [recruit, trained, veteran], roles: [melee]}
+      - {name: woodsmans axe, hands: 2, tiers: [recruit, trained, veteran], roles: [melee]}
+      - {name: Battle axe, tiers: [trained, veteran], roles: [melee]}
+      - {name: Short sword, tiers: [trained, veteran], roles: [melee]}
+      - {name: Greataxe, hands: 2, tiers: [veteran], roles: [melee]}
+      - {name: Sling, tiers: [recruit, trained, veteran], roles: [ranged]}
+      - {name: Short bow, hands: 2, tiers: [recruit, trained, veteran], roles: [ranged]}
+      - {name: Light crossbow, tiers: [trained, veteran], roles: [ranged]}
+      - {name: Heavy crossbow, hands: 2, tiers: [veteran], roles: [ranged]}
+      - {name: None, tiers: [recruit, trained, veteran], roles: [caster]}
+      armors:
+      - {name: Unarmored, tiers: [recruit, trained, veteran], roles: [melee, ranged, caster]}
+      - {name: Woven armor, tiers: [recruit, trained, veteran], roles: [melee, ranged, caster]}
+      - {name: Leather armor, tiers: [recruit, trained, veteran], roles: [melee, ranged, caster]}
+      - {name: Chain shirt, tiers: [trained, veteran], roles: [melee, ranged, caster]}
+      - {name: Metal breastplate, tiers: [trained, veteran], roles: [melee, ranged]}
+      - {name: Plated armor suit, tiers: [veteran], roles: [melee]}
+      shields:
+      - {name: None, tiers: [recruit, trained, veteran], roles: [melee, ranged, caster]}
+      - {name: Buckler, tiers: [recruit, trained, veteran], roles: [melee]}
+      - {name: Round shield, tiers: [trained, veteran], roles: [melee]}
+      - {name: Kite shield, tiers: [veteran], roles: [melee]}
+    ancestry:
+    - {id: fortitude, name: Dwarven fortitude, effect: fortitude}
+    - {id: sturdiness, name: Dwarven sturdiness, effect: sturdiness}
+    - {id: heavy-hauling, name: Heavy hauling, effect: heavy-hauling}
+    - {id: ironbeard, name: Ironbeard, effect: ironbeard}
+    - {id: table-manners, name: Dwarven table-manners, effect: table-manners}
+    - {id: tunnel-sighted, name: Tunnel-sighted, effect: tunnel-sighted}
+    spells:
+    - name: Minor telekinesis
+      effectName: Force strike
+      kind: attack
+      damage: 2d4
+      abilityDamage: true
+      damageType: force
+      rangeFeet: 30
+      description: The NPC knows only this basic effect, with no cantrip upgrades, Levitate or Force shield.
+    - name: Minor telepathy
+      effectName: Mental attack
+      kind: save
+      save: Wisdom
+      damage: 1d6
+      abilityDamage: true
+      damageType: psychic
+      rangeFeet: 80
+      description: |-
+        A failed Wisdom save takes the listed psychic damage; success takes none. Interrupts concentration spells.
+        The source calls casting special without an explicit Mental attack cost; this prototype assigns one action.
+        The NPC knows only this basic effect, with no cantrip upgrades or other telepathy effects.
+      flags: [control]
+    burst:
+      spell: Telekinesis
+      effectName: Propel object
+      kind: attack
+      damage: 4d4
+      abilityDamage: false
+      rangeFeet: 60
+      description: |-
+        Propel a Small or smaller stone or tool as a spell attack; its damage type follows the object, subject to the GM.
+        The NPC knows only this first-level effect, without the spell's other modes or higher-level scaling.
+    features:
+    - id: ward-rune
+      name: Shield rune
+      kind: ward
+      spell: Shield
+      uses: 1
+      block: 1
+      description: Cast the current Shield spell as a reaction once per rest. The preview assumes its one-turn reaction form, not the longer action form.
+    - id: healing-rune
+      name: Medic's rune
+      kind: healing
+      spell: Heal
+      uses: 1
+      damage: 1d8
+      ability: wis
+      description: Cast the current first-level Heal spell once per rest, as an action, using Wisdom. The estimate spends round one's action to heal the NPC itself; healing an ally requires table judgment.
+    - id: battle-call
+      name: Work-gang rally
+      kind: support
+      uses: 1
+      description: |-
+        Prototype NPC signature, once per rest as a bonus action: one ally within 30 feet who can hear the dwarf gains +1d4 to its next attack check before the start of the dwarf's next turn.
+        This grants no extra attack and never stacks with another Work-gang rally. The comparison routine does not use this ally-dependent bonus.
+    examples:
+    - name: Dwarf tunnel recruit
+      selection:
+        tier: recruit
+        role: melee
+        weapon: Spear
+        armor: Leather armor
+        shield: Buckler
+        ancestry: [fortitude, sturdiness]
+        features: []
+        rested: true
+    - name: Dwarf crossbow sentry
+      selection:
+        tier: trained
+        role: ranged
+        weapon: Light crossbow
+        armor: Chain shirt
+        shield: None
+        ancestry: [heavy-hauling, tunnel-sighted]
+        features: [ward-rune]
+        rested: true
+    - name: Dwarf novice rune worker
+      selection:
+        tier: recruit
+        role: caster
+        weapon: None
+        armor: Woven armor
+        shield: None
+        ancestry: [fortitude, tunnel-sighted]
+        features: []
+        spell: Minor telekinesis
+        rested: true
+    - name: Dwarf veteran rune medic
+      selection:
+        tier: veteran
+        role: caster
+        weapon: None
+        armor: Chain shirt
+        shield: None
+        ancestry: [heavy-hauling, ironbeard]
+        features: [healing-rune, ward-rune]
+        spell: Minor telepathy
+        rested: true
+    premades:
+    - name: Dwarf Axe Siegebreaker
+      description: Existing authored example. Opening it does not apply the prototype's tier statistics.

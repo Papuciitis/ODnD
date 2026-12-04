@@ -424,6 +424,7 @@
     if (section.key === "monsters") {
       const references = el("nav", "related monster-reference-links");
       references.setAttribute("aria-label", "Monster manual references");
+      references.append(link("Many Dudes — Dwarf builder", {section:"rules",entry:"Many Dudes — Dwarf builder"}, "text-link"));
       if (monsterViews && !monsterHome) references.append(link("Browse themes & settings", base, "text-link"));
       const review = el("a", "text-link", "Elf ability review");
       review.href = "elven-ability-reference.html";
@@ -1196,7 +1197,19 @@
       const archetypes = classArchetypes(section, entry);
       if (archetypes) reader.append(archetypes);
     }
-    if (section.key === "monsters") reader.append(monsterBlock(entry));
+    if (entry.details?.builder?.kind === "many-dudes" && globalThis.ManyDudesUI) {
+      reader.append(globalThis.ManyDudesUI.mount(entry, {
+        el,
+        loadCatalog: async () => {
+          const keys=["races","items","spells","monsters"];
+          const values=await Promise.all(keys.map(loadSection));
+          return Object.fromEntries(keys.map((key,i)=>[key,values[i].entries]));
+        },
+        monsterSection: () => sectionByKey.get("monsters"),
+        onSave: indexSection
+      }));
+    }
+    else if (section.key === "monsters") reader.append(monsterBlock(entry));
     else details(entry);
     if (itemEditor) reader.append(itemEditor);
     const summons = hasReviewBuilder(entry) ? null : summonPicker(entry);

@@ -24,6 +24,8 @@ The December 3 elven source batch adds 67 profiles, including supporting mounts 
 
 ## Add and edit on the webpage
 
+For a guided NPC draft, open **Many Dudes — Dwarf builder** from the Monster manual. The [dwarf builder guide](many-dudes.md) covers training, jobs, current ancestry/equipment rules, approximate CR, personal saves and creature YAML export. Saved builds remain ordinary monster entries; the existing freeform editor remains available.
+
 The manual opens with **creature families**. Choose a family to open expandable statblocks, or **Browse all** for the complete list. Family, CR, type and text filters can be combined. Encounter **Theme / setting** is optional under **More filters**. Breadcrumbs and previous/next navigation follow the creature family, independently of themes.
 
 Themes are eight broad encounter suggestions, independent of species and creature types. A creature can match more than one relevant theme. In the editor, enter one name per line; an untouched name or list retains its source shape in family exports. See [the theme guidance](monster-organization.md).

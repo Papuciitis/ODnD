@@ -11,7 +11,8 @@ test('all cross-system profiles survive editor YAML export/import with original 
   const section=copy(catalog.find(s=>s.key==='monsters'));
   const originalIdentities=identities(section.entries);
   const authoredThemes=new Map(section.entries.filter(entry=>names.has(entry.name)).map(entry=>[entry.name,copy(entry.sourceRecord.encounter_theme)]));
-  const context=vm.createContext({localStorage:{getItem:()=>null,setItem:()=>{}}});
+  const storage=new Map();
+  const context=vm.createContext({localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}});
   vm.runInContext(fs.readFileSync(path.join(root,'web/monster-editor.js'),'utf8'),context);
   const editor=context.MonsterEditor;editor.apply(section);
   const added=section.entries.filter(e=>names.has(e.name));

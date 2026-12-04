@@ -6,7 +6,7 @@
   const originals=new Map(),fileHandles=new Map();
   const clone=value=>JSON.parse(JSON.stringify(value));
   const object=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
-  let changes=new Map(),storageError="",selectedSource;
+  let changes=new Map(),storageError="",selectedSource,persistedSnapshot=null;
   const id=entry=>entry._monsterEditorKey||(entry.details?.id?"id:"+entry.details.id:JSON.stringify([entry.source||"",entry.group||"",entry.name]));
   const originalName=entry=>originals.get(id(entry))?.name||entry.name;
   const provenance=key=>/^(?:source_|original_|conversion_|replacement_sources$|fallback_reference$)/.test(key);
@@ -58,15 +58,20 @@
     return rows;
   }
   function persist(next){
+    let current;
+    try{current=globalThis.localStorage?.getItem(storageKey)??null;}catch(_){}
+    if(current!==undefined&&current!==persistedSnapshot)throw new Error("Monster saves changed in another tab. Export your draft if needed, then reload this page before saving; the other tab's changes have been kept.");
     changes=next;
     try{
       if(!globalThis.localStorage)throw new Error("Storage unavailable");
-      globalThis.localStorage.setItem(storageKey,JSON.stringify(backup()));storageError="";
+      const serialized=JSON.stringify(backup());
+      globalThis.localStorage.setItem(storageKey,serialized);persistedSnapshot=serialized;storageError="";
     }catch(_){storageError="This browser could not save your changes. Export the source file or a browser backup before closing the page.";}
     return !storageError;
   }
   try{
     const saved=globalThis.localStorage?.getItem(storageKey);
+    persistedSnapshot=saved??null;
     if(saved)changes=backupRows(JSON.parse(saved));
   }catch(_){storageError="Saved monster edits could not be loaded. Import a browser backup to recover them.";}
   function cleanEntry(entry,retainSourceRecord=false){
@@ -423,7 +428,10 @@
       contents.append(button(family?"Export source file":"Export inline statblock",action),status);
       if(!family)contents.append(node("p","Replace the existing summons[].monster mapping in this owner file.","state-message"));
     }
-    if(changes.has(id(entry)))contents.append(button(originals.has(id(entry))?"Reset browser edit":"Remove browser monster",()=>{if(globalThis.confirm?.("Remove this browser change? Export a browser backup if you want to keep it.")===false)return;reset(section,entry);changed();},"button-link button-danger"));
+    if(changes.has(id(entry)))contents.append(button(originals.has(id(entry))?"Reset browser edit":"Remove browser monster",()=>{
+      if(globalThis.confirm?.("Remove this browser change? Export a browser backup if you want to keep it.")===false)return;
+      try{reset(section,entry);changed();}catch(error){const status=node("p",error.message,"state-message");status.setAttribute("role","status");wrap.append(status);}
+    },"button-link button-danger"));
     menu.append(contents);wrap.append(menu);if(storageError){const warning=node("p",storageError,"state-message");warning.setAttribute("role","status");wrap.append(warning);}return wrap;
   }
   const scalarFields=[

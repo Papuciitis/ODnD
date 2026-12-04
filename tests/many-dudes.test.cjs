@@ -1,0 +1,194 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const vm=require('./helpers/context.cjs'),root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
+const localPython=path.join(root,'.venv','Scripts','python.exe'),python=process.env.PYTHON||(fs.existsSync(localPython)?localPython:'python');
+const fixture=JSON.parse(cp.execFileSync(python,['-c',[
+  'import json', 'from pathlib import Path', 'from compiler import compile_data',
+  "c={s['key']:s['entries'] for s in compile_data(Path('data'))}",
+  "d=next((x['details']['builder'] for x in c['rules'] if x['name']=='Many Dudes — Dwarf builder'),None)",
+  "print(json.dumps({'definition':d,'catalog':{k:c[k] for k in ['items','races','spells','monsters']}}))"
+].join('\n')],{cwd:root,encoding:'utf8',maxBuffer:30*1024*1024}));
+function setup(){
+  const context=vm.createContext({});
+  const file=path.join(root,'web/many-dudes.js');if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context);
+  assert.ok(context.ManyDudes,'ManyDudes must expose its pure builder API');
+  assert.ok(fixture.definition,'The editable dwarf definition must be part of the ordinary rules catalog');
+  return {api:context.ManyDudes,def:plain(fixture.definition),catalog:plain(fixture.catalog)};
+}
+const resolve=(h,selection)=>h.api.resolve(h.def,selection,h.catalog);
+
+test('default dwarf resolves current ancestry and Vara equipment into a complete monster',()=>{
+  const h=setup(),result=resolve(h,h.api.defaults(h.def)),d=result.entry.details;
+  assert.equal(result.selection.tier,'recruit');assert.equal(result.selection.role,'melee');
+  assert.equal(d.abilities.str,14);assert.equal(d.abilities.con,14);
+  assert.equal(result.facts.hp,14);assert.equal(result.facts.ac,14);
+  assert.deepEqual(plain(result.facts.block),{pool:1,check:2});
+  assert.equal(d.speed,'25 ft.');assert.equal(d.senses,'passive Perception 10');
+  assert.deepEqual(plain(result.facts.rounds),[4.5,4.5,4.5]);
+  assert.equal(result.entry.source,'monsters/new-creatures.yaml');
+  assert.equal(d.builder_recipe.selection.tier,'recruit');
+});
+
+test('tier downgrade replaces martial equipment, armor and excess signatures before resolution',()=>{
+  const h=setup(),selection={tier:'recruit',role:'melee',weapon:'Greataxe',armor:'Plated armor suit',shield:'Tower shield',features:['ward-rune','healing-rune']};
+  const result=resolve(h,selection),choices=h.api.options(h.def,selection);
+  assert.equal(result.selection.weapon,'club');assert.equal(result.selection.armor,'Leather armor');assert.equal(result.selection.shield,'Buckler');
+  assert.equal(result.selection.features.length,1);assert.equal(choices.featureLimit,1);
+  assert.ok(!choices.weapons.some(row=>row.id==='Battle axe'));
+  assert.ok(result.notes.some(note=>/Greataxe/.test(note)));assert.ok(result.notes.some(note=>/signature/i.test(note)));
+});
+
+test('two-handed weapons remove shields instead of retaining their AC or Block',()=>{
+  const h=setup(),result=resolve(h,{tier:'veteran',role:'melee',weapon:'Greataxe',armor:'Leather armor',shield:'Kite shield',ancestry:['fortitude','tunnel-sighted']});
+  assert.equal(result.selection.shield,'None');assert.equal(result.facts.ac,13);
+  assert.equal(result.facts.block.pool,0);assert.doesNotMatch(result.entry.details.equipment,/Kite shield/);
+  assert.match(result.entry.details.actions.find(row=>row.name==='Greataxe').description,/two-handed/i);
+});
+
+test('ancestry repairs to exactly two distinct supported choices and respects conditional armor',()=>{
+  const h=setup(),repair=resolve(h,{ancestry:['ironbeard','ironbeard','invented']}),unarmored=resolve(h,{armor:'Unarmored',shield:'None',ancestry:['ironbeard','sturdiness']});
+  assert.equal(repair.selection.ancestry.length,2);assert.equal(new Set(repair.selection.ancestry).size,2);
+  assert.equal(unarmored.facts.ac,10);assert.equal(unarmored.facts.block.pool,0);assert.equal(unarmored.facts.block.check,0);
+  const dark=resolve(h,{ancestry:['tunnel-sighted','table-manners']});
+  assert.match(dark.entry.details.senses,/darkvision 30 ft/);assert.doesNotMatch(dark.entry.details.senses,/60 ft/);
+  assert.match(dark.entry.details.skills,/Insight \+1/);assert.match(dark.entry.details.skills,/Persuasion \+0/);
+});
+
+test('sturdiness adds one armor Block only while the explicit finite rest dice remain',()=>{
+  const h=setup(),base={tier:'trained',armor:'Chain shirt',ancestry:['sturdiness','table-manners']},rested=resolve(h,{...base,rested:true}),spent=resolve(h,{...base,rested:false});
+  assert.equal(rested.facts.block.pool-spent.facts.block.pool,1);
+  assert.equal(rested.breakdown.restDice.remaining,3);assert.equal(spent.breakdown.restDice.remaining,0);
+  assert.match(rested.entry.details.block_rules,/3 rest dice/);assert.match(spent.entry.details.block_rules,/0 rest dice/);
+});
+
+test('fortitude uses the explicit effective NPC level rather than number of hit dice',()=>{
+  const h=setup(),base={tier:'veteran',ancestry:['table-manners','tunnel-sighted']},without=resolve(h,base),withTrait=resolve(h,{...base,ancestry:['fortitude','tunnel-sighted']});
+  assert.equal(withTrait.facts.hp-without.facts.hp,6);assert.match(withTrait.entry.details.damage_resistances,/poison/);
+  assert.ok(withTrait.facts.flags.includes('resistance'));
+});
+
+test('Heavy hauling follows current Bulk and Slow rules while Ironbeard uses worn armor',()=>{
+  const h=setup(),base={tier:'trained',role:'caster',armor:'Chain shirt',shield:'None',ancestry:['table-manners','tunnel-sighted']};
+  const ordinary=resolve(h,base),hauling=resolve(h,{...base,ancestry:['heavy-hauling','ironbeard']});
+  assert.equal(ordinary.facts.ac,11);assert.equal(ordinary.entry.details.speed,'15 ft.');
+  assert.equal(hauling.facts.ac,14);assert.equal(hauling.entry.details.speed,'25 ft.');
+  assert.equal(hauling.facts.block.check-ordinary.facts.block.check,1);
+});
+
+test('a negative Strength modifier does not reduce movement without a Slow armor property',()=>{
+  const h=setup(),result=resolve(h,{role:'caster',armor:'Unarmored',ancestry:['table-manners','tunnel-sighted']});
+  assert.equal(result.entry.details.speed,'25 ft.');
+  const woven=resolve(h,{role:'caster',armor:'Woven armor',ancestry:['table-manners','tunnel-sighted']});
+  assert.equal(woven.entry.details.speed,'25 ft.');
+});
+
+test('current compiled dwarf mechanics drive trait bonuses instead of frozen prototype copies',()=>{
+  const h=setup(),dwarf=h.catalog.races.find(row=>row.name==='Dwarf');
+  dwarf.automationRules.find(row=>row.select.option==='Dwarven fortitude').mechanics.effects[0].add.hpPerLevel=2;
+  dwarf.automationRules.find(row=>row.select.option==='Ironbeard').mechanics.effects[0].add.equipmentRules[0].effects.ac=3;
+  const result=resolve(h,{ancestry:['fortitude','ironbeard']});
+  assert.equal(result.facts.hp,15);assert.equal(result.facts.ac,17);
+});
+
+test('equipment catalog edits change derived stats without changing unrelated options',()=>{
+  const h=setup(),base=resolve(h,{});
+  h.catalog.items.find(row=>row.name==='Leather armor').details['Base AC']='16';
+  h.catalog.items.find(row=>row.name==='club').details.damage='2d6b';
+  const changed=resolve(h,{});assert.equal(changed.facts.ac-base.facts.ac,3);
+  assert.deepEqual(plain(changed.facts.rounds),[9,9,9]);
+  assert.equal(changed.selection.weapon,'club');
+});
+
+test('one ranged three-round routine pays Reload III instead of firing every round',()=>{
+  const h=setup(),result=resolve(h,{tier:'trained',role:'ranged',weapon:'Light crossbow',shield:'None',features:[]});
+  assert.deepEqual(plain(result.facts.rounds),[5.5,0,5.5]);
+  assert.match(result.entry.details.actions.find(row=>row.name==='Light crossbow').description,/reload III/i);
+  assert.ok(result.facts.flags.includes('reload-check'));
+  assert.match(result.breakdown.routine.join(' '),/reload/i);
+});
+
+test('veteran multiattack does not bypass a two-handed crossbow reload cost',()=>{
+  const h=setup(),result=resolve(h,{tier:'veteran',role:'ranged',weapon:'Heavy crossbow',features:[]});
+  assert.deepEqual(plain(result.facts.rounds),[17,8.5,8.5]);
+  assert.match(result.breakdown.routine.join(' '),/bonus.*move/i);
+  assert.equal(result.selection.shield,'None');
+});
+
+test('novice caster has one finite current-rule burst and at-will basic cantrip',()=>{
+  const h=setup(),result=resolve(h,{tier:'recruit',role:'caster',features:[]}),d=result.entry.details;
+  assert.deepEqual(plain(result.facts.rounds),[10,7,7]);
+  assert.equal(result.facts.attackBonus,4);assert.equal(result.facts.saveDC,12);assert.equal(result.facts.usesSaves,false);
+  assert.equal(d.spell_slots['1'],1);assert.equal(d.limited_spell_uses.Telekinesis,1);
+  assert.match(d.actions.find(row=>/propel object/i.test(row.name)).description,/4d4/);
+  assert.match(d.actions.find(row=>/Force strike/.test(row.name)).description,/2d4 \+\s*2/);
+  assert.equal(d.actions.some(row=>/club|Spear/.test(row.name)),false,'caster routine may not also grant a weapon attack');
+  assert.ok(d.spell_references.some(row=>row.name==='Minor telekinesis'));
+});
+
+test('save cantrip selects a save routine rather than adding both known cantrip attacks',()=>{
+  const h=setup(),result=resolve(h,{role:'caster',spell:'Minor telepathy',tier:'recruit',features:[]});
+  assert.deepEqual(plain(result.facts.rounds),[10,5.5,5.5]);assert.equal(result.facts.usesSaves,true);
+  assert.equal(result.facts.flags.includes('mixed-accuracy'),false);assert.ok(result.facts.flags.includes('control'));
+  assert.deepEqual(plain(result.facts.accuracyByRound),[
+    {usesSaves:false,attackBonus:4},
+    {usesSaves:true,saveDC:12},
+    {usesSaves:true,saveDC:12}
+  ]);
+  assert.equal(result.entry.details.actions.filter(row=>/at will/i.test(row.name)).length,1);
+});
+
+test('accuracy facts follow spells actually used in the three-round routine',()=>{
+  const h=setup(),result=resolve(h,{role:'caster',spell:'Minor telepathy',tier:'veteran',features:[]});
+  assert.deepEqual(plain(result.facts.rounds),[10,10,10]);
+  assert.equal(result.facts.usesSaves,false,'three Telekinesis attacks must use attack accuracy, even when a save cantrip is known');
+  assert.equal(result.facts.flags.includes('mixed-accuracy'),false);
+});
+
+test('finite healing replaces a damage action and a ward contributes at most one reaction Block',()=>{
+  const h=setup(),result=resolve(h,{tier:'veteran',role:'melee',weapon:'Battle axe',features:['healing-rune','ward-rune'],ancestry:['table-manners','tunnel-sighted']});
+  assert.deepEqual(plain(result.facts.rounds),[0,15,15]);assert.equal(result.facts.healing,4.5);
+  assert.equal(result.facts.block.pool,1);assert.equal(result.entry.details.limited_spell_uses.Heal,1);assert.equal(result.entry.details.limited_spell_uses.Shield,1);
+  assert.match(result.entry.details.reactions[0].description,/1 temporary [Bb]lock/);
+  assert.ok(Array.isArray(result.facts.accuracyByRound),'all three combat rounds need explicit accuracy facts');
+  assert.deepEqual(plain(result.facts.accuracyByRound),[
+    {usesSaves:false,attackBonus:7},
+    {usesSaves:false,attackBonus:7},
+    {usesSaves:false,attackBonus:7}
+  ],'even the zero-damage healing round keeps one explicit accuracy row');
+});
+
+test('Round shield and Kite shield expose their current Bolster action without free Block recovery',()=>{
+  const h=setup();
+  for(const [tier,shield,damage,pool] of [['trained','Round shield',6.5,0],['veteran','Kite shield',15,1]]){
+    const result=resolve(h,{tier,role:'melee',weapon:'Battle axe',armor:'Leather armor',shield,ancestry:['table-manners','tunnel-sighted'],features:[]});
+    const action=result.entry.details.actions.find(row=>/bolster/i.test(row.name));
+    assert.ok(action,shield+' must retain its authored bolster:1');
+    assert.match(action.description,/action/i);assert.match(action.description,/1 (?:temporary|Temp) Block/i);
+    assert.match(action.description,/start of (?:your|its|the dwarf.s) next turn/i);assert.match(action.description,/does not stack/i);
+    assert.equal(result.facts.block.pool,pool,'Bolster is an optional paid action, not an automatic extra pool');
+    assert.deepEqual(plain(result.facts.rounds),[damage,damage,damage],'baseline attacks cannot also Bolster for free');
+    assert.equal(result.breakdown.routine.some(row=>/bolster/i.test(row)),false);
+  }
+});
+
+test('Bolster reads the selected shield catalog rather than a fixed shield-name bonus',()=>{
+  const h=setup();h.catalog.items.find(row=>row.name==='Round shield').details.bolster='2';
+  const result=resolve(h,{tier:'trained',shield:'Round shield',features:[]}),action=result.entry.details.actions.find(row=>/bolster/i.test(row.name));
+  assert.ok(action);assert.match(action.description,/2 (?:temporary|Temp) Block/i);
+  const buckler=resolve(h,{shield:'Buckler'});assert.equal(buckler.entry.details.actions.some(row=>/bolster/i.test(row.name)),false);
+});
+
+test('resolved entry survives the real monster validator and YAML export without changing catalogs',()=>{
+  const h=setup(),before=JSON.stringify({def:h.def,catalog:h.catalog}),name='<img src=x onerror=alert(1)>',result=resolve(h,{name,tier:'veteran',role:'caster',features:['healing-rune']});
+  const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(root,'web/monster-editor.js'),'utf8'),context);
+  const valid=context.MonsterEditor.validate(result.entry),yaml=context.MonsterEditor.stringifyYaml({section:'monsters',entries:[{name:valid.name,group:valid.group,...valid.details}]}),loaded=context.MonsterEditor.parseYaml(yaml).entries[0];
+  assert.equal(loaded.name,name);assert.deepEqual(plain(loaded.builder_recipe.selection),plain(result.selection));
+  assert.equal(JSON.stringify({def:h.def,catalog:h.catalog}),before);assert.equal(h.catalog.monsters.filter(row=>row.name===name).length,0);
+});
+
+test('missing catalog references fail clearly instead of inventing gear or spell mechanics',()=>{
+  const h=setup();h.catalog.items=h.catalog.items.filter(row=>row.name!=='Leather armor');
+  assert.throws(()=>resolve(h,{}),/Leather armor.*catalog|catalog.*Leather armor/i);
+  const spells=setup();spells.catalog.spells=spells.catalog.spells.filter(row=>row.name!=='Telekinesis');
+  assert.throws(()=>resolve(spells,{role:'caster'}),/Telekinesis.*catalog|catalog.*Telekinesis/i);
+});
