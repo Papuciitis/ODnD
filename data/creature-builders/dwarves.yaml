@@ -19,6 +19,9 @@ entries:
       Effective level governs proficiency, rest dice and Dwarven fortitude; hit dice govern only this NPC's health.
       The CR comparison uses one three-round routine, finite uses and no automatic rest recovery during combat.
     ancestry_count: 2
+    ability_boosts:
+      amount: 2
+      maximum: 20
     default_ancestry: [fortitude, sturdiness]
     ancestry_scope: |-
       Six existing ancestry traits are supported. Dwarven Drunkard, Dwarven craftsmanship and Dwarven weapon training require further drinking, item-creation or weapon-group choices and are outside this first prototype.
@@ -31,6 +34,7 @@ entries:
       hitDice: 2
       hitDie: 8
       abilityIncrease: 0
+      boostSlots: 1
       attacks: 1
       featureLimit: 1
       burstCasts: 1
@@ -41,6 +45,7 @@ entries:
       hitDice: 5
       hitDie: 8
       abilityIncrease: 2
+      boostSlots: 2
       attacks: 1
       featureLimit: 1
       burstCasts: 2
@@ -51,6 +56,7 @@ entries:
       hitDice: 9
       hitDie: 8
       abilityIncrease: 4
+      boostSlots: 4
       attacks: 2
       featureLimit: 2
       burstCasts: 3
@@ -141,6 +147,15 @@ entries:
         Propel a Small or smaller stone or tool as a spell attack; its damage type follows the object, subject to the GM.
         The NPC knows only this first-level effect, without the spell's other modes or higher-level scaling.
     features:
+    - id: iron-stance
+      name: Iron Stance
+      kind: trait
+      sourceCreature: Dwarf Axe Siegebreaker
+      sourceTrait: Iron Stance
+      tiers: [trained, veteran]
+      roles: [melee, ranged, caster]
+      flags: [stability]
+      description: While conscious on solid ground, resist pushes, pulls and being knocked Prone. Uses the existing Siegebreaker's current Iron Stance rules.
     - id: ward-rune
       name: Shield rune
       kind: ward
@@ -164,6 +179,18 @@ entries:
         Prototype NPC signature, once per rest as a bonus action: one ally within 30 feet who can hear the dwarf gains +1d4 to its next attack check before the start of the dwarf's next turn.
         This grants no extra attack and never stacks with another Work-gang rally. The comparison routine does not use this ally-dependent bonus.
     examples:
+    - name: Dwarf Siegebreaker build
+      description: A builder-made Siegebreaker variant. Every choice below is available through the normal controls; the original creature remains a reference rather than a fixed template.
+      selection:
+        tier: veteran
+        role: melee
+        weapon: Battle axe
+        armor: Metal breastplate
+        shield: Round shield
+        abilityBoosts: [str, con, con, dex]
+        ancestry: [sturdiness, tunnel-sighted]
+        features: [iron-stance]
+        rested: true
     - name: Dwarf tunnel recruit
       selection:
         tier: recruit
@@ -208,4 +235,4 @@ entries:
         rested: true
     premades:
     - name: Dwarf Axe Siegebreaker
-      description: Existing authored example. Opening it does not apply the prototype's tier statistics.
+      description: Original authored reference. Use Dwarf Siegebreaker build above to make an editable variant with STR 20 and Iron Stance.

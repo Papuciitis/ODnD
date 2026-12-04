@@ -17,6 +17,49 @@ function setup(){
 }
 const resolve=(h,selection)=>h.api.resolve(h.def,selection,h.catalog);
 
+test('boost slots can reach Strength 20 and update attacks Block and comparison facts',()=>{
+  const h=setup(),base={tier:'veteran',role:'melee',weapon:'Battle axe',armor:'Metal breastplate',shield:'Round shield',ancestry:['sturdiness','tunnel-sighted'],features:[]};
+  const ordinary=resolve(h,base),strong=resolve(h,{...base,abilityBoosts:['str']});
+  assert.equal(ordinary.entry.details.abilities.str,18);assert.equal(strong.entry.details.abilities.str,20);
+  assert.equal(strong.facts.attackBonus,ordinary.facts.attackBonus+1);
+  assert.equal(strong.facts.block.check,ordinary.facts.block.check+1);
+  assert.deepEqual(plain(strong.facts.rounds),plain(ordinary.facts.rounds).map(n=>n+2));
+  const sturdy=resolve(h,{...base,abilityBoosts:['str','con','con','dex']});
+  assert.equal(sturdy.entry.details.abilities.con,18);assert.equal(sturdy.facts.hp-strong.facts.hp,18);
+  assert.equal(sturdy.facts.block.pool,strong.facts.block.pool+1);
+});
+
+test('boosts stay within tier slots and score cap and legacy recipes remain unboosted',()=>{
+  const h=setup(),legacy=resolve(h,{tier:'veteran'}),over=resolve(h,{tier:'veteran',abilityBoosts:['str','str','con','invalid','wis']});
+  assert.deepEqual(plain(legacy.selection.abilityBoosts),['','','','']);
+  assert.equal(over.entry.details.abilities.str,20);assert.deepEqual(plain(over.selection.abilityBoosts),['str','','con','']);
+  assert.match(over.notes.join(' '),/cap|maximum|20/);
+  const downgraded=resolve(h,{tier:'recruit',abilityBoosts:['str','con','con','dex']});
+  assert.equal(downgraded.selection.abilityBoosts.length,1);assert.equal(downgraded.entry.details.abilities.str,16);
+  assert.equal(downgraded.entry.details.abilities.con,14);
+  const invalid=resolve(h,{abilityBoosts:{str:100}});assert.deepEqual(plain(invalid.selection.abilityBoosts),['']);
+});
+
+test('Siegebreaker is an ordinary editable recipe with source-backed Iron Stance',()=>{
+  const h=setup(),example=h.def.examples.find(row=>row.selection.features.includes('iron-stance'));
+  assert.ok(example,'A buildable Siegebreaker recipe is needed');
+  const before=JSON.stringify(h.catalog),result=resolve(h,{...example.selection,name:example.name}),d=result.entry.details;
+  assert.equal(d.abilities.str,20);assert.equal(result.selection.weapon,'Battle axe');assert.equal(result.selection.shield,'Round shield');
+  const donor=h.catalog.monsters.find(row=>row.name==='Dwarf Axe Siegebreaker'),stance=donor.details.traits.find(row=>row.name==='Iron Stance');
+  assert.deepEqual(plain(d.traits.find(row=>row.name==='Iron Stance')),plain(stance));
+  assert.ok(result.facts.flags.includes('stability'));assert.equal(JSON.stringify(h.catalog),before);
+  const recruit=resolve(h,{tier:'recruit',features:['iron-stance']});assert.ok(!recruit.entry.details.traits.some(row=>row.name==='Iron Stance'));
+  assert.equal(result.entry.details.builder_recipe.selection.abilityBoosts[0],'str');
+});
+
+test('boosted Dexterity and casting abilities reach all affected stats and roll facts',()=>{
+  const h=setup(),caster=resolve(h,{role:'caster'}),clever=resolve(h,{role:'caster',abilityBoosts:['int']});
+  assert.equal(clever.facts.attackBonus,caster.facts.attackBonus+1);assert.equal(clever.facts.saveDC,caster.facts.saveDC+1);
+  assert.deepEqual(plain(clever.facts.rounds),[10,8,8]);
+  const ranged=resolve(h,{role:'ranged',ancestry:['table-manners','tunnel-sighted']}),quick=resolve(h,{role:'ranged',ancestry:['table-manners','tunnel-sighted'],abilityBoosts:['dex']});
+  assert.equal(quick.facts.ac,ranged.facts.ac+1);assert.equal(quick.facts.block.pool,ranged.facts.block.pool+1);assert.equal(quick.facts.attackBonus,ranged.facts.attackBonus+1);
+});
+
 test('default dwarf resolves current ancestry and Vara equipment into a complete monster',()=>{
   const h=setup(),result=resolve(h,h.api.defaults(h.def)),d=result.entry.details;
   assert.equal(result.selection.tier,'recruit');assert.equal(result.selection.role,'melee');
@@ -179,7 +222,7 @@ test('Bolster reads the selected shield catalog rather than a fixed shield-name 
 });
 
 test('resolved entry survives the real monster validator and YAML export without changing catalogs',()=>{
-  const h=setup(),before=JSON.stringify({def:h.def,catalog:h.catalog}),name='<img src=x onerror=alert(1)>',result=resolve(h,{name,tier:'veteran',role:'caster',features:['healing-rune']});
+  const h=setup(),before=JSON.stringify({def:h.def,catalog:h.catalog}),name='<img src=x onerror=alert(1)>',result=resolve(h,{name,tier:'veteran',role:'caster',features:['healing-rune'],abilityBoosts:['int','con']});
   const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(root,'web/monster-editor.js'),'utf8'),context);
   const valid=context.MonsterEditor.validate(result.entry),yaml=context.MonsterEditor.stringifyYaml({section:'monsters',entries:[{name:valid.name,group:valid.group,...valid.details}]}),loaded=context.MonsterEditor.parseYaml(yaml).entries[0];
   assert.equal(loaded.name,name);assert.deepEqual(plain(loaded.builder_recipe.selection),plain(result.selection));

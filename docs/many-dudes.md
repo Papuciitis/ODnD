@@ -10,7 +10,11 @@ The current rules govern the result: [Dwarf ancestry](../data/races.yml), [weapo
 
 Choose **Recruit**, **Trained**, or **Veteran**, then **Tunnel guard**, **Bolt keeper**, or **Rune worker**. These jobs supply explicit training for the allowed loadout. Six current ancestry choices are supported; Dwarven Drunkard, Dwarven craftsmanship, and Dwarven weapon training need additional choices and remain outside this prototype.
 
-Start from **Dwarf tunnel recruit**, **Dwarf crossbow sentry**, **Dwarf novice rune worker**, or **Dwarf veteran rune medic**. These named job examples contain recipes rather than duplicate source statblocks. Applying one starts a draft. **Dwarf Axe Siegebreaker** remains the original authored creature, linked as a premade example with its original statistics; none of these actions changes source creatures.
+Start from **Dwarf Siegebreaker build**, **Dwarf tunnel recruit**, **Dwarf crossbow sentry**, **Dwarf novice rune worker**, or **Dwarf veteran rune medic**. These job examples contain recipes rather than duplicate source statblocks. Applying one starts a draft. The Siegebreaker recipe uses the regular controls: Veteran, Battle axe, Metal breastplate, Round shield, Iron Stance, and boosts to Strength, Constitution and Dexterity. It reaches STR 20 and remains fully editable. Its HP and other statistics follow the selected builder tier; it is a buildable variant, not a copy of the imported statblock.
+
+**Ability boosts** give Recruit one slot, Trained two, and Veteran four. Each adds +2 to one ability score after ancestry and training, up to 20. Slots can remain unspent or stack on one score up to that cap. Changes update HP, AC, Block, skills, attacks, spell DCs and the CR comparison through their normal ability modifiers. Lowering a tier removes excess slots; scores cannot exceed the cap through boosts. Older recipes open with their boosts unspent.
+
+**Iron Stance** is a Trained/Veteran signature, separate from dwarf ancestry. It reuses the current trait on **Dwarf Axe Siegebreaker**: while conscious on solid ground, advantage against being pushed, pulled or knocked Prone; it does not stop teleportation. The original creature remains available as a reference. The estimate flags this situational defense for judgment rather than assigning an invented HP bonus.
 
 ## Save, export, and reopen
 

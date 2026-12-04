@@ -10,6 +10,12 @@
 - Removed repeated ruleset labels from magic items, creature rules, character-sheet help and the dwarf builder. Spell references now use a simple **Spell:** label.
 - Preserved mechanical values, spell links, item reading layouts and original source history. Updated current guides and authoring guidance to use direct rules wording.
 
+## 2026-12-04 - Build your own Siegebreaker
+
+- Added +2 ability boost slots: one for Recruits, two for Trained dwarves, and four for Veterans, with a score cap of 20. All derived stats and the approximate CR update from the chosen scores.
+- Added selectable Iron Stance using the existing Dwarf Axe Siegebreaker's rules, and a buildable, editable Siegebreaker recipe with STR 20. The original statblock remains a reference.
+- Saved recipes retain boost choices; older builds begin with those slots unspent.
+
 ## 2026-12-04 - Many Dudes dwarf builder prototype
 
 - Added a dwarf NPC builder under Monster manual → Many Dudes, with Recruit, Trained and Veteran tiers; Tunnel guard, Bolt keeper and Rune worker jobs; restricted loadouts; two supported ancestry choices; and bounded optional signatures.

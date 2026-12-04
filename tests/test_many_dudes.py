@@ -30,6 +30,8 @@ class ManyDudesDefinitionTests(unittest.TestCase):
         owner = source['entries'][0]
         self.assertEqual(definition, owner.get('details', owner)['builder'])
         self.assertEqual(definition['race'], 'Dwarf')
+        self.assertEqual(int(definition['ability_boosts']['amount']), 2)
+        self.assertEqual(int(definition['ability_boosts']['maximum']), 20)
         for field in ('tiers', 'roles', 'ancestry', 'features', 'examples'):
             with self.subTest(field=field):
                 self.assertIsInstance(definition[field], list)
@@ -64,6 +66,12 @@ class ManyDudesDefinitionTests(unittest.TestCase):
         for premade in definition['premades']:
             with self.subTest(premade=premade['name']):
                 self.assertIn(premade['name'], monsters)
+        profiles = {entry['name']: entry for entry in self.sections['monsters']['entries']}
+        for feature in definition['features']:
+            if feature.get('kind') == 'trait':
+                self.assertIn(feature['sourceCreature'], profiles)
+                donor = profiles[feature['sourceCreature']]['details']
+                self.assertIn(feature['sourceTrait'], {trait['name'] for trait in donor['traits']})
 
     def test_equipment_restrictions_and_example_recipes_are_consistent(self):
         definition = self.definition()
@@ -84,7 +92,7 @@ class ManyDudesDefinitionTests(unittest.TestCase):
             with self.subTest(tier=tier['name']):
                 for field in ('level', 'hitDice', 'hitDie', 'attacks'):
                     self.assertGreater(int(tier[field]), 0)
-                for field in ('featureLimit', 'burstCasts', 'abilityIncrease'):
+                for field in ('featureLimit', 'burstCasts', 'abilityIncrease', 'boostSlots'):
                     self.assertGreaterEqual(int(tier[field]), 0)
         gear = {}
         for category, key in (('weapons', 'weapon'), ('armors', 'armor'), ('shields', 'shield')):
@@ -120,6 +128,9 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                 self.assertTrue(set(selection['features']) <= features.keys())
                 self.assertEqual(len(selection['features']), len(set(selection['features'])))
                 self.assertLessEqual(len(selection['features']), int(tiers[selection['tier']]['featureLimit']))
+                boosts = selection.get('abilityBoosts', [])
+                self.assertLessEqual(len(boosts), int(tiers[selection['tier']]['boostSlots']))
+                self.assertTrue(all(code in roles[selection['role']]['abilities'] for code in boosts))
                 self.assertIn(selection['rested'], ('true', 'false'))
                 if selection.get('spell'):
                     self.assertIn(selection['spell'], spells)

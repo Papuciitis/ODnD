@@ -130,6 +130,24 @@ const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name')
 
 const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
 const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
+
+test('Siegebreaker example uses editable score boosts and a selectable stance',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  const example=h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build');assert.ok(example);example.click();
+  assert.equal(h.document.getElementById('dude-boost-0').value,'str');
+  assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,true);
+  let preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/20 \(\+5\)/);assert.match(preview.textContent,/Iron Stance/);
+  const boost=h.document.getElementById('dude-boost-0');boost.value='';boost.dispatch('change');
+  preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/18 \(\+4\)/);
+  const stance=h.document.getElementById('dude-feature-iron-stance');stance.checked=false;stance.dispatch('change');
+  assert.doesNotMatch(h.reader.querySelector('.many-dudes-preview').textContent,/Iron Stance/);
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Siegebreaker build');assert.ok(saved);assert.equal(saved.details.abilities.str,18);
+  assert.deepEqual(Array.from(saved.details.builder_recipe.selection.abilityBoosts),['','con','con','dex']);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.document.getElementById('dude-boost-0').value,'');assert.equal(fresh.document.getElementById('dude-boost-1').value,'con');
+  assert.equal(fresh.reader.querySelector('[data-action="save-dude"]').disabled,false);
+});
 test('dwarf builder loads its rules dependencies and offers a live bounded draft',async()=>{
   const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
   assert.ok(h.reader.querySelector('.many-dudes-builder'),'interactive builder must mount');

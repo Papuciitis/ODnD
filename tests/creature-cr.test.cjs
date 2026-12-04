@@ -17,6 +17,13 @@ const fixture = changes => ({hp: 45, ac: 13, attackBonus: 4, saveDC: null, usesS
 const numeric = rating => rating.includes('/') ? Number(rating.split('/')[0]) / Number(rating.split('/')[1]) : Number(rating);
 const plain = value => JSON.parse(JSON.stringify(value));
 
+test('resistance and stance flags keep their different situational defense warnings',()=>{
+  const cr=setup(),resistant=cr.estimate(fixture({flags:['resistance']})),stable=cr.estimate(fixture({flags:['stability']}));
+  assert.match(resistant.warnings.join(' '),/party.s damage types/i);
+  assert.doesNotMatch(resistant.warnings.join(' '),/forced movement/i);
+  assert.match(stable.warnings.join(' '),/forced movement.*Prone/i);
+});
+
 test('declared benchmark creature gets separate offense and defense with a provisional range', () => {
   const cr = setup(), result = cr.estimate(fixture());
   assert.equal(result.rating, '1');

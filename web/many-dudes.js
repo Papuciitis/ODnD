@@ -25,6 +25,11 @@
       return selected;
     };
     const tier=choose("tier",tiers,tiers[0].id),role=choose("role",roles,roles[0].id);
+    const boostSlots=num(tier.boostSlots??0,"Ability boost slots"),boostAmount=num(def.ability_boosts?.amount??2,"Ability boost amount"),boostMaximum=num(def.ability_boosts?.maximum??20,"Ability score maximum");
+    if(!Number.isInteger(boostSlots)||boostSlots<0||boostSlots>20||!Number.isInteger(boostAmount)||boostAmount<1||!Number.isInteger(boostMaximum)||boostMaximum<1)throw new Error("Ability boosts need bounded whole-number slots, amount and maximum.");
+    const boostCodes=Object.keys(role.abilities),requestedBoosts=list(source.abilityBoosts);
+    selection.abilityBoosts=Array.from({length:boostSlots},(_,i)=>boostCodes.includes(requestedBoosts[i])?requestedBoosts[i]:"");
+    if(requestedBoosts.length>boostSlots||requestedBoosts.some(code=>code!==""&&!boostCodes.includes(code)))notes.push("Unavailable or excess ability boosts were removed; this tier allows "+boostSlots+" boost slots.");
     const equipment=field=>list(def.equipment?.[field]).filter(row=>allowed(row,selection)).map(row=>({...clone(row),id:row.name}));
     const weapons=equipment("weapons"),armors=equipment("armors");
     const weapon=choose("weapon",weapons,role.defaults?.weapon);
@@ -43,7 +48,7 @@
     selection.rested=source.rested===undefined?true:yes(source.rested);
     const spells=rows(def,"spells");choose("spell",spells,spells[0]?.id);
     selection.name=typeof source.name==="string"&&source.name.trim()?source.name.trim().slice(0,300):"Dwarf "+role.name.toLowerCase();
-    return {selection,tiers,roles,weapons,armors,shields,ancestry,features,spells,featureLimit,notes};
+    return {selection,tiers,roles,weapons,armors,shields,ancestry,features,spells,featureLimit,boostSlots,boostAmount,boostMaximum,boostCodes,notes};
   }
   const defaults=def=>options(def).selection;
   function find(catalog,section,name) {
@@ -143,6 +148,12 @@
         if(!code)throw new Error("Unsupported current dwarf ability bonus: "+bonus);abilities[code]+=amount;
       }
     }
+    const baseAbilities=clone(abilities);
+    selection.abilityBoosts.forEach((code,i)=>{
+      if(!code)return;
+      if(abilities[code]+choices.boostAmount>choices.boostMaximum){selection.abilityBoosts[i]="";notes.push("Boost "+(i+1)+" was removed: "+code.toUpperCase()+" cannot exceed the score cap of "+choices.boostMaximum+".");}
+      else abilities[code]+=choices.boostAmount;
+    });
     const selectedTraits=ancestryRules(race,choices.ancestry.filter(row=>selection.ancestry.includes(row.id))),traits=new Map(selectedTraits.map(row=>[row.effect,row]));
     const mods=Object.fromEntries(abilityCodes.map(code=>[code,config.abilityModifier(abilities[code])])),fortitude=traits.get("fortitude"),hauling=traits.get("heavy-hauling"),ironbeard=traits.get("ironbeard"),sturdiness=traits.get("sturdiness");
     const hpBonus=effectNumber(fortitude,"hpPerLevel")*level,hp=Math.max(1,Math.floor(hitDice*(hitDie+1)/2)+hitDice*mods.con+hpBonus);
@@ -226,7 +237,12 @@
     }
     for(const feature of features){
       if(feature.spell){addReference(feature.spell);limited[feature.spell]=num(feature.uses,"Signature uses");}
-      if(feature.kind==="ward")details.reactions.push({name:feature.name+" (1/rest)",description:"Reaction to an incoming attack; cast Shield at first level, granting 1 temporary Block for 1 turn. This use is separate from other slots and cannot be repeated before a rest. "+feature.description});
+      if(feature.kind==="trait"){
+        const donor=find(catalog,"monsters",feature.sourceCreature),trait=list(donor.details.traits).find(row=>row.name===feature.sourceTrait);
+        if(!trait)throw new Error(feature.sourceTrait+" is missing from "+feature.sourceCreature+".");
+        details.traits.push(clone(trait));for(const flag of list(feature.flags))flags.add(flag);
+      }
+      else if(feature.kind==="ward")details.reactions.push({name:feature.name+" (1/rest)",description:"Reaction to an incoming attack; cast Shield at first level, granting 1 temporary Block for 1 turn. This use is separate from other slots and cannot be repeated before a rest. "+feature.description});
       else if(feature.kind==="healing")details.actions.push({name:feature.name+" (1/rest)",description:"Action; cast Heal at first level, touch one creature and heal "+feature.damage+" "+signed(mods[feature.ability])+" HP. This separate rune use is spent once, even if it heals an ally. "+feature.description});
       else if(feature.kind==="support"){details.bonus_actions.push({name:feature.name+" (1/rest)",description:feature.description});flags.add("support");}
     }
@@ -238,7 +254,7 @@
     if(!details.reactions.length)delete details.reactions;
     details.notes=[def.prototype_note,"Ancestry: "+selectedTraits.map(trait=>trait.name).join("; ")+". "+def.ancestry_scope,...notes,...routine];
     details.builder_recipe={kind:"many-dudes",builderId:def.id,version:Number(def.version),selection:clone(selection)};
-    const breakdown={tier:tier.name,role:role.name,level,proficiency,hp:{hitDice,hitDie,constitution:hitDice*mods.con,fortitude:hpBonus,total:hp},ac:{base:armorBase,bulk,dexterity,strengthPenalty,shield:shieldAC,ironbeard:ironAC,total:ac},speed:{base:speedBase,penalty:speedPenalty,total:speed},restDice:{maximum:level,remaining:restDice},block:{dexterity:Math.max(0,mods.dex),armor:armorBlock,shield:shieldBlock,sturdiness:sturdyBlock,pool,check:blockCheck},routine};
+    const breakdown={tier:tier.name,role:role.name,level,proficiency,abilityBoosts:{base:baseAbilities,amount:choices.boostAmount,maximum:choices.boostMaximum,slots:choices.boostSlots,used:selection.abilityBoosts.filter(Boolean).length},hp:{hitDice,hitDie,constitution:hitDice*mods.con,fortitude:hpBonus,total:hp},ac:{base:armorBase,bulk,dexterity,strengthPenalty,shield:shieldAC,ironbeard:ironAC,total:ac},speed:{base:speedBase,penalty:speedPenalty,total:speed},restDice:{maximum:level,remaining:restDice},block:{dexterity:Math.max(0,mods.dex),armor:armorBlock,shield:shieldBlock,sturdiness:sturdyBlock,pool,check:blockCheck},routine};
     return {selection,entry:{name:selection.name,group:"Many Dudes — Dwarves",source:"monsters/new-creatures.yaml",details},facts:{hp,ac,attackBonus,saveDC,usesSaves,rounds,accuracyByRound,block:{pool:pool+(ward?num(ward.block,"Ward Block")*num(ward.uses,"Ward uses"):0),check:blockCheck},healing,flags:[...flags]},notes,breakdown};
   }
   globalThis.ManyDudes=Object.freeze({defaults,options,resolve});

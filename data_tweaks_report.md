@@ -525,3 +525,7 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 
 - Reassigned all 145 Wilderness profiles in 26 canonical family files to Forests (83), Jungles (16), Deserts (24), Grasslands & savannas (21), Mountains & highlands (18), Swamps & marshes (19), and Tundra & taiga (8). Counts overlap where several encounter habitats fit. Assignments are editorial encounter suggestions informed by current descriptions, traits and source context.
 - Only `encounter_theme` values changed in creature definitions. Every other source field, native value type, creature name, statistic, rule, reference, family and existing non-Wilderness theme is preserved. The existing browser discovers these labels directly; current authoring examples now use the specific habitats.
+
+04:12:2026 Buildable dwarf Siegebreaker
+
+- data/creature-builders/dwarves.yaml: Added +2 ability boost slots (1/2/4 by training tier, score cap 20), source-backed Iron Stance and an editable Siegebreaker recipe reaching STR 20. The original creature and ancestry rules are unchanged.

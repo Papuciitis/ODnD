@@ -59,6 +59,10 @@
       const tier=choices.tiers.find(row=>row.id===selection.tier),role=choices.roles.find(row=>row.id===selection.role);
       fields.append(el("p","many-dudes-hint",tier.description+" "+role.description));
       if(selection.role==="caster")fields.append(field("Basic magic","dude-spell",choices.spells,selection.spell,value=>{selection.spell=value;update(true);}));
+      const boosts=el("fieldset","many-dudes-choice-group");boosts.append(el("legend","","Ability boosts · "+selection.abilityBoosts.filter(Boolean).length+" / "+choices.boostSlots+" slots"));
+      boosts.append(el("p","many-dudes-hint","Each slot adds +"+choices.boostAmount+" to one score, up to "+choices.boostMaximum+". Slots may be left unspent; repeated picks stack up to the cap."));
+      selection.abilityBoosts.forEach((value,i)=>boosts.append(field("Boost "+(i+1),"dude-boost-"+i,[{id:"",name:"Unspent"},...choices.boostCodes.map(code=>({id:code,name:code.toUpperCase()+" +"+choices.boostAmount}))],value,next=>{selection.abilityBoosts[i]=next;update(true);})));
+      boosts.append(el("p","many-dudes-hint",choices.boostCodes.map(code=>code.toUpperCase()+" "+result.entry.details.abilities[code]).join(" · ")));fields.append(boosts);
       const ancestry=el("fieldset","many-dudes-choice-group");ancestry.append(el("legend","","Two dwarf traits"));
       selection.ancestry.forEach((value,i)=>ancestry.append(field("Trait "+(i+1),"dude-ancestry-"+i,choices.ancestry.filter(row=>row.id===value||!selection.ancestry.includes(row.id)),value,next=>{selection.ancestry[i]=next;update(true);})));
       fields.append(ancestry);
@@ -106,6 +110,7 @@
       const b=result.breakdown;
       preview.append(disclosure("How this sheet was calculated",textList([
         b.tier+" "+b.role+"; effective NPC level "+b.level+", proficiency +"+b.proficiency+".",
+        "Ability boosts: "+b.abilityBoosts.used+" of "+b.abilityBoosts.slots+" slots used, +"+b.abilityBoosts.amount+" each; maximum score "+b.abilityBoosts.maximum+".",
         "HP: "+b.hp.hitDice+"d"+b.hp.hitDie+", Constitution "+b.hp.constitution+", Fortitude "+b.hp.fortitude+" → "+b.hp.total+".",
         "AC: base "+b.ac.base+", Dexterity after Bulk "+b.ac.dexterity+", Strength penalty −"+b.ac.strengthPenalty+", shield +"+b.ac.shield+", Ironbeard +"+b.ac.ironbeard+" → "+b.ac.total+".",
         "Rest dice: "+b.restDice.remaining+" of "+b.restDice.maximum+" assumed available. Speed: "+b.speed.base+" − "+b.speed.penalty+" = "+b.speed.total+" ft.",...result.notes])));
@@ -147,7 +152,7 @@
       }catch(_){loadMessage="The previous draft could not be restored; a new draft is ready.";}
       const examples=el("section","many-dudes-examples");examples.append(el("h2","","Start from an example"));
       for(const example of def.examples||[])examples.append(button(example.name,()=>{
-        original=null;manualConflict=false;selection=globalThis.ManyDudes.options(def,{...clone(example.selection),name:example.name}).selection;name.value=selection.name;if(update(true))status.textContent="Example loaded as a draft. Save it when ready.";
+        original=null;manualConflict=false;selection=globalThis.ManyDudes.options(def,{...clone(example.selection),name:example.name}).selection;name.value=selection.name;if(update(true))status.textContent=(example.description?example.description+" ":"")+"Example loaded as a draft. Save it when ready.";
       },"many-dudes-example"));
       const premades=el("div","many-dudes-premades");
       for(const premade of def.premades||[]){const existing=catalog.monsters.find(row=>row.name===premade.name);if(existing){const a=el("a","text-link",existing.name+" · existing creature");a.href=route(existing);premades.append(a,el("p","many-dudes-hint",premade.description));}}

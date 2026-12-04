@@ -72,6 +72,7 @@
     return best;
   }
   function flagWarning(flag) {
+    if (/\b(?:stability|stance)\b/i.test(flag)) return "Stability against forced movement and Prone depends on enemy abilities; it is not included in equivalent HP.";
     if (/control|stun|prone|forced-move/i.test(flag)) return "Control effects can change enemy actions and group synergies; their value is not modelled.";
     if (/support|ally|buff/i.test(flag)) return "Support effects depend on allies and are not added as this creature's damage or HP.";
     if (/aoe|area/i.test(flag)) return "Area damage depends on target count and positioning; supplied round totals must state that assumption.";
