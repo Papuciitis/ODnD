@@ -227,17 +227,17 @@ entries:
     requirements: [none]
     description: |-
       All damage you deal is increased by 1 and is increased by 1 per archetype or class that you possess.
+    bonuses:
+      damage: 1
     effects:
-      - add:
-          damage: 1
-      - target: damage
-        countFrom:
-          basis: classes
-        amount: 1
-      - target: damage
-        countFrom:
-          basis: archetypes
-        amount: 1
+    - target: damage
+      countFrom:
+        basis: classes
+      amount: 1
+    - target: damage
+      countFrom:
+        basis: archetypes
+      amount: 1
   - name: Craftsmanship
     requirements:
       - confirm: ability to create or procure items during rest
@@ -429,12 +429,12 @@ entries:
         label: Ability score +1
         type: ability
         abilities: [int, wis, cha]
+    bonuses:
+      restDice: 1
     effects:
-      - add:
-          restDice: 1
-      - target: abilities
-        choice: ability
-        amount: 1
+    - target: abilities
+      choice: ability
+      amount: 1
   - name: Enhanced spell recovery
     requirements: Spell recovery (wizard 1).
     description: |-
@@ -2065,17 +2065,17 @@ entries:
             name: +1 Intelligence
           - id: cha
             name: +1 Charisma
+    bonuses:
+      knownSpells: 1
+      castingTradition: occult
     effects:
-      - add:
-          knownSpells: 1
-          castingTradition: occult
-      - target: abilities
-        choice: occult-benefit
-        amount: 1
-        when:
-          not:
-            choice: occult-benefit
-            includes: slot
+    - target: abilities
+      choice: occult-benefit
+      amount: 1
+      when:
+        not:
+          choice: occult-benefit
+          includes: slot
     casting_class: [classes, Base class, Occultist]
     notes:
       - The additional occult spell belongs to the class learning allowance. Intelligence and Charisma retain their

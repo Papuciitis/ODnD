@@ -310,6 +310,9 @@ def _compile_data(data_dir: Path) -> list[dict]:
                     if section == 'feats':
                         from feat_source import normalize as normalize_feat
                         normalize_feat(entry)
+                    if section == 'backgrounds':
+                        from background_source import normalize as normalize_background
+                        normalize_background(entry)
                     group = entry["group"]
                     identity = (section, group.casefold(), name.casefold())
                     if identity in seen:

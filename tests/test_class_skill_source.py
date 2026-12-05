@@ -25,6 +25,32 @@ def compile_skills(skills, **changes):
 
 
 class ClassSkillSourceTests(unittest.TestCase):
+    def test_explicit_names_preserve_the_same_tree_rules_ids_and_local_controls(self):
+        legacy = [{'rules': 'Armor - Gain +1 AC.', 'bonuses': [{'when': 'armor', 'ac': 1}], 'children': [
+            {'rules': 'Heavy armor - Gain 1 Block.', 'bonuses': [{'when': 'medium-or-heavy-armor', 'armorBlock': 1}]}]},
+            {'rules': 'Rune - Gain 1 HP.', 'bonuses': {'hpFlat': 1}, 'children': [
+                {'rules': 'Rune - Gain 2 HP.', 'bonuses': {'hpFlat': 2}}]}]
+        named = deepcopy(legacy)
+        def separate(rows):
+            for value in rows:
+                value['name'], value['rules'] = value['rules'].split(' - ', 1)
+                separate(value.get('children', []))
+        separate(named)
+        before, metadata = compile_skills(legacy)
+        after, changed = compile_skills(named)
+        self.assertEqual(after, before)
+        self.assertEqual(changed, metadata)
+        named[0]['bonuses'][0]['ac'] = 3
+        _, edited = compile_skills(named)
+        option = edited['classes'][0]['features'][0]['choices'][0]['options'][0]
+        self.assertEqual(edited['automation']['sources'][option['id']]['effects'][0]['add']['equipmentRules'][0]['effects']['ac'], 3)
+
+    def test_explicit_names_reject_blank_names_or_hidden_branches(self):
+        for value in [{'name': '', 'rules': 'A rule.'}, {'name': 'Armor\nOther', 'rules': 'A rule.'},
+                      {'name': 'Armor', 'rules': 'A rule.\n  * Hidden - A skill.'}]:
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'skills.yaml.*Training'):
+                compile_skills([value])
+
     def test_old_fighter_source_is_an_intact_non_published_file(self):
         root = Path(__file__).resolve().parents[1]
         backup = root / 'reference/classes/fighter-before-local-skills-2026-12-05.yaml'

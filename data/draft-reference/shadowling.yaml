@@ -16,10 +16,8 @@ entries:
     traits:
       - name: Shadowling mark
         description: Reduce your maximum HP by 2.
-        automation:
-          effects:
-          - add:
-              hpFlat: -2
+        bonuses:
+          hpFlat: -2
       - name: Uncursed
         description: Gain +1 on saves against curses and against necromancy and transmutation spells.
       - name: Shadowling origin
@@ -28,31 +26,25 @@ entries:
           Curse-born:
             rules: Lose one death save slot. Increase your maximum rest dice by 2 and gain +1 to Arcana
               checks.
-            automation:
-              effects:
-              - add:
-                  deathSaveSlots: -1
-                  restDice: 2
-                  skillBonuses:
-                    Arcana: 1
+            bonuses:
+              deathSaveSlots: -1
+              restDice: 2
+              skillBonuses:
+                Arcana: 1
           Frozen heart:
             rules: Gain cold resistance and +1 AC. Take a −1 penalty to Persuasion and Insight checks.
-            automation:
-              effects:
-              - add:
-                  resistances:
-                  - cold
-                  ac: 1
-                  skillBonuses:
-                    Persuasion: -1
-                    Insight: -1
+            bonuses:
+              resistances:
+              - cold
+              ac: 1
+              skillBonuses:
+                Persuasion: -1
+                Insight: -1
           Hex experiment survivor:
             rules: Increase maximum rest dice by 1. Learn one hex that costs one rest die to
               cast.
-            automation:
-              effects:
-              - add:
-                  restDice: 1
+            bonuses:
+              restDice: 1
           Lycanthropy rejection:
             rules: Gain advantage on saves against consumables and on scent-based checks. Add
               +3 to checks to track or pursue a target. Take −1 on mental checks during a full moon or an equivalent
@@ -114,19 +106,15 @@ entries:
           Mana contamination:
             rules: Increase maximum rest dice by 1. Gain +1 on saves against arcane spells and −1
               on saves against disease.
-            automation:
-              effects:
-              - add:
-                  restDice: 1
+            bonuses:
+              restDice: 1
           Necrotic contamination:
             rules: Gain resistance to necrotic and poison damage. Reduce healing received by
               1 and increase necrotic damage dealt by 1.
-            automation:
-              effects:
-              - add:
-                  resistances:
-                  - necrotic
-                  - poison
+            bonuses:
+              resistances:
+              - necrotic
+              - poison
           Occult birth:
             rules: Learn an occult or mystic cantrip, using Constitution to cast it. Learn one additional
               language.
@@ -154,13 +142,11 @@ entries:
           Rescued by alchemy:
             rules: Gain poison and acid resistance and lose 1 maximum HP. Extend potion effects
               on yourself by 2 of the effect’s original time unit (turns, minutes, or hours).
-            automation:
-              effects:
-              - add:
-                  resistances:
-                  - poison
-                  - acid
-                  hpFlat: -1
+            bonuses:
+              resistances:
+              - poison
+              - acid
+              hpFlat: -1
           Saved by order:
             rules: Learn an oath cantrip. Cast it with Wisdom and upgrade its casting modifier by 1.
               The order’s amulet permanently occupies your amulet slot. Attempts to steal it have disadvantage.
@@ -189,19 +175,16 @@ entries:
           Soulblight survivor:
             rules: Increase the Uncursed bonus by 1. Gain psychic resistance and take 1 more radiant
               damage when damaged by it.
-            automation:
-              effects:
-              - add:
-                  resistances:
-                  - psychic
+            bonuses:
+              resistances:
+              - psychic
           Vampirism rejection:
             rules: Gain darkvision to 60 feet, advantage on hearing-based checks, and +2 Dexterity.
               You have sunlight sensitivity.
+            bonuses:
+              abilities:
+                dex: 2
             automation:
-              effects:
-              - add:
-                  abilities:
-                    dex: 2
               contextRules:
               - label: 'Vampirism rejection: hearing'
                 match:

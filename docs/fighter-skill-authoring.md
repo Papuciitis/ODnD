@@ -3,20 +3,22 @@
 Edit `data/classes/fighter/base.yaml`, under **Fighting skills → skills**. Each skill's printed rule, actual sheet bonuses and child skills live in the same entry. Other classes and subclasses now use the same local bonuses with their existing list structures; see [editing class abilities](class-ability-authoring.md).
 
 ```yaml
-- rules: |-
-    Armor training - Gain a +1 bonus to AC while wearing armor.
+- name: Armor training
+  rules: |-
+    Gain a +1 bonus to AC while wearing armor.
   bonuses:
   - when: armor
     ac: 1
   children:
-  - rules: |-
-      Heavy armor training - heavy and medium armor provides an additional instance of block at the start of combat.
+  - name: Heavy armor training
+    rules: |-
+      Heavy and medium armor provides an additional instance of block at the start of combat.
     bonuses:
     - when: medium-or-heavy-armor
       armorBlock: 1
 ```
 
-`rules` is the complete readable rule. Begin with the skill name and a spaced dash, as shown. Keep paragraphs on separate physical lines inside the literal block. The build obtains the displayed name from that first line; there is no second name field to maintain.
+Each skill starts with `name` so an editor can show its name when the entry is collapsed. `rules` contains the complete rule text without repeating the name. Keep paragraphs on separate physical lines inside the literal block. The build adds the name and dash for the reader and character tree. The older combined `Skill name - Full rule` form remains accepted when restoring a backup.
 
 `bonuses` supplies the actual supported automatic effects. To change Armor training from +1 to +2 AC, change its sentence and `ac: 1` to `ac: 2` **in this entry**. The build does not infer a numeric bonus from arbitrary prose. A skill with no bonus declaration remains usable as a printed table rule.
 
@@ -27,8 +29,9 @@ Edit `data/classes/fighter/base.yaml`, under **Fighting skills → skills**. Eac
 An unconditional bonus is a short mapping:
 
 ```yaml
-- rules: |-
-    Tactical preparation - Your rest dice maximum is increased by 1.
+- name: Tactical preparation
+  rules: |-
+    Your rest dice maximum is increased by 1.
   bonuses:
     restDice: 1
 ```
@@ -44,5 +47,7 @@ The two Hex training III entries retain their existing advanced `automation` con
 Run `Open-Vara-DnD.cmd` or `python build.py`, then refresh the page. Check the tree and an affected character. Generated files under `site/` are build output; the class YAML remains the source.
 
 The complete old source is preserved at [reference/classes/fighter-before-local-skills-2026-12-05.yaml](../reference/classes/fighter-before-local-skills-2026-12-05.yaml). Its companion text file records the original commit and SHA-256. It is outside `data/`, is not loaded by the compiler and does not appear on the site.
+
+The immediately preceding `intro`/`skills` layout, before names were separated from rules, is also preserved at [reference/classes/before-local-abilities-2026-12-05/fighter/base.yaml](../reference/classes/before-local-abilities-2026-12-05/fighter/base.yaml). That snapshot's manifest verifies its original bytes.
 
 To restore the previous authoring layout, copy that backup over `data/classes/fighter/base.yaml` and rebuild. This restores only Fighter; other files are unaffected. Keep a copy of any newer Fighter edits first.

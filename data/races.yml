@@ -65,22 +65,19 @@ entries:
       - Dwarven Drunkard:
           rules: Gain a +1 bonus to strength. Receive a -2 penalty to strength every rest so long
             as you do not have a drink. You gain a +1 bonus to checks made to start a riot or fight.
-          automation:
-            effects:
-            - add:
-                abilities:
-                  str: 1
+          bonuses:
+            abilities:
+              str: 1
       - Dwarven craftsmanship: Gain a +1d4 bonus to tool checks. Once per long rest, when creating an item,
           you can increase one of its properties by +1.
       - Dwarven fortitude:
           rules: Resistance to poison and advantage on all saves against being poisoned. You gain
             +1 health per level, including at lvl 1.
+          bonuses:
+            hpPerLevel: 1
+            resistances:
+            - poison
           automation:
-            effects:
-            - add:
-                hpPerLevel: 1
-                resistances:
-                - poison
             contextRules:
             - label: 'Dwarven fortitude: poisoning save'
               match:
@@ -95,50 +92,36 @@ entries:
       - Dwarven sturdiness:
           rules: So long as you have at least 1 rest die, your armor provides you with an additional
             instance of block at the start of combat.
+          bonuses:
+          - when: armor-and-rest-dice
+            armorBlock: 1
           automation:
-            effects:
-            - add:
-                equipmentRules:
-                - source: Dwarven sturdiness
-                  when: armor-and-rest-dice
-                  effects:
-                    armorBlock: 1
-                  upgrades: []
             notes:
-            - So long as you have at least 1 rest die, your armor provides you with an additional instance of block at the start of
-              combat.
+            - So long as you have at least 1 rest die, your armor provides you with an additional instance of block at the start of combat.
       - Dwarven table-manners:
           rules: Gain a +1 bonus to persuasion, intimidation, and insight checks.
-          automation:
-            effects:
-            - add:
-                skillBonuses:
-                  Persuasion: 1
-                  Intimidation: 1
-                  Insight: 1
+          bonuses:
+            skillBonuses:
+              Persuasion: 1
+              Intimidation: 1
+              Insight: 1
       - Dwarven weapon training: Gain proficiency with 2 weapon groups of choice. They must be either melee
           or crossbows.
       - Heavy hauling:
           rules: Reduce bulk by 1. Armor does not reduce your movement speed.
+          bonuses:
+            armorBulkReduction: 1
+            ignoreArmorSlow: true
           automation:
-            effects:
-            - add:
-                armorBulkReduction: 1
-                ignoreArmorSlow: true
             notes:
             - Reduce bulk by 1. Armor does not reduce your movement speed.
       - Ironbeard:
           rules: You gain a +1 bonus to AC and block checks while wearing any armor.
+          bonuses:
+          - when: armor
+            ac: 1
+            blockCheck: 1
           automation:
-            effects:
-            - add:
-                equipmentRules:
-                - source: Ironbeard
-                  when: armor
-                  effects:
-                    ac: 1
-                    blockCheck: 1
-                  upgrades: []
             notes:
             - You gain a +1 bonus to AC and block checks while wearing any armor.
       - Tunnel-sighted: Gain darkvision at a range of 30 feet. Gain a +1d4 bonus to checks made to find
@@ -176,27 +159,21 @@ entries:
         agile and light weapons as normal, and can wield large one-handed or versatile weapons that are
         neither light nor agile as normal two-handed weapons.|<i>(Large weapons have their damage dice size
         increased by 1 size category.)</i>
-      automation:
-        effects:
-        - add:
-            ac: -1
-            block: -1
+      bonuses:
+        ac: -1
+        block: -1
     - name: Minor dragonborn traits
       description: 'pick 2 minor dragonborn traits from the list below:'
       minitrait_list:
       - Scaled beast:
           rules: You gain damage reduction 1.
-          automation:
-            effects:
-            - add:
-                reductions:
-                  all: 1
+          bonuses:
+            reductions:
+              all: 1
       - Dragon heart:
           rules: Your rest dice maximum is increased by 1.
-          automation:
-            effects:
-            - add:
-                restDice: 1
+          bonuses:
+            restDice: 1
       - Drake claws: Your unarmed strikes deal slashing damage. Your unarmed damage dice are increased by
           1 size category.
       - Wyvern shriek: You can use fire-breath to deal sonic damage to all creatures within a radius equal
@@ -207,11 +184,9 @@ entries:
       - Serpent eyes:
           rules: Gain perfect darkvision, gain a +2 bonus to perception checks, and gain a +2 bonus
             on checks made to follow tracks and detect hidden creatures
-          automation:
-            effects:
-            - add:
-                skillBonuses:
-                  Perception: 2
+          bonuses:
+            skillBonuses:
+              Perception: 2
     proficiencies:
     - 1 skill of choice from athletics, survival, nature, history, intimidation, or arcana.
     - 1 weapon group of choice.
@@ -231,10 +206,8 @@ entries:
     traits:
     - name: Tracing
       description: Your rest dice maximum is increased by 1.
-      automation:
-        effects:
-        - add:
-            restDice: 1
+      bonuses:
+        restDice: 1
     - name: Elven traits
       description: 'Pick one elven trait from the list below:'
       minitrait_list:
@@ -295,11 +268,10 @@ entries:
           rules: You gain a +1 bonus to strength. You possess horns and thus cannot wear helmets
             not made for you. You can spend 1 rest die to gain a 1d6 bonus to a strength or dexterity check
             as a free action.
+          bonuses:
+            abilities:
+              str: 1
           automation:
-            effects:
-            - add:
-                abilities:
-                  str: 1
             actions:
             - key: eladrii-check
               label: Eladrii descendant
@@ -326,23 +298,22 @@ entries:
       - Elven marksmanship: Your ranged attacks add your intelligence modifier to the amount of damage dealt.
       - Fae-blooded:
           rules: You gain a +2 bonus to charisma. You can use charisma for your nature checks.
-          automation:
-            effects:
-            - add:
-                abilities:
-                  cha: 2
+          bonuses:
+            abilities:
+              cha: 2
       - Heavy soul: You gain a +1d6 bonus to saves made against necromancy, transmutation, enchantment,
           and illusion type magical spells and abilities.
       - Moon-blooded:
           rules: You can see perfectly in the dark, and your rest dice maximum is increased by 1.
-          automation:
-            effects:
-            - add:
-                restDice: 1
+          bonuses:
+            restDice: 1
       - Noble-line:
           rules: Gain proficiency with two weapon groups of choice. Learn an extra language. Gain proficiency
             with a tool, game set, and instrument of choice. Gain a +1 bonus to persuasion. Learn a divination,
             illusion, or enchantment cantrip and use charisma as the casting modifier.
+          bonuses:
+            skillBonuses:
+              Persuasion: 1
           automation:
             choices:
             - key: weapon-groups
@@ -369,9 +340,6 @@ entries:
                 ability: cha
                 resource: manual
             effects:
-            - add:
-                skillBonuses:
-                  Persuasion: 1
             - choice: weapon-groups
               target: weaponGroups
             - choice: language
@@ -426,10 +394,8 @@ entries:
       - Sun-blooded:
           rules: You gain +4 max HP. The DC of your spells and the block dc of your attacks is increased
             by 1. Healing you give and receive is increased by 1.
-          automation:
-            effects:
-            - add:
-                hpFlat: 4
+          bonuses:
+            hpFlat: 4
       - Tiefling:
           rules: 'You have small horns and cannot wear helmets not specifically made for you. Learn an
             occult cantrip of choice. Use your int or charisma as the casting modifier. Upgrade the cantrip
@@ -519,20 +485,16 @@ entries:
       description: You gain a -1 penalty to AC and 1 less base block from dex (min 0.) You can wield large
         one-handed weapons as though they were two-handed medium weapons. <i>(large weapons have their damage
         dice size increased by 1 size category.)</i>
-      automation:
-        effects:
-        - add:
-            ac: -1
-            dexBlock: -1
+      bonuses:
+        ac: -1
+        dexBlock: -1
     - name: Firbolg traits
       description: 'Pick one trait from the list below:'
       minitrait_list:
       - Very hearty:
           rules: You gain +2 health per level, including at lvl 1.
-          automation:
-            effects:
-            - add:
-                hpPerLevel: 2
+          bonuses:
+            hpPerLevel: 2
       - Know other:
           rules: You can spend 1 rest die to gain a +5 bonus to an insight check.
           automation:
@@ -557,14 +519,12 @@ entries:
       - Lumbering giant:
           rules: Your rest dice maximum is increased by 1. You have 1 extra death save slot. You
             gain a +1 bonus to strength. Your movement speed is reduced by 5 feet.
-          automation:
-            effects:
-            - add:
-                restDice: 1
-                deathSaveSlots: 1
-                abilities:
-                  str: 1
-                speed: -5
+          bonuses:
+            restDice: 1
+            deathSaveSlots: 1
+            abilities:
+              str: 1
+            speed: -5
     proficiencies:
     - 1 skill from survival, medicine, nature, handle-animal, or history.
     - 1 tool of choice.
@@ -654,17 +614,13 @@ entries:
           Gain a +1 bonus to 3 saves of choice.
       - Pactborn:
           rules: You gain +1 rest die.
-          automation:
-            effects:
-            - add:
-                restDice: 1
+          bonuses:
+            restDice: 1
       - Stoneborn:
           rules: Your max HP is increased by 5. You gain +1 block at the start of combat.
-          automation:
-            effects:
-            - add:
-                hpFlat: 5
-                combatBlock: 1
+          bonuses:
+            hpFlat: 5
+            combatBlock: 1
       - Temple guardian elemental: your melee attacks deal an extra 1d4 damage of the type chosen in elemental
           affinity.
       - Emberborn: You gain a number of elemental magic (EMP) points equal to your CHA bonus +2 (min 1.)
@@ -699,22 +655,18 @@ entries:
       - The griphon lord:
           rules: Your appearance is more that of a brown, wide-beaked griphon. You gain +1 max
             HP per level, and your rest dice maximum is increased by 1.
-          automation:
-            effects:
-            - add:
-                hpPerLevel: 1
-                restDice: 1
+          bonuses:
+            hpPerLevel: 1
+            restDice: 1
       - The crowfather:
           rules: Your appearance is more like that of a dark red-eyed crow. You gain a +1 bonus to
             arcana, investigation, and insight checks. You gain a +2 bonus on checks made to interact with
             magical items, runes, and arcane devices.
-          automation:
-            effects:
-            - add:
-                skillBonuses:
-                  Arcana: 1
-                  Investigation: 1
-                  Insight: 1
+          bonuses:
+            skillBonuses:
+              Arcana: 1
+              Investigation: 1
+              Insight: 1
       - The morning-caller: Your appearance is more that of a rooster or cockatrice-headed being with white
           or gray feathers. You can heal an extra 1d10 health and restore 1 extra rest die every rest. Your
           unarmed attacks deal an extra 1d6 slashing damage.
@@ -722,27 +674,21 @@ entries:
           rules: Your appearance is more that of a hawk-beaked being. You can wield non-light
             and non-agile large one-handed or versatile weapons as though they were light one-handed weapons
             or two-handed weapons respectively. You gain +1 block at the start of combat.
-          automation:
-            effects:
-            - add:
-                combatBlock: 1
+          bonuses:
+            combatBlock: 1
       - The songbird:
           rules: Your appearance is softer and that of a songbird, and you are small enough to have
             your size changed to medium. You gain a +1 bonus to charisma and dexterity.
-          automation:
-            effects:
-            - add:
-                abilities:
-                  cha: 1
-                  dex: 1
+          bonuses:
+            abilities:
+              cha: 1
+              dex: 1
       - The Stargazer:
           rules: Your appearance is more owl-like. Gain 120 ft of darkvision. You gain a +1 bonus
             to wisdom. You gain a +1 bonus to saves vs spells and magical effects.
-          automation:
-            effects:
-            - add:
-                abilities:
-                  wis: 1
+          bonuses:
+            abilities:
+              wis: 1
     proficiencies:
     - 1 skill of choice from either insight, investigation, or perception.
     - 2 languages of choice.
@@ -879,11 +825,9 @@ entries:
           choose to do so, you are instead reduced to 1 HP.
       - Half-orc fortitude:
           rules: Gain a +2 bonus to constitution saves and rolls.
-          automation:
-            effects:
-            - add:
-                saveBonuses:
-                  con: 2
+          bonuses:
+            saveBonuses:
+              con: 2
       - Nocturnal: Gain a +1 bonus to skill checks that you are proficient with at night or in darkness.
       - Snout:
           rules: Gain the strong scent ability. You gain advantage on all perception and investigation checks
@@ -908,21 +852,17 @@ entries:
           reroll the lowest die.
       - Tough hide:
           rules: Reduce all incoming damage by 1.
-          automation:
-            effects:
-            - add:
-                reductions:
-                  all: 1
+          bonuses:
+            reductions:
+              all: 1
       - Wandering clan: You learn 2 languages and gain a +1d4 bonus to survival checks.
       - Ogblood descendant:
           rules: Gain sharp teeth and a bite attack, dealing 2d3 + CON damage. Gain a -1 penalty
             to mental saves vs spells, gain a +1 bonus to STR and CON.
-          automation:
-            effects:
-            - add:
-                abilities:
-                  str: 1
-                  con: 1
+          bonuses:
+            abilities:
+              str: 1
+              con: 1
       - Warrior clan: Gain proficiency with a two-handed weapon, a light weapon, a reach weapon, a ranged
           weapon, a thrown weapon, and a shield of choice.
       - Runebreaker rage: Once per rest, you may spend 1d3 rest dice to make an anger roll (<i>roll 1d20
@@ -951,19 +891,15 @@ entries:
     traits:
     - name: Kobold frailty
       description: Gain 1 less max HP per level. This cannot reduce health gain below 1.
-      automation:
-        effects:
-        - add:
-            hpPerLevel: -1
+      bonuses:
+        hpPerLevel: -1
     - name: Minor kobold traits
       description: 'Choose 2 minor kobold traits from the list below:'
       minitrait_list:
       - Kobold skittering:
           rules: Your movement speed is increased by 15.
-          automation:
-            effects:
-            - add:
-                speed: 15
+          bonuses:
+            speed: 15
       - Prehensile tail: You can always hold on to one object with your tail. You can slap a creature with
           your tail or attack with a light one-handed weapon it is carrying as a bonus action. A simple
           slap deals 1 + dexterity bonus damage.
@@ -971,25 +907,21 @@ entries:
           to 0 health, it instead reduces you to 1.
       - Scavenger belly:
           rules: You cannot be sickened or poisoned, and you take 1 less poison and acid damage
-          automation:
-            effects:
-            - add:
-                immunities:
-                - sickened
-                - poisoned
-                reductions:
-                  poison: 1
-                  acid: 1
+          bonuses:
+            immunities:
+            - sickened
+            - poisoned
+            reductions:
+              poison: 1
+              acid: 1
       - Small and swift:
           rules: Gain a +1 bonus to AC, dexterity saves, and stealth checks.
-          automation:
-            effects:
-            - add:
-                ac: 1
-                saveBonuses:
-                  dex: 1
-                skillBonuses:
-                  Stealth: 1
+          bonuses:
+            ac: 1
+            saveBonuses:
+              dex: 1
+            skillBonuses:
+              Stealth: 1
       - Snake fangs: You can spend a rest die to bite a creature as an action. Make a melee attack, dealing
           1d4 + your con bonus piercing damage and 1d4 + your con bonus poison damage. The target must make
           a constitution save vs a DC of 8 + your proficiency + your constitution bonus. On a failure, they
@@ -1068,11 +1000,9 @@ entries:
                 resource: manual
       - Normalized:
           rules: You appear more humanlike. Gain resistance to psychic damage.
-          automation:
-            effects:
-            - add:
-                resistances:
-                - psychic
+          bonuses:
+            resistances:
+            - psychic
       - Partial nondetection: Creatures have a -2 penalty to checks made to find or detect you, both magically
           and via mundane means.
       - Paternal gift-rune: Choose a one-handed weapon, gain proficiency with it. It is bound to you and
@@ -1080,22 +1010,18 @@ entries:
           at a cost of 3 rest dice during a rest.
       - Small and swift:
           rules: Gain a +1 bonus to AC. Increase movement speed by 5 ft.
-          automation:
-            effects:
-            - add:
-                ac: 1
-                speed: 5
+          bonuses:
+            ac: 1
+            speed: 5
       - Strange attunement: You gain an extra ring slot.
       - Strange senses:
           rules: 'You can spend a rest die as a full round action to feel the world around you, gaining
             knowledge of the following: How many creatures are within 500 ft, and how many of them are undead,
             aberrations, beasts, monstrosities, eldritch entities, or fiends. Gain a +1 bonus to perception
             checks.'
-          automation:
-            effects:
-            - add:
-                skillBonuses:
-                  Perception: 1
+          bonuses:
+            skillBonuses:
+              Perception: 1
     proficiencies:
     - 1 skill of choice.
     - 1 language of choice
@@ -1114,13 +1040,11 @@ entries:
     traits:
     - name: Hopeless
       description: Goblins have a -1 penalty to intimidation, persuasion, and insight checks.
-      automation:
-        effects:
-        - add:
-            skillBonuses:
-              Intimidation: -1
-              Persuasion: -1
-              Insight: -1
+      bonuses:
+        skillBonuses:
+          Intimidation: -1
+          Persuasion: -1
+          Insight: -1
     - name: Minor goblin traits
       description: 'Choose 2 minor goblin traits from the list below:'
       minitrait_list:
@@ -1134,21 +1058,17 @@ entries:
       - Tag along:
           rules: You learn an extra 2 languages but speak them like a goblin would. Gain a +1 bonus to
             deception.
-          automation:
-            effects:
-            - add:
-                skillBonuses:
-                  Deception: 1
+          bonuses:
+            skillBonuses:
+              Deception: 1
       - Tantrum: You can spend 1 rest die to gain a +1 bonus to attacks and damage, and -1 to all other
           rolls for 1d6 hours, or until you fall unconscious.
       - Twitchy: Gain an extra reaction.
       - Underling:
           rules: Your rest dice maximum is increased by 1. You can spend 2 rest dice once per rest to
             remove any penalties or disadvantages on a roll you are making.
-          automation:
-            effects:
-            - add:
-                restDice: 1
+          bonuses:
+            restDice: 1
     proficiencies:
     - 1 skill of choice.
     - simple light weapons
@@ -1169,122 +1089,100 @@ entries:
         cannot be raised or resurrected. +13 max HP, +1 max HP per level, including at lvl 1. Cannot be
         healed by magic, unless it specifically heals constructs or objects. Immune to potion effects, unless
         they specifically interact with constructs. '
-      automation:
-        effects:
-        - add:
-            hpFlat: 13
-            hpPerLevel: 1
-            resistances:
-            - cold
-            - psychic
-            immunities:
-            - poison
-            - bleed
-            - sleep
-            - paralysis
-            - disease
-            - necromancy
+      bonuses:
+        hpFlat: 13
+        hpPerLevel: 1
+        resistances:
+        - cold
+        - psychic
+        immunities:
+        - poison
+        - bleed
+        - sleep
+        - paralysis
+        - disease
+        - necromancy
     - name: Relic downside
       description: You must pick 1 downside.
       minitrait_list:
       - fading spark:
           rules: You must now sleep and exhaust from sleeplessness as normal. You are not immune to
             sleep. -1 to mental saves.
-          automation:
-            effects:
-            - add:
-                saveBonuses:
-                  int: -1
-                  wis: -1
-                  cha: -1
-                removeImmunities:
-                - sleep
+          bonuses:
+            saveBonuses:
+              int: -1
+              wis: -1
+              cha: -1
+            removeImmunities:
+            - sleep
       - extensive wear:
           rules: -1 to physical saves. -8 max HP.
-          automation:
-            effects:
-            - add:
-                saveBonuses:
-                  str: -1
-                  dex: -1
-                  con: -1
-                hpFlat: -8
+          bonuses:
+            saveBonuses:
+              str: -1
+              dex: -1
+              con: -1
+            hpFlat: -8
       - air-dependence:
           rules: You must breathe like normal, can hold your breath like normal, and become paralyzed
             while without air. You lose resistance to cold damage.
-          automation:
-            effects:
-            - add:
-                removeResistances:
-                - cold
+          bonuses:
+            removeResistances:
+            - cold
       - cracked core:
           rules: You gain a -1 penalty to wisdom and charisma based skill checks. Your rest dice maximum
             is reduced by 1.
-          automation:
-            effects:
-            - add:
-                restDice: -1
-                abilitySkillBonuses:
-                  wis: -1
-                  cha: -1
+          bonuses:
+            restDice: -1
+            abilitySkillBonuses:
+              wis: -1
+              cha: -1
       - heavy frame:
           rules: You gain 3 bulk and your movement speed is reduced by 5 ft.
-          automation:
-            effects:
-            - add:
-                speed: -5
+          bonuses:
+            speed: -5
       - interference:
           rules: You lose resistance to psychic damage. You may spend a rest die to speak in a local
             language of choice for up to 1 minute.
-          automation:
-            effects:
-            - add:
-                removeResistances:
-                - psychic
+          bonuses:
+            removeResistances:
+            - psychic
     - name: Relic aspect
       description: 'You must pick 1 upgrade from the list below:'
       minitrait_list:
       - Armored core:
           rules: You gain a +2 bonus to AC and gain 1 temporary block at the start of combat, which
             lasts until the end of combat.
-          automation:
-            effects:
-            - add:
-                ac: 2
-                combatTempBlock: 1
+          bonuses:
+            ac: 2
+            combatTempBlock: 1
       - Arcane augmentation: Learn an arcane or occult cantrip. It uses your constitution as the casting
           modifier. Spells that heal elementals also heal you.
       - Runic failsafes: You may maintain up to 3 emergency runes every long rest. An emergency rune can
           be spent as a reaction to taking damage to heal 4d4+4 HP.
       - Golemancy shell:
           rules: Your movement speed is reduced by 5 ft. You gain a +2 bonus to STR and CON.
-          automation:
-            effects:
-            - add:
-                speed: -5
-                abilities:
-                  str: 2
-                  con: 2
+          bonuses:
+            speed: -5
+            abilities:
+              str: 2
+              con: 2
       - Alchemical engine: You may consume alchemical beneficial potions that do not deal damage, healing
           1d4 HP per potion and restoring 1 fatigue.
       - Submariner:
           rules: Your movement speed is reduced by 5 ft. You gain a +2 bonus to INT and WIS, having had
             a long time to think.
-          automation:
-            effects:
-            - add:
-                speed: -5
-                abilities:
-                  int: 2
-                  wis: 2
+          bonuses:
+            speed: -5
+            abilities:
+              int: 2
+              wis: 2
       - Entombed soul:
           rules: You gain a +2 bonus to CHA. Your rest dice maximum is increased by 1.
-          automation:
-            effects:
-            - add:
-                abilities:
-                  cha: 2
-                restDice: 1
+          bonuses:
+            abilities:
+              cha: 2
+            restDice: 1
     proficiencies:
     - 1 skill, tool, or weapon group of choice
     - 1 of mechanics, golemancers, smiths, or artificers tools.

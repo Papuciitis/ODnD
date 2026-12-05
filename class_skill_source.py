@@ -20,12 +20,18 @@ def prepare(feature, where):
     def walk(values, depth=0, parent=None):
         for index, value in enumerate(items(values, where + '.skills')):
             location = where + f'.skills[{index + 1}]'
-            keys(value, {'rules', 'bonuses', 'automation', 'children'}, location)
+            keys(value, {'name', 'rules', 'bonuses', 'automation', 'children'}, location)
             rule = text(value.get('rules'), location + '.rules').strip()
             first, *rest = rule.splitlines()
-            if not re.search(OPTION_SEPARATOR, first) or re.match(r'^\s*\*', first):
-                raise ValueError(f'{location}: rules must begin with Skill name - Full rule; use children for branches')
-            name = _option_name(first)
+            if 'name' in value:
+                name = text(value['name'], location + '.name').strip()
+                if '\n' in name or '\r' in name or re.search(OPTION_SEPARATOR, name) or name.startswith('*'):
+                    raise ValueError(f'{location}.name: expected a single skill name')
+                first = name + ' - ' + first
+            else:
+                if not re.search(OPTION_SEPARATOR, first) or re.match(r'^\s*\*', first):
+                    raise ValueError(f'{location}: use name and rules, or begin rules with Skill name - Full rule; use children for branches')
+                name = _option_name(first)
             location = where + ' / ' + name
             node_index = len(nodes)
             nodes.append({'name': name, 'parent': parent, 'value': value, 'where': location})

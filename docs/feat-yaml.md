@@ -2,6 +2,8 @@
 
 All 156 current feats live alphabetically in `data/feats.yaml`. Each feat keeps its complete rules, requirements, choices and supported bonuses together. The former draft-reference feat collection is consolidated here; its reviewed source was <https://sites.google.com/view/dnd5plus/home/feats>. Git history retains the original source entries.
 
+A complete pre-refactor copy is also preserved outside published data under `reference/character-options/before-local-effects-2026-12-05/feats.yaml`; see [character option backups and restoration](character-option-authoring.md).
+
 Start with ordinary readable fields:
 
 ```yaml

@@ -59,12 +59,14 @@ An ordinary class or ancestry option can keep its original rules and its support
     rules: >-
       Resistance to poison and advantage on all saves against being poisoned.
       You gain +1 health per level, including at lvl 1.
-    automation:
-      effects:
-        - add: {hpPerLevel: 1}
+    bonuses:
+      hpPerLevel: 1
+      resistances: [poison]
 ```
 
 Place this inside the existing option list. The surrounding feature supplies its owner and location. The sheet calculates the declared HP bonus; the complete printed poison rule remains visible. You do not need a second record repeating the feature and option names elsewhere in the entry.
+
+Race traits and background abilities use these same local bonus fields. Their advanced actions and contextual checks stay beside the owning rule in `automation`. See [editing races, backgrounds and feats](character-option-authoring.md) for source locations and backups.
 
 Class lists can likewise keep `choice_layout` beside the feature it describes. See [class-list examples](character-choice-layouts.md). A copied list can reuse the existing options and their mechanics.
 
