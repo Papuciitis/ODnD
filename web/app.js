@@ -215,6 +215,7 @@
     note.append(el("strong", "", "Pending reviews"));
     note.append(el("p", "", "Spell drafts, ability proposals, unresolved decisions and source gaps that still need V.'s attention. Read the full source descriptions, author notes, proposed future use and findings together. Proposals await approval before joining the current rules and character sheet."));
     note.append(link("Current spell rules", {section: "spells"}, "text-link"));
+    note.append(el("p", "", "Hex spell drafts and ★ hex-dependent abilities are included here. Use the group or status filters to focus the review. Stars on original entries link to their abilities; keep, rewrite, replace and delete decisions are still pending."));
     return note;
   }
   function crumbs(parts) {
@@ -290,7 +291,7 @@
     for (const {section, entry} of rows.slice(first, first + perPage)) {
       const li = el("li");
       const a = link("", entryRoute(section, entry), "result");
-      a.append(el("span", "result-name", cap(entry.name)));
+      a.append(el("span", "result-name", cap(entry.name) + (entry.hex_review_links?.length ? " ★" : "")));
       const displayGroup = section.key === "monsters" && monsterViews ? monsterViews.family(entry) : entry.group;
       const info = [!params.section ? section.title : "", (section.key === "monsters" ? params.family : params.group) === displayGroup ? "" : displayGroup];
       if (section.key === "magic-items") {
@@ -353,7 +354,9 @@
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
     const category = categoryViews?.categories.find(item => item.key === params.category);
     const itemGroups = section.key === "items" && category ? new Set(section.entries.filter(entry => itemViews.category(entry) === category.key).map(entry => entry.group)) : null;
-    const groups = groupsBySection.get(section.key).filter(([name]) => !itemGroups || itemGroups.has(name));
+    const reviewGroups = review && geomancyReview ? new Set(reviewEntries.map(entry => entry.group)) : null;
+    const groups = groupsBySection.get(section.key).filter(([name]) => (!itemGroups || itemGroups.has(name))
+      && (!reviewGroups || reviewGroups.has(name)));
     const group = browseGroup(section, params.group || "");
     const magicClass = section.key === "spells" ? order.magicClass(group) : "";
     const level = params.level || "";
@@ -504,7 +507,7 @@
       select.value = magicClass;
       select.addEventListener("change", () => openFilters({...params, group: select.value, browse: "all", page: ""}));
       secondary.append(field);
-    } else if (grouped.length > 1 && !baseClassView && !["magic-items", "monsters"].includes(section.key) && !itemHome && !review) {
+    } else if (grouped.length > 1 && !baseClassView && !["magic-items", "monsters"].includes(section.key) && !itemHome) {
       const [field, select] = labelledSelect("Group", "group");
       select.append(new Option("All groups", ""));
       for (const [title] of grouped) select.append(new Option(cap(title), title));
@@ -526,7 +529,7 @@
     }
     if (review && geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
       const [kindField, kindSelect] = labelledSelect("Review kind", "review-kind");
-      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell reviews"], ["abilities", "Ability proposals"]]) {
+      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell & hex reviews"], ["abilities", "Ability proposals"]]) {
         kindSelect.append(new Option(text, value));
       }
       kindSelect.value = params.kind;
@@ -891,6 +894,7 @@
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
     "price", "base_item", "magic_bonus", "category", "bulk", "block", "slow", "protection", "bolster"]);
   function details(entry, target = reader, original = false) {
+    if (!original) geomancyReview?.sourceFlags(entry, target, {el, link});
     if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
       geomancyReview.renderEntry(entry, target, {el, link,

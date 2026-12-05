@@ -66,34 +66,26 @@ entries:
           group: Choose features
         count: 1
   - heading: Powerful Arts
-    body: "At 10th sorcerer level, you learn highly coveted arts that only evokers can learn to wield. Choose one upgrade\
-      \ from the list below:\n\n* Arcane overload - A number of times per long rest equal to your int bonus, you can boost\
-      \ a spell you are casting as a free action, increasing its damage by 5d8 damage of the type of your power of choice.\n\
-      * Infused touch - All damage you deal now deals an extra damage of your power of choice. The damage is equal to your\
-      \ evoker dice + 1. You are considered an elemental for the purposes of other spells.\n* Ley line vampirism - You can\
-      \ spend 3 rest dice (or 3 mp, 2 damage to fatigue, or 4 evoker dice in place of a rest die) as a free action to either\
-      \ suppress a magical effect or spell for 10 minutes (roll save vs the spell/effects DC) or to counterspell a spell\
-      \ being cast within 30 feet (or touching an area within 30 ft with its effect) by making a save vs its DC.\n \nIf\
-      \ either is successful, you gain a number of arcane health and temporary health equal to [ the level of the spell/effect\
-      \ + 2 ]\n* Master evoker - Your evoker dice cost for casting spells with them is now equal to just the slot level\
-      \ (no longer slot level + 1) and your evoker dice are increased in size by 1 dice size category. Your evoker dice\
-      \ maximum is increased by 2.\n* Resonant domain - You can spend 4 rest dice or 9 evoker dice to infuse the surrounding\
-      \ area with your power of choice as a full round action. The surrounding area within a range of 1000 ft becomes infused\
-      \ in one of the following ways, based on your selected power of choice:\n  * Fire - All tiles take 1d4 fire damage,\
-      \ simple difficult terrain or obstacles of choice are burned away, ice or snow is evaporated.\n  * Cold - All tiles\
-      \ take 1d4 cold damage, create difficult frost or ice terrain wherever applicable, all mundane fires are extinguished.\n\
-      \  * Lightning - All tiles take 1d4 lightning damage, all constructs are stunned for 1d3 rounds, the sky becomes stormy.\n\
-      \  * Force - All tiles take 1d4 force damage, collapsing or large objects are either accelerated or dampened (casters\
-      \ choice,) all creatures become hobbled and winded for 1d3 rounds.\n* Twin-sourced scion - You can choose another\
-      \ power of choice. You must also take a cleric Oath (cleric 1) or an occultist Mark and Reward (Occultist 1) it. If\
-      \ you break the oath, you cannot regain evoker magic spell slots until it is restored. When determining what damage\
-      \ kind to add, you may use either or split between both types. You may get bonus effects from other Evoker traits\
-      \ if they give different benefits based on your power of choice.\n* Soul furnace - You may choose to do one of the\
-      \ following once per rest:\n  * Soul evocation - Transmute all your evoker dice. They are reduced to 1/2 their dice\
-      \ size category (1d6 > 1d3, 1d8 > 1d4, 1d10 > 1d6, 1d12 > 1d6) but are doubled in amount for the next 3d10 minutes.\
-      \ After the duration, your remaining evoker dice are reduced by half (rounded down.)\n  * Spirit burn - For the next\
-      \ 3d10 minutes, per evoker dice damage added to damage, also add another 1d4 damage.\n\nAfter either of the soul furnace\
-      \ effects end, you take 1d3 damage to fatigue."
+    body: |-
+      At 10th sorcerer level, you learn highly coveted arts that only evokers can learn to wield. Choose one upgrade from the list below:
+
+      * Arcane overload - A number of times per long rest equal to your int bonus, you can boost a spell you are casting as a free action, increasing its damage by 5d8 damage of the type of your power of choice.
+      * Infused touch - All damage you deal now deals an extra damage of your power of choice. The damage is equal to your evoker dice + 1. You are considered an elemental for the purposes of other spells.
+      * Ley line vampirism - You can spend 3 rest dice (or 3 mp, 2 damage to fatigue, or 4 evoker dice in place of a rest die) as a free action to either suppress a magical effect or spell for 10 minutes (roll save vs the spell/effects DC) or to counterspell a spell being cast within 30 feet (or touching an area within 30 ft with its effect) by making a save vs its DC.
+
+      If either is successful, you gain a number of arcane health and temporary health equal to [ the level of the spell/effect + 2 ]
+      * Master evoker - Your evoker dice cost for casting spells with them is now equal to just the slot level (no longer slot level + 1) and your evoker dice are increased in size by 1 dice size category. Your evoker dice maximum is increased by 2.
+      * Resonant domain - You can spend 4 rest dice or 9 evoker dice to infuse the surrounding area with your power of choice as a full round action. The surrounding area within a range of 1000 ft becomes infused in one of the following ways, based on your selected power of choice:
+        * Fire - All tiles take 1d4 fire damage, simple difficult terrain or obstacles of choice are burned away, ice or snow is evaporated.
+        * Cold - All tiles take 1d4 cold damage, create difficult frost or ice terrain wherever applicable, all mundane fires are extinguished.
+        * Lightning - All tiles take 1d4 lightning damage, all constructs are stunned for 1d3 rounds, the sky becomes stormy.
+        * Force - All tiles take 1d4 force damage, collapsing or large objects are either accelerated or dampened (casters choice,) all creatures become hobbled and winded for 1d3 rounds.
+      * Twin-sourced scion - You can choose another power of choice. You must also take a cleric Oath (cleric 1) or an occultist Mark and Reward (Occultist 1) it. If you break the oath, you cannot regain evoker magic spell slots until it is restored. When determining what damage kind to add, you may use either or split between both types. You may get bonus effects from other Evoker traits if they give different benefits based on your power of choice.
+      * Soul furnace - You may choose to do one of the following once per rest:
+        * Soul evocation - Transmute all your evoker dice. They are reduced to 1/2 their dice size category (1d6 > 1d3, 1d8 > 1d4, 1d10 > 1d6, 1d12 > 1d6) but are doubled in amount for the next 3d10 minutes. After the duration, your remaining evoker dice are reduced by half (rounded down.)
+        * Spirit burn - For the next 3d10 minutes, per evoker dice damage added to damage, also add another 1d4 damage.
+
+      After either of the soul furnace effects end, you take 1d3 damage to fatigue.
   - heading: Evoker traits III
     body: At 11th sorcerer level, gain an extra Evoker traits upgrade.
     automation:

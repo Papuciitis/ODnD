@@ -558,3 +558,19 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 
 - Added data/ability-review/elves.yaml under the existing pending-review section: 109 annotated selections plus Net, with complete existing descriptions, source creatures, V.'s notes, proposed destinations, editorial proposals, findings, current-rule comparisons and open decisions. Seven explicit rejects and two merge candidates are marked; the remaining 101 entries need design decisions.
 - The collection is editorial only. It adds no spell conversions, automation, class grants, feats, ancestry options or equipment rules, and changes no creature. Existing spell reviews remain available beside the ability proposals. Net, parry variants, the proposed falling rule and possible class/subclass changes remain undecided.
+
+## 2026-12-05 - Hex spells and dependency review
+
+- data/draft-spells/hex-magic.yaml: added a provisional spell_review beside each of the 31 hexes, with tradition, level, complete proposed spell rules, slot/cantrip scaling, conversion notes and decision questions. Every original hex field, value, cost, cooldown and upgrade remains unchanged.
+- The build places these proposals only in Pending spell reviews. Original active hexes and character behavior remain available while decisions are pending; no spell is approved or promoted.
+- The shared review page also derives 97 current dependency reviews from 34 source entries: 89 class/subclass abilities or granting progression records, 3 ancestry options, 3 NPC abilities, Hex casting, and the shared casting/feat-upgrade rule. Original entries show ★ links to their reviews; review entries link back. All 116 backgrounds were checked; none currently use hexes.
+- Ordinary curse spells and unrelated names/examples are excluded. See docs/hex-spell-review.md for coverage and authoring, and ai_data_design_points_of_interest.md for retained source ambiguities.
+
+## 2026-12-05 - Readable Fighter Fighting skills block
+
+- data/classes/fighter/base.yaml: replaced the escaped, double-quoted Fighting skills body with a literal multiline YAML block (`|-`). Original wording, line breaks, tree indentation, upgrades and automation are preserved; trailing spaces were removed. Verified parsed rule equality apart from trailing spaces and unchanged character metadata. This is an authoring-format change only.
+
+## 2026-12-05 - Readable multiline text across class YAML
+
+- Checked all 90 class YAML files and converted 12 escaped, quoted multiline bodies in 10 files to literal YAML blocks: Bard, Wizard, Seer, Adversary, Ki channeler, Devotee, Sorcerer, Ascended sorcerer, Evoker and Huntsman. Other source fields and comments retain their existing format.
+- Preserved wording, numeric rules, line breaks, leading indentation, skill-tree view declarations, skill identities and prerequisite branches. Removed only trailing prose spaces. Verified unchanged parsed rules, complete compiled catalog and all character metadata apart from trailing spaces, including each converted body's generated skill hierarchy.

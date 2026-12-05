@@ -45,6 +45,25 @@
       if (paragraph.trim()) host.append(el("p", "geomancy-copy", paragraph));
     }
   }
+  function sourceFlags(entry, target, {el, link}) {
+    if (!entry.hex_review_links?.length) return;
+    const note = el("aside", "hex-review-flags");
+    note.setAttribute("aria-label", "Hex review flags");
+    note.append(el("strong", "", "★ Hex review"),
+      el("p", "", "These rules use the hex system and are awaiting review. Their current rules remain available below."));
+    const list = el("ul", "rule-list");
+    for (const reference of entry.hex_review_links) {
+      const row = el("li");
+      row.append(link("★ " + reference.feature, {section: reference.section, entry: reference.entry, group: reference.group}, "text-link"));
+      list.append(row);
+    }
+    if (entry.hex_review_links.length > 3) {
+      const fold = el("details", "hex-review-links");
+      fold.append(el("summary", "", entry.hex_review_links.length + " affected abilities"), list);
+      note.append(fold);
+    } else note.append(list);
+    target.append(note);
+  }
   function disclosure(label, className, el) {
     const block = el("details", "geomancy-disclosure " + className);
     block.append(el("summary", "", label));
@@ -177,6 +196,14 @@
     else if (status(entry) === "unreviewed") decision.append(el("p", "geomancy-copy", "No author review has been recorded for this spell yet."));
     if (status(entry) === "source-missing" && data.draft_note) appendCopy(decision, data.draft_note, el);
     wrap.append(decision);
+    if (data.review_origin) {
+      const source = data.review_origin;
+      const note = el("aside", "hex-review-origin");
+      note.append(el("strong", "", data.review_kind === "hex-dependency" ? "★ Hex-dependent ability" : "Original hex"),
+        el("p", "", source.feature + " · " + source.source),
+        link("Open original · " + source.entry, {section: source.section, entry: source.entry, group: source.group}, "text-link"));
+      wrap.append(note);
+    }
 
     const builder = builderSection(data.review_builder, {el, renderBuilder});
     if (builder) wrap.append(builder);
@@ -235,7 +262,12 @@
       }
       wrap.append(related);
     }
-    const [original, body] = disclosure("Original source spell · " + levelText(data.level ?? data.lvl ?? "?"), "geomancy-source", el);
+    const dependency = data.review_kind === "hex-dependency";
+    const sourceLabel = dependency ? "Original ability · " + data.review_origin.feature
+      : data.review_kind === "hex-conversion" ? "Original " + data.hex_tier + " hex · full rules and upgrades"
+      : "Original source spell · " + levelText(data.level ?? data.lvl ?? "?");
+    const [original, body] = disclosure(sourceLabel, "geomancy-source", el);
+    original.open = dependency;
     const originalDetails = Object.fromEntries(Object.entries(data).filter(([key]) => key !== "review" && !key.startsWith("review_")));
     renderOriginal({...entry, details: originalDetails}, body);
     wrap.append(original);
@@ -258,16 +290,18 @@
       const meta = el("span", "geomancy-entry-meta");
       if (isReview(entry)) meta.append(badge(entry, el));
       meta.append(el("span", "result-meta", isAbility(entry) ? abilityLabel(entry)
-        : draftLabel(entry) || "Source " + levelText(entry.details?.level ?? entry.details?.lvl ?? "?")));
+        : draftLabel(entry) || (entry.details?.review_kind === "hex-dependency"
+        ? "★ " + entry.details.review_origin.entry : "Source " + levelText(entry.details?.level ?? entry.details?.lvl ?? "?"))));
       summary.append(names, meta);
       const body = el("div", "comparison-body");
-      body.append(link(isAbility(entry) ? "Open proposal page" : "Open spell page", entryRoute(section, entry), "comparison-open text-link"));
+      body.append(link(isAbility(entry) ? "Open proposal page" : entry.details?.review_kind === "hex-dependency"
+        ? "Open ability review" : "Open spell page", entryRoute(section, entry), "comparison-open text-link"));
       renderDetails(entry, body);
       block.append(summary, body);
       list.append(block);
     }
     return list;
   }
-  globalThis.GeomancyReview = Object.freeze({statuses, classes, status, title, isReview, conversion, isAbility, kind, selectedKind, abilityLabel,
+  globalThis.GeomancyReview = Object.freeze({statuses, classes, status, title, isReview, conversion, sourceFlags, isAbility, kind, selectedKind, abilityLabel,
     selectedStatus, matches, counts, badge, draftLabel, renderEntry, expandableList});
 })();

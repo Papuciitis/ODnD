@@ -310,3 +310,12 @@ Ratborn armed loadouts use the p50 base plus p52 overrides: all INT 8; melee rep
 ## 2026-12-05 - Dwarf builder: Cleanse save header
 
 The current Cleanse spell names a Constitution save in its header, while its effect describes condition removal and unblockable fire damage without a save resolution. The Brew priest card retains the printed damage cost and condition list, notes the missing resolution, and does not invent a failed/successful-save outcome. The source spell remains unchanged.
+
+## 2026-12-05 - Hex conversion proposals awaiting author decisions
+
+- All 31 original hexes remain unchanged. The new spell_review fields propose replacements only; their classifications, slots, concentration, revised limits and scaling need approval before promotion.
+- Hex of paralysis retains the impossible source cooldown 1d12 >101. Decoy hex, Rune of Savat and Ward hex retain Pending author ruling casting lines. The proposed casting times are explicit draft choices.
+- Hex of doom says both 1 minute and 1 hour and lists a surface tile despite affecting a creature. Hex of Syndr has a 15-foot cone header and 10-foot effect. Rune of Njorn lists a 5-foot tile but describes a 10-foot square; several runes print instantaneous duration despite ongoing effects. These conflicts remain in the originals and are called out in the reviews.
+- Rune of dispelling's movement upgrade contradicts its stationary base rule. Rune of Yjs does not specify which rolls receive its +1 bonus. Shielding rune's upgrade calls the Block bonus a strength bonus. Sanguine blade's retroactive critical strike needs damage/Block timing.
+- Decoy has no base HP or defined independent actions, equipment, spellcasting resources or shared-resource budget. Savat lacks a power-dice lifetime, clear expenditure timing and units for modifying duration/range/area. The drafts label their proposed limits rather than treating them as source facts.
+- Lifesight's permanent HP and permanent darkvision purchases, Warping circle's blanket upgrade aura, refresh/free-casting upgrades, combined-spell damage, and all hex-dependent grants/sacrifices need decisions during retirement. No active feature was deleted, rewritten or given replacement spells in this pass.

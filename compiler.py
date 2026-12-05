@@ -343,6 +343,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
     validate_monster_themes(sections)
     sections["classes"]["entries"].sort(key=lambda entry: entry["group"] != "Base class")
     apply_geomancy_review([], None, sections)
+    from hex_review import apply_hex_review
+    apply_hex_review(sections)
     apply_monster_reference_names(sections)
     resolve_summon_references(sections)
     from rule_identities import current_references
