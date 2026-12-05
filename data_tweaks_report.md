@@ -560,3 +560,7 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 - The build places these proposals only in Pending spell reviews. Original active hexes and character behavior remain available while decisions are pending; no spell is approved or promoted.
 - The shared review page also derives 97 current dependency reviews from 34 source entries: 89 class/subclass abilities or granting progression records, 3 ancestry options, 3 NPC abilities, Hex casting, and the shared casting/feat-upgrade rule. Original entries show ★ links to their reviews; review entries link back. All 116 backgrounds were checked; none currently use hexes.
 - Ordinary curse spells and unrelated names/examples are excluded. See docs/hex-spell-review.md for coverage and authoring, and ai_data_design_points_of_interest.md for retained source ambiguities.
+
+## 2026-12-05 - Readable Fighter Fighting skills block
+
+- data/classes/fighter/base.yaml: replaced the escaped, double-quoted Fighting skills body with a literal multiline YAML block (`|-`). Original wording, line breaks, tree indentation, upgrades and automation are preserved; trailing spaces were removed. Verified parsed rule equality apart from trailing spaces and unchanged character metadata. This is an authoring-format change only.
