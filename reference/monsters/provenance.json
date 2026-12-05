@@ -38806,6 +38806,1590 @@
         "license": "CC-BY-4.0",
         "inheritance_status": "Standard Troll selected as the external donor for the Ionus variant instructions. Ionus page 72 does not itself name the SRD or reproduce these base values. This donor selection is explicit research provenance, not a claim that the variant page prints them."
       }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 46 / Skaven Assassin",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 46 / Skaven Assassin",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 46,
+          "creature": "Skaven Assassin"
+        }
+      ],
+      "original_name": "Skaven Assassin",
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 18,
+        "armor": "leather armour",
+        "hp": 110,
+        "hp_dice": "17d8 + 34",
+        "speed": "40 ft.",
+        "scores": [
+          12,
+          24,
+          14,
+          13,
+          15,
+          11
+        ],
+        "printed_ability_modifiers": [
+          1,
+          7,
+          2,
+          1,
+          2,
+          0
+        ],
+        "proficiency_bonus": null,
+        "cr": "11",
+        "xp": 7200,
+        "saves": {
+          "dex": 11
+        },
+        "skills": {
+          "stealth": 11,
+          "acrobatics": 11
+        },
+        "senses": "darkvision 90 ft.; passive Perception 12",
+        "languages": "Queekish",
+        "name": "Skaven Assassin",
+        "ability_and_action_facts": {
+          "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+          "Sneak Attack": "Once per turn, add 21 (6d6) damage to one creature hit by an attack made with advantage. The printed trait has no independent adjacent-ally, finesse-weapon, or own-turn-only clause.",
+          "Strike From The Shadows": "Advantage on all attack rolls during the first round of combat. It does not require the target to be surprised and does not print an automatic critical-hit benefit.",
+          "Warpstone Venom": "Once per day, changes the effects of a failed Weeping Blade Constitution save to 18 (4d8) poison damage plus 9 (2d8) necrotic damage and paralysis until the end of the affected creature's next turn. No repeat/recovery saving throw is printed.",
+          "Multiattack": "Two weapon attacks; the source does not restrict these to melee attacks.",
+          "Throwing Star": {
+            "kind": "ranged weapon attack",
+            "attack_bonus": 11,
+            "range_ft": [
+              40,
+              120
+            ],
+            "targets": 1,
+            "damage": [
+              {
+                "average": 9,
+                "dice": "1d4 + 7",
+                "type": "piercing"
+              },
+              {
+                "average": 5,
+                "dice": "1d8",
+                "type": "poison"
+              }
+            ]
+          },
+          "Weeping Blade": {
+            "kind": "melee weapon attack",
+            "attack_bonus": 11,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "average": 11,
+                "dice": "1d8 + 7",
+                "type": "piercing"
+              }
+            ],
+            "attached_save": {
+              "dc": 16,
+              "ability": "Constitution",
+              "failure": "18 (4d8) poison damage and Poisoned until end of target's next turn",
+              "success": "half poison damage; no Poisoned"
+            },
+            "magical_weapon_attacks": true
+          },
+          "Smokebomb": "Action: drops smoke at its feet; 15-ft.-radius air becomes heavily obscured. It does not provoke opportunity attacks during the turn it uses this action. No duration, limited uses, recharge, special smoke vision, or automatic hiding is printed."
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "12",
+          "dex": "24",
+          "con": "14",
+          "int": "13",
+          "wis": "15",
+          "cha": "11"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Source Sneak Attack remains once per turn and advantage-dependent, despite different current Rogue timing. Missing bonus damage type uses the delivering weapon’s primary type; non-damaging nets are excluded. Deep Venom is chosen only after a failed blade save, matching the printed failure trigger, and replaces rather than stacks the normal failure. Fixed source paralysis remains current Paralyzed without an impossible retry.",
+        "Smoke has no printed duration, dispersal or ammunition limit. Complete it as an action-created fixed cloud lasting 1 minute, dispersed by strong wind; no invented daily charge cap. Its printed opportunity-attack exemption ends with the activation turn. Opening advantage is the first round of the encounter, not each new arrival."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Night Runner",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Night Runner",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 47,
+          "creature": "Night Runner"
+        }
+      ],
+      "original_name": "Night Runner",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "armor": "leather armour",
+        "hp": 22,
+        "hp_dice": "5d6 + 5",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          18,
+          12,
+          11,
+          13,
+          8
+        ],
+        "printed_ability_modifiers": [
+          0,
+          4,
+          1,
+          0,
+          1,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "1",
+        "xp": 200,
+        "saves": {
+          "dex": 6
+        },
+        "skills": {
+          "stealth": 6,
+          "acrobatics": 6
+        },
+        "senses": "darkvision 90 ft.; passive Perception 11",
+        "languages": "Queekish",
+        "name": "Night Runner",
+        "ability_and_action_facts": {
+          "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+          "Pack Tactics": "Advantage on an attack against a creature if at least one scout ally is within 5 ft. of that creature and the ally is not incapacitated.",
+          "Sneak Attack": "Once per turn, add 7 (2d6) damage to one creature hit by an attack made with advantage. No independent ally-adjacency, finesse-weapon, or own-turn-only clause is printed.",
+          "Dagger": {
+            "kind": "melee weapon attack",
+            "attack_bonus": 6,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "average": 6,
+                "dice": "1d4 + 4",
+                "type": "slashing"
+              }
+            ],
+            "bonus_action_alternative": true
+          },
+          "Action economy": "Dagger may be used as an action and also as a bonus action. No Multiattack or extra bonus action is printed. No ranged dagger/slings attack is printed in the statblock."
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "11",
+          "dex": "18",
+          "con": "12",
+          "int": "11",
+          "wis": "13",
+          "cha": "8"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed once-per-turn Sneak Attack cap and actual-advantage requirement. Bonus-action attacks share that cap. Pack Tactics grants advantage only with a qualifying ally. The Night Scout has no printed sling attack; lore does not create one."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Gutter Runner",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Gutter Runner",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 47,
+          "creature": "Gutter Runner"
+        }
+      ],
+      "original_name": "Gutter Runner",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 16,
+        "armor": "leather armour",
+        "hp": 31,
+        "hp_dice": "7d6 + 7",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          20,
+          12,
+          11,
+          13,
+          9
+        ],
+        "printed_ability_modifiers": [
+          0,
+          5,
+          1,
+          0,
+          1,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "2",
+        "xp": 450,
+        "saves": {
+          "dex": 7
+        },
+        "skills": {
+          "stealth": 9,
+          "acrobatics": 9
+        },
+        "senses": "darkvision 90 ft.; passive Perception 11",
+        "languages": "Queekish",
+        "name": "Gutter Runner",
+        "ability_and_action_facts": {
+          "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+          "Pack Tactics": "Advantage on an attack against a creature if at least one infiltrator ally is within 5 ft. of that creature and the ally is not incapacitated.",
+          "Sneak Attack": "Once per turn, add 14 (4d6) damage to one creature hit by an attack made with advantage. No independent ally-adjacency, finesse-weapon, or own-turn-only clause is printed.",
+          "Clawblade": {
+            "kind": "melee weapon attack",
+            "attack_bonus": 7,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "average": 8,
+                "dice": "1d6 + 5",
+                "type": "slashing"
+              }
+            ],
+            "bonus_action_alternative": true
+          },
+          "Snare-net": {
+            "action_cost": "bonus action",
+            "kind": "melee attack roll",
+            "attack_bonus": null,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": null,
+            "on_hit": "Restrained",
+            "escape_dc": 14
+          },
+          "Action economy": "Clawblade can use an action and also a bonus action; Snare-net also uses the bonus action. No Multiattack or extra bonus action is printed."
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "11",
+          "dex": "20",
+          "con": "12",
+          "int": "11",
+          "wis": "13",
+          "cha": "9"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/monsters/elves.yaml / Mire Elf Netguard / Net"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed once-per-turn Sneak Attack cap and actual-advantage requirement. Bonus-action attacks share that cap. Pack Tactics grants advantage only with a qualifying ally. The Night Scout has no printed sling attack; lore does not create one.",
+        "Snare-Net’s omitted attack bonus uses DEX +5 and PB +2. Source escape DC14 remains; current Snared replaces legacy Restrained. Large-or-smaller capacity, 1-minute endpoint and AC10/5HP slashing destruction use the current Mire Elf Netguard Net donor. Choice of STR/DEX escape, one-net loadout and move-action retrieval are explicit bounded completions. A non-damaging net delivers no Sneak Attack."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 48 / Jezzail Sharpshooter",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 48 / Jezzail Sharpshooter",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 48,
+          "creature": "Jezzail Sharpshooter"
+        }
+      ],
+      "original_name": "Jezzail Sharpshooter",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 14,
+        "armor": "leather armour",
+        "hp": 22,
+        "hp_dice": "5d6 + 5",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          16,
+          12,
+          10,
+          12,
+          7
+        ],
+        "printed_ability_modifiers": [
+          0,
+          3,
+          1,
+          0,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "1",
+        "xp": 200,
+        "saves": {
+          "dex": 5
+        },
+        "skills": {},
+        "senses": "darkvision 90 ft.; passive Perception 11",
+        "languages": "-",
+        "name": "Jezzail Sharpshooter",
+        "ability_and_action_facts": {
+          "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+          "Shield Stand": "Bonus action deploys a stand at the sharpshooter's current position. While deployed it grants the sharpshooter half cover and +3 to hit with ranged weapon attacks, and sets its speed to 0 ft. Another bonus action folds the stand. No deployment use limit is printed.",
+          "Dagger": {
+            "kind": "melee weapon attack",
+            "attack_bonus": 5,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "average": 5,
+                "dice": "1d4 + 3",
+                "type": "slashing"
+              }
+            ]
+          },
+          "Jezzail": {
+            "kind": "ranged weapon attack",
+            "attack_bonus": 5,
+            "range_ft": [
+              300,
+              900
+            ],
+            "targets": 1,
+            "damage": [
+              {
+                "average": 9,
+                "dice": "1d12 + 3",
+                "type": "piercing"
+              },
+              {
+                "average": 7,
+                "dice": "2d6",
+                "type": "necrotic"
+              }
+            ],
+            "magical_weapon_attacks": true
+          },
+          "Action economy": "No Multiattack, crew action, loading action, reload procedure, or bonus-action Dagger is printed in the statblock."
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "11",
+          "dex": "16",
+          "con": "12",
+          "int": "10",
+          "wis": "12",
+          "cha": "7"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The printed language dash remains; no Ratfolk cant or two-person Weapons Crew trait is imported from lore. Longrifle retains fixed range, damage and magical status; its stand supplies +3 to hit, increasing ordinary Block DC by3. The missing half-cover numbers use an explicit local +2 AC/DEX-save completion. Facing, recovery and relocation are bounded completions; stand cover requires a threat it actually intercepts."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 49 / Poison Wind Globadier",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 49 / Poison Wind Globadier",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 49,
+          "creature": "Poison Wind Globadier"
+        }
+      ],
+      "original_name": "Poison Wind Globadier",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "armor": "chain shirt",
+        "hp": 33,
+        "hp_dice": "6d6 + 12",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          15,
+          15,
+          11,
+          13,
+          9
+        ],
+        "printed_ability_modifiers": [
+          0,
+          2,
+          2,
+          0,
+          1,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "2",
+        "xp": 450,
+        "saves": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": "darkvision 90 ft.; passive Perception 11",
+        "languages": "-",
+        "name": "Poison Wind Globadier",
+        "ability_and_action_facts": {
+          "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+          "Gas Mask": "Immune to gas-based attacks. No separate blanket poison-damage or Poisoned-condition immunity is printed.",
+          "Pack Tactics": "Advantage on an attack against a creature if at least one grenadier ally is within 5 ft. of that creature and the ally is not incapacitated.",
+          "Multiattack": "Two melee weapon attacks. It cannot replace either with the save-only Poisoned Wind Globe under the printed wording.",
+          "Shortsword": {
+            "kind": "melee weapon attack",
+            "attack_bonus": 4,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "average": 5,
+                "dice": "1d6 + 2",
+                "type": "slashing"
+              }
+            ]
+          },
+          "Poisoned Wind Globe": {
+            "action_cost": "action",
+            "point_range_ft": 60,
+            "radius_ft": 10,
+            "targets": "all creatures in radius",
+            "save": {
+              "ability": "Constitution",
+              "dc": 16,
+              "failure": "18 (4d8) poison damage",
+              "success": "half damage"
+            },
+            "attack_roll": false,
+            "printed_condition": null,
+            "printed_lingering_duration": null,
+            "printed_use_limit": null
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "11",
+          "dex": "15",
+          "con": "15",
+          "int": "11",
+          "wis": "13",
+          "cha": "9"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The globe is a save-only action, not an attack roll: Pack Tactics does not improve it. Gas Mask protects from gas-based attacks, not all poison or Poisoned. No lingering cloud, condition, invented ammo limit or recharge is added. Preserve the printed slashing Shortsword."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 53 / Stormvermin",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 53 / Stormvermin",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 53,
+          "creature": "Stormvermin"
+        }
+      ],
+      "original_name": "Stormvermin",
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 17,
+        "armor": "splint armour",
+        "hp": 45,
+        "hp_dice": "7d8 + 14",
+        "speed": "40 ft.",
+        "scores": [
+          16,
+          16,
+          14,
+          11,
+          14,
+          8
+        ],
+        "printed_ability_modifiers": [
+          3,
+          3,
+          2,
+          0,
+          2,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "2",
+        "xp": 450,
+        "saves": {
+          "dex": 5
+        },
+        "skills": {},
+        "senses": "darkvision 90 ft.; passive Perception 12",
+        "languages": "Queekish",
+        "name": "Stormvermin",
+        "ability_and_action_facts": {
+          "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+          "Pack Tactics": "Advantage on an attack against a creature if at least one infantry ally is within 5 ft. of that creature and the ally is not incapacitated.",
+          "Martial Advantage": "Once per turn, add 7 (2d6) damage to a creature hit with a weapon attack if that target is within 5 ft. of an infantry ally that is not incapacitated. No advantage requirement is printed for this separate trait.",
+          "Multiattack": "Two melee weapon attacks.",
+          "Glaive": {
+            "kind": "melee weapon attack",
+            "attack_bonus": 5,
+            "reach_ft": 10,
+            "targets": 1,
+            "damage": [
+              {
+                "average": 8,
+                "dice": "1d10 + 3",
+                "type": "slashing"
+              }
+            ]
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "16",
+          "dex": "16",
+          "con": "14",
+          "int": "11",
+          "wis": "14",
+          "cha": "8"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed +5 attack bonus, 10-ft. reach and separate once-per-turn Martial Advantage. Splint armor uses only current Block/training; fixed AC17 is not changed to the current equipment’s AC18 and its reduction is not imported."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 59 / Skaven Warlord",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 59 / Skaven Warlord",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 59,
+          "creature": "Skaven Warlord"
+        }
+      ],
+      "original_name": "Skaven Warlord",
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 19,
+        "armor": "splint armour, shield",
+        "hp": 161,
+        "hp_dice": "17d10 + 68",
+        "speed": "40 ft.",
+        "scores": [
+          18,
+          21,
+          18,
+          19,
+          18,
+          16
+        ],
+        "printed_ability_modifiers": [
+          4,
+          5,
+          4,
+          4,
+          4,
+          3
+        ],
+        "proficiency_bonus": null,
+        "cr": "13",
+        "xp": 10000,
+        "saves": {
+          "dex": 9,
+          "wis": 8
+        },
+        "skills": {
+          "deception": 8,
+          "insight": 8,
+          "perception": 8
+        },
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 14
+        },
+        "languages": "Queekish",
+        "name": "Skaven Warlord",
+        "ability_and_action_facts": {
+          "Keen Nose": {
+            "check": "Wisdom (Perception)",
+            "advantage": true,
+            "limitation": "checks relying on smell"
+          },
+          "Riposte": {
+            "trigger": "a creature misses the warlord with a melee attack",
+            "cost": "reaction",
+            "effect": "one melee weapon attack against that creature"
+          },
+          "Verminous Valour": {
+            "radius_ft": 90,
+            "targets": "the warlord and all skaven in range",
+            "effect": "advantage on saving throws against being frightened",
+            "allies_only": false,
+            "hearing_required": false
+          },
+          "Multiattack": {
+            "attacks": 3,
+            "restriction": "melee weapon attacks only"
+          },
+          "actions": [
+            {
+              "name": "Tail",
+              "kind": "melee weapon attack",
+              "attack_bonus": 9,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 7,
+                  "dice": "1d4 + 5",
+                  "type": "slashing"
+                },
+                {
+                  "printed_average": 7,
+                  "dice": "2d6",
+                  "type": "poison"
+                }
+              ],
+              "rider": {
+                "trigger": "hit",
+                "save_ability": "Constitution",
+                "save_dc": 14,
+                "failure": "poisoned",
+                "duration": "until end of the hit creature's next turn"
+              }
+            },
+            {
+              "name": "Warplock Pistol",
+              "kind": "ranged weapon attack",
+              "attack_bonus": 10,
+              "range_ft": [
+                40,
+                80
+              ],
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 5,
+                  "dice": "1d10",
+                  "type": "piercing"
+                }
+              ],
+              "magical": true
+            },
+            {
+              "name": "Warpstone Shortglaive",
+              "kind": "melee weapon attack",
+              "attack_bonus": 10,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 11,
+                  "dice": "1d10 + 6",
+                  "type": "slashing"
+                },
+                {
+                  "printed_average": 7,
+                  "dice": "2d6",
+                  "type": "necrotic"
+                }
+              ],
+              "magical": true
+            }
+          ],
+          "legendary_actions": {
+            "budget": 3,
+            "timing": "end of another creature's turn",
+            "one_option_per_trigger": true,
+            "recovery": "start of warlord's turn",
+            "options": [
+              {
+                "name": "Command",
+                "target": "one allied skaven able to hear the command",
+                "range_ft": 120,
+                "effect": "may make a single attack",
+                "printed_legendary_cost": null,
+                "printed_target_reaction_cost": null,
+                "printed_repeat_limit": null
+              },
+              {
+                "name": "Tail Attack",
+                "effect": "one Tail attack",
+                "printed_legendary_cost": null,
+                "printed_repeat_limit": null
+              },
+              {
+                "name": "Pistol Attack",
+                "effect": "one Warplock Pistol attack",
+                "printed_legendary_cost": null,
+                "printed_repeat_limit": "once per round"
+              }
+            ]
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "18",
+          "dex": "21",
+          "con": "18",
+          "int": "19",
+          "wis": "18",
+          "cha": "16"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "CR13 derives current PB+5, but source DEX+9/WIS+8, skills+8, Tail+9, weapon+10, passive14 and HP161(17d10+68) remain unchanged. Current PB only informs completed Block/training rules, not recalculated source attacks/saves/skills.",
+        "Source fear aura includes all skaven, not allies only. Convert its scope to ratfolk humanoids, including enemies, and its condition to all three current fear stages. No hearing requirement or fear immunity is added.",
+        "Unannotated legendary costs are completed as1 each. Command requires the recipient’s reaction to bound repeated off-turn attacks and permits one attack-roll attack, not Multiattack, Spellcasting or save-only crew blasts. Self-command and command chains are excluded. The printed pistol once-per-round limit is anchored between starts of the warlord’s turns.",
+        "The source provides shield, shortglaive and pistol without hand/swap rules. Complete the shortglaive as a compact one-handed NPC weapon and include weapon exchange in its attacks. This preserves the printed attack choices without granting extra hands, an extra attack or player equipment."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Clanrat",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Clanrat",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 60,
+          "creature": "Clanrat"
+        }
+      ],
+      "original_name": "Clanrat",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "armor": "leather armour, shield",
+        "hp": 18,
+        "hp_dice": "4d6 + 4",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          15,
+          12,
+          9,
+          11,
+          6
+        ],
+        "printed_ability_modifiers": [
+          0,
+          2,
+          1,
+          -1,
+          0,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/2",
+        "xp": 100,
+        "saves": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 10
+        },
+        "languages": "Queekish",
+        "name": "Clanrat",
+        "ability_and_action_facts": {
+          "Keen Nose": {
+            "check": "Wisdom (Perception)",
+            "advantage": true,
+            "limitation": "checks relying on smell"
+          },
+          "Pack Tactics": {
+            "effect": "advantage on attack roll",
+            "trigger": "at least one ally within 5 feet of the target and that ally is not incapacitated"
+          },
+          "Multiattack": {
+            "attacks": 2,
+            "restriction": "melee weapon attacks"
+          },
+          "actions": [
+            {
+              "name": "Shortsword",
+              "kind": "melee weapon attack",
+              "attack_bonus": 4,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 5,
+                  "dice": "1d6 + 2",
+                  "type": "slashing"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "11",
+          "dex": "15",
+          "con": "12",
+          "int": "9",
+          "wis": "11",
+          "cha": "6"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed slashing weapon damage and two-attack routine. The source shield is declared a current Kite-shield Block donor; the laborer’s natural armor grants no equipment training. No additional ancestry, class or morale features are inferred from lore."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Skavenslave",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Skavenslave",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 60,
+          "creature": "Skavenslave"
+        }
+      ],
+      "original_name": "Skavenslave",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 12,
+        "armor": "natural armour",
+        "hp": 10,
+        "hp_dice": "3d6",
+        "speed": "40 ft.",
+        "scores": [
+          9,
+          14,
+          10,
+          7,
+          10,
+          5
+        ],
+        "printed_ability_modifiers": [
+          -1,
+          2,
+          0,
+          -2,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/4",
+        "xp": 50,
+        "saves": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 10
+        },
+        "languages": "Queekish",
+        "name": "Skavenslave",
+        "ability_and_action_facts": {
+          "Keen Nose": {
+            "check": "Wisdom (Perception)",
+            "advantage": true,
+            "limitation": "checks relying on smell"
+          },
+          "Pack Tactics": {
+            "effect": "advantage on attack roll",
+            "trigger": "at least one ally within 5 feet of the target and that ally is not incapacitated"
+          },
+          "Multiattack": {
+            "attacks": 2,
+            "restriction": "melee weapon attacks"
+          },
+          "actions": [
+            {
+              "name": "Dagger",
+              "kind": "melee weapon attack",
+              "attack_bonus": 4,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 4,
+                  "dice": "1d4 + 2",
+                  "type": "slashing"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "9",
+          "dex": "14",
+          "con": "10",
+          "int": "7",
+          "wis": "10",
+          "cha": "5"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed slashing weapon damage and two-attack routine. The source shield is declared a current Kite-shield Block donor; the laborer’s natural armor grants no equipment training. No additional ancestry, class or morale features are inferred from lore."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 61 / Warpfire Thrower Team",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 61 / Warpfire Thrower Team",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 61,
+          "creature": "Warpfire Thrower Team"
+        }
+      ],
+      "original_name": "Warpfire Thrower Team",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 14,
+        "armor": "leather armour",
+        "hp": 45,
+        "hp_dice": "10d6 + 10",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          16,
+          12,
+          9,
+          11,
+          6
+        ],
+        "printed_ability_modifiers": [
+          0,
+          3,
+          1,
+          -1,
+          0,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "4",
+        "xp": 1100,
+        "saves": {
+          "dex": 5
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 10
+        },
+        "languages": "-",
+        "name": "Warpfire Thrower Team",
+        "ability_and_action_facts": {
+          "Keen Nose": {
+            "check": "Wisdom (Perception)",
+            "advantage": true,
+            "limitation": "checks relying on smell"
+          },
+          "Weapons Team": {
+            "members": 2,
+            "roles": [
+              "ammo tank carrier",
+              "firer"
+            ],
+            "footprint_ft": [
+              5,
+              10
+            ],
+            "printed_targeting": "treated as one entity when targeted"
+          },
+          "actions": [
+            {
+              "name": "Dagger",
+              "kind": "melee weapon attack",
+              "attack_bonus": 5,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 5,
+                  "dice": "1d4 + 3",
+                  "type": "slashing"
+                }
+              ]
+            },
+            {
+              "name": "Warpfire Thrower",
+              "kind": "save-only area",
+              "area": {
+                "shape": "cone",
+                "length_ft": 45
+              },
+              "save_ability": "Dexterity",
+              "save_dc": 16,
+              "damage": [
+                {
+                  "printed_average": 21,
+                  "dice": "6d6",
+                  "type": "fire"
+                },
+                {
+                  "printed_average": 9,
+                  "dice": "2d8",
+                  "type": "necrotic"
+                }
+              ],
+              "success": "half of each damage component",
+              "magical": true,
+              "printed_recharge": null
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "11",
+          "dex": "16",
+          "con": "12",
+          "int": "9",
+          "wis": "11",
+          "cha": "6"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The source treats the two-person Weapons Team as one targeted entity in a5x10-ft. space. Complete this as one shared turn, HP, Block, reaction, conditions and one save/damage resolution per area, with an explicit footprint origin and no free split into extra actors. Formal size remains Small. No second loader/gunner turn, two Dagger attacks, automatic half-HP member loss, ammo/reload cycle or extra Multiattack is added."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Ratling Gun Team",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Ratling Gun Team",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 62,
+          "creature": "Ratling Gun Team"
+        }
+      ],
+      "original_name": "Ratling Gun Team",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 14,
+        "armor": "leather armour",
+        "hp": 45,
+        "hp_dice": "10d6 + 10",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          16,
+          12,
+          9,
+          11,
+          6
+        ],
+        "printed_ability_modifiers": [
+          0,
+          3,
+          1,
+          -1,
+          0,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "4",
+        "xp": 1100,
+        "saves": {
+          "dex": 5
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 10
+        },
+        "languages": "-",
+        "name": "Ratling Gun Team",
+        "ability_and_action_facts": {
+          "Keen Nose": {
+            "check": "Wisdom (Perception)",
+            "advantage": true,
+            "limitation": "checks relying on smell"
+          },
+          "Weapons Team": {
+            "members": 2,
+            "roles": [
+              "ammo cranker",
+              "firer"
+            ],
+            "footprint_ft": [
+              5,
+              10
+            ],
+            "printed_targeting": "treated as one entity when targeted"
+          },
+          "actions": [
+            {
+              "name": "Dagger",
+              "kind": "melee weapon attack",
+              "attack_bonus": 5,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 5,
+                  "dice": "1d4 + 3",
+                  "type": "piercing"
+                }
+              ]
+            },
+            {
+              "name": "Ratling Gun",
+              "kind": "save-only area",
+              "area": {
+                "shape": "line",
+                "length_ft": 90,
+                "width_ft": null
+              },
+              "save_ability": "Dexterity",
+              "save_dc": 16,
+              "damage": [
+                {
+                  "printed_average": 23,
+                  "dice": "5d8",
+                  "type": "piercing"
+                },
+                {
+                  "printed_average": 7,
+                  "dice": "2d6",
+                  "type": "necrotic"
+                }
+              ],
+              "success": "half of each damage component",
+              "magical": true,
+              "printed_recharge": null
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "11",
+          "dex": "16",
+          "con": "12",
+          "int": "9",
+          "wis": "11",
+          "cha": "6"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml",
+        "data/monsters/ogres.yaml / Ratborn Ogre with Rotary Cannons / Rotary Cannon"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The source treats the two-person Weapons Team as one targeted entity in a5x10-ft. space. Complete this as one shared turn, HP, Block, reaction, conditions and one save/damage resolution per area, with an explicit footprint origin and no free split into extra actors. Formal size remains Small. No second loader/gunner turn, two Dagger attacks, automatic half-HP member loss, ammo/reload cycle or extra Multiattack is added.",
+        "The source omits line width. Use5ft. from the already converted Ratborn Ogre with Rotary Cannons donor. Printed23(5d8) is retained, not arithmetically corrected."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Poison Wind Mortar Team",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Poison Wind Mortar Team",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 62,
+          "creature": "Poison Wind Mortar Team"
+        }
+      ],
+      "original_name": "Poison Wind Mortar Team",
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "armor": "chain shirt",
+        "hp": 65,
+        "hp_dice": "10d6 + 30",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          15,
+          16,
+          11,
+          13,
+          8
+        ],
+        "printed_ability_modifiers": [
+          0,
+          2,
+          3,
+          0,
+          1,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "4",
+        "xp": 1100,
+        "saves": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 11
+        },
+        "languages": "-",
+        "name": "Poison Wind Mortar Team",
+        "ability_and_action_facts": {
+          "Keen Nose": {
+            "check": "Wisdom (Perception)",
+            "advantage": true,
+            "limitation": "checks relying on smell"
+          },
+          "Gas Mask": {
+            "effect": "immune to gas-based attacks"
+          },
+          "Weapons Team": {
+            "members": 2,
+            "roles": [
+              "loader",
+              "firer"
+            ],
+            "footprint_ft": [
+              5,
+              10
+            ],
+            "printed_targeting": "treated as one entity when targeted"
+          },
+          "actions": [
+            {
+              "name": "Dagger",
+              "kind": "melee weapon attack",
+              "attack_bonus": 5,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 5,
+                  "dice": "1d4 + 3",
+                  "type": "piercing"
+                }
+              ]
+            },
+            {
+              "name": "Poison Wind Mortar",
+              "kind": "save-only area",
+              "range_ft": 200,
+              "target": "point in range",
+              "area": {
+                "shape": "radius around target point",
+                "radius_ft": 20
+              },
+              "save_ability": "Constitution",
+              "save_dc": 16,
+              "damage": [
+                {
+                  "printed_average": 27,
+                  "dice": "6d8",
+                  "type": "poison"
+                }
+              ],
+              "success": "half damage",
+              "printed_recharge": null,
+              "magical_status": "not stated"
+            }
+          ],
+          "indirect_fire_lore": {
+            "page": 61,
+            "lore_claim": "can fire indirectly using directions from another skaven",
+            "statblock_mechanical_trait": false
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "11",
+          "dex": "15",
+          "con": "16",
+          "int": "11",
+          "wis": "13",
+          "cha": "8"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-05-ratfolk",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-05-ratfolk",
+        "label": "Ratfolk warbands and weapon crews",
+        "order": 8
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml"
+      ],
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The source treats the two-person Weapons Team as one targeted entity in a5x10-ft. space. Complete this as one shared turn, HP, Block, reaction, conditions and one save/damage resolution per area, with an explicit footprint origin and no free split into extra actors. Formal size remains Small. No second loader/gunner turn, two Dagger attacks, automatic half-HP member loss, ammo/reload cycle or extra Multiattack is added.",
+        "Printed Dagger+5 and1d4+3 remain despite DEX+2. Gas Mask has its narrow gas scope. Indirect fire appears only in lore, so no numerical accuracy, visibility or cover bypass is invented."
+      ]
     }
   ]
 }

@@ -89,3 +89,7 @@ The fourth source step adds five plants, five oozes and six spiders. Their sourc
 ## Storm ogres, armed brutes and trolls
 
 The fifth source step adds nine ogre-family profiles and two completed troll variants in a new Trolls family. The [addition guide](creature-source-additions.md#storm-ogres-armed-brutes-and-trolls) records PDF verification, inherited chassis/overrides, the SRD Troll donor and current Block/condition/lair conversions. The existing River Troll in Giants remains separate.
+
+## Ratfolk warbands and weapon crews
+
+The sixth reviewed source step activates the Ratfolk family with twelve complete specialists, infantry, commander and weapon-crew profiles. The [addition guide](creature-source-additions.md#ratfolk-warbands-and-weapon-crews) records source checks, fixed-stat anomalies, shared crew handling and the current Block/condition/command conversions.

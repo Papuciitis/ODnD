@@ -1,8 +1,8 @@
 # Creature source additions
 
-Five incremental source batches add **63 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, and eleven ogres/trolls. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Six incremental source batches add **75 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, and twelve ratfolk. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **460 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 264 ideas and their readiness.
+The current manual has **472 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 252 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 225 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 213 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -184,3 +184,38 @@ Optional clubs use an alternative two-attack routine with explicit equipment han
 Verification for the fifth batch passed 74 targeted Python tests and 80 JavaScript catalog/editor/view checks. The build contains 460 creatures. Exact comparisons preserve all 449 previous canonical profiles, compiled profiles/links and provenance entries. Printed CRs remain source encounter estimates.
 
 The independent review found no Critical, Important or Minor issues after visually checking the source pages and confirming inheritance, source joins, inventory totals and prior-record preservation. Encounter balance and printed arithmetic were not reassessed.
+
+## Ratfolk warbands and weapon crews
+
+The sixth source step adds twelve full statblocks under batch order 8 in the ordinary [Ratfolk](../data/monsters/ratfolk.yaml) family. The [source snapshot](../reference/monsters/source/ratfolk-source-2026-12-05.json) retains visually verified cores, modifiers, functional source facts and omissions. The [batch manifest](../reference/monsters/source/ratfolk-batch-2026-12-05.json) records the current conversions.
+
+| Creature | Original source identity | CR | Source page |
+| --- | --- | ---: | ---: |
+| Ratfolk Assassin | Skaven Assassin | 11 | 46 |
+| Ratfolk Night Scout | Night Runner | 1 | 47 |
+| Ratfolk Infiltrator | Gutter Runner | 2 | 47 |
+| Ratfolk Longrifle Sharpshooter | Jezzail Sharpshooter | 1 | 48 |
+| Ratfolk Poison Grenadier | Poison Wind Globadier | 2 | 49 |
+| Ratfolk Heavy Infantry | Stormvermin | 2 | 53 |
+| Ratfolk Warlord | Skaven Warlord | 13 | 59 |
+| Ratfolk Foot Soldier | Clanrat | 1/2 | 60 |
+| Enslaved Ratfolk Laborer | Skavenslave | 1/4 | 60 |
+| Ratfolk Hellfire Crew | Warpfire Thrower Team | 4 | 61 |
+| Ratfolk Rotary Gun Crew | Ratling Gun Team | 4 | 62 |
+| Ratfolk Poison Mortar Crew | Poison Wind Mortar Team | 4 | 62 |
+
+Source: the supplied Ionus compendium PDF, pages 46–49, 53, and 59–62, rendered and visually checked. All twelve six-score arrays are verified; OCR omitted several mental scores. Printed fixed AC, HP/dice, speed, saves, skills, attack bonuses and damage types remain. The Warlord keeps HP 161 (17d10 + 68), passive Perception 14, skill +8 and printed attacks/saves even though CR 13 derives current PB +5. Mortar Dagger +5 / 1d4 + 3 and Rotary Gun 23 (5d8) likewise remain. Original names and language are evidence; reusable visible roles use Ratfolk cant where a language was actually printed. Printed language dashes remain.
+
+Sneak Attack retains its source once-per-turn cap and requires actual advantage; a class version does not silently replace it. Bonus-action attacks share that cap. Deep Venom upgrades only a failed blade save, replaces the normal failure, and keeps fixed Paralyzed until the victim’s next turn ends, with no recovery save. Smoke has a documented 1-minute fixed cloud and strong-wind dispersal completion, while its opportunity-attack exemption ends with the activation turn. No sling attack is inferred from scout lore.
+
+The Infiltrator’s missing net attack bonus uses DEX + PB. Legacy Restrained becomes current Snared; the existing Mire Elf Netguard supplies Large-or-smaller capacity, 1-minute duration and AC 10 / 5 HP slashing destruction. Escape DC 14 remains, with explicit STR/DEX escape, one-net capacity and retrieval. A non-damaging net delivers no Sneak Attack. Shield Stand retains half cover, speed 0 and ranged +3; its local +2 AC/DEX-save cover values, facing and relocation procedure are explicit completions. It adds no equipment Block.
+
+Actual worn armor supplies disclosed current Block/training donors while fixed source AC/speed remain. Chain shirt and Splint armor suit give 1 armor Block; the source’s unspecified shields use Kite shield for +2 AC and 1 Block. Bonuses are included once, initiative floors are explicit, and no unprinted reduction is imported. The Warlord’s compact shortglaive/pistol exchange is a creature-specific loadout completion that retains its shield.
+
+The Warlord’s source aura aids all ratfolk humanoids in range, including enemies, against all three current fear stages. Legendary costs default to 1 point each; Command uses the recipient’s reaction for one attack-roll attack, with no Multiattack, spellcasting, area-save blast or command chain. Pistol’s printed once-per-round legendary limit is anchored between the starts of its turns; ordinary Pistol remains a separate action. Riposte requires a miss, not a blocked hit.
+
+Each two-person crew is one Small entity with its printed 5×10-foot footprint and one shared HP pool, Block, turn, reaction and condition state. An overlapping area causes one save and one damage application. Crews gain no extra loader turn, second dagger attack, automatic half-HP member loss or free split into two statblocks. The Rotary Gun’s missing width is 5 feet, using the existing ratborn rotary weapon donor. Save-only cones, lines and gas bursts cannot be Blocked; Gas Mask remains limited to gas. No lingering poison condition/cloud or special indirect-fire benefit is inferred from prose.
+
+The queue now contains 252 ideas: 213 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas.
+
+Verification for the sixth batch passed 78 targeted Python tests and 81 JavaScript catalog/editor/view checks. The build contains 472 creatures. Exact comparisons preserve all 460 previous native profiles, compiled profiles/IDs/links, build source records and provenance entries. Independent review found no Critical or Important issues; its stale inventory-summary count finding was corrected. Printed CRs remain source encounter estimates.

@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 63 profiles are added across five incremental batches, and 264 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 75 profiles are added across six incremental batches, and 252 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -1436,11 +1436,13 @@
       "existing_name_matches": [],
       "source_page": "46",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Skaven Assassins are the pinnacle of Clan Eshin warriors,",
       "naming_reason": "Ratfolk elite killer trained in stealth and poison.",
       "rename_reason": "Ratfolk elite killer trained in stealth and poison.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 46 / Skaven Assassin",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Night Runner",
@@ -1461,11 +1463,13 @@
       "existing_name_matches": [],
       "source_page": "47",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Small humanoid (skaven), neutral evil",
       "naming_reason": "Ratfolk reconnaissance fighter that strikes from concealment with blades or a sling.",
       "rename_reason": "Ratfolk reconnaissance fighter that strikes from concealment with blades or a sling.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Night Runner",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Gutter Runner",
@@ -1486,11 +1490,13 @@
       "existing_name_matches": [],
       "source_page": "47",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Small humanoid (skaven), neutral evil",
       "naming_reason": "Advanced Ratfolk scout trained in contortion and covert entry.",
       "rename_reason": "Advanced Ratfolk scout trained in contortion and covert entry.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Gutter Runner",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Jezzail Sharpshooter",
@@ -1511,11 +1517,13 @@
       "existing_name_matches": [],
       "source_page": "48",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "WarplockJezzails are long-barrelled rifles that require a",
       "naming_reason": "Ratfolk sniper with a long rifle and deployable protective shield.",
       "rename_reason": "Ratfolk sniper with a long rifle and deployable protective shield.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 48 / Jezzail Sharpshooter",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Poison Wind Globadier",
@@ -1536,11 +1544,13 @@
       "existing_name_matches": [],
       "source_page": "49",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Small humanoid (skaven), neutral evil",
       "naming_reason": "Ratfolk skirmisher who throws poison gas globes by hand.",
       "rename_reason": "Ratfolk skirmisher who throws poison gas globes by hand.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 49 / Poison Wind Globadier",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Rat Ogre",
@@ -1750,11 +1760,13 @@
       "existing_name_matches": [],
       "source_page": "53",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "The Stormvermin are the fighting elite of the Skaven",
       "naming_reason": "Elite Ratfolk foot soldier in heavy armor.",
       "rename_reason": "Elite Ratfolk foot soldier in heavy armor.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 53 / Stormvermin",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Verminlord Warbringer",
@@ -1871,11 +1883,13 @@
       "existing_name_matches": [],
       "source_page": "59",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Medium humanoid (skaven), neutral evil",
       "naming_reason": "Armored Ratfolk commander who emboldens nearby allies.",
       "rename_reason": "Armored Ratfolk commander who emboldens nearby allies.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 59 / Skaven Warlord",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Clanrat",
@@ -1896,11 +1910,13 @@
       "existing_name_matches": [],
       "source_page": "60",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Small humanoid (skaven), neutral evil",
       "naming_reason": "Rank-and-file Ratfolk soldier with a shortsword, shield, and pack tactics.",
       "rename_reason": "Rank-and-file Ratfolk soldier with a shortsword, shield, and pack tactics.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Clanrat",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Skavenslave",
@@ -1921,11 +1937,13 @@
       "existing_name_matches": [],
       "source_page": "60",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Small humanoid (skaven), neutral evil",
       "naming_reason": "Ratfolk forced into labor who fights with a dagger and relies on pack tactics.",
       "rename_reason": "Ratfolk forced into labor who fights with a dagger and relies on pack tactics.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Skavenslave",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Warpfire Thrower Team",
@@ -1946,11 +1964,13 @@
       "existing_name_matches": [],
       "source_page": "61",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "0",
       "naming_reason": "Paired Ratfolk crew that projects a cone of supernatural flame.",
       "rename_reason": "Paired Ratfolk crew that projects a cone of supernatural flame.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 61 / Warpfire Thrower Team",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Ratling Gun Team",
@@ -1971,11 +1991,13 @@
       "existing_name_matches": [],
       "source_page": "62",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Small humanoid (skaven), neutral evil",
       "naming_reason": "Paired Ratfolk crew operating a hand-cranked rotary gun.",
       "rename_reason": "Paired Ratfolk crew operating a hand-cranked rotary gun.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Ratling Gun Team",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Poison Wind Mortar Team",
@@ -1996,11 +2018,13 @@
       "existing_name_matches": [],
       "source_page": "62",
       "family_file": "data/monsters/ratfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Small humanoid (skaven), neutral evil",
       "naming_reason": "Paired Ratfolk crew launching poison globes with a mortar.",
       "rename_reason": "Paired Ratfolk crew launching poison globes with a mortar.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Poison Wind Mortar Team",
+      "addition_batch": "2026-12-05-ratfolk"
     },
     {
       "name": "Cave Squig",
@@ -9556,7 +9580,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 460,
+  "current_creature_count": 472,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9589,9 +9613,15 @@
       "label": "Storm ogres, armed brutes and trolls",
       "order": 7,
       "count": 11
+    },
+    {
+      "id": "2026-12-05-ratfolk",
+      "label": "Ratfolk warbands and weapon crews",
+      "order": 8,
+      "count": 12
     }
   ],
-  "added_count": 63,
-  "queued_candidate_count": 264,
+  "added_count": 75,
+  "queued_candidate_count": 252,
   "pre_batch_creature_count": 397
 }

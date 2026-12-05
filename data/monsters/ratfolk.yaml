@@ -1,0 +1,694 @@
+section: monsters
+entries:
+- name: Ratfolk Assassin
+  group: Ratfolk specialists
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 46 / Skaven Assassin
+  encounter_theme:
+  - Dungeons & lairs
+  - Settlements & roads
+  meta: Medium humanoid (ratfolk), neutral evil
+  size: Medium
+  type: humanoid
+  alignment: neutral evil
+  cr: '11'
+  ac: '18'
+  hp: '110'
+  speed: 40 ft.
+  block: 7 / +11 check
+  abilities:
+    str: '12'
+    dex: '24'
+    con: '14'
+    int: '13'
+    wis: '15'
+    cha: '11'
+  proficiency_bonus: '+4'
+  saving_throws: DEX +11
+  senses: darkvision 90 ft., passive Perception 12
+  languages: Ratfolk cant
+  ability_score_status: sourced
+  source_naming:
+    original_name: Skaven Assassin
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    An agile contract killer who pairs poisoned blades with sudden attacks from concealment.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Sneak Attack
+    description: |-
+      Once on each turn, after an unblocked damage-dealing weapon attack made with advantage, may add 21 (6d6) damage of that weapon’s primary damage type. Actual advantage is required. This is one shared use across its action and bonus-action attacks, not a separate use per attack. A non-damaging net cannot deliver this bonus.
+  - name: Opening Ambush
+    description: |-
+      During the first round of combat it has advantage on all attack rolls. This expires at the end of that round; entering an ongoing battle does not restart the first round.
+  - name: Deep Venom (1/24 hours)
+    description: |-
+      After a creature fails the Venomblade’s Constitution save, may replace that failure’s normal result with 18 (4d8) poison damage plus 9 (2d8) necrotic damage and Paralyzed until the end of that creature’s next turn. This replaces the normal Poisoned condition; it does not add a second poison-damage roll. The fixed paralysis ends automatically and has no recovery save. The use returns 24 hours after activation.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two weapon attacks, each chosen from Throwing Star or Venomblade. Resolve each attack and Block separately.
+  - name: Throwing Star
+    description: |-
+      Ranged attack: +11 to hit, range 40/120 ft., one target; Block DC 19. Unblocked strike: 9 (1d4 + 7) piercing damage plus 5 (1d8) poison damage.
+  - name: Venomblade
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 11 (1d8 + 7) piercing damage. The target makes a DC 16 Constitution save, taking 18 (4d8) poison damage on failure or half on success. Failure also causes Poisoned until the end of its next turn, unless Deep Venom replaces that result. Both the save and its damage require an unblocked strike. This weapon’s attacks are magical.
+  - name: Smoke Bomb
+    description: |-
+      Spends its action to create a fixed 15-ft.-radius cloud centered at its feet. The cloud heavily obscures sight for 1 minute or until a strong wind disperses it; it does not follow the assassin. The assassin provokes no opportunity attacks for the rest of the turn in which it uses this action. The cloud grants no automatic Hide or special smoke vision, and it obscures the assassin’s sight as well. Using it again creates another cloud with its own duration; no extra attacks are included.
+  block_rules: |-
+    Rested Block 7 = DEX 7. Check +11 includes proficiency +4 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  skills: Stealth +11, Acrobatics +11
+  equipment:
+  - name: Leather armor
+    description: |-
+      Trained light armor; current Block donor only, with no equipment Block. Printed AC 18 and speed remain fixed; no current armor AC replacement is applied.
+- name: Ratfolk Night Scout
+  group: Ratfolk specialists
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Night Runner
+  encounter_theme:
+  - Dungeons & lairs
+  - Settlements & roads
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: '1'
+  ac: '15'
+  hp: '22'
+  speed: 40 ft.
+  block: 4 / +6 check
+  abilities:
+    str: '11'
+    dex: '18'
+    con: '12'
+    int: '11'
+    wis: '13'
+    cha: '8'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +6
+  senses: darkvision 90 ft., passive Perception 11
+  languages: Ratfolk cant
+  ability_score_status: sourced
+  source_naming:
+    original_name: Night Runner
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A quick tunnel scout who relies on nearby allies to expose openings.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Pack Tactics
+    description: |-
+      Has advantage on an attack roll against a creature if at least one of its allies is within 5 ft. of that creature and the ally is not Incapacitated. This does not affect save-only bursts.
+  - name: Sneak Attack
+    description: |-
+      Once on each turn, after an unblocked damage-dealing weapon attack made with advantage, may add 7 (2d6) damage of that weapon’s primary damage type. Actual advantage is required. This is one shared use across its action and bonus-action attacks, not a separate use per attack. A non-damaging net cannot deliver this bonus.
+  actions:
+  - name: Dagger
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 6 (1d4 + 4) slashing damage.
+  block_rules: |-
+    Rested Block 4 = DEX 4. Check +6 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  skills: Stealth +6, Acrobatics +6
+  equipment:
+  - name: Leather armor
+    description: |-
+      Trained light armor; current Block donor only, with no equipment Block. Printed AC 15 and speed remain fixed; no current armor AC replacement is applied.
+  bonus_actions:
+  - name: Dagger Attack
+    description: |-
+      Make one Dagger attack using its normal attack roll, Block and damage. This uses the same bonus action as any other option and does not grant another Sneak Attack use on this turn.
+- name: Ratfolk Infiltrator
+  group: Ratfolk specialists
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Gutter Runner
+  encounter_theme:
+  - Dungeons & lairs
+  - Settlements & roads
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: '2'
+  ac: '16'
+  hp: '31'
+  speed: 40 ft.
+  block: 5 / +7 check
+  abilities:
+    str: '11'
+    dex: '20'
+    con: '12'
+    int: '11'
+    wis: '13'
+    cha: '9'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +7
+  senses: darkvision 90 ft., passive Perception 11
+  languages: Ratfolk cant
+  ability_score_status: sourced
+  source_naming:
+    original_name: Gutter Runner
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A practiced tunnel infiltrator armed with a hooked blade and a snaring net.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Pack Tactics
+    description: |-
+      Has advantage on an attack roll against a creature if at least one of its allies is within 5 ft. of that creature and the ally is not Incapacitated. This does not affect save-only bursts.
+  - name: Sneak Attack
+    description: |-
+      Once on each turn, after an unblocked damage-dealing weapon attack made with advantage, may add 14 (4d6) damage of that weapon’s primary damage type. Actual advantage is required. This is one shared use across its action and bonus-action attacks, not a separate use per attack. A non-damaging net cannot deliver this bonus.
+  actions:
+  - name: Hookblade
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 8 (1d6 + 5) slashing damage.
+  block_rules: |-
+    Rested Block 5 = DEX 5. Check +7 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  skills: Stealth +9, Acrobatics +9
+  equipment:
+  - name: Leather armor
+    description: |-
+      Trained light armor; current Block donor only, with no equipment Block. Printed AC 16 and speed remain fixed; no current armor AC replacement is applied.
+  bonus_actions:
+  - name: Hookblade Attack
+    description: |-
+      Make one Hookblade attack using its normal attack roll, Block and damage. This uses the same bonus action as any other option and does not grant another Sneak Attack use on this turn.
+  - name: Snare-Net
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one Large or smaller creature; Block DC 15. Unblocked strike: no damage; the target becomes Snared for up to 1 minute. The target or an adjacent ally can spend an action to make a DC 14 Strength or Dexterity check to remove it. The net can instead be destroyed (AC 10, 5 HP; slashing damage), which frees the target. It carries one net, holding one creature at a time; while that net is deployed it cannot use this option again. After escape or the duration ends the intact net falls at the target’s feet; retrieving it within 5 ft. spends a move action. The net can be targeted independently and cannot receive damage meant for the captive.
+- name: Ratfolk Longrifle Sharpshooter
+  group: Ratfolk specialists
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 48 / Jezzail Sharpshooter
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: '1'
+  ac: '14'
+  hp: '22'
+  speed: 40 ft.
+  block: 3 / +5 check
+  abilities:
+    str: '11'
+    dex: '16'
+    con: '12'
+    int: '10'
+    wis: '12'
+    cha: '7'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +5
+  senses: darkvision 90 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Jezzail Sharpshooter
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A long-range rifle specialist who anchors behind a folding shield stand.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  actions:
+  - name: Dagger
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) slashing damage.
+  - name: Longrifle
+    description: |-
+      Ranged attack: +5 to hit, range 300/900 ft., one target; Block DC 13. Unblocked strike: 9 (1d12 + 3) piercing damage plus 7 (2d6) necrotic damage. This weapon’s attacks are magical. With Shield Stand deployed the attack is +8 to hit and Block DC 16; damage and range do not change.
+  block_rules: |-
+    Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  equipment:
+  - name: Leather armor
+    description: |-
+      Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.
+  bonus_actions:
+  - name: Shield Stand
+    description: |-
+      Deploy its stand where it stands, or fold an already deployed stand. While deployed its speed is 0, and it gains half cover (+2 AC and +2 Dexterity saves against threats intercepted by the stand) plus +3 to ranged weapon attack rolls. The stand faces one direction chosen on deployment; threats that bypass it receive no cover bonus. It may change that facing by folding and deploying again, using separate bonus actions. The stand supplies no equipment Block or training beyond its armor. Forced movement or leaving the stand ends these benefits; it must recover and redeploy the stand before using them again. Picking up an abandoned stand within 5 ft. spends a move action.
+- name: Ratfolk Poison Grenadier
+  group: Ratfolk specialists
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 49 / Poison Wind Globadier
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: '2'
+  ac: '15'
+  hp: '33'
+  speed: 40 ft.
+  block: 3 / +4 check
+  abilities:
+    str: '11'
+    dex: '15'
+    con: '15'
+    int: '11'
+    wis: '13'
+    cha: '9'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +4
+  senses: darkvision 90 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Poison Wind Globadier
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A masked skirmisher who throws poison globes into crowded fights.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Gas Mask
+    description: |-
+      Immune to gas-based attacks, including poison-gas bursts. This is neither blanket poison-damage immunity nor Poisoned condition immunity; it does not protect against injected or liquid poison or a lack of breathable air.
+  - name: Pack Tactics
+    description: |-
+      Has advantage on an attack roll against a creature if at least one of its allies is within 5 ft. of that creature and the ally is not Incapacitated. This does not affect save-only bursts.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Shortsword attacks. Poison Globe is a separate action and cannot replace either attack.
+  - name: Shortsword
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 5 (1d6 + 2) slashing damage.
+  - name: Poison Globe
+    description: |-
+      Choose a point within 60 ft. Every creature in a 10-ft. radius of that point makes a DC 16 Constitution save, taking 18 (4d8) poison damage on failure or half on success. This is an instantaneous gas burst, not a lingering cloud or a Poisoned condition. It includes allies and the thrower if in the area, subject to Gas Mask. No attack roll or Block.
+  block_rules: |-
+    Rested Block 3 = DEX 2 + 1 armor. Check +4 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  equipment:
+  - name: Chain shirt
+    description: |-
+      Trained medium armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.
+- name: Ratfolk Heavy Infantry
+  group: Ratfolk infantry
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 53 / Stormvermin
+  encounter_theme:
+  - Dungeons & lairs
+  - Settlements & roads
+  meta: Medium humanoid (ratfolk), neutral evil
+  size: Medium
+  type: humanoid
+  alignment: neutral evil
+  cr: '2'
+  ac: '17'
+  hp: '45'
+  speed: 40 ft.
+  block: 4 / +5 check
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '14'
+    int: '11'
+    wis: '14'
+    cha: '8'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +5
+  senses: darkvision 90 ft., passive Perception 12
+  languages: Ratfolk cant
+  ability_score_status: sourced
+  source_naming:
+    original_name: Stormvermin
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    An armored bodyguard whose glaive is most dangerous alongside another fighter.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Pack Tactics
+    description: |-
+      Has advantage on an attack roll against a creature if at least one of its allies is within 5 ft. of that creature and the ally is not Incapacitated. This does not affect save-only bursts.
+  - name: Martial Advantage
+    description: |-
+      Once on each turn, an unblocked weapon strike may deal 7 (2d6) extra damage of the weapon’s primary type if an ally is within 5 ft. of the target and that ally is not Incapacitated. This shares one use across all attacks on that turn.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Glaive attacks, resolving each attack and Block separately.
+  - name: Glaive
+    description: |-
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) slashing damage. This is a two-handed weapon.
+  block_rules: |-
+    Rested Block 4 = DEX 3 + 1 armor. Check +5 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  equipment:
+  - name: Splint armor suit
+    description: |-
+      Trained heavy armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.
+- name: Ratfolk Warlord
+  group: Ratfolk commanders
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 59 / Skaven Warlord
+  encounter_theme:
+  - Dungeons & lairs
+  - Settlements & roads
+  meta: Medium humanoid (ratfolk), neutral evil
+  size: Medium
+  type: humanoid
+  alignment: neutral evil
+  cr: '13'
+  ac: '19'
+  hp: '161'
+  speed: 40 ft.
+  block: 7 / +10 check
+  abilities:
+    str: '18'
+    dex: '21'
+    con: '18'
+    int: '19'
+    wis: '18'
+    cha: '16'
+  proficiency_bonus: '+5'
+  saving_throws: DEX +9, WIS +8
+  senses: darkvision 90 ft., passive Perception 14
+  languages: Ratfolk cant
+  ability_score_status: sourced
+  source_naming:
+    original_name: Skaven Warlord
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A heavily armed ratfolk commander who directs nearby fighters while striking with blade, pistol and poisoned tail.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Rallying Presence
+    description: |-
+      While the warlord is alive, it and all ratfolk humanoids within 90 ft. have advantage on saves to avoid or end Shaken, Afraid or Terrified. This includes hostile ratfolk, requires no hearing, and is not fear immunity. Ratlike beasts, Ratborn Ogres and unrelated creatures do not qualify merely by appearance.
+  - name: Legendary Budget
+    description: |-
+      Has 3 legendary points. At the end of another creature’s turn, while not Incapacitated, may spend 1 point on one listed legendary option. Regains all spent points at the start of its turn; unused points do not accumulate. Pistol Shot has one use between the starts of its turns; that limit does not restrict its ordinary Pistol action.
+  - name: Command Loadout
+    description: |-
+      Uses a shield and a compact one-handed shortglaive or pistol; its tail remains available. A Shortglaive or Pistol attack includes exchanging those two weapons in the weapon hand, with no extra attack or item use. This creature-specific handling permits the printed attacks while the shield remains wielded.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes three melee attacks, each chosen from Tail or Shortglaive. It cannot include Pistol or a Command and resolves each attack and Block separately.
+  - name: Tail
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 7 (1d4 + 5) slashing damage plus 7 (2d6) poison damage. The target makes a DC 14 Constitution save or is Poisoned until the end of its next turn. The poison damage occurs before and independently of that save, but both damage and the save require an unblocked strike.
+  - name: Shortglaive
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 11 (1d10 + 6) slashing damage plus 7 (2d6) necrotic damage. This weapon’s attacks are magical.
+  - name: Pistol
+    description: |-
+      Ranged attack: +10 to hit, range 40/80 ft., one target; Block DC 18. Unblocked strike: 5 (1d10) piercing damage. This weapon’s attacks are magical.
+  block_rules: |-
+    Rested Block 7 = DEX 5 + 1 armor + 1 shield. Check +10 includes proficiency +5 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest. Without the shield, AC is 17, rested Block 6 and the trained Block check remains +10.
+  skills: Deception +8, Insight +8, Perception +8
+  equipment:
+  - name: Splint armor suit
+    description: |-
+      Trained heavy armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.
+  - name: Kite shield
+    description: |-
+      Trained heavy shield supplies the source’s +2 AC and 1 rested Block. Shield-dependent benefits require it to be wielded. The profile uses only its declared AC/Block benefits, not extra unlisted attacks or maneuvers.
+  reactions:
+  - name: Riposte
+    description: |-
+      When a creature within reach misses the warlord with a melee attack, spend its reaction to make one Tail or Shortglaive attack against that creature. Use normal attack, Block, damage and riders. A hit negated by Block is not a miss and does not trigger Riposte.
+  legendary_actions:
+  - name: Command (1 point)
+    description: |-
+      One allied ratfolk humanoid other than the warlord within 120 ft. that can hear the command may spend its reaction to make one listed attack that uses an attack roll against a legal target in its normal reach/range. This grants no Multiattack, Spellcasting, save-only area ability, extra turn or further Command. A Weapons Crew is one recipient with one shared reaction. Command may be chosen again if points and a recipient’s reaction are available.
+  - name: Tail Strike (1 point)
+    description: |-
+      Make one Tail attack, using its normal attack roll, Block, damage and poison save.
+  - name: Pistol Shot (1 point; once between turns)
+    description: |-
+      Make one Pistol attack, using its normal attack roll, Block and damage. Cannot choose this option again until the start of its next turn.
+- name: Ratfolk Foot Soldier
+  group: Ratfolk infantry
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Clanrat
+  encounter_theme:
+  - Dungeons & lairs
+  - Settlements & roads
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: 1/2
+  ac: '15'
+  hp: '18'
+  speed: 40 ft.
+  block: 3 / +4 check
+  abilities:
+    str: '11'
+    dex: '15'
+    con: '12'
+    int: '9'
+    wis: '11'
+    cha: '6'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +4
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Ratfolk cant
+  ability_score_status: sourced
+  source_naming:
+    original_name: Clanrat
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A rank-and-file ratfolk soldier who presses forward behind a shield.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Pack Tactics
+    description: |-
+      Has advantage on an attack roll against a creature if at least one of its allies is within 5 ft. of that creature and the ally is not Incapacitated. This does not affect save-only bursts.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Shortsword attacks, resolving each attack and Block separately.
+  - name: Shortsword
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 5 (1d6 + 2) slashing damage.
+  block_rules: |-
+    Rested Block 3 = DEX 2 + 1 shield. Check +4 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest. Without the shield, AC is 13, rested Block 2 and the trained Block check remains +4.
+  equipment:
+  - name: Leather armor
+    description: |-
+      Trained light armor; current Block donor only, with no equipment Block. Printed AC 15 and speed remain fixed; no current armor AC replacement is applied.
+  - name: Kite shield
+    description: |-
+      Trained heavy shield supplies the source’s +2 AC and 1 rested Block. Shield-dependent benefits require it to be wielded. The profile uses only its declared AC/Block benefits, not extra unlisted attacks or maneuvers.
+- name: Enslaved Ratfolk Laborer
+  group: Ratfolk infantry
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Skavenslave
+  encounter_theme:
+  - Dungeons & lairs
+  - Settlements & roads
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: 1/4
+  ac: '12'
+  hp: '10'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '9'
+    dex: '14'
+    con: '10'
+    int: '7'
+    wis: '10'
+    cha: '5'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +4
+  senses: darkvision 90 ft., passive Perception 10
+  languages: Ratfolk cant
+  ability_score_status: sourced
+  source_naming:
+    original_name: Skavenslave
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A ratfolk forced into labor, equipped with little protection and a small blade.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Pack Tactics
+    description: |-
+      Has advantage on an attack roll against a creature if at least one of its allies is within 5 ft. of that creature and the ally is not Incapacitated. This does not affect save-only bursts.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Dagger attacks, resolving each attack and Block separately.
+  - name: Dagger
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4 (1d4 + 2) slashing damage.
+  block_rules: |-
+    Rested Block 2 = DEX 2. Check +2 uses DEX only; natural armor gives no Block or training. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+- name: Ratfolk Hellfire Crew
+  group: Ratfolk weapon teams
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 61 / Warpfire Thrower Team
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: '4'
+  ac: '14'
+  hp: '45'
+  speed: 40 ft.
+  block: 3 / +5 check
+  abilities:
+    str: '11'
+    dex: '16'
+    con: '12'
+    int: '9'
+    wis: '11'
+    cha: '6'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +5
+  senses: darkvision 90 ft., passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Warpfire Thrower Team
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A paired crew carrying fuel and a projector that washes passages with corrupting flame.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Weapons Crew
+    description: |-
+      Two ratfolk operate as one combat entity occupying a 5-by-10-ft. footprint. Size remains Small for size-dependent effects. They share the listed HP, initiative, Block, conditions, one action, one bonus action, one move action and one reaction; neither member gets a second turn or separate HP. An area touching either part of the footprint targets this entity once, with one save and one damage application. They move as a unit and cannot split into two functioning creatures with this profile. Choose either occupied space as the origin of an attack, measuring its normal range or area from there.
+  actions:
+  - name: Dagger
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) slashing damage.
+  - name: Hellfire Projector
+    description: |-
+      Creatures in a 45-ft. cone make a DC 16 Dexterity save, taking 21 (6d6) fire damage plus 9 (2d8) necrotic damage on failure or half of each on success. This weapon’s damage is magical. Uses its action; no attack roll or Block.
+  block_rules: |-
+    Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  equipment:
+  - name: Leather armor
+    description: |-
+      Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.
+- name: Ratfolk Rotary Gun Crew
+  group: Ratfolk weapon teams
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Ratling Gun Team
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: '4'
+  ac: '14'
+  hp: '45'
+  speed: 40 ft.
+  block: 3 / +5 check
+  abilities:
+    str: '11'
+    dex: '16'
+    con: '12'
+    int: '9'
+    wis: '11'
+    cha: '6'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +5
+  senses: darkvision 90 ft., passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Ratling Gun Team
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A gunner and cranker who sweep a corridor with a rotary cannon.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Weapons Crew
+    description: |-
+      Two ratfolk operate as one combat entity occupying a 5-by-10-ft. footprint. Size remains Small for size-dependent effects. They share the listed HP, initiative, Block, conditions, one action, one bonus action, one move action and one reaction; neither member gets a second turn or separate HP. An area touching either part of the footprint targets this entity once, with one save and one damage application. They move as a unit and cannot split into two functioning creatures with this profile. Choose either occupied space as the origin of an attack, measuring its normal range or area from there.
+  actions:
+  - name: Dagger
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) piercing damage.
+  - name: Rotary Gun
+    description: |-
+      Creatures in a 90-ft.-long, 5-ft.-wide line make a DC 16 Dexterity save, taking 23 (5d8) piercing damage plus 7 (2d6) necrotic damage on failure or half of each on success. This weapon’s damage is magical. Uses its action; no attack roll or Block.
+  block_rules: |-
+    Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  equipment:
+  - name: Leather armor
+    description: |-
+      Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.
+- name: Ratfolk Poison Mortar Crew
+  group: Ratfolk weapon teams
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Poison Wind Mortar Team
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Small humanoid (ratfolk), neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: '4'
+  ac: '15'
+  hp: '65'
+  speed: 40 ft.
+  block: 3 / +4 check
+  abilities:
+    str: '11'
+    dex: '15'
+    con: '16'
+    int: '11'
+    wis: '13'
+    cha: '8'
+  proficiency_bonus: '+2'
+  saving_throws: DEX +4
+  senses: darkvision 90 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Poison Wind Mortar Team
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A loader and mortar operator who lob poison gas into dense formations.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Weapons Crew
+    description: |-
+      Two ratfolk operate as one combat entity occupying a 5-by-10-ft. footprint. Size remains Small for size-dependent effects. They share the listed HP, initiative, Block, conditions, one action, one bonus action, one move action and one reaction; neither member gets a second turn or separate HP. An area touching either part of the footprint targets this entity once, with one save and one damage application. They move as a unit and cannot split into two functioning creatures with this profile. Choose either occupied space as the origin of an attack, measuring its normal range or area from there.
+  - name: Gas Mask
+    description: |-
+      Immune to gas-based attacks, including poison-gas bursts. This is neither blanket poison-damage immunity nor Poisoned condition immunity; it does not protect against injected or liquid poison or a lack of breathable air.
+  actions:
+  - name: Dagger
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) piercing damage.
+  - name: Poison Mortar
+    description: |-
+      Choose a point within 200 ft. Every creature in a 20-ft. radius makes a DC 16 Constitution save, taking 27 (6d8) poison damage on failure or half on success. This is an instantaneous gas burst, including allies and the crew if in range subject to Gas Mask, with no lingering cloud or Poisoned condition. Uses its action; no attack roll or Block. Normal line-of-effect and cover rules apply; this profile grants no special indirect-fire or shoot-through-cover ability.
+  block_rules: |-
+    Rested Block 3 = DEX 2 + 1 armor. Check +4 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  equipment:
+  - name: Chain shirt
+    description: |-
+      Trained medium armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.

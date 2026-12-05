@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 3 December 2026 after the naming review. **63 profiles are added** across five incremental batches, most recently **Storm ogres, armed brutes and trolls**. The other **264 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 6 December 2026 after the ratfolk additions. **75 profiles are added** across six incremental batches, most recently **Ratfolk warbands and weapon crews**. The other **252 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -10,15 +10,15 @@ Proposed names identify species, anatomy, role or equipment. Named characters, g
 
 Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk Lich**, Daiel → **Butterfly Fey Sovereign**, X → **Unseen Claw Horror**, and River Troll → **Bilefen Troll**. The complete [naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) covers all 329 records, including the two cross-references. Titles are checked for collisions against the 397 creatures that preceded these batches and against one another.
 
-A family is the proposed compendium section; subgroup identifies the kind or role within it. Encounter themes use the existing eight labels and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. These are proposed future families rather than new active files in these first five batches.
+A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. These are proposed future families rather than new active files in these first six batches.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 63 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 75 currently integrated profiles.
 
 ## Source coverage
 
 | Source | Full statblocks | Defined variants | Contents only | Lore only | Added now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 11 |
+| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 23 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
 | [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
 | [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
@@ -62,7 +62,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Orcs](#orcs) | 1 | 0 | [data/monsters/orcs.yaml](../data/monsters/orcs.yaml) |
 | [Plants](#plants) | 11 | 5 | [data/monsters/plants.yaml](../data/monsters/plants.yaml) |
 | [Raccoonfolk](#raccoonfolk) (proposed) | 1 | 0 | `data/monsters/raccoonfolk.yaml` |
-| [Ratfolk](#ratfolk) (proposed) | 12 | 0 | `data/monsters/ratfolk.yaml` |
+| [Ratfolk](#ratfolk) | 12 | 12 | [data/monsters/ratfolk.yaml](../data/monsters/ratfolk.yaml) |
 | [Sharks](#sharks) | 1 | 1 | [data/monsters/sharks.yaml](../data/monsters/sharks.yaml) |
 | [Spiders](#spiders) | 9 | 6 | [data/monsters/spiders.yaml](../data/monsters/spiders.yaml) |
 | [Trolls](#trolls) | 2 | 2 | [data/monsters/trolls.yaml](../data/monsters/trolls.yaml) |
@@ -482,18 +482,18 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Ratfolk Warlord | Skaven Warlord | Ratfolk commanders | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 59 | Full statblock |
-| Enslaved Ratfolk Laborer | Skavenslave | Ratfolk infantry | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 60 | Full statblock |
-| Ratfolk Foot Soldier | Clanrat | Ratfolk infantry | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 60 | Full statblock |
-| Ratfolk Heavy Infantry | Stormvermin | Ratfolk infantry | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 53 | Full statblock |
-| Ratfolk Assassin | Skaven Assassin | Ratfolk specialists | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 46 | Full statblock |
-| Ratfolk Infiltrator | Gutter Runner | Ratfolk specialists | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 47 | Full statblock |
-| Ratfolk Longrifle Sharpshooter | Jezzail Sharpshooter | Ratfolk specialists | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 48 | Full statblock |
-| Ratfolk Night Scout | Night Runner | Ratfolk specialists | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 47 | Full statblock |
-| Ratfolk Poison Grenadier | Poison Wind Globadier | Ratfolk specialists | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 49 | Full statblock |
-| Ratfolk Hellfire Crew | Warpfire Thrower Team | Ratfolk weapon teams | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 61 | Full statblock |
-| Ratfolk Poison Mortar Crew | Poison Wind Mortar Team | Ratfolk weapon teams | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 62 | Full statblock |
-| Ratfolk Rotary Gun Crew | Ratling Gun Team | Ratfolk weapon teams | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 62 | Full statblock |
+| Ratfolk Warlord | Skaven Warlord | Ratfolk commanders | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 59 | **Added** — Full statblock |
+| Enslaved Ratfolk Laborer | Skavenslave | Ratfolk infantry | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 60 | **Added** — Full statblock |
+| Ratfolk Foot Soldier | Clanrat | Ratfolk infantry | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 60 | **Added** — Full statblock |
+| Ratfolk Heavy Infantry | Stormvermin | Ratfolk infantry | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 53 | **Added** — Full statblock |
+| Ratfolk Assassin | Skaven Assassin | Ratfolk specialists | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 46 | **Added** — Full statblock |
+| Ratfolk Infiltrator | Gutter Runner | Ratfolk specialists | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 47 | **Added** — Full statblock |
+| Ratfolk Longrifle Sharpshooter | Jezzail Sharpshooter | Ratfolk specialists | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 48 | **Added** — Full statblock |
+| Ratfolk Night Scout | Night Runner | Ratfolk specialists | Dungeons & lairs; Settlements & roads | [S1](#s1-ionus-compendium) p. 47 | **Added** — Full statblock |
+| Ratfolk Poison Grenadier | Poison Wind Globadier | Ratfolk specialists | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 49 | **Added** — Full statblock |
+| Ratfolk Hellfire Crew | Warpfire Thrower Team | Ratfolk weapon teams | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 61 | **Added** — Full statblock |
+| Ratfolk Poison Mortar Crew | Poison Wind Mortar Team | Ratfolk weapon teams | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 62 | **Added** — Full statblock |
+| Ratfolk Rotary Gun Crew | Ratling Gun Team | Ratfolk weapon teams | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 62 | **Added** — Full statblock |
 
 ### Sharks
 
