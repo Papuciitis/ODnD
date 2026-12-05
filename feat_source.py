@@ -20,6 +20,10 @@ def _choices(raw, label):
     choices, printed = deepcopy(items(raw, label + '.choices')), []
     for row in choices:
         obj(row, label + '.choice')
+        if 'name' in row:
+            if 'label' in row:
+                raise ValueError(f'{label}: use choice name without a second label')
+            row['label'] = text(row.pop('name'), label + '.choice.name')
         location = label + '.choices.' + text(row.get('key'), label + '.choice.key')
         if row.get('type') == 'ability' and 'abilities' not in row:
             dynamic = any(flag(row[key], location + '.' + key)
@@ -69,6 +73,14 @@ def normalize(entry):
     """One current feat source format; no legacy-source or saved-sheet adapter."""
     label = entry['name']
     fields = obj(entry['details'], label + ' feat fields')
+    if 'rules' in fields:
+        if 'description' in fields:
+            raise ValueError(f'{label}: use rules without a second description')
+        rule = text(fields['rules'], label + '.rules')
+        restored = {('description' if key == 'rules' else key): (rule if key == 'rules' else value)
+                    for key, value in fields.items()}
+        fields.clear()
+        fields.update(restored)
     retired = RETIRED & fields.keys()
     if retired:
         raise ValueError(f'{label}: retired feat fields {", ".join(sorted(retired))}; use the current root feat fields')

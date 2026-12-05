@@ -42,6 +42,14 @@ test('Small infiltrator keeps its secret-door sentence continuous in the reader'
   assert.ok(paragraphs.some(text=>text==='You gain 5 ft of climb speed.'));
 });
 
+test('ancestry choice instructions stay before their options after name-first compilation',async()=>{
+  const ancestry=require('./helpers/catalog.cjs')().find(section=>section.key==='races').entries.find(entry=>entry.name==='Dwarf');
+  const h=boot({races:[ancestry]});
+  await h.route('#'+new URLSearchParams({section:'races',entryId:ancestry.entryId}));
+  const text=h.reader.textContent,prompt=text.indexOf('Choose 2 dwarven traits'),first=text.indexOf('Dwarven Drunkard');
+  assert.ok(prompt>=0 && first>prompt,'the choice prompt must precede its option list');
+});
+
 function boot(data = {classes: classData}, initial = '', options = {}) {
   let document;
   const downloads=[],objectUrls=new Map();

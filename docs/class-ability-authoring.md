@@ -65,7 +65,7 @@ Choices, training progressions, spell grants and other supported controls retain
 
 ## Build and restore an old source
 
-Run `Open-Vara-DnD.cmd` or `python build.py`, then refresh the page. Check the affected character and its choices. Generated `site/` files are build output.
+Run `Open-ODnD.cmd` or `python build.py`, then refresh the page. Check the affected character and its choices. Generated `site/` files are build output.
 
 The complete 90-file snapshot from immediately before the name-first conversion is under [reference/classes/before-name-first-2026-12-05](../reference/classes/before-name-first-2026-12-05/README.md), with the original commit and each file's SHA-256 in `manifest.json`. These files are outside `data/`, are never loaded by the compiler and never appear on the site. Earlier class and Fighter backups remain available.
 

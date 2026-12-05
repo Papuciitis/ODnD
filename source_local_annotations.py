@@ -44,6 +44,9 @@ def normalize(section, entry):
     if section == 'classes':
         from class_named_source import prepare as prepare_names
         prepare_names(details, where)
+    else:
+        from race_source import prepare as prepare_race
+        prepare_race(details, where)
     items(details.get('automation_rules', []), where + '.automation_rules')
     items(details.get('choice_layouts', []), where + '.choice_layouts')
     pending = []

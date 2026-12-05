@@ -14,7 +14,9 @@ Before version 1, preserving older saves and renamed references is not a require
 
 ## Open locally on Windows
 
-Double-click **Open-Vara-DnD.cmd** in the repository folder. It builds the site and opens `site/character.html` in your default browser, preserving the existing local page location and its saves. Use **Rules compendium** in the sheet to read the rules, or open `site/index.html` directly. Keep the generated folders together. Run the launcher again after editing source files, then refresh any other open tabs.
+Double-click **Open-ODnD.cmd** in the repository folder. It builds the site and opens `site/character.html` in your default browser, preserving the existing local page location and its saves. Use **Rules compendium** in the sheet to read the rules, or open `site/index.html` directly. Keep the generated folders together. Run the launcher again after editing source files, then refresh any other open tabs.
+
+**Open-ODnD-Tabletop.cmd** opens the separately installed tabletop prototype. It finds a prototype in this checkout's `.task-tools/tabletop-prototype/` folder, or an installation selected with `ODND_TABLETOP_PROJECT`; the older `VARA_TABLETOP_PROJECT` override and existing `Documents\Vara-DnD` locations still work. Run `.\Open-ODnD-Tabletop.cmd --locate` to print the selected script without starting it.
 
 The root pages work both on a website and directly from disk. Over HTTP they request external assets and JSON data by section. On a local file URL, the loader includes `site/data/portable-catalog.js` instead, without fetching JSON or moving the page. Optional standalone copies at `site/offline/index.html` and `site/offline/character.html` embed their rules and assets; keep those two pages together when sharing them separately.
 

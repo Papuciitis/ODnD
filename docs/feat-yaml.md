@@ -2,19 +2,19 @@
 
 All 156 current feats live alphabetically in `data/feats.yaml`. Each feat keeps its complete rules, requirements, choices and supported bonuses together. The former draft-reference feat collection is consolidated here; its reviewed source was <https://sites.google.com/view/dnd5plus/home/feats>. Git history retains the original source entries.
 
-A complete pre-refactor copy is also preserved outside published data under `reference/character-options/before-local-effects-2026-12-05/feats.yaml`; see [character option backups and restoration](character-option-authoring.md).
+A complete pre-conversion copy is preserved outside published data under `reference/character-options/before-name-first-2026-12-05/data/feats.yaml`; see [character option backups and restoration](character-option-authoring.md).
 
 Start with ordinary readable fields:
 
 ```yaml
 - name: Example endurance
-  requirements: [13 Constitution]
-  description: |-
+  rules: |-
     Gain 2 maximum HP.
+  requirements: [13 Constitution]
   bonuses: {hpFlat: 2}
 ```
 
-`description` contains the printed rule. `bonuses` supplies straightforward fixed numbers. Use `requirements`, including the existing [confirmation and casting forms](character-prerequisites.md), for eligibility. Missing mechanics mean the printed rule is table-managed; the compiler still supplies an ordinary current feat definition. Do not copy `automation` or `automation_rules` into a feat.
+`name` identifies the entry when collapsed in an editor. `rules` contains the printed text without repeating that name. `bonuses` supplies straightforward fixed numbers. Use `requirements`, including the existing [confirmation and casting forms](character-prerequisites.md), for eligibility. Missing mechanics mean the printed rule is table-managed; the compiler still supplies an ordinary current feat definition. Do not copy `automation` or `automation_rules` into a feat. The old `description` field remains accepted for restoring backups; use one printed-text field, not both.
 
 ## Choices and upgrades
 
@@ -22,8 +22,8 @@ Keep an option's full rule and bonus on the option:
 
 ```yaml
 choices:
-  - key: upgrade
-    label: Choose an upgrade
+  - name: Choose an upgrade
+    key: upgrade
     options:
       - name: Endurance
         rules: Gain 2 maximum HP.
@@ -33,7 +33,7 @@ choices:
         bonuses: {speed: 5}
 ```
 
-The build appends these option rules to the public description, so write each rule once. Omitted option IDs use their exact names. Keep an explicit `id` when another choice, condition or grant refers to a distinct key. `key` connects an actual player answer to its effect; it is not a historical identifier.
+The build appends these option rules to the public description, so write each rule once. Existing options whose full wording is already in the feat's main rule can retain their name and bonus without adding duplicate printed text. Omitted option IDs use their exact names. Keep an explicit `id` when another choice, condition or grant refers to a distinct key. `key` connects an actual player answer to its effect; it is not a historical identifier. Choice `name` supplies its visible prompt, replacing the former `label` field in source.
 
 For an ability choice, write `type: ability`. Omit `abilities` to offer all configured abilities in their configured order, or give a short list such as `[str, dex]`. A dynamic casting/combat ability picker uses only its declared sources and fallback abilities, rather than automatically adding all six scores.
 
@@ -47,8 +47,8 @@ Battle scars' record is concise:
 
 ```yaml
 choices:
-  - key: scars
-    label: Qualifying battles already recorded
+  - name: Qualifying battles already recorded
+    key: scars
     value_range: [0, 20]
     bonuses_per_value: {hpFlat: 1}
 ```

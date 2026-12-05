@@ -9,7 +9,7 @@ section: feats
 entries:
   - name: Example feat
     requirements: []
-    description: Gain 2 maximum HP.
+    rules: Gain 2 maximum HP.
     bonuses: {hpFlat: 2}
 ```
 
@@ -22,10 +22,10 @@ Add this entry to an existing feat collection for an ability bonus with two alte
 ```yaml
 - name: Example choice
   requirements: []
-  description: Gain +1 Strength or +1 Dexterity.
+  rules: Gain +1 Strength or +1 Dexterity.
   choices:
-    - key: ability
-      label: Choose an ability
+    - name: Choose an ability
+      key: ability
       type: ability
       abilities: [str, dex]
   effects:

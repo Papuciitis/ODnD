@@ -7,6 +7,8 @@ from class_ability_source import local_mechanics
 
 LIST_FIELDS = {'choices', 'effects', 'contextRules', 'resources', 'actions', 'spellModifiers',
                'grants', 'baseGrants', 'featGrants', 'notes', 'facets', 'trainingProgressions'}
+RESERVED_FIELDS = {'id', 'name', 'group', 'details', 'abilities', 'proficiencies',
+                   'source', 'sources', 'related_entries', 'automation', 'automation_rules'}
 
 
 def normalize(entry):
@@ -15,6 +17,22 @@ def normalize(entry):
         return
     where = f"{entry['source']}: {entry['name']}"
     fields = obj(entry['details'], where)
+    if 'abilities' in fields:
+        restored = {}
+        for key, value in fields.items():
+            if key != 'abilities':
+                restored[key] = value
+                continue
+            for record in items(value, where + '.abilities'):
+                keys(record, {'name', 'rules', 'bonuses', 'automation'}, where + '.abilities')
+                name = text(record.get('name'), where + '.abilities.name')
+                if 'rules' not in record:
+                    raise ValueError(f'{where} / {name}: a named ability needs rules')
+                if name in restored or name in fields or name in RESERVED_FIELDS:
+                    raise ValueError(f'{where}: duplicate or reserved ability name {name}')
+                restored[name] = {key: item for key, item in record.items() if key != 'name'}
+        fields.clear()
+        fields.update(restored)
     definition = {}
     abilities = []
     for name, value in list(fields.items()):

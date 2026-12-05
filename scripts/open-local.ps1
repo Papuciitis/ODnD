@@ -37,7 +37,7 @@ function Find-Python {
             return @{ Executable = $bundled; Prefix = @() }
         }
     }
-    throw 'Python 3.12 or newer was not found. Install Python from python.org (include the Python launcher or add Python to PATH), then run Open-Vara-DnD.cmd again. The Microsoft Store WindowsApps aliases cannot build this site.'
+    throw 'Python 3.12 or newer was not found. Install Python from python.org (include the Python launcher or add Python to PATH), then run Open-ODnD.cmd again. The Microsoft Store WindowsApps aliases cannot build this site.'
 }
 
 function Invoke-PythonStep {
@@ -60,7 +60,7 @@ try {
     $python = Join-Path $venvDirectory 'Scripts/python.exe'
     if (Test-Path -LiteralPath $python -PathType Leaf) {
         if (-not (Test-Python -Executable $python)) {
-            throw 'The repository .venv needs Python 3.12 or newer and may belong to an old installation. Remove the .venv folder and run Open-Vara-DnD.cmd again to recreate it.'
+            throw 'The repository .venv needs Python 3.12 or newer and may belong to an old installation. Remove the .venv folder and run Open-ODnD.cmd again to recreate it.'
         }
     }
     else {
