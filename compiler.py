@@ -20,7 +20,7 @@ SECTIONS = {
     "feats": "Feats",
     "races": "Races",
     "spells": "Spells",
-    "geomancy-review": "Pending spell reviews",
+    "geomancy-review": "Pending reviews",
     "conditions": "Conditions",
     "backgrounds": "Backgrounds",
     "monsters": "Monster manual",

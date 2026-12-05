@@ -1,5 +1,7 @@
 # Elven abilities for V
 
+The [annotated ability proposals](index.html#section=geomancy-review&kind=abilities) contain the 109 selected entries plus the unresolved Net, with full descriptions, V.'s notes, proposed destinations, existing-rule comparisons and seven explicit rejections. They are editorial proposals in Pending reviews; they grant no character abilities and change no creatures.
+
 **232 review entries from 54 current profiles:** 47 elf-family creatures plus 7 related cases. Each entry names the ability and its source elf. See the [rules reference](elven-ability-reference.md) for effects, costs, triggers, limits and distinct versions.
 
 Repeated names are grouped; different versions are retained in the reference. Existing ancestry traits, spells and ordinary equipment/class rules have separate sections. This is a review list, not a deletion decision; all creatures remain unchanged.

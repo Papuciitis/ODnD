@@ -553,3 +553,8 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 
 - data/creature-builders/dwarves.yaml: replaced the prototype's +2 boost slots with the user-approved 2/4/8 ability-point budgets. Each +1 spends one point; reducing a score below its source-plus-ancestry baseline refunds one point, with adjustable scores bounded at 8–20. The readable recipe uses signed `abilityAdjustments`; the Siegebreaker keeps +2 STR, +4 CON and +2 DEX and reaches STR 20.
 - Source baselines, original creature profiles and native ancestry/equipment/spell rules are unchanged. The wider tabbed builder sheet, colored native spell-category labels and manually checked spent slots are presentation/draft features. Checked slots do not alter maximum spell slots or fresh-creature CR.
+
+## 2026-12-05 - Elf ability reuse review
+
+- Added data/ability-review/elves.yaml under the existing pending-review section: 109 annotated selections plus Net, with complete existing descriptions, source creatures, V.'s notes, proposed destinations, editorial proposals, findings, current-rule comparisons and open decisions. Seven explicit rejects and two merge candidates are marked; the remaining 101 entries need design decisions.
+- The collection is editorial only. It adds no spell conversions, automation, class grants, feats, ancestry options or equipment rules, and changes no creature. Existing spell reviews remain available beside the ability proposals. Net, parry variants, the proposed falling rule and possible class/subclass changes remain undecided.

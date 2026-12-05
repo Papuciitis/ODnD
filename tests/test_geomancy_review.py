@@ -39,7 +39,8 @@ class GeomancyReviewTests(unittest.TestCase):
     def setUpClass(cls):
         cls.sections = compile_data(ROOT / 'data')
         cls.catalog = {section['key']: section for section in cls.sections}
-        cls.entries = cls.catalog['geomancy-review']['entries']
+        cls.entries = [entry for entry in cls.catalog['geomancy-review']['entries']
+                       if entry['details'].get('kind') != 'ability-proposal']
         cls.index = json.loads((ROOT / 'data/geomancy-review/source-index.json').read_text(encoding='utf-8'))
         cls.archive = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-28.json').read_text(encoding='utf-8'))
         cls.completion = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-29.json').read_text(encoding='utf-8'))

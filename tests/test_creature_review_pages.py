@@ -59,6 +59,13 @@ class CreatureReviewPageTests(unittest.TestCase):
         self.assertIn('<strong>A &amp; B</strong>', html)
         self.assertNotIn('javascript:', html)
 
+    def test_existing_reference_links_to_the_pending_ability_shortlist(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ('elven-ability-review', 'elven-ability-reference'):
+            source = (root / 'docs' / (name + '.md')).read_text(encoding='utf-8')
+            parsed = ReviewHTML(self.renderer().review_document_html(source))
+            self.assertIn('index.html#section=geomancy-review&kind=abilities', parsed.links)
+
     def test_both_actual_documents_preserve_every_review_entry_and_source_name(self):
         root = Path(__file__).resolve().parents[1]
         full = (root / 'docs/elven-ability-reference.md').read_text(encoding='utf-8')

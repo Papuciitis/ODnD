@@ -185,7 +185,7 @@
     const options = query ? [["relevance", "Relevance"]] : [];
     if (kind === "spells") options.push(["magic-asc", "Class of magic, level, name"]);
     if (kind === "monsters") options.push(["challenge-asc", "Challenge: low to high"], ["challenge-desc", "Challenge: high to low"]);
-    else if (kind) {
+    else if (kind && kind !== "ability-review") {
       const label = kind === "geomancy-review" ? "Source level" : "Level";
       options.push(["level-asc", label + ": low to high"], ["level-desc", label + ": high to low"]);
     }
@@ -211,9 +211,9 @@
   }
   function geomancyNotice() {
     const note = el("aside", "geomancy-review-note");
-    note.setAttribute("aria-label", "Pending spell reviews");
-    note.append(el("strong", "", "Pending spell reviews"));
-    note.append(el("p", "", "Drafts, unresolved decisions and source gaps that still need V.'s attention. Proposed conversions, the latest feedback and original source spells appear together. Drafts await approval before joining the current spell lists and character sheet."));
+    note.setAttribute("aria-label", "Pending reviews");
+    note.append(el("strong", "", "Pending reviews"));
+    note.append(el("p", "", "Spell drafts, ability proposals, unresolved decisions and source gaps that still need V.'s attention. Read the full source descriptions, author notes, proposed future use and findings together. Proposals await approval before joining the current rules and character sheet."));
     note.append(link("Current spell rules", {section: "spells"}, "text-link"));
     return note;
   }
@@ -305,13 +305,14 @@
         const itemType = entry.details?.base_item || entry.details?.type;
         if (itemType && !["weapon", "wondrous item", "armor"].includes(norm(itemType))) info.push(itemType);
       }
-      const level = section.key === "monsters" ? "" : entryLevel(entry);
+      const level = section.key === "monsters" || geomancyReview?.isAbility(entry) ? "" : entryLevel(entry);
       if (level && !info.some(s => /cantrip/i.test(s) && level === "0")) info.push(levelLabel(level));
       if (section.key === "monsters" && order.challenge(entry) != null) info.push("CR " + entry.details.cr);
       if (section.key === "geomancy-review" && geomancyReview?.isReview(entry)) {
         a.append(geomancyReview.badge(entry, el));
         const draft = geomancyReview.conversion(entry);
         if (draft) info.push((draft.name !== entry.name ? draft.name + " · " : "") + geomancyReview.draftLabel(entry));
+        if (geomancyReview.isAbility(entry)) info.push(geomancyReview.abilityLabel(entry));
       }
       a.append(el("span", "result-meta", info.filter(Boolean).map(cap).join(" · ")));
       li.append(a);
@@ -340,6 +341,14 @@
   }
   function directory(section, params) {
     if (section.key === "monsters") reader.className = "monster-manual";
+    const review = section.key === "geomancy-review";
+    if (review && geomancyReview) {
+      params = {...params, kind: geomancyReview.selectedKind(params)};
+      if (params.kind === "abilities") params = {...params, level: "", proposed: ""};
+    }
+    const reviewEntries = review && geomancyReview ? section.entries.filter(entry =>
+      params.kind === "all" || geomancyReview.kind(entry) === params.kind) : [];
+    if (review && geomancyReview) params = {...params, review: geomancyReview.selectedStatus(reviewEntries, params)};
     const base = {section: section.key};
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
     const category = categoryViews?.categories.find(item => item.key === params.category);
@@ -349,12 +358,10 @@
     const magicClass = section.key === "spells" ? order.magicClass(group) : "";
     const level = params.level || "";
     const filter = params.filter || "";
-    const kind = orderKind(section, group);
+    const kind = review && params.kind === "abilities" ? "ability-review" : orderKind(section, group);
     const sort = selectedSort(params, kind, filter);
     const grouped = groups.filter(([name]) => name);
-    const review = section.key === "geomancy-review";
-    if (review && geomancyReview) params = {...params, review: geomancyReview.selectedStatus(section.entries, params)};
-    const reviewCounts = review && geomancyReview ? geomancyReview.counts(section.entries).filter(({count}) => count) : [];
+    const reviewCounts = review && geomancyReview ? geomancyReview.counts(reviewEntries).filter(({count}) => count) : [];
     const compareEntries = ["races", "feats", "backgrounds", "geomancy-review"].includes(section.key);
     const listView = compareEntries && (params.view === "list" || ["races", "geomancy-review"].includes(section.key) && params.view !== "pages");
     const monsterNewest = section.key === "monsters" && params.newest === "1";
@@ -386,7 +393,7 @@
       if (geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
         const choices = el("nav", "geomancy-review-statuses");
         choices.setAttribute("aria-label", "Pending review status");
-        const counts = [{key: "all", label: "All pending reviews", count: section.entries.length}, ...reviewCounts];
+        const counts = [{key: "all", label: "All pending reviews", count: reviewEntries.length}, ...reviewCounts];
         for (const {key, label, count} of counts) {
           const choice = link(label + " (" + count + ")", {...params, review: key,
             proposed: ["all", "draft"].includes(key) ? params.proposed : "", page: ""}, "geomancy-status-link");
@@ -404,7 +411,7 @@
         for (const [name] of extraGroups) extra.append(link(cap(name), {...base, group: name}, "related-link"));
         head.append(extra);
       }
-      head.append(link("Pending spell reviews", {section: "geomancy-review"}, "text-link"));
+      head.append(link("Pending reviews", {section: "geomancy-review"}, "text-link"));
     }
     if (section.key === "magic-items" && globalThis.MagicItems) {
       head.append(el("p", "index-intro", "Treasured finds and curious creations for your adventures."));
@@ -426,7 +433,8 @@
       references.setAttribute("aria-label", "Monster manual references");
       references.append(link("Many Dudes — Dwarf builder", {section:"rules",entry:"Many Dudes — Dwarf builder"}, "text-link"));
       if (monsterViews && !monsterHome) references.append(link("Browse themes & settings", base, "text-link"));
-      const review = el("a", "text-link", "Elf ability review");
+      references.append(link("Elf ability proposals", {section:"geomancy-review",kind:"abilities"}, "text-link"));
+      const review = el("a", "text-link", "Detailed elf ability reference");
       review.href = "elven-ability-reference.html";
       references.append(review);head.append(references);
     }
@@ -504,8 +512,9 @@
       select.addEventListener("change", () => openFilters({...params, group: select.value, browse: "all", page: ""}));
       secondary.append(field);
     }
-    if (section.key === "spells" || review) {
-      const levels = [...new Set(section.entries.map(entryLevel).filter(Boolean))].sort(collate.compare);
+    if (section.key === "spells" || review && params.kind !== "abilities") {
+      const levelEntries = review && geomancyReview ? section.entries.filter(entry => !geomancyReview.isAbility(entry)) : section.entries;
+      const levels = [...new Set(levelEntries.map(entryLevel).filter(Boolean))].sort(collate.compare);
       if (levels.length) {
         const [field, select] = labelledSelect(review ? "Source level" : "Spell level", "spell-level");
         select.append(new Option("All levels", ""));
@@ -516,6 +525,14 @@
       }
     }
     if (review && geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
+      const [kindField, kindSelect] = labelledSelect("Review kind", "review-kind");
+      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell reviews"], ["abilities", "Ability proposals"]]) {
+        kindSelect.append(new Option(text, value));
+      }
+      kindSelect.value = params.kind;
+      kindSelect.addEventListener("change", () => openFilters({...params, kind: kindSelect.value,
+        group: "", level: "", proposed: "", sort: "", page: ""}));
+      form.append(kindField);
       const [statusField, statusSelect] = labelledSelect("Review status", "review-status");
       statusSelect.append(new Option("All pending reviews", "all"));
       for (const {key, label} of reviewCounts) statusSelect.append(new Option(label, key));
@@ -523,13 +540,15 @@
       statusSelect.addEventListener("change", () => openFilters({...params, review: statusSelect.value,
         proposed: ["all", "draft"].includes(statusSelect.value) ? params.proposed : "", page: ""}));
       form.append(statusField);
-      const [classField, classSelect] = labelledSelect("Proposed class of magic", "review-magic-class");
-      classSelect.append(new Option("All proposed classes", ""));
-      for (const name of geomancyReview.classes) classSelect.append(new Option(name, name));
-      classSelect.value = params.proposed || "";
-      classSelect.addEventListener("change", () => openFilters({...params, proposed: classSelect.value,
-        review: classSelect.value && !["all", "draft"].includes(params.review) ? "all" : params.review, page: ""}));
-      form.append(classField);
+      if (params.kind !== "abilities") {
+        const [classField, classSelect] = labelledSelect("Proposed class of magic", "review-magic-class");
+        classSelect.append(new Option("All proposed classes", ""));
+        for (const name of geomancyReview.classes) classSelect.append(new Option(name, name));
+        classSelect.value = params.proposed || "";
+        classSelect.addEventListener("change", () => openFilters({...params, proposed: classSelect.value,
+          review: classSelect.value && !["all", "draft"].includes(params.review) ? "all" : params.review, page: ""}));
+        form.append(classField);
+      }
     }
     if (section.key === "magic-items") {
       if (magicCategories) {

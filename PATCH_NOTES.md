@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-05 - Elf ability reuse proposals
+
+- Added the 109 annotated ability selections and the unresolved Net to Pending reviews, alongside the existing spell drafts. Each has its complete source description, V.'s destination note, a proposal, findings and questions; verified existing-rule comparisons link to their owning entries.
+- Added spell/ability review filtering and links from the Monster manual and original elf references. The seven explicit rejects and two merge candidates remain visible with their statuses.
+- These are editorial proposals for V. No class, spell, feat, ancestry, equipment or creature mechanics were adopted or changed.
+
 ## 2026-12-04 - Published dwarf starting statblocks
 
 - Replaced invented dwarf job scores and tier stat increases with cited Guard, Pike Guard, Veteran, Bandit, Scout, Captain and published dwarf wizard baselines.

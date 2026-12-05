@@ -1,5 +1,7 @@
 # Elven ability rules for V
 
+Open the [annotated ability proposals](index.html#section=geomancy-review&kind=abilities) for the selected shortlist, full descriptions, V.'s destination notes, proposals and existing-rule findings. Rejected ideas remain marked for traceability. This full reference retains the original extraction, including abilities outside the shortlist.
+
 Current abilities from **47 elf-family profiles and 7 related profiles**, arranged as **232 review entries**. Different versions remain identified by their source creature. The [quick list](elven-ability-review.md) contains the same names without the rule descriptions.
 
 Special weapons, equipment, passive traits, movement and senses, actions, bonus actions, reactions and variants are included. Existing ancestry, spell and shared equipment/class rules are grouped separately. Routine statblock numbers, ordinary attacks and mundane gear are omitted. No creature or rule is changed by this extraction.

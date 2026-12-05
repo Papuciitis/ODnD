@@ -11,6 +11,8 @@ DOCUMENTS = ('elven-ability-review', 'elven-ability-reference')
 
 
 def review_link(label, target):
+    if target == 'index.html#section=geomancy-review&kind=abilities':
+        return target
     if target.startswith('../data/monsters/'):
         return 'index.html#' + urlencode({'section': 'monsters', 'entry': label})
     if target in {name + '.md' for name in DOCUMENTS}:

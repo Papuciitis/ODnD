@@ -470,7 +470,7 @@ test('Geomancy source review stays separate and supports numeric source levels a
   const sourceSpells = [entry('Genesis','11th level',{level:11,description:'Original demiplane rules.'}),entry('Breeze Whisper','Cantrips',{level:0,description:'Original cantrip rules.'}),entry('Worldshaper','10th level',{level:10,description:'Original world rules.'}),entry('Thorn Spitter','7th level',{level:7,description:'Original plant rules.'})];
   const h = boot({spells:[entry('Current spell','Arcane spells',{lvl:1})],'geomancy-review':sourceSpells});
   await h.route('#section=geomancy-review');
-  assert.match(h.reader.querySelector('.geomancy-review-note').textContent,/Pending spell reviews/);
+  assert.match(h.reader.querySelector('.geomancy-review-note').textContent,/Pending reviews/);
   assert(h.reader.querySelector('.comparison-list'));
   assert.deepEqual(names(h),['Breeze Whisper','Thorn Spitter','Worldshaper','Genesis']);
   assert.deepEqual(h.document.getElementById('spell-level').children.map(n=>n.value),['','0','7','10','11']);
@@ -481,7 +481,7 @@ test('Geomancy source review stays separate and supports numeric source levels a
   assert.match(h.reader.textContent,/Original demiplane rules/);
   await h.route('#section=spells');
   assert.deepEqual(names(h),['Current spell']);
-  assert.equal(h.link('Pending spell reviews').href,'#section=geomancy-review');
+  assert.equal(h.link('Pending reviews').href,'#section=geomancy-review');
 });
 
 test('monster type and fractional CR filters combine with search and preserve display settings', async () => {
@@ -872,7 +872,7 @@ test('monster manual starts with creature families and combines family theme typ
     {...entry('Sea guardian','Recovered fauna',{meta:'Large elemental',cr:'4',encounter_theme:'Seas & coasts'}),source:'monsters/elemental-guardians.yaml'}
   ]});
   await h.route('#section=monsters');
-  assert.equal(h.link('Elf ability review').href,'elven-ability-reference.html');
+  assert.equal(h.link('Detailed elf ability reference').href,'elven-ability-reference.html');
   assert.equal(h.document.getElementById('entry-view').value,'families');
   assert.equal(h.document.getElementById('group'),null);
   assert.deepEqual(h.reader.querySelectorAll('.panel-name').map(n=>n.textContent),['Elemental guardians','Sharks']);
@@ -1287,6 +1287,122 @@ const geomancyFixture = () => [
   entry('Unfinished prism', '8th level', {level:'8',description:'Original prism.',review_status:'unreviewed'})
 ];
 
+const abilityProposalFixture = () => entry('Fey step', 'Elf ability proposals', {
+  kind:'ability-proposal', category:'Trait', source_creatures:['Moon elf','Wood elf'],
+  description:'Teleport to a space you can see. Keep <img src=x onerror=alert(1)> literal.\n\nThe full second source paragraph remains visible.',
+  proposed_destination:'Future Ranger feature or a magic item.',
+  review_status:'needs-design', review_decision:'Consider a limited travel option; keep <proposal> unresolved.',
+  review_author_response:'V. says: retain <strong>this wording</strong>.',
+  findings:'The current travel spell covers distance, but no class grant is proposed.',
+  current_rules:[{section:'spells',name:'Travel step',group:'Mystic spells',notes:'Compare its range.'},
+    {section:'classes',name:'Ranger',group:'Base class',feature:'Trailcraft',notes:'An existing exploration feature.'}],
+  review_questions:['Which limit should <script>remain</script>?']
+});
+
+test('ability proposals show the full source and editorial fields openly without spell conversion controls', async () => {
+  const proposal=abilityProposalFixture(),before=JSON.stringify(proposal);
+  const h=boot({'geomancy-review':[proposal]});
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Fey+step&group=Elf+ability+proposals']){
+    await h.route(route);
+    const wrap=h.reader.querySelector('.geomancy-review-entry');
+    const description=wrap.querySelector('.geomancy-ability-description');
+    assert(description,'The full ability source must be visible in the review body');
+    assert.equal(description.localName,'section','The ability source must not be hidden in its own disclosure');
+    assert.equal(description.querySelectorAll('p').map(node=>node.textContent).join('\n\n'),proposal.details.description);
+    assert.equal(wrap.querySelector('.geomancy-destination').querySelector('p').textContent,proposal.details.proposed_destination);
+    assert.equal(wrap.querySelector('.geomancy-author-response').querySelector('p').textContent,proposal.details.review_author_response);
+    assert.equal(wrap.querySelector('.geomancy-proposal').querySelector('p').textContent,proposal.details.review_decision);
+    assert.equal(wrap.querySelector('.geomancy-findings').querySelector('p').textContent,proposal.details.findings);
+    assert.match(wrap.querySelector('.geomancy-questions').textContent,/<script>remain<\/script>/);
+    assert.equal(wrap.querySelectorAll('img,script,strong').length,0,'Authored source and review text must remain literal');
+    assert.equal(wrap.querySelectorAll('.geomancy-source,.geomancy-conversion').length,0);
+    assert.doesNotMatch(wrap.textContent,/Original source spell|Proposed spell conversion|Level undefined|Level \?/);
+    const comparison=h.reader.querySelector('.geomancy-comparison-entry');
+    if(comparison){
+      assert.match(comparison.querySelector('.result-meta').textContent,/Trait.*Future Ranger feature or a magic item/);
+      assert.equal(comparison.querySelector('.comparison-open').textContent,'Open proposal page');
+    }
+  }
+  assert.equal(JSON.stringify(proposal),before,'Reading a proposal must not modify its source data');
+});
+
+test('ability proposals retain original title frequency when the proposal name is shortened', async () => {
+  const proposal=abilityProposalFixture();
+  proposal.name='Charmwright’s Chime';
+  proposal.details.source_ability='Charmwright’s Chime (3/day) <source>';
+  proposal.details.description='The chime recovers at dawn.';
+  const h=boot({'geomancy-review':[proposal]});
+  for(const route of ['#section=geomancy-review','#'+new URLSearchParams({section:'geomancy-review',entry:proposal.name,group:proposal.group})]){
+    await h.route(route);
+    const wrap=h.reader.querySelector('.geomancy-review-entry'),source=wrap.querySelector('.geomancy-source-ability');
+    assert(source,'The original source ability title must remain visible beside its description');
+    assert.equal(source.textContent,'Source ability: Charmwright’s Chime (3/day) <source>');
+    assert.notEqual(source.localName,'details');
+    assert(wrap.children.indexOf(source)<wrap.children.indexOf(wrap.querySelector('.geomancy-ability-description')));
+    assert.equal(wrap.querySelectorAll('source').length,0,'Source titles must remain literal text');
+  }
+});
+
+test('ability proposals link source creatures and current rules to their own catalog sections', async () => {
+  const proposal=abilityProposalFixture();
+  const h=boot({'geomancy-review':[proposal],monsters:[entry('Moon elf','Elves',{meta:'Medium humanoid',cr:1,hp:20}),entry('Wood elf','Elves',{meta:'Medium humanoid',cr:1,hp:18})],
+    spells:[entry('Travel step','Mystic spells',{lvl:2,description:'Current travel rule.'})],
+    classes:[entry('Ranger','Base class',{description:'Current Ranger rules.'})]});
+  await h.route('#section=geomancy-review');
+  assert(h.reader.querySelector('.geomancy-source-creatures'),'A proposal must offer source-creature links');
+  const creatures=h.reader.querySelector('.geomancy-source-creatures').querySelectorAll('a');
+  assert.deepEqual(creatures.map(node=>node.textContent),['Moon elf','Wood elf']);
+  const rules=h.reader.querySelector('.geomancy-current-rules').querySelectorAll('a');
+  assert.deepEqual(rules.map(node=>node.textContent),['Travel step','Ranger · Trailcraft']);
+  assert.match(h.reader.querySelector('.geomancy-current-rules').textContent,/Compare its range.*An existing exploration feature/);
+  for(const [node,section,name,group] of [[creatures[0],'monsters','Moon elf',null],[rules[0],'spells','Travel step','Mystic spells'],[rules[1],'classes','Ranger','Base class']]){
+    const route=new URLSearchParams(node.href.slice(1));
+    assert.equal(route.get('section'),section);assert.equal(route.get('entry'),name);assert.equal(route.get('group'),group);
+    await h.route(node.href);
+    assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+    assert.match(h.reader.querySelector('h1').textContent,new RegExp(name));
+  }
+});
+
+test('review kind filters separate ability proposals and clear spell-only filters before showing them', async () => {
+  const proposal=abilityProposalFixture(),rejected=entry('Claw swipe','Elf ability proposals',{
+    kind:'ability-proposal',category:'Action',source_creatures:['Wood elf'],description:'Original claw rules.',
+    proposed_destination:'No future reuse.',findings:'Rejected by the author.',review_status:'rejected',review_decision:'Do not reuse this ability.'});
+  const h=boot({'geomancy-review':[...geomancyFixture(),proposal,rejected]});
+  await h.route('#section=geomancy-review&proposed=Mystic&level=0');
+  assert(h.document.getElementById('review-kind'),'Mixed reviews need a kind filter');
+  assert.deepEqual(h.document.getElementById('review-kind').children.map(option=>[option.value,option.textContent]),
+    [['all','All reviews'],['spells','Spell reviews'],['abilities','Ability proposals']]);
+  await h.change('review-kind','abilities');
+  assert.deepEqual(names(h),['Claw swipe','Fey step']);
+  let route=new URLSearchParams(h.hash.slice(1));
+  assert.equal(route.get('kind'),'abilities');assert.equal(route.get('level'),null);assert.equal(route.get('proposed'),null);
+  assert.equal(h.document.getElementById('spell-level'),null);
+  assert.equal(h.document.getElementById('review-magic-class'),null);
+  assert(!h.document.getElementById('entry-sort').children.some(option=>option.value.startsWith('level-')));
+  await h.change('review-status','rejected');assert.deepEqual(names(h),['Claw swipe']);
+  await h.route('#section=geomancy-review&kind=abilities&level=0&proposed=Mystic&view=pages');
+  assert.deepEqual(names(h),['Claw swipe','Fey step'],'A direct ability route also ignores spell-only filters');
+  assert.match(h.reader.querySelectorAll('.result').find(node=>node.querySelector('.result-name').textContent==='Fey step').querySelector('.result-meta').textContent,
+    /Trait.*Future Ranger feature or a magic item/);
+  await h.change('review-kind','spells');
+  assert.equal(names(h).length,6);assert(!names(h).includes('Fey step'));
+  assert(h.document.getElementById('spell-level'));assert(h.document.getElementById('review-magic-class'));
+  await h.change('review-kind','all');assert.equal(names(h).length,8);
+});
+
+test('the monster manual links to the ability proposal queue and retains the detailed elf reference', async () => {
+  const h=boot({monsters:[entry('Moon elf','Elves',{meta:'Medium humanoid',cr:1,hp:20})],
+    'geomancy-review':[...geomancyFixture(),abilityProposalFixture()]});
+  await h.route('#section=monsters');
+  const queue=h.link('Elf ability proposals');
+  assert(queue,'The manual must offer the editorial proposal queue');
+  assert(h.reader.querySelectorAll('a').some(node=>node.href==='elven-ability-reference.html'));
+  await h.route(queue.href);
+  assert.equal(h.document.getElementById('review-kind').value,'abilities');
+  assert.deepEqual(names(h),['Fey step']);
+});
+
 test('Geomancy opens with all pending reviews while drafts remain outside the active spell lists', async () => {
   const h=boot({'geomancy-review':geomancyFixture(),spells:[entry('Geomancy','Arcane spells',{lvl:'2',effect:'Current rules.'})]});
   await h.route('#section=geomancy-review');
@@ -1517,7 +1633,8 @@ test('Geomancy missing source text is visible without opening its preserved sour
 
 function golemBuilderFixture() {
   const catalog=require('./helpers/catalog.cjs')();
-  const reviews=JSON.parse(JSON.stringify(catalog.find(section=>section.key==='geomancy-review').entries));
+  const reviews=JSON.parse(JSON.stringify(catalog.find(section=>section.key==='geomancy-review').entries
+    .filter(record=>record.details.kind!=='ability-proposal')));
   assert.deepEqual(reviews.map(record=>record.name).sort(),['Bloomguard','Geochemical Golem']);
   const golem=reviews.find(record=>record.name==='Geochemical Golem');
   const descriptor=golem.details.review_builder;

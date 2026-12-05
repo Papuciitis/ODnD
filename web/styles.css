@@ -655,7 +655,7 @@ td p + p { margin-top: .4rem !important; }
 .result > .geomancy-status { grid-column: 2; grid-row: 1 / 3; justify-self: end; }
 .geomancy-entry-names { display: flex; flex-direction: column; min-width: 0; }
 .geomancy-draft-name { color: var(--muted); font: 400 .84rem/1.45 var(--sans); margin-top: .15rem; }
-.geomancy-entry-meta { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+.geomancy-entry-meta { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; max-width: min(45ch, 50vw); overflow-wrap: anywhere; }
 .geomancy-status { display: inline-block; width: fit-content; border: 1px solid #d7d2c4; border-radius: 4px; background: #f1eee5; color: #626357; padding: .17rem .45rem; font: 600 .74rem/1.35 var(--sans); }
 .geomancy-status-draft { background: #e9eee0; border-color: #c5ceb6; color: #344b34; }
 .geomancy-status-needs-design { background: #faf0dc; border-color: #e0c793; color: #74531f; }
@@ -707,7 +707,7 @@ td p + p { margin-top: .4rem !important; }
   .geomancy-status-link { padding: .3rem .5rem; font-size: .77rem; }
   .geomancy-comparison-heading { grid-template-columns: .6rem minmax(0, 1fr); gap: .45rem .65rem; }
   .geomancy-entry-meta { grid-column: 2; }
-  .geomancy-entry-meta { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .6rem; }
+  .geomancy-entry-meta { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .6rem; max-width: 100%; }
   .geomancy-conversion { padding: .8rem; }
   .geomancy-conversion-stats { gap: .7rem; padding: .65rem; }
   .geomancy-copy { font-size: .97rem; }
