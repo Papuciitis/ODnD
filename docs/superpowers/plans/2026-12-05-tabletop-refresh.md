@@ -33,4 +33,4 @@
 - Built-runtime regression reproduced the missing helper bootstrap; the repaired current-character and condition checks pass.
 - Browser QA reproduced bypassed condition save failures in the new contextual roll flow; that flow is now connected and the complete two-context browser scenario passes with no page errors.
 - Independent read-only review found two current-source adapter defects: spell rules looked up old identities and monster edits watched the retired storage key. Both were reproduced by failing tests, fixed and verified; all 110 tabletop and condition checks pass.
-- A newer main commit, `4ee9d43`, landed during validation. Integrate its unified Pending reviews update before delivery.
+- A newer main commit, `4ee9d43`, landed during validation. Its unified Pending reviews update was merged cleanly in `16a9198`.

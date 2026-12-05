@@ -27,7 +27,7 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `c738d2b`
+movement are supported. The source compendium includes main through `4ee9d43`
 (5 December 2026), including the current class and feat declarations, multiclass
 casting, monster families, spell upgrades and ODnD launchers.
 
