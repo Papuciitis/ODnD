@@ -12,21 +12,27 @@ entries:
       you and understand you. This cannot reduce a creature to less than half health. You cannot use mockery more than once
       per turn.
   - heading: Attributes of the fool
-    body: |-
+    intro: |+
       At 5th bard level, choose one ability from the list below
 
-      * Mocking tongue - You can use mockery as a bonus action instead of an action, you gain resistance to psychic damage. If you have no other ability from the top-level list, also choose one of the following minor traits:
-        * You can use mockery as a reaction against a creature that either critically failed an attack, or if you critically succeeded at a save against an ability of theirs.
-        * The damage dice of mockery is increased by 1 size category, and mockery can now reduce a creature to half of their total HP - your total charisma score (min 1.)
-        * You can choose to spend a rest die when using mockery to taunt the target for 1 attack (The target has disadvantage on their next attack until the start of your next turn unless they target you as well.) If the target attacks you and misses, the rest dice is refunded.
-      * Comic relief - When you regain a rest die from foolishness, you also regain 1d8 health. You gain +1 maximum rest dice. If you have no other ability from the top-level list, also choose one of the following minor traits:
-        * You can choose to forego the damage of mockery to grant the target disadvantage on their next attack against you until the start of your next turn.
-        * You gain a joke talent spell slot. This spell slot is identical to your other talent spell slots, except in the following ways: Once used, it is regained after a short rest, and any spell cast with it is illusory: All regular damage dealt is changed to psychic, reduced to 1d4, and cannot reduce the creature to less than half health the same as your mockery ability. If the spell cast with this slot can only target yourself, it can target a creature within touch range. Every positive bonus or effect granted by the spell instead grants 1 arcane health.
-        * When you are reduced to 0 health, you can choose to make a performance check vs 5 + the damage taken. On a success, you can immediately take 1 action.
-      * Inspiring wit - If you reduce a creature to half health or less with mockery, you can immediately use inspiration on an ally without paying the rest dice cost. If you have no other ability from the top-level list, also choose one of the following minor traits:
-        * If an ally uses your inspiration dice on an attack and does not miss their target, you can choose to use mockery against that target as a free action.
-        * Mockery deals double damage to illusory creatures, is lethal to them, and all creatures with at least 1 inspiration die can remake a save against any ongoing fear, charm, or illusory effect originating from the target.
-        * Your inspiration dice have an extra +1 bonus. If an ally rolls a natural 1 on an inspiration dice, then the rest dice for the inspiration are refunded.
+    options:
+    - rules: |
+        * Mocking tongue - You can use mockery as a bonus action instead of an action, you gain resistance to psychic damage. If you have no other ability from the top-level list, also choose one of the following minor traits:
+          * You can use mockery as a reaction against a creature that either critically failed an attack, or if you critically succeeded at a save against an ability of theirs.
+          * The damage dice of mockery is increased by 1 size category, and mockery can now reduce a creature to half of their total HP - your total charisma score (min 1.)
+          * You can choose to spend a rest die when using mockery to taunt the target for 1 attack (The target has disadvantage on their next attack until the start of your next turn unless they target you as well.) If the target attacks you and misses, the rest dice is refunded.
+    - rules: |
+        * Comic relief - When you regain a rest die from foolishness, you also regain 1d8 health. You gain +1 maximum rest dice. If you have no other ability from the top-level list, also choose one of the following minor traits:
+          * You can choose to forego the damage of mockery to grant the target disadvantage on their next attack against you until the start of your next turn.
+          * You gain a joke talent spell slot. This spell slot is identical to your other talent spell slots, except in the following ways: Once used, it is regained after a short rest, and any spell cast with it is illusory: All regular damage dealt is changed to psychic, reduced to 1d4, and cannot reduce the creature to less than half health the same as your mockery ability. If the spell cast with this slot can only target yourself, it can target a creature within touch range. Every positive bonus or effect granted by the spell instead grants 1 arcane health.
+          * When you are reduced to 0 health, you can choose to make a performance check vs 5 + the damage taken. On a success, you can immediately take 1 action.
+      bonuses:
+        restDice: 1
+    - rules: |-
+        * Inspiring wit - If you reduce a creature to half health or less with mockery, you can immediately use inspiration on an ally without paying the rest dice cost. If you have no other ability from the top-level list, also choose one of the following minor traits:
+          * If an ally uses your inspiration dice on an attack and does not miss their target, you can choose to use mockery against that target as a free action.
+          * Mockery deals double damage to illusory creatures, is lethal to them, and all creatures with at least 1 inspiration die can remake a save against any ongoing fear, charm, or illusory effect originating from the target.
+          * Your inspiration dice have an extra +1 bonus. If an ally rolls a natural 1 on an inspiration dice, then the rest dice for the inspiration are refunded.
     choice_layout:
       groups:
       - label: Choose features
@@ -48,11 +54,6 @@ entries:
           group: Choose features
           option: Inspiring wit
         onlyChoice: true
-    option_automation:
-      Comic relief:
-        effects:
-        - add:
-            restDice: 1
   - heading: Special talent
     body: At 6th bard level, choose another ability from the 5th level attributes of the fool list, or choose another minor
       trait from your already chosen ability.

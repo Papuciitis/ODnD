@@ -129,23 +129,30 @@ entries:
   - heading: Raw power I
     body: At 5th sorcerer level, your number of spells known is increased by 1. You gain an extra level 1 spell slot.
   - heading: Wild traits
-    body: |-
+    intro: |+
       At 5th sorcerer level, choose 1 upgrades from the list below:
 
-      * Wildmana infection - You must always attempt saves when targeted by friendly abjuration spells. Reduce all arcane spell damage received by 1.
-      * Spatial anomaly - You must always attempt saves when targeted by friendly conjuration spells. You are treated as 5 ft further for the purposes of all ranged spells and attacks. Your teleportation and blink abilities can reach up to half as far.
-      * Discordant soul - You may attempt to suppress a wild magic effect by making an arcana check (DC equal to spells DC.) Temporary health that you gain is reduced by 2. You gain resistance to necrotic damage from spells.
-      * Wild soul - Your max HP is increased by 6. When the wild-magic d100 roll results in 100, you automatically regain 3 rest dice.
-      * Binding beads - You learn to create 3d4 binding beads during a rest. The previous set crumbles once a new one is created. You can cause a worn binding bead to break and crumble in order to suppress a wild magic effect.
-      * Chaos magic - You may sacrifice 1d4 HP to trigger an additional wild-magic effect when casting a spell. You have resistance to damage dealt by wild magic effects.
-      * Overloaded - Your rest dice maximum is increased by 1. Your touch and melee attack spells now deal an additional 1d4 lightning damage.
-      * Wildmagic battery - You regain 1 MP whenever you trigger a wild magic effect.
-      * Elemental soul - You are treated as an elemental for the purposes of spells and wild magic effects. You gain a +2 bonus to checks made to interact with elementals. You can spend rest dice as a reaction to try and counter any kind of geomancy, pyromancy, cryomancy, or aethermancy spells (Subject to GM.) The rest dice cost is equal to the level of the spell, and the arcana check DC requires is equal to the spells DC + 1.
-    option_automation:
-      Overloaded:
-        effects:
-        - add:
-            restDice: 1
+    options:
+    - rules: |
+        * Wildmana infection - You must always attempt saves when targeted by friendly abjuration spells. Reduce all arcane spell damage received by 1.
+    - rules: |
+        * Spatial anomaly - You must always attempt saves when targeted by friendly conjuration spells. You are treated as 5 ft further for the purposes of all ranged spells and attacks. Your teleportation and blink abilities can reach up to half as far.
+    - rules: |
+        * Discordant soul - You may attempt to suppress a wild magic effect by making an arcana check (DC equal to spells DC.) Temporary health that you gain is reduced by 2. You gain resistance to necrotic damage from spells.
+    - rules: |
+        * Wild soul - Your max HP is increased by 6. When the wild-magic d100 roll results in 100, you automatically regain 3 rest dice.
+    - rules: |
+        * Binding beads - You learn to create 3d4 binding beads during a rest. The previous set crumbles once a new one is created. You can cause a worn binding bead to break and crumble in order to suppress a wild magic effect.
+    - rules: |
+        * Chaos magic - You may sacrifice 1d4 HP to trigger an additional wild-magic effect when casting a spell. You have resistance to damage dealt by wild magic effects.
+    - rules: |
+        * Overloaded - Your rest dice maximum is increased by 1. Your touch and melee attack spells now deal an additional 1d4 lightning damage.
+      bonuses:
+        restDice: 1
+    - rules: |
+        * Wildmagic battery - You regain 1 MP whenever you trigger a wild magic effect.
+    - rules: |-
+        * Elemental soul - You are treated as an elemental for the purposes of spells and wild magic effects. You gain a +2 bonus to checks made to interact with elementals. You can spend rest dice as a reaction to try and counter any kind of geomancy, pyromancy, cryomancy, or aethermancy spells (Subject to GM.) The rest dice cost is equal to the level of the spell, and the arcana check DC requires is equal to the spells DC + 1.
   - heading: Raw power II
     body: At 6th sorcerer level, your number of spells known is increased by 1. You gain an extra level 2 spell slot.
   - heading: Wild traits II

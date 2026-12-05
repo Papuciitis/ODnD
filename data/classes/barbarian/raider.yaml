@@ -10,23 +10,30 @@ entries:
 
       While below half hp, your attacks gain a +1 bonus to hit, damage, and block dc.
   - heading: Clan trait
-    body: |-
+    intro: |+
       At 5th barbarian level choose one of the upgrades below:
 
-      * Ringed sabers - Gain proficiency with the heavy blades, axes, and medium blades martial weapon groups, or gain a +1 bonus to damage with them if already proficient. Gain a +4 bonus to all weapon based contested checks, and a +3 bonus to all other contested checks.
-      * Red hooks - The rend, chop, hook, and expose properties of weapons you wield deal 1d4 extra damage on a successful maneuver. You can modify a weapon during a long rest to give it 5 feet of reach. To other creatures, this incurs disadvantage on attacks. Gain a +2 bonus to checks made to commune with primal, dark, or cosmic forces (Subject to GM.)
-      * Rune-skins - You can spend a battle die to gain a 1d4 bonus to a mental save. Gain proficiency with arcana. If already proficient, gain expertise. If already expert, learn an arcana cantrip with somatic components. You use strength as the casting attribute.
-      * Fire-branded - Reduce maximum HP by 3. You gain fire and cold resistance while raging. Increase all fire damage you deal by 2. Gain a +1 bonus to religion checks.
-      * Mana-burned - Reduce maximum HP by 3. You gain psychic and lightning resistance while raging. Your rest dice maximum is increased by 1. -1 to arcana checks.
-      * Adder's child - Gain immunity to poison damage. You gain a +2 bonus to persuasion and stealth checks.
-      * Iron-born - You gain 1 block at the start of combat while wearing medium or heavier armor.
-      * Lost clan - Gain proficiency with heavy shields and two weapon groups of choice. You deal 2 extra damage with your attacks while raging.
-      * Outcast - Gain proficiency with survival. Gain 1 extra battle dice. Gain proficiency with a weapon group of choice.
-    option_automation:
-      Mana-burned:
-        effects:
-        - add:
-            restDice: 1
+    options:
+    - rules: |
+        * Ringed sabers - Gain proficiency with the heavy blades, axes, and medium blades martial weapon groups, or gain a +1 bonus to damage with them if already proficient. Gain a +4 bonus to all weapon based contested checks, and a +3 bonus to all other contested checks.
+    - rules: |
+        * Red hooks - The rend, chop, hook, and expose properties of weapons you wield deal 1d4 extra damage on a successful maneuver. You can modify a weapon during a long rest to give it 5 feet of reach. To other creatures, this incurs disadvantage on attacks. Gain a +2 bonus to checks made to commune with primal, dark, or cosmic forces (Subject to GM.)
+    - rules: |
+        * Rune-skins - You can spend a battle die to gain a 1d4 bonus to a mental save. Gain proficiency with arcana. If already proficient, gain expertise. If already expert, learn an arcana cantrip with somatic components. You use strength as the casting attribute.
+    - rules: |
+        * Fire-branded - Reduce maximum HP by 3. You gain fire and cold resistance while raging. Increase all fire damage you deal by 2. Gain a +1 bonus to religion checks.
+    - rules: |
+        * Mana-burned - Reduce maximum HP by 3. You gain psychic and lightning resistance while raging. Your rest dice maximum is increased by 1. -1 to arcana checks.
+      bonuses:
+        restDice: 1
+    - rules: |
+        * Adder's child - Gain immunity to poison damage. You gain a +2 bonus to persuasion and stealth checks.
+    - rules: |
+        * Iron-born - You gain 1 block at the start of combat while wearing medium or heavier armor.
+    - rules: |
+        * Lost clan - Gain proficiency with heavy shields and two weapon groups of choice. You deal 2 extra damage with your attacks while raging.
+    - rules: |-
+        * Outcast - Gain proficiency with survival. Gain 1 extra battle dice. Gain proficiency with a weapon group of choice.
   - heading: Show of strength
     body: |-
       At 6th barbarian level, you can spend 1 turn of rage to do any of the following:

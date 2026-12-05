@@ -143,42 +143,48 @@ entries:
 
       Hex practice - You can learn lesser, major, and greater hexes as equivalent level 1, level 2, and level 3 spells.
   - heading: Bardic traits
-    body: |-
+    intro: |+
       At 2nd level, choose two abilities from the list below:
 
-      * Deep past - Gain an extra list ability from another class, a feat, your race, or your background. You must possess the corresponding class, feat, race, or background.
-      * Expertise - Gain expertise with a skill, instrument, game set, or tool of your choice that you are proficient with.
-      * Extra proficiencies - Gain proficiency with two skills, languages, instruments, or tools of your choice, in any combination.
-      * Inspire the group - When granting inspiration, you can do so instead as an action, granting up to as many allies as your charisma bonus +1 (min 2.) within hearing range a lesser inspiration dice, which is reduced by 1 size category.
-      * Jack of all trades - Gain a +1 bonus to skills you are not proficient with and a +1 to an ability score of choice.
-      * Know when to bail - While in light or no armor, you can dash as a bonus action. If you could already dash as a bonus action, increase your movement speed by 5 feet.
-      * Luck magnet - Gain 1 personal reroll per rest. You can choose to reroll one of your d20 rolls once per rest.
-      * Magical aptitude - Learn a cantrip of your choice. +1 to arcana checks.
-      * Martial skill - Gain proficiency with 1 martial weapon group of choice. While not wearing medium or heavy armor, start combat with 1 extra block.
-      * Persona insight - Gain proficiency with insight. If already proficient, gain expertise. If already expert, learn a mystic cantrip.
-      * Presence - Increase your maximum rest dice by 1.
-      * Quick wit - You can use an inspiration dice when out of uses by spending 1 rest die.
-      * Speed and reflexes - Gain an extra reaction. +2 to initiative rolls.
-      * Spellcasting training - Increase your maximum talent spells known by 1. Gain a +1 bonus to all talent checks used for your magical talent bardic ability.
-      * The unbearable weight of massive talent - Gain an extra talent spell known, but reduce max HP by 1.
-      * Truly Inspiring - Gain an extra bardic inspiration dice upgrade.
-      * Will eat anything - Gain advantage to saves against all negative effects resulting from eating or consuming various foods, substances, poisons, toxins, or materials (Subject to GM.) +2 max HP.
-    option_automation:
-      Truly Inspiring:
-        baseGrants:
-        - target:
-            feature: Inspiration dice upgrade
-            group: Choose features
-      Deep past:
+    options:
+    - rules: |
+        * Deep past - Gain an extra list ability from another class, a feat, your race, or your background. You must possess the corresponding class, feat, race, or background.
+      automation:
         choices:
         - key: additional-ability
           label: Owned source list and additional ability
           type: text
           optional: true
         notes:
-        - Record the corresponding source you possess and the additional list ability, or keep this decision in your own notes.
-          Resolve its benefits from the printed rules.
-      Extra proficiencies:
+        - Record the corresponding source you possess and the additional list ability, or keep this decision in your own notes. Resolve its benefits from the printed rules.
+    - rules: |
+        * Expertise - Gain expertise with a skill, instrument, game set, or tool of your choice that you are proficient with.
+      automation:
+        choices:
+        - key: expertise
+          label: Skill already proficient at this grant
+          type: skill
+          rankAtLeast: 1
+          satisfiedBy:
+          - expert-tool
+        - key: expert-tool
+          label: Or a proficient instrument, game set or tool
+          type: text
+          optional: true
+          when:
+            not:
+              choice: expertise
+              minimumSelected: 1
+        effects:
+        - target: skills
+          choice: expertise
+          amount: 2
+        - target: proficiencies.tools
+          choice: expert-tool
+          suffix: ' (expertise)'
+    - rules: |
+        * Extra proficiencies - Gain proficiency with two skills, languages, instruments, or tools of your choice, in any combination.
+      automation:
         choices:
         - key: training-kind
           label: Proficiency type
@@ -228,7 +234,11 @@ entries:
           target: proficiencies.tools
         - choice: tools
           target: proficiencies.tools
-      Jack of all trades:
+    - rules: |
+        * Inspire the group - When granting inspiration, you can do so instead as an action, granting up to as many allies as your charisma bonus +1 (min 2.) within hearing range a lesser inspiration dice, which is reduced by 1 size category.
+    - rules: |
+        * Jack of all trades - Gain a +1 bonus to skills you are not proficient with and a +1 to an ability score of choice.
+      automation:
         choices:
         - key: ability
           label: Ability score +1
@@ -238,60 +248,16 @@ entries:
           target: abilities
         - add:
             untrainedSkillBonus: 1
-      Presence:
-        effects:
-        - add:
-            restDice: 1
-      The unbearable weight of massive talent:
-        effects:
-        - add:
-            hpFlat: -1
-      Will eat anything:
-        effects:
-        - add:
-            hpFlat: 2
-      Martial skill:
-        effects:
-        - add:
-            equipmentRules:
-            - source: Martial skill
-              when: light-or-no-armor
-              effects:
-                combatBlock: 1
-              upgrades: []
-        - target: weaponGroups
-          choice: weapon-groups
-        choices:
-        - key: weapon-groups
-          label: Weapon group
-          type: weapon-group
-          groupSource: profile
-          weaponTypes:
-          - martial
-      Expertise:
-        choices:
-        - key: expertise
-          label: Skill already proficient at this grant
-          type: skill
-          rankAtLeast: 1
-          satisfiedBy:
-          - expert-tool
-        - key: expert-tool
-          label: Or a proficient instrument, game set or tool
-          type: text
-          optional: true
-          when:
-            not:
-              choice: expertise
-              minimumSelected: 1
-        effects:
-        - target: skills
-          choice: expertise
-          amount: 2
-        - target: proficiencies.tools
-          choice: expert-tool
-          suffix: ' (expertise)'
-      Magical aptitude:
+    - rules: |
+        * Know when to bail - While in light or no armor, you can dash as a bonus action. If you could already dash as a bonus action, increase your movement speed by 5 feet.
+    - rules: |
+        * Luck magnet - Gain 1 personal reroll per rest. You can choose to reroll one of your d20 rolls once per rest.
+    - rules: |
+        * Magical aptitude - Learn a cantrip of your choice. +1 to arcana checks.
+      bonuses:
+        skillBonuses:
+          Arcana: 1
+      automation:
         choices:
         - key: learn-cantrip
           label: Granted cantrip
@@ -305,11 +271,25 @@ entries:
           grantSpell:
             ability: cha
             resource: manual
+    - rules: |
+        * Martial skill - Gain proficiency with 1 martial weapon group of choice. While not wearing medium or heavy armor, start combat with 1 extra block.
+      bonuses:
+      - when: light-or-no-armor
+        combatBlock: 1
+      automation:
         effects:
-        - add:
-            skillBonuses:
-              Arcana: 1
-      Persona insight:
+        - target: weaponGroups
+          choice: weapon-groups
+        choices:
+        - key: weapon-groups
+          label: Weapon group
+          type: weapon-group
+          groupSource: profile
+          weaponTypes:
+          - martial
+    - rules: |
+        * Persona insight - Gain proficiency with insight. If already proficient, gain expertise. If already expert, learn a mystic cantrip.
+      automation:
         choices:
         - key: learn-cantrip
           label: Mystic cantrip
@@ -341,6 +321,31 @@ entries:
             - not:
                 skill: Insight
                 rank: 2
+    - rules: |
+        * Presence - Increase your maximum rest dice by 1.
+      bonuses:
+        restDice: 1
+    - rules: |
+        * Quick wit - You can use an inspiration dice when out of uses by spending 1 rest die.
+    - rules: |
+        * Speed and reflexes - Gain an extra reaction. +2 to initiative rolls.
+    - rules: |
+        * Spellcasting training - Increase your maximum talent spells known by 1. Gain a +1 bonus to all talent checks used for your magical talent bardic ability.
+    - rules: |
+        * The unbearable weight of massive talent - Gain an extra talent spell known, but reduce max HP by 1.
+      bonuses:
+        hpFlat: -1
+    - rules: |
+        * Truly Inspiring - Gain an extra bardic inspiration dice upgrade.
+      automation:
+        baseGrants:
+        - target:
+            feature: Inspiration dice upgrade
+            group: Choose features
+    - rules: |-
+        * Will eat anything - Gain advantage to saves against all negative effects resulting from eating or consuming various foods, substances, poisons, toxins, or materials (Subject to GM.) +2 max HP.
+      bonuses:
+        hpFlat: 2
   - heading: Ability score improvement
     body: |-
       At 3rd, 6th, and 9th level, increase one ability score by 2, or two ability scores by 1. Alternatively, choose a feat.

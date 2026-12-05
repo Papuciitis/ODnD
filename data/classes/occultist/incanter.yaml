@@ -7,17 +7,13 @@ entries:
   - heading: Extra occult cantrip
     body: At 5th occultist level, learn an extra occultist cantrip. Use your occultist spellcasting attribute for it.
   - heading: Occult insight
-    body: |-
+    intro: |+
       At 5th occultist level, gain an upgrade from the list below:
 
-      * expanded cantrips - grant a cantrip you know one extra permanent upgrade from its list, if applicable.
-      * source casting - you may cast a spell as 1 level higher, even if it exceeds the maximum level you could cast, a number of times per long rest equal to your wisdom bonus (min 1) + 2.
-      * Spell power — Pending. The extra occult slot capacity for this upgrade is unspecified.
-      * ritual insight - Learn the following extra dark ritual outcome options:
-        * You conjure a minor, nearly invisible wisp that follows you until you conjure another wisp, or it dispels. If you become unconscious or trapped, it will rush towards your nearest ally at a range of 100 miles, alert them, and then vanish.
-        * You create an Incanter candle, which can be lit for up to 4 hours. While in the presence of its light, creatures gain advantage on wisdom saving throws, and saving throws against the suggestion, control, or illusion effects of eldritch, cosmic, and demonic entities. An incanter candle cannot be put out by a cantrip or spell of 3rd level or lower.
-    option_automation:
-      expanded cantrips:
+    options:
+    - rules: |
+        * expanded cantrips - grant a cantrip you know one extra permanent upgrade from its list, if applicable.
+      automation:
         choices:
         - key: spell-upgrade-target
           label: Cantrip to upgrade
@@ -27,6 +23,14 @@ entries:
         grants:
         - from: spell-upgrade-target
           count: 1
+    - rules: |
+        * source casting - you may cast a spell as 1 level higher, even if it exceeds the maximum level you could cast, a number of times per long rest equal to your wisdom bonus (min 1) + 2.
+    - rules: |
+        * Spell power — Pending. The extra occult slot capacity for this upgrade is unspecified.
+    - rules: |-
+        * ritual insight - Learn the following extra dark ritual outcome options:
+          * You conjure a minor, nearly invisible wisp that follows you until you conjure another wisp, or it dispels. If you become unconscious or trapped, it will rush towards your nearest ally at a range of 100 miles, alert them, and then vanish.
+          * You create an Incanter candle, which can be lit for up to 4 hours. While in the presence of its light, creatures gain advantage on wisdom saving throws, and saving throws against the suggestion, control, or illusion effects of eldritch, cosmic, and demonic entities. An incanter candle cannot be put out by a cantrip or spell of 3rd level or lower.
   - heading: Practitioner of the arts
     body: At 6th occultist level, you can know one additional occult spell. Short-rest slot recovery for this feature is
       pending.

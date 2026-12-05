@@ -1,6 +1,6 @@
 # Editing Fighter skills
 
-Edit `data/classes/fighter/base.yaml`, under **Fighting skills → skills**. This is the first trial of keeping each skill's printed rule, actual sheet bonuses and child skills in the same entry. Other classes retain their current formats.
+Edit `data/classes/fighter/base.yaml`, under **Fighting skills → skills**. Each skill's printed rule, actual sheet bonuses and child skills live in the same entry. Other classes and subclasses now use the same local bonuses with their existing list structures; see [editing class abilities](class-ability-authoring.md).
 
 ```yaml
 - rules: |-
@@ -20,7 +20,7 @@ Edit `data/classes/fighter/base.yaml`, under **Fighting skills → skills**. Thi
 
 `bonuses` supplies the actual supported automatic effects. To change Armor training from +1 to +2 AC, change its sentence and `ac: 1` to `ac: 2` **in this entry**. The build does not infer a numeric bonus from arbitrary prose. A skill with no bonus declaration remains usable as a printed table rule.
 
-`children` are the skills that require this skill. Adding or moving an entry here changes the prerequisites in both the compendium tree and the character builder. Keep optional crafting/item lists inside their original `rules` block, with one leading space before their bullets, rather than turning them into skills. The existing unusual sublists have been retained as they were; this trial does not reinterpret them.
+`children` are the skills that require this skill. Adding or moving an entry here changes the prerequisites in both the compendium tree and the character builder. Keep optional crafting/item lists inside their original `rules` block, with one leading space before their bullets, rather than turning them into skills. The existing unusual sublists retain their original interpretation.
 
 ## Ordinary bonuses
 

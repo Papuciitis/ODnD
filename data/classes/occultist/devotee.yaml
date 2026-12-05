@@ -234,18 +234,19 @@ entries:
 
       Effect: As an action, cause your body to enter a sleep state for 1 hour. For the duration of your sleep, you have a projected form (stats but no items) in a plane of choice: Ethereal, shadow, abyssal, or the Material but in ghostly form.
   - heading: Cult tradition
-    body: |-
+    intro: |+
       At 11th occultist level, choose one upgrade from the list below:
 
-      * Cult leader - You may induct willing followers as an hour long process. The slot-capacity bonus from the size of the following is pending. Followers may undergo the ritual to gain 1 of the beneficial changes granted by your occult patronage (must always be the same.)
-      * Enlightened one - Your rest dice maximum and your occult slot maximum each increase by 2. You are immune to charm and illusion effects. Either learn an extra occult providence cantrip or learn an extra occult spell.
-      * Secretive order - You may create an order with up to as many creatures as your charisma bonus (min 1) granting each member knowledge of one occult spell of level 4 or lower. Creatures cast the spell either at the highest level they can cast, or 1/2 the highest level you can cast (rounded down, whichever is highest) and the spell can be unique to each creature. You can target all allies with spells that have a range of self or touch so long as they are within 50 ft of you, but they are allowed a save if they oppose the spell. The size of the casting reserve each member gains per rest is pending.
-    option_automation:
-      Enlightened one:
-        effects:
-        - add:
-            restDice: 2
-            occultSlots: 2
+    options:
+    - rules: |
+        * Cult leader - You may induct willing followers as an hour long process. The slot-capacity bonus from the size of the following is pending. Followers may undergo the ritual to gain 1 of the beneficial changes granted by your occult patronage (must always be the same.)
+    - rules: |
+        * Enlightened one - Your rest dice maximum and your occult slot maximum each increase by 2. You are immune to charm and illusion effects. Either learn an extra occult providence cantrip or learn an extra occult spell.
+      bonuses:
+        restDice: 2
+        occultSlots: 2
+    - rules: |-
+        * Secretive order - You may create an order with up to as many creatures as your charisma bonus (min 1) granting each member knowledge of one occult spell of level 4 or lower. Creatures cast the spell either at the highest level they can cast, or 1/2 the highest level you can cast (rounded down, whichever is highest) and the spell can be unique to each creature. You can target all allies with spells that have a range of self or touch so long as they are within 50 ft of you, but they are allowed a save if they oppose the spell. The size of the casting reserve each member gains per rest is pending.
   - heading: Occult ascension magic
     body: 'At 12th occultist level, you learn the following spell:'
   - heading: Occult ascension

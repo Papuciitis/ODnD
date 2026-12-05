@@ -29,18 +29,20 @@ entries:
   - heading: Battle focus
     body: At 9th ranger level, your focus lasts 1d3 rounds longer.
   - heading: Outrider experience
-    body: |-
+    intro: |+
       At 9th ranger level, choose one:
 
-      * Skirmish+ - Gain an extra skirmish upgrade to focus
-      * Personal training - Gain an extra feat, gain an extra ranger training (range 3) upgrade.
-    option_automation:
-      Skirmish+:
+    options:
+    - rules: |
+        * Skirmish+ - Gain an extra skirmish upgrade to focus
+      automation:
         baseGrants:
         - target:
             feature: Skirmish
             group: Choose features
-      Personal training:
+    - rules: |-
+        * Personal training - Gain an extra feat, gain an extra ranger training (range 3) upgrade.
+      automation:
         grantsFeat: 1
         baseGrants:
         - target:

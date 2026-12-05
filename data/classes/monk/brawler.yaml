@@ -39,10 +39,8 @@ entries:
         count: 1
   - heading: Brawlers strength
     body: At 6th monk level, your rest dice maximum is increased by 2.
-    automation:
-      effects:
-      - add:
-          restDice: 2
+    bonuses:
+      restDice: 2
   - heading: Raw flurry
     body: At 6th monk level, you can spend 1 extra rest die when using flurry to increase the number of extra attacks it
       grants by 1.

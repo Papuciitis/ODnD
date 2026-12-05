@@ -224,10 +224,8 @@ entries:
       * Smuggler
   - heading: Extra rest dice
     body: At 6th level, your rest dice maximum is increased by 2.
-    automation:
-      effects:
-      - add:
-          restDice: 2
+    bonuses:
+      restDice: 2
   - heading: 3rd archetype
     body: The progression table lists this choice at level 10. The draft feature text gives level 9 and supplies no choices.
       Confirm the level and available archetypes before making this selection.

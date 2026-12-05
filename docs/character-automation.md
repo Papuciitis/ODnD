@@ -68,22 +68,22 @@ Place this inside the existing option list. The surrounding feature supplies its
 
 Class lists can likewise keep `choice_layout` beside the feature it describes. See [class-list examples](character-choice-layouts.md). A copied list can reuse the existing options and their mechanics.
 
-For an option embedded in a plain paragraph or bullet list, keep the full text and add a short map beside that feature:
+For a class option in a printed bullet list, keep its full text and bonus in one entry:
 
 ```yaml
 sections:
   - heading: Training options
     level: 1
-    body: |
+    intro: |
       Choose one option:
-      * Endurance - Gain 2 maximum HP.
-    option_automation:
-      Endurance:
-        effects:
-          - add: {hpFlat: 2}
+    options:
+      - rules: |-
+          * Endurance - Gain 2 maximum HP.
+        bonuses:
+          hpFlat: 2
 ```
 
-Copy the option's printed name as the map key. The build obtains its feature, level and unique group from this location. You do not repeat those details in another record. If two options have the same name, the build reports the ambiguity instead of choosing one silently. Structured options can use the earlier `rules` and `automation` form directly.
+The build reads the option name from its first printed line and obtains its feature, level and group from this location. Existing named option mappings can use `bonuses` beside `rules` too. Keep advanced controls in the option's `automation` field. See [editing class abilities](class-ability-authoring.md) for conditional bonuses, trees and restoration. The older `option_automation` map is still accepted for source backups.
 
 ## Describe hex grants by their quantities
 

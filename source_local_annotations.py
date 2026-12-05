@@ -8,6 +8,7 @@ from copy import deepcopy
 import re
 
 from character_automation import flag, items, keys, mechanics, number, obj, text
+from class_ability_source import local_mechanics
 
 
 def _independent(value, where, active=None):
@@ -48,18 +49,20 @@ def normalize(section, entry):
         declarations.append({'target': target, 'mechanics': mechanics(definition, location + '.automation'), 'where': location})
 
     def option(value, target, location, declarations, *, unnamed=False):
-        if not isinstance(value, dict) or not ({'rules', 'automation'} & value.keys()):
+        if not isinstance(value, dict) or not ({'rules', 'automation', 'bonuses'} & value.keys()):
             return value
-        keys(value, {'rules', 'automation'}, location)
-        if 'rules' not in value or 'automation' not in value:
-            raise ValueError(f'{location}: an annotated option needs rules and automation')
+        keys(value, {'rules', 'automation', 'bonuses'}, location)
+        if 'rules' not in value:
+            raise ValueError(f'{location}: an annotated option needs rules')
         original = _rules(value['rules'], location)
         if unnamed:
             if not isinstance(original, str):
                 raise ValueError(f'{location}: an unnamed option needs printed text; use a named option for lists or mappings')
             from character_rules import _option_name
             target = {**target, 'option': _option_name(original)}
-        declare(target, value['automation'], location, declarations)
+        definition = local_mechanics(value, target['option'], location)
+        if definition:
+            declare(target, definition, location, declarations)
         return original
 
     def groups(body, location, declarations):
@@ -75,7 +78,7 @@ def normalize(section, entry):
                     if not isinstance(value, dict):
                         continue
                     item_where = group_where + f'[{index + 1}]'
-                    if {'rules', 'automation'} & value.keys():
+                    if {'rules', 'automation', 'bonuses'} & value.keys():
                         values[index] = option(value, target, item_where, declarations, unnamed=True)
                     else:
                         for name, rules in value.items():
@@ -85,17 +88,17 @@ def normalize(section, entry):
                     values[name] = option(rules, {**target, 'option': name}, group_where + ' / ' + str(name), declarations)
         return body
 
-    def feature(position, name, body, annotations=None, owning_level=None, skill_declarations=()):
+    def feature(position, name, body, annotations=None, owning_level=None, skill_declarations=(), printed_options=()):
         name = text(name, where + '.feature')
         location = where + ' / ' + name
         annotations = dict(annotations or {})
         if isinstance(body, dict):
             if 'rules' in body:
-                keys(body, {'rules', 'automation', 'choice_layout', 'option_automation'}, location)
+                keys(body, {'rules', 'automation', 'bonuses', 'choice_layout', 'option_automation'}, location)
                 original = _rules(body['rules'], location)
                 own_annotations = {key: value for key, value in body.items() if key != 'rules'}
             else:
-                own_annotations = {key: body.pop(key) for key in ('automation', 'choice_layout', 'option_automation') if key in body}
+                own_annotations = {key: body.pop(key) for key in ('automation', 'bonuses', 'choice_layout', 'option_automation') if key in body}
                 original = body
             if annotations.keys() & own_annotations.keys():
                 raise ValueError(f'{location}: duplicate local annotation')
@@ -103,12 +106,14 @@ def normalize(section, entry):
         else:
             original = body
         row = {'position': position, 'where': location, 'declarations': [], 'literals': []}
+        if printed_options:
+            row['printedOptions'] = printed_options
         if owning_level is not None:
             row['owningLevel'] = number(owning_level, location + '.level', 1, 100)
         for declaration in skill_declarations:
             declare(declaration['target'], declaration['mechanics'], declaration['where'], row['declarations'])
-        if 'automation' in annotations:
-            declare({}, annotations['automation'], location, row['declarations'])
+        if {'automation', 'bonuses'} & annotations.keys():
+            declare({}, local_mechanics(annotations, name, location), location, row['declarations'])
         if 'option_automation' in annotations:
             option_where = location + '.option_automation'
             for name, definition in obj(annotations['option_automation'], option_where).items():
@@ -129,7 +134,7 @@ def normalize(section, entry):
                         target = {'group': text(group.get('label'), location), 'option': text(literal.get('name'), location)}
                         declare(target, literal.pop('automation'), location + ' / ' + target['option'], row['literals'])
             row['layout'] = layout
-        if row['declarations'] or 'layout' in row:
+        if row['declarations'] or 'layout' in row or 'printedOptions' in row:
             pending.append(row)
         return original
 
@@ -144,8 +149,11 @@ def normalize(section, entry):
                 continue
             from class_skill_source import prepare as prepare_skills
             skill_declarations = prepare_skills(record, where + ' / ' + str(record.get('heading', '')))
-            annotations = {key: record.pop(key) for key in ('automation', 'choice_layout', 'option_automation') if key in record}
-            body = feature(position, record.get('heading'), record.get('body', ''), annotations, record.get('level'), skill_declarations)
+            from class_ability_source import prepare as prepare_options
+            option_declarations, printed_options = prepare_options(record, where + ' / ' + str(record.get('heading', '')))
+            skill_declarations += option_declarations
+            annotations = {key: record.pop(key) for key in ('automation', 'bonuses', 'choice_layout', 'option_automation') if key in record}
+            body = feature(position, record.get('heading'), record.get('body', ''), annotations, record.get('level'), skill_declarations, printed_options)
             if 'body' in record:
                 record['body'] = body
             position += 1
@@ -226,6 +234,20 @@ def resolve(sections):
     apply_layouts(metadata, sections)
     claimed = {}
     for entry, features, own, layout_targets, row in contexts:
+        if 'printedOptions' in row:
+            expected = row['printedOptions']
+            literal_counts = {group['label']: len(group.get('options', []))
+                              for group in row.get('layout', {}).get('groups', [])}
+            for feature in own:
+                # Check the actual menu after layouts, including every manual
+                # option. Counting names alone cannot detect a heading whose
+                # embedded bullet steals a later option's local bonus.
+                menus = [[{'name': option['name'], 'details': option['details']}
+                          for option in group['options'][:len(expected)]]
+                         for group in feature.get('choices', [])
+                         if len(group['options']) == len(expected) + literal_counts.get(group['label'], 0)]
+                if expected not in menus:
+                    raise ValueError(f"{row['where']}: each entry must match one printed option in the rendered menu; keep separate options in separate entries and preserve their bullet grouping")
         declarations = [(feature, declaration) for feature in own for declaration in row['declarations']]
         declarations += [(feature, declaration) for feature in layout_targets for declaration in row['literals']]
         for feature, declaration in declarations:

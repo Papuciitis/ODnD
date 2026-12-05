@@ -27,7 +27,7 @@ entries:
 
         You have 2 occult slots which are restored every long rest. You can use occult slots to cast spells. The level of an occult slot is equal to 1/2 your character level, rounded up.
         Your maximum number of occult slots increases by 1 every other occultist level (lvl 3, 5, 7, 9, 11).
-      
+
       Cantrips: >-
         You start with 1 occult cantrip and learn another at 5th and 9th level (every 4 levels after 1st.)
 
@@ -36,41 +36,29 @@ entries:
         Mark:
           - Heal 1 HP less (min. 1)
           - rules: -5 ft movement speed
-            automation:
-              effects:
-              - add:
-                  speed: -5
+            bonuses:
+              speed: -5
           - rules: -1 to weapon attack rolls
-            automation:
-              effects:
-              - add:
-                  weaponAttack: -1
+            bonuses:
+              weaponAttack: -1
           - rules: -1 to spell attack rolls
-            automation:
-              effects:
-              - add:
-                  spellAttack: -1
+            bonuses:
+              spellAttack: -1
           - rules: -1 to AC
-            automation:
-              effects:
-              - add:
-                  ac: -1
+            bonuses:
+              ac: -1
           - rules: -1 to physical saves
-            automation:
-              effects:
-              - add:
-                  saveBonuses:
-                    str: -1
-                    dex: -1
-                    con: -1
+            bonuses:
+              saveBonuses:
+                str: -1
+                dex: -1
+                con: -1
           - rules: -1 to mental saves
-            automation:
-              effects:
-              - add:
-                  saveBonuses:
-                    int: -1
-                    wis: -1
-                    cha: -1
+            bonuses:
+              saveBonuses:
+                int: -1
+                wis: -1
+                cha: -1
           - rules: -1 to social skill checks (Subject to GM.)
             automation:
               choices:
@@ -176,10 +164,8 @@ entries:
               notes:
               - Apply the extra 1d4 with the recorded damage type when resolving damage. Follow the printed permanent choice.
           - rules: Your rest dice maximum is increased by 2.
-            automation:
-              effects:
-              - add:
-                  restDice: 2
+            bonuses:
+              restDice: 2
           - rules: Expertise with a skill that you are proficient with.
             automation:
               choices:
@@ -205,7 +191,7 @@ entries:
     lvl 2:
       Dark ritual: >-
         At 2nd level, you can perform a ritual during a rest at the cost of 2 rest dice. When doing so, you must make a DC 17 arcana check. A natural 1 is always a failure. 
-        
+
         If successful, choose two effects from below:
           * Regain 1d4 occult slots. This cannot bring you above your maximum.
           * Replace a spell from your list of spells known with another occult spell that you do not know.
@@ -297,7 +283,7 @@ entries:
                 progression.
           burrow power: As one of the ritual success options, you may temporarily boost a cantrip you know, granting it 1 temporary upgrade until the next rest. Only one such upgrade may be active
             at a time.
-          
+
     lvl 5: 
       1st archetype: >-
         At 5th level, pick your first occultist archetype.

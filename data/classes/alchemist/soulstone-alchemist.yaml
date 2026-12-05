@@ -17,11 +17,9 @@ entries:
 
       * -1 max death save slots.
       * -1 max HP.
-    automation:
-      effects:
-      - add:
-          hpFlat: -1
-          deathSaveSlots: -1
+    bonuses:
+      hpFlat: -1
+      deathSaveSlots: -1
   - heading: Magical training
     body: |-
       At 4th alchemist level, learn two of the following:

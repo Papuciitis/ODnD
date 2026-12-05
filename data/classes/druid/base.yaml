@@ -226,58 +226,66 @@ entries:
 
       Alternatively, you can spend 1 rest die to reroll a chance die rolled by your or a creature within 20 ft as a reaction. If this results in a success, the rest dice cost is refunded.
   - heading: Druid circle
-    body: |-
+    intro: |+
       At 4th level, choose one druid circle from the list below, gaining its abilities and changes to your character. A druid circle reflects a characters path to the mystical arts and their alignment with the magical world.
 
-      * The Fox
-      * Cunning - You gain a +2 bonus to sleight of hand checks and persuasion checks.
-      * Stolen wisdom - You can read any scroll or book you steal (take without permission, which you do not originally own) regardless of language, and you gain an extra non-druid cantrip that you can cast by using wisdom as the main modifier.
-      * Dancing gest - When you roll a natural 19 or 20 on a saving throw against an illusion or enchantment spell that creates illusory creatures or objects, you can seize part of the illusion. Choose one object, creature, or distinct segment of the effect. That portion of the illusion comes under your control for the spell’s remaining duration. Its statistics, appearance, and save DCs remain the same as the original effect.
-      * The god's ire - You cannot learn new conjuration or abjuration spells, unless you have a scroll, wand, or mentor of the spell first.
-      * The Lotus
-      * Spirit reach - Your spell ranges are increased by 15 ft or half, whichever is higher.
-      * Ki cultivation - You have 2 Ki points that are restored every long rest. A Ki point can be used to increase the effective level of a spell you cast by 1, or to cast a spell as if using a 1st-level spell slot. This cannot cast it higher than the highest level you could cast.
-      * Deny false reality - You can no longer learn illusion spells.
-      * The Moth
-      * To the flame - You gain one extra life if you die by fire or enemy means. Once this is done, you gain the following benefits:
-        * Your max HP is reduced by 3.
-        * You can swap 1 druid spell known with an occult spell of the same or lower level during a rest. These are still cast the same as druid spells but no longer count as druid spells for the purposes of this ability.
-        * You gain resistance to fire, poison, and cold damage.
-      * Dark enlightenment - You can alter a healing or temporary health spell, causing it to instead deal fire damage to creatures it would otherwise heal or protect, equal to the amount it would heal or the amount of temporary health it would grant.
-      * The third path - You are instantly incinerated and atomized if by any means you are turned into a true undead.
-      * The Owl
-      * The pursuit of wisdom - You gain a +2 bonus to wisdom.
-      * Insight divine - Divination spells you cast have their range doubled, their DC increased by 1, and their duration increased by 1 unit size ( rounds > minutes > hours > days > years )
-      * Forbid the dying force - You cannot learn new necromancy spells. If you are given a necromancy spell by an archetype or class, you may replace it with a different spell of that level (subject to GM.) This does not prevent you from casting necromancy scrolls or wands.
-      * The Raven
-      * Lore keeper - You gain a +1 bonus to all intelligence-based skill checks.
-      * Collector of magic - When swapping out druid spells known, you may replace a number of them with arcane or oath spells. The number of such swapped non-druid spells cannot exceed 1/4th of your druid spells known (rounded down.)
-      * Crowfathers fate - When using mysticism, the reroll has a -1 penalty.
-      * The Serpent
-      * The indirect path - You gain a +2 bonus to deception, stealth, and disguise checks.
-      * Greater influence - You can choose to spend an extra rest die when using mysticism, thereby rolling another dice and choosing which to use as the outcome.
-      * Isolate soul - You cannot learn divination spells anymore. If you are given a divination spell by an archetype or class, you may replace it with a different spell of that level (subject to GM.) This does not prevent you from casting divination scrolls or wands.
-      * The Mushroom
-      * Mystery sight elixir - During a long rest you can spend 1 rest die to create 1d4 - 1 (min 1.) doses of the mystery sight elixir. It lasts for up to 2 long rests, and grants a creature aurasight at an unlimited range, allowing them to perceive the presence of magic, strong emotions, and supernatural influences in all directions. This reveals auras around creatures, places, and objects at any distance they can see, though not fine detail.
-      * Hyperawareness - You gain advantage on transmutation spells, but you cannot learn transmutation spells without an associated scroll, wand, or mentor.
-      * Transient soul - You and items you wield can touch ethereal creatures as normal.
-      * The Toad
-      * Meditative - Your rest dice maximum is increased by 1.
-      * Dousing - When setting up for a long rest, or when selecting a location to build a structure or encampment, you may attempt to douse by making a DC 15 nature check. On a success, the location is enchanted until the site is destroyed, granting all creatures who rest there for a long rest a +1 bonus to max rest dice, which lasts until their next long rest. This is impossible in places with no water even deep below ground (Subject to GM.) You can spend a rest die to attempt a dousing check to find the nearest source of flowing water or the nearest deepspring of water.
-      * Ribbiting conversation - You do not gain an extra level 1 spell at this level, but instead gain the ability to talk (in primitive terms) to frogs, toads, newts, salamanders, lizards, caecilians, and grass snakes, so long as they are friendly or cordial towards you (Subject to GM.) At level 10, you learn to speak to false dragons (Subject to GM.)
-      * The Wolf
-      * The moon-pact - You gain 100 ft of darkvision and your spell attacks and DCs gain a +1 bonus during the night, as well as a +1 bonus to duration. This is doubled during a lunar event such as a full moon. During this time, you also gain a +2 bonus to saves vs necromancy spells.
-      * Smell evil - You gain advantage on Insight checks to detect aberrations, fey, or eldritch creatures that are disguised as, or exerting magical influence over, others.
-      * Primal magics - Any transmutation spells you cast grant their targets a +1d4 bonus to claw, bite, or unarmed attacks.
-      * The Worm
-      * The low path - You gain resistance to poison and acid damage.
-      * Rot arcana - Any acid or fire damage you deal is changed to poison damage. Poison damage you deal treats creatures that are immune as merely resistant to poison damage. This does not apply to construct, elemental, and ethereal creatures (Subject to GM.)
-      * Spirit consumption - All spells, abilities, and effects that can increase max HP have the amount of max HP granted increased by 1, and the maximum limit/ability (if applicable) by 3. An effect that would increase your max HP by 1 up to a maximum of 10 for that effect would now instead increase it by 2 up to a maximum of 13. A simply one-off +3 to max HP becomes a +4 to max HP.
-    option_automation:
-      The Toad:
-        effects:
-        - add:
-            restDice: 1
+    options:
+    - rules: |
+        * The Fox
+        * Cunning - You gain a +2 bonus to sleight of hand checks and persuasion checks.
+        * Stolen wisdom - You can read any scroll or book you steal (take without permission, which you do not originally own) regardless of language, and you gain an extra non-druid cantrip that you can cast by using wisdom as the main modifier.
+        * Dancing gest - When you roll a natural 19 or 20 on a saving throw against an illusion or enchantment spell that creates illusory creatures or objects, you can seize part of the illusion. Choose one object, creature, or distinct segment of the effect. That portion of the illusion comes under your control for the spell’s remaining duration. Its statistics, appearance, and save DCs remain the same as the original effect.
+        * The god's ire - You cannot learn new conjuration or abjuration spells, unless you have a scroll, wand, or mentor of the spell first.
+    - rules: |
+        * The Lotus
+        * Spirit reach - Your spell ranges are increased by 15 ft or half, whichever is higher.
+        * Ki cultivation - You have 2 Ki points that are restored every long rest. A Ki point can be used to increase the effective level of a spell you cast by 1, or to cast a spell as if using a 1st-level spell slot. This cannot cast it higher than the highest level you could cast.
+        * Deny false reality - You can no longer learn illusion spells.
+    - rules: |
+        * The Moth
+        * To the flame - You gain one extra life if you die by fire or enemy means. Once this is done, you gain the following benefits:
+          * Your max HP is reduced by 3.
+          * You can swap 1 druid spell known with an occult spell of the same or lower level during a rest. These are still cast the same as druid spells but no longer count as druid spells for the purposes of this ability.
+          * You gain resistance to fire, poison, and cold damage.
+        * Dark enlightenment - You can alter a healing or temporary health spell, causing it to instead deal fire damage to creatures it would otherwise heal or protect, equal to the amount it would heal or the amount of temporary health it would grant.
+        * The third path - You are instantly incinerated and atomized if by any means you are turned into a true undead.
+    - rules: |
+        * The Owl
+        * The pursuit of wisdom - You gain a +2 bonus to wisdom.
+        * Insight divine - Divination spells you cast have their range doubled, their DC increased by 1, and their duration increased by 1 unit size ( rounds > minutes > hours > days > years )
+        * Forbid the dying force - You cannot learn new necromancy spells. If you are given a necromancy spell by an archetype or class, you may replace it with a different spell of that level (subject to GM.) This does not prevent you from casting necromancy scrolls or wands.
+    - rules: |
+        * The Raven
+        * Lore keeper - You gain a +1 bonus to all intelligence-based skill checks.
+        * Collector of magic - When swapping out druid spells known, you may replace a number of them with arcane or oath spells. The number of such swapped non-druid spells cannot exceed 1/4th of your druid spells known (rounded down.)
+        * Crowfathers fate - When using mysticism, the reroll has a -1 penalty.
+    - rules: |
+        * The Serpent
+        * The indirect path - You gain a +2 bonus to deception, stealth, and disguise checks.
+        * Greater influence - You can choose to spend an extra rest die when using mysticism, thereby rolling another dice and choosing which to use as the outcome.
+        * Isolate soul - You cannot learn divination spells anymore. If you are given a divination spell by an archetype or class, you may replace it with a different spell of that level (subject to GM.) This does not prevent you from casting divination scrolls or wands.
+    - rules: |
+        * The Mushroom
+        * Mystery sight elixir - During a long rest you can spend 1 rest die to create 1d4 - 1 (min 1.) doses of the mystery sight elixir. It lasts for up to 2 long rests, and grants a creature aurasight at an unlimited range, allowing them to perceive the presence of magic, strong emotions, and supernatural influences in all directions. This reveals auras around creatures, places, and objects at any distance they can see, though not fine detail.
+        * Hyperawareness - You gain advantage on transmutation spells, but you cannot learn transmutation spells without an associated scroll, wand, or mentor.
+        * Transient soul - You and items you wield can touch ethereal creatures as normal.
+    - rules: |
+        * The Toad
+        * Meditative - Your rest dice maximum is increased by 1.
+        * Dousing - When setting up for a long rest, or when selecting a location to build a structure or encampment, you may attempt to douse by making a DC 15 nature check. On a success, the location is enchanted until the site is destroyed, granting all creatures who rest there for a long rest a +1 bonus to max rest dice, which lasts until their next long rest. This is impossible in places with no water even deep below ground (Subject to GM.) You can spend a rest die to attempt a dousing check to find the nearest source of flowing water or the nearest deepspring of water.
+        * Ribbiting conversation - You do not gain an extra level 1 spell at this level, but instead gain the ability to talk (in primitive terms) to frogs, toads, newts, salamanders, lizards, caecilians, and grass snakes, so long as they are friendly or cordial towards you (Subject to GM.) At level 10, you learn to speak to false dragons (Subject to GM.)
+      bonuses:
+        restDice: 1
+    - rules: |
+        * The Wolf
+        * The moon-pact - You gain 100 ft of darkvision and your spell attacks and DCs gain a +1 bonus during the night, as well as a +1 bonus to duration. This is doubled during a lunar event such as a full moon. During this time, you also gain a +2 bonus to saves vs necromancy spells.
+        * Smell evil - You gain advantage on Insight checks to detect aberrations, fey, or eldritch creatures that are disguised as, or exerting magical influence over, others.
+        * Primal magics - Any transmutation spells you cast grant their targets a +1d4 bonus to claw, bite, or unarmed attacks.
+    - rules: |-
+        * The Worm
+        * The low path - You gain resistance to poison and acid damage.
+        * Rot arcana - Any acid or fire damage you deal is changed to poison damage. Poison damage you deal treats creatures that are immune as merely resistant to poison damage. This does not apply to construct, elemental, and ethereal creatures (Subject to GM.)
+        * Spirit consumption - All spells, abilities, and effects that can increase max HP have the amount of max HP granted increased by 1, and the maximum limit/ability (if applicable) by 3. An effect that would increase your max HP by 1 up to a maximum of 10 for that effect would now instead increase it by 2 up to a maximum of 13. A simply one-off +3 to max HP becomes a +4 to max HP.
   - heading: 1st druid archetype
     body: |-
       At 5th level, choose a druid archetype from the list below:

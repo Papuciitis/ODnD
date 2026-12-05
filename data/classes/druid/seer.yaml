@@ -9,10 +9,8 @@ entries:
       At 5th druid level, your rest dice maximum is increased by 1. You can now use mysticism on your own d20 rolls.
 
       You have 1 dire use of mysticism per long rest: you can use it at no reaction cost and at no rest dice cost.
-    automation:
-      effects:
-      - add:
-          restDice: 1
+    bonuses:
+      restDice: 1
   - heading: Foretelling
     body: |-
       At 5th druid level, an ally may spend 1 rest die to request a foretelling from you. They may ask a question pertaining to a matter of fate, knowledge, history, or insight, and you must make an arcana or insight check (DC 10 for simple insight, DC 15 for complex, or DC 20 for impossible.)

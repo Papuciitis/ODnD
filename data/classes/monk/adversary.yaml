@@ -103,7 +103,5 @@ entries:
       Your maximum rest dice are increased by 2.
 
       Your maximum death save slots are increased by 3.
-    automation:
-      effects:
-      - add:
-          restDice: 2
+    bonuses:
+      restDice: 2

@@ -7,18 +7,23 @@ entries:
   - heading: Assassinate
     body: At 4th rogue level you can spend a rest die as two bonus actions to grant advantage to your next attack this turn.
   - heading: Assassin skills
-    body: |-
+    intro: |+
       At 4th rogue level choose 2 upgrades:
 
-      * Proper assassination - The rest dice cost of assassinate is refunded if your next attack reduces the target to 0 health.
-      * Essence eater - If you slay a creature with your assassinate attack, you gain 1d8 arcane health.
-      * Reflexes - You can spend a bonus action to grant yourself a +1 bonus to AC and dexterity saves until the start of your next turn.
-      * Stalker - Attacking out of stealth deals an additional 1d6 damage. You gain a +1 bonus to stealth checks. You gain darkvision.
-      * Lethal edge - Assassinate also causes the next attack to have its critical range increased by 1.
-      * Versatility - Gain 2 extra cunning upgrades (rogue 3)
-      * Bloodseeker - Whenever you deal piercing, force, or slashing damage, roll a 1d4<2 chance dice and inflict bleeding on the target on a success. Gain a +1 bonus to constitution.
-    option_automation:
-      Versatility:
+    options:
+    - rules: |
+        * Proper assassination - The rest dice cost of assassinate is refunded if your next attack reduces the target to 0 health.
+    - rules: |
+        * Essence eater - If you slay a creature with your assassinate attack, you gain 1d8 arcane health.
+    - rules: |
+        * Reflexes - You can spend a bonus action to grant yourself a +1 bonus to AC and dexterity saves until the start of your next turn.
+    - rules: |
+        * Stalker - Attacking out of stealth deals an additional 1d6 damage. You gain a +1 bonus to stealth checks. You gain darkvision.
+    - rules: |
+        * Lethal edge - Assassinate also causes the next attack to have its critical range increased by 1.
+    - rules: |
+        * Versatility - Gain 2 extra cunning upgrades (rogue 3)
+      automation:
         baseGrants:
         - target:
             entry:
@@ -28,6 +33,8 @@ entries:
             feature: Cunning
             group: Choose features
           count: 2
+    - rules: |-
+        * Bloodseeker - Whenever you deal piercing, force, or slashing damage, roll a 1d4<2 chance dice and inflict bleeding on the target on a success. Gain a +1 bonus to constitution.
   - heading: Odd habits
     body: |-
       At 5th rogue level, choose one of the following abilities:

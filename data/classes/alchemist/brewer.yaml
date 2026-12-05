@@ -31,21 +31,41 @@ entries:
 
       Learn an additional item recipe at 5th and 6th alchemist level.
   - heading: Brewer techniques
-    body: |-
+    intro: |+
       At 4th alchemist level, choose 1 upgrade:
 
-      * Distilled to perfection - You can modify one potion or flask by successfully making a DC 15 alchemist’s tools check. On a failure, you must spend 1 AP. Allows you to increase the duration by 1 (rounds, minutes, or hours) and increasing its effects (damage, healing, bonus/penalty) by 1. This cannot be applied more than once to an item.
-      * Extra potion recipe - Learn an extra potion from the potion alchemy list. Also learn an additional alchemy methods (alchemist level 1) upgrade. Can be taken multiple times.
-      * Improved extraction cask - Your extraction cask bestows 1 AP at the start of rest. You cannot benefit from this more than once per rest.
-      * Invigorating alchemy - Health restored, temporary health gained, and arcane health granted, as well as fatigue restored from your alchemical creations is increased by 1. Healing effects from your alchemical items that overheal grant temporary health equal to the overheal instead.
-      * Refining chamber - You can spend 1 AP to modify your alchemist’s tools, allowing you to perform 1 alchemical refinement per rest, free of AP cost.
-      * Siphon chamber - You can spend 1 AP to modify your alchemist’s tools, allowing you to siphon 1 effect from 1 alchemical essence into another, once per rest, free of cost.
-      * Chug chug chug! - You can consume more than 1 potion per turn.
-      * Fire breathing — Requires the distilled spirits flask recipe. Expend one dose to affect a narrow 30 ft cone. Creatures can make a dexterity save to avoid distilled spirit exposure. If the area contains a fire effect, creatures instead take 4d6 + your int bonus (min 1) + your con bonus (min 1) fire damage, taking only half on a successful save.
-      * Fermentation chamber - You can spend 1 AP and 1 bulk worth of metal to upgrade your extraction cask to produce an additional alchemical essence per rest, by adding a fermentation chamber. This requires having access and proficiency with smiths tools. Additionally, the added fermentation chamber can be used once during a rest, allowing you to turn 1 vital essence into 2 caustic essences, or 1 caustic essence into 2 necrotic essences, or 1 necrotic into 2 spectral essences.
-      * Dilute product - You can spend 1 AP to spread a potion or elixir into smaller phials, turning one item into 1d4+1 phials. The items effects are reduced by half (If they have a duration, it is halved, if they add a benefit or bonus, it is halved, if they deal damage it is halved, and if they have an effect on a failed save, it is not applied.)
+    options:
+    - rules: |
+        * Distilled to perfection - You can modify one potion or flask by successfully making a DC 15 alchemist’s tools check. On a failure, you must spend 1 AP. Allows you to increase the duration by 1 (rounds, minutes, or hours) and increasing its effects (damage, healing, bonus/penalty) by 1. This cannot be applied more than once to an item.
+    - rules: |
+        * Extra potion recipe - Learn an extra potion from the potion alchemy list. Also learn an additional alchemy methods (alchemist level 1) upgrade. Can be taken multiple times.
+      automation:
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Alchemist
+            feature: Alchemy methods
+            group: Choose features
+    - rules: |
+        * Improved extraction cask - Your extraction cask bestows 1 AP at the start of rest. You cannot benefit from this more than once per rest.
+    - rules: |
+        * Invigorating alchemy - Health restored, temporary health gained, and arcane health granted, as well as fatigue restored from your alchemical creations is increased by 1. Healing effects from your alchemical items that overheal grant temporary health equal to the overheal instead.
+    - rules: |
+        * Refining chamber - You can spend 1 AP to modify your alchemist’s tools, allowing you to perform 1 alchemical refinement per rest, free of AP cost.
+    - rules: |
+        * Siphon chamber - You can spend 1 AP to modify your alchemist’s tools, allowing you to siphon 1 effect from 1 alchemical essence into another, once per rest, free of cost.
+    - rules: |
+        * Chug chug chug! - You can consume more than 1 potion per turn.
+    - rules: |
+        * Fire breathing — Requires the distilled spirits flask recipe. Expend one dose to affect a narrow 30 ft cone. Creatures can make a dexterity save to avoid distilled spirit exposure. If the area contains a fire effect, creatures instead take 4d6 + your int bonus (min 1) + your con bonus (min 1) fire damage, taking only half on a successful save.
+    - rules: |
+        * Fermentation chamber - You can spend 1 AP and 1 bulk worth of metal to upgrade your extraction cask to produce an additional alchemical essence per rest, by adding a fermentation chamber. This requires having access and proficiency with smiths tools. Additionally, the added fermentation chamber can be used once during a rest, allowing you to turn 1 vital essence into 2 caustic essences, or 1 caustic essence into 2 necrotic essences, or 1 necrotic into 2 spectral essences.
+    - rules: |-
+        * Dilute product - You can spend 1 AP to spread a potion or elixir into smaller phials, turning one item into 1d4+1 phials. The items effects are reduced by half (If they have a duration, it is halved, if they add a benefit or bonus, it is halved, if they deal damage it is halved, and if they have an effect on a failed save, it is not applied.)
 
-      Gain an extra upgrade at 5th and 6th alchemist level.
+        Gain an extra upgrade at 5th and 6th alchemist level.
     automation:
       baseGrants:
       - target:
@@ -58,16 +78,6 @@ entries:
           count: 1
         - level: 6
           count: 2
-    option_automation:
-      Extra potion recipe:
-        baseGrants:
-        - target:
-            entry:
-            - classes
-            - Base class
-            - Alchemist
-            feature: Alchemy methods
-            group: Choose features
   - heading: Secret brewing technique
     body: |-
       At 6th alchemist level, choose two secret alchemical recipes from the list below:

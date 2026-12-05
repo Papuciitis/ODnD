@@ -242,17 +242,21 @@ entries:
   - heading: Wildshape traits IV
     body: At 8th druid level, choose an extra wildshape traits upgrade.
   - heading: Beast pact
-    body: |-
+    intro: |+
       At 8th druid level, choose one pact from the list below:
 
-      * Pure form - Gain an extra wildshape traits upgrade and an extra feat.
-      * Hybrid form - Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
-      * Elder form - Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
-      * Elemental form - Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.
-    option_automation:
-      Pure form:
+    options:
+    - rules: |
+        * Pure form - Gain an extra wildshape traits upgrade and an extra feat.
+      automation:
         grantsFeat: 1
         baseGrants:
         - target:
             feature: Wildshape traits
             group: Wildshape traits
+    - rules: |
+        * Hybrid form - Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
+    - rules: |
+        * Elder form - Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
+    - rules: |-
+        * Elemental form - Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.

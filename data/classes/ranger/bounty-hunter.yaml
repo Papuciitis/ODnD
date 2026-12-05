@@ -5,22 +5,79 @@ entries:
   group: Ranger archetypes
   sections:
   - heading: Experience
-    body: |-
+    intro: |+
       At 4th ranger level, you gain 3 upgrades from the list below (you may take the same one multiple times):
 
-      * proficiency with skill of choice and 1 language of choice.
-      * proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary block at the start of combat.
-      * proficiency with 1 weapon group of choice.
-      * proficiency with 1 tool of choice and a +1 bonus to that tools checks.
-      * learn a cantrip of a class of magic that you know the least cantrips from. Use wisdom as the casting attribute. If you know equal amounts of cantrips from all classes, you may learn a major hex instead.
-    choice_layout:
-      groups:
-      - label: Choose features
-        count: 3
-        bullets: true
-        repeatLimit: 100
-    option_automation:
-      learn a cantrip of a class of magic that you know the least cantrips from:
+    options:
+    - rules: |
+        * proficiency with skill of choice and 1 language of choice.
+      automation:
+        choices:
+        - key: skills
+          label: Skill proficiency
+          type: skill
+          rankBelow: 1
+        - key: language
+          label: Language
+          type: text
+        effects:
+        - target: skills
+          choice: skills
+          amount: 1
+        - target: proficiencies.languages
+          choice: language
+    - rules: |
+        * proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary block at the start of combat.
+      automation:
+        trainingProgressions:
+        - key: armor
+          proficiency: armor
+          choice:
+            key: armor
+            label: Next armor training benefit
+          tiers:
+          - id: medium
+            label: Medium armor
+            matches:
+            - medium armor
+            proficiencies:
+            - medium armor
+          - id: heavy
+            label: Heavy armor and heavy shields
+            matches:
+            - heavy armor
+            - all armor
+            proficiencies:
+            - heavy armor and heavy shields
+          terminal:
+            id: block
+            label: +1 temporary combat block
+            effects:
+              combatBlock: 1
+    - rules: |
+        * proficiency with 1 weapon group of choice.
+      automation:
+        choices:
+        - key: weapon-groups
+          label: Weapon group
+          type: weapon-group
+        effects:
+        - target: weaponGroups
+          choice: weapon-groups
+    - rules: |
+        * proficiency with 1 tool of choice and a +1 bonus to that tools checks.
+      automation:
+        choices:
+        - key: tool
+          label: Tool proficiency and +1 to its checks
+          type: text
+        effects:
+        - target: proficiencies.tools
+          choice: tool
+          suffix: ' (+1 to checks)'
+    - rules: |-
+        * learn a cantrip of a class of magic that you know the least cantrips from. Use wisdom as the casting attribute. If you know equal amounts of cantrips from all classes, you may learn a major hex instead.
+      automation:
         choices:
         - key: learning
           label: Choose a qualifying spell
@@ -50,64 +107,12 @@ entries:
           grantSpell:
             ability: wis
             resource: manual
-      proficiency with skill of choice and 1 language of choice:
-        choices:
-        - key: skills
-          label: Skill proficiency
-          type: skill
-          rankBelow: 1
-        - key: language
-          label: Language
-          type: text
-        effects:
-        - target: skills
-          choice: skills
-          amount: 1
-        - target: proficiencies.languages
-          choice: language
-      proficiency with 1 weapon group of choice:
-        choices:
-        - key: weapon-groups
-          label: Weapon group
-          type: weapon-group
-        effects:
-        - target: weaponGroups
-          choice: weapon-groups
-      proficiency with 1 tool of choice and a +1 bonus to that tools checks:
-        choices:
-        - key: tool
-          label: Tool proficiency and +1 to its checks
-          type: text
-        effects:
-        - target: proficiencies.tools
-          choice: tool
-          suffix: ' (+1 to checks)'
-      proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary block at the start of combat:
-        trainingProgressions:
-        - key: armor
-          proficiency: armor
-          choice:
-            key: armor
-            label: Next armor training benefit
-          tiers:
-          - id: medium
-            label: Medium armor
-            matches:
-            - medium armor
-            proficiencies:
-            - medium armor
-          - id: heavy
-            label: Heavy armor and heavy shields
-            matches:
-            - heavy armor
-            - all armor
-            proficiencies:
-            - heavy armor and heavy shields
-          terminal:
-            id: block
-            label: +1 temporary combat block
-            effects:
-              combatBlock: 1
+    choice_layout:
+      groups:
+      - label: Choose features
+        count: 3
+        bullets: true
+        repeatLimit: 100
   - heading: Prepare for the worst
     body: |-
       At 4th ranger level, you have access to prepared moves. You can have a maximum of your wisdom bonus +1 prepared moves that you can make. You reset all uses every rest. A prepared move is a maneuver that can be done as a free action at any time, if it is appropriate. A prepared move does not have to be specified when prepared. The following prepared moves are available:
@@ -125,26 +130,13 @@ entries:
     body: At 5th ranger level you are proficient with all saves vs traps, and if a trap would have an effect on a successful
       save, you ignore it.
   - heading: Bounty hunter traits
-    body: |-
+    intro: |+
       At 5th ranger level, pick 2 upgrades from the list below:
 
-      * Barrier-breaker - You gain advantage on checks made to break open or dismantle chains, restraints, doors, and portals. You gain a +2 bonus to saves made while in crumbling or breaking structures or environments.
-      * Armor prep - While wearing armor, you gain 1 extra block at the start of combat.
-      * Always ready - Your maximum amount of prepared maneuvers is increased by 3.
-      * Contract experience - You gain a +3 bonus to checks made to examine or construct contracts or documents of negotiation.
-      * Countermeasures - Gain a prep option: bounty hunter toxins - prepare 1d3 special bounty hunter toxin consumables, or enhance an existing poison, weapon oil, or similar substance, to cause it to deal 2d6 extra damage to one of: Beasts, Undead, Eldritch, Fiendish, Fae, Elementals, specific groups of monsters, or specific groups humanoids (your choice when creating) The baseline consumable lasts for 1d6 turns when applied to a non-light weapon or two light weapons, and can be applied to 1d4 pieces of ammunition. The damage is increased to 3d8 at 9th character level.
-      * Fire cask - You learn 2 new prep options:
-        * fireflask - create a 25/50 throwing weapon that deals 4d6 fire damage on hit, ignite on crit, and afterwards also requires a dex save from creatures in a cone outwards from the target hit, or the area hit, taking half damage on a success.
-        * Enhance oils - you can enhance a fire damage dealing consumable, or 1d3 bolts that deal fire damage, granting it an extra die of fire damage. This can be done to an item up to twice.
-      * For gold - If you are contractually obliged to capture or find a target, your attacks and attempts to track them gain a +1 bonus. You gain a +1 bonus to significant (subject to GM.) checks made to fulfill bets or deals.
-      * Grit - You can grit damage received as a prepared maneuver, reducing it by half. If you are reduced to 0 HP while using this maneuver, you are instead reduced to 1 and lose an extra prepared maneuver.
-      * Immediate reload - You can do an immediate reload of your weapon once per turn as one of your prepared maneuvers.
-      * Rapid maneuvers - You can use up to three prepared maneuvers per turn. Your maximum amount of prepared maneuvers is increased by 1.
-      * Suckerpunch - If you have at least one hand free, you may immediately perform an unarmed melee attack against the target as a prepared maneuver. The damage is doubled, and if unblocked, the target must make a constitution save. On a failure the target is stunned for 1 turn. Can only be done once per round.
-      * Tactician - Your max prepared maneuvers are increased by 1. If you act first in combat, you grant all allies a +1d4 bonus to initiative. Otherwise, if you are above an ally in the initiative order, you can grant one ally a 1d3 bonus to initiative. You can bring one ally to act in the surprise round if you act in the surprise round.
-      * Weapon specialist - You can add a +1d3 to hit when failing an attack as a prepared maneuver. Choose a weapon group you are proficient with, you can now perform weapon maneuvers without expending a bonus action by spending a prepared maneuver instead. Gain 1 extra bonus depending on the weapon properties of that group, chosen per weapon: For ranged weapons, bows gain a +1 to block DC and crossbows reduce reload property by 1. For melee weapons, one-handed weapons grant a +1 to AC, versatile melee weapons gain a +1 to hit, and two-handed weapons gain a +1 to damage.
-    option_automation:
-      Barrier-breaker:
+    options:
+    - rules: |
+        * Barrier-breaker - You gain advantage on checks made to break open or dismantle chains, restraints, doors, and portals. You gain a +2 bonus to saves made while in crumbling or breaking structures or environments.
+      automation:
         contextRules:
         - label: 'Barrier-breaker: break or dismantle'
           match:
@@ -174,6 +166,32 @@ entries:
               - crumbling-environment
           effects:
             rollBonus: 2
+    - rules: |
+        * Armor prep - While wearing armor, you gain 1 extra block at the start of combat.
+    - rules: |
+        * Always ready - Your maximum amount of prepared maneuvers is increased by 3.
+    - rules: |
+        * Contract experience - You gain a +3 bonus to checks made to examine or construct contracts or documents of negotiation.
+    - rules: |
+        * Countermeasures - Gain a prep option: bounty hunter toxins - prepare 1d3 special bounty hunter toxin consumables, or enhance an existing poison, weapon oil, or similar substance, to cause it to deal 2d6 extra damage to one of: Beasts, Undead, Eldritch, Fiendish, Fae, Elementals, specific groups of monsters, or specific groups humanoids (your choice when creating) The baseline consumable lasts for 1d6 turns when applied to a non-light weapon or two light weapons, and can be applied to 1d4 pieces of ammunition. The damage is increased to 3d8 at 9th character level.
+    - rules: |
+        * Fire cask - You learn 2 new prep options:
+          * fireflask - create a 25/50 throwing weapon that deals 4d6 fire damage on hit, ignite on crit, and afterwards also requires a dex save from creatures in a cone outwards from the target hit, or the area hit, taking half damage on a success.
+          * Enhance oils - you can enhance a fire damage dealing consumable, or 1d3 bolts that deal fire damage, granting it an extra die of fire damage. This can be done to an item up to twice.
+    - rules: |
+        * For gold - If you are contractually obliged to capture or find a target, your attacks and attempts to track them gain a +1 bonus. You gain a +1 bonus to significant (subject to GM.) checks made to fulfill bets or deals.
+    - rules: |
+        * Grit - You can grit damage received as a prepared maneuver, reducing it by half. If you are reduced to 0 HP while using this maneuver, you are instead reduced to 1 and lose an extra prepared maneuver.
+    - rules: |
+        * Immediate reload - You can do an immediate reload of your weapon once per turn as one of your prepared maneuvers.
+    - rules: |
+        * Rapid maneuvers - You can use up to three prepared maneuvers per turn. Your maximum amount of prepared maneuvers is increased by 1.
+    - rules: |
+        * Suckerpunch - If you have at least one hand free, you may immediately perform an unarmed melee attack against the target as a prepared maneuver. The damage is doubled, and if unblocked, the target must make a constitution save. On a failure the target is stunned for 1 turn. Can only be done once per round.
+    - rules: |
+        * Tactician - Your max prepared maneuvers are increased by 1. If you act first in combat, you grant all allies a +1d4 bonus to initiative. Otherwise, if you are above an ally in the initiative order, you can grant one ally a 1d3 bonus to initiative. You can bring one ally to act in the surprise round if you act in the surprise round.
+    - rules: |-
+        * Weapon specialist - You can add a +1d3 to hit when failing an attack as a prepared maneuver. Choose a weapon group you are proficient with, you can now perform weapon maneuvers without expending a bonus action by spending a prepared maneuver instead. Gain 1 extra bonus depending on the weapon properties of that group, chosen per weapon: For ranged weapons, bows gain a +1 to block DC and crossbows reduce reload property by 1. For melee weapons, one-handed weapons grant a +1 to AC, versatile melee weapons gain a +1 to hit, and two-handed weapons gain a +1 to damage.
   - heading: Extra bounty hunter upgrade
     body: At 6th ranger level, gain an extra bounty hunter trait from the level 5 list.
   - heading: Loose ends, rumors, and connections
@@ -183,10 +201,8 @@ entries:
       Gain a +1 bonus to insight, perception, and investigation checks.
 
       Gain a +1 bonus to checks made to examine maps, charts, and diagrams.
-    automation:
-      effects:
-      - add:
-          skillBonuses:
-            Insight: 1
-            Perception: 1
-            Investigation: 1
+    bonuses:
+      skillBonuses:
+        Insight: 1
+        Perception: 1
+        Investigation: 1

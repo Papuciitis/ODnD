@@ -6,10 +6,8 @@ entries:
   sections:
   - heading: Brisk
     body: at 4th ranger level, your movement speed is increased by 10 feet.
-    automation:
-      effects:
-      - add:
-          speed: 10
+    bonuses:
+      speed: 10
   - heading: Make it count
     body: At 4th ranger level, while focused, you can reduce the duration of focus by 1 turn to gain advantage on your next
       attack. The critical range of this attack is also increased by 1.
@@ -47,26 +45,34 @@ entries:
       * Weapon specialization - Choose three specific weapon groups, gain a +1 bonus to damage made with weapons that belong to that group. Swapping between any such weapons is a free action.
       * Weathered - You gain advantage on checks made to withstanding weather or anticipating travel conditions (Subject to GM.) and a +1 bonus to nature checks.
   - heading: Just a weary traveler...
-    body: |-
+    intro: |+
       at 6th ranger level, gain a +1 to deception checks.
 
       Choose three upgrades:
 
-      * Bearing runes - Your rune-bearer item has 2 more max points of power. Gain a +1 bonus to checks made to enchant, create, dispel, or identify items.
-      * Collecting tales and baubles - The dice amount of your 2nd level alchemical and single use items created during prep is doubled. Gain an extra ring slot.
-      * Collecting rumors - You gain a +3 bonus to checks made to overhear, listen in on, or perceive hints in conversations.
-      * Seeking wisdom - Learn an oath cantrip. Use constitution as the casting modifier. Gain a +1 bonus to wisdom.
-      * With a sharp look - Your rest dice maximum is increased by 1. You can spend 1 rest die to reroll a wisdom save once per rest.
-      * With two swords - You can add the dexterity modifier to your offhand weapon damage, and you treat all one-handed weapons as light.
-      * With mystical eyes - Learn two 1st level mystic spells and a single 2nd level mystic spell. Use wisdom as the casting attribute for them and gain 4 mystic points that can be used to cast mystic spells that you know. Casting a mystic spell with them requires spending a number of points equal to the spell level. You regain 1 mystic point after a short rest, and regain all mystic points after a long rest.
-      * With a bit of protection - Your max HP is increased by 7. Gain 1 extra block at the start of combat while wielding a shield.
-      * With strange markings - Learn an occult cantrip. Use wisdom as the casting attribute, but if it has only a somatic component, you can use dexterity or strength.
-      * With my walking stick - gain a +2 bonus to attacks with polearms, and always have the brace property while wielding a polearm.
-    option_automation:
-      With a sharp look:
-        effects:
-        - add:
-            restDice: 1
+    options:
+    - rules: |
+        * Bearing runes - Your rune-bearer item has 2 more max points of power. Gain a +1 bonus to checks made to enchant, create, dispel, or identify items.
+    - rules: |
+        * Collecting tales and baubles - The dice amount of your 2nd level alchemical and single use items created during prep is doubled. Gain an extra ring slot.
+    - rules: |
+        * Collecting rumors - You gain a +3 bonus to checks made to overhear, listen in on, or perceive hints in conversations.
+    - rules: |
+        * Seeking wisdom - Learn an oath cantrip. Use constitution as the casting modifier. Gain a +1 bonus to wisdom.
+    - rules: |
+        * With a sharp look - Your rest dice maximum is increased by 1. You can spend 1 rest die to reroll a wisdom save once per rest.
+      bonuses:
+        restDice: 1
+    - rules: |
+        * With two swords - You can add the dexterity modifier to your offhand weapon damage, and you treat all one-handed weapons as light.
+    - rules: |
+        * With mystical eyes - Learn two 1st level mystic spells and a single 2nd level mystic spell. Use wisdom as the casting attribute for them and gain 4 mystic points that can be used to cast mystic spells that you know. Casting a mystic spell with them requires spending a number of points equal to the spell level. You regain 1 mystic point after a short rest, and regain all mystic points after a long rest.
+    - rules: |
+        * With a bit of protection - Your max HP is increased by 7. Gain 1 extra block at the start of combat while wielding a shield.
+    - rules: |
+        * With strange markings - Learn an occult cantrip. Use wisdom as the casting attribute, but if it has only a somatic component, you can use dexterity or strength.
+    - rules: |-
+        * With my walking stick - gain a +2 bonus to attacks with polearms, and always have the brace property while wielding a polearm.
   - heading: Strike true
     body: |-
       at 6th ranger level, once per rest, when you critically strike a creature, you can increase the crit multiplier by 2. If this kills the creature, you regain 2 rest dice.

@@ -62,14 +62,20 @@ entries:
       - label: Choose features
         asiAlternative: 2
   - heading: Ki powers II
-    body: |-
+    intro: |+
       At 5th monk level, gain 1 extra upgrade from Ki powers.
 
       Also at 5th monk level, choose one:
 
-      * Extra ki points - Your Ki point maximum is increased by 1.
-      * Ki master - You can transfer between ki and rest dice as an action instead of a full round action. Your rest dice maximum is increased by 1.
-      * Enhanced meditation - When using meditation (monk 2) and at 0 Ki, you can restore 1 Ki as well.
+    options:
+    - rules: |
+        * Extra ki points - Your Ki point maximum is increased by 1.
+    - rules: |
+        * Ki master - You can transfer between ki and rest dice as an action instead of a full round action. Your rest dice maximum is increased by 1.
+      bonuses:
+        restDice: 1
+    - rules: |-
+        * Enhanced meditation - When using meditation (monk 2) and at 0 Ki, you can restore 1 Ki as well.
     automation:
       baseGrants:
       - target:
@@ -77,11 +83,6 @@ entries:
           level: 4
           group: Choose features
         count: 1
-    option_automation:
-      Ki master:
-        effects:
-        - add:
-            restDice: 1
   - heading: Ki powers III
     body: At 6th monk level, gain 1 extra upgrade from Ki powers.
     automation:

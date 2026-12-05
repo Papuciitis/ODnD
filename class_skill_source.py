@@ -1,9 +1,9 @@
 """Compile human-authored skill entries into the existing text tree and mechanics."""
 from collections import Counter
-from copy import deepcopy
 import re
 
-from character_automation import items, keys, obj, text
+from character_automation import items, keys, text
+from class_ability_source import local_mechanics
 
 
 def prepare(feature, where):
@@ -53,25 +53,7 @@ def prepare(feature, where):
     for node in nodes:
         value, name, location = node['value'], node['name'], node['where']
         occurrences[name] += 1
-        definition = deepcopy(obj(value.get('automation', {}), location + '.automation'))
-        if 'bonuses' in value:
-            bonuses = value['bonuses']
-            if isinstance(bonuses, dict):
-                if not bonuses:
-                    raise ValueError(f'{location}.bonuses: expected at least one bonus')
-                extra = {'add': deepcopy(bonuses)}
-            else:
-                equipment = []
-                for row in items(bonuses, location + '.bonuses'):
-                    row = obj(row, location + '.bonuses')
-                    if 'when' not in row or len(row) < 2:
-                        raise ValueError(f'{location}.bonuses: conditional bonuses require when and numeric effects')
-                    equipment.append({'source': name, 'when': row['when'],
-                                      'effects': {key: amount for key, amount in row.items() if key != 'when'}})
-                if not equipment:
-                    raise ValueError(f'{location}.bonuses: expected at least one conditional bonus')
-                extra = {'add': {'equipmentRules': equipment}}
-            definition['effects'] = [extra, *items(definition.get('effects', []), location + '.automation.effects')]
+        definition = local_mechanics(value, name, location)
         if definition:
             target = {'option': name}
             if totals[name] > 1:

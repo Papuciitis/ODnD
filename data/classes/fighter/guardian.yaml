@@ -13,10 +13,8 @@ entries:
       This ability has a 1d4 > 3 cooldown chance dice that are rolled at the start of each consecutive turn after use.
   - heading: Enduring
     body: At 7th fighter level, increase your max HP by 3 per character level.
-    automation:
-      effects:
-      - add:
-          hpPerLevel: 3
+    bonuses:
+      hpPerLevel: 3
   - heading: Guardian traits
     body: |-
       At 7th fighter level, choose an upgrade:

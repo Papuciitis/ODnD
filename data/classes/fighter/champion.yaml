@@ -30,11 +30,9 @@ entries:
     body: At 10th fighter level, the critical range of all your attacks is increased by 1.
   - heading: Inner strength
     body: At 11th fighter level, you gain +3 max rest dice, +12 to max HP, and +1 to all d20 rolls.
-    automation:
-      effects:
-      - add:
-          restDice: 3
-          hpFlat: 12
+    bonuses:
+      restDice: 3
+      hpFlat: 12
   - heading: Seize the day!
     body: |-
       At 12th fighter level, you can spend a rest die at the start of your turn to gain advantage on all saves, death saves, block checks, attack rolls, and skill checks until the end of your turn.

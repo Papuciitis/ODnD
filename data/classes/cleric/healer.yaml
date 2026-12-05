@@ -40,10 +40,8 @@ entries:
         bullets: true
   - heading: Hope
     body: At 4th cleric level, your rest dice maximum is increased by 1.
-    automation:
-      effects:
-      - add:
-          restDice: 1
+    bonuses:
+      restDice: 1
   - heading: Diligence
     body: |-
       At 5th cleric level, you can spend a rest die to treat a diseased or cursed creature during a rest, allowing it another save against the effect and granting in advantage.

@@ -218,96 +218,22 @@ entries:
       a spell to increase the level at which the spell is cast by 1. Make a DC 15 constitution check when doing so. On a
       success the rest dice is refunded.
   - heading: Innate magic
-    body: |-
+    intro: |+
       At 2nd level, your innate magic manifests, which grants both new abilities, and downsides. Choose two of the following:
 
-      * Arcane dreams - You have strange lucid dreams. You gain a dream spell slot. It can be occupied by any arcane spell. You can swap it for another arcane spell during a long rest, or spend 1 rest die to swap it during a short rest. This does not need to be a spell known. You can cast your dream spell once per long rest, at the highest spell level you could cast from any class or source.
-      Downside: Your maximum number of spells known is reduced by 1.
-      * Arcane intuition - It all seems to just make sense. +1 to arcana checks. Learn the use of an extra arcane cantrip. Learn another cantrip at 6th level.
-      Downside: You gain a -1 penalty to strength.
-      * Blood-infused - Your blood is tainted from an arcane source. Gain a +1 bonus to constitution, and a +1 bonus to medicine and initiative checks. You always heal 1d4 health when entering a rest. At 6th level, you gain a +1 bonus to either dexterity or strength (your choice.)
-      Downside: you heal 1 HP less from all other sources.
-      * Determination - The arcane chose you. You can use overcharge and spell recovery even when at 0 rest dice, instead taking 1d3 damage to fatigue.
-      Downside: You have 2 less max HP.
-      * Elder blood - You are oddly pale and distant. Any spell you cast that requires any HP or death save cost as a component has its duration doubled. Your rest dice maximum is increased by 1. At 7th level, your rest dice maximum further increases by 1.
-      Downside: You gain a -2 penalty to saves vs divination spells.
-      * Elemental soul - Your eyes shimmer. You reduce all fire, cold, lightning, acid, and sonic damage that you take by 1, and deal 1 more damage of those types with your spells, cantrips, abilities, and attacks. Increases to 2 at 6th level, and 3 at 10th level.
-      Downside: You take a -1 penalty to wisdom.
-      * Mana-symbiosis - You have survived mana-exposure, and gotten stronger. You have a number of mana points equal to half your rest dice (rounded up.) You can spend 1 mana point as a bonus action to regain 1 fatigue, or you can spend 2 mana points to use overcharge without paying any rest dice cost.
-      Downside: You have a -1 penalty to death saves.
-      * Odd aura - Detection spells never quite read you right. You gain a +1 bonus to saves vs spells. Once per long rest, you can ignore the effect of a hostile or negative spell.
-      Downside: You have a -3 penalty to handle animal checks.
-      * Serpentine blood - You gain scaled flesh. Your dexterity increases by 1. At 5th level you gain resistance to poison. At 9th level gain immunity to poison.
-      Downside: Gain a -1 penalty to persuasion checks.
-      * Arcane ascension - You made yourself become a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by 1. At 8th level, your MP maximum is further increased by 3.
-      Downside: You take a -1 penalty to constitution.
-    option_automation:
-      Blood-infused:
-        effects:
-        - add:
-            abilities:
-              con: 1
-            skillBonuses:
-              Medicine: 1
-            initiative: 1
-      Determination:
-        effects:
-        - add:
-            hpFlat: -2
-      Elder blood:
-        effects:
-        - add:
-            restDice: 1
-        - add:
-            restDice: 1
-          when:
-            level: 7
-      Elemental soul:
-        effects:
-        - add:
-            abilities:
-              wis: -1
-            reductions:
-              fire: 1
-              cold: 1
-              lightning: 1
-              acid: 1
-              sonic: 1
-      Odd aura:
-        effects:
-        - add:
-            skillBonuses:
-              Animal Handling: -3
-      Serpentine blood:
-        effects:
-        - add:
-            abilities:
-              dex: 1
-            skillBonuses:
-              Persuasion: -1
-      Arcane ascension:
-        choices:
-        - key: spell-upgrade-target
-          label: Cantrip to upgrade
-          type: owned-target
-          scope: spells
-          filter: upgradeable-cantrip
-        grants:
-        - from: spell-upgrade-target
-          count: 2
-        effects:
-        - add:
-            abilities:
-              con: -1
-        - add:
-            metamagicMaximum: 1
-          when:
-            level: 4
-        - add:
-            metamagicMaximum: 3
-          when:
-            level: 8
-      Arcane intuition:
+    options:
+    - rules: |
+        * Arcane dreams - You have strange lucid dreams. You gain a dream spell slot. It can be occupied by any arcane spell. You can swap it for another arcane spell during a long rest, or spend 1 rest die to swap it during a short rest. This does not need to be a spell known. You can cast your dream spell once per long rest, at the highest spell level you could cast from any class or source.
+        Downside: Your maximum number of spells known is reduced by 1.
+    - rules: |
+        * Arcane intuition - It all seems to just make sense. +1 to arcana checks. Learn the use of an extra arcane cantrip. Learn another cantrip at 6th level.
+        Downside: You gain a -1 penalty to strength.
+      bonuses:
+        abilities:
+          str: -1
+        skillBonuses:
+          Arcana: 1
+      automation:
         choices:
         - key: learn-cantrip
           label: Extra arcane cantrip
@@ -323,12 +249,85 @@ entries:
           grantSpell:
             ability: cha
             resource: manual
+    - rules: |
+        * Blood-infused - Your blood is tainted from an arcane source. Gain a +1 bonus to constitution, and a +1 bonus to medicine and initiative checks. You always heal 1d4 health when entering a rest. At 6th level, you gain a +1 bonus to either dexterity or strength (your choice.)
+        Downside: you heal 1 HP less from all other sources.
+      bonuses:
+        abilities:
+          con: 1
+        skillBonuses:
+          Medicine: 1
+        initiative: 1
+    - rules: |
+        * Determination - The arcane chose you. You can use overcharge and spell recovery even when at 0 rest dice, instead taking 1d3 damage to fatigue.
+        Downside: You have 2 less max HP.
+      bonuses:
+        hpFlat: -2
+    - rules: |
+        * Elder blood - You are oddly pale and distant. Any spell you cast that requires any HP or death save cost as a component has its duration doubled. Your rest dice maximum is increased by 1. At 7th level, your rest dice maximum further increases by 1.
+        Downside: You gain a -2 penalty to saves vs divination spells.
+      bonuses:
+        restDice: 1
+      automation:
         effects:
         - add:
-            abilities:
-              str: -1
-            skillBonuses:
-              Arcana: 1
+            restDice: 1
+          when:
+            level: 7
+    - rules: |
+        * Elemental soul - Your eyes shimmer. You reduce all fire, cold, lightning, acid, and sonic damage that you take by 1, and deal 1 more damage of those types with your spells, cantrips, abilities, and attacks. Increases to 2 at 6th level, and 3 at 10th level.
+        Downside: You take a -1 penalty to wisdom.
+      bonuses:
+        abilities:
+          wis: -1
+        reductions:
+          fire: 1
+          cold: 1
+          lightning: 1
+          acid: 1
+          sonic: 1
+    - rules: |
+        * Mana-symbiosis - You have survived mana-exposure, and gotten stronger. You have a number of mana points equal to half your rest dice (rounded up.) You can spend 1 mana point as a bonus action to regain 1 fatigue, or you can spend 2 mana points to use overcharge without paying any rest dice cost.
+        Downside: You have a -1 penalty to death saves.
+    - rules: |
+        * Odd aura - Detection spells never quite read you right. You gain a +1 bonus to saves vs spells. Once per long rest, you can ignore the effect of a hostile or negative spell.
+        Downside: You have a -3 penalty to handle animal checks.
+      bonuses:
+        skillBonuses:
+          Animal Handling: -3
+    - rules: |
+        * Serpentine blood - You gain scaled flesh. Your dexterity increases by 1. At 5th level you gain resistance to poison. At 9th level gain immunity to poison.
+        Downside: Gain a -1 penalty to persuasion checks.
+      bonuses:
+        abilities:
+          dex: 1
+        skillBonuses:
+          Persuasion: -1
+    - rules: |-
+        * Arcane ascension - You made yourself become a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by 1. At 8th level, your MP maximum is further increased by 3.
+        Downside: You take a -1 penalty to constitution.
+      bonuses:
+        abilities:
+          con: -1
+      automation:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-cantrip
+        grants:
+        - from: spell-upgrade-target
+          count: 2
+        effects:
+        - add:
+            metamagicMaximum: 1
+          when:
+            level: 4
+        - add:
+            metamagicMaximum: 3
+          when:
+            level: 8
   - heading: Ability score improvement
     body: |-
       At 3rd, 7th, and 11th level, gain +2 to ability scores in any distribution, or a feat.

@@ -97,50 +97,66 @@ entries:
     body: At 3rd rogue level, you gain an extra bonus action to use on your turn. This does not allow you to consume more
       than one consumable per turn.
   - heading: Cunning
-    body: |-
+    intro: |+
       At 3rd rogue level, choose three upgrades from the list below:
 
-      * Burglar - You gain a +2 bonus on checks made to unlock doors, gates, and passages into vaults, businesses, castles, and wealthy residences (Subject to GM. Emphasis on "into".) Gain a +1 bonus to investigation checks when inside a structure linked with nobility, government, or mercantile.
-      * Chug - You can use your bonus action to consume a potion twice per turn.
-      * Daring fool - Take a -1 penalty to wisdom. You can spend a rest die to gain a +2 bonus to charisma and dexterity for 2d4 rounds.
-      * Defenestration - Creatures that take fall damage or take damage by being shoved or pushed into a trap as a result of your actions take an extra 2d6 damage.
-      * Emergency supply - Once per long rest, you can consume an emergency potion as a reaction or bonus action, restoring 2 rest dice, healing bleed and acid exposure effects, and allowing you to remake saves vs an ongoing disease or curse effect.
-      * Evasion - When you succeed at a dexterity save against a spell or ability that still applies a partial negative effect afterwards, ignore it.
-      * Expanded repertoire - Either gain proficiency with a skill or tool of your choice or gain expertise with a skill or tool you are proficient with.
-      * Hold on for life - Gain a +3 bonus to checks made to hold on to items creatures or objects, to avoid falling tripping or being pushed, and to catch falling allies and thrown objects. Gain a +1 bonus to death saves.
-      * Improved sneak attack - Increase your sneak attack damage by 1d6.
-      * Kick and shove - You can make a kick attack as a free action once per turn, up to 8 times per rest. It's an unarmed 1d4 + strength bonus bludgeoning damage attack, and pushes a target 5 ft away if they fail a DC 10 + athletics bonus strength save. You can make the kick and shove maneuver as two bonus actions otherwise. Gain a +1 bonus to checks and saves made to escape grapples.
-      * Play dumb - You can spend a rest die to gain advantage on a deception, performance, insight, intimidation, or perception check made to lie or obscure information. Gain a +1 bonus to intelligence.
-      * Quick reflexes - You can spend a rest die to immediately gain a reaction. This can only be done once per turn.
-      * Rapid dash - You can spend two bonus actions to dash or disengage.
-      * Rogue toolkit - Gain proficiency with tinkers tools. You can spend a rest die during a rest to create 2 rogue tools, which can be used as a bonus action:
-      - Caltrops ( 1d4 contact damage, 1d4 tiles, 25 ft throw range )
-      - 2 Smoke pellets ( 10 ft radius, blinds and obscures, 60 ft throw range )
-      - Fire cocktail ( 30 ft throw range, 3d6 + dex bonus fire damage, block DC 10 + prof + dex bonus, ignite on hit )
-      - Bola sling ( 25 ft throw range, entangle if not blocked. Can be fired via launcher property weapons)
-      * Scavenger - You gain advantage on checks made to detect hidden items, compartments, or passages.
-      * Skulk - You gain a +1 bonus to stealth and deception check. You can spend 1 rest die to gain advantage on a stealth check.
-      * Spool key use - You know how to create a spool key if you have thieves' tools and at least 1 copper coin's worth of metal. You can create 1 per rest. A spool key lets anyone using it to attempt a thieves' tools check on a lock or similar mechanism, but using your bonuses at the time of creation + 3 for the check.
-      * Swift on your feet - Increase your base movement speed by 5 feet and increase your dodge movement distance to 5 feet.
-      * Takes one to know one - Gain a +2 bonus to social checks with and to detect other rogues, or hidden/skulking creatures.
-      * The devils advocate - Gain a +3 bonus to social checks made to defend, justify, or encourage crime or questionable decisions (Subject to GM.) or to feign innocence in such situations. Gain a +1 bonus to saves vs the abilities and spells originating from infernal, fiendish, and demonic creatures.
-      * Two weapon combat - Gain the two weapon fighting feat. If you already have it, gain a +1 bonus to block checks and AC while wielding two weapons.
-      * Venom alchemy - You can spend a rest die during a short rest to create 1d4 vials of venom, which can be applied to weapons and ammunition, dealing an extra 1d8 poison damage. You can apply venom and poison to a weapon as a bonus action. If you have the remains of a venomous or noxious creature, you can also prepare 1d4 vials of deadly toxin, which deals 1d8 poison and 1d8 acid damage. You can enhance one poison or poison damage dealing consumable once per rest, increasing its damage by 1 dice size category. A consumable can only be enhanced in this way twice.
-    option_automation:
-      Daring fool:
-        effects:
-        - add:
-            abilities:
-              wis: -1
-      Play dumb:
-        effects:
-        - add:
-            abilities:
-              int: 1
-      Swift on your feet:
-        effects:
-        - add:
-            speed: 5
+    options:
+    - rules: |
+        * Burglar - You gain a +2 bonus on checks made to unlock doors, gates, and passages into vaults, businesses, castles, and wealthy residences (Subject to GM. Emphasis on "into".) Gain a +1 bonus to investigation checks when inside a structure linked with nobility, government, or mercantile.
+    - rules: |
+        * Chug - You can use your bonus action to consume a potion twice per turn.
+    - rules: |
+        * Daring fool - Take a -1 penalty to wisdom. You can spend a rest die to gain a +2 bonus to charisma and dexterity for 2d4 rounds.
+      bonuses:
+        abilities:
+          wis: -1
+    - rules: |
+        * Defenestration - Creatures that take fall damage or take damage by being shoved or pushed into a trap as a result of your actions take an extra 2d6 damage.
+    - rules: |
+        * Emergency supply - Once per long rest, you can consume an emergency potion as a reaction or bonus action, restoring 2 rest dice, healing bleed and acid exposure effects, and allowing you to remake saves vs an ongoing disease or curse effect.
+    - rules: |
+        * Evasion - When you succeed at a dexterity save against a spell or ability that still applies a partial negative effect afterwards, ignore it.
+    - rules: |
+        * Expanded repertoire - Either gain proficiency with a skill or tool of your choice or gain expertise with a skill or tool you are proficient with.
+    - rules: |
+        * Hold on for life - Gain a +3 bonus to checks made to hold on to items creatures or objects, to avoid falling tripping or being pushed, and to catch falling allies and thrown objects. Gain a +1 bonus to death saves.
+    - rules: |
+        * Improved sneak attack - Increase your sneak attack damage by 1d6.
+    - rules: |
+        * Kick and shove - You can make a kick attack as a free action once per turn, up to 8 times per rest. It's an unarmed 1d4 + strength bonus bludgeoning damage attack, and pushes a target 5 ft away if they fail a DC 10 + athletics bonus strength save. You can make the kick and shove maneuver as two bonus actions otherwise. Gain a +1 bonus to checks and saves made to escape grapples.
+    - rules: |
+        * Play dumb - You can spend a rest die to gain advantage on a deception, performance, insight, intimidation, or perception check made to lie or obscure information. Gain a +1 bonus to intelligence.
+      bonuses:
+        abilities:
+          int: 1
+    - rules: |
+        * Quick reflexes - You can spend a rest die to immediately gain a reaction. This can only be done once per turn.
+    - rules: |
+        * Rapid dash - You can spend two bonus actions to dash or disengage.
+    - rules: |
+        * Rogue toolkit - Gain proficiency with tinkers tools. You can spend a rest die during a rest to create 2 rogue tools, which can be used as a bonus action:
+        - Caltrops ( 1d4 contact damage, 1d4 tiles, 25 ft throw range )
+        - 2 Smoke pellets ( 10 ft radius, blinds and obscures, 60 ft throw range )
+        - Fire cocktail ( 30 ft throw range, 3d6 + dex bonus fire damage, block DC 10 + prof + dex bonus, ignite on hit )
+        - Bola sling ( 25 ft throw range, entangle if not blocked. Can be fired via launcher property weapons)
+    - rules: |
+        * Scavenger - You gain advantage on checks made to detect hidden items, compartments, or passages.
+    - rules: |
+        * Skulk - You gain a +1 bonus to stealth and deception check. You can spend 1 rest die to gain advantage on a stealth check.
+    - rules: |
+        * Spool key use - You know how to create a spool key if you have thieves' tools and at least 1 copper coin's worth of metal. You can create 1 per rest. A spool key lets anyone using it to attempt a thieves' tools check on a lock or similar mechanism, but using your bonuses at the time of creation + 3 for the check.
+    - rules: |
+        * Swift on your feet - Increase your base movement speed by 5 feet and increase your dodge movement distance to 5 feet.
+      bonuses:
+        speed: 5
+    - rules: |
+        * Takes one to know one - Gain a +2 bonus to social checks with and to detect other rogues, or hidden/skulking creatures.
+    - rules: |
+        * The devils advocate - Gain a +3 bonus to social checks made to defend, justify, or encourage crime or questionable decisions (Subject to GM.) or to feign innocence in such situations. Gain a +1 bonus to saves vs the abilities and spells originating from infernal, fiendish, and demonic creatures.
+    - rules: |
+        * Two weapon combat - Gain the two weapon fighting feat. If you already have it, gain a +1 bonus to block checks and AC while wielding two weapons.
+    - rules: |-
+        * Venom alchemy - You can spend a rest die during a short rest to create 1d4 vials of venom, which can be applied to weapons and ammunition, dealing an extra 1d8 poison damage. You can apply venom and poison to a weapon as a bonus action. If you have the remains of a venomous or noxious creature, you can also prepare 1d4 vials of deadly toxin, which deals 1d8 poison and 1d8 acid damage. You can enhance one poison or poison damage dealing consumable once per rest, increasing its damage by 1 dice size category. A consumable can only be enhanced in this way twice.
   - heading: 1st Archetype
     body: |-
       At 4th level, choose your first rogue archetype:

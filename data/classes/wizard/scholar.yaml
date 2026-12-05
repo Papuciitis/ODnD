@@ -38,18 +38,21 @@ entries:
 
       You can spend arcane essence dice interchangeably with rest dice when using rest dice consuming items, abilities, or spells whose effects are tagged with your chosen school of magic. All arcane essence dice are regained during a long rest.
   - heading: Arcane scholar trait
-    body: |-
+    intro: |+
       Starting at 3rd wizard level, choose 2 upgrades:
 
-      * Arcana focus - You gain expertise with arcana. Gain a +1 bonus to another intelligence based skill of your choice.
-      * Arcana manipulation - Your arcane essence dice maximum is increased by 1.
-      * Casting focus - You gain 1 extra recovery point at the start of each rest.
-      * Down-casting method - Choose a 2nd level arcane spell. Add it to your spell book if you do not have it already. You can down-cast it using a 1st level spell slot, but reducing damage, duration, and range by half.
-      * Expanded cantrips - Learn an extra arcane cantrip. Upgrade a cantrip of choice once.
-      * Spell binders - You can create 1d4 spell-binders during a long rest. A spell binder can be added to a prepared spell (literally, added in the page, in the spell book) during a rest, allowing you to up-cast them by 1 when casting the prepared spell. When casting the spell, make a DC 15 arcana check to cast the spell 1 level higher. On a failure or natural 1, a spell-binder attached to the page is broken and used up.
-      * Spell study expertise - The DC of copying spells into your spell books is reduced by 1. It is further reduced by 1 for spells of your chosen school. You gain a +1 bonus to arcana checks associated with your chosen school of magic.
-    option_automation:
-      Expanded cantrips:
+    options:
+    - rules: |
+        * Arcana focus - You gain expertise with arcana. Gain a +1 bonus to another intelligence based skill of your choice.
+    - rules: |
+        * Arcana manipulation - Your arcane essence dice maximum is increased by 1.
+    - rules: |
+        * Casting focus - You gain 1 extra recovery point at the start of each rest.
+    - rules: |
+        * Down-casting method - Choose a 2nd level arcane spell. Add it to your spell book if you do not have it already. You can down-cast it using a 1st level spell slot, but reducing damage, duration, and range by half.
+    - rules: |
+        * Expanded cantrips - Learn an extra arcane cantrip. Upgrade a cantrip of choice once.
+      automation:
         choices:
         - key: spell-upgrade-target
           label: Cantrip to upgrade
@@ -59,6 +62,10 @@ entries:
         grants:
         - from: spell-upgrade-target
           count: 1
+    - rules: |
+        * Spell binders - You can create 1d4 spell-binders during a long rest. A spell binder can be added to a prepared spell (literally, added in the page, in the spell book) during a rest, allowing you to up-cast them by 1 when casting the prepared spell. When casting the spell, make a DC 15 arcana check to cast the spell 1 level higher. On a failure or natural 1, a spell-binder attached to the page is broken and used up.
+    - rules: |-
+        * Spell study expertise - The DC of copying spells into your spell books is reduced by 1. It is further reduced by 1 for spells of your chosen school. You gain a +1 bonus to arcana checks associated with your chosen school of magic.
   - heading: Arcane school secret
     body: |-
       Starting at 4th wizard level, choose an upgrade based on your chosen arcane school:
@@ -111,17 +118,19 @@ entries:
           feature: Arcane school
           group: Choose features
   - heading: Arcana specialization
-    body: |-
+    intro: |+
       At 5th wizard level, choose an ability:
 
-      * Further study - Gain an extra arcane scholar trait.
-      * More insights - Gain an extra arcane school secret.
-      * Signature casting - Also gain a signature spell at 2nd and 3rd spell level.
-      * Fundamentals mastery - Upgrade up to two cantrips you know once, if applicable.
-      * Self-sustaining magic - Your enchantment spells persist after you die, if their duration is "until cast again" or "until dispelled". Your rest dice maximum is increased by 1. Gain 1 extra spell recovery point during a rest.
-      * Protective runes - You gain a +1 bonus on checks made to decipher magical, cosmic, or eldritch runes. Your max block is increased by 1.
-    option_automation:
-      Fundamentals mastery:
+    options:
+    - rules: |
+        * Further study - Gain an extra arcane scholar trait.
+    - rules: |
+        * More insights - Gain an extra arcane school secret.
+    - rules: |
+        * Signature casting - Also gain a signature spell at 2nd and 3rd spell level.
+    - rules: |
+        * Fundamentals mastery - Upgrade up to two cantrips you know once, if applicable.
+      automation:
         choices:
         - key: spell-upgrade-target
           label: Cantrip to upgrade
@@ -133,10 +142,12 @@ entries:
         grants:
         - from: spell-upgrade-target
           count: 1
-      Self-sustaining magic:
-        effects:
-        - add:
-            restDice: 1
+    - rules: |
+        * Self-sustaining magic - Your enchantment spells persist after you die, if their duration is "until cast again" or "until dispelled". Your rest dice maximum is increased by 1. Gain 1 extra spell recovery point during a rest.
+      bonuses:
+        restDice: 1
+    - rules: |-
+        * Protective runes - You gain a +1 bonus on checks made to decipher magical, cosmic, or eldritch runes. Your max block is increased by 1.
   - heading: Master the subject
     body: |-
       At 6th wizard level, gain an ability based on your chosen arcane school:
