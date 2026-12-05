@@ -1,0 +1,48 @@
+# Editing Fighter skills
+
+Edit `data/classes/fighter/base.yaml`, under **Fighting skills → skills**. This is the first trial of keeping each skill's printed rule, actual sheet bonuses and child skills in the same entry. Other classes retain their current formats.
+
+```yaml
+- rules: |-
+    Armor training - Gain a +1 bonus to AC while wearing armor.
+  bonuses:
+  - when: armor
+    ac: 1
+  children:
+  - rules: |-
+      Heavy armor training - heavy and medium armor provides an additional instance of block at the start of combat.
+    bonuses:
+    - when: medium-or-heavy-armor
+      armorBlock: 1
+```
+
+`rules` is the complete readable rule. Begin with the skill name and a spaced dash, as shown. Keep paragraphs on separate physical lines inside the literal block. The build obtains the displayed name from that first line; there is no second name field to maintain.
+
+`bonuses` supplies the actual supported automatic effects. To change Armor training from +1 to +2 AC, change its sentence and `ac: 1` to `ac: 2` **in this entry**. The build does not infer a numeric bonus from arbitrary prose. A skill with no bonus declaration remains usable as a printed table rule.
+
+`children` are the skills that require this skill. Adding or moving an entry here changes the prerequisites in both the compendium tree and the character builder. Keep optional crafting/item lists inside their original `rules` block, with one leading space before their bullets, rather than turning them into skills. The existing unusual sublists have been retained as they were; this trial does not reinterpret them.
+
+## Ordinary bonuses
+
+An unconditional bonus is a short mapping:
+
+```yaml
+- rules: |-
+    Tactical preparation - Your rest dice maximum is increased by 1.
+  bonuses:
+    restDice: 1
+```
+
+Other existing Fighter examples use `speed`, `armorBulkReduction`, `armorSlowReduction`, `skillBonuses`, `saveBonuses` and `reductions`. Copy an existing matching skill when adding a similar benefit. The full supported vocabulary is in [the effect reference](character-automation-reference.md).
+
+Equipment-dependent bonuses use a list of conditions. Existing examples use `armor`, `medium-or-heavy-armor`, `shield`, `no-weapons-or-shield` and `weapons-or-shield`. Self defense training has two rows for its two cases. Keep the condition and numbers together. Unsupported fields or conditions produce a build error naming the affected skill.
+
+The two Hex training III entries retain their existing advanced `automation` controls directly beside their own rules. Their position distinguishes them; there is no separate occurrence selector for an author to maintain. Those controls use the existing [choices and grants fields](character-automation.md). A wholly new kind of automatic mechanic can still require engine support; ordinary supported numeric changes do not require AI or code edits.
+
+## Rebuild and restore
+
+Run `Open-Vara-DnD.cmd` or `python build.py`, then refresh the page. Check the tree and an affected character. Generated files under `site/` are build output; the class YAML remains the source.
+
+The complete old source is preserved at [reference/classes/fighter-before-local-skills-2026-12-05.yaml](../reference/classes/fighter-before-local-skills-2026-12-05.yaml). Its companion text file records the original commit and SHA-256. It is outside `data/`, is not loaded by the compiler and does not appear on the site.
+
+To restore the previous authoring layout, copy that backup over `data/classes/fighter/base.yaml` and rebuild. This restores only Fighter; other files are unaffected. Keep a copy of any newer Fighter edits first.

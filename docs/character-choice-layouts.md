@@ -1,6 +1,6 @@
 # Optional class-list layouts
 
-For a printed skill tree, add `view: skill-tree` beside its section's `heading` and `body`, as in Fighter's Fighting skills. Keep the existing named, indented skill bullets and full rules in `body`. The class page generates connected columns and a disclosure for each skill from the same hierarchy used by the builder. No coordinates or second list are needed. Columns show prerequisite steps, not class levels; the view does not change builder choices or allowances.
+For a printed skill tree, add `view: skill-tree` beside its section's `heading` and `body`. Existing named, indented skill bullets and full rules in `body` remain supported. Fighter's Fighting skills now trials an `intro` and nested `skills` list, with each rule, bonus and child skill together; see [editing Fighter skills](fighter-skill-authoring.md). Both forms generate the same connected columns and disclosures from the hierarchy used by the builder. No coordinates or second list are needed. Columns show prerequisite steps, not class levels; the view does not change builder choices or allowances.
 
 Keep the complete rule in its class or archetype YAML. Put `choice_layout:` beside the feature it describes when its printed list needs a small annotation for the character client. The build obtains the owner, feature and level from that location. You do not need a second record repeating its heading elsewhere in the entry.
 

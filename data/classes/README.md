@@ -2,6 +2,8 @@
 
 Each class folder has a `base.yaml` for the base class and a YAML file for each subclass. The shared [class overview](overview.yaml) sits above the class folders.
 
+Fighter's Fighting skills is the first trial of [ability-local skill authoring](../../docs/fighter-skill-authoring.md): rules, bonus numbers and children live in one entry. Its old complete YAML is preserved under `reference/classes/`, outside published rules. Other classes keep their existing formats.
+
 For a new class, create a folder using a lowercase name with hyphens between words. Start `base.yaml` with `section: classes` and an `entries` list. Give the base entry the class name and `group: Base class`, then add its printed rules and progression. [Fighter base](fighter/base.yaml)
 
 For a new subclass, create a file named for the subclass in its parent class folder. Use the same collection shape and set the entry's `group` to the base class name followed by ` archetypes`. The loader finds these files recursively, and the group links the subclass to its parent. Keep the existing group text when editing a subclass. Spellblade uses the accepted singular `Occultist archetype`. [Marksman](fighter/marksman.yaml) · [Spellblade](occultist/spellblade.yaml)

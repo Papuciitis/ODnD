@@ -574,3 +574,11 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 
 - Checked all 90 class YAML files and converted 12 escaped, quoted multiline bodies in 10 files to literal YAML blocks: Bard, Wizard, Seer, Adversary, Ki channeler, Devotee, Sorcerer, Ascended sorcerer, Evoker and Huntsman. Other source fields and comments retain their existing format.
 - Preserved wording, numeric rules, line breaks, leading indentation, skill-tree view declarations, skill identities and prerequisite branches. Removed only trailing prose spaces. Verified unchanged parsed rules, complete compiled catalog and all character metadata apart from trailing spaces, including each converted body's generated skill hierarchy.
+
+## 2026-12-05 - Fighter skills with local bonuses and branches
+
+- data/classes/fighter/base.yaml: moved Fighting skills into 102 nested skill entries. Each entry keeps its full rule and children together; the 14 existing simple bonus declarations now use local bonuses, and the two distinct Hex training III controls keep their existing automation beside their own rules. Removed the separated option_automation map and corresponding global occurrence selectors.
+- Preserved the current author's skill names, IDs, prerequisite relationships, full rules, numeric effects, conditions and player controls. Crafting sublists retain their previous interpretation as prose, and Grenadier remains its existing skill node. No extra skills or game mechanics were added.
+- Preserved the complete pre-change Fighter YAML byte-for-byte at reference/classes/fighter-before-local-skills-2026-12-05.yaml; its companion text records commit e884f06 and SHA-256. This backup is outside data/ and never becomes a second published class.
+- Added source validation and the editing/restoration guide docs/fighter-skill-authoring.md. The new form generates the existing compendium tree and character inputs. Before/after comparison confirms equivalent full catalog and character metadata, allowing declaration/coverage ordering, resolved-selector specificity and empty upgrade defaults.
+- Validation: 98 focused Python checks, 142 JavaScript reader/equipment/hex checks, a complete build and independent review passed.

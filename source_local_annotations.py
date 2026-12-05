@@ -85,7 +85,7 @@ def normalize(section, entry):
                     values[name] = option(rules, {**target, 'option': name}, group_where + ' / ' + str(name), declarations)
         return body
 
-    def feature(position, name, body, annotations=None, owning_level=None):
+    def feature(position, name, body, annotations=None, owning_level=None, skill_declarations=()):
         name = text(name, where + '.feature')
         location = where + ' / ' + name
         annotations = dict(annotations or {})
@@ -105,6 +105,8 @@ def normalize(section, entry):
         row = {'position': position, 'where': location, 'declarations': [], 'literals': []}
         if owning_level is not None:
             row['owningLevel'] = number(owning_level, location + '.level', 1, 100)
+        for declaration in skill_declarations:
+            declare(declaration['target'], declaration['mechanics'], declaration['where'], row['declarations'])
         if 'automation' in annotations:
             declare({}, annotations['automation'], location, row['declarations'])
         if 'option_automation' in annotations:
@@ -140,8 +142,10 @@ def normalize(section, entry):
         for record in items(details.get('sections', []), where + '.sections'):
             if not isinstance(record, dict):
                 continue
+            from class_skill_source import prepare as prepare_skills
+            skill_declarations = prepare_skills(record, where + ' / ' + str(record.get('heading', '')))
             annotations = {key: record.pop(key) for key in ('automation', 'choice_layout', 'option_automation') if key in record}
-            body = feature(position, record.get('heading'), record.get('body', ''), annotations, record.get('level'))
+            body = feature(position, record.get('heading'), record.get('body', ''), annotations, record.get('level'), skill_declarations)
             if 'body' in record:
                 record['body'] = body
             position += 1
