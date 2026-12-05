@@ -1198,6 +1198,7 @@
       if (archetypes) reader.append(archetypes);
     }
     if (entry.details?.builder?.kind === "many-dudes" && globalThis.ManyDudesUI) {
+      reader.classList.add("many-dudes-page");
       reader.append(globalThis.ManyDudesUI.mount(entry, {
         el,
         loadCatalog: async () => {

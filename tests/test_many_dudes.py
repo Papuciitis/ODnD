@@ -27,6 +27,30 @@ class ManyDudesDefinitionTests(unittest.TestCase):
     def baseline(role, tier_id):
         return role.get('baselines', {}).get(tier_id) or role.get('baseline')
 
+    def whole_number(self, value, label):
+        # RulesLoader preserves authored scalars as text, including booleans and decimals.
+        self.assertIsInstance(value, str, label + ' must be a whole-number scalar.')
+        self.assertRegex(value, r'\A[+-]?[0-9]+\Z', label + ' must be a whole-number scalar.')
+        return int(value)
+
+    def assert_ability_adjustments(self, definition, role, tier, selection):
+        self.assertNotIn('abilityBoosts', selection)
+        adjustments = selection.get('abilityAdjustments', {})
+        self.assertIsInstance(adjustments, dict, 'Ability adjustments must be a signed mapping.')
+        self.assertTrue(set(adjustments) <= ABILITY_CODES)
+        values = {code: self.whole_number(value, code + ' adjustment')
+                  for code, value in adjustments.items()}
+        self.assertLessEqual(sum(values.values()), int(tier['abilityPoints']),
+                             'Lowering a score refunds one point per point; only the net cost uses the tier budget.')
+        baseline = self.baseline(role, tier['id'])
+        if baseline.get('scoresIncludeAncestry') in (True, 'true'):
+            # Printed dwarf totals already include ancestry, so these bounds need no race derivation.
+            limits = definition['ability_adjustments']
+            for code, base in baseline['abilities'].items():
+                final = int(base) + values.get(code, 0)
+                self.assertGreaterEqual(final, int(limits['minimum']), code + ' falls below the floor.')
+                self.assertLessEqual(final, int(limits['maximum']), code + ' exceeds the cap.')
+
     def assert_magic_selection(self, definition, role, tier_id, selected):
         magic = {option['id']: option for option in definition['magic']}
         self.assertEqual(len(selected), len(set(selected)), 'Magic choices must be distinct.')
@@ -52,8 +76,11 @@ class ManyDudesDefinitionTests(unittest.TestCase):
         owner = source['entries'][0]
         self.assertEqual(definition, owner.get('details', owner)['builder'])
         self.assertEqual(definition['race'], 'Dwarf')
-        self.assertEqual(int(definition['ability_boosts']['amount']), 2)
-        self.assertEqual(int(definition['ability_boosts']['maximum']), 20)
+        self.assertNotIn('ability_boosts', definition)
+        self.assertEqual(self.whole_number(definition['ability_adjustments']['minimum'], 'Ability minimum'), 8)
+        self.assertEqual(self.whole_number(definition['ability_adjustments']['maximum'], 'Ability maximum'), 20)
+        self.assertEqual({tier['id']: self.whole_number(tier['abilityPoints'], 'Tier ability points')
+                          for tier in definition['tiers']}, {'recruit': 2, 'trained': 4, 'veteran': 8})
         for field in ('tiers', 'roles', 'ancestry', 'magic', 'features', 'examples'):
             with self.subTest(field=field):
                 self.assertIsInstance(definition[field], list)
@@ -97,6 +124,13 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                 elif not option.get('spell'):
                     self.assertTrue(option['source'], 'A source power needs its published citation.')
                     self.assertTrue(option['url'].startswith('https://'))
+
+    def test_siegebreaker_example_preserves_its_eight_point_adjustments(self):
+        definition = self.definition()
+        example = next(option for option in definition['examples'] if option['name'] == 'Dwarf Siegebreaker build')
+        adjustments = example['selection']['abilityAdjustments']
+        self.assertEqual({code: self.whole_number(value, code + ' adjustment')
+                          for code, value in adjustments.items()}, {'str': 2, 'con': 4, 'dex': 2})
 
     def test_baselines_cover_only_supported_job_tiers_with_source_evidence(self):
         definition = self.definition()
@@ -210,7 +244,8 @@ class ManyDudesDefinitionTests(unittest.TestCase):
             with self.subTest(tier=tier['name']):
                 self.assertNotIn('abilityIncrease', tier)
                 self.assertNotIn('hitDice', tier)
-                for field in ('featureLimit', 'boostSlots'):
+                self.assertNotIn('boostSlots', tier)
+                for field in ('featureLimit', 'abilityPoints'):
                     self.assertGreaterEqual(int(tier[field]), 0)
         gear = {}
         for category, key in (('weapons', 'weapon'), ('armors', 'armor'), ('shields', 'shield')):
@@ -256,10 +291,7 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                 self.assertTrue(set(selection['features']) <= features.keys())
                 self.assertEqual(len(selection['features']), len(set(selection['features'])))
                 self.assertLessEqual(len(selection['features']), int(tiers[selection['tier']]['featureLimit']))
-                boosts = selection.get('abilityBoosts', [])
-                self.assertLessEqual(len(boosts), int(tiers[selection['tier']]['boostSlots']))
-                baseline = self.baseline(role, selection['tier'])
-                self.assertTrue(all(code in baseline['abilities'] for code in boosts))
+                self.assert_ability_adjustments(definition, role, tiers[selection['tier']], selection)
                 self.assertIn(selection['rested'], ('true', 'false'))
                 self.assertNotIn('spell', selection)
                 self.assert_magic_selection(definition, role, selection['tier'], selection.get('magic', []))

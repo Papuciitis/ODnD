@@ -19,6 +19,29 @@ function setup(){
 }
 const resolve=(h,selection)=>h.api.resolve(h.def,selection,h.catalog);
 
+test('score arrows use tier points and a one-for-one trade ledger',()=>{
+  const h=setup();
+  for(const [tier,budget]of[['recruit',2],['trained',4],['veteran',8]]){
+    const result=resolve(h,{tier});assert.equal(result.breakdown.abilityAdjustments.budget,budget);assert.equal(result.breakdown.abilityAdjustments.remaining,budget);
+  }
+  const traded=resolve(h,{abilityAdjustments:{str:3,cha:-1}}),points=traded.breakdown.abilityAdjustments;
+  assert.equal(traded.entry.details.abilities.str,18);assert.equal(traded.entry.details.abilities.cha,9);
+  assert.equal(points.increased,3);assert.equal(points.refunded,1);assert.equal(points.remaining,0);
+  assert.deepEqual(plain(traded.selection.abilityAdjustments),{str:3,cha:-1});
+  const restored=resolve(h,{abilityAdjustments:{str:1}});assert.equal(restored.breakdown.abilityAdjustments.remaining,1,'Refunds are derived from current scores, never banked between clicks.');
+});
+
+test('point edits enforce floor, cap, whole numbers and net budget before deriving stats',()=>{
+  const h=setup(),over=resolve(h,{abilityAdjustments:{str:99,dex:0.5,con:-99,cha:-99,invented:3}});
+  assert.equal(over.entry.details.abilities.str,20);assert.equal(over.entry.details.abilities.con,8);assert.equal(over.entry.details.abilities.cha,8);assert.equal(over.entry.details.abilities.dex,12);
+  assert.ok(over.breakdown.abilityAdjustments.remaining>=0);assert.ok(over.notes.some(note=>/minimum|maximum|cap|limit/i.test(note)));
+  const overspent=resolve(h,{abilityAdjustments:{str:3,dex:3}});
+  assert.equal(overspent.entry.details.abilities.str,17);assert.equal(overspent.entry.details.abilities.dex,12);assert.equal(overspent.breakdown.abilityAdjustments.remaining,0);
+  const invalid=resolve(h,{abilityAdjustments:{str:true,con:'garbage',cha:null}});assert.deepEqual(plain(invalid.selection.abilityAdjustments),{});
+  const odd=resolve(h,{tier:'veteran',role:'caster',abilityAdjustments:{int:1}}),normal=resolve(h,{tier:'veteran',role:'caster'});
+  assert.equal(odd.entry.details.abilities.int,20);assert.equal(odd.facts.saveDC,normal.facts.saveDC+1);assert.equal(odd.facts.attackBonus,normal.facts.attackBonus+1);
+});
+
 test('archetypes expose distinct magic and martial permissions rather than universal runes',()=>{
   const h=setup(),mage=h.api.options(h.def,{role:'caster',tier:'trained'}),priest=h.api.options(h.def,{role:'priest',tier:'trained'}),guard=h.api.options(h.def,{role:'melee',tier:'trained',magic:['heal']});
   assert.equal(mage.magicLimit,5);assert.ok(mage.magic.some(row=>row.id==='frost-spike'));
@@ -96,27 +119,25 @@ test('source CR is provenance and cannot change the built combat facts',()=>{
   assert.equal(after.entry.details.cr,undefined);assert.equal(after.breakdown.baseline.cr,'30');
 });
 
-test('boost slots can reach Strength 20 and update attacks Block and comparison facts',()=>{
+test('score points can reach Strength 20 and update attacks Block and comparison facts',()=>{
   const h=setup(),base={tier:'veteran',role:'melee',weapon:'Battle axe',armor:'Metal breastplate',shield:'Round shield',ancestry:['sturdiness','tunnel-sighted'],features:[]};
-  const ordinary=resolve(h,base),strong=resolve(h,{...base,abilityBoosts:['str']});
+  const ordinary=resolve(h,base),strong=resolve(h,{...base,abilityAdjustments:{str:2}});
   assert.equal(ordinary.entry.details.abilities.str,18);assert.equal(strong.entry.details.abilities.str,20);
   assert.equal(strong.facts.attackBonus,ordinary.facts.attackBonus+1);
   assert.equal(strong.facts.block.check,ordinary.facts.block.check+1);
   assert.deepEqual(plain(strong.facts.rounds),plain(ordinary.facts.rounds).map(n=>n+2));
-  const sturdy=resolve(h,{...base,abilityBoosts:['str','con','con','dex']});
+  const sturdy=resolve(h,{...base,abilityAdjustments:{str:2,con:4,dex:2}});
   assert.equal(sturdy.entry.details.abilities.con,20);assert.equal(sturdy.facts.hp-strong.facts.hp,18);
   assert.equal(sturdy.facts.block.pool,strong.facts.block.pool+1);
 });
 
-test('boosts stay within tier slots and score cap and legacy recipes remain unboosted',()=>{
-  const h=setup(),legacy=resolve(h,{tier:'veteran'}),over=resolve(h,{tier:'veteran',abilityBoosts:['str','str','con','invalid','wis']});
-  assert.deepEqual(plain(legacy.selection.abilityBoosts),['','','','']);
-  assert.equal(over.entry.details.abilities.str,20);assert.deepEqual(plain(over.selection.abilityBoosts),['str','','con','']);
-  assert.match(over.notes.join(' '),/cap|maximum|20/);
-  const downgraded=resolve(h,{tier:'recruit',abilityBoosts:['str','con','con','dex']});
-  assert.equal(downgraded.selection.abilityBoosts.length,1);assert.equal(downgraded.entry.details.abilities.str,17);
-  assert.equal(downgraded.entry.details.abilities.con,14);
-  const invalid=resolve(h,{abilityBoosts:{str:100}});assert.deepEqual(plain(invalid.selection.abilityBoosts),['']);
+test('tier changes trim overspending and leave unspecified points unspent',()=>{
+  const h=setup(),ordinary=resolve(h,{tier:'veteran'});
+  assert.deepEqual(plain(ordinary.selection.abilityAdjustments),{});assert.equal(ordinary.breakdown.abilityAdjustments.remaining,8);
+  const downgraded=resolve(h,{tier:'recruit',abilityAdjustments:{str:2,con:4,dex:2}});
+  assert.deepEqual(plain(downgraded.selection.abilityAdjustments),{str:2});assert.equal(downgraded.entry.details.abilities.str,17);assert.equal(downgraded.entry.details.abilities.con,14);
+  assert.ok(downgraded.notes.some(note=>/budget/i.test(note)));
+  const invalid=resolve(h,{abilityAdjustments:['str']});assert.deepEqual(plain(invalid.selection.abilityAdjustments),{});
 });
 
 test('Siegebreaker is an ordinary editable recipe with source-backed Iron Stance',()=>{
@@ -128,14 +149,14 @@ test('Siegebreaker is an ordinary editable recipe with source-backed Iron Stance
   assert.deepEqual(plain(d.traits.find(row=>row.name==='Iron Stance')),plain(stance));
   assert.ok(result.facts.flags.includes('stability'));assert.equal(JSON.stringify(h.catalog),before);
   const recruit=resolve(h,{tier:'recruit',features:['iron-stance']});assert.ok(!recruit.entry.details.traits.some(row=>row.name==='Iron Stance'));
-  assert.equal(result.entry.details.builder_recipe.selection.abilityBoosts[0],'str');
+  assert.equal(result.entry.details.builder_recipe.selection.abilityAdjustments.str,2);
 });
 
 test('boosted Dexterity and casting abilities reach all affected stats and roll facts',()=>{
-  const h=setup(),caster=resolve(h,{role:'caster'}),clever=resolve(h,{role:'caster',abilityBoosts:['int']});
+  const h=setup(),caster=resolve(h,{role:'caster'}),clever=resolve(h,{role:'caster',abilityAdjustments:{int:2}});
   assert.equal(clever.facts.attackBonus,caster.facts.attackBonus+1);assert.equal(clever.facts.saveDC,caster.facts.saveDC+1);
   assert.deepEqual(plain(clever.facts.rounds),plain(caster.facts.rounds).map(value=>value+1));
-  const ranged=resolve(h,{role:'ranged',ancestry:['table-manners','tunnel-sighted']}),quick=resolve(h,{role:'ranged',ancestry:['table-manners','tunnel-sighted'],abilityBoosts:['dex']});
+  const ranged=resolve(h,{role:'ranged',ancestry:['table-manners','tunnel-sighted']}),quick=resolve(h,{role:'ranged',ancestry:['table-manners','tunnel-sighted'],abilityAdjustments:{dex:2}});
   assert.equal(quick.facts.ac,ranged.facts.ac+1);assert.equal(quick.facts.block.pool,ranged.facts.block.pool+1);assert.equal(quick.facts.attackBonus,ranged.facts.attackBonus+1);
 });
 
@@ -295,7 +316,7 @@ test('Bolster reads the selected shield catalog rather than a fixed shield-name 
 });
 
 test('resolved entry survives the real monster validator and YAML export without changing catalogs',()=>{
-  const h=setup(),before=JSON.stringify({def:h.def,catalog:h.catalog}),name='<img src=x onerror=alert(1)>',result=resolve(h,{name,tier:'veteran',role:'caster',features:['bonded-focus'],magic:['frost-spike','shield'],abilityBoosts:['int','con']});
+  const h=setup(),before=JSON.stringify({def:h.def,catalog:h.catalog}),name='<img src=x onerror=alert(1)>',result=resolve(h,{name,tier:'veteran',role:'caster',features:['bonded-focus'],magic:['frost-spike','shield'],abilityAdjustments:{int:1,con:2}});
   const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(root,'web/monster-editor.js'),'utf8'),context);
   const valid=context.MonsterEditor.validate(result.entry),yaml=context.MonsterEditor.stringifyYaml({section:'monsters',entries:[{name:valid.name,group:valid.group,...valid.details}]}),loaded=context.MonsterEditor.parseYaml(yaml).entries[0];
   assert.equal(loaded.name,name);assert.deepEqual(plain(loaded.builder_recipe.selection),plain(result.selection));
