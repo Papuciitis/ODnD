@@ -320,7 +320,7 @@
   function renderHeader() {
     byId("character-name").value = character.name;
     byId("character-subtitle").textContent = ["Level " + character.level, character.className || "Choose a class", character.ancestry].filter(Boolean).join(" · ");
-    document.title = (character.name || "Character sheet") + " · Varis DnD";
+    document.title = (character.name || "Character sheet") + " · ODnD";
     byId("character-picker").innerHTML = library.map(item => `<option value="${escape(item.id)}" ${item.id === character.id ? "selected" : ""}>${escape(item.name || "Unnamed character")}</option>`).join("");
     const built = !!character.build?.enabled;
     byId("edit-build").textContent = built ? "Edit build" : "Build character";
@@ -373,7 +373,7 @@
     byId("character-subtitle").textContent = ["Level " + character.level, character.className || "Choose a class", character.ancestry].filter(Boolean).join(" · ");
     const option = byId("character-picker").querySelector("option:checked");
     if (option) option.textContent = character.name || "Unnamed character";
-    document.title = (character.name || "Character sheet") + " · Varis DnD";
+    document.title = (character.name || "Character sheet") + " · ODnD";
   }
 
   function armorDefense(d, open = expanded.has("armor-defence")) {
@@ -773,7 +773,7 @@
     const blob = new Blob([State.exportCharacter(character)], {type: "application/json"});
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    const name = (character.name || "Varis-character").normalize("NFKD").replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "Varis-character";
+    const name = (character.name || "ODnD-character").normalize("NFKD").replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "ODnD-character";
     link.href = url;
     link.download = name + ".json";
     document.body.append(link);

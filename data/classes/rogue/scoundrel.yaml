@@ -4,31 +4,58 @@ entries:
 - name: Scoundrel
   group: Rogue archetypes
   sections:
-  - heading: Scoundrel maneuvers
-    body: |-
+  - name: Scoundrel maneuvers
+    intro: |+
       At 4th rogue level, you learn three of the following maneuvers or properties:
 
-      * Coup-de-grace - The crit range of your light one-handed slashing or piercing weapons is increased by 1.
-      * Dirty strike - You can make a special attack either unarmed, with a knife/dagger, a light bludgeoning weapon, or with a fist weapon as a bonus action once per round. On a success, if unblocked, the target must make a constitution save (DC 10 + your rogue level) to not gain one of the following negative conditions: blinded, deafened, shaken, shocked, winded, or sickened for 1 turn.
-      * Dive strike - You do not suffer fall damage when landing on a creature and attacking them. The recipient of a such an attack has disadvantage on their block check and the attack benefits from your sneak attack damage.
-      * Draw-shot - You can make a crossbow, wand, or thrown weapon attack as you swap to them or equip them. This cannot be done more than once per turn.
-      * Driven edge - After a successful unblocked attack with a two-handed or versatile weapon, you can spend 2 bonus actions to make it deal its damage again.
-      * Engarde - After a successful block or disarm, you may make an attack as either a reaction or bonus action.
-      * Feinting leap - Once per turn you can make a feinting leap, dash up to 10 feet. This provokes attacks of opportunity, and if it misses you may respond with a melee attack as a free action.
-      * Quick leap - As a bonus action, leap, roll, or slide 15 ft. This movement does not provoke attacks of opportunity or reactions.
-      * Regards - After a successful unblocked dagger attack, you can leave (equip) the blade in the target, applying bleed and dealing an extra 1d6 piercing damage.
+    options:
+    - name: Coup-de-grace
+      rules: |
+        The crit range of your light one-handed slashing or piercing weapons is increased by 1.
+    - name: Dirty strike
+      rules: |
+        You can make a special attack either unarmed, with a knife/dagger, a light bludgeoning weapon, or with a fist weapon as a bonus action once per round. On a success, if unblocked, the target must make a constitution save (DC 10 + your rogue level) to not gain one of the following negative conditions: blinded, deafened, shaken, shocked, winded, or sickened for 1 turn.
+    - name: Dive strike
+      rules: |
+        You do not suffer fall damage when landing on a creature and attacking them. The recipient of a such an attack has disadvantage on their block check and the attack benefits from your sneak attack damage.
+    - name: Draw-shot
+      rules: |
+        You can make a crossbow, wand, or thrown weapon attack as you swap to them or equip them. This cannot be done more than once per turn.
+    - name: Driven edge
+      rules: |
+        After a successful unblocked attack with a two-handed or versatile weapon, you can spend 2 bonus actions to make it deal its damage again.
+    - name: Engarde
+      rules: |
+        After a successful block or disarm, you may make an attack as either a reaction or bonus action.
+    - name: Feinting leap
+      rules: |
+        Once per turn you can make a feinting leap, dash up to 10 feet. This provokes attacks of opportunity, and if it misses you may respond with a melee attack as a free action.
+    - name: Quick leap
+      rules: |
+        As a bonus action, leap, roll, or slide 15 ft. This movement does not provoke attacks of opportunity or reactions.
+    - name: Regards
+      rules: |+
+        After a successful unblocked dagger attack, you can leave (equip) the blade in the target, applying bleed and dealing an extra 1d6 piercing damage.
 
-      The following maneuvers become available for later selection at level 5:
+        The following maneuvers become available for later selection at level 5:
 
-      * Improved dodge - The distance of dodge (rogue 1) is increased by 5 feet.
-      * Overtake - When using dodge (rogue 1) you can move over/under/through the attacker as part of the movement.
-      * Pincushion - You can spend an action, a bonus action, and a move action to make 4 attacks while wielding 2 light piercing weapons.
-      * Thorn leap - While using dodge, fainting leap, or any other dash-like movement ability, you can make a thrown weapon attack at disadvantage as a free action. This can only be done once per round.
-  - heading: Street smarts
-    body: At 4th rogue level, gain a +2 bonus to checks made to deceive, con, investigate, appease, evade, or intercept
+    - name: Improved dodge
+      rules: |
+        The distance of dodge (rogue 1) is increased by 5 feet.
+    - name: Overtake
+      rules: |
+        When using dodge (rogue 1) you can move over/under/through the attacker as part of the movement.
+    - name: Pincushion
+      rules: |
+        You can spend an action, a bonus action, and a move action to make 4 attacks while wielding 2 light piercing weapons.
+    - name: Thorn leap
+      rules: |-
+        While using dodge, fainting leap, or any other dash-like movement ability, you can make a thrown weapon attack at disadvantage as a free action. This can only be done once per round.
+  - name: Street smarts
+    rules: At 4th rogue level, gain a +2 bonus to checks made to deceive, con, investigate, appease, evade, or intercept
       members of the lower classes, commoners, or members of underworld organizations.
-  - heading: 'Improved maneuvers:'
-    body: |-
+  - name: 'Improved maneuvers:'
+    rules: |-
       At 5th rogue level, you have 3 new Scoundrel maneuvers, or upgraded maneuvers if you have the prerequisite maneuver:
 
       Upgraded maneuvers:
@@ -46,17 +73,34 @@ entries:
       * Overtake+ - You can spend a reaction to immediately attack the target you overtake.
       * Pincushion+ - The amount of attacks is increased by 1, and can be done with just one piercing weapon to make 3 attacks.
       * Thorn leap+ - The attack is no longer made with disadvantage and it can be a ranged weapon attack.
-  - heading: Extra maneuvers
-    body: At 6th rogue level, learn or upgrade 1 extra scoundrel maneuver.
-  - heading: Specialty
-    body: |-
+  - name: Extra maneuvers
+    rules: At 6th rogue level, learn or upgrade 1 extra scoundrel maneuver.
+  - name: Specialty
+    intro: |+
       At 6th rogue level, choose 2 upgrades:
 
-      * Bruiser - Gain proficiency with medium armor. If already proficient gain proficiency with heavy armor instead. If already proficient with heavy armor, gain 1 temporary block at the start of combat instead.
-      * Generalist - Gain proficiency with a skill, tool, and weapon group of choice.
-      * Night owl - Your street smart bonus is doubled at night.
-      * Professional brawler - You have 2 more maneuvers to either learn or upgrade.
-      * Smooth talking - Street smarts can apply to interactions with nobility.
-      * Superstitious markings - You gain a +3 bonus to saves vs a school of magic of your choice.
-      * Tattoo markings - Your street smarts bonus is increased by +1.
-      * Trap-savvy - You gain a +1 bonus to saves vs traps and advantages to all saves vs your own traps and difficult terrain/tools such as caltrops.
+    options:
+    - name: Bruiser
+      rules: |
+        Gain proficiency with medium armor. If already proficient gain proficiency with heavy armor instead. If already proficient with heavy armor, gain 1 temporary block at the start of combat instead.
+    - name: Generalist
+      rules: |
+        Gain proficiency with a skill, tool, and weapon group of choice.
+    - name: Night owl
+      rules: |
+        Your street smart bonus is doubled at night.
+    - name: Professional brawler
+      rules: |
+        You have 2 more maneuvers to either learn or upgrade.
+    - name: Smooth talking
+      rules: |
+        Street smarts can apply to interactions with nobility.
+    - name: Superstitious markings
+      rules: |
+        You gain a +3 bonus to saves vs a school of magic of your choice.
+    - name: Tattoo markings
+      rules: |
+        Your street smarts bonus is increased by +1.
+    - name: Trap-savvy
+      rules: |-
+        You gain a +1 bonus to saves vs traps and advantages to all saves vs your own traps and difficult terrain/tools such as caltrops.

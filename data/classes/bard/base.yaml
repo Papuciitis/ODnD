@@ -7,8 +7,8 @@ entries:
     remains room for a bit of gossip and entertainment. The bard is a socialite, and while neither warlord, nor arch-mage,
     nor high priest, the bard is the all-round traveled chronicler of these figures.
   sections:
-  - heading: Class progression
-    body:
+  - name: Class progression
+    rules:
       columns:
       - Level
       - Proficiency bonus
@@ -76,8 +76,8 @@ entries:
         - —
         - 1d8
         - '8'
-  - heading: Health and proficiencies
-    body: |-
+  - name: Health and proficiencies
+    rules: |-
       Hit dice: 1d6
 
       Armor: Light armor
@@ -85,34 +85,62 @@ entries:
       Tools: Three musical instruments, game sets, or sets of tools of your choice, with at least one being an instrument or game set.
       Saving throws: Dexterity, Charisma
       Skills: Choose any three
-  - heading: Equipment
-    body: |-
+  - name: Equipment
+    rules: |-
       You start with the following equipment, in addition to the equipment granted by your background:
 
       * (a) a shortsword, or (b) any simple weapon
       * (a) a diplomats pack, or (b) an entertainers pack
       * a musical instrument or game set of your choice
       * (a) Padded armor and a longsword, or (b) buckler and a rapier
-  - heading: Bardic Inspiration
-    body: |-
+  - name: Bardic Inspiration
+    rules: |-
       At 1st level, you gain a number of inspiration dice equal to your charisma bonus (min 1.) You regain up to a number of inspiration dice per rest equal to your charisma bonus. You may grant an inspiration dice to an ally within hearing as either a bonus action or reaction. Allies can use the inspiration dice as a bonus to an ability score check. An ally can have no more than 1 inspiration die at a time, and they last until rest. You can consume one us of your own inspiration dice for a bonus, but it is reduced by 1 dice size category.
 
       An inspiration dice is 1d4, and is inherently increased by 1 dice size category every 4 levels, at 5th, and 9th level.
-  - heading: Inspiration dice upgrade
-    body: |-
+  - name: Inspiration dice upgrade
+    intro: |+
       At 1st level, and whenever you gain an ability score increase, choose one upgrade:
 
-      * The inspiration dice is increased by 1 size category. Can be taken multiple times, up to a maximum size of 1d12.
-      * You restore 1 rest die if the inspiration dice causes the ally to succeed on the check and you are within sight to see it (The ally would have failed without it.)
-      * Inspiration dice can be used for a bonus to a mental saving throw.
-      * Inspiration dice can be used for a bonus to a physical saving throw.
-      * Inspiration dice can be used for a bonus to a weapon attack.
-      * Inspiration dice can be used for extra damage to a weapon attack.
-      * Inspiration dice can be added to the damage of spells being cast.
-      * Inspiration dice can be added to the healing provided by a spell you cast.
-      * Your maximum bardic inspiration dice is increased by 1.
+    options:
+    - name: The inspiration dice is increased by 1 size category
+      rules: |
+        The inspiration dice is increased by 1 size category. Can be taken multiple times, up to a maximum size of 1d12.
+      format: text
+    - name: You restore 1 rest die if the inspiration dice causes the ally to succeed on the check and you are within sight to see it (The ally would have failed without it.)
+      rules: |
+        You restore 1 rest die if the inspiration dice causes the ally to succeed on the check and you are within sight to see it (The ally would have failed without it.)
+      format: text
+    - name: Inspiration dice can be used for a bonus to a mental saving throw
+      rules: |
+        Inspiration dice can be used for a bonus to a mental saving throw.
+      format: text
+    - name: Inspiration dice can be used for a bonus to a physical saving throw
+      rules: |
+        Inspiration dice can be used for a bonus to a physical saving throw.
+      format: text
+    - name: Inspiration dice can be used for a bonus to a weapon attack
+      rules: |
+        Inspiration dice can be used for a bonus to a weapon attack.
+      format: text
+    - name: Inspiration dice can be used for extra damage to a weapon attack
+      rules: |
+        Inspiration dice can be used for extra damage to a weapon attack.
+      format: text
+    - name: Inspiration dice can be added to the damage of spells being cast
+      rules: |
+        Inspiration dice can be added to the damage of spells being cast.
+      format: text
+    - name: Inspiration dice can be added to the healing provided by a spell you cast
+      rules: |
+        Inspiration dice can be added to the healing provided by a spell you cast.
+      format: text
+    - name: Your maximum bardic inspiration dice is increased by 1
+      rules: |-
+        Your maximum bardic inspiration dice is increased by 1.
 
-      These apply both to you and allies using the inspiration dice.
+        These apply both to you and allies using the inspiration dice.
+      format: text
     choice_layout:
       groups:
       - label: Choose features
@@ -126,8 +154,8 @@ entries:
             count: 3
           - level: 9
             count: 2
-  - heading: Magical talent
-    body: |-
+  - name: Magical talent
+    rules: |-
       At 1st bard level, you gain the ability to learn magic in an improvised way.
 
       Talent spell learning - You can learn up to as many spells as indicated on your talent spells array. Talent spells can be learned by:
@@ -142,13 +170,14 @@ entries:
       Casting - You can spend a number of rest dice equal to the level at which you wish to cast the spell (1/2 your level max, rounded up.) Talent spells you cast use charisma as their casting modifier.
 
       Hex practice - You can learn lesser, major, and greater hexes as equivalent level 1, level 2, and level 3 spells.
-  - heading: Bardic traits
+  - name: Bardic traits
     intro: |+
       At 2nd level, choose two abilities from the list below:
 
     options:
-    - rules: |
-        * Deep past - Gain an extra list ability from another class, a feat, your race, or your background. You must possess the corresponding class, feat, race, or background.
+    - name: Deep past
+      rules: |
+        Gain an extra list ability from another class, a feat, your race, or your background. You must possess the corresponding class, feat, race, or background.
       automation:
         choices:
         - key: additional-ability
@@ -157,8 +186,9 @@ entries:
           optional: true
         notes:
         - Record the corresponding source you possess and the additional list ability, or keep this decision in your own notes. Resolve its benefits from the printed rules.
-    - rules: |
-        * Expertise - Gain expertise with a skill, instrument, game set, or tool of your choice that you are proficient with.
+    - name: Expertise
+      rules: |
+        Gain expertise with a skill, instrument, game set, or tool of your choice that you are proficient with.
       automation:
         choices:
         - key: expertise
@@ -182,8 +212,9 @@ entries:
         - target: proficiencies.tools
           choice: expert-tool
           suffix: ' (expertise)'
-    - rules: |
-        * Extra proficiencies - Gain proficiency with two skills, languages, instruments, or tools of your choice, in any combination.
+    - name: Extra proficiencies
+      rules: |
+        Gain proficiency with two skills, languages, instruments, or tools of your choice, in any combination.
       automation:
         choices:
         - key: training-kind
@@ -234,10 +265,12 @@ entries:
           target: proficiencies.tools
         - choice: tools
           target: proficiencies.tools
-    - rules: |
-        * Inspire the group - When granting inspiration, you can do so instead as an action, granting up to as many allies as your charisma bonus +1 (min 2.) within hearing range a lesser inspiration dice, which is reduced by 1 size category.
-    - rules: |
-        * Jack of all trades - Gain a +1 bonus to skills you are not proficient with and a +1 to an ability score of choice.
+    - name: Inspire the group
+      rules: |
+        When granting inspiration, you can do so instead as an action, granting up to as many allies as your charisma bonus +1 (min 2.) within hearing range a lesser inspiration dice, which is reduced by 1 size category.
+    - name: Jack of all trades
+      rules: |
+        Gain a +1 bonus to skills you are not proficient with and a +1 to an ability score of choice.
       automation:
         choices:
         - key: ability
@@ -248,12 +281,15 @@ entries:
           target: abilities
         - add:
             untrainedSkillBonus: 1
-    - rules: |
-        * Know when to bail - While in light or no armor, you can dash as a bonus action. If you could already dash as a bonus action, increase your movement speed by 5 feet.
-    - rules: |
-        * Luck magnet - Gain 1 personal reroll per rest. You can choose to reroll one of your d20 rolls once per rest.
-    - rules: |
-        * Magical aptitude - Learn a cantrip of your choice. +1 to arcana checks.
+    - name: Know when to bail
+      rules: |
+        While in light or no armor, you can dash as a bonus action. If you could already dash as a bonus action, increase your movement speed by 5 feet.
+    - name: Luck magnet
+      rules: |
+        Gain 1 personal reroll per rest. You can choose to reroll one of your d20 rolls once per rest.
+    - name: Magical aptitude
+      rules: |
+        Learn a cantrip of your choice. +1 to arcana checks.
       bonuses:
         skillBonuses:
           Arcana: 1
@@ -271,8 +307,9 @@ entries:
           grantSpell:
             ability: cha
             resource: manual
-    - rules: |
-        * Martial skill - Gain proficiency with 1 martial weapon group of choice. While not wearing medium or heavy armor, start combat with 1 extra block.
+    - name: Martial skill
+      rules: |
+        Gain proficiency with 1 martial weapon group of choice. While not wearing medium or heavy armor, start combat with 1 extra block.
       bonuses:
       - when: light-or-no-armor
         combatBlock: 1
@@ -287,8 +324,9 @@ entries:
           groupSource: profile
           weaponTypes:
           - martial
-    - rules: |
-        * Persona insight - Gain proficiency with insight. If already proficient, gain expertise. If already expert, learn a mystic cantrip.
+    - name: Persona insight
+      rules: |
+        Gain proficiency with insight. If already proficient, gain expertise. If already expert, learn a mystic cantrip.
       automation:
         choices:
         - key: learn-cantrip
@@ -321,38 +359,45 @@ entries:
             - not:
                 skill: Insight
                 rank: 2
-    - rules: |
-        * Presence - Increase your maximum rest dice by 1.
+    - name: Presence
+      rules: |
+        Increase your maximum rest dice by 1.
       bonuses:
         restDice: 1
-    - rules: |
-        * Quick wit - You can use an inspiration dice when out of uses by spending 1 rest die.
-    - rules: |
-        * Speed and reflexes - Gain an extra reaction. +2 to initiative rolls.
-    - rules: |
-        * Spellcasting training - Increase your maximum talent spells known by 1. Gain a +1 bonus to all talent checks used for your magical talent bardic ability.
-    - rules: |
-        * The unbearable weight of massive talent - Gain an extra talent spell known, but reduce max HP by 1.
+    - name: Quick wit
+      rules: |
+        You can use an inspiration dice when out of uses by spending 1 rest die.
+    - name: Speed and reflexes
+      rules: |
+        Gain an extra reaction. +2 to initiative rolls.
+    - name: Spellcasting training
+      rules: |
+        Increase your maximum talent spells known by 1. Gain a +1 bonus to all talent checks used for your magical talent bardic ability.
+    - name: The unbearable weight of massive talent
+      rules: |
+        Gain an extra talent spell known, but reduce max HP by 1.
       bonuses:
         hpFlat: -1
-    - rules: |
-        * Truly Inspiring - Gain an extra bardic inspiration dice upgrade.
+    - name: Truly Inspiring
+      rules: |
+        Gain an extra bardic inspiration dice upgrade.
       automation:
         baseGrants:
         - target:
             feature: Inspiration dice upgrade
             group: Choose features
-    - rules: |-
-        * Will eat anything - Gain advantage to saves against all negative effects resulting from eating or consuming various foods, substances, poisons, toxins, or materials (Subject to GM.) +2 max HP.
+    - name: Will eat anything
+      rules: |-
+        Gain advantage to saves against all negative effects resulting from eating or consuming various foods, substances, poisons, toxins, or materials (Subject to GM.) +2 max HP.
       bonuses:
         hpFlat: 2
-  - heading: Ability score improvement
-    body: |-
+  - name: Ability score improvement
+    rules: |-
       At 3rd, 6th, and 9th level, increase one ability score by 2, or two ability scores by 1. Alternatively, choose a feat.
 
       This cannot bring an ability score above 20.
-  - heading: Extra bardic trait
-    body: At 3rd bard level, choose an extra bardic traits upgrade.
+  - name: Extra bardic trait
+    rules: At 3rd bard level, choose an extra bardic traits upgrade.
     automation:
       baseGrants:
       - target:
@@ -360,17 +405,17 @@ entries:
           level: 2
           group: Choose features
         count: 1
-  - heading: 1st archetype
-    body: |-
+  - name: 1st archetype
+    rules: |-
       At 4th level, choose your 1st archetype:
 
       * Fool
       * Poet
       * Aspirant
-  - heading: 2nd archetype
-    body: At 7th level, choose your 2nd archetype
-  - heading: 3rd archetype
-    body: At 10th level, choose your 3rd archetype
+  - name: 2nd archetype
+    rules: At 7th level, choose your 2nd archetype
+  - name: 3rd archetype
+    rules: At 10th level, choose your 3rd archetype
   class_mechanics:
     multiclassTraining:
       armor: light armor

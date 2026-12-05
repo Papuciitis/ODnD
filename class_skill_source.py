@@ -10,10 +10,13 @@ def prepare(feature, where):
     """Consume intro/skills; return declarations bound to their actual tree nodes."""
     if 'skills' not in feature:
         return []
-    keys(feature, {'heading', 'view', 'level', 'intro', 'skills', 'automation', 'choice_layout'}, where)
-    if feature.get('view') != 'skill-tree':
-        raise ValueError(f'{where}: structured skills require view: skill-tree')
+    keys(feature, {'heading', 'view', 'level', 'intro', 'outro', 'root_format', 'skills', 'automation', 'choice_layout'}, where)
+    if 'view' in feature and feature['view'] != 'skill-tree':
+        raise ValueError(f'{where}: a structured skills view must be skill-tree')
     intro = text(feature.get('intro'), where + '.intro').strip()
+    root_format = feature.get('root_format', 'bullet')
+    if root_format not in {'bullet', 'heading'}:
+        raise ValueError(f'{where}.root_format: expected bullet or heading')
     from character_rules import OPTION_SEPARATOR, _option_name, _tree_options
     lines, nodes = [], []
 
@@ -35,7 +38,7 @@ def prepare(feature, where):
             location = where + ' / ' + name
             node_index = len(nodes)
             nodes.append({'name': name, 'parent': parent, 'value': value, 'where': location})
-            lines.append('  ' * depth + '* ' + first)
+            lines.append(first if depth == 0 and root_format == 'heading' else '  ' * depth + '* ' + first)
             # Embedded crafting/item bullets retain their authored indentation.
             # They are prose within this skill, rather than prerequisite nodes.
             lines.extend(rest)
@@ -46,6 +49,8 @@ def prepare(feature, where):
     if not nodes:
         raise ValueError(f'{where}: skills must contain at least one named skill')
     body = intro + '\n\n' + '\n'.join(lines)
+    if 'outro' in feature:
+        body += '\n\n' + text(feature['outro'], where + '.outro').strip()
     parsed = _tree_options('source-check', body)
     indices = {option['id']: index for index, option in enumerate(parsed)}
     actual = [(option['name'], indices[option['requires'][0]] if option['requires'] else None) for option in parsed]
@@ -67,5 +72,7 @@ def prepare(feature, where):
             declarations.append({'target': target, 'mechanics': definition, 'where': location})
     feature.pop('intro')
     feature.pop('skills')
+    feature.pop('outro', None)
+    feature.pop('root_format', None)
     feature['body'] = body
     return declarations

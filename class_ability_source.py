@@ -48,13 +48,33 @@ def prepare(feature, where):
     printed_options = []
     for index, value in enumerate(options):
         location = where + f'.options[{index + 1}]'
-        keys(value, {'rules', 'bonuses', 'automation'}, location)
+        keys(value, {'name', 'rules', 'bonuses', 'automation', 'format'}, location)
         rules = text(value.get('rules'), location + '.rules')
+        if 'name' in value:
+            name = text(value['name'], location + '.name').strip()
+            if '\n' in name or '\r' in name or re.search(OPTION_SEPARATOR, name) or name.startswith('*'):
+                raise ValueError(f'{location}.name: expected a single option name')
+            style = value.get('format', 'bullet')
+            if style == 'bullet':
+                rules = '* ' + name + ' - ' + rules
+            elif style == 'heading':
+                rules = name + ' - ' + rules
+            elif style == 'group':
+                rules = '* ' + name + '\n' + rules
+            elif style == 'text':
+                rules = '* ' + rules
+            else:
+                raise ValueError(f'{location}.format: expected bullet, heading, group or text')
+        elif 'format' in value:
+            raise ValueError(f'{location}: format requires a name')
         first = rules.splitlines()[0].strip()
         first = re.sub(r'^\*\s+', '', first)
-        name = _option_name(first)
-        if name == first:
-            name = first.split('. ')[0].rstrip('.')
+        parsed_name = _option_name(first)
+        if parsed_name == first:
+            parsed_name = first.split('. ')[0].rstrip('.')
+        if 'name' in value and parsed_name != name:
+            raise ValueError(f'{location}: name must match the printed option')
+        name = parsed_name
         parsed = (_bullet_options(rules, not re.search(OPTION_SEPARATOR, first))
                   if rules.lstrip().startswith('*') else _heading_options(rules))
         if len(parsed) != 1 or parsed[0][0] != name:

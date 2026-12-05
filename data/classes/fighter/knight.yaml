@@ -4,17 +4,19 @@ entries:
 - name: Knight
   group: Fighter archetypes
   sections:
-  - heading: Shining armor
-    body: At 7th fighter level, medium and heavy armor provides an extra instance of block at the start of combat.
-  - heading: Knightly circles
+  - name: Shining armor
+    rules: At 7th fighter level, medium and heavy armor provides an extra instance of block at the start of combat.
+  - name: Knightly circles
     intro: |+
       At 7th fighter level, choose an upgrade:
 
     options:
-    - rules: |
-        * Black knight - Progress intimidation proficiency to proficient > expert > +1 bonus to intimidation checks. Gain a +2 bonus to social skills with subordinates, and when either mocking, judging, or making demands to enemies.
-    - rules: |
-        * Circle of the rose - Progress persuasion proficiency to proficient > expert > +1 bonus to persuasion checks. Gain a +2 bonus to social checks made when negotiating with enemies, other knights, or leaders of warbands. Gain an extra fighting skill tree upgrade.
+    - name: Black knight
+      rules: |
+        Progress intimidation proficiency to proficient > expert > +1 bonus to intimidation checks. Gain a +2 bonus to social skills with subordinates, and when either mocking, judging, or making demands to enemies.
+    - name: Circle of the rose
+      rules: |
+        Progress persuasion proficiency to proficient > expert > +1 bonus to persuasion checks. Gain a +2 bonus to social checks made when negotiating with enemies, other knights, or leaders of warbands. Gain an extra fighting skill tree upgrade.
       automation:
         baseGrants:
         - target:
@@ -24,18 +26,24 @@ entries:
             - Fighter
             feature: Fighting skills
             group: Choose features
-    - rules: |
-        * Elite guard - Gain 4 fighting skill tree upgrades.
-    - rules: |
-        * Emerald knight - Learn a mystic cantrip and 1 minor hex.
-    - rules: |
-        * Iron vanguard - Heavy armor provides an additional instance of block at the start of combat. Your max HP is increased by 8. Gain a +1 bonus to AC.
-    - rules: |
-        * Knight errant - Your second wind heals 1 extra dice of health. Choose a martial weapon type, it deals 1d4 extra damage. You gain a +1 bonus to physical saves.
-    - rules: |
-        * Shield brother - Shield also provide an extra +1 block at the start of combat. This applies to up to 1 shield you wield. You gain +1 bonus to block checks. Shield bashes deal an extra 1d6 damage. When providing benefit to an ally (a bonus to a save, attack, check, block, or damage roll) grant it a +1 bonus.
-    - rules: |-
-        * Steel lancer - Choose a two-handed polearm weapon. You can wield it one-handed. Gain a +1 bonus to strength. Gain an extra fighting skill tree upgrade.
+    - name: Elite guard
+      rules: |
+        Gain 4 fighting skill tree upgrades.
+    - name: Emerald knight
+      rules: |
+        Learn a mystic cantrip and 1 minor hex.
+    - name: Iron vanguard
+      rules: |
+        Heavy armor provides an additional instance of block at the start of combat. Your max HP is increased by 8. Gain a +1 bonus to AC.
+    - name: Knight errant
+      rules: |
+        Your second wind heals 1 extra dice of health. Choose a martial weapon type, it deals 1d4 extra damage. You gain a +1 bonus to physical saves.
+    - name: Shield brother
+      rules: |
+        Shield also provide an extra +1 block at the start of combat. This applies to up to 1 shield you wield. You gain +1 bonus to block checks. Shield bashes deal an extra 1d6 damage. When providing benefit to an ally (a bonus to a save, attack, check, block, or damage roll) grant it a +1 bonus.
+    - name: Steel lancer
+      rules: |-
+        Choose a two-handed polearm weapon. You can wield it one-handed. Gain a +1 bonus to strength. Gain an extra fighting skill tree upgrade.
       automation:
         baseGrants:
         - target:
@@ -45,11 +53,11 @@ entries:
             - Fighter
             feature: Fighting skills
             group: Choose features
-  - heading: Wield power
-    body: At 8th fighter level, any additional magical damage dealt by enchanted weapons that you wield is doubled. Non-magical
+  - name: Wield power
+    rules: At 8th fighter level, any additional magical damage dealt by enchanted weapons that you wield is doubled. Non-magical
       weapons that you wield are considered as +1 while you wield them.
-  - heading: Knight commander
-    body: |-
+  - name: Knight commander
+    rules: |-
       At 9th knight level, choose an upgrade base on your knightly circle choice at 7th fighter level.
 
       * Black knight

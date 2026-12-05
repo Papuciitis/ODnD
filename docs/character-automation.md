@@ -74,18 +74,19 @@ For a class option in a printed bullet list, keep its full text and bonus in one
 
 ```yaml
 sections:
-  - heading: Training options
+  - name: Training options
     level: 1
     intro: |
       Choose one option:
     options:
-      - rules: |-
-          * Endurance - Gain 2 maximum HP.
+      - name: Endurance
+        rules: |-
+          Gain 2 maximum HP.
         bonuses:
           hpFlat: 2
 ```
 
-The build reads the option name from its first printed line and obtains its feature, level and group from this location. Existing named option mappings can use `bonuses` beside `rules` too. Keep advanced controls in the option's `automation` field. See [editing class abilities](class-ability-authoring.md) for conditional bonuses, trees and restoration. The older `option_automation` map is still accepted for source backups.
+The build reads the separate name and obtains its feature, level and group from this location. Grouped options can use `bonuses` beside `rules` too. Keep advanced controls in the option's `automation` field. See [editing class abilities](class-ability-authoring.md) for conditional bonuses, trees and restoration. Older source forms remain accepted for restoring backups.
 
 ## Describe hex grants by their quantities
 

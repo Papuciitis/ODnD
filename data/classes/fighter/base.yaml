@@ -8,8 +8,8 @@ entries:
     a good skill with a blade. A fighter is the archetypal warrior, one who knows he has embarked on the path of battle,
     and the responsibility that this path demands.
   sections:
-  - heading: Class progression
-    body:
+  - name: Class progression
+    rules:
       columns:
       - Level
       - Proficiency bonus
@@ -51,8 +51,8 @@ entries:
       - - '12'
         - '+5'
         - Extra attack
-  - heading: Health and proficiencies
-    body: |-
+  - name: Health and proficiencies
+    rules: |-
       Hit dice: 1d10
 
       Armor proficiencies: all armor, all shields
@@ -60,14 +60,14 @@ entries:
       Tools: choose 1 from: carpenter's tools, smith's tools, leatherworker's tools, cook's utensils, vehicles (water)
       Saving throws: Strength, Dexterity
       Skills: choose two skills from: Acrobatics, Animal handling, Athletics, History, Insight, Intimidation, Perception, Investigation, and Survival
-  - heading: Equipment
-    body: |-
+  - name: Equipment
+    rules: |-
       You start with the following equipment, in addition to the equipment granted by your background:
 
       * (a) Ring shirt and buckler, (b) Chain coat and round shield, (c) metal breastplate, or (d) leather armor, longbow and 20 arrows.
       * two weapons of choice.
       * (a) a dungeoneer's back or (b) an explorer's pack
-  - heading: Fighting skills
+  - name: Fighting skills
     view: skill-tree
     # Edit each rule and its actual bonus numbers together. Children set prerequisites.
     # Guide and old-file backup: docs/fighter-skill-authoring.md
@@ -496,37 +496,37 @@ entries:
         - name: Improved vital strike
           rules: |-
             Increase the extra damage to 2d8.
-  - heading: Second wind
-    body: |-
+  - name: Second wind
+    rules: |-
       At 1st level, you may spend any number of rest dice (up to your constitution bonus, min 1) as a bonus action do one of the following per rest dice spent
 
       * heal 2d4 health, gaining overhealing as temporary health
       * restore 1 point of fatigue
-  - heading: Ability score improvement
-    body: |-
+  - name: Ability score improvement
+    rules: |-
       At 2nd, 5th, 8th, and 11th level you gain an ability score improvement. You may increase one ability score of your choice by 2, or two ability scores of your choice by 1. Alternatively, gain a feat.
 
       Also, a fighter gains an extra fighting skill per feat or ability score increase (from classes only) that they have.
-  - heading: Exert
-    body: |-
+  - name: Exert
+    rules: |-
       At 2nd level, you can spend 1 rest die as a free action on your turn to gain an extra turn right after. After the second turn ends, you take 1d3 damage to fatigue.
 
       You can only use this ability once per round.
-  - heading: Extra attack
-    body: At 3rd level, when making an attack action, you can make an additional attack. This increases to 2 attacks at
+  - name: Extra attack
+    rules: At 3rd level, when making an attack action, you can make an additional attack. This increases to 2 attacks at
       6th, 3 attacks at 9th level, and 4 attacks at 12th level.
-  - heading: Martial archetype
-    body: |-
+  - name: Martial archetype
+    rules: |-
       At 4th level, choose a martial archetype to follow. This archetype grants features at 4th, 5th, and 6th level. The following martial archetypes are available:
 
       * Marksman
       * Shieldbearer
       * Duelist
-  - heading: Veteran archetype
-    body: 'At 7th level, choose a martial archetype to follow. This archetype grants features at 7th, 8th, and 9th level.
+  - name: Veteran archetype
+    rules: 'At 7th level, choose a martial archetype to follow. This archetype grants features at 7th, 8th, and 9th level.
       The following veteran archetypes are available:'
-  - heading: Elite archetype
-    body: At 10th level, choose a martial archetype to follow. This archetype grants a feature at 10th level, as well as
+  - name: Elite archetype
+    rules: At 10th level, choose a martial archetype to follow. This archetype grants a feature at 10th level, as well as
       a powerful capstone feature at 12th level.
   class_mechanics:
     multiclassTraining:

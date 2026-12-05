@@ -71,6 +71,32 @@ function boot(options={}){
  return {q,field,action,fire,set,flush,downloads,document,context,requests};
 }
 
+test('character naming keeps ODnD in the page title and masthead',()=>{
+ storage.clear();const h=boot();
+ assert.equal(h.q('.brand-mark').textContent,'O');
+ assert.match(h.q('.brand').textContent,/ODnD/);
+ h.set(h.field('name'),'Naura of Druva');
+ assert.equal(h.document.title,'Naura of Druva · ODnD');
+ h.set(h.field('name'),'');
+ assert.equal(h.document.title,'Character sheet · ODnD');
+ h.flush();const reloaded=boot();
+ assert.equal(reloaded.document.title,'Character sheet · ODnD');
+ storage.clear();
+});
+
+test('unnamed and non-filename character names export ODnD backups with the existing format',async()=>{
+ storage.clear();const h=boot();
+ for(const name of ['', '⚔️']){
+  h.set(h.field('name'),name);h.action('export').click();
+  const download=h.downloads.at(-1);
+  assert.equal(download.name,'ODnD-character.json');
+  const backup=JSON.parse(await download.blob.text());
+  assert.equal(backup.format,'vara-character-sheet');
+  assert.equal(h.context.CharacterState.importCharacter(JSON.stringify(backup)).name,name);
+ }
+ storage.clear();
+});
+
 test('rules updates pin the sheet and save ordinary pending edits before an explicit reload',async()=>{
  storage.clear();const h=boot({updates:true});await delay(0);
  assert.equal(h.context.DndCatalog.pinned,true);

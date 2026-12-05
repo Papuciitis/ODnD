@@ -7,12 +7,12 @@ entries:
     and untrained well into their powers maturity. As such they have more raw magical power to contend with, but are prone
     to invoking chaotic powers, accidents, or wild magic.
   sections:
-  - heading: Wild magic
-    body: Starting from 5th sorcerer level, whenever you cast a 1st level spell or higher, you must roll a d100 and trigger
+  - name: Wild magic
+    rules: Starting from 5th sorcerer level, whenever you cast a 1st level spell or higher, you must roll a d100 and trigger
       a wild magic effect, if applicable. Wild magic effects whose conditions cannot be met merely fizzle. The wild magic
       effect triggers before the spell is cast.
-  - heading: Wild magic list
-    body: |-
+  - name: Wild magic list
+    rules: |-
       * BLOOD - Either double a spells existing HP cost component, or add a 1d6 HP cost component. Double range and duration of spell.
       * CLEANSE - If the spell deals acid or poison damage, one of them becomes healing instead.
       * INTERLOPER - If the spell has a range of self or touch, it targets a random creature within 100 ft instead (subject to GM)
@@ -126,37 +126,46 @@ entries:
       * UNDEATH - small and larger dead creatures within 20 ft of the caster and all creatures and areas targeted by the spell must make a DC 13 constitution save. On a success, they are risen as simple undead (-3 penalty to all stats, soulless, hostile)
       * SELF - The first time you roll this, take a permanent -1 penalty to a mental stat and gain a feat. Whenever this is rolled in the future, replace the feat with a different one.
       * CASCADE - You may choose, either restore 1 rest die, or roll 2 extra wild magic effects instead.
-  - heading: Raw power I
-    body: At 5th sorcerer level, your number of spells known is increased by 1. You gain an extra level 1 spell slot.
-  - heading: Wild traits
+  - name: Raw power I
+    rules: At 5th sorcerer level, your number of spells known is increased by 1. You gain an extra level 1 spell slot.
+  - name: Wild traits
     intro: |+
       At 5th sorcerer level, choose 1 upgrades from the list below:
 
     options:
-    - rules: |
-        * Wildmana infection - You must always attempt saves when targeted by friendly abjuration spells. Reduce all arcane spell damage received by 1.
-    - rules: |
-        * Spatial anomaly - You must always attempt saves when targeted by friendly conjuration spells. You are treated as 5 ft further for the purposes of all ranged spells and attacks. Your teleportation and blink abilities can reach up to half as far.
-    - rules: |
-        * Discordant soul - You may attempt to suppress a wild magic effect by making an arcana check (DC equal to spells DC.) Temporary health that you gain is reduced by 2. You gain resistance to necrotic damage from spells.
-    - rules: |
-        * Wild soul - Your max HP is increased by 6. When the wild-magic d100 roll results in 100, you automatically regain 3 rest dice.
-    - rules: |
-        * Binding beads - You learn to create 3d4 binding beads during a rest. The previous set crumbles once a new one is created. You can cause a worn binding bead to break and crumble in order to suppress a wild magic effect.
-    - rules: |
-        * Chaos magic - You may sacrifice 1d4 HP to trigger an additional wild-magic effect when casting a spell. You have resistance to damage dealt by wild magic effects.
-    - rules: |
-        * Overloaded - Your rest dice maximum is increased by 1. Your touch and melee attack spells now deal an additional 1d4 lightning damage.
+    - name: Wildmana infection
+      rules: |
+        You must always attempt saves when targeted by friendly abjuration spells. Reduce all arcane spell damage received by 1.
+    - name: Spatial anomaly
+      rules: |
+        You must always attempt saves when targeted by friendly conjuration spells. You are treated as 5 ft further for the purposes of all ranged spells and attacks. Your teleportation and blink abilities can reach up to half as far.
+    - name: Discordant soul
+      rules: |
+        You may attempt to suppress a wild magic effect by making an arcana check (DC equal to spells DC.) Temporary health that you gain is reduced by 2. You gain resistance to necrotic damage from spells.
+    - name: Wild soul
+      rules: |
+        Your max HP is increased by 6. When the wild-magic d100 roll results in 100, you automatically regain 3 rest dice.
+    - name: Binding beads
+      rules: |
+        You learn to create 3d4 binding beads during a rest. The previous set crumbles once a new one is created. You can cause a worn binding bead to break and crumble in order to suppress a wild magic effect.
+    - name: Chaos magic
+      rules: |
+        You may sacrifice 1d4 HP to trigger an additional wild-magic effect when casting a spell. You have resistance to damage dealt by wild magic effects.
+    - name: Overloaded
+      rules: |
+        Your rest dice maximum is increased by 1. Your touch and melee attack spells now deal an additional 1d4 lightning damage.
       bonuses:
         restDice: 1
-    - rules: |
-        * Wildmagic battery - You regain 1 MP whenever you trigger a wild magic effect.
-    - rules: |-
-        * Elemental soul - You are treated as an elemental for the purposes of spells and wild magic effects. You gain a +2 bonus to checks made to interact with elementals. You can spend rest dice as a reaction to try and counter any kind of geomancy, pyromancy, cryomancy, or aethermancy spells (Subject to GM.) The rest dice cost is equal to the level of the spell, and the arcana check DC requires is equal to the spells DC + 1.
-  - heading: Raw power II
-    body: At 6th sorcerer level, your number of spells known is increased by 1. You gain an extra level 2 spell slot.
-  - heading: Wild traits II
-    body: At 6th sorcerer level, choose another wildmage traits upgrade.
+    - name: Wildmagic battery
+      rules: |
+        You regain 1 MP whenever you trigger a wild magic effect.
+    - name: Elemental soul
+      rules: |-
+        You are treated as an elemental for the purposes of spells and wild magic effects. You gain a +2 bonus to checks made to interact with elementals. You can spend rest dice as a reaction to try and counter any kind of geomancy, pyromancy, cryomancy, or aethermancy spells (Subject to GM.) The rest dice cost is equal to the level of the spell, and the arcana check DC requires is equal to the spells DC + 1.
+  - name: Raw power II
+    rules: At 6th sorcerer level, your number of spells known is increased by 1. You gain an extra level 2 spell slot.
+  - name: Wild traits II
+    rules: At 6th sorcerer level, choose another wildmage traits upgrade.
     automation:
       baseGrants:
       - target:
@@ -164,20 +173,27 @@ entries:
           level: 5
           group: Choose features
         count: 1
-  - heading: Raw power III
-    body: At 7th sorcerer level, your number of spells known is increased by 1. You gain an extra level 3 spell slot.
-  - heading: Chaotic overcharge
-    body: At 7th sorcerer level, you may spend 3 extra rest dice when using overcharge to further upcast the spell by 1
+  - name: Raw power III
+    rules: At 7th sorcerer level, your number of spells known is increased by 1. You gain an extra level 3 spell slot.
+  - name: Chaotic overcharge
+    rules: At 7th sorcerer level, you may spend 3 extra rest dice when using overcharge to further upcast the spell by 1
       level. Doing so deals 1 damage to fatigue to you.
-  - heading: Raw power IV
-    body: At 8th sorcerer level, your number of spells known is increased by 1. You gain an extra level 4 spell slot.
-  - heading: Wildmage traits III
-    body: |-
+  - name: Raw power IV
+    rules: At 8th sorcerer level, your number of spells known is increased by 1. You gain an extra level 4 spell slot.
+  - name: Wildmage traits III
+    intro: |+
       At 8th sorcerer level, you may either choose an extra wildmage traits upgrade, or one from the list below:
 
-      * Chaos spark - You can spend an action to cause a chaos spark at a target location within 40 ft, dealing 1d8 + charisma damage. Roll 1d6 to determine the damage: fire, cold, lightning, sonic, acid, necrotic.
-      * Wild-reconstruction - When you cast a healing spell, or trigger a wild magic effect that heals, you may spend an additional movement action to attempt a wild-reconstruction: Target yourself or a creature within 20 ft, Roll 1d20 - 1d8, healing the target if the value is positive, or dealing that much damage if the value is negative. On the maximum possible heal, you may also restore up to 1 severely damaged or missing limb.
-      * Wyrd arcana - Learn 3 occult spells of a level you can cast. You count as undead for the purposes of divination spells.
+    options:
+    - name: Chaos spark
+      rules: |
+        You can spend an action to cause a chaos spark at a target location within 40 ft, dealing 1d8 + charisma damage. Roll 1d6 to determine the damage: fire, cold, lightning, sonic, acid, necrotic.
+    - name: Wild-reconstruction
+      rules: |
+        When you cast a healing spell, or trigger a wild magic effect that heals, you may spend an additional movement action to attempt a wild-reconstruction: Target yourself or a creature within 20 ft, Roll 1d20 - 1d8, healing the target if the value is positive, or dealing that much damage if the value is negative. On the maximum possible heal, you may also restore up to 1 severely damaged or missing limb.
+    - name: Wyrd arcana
+      rules: |-
+        Learn 3 occult spells of a level you can cast. You count as undead for the purposes of divination spells.
     choice_layout:
       groups:
       - label: Choose features
@@ -190,13 +206,22 @@ entries:
                 feature: Wild traits
                 group: Choose features
               count: 1
-  - heading: Wild magic shroud
-    body: |-
+  - name: Wild magic shroud
+    intro: |+
       At 8th sorcerer level, you may spend 1 rest die to envelop yourself in a wild magic shroud for the next 3d4 minutes.
 
       For the duration, at the start of each of your turns, roll 2d4, and choose one of them to determine which outcome you can activate immediately:
 
-      * HEAL - Grant yourself or a creature within 20 ft 1d6+1 Arcane Health.
-      * HARM - Deal 1d8 damage to an enemy creature within 30 ft.
-      * BLINK - Blink to a stable location of choice within 40 ft.
-      * BOLT - Cause a lightning bolt to arc from you to a target creature within 60 ft, forcing them to make a (DC 12 + prof + your charisma bonus) dex save, taking 6d6 lightning damage on a failure, and half on a success, while also being stunned for one round on a critical failure.
+    options:
+    - name: HEAL
+      rules: |
+        Grant yourself or a creature within 20 ft 1d6+1 Arcane Health.
+    - name: HARM
+      rules: |
+        Deal 1d8 damage to an enemy creature within 30 ft.
+    - name: BLINK
+      rules: |
+        Blink to a stable location of choice within 40 ft.
+    - name: BOLT
+      rules: |-
+        Cause a lightning bolt to arc from you to a target creature within 60 ft, forcing them to make a (DC 12 + prof + your charisma bonus) dex save, taking 6d6 lightning damage on a failure, and half on a success, while also being stunned for one round on a critical failure.

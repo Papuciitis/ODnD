@@ -7,8 +7,8 @@ entries:
     prefer to win the fight, get the gold, or have the last laugh, plain and simple. Life's short and one best not worry
     about adhering to rugged paths when cunning and speed can serve them better in the here and now.
   sections:
-  - heading: Class progression
-    body:
+  - name: Class progression
+    rules:
       columns:
       - Level
       - Proficiency bonus
@@ -63,8 +63,8 @@ entries:
         - '5'
         - 7d6
         - —
-  - heading: Health and proficiencies
-    body: |-
+  - name: Health and proficiencies
+    rules: |-
       Hit dice: 1d6
 
       Armor: Light armor and light shields
@@ -72,107 +72,129 @@ entries:
       Tools: choose one from thieves' tools, forgery kit, disguise kit
       Saving throws: Dexterity, Intelligence
       Skills: choose three from Acrobatics, Athletics, Deception, Insight, Intimidation, Investigation, Perception, Performance, Persuasion, Sleight of hand, Stealth
-  - heading: Equipment
-    body: |-
+  - name: Equipment
+    rules: |-
       You start with the following equipment, in addition to the equipment granted by your background:
 
       * (a) 2 simple weapons of choice, or (b) a blowgun and 5 poison darts
       * (a) a rapier, (b) a shortsword, or (b) four daggers
       * (a) a burglar’s pack, or (b) a dungeoneer’s pack
       * Leather armor
-  - heading: Sneak attack
-    body: At 1st level, whenever you make an attack with advantage, you deal an additional 1d6 damage. This damage increases
+  - name: Sneak attack
+    rules: At 1st level, whenever you make an attack with advantage, you deal an additional 1d6 damage. This damage increases
       by 1d6 every other level, as indicated in the class chart.
-  - heading: Expertise
-    body: At 1st level, you gain expertise with a skill or tool that you are proficient with. Whenever you critically succeed
+  - name: Expertise
+    rules: At 1st level, you gain expertise with a skill or tool that you are proficient with. Whenever you critically succeed
       at this skill, regain a rest die. At 7th level, gain expertise with another skill or tool that you are proficient
       with. This effect also applies to that skill.
-  - heading: Dodge
-    body: Starting at 1st level, you can spend a reaction when attacked to gain advantage on a block check and move 5 feet
+  - name: Dodge
+    rules: Starting at 1st level, you can spend a reaction when attacked to gain advantage on a block check and move 5 feet
       without provoking a reaction afterwards.
-  - heading: Ability score improvement
-    body: At 2nd, 5th, 8th, and 11th level, you gain an ability score improvement, allowing you to permanently increase
+  - name: Ability score improvement
+    rules: At 2nd, 5th, 8th, and 11th level, you gain an ability score improvement, allowing you to permanently increase
       one ability score by 2, or two ability scores by 1. Alternatively, choose a feat.
-  - heading: Extra bonus action
-    body: At 3rd rogue level, you gain an extra bonus action to use on your turn. This does not allow you to consume more
+  - name: Extra bonus action
+    rules: At 3rd rogue level, you gain an extra bonus action to use on your turn. This does not allow you to consume more
       than one consumable per turn.
-  - heading: Cunning
+  - name: Cunning
     intro: |+
       At 3rd rogue level, choose three upgrades from the list below:
 
     options:
-    - rules: |
-        * Burglar - You gain a +2 bonus on checks made to unlock doors, gates, and passages into vaults, businesses, castles, and wealthy residences (Subject to GM. Emphasis on "into".) Gain a +1 bonus to investigation checks when inside a structure linked with nobility, government, or mercantile.
-    - rules: |
-        * Chug - You can use your bonus action to consume a potion twice per turn.
-    - rules: |
-        * Daring fool - Take a -1 penalty to wisdom. You can spend a rest die to gain a +2 bonus to charisma and dexterity for 2d4 rounds.
+    - name: Burglar
+      rules: |
+        You gain a +2 bonus on checks made to unlock doors, gates, and passages into vaults, businesses, castles, and wealthy residences (Subject to GM. Emphasis on "into".) Gain a +1 bonus to investigation checks when inside a structure linked with nobility, government, or mercantile.
+    - name: Chug
+      rules: |
+        You can use your bonus action to consume a potion twice per turn.
+    - name: Daring fool
+      rules: |
+        Take a -1 penalty to wisdom. You can spend a rest die to gain a +2 bonus to charisma and dexterity for 2d4 rounds.
       bonuses:
         abilities:
           wis: -1
-    - rules: |
-        * Defenestration - Creatures that take fall damage or take damage by being shoved or pushed into a trap as a result of your actions take an extra 2d6 damage.
-    - rules: |
-        * Emergency supply - Once per long rest, you can consume an emergency potion as a reaction or bonus action, restoring 2 rest dice, healing bleed and acid exposure effects, and allowing you to remake saves vs an ongoing disease or curse effect.
-    - rules: |
-        * Evasion - When you succeed at a dexterity save against a spell or ability that still applies a partial negative effect afterwards, ignore it.
-    - rules: |
-        * Expanded repertoire - Either gain proficiency with a skill or tool of your choice or gain expertise with a skill or tool you are proficient with.
-    - rules: |
-        * Hold on for life - Gain a +3 bonus to checks made to hold on to items creatures or objects, to avoid falling tripping or being pushed, and to catch falling allies and thrown objects. Gain a +1 bonus to death saves.
-    - rules: |
-        * Improved sneak attack - Increase your sneak attack damage by 1d6.
-    - rules: |
-        * Kick and shove - You can make a kick attack as a free action once per turn, up to 8 times per rest. It's an unarmed 1d4 + strength bonus bludgeoning damage attack, and pushes a target 5 ft away if they fail a DC 10 + athletics bonus strength save. You can make the kick and shove maneuver as two bonus actions otherwise. Gain a +1 bonus to checks and saves made to escape grapples.
-    - rules: |
-        * Play dumb - You can spend a rest die to gain advantage on a deception, performance, insight, intimidation, or perception check made to lie or obscure information. Gain a +1 bonus to intelligence.
+    - name: Defenestration
+      rules: |
+        Creatures that take fall damage or take damage by being shoved or pushed into a trap as a result of your actions take an extra 2d6 damage.
+    - name: Emergency supply
+      rules: |
+        Once per long rest, you can consume an emergency potion as a reaction or bonus action, restoring 2 rest dice, healing bleed and acid exposure effects, and allowing you to remake saves vs an ongoing disease or curse effect.
+    - name: Evasion
+      rules: |
+        When you succeed at a dexterity save against a spell or ability that still applies a partial negative effect afterwards, ignore it.
+    - name: Expanded repertoire
+      rules: |
+        Either gain proficiency with a skill or tool of your choice or gain expertise with a skill or tool you are proficient with.
+    - name: Hold on for life
+      rules: |
+        Gain a +3 bonus to checks made to hold on to items creatures or objects, to avoid falling tripping or being pushed, and to catch falling allies and thrown objects. Gain a +1 bonus to death saves.
+    - name: Improved sneak attack
+      rules: |
+        Increase your sneak attack damage by 1d6.
+    - name: Kick and shove
+      rules: |
+        You can make a kick attack as a free action once per turn, up to 8 times per rest. It's an unarmed 1d4 + strength bonus bludgeoning damage attack, and pushes a target 5 ft away if they fail a DC 10 + athletics bonus strength save. You can make the kick and shove maneuver as two bonus actions otherwise. Gain a +1 bonus to checks and saves made to escape grapples.
+    - name: Play dumb
+      rules: |
+        You can spend a rest die to gain advantage on a deception, performance, insight, intimidation, or perception check made to lie or obscure information. Gain a +1 bonus to intelligence.
       bonuses:
         abilities:
           int: 1
-    - rules: |
-        * Quick reflexes - You can spend a rest die to immediately gain a reaction. This can only be done once per turn.
-    - rules: |
-        * Rapid dash - You can spend two bonus actions to dash or disengage.
-    - rules: |
-        * Rogue toolkit - Gain proficiency with tinkers tools. You can spend a rest die during a rest to create 2 rogue tools, which can be used as a bonus action:
+    - name: Quick reflexes
+      rules: |
+        You can spend a rest die to immediately gain a reaction. This can only be done once per turn.
+    - name: Rapid dash
+      rules: |
+        You can spend two bonus actions to dash or disengage.
+    - name: Rogue toolkit
+      rules: |
+        Gain proficiency with tinkers tools. You can spend a rest die during a rest to create 2 rogue tools, which can be used as a bonus action:
         - Caltrops ( 1d4 contact damage, 1d4 tiles, 25 ft throw range )
         - 2 Smoke pellets ( 10 ft radius, blinds and obscures, 60 ft throw range )
         - Fire cocktail ( 30 ft throw range, 3d6 + dex bonus fire damage, block DC 10 + prof + dex bonus, ignite on hit )
         - Bola sling ( 25 ft throw range, entangle if not blocked. Can be fired via launcher property weapons)
-    - rules: |
-        * Scavenger - You gain advantage on checks made to detect hidden items, compartments, or passages.
-    - rules: |
-        * Skulk - You gain a +1 bonus to stealth and deception check. You can spend 1 rest die to gain advantage on a stealth check.
-    - rules: |
-        * Spool key use - You know how to create a spool key if you have thieves' tools and at least 1 copper coin's worth of metal. You can create 1 per rest. A spool key lets anyone using it to attempt a thieves' tools check on a lock or similar mechanism, but using your bonuses at the time of creation + 3 for the check.
-    - rules: |
-        * Swift on your feet - Increase your base movement speed by 5 feet and increase your dodge movement distance to 5 feet.
+    - name: Scavenger
+      rules: |
+        You gain advantage on checks made to detect hidden items, compartments, or passages.
+    - name: Skulk
+      rules: |
+        You gain a +1 bonus to stealth and deception check. You can spend 1 rest die to gain advantage on a stealth check.
+    - name: Spool key use
+      rules: |
+        You know how to create a spool key if you have thieves' tools and at least 1 copper coin's worth of metal. You can create 1 per rest. A spool key lets anyone using it to attempt a thieves' tools check on a lock or similar mechanism, but using your bonuses at the time of creation + 3 for the check.
+    - name: Swift on your feet
+      rules: |
+        Increase your base movement speed by 5 feet and increase your dodge movement distance to 5 feet.
       bonuses:
         speed: 5
-    - rules: |
-        * Takes one to know one - Gain a +2 bonus to social checks with and to detect other rogues, or hidden/skulking creatures.
-    - rules: |
-        * The devils advocate - Gain a +3 bonus to social checks made to defend, justify, or encourage crime or questionable decisions (Subject to GM.) or to feign innocence in such situations. Gain a +1 bonus to saves vs the abilities and spells originating from infernal, fiendish, and demonic creatures.
-    - rules: |
-        * Two weapon combat - Gain the two weapon fighting feat. If you already have it, gain a +1 bonus to block checks and AC while wielding two weapons.
-    - rules: |-
-        * Venom alchemy - You can spend a rest die during a short rest to create 1d4 vials of venom, which can be applied to weapons and ammunition, dealing an extra 1d8 poison damage. You can apply venom and poison to a weapon as a bonus action. If you have the remains of a venomous or noxious creature, you can also prepare 1d4 vials of deadly toxin, which deals 1d8 poison and 1d8 acid damage. You can enhance one poison or poison damage dealing consumable once per rest, increasing its damage by 1 dice size category. A consumable can only be enhanced in this way twice.
-  - heading: 1st Archetype
-    body: |-
+    - name: Takes one to know one
+      rules: |
+        Gain a +2 bonus to social checks with and to detect other rogues, or hidden/skulking creatures.
+    - name: The devils advocate
+      rules: |
+        Gain a +3 bonus to social checks made to defend, justify, or encourage crime or questionable decisions (Subject to GM.) or to feign innocence in such situations. Gain a +1 bonus to saves vs the abilities and spells originating from infernal, fiendish, and demonic creatures.
+    - name: Two weapon combat
+      rules: |
+        Gain the two weapon fighting feat. If you already have it, gain a +1 bonus to block checks and AC while wielding two weapons.
+    - name: Venom alchemy
+      rules: |-
+        You can spend a rest die during a short rest to create 1d4 vials of venom, which can be applied to weapons and ammunition, dealing an extra 1d8 poison damage. You can apply venom and poison to a weapon as a bonus action. If you have the remains of a venomous or noxious creature, you can also prepare 1d4 vials of deadly toxin, which deals 1d8 poison and 1d8 acid damage. You can enhance one poison or poison damage dealing consumable once per rest, increasing its damage by 1 dice size category. A consumable can only be enhanced in this way twice.
+  - name: 1st Archetype
+    rules: |-
       At 4th level, choose your first rogue archetype:
 
       * Assassin
       * Thief
       * Scoundrel
       * Shadow
-  - heading: 2nd Archetype
-    body: |-
+  - name: 2nd Archetype
+    rules: |-
       At 7th level, choose your second rogue archetype:
 
       * Brigand
       * Hexer
-  - heading: 3rd Archetype
-    body: At 10th level, choose your third archetype
+  - name: 3rd Archetype
+    rules: At 10th level, choose your third archetype
   class_mechanics:
     multiclassTraining:
       armor: light armor

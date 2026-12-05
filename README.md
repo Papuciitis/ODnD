@@ -1,6 +1,6 @@
-# Varis DnD compendium and character sheet
+# ODnD compendium and character sheet
 
-A rules reference and editable character sheet for the Varis DnD table. One YAML catalog builds both a hosted website that loads rules by section and portable pages that work directly from disk.
+A rules reference and editable character sheet for [ODnD (OpenDND)](https://github.com/Papuciitis/ODnD). One YAML catalog builds both a hosted website that loads rules by section and portable pages that work directly from disk.
 
 Start with [Authoring tabletop content](docs/content-authoring.md). Keep readable rules and straightforward stat fields together in their owning YAML. Spells use `summon_links` to creature definitions in monster-family files. The build generates browser indexes and character metadata.
 
@@ -192,6 +192,6 @@ Add the specific source files you changed with `git add`, commit them with `git 
 
 ## GitHub Pages
 
-The phone addresses are [the character sheet on GitHub Pages](https://papuciitis.github.io/Varis-DND-thing/character.html) and the [compendium alongside it](https://papuciitis.github.io/Varis-DND-thing/). Pages updates after changes reach `main` and its deployment succeeds. Publishing a feature branch alone does not update the hosted page.
+The phone addresses are [the character sheet on GitHub Pages](https://papuciitis.github.io/ODnD/character.html) and the [compendium alongside it](https://papuciitis.github.io/ODnD/). Pages updates after changes reach `main` and its deployment succeeds. Publishing a feature branch alone does not update the hosted page.
 
 Select **GitHub Actions** under the repository's Pages settings. The workflow installs Python 3.12 and Node 24, runs the Python checks, builds the site, and runs the JavaScript checks against that build. A successful run uploads a downloadable **vara-dnd-site** artifact containing the root pages, generated data and assets, and optional standalone copies. Extract the whole artifact and open `character.html` or `index.html` for direct disk use. Alternatively, the two pages in `offline/` can be used on their own. Keep the root pages, `assets/`, and `data/` together for either direct disk use or HTTP hosting. Pages deployment is limited to `main`; pull requests are validated without deployment.

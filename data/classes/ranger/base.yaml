@@ -10,8 +10,8 @@ entries:
   draft_note: Prep and Ability score improvement both begin at level 2. The draft lists a proficiency bonus of 8 at level
     9, between bonuses of 4 at level 8 and 5 at level 10. The level 9 value needs confirmation.
   sections:
-  - heading: Class progression
-    body:
+  - name: Class progression
+    rules:
       columns:
       - Level
       - Proficiency bonus
@@ -53,8 +53,8 @@ entries:
       - - '12'
         - '5'
         - '-'
-  - heading: Health and proficiencies
-    body: |-
+  - name: Health and proficiencies
+    rules: |-
       Hit dice: 1d8
 
       Armor: Light armor, light shields
@@ -62,24 +62,24 @@ entries:
       Tools: Choose 1 from: Herbalism kit, Climber's kit, Cook's utensils, Leatherworker's tools, Cartographer's tools
       Saving throws: Dexterity, Wisdom
       Skills: Choose three from: Animal Handling, Athletics, Insight, Investigation, Medicine, Nature, Perception, Stealth, and Survival
-  - heading: Equipment
-    body: |-
+  - name: Equipment
+    rules: |-
       You start with the following equipment, in addition to the equipment granted by your background:
 
       * (a) Leather armor or (b) Padded armor and a light shield
       * (a) Two simple melee weapons or (b) Longbow and a quiver with 20 arrows
       * (a) two daggers or (b) a simple one-handed weapon.
       * (a) a dungeoneer’s pack or (b) an explorer’s pack
-  - heading: Sense danger
-    body: At 1st level, you can act in the surprise round.
-  - heading: Focus
-    body: |-
+  - name: Sense danger
+    rules: At 1st level, you can act in the surprise round.
+  - name: Focus
+    rules: |-
       At 1st level, you can spend 1 rest die as a free action to gain 1d4 rounds of focus. While under the effects of focus you gain the following effects:
 
       * Attack rolls have a +1d4 bonus to hit.
       * Your dexterity and wisdom checks have advantage.
-  - heading: Ability score improvement
-    body: |-
+  - name: Ability score improvement
+    rules: |-
       When you reach 2nd level, and again at 5th, 8th, and 11th level, increase one ability score by 2, or two ability scores by 1. Alternatively, gain a feat.
 
       Also, whenever you would gain an ability score increase, also gain one of the following:
@@ -90,8 +90,8 @@ entries:
       * Gain proficiency with heavy shields.
       * Gain a +1 bonus to a save of your choice.
       * Gain a +1 bonus to a skill of your choice.
-  - heading: Prep
-    body: |-
+  - name: Prep
+    rules: |-
       At 2nd level, during a short rest you can spend 1 rest die to use one of the following abilities:
 
       * Ready arms — With appropriate supplies approved by the GM, choose from the following options 1d3 times.
@@ -101,19 +101,23 @@ entries:
       * Ranger alchemy - if you have access to adequate materials and either a set of alchemist’s tools, herbalists tools, or brewers tools (same reasoning as the "prepare ammunition" option.) you gain 1d3 alchemy points (AP), which can be used to make one of the following:
         * Healing elixir(2AP) - Can be consumed to heal 1d10 + wisdom bonus points of health and when administered to a dying creature, it heals 1 failed death save.
         * Venom extraction(1 AP) - Extract a venomous or poisonous substance from an item in your possession into a flask, allowing you to apply it as an action to a weapon, lasting for 1d4 attacks, or to apply it to 1d4 pieces of ammunition. The extracted flask deals 1d3 to 1d12 poison (or acid) damage based on the potency of its source, but may also apply additional conditions based on what kind of toxin is being extracted (Subject to GM.)
-  - heading: Ranger training
+  - name: Ranger training
     intro: |+
       At 3rd level, choose 3 upgrades from the list below:
 
     options:
-    - rules: |
-        * Beast lore - You gain a +3 bonus to all checks made to detect, identify, track, train, and communicate with beasts and animals.
-    - rules: |
-        * Enhanced focus - The duration of your focus is increased by 1 turn. Can be taken twice.
-    - rules: |
-        * Folklore knowledge - Gain proficiency with history. When using prep for an intelligence or wisdom skill, make a DC 18 wisdom check. On a success, the prep rest dice are refunded.
-    - rules: |
-        * Keen will - Gain a +1 bonus to wisdom saves. Gain proficiency with insight. If already proficient, gain expertise. If already expert, Increase your maximum rest dice by 1.
+    - name: Beast lore
+      rules: |
+        You gain a +3 bonus to all checks made to detect, identify, track, train, and communicate with beasts and animals.
+    - name: Enhanced focus
+      rules: |
+        The duration of your focus is increased by 1 turn. Can be taken twice.
+    - name: Folklore knowledge
+      rules: |
+        Gain proficiency with history. When using prep for an intelligence or wisdom skill, make a DC 18 wisdom check. On a success, the prep rest dice are refunded.
+    - name: Keen will
+      rules: |
+        Gain a +1 bonus to wisdom saves. Gain proficiency with insight. If already proficient, gain expertise. If already expert, Increase your maximum rest dice by 1.
       bonuses:
         saveBonuses:
           wis: 1
@@ -124,46 +128,59 @@ entries:
           when:
             skill: Insight
             rank: 2
-    - rules: |
-        * Loadbearing - Ignore 1 bulk. This increases to 2 bulk at 7th ranger level.
-    - rules: |
-        * Monster lore - You gain a +3 bonus to all checks made to detect, identify, or inspect the lairs of beasts and monsters (Subject to GM.)
-    - rules: |
-        * Novice alchemy - you use ranger alchemy, you may also make the following:
+    - name: Loadbearing
+      rules: |
+        Ignore 1 bulk. This increases to 2 bulk at 7th ranger level.
+    - name: Monster lore
+      rules: |
+        You gain a +3 bonus to all checks made to detect, identify, or inspect the lairs of beasts and monsters (Subject to GM.)
+    - name: Novice alchemy
+      rules: |
+        you use ranger alchemy, you may also make the following:
           * Cats eye potion(1 AP) - Potion that grants darkvision at a range of 90 feet and a +1 bonus to dexterity saves for 3 hours.
           * Ranger bomb(1 AP) - A flammable potion that can be thrown at a target at a range of 30/60 ft, dealing 1d6 + your ranger level + your wisdom bonus fire damage to the target. It cannot be blocked.
           * Warding stone(2AP) - A tool that can be thrown. If it is exposed to a magical area or aura, it begins to shimmer and fizzle harmlessly until it slowly dissolves away. This process lasts an hour.
-    - rules: |
-        * Occult hunter - Learn an occult cantrip. You can use wisdom or dexterity as the casting modifier. The cantrip costs 1d3-1 health to cast (Same as having a 1d3 HP component cost) if it does not already have an associated HP cost.
-    - rules: |
-        * Quick hands - Gain the dual wielding feat if you do not have it, but do not gain the ability score increase from it. Swapping and drawing weapons can be done as a free action. Gain advantage on saves vs disarm abilities.
-    - rules: |
-        * Quick step - When moving, your first 5 feet of movement do not provoke attacks of opportunity.
-    - rules: |
-        * Sudden focus - If you roll a nat 1 on your focus duration die, you regain 1 rest die.
-    - rules: |
-        * Sure step - You can ignore 5 feet of difficult terrain up to as many times as your wisdom bonus per turn. Can be taken twice, and if done so, applies to the first 15 ft and increases movement speed by 5 ft.
-    - rules: |
-        * Tactical step - On a successful block attempt, you can spend a reaction to move 5 feet per dexterity bonus (min 1.) This movement does not provoke attacks of opportunity.
-    - rules: |
-        * Tactician - When you choose to plan during prep, you may plan up to as many skills as your intelligence bonus. The bonus to skills is increased to 1d6.
-    - rules: |
-        * Thinking fast - You have an extra reaction. Gain a +1 bonus to initiative.
-    - rules: |
-        * Warding signs - Learn a mystic or oath cantrip. Use wisdom or dexterity as the casting modifier.
-    - rules: |-
-        * Weapon maintenance - When using prep to ready arms, the ammunition amount is increased to 2d4 and the weapon bonus damage is increased by 1. When applying toxins from extracted venom or poison from ranger alchemy, the amount of ammunition and the number of attacks that it applies to are increased by 2.
-  - heading: 1st ranger archetype
-    body: |-
+    - name: Occult hunter
+      rules: |
+        Learn an occult cantrip. You can use wisdom or dexterity as the casting modifier. The cantrip costs 1d3-1 health to cast (Same as having a 1d3 HP component cost) if it does not already have an associated HP cost.
+    - name: Quick hands
+      rules: |
+        Gain the dual wielding feat if you do not have it, but do not gain the ability score increase from it. Swapping and drawing weapons can be done as a free action. Gain advantage on saves vs disarm abilities.
+    - name: Quick step
+      rules: |
+        When moving, your first 5 feet of movement do not provoke attacks of opportunity.
+    - name: Sudden focus
+      rules: |
+        If you roll a nat 1 on your focus duration die, you regain 1 rest die.
+    - name: Sure step
+      rules: |
+        You can ignore 5 feet of difficult terrain up to as many times as your wisdom bonus per turn. Can be taken twice, and if done so, applies to the first 15 ft and increases movement speed by 5 ft.
+    - name: Tactical step
+      rules: |
+        On a successful block attempt, you can spend a reaction to move 5 feet per dexterity bonus (min 1.) This movement does not provoke attacks of opportunity.
+    - name: Tactician
+      rules: |
+        When you choose to plan during prep, you may plan up to as many skills as your intelligence bonus. The bonus to skills is increased to 1d6.
+    - name: Thinking fast
+      rules: |
+        You have an extra reaction. Gain a +1 bonus to initiative.
+    - name: Warding signs
+      rules: |
+        Learn a mystic or oath cantrip. Use wisdom or dexterity as the casting modifier.
+    - name: Weapon maintenance
+      rules: |-
+        When using prep to ready arms, the ammunition amount is increased to 2d4 and the weapon bonus damage is increased by 1. When applying toxins from extracted venom or poison from ranger alchemy, the amount of ammunition and the number of attacks that it applies to are increased by 2.
+  - name: 1st ranger archetype
+    rules: |-
       At 4th level, choose your 1st ranger archetype:
 
       * Huntsman
       * Wanderer
       * Bounty hunter
-  - heading: 2nd ranger archetype
-    body: At 7th level, choose your 2nd ranger archetype
-  - heading: 3rd ranger archetype
-    body: At 10th level, choose your 3rd ranger archetype
+  - name: 2nd ranger archetype
+    rules: At 7th level, choose your 2nd ranger archetype
+  - name: 3rd ranger archetype
+    rules: At 10th level, choose your 3rd ranger archetype
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields

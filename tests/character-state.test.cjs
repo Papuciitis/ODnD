@@ -100,9 +100,9 @@ test('backup rules fingerprint falls back to the envelope while character value 
 for (const [label, input, message] of [
   ['non-text input', {}, /JSON character file/],
   ['malformed JSON', '{', /not valid JSON/],
-  ['null', 'null', /not a Varis/],
-  ['wrong format', '{"format":"other","version":1,"character":{"name":"A"}}', /not a Varis/],
-  ['missing format', '{"version":1,"character":{"name":"A"}}', /not a Varis/],
+  ['null', 'null', /not an ODnD/],
+  ['wrong format', '{"format":"other","version":1,"character":{"name":"A"}}', /not an ODnD/],
+  ['missing format', '{"version":1,"character":{"name":"A"}}', /not an ODnD/],
   ...[undefined, 0, -1, 1.5, '1'].map(version => [
     'invalid version ' + JSON.stringify(version),
     JSON.stringify({...envelope({name: 'A'}), version}),

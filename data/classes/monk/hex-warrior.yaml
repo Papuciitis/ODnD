@@ -5,12 +5,12 @@ entries:
   group: Monk archetypes
   minimum_level: 4
   sections:
-  - heading: Hex warrior I
-    body: At 5th monk level, learn 1 minor and 1 major hex. Upgrade 1 of them once.
-  - heading: Extra feat
-    body: At 5th monk level, learn an extra feat.
-  - heading: Hex warrior II
-    body: At 6th monk level, learn 2 minor or 1 major hex. Also learn a greater hex. Upgrade one hex you know by 1.
+  - name: Hex warrior I
+    rules: At 5th monk level, learn 1 minor and 1 major hex. Upgrade 1 of them once.
+  - name: Extra feat
+    rules: At 5th monk level, learn an extra feat.
+  - name: Hex warrior II
+    rules: At 6th monk level, learn 2 minor or 1 major hex. Also learn a greater hex. Upgrade one hex you know by 1.
     automation:
       choices:
       - key: spell-upgrade-target
@@ -21,8 +21,8 @@ entries:
       grants:
       - from: spell-upgrade-target
         count: 1
-  - heading: Hex secrets
-    body: |-
+  - name: Hex secrets
+    rules: |-
       At 6th monk level, gain 2 upgrades:
 
       * Your hexes that apply to an attack can instead apply to all flurry attacks.

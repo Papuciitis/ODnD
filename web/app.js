@@ -206,7 +206,7 @@
   function heading(name) {
     const h = el("h1", "", name);
     h.id = "entry-title";
-    document.title = name + " · Varis DnD";
+    document.title = name + " · ODnD";
     return h;
   }
   function geomancyNotice() {

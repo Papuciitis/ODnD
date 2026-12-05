@@ -41,6 +41,9 @@ def normalize(section, entry):
         return
     where = f"{entry['source']}: {entry['name']}"
     details = entry['details'] = _independent(entry['details'], where)
+    if section == 'classes':
+        from class_named_source import prepare as prepare_names
+        prepare_names(details, where)
     items(details.get('automation_rules', []), where + '.automation_rules')
     items(details.get('choice_layouts', []), where + '.choice_layouts')
     pending = []
@@ -73,12 +76,39 @@ def normalize(section, entry):
                 continue
             target = {'group': label}
             group_where = location + ' / ' + str(label)
+            if isinstance(values, dict) and set(values) == {'entries'}:
+                restored = {}
+                for value in items(values['entries'], group_where + '.entries'):
+                    keys(value, {'name', 'rules', 'automation', 'bonuses'}, group_where)
+                    if 'rules' not in value:
+                        raise ValueError(f'{group_where}: a named option needs rules')
+                    name = text(value.get('name'), group_where + '.name')
+                    if name in restored:
+                        raise ValueError(f'{group_where}: duplicate option name {name}')
+                    restored[name] = option({key: item for key, item in value.items() if key != 'name'},
+                                            {**target, 'option': name}, group_where + ' / ' + name, declarations)
+                body[label] = restored
+                continue
             if isinstance(values, list):
                 for index, value in enumerate(values):
                     if not isinstance(value, dict):
                         continue
                     item_where = group_where + f'[{index + 1}]'
-                    if {'rules', 'automation', 'bonuses'} & value.keys():
+                    if 'name' in value:
+                        keys(value, {'name', 'rules', 'automation', 'bonuses', 'format'}, item_where)
+                        if 'rules' not in value:
+                            raise ValueError(f'{item_where}: a named option needs rules')
+                        name = text(value.get('name'), item_where + '.name')
+                        original = option({key: item for key, item in value.items() if key not in {'name', 'format'}},
+                                          {**target, 'option': name}, item_where + ' / ' + name, declarations)
+                        if 'format' in value:
+                            from character_rules import _option_name
+                            if value['format'] != 'text' or not isinstance(original, str) or _option_name(original) != name:
+                                raise ValueError(f'{item_where}: text format must retain its original printed option name')
+                            values[index] = original
+                        else:
+                            values[index] = {name: original}
+                    elif {'rules', 'automation', 'bonuses'} & value.keys():
                         values[index] = option(value, target, item_where, declarations, unnamed=True)
                     else:
                         for name, rules in value.items():

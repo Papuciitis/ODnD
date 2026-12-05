@@ -11,8 +11,8 @@ entries:
     arcane to be extendable to the material world, and as such most wizards rely on the use of rune magic in some form,
     typically personal spell books.
   sections:
-  - heading: Class progression
-    body:
+  - name: Class progression
+    rules:
       columns:
       - Level
       - Proficiency bonus
@@ -67,8 +67,8 @@ entries:
         - '5'
         - —
         - '2'
-  - heading: Health and proficiencies
-    body: |-
+  - name: Health and proficiencies
+    rules: |-
       Hit dice: 1d6
 
       Armor: none
@@ -76,14 +76,14 @@ entries:
       Tools:
       Saving throws: intelligence and wisdom
       Skills: 2 of arcana, history, religion, nature, mechanism, perception, insight, or medicine.
-  - heading: Equipment
-    body: |-
+  - name: Equipment
+    rules: |-
       You start with the following equipment, in addition to the equipment granted by your background:
 
       * (a) quarterstaff, or (b) a dagger
       * (a) a cartographer's pack, (b) a dungeoneer’s pack, or (c) an explorer’s pack
-  - heading: Spellcasting
-    body: |-
+  - name: Spellcasting
+    rules: |-
       At 1st level you gain the ability to cast arcane spells. You start with a spell book with 2 level 1 spells, and an additional number of level 1 spells equal to your intelligence bonus. During a long rest, you can prepare any combination of spells, up to the number of prepared spells specified in the class table.
 
       When leveling up, you can add 1 more arcane spell of any spell level you can cast to your spellbook.
@@ -93,8 +93,8 @@ entries:
       Your casting attribute is intelligence.
 
       The DC of your spells is equal to 8 + your proficiency + your intelligence modifier (min 0)
-  - heading: Spell slots by level
-    body:
+  - name: Spell slots by level
+    rules:
       columns:
       - Wizard level
       - Level 1
@@ -188,25 +188,25 @@ entries:
         - '3'
         - '3'
         - '2'
-  - heading: Cantrips
-    body: At 1st level you gain use of an arcane cantrip. At 7th level you learn an additional cantrip. You use intelligence
+  - name: Cantrips
+    rules: At 1st level you gain use of an arcane cantrip. At 7th level you learn an additional cantrip. You use intelligence
       as the casting attribute for these cantrips.
-  - heading: Arcane recovery
-    body: |-
+  - name: Arcane recovery
+    rules: |-
       At 1st level, whenever you take a short rest, you gain a number of arcane points equal to your intelligence modifier to spend to regain spell slots. You can spend any number of rest dice up to your intelligence modifier to gain that many arcane points. You can then regain spell slots or swap out prepared spells in exchange for arcane points.
 
       If regaining a spell slot, the cost is equal to the level of the spell slot. When swapping out a prepared spell, the cost is equal to half the spell slot level rounded down (min 1)
-  - heading: 1st Archetype
-    body: |-
+  - name: 1st Archetype
+    rules: |-
       At 1st level choose your first wizard archetype:
 
       * Scholar
       * Scribe
       * Court mage
-  - heading: Ability score improvement
-    body: At 3rd, 5th, 9th, and 11th level, increase one ability score by 2 or two ability scores by 1.
-  - heading: Specialization Archetype
-    body: At 7th level, choose a specialization archetype
+  - name: Ability score improvement
+    rules: At 3rd, 5th, 9th, and 11th level, increase one ability score by 2 or two ability scores by 1.
+  - name: Specialization Archetype
+    rules: At 7th level, choose a specialization archetype
   class_mechanics:
     multiclassTraining: {}
     casting:

@@ -1,0 +1,251 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/wizard-x
+- name: Wizard
+  group: Base class
+  description: A wizard is a practitioner of the arcane who, either through genius, madness, stubbornness, or sheer dedication,
+    has managed to understand and decipher the various arcane models, texts, diagrams, metaphors, and explanations of the
+    orders, schools, and mystics of the world to a sufficient degree. Unlike sorcerers and clerics, wizards neither bind
+    their magic to a higher oath, nor rely on another's gift. Rather, they have dedicated their lives and training to be
+    able to wield and interface with the arcane aspects of magic by their own will and hand alone. It is the nature of the
+    arcane to be extendable to the material world, and as such most wizards rely on the use of rune magic in some form,
+    typically personal spell books.
+  sections:
+  - heading: Class progression
+    body:
+      columns:
+      - Level
+      - Proficiency bonus
+      - Features
+      - Cantrips known
+      rows:
+      - - '1'
+        - '2'
+        - Spellcasting, 1st Archetype, Arcane recovery
+        - '1'
+      - - '2'
+        - '2'
+        - —
+        - '1'
+      - - '3'
+        - '2'
+        - Ability score improvement
+        - '1'
+      - - '4'
+        - '3'
+        - —
+        - '1'
+      - - '5'
+        - '3'
+        - Ability score improvement
+        - '1'
+      - - '6'
+        - '3'
+        - —
+        - '1'
+      - - '7'
+        - '4'
+        - Specialization Archetype
+        - '2'
+      - - '8'
+        - '4'
+        - —
+        - '2'
+      - - '9'
+        - '4'
+        - Ability score improvement
+        - '2'
+      - - '10'
+        - '5'
+        - —
+        - '2'
+      - - '11'
+        - '5'
+        - Ability score improvement
+        - '2'
+      - - '12'
+        - '5'
+        - —
+        - '2'
+  - heading: Health and proficiencies
+    body: |-
+      Hit dice: 1d6
+
+      Armor: none
+      Weapons: light crossbow, dagger, quarterstaff
+      Tools:
+      Saving throws: intelligence and wisdom
+      Skills: 2 of arcana, history, religion, nature, mechanism, perception, insight, or medicine.
+  - heading: Equipment
+    body: |-
+      You start with the following equipment, in addition to the equipment granted by your background:
+
+      * (a) quarterstaff, or (b) a dagger
+      * (a) a cartographer's pack, (b) a dungeoneer’s pack, or (c) an explorer’s pack
+  - heading: Spellcasting
+    body: |-
+      At 1st level you gain the ability to cast arcane spells. You start with a spell book with 2 level 1 spells, and an additional number of level 1 spells equal to your intelligence bonus. During a long rest, you can prepare any combination of spells, up to the number of prepared spells specified in the class table.
+
+      When leveling up, you can add 1 more arcane spell of any spell level you can cast to your spellbook.
+
+      You can copy over spells into your spellbook as written in the base rules.
+
+      Your casting attribute is intelligence.
+
+      The DC of your spells is equal to 8 + your proficiency + your intelligence modifier (min 0)
+  - heading: Spell slots by level
+    body:
+      columns:
+      - Wizard level
+      - Level 1
+      - Level 2
+      - Level 3
+      - Level 4
+      - Level 5
+      - Level 6
+      rows:
+      - - '1'
+        - '1'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - - '2'
+        - '2'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - - '3'
+        - '2'
+        - '1'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - - '4'
+        - '3'
+        - '2'
+        - '0'
+        - '0'
+        - '0'
+        - '0'
+      - - '5'
+        - '3'
+        - '2'
+        - '1'
+        - '0'
+        - '0'
+        - '0'
+      - - '6'
+        - '3'
+        - '3'
+        - '2'
+        - '0'
+        - '0'
+        - '0'
+      - - '7'
+        - '4'
+        - '3'
+        - '2'
+        - '1'
+        - '0'
+        - '0'
+      - - '8'
+        - '4'
+        - '3'
+        - '3'
+        - '2'
+        - '0'
+        - '0'
+      - - '9'
+        - '4'
+        - '4'
+        - '3'
+        - '2'
+        - '1'
+        - '0'
+      - - '10'
+        - '4'
+        - '4'
+        - '3'
+        - '3'
+        - '2'
+        - '0'
+      - - '11'
+        - '5'
+        - '4'
+        - '4'
+        - '3'
+        - '2'
+        - '1'
+      - - '12'
+        - '5'
+        - '4'
+        - '4'
+        - '3'
+        - '3'
+        - '2'
+  - heading: Cantrips
+    body: At 1st level you gain use of an arcane cantrip. At 7th level you learn an additional cantrip. You use intelligence
+      as the casting attribute for these cantrips.
+  - heading: Arcane recovery
+    body: |-
+      At 1st level, whenever you take a short rest, you gain a number of arcane points equal to your intelligence modifier to spend to regain spell slots. You can spend any number of rest dice up to your intelligence modifier to gain that many arcane points. You can then regain spell slots or swap out prepared spells in exchange for arcane points.
+
+      If regaining a spell slot, the cost is equal to the level of the spell slot. When swapping out a prepared spell, the cost is equal to half the spell slot level rounded down (min 1)
+  - heading: 1st Archetype
+    body: |-
+      At 1st level choose your first wizard archetype:
+
+      * Scholar
+      * Scribe
+      * Court mage
+  - heading: Ability score improvement
+    body: At 3rd, 5th, 9th, and 11th level, increase one ability score by 2 or two ability scores by 1.
+  - heading: Specialization Archetype
+    body: At 7th level, choose a specialization archetype
+  class_mechanics:
+    multiclassTraining: {}
+    casting:
+      mode: leveled
+      tradition: arcane
+      sourceHeadings:
+      - Class progression
+      - Spell slots by level
+      - Spellcasting
+      - Cantrips
+      - Arcane recovery
+      warnings:
+      - The Wizard source references a prepared-spell count but supplies no prepared-count column.
+      - Other archetype pools, including arcane focus points and arcane essence dice, require separate tracking.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset
+        on long rest.
+      abilities:
+      - int
+      recovery:
+      - Arcane recovery
+      startingSpellbook:
+        base: 2
+        ability: int
+        spellLevel: 1
+        perAdditionalClassLevel: 1
+      slotsTable: Spell slots by level
+      progressionTable: Class progression
+      cantrips:
+        table: Class progression
+        column: Cantrips known
+      preparationRequired: true
+      saveAbilityMinimum: 0
+      modifiers:
+      - source:
+          entry:
+          - classes
+          - Wizard archetypes
+          - Court mage
+          feature: Extra spell slots
+          level: 3
+        resource: eachSlotLevel
+        amount: 1

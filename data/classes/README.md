@@ -2,7 +2,7 @@
 
 Each class folder has a `base.yaml` for the base class and a YAML file for each subclass. The shared [class overview](overview.yaml) sits above the class folders.
 
-Class and subclass rules keep supported bonus numbers and choices beside the ability that provides them. See [editing class abilities](../../docs/class-ability-authoring.md) for flat options, named options, whole features and advanced controls, and [editing Fighter skills](../../docs/fighter-skill-authoring.md) for prerequisite trees. All 90 old YAML files are backed up under `reference/classes/before-local-abilities-2026-12-05/`, outside published rules; the earlier Fighter backup remains available too.
+Class sections, features and choices start with `name`, with their rule text in `rules` and supported bonuses beside it. See [editing class abilities](../../docs/class-ability-authoring.md) for flat/grouped options, whole features and advanced controls, and [editing Fighter skills](../../docs/fighter-skill-authoring.md) for prerequisite trees. All 90 pre-conversion YAML files are backed up under `reference/classes/before-name-first-2026-12-05/`, outside published rules; earlier class and Fighter backups remain available too.
 
 For a new class, create a folder using a lowercase name with hyphens between words. Start `base.yaml` with `section: classes` and an `entries` list. Give the base entry the class name and `group: Base class`, then add its printed rules and progression. [Fighter base](fighter/base.yaml)
 

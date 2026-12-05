@@ -7,51 +7,81 @@ entries:
     Be they secluded experimenters in towers, court wizards, or self-made a hedge-mage, a scholar is a wizard who specializes
     in a particular aspect of magic.
   sections:
-  - heading: Arcane school
-    body: |-
+  - name: Arcane school
+    intro: |+
       At 1st wizard level, choose an arcane school of focus:
 
-      * Abjuration
-      * Conjuration
-      * Divination
-      * Enchantment
-      * Evocation
-      * Illusion
-      * Necromancy
-      * Transmutation
+    options:
+    - name: Abjuration
+      rules: |
+        Abjuration
+      format: text
+    - name: Conjuration
+      rules: |
+        Conjuration
+      format: text
+    - name: Divination
+      rules: |
+        Divination
+      format: text
+    - name: Enchantment
+      rules: |
+        Enchantment
+      format: text
+    - name: Evocation
+      rules: |
+        Evocation
+      format: text
+    - name: Illusion
+      rules: |
+        Illusion
+      format: text
+    - name: Necromancy
+      rules: |
+        Necromancy
+      format: text
+    - name: Transmutation
+      rules: |-
+        Transmutation
 
-      At 1st level, learn a cantrip of that school, and add an extra 1st level spell from this school to your list of spells known.
+        At 1st level, learn a cantrip of that school, and add an extra 1st level spell from this school to your list of spells known.
+      format: text
     choice_layout:
       groups:
       - label: Choose features
         count: 1
         bullets: true
-  - heading: Arcane school specialization
-    body: At 1st wizard level, you can cast a prepared spell of your chosen arcane school by spending a number of rest dice
+  - name: Arcane school specialization
+    rules: At 1st wizard level, you can cast a prepared spell of your chosen arcane school by spending a number of rest dice
       equal to the spells level, or the level at which you want to cast the spell.
-  - heading: Signature spell
-    body: At 1st level, choose a 1st level arcane spell of your chosen arcane school and permanently learn it. You do not
+  - name: Signature spell
+    rules: At 1st level, choose a 1st level arcane spell of your chosen arcane school and permanently learn it. You do not
       require a spell book to cast this spell, and it counts as always prepared, without counting as a prepared spell.
-  - heading: Essence dice
-    body: |-
+  - name: Essence dice
+    rules: |-
       Starting at 2nd wizard level, you gain a number of arcane essence dice equal to your intelligence bonus (min 1.)
 
       You can spend arcane essence dice interchangeably with rest dice when using rest dice consuming items, abilities, or spells whose effects are tagged with your chosen school of magic. All arcane essence dice are regained during a long rest.
-  - heading: Arcane scholar trait
+  - name: Arcane scholar trait
     intro: |+
       Starting at 3rd wizard level, choose 2 upgrades:
 
     options:
-    - rules: |
-        * Arcana focus - You gain expertise with arcana. Gain a +1 bonus to another intelligence based skill of your choice.
-    - rules: |
-        * Arcana manipulation - Your arcane essence dice maximum is increased by 1.
-    - rules: |
-        * Casting focus - You gain 1 extra recovery point at the start of each rest.
-    - rules: |
-        * Down-casting method - Choose a 2nd level arcane spell. Add it to your spell book if you do not have it already. You can down-cast it using a 1st level spell slot, but reducing damage, duration, and range by half.
-    - rules: |
-        * Expanded cantrips - Learn an extra arcane cantrip. Upgrade a cantrip of choice once.
+    - name: Arcana focus
+      rules: |
+        You gain expertise with arcana. Gain a +1 bonus to another intelligence based skill of your choice.
+    - name: Arcana manipulation
+      rules: |
+        Your arcane essence dice maximum is increased by 1.
+    - name: Casting focus
+      rules: |
+        You gain 1 extra recovery point at the start of each rest.
+    - name: Down-casting method
+      rules: |
+        Choose a 2nd level arcane spell. Add it to your spell book if you do not have it already. You can down-cast it using a 1st level spell slot, but reducing damage, duration, and range by half.
+    - name: Expanded cantrips
+      rules: |
+        Learn an extra arcane cantrip. Upgrade a cantrip of choice once.
       automation:
         choices:
         - key: spell-upgrade-target
@@ -62,12 +92,14 @@ entries:
         grants:
         - from: spell-upgrade-target
           count: 1
-    - rules: |
-        * Spell binders - You can create 1d4 spell-binders during a long rest. A spell binder can be added to a prepared spell (literally, added in the page, in the spell book) during a rest, allowing you to up-cast them by 1 when casting the prepared spell. When casting the spell, make a DC 15 arcana check to cast the spell 1 level higher. On a failure or natural 1, a spell-binder attached to the page is broken and used up.
-    - rules: |-
-        * Spell study expertise - The DC of copying spells into your spell books is reduced by 1. It is further reduced by 1 for spells of your chosen school. You gain a +1 bonus to arcana checks associated with your chosen school of magic.
-  - heading: Arcane school secret
-    body: |-
+    - name: Spell binders
+      rules: |
+        You can create 1d4 spell-binders during a long rest. A spell binder can be added to a prepared spell (literally, added in the page, in the spell book) during a rest, allowing you to up-cast them by 1 when casting the prepared spell. When casting the spell, make a DC 15 arcana check to cast the spell 1 level higher. On a failure or natural 1, a spell-binder attached to the page is broken and used up.
+    - name: Spell study expertise
+      rules: |-
+        The DC of copying spells into your spell books is reduced by 1. It is further reduced by 1 for spells of your chosen school. You gain a +1 bonus to arcana checks associated with your chosen school of magic.
+  - name: Arcane school secret
+    rules: |-
       Starting at 4th wizard level, choose an upgrade based on your chosen arcane school:
 
       * ( Abjuration )
@@ -117,19 +149,23 @@ entries:
         branchesFrom:
           feature: Arcane school
           group: Choose features
-  - heading: Arcana specialization
+  - name: Arcana specialization
     intro: |+
       At 5th wizard level, choose an ability:
 
     options:
-    - rules: |
-        * Further study - Gain an extra arcane scholar trait.
-    - rules: |
-        * More insights - Gain an extra arcane school secret.
-    - rules: |
-        * Signature casting - Also gain a signature spell at 2nd and 3rd spell level.
-    - rules: |
-        * Fundamentals mastery - Upgrade up to two cantrips you know once, if applicable.
+    - name: Further study
+      rules: |
+        Gain an extra arcane scholar trait.
+    - name: More insights
+      rules: |
+        Gain an extra arcane school secret.
+    - name: Signature casting
+      rules: |
+        Also gain a signature spell at 2nd and 3rd spell level.
+    - name: Fundamentals mastery
+      rules: |
+        Upgrade up to two cantrips you know once, if applicable.
       automation:
         choices:
         - key: spell-upgrade-target
@@ -142,14 +178,16 @@ entries:
         grants:
         - from: spell-upgrade-target
           count: 1
-    - rules: |
-        * Self-sustaining magic - Your enchantment spells persist after you die, if their duration is "until cast again" or "until dispelled". Your rest dice maximum is increased by 1. Gain 1 extra spell recovery point during a rest.
+    - name: Self-sustaining magic
+      rules: |
+        Your enchantment spells persist after you die, if their duration is "until cast again" or "until dispelled". Your rest dice maximum is increased by 1. Gain 1 extra spell recovery point during a rest.
       bonuses:
         restDice: 1
-    - rules: |-
-        * Protective runes - You gain a +1 bonus on checks made to decipher magical, cosmic, or eldritch runes. Your max block is increased by 1.
-  - heading: Master the subject
-    body: |-
+    - name: Protective runes
+      rules: |-
+        You gain a +1 bonus on checks made to decipher magical, cosmic, or eldritch runes. Your max block is increased by 1.
+  - name: Master the subject
+    rules: |-
       At 6th wizard level, gain an ability based on your chosen arcane school:
 
       * Abjuration - You gain a +1 bonus to all saves against spells and magical effects, and a +1 bonus to checks made to dispel or counterspell magic.

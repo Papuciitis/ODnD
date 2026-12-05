@@ -4,18 +4,31 @@ entries:
 - name: Smuggler
   group: Alchemist archetypes
   sections:
-  - heading: Smuggler traits
-    body: |-
+  - name: Smuggler traits
+    intro: |+
       At 5th alchemist level, choose one of the following abilities:
 
-      * Always a plan B - Increase movement speed by 10 ft and gain +1 bonus to dexterity.
-      * Attentive - Gain a +1d4 bonus to initiative checks. Gain +1 AP per rest.
-      * Dangerous - Gain proficiency with a martial weapon group of your choice. Gain an extra reaction.
-      * It's a people thing - Gain a +1 bonus to charisma and gain a +1 bonus to wisdom and charisma saves.
-      * Secrecy - Gain a +1 bonus to stealth, deception, and disguise checks. You can move unimpeded while sneaking.
-      * Substance abuse - You can drink 1 potion as a free action, once per round. You can snort a dose of powder to apply its primary effect and secondary effect for the powder's original duration + 2 turns.
-  - heading: Skilled
-    body: At 5th alchemist level, gain 2 extra upgrades from the alchemist methods list
+    options:
+    - name: Always a plan B
+      rules: |
+        Increase movement speed by 10 ft and gain +1 bonus to dexterity.
+    - name: Attentive
+      rules: |
+        Gain a +1d4 bonus to initiative checks. Gain +1 AP per rest.
+    - name: Dangerous
+      rules: |
+        Gain proficiency with a martial weapon group of your choice. Gain an extra reaction.
+    - name: It's a people thing
+      rules: |
+        Gain a +1 bonus to charisma and gain a +1 bonus to wisdom and charisma saves.
+    - name: Secrecy
+      rules: |
+        Gain a +1 bonus to stealth, deception, and disguise checks. You can move unimpeded while sneaking.
+    - name: Substance abuse
+      rules: |-
+        You can drink 1 potion as a free action, once per round. You can snort a dose of powder to apply its primary effect and secondary effect for the powder's original duration + 2 turns.
+  - name: Skilled
+    rules: At 5th alchemist level, gain 2 extra upgrades from the alchemist methods list
     automation:
       baseGrants:
       - target:
@@ -26,8 +39,8 @@ entries:
           feature: Alchemy methods
           group: Choose features
         count: 2
-  - heading: Special stash
-    body: |-
+  - name: Special stash
+    rules: |-
       At 5th alchemist level, you can procure a special stash during a long rest which contains 3d4+1 exotic materials. When creating alchemical items, you can spend 1 exotic material to do one of the following:
 
       * When creating an alchemical item, shift the damage type to a type of your choice.
@@ -37,8 +50,8 @@ entries:
       * Increase the area of an effect by 5 feet.
 
       You can swap out a special stash when in a populated area (subject to GM) in exchange for a number of AP equal to twice the exotic materials exchanged. This can cause your AP to exceed your AP maximum, in which case any AP not spent this rest beyond your maximum is lost.
-  - heading: Rare potions and powders
-    body: |-
+  - name: Rare potions and powders
+    rules: |-
       At 6th alchemist level, every long rest, you learn to make the following alchemical items:
 
       * Regeneration potion (4AP) - Can be administered to a creature that has died within the last 3 rounds, restoring them to life at 0 HP. Restores some lost limbs (Subject to GM) or 4d6 health if otherwise unmaimed.

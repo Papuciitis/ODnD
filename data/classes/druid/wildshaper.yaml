@@ -4,8 +4,8 @@ entries:
 - name: Wildshaper
   group: Druid archetypes
   sections:
-  - heading: Wildshape
-    body: |-
+  - name: Wildshape
+    rules: |-
       At 5th druid level, you gain the ability to transform into a bestial form, melding your form and belongings into an animal form and gaining new benefits and abilities from it. Once the size and type of your form is decided, it cannot be swapped for another.
 
       Transforming takes a full round action and requires spending 2 rest dice. A small creature can choose only small or medium forms, while a large creature can only choose large or medium forms. Afterwards you choose the form type. The details of the creature are up to you and the GM to negotiate, but should generally embody the creature you are going after.
@@ -17,8 +17,8 @@ entries:
       * Large: +4 to strength. HP: 5d12 + 6 * constitution bonus. -1 AC. Damage dice increased by 1 size category.
 
       A transformation can last up to 1 hour and can be prematurely exited by spending an action or move action. If you are reduced to 0 HP while transformed, you fall prone and are dispelled out of your transformation and must make a constitution save vs the damage taken, falling unconscious on a failure.
-  - heading: Felid
-    body: |-
+  - name: Felid
+    rules: |-
       Stat bonus: +2 to dexterity. +3 to acrobatics, perception, and stealth checks. +1 to dexterity saves.
 
       Mobility: +10 ft movement speed. +15 ft jump distance.
@@ -31,8 +31,8 @@ entries:
 
       * claws 1d8, agile, swift, apply Bleeding on an unblocked critical hit
       * bite 1d8, agile, leap, apply Prone on an unblocked critical hit, +1 critical range.
-  - heading: Canid
-    body: |-
+  - name: Canid
+    rules: |-
       Stat bonus: +1 to dexterity and strength. +2 bonus to insight, intimidation, athletics, and investigation checks. +2 to initiative checks.
 
       Mobility: +5 ft movement speed. +5 ft jump distance.
@@ -45,8 +45,8 @@ entries:
 
       * unarmed claws 1d6, agile, bleed on critical.
       * bite 1d8, agile, ram(+5 block DC per 5 ft traveled,) apply Bleeding on an unblocked critical hit, trip, hook, expose.
-  - heading: Avian
-    body: |-
+  - name: Avian
+    rules: |-
       Stat bonus: +3 to dexterity. +5 to perception checks and passive perception.
 
       Mobility: Flight equal to 20 ft + baseline movement speed, movement speed -10.
@@ -59,8 +59,8 @@ entries:
 
       * talons 1d4, agile, swift, wild swings, serrated edge (on an unblocked hit, roll a 1d4 chance die; a success applies Bleeding). Pending natural-weapon sequence for Wild Swings.
       * beak 1d6, agile, effort, crit multiplier +1 spike
-  - heading: Reptilian
-    body: |-
+  - name: Reptilian
+    rules: |-
       Stat bonus: +1 to strength and dexterity, +2 to constitution. +1 to stealth and intimidation checks. +1 to physical saves. +1 to AC.
 
       Mobility: +15 ft climb speed. +15 ft swim speed.
@@ -74,8 +74,8 @@ entries:
       * Talons 1d4, cleave, serrated edge (on an unblocked hit, roll a 1d6 chance die; a success applies Bleeding).
       * Bite 1d8, effort, rip, clutch. Pending natural-weapon sequences for Rip, Clutch.
       * Tail whip 1d3, push, trip, Swing (attack with block+ and crit range+), reach.
-  - heading: Rodent
-    body: |-
+  - name: Rodent
+    rules: |-
       Stat bonus: +1 to dexterity. +2 to stealth, survival, sleight of hand, and perception checks. +2 to grapple checks.
 
       Mobility: climb speed equal to move speed. +10 ft of burrow speed.
@@ -89,8 +89,8 @@ entries:
       * claw 1d4, agile, push, hook, duel-strike
       * bite 1d4, agile, effort, all-in, follow-up on crit
       * tail whip 1d2, nonlethal, swift, pummel (apply daze if not blocked.)
-  - heading: Serpent
-    body: |-
+  - name: Serpent
+    rules: |-
       Stat bonus: +2 to dexterity. +2 to disguise and stealth checks. +1 to AC. +3 to checks made to grapple or trip.
 
       Mobility: -5 ft movement speed.
@@ -104,8 +104,8 @@ entries:
       * bite 1d6, agile, effort, lunge, poisoned (DC 13 + constitution bonus). Pending natural-weapon sequence for Lunge.
       * tail whip 1d4, effort, crush, push, cleave, reap, redirect, disarm, trip, reach II. Pending natural-weapon sequences for Redirect, Crush.
       * Slithering grapple - You may attempt a single grapple check on all creatures whose tiles you occupy.
-  - heading: Amphibian
-    body: |-
+  - name: Amphibian
+    rules: |-
       Stat bonus: +2 to dexterity and constitution. +2 to nature, athletics, and insight checks. +3 to push maneuvers.
 
       Mobility: +30 ft swim speed. -10 ft movement speed. +30 ft jump distance. Wall-walking.
@@ -118,8 +118,8 @@ entries:
 
       * Bite 1d6, poisoned (DC 9 + con bonus,) lunge. Pending natural-weapon sequence for Lunge.
       * Slam 1d4, push, lunge, redirect, heft. Pending natural-weapon sequences for Lunge, Redirect, Heft.
-  - heading: Suid
-    body: |-
+  - name: Suid
+    rules: |-
       Stat bonus: +2 to strength and constitution.
 
       Mobility: +10 ft movement speed. +5 ft burrow speed.
@@ -132,8 +132,8 @@ entries:
 
       * Bite 1d6, effort, rip. Pending natural-weapon sequence for Rip.
       * Tusks 1d6, ram, +1d6 attack damage, Breach, apply Prone on an unblocked critical hit, push on critical.
-  - heading: Mustelid
-    body: |-
+  - name: Mustelid
+    rules: |-
       Stat bonus: +2 to dexterity. +3 to stealth and survival checks.
 
       Mobility: +5 ft movement speed. +15 ft swim speed. +15 ft climb speed.
@@ -146,8 +146,8 @@ entries:
 
       * Claws 1d4, agile, swift, wild swings. Pending natural-weapon sequence for Wild Swings.
       * Bite 1d6, agile, effort, serrated edge (on an unblocked hit, roll a 1d6 chance die; a success applies Bleeding), apply Bleeding on an unblocked critical hit, Rend (on a strike, apply Bleeding).
-  - heading: Ursid
-    body: |-
+  - name: Ursid
+    rules: |-
       Stat bonus: +2 to strength and +3 to constitution. +2 to constitution saves. +2 to attack block DC.
 
       Mobility: +5 ft climb speed. +5 ft movement speed.
@@ -160,8 +160,8 @@ entries:
 
       * claws 1d8, effort, crush, heft. Pending natural-weapon sequences for Heft, Crush.
       * bite 1d10, effort, rip, crit multiplier +1. Pending natural-weapon sequence for Rip.
-  - heading: Wildshape traits
-    body: At 5th druid level, you gain access to the wildshape traits. You gain an upgrade from it 5th level, 6th, 7th,
+  - name: Wildshape traits
+    rules: At 5th druid level, you gain access to the wildshape traits. You gain an upgrade from it 5th level, 6th, 7th,
       and 8th druid level. You also can choose an upgrade from the wildshape traits list instead of the standard list given
       under the druid ability score improvement list. This only applies whenever you get an ability score improvement(6th
       and 10th druid level.)
@@ -181,8 +181,8 @@ entries:
         - level: 8
           count: 4
         bonusAlternative: parentClass
-  - heading: 'Wildshape Trait list:'
-    body: |-
+  - name: 'Wildshape Trait list:'
+    rules: |-
       * Apex wildshaper - You may consume a small or larger natural creature's heart while transformed. This must be a beast, humanoid, or elemental creature you or your allies have hunted during the current transformation. When doing so, it resets the timer for how long you can remain transformed and restored 3d8 health to you. Can be taken an additional time to not only reset the duration but also increase it further by 2 hours.
       * Beast of many burdens - Requires not having avian, serpent, or mustelid form. You gain a +1 bonus to strength, both while transformed and when not. Your strength modifier is doubled when calculating carry, lift, and push capacity while transformed (modifier is doubled for athletics checks, if those are involved. Subject to GM.)
       * Bloody claws - Requires claw or talon attack. Increase claw damage dice by 1 size category, reduce serrated chance dice by 1 size category. +1 to claw attack block DC. Repeatable.
@@ -229,34 +229,38 @@ entries:
       * Tough hide - Gain a +1 bonus to AC, strength saves, and block checks while in your wildshape form. Upon entering the form, you gain 1 temporary block that lasts until you revert back to your original form.
       * Tough as nails - requires mustelid, ursine, or suid form. You can ignore the first time you are reduced to 0HP, returning back to 1d6 HP. If a critical strike would reduce you to 0 HP, you may instead choose to ignore the damage and instead take a failed death save.
       * Wildshape casting - You can cast spells that have no somatic components while transformed. If you are a rodent, mustelid, or ursine, you may also cast spells that have somatic components but requiring a concentration check before casting to succeed. The concentration check is negated if you have the opposable thumbs wildshape trait.
-  - heading: Wildshape traits II
-    body: At 6th druid level, choose an extra wildshape traits upgrade.
-  - heading: Dire form
-    body: |-
+  - name: Wildshape traits II
+    rules: At 6th druid level, choose an extra wildshape traits upgrade.
+  - name: Dire form
+    rules: |-
       At 7th druid level, your wildshape form gains the following permanent benefits:
 
       * Resistance to non-magical physical attacks. This is bypassed by silver weapons.
       * Can perform a crude human voice, though it sounds bestial.
-  - heading: Wildshape traits III
-    body: At 7th druid level, choose an extra wildshape traits upgrade.
-  - heading: Wildshape traits IV
-    body: At 8th druid level, choose an extra wildshape traits upgrade.
-  - heading: Beast pact
+  - name: Wildshape traits III
+    rules: At 7th druid level, choose an extra wildshape traits upgrade.
+  - name: Wildshape traits IV
+    rules: At 8th druid level, choose an extra wildshape traits upgrade.
+  - name: Beast pact
     intro: |+
       At 8th druid level, choose one pact from the list below:
 
     options:
-    - rules: |
-        * Pure form - Gain an extra wildshape traits upgrade and an extra feat.
+    - name: Pure form
+      rules: |
+        Gain an extra wildshape traits upgrade and an extra feat.
       automation:
         grantsFeat: 1
         baseGrants:
         - target:
             feature: Wildshape traits
             group: Wildshape traits
-    - rules: |
-        * Hybrid form - Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
-    - rules: |
-        * Elder form - Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
-    - rules: |-
-        * Elemental form - Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.
+    - name: Hybrid form
+      rules: |
+        Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
+    - name: Elder form
+      rules: |
+        Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
+    - name: Elemental form
+      rules: |-
+        Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.

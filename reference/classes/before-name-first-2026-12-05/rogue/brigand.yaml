@@ -1,0 +1,73 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/rogue-x/briggand
+- name: Brigand
+  group: Rogue archetypes
+  sections:
+  - heading: Wild criminality
+    body: At 7th rogue level, gain a +2 bonus to intimidation, sleight of hand, athletics, and stealth checks.
+    bonuses:
+      skillBonuses:
+        Intimidation: 2
+        Sleight of Hand: 2
+        Athletics: 2
+        Stealth: 2
+  - heading: Brigand traits
+    intro: |+
+      At 7th rogue level, choose two upgrades:
+
+    options:
+    - rules: |
+        * Clobbering time - All melee weapons you are proficient with have follow-up and double-strike.
+    - rules: |
+        * Cruel strikes - All weapons you wield gain +1 to their critical damage multiplier.
+    - rules: |
+        * Fascination with fire - All weapons you wield have a 1d6 ignite property, or have it increased by 1 dice category if possible. Fire damage tools, bombs, traps, and spells you cast have their damage increased by 1 dice size category.
+    - rules: |
+        * Good aim - You can spend 1 rest die to grant a ranged attack advantage. Ranged weapons you wield gain +20/+40 range. Gain a +1 bonus to perception and investigation checks.
+    - rules: |
+        * Hardened criminal - Gain 2 extra cunning (rogue 3) upgrades. Gain an extra feat.
+      automation:
+        grantsFeat: 1
+        baseGrants:
+        - target:
+            entry:
+            - classes
+            - Base class
+            - Rogue
+            feature: Cunning
+            group: Choose features
+          count: 2
+    - rules: |
+        * Intense brawl — You can use Wild Swings and Double-down with proficient melee weapons, following the weapon’s listed sequences. For a weapon without a listed version, the new maneuver sequence is pending.
+    - rules: |-
+        * Tough bastard - Max HP +10. +1 to strength and constitution saves. +1 to death saves.
+  - heading: Looter
+    body: At 8th rogue level, your bulk is reduced by 2 and gain a +1 bonus to investigation checks.
+    bonuses:
+      skillBonuses:
+        Investigation: 1
+  - heading: Nasty tactics
+    body: At 8th rogue level, all deafened, blinded, stunned, dazed, shocked, and shaken conditions you apply are extended
+      by 1 round. Fear and terror effects you apply last 1 round longer as well.
+  - heading: Brigand traits II
+    body: At 9th rogue level, you gain an extra brigand traits upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Brigand traits
+          level: 7
+          group: Choose features
+        count: 1
+  - heading: Notoriety
+    body: At 9th rogue level, you gain a -1 penalty to deception checks, but increase your wild criminality bonus by 1.
+    bonuses:
+      skillBonuses:
+        Deception: -1
+        Intimidation: 1
+        Sleight of Hand: 1
+        Athletics: 1
+        Stealth: 1
+  - heading: Outlaw
+    body: At 9th rogue level, you gain a +2 bonus to all ability scores while in a settlement or location where you are
+      wanted (there is a reward, order, decree, or blood feud against you by the residents or group in charge)

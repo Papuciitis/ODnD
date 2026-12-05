@@ -9,8 +9,8 @@ entries:
   draft_note: The progression table places the third archetype at level 10, while the feature text names level 9. The timing
     of this choice needs confirmation.
   sections:
-  - heading: Class progression
-    body:
+  - name: Class progression
+    rules:
       columns:
       - Level
       - Proficiency bonus
@@ -52,8 +52,8 @@ entries:
       - - '12'
         - '5'
         - '-'
-  - heading: Health and proficiencies
-    body: |-
+  - name: Health and proficiencies
+    rules: |-
       Hit dice: 1d6
 
       Armor: Light armor
@@ -61,8 +61,8 @@ entries:
       Tools: alchemist’s kit
       Saving throws: Constitution, Intelligence
       Skills: Choose 3 from Arcana, History, Investigation, Medicine, Nature, Sleight of hand
-  - heading: Equipment
-    body: |-
+  - name: Equipment
+    rules: |-
       You start with the following equipment, in addition to the equipment granted by your background:
 
       * (a) light crossbow and a quiver of 10 bolts, or (b) a sling and a pouch of 20 sling stones
@@ -70,15 +70,15 @@ entries:
       * (a) a dungeoneer’s pack, or (b) an explorer’s pack
       * Alchemist’s tools
       * Padded armor
-  - heading: Art of Alchemy
-    body: |-
+  - name: Art of Alchemy
+    rules: |-
       alchemy points
 
       At 1st level, gain access to Alchemy Points (AP), you gain a number of AP equal to your intelligence bonus + your proficiency bonus each rest, and can store up to as many as your total intelligence + your wisdom bonus (min 0.)
 
       art of alchemy consists of 3 types of alchemical secrets, the art of extraction, refinement, and creation. At 1st level, you know 1 art of each, and 2 arts of choice, and you learn 2 of choice more every level.
-  - heading: Alchemical extraction
-    body: |-
+  - name: Alchemical extraction
+    rules: |-
       At 1st alchemist level, you can spend 1 AP during a rest, or 1 rest die over a 1 hour process if outside a rest, to extract alchemical material from an adequate source.
 
       Extracting them requires access to an alchemists set or tools. Per 6 carried alchemical essences, a creature infers 1 bulk:
@@ -113,8 +113,8 @@ entries:
         * Fire resistance
         * range/area +10 ft
         * contact: Icy difficult terrain / chilled
-  - heading: Alchemical refinement
-    body: |-
+  - name: Alchemical refinement
+    rules: |-
       At 1st alchemist level, you can spend 1 AP during a rest or 1 rest die over a 1 hour process if outside rest, to modify an alchemical essence. A modified alchemical essence has its effects altered, and they carry over when it is used in alchemical creations.
 
       Essences become harder to refine per times they have been refined, becoming unusable past a point. Past a number of times equal to your proficiency bonus, you must make a DC 20 alchemist’s tools check, which increases by 5 per further increment. On a failed check, the involved essences fizzle, go bad, or apply one of their effects to the alchemist (Subject to GM.)
@@ -131,8 +131,8 @@ entries:
       * Fermentation - Modify a vital, necrotic, or spectral essence. The modified essence loses 1 effect but allows its use in two alchemical items before it is expended. It is otherwise a single essence item. An alchemical essence cannot be modified with this more than once.
       * Anti-formulation - Modify an alchemical essence, changing resistance to damage vulnerability.
       * Crystallization - modify an alchemical essence that has not yet been refined. Lock in one of its effects, it will always be applied, when applicable, with alchemical items created (in addition to the base chosen effects of the item)
-  - heading: Alchemical items
-    body: |-
+  - name: Alchemical items
+    rules: |-
       At 1st alchemists level, you can spend 1 AP during a rest or 1 rest die over a 1 hour process if outside rest, to create an alchemical item:
 
       * Bomb - Requires expending flammable essence. Can be thrown at a range of 30/60 as a thrown weapon, dealing 1d6 + your int bonus fire damage to creatures in a 5 ft radius. May emplace another essence, applying a hostile effect dice or exposure/effect from the second essence to creatures hit, or to the area affected, or alternatively, modifying the bomb with a property from the second essence (Subject to GM.) Creatures can make a dexterity save to halve the damage. Tile effects last 1 minute.
@@ -143,91 +143,141 @@ entries:
       * Alchemical weapon oil - Expend two alchemical essences, creating a flask of alchemical weapon oil. A flask has 1d3 uses, and when applied (as an action, baseline) will enhance the weapons next 1d4+1 attacks with a property or effect dice from one of the essences. If both essences consumed are of the same kind, two effects or effect dice can be chosen.
       * Elixir - Expend two alchemical essences, creating an elixir which can be consumed to grant one property to the consumer for 1 minute, treating the consumer as the alchemical item being modified (Subject to GM. This may result in taking the effect dice damage of the alchemical essence.)
       * Phials - Expend an alchemical essence, creating 1d3 + int bonus (min 0.) phials of the essence, which can be emptied to cover a tile with a contact or damage effect of the essence, or it can be thrown as a 30/60 thrown weapon, dealing the essences damage dice effects, if any, which are reduced by 2 dice size categories.
-  - heading: Alchemy methods
-    body: |-
+  - name: Alchemy methods
+    intro: |+
       At 1st alchemical, gain access to the alchemical methods upgrade list below. Pick 2 upgrades at level 1.
 
-      * Alchemical bolt improvement - Requires knowing the alchemical bolt item recipe. When producing bolts, increase the dice used for determining the amount of bolts created by 1 size category. Can be taken an additional time to increase it by 1 extra dice, and to allow picking a different effect per bolt.
-      * Alchemical dust improvement - Requires alchemical dust recipe. Alchemical dusts that you create have their sprinkle range increased by 5 ft, 1 tile, and their effects instead last 1d3 rounds.
-      * Alchemic necromancy fundamentals - You can produce 1 potent necrotic essence if you have access to exotic undead, humanoid, dragon, eldritch, monstrosity, or beast remains. Items created from this essence may have one of the following:
-        * Choose one additional effect from the essence to grant to the item, so long as it is valid (Subject to GM.)
-        * If the item created would deal necrotic or poison damage, you may instead alter it to change the damage to necrotic (if poison) and increase it by 1 dice.
-        * If the item would heal, it instead grants arcane health.
-      * Auto-still modification - You may modify a set of alchemist’s tools by spending 2 AP during a test. This increases its bulk by 1 while carried, and may be used to create a free vital essence or volatile essence, and requires clear water and suitable plant material to function. It can be altered during a rest to instead permit using 1 AP to purify a barrel of water. If adequate exotic plant or fungal material is instead used, 4 necrotic essences can be produced during a long rest.
-      * Bombmaker - Requires knowing how to craft alchemical bomb items. Once per rest, you may produce an alchemical bomb item without paying the 1 AP cost, so long as you have the required materials. Can be taken twice to increase the number of bombs created when doing so to 3.
-      * Calculated angle - You can treat total cover as half cover so long as the targets top is not covered. Your ranged weapon attack range is increased by 10 ft per int modifier (min 1.)
-      * Educated approach - choose one skill that would otherwise use charisma or wisdom. You can use intelligence for this skill.
-      * Elixir infusion - Requires knowing the elixir item recipe. When producing an elixir, allows sacrificing a third essence to double one of the effects, so long as the essence is of the same type as the one from which the effect is taken. Can be taken an additional time to allow creating an extra elixir of the same kind when doing so.
-      * Experience with explosions - Gain a +2 bonus to saves vs AOE effects and explosion effects.
-      * Extra recipe - learn 3 extra alchemy recipes (essence, refinement, or item in any combination)
-      * Liquid preparation - Requires flask, potion, or phial recipe. When creating a reactive flask, potion, or phials, you may do one of the following to all the items created, up to 4 times per long rest:
-        * Increase any associated DCs by 2.
-        * Increase number of items created by 1.
-        * Increase the duration of an associated effect by 1 (round/minute/hour.)
-        * Increase the number of tiles covered by 1d3+1.
-      * Mule - Reduce bulk by 1. Gain a +1 bonus to deception and stealth checks.
-      * Protective gear - You gain proficiency with medium armor and light shields. If already proficient with medium armor, reduce all poison and acid damage taken by 1. If already proficient with light shields, gain heavy shield proficiency.
-      * Rapid craft - You can spend 1 rest die and 1 AP as a full round action to create an alchemical item worth 1 AP. You can repeat this again on the next round without the rest dice cost.
-      * Scavenging - Gain 2 extra alchemy points every rest.
-      * Secret Alchemical Refining recipes - Learn 1 new refining recipe from the list below. Can be taken more than once:
-        * Herbalization - If you have access to a herbalists kit and sufficient plant material, enhance the healing, temporary HP, or arcane HP granted by the essence. If the essence is used to create a potion that bestows resistance to damage, double the duration of the potion.
-        * Polarization - Modify essence, removing condition effects, but doubling other non-dice effects. Cannot be applied more than once.
-        * Coagulation - Modify an essence that is either flammable or has an oily effect. Sacrifice 2 of its effects, increase others by 1 (size, duration, dice size category, range or stat bestowed, etc)
-        * Violent admixture - Modify an essence and sacrifice the other into it. Add a "3d6 fire damage" effect if sacrificed essence is volatile or necrotic, and "2d8 lightning damage" if the sacrificed essence is warping or etheric, and 1d8 acid damage if the sacrifice essence is caustic.
-        * Polymerize - Modify a flammable essence, or an essence with a light contact effect, removing it and granting it 1 of the following contact effects instead:
-          * Difficult terrain sticky / sticky ( -10 movement speed, +1 vs disarm effects, disarm or unequip is a full round action.)
-          * Difficult terrain flammable / flammable (when ignited, targets in tile or affected targets take 1d4 fire damage.)
-          * Difficult terrain oiled / covered in oil (DC 15 athletics or acrobatics check when moving more than 15 ft to not fall prone.)
-        * Invigorate - Modify an essence that has at least one of the listed effects, replacing it with the listed corresponding effect:
-          * Fire damage and cold damage -> healing of combined worth, reduced by 1 dice.
-          * Lightning damage -> clarity (+2 constitution and +2 wisdom.)
-          * Poison damage or necrotic damage -> temporary health of equivalent worth.
-          * fire damage, lightning damage, poison damage -> vigor (+2 strength and +2 dexterity.)
-          * temporary health, healing, and arcane health -> cunning (+2 intelligence and +2 charisma.)
-      * Secret Alchemical Item recipes - you know the gist:
-        * Alchemists torch - Expend 1 flammable essence, or an essence with fire damage dice effects. The torch can be ignited as a bonus action, at which point it remains lit for 2d4 + 1 rounds. While lit, it burns in a small 5 ft narrow cone out of the torch. Creatures exposed must make a dexterity save, taking 2d6 fire damage. The wielder can poke a melee creature with a torch, incurring disadvantage and dealing double damage, as though it were a critical strike, on a nat 1 on the save. The torch also absorbs one other property or effect from the essence, except for cold damage dice or beneficial effect.
-        * Reactive Salts - Expend 1 essence, creating a consumable powder which can be either consumed as an action, bestowing a lasting alchemical effect from the essence for a minute, or thrown/sprinkled in a 10 ft cone, applying an alchemical effect immediately to all creatures in the cone, though any lasting effects are reduced to 1d4 rounds Both applications can have differing effects from the expended essence. If a consumable effect would grant resistance or vulnerability to a damage type, it instead grants +2 to an attribute depending on damage type (str - fire, dex - lightning, necrotic - con, acid - int, poison - wis, healing - cha)
-        * Lode-stone - Expend 1 alchemical essence that either has a lightning or fire dice effect, and create a small stone that can either be crushed in hand or on a solid surface within 15 ft, or fired by a launched weapon. It applies one effect of the essence in a 15 ft radius immediately, but it cannot deal damage.
-        * Protective face-mask - Requires adequate leather resources and access to leatherworkers tools. Create a mask which has a special compartment which can be filled with an alchemical essence and turned on and off by the wearer as a bonus action, granting the wearer up to 3d4 rounds (rolled when equipped) of a chosen benefit (when applied) of the essence to the wearer.
-        * Burn coil - Expend 1 alchemical essence that is flammable or has fire damage dice effects, and one coil component from your alchemy kit. A burn coil can be applied to a fire weapon as a full round action, and lasts 1 minute when ignited. The ignite effect of the weapon is increased by 1, and one hostile essence effect is applied to unblocked creatures hit. If the additional effect is a damage effect, its damage dice are reduced by 1 dice size category. Cannot apply cold damage, fire resistance, or stun on hit. If the stun property is chosen, it is instead applied on a crit with the weapon.
-      * Specialization - Pick one alchemy creation recipe you know. Every rest, you have 1 extra AP which can be spent to create the chosen recipe.
+    options:
+    - name: Alchemical bolt improvement
+      rules: |
+        Requires knowing the alchemical bolt item recipe. When producing bolts, increase the dice used for determining the amount of bolts created by 1 size category. Can be taken an additional time to increase it by 1 extra dice, and to allow picking a different effect per bolt.
+    - name: Alchemical dust improvement
+      rules: |
+        Requires alchemical dust recipe. Alchemical dusts that you create have their sprinkle range increased by 5 ft, 1 tile, and their effects instead last 1d3 rounds.
+    - name: Alchemic necromancy fundamentals
+      rules: |
+        You can produce 1 potent necrotic essence if you have access to exotic undead, humanoid, dragon, eldritch, monstrosity, or beast remains. Items created from this essence may have one of the following:
+          * Choose one additional effect from the essence to grant to the item, so long as it is valid (Subject to GM.)
+          * If the item created would deal necrotic or poison damage, you may instead alter it to change the damage to necrotic (if poison) and increase it by 1 dice.
+          * If the item would heal, it instead grants arcane health.
+    - name: Auto-still modification
+      rules: |
+        You may modify a set of alchemist’s tools by spending 2 AP during a test. This increases its bulk by 1 while carried, and may be used to create a free vital essence or volatile essence, and requires clear water and suitable plant material to function. It can be altered during a rest to instead permit using 1 AP to purify a barrel of water. If adequate exotic plant or fungal material is instead used, 4 necrotic essences can be produced during a long rest.
+    - name: Bombmaker
+      rules: |
+        Requires knowing how to craft alchemical bomb items. Once per rest, you may produce an alchemical bomb item without paying the 1 AP cost, so long as you have the required materials. Can be taken twice to increase the number of bombs created when doing so to 3.
+    - name: Calculated angle
+      rules: |
+        You can treat total cover as half cover so long as the targets top is not covered. Your ranged weapon attack range is increased by 10 ft per int modifier (min 1.)
+    - name: Educated approach
+      rules: |
+        choose one skill that would otherwise use charisma or wisdom. You can use intelligence for this skill.
+    - name: Elixir infusion
+      rules: |
+        Requires knowing the elixir item recipe. When producing an elixir, allows sacrificing a third essence to double one of the effects, so long as the essence is of the same type as the one from which the effect is taken. Can be taken an additional time to allow creating an extra elixir of the same kind when doing so.
+    - name: Experience with explosions
+      rules: |
+        Gain a +2 bonus to saves vs AOE effects and explosion effects.
+    - name: Extra recipe
+      rules: |
+        learn 3 extra alchemy recipes (essence, refinement, or item in any combination)
+    - name: Liquid preparation
+      rules: |
+        Requires flask, potion, or phial recipe. When creating a reactive flask, potion, or phials, you may do one of the following to all the items created, up to 4 times per long rest:
+          * Increase any associated DCs by 2.
+          * Increase number of items created by 1.
+          * Increase the duration of an associated effect by 1 (round/minute/hour.)
+          * Increase the number of tiles covered by 1d3+1.
+    - name: Mule
+      rules: |
+        Reduce bulk by 1. Gain a +1 bonus to deception and stealth checks.
+    - name: Protective gear
+      rules: |
+        You gain proficiency with medium armor and light shields. If already proficient with medium armor, reduce all poison and acid damage taken by 1. If already proficient with light shields, gain heavy shield proficiency.
+    - name: Rapid craft
+      rules: |
+        You can spend 1 rest die and 1 AP as a full round action to create an alchemical item worth 1 AP. You can repeat this again on the next round without the rest dice cost.
+    - name: Scavenging
+      rules: |
+        Gain 2 extra alchemy points every rest.
+    - name: Secret Alchemical Refining recipes
+      rules: |
+        Learn 1 new refining recipe from the list below. Can be taken more than once:
+          * Herbalization - If you have access to a herbalists kit and sufficient plant material, enhance the healing, temporary HP, or arcane HP granted by the essence. If the essence is used to create a potion that bestows resistance to damage, double the duration of the potion.
+          * Polarization - Modify essence, removing condition effects, but doubling other non-dice effects. Cannot be applied more than once.
+          * Coagulation - Modify an essence that is either flammable or has an oily effect. Sacrifice 2 of its effects, increase others by 1 (size, duration, dice size category, range or stat bestowed, etc)
+          * Violent admixture - Modify an essence and sacrifice the other into it. Add a "3d6 fire damage" effect if sacrificed essence is volatile or necrotic, and "2d8 lightning damage" if the sacrificed essence is warping or etheric, and 1d8 acid damage if the sacrifice essence is caustic.
+          * Polymerize - Modify a flammable essence, or an essence with a light contact effect, removing it and granting it 1 of the following contact effects instead:
+            * Difficult terrain sticky / sticky ( -10 movement speed, +1 vs disarm effects, disarm or unequip is a full round action.)
+            * Difficult terrain flammable / flammable (when ignited, targets in tile or affected targets take 1d4 fire damage.)
+            * Difficult terrain oiled / covered in oil (DC 15 athletics or acrobatics check when moving more than 15 ft to not fall prone.)
+          * Invigorate - Modify an essence that has at least one of the listed effects, replacing it with the listed corresponding effect:
+            * Fire damage and cold damage -> healing of combined worth, reduced by 1 dice.
+            * Lightning damage -> clarity (+2 constitution and +2 wisdom.)
+            * Poison damage or necrotic damage -> temporary health of equivalent worth.
+            * fire damage, lightning damage, poison damage -> vigor (+2 strength and +2 dexterity.)
+            * temporary health, healing, and arcane health -> cunning (+2 intelligence and +2 charisma.)
+    - name: Secret Alchemical Item recipes
+      rules: |
+        you know the gist:
+          * Alchemists torch - Expend 1 flammable essence, or an essence with fire damage dice effects. The torch can be ignited as a bonus action, at which point it remains lit for 2d4 + 1 rounds. While lit, it burns in a small 5 ft narrow cone out of the torch. Creatures exposed must make a dexterity save, taking 2d6 fire damage. The wielder can poke a melee creature with a torch, incurring disadvantage and dealing double damage, as though it were a critical strike, on a nat 1 on the save. The torch also absorbs one other property or effect from the essence, except for cold damage dice or beneficial effect.
+          * Reactive Salts - Expend 1 essence, creating a consumable powder which can be either consumed as an action, bestowing a lasting alchemical effect from the essence for a minute, or thrown/sprinkled in a 10 ft cone, applying an alchemical effect immediately to all creatures in the cone, though any lasting effects are reduced to 1d4 rounds Both applications can have differing effects from the expended essence. If a consumable effect would grant resistance or vulnerability to a damage type, it instead grants +2 to an attribute depending on damage type (str - fire, dex - lightning, necrotic - con, acid - int, poison - wis, healing - cha)
+          * Lode-stone - Expend 1 alchemical essence that either has a lightning or fire dice effect, and create a small stone that can either be crushed in hand or on a solid surface within 15 ft, or fired by a launched weapon. It applies one effect of the essence in a 15 ft radius immediately, but it cannot deal damage.
+          * Protective face-mask - Requires adequate leather resources and access to leatherworkers tools. Create a mask which has a special compartment which can be filled with an alchemical essence and turned on and off by the wearer as a bonus action, granting the wearer up to 3d4 rounds (rolled when equipped) of a chosen benefit (when applied) of the essence to the wearer.
+          * Burn coil - Expend 1 alchemical essence that is flammable or has fire damage dice effects, and one coil component from your alchemy kit. A burn coil can be applied to a fire weapon as a full round action, and lasts 1 minute when ignited. The ignite effect of the weapon is increased by 1, and one hostile essence effect is applied to unblocked creatures hit. If the additional effect is a damage effect, its damage dice are reduced by 1 dice size category. Cannot apply cold damage, fire resistance, or stun on hit. If the stun property is chosen, it is instead applied on a crit with the weapon.
+    - name: Specialization
+      rules: |-
+        Pick one alchemy creation recipe you know. Every rest, you have 1 extra AP which can be spent to create the chosen recipe.
 
-      Whenever you gain a feat or ability score improvement, gain an extra upgrade.
-  - heading: Ability score improvement
-    body: |-
+        Whenever you gain a feat or ability score improvement, gain an extra upgrade.
+  - name: Ability score improvement
+    rules: |-
       At 2nd, 5th, 8th, and 11th level, gain a +2 bonus to an ability score, or gain a feat.
 
       Also whenever you would gain an ability score improvement, gain an extra Alchemy method upgrade.
-  - heading: Tool of choice
-    body: |-
+  - name: Tool of choice
+    intro: |+
       At 3rd alchemist level, choose one tool of choice:
 
-      * Launchers - You can modify a crossbow to give it the launcher property by spending 1 AP during a rest. Liquid alchemical weapons splash in a cone that is 5 ft smaller than their baseline, and bombs (items with "bomb" in their name) deal an extra dice of their base damage.
-      * Fire - All fire damage you deal is increased by 1. You can modify a polearm or melee piercing or bludgeoning weapon to grant it ignite 1d8, or increase a non-modified ignite weapons ignite dice by 1 size category by spending 1 AP during a rest. You can spend a bonus action to link a bomb with your modified weapon, allowing your next attack with it that lands to deal the bombs damage in addition to the attack. This adds your 2 to the DC of the attacks block check.
-      * Special ammunition - When creating a bomb, you can instead choose to create 1d3+1 pieces of ammunition, granting the bombs impact effect to the ammunition, but reducing all dice used in the bomb by 2 dice size categories (min 1d3.) Alternatively, you can choose to place the bomb or flask at the end of a bolt or arrow when creating it, thus creating a special piece of ammunition that triggers the bomb on impact in addition to the ammunitions baseline effect, but has a -2 penalty to hit. A bolt or arrow modified in this way cannot be modified again.
-      * Explosives - Requires knowing bomb recipe. When creating a bomb, its blast area radius is increased by 5 ft and have their damage increased by 1 dice.
-      * Flasks - Requires knowing flask recipe. Flasks apply both the damage effect, and a contact effect when thrown. You may make a thrown attack as a movement action by expending 1 AP, 1 rest die, or taking 1 damage to fatigue.
-      * Shovel - The base damage of shovels you wield is increased to 1d8. The base tool bonus from shovels is +3 while you wield them. You gain a +2 bonus to nature and investigation checks made in regards to matters of earth, dirt, and stone. Your AP maximum is increased by 1, and you gain 1 more AP every rest.
-  - heading: 1st archetype
-    body: |-
+    options:
+    - name: Launchers
+      rules: |
+        You can modify a crossbow to give it the launcher property by spending 1 AP during a rest. Liquid alchemical weapons splash in a cone that is 5 ft smaller than their baseline, and bombs (items with "bomb" in their name) deal an extra dice of their base damage.
+    - name: Fire
+      rules: |
+        All fire damage you deal is increased by 1. You can modify a polearm or melee piercing or bludgeoning weapon to grant it ignite 1d8, or increase a non-modified ignite weapons ignite dice by 1 size category by spending 1 AP during a rest. You can spend a bonus action to link a bomb with your modified weapon, allowing your next attack with it that lands to deal the bombs damage in addition to the attack. This adds your 2 to the DC of the attacks block check.
+    - name: Special ammunition
+      rules: |
+        When creating a bomb, you can instead choose to create 1d3+1 pieces of ammunition, granting the bombs impact effect to the ammunition, but reducing all dice used in the bomb by 2 dice size categories (min 1d3.) Alternatively, you can choose to place the bomb or flask at the end of a bolt or arrow when creating it, thus creating a special piece of ammunition that triggers the bomb on impact in addition to the ammunitions baseline effect, but has a -2 penalty to hit. A bolt or arrow modified in this way cannot be modified again.
+    - name: Explosives
+      rules: |
+        Requires knowing bomb recipe. When creating a bomb, its blast area radius is increased by 5 ft and have their damage increased by 1 dice.
+    - name: Flasks
+      rules: |
+        Requires knowing flask recipe. Flasks apply both the damage effect, and a contact effect when thrown. You may make a thrown attack as a movement action by expending 1 AP, 1 rest die, or taking 1 damage to fatigue.
+    - name: Shovel
+      rules: |-
+        The base damage of shovels you wield is increased to 1d8. The base tool bonus from shovels is +3 while you wield them. You gain a +2 bonus to nature and investigation checks made in regards to matters of earth, dirt, and stone. Your AP maximum is increased by 1, and you gain 1 more AP every rest.
+  - name: 1st archetype
+    rules: |-
       At 4th alchemist level, choose your 1st archetype:
 
       * Brewer
       * powder-keeper
       * Experimenter
       * Mycologist
-  - heading: 2nd archetype
-    body: |-
+  - name: 2nd archetype
+    rules: |-
       At 7th level, choose your 2nd archetype:
 
       * Engineer
       * Smuggler
-  - heading: Extra rest dice
-    body: At 6th level, your rest dice maximum is increased by 2.
+  - name: Extra rest dice
+    rules: At 6th level, your rest dice maximum is increased by 2.
     bonuses:
       restDice: 2
-  - heading: 3rd archetype
-    body: The progression table lists this choice at level 10. The draft feature text gives level 9 and supplies no choices.
+  - name: 3rd archetype
+    rules: The progression table lists this choice at level 10. The draft feature text gives level 9 and supplies no choices.
       Confirm the level and available archetypes before making this selection.
   class_mechanics:
     multiclassTraining:

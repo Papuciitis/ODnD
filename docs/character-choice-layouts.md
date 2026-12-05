@@ -1,6 +1,6 @@
 # Optional class-list layouts
 
-For a printed skill tree, add `view: skill-tree` beside its section's `heading` and `body`. Existing named, indented skill bullets and full rules in `body` remain supported. Fighter's Fighting skills uses an `intro` and nested `skills` list, with each rule, bonus and child skill together; see [editing Fighter skills](fighter-skill-authoring.md). Both forms generate the same connected columns and disclosures from the hierarchy used by the builder. No coordinates or second list are needed. Columns show prerequisite steps, not class levels; the view does not change builder choices or allowances. Flat printed lists use `intro` and `options`, preserving their original grouping; see [editing class abilities](class-ability-authoring.md).
+For a printed skill tree, add `view: skill-tree` beside its section's `name` and `rules`, or its `intro` and nested `skills`. Existing named, indented skill bullets and full rules in `body` remain supported. Fighter's Fighting skills uses an `intro` and nested `skills` list, with each rule, bonus and child skill together; see [editing Fighter skills](fighter-skill-authoring.md). Both forms generate the same connected columns and disclosures from the hierarchy used by the builder. No coordinates or second list are needed. Columns show prerequisite steps, not class levels; the view does not change builder choices or allowances. Flat printed lists use `intro` and `options`, preserving their original grouping; see [editing class abilities](class-ability-authoring.md).
 
 Keep the complete rule in its class or archetype YAML. Put `choice_layout:` beside the feature it describes when its printed list needs a small annotation for the character client. The build obtains the owner, feature and level from that location. You do not need a second record repeating its heading elsewhere in the entry.
 
@@ -8,11 +8,14 @@ Keep the complete rule in its class or archetype YAML. Put `choice_layout:` besi
 
 ```yaml
 sections:
-  - heading: Printed feature heading
-    body: |
+  - name: Printed feature heading
+    intro: |
       Choose two upgrades from this list.
-      * First option - Its full printed rule.
-      * Second option - Its full printed rule.
+    options:
+      - name: First option
+        rules: Its full printed rule.
+      - name: Second option
+        rules: Its full printed rule.
     choice_layout:
       groups:
         - label: Choose features
@@ -24,7 +27,7 @@ This is a format example, not a game rule. `bullets: true` accepts named bullets
 
 Put an option's `bonuses` or advanced `automation` beside its own `rules`, as described in [editing class abilities](class-ability-authoring.md). The build resolves it after applying the layout, including nested and automatic lists. The older feature-local `option_automation` map remains accepted when restoring a backup; current class options keep those declarations with their printed text.
 
-The layout normally applies to the feature where it is written. `allLevels: true` applies it to that heading's recurring grants. A source section may have `level: 6` beside `heading` and `body` when its feature level cannot be read from the printed wording. Mycologist uses that field without rewriting its malformed sentence.
+The layout normally applies to the feature where it is written. `allLevels: true` applies it to that heading's recurring grants. A source section may have `level: 6` beside `name` and `rules` when its feature level cannot be read from the printed wording. Mycologist uses that field without rewriting its malformed sentence.
 
 Inside an existing `lvl 1` block, the local layout and ordinary bonuses belong to that level. Mentioning a later improvement in the printed text does not grant the original bonus again. Use `allLevels` when the layout should intentionally apply across the heading's recurring grants.
 

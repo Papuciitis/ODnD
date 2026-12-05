@@ -4,44 +4,52 @@ entries:
 - name: Sensei
   group: Monk archetypes
   sections:
-  - heading: Heightened senses
-    body: At 7th monk level, your movement speed is increased by 5 ft and you gain a +1d3 bonus to perception and insight
+  - name: Heightened senses
+    rules: At 7th monk level, your movement speed is increased by 5 ft and you gain a +1d3 bonus to perception and insight
       checks.
     bonuses:
       speed: 5
-  - heading: Master of an art
+  - name: Master of an art
     intro: |+
       At 7th monk level choose one:
 
     options:
-    - rules: |
-        * Blademaster - You gain proficiency with all blades. When you use flurry, you can make an extra attack with any blade weapon you are wielding. You can make one free attack with a blade weapon once per round as a free action so long as you are wielding it. Your critical range for such weapons is increased by 1.
-    - rules: |
-        * Sage-teacher - You gain proficiency with all polearms. You can make one free attack with a polearm weapon once per round as a reaction, and this attack can be a maneuver instead. Extend the reach of your polearm weapon attacks by 1. Gain a +1 bonus to AC while wielding polearms. Each polearm enchantment has a unique +1 bonus added once, that can be anywhere in its effect (Subject to GM.) only while you wield them. Once chosen the effect cannot be changed and is unique per polearm.
-    - rules: |
-        * Dagger-whisperer - You can make a thrown weapon attack or a knife/dagger/light blade attack as a free action once per round. The range of your thrown attacks is doubled. When you attack while using flurry, if all your attacks were thrown weapon attacks, you can make an extra thrown weapon attack. Gain a +1 bonus to thrown weapon attacks.
-    - rules: |
-        * Unarmed teacher - You can make one melee attack, push, shove, or grapple check once per round as a free action. Your unarmed strike damage is increased by 1 dice size category. You gain a +2 bonus to insight, persuasion, and intimidation checks.
-    - rules: |
-        * Tonal master - If flurry is used before an attack is made, all the damage dealt is increased by 1 size category. If it is used after, then the next attack will deal an extra 1d10 force damage per previously landed attack. Gain a +3 bonus to performance checks.
-    - rules: |
-        * Dragon sage - You gain scales, gaining 1 block at the start of combat, learn draconic, your rest dice maximum is increased by 2, and you can spend 1 rest die as a free action once per round to do one of the following:
+    - name: Blademaster
+      rules: |
+        You gain proficiency with all blades. When you use flurry, you can make an extra attack with any blade weapon you are wielding. You can make one free attack with a blade weapon once per round as a free action so long as you are wielding it. Your critical range for such weapons is increased by 1.
+    - name: Sage-teacher
+      rules: |
+        You gain proficiency with all polearms. You can make one free attack with a polearm weapon once per round as a reaction, and this attack can be a maneuver instead. Extend the reach of your polearm weapon attacks by 1. Gain a +1 bonus to AC while wielding polearms. Each polearm enchantment has a unique +1 bonus added once, that can be anywhere in its effect (Subject to GM.) only while you wield them. Once chosen the effect cannot be changed and is unique per polearm.
+    - name: Dagger-whisperer
+      rules: |
+        You can make a thrown weapon attack or a knife/dagger/light blade attack as a free action once per round. The range of your thrown attacks is doubled. When you attack while using flurry, if all your attacks were thrown weapon attacks, you can make an extra thrown weapon attack. Gain a +1 bonus to thrown weapon attacks.
+    - name: Unarmed teacher
+      rules: |
+        You can make one melee attack, push, shove, or grapple check once per round as a free action. Your unarmed strike damage is increased by 1 dice size category. You gain a +2 bonus to insight, persuasion, and intimidation checks.
+    - name: Tonal master
+      rules: |
+        If flurry is used before an attack is made, all the damage dealt is increased by 1 size category. If it is used after, then the next attack will deal an extra 1d10 force damage per previously landed attack. Gain a +3 bonus to performance checks.
+    - name: Dragon sage
+      rules: |
+        You gain scales, gaining 1 block at the start of combat, learn draconic, your rest dice maximum is increased by 2, and you can spend 1 rest die as a free action once per round to do one of the following:
           * Breathe fire or ice in a 20 ft ray, dealing 3d8 + wisdom bonus + constitution bonus damage.
           * Alter a fire or ice damage dealing effect, increasing its damage dice by 1 size category.
           * Gain a +4 bonus to an intimidation check.
           * Gain a +4 bonus to an athletics check.
       bonuses:
         restDice: 2
-    - rules: |
-        * Leaping lord - You gain a jump distance of 40 ft, and every weapon or unarmed attack made after a jump gains momentum, dealing +1 damage and having +1 to block DC per 5 ft traveled. Attacks of opportunity against you have disadvantage. You can jump as a bonus action, in addition to being able to do so as a movement action.
-    - rules: |-
-        * Sanguine Sage - Your slashing weapons all apply bleed on a critical hit. Whenever you deal slashing damage, roll a 1d6<2 chance dice, applying bleed to the target on a success. Learn an occult cantrip. Whenever you inflict bleed, you heal 1 hp.
-  - heading: Extra rest dice
-    body: At 8th monk level, your rest dice maximum is increased by 1.
+    - name: Leaping lord
+      rules: |
+        You gain a jump distance of 40 ft, and every weapon or unarmed attack made after a jump gains momentum, dealing +1 damage and having +1 to block DC per 5 ft traveled. Attacks of opportunity against you have disadvantage. You can jump as a bonus action, in addition to being able to do so as a movement action.
+    - name: Sanguine Sage
+      rules: |-
+        Your slashing weapons all apply bleed on a critical hit. Whenever you deal slashing damage, roll a 1d6<2 chance dice, applying bleed to the target on a success. Learn an occult cantrip. Whenever you inflict bleed, you heal 1 hp.
+  - name: Extra rest dice
+    rules: At 8th monk level, your rest dice maximum is increased by 1.
     bonuses:
       restDice: 1
-  - heading: Master of 2 arts
-    body: At 9th monk level, choose another master of an art upgrade.
+  - name: Master of 2 arts
+    rules: At 9th monk level, choose another master of an art upgrade.
     automation:
       baseGrants:
       - target:
@@ -49,15 +57,22 @@ entries:
           level: 7
           group: Choose features
         count: 1
-  - heading: Master defence
-    body: |-
+  - name: Master defence
+    intro: |+
       At 10th monk level, choose one defensive speciality:
 
-      * Armored sensei - Flow now applies to light, medium, or heavy armor, whichever was last applicable. Flow grants an extra instance of block at the start of combat.
-      * Warded trick - Up to 3 times per rest, you can attempt to counter a spell targeting you or an ally within 5 ft as a reaction. Make a wisdom save vs the spells DC, negating it on a success, and countering it back at the caster on a critical success.
-      * Master duelist - Choose a favored versatile or two-handed weapon (specific weapon, subject to GM.) you gain +1 to AC while wielding it.
-  - heading: Perfected art
-    body: |-
+    options:
+    - name: Armored sensei
+      rules: |
+        Flow now applies to light, medium, or heavy armor, whichever was last applicable. Flow grants an extra instance of block at the start of combat.
+    - name: Warded trick
+      rules: |
+        Up to 3 times per rest, you can attempt to counter a spell targeting you or an ally within 5 ft as a reaction. Make a wisdom save vs the spells DC, negating it on a success, and countering it back at the caster on a critical success.
+    - name: Master duelist
+      rules: |-
+        Choose a favored versatile or two-handed weapon (specific weapon, subject to GM.) you gain +1 to AC while wielding it.
+  - name: Perfected art
+    rules: |-
       At 11th monk level, assemble a perfected art of your own invention. Once created, it cannot be changed. It costs 1 rest die and has a requirement which must be true or done in order to do the maneuver, a trigger which must be executable in order to perform the maneuver and determines the targets of the perfected card, an effect which determines the outcome for every target. You can only perform one perfected art per turn.
 
       Requirement:
@@ -83,8 +98,8 @@ entries:
       * Surge - Deal 1d8 damage per power (fire, lightning, or radiant) to targets, and if a target is slain, deal 2d8 damage to surrounding creatures.
       * Stormstrike - Make a weapon attack against every target, dealing 2d6 extra force damage, and increasing block DC by power, and stuns for 1 round on a critical strike. You may relocate to any point adjacent to any target at the end of the ability. Against a single target, make 1 attack per power. Can use flurry to add an extra attack.
       * Heart-bind - Targets must make a constitution save (DC 12 + proficiency + wis bonus,) becoming winded and heartbound on a failure, taking 2d8 force damage per power if they move more than 5 ft or if you choose to end the heart-bind as an action from any distance.
-  - heading: Perfected art II
-    body: |-
+  - name: Perfected art II
+    rules: |-
       At 12th monk level, also apply a signature to the Perfected Art, applying an extra effect:
 
       * Death-handed - If the effect slays a target, you may choose to blink next to it and force them to make a strength or dexterity save. On a failure, you are healed for 3d10 health and the targets corpse rapidly turns to dust and bones, and has a 1d4<2 chance to not be revivable, both as living or undead.

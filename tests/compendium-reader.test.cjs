@@ -15,6 +15,15 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
+test('compendium navigation keeps ODnD in the page title',async()=>{
+  const h=boot();await settle();
+  assert.equal(h.document.title,'Rules compendium · ODnD');
+  await h.route('#section=classes&entry=Fighter&group=Base+class');
+  assert.equal(h.document.title,'Fighter · ODnD');
+  await h.route('#section=classes');
+  assert.equal(h.document.title,'Classes · ODnD');
+});
+
 test('ordinary armor numbers remain visible together with its basic stats',async()=>{
   const h=boot({items:[entry('Local plate','Heavy armor',{'Base AC':18,bulk:9,block:2,slow:4,protection:3,properties:'physical reduction 2.'})]});
   await h.route('#section=items&entry=Local+plate&group=Heavy+armor');
@@ -1254,6 +1263,7 @@ test('editing a magic category refreshes browsing and search, persists through r
   assert.equal(exported.rarity,'Rare');assert.equal(exported.entries[0].reference,reference);assert.equal(exported.entries[0].original_5e,undefined);
   await h.route('#section=magic-items&category=wearables');
   h.reader.querySelectorAll('button').find(button=>button.textContent==='Export item edits').click();
+  assert.equal(h.downloads[1].name,'ODnD-magic-item-edits.json');
   const backup=JSON.parse(await h.downloads[1].blob.text());assert.equal(backup.kind,'vara.magic-items');assert.equal(backup.entries[0].entry.details.id,'crystal');
 });
 

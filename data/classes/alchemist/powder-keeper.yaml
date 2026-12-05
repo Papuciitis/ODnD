@@ -4,18 +4,18 @@ entries:
 - name: Powder-keeper
   group: Alchemist archetypes
   sections:
-  - heading: Bombmaking
-    body: At 4th alchemist level, learn the bomb alchemical item recipe. If you already know it, you may learn an additional
+  - name: Bombmaking
+    rules: At 4th alchemist level, learn the bomb alchemical item recipe. If you already know it, you may learn an additional
       alchemical recipe.
-  - heading: Blasting powder secrets
-    body: |-
+  - name: Blasting powder secrets
+    rules: |-
       At 4th alchemist level, you learn the closely guarded secrets of blasting powder creation, learning the following alchemical item recipe:
 
       Blasting powder - You can spend 1 AP to sacrifice 1 volatile essence, 1 vital essence, and 1 caustic essence to create 2d4 + 1 doses of blasting powder. It can be sacrificed whenever creating a bomb or explosive, granting it 1d6 extra fire damage, and if it has an area of effect size or blast range, it is increased by 5 ft.
 
       Spend one dose to place a 15 ft alchemical fire trail on the map.
-  - heading: Explosive alchemy
-    body: |-
+  - name: Explosive alchemy
+    rules: |-
       At 4th alchemist level, you gain access to blasting powder recipes, learning 1 recipe at 4th, 5th, and 6th level:
 
       * Cherry bombs - Requires expending 1 dose of blasting powder. Creates 1d4+1 cherry bombs. Can be thrown at a range of 25/50 as a thrown weapon, dealing 1d4 + int bonus fire damage to creatures in a 5 ft radius. Creatures can make a dexterity save to halve the damage.
@@ -28,31 +28,67 @@ entries:
       * Fire flasks - Requires expending 1 dose of blasting powder and 2 flammable essences. Create 1d3+1 fire flasks. They can be thrown as 30/60 ft thrown weapon, dealing 1d6 fire damage and igniting creatures hit, or the tile hit, for 1d6 rounds. This is separate from the Burning condition, dealing 1d4 + int bonus damage to ignited creatures and creatures entering or beginning their turn in an ignited tile. Creatures that block the attack are not set on fire, but the tile they are on is.
 
       You may learn a recipe from the Explosive Alchemy list when given the option to learn a regular alchemical recipe.
-  - heading: Powder alchemist traits
-    body: |-
+  - name: Powder alchemist traits
+    intro: |+
       At 5th alchemist level, learn 2 upgrades from the list below:
 
-      * Sulphur extraction — Expend a draconid fire sac, suitable igneous elemental remains, or 1 bulk of suitable arcane plant remains in place of essences when using your Blasting Powder feature. You must have a caustic essence, which is retained. Gain 1d4 extra doses.
-      * Explosives expertise - You do not suffer partial adverse effects when succeeding a save vs area of effect alchemical items or explosive/fiery spells. Whenever you roll while prone, you remove 2 instances of the Burning condition from yourself.
-      * Perfected powder mixture - Your alchemical items whose creation includes blasting powder have their damage increased by 1 dice size. Increase the range of your alchemical fire trail from 15 ft to 30 ft per dose.
-      * Arms manufacture - So long as you have the blasting powder necessary, while in a civilized area, you can produce 5AP worth of alchemical items during a long rest.
-      * Special admixture - You may modify up to 1d4+1 doses of blasting powder by spending 1 AP and sacrificing 1 essence, granting them an additional property from the essence, which is granted to items created from them. In case of multiple powders used, no more than 1 such powder effect can be granted.
-      * Perfected angle - You can spend 1 rest die or take 1d2-1 damage to fatigue to make a thrown attack which ignores 1/4 and 2/4 cover. The range of your ranged and thrown weapon attacks is increased by 10/20 ft.
-      * Specialist gear - You can spend 2 rest dice and 3 AP during a rest to modify a set of armor in your possession, sacrificing an essence and a padded or layered coat (light armor.) The modified armor grants the wearer a 1d4 damage reduction from damage effects in the sacrificed essence. Such armor requires mild maintenance by the alchemist, experiencing wear and losing the property after several long rests (Subject to GM.) Up to a maximum of 3 damage reduction effects can be granted.
-      * Duck for cover - You can move up to 10 ft as a bonus action, or as a free action if you have already moved. You become prone afterwards. You can do so once per your turn. Gain a +1 bonus to initiative.
-      * Fragmentation explosive creation - You can spend 1 AP when creating a bomb or an explosive alchemy item to modify it, granting it a +10 bonus to area and granting its area a 3d4 piercing damage splash upon contact, which can be halved on a successful dexterity save. If the item already has a Dexterity save for its area effect, combine both saves into one. This upgrade also expends one alchemy kit component.
-      * Whiteflame secrets - You can spend 1 AP to sacrifice a flammable or caustic essence when creating an item that can ignite. Creatures and areas set on fire by the item are now ignited an additional time(+1 on-fire conditions.)
-      * Spark-sigil -You can spend 1 blasting powder dose and 1 AP or 1 rest die to create a blasting sigil on a surface you can touch. So long as you have the same sigil either depicted on your hand, or on a glove or gauntlet, you can snap at the surface sigil as a bonus action, igniting it if it is within 200 ft.
-      * Produce munitions - When you spend 2 or more AP to create 2 of the same explosive alchemy items (or regular bombs or alchemical bolts) you may spend 1 extra AP to create an additional item without expending additional blasting powder or essences.
-      * Powder packing - You can spend an additional dose of blasting powder when creating an item, granting its effects an additional time.
-      * Powder-singe - You may spend 1 dose of blasting powder as an action to attempt to treat/singe a wound, either allowing an additional save vs an infection, disease, or poison localized to the wound, or removing 1 bleed condition. This deals 1d3 damage to the target.
-      * Weapons of alchemy - You may select 2 alchemical recipes that have a predetermined damage amount that they deal. You can improve those two recipes, increasing their damage dice by 1 size category. If they have associated DCs, grant them a +1 bonus.
+    options:
+    - name: Sulphur extraction
+      rules: |
+        Expend a draconid fire sac, suitable igneous elemental remains, or 1 bulk of suitable arcane plant remains in place of essences when using your Blasting Powder feature. You must have a caustic essence, which is retained. Gain 1d4 extra doses.
+    - name: Explosives expertise
+      rules: |
+        You do not suffer partial adverse effects when succeeding a save vs area of effect alchemical items or explosive/fiery spells. Whenever you roll while prone, you remove 2 instances of the Burning condition from yourself.
+    - name: Perfected powder mixture
+      rules: |
+        Your alchemical items whose creation includes blasting powder have their damage increased by 1 dice size. Increase the range of your alchemical fire trail from 15 ft to 30 ft per dose.
+    - name: Arms manufacture
+      rules: |
+        So long as you have the blasting powder necessary, while in a civilized area, you can produce 5AP worth of alchemical items during a long rest.
+    - name: Special admixture
+      rules: |
+        You may modify up to 1d4+1 doses of blasting powder by spending 1 AP and sacrificing 1 essence, granting them an additional property from the essence, which is granted to items created from them. In case of multiple powders used, no more than 1 such powder effect can be granted.
+    - name: Perfected angle
+      rules: |
+        You can spend 1 rest die or take 1d2-1 damage to fatigue to make a thrown attack which ignores 1/4 and 2/4 cover. The range of your ranged and thrown weapon attacks is increased by 10/20 ft.
+    - name: Specialist gear
+      rules: |
+        You can spend 2 rest dice and 3 AP during a rest to modify a set of armor in your possession, sacrificing an essence and a padded or layered coat (light armor.) The modified armor grants the wearer a 1d4 damage reduction from damage effects in the sacrificed essence. Such armor requires mild maintenance by the alchemist, experiencing wear and losing the property after several long rests (Subject to GM.) Up to a maximum of 3 damage reduction effects can be granted.
+    - name: Duck for cover
+      rules: |
+        You can move up to 10 ft as a bonus action, or as a free action if you have already moved. You become prone afterwards. You can do so once per your turn. Gain a +1 bonus to initiative.
+    - name: Fragmentation explosive creation
+      rules: |
+        You can spend 1 AP when creating a bomb or an explosive alchemy item to modify it, granting it a +10 bonus to area and granting its area a 3d4 piercing damage splash upon contact, which can be halved on a successful dexterity save. If the item already has a Dexterity save for its area effect, combine both saves into one. This upgrade also expends one alchemy kit component.
+    - name: Whiteflame secrets
+      rules: |
+        You can spend 1 AP to sacrifice a flammable or caustic essence when creating an item that can ignite. Creatures and areas set on fire by the item are now ignited an additional time(+1 on-fire conditions.)
+        * Spark-sigil -You can spend 1 blasting powder dose and 1 AP or 1 rest die to create a blasting sigil on a surface you can touch. So long as you have the same sigil either depicted on your hand, or on a glove or gauntlet, you can snap at the surface sigil as a bonus action, igniting it if it is within 200 ft.
+    - name: Produce munitions
+      rules: |
+        When you spend 2 or more AP to create 2 of the same explosive alchemy items (or regular bombs or alchemical bolts) you may spend 1 extra AP to create an additional item without expending additional blasting powder or essences.
+    - name: Powder packing
+      rules: |
+        You can spend an additional dose of blasting powder when creating an item, granting its effects an additional time.
+    - name: Powder-singe
+      rules: |
+        You may spend 1 dose of blasting powder as an action to attempt to treat/singe a wound, either allowing an additional save vs an infection, disease, or poison localized to the wound, or removing 1 bleed condition. This deals 1d3 damage to the target.
+    - name: Weapons of alchemy
+      rules: |-
+        You may select 2 alchemical recipes that have a predetermined damage amount that they deal. You can improve those two recipes, increasing their damage dice by 1 size category. If they have associated DCs, grant them a +1 bonus.
 
-      Gain an additional upgrade at 6th Alchemist level.
-  - heading: Great powder secret
-    body: |-
+        Gain an additional upgrade at 6th Alchemist level.
+  - name: Great powder secret
+    intro: |+
       At 6th alchemist level, choose 1 special upgrade for blasting powder:
 
-      * Black power - The damage bonus of blasting powder is increased by 1 dice size category, the area bonus is increased by 10 ft. Spend 1 AP to apply the Blasting Powder bonus one additional time when crafting an alchemical item. Once per rest, you can create 6 alchemical bombs (basic alchemical item) so long as you can spend 1 dose of blasting powder and have access to 1 volatile or caustic essence, which itself is used as the bombs main essence but is not consumed if you succeed a DC 15 alchemist's tools check.
-      * Alchemists flame - Burning tile effects you create last twice as long, and when you apply the Burning condition to creatures with your alchemical items, you apply 1 extra on-fire condition (extra fire damage per round, as per on-fire rules.) The area of your alchemical item cone effects is increased by 10 ft, including breath attacks/effects you possess. You may apply your int bonus to fire damage dealing items you create, even if they originally did not have scaling.
-      * Explosion sigil - You may spend carve or inscribe a sigil on a gauntlet or on your palm. An explosion sigil may be invoked as an action while wearing it, allowing you to sacrifice either a spectral essence, a mana potion, or an essence with a lightning effect to trigger it. If successful, you can target a point within 60 ft, causing a surface area to explode, dealing 4d6 force damage and 4d6 fire damage to creatures within 15 ft of the point. Creatures hit can make a dexterity save to halve the damage. Deals double damage to buildings. The target can be further than 60 ft, but per 5 ft outside the range, the damage is reduced by 1d6 dice of the alchemists choosing.
+    options:
+    - name: Black power
+      rules: |
+        The damage bonus of blasting powder is increased by 1 dice size category, the area bonus is increased by 10 ft. Spend 1 AP to apply the Blasting Powder bonus one additional time when crafting an alchemical item. Once per rest, you can create 6 alchemical bombs (basic alchemical item) so long as you can spend 1 dose of blasting powder and have access to 1 volatile or caustic essence, which itself is used as the bombs main essence but is not consumed if you succeed a DC 15 alchemist's tools check.
+    - name: Alchemists flame
+      rules: |
+        Burning tile effects you create last twice as long, and when you apply the Burning condition to creatures with your alchemical items, you apply 1 extra on-fire condition (extra fire damage per round, as per on-fire rules.) The area of your alchemical item cone effects is increased by 10 ft, including breath attacks/effects you possess. You may apply your int bonus to fire damage dealing items you create, even if they originally did not have scaling.
+    - name: Explosion sigil
+      rules: |-
+        You may spend carve or inscribe a sigil on a gauntlet or on your palm. An explosion sigil may be invoked as an action while wearing it, allowing you to sacrifice either a spectral essence, a mana potion, or an essence with a lightning effect to trigger it. If successful, you can target a point within 60 ft, causing a surface area to explode, dealing 4d6 force damage and 4d6 fire damage to creatures within 15 ft of the point. Creatures hit can make a dexterity save to halve the damage. Deals double damage to buildings. The target can be further than 60 ft, but per 5 ft outside the range, the damage is reduced by 1d6 dice of the alchemists choosing.

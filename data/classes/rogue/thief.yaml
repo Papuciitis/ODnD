@@ -4,8 +4,8 @@ entries:
 - name: Thief
   group: Rogue archetypes
   sections:
-  - heading: Thief skills
-    body: |-
+  - name: Thief skills
+    rules: |-
       At 4th rogue level, choose two of the following skills and gain proficiency with them, or expertise if already proficient, or gain a permanent +1d3 bonus if already expert:
 
       * stealth
@@ -14,8 +14,8 @@ entries:
       * performance
       * persuasion
       * acrobatics
-  - heading: Knack
-    body: |-
+  - name: Knack
+    rules: |-
       At 4th rogue level, you gain a +1 bonus to all of the following checks:
 
       * checks made to open locks
@@ -24,14 +24,14 @@ entries:
       * checks made to find or identify secret compartments, traps, hidden doors, or hidden mechanisms.
       * checks made to set up traps.
       * checks made to identify traps and defenses.
-  - heading: Run for it
-    body: At 5th rogue level you can spend a rest die or take 1 damage to fatigue to make a move action without provoking
+  - name: Run for it
+    rules: At 5th rogue level you can spend a rest die or take 1 damage to fatigue to make a move action without provoking
       any reactions. This can only be done once per turn and not while restrained, snared, or immobilized
-  - heading: Light step
-    body: At 5th rogue level you gain advantage on all saves against traps and do not suffer any adverse effects in case
+  - name: Light step
+    rules: At 5th rogue level you gain advantage on all saves against traps and do not suffer any adverse effects in case
       of a successful save vs a trap or similar hazard, and you can move at full speed while sneaking or hiding.
-  - heading: Work experience
-    body: |-
+  - name: Work experience
+    rules: |-
       At 6th rogue level gain the following upgrades:
 
       * Creatures gain disadvantage on all saves against spells, traps, and effects that you cause, trigger, or place while hidden

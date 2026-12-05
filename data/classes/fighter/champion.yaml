@@ -4,8 +4,8 @@ entries:
 - name: Champion
   group: Fighter archetypes
   sections:
-  - heading: Skills of a champion
-    body: |-
+  - name: Skills of a champion
+    rules: |-
       At 10th fighter level, gain 7 fighting skill tree upgrades.
 
       Gain an extra fighting skill tree upgrade at 11th and 12th level.
@@ -26,15 +26,15 @@ entries:
           count: 8
         - level: 12
           count: 9
-  - heading: Critical skill
-    body: At 10th fighter level, the critical range of all your attacks is increased by 1.
-  - heading: Inner strength
-    body: At 11th fighter level, you gain +3 max rest dice, +12 to max HP, and +1 to all d20 rolls.
+  - name: Critical skill
+    rules: At 10th fighter level, the critical range of all your attacks is increased by 1.
+  - name: Inner strength
+    rules: At 11th fighter level, you gain +3 max rest dice, +12 to max HP, and +1 to all d20 rolls.
     bonuses:
       restDice: 3
       hpFlat: 12
-  - heading: Seize the day!
-    body: |-
+  - name: Seize the day!
+    rules: |-
       At 12th fighter level, you can spend a rest die at the start of your turn to gain advantage on all saves, death saves, block checks, attack rolls, and skill checks until the end of your turn.
 
       This has a cooldown chance of 1d4 > 3.

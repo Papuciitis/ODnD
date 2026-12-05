@@ -104,7 +104,7 @@
   }
   function importBackup(value) {
     if (!object(value) || value.kind !== "vara.magic-items" || value.version !== 1 || !Array.isArray(value.entries)) {
-      throw new Error("Choose a Varis magic item backup exported from this page.");
+      throw new Error("Choose an ODnD magic item backup exported from this page.");
     }
     const next = new Map(overrides), seen = new Set();
     for (const row of value.entries) {
@@ -226,7 +226,7 @@
     const status=node("p",storageError || "Item edits save in this browser. Export a backup to use them elsewhere.","state-message");
     status.setAttribute("role","status");
     const controls=node("div",undefined,"magic-actions");
-    controls.append(button("Export item edits",() => download("Varis-magic-item-edits.json",backup())));
+    controls.append(button("Export item edits",() => download("ODnD-magic-item-edits.json",backup())));
     const input=node("input");input.type="file";input.accept=".json,application/json";input.hidden=true;
     input.addEventListener("change",async () => {
       const file=input.files?.[0];if(!file)return;

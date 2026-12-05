@@ -290,7 +290,7 @@
     } catch {
       throw new Error("This file is not valid JSON. Choose a character sheet exported as JSON.");
     }
-    if (!envelope || envelope.format !== format) throw new Error("This file is not a Varis character sheet.");
+    if (!envelope || envelope.format !== format) throw new Error("This file is not an ODnD character sheet.");
     if (!Number.isInteger(envelope.version) || envelope.version < 1) throw new Error("The file has an invalid character sheet version.");
     if (envelope.version > version) throw new Error("This file uses a newer character sheet version (" + envelope.version + ").");
     const value = record(envelope.character, "Saved character");

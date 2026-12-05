@@ -4,29 +4,40 @@ entries:
 - name: Black priest
   group: Cleric archetypes
   sections:
-  - heading: Turn undead
-    body: |-
+  - name: Turn undead
+    rules: |-
       At 7th cleric level, you can spend 2 rest dice to compel undead or fiend creatures in a 20 ft cone as an action. Valid targets that are in the cone must make a wisdom save.
 
       The DC is equal to 8 + your proficiency bonus + your wisdom bonus.
 
       On a failure, targets are stunned for 1d4 rounds. On a critical failure, targets can be compelled to do as you say for 1d4 rounds.
-  - heading: Dark enlightenment
-    body: |-
+  - name: Dark enlightenment
+    intro: |+
       At 7th cleric level, choose one ability:
 
-      * Crypt priest - You gain perfect darkvision. You learn undercommon and infernal as languages that you can speak, read, and write. You gain a +3 bonus to checks made to perform rites, rituals, and to concentration checks. Gain resistance to poison damage, or if already resistant, gain immunity.
-      * Shadow priest - You may cause healing spells to deal necrotic damage to targets instead, and can allow spells that target allies to target opponents of your oath, as well as valid targets of your turn undead ability. You gain a +1 bonus to wisdom while in darkness or shadow.
-      * Death priest - Whenever an ally dies within range, you regain 1 rest die. You may spend 1 rest die to sanctify a recently deceased humanoid as a 10 minute ritual. After doing so, you regain 2 rest dice and the remains cannot be turned into undead or eldritch entities. Gain a +2 bonus to death saves.
-      * War prophet - You may spend 1 rest die when rolling initiative to force up to as many allies as your wisdom bonus - 3 (min 1) to reroll initiative. Turn undead can target warriors, mercenaries, and assassins (subject to GM.) in the service of opponents of your oath.
-      * Penitent priest - Your max HP is reduced by 3. You gain 100 ft of darkvision and echosight. Turn undead costs 1 less rest dice and allows you to apply either a stun or compulsion on just a failed save, and doubles the duration on a critical failure.
-  - heading: Accuse
-    body: |-
+    options:
+    - name: Crypt priest
+      rules: |
+        You gain perfect darkvision. You learn undercommon and infernal as languages that you can speak, read, and write. You gain a +3 bonus to checks made to perform rites, rituals, and to concentration checks. Gain resistance to poison damage, or if already resistant, gain immunity.
+    - name: Shadow priest
+      rules: |
+        You may cause healing spells to deal necrotic damage to targets instead, and can allow spells that target allies to target opponents of your oath, as well as valid targets of your turn undead ability. You gain a +1 bonus to wisdom while in darkness or shadow.
+    - name: Death priest
+      rules: |
+        Whenever an ally dies within range, you regain 1 rest die. You may spend 1 rest die to sanctify a recently deceased humanoid as a 10 minute ritual. After doing so, you regain 2 rest dice and the remains cannot be turned into undead or eldritch entities. Gain a +2 bonus to death saves.
+    - name: War prophet
+      rules: |
+        You may spend 1 rest die when rolling initiative to force up to as many allies as your wisdom bonus - 3 (min 1) to reroll initiative. Turn undead can target warriors, mercenaries, and assassins (subject to GM.) in the service of opponents of your oath.
+    - name: Penitent priest
+      rules: |-
+        Your max HP is reduced by 3. You gain 100 ft of darkvision and echosight. Turn undead costs 1 less rest dice and allows you to apply either a stun or compulsion on just a failed save, and doubles the duration on a critical failure.
+  - name: Accuse
+    rules: |-
       At 8th cleric level, you can you can spend a rest die to curse a target within 40 ft, forcing it to make a wisdom save. On a failure, it is cursed for 1 hour. Other creatures that attack it and are not its allies are healed for 1d6 health.
 
       The target must be either undead, an opponent of your oath (subject to GM,) or a fiend.
-  - heading: Knowledge of the spheres
-    body: |-
+  - name: Knowledge of the spheres
+    intro: |+
       At 9th cleric level, you learn secrets of powerful entities, concepts, and magic of a sphere of power of choice. Choose one sphere of choice, then choose an upgrade from within.
 
       Spheres of power:
@@ -60,30 +71,43 @@ entries:
 
       Undeath ( accuse and turn undead can target abomination type creatures. )
 
-      * Forbidden life teaching - Learn a spell of any class that creates undead or elemental creatures from remains. It must be level 4 or lower. You can cast it only on creatures that died while subject to your turn undead or accuse ability, but it costs 1 level less in terms of its spell slot use (a level 3 spell would require only 2 levels of a spell slot to be cast at 3rd. A level 1 spell requires no spell slots to cast on such targets.) Such undead gain advantage to saves made to compel or manipulate them and obey your commands perfectly (Subject to GM.)
-      * Knowledge of stillborn gods - You can spend rest dice as an action to deal 1d10 + your wisdom bonus necrotic damage per dice spent to a target within 30 ft, or 1d12 + your wisdom bonus necrotic damage if the target is within melee. You can alternatively use a whole spell slots, using slot levels in place of rest dice. You take 1d4 necrotic damage per dice of damage dealt. The target can make a constitution save to halve the damage, and so can you. The DC is 9 + your prof + your casting modifier bonus. The duration of turn undeads effect is increased by 1 unit category when targeting undead (round > minute > hour > day )
-      * Dark lotus invocation - You gain resistance to necrotic damage. If you are slain by necrotic damage, make an additional death save. On a success, gain a +2 bonus to mental stats and raise as undead. In such cases, so long as you do not break your oath, you can still count as mortal for the purposes of healing spells.
-      * Afterlife economics - When sanctifying (by any means necessary) the corpse of a dead creature that was not your opponent, you may spend 3 rest dice to create a ferryman coin. This can be done once per long rest. A ferryman coin is lost when you would die, allowing you to return to 1 HP within up to 1 hour.
-  - heading: Tonal throat singing
-    body: |-
+    options:
+    - name: Forbidden life teaching
+      rules: |
+        Learn a spell of any class that creates undead or elemental creatures from remains. It must be level 4 or lower. You can cast it only on creatures that died while subject to your turn undead or accuse ability, but it costs 1 level less in terms of its spell slot use (a level 3 spell would require only 2 levels of a spell slot to be cast at 3rd. A level 1 spell requires no spell slots to cast on such targets.) Such undead gain advantage to saves made to compel or manipulate them and obey your commands perfectly (Subject to GM.)
+    - name: Knowledge of stillborn gods
+      rules: |
+        You can spend rest dice as an action to deal 1d10 + your wisdom bonus necrotic damage per dice spent to a target within 30 ft, or 1d12 + your wisdom bonus necrotic damage if the target is within melee. You can alternatively use a whole spell slots, using slot levels in place of rest dice. You take 1d4 necrotic damage per dice of damage dealt. The target can make a constitution save to halve the damage, and so can you. The DC is 9 + your prof + your casting modifier bonus. The duration of turn undeads effect is increased by 1 unit category when targeting undead (round > minute > hour > day )
+    - name: Dark lotus invocation
+      rules: |
+        You gain resistance to necrotic damage. If you are slain by necrotic damage, make an additional death save. On a success, gain a +2 bonus to mental stats and raise as undead. In such cases, so long as you do not break your oath, you can still count as mortal for the purposes of healing spells.
+    - name: Afterlife economics
+      rules: |-
+        When sanctifying (by any means necessary) the corpse of a dead creature that was not your opponent, you may spend 3 rest dice to create a ferryman coin. This can be done once per long rest. A ferryman coin is lost when you would die, allowing you to return to 1 HP within up to 1 hour.
+  - name: Tonal throat singing
+    rules: |-
       At 10th cleric level gain a +5 bonus to performance checks made to perform deep or guttural ritual and religious chants. This is detectable from a distance. Entering a deep chant requires 2 + 1d4 turns of chanting even for masters of the art.
 
       If you cast spells while performing a deep chant, you can spend 1 rest die to increase their durations by 1 unit category, or to increase the number of targets by 1 if the spell originally only has 1 target.
-  - heading: Knowledge of the spheres II
-    body: At 10th cleric level, gain an extra upgrade from a learned sphere of power, or learn another sphere of power and
+  - name: Knowledge of the spheres II
+    rules: At 10th cleric level, gain an extra upgrade from a learned sphere of power, or learn another sphere of power and
       gain an upgrade from it.
-  - heading: Knowledge of the spheres III
-    body: At 11th cleric level, gain an extra upgrade from a learned sphere of power, or learn another sphere of power and
+  - name: Knowledge of the spheres III
+    rules: At 11th cleric level, gain an extra upgrade from a learned sphere of power, or learn another sphere of power and
       gain an upgrade from it.
-  - heading: Knowledge of the spheres IV
-    body: At 12th cleric level, gain an extra upgrade from a learned sphere of power, or learn another sphere of power and
+  - name: Knowledge of the spheres IV
+    rules: At 12th cleric level, gain an extra upgrade from a learned sphere of power, or learn another sphere of power and
       gain an upgrade from it.
-  - heading: Gaze into the abyss
-    body: |-
+  - name: Gaze into the abyss
+    intro: |+
       At 12th cleric level, you can force a creature to make a wisdom save as an action. The DC is 13 + your wisdom bonus + your proficiency bonus. On a failure, the target takes 10d10 psychic damage. If this would reduce the target to 0 HP, you may instead choose one of the following:
 
       * Destroy the targets remains and grant its soul disadvantage on any checks made to revive or return to life.
       * Force the target to morph into a creature of a type that turn undead can target. It is cursed to serve you and is always subject to your accuse ability.
       * Force the creature to explode, forcing creatures within 20 ft to take 3d10 force damage, allowing them to make a dexterity save (DC 8 + prof + wisdom bonus) to halve damage.
 
-      This can be done a number of times per rest equal to your wisdom bonus - 5 (min 1.)
+    options:
+    - name: This can be done a number of times per rest equal to your wisdom bonus
+      rules: |-
+        5 (min 1.)
+      format: heading

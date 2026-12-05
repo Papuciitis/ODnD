@@ -4,64 +4,97 @@ entries:
 - name: Stormblade
   group: Barbarian archetypes
   sections:
-  - heading: Storm aspect
-    body: |-
+  - name: Storm aspect
+    intro: |+
       At 9th barbarian level, you gain a storm aspect which can be invoked, having base damage and a special effect, and whose mastery also grants you additional permanent boon.
 
       Aspects:
 
-      * Fire aspect
-        * base damage - 1d10 fire
-        * special effect - on fire
-        * boon - You gain resistance to fire damage.
-      * Lightning aspect
-        * base damage - 1d8 lightning damage
-        * special effect - stunning for 1 round.
-        * boon - Other lightning damage you deal is increased by 1 dice size category.
-      * Thunder aspect
-        * base damage - Your invocation effects deal 1d6 sonic damage
-        * special effect - Deal an extra 2d6 sonic damage
-        * Boon - Your shout and breath attacks and abilities have their range increased by 10 ft, and their damage increased by 1 dice size category.
-      * Blizzard aspect
-        * base damage - 1d10 cold damage
-        * special effect - Targets take 1 damage to fatigue. If applied through a critically failed save, freezes solid for 1d3 rounds.
-        * boon - You gain resistance to cold damage. You ignore difficult terrain while under the effects of rage.
+    options:
+    - name: Fire aspect
+      rules: |
+        Fire aspect
+          * base damage - 1d10 fire
+          * special effect - on fire
+          * boon - You gain resistance to fire damage.
+      format: text
+    - name: Lightning aspect
+      rules: |
+        Lightning aspect
+          * base damage - 1d8 lightning damage
+          * special effect - stunning for 1 round.
+          * boon - Other lightning damage you deal is increased by 1 dice size category.
+      format: text
+    - name: Thunder aspect
+      rules: |
+        Thunder aspect
+          * base damage - Your invocation effects deal 1d6 sonic damage
+          * special effect - Deal an extra 2d6 sonic damage
+          * Boon - Your shout and breath attacks and abilities have their range increased by 10 ft, and their damage increased by 1 dice size category.
+      format: text
+    - name: Blizzard aspect
+      rules: |-
+        Blizzard aspect
+          * base damage - 1d10 cold damage
+          * special effect - Targets take 1 damage to fatigue. If applied through a critically failed save, freezes solid for 1d3 rounds.
+          * boon - You gain resistance to cold damage. You ignore difficult terrain while under the effects of rage.
+      format: text
     choice_layout:
       groups:
       - label: Choose features
         count: 1
         bullets: true
-  - heading: Storm aspect invocation
-    body: |-
+  - name: Storm aspect invocation
+    intro: |+
       At 9th barbarian level, learn 2 ways to invoke a storm aspect:
 
-      * Weapon invocation - Spend 1 rest die or 1 round of rage to raise a melee weapon and enchant it for 1 hour. For the duration, its attacks deal storm aspect base damage as extra damage.
-      * Breath invocation - If you have a breath attack, increase its range by 5 ft and cause it to deal storm aspect base damage as extra damage. If you do not, you can spend 1 rest die, battle dice, or 1 round of rage to breathe a 20 ft cone as a bonus action. It that deals 3x base damage on a failed dexterity save, and half on a success. On failure, applies special effect. This effect has a 1d4 < 2 cooldown dice after use.
-      * Shout invocation - As an action, shout a chant of storms in a 15 ft ray. The range is increased by 5 ft per constitution bonus (min 1.) Creatures hit take 3x base damage + your constitution bonus on a failed strength save and have the special effect applied to them.
-      * Sage gesture invocation - As a bonus action, deal base damage + your wisdom bonus at a target exposed tile within 20 ft. If a creature is present, it must make a constitution save to halve damage, also applying the special effect on a failure.
-      * Soulstorm invocation - You can spend 1 rest die during rage to invoke the effect in a 25 ft radius around yourself, dealing your storm aspects base damage + your constitution bonus to creatures that fail a dexterity save, and half on a success. Creatures that critically fail the save also have the special condition applied to them.
-      * War invocation - You can spend 1 round of rage or 1 battle die as a free action to immediately make a melee attack, either unarmed or with a melee weapon, dealing an additional 2x base damage as extra damage, adding battle dice to damage dealt if battle dice were spent, and applying the special condition on a critical hit. You can do so once per round.
+    options:
+    - name: Weapon invocation
+      rules: |
+        Spend 1 rest die or 1 round of rage to raise a melee weapon and enchant it for 1 hour. For the duration, its attacks deal storm aspect base damage as extra damage.
+    - name: Breath invocation
+      rules: |
+        If you have a breath attack, increase its range by 5 ft and cause it to deal storm aspect base damage as extra damage. If you do not, you can spend 1 rest die, battle dice, or 1 round of rage to breathe a 20 ft cone as a bonus action. It that deals 3x base damage on a failed dexterity save, and half on a success. On failure, applies special effect. This effect has a 1d4 < 2 cooldown dice after use.
+    - name: Shout invocation
+      rules: |
+        As an action, shout a chant of storms in a 15 ft ray. The range is increased by 5 ft per constitution bonus (min 1.) Creatures hit take 3x base damage + your constitution bonus on a failed strength save and have the special effect applied to them.
+    - name: Sage gesture invocation
+      rules: |
+        As a bonus action, deal base damage + your wisdom bonus at a target exposed tile within 20 ft. If a creature is present, it must make a constitution save to halve damage, also applying the special effect on a failure.
+    - name: Soulstorm invocation
+      rules: |
+        You can spend 1 rest die during rage to invoke the effect in a 25 ft radius around yourself, dealing your storm aspects base damage + your constitution bonus to creatures that fail a dexterity save, and half on a success. Creatures that critically fail the save also have the special condition applied to them.
+    - name: War invocation
+      rules: |-
+        You can spend 1 round of rage or 1 battle die as a free action to immediately make a melee attack, either unarmed or with a melee weapon, dealing an additional 2x base damage as extra damage, adding battle dice to damage dealt if battle dice were spent, and applying the special condition on a critical hit. You can do so once per round.
 
-      Ability DCs are 12 + con + prof bonus.
+        Ability DCs are 12 + con + prof bonus.
     choice_layout:
       groups:
       - label: Choose features
         count: 2
         bullets: true
-  - heading: Storm magic
-    body: |-
+  - name: Storm magic
+    rules: |-
       At 10th barbarian level, learn 3 spells of any class, so long as they either deal the base damage type of your chosen storm aspect, or apply its special condition. They can be either cantrips, or spells up to level 4.
 
       You may cast any spell you know that deals your storm aspects base damage type or applies its special condition by spending a number of rest dice equal to the spells level. If cast during a storm, the rest dice cost is reduced by 1.
-  - heading: Stormblade traits
-    body: |-
+  - name: Stormblade traits
+    intro: |+
       At 10th barbarian level, choose once ability:
 
-      * Powerful invocations - Your storm aspect invocations deal an extra dice of damage.
-      * Greater storm magic - Learn an extra spell or cantrip for Storm magic.
-      * Stormcaller - The rest dice cost of your barbarian abilities and spells you cast is reduced by 1 (min 0) when exposed under a storm.
-  - heading: Greater invocations
-    body: |-
+    options:
+    - name: Powerful invocations
+      rules: |
+        Your storm aspect invocations deal an extra dice of damage.
+    - name: Greater storm magic
+      rules: |
+        Learn an extra spell or cantrip for Storm magic.
+    - name: Stormcaller
+      rules: |-
+        The rest dice cost of your barbarian abilities and spells you cast is reduced by 1 (min 0) when exposed under a storm.
+  - name: Greater invocations
+    rules: |-
       At 11th barbarian level, choose 3 upgrades from the list below based on which storm aspect invocations you know.
 
       * Weapon invocation
@@ -95,8 +128,8 @@ entries:
         branchesFrom:
           feature: Storm aspect invocation
           group: Choose features
-  - heading: 'Power word: Storm'
-    body: |-
+  - name: 'Power word: Storm'
+    intro: |+
       At 12th barbarian level, you learn to call a storm. Once per long rest, you can speak the storm into being as a full round action. It lasts 2d4 / 2 hours.
 
       If you have already used this ability since the last long rest, you can attempt to do it again, but doing so requires spending 4 rest dice.
@@ -105,7 +138,16 @@ entries:
 
       Depending on your storm aspect, you gain one of the following effects during such a called storm:
 
-      * Fire aspect, Call comet - As an action, spend 4 rest dice and designate target 3x3 tile area within sight. At the start of the next round, all creatures within the area must make a DC 20 dexterity save. On a failure, they take 4d8 force damage, 4d8 fire damage, and 4d8 radiant damage. This has a 1d12 > 11 cooldown chance dice after use. On a failure they are allowed to relocate to a tile at least 10 ft away from the affected tiles.
-      * Lightning aspect, Call lightning bolt - As an action, spend 2 rest dice to either strike a lightning bolt at a target point within 80 ft. Creatures within 5 ft of target point must make a DC 20 wisdom or constitution save, taking 5d10 lightning damage on a failure and half on a success. On a failure, they are also stunned for 1 round, and are stunned for 1d3 rounds on a critical failure.
-      * Thunder aspect, True storm speaking - The range of any spell you know becomes any point you can see under the storm. The range of all your ranged abilities is doubled while exposed to the storm. All sonic damage you deal is increased by 2d6.
-      * Blizzard aspect, Direfrost caller - You are immune to cold damage. Any time you would stun a creature, they are instead frozen solid for the duration of the storm. Any negative condition you apply also hobbles creatures affected. You may choose to spend 1 rest die when a creature dies under the storm, allowing them to become frozen solid instead, and granting them one more death save when they thaw (subject to GM.)
+    options:
+    - name: Fire aspect, Call comet
+      rules: |
+        As an action, spend 4 rest dice and designate target 3x3 tile area within sight. At the start of the next round, all creatures within the area must make a DC 20 dexterity save. On a failure, they take 4d8 force damage, 4d8 fire damage, and 4d8 radiant damage. This has a 1d12 > 11 cooldown chance dice after use. On a failure they are allowed to relocate to a tile at least 10 ft away from the affected tiles.
+    - name: Lightning aspect, Call lightning bolt
+      rules: |
+        As an action, spend 2 rest dice to either strike a lightning bolt at a target point within 80 ft. Creatures within 5 ft of target point must make a DC 20 wisdom or constitution save, taking 5d10 lightning damage on a failure and half on a success. On a failure, they are also stunned for 1 round, and are stunned for 1d3 rounds on a critical failure.
+    - name: Thunder aspect, True storm speaking
+      rules: |
+        The range of any spell you know becomes any point you can see under the storm. The range of all your ranged abilities is doubled while exposed to the storm. All sonic damage you deal is increased by 2d6.
+    - name: Blizzard aspect, Direfrost caller
+      rules: |-
+        You are immune to cold damage. Any time you would stun a creature, they are instead frozen solid for the duration of the storm. Any negative condition you apply also hobbles creatures affected. You may choose to spend 1 rest die when a creature dies under the storm, allowing them to become frozen solid instead, and granting them one more death save when they thaw (subject to GM.)

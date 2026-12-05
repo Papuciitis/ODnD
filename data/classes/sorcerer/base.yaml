@@ -8,8 +8,8 @@ entries:
     others have it inflicted on them, either willingly or otherwise. For some this grants great power, allowing them to
     will the arcane, while for others it manifests in negative side-effects.
   sections:
-  - heading: Class progression
-    body:
+  - name: Class progression
+    rules:
       columns:
       - Level
       - Proficiency bonus
@@ -77,8 +77,8 @@ entries:
         - '24'
         - '21'
         - —
-  - heading: Health and proficiencies
-    body: |-
+  - name: Health and proficiencies
+    rules: |-
       Hit dice: 1d4
 
       Armor: shields, light armor
@@ -86,14 +86,14 @@ entries:
       Tools: none
       Saving throws: Constitution, Charisma
       Skills: choose two from Arcana, History, Religion, Insight, Deception, Intimidation, Persuasion, or Performance
-  - heading: Equipment
-    body: |-
+  - name: Equipment
+    rules: |-
       You start with the following equipment, in addition to the equipment granted by your background:
 
       * (a) a simple polearm, (b) two daggers, or (c) a simple crossbow and a quiver of 10 bolts
       * (a) a dungeoneer's pack or (b) an explorer's pack
-  - heading: Spellcasting
-    body: |-
+  - name: Spellcasting
+    rules: |-
       Gain access to spellcasting.
 
       Use the arcane spell list.
@@ -103,8 +103,8 @@ entries:
       Casting ability score is charisma. Spell slots are given in the chart below.
 
       You can spend rest dice to regain a spell slot as a bonus action. The rest dice cost is equal to the level of the spell slot.
-  - heading: Spell slots by level
-    body:
+  - name: Spell slots by level
+    rules:
       columns:
       - Sorcerer level
       - Level 1
@@ -211,22 +211,24 @@ entries:
         - '3'
         - '3'
         - '24'
-  - heading: Cantrips
-    body: At 1st level you know 2 arcane cantrips. You use charisma as the casting attribute.
-  - heading: Overcharge
-    body: At 1st level, you gain the ability to overcharge your spells. You can spend a rest die as a free action when casting
+  - name: Cantrips
+    rules: At 1st level you know 2 arcane cantrips. You use charisma as the casting attribute.
+  - name: Overcharge
+    rules: At 1st level, you gain the ability to overcharge your spells. You can spend a rest die as a free action when casting
       a spell to increase the level at which the spell is cast by 1. Make a DC 15 constitution check when doing so. On a
       success the rest dice is refunded.
-  - heading: Innate magic
+  - name: Innate magic
     intro: |+
       At 2nd level, your innate magic manifests, which grants both new abilities, and downsides. Choose two of the following:
 
     options:
-    - rules: |
-        * Arcane dreams - You have strange lucid dreams. You gain a dream spell slot. It can be occupied by any arcane spell. You can swap it for another arcane spell during a long rest, or spend 1 rest die to swap it during a short rest. This does not need to be a spell known. You can cast your dream spell once per long rest, at the highest spell level you could cast from any class or source.
+    - name: Arcane dreams
+      rules: |
+        You have strange lucid dreams. You gain a dream spell slot. It can be occupied by any arcane spell. You can swap it for another arcane spell during a long rest, or spend 1 rest die to swap it during a short rest. This does not need to be a spell known. You can cast your dream spell once per long rest, at the highest spell level you could cast from any class or source.
         Downside: Your maximum number of spells known is reduced by 1.
-    - rules: |
-        * Arcane intuition - It all seems to just make sense. +1 to arcana checks. Learn the use of an extra arcane cantrip. Learn another cantrip at 6th level.
+    - name: Arcane intuition
+      rules: |
+        It all seems to just make sense. +1 to arcana checks. Learn the use of an extra arcane cantrip. Learn another cantrip at 6th level.
         Downside: You gain a -1 penalty to strength.
       bonuses:
         abilities:
@@ -249,8 +251,9 @@ entries:
           grantSpell:
             ability: cha
             resource: manual
-    - rules: |
-        * Blood-infused - Your blood is tainted from an arcane source. Gain a +1 bonus to constitution, and a +1 bonus to medicine and initiative checks. You always heal 1d4 health when entering a rest. At 6th level, you gain a +1 bonus to either dexterity or strength (your choice.)
+    - name: Blood-infused
+      rules: |
+        Your blood is tainted from an arcane source. Gain a +1 bonus to constitution, and a +1 bonus to medicine and initiative checks. You always heal 1d4 health when entering a rest. At 6th level, you gain a +1 bonus to either dexterity or strength (your choice.)
         Downside: you heal 1 HP less from all other sources.
       bonuses:
         abilities:
@@ -258,13 +261,15 @@ entries:
         skillBonuses:
           Medicine: 1
         initiative: 1
-    - rules: |
-        * Determination - The arcane chose you. You can use overcharge and spell recovery even when at 0 rest dice, instead taking 1d3 damage to fatigue.
+    - name: Determination
+      rules: |
+        The arcane chose you. You can use overcharge and spell recovery even when at 0 rest dice, instead taking 1d3 damage to fatigue.
         Downside: You have 2 less max HP.
       bonuses:
         hpFlat: -2
-    - rules: |
-        * Elder blood - You are oddly pale and distant. Any spell you cast that requires any HP or death save cost as a component has its duration doubled. Your rest dice maximum is increased by 1. At 7th level, your rest dice maximum further increases by 1.
+    - name: Elder blood
+      rules: |
+        You are oddly pale and distant. Any spell you cast that requires any HP or death save cost as a component has its duration doubled. Your rest dice maximum is increased by 1. At 7th level, your rest dice maximum further increases by 1.
         Downside: You gain a -2 penalty to saves vs divination spells.
       bonuses:
         restDice: 1
@@ -274,8 +279,9 @@ entries:
             restDice: 1
           when:
             level: 7
-    - rules: |
-        * Elemental soul - Your eyes shimmer. You reduce all fire, cold, lightning, acid, and sonic damage that you take by 1, and deal 1 more damage of those types with your spells, cantrips, abilities, and attacks. Increases to 2 at 6th level, and 3 at 10th level.
+    - name: Elemental soul
+      rules: |
+        Your eyes shimmer. You reduce all fire, cold, lightning, acid, and sonic damage that you take by 1, and deal 1 more damage of those types with your spells, cantrips, abilities, and attacks. Increases to 2 at 6th level, and 3 at 10th level.
         Downside: You take a -1 penalty to wisdom.
       bonuses:
         abilities:
@@ -286,25 +292,29 @@ entries:
           lightning: 1
           acid: 1
           sonic: 1
-    - rules: |
-        * Mana-symbiosis - You have survived mana-exposure, and gotten stronger. You have a number of mana points equal to half your rest dice (rounded up.) You can spend 1 mana point as a bonus action to regain 1 fatigue, or you can spend 2 mana points to use overcharge without paying any rest dice cost.
+    - name: Mana-symbiosis
+      rules: |
+        You have survived mana-exposure, and gotten stronger. You have a number of mana points equal to half your rest dice (rounded up.) You can spend 1 mana point as a bonus action to regain 1 fatigue, or you can spend 2 mana points to use overcharge without paying any rest dice cost.
         Downside: You have a -1 penalty to death saves.
-    - rules: |
-        * Odd aura - Detection spells never quite read you right. You gain a +1 bonus to saves vs spells. Once per long rest, you can ignore the effect of a hostile or negative spell.
+    - name: Odd aura
+      rules: |
+        Detection spells never quite read you right. You gain a +1 bonus to saves vs spells. Once per long rest, you can ignore the effect of a hostile or negative spell.
         Downside: You have a -3 penalty to handle animal checks.
       bonuses:
         skillBonuses:
           Animal Handling: -3
-    - rules: |
-        * Serpentine blood - You gain scaled flesh. Your dexterity increases by 1. At 5th level you gain resistance to poison. At 9th level gain immunity to poison.
+    - name: Serpentine blood
+      rules: |
+        You gain scaled flesh. Your dexterity increases by 1. At 5th level you gain resistance to poison. At 9th level gain immunity to poison.
         Downside: Gain a -1 penalty to persuasion checks.
       bonuses:
         abilities:
           dex: 1
         skillBonuses:
           Persuasion: -1
-    - rules: |-
-        * Arcane ascension - You made yourself become a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by 1. At 8th level, your MP maximum is further increased by 3.
+    - name: Arcane ascension
+      rules: |-
+        You made yourself become a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by 1. At 8th level, your MP maximum is further increased by 3.
         Downside: You take a -1 penalty to constitution.
       bonuses:
         abilities:
@@ -328,13 +338,13 @@ entries:
             metamagicMaximum: 3
           when:
             level: 8
-  - heading: Ability score improvement
-    body: |-
+  - name: Ability score improvement
+    rules: |-
       At 3rd, 7th, and 11th level, gain +2 to ability scores in any distribution, or a feat.
 
       Also at these levels, learn an extra cantrip of any class of magic, using charisma as the casting attribute.
-  - heading: Metamagic
-    body: |-
+  - name: Metamagic
+    rules: |-
       At 4th level, you learn to weave spells to your will. You gain a maximum number of metamagic points (MP) equal to your charisma bonus + your proficiency bonus. You regain 1d4+1 spent MP each rest. All your spent MP is regained every long rest. You can spend MP when casting a spell to modify it, applying a metamagic effect to it. The MP cost of effects can vary and be modified.
 
       At 4th level, learn to apply 5 metamagic effects from the list below, and learn 2 extra every subsequent sorcerer level.
@@ -404,16 +414,16 @@ entries:
         * (4) Cause a spell to be emplaced into a burned out wand or metallic object instead of casting it. The target gains 1d3 charges, allowing you to cast the spell.
 
       A metamagic effect can be applied to any spell, but the MP cost is reduced by 1 for spells that are of the effects school of magic.
-  - heading: 1st Archetype
-    body: |-
+  - name: 1st Archetype
+    rules: |-
       At 5th level, choose your 1st archetype:
 
       * Arcanist
       * Warmage
       * Graymage
       * Wildmage
-  - heading: 2nd Archetype
-    body: |-
+  - name: 2nd Archetype
+    rules: |-
       At 9th level, choose your 2nd archetype:
 
       * Evoker
