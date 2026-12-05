@@ -91,23 +91,20 @@ entries:
           * Combat roll - When subject to an attack, or a strength or dexterity save, you can spend a reaction to gain 1 of the following: either a +1d4 bonus to AC against the attack, the next block check, or the save. At the end of this, move 5 ft without provoking a reaction.
           * Modify constraints - You can modify a piece of armor during a rest to reduce both its AC and bulk by 1. This can be repaired during a short rest, and cannot be applied to a piece of armor more than once.
       * Weapon expertise - Choose a weapon group you are proficient with and gain a +1 bonus to all damage dealt by weapons in that group.
-        * Counter - When a maneuver is used against you that requires a block check or a save, you can spend a reaction to roll a weapon attack instead, and determine the outcome.
+        * Counter - When a maneuver is used against you that requires a block check or a save, you can spend a reaction to roll a weapon attack in place of a block or save roll.
           * Parry - If you succeed on a counter check, you can also make an attack against the attacker as a free action.
           * Expert counter - Gain a +2 bonus to the counter weapon roll.
-        * Edge strike - Your reach weapons deal an additional 1d4 damage at the last 5 feet of their range.
-          * Reach straps - You can modify a weapon with the reach property during a rest to grant it an extra 5 ft of reach. This can only apply when you or other creatures with this skill wield it.
+          * Battle wits - While retaining one hand free during combat, you gain an extra reaction.
         * Extra weapon proficiency - Choose 2 other weapon groups to gain proficiency with and apply weapon expertise to 1 of them.
-        * Battle focus - While retaining one hand free during combat, you gain an extra reaction.
-          * Grip - You can use the weapons versatile damage dice even when wielding it in one hand.
-        * Power striking - Your two-handed weapon attacks deal an additional 1d4 damage to targets within 5 feet.
-          * Overpower - Your overpower dice are increased by 1 size category.
         * Two weapon fighting - When attacking with your offhand weapon, you can add your modifier to the damage of the off-hand attack. You gain a +1 bonus to AC while wielding two weapons. The bonus to AC stacks with the two weapon fighting feat.
           * Twin maneuvers - You can perform one weapon maneuver per turn without spending a bonus action while wielding two weapons.
         * Attack mastery - Choose a weapon type. You can reroll an attack with this weapon type by spending a rest die. Can only be done once per turn.
           * Attack art - You can use attack mastery to reroll an attack up to twice per turn.
-          * Dire attack - The attack mastery reroll can be done by taking 1 damage to fatigue instead.
-        * Expert cleave - Your cleave attacks still critically strike if the ignored disadvantage dice is a natural 20, if they hit.
+          * Dire attack - The attack mastery reroll can be done by taking 1 damage to fatigue instead.  
+        * Expert cleave - Your cleave attacks hit and critically strike if rolled with disadvantage, if the ignored disadvantage dice is a natural 20.
           * Power cleave - Your cleave attacks can target an additional creature.
+        * Expert maneuvers - You may perform a weapon maneuver with a weapon once per turn without incuring the bonus actionr or move action cost, so long as it is done with a weapon from your <b>weapon expertise</b> group.
+          * Tactical maneuver - You may perform an extra attack at the end of your attack action, which must be used as a maneuver, free of action cost, but the cannot deal damage.
         * Expert throw - Your thrown weapon range is doubled.
           * Pinning throw - Your thrown weapon attacks can pin grounded targets on a critical hit if they deal piercing damage. The target has to make a strength save as an action or bonus action to break free if it is hit.
           * Anatomical aim - Your thrown weapon attacks can stun their targets on a critical hit instead of dealing additional damage. The target must make a constitution save. On a failure, it becomes stunned for 1 round. On a success, it takes regular critical strike damage.
@@ -121,8 +118,7 @@ entries:
               * Rapid reload III - Further reduce the reload property of your weapons by 1.
           * Point blank shot - Your ranged attacks against targets within 5 feet no longer have disadvantage.
             * Execution - Your crossbow attacks against targets within 5 feet gain a 1d6 bonus to damage. This damage is multiplied on a critical hit.
-          * Volley - When attacking with a ranged weapon, you can make an extra attack at disadvantage by spending a move action.
-            * Improved volley - The volley attack is no longer made at disadvantage.
+          * High-ground - You gain a +1d3 bonus to hit when making a ranged attack against an enemy at a lower position than yourself.
       * Battle engineering - You gain a +1d4 bonus on checks made to disarm, activate, create, or prepare traps or tools of combat. Weapons with the tool property have their bonuses doubled.
         * Arson tactics - When dealing fire damage to a creature, increase any damage dealt by 1. You can ignite a weapon with the ignite property as a bonus action.
           * Igniting critical - When critically striking with a weapon that deals fire damage, apply the Burning condition
