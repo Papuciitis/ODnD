@@ -1,0 +1,399 @@
+section: monsters
+entries:
+- name: Blinking Void Stalker
+  group: Chronica · Portal
+  reference: Chronica Tales of Custead pt.2 / Portal / entity 31254
+  meta: Humanoid
+  ac: '15'
+  hp: '148'
+  speed: 35 feet
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '12'
+    int: '10'
+    wis: '10'
+    cha: '10'
+  traits:
+  - name: Teleport
+    description: |-
+      Spell: Waypoint (Arcane spells).
+
+      Casting: action.
+
+      Range: 20 feet.
+
+      Duration: instant.
+
+      Components: somatic, verbal.
+
+      As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.
+
+       Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  - name: Pick up
+    description: Has advantage to grapple
+  - name: Frightful stare
+    description: If someone looks at this creature it has to make Wisdom 14 saving throw or be Afraid for 1 minute
+  actions:
+  - name: Unarmed attack (2x)
+    description: 'Attack +7 to hit; Block DC 15. Reach/range: 10 feet. Unblocked strike: 1d6+4 Bludgeoning.'
+  vulnerabilities: Cold; Water
+  height: 10 feet 2 inches
+  cr: '5'
+  ability_score_status: reconstructed
+  senses: passive Perception 10 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 2 pool / +2 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  spell_references:
+  - source_spell: teleport
+    name: Waypoint
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    level: '3'
+    current_rule: |-
+      Casting: action.
+
+      Range: 20 feet.
+
+      Duration: instant.
+
+      Components: somatic, verbal.
+
+      As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.
+  multiattack: |-
+    The source permits repeated physical attacks: Unarmed attack (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  type: humanoid
+  encounter_theme: Horror & hauntings
+  source_naming:
+    original_name: Enderman
+    previous_names:
+    - Enderman
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Caged Mind Savant
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=16
+  meta: Tiny humanoid, unaligned
+  size: Tiny
+  type: humanoid
+  alignment: unaligned
+  cr: '3'
+  ac: '11'
+  hp: '9'
+  speed: 5 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '6'
+    dex: '12'
+    con: '8'
+    int: '20'
+    wis: '16'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Undercommon; telepathy 60 ft.
+  traits:
+  - name: Iron Cradle
+    description: |-
+      While inside its openwork carried cage, AC is 16 against ranged attacks and 11 against melee. The cage grants physical reduction 4 but no equipment Block. The savant's movement does not move a carrier; it must use a carrier's separately paid movement or remain in place.
+  actions:
+  - name: Babble
+    description: |-
+      Creatures of its choice within 30 ft. that can hear it make a DC 15 WIS save. Failure: 1d6 + 5 psychic; success: half.
+  - name: Terrifying Thought (Recharge 5–6)
+    description: |-
+      One creature within 30 ft. makes a DC 15 WIS save. Failure: Afraid for 1 minute; repeat at the end of each turn, ending it on success. Success initially has no effect.
+  - name: Soul Exchange (1/day)
+    description: |-
+      One creature with a mind within 30 ft. makes a DC 15 WIS save. Failure: until the end of the savant's next turn, the savant chooses the target's move and action, using only movement and basic weapon/unarmed attacks (no spells, class resources, self-harm or attacks against itself). The target may use its reaction after the save to repeat it, ending control on success. The savant's own body is Incapacitated while controlling it. Both minds remain in their original bodies for damage and saves; this bounded control replaces literal body/stat exchange. It ends if either body takes damage, becomes Incapacitated from another cause, or leaves 30 ft.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR -2, DEX +1, CON -1, INT +5, WIS +3, CHA -1
+  casting_ability: INT
+  spell_attack: '+7'
+  spell_save_dc: '15'
+  condition_immunities: Afraid
+  encounter_theme: Horror & hauntings
+  source_naming:
+    original_name: Derro Fetal Savant
+    previous_names:
+    - Derro Fetal Savant
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: The False One
+  group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 9 / The False One
+  encounter_theme: Horror & hauntings
+  meta: Medium humanoid, neutral evil
+  cr: '3'
+  ac: '11'
+  hp: 72 (8d8 + 32)
+  speed: 25 ft.
+  block: 1 / +3 check
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '16'
+    int: '6'
+    wis: '12'
+    cha: '5'
+  saving_throws: Str +6, Dex +6
+  skills: Athletics +6
+  damage_reduction: physical reduction 1
+  senses: darkvision 60 ft., passive Perception 11
+  languages: —
+  traits:
+  - name: Dense, Untrue Flesh
+    description: |-
+      Uses Strength for Block checks. On a successful Block, reduce the attacker's speed by 5 ft. until the end of that attacker's next turn.
+  - name: Wrong Weight
+    description: Advantage on checks and saves against being shoved, tripped or forcibly moved.
+  actions:
+  - name: Multiattack
+    description: Make two Slam attacks.
+  - name: Slam
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 7 (1d8 + 3) bludgeoning damage. The target may use its reaction to move 5 ft. in any direction before the attack. If it does not or cannot, increase the damage die to 1d10.
+  - name: Weight of the Untrue
+    description: |-
+      When Slam makes an unblocked strike, it may forgo all damage to remove 1 additional remaining Block from the target and apply Prone.
+  - name: Pressure
+    description: |-
+      When the target Blocks its Slam, it may attack that target again with disadvantage, as the existing Pressure maneuver.
+- name: Horned Skirmisher
+  group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 10
+  encounter_theme: Horror & hauntings
+  meta: Medium humanoid, chaotic evil
+  cr: '3'
+  ac: 14 (light natural hide)
+  hp: 45 (6d8 + 18)
+  speed: 35 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '12'
+    dex: '17'
+    con: '14'
+    int: '8'
+    wis: '12'
+    cha: '6'
+  saving_throws: Dex +6
+  skills: Acrobatics +6, Stealth +6
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Common
+  traits:
+  - name: Skirmisher Instinct — Sidestep
+    description: |-
+      Once per round, use the existing free-handed Sidestep maneuver: if free-handed, Dash. The feature waives the resource cost specified in its source.
+  - name: Cruel Momentum
+    description: After moving at least 10 ft. on its turn, its next melee attack has +1 Block DC (DC 15).
+  actions:
+  - name: Multiattack
+    description: Make two Claw attacks.
+  - name: Claw — Slash
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 6 (1d6 + 3) slashing damage. For Slash, move 5 ft. alongside the target; on an unblocked strike use 1d8 + 3 instead.
+  - name: Horn Gore — Lunge
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 7 (1d8 + 3) piercing damage. For Lunge, move 5 ft. toward the target when attacking; on an unblocked strike use 1d10 + 3 instead.
+  - name: Trip
+    description: |-
+      On a hit, forgo damage and the Block check. The target makes a Strength or Dexterity save against this attack's Block DC; failure applies Prone.
+- name: Antlered Witness
+  group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 10–11
+  encounter_theme: Horror & hauntings
+  meta: Medium humanoid, neutral evil
+  cr: '4'
+  ac: 13 (light natural hide)
+  hp: 58 (7d8 + 21)
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '11'
+    dex: '14'
+    con: '16'
+    int: '12'
+    wis: '15'
+    cha: '14'
+  saving_throws: Wis +5, Con +6
+  skills: Religion +4, Intimidation +5
+  damage_reduction: necrotic reduction 2
+  senses: darkvision 60 ft., passive Perception 12
+  languages: Common, Infernal
+  traits:
+  - name: Ritual Frame
+    description: Uses Wisdom instead of Dexterity for Block checks.
+  - name: Witness to Unmaking
+    description: Creatures within 10 ft. have disadvantage on their first Block check each round.
+  - name: Spellcasting
+    description: |-
+      Wisdom; spell save DC 13, spell attacks +5 (Block DC 13 for blockable spell attacks). At will: Devitalize and Soulfire. Twice per day each: Essence leech and Void touch. Use the current compendium spell text, components and any HP costs; these innate daily uses replace spending spell slots.
+  actions:
+  - name: Multiattack
+    description: Make one Claw attack and cast one listed spell, or make two Claw attacks.
+  - name: Claw — Rend
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 6 (1d6 + 3) slashing damage. An unblocked strike applies one stack of Bleeding using the current condition.
+  reactions:
+  - name: Judging Gaze
+    description: |-
+      When a creature within 30 ft. fails a Block check against this creature's attack, it makes a DC 13 Wisdom save. Failure applies Afraid until the end of that creature's current turn.
+- name: Many-Limbed Ravager
+  group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 11
+  encounter_theme: Horror & hauntings
+  meta: Medium humanoid, chaotic evil
+  cr: '4'
+  ac: 14 (unnatural hide)
+  hp: 66 (8d8 + 24)
+  speed: 35 ft., climb 20 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '15'
+    dex: '16'
+    con: '16'
+    int: '7'
+    wis: '12'
+    cha: '6'
+  saving_throws: Dex +6, Con +6
+  skills: Athletics +5, Acrobatics +6
+  senses: darkvision 60 ft., passive Perception 11
+  languages: —
+  traits:
+  - name: Unnatural Limbs
+    description: |-
+      Once per turn, after an unblocked melee strike, make one additional melee attack against the same target without spending an action. It cannot trigger maneuvers.
+  - name: Relentless Pressure
+    description: |-
+      After a creature successfully Blocks one of its attacks, gain +1 to the next attack roll against that creature before the end of this turn.
+  actions:
+  - name: Multiattack
+    description: Make two Claw attacks.
+  - name: Claw — Rend
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 6 (1d6 + 3) slashing damage. An unblocked strike applies one stack of current Bleeding.
+  - name: Grasping Limbs
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 5 (1d4 + 3) bludgeoning damage.
+  - name: Trip
+    description: |-
+      On a hit with Grasping Limbs, forgo damage and the Block check. Target makes a Strength or Dexterity save against Block DC 14; failure applies Prone.
+  reactions:
+  - name: Intercept
+    description: |-
+      When a creature within 5 ft. misses it or has its attack Blocked by it, make one Claw attack against that creature.
+- name: Burdened Herald
+  group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 11–12
+  encounter_theme: Horror & hauntings
+  meta: Medium humanoid, neutral evil
+  cr: '5'
+  ac: 11 (unnatural hide)
+  hp: 95 (10d8 + 50)
+  speed: 25 ft.
+  block: 3 / +0 check
+  abilities:
+    str: '18'
+    dex: '10'
+    con: '20'
+    int: '6'
+    wis: '13'
+    cha: '8'
+  saving_throws: Str +7, Con +8
+  skills: Athletics +7
+  damage_reduction: physical reduction 2
+  senses: darkvision 60 ft., passive Perception 11
+  languages: —
+  traits:
+  - name: Dense Mass
+    description: Grants Block 3 and counts as Bulk 3 for Heft and forced movement without applying AC or speed penalties.
+  - name: Burden of Growth
+    description: |-
+      Cannot Dash. Whenever it spends or otherwise loses one Block, gain +1 damage on all attacks until the end of its next turn.
+  - name: Many Mouths
+    description: |-
+      At the start of a creature's turn within 5 ft., it makes a DC 13 Constitution save. Failure: 3 (1d6) necrotic damage. This saving-throw-only effect cannot be Blocked.
+  actions:
+  - name: Multiattack
+    description: Make two Tendril Slam attacks and one Gnawing Maw attack.
+  - name: Tendril Slam
+    description: |-
+      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 9 (1d10 + 4) bludgeoning damage. The target may use its reaction to move 5 ft. in any direction before the attack. If it does not or cannot, increase the damage die to 1d12.
+  - name: Gnawing Maw — Rend
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 8 (1d8 + 4) piercing plus 1d4 necrotic damage. An unblocked strike applies one stack of current Bleeding.
+- name: Pale Elf Bloodfeeder
+  group: Transformed bloodfeeders
+  reference: Elven resource batch / 2026-12-03 / Pale Elf Bloodfeeder
+  encounter_theme: Forests
+  description: Pallid transformed predators hunt in packs, feeding to mend their wounds. This altered body is neither
+    an ordinary elf lineage nor the inevitable result of elven age.
+  meta: Medium humanoid monstrosity, chaotic evil
+  size: Medium
+  type: humanoid monstrosity
+  alignment: chaotic evil
+  cr: '5'
+  ac: '16'
+  hp: '97'
+  speed: 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '17'
+    dex: '13'
+    con: '14'
+    int: '12'
+    wis: '10'
+    cha: '8'
+  proficiency_bonus: '+3'
+  senses: passive Perception 10
+  languages: Common, Elvish
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Pack Tactics
+    description: Has advantage on an attack against a creature while another non-Incapacitated ally of the bloodfeeder
+      is within 5 ft. of that target.
+  - name: Deathless Fortitude
+    description: Once per turn, when damage would reduce it from at least 1 HP to 0 HP, it may make a Constitution
+      save (+2) against DC 5 + that damage. Success leaves it at 1 HP. It cannot use this against radiant damage
+      or a critical hit, or while unable to make saves. This is a creature-specific survival check; it grants no
+      extra death-save slots.
+  - name: Altered natural weapons
+    description: Its claws and bite are magical. Its transformation supplies fixed AC 16 and its listed resistances,
+      not ordinary elven ancestry traits.
+  actions:
+  - name: Multiattack
+    description: Make two Claw attacks, or one Claw and one available Bite. Resolve each attack and Block separately.
+  - name: Claw
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 4d4 + 3 slashing
+      damage.'
+  - name: Bite (recharge 5–6)
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 5d4 + 3 piercing
+      damage. If the target is a living hostile creature, regain HP up to the actual HP it lost to this bite, capped
+      by the bloodfeeder''s missing HP. Temporary HP damage does not count.'
+  - name: Horrifying Visage
+    description: Choose creatures within 60 ft. that can see it. Each makes a DC 18 Wisdom save or is Afraid of
+      it for 1 minute. An affected creature repeats the save at the end of each of its turns, ending the effect
+      on success. Success on either save, or the duration expiring, makes that creature immune to this bloodfeeder's
+      Visage for 24 hours. Cannot be Blocked.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  damage_resistances: cold, necrotic; bludgeoning, piercing and slashing from nonmagical attacks
+  condition_immunities: Afraid, Terrified
+  reactions:
+  - name: Necrotic Blood
+    description: After taking damage from an unblocked melee strike by a creature within 5 ft., deal 2d10 necrotic
+      damage to that attacker. Automatic damage cannot be Blocked. Cannot trigger from reflected, retaliatory or
+      self-inflicted damage, and this damage cannot trigger reflection or retaliation.

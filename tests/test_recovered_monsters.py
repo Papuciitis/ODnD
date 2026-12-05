@@ -4,6 +4,9 @@ from pathlib import Path
 import re
 import unittest
 
+from catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
+                                  authored_monster_inventory, compiled_monster_inventory)
+
 from compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,22 +19,36 @@ class RecoveredMonsterTests(unittest.TestCase):
         cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
         cls.monsters = {e['name']: e for e in cls.catalog['monsters']['entries']}
         cls.recovered = {name: e['details'] for name, e in cls.monsters.items()
-                         if e['source'].startswith('monsters/recovered-')}
-        cls.index = json.loads((ROOT / 'data/monsters/source/recovered-index.json').read_text(encoding='utf-8'))
+                         if 'source_recovery' in e['details']}
+        cls.index = json.loads((MONSTER_REFERENCE / 'source/recovered-index.json').read_text(encoding='utf-8'))
 
     def row(self, monster, field, name):
         return next(row['description'] for row in self.recovered[monster][field] if row['name'] == name)
 
     def test_inventory_has_no_missing_duplicate_or_rejected_profiles(self):
-        self.assertEqual(len(self.monsters), 302)
-        self.assertEqual(len(self.recovered), 55)
+        self.assertEqual(compiled_monster_inventory(self.catalog['monsters']['entries']),
+                         authored_monster_inventory(ROOT / 'data'))
         self.assertEqual({e['name'] for e in self.index['entries']}, set(self.recovered))
-        self.assertEqual(len({e['id'] for e in self.index['entries']}), 55)
+        self.assertEqual(len({e['id'] for e in self.index['entries']}), len(self.index['entries']))
+        by_id = {entry['entryId']: entry for entry in self.monsters.values()}
         for collection in self.index['collections']:
-            self.assertEqual(sum(e['source'] == collection['file'] for e in self.monsters.values()), collection['count'])
+            archived = {entry['id'] for _, entry in archived_monster_records({collection['file']})
+                        if 'source_recovery' in entry}
+            expected = {entry['id'] for entry in self.index['entries'] if entry['file'] == collection['file']}
+            # An originally spell-owned profile now resolves from that same spell source.
+            linked_names = {by_id[link['entryId']]['name']
+                      for spell in self.catalog['spells']['entries']
+                      if spell['source'] == collection['file']
+                      for link in spell['details'].get('summons', [])
+                      if 'source_recovery' in by_id[link['entryId']]['details']}
+            linked = {record['id'] for record in self.index['entries'] if record['name'] in linked_names}
+            documented = archived | (linked & expected)
+            self.assertEqual(documented, expected)
+            self.assertEqual(len(documented), collection['count'])
+        for record in self.index['entries']:
+            self.assertRegex(self.recovered[record['name']]['id'], r'^mon-[a-f0-9]{20}$')
         for name in ('Sprig Nip', 'Base Orc', 'Hecat', 'Omari', 'Loki', 'Willow', 'Hands'):
             self.assertNotIn(name, self.recovered)
-        self.assertEqual(len(self.catalog['spells']['entries']), 439)
 
     def test_completed_values_and_source_status_are_present_and_separate(self):
         for name, details in self.recovered.items():

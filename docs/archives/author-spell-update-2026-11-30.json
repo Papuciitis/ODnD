@@ -1,0 +1,1109 @@
+{
+  "date": "2026-11-30",
+  "upstream_base": "cf87035083f04ce7016d87fc7cff9f1f9513cd19",
+  "upstream_head": "995991b270b0971f1d93a3ecb9604c950d09f8c0",
+  "upstream_files": [
+    {
+      "path": "FOR_AI.md",
+      "status": "modified",
+      "git_blob": "4c0b229cef1a2ee4ee7ab8881809b4a139acc50d"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "status": "modified",
+      "git_blob": "3046bafa746496dc6adc318c925f28888760171f"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "status": "modified",
+      "git_blob": "d0d12d63502ba0343a7654641bc395eec402bd93"
+    },
+    {
+      "path": "tests/geomancy-promotions.test.cjs",
+      "status": "modified",
+      "git_blob": "508fe24b60cf8b37947921f53afbfe559a804950"
+    },
+    {
+      "path": "tests/test_cross_system_monsters.py",
+      "status": "modified",
+      "git_blob": "a6b443f4b9b1a9213e93e9a8fc763bdb8fee7676"
+    },
+    {
+      "path": "tests/test_generic_monster_names.py",
+      "status": "modified",
+      "git_blob": "664bd97146bc892ebbbe360a2e6cec2f7dbd9096"
+    },
+    {
+      "path": "tests/test_geomancy_promotions.py",
+      "status": "modified",
+      "git_blob": "618cbf34a9c507a45e7b095793f9f30d02e14232"
+    },
+    {
+      "path": "tests/test_homebrewery_addon.py",
+      "status": "modified",
+      "git_blob": "663569ff9b32a763e63f8c4602f3c4eb461672cb"
+    },
+    {
+      "path": "tests/test_recovered_monsters.py",
+      "status": "modified",
+      "git_blob": "e592bebc20f1d096388c00ae1264762824e32a5d"
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-55-60.yaml",
+      "status": "removed",
+      "git_blob": null
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-61-67.yaml",
+      "status": "removed",
+      "git_blob": null
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-index.json",
+      "status": "removed",
+      "git_blob": null
+    }
+  ],
+  "incoming_game_files": [
+    {
+      "path": "FOR_AI.md",
+      "status": "modified",
+      "sha": "4c0b229cef1a2ee4ee7ab8881809b4a139acc50d",
+      "content": "# FOR AI \n# IMPORTANT\n\nIf modifying the data in /data, you must note your changes in data_tweaks_report.md\nThe modification must not delete previous entries.\n\nIf some data in /data contains game rules that appear nonsensical, or whose correction would alter the rules of the item, then do not touch it. Instead,\nmake a note of it in ai_data_design_points_of_interest.md.\n\nIf you make changes that are not part of the prompt, note them in ai_minor_modifications.md\nDo not destroy prior entries.\n\nIF THIS LINE IS FOLLOWED BY A NOTE, IT IS MADE BY THE ORIGINAL AUTHOR AND INTENDED FOR THE NEXT AI RUN. AFTER THE RUN, REMOVE THE NOTE.\n\n---\nPlease, whatever is being done in tests, do not arbitrarily assert vs hardcoded values about whether or not spells or monster counts are set to something, or at least centralize the values somewhere. I dont want to change it every time.\n\nThan you."
+    },
+    {
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "status": "modified",
+      "sha": "3046bafa746496dc6adc318c925f28888760171f",
+      "content": "# Source: https://sites.google.com/view/dnd5plus/home/spells/arcane-magic/lvl-1-arcane-spells\nsection: spells\nentries:\n- name: Chaos arcana\n  group: Arcane spells\n  lvl: '1'\n  types: Evocation, Transmutation, Arcane 1\n  casting: 1 action\n  components: verbal, somatic\n  duration: 1d4 rounds\n  range: 20/40 ft spell attack.\n  target: creature\n  effect: |-\n    As an action, conjure a blue sphere of energy in your palm, it remains stable in your palm for 1d4 rounds and can be discharged as a free action to deal 1d4 * 1d4 + casting bonus damage to a target within range as a ranged spell attack. If you exceed the duration, the target is you and it automatically hits. Roll 1d4 to determine the outcome:\n\n    * 1 - Damage is fire, target is ignited.\n    * 2 - Damage is cold, target is slowed by half for 1d4 rounds.\n    * 3 - Damage is bleeding, target gains an instance of bleed if unblocked and has disadvantage on block checks..\n    * 4 - Damage is lightning, cannot be blocked, target is shocked for 1d4 rounds, and if exposed to water or metal, also deals the attacks damage to creatures within 15 ft who are also in contact with the material.\n\n    Once used, roll a 1d4 chance dice. On a 4 or higher, any spell slots or resources used to cast it are not expended.\n  higher_levels: |-\n    Per level above 1st, increase all dice used by 1 size category, adding the following new outcomes when reachable:\n\n    * 5 - Damage is piercing, crit range of the spell attack is increased by 1. Targets are pinned for 1d4 rounds on a critical strike.\n    * 6 - Damage is force, target is stunned for 1d4 rounds on a critical hit.\n    * 7 - Damage is sonic, target is distracted for 1d4 rounds.\n    * 8 - Damage is poison, target must make a constitution save and becomes sickened and poisoned for 1d4 minutes on a failure.\n    * 9 - Damage is psychic, target has a -1d4 penalty vs saves you cast for next 1d4 rounds.\n    * 10 - Damage is acid, target is weakened and takes 1d4 acid damage at the start of their round for 1d4 rounds on a failed constitution save if hit, or a -1 to ac and block checks for 1d4 rounds if blocked.\n    * 11 - Damage is necrotic, grants 2d4 arcane health if it slays the target.\n    * 12 - Damage is radiant, causes target to become blinded and deafened for 1d4 rounds if unblocked.\n\n    If cast at 6th level, instead of granting further bonuses, roll 1d4 (unaltered) when casting the spell, and deal that much extra damage dice to the target.\n- name: Enchanted edge\n  group: Arcane spells\n  lvl: '1'\n  types: transmutation, abjuration, arcane 1\n  casting: 1 action\n  components: somatic\n  range: melee weapon attack\n  effect: As an action, invoke arcane power in a melee slashing or piercing weapon you wield, allowing\n    you to make one attack with it as a free action until the start of your next round. This attack deals\n    an extra 1d6 force damage, and allows you to apply a weapon maneuver to it without expending a bonus\n    action.\n  higher_levels: Per spell slot level above 1st, increase force damage by 1d6.\n- name: Arcane darts\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, conjuration, evocation\n  casting: 1 action\n  components: verbal, somatic\n  duration: 4 rounds\n  range: 40 ft.\n  effect: |-\n    As an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.\n\n    If a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success.\n  higher_levels: Per spell slot level above 1st, increase number of bolts by 1 and increase the duration\n    of the spell by 1 round.\n- name: Blur\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, illusion\n  casting: 1 action\n  components: somatic, concentration\n  duration: 1d4 rounds\n  range: 30 feet\n  effect: As an action, shroud yourself or an ally within 30 feet and blur their image for 1d4 rounds.\n    So long as the target has moved, cast a spell, or attacked since the beginning of their last turn,\n    all attacks against them have disadvantage.\n  higher_levels: For every spell slot level above 1st, increase the duration by 1d4 rounds.\n- name: Cone of fire\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, evocation\n  casting: 1 action\n  components: verbal, somatic\n  range: 15 ft cone\n  effect: |-\n    As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.\n\n    If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.\n  higher_levels: Per spell slot level above 1st, you can increase the damage by 1d6, and the max range\n    by 5 ft.\n- name: Shield\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, abjuration\n  casting: action or reaction\n  components: verbal, somatic\n  range: self\n  effect: As an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction\n    to an incoming attack, reducing the amount of temporary block to 1 and the duration to 1 turn.\n  higher_levels: If cast using a 3rd level spell slot, increase the amount of block gained in either case\n    by 1.\n- name: Shocking grasp\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, evocation\n  casting: 1 action\n  components: verbal, somatic\n  duration: instant\n  range: melee\n  effect: As an action, make a melee spell attack against a creature. On a successful hit, the target\n    takes 3d6 lightning damage and must make a constitution save, becoming stunned for 1 round on a failure.\n- name: Telekinesis\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, abjuration, evocation\n  casting: 1 action\n  components: somatic, concentration\n  duration: special\n  range: 60 feet\n  effect: |-\n    As an action, cause one of the following effects:\n\n    * Stop a falling characters descent, taking 1d4 psychic damage per every 10 feet fallen past 40.\n    * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.\n    * Propel a small or smaller object, such as a stone or tool at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).\n    * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.\n    * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.\n- name: Acid bolt\n  group: Arcane spells\n  lvl: '1'\n  types: transmutation, Arcane 1\n  casting: 1 action\n  components: verbal, somatic, material(1 phial of salt worth 1 gold)\n  range: ranged 40/80 foot spell attack\n  effect: As an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8\n    + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their\n    turn for the next 1d4 turns even if they block the attack.\n  higher_levels: Per spell slot level above 1st, you can increase the damage dealt by 1d8 and increase\n    the acid duration by 1 turn.\n- name: Animate skull\n  group: Arcane spells\n  lvl: '1'\n  types: Necromancy, Arcane 1\n  casting: action\n  components: verbal, somatic, material(1 skull, a drop of blood worth 1 hp)\n  range: touch\n  effect: |-\n    As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.\n\n    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1)\n  higher_levels: Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know.\n- name: Arc lightning\n  group: Arcane spells\n  lvl: '1'\n  types: Evocation, Arcane 1\n  casting: action\n  components: verbal, somatic\n  range: 20/40\n  effect: |-\n    As an action, make a ranged spell attack against a target creature within range. Dealing 1d6 + casting bonus lightning damage to the target. The damage cannot be blocked. On a successful hit, make the attack again against the closest enemy creature within range of the previously hit target, repeating the spell effect up to as many times as your casting bonus. You cannot retarget an already hit creature.\n\n    If the target is wearing metal armor, the spell attack has advantage.\n  higher_levels: Per spell slot level above 1st, increase the damage by 1d6.\n- name: Assume Image\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, Arcane 1\n  casting: reaction\n  components: none\n  range: self\n  effect: |-\n    As a reaction, alter your appearance, or the appearance of an item you are holding in one of several ways.\n\n    * Dangerous - Creatures that see the effect must make an intelligence save. On a failure, they are shaken for 1d6 turns, and may make a check to exit combat and run away, or hide. The effect is instantaneous.\n    * Foul - Creatures that see the effect must make an intelligence save. On a failure, they are sickened for 1d6 rounds, and may take an action to throw up and end the effect early. The effect is instantaneous\n    * Unimportant - Creatures that see the effect must make an intelligence save. On a failure, they will believe ignore you. Lasts for 1d12 rounds, or until you move more than 5 feet while they observe you, or until you make an attack. Once the duration is over, they will have the urge to check up on where they last saw you. If the creature was not keenly aware of you, and they do not find you, they will forget about you. If you are in a crowd, all creatures have disadvantage.\n    * Friendly - Creatures that see the effect must make an intelligence save. On a failure, they will believe you to be friendly. The effect ends once you attack or damage them or their allies, or make hostile demands of them. Lasts 1 hour\n  draft_note: The draft specifies a reaction without naming the event that triggers it.\n- name: Banshee visage\n  draft_note: The draft specifies a reaction without naming the event that triggers it.\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, concentration, Arcane 1\n  casting: action\n  components: verbal\n  duration: 1d6 rounds.\n  range: 30 feet\n  effect: |-\n    As an action, assume the voice of the banshee. \n    \n    For the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.\n\n    For the duration of the spell, whenever you deal sonic damage, increase it by 1d4 (applies to this spell as well.)\n  higher_levels: Per spell slot level above 1st, increase the unblockable damage by 1d4.\n- name: Conjure minor wisp\n  group: Arcane spells\n  lvl: '1'\n  types: conjuration, Arcane 1\n  casting: action\n  components: verbal, somatic\n  range: 15 feet\n  duration: special\n  effect: |-\n    As an action, conjure a tiny flying elemental wisp. It can be immediately told to either:\n\n    * Follow a creature - if you can see the creature, or are keenly aware of them, the wisp will pursue it at a speed of 25 feet per round for 1d12 minutes.\n    * Bother a creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round for 1 minute, and once it reaches it, the creature must make a dexterity save every round, for the next 1d6 rounds. On a failure, the creature is distracted for that round, and must remake any concentration check.\n    * Protect a creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round. Once it is reached, they can grant disadvantage to one incoming attack per turn.\n\n    A wisp cannot make any other actions. A creature can attempt to target the wisp with an attack. The wisp is always aware of its target, has an AC of 20, and an HP of 4. The wisp automatically fails all saves.\n  higher_levels: When cast from a 2nd level spell slot, when told to bother a creature, the wisp will\n    also deal 1d4 lightning damage, and when told to protect, the protected creature can choose to grant\n    advantage to one of their saving throws instead.\n- name: Create skeleton\n  group: Arcane spells\n  lvl: '1'\n  types: necromancy, Arcane 1\n  casting: 1 action\n  components: verbal, somatic, material (medium skeleton or decaying corpse)\n  range: '15'\n  effect: |-\n    As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak.\n  higher_levels: |-\n    Per spell slot level above 1st, create an additional skeleton (requires an extra corpse or skeleton.)\n\n    Scaling: Skeletons are upgraded depending on your casting bonus:\n\n    1. no upgrades\n\n    2. Skeletons health increased by your intelligence bonus.\n\n    3. Skeletons are now proficient with martial weapons\n\n    4. Skeletons are now proficient with medium armor\n\n    5. Skeletons are now proficient with heavy armor\n\n    6. Skeletons gain a +4 bonus to one attribute of choice.\n- name: Foretell\n  group: Arcane spells\n  lvl: '1'\n  types: Divination, Arcane 1\n  casting: reaction\n  components: verbal, somatic\n  range: self/special\n  effect: 'As a reaction to a roll made by a character within 60 feet, make a prediction: The roll will\n    either succeed, will fail, and what specific number the rolls result will be. On a successful guess,\n    you may, as a bonus action, bestow an ally within 60 feet advantage on their next d20 roll. If you\n    guess the exact number correctly, you may immediately replace the outcome of the roll with whatever\n    roll you wish (so long as they are possible. Someone with a +5 in athletics cannot roll a 26 or above\n    even with a nat 20. subject to the GM) and restore 1 rest die to yourself.'\n  higher_levels: When you cast this spell using a 2nd level spell slot, the spell is not wasted if the\n    prediction is true, and you regain 1 rest die if you guess the number exactly.\n- name: Flash freeze\n  group: Arcane spells\n  lvl: '1'\n  types: Evocation, Arcane 1\n  casting: action\n  components: verbal, somatic\n  range: 60 feet\n  effect: |-\n    Target a point within range. All creatures within 10 feet of the point must make a constitution save. On a failure, they take 1 damage to fatigue and take 2d6 cold damage. On a success, they take only half damage instead. If a creature is submerged, they gain disadvantage on the save, and it bypasses resistance.\n\n    If this reduces the creature to 0 hp, it is frozen solid instead.\n  higher_levels: Per spell slot level above 1st, increase the damage by 1d6.\n- name: Mind spike\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, Arcane 1\n  casting: bonus action\n  components: verbal, somatic\n  range: 60 feet\n  effect: |-\n    As a bonus action, cause a creature within range to make an intelligence save. On a failure, they take 2d6 unblockable psychic damage and 1 damage to fatigue.\n\n    On a critical failure, the target takes an extra 1d8 bleed damage.\n  higher_levels: Per spell slot level above 1st, increase the damage by 1d6.\n- name: Minor invisibility\n  group: Arcane spells\n  lvl: '1'\n  types: Illusion, Arcane 1\n  casting: action\n  components: semantic\n  duration: 2d4 rounds\n  range: self\n  effect: As an action, cause yourself to become invisible. So long as you stand still, or move slowly\n    (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell\n    that requires a verbal component, deal damage to a creature, collide with something significant, or\n    make an attack) you become visible until you end your movement at some location.\n  higher_levels: Per spell slot level above 1st, either target an additional creature within touch range\n    to also benefit from the effect, or increase the duration by 2d4 rounds.\n- name: Mute\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, Arcane 1\n  casting: action\n  components: somatic\n  range: 60 feet\n  effect: As an action, target a creature within 60 feet. The creature must make a wisdom save. On a failure,\n    the target becomes mute for 1d4 + your casting bonus rounds, and is shaken for 1 round. On a success,\n    the duration is halved, and the target is not shaken.\n  higher_levels: Per spell slot level above 1st, you can either increase the duration by 1d4 rounds, or\n    affect an additional target within range.\n- name: Sleep\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, Arcane 1\n  casting: reaction\n  components: verbal, somatic\n  range: special\n  effect: As a reaction, target a 15 ft radius sphere area within 80 feet. All creatures within the target\n    area, starting with the highest health creature, must make a constitution save. On a failure, the\n    creature falls asleep. Once a number of creatures equal to your casting bonus (min 1) have fallen\n    asleep, the spell no longer targets additional creatures, and you must make a wisdom save against\n    the spell DC yourself. On a failure, you can either fall asleep yourself, or take 1 point of damage\n    to fatigue.\n  higher_levels: Per spell slot level above 1st, you can either increase the creature limit by 1, or increase\n    the radius by 10 feet.\n  draft_note: The draft specifies a reaction without naming the event that triggers it.\n"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "status": "modified",
+      "sha": "d0d12d63502ba0343a7654641bc395eec402bd93",
+      "content": "# Source: https://sites.google.com/view/dnd5plus/home/spells/mystic-magic/lvl-5-mystic-spells\nsection: spells\nentries:\n- name: Mystic resonance\n  group: Mystic spells\n  lvl: '5'\n  types: Evocation, Concentration, Mystic 5\n  casting: action and bonus action\n  components: Somatic\n  duration: special\n  range: 60 ft\n  effect: |-\n    As an action and bonus action, hum a resonant tune and attune it to target creature, object, or structure within range. Start by creating a performance check. The DC is 15 for mundane objects and structures, 17 for creatures, and 16 for construct creatures. On a success, you resonate, maintain concentration on the spell, and do one of the following:\n\n    * Crash resonance - End the spell and deal 4d12 sonic damage to the target.\n    * Attune further - Recreate the performance check, retaining concentration allowing you maintain the spell until next turn, at which point you may choose the effect again. If you do so, crash resonance deals an extra 1d12 sonic damage.\n    * Study attunement - Recreate the performance check, retaining concentration allowing you maintain the spell until next turn, at which point you may choose the effect again. You can hear through the structure/object/creature, can know what other forces or spell effects are affecting it, and in case of constructs or mechanical objects, can sense their structure and making. This effect extends to the entire structure/creature.\n    * Flow - Recreate the performance check, retaining concentration allowing you maintain the spell until next turn, at which point you may choose the effect again. If you do so, you have advantage on spell saves and saves vs abilities originating from or through the target.\n  higher_levels: |-\n    If cast at 6th level, gain a +2 bonus to concentration checks per level above 5th, and gain the following extra option:\n\n    * Interface - If the target is a construct, mechanism, or complex structure, allows you to make one change in it, using your performance check as a strength or dexterity check, as though you physically made the changes yourself.\n- name: Primal bite\n  group: Mystic spells\n  lvl: '5'\n  types: Transmutation, Abjuration, Mystic 5\n  casting: action\n  components: Somatic, verbal, special\n  duration: concentration\n  range: self\n  effect: While possessing a bite attack, as an action make an attack with it, gaining resistance to damage\n    from biting down or attacks of opportunity, and doubling the damage dealt, including any bonus damage.\n    The critical strike range of this attack is increased by 1.\n  higher_levels: If cast at 6th level, the damage is tripled instead.\n- name: 'Power word: Alchemia'\n  group: Mystic spells\n  lvl: '5'\n  types: Transmutation, Conjuration, Mystic 5\n  casting: full round action\n  components: Somatic, Verbal, 1d3 - 1 fatigue.\n  duration: instant.\n  range: self, or 30 ft area within 50 ft.\n  effect: |-\n    As a full round action, speak the name of a material in the dire tongue. Choose a terrain feature, element, or simple material concept in the area, for example “Fire,” “Salt,” “Stone,” “Glass,”, \"Water\", “Blood,” “foam,” etc. (subject to the GM).\n\n    Then choose to either follow it with a command word:\n\n    * Appear - you manifest the material chosen within 30 ft of you in a quantity enough to fill a 5 ft cube.\n    * Change - All of the chosen material within a 30 ft area of the caster's choosing within a range of 50 ft chaotically polymorphs into another substance of the GMs choosing. Creatures tied to it take 5d10 necrotic damage.\n    * Destroy - All of the chosen material within a 30 ft area of the caster's choosing within a range of 50 ft violently discorporates, ignites and disintegrates, explodes, or melts (subject to the GM). Creatures tied to it take 5d10 necrotic damage.\n    * Heat - All of the chosen material in an area up to 30 ft diameter within 50 ft ignites or melts, but is not removed. Affected creatures are set on fire.\n\n    The spell forbids the use of sacred and noble metals in its naming, as well as the naming mana or specific poisons.\n\n    Elementals and Ginasi whose being is heavily affected by this spell take double damage.\n\n    Invoking such power incurs 1d3 - 1 points of damage to fatigue.\n- name: Soul lantern\n  group: Mystic spells\n  lvl: '5'\n  types: Evocation, Necromancy, Divination, Mystic 5\n  casting: action\n  components: Somatic, verbal, 1d4 HP.\n  duration: 1 hour\n  range: special\n  effect: |-\n    As an action, sacrifice 1d8 HP to ignite and enchant a lantern, bonfire, or target weapon with the ignite property. It burns with a colorful ethereal flame that reflects the casters soul.\n\n    If it inhabits an ignite weapon, that weapons ignite property is doubled and it ignores the resistances of the damage dealt by the flame, and it cannot be put out except by spells that destroy a creatures soul, deal psychic damage and would put out the flame, or spells that banish creatures like the caster. Destroying the receptacle extinguishes the flame.\n\n    If the flame inhabits a lantern or similar receptacle, the caster can use it as the source for any spell he casts while the flame persists, and counts as the caster for the purposes of spell ranges (spells that emanate from the caster also emanate from the flame.) extinguishing the flame counts as a valid sacrifice (small or larger creature slain) for the purposes of spells and magic.\n\n    If the caster dies while the flame remains, creatures can target the flame as though it were the corpse of the caster, and the flame does not die out if enshrined (subject to the GM)\n- name: Storm\n  group: Mystic spells\n  lvl: '5'\n  types: Evocation, Transmutation, Concentration, Mystic 5\n  casting: Full-round action\n  components: Somatic, verbal\n  duration: 1 hour\n  range: special\n  effect: |-\n    As a full round action, invoke deep magic and rile the sky to worsen within a radius of 500 ft per casting modifier bonus. On a clear sky it begins to rain, putting out small and medium fires naturally and reducing the attack range of ranged projectile attacks and spell attack by 10 ft or half, whichever is more. Also causes creatures to be soaked while exposed. In cold weather, it snows instead, reducing vision of creatures to 30 ft instead of soaking them.\n\n    When casting this spell, make an arcana check to amplify the storm. Each consecutive turn you may continue to make an arcana check as a full round action to amplify the storm, up to as many successful times as your casting bonus -4. The DC is the 18.\n\n    Every time you worsen the storm, choose one added condition to apply to the weather:\n\n    * Heavy rain - ground, sand, and clay surfaces become difficult terrain as mud/snow accumulates.\n    * Heavy wind - Flying creatures are grounded or require strength save to maintain flight. Ranged attacks have disadvantage.\n    * Hail - Flying creatures are grounded. Exposed creatures gain a -1d4 penalty to physical skill checks.\n    * Thundering - Creatures gain a +1d8 bonus to stealth checks made to pass undetected and unheard.\n    * Charged atmosphere - Lightning damage dealing spells and abilities have a 1d12<=1 chance to cause an arc from the skies, dealing an extra 2d8 lightning damage to the target.\n    * Acid rain - Exposed creatures take 1 acid damage per turn.\n    * Blood rain - Requires sacrificing a blood token during casting. Causes blood to rain from the sky. Exposed creatures lose resistances, advantages, and bonuses to saves vs fear effects. Creatures with immunity to fear effects now have to make saves at advantage vs fear effects instead. Undead creatures are not affected.\n- name: Worldtree Root-whispers\n  group: Mystic spells\n  lvl: '5'\n  types: Divination, Conjuration, Concentration, Mystic 5\n  casting: full round action\n  components: Somatic, verbal, special\n  duration: concentration\n  range: special\n  effect: |-\n    As a full round action, touch the roots or bark of a living sacred tree, plant, grove, or offshoot of the worldtree which is not potted or removed from the original plant, and begin concentrating.\n\n    If you do, you are able to project your psyche onto the world-tree, having only 1d3 per caster level HP, no access to your items (except ones that are trans-personal and can be carried into dream realms or when astral projecting.)\n\n    You can continue to remain there so long as you maintain concentration. You can choose to do any of the following while there:\n\n    * Leave a message wisp - A wisp of your own mind/being remains dormant and invisible there. It will relay the message and communicate as you would choose to any target of your choice and will vanish afterwards. You must know or know of the target. You can leave one small item to the message wisp. No more than one message wisp can be left at a time. A message wisp can be dismissed only while you are at walking on the worldtree plane.\n    * Sense denizence - Meditate for a minute to determine the planar location (with rough approximation; subject to the GM) of a creature or structure you seek.\n    * Reach down - You may spend an hour descending the roots to find where you touched the worldtree. This location innately calls out to you and can be achieved by anyone using this spell. When you do so, you may take an item from your person in the original plane, or give an item given by another to your original form in your original plane. Giving the single item to your original plane will immediately require a concentration check.\n- name: Mystic seal\n  group: Mystic spells\n  lvl: '5'\n  types: Abjuration, Mystic 5\n  casting: 10 minutes\n  components: Somatic, verbal, material(silver dust worth 50gp, crushed gemstones worth 50gp)\n  duration: permanent\n  range: touch\n  effect: |-\n    Over a 10 minute long ritual, trace our a circular, triangular, or rectangular seal, up to 30ft in diameter.\n    The seal forbids the use of non-mystic magic in its presence once creted, and any attempt to dispell it incurs disadvantage on associated rolls.\n\n    During creation, you may modify the seal in one of the following ways:\n    * The seal will forbid a target creature from leaving. The creature must be present and chosen at some point in the seals creation. Attempts to move, target, or use abilities that would exit the area or brea the seal are instead negated or reverted by means of magic (Subject to GM.)\n    * The seal will conceal any creature or object within it from divination magic, making divination magic ignore them entirely.\n    * Creatures within the seal cannot be targeted by creatures outside the seal.\n    * The DC to dispell the seal is increased by 1.\n    * The caster may siphon off the energies of creatures or object within the seal (Subject to GM) granting the caster one permanent ability from the object or creature surrounded by the seal. Unsecured creatures do not permit this. A caster cannot maintain more than 1 such siphoning seal at a time. Creating a new one with this feature dispells the old one and makes it inert.\n    * The caster may cast one spell on a creature standing on the seal. This spells duration is changed to permanent. If the caster performs such a feat again in combination with this spell, the previous permanent spell is dispelled. Doing so destroys the seal.\n    \n    Other casters who can cast this spell may participate in the seals creation, allowing them to modify the seal in a way of their choosing(from the list.)\n    If a circle is chosen, any DC to dispell or break the seal is increased by 2.\n    If a triangly is chosen, the caster may choose an additional modification.\n    If a square is chosen, the caster may target creatures in the area with spells that have a touch or self range, so long as they have a casting focus and are within 1 mile of the seal.\n  higher_levels: |-\n    If cast using a 6th level spell slot, you may also choose to employ one of the following shapes:\n    * pentagram - If a creature within the seal is slain, it either grants the caster a +1 bonus to maximum rest dice, up to a max of +3. Or it makes any stolen ability or benefit(via the 5th upgrade) permanent. No more than 1 such permanent ability can be gained.\n    * hexagram - If a non-corporeal creature is moved onto or within the seal, it is immediately imprisoned and cannot leave until the seal is destroyed or broken from outside. The seal will burn and melt itself into the nearest solid surface, creating its own molten base if no solid ground is available.\n\n- name: Soul strike\n  group: Mystic spells\n  lvl: '5'\n  types: Evocation, Divination\n  casting: free action\n  components: verbal, weapon, 1d4 HP\n  duration: instant\n  range: attack\n  effect: |-\n    When making an attack with a weapon, you may cast this spell as a free action by sacrificing 1d4 HP, enhancing the attack and granting it the following properties:\n    * It cannot critically fail. A critical failure is instead treated as a critical strike.\n    * The attack adds your casting bonus to hit.\n    * If it hits, it deals an additional 5d8 radiant damage, even if it is blocked. The damage is multiplied on a critical hit.\n\n    If this slays the creature, the spell slot used to cast it(or resources) are restored.\n  higher_levels: |-\n    If cast using a 6th level spell slot, the damage is increased to 7d8 radiant damage, and the attack cannot be blocked."
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-55-60.yaml",
+      "status": "removed"
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-61-67.yaml",
+      "status": "removed"
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-index.json",
+      "status": "removed"
+    }
+  ],
+  "previous_game_files": [
+    {
+      "path": "FOR_AI.md",
+      "content": "# FOR AI \n# IMPORTANT\n\nIf modifying the data in /data, you must note your changes in data_tweaks_report.md\nThe modification must not delete previous entries.\n\nIf some data in /data contains game rules that appear nonsensical, or whose correction would alter the rules of the item, then do not touch it. Instead,\nmake a note of it in ai_data_design_points_of_interest.md.\n\nIf you make changes that are not part of the prompt, note them in ai_minor_modifications.md\nDo not destroy prior entries.\n\nIF THIS LINE IS FOLLOWED BY A NOTE, IT IS MADE BY THE ORIGINAL AUTHOR AND INTENDED FOR THE NEXT AI RUN. AFTER THE RUN, REMOVE THE NOTE."
+    },
+    {
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "content": "# Source: https://sites.google.com/view/dnd5plus/home/spells/arcane-magic/lvl-1-arcane-spells\nsection: spells\nentries:\n- name: Chaos arcana\n  group: Arcane spells\n  lvl: '1'\n  types: Evocation, Transmutation, Arcane 1\n  casting: 1 action\n  components: verbal, somatic\n  duration: 1d4 rounds\n  range: 20/40 ft spell attack.\n  target: creature\n  effect: |-\n    As an action, conjure a blue sphere of energy in your palm, it remains stable in your palm for 1d4 rounds and can be discharged as a free action to deal 1d4 * 1d4 + casting bonus damage to a target within range as a ranged spell attack. If you exceed the duration, the target is you and it automatically hits. Roll 1d4 to determine the outcome:\n\n    * 1 - Damage is fire, target is ignited.\n    * 2 - Damage is cold, target is slowed by half for 1d4 rounds.\n    * 3 - Damage is bleeding, target gains an instance of bleed if unblocked and has disadvantage on block checks..\n    * 4 - Damage is lightning, cannot be blocked, target is shocked for 1d4 rounds, and if exposed to water or metal, also deals the attacks damage to creatures within 15 ft who are also in contact with the material.\n\n    Once used, roll a 1d4 chance dice. On a 4 or higher, any spell slots or resources used to cast it are not expended.\n  higher_levels: |-\n    Per level above 1st, increase all dice used by 1 size category, adding the following new outcomes when reachable:\n\n    * 5 - Damage is piercing, crit range of the spell attack is increased by 1. Targets are pinned for 1d4 rounds on a critical strike.\n    * 6 - Damage is force, target is stunned for 1d4 rounds on a critical hit.\n    * 7 - Damage is sonic, target is distracted for 1d4 rounds.\n    * 8 - Damage is poison, target must make a constitution save and becomes sickened and poisoned for 1d4 minutes on a failure.\n    * 9 - Damage is psychic, target has a -1d4 penalty vs saves you cast for next 1d4 rounds.\n    * 10 - Damage is acid, target is weakened and takes 1d4 acid damage at the start of their round for 1d4 rounds on a failed constitution save if hit, or a -1 to ac and block checks for 1d4 rounds if blocked.\n    * 11 - Damage is necrotic, grants 2d4 arcane health if it slays the target.\n    * 12 - Damage is radiant, causes target to become blinded and deafened for 1d4 rounds if unblocked.\n\n    If cast at 6th level, instead of granting further bonuses, roll 1d4 (unaltered) when casting the spell, and deal that much extra damage dice to the target.\n- name: Enchanted edge\n  group: Arcane spells\n  lvl: '1'\n  types: transmutation, abjuration, arcane 1\n  casting: 1 action\n  components: somatic\n  range: melee weapon attack\n  effect: As an action, invoke arcane power in a melee slashing or piercing weapon you wield, allowing\n    you to make one attack with it as a free action until the start of your next round. This attack deals\n    an extra 1d6 force damage, and allows you to apply a weapon maneuver to it without expending a bonus\n    action.\n  higher_levels: Per spell slot level above 1st, increase force damage by 1d6.\n- name: Arcane darts\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, conjuration, evocation\n  casting: 1 action\n  components: verbal, somatic\n  duration: 4 rounds\n  range: 40 ft.\n  effect: |-\n    As an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.\n\n    If a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success.\n  higher_levels: Per spell slot level above 1st, increase number of bolts by 1 and increase the duration\n    of the spell by 1 round.\n- name: Blur\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, illusion\n  casting: 1 action\n  components: somatic, concentration\n  duration: 1d4 rounds\n  range: 30 feet\n  effect: As an action, shroud yourself or an ally within 30 feet and blur their image for 1d4 rounds.\n    So long as the target has moved, cast a spell, or attacked since the beginning of their last turn,\n    all attacks against them have disadvantage.\n  higher_levels: For every spell slot level above 1st, increase the duration by 1d4 rounds.\n- name: Cone of fire\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, evocation\n  casting: 1 action\n  components: verbal, somatic\n  range: 15 ft cone\n  effect: |-\n    As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.\n\n    If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.\n  higher_levels: Per spell slot level above 1st, you can increase the damage by 1d6, and the max range\n    by 5 ft.\n- name: Shield\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, abjuration\n  casting: action or reaction\n  components: verbal, somatic\n  range: self\n  effect: As an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction\n    to an incoming attack, reducing the amount of temporary block to 1 and the duration to 1 turn.\n  higher_levels: If cast using a 3rd level spell slot, increase the amount of block gained in either case\n    by 1.\n- name: Shocking grasp\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, evocation\n  casting: 1 action\n  components: verbal, somatic\n  duration: instant\n  range: melee\n  effect: As an action, make a melee spell attack against a creature. On a successful hit, the target\n    takes 3d6 lightning damage and must make a constitution save, becoming stunned for 1 round on a failure.\n- name: Telekinesis\n  group: Arcane spells\n  lvl: '1'\n  types: arcane 1, abjuration, evocation\n  casting: 1 action\n  components: somatic, concentration\n  duration: special\n  range: 60 feet\n  effect: |-\n    As an action, cause one of the following effects:\n\n    * Stop a falling characters descent, taking 1d4 psychic damage per every 10 feet fallen past 40.\n    * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.\n    * Propel a small or smaller object, such as a stone or tool at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).\n    * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.\n    * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.\n- name: Acid bolt\n  group: Arcane spells\n  lvl: '1'\n  types: transmutation, Arcane 1\n  casting: 1 action\n  components: verbal, somatic, material(1 phial of salt worth 1 gold)\n  range: ranged 40/80 foot spell attack\n  effect: As an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8\n    + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their\n    turn for the next 1d4 turns even if they block the attack.\n  higher_levels: Per spell slot level above 1st, you can increase the damage dealt by 1d8 and increase\n    the acid duration by 1 turn.\n- name: Animate skull\n  group: Arcane spells\n  lvl: '1'\n  types: Necromancy, Arcane 1\n  casting: action\n  components: verbal, somatic, material(1 skull, a drop of blood worth 1 hp)\n  range: touch\n  effect: |-\n    As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.\n\n    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1):\n\n    Type: small undead\n\n    HP: 1d4+1\n    AC: 12, no block\n    Speed: 30 feet, float up to 10 feet.\n\n    PROFICIENCY BONUS: 2\n\n    SAVES: charisma\n\n    STR: 7, DEX: 12, CON: 10, INT: 12, WIS: 10, CHA: 10\n\n    Skills: 1 skill of choice, using the casters arcana bonus for it.\n\n    Perks: Darkvision(60 feet)\n\n    Attacks:\n\n    * Bite (dex) +3 : 1d4 + 3 piercing damage\n  higher_levels: Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know.\n- name: Arc lightning\n  group: Arcane spells\n  lvl: '1'\n  types: Evocation, Arcane 1\n  casting: action\n  components: verbal, somatic\n  range: 20/40\n  effect: |-\n    As an action, make a ranged spell attack against a target creature within range. Dealing 1d6 + casting bonus lightning damage to the target. The damage cannot be blocked. On a successful hit, make the attack again against the closest enemy creature within range of the previously hit target, repeating the spell effect up to as many times as your casting bonus. You cannot retarget an already hit creature.\n\n    If the target is wearing metal armor, the spell attack has advantage.\n  higher_levels: Per spell slot level above 1st, increase the damage by 1d6.\n- name: Assume Image\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, Arcane 1\n  casting: reaction\n  components: none\n  range: self\n  effect: |-\n    As a reaction, alter your appearance, or the appearance of an item you are holding in one of several ways.\n\n    * Dangerous - Creatures that see the effect must make an intelligence save. On a failure, they are shaken for 1d6 turns, and may make a check to exit combat and run away, or hide. The effect is instantaneous.\n    * Foul - Creatures that see the effect must make an intelligence save. On a failure, they are sickened for 1d6 rounds, and may take an action to throw up and end the effect early. The effect is instantaneous\n    * Unimportant - Creatures that see the effect must make an intelligence save. On a failure, they will believe ignore you. Lasts for 1d12 rounds, or until you move more than 5 feet while they observe you, or until you make an attack. Once the duration is over, they will have the urge to check up on where they last saw you. If the creature was not keenly aware of you, and they do not find you, they will forget about you. If you are in a crowd, all creatures have disadvantage.\n    * Friendly - Creatures that see the effect must make an intelligence save. On a failure, they will believe you to be friendly. The effect ends once you attack or damage them or their allies, or make hostile demands of them. Lasts 1 hour\n  draft_note: The draft specifies a reaction without naming the event that triggers it.\n- name: Call of the banshee\n  draft_note: The draft specifies a reaction without naming the event that triggers it.\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, concentration, Arcane 1\n  casting: reaction\n  components: verbal\n  duration: 1d6 rounds.\n  range: 30 feet\n  effect: |-\n    As a reaction, assume the voice of the banshee. For the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.\n\n    For the duration of the spell, whenever you deal sonic damage, you deal an additional 1d4 unblockable sonic damage.\n  higher_levels: Per spell slot level above 1st, increase the unblockable damage by 1d4.\n- name: Conjure minor wisp\n  group: Arcane spells\n  lvl: '1'\n  types: conjuration, Arcane 1\n  casting: action\n  components: verbal, somatic\n  range: 15 feet\n  duration: special\n  effect: |-\n    As an action, conjure a tiny flying elemental wisp. It can be immediately told to either:\n\n    * Follow a creature - if you can see the creature, or are keenly aware of them, the wisp will pursue it at a speed of 25 feet per round for 1d12 minutes.\n    * Bother a creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round for 1 minute, and once it reaches it, the creature must make a dexterity save every round, for the next 1d6 rounds. On a failure, the creature is distracted for that round, and must remake any concentration check.\n    * Protect a creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round. Once it is reached, they can grant disadvantage to one incoming attack per turn.\n\n    A wisp cannot make any other actions. A creature can attempt to target the wisp with an attack. The wisp is always aware of its target, has an AC of 20, and an HP of 4. The wisp automatically fails all saves.\n  higher_levels: When cast from a 2nd level spell slot, when told to bother a creature, the wisp will\n    also deal 1d4 lightning damage, and when told to protect, the protected creature can choose to grant\n    advantage to one of their saving throws instead.\n- name: Create skeleton\n  group: Arcane spells\n  lvl: '1'\n  types: necromancy, Arcane 1\n  casting: 1 action\n  components: verbal, somatic, material (medium skeleton or decaying corpse)\n  range: '15'\n  effect: |-\n    As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak. The skeleton has the following stats:\n\n    Type: medium undead, humanoid\n\n    HP: 1d8 + 1\n    AC: 10 + dex\n    Speed: 30 feet.\n\n    PROFICIENCY BONUS: 3\n\n    SAVES: none\n\n    STR: 16, DEX: 14, CON: 10, INT: 8, WIS: 8, CHA: 5\n\n    Skills: Skeletons are proficient with simple weapons, light armor, light shields, and perception.\n\n    Perks: Darkvision(120), cold resistance, piercing resistance\n\n    Attacks:\n\n    * Bony claws (dex) +5 1d4+3\n  higher_levels: |-\n    Per spell slot level above 1st, create an additional skeleton (requires an extra corpse or skeleton.)\n\n    Scaling: Skeletons are upgraded depending on your casting bonus:\n\n    1. no upgrades\n\n    2. Skeletons health increased by your intelligence bonus.\n\n    3. Skeletons are now proficient with martial weapons\n\n    4. Skeletons are now proficient with medium armor\n\n    5. Skeletons are now proficient with heavy armor\n\n    6. Skeletons gain a +4 bonus to one attribute of choice.\n- name: Foretell\n  group: Arcane spells\n  lvl: '1'\n  types: Divination, Arcane 1\n  casting: reaction\n  components: verbal, somatic\n  range: self/special\n  effect: 'As a reaction to a roll made by a character within 60 feet, make a prediction: The roll will\n    either succeed, will fail, and what specific number the rolls result will be. On a successful guess,\n    you may, as a bonus action, bestow an ally within 60 feet advantage on their next d20 roll. If you\n    guess the exact number correctly, you may immediately replace the outcome of the roll with whatever\n    roll you wish (so long as they are possible. Someone with a +5 in athletics cannot roll a 26 or above\n    even with a nat 20. subject to the GM) and restore 1 rest die to yourself.'\n  higher_levels: When you cast this spell using a 2nd level spell slot, the spell is not wasted if the\n    prediction is true, and you regain 1 rest die if you guess the number exactly.\n- name: Flash freeze\n  group: Arcane spells\n  lvl: '1'\n  types: Evocation, Arcane 1\n  casting: action\n  components: verbal, somatic\n  range: 60 feet\n  effect: |-\n    Target a point within range. All creatures within 10 feet of the point must make a constitution save. On a failure, they take 1 damage to fatigue and take 2d6 cold damage. On a success, they take only half damage instead. If a creature is submerged, they gain disadvantage on the save, and it bypasses resistance.\n\n    If this reduces the creature to 0 hp, it is frozen solid instead.\n  higher_levels: Per spell slot level above 1st, increase the damage by 1d6.\n- name: Mind spike\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, Arcane 1\n  casting: bonus action\n  components: verbal, somatic\n  range: 60 feet\n  effect: |-\n    As a bonus action, cause a creature within range to make an intelligence save. On a failure, they take 2d6 unblockable psychic damage and 1 damage to fatigue.\n\n    On a critical failure, the target takes an extra 1d8 bleed damage.\n  higher_levels: Per spell slot level above 1st, increase the damage by 1d6.\n- name: Minor invisibility\n  group: Arcane spells\n  lvl: '1'\n  types: Illusion, Arcane 1\n  casting: action\n  components: semantic\n  duration: 2d4 rounds\n  range: self\n  effect: As an action, cause yourself to become invisible. So long as you stand still, or move slowly\n    (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell\n    that requires a verbal component, deal damage to a creature, collide with something significant, or\n    make an attack) you become visible until you end your movement at some location.\n  higher_levels: Per spell slot level above 1st, either target an additional creature within touch range\n    to also benefit from the effect, or increase the duration by 2d4 rounds.\n- name: Mute\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, Arcane 1\n  casting: action\n  components: somatic\n  range: 60 feet\n  effect: As an action, target a creature within 60 feet. The creature must make a wisdom save. On a failure,\n    the target becomes mute for 1d4 + your casting bonus rounds, and is shaken for 1 round. On a success,\n    the duration is halved, and the target is not shaken.\n  higher_levels: Per spell slot level above 1st, you can either increase the duration by 1d4 rounds, or\n    affect an additional target within range.\n- name: Sleep\n  group: Arcane spells\n  lvl: '1'\n  types: Enchantment, Arcane 1\n  casting: reaction\n  components: verbal, somatic\n  range: special\n  effect: As a reaction, target a 15 ft radius sphere area within 80 feet. All creatures within the target\n    area, starting with the highest health creature, must make a constitution save. On a failure, the\n    creature falls asleep. Once a number of creatures equal to your casting bonus (min 1) have fallen\n    asleep, the spell no longer targets additional creatures, and you must make a wisdom save against\n    the spell DC yourself. On a failure, you can either fall asleep yourself, or take 1 point of damage\n    to fatigue.\n  higher_levels: Per spell slot level above 1st, you can either increase the creature limit by 1, or increase\n    the radius by 10 feet.\n  draft_note: The draft specifies a reaction without naming the event that triggers it.\n"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "content": "# Source: https://sites.google.com/view/dnd5plus/home/spells/mystic-magic/lvl-5-mystic-spells\nsection: spells\nentries:\n- name: Mystic resonance\n  group: Mystic spells\n  lvl: '5'\n  types: Evocation, Concentration, Mystic 5\n  casting: action and bonus action\n  components: Somatic\n  duration: special\n  range: 60 ft\n  effect: |-\n    As an action and bonus action, hum a resonant tune and attune it to target creature, object, or structure within range. Start by creating a performance check. The DC is 15 for mundane objects and structures, 17 for creatures, and 16 for construct creatures. On a success, you resonate, maintain concentration on the spell, and do one of the following:\n\n    * Crash resonance - End the spell and deal 4d12 sonic damage to the target.\n    * Attune further - Recreate the performance check, retaining concentration allowing you maintain the spell until next turn, at which point you may choose the effect again. If you do so, crash resonance deals an extra 1d12 sonic damage.\n    * Study attunement - Recreate the performance check, retaining concentration allowing you maintain the spell until next turn, at which point you may choose the effect again. You can hear through the structure/object/creature, can know what other forces or spell effects are affecting it, and in case of constructs or mechanical objects, can sense their structure and making. This effect extends to the entire structure/creature.\n    * Flow - Recreate the performance check, retaining concentration allowing you maintain the spell until next turn, at which point you may choose the effect again. If you do so, you have advantage on spell saves and saves vs abilities originating from or through the target.\n  higher_levels: |-\n    If cast at 6th level, gain a +2 bonus to concentration checks per level above 5th, and gain the following extra option:\n\n    * Interface - If the target is a construct, mechanism, or complex structure, allows you to make one change in it, using your performance check as a strength or dexterity check, as though you physically made the changes yourself.\n- name: Primal bite\n  group: Mystic spells\n  lvl: '5'\n  types: Transmutation, Abjuration, Mystic 5\n  casting: action\n  components: Somatic, verbal, special\n  duration: concentration\n  range: self\n  effect: While possessing a bite attack, as an action make an attack with it, gaining resistance to damage\n    from biting down or attacks of opportunity, and doubling the damage dealt, including any bonus damage.\n    The critical strike range of this attack is increased by 1.\n  higher_levels: If cast at 6th level, the damage is tripled instead.\n- name: 'Power word: Alchemia'\n  group: Mystic spells\n  lvl: '5'\n  types: Transmutation, Conjuration, Mystic 5\n  casting: full round action\n  components: Somatic, Verbal, 1d3 - 1 fatigue.\n  duration: instant.\n  range: self, or 30 ft area within 50 ft.\n  effect: |-\n    As a full round action, speak the name of a material in the dire tongue. Choose a terrain feature, element, or simple material concept in the area, for example “Fire,” “Salt,” “Stone,” “Glass,”, \"Water\", “Blood,” “foam,” etc. (subject to the GM).\n\n    Then choose to either follow it with a command word:\n\n    * Appear - you manifest the material chosen within 30 ft of you in a quantity enough to fill a 5 ft cube.\n    * Change - All of the chosen material within a 30 ft area of the caster's choosing within a range of 50 ft chaotically polymorphs into another substance of the GMs choosing. Creatures tied to it take 5d10 necrotic damage.\n    * Destroy - All of the chosen material within a 30 ft area of the caster's choosing within a range of 50 ft violently discorporates, ignites and disintegrates, explodes, or melts (subject to the GM). Creatures tied to it take 5d10 necrotic damage.\n    * Heat - All of the chosen material in an area up to 30 ft diameter within 50 ft ignites or melts, but is not removed. Affected creatures are set on fire.\n\n    The spell forbids the use of sacred and noble metals in its naming, as well as the naming mana or specific poisons.\n\n    Elementals and Ginasi whose being is heavily affected by this spell take double damage.\n\n    Invoking such power incurs 1d3 - 1 points of damage to fatigue.\n- name: Soul lantern\n  group: Mystic spells\n  lvl: '5'\n  types: Evocation, Necromancy, Divination, Mystic 5\n  casting: action\n  components: Somatic, verbal, 1d4 HP.\n  duration: 1 hour\n  range: special\n  effect: |-\n    As an action, sacrifice 1d8 HP to ignite and enchant a lantern, bonfire, or target weapon with the ignite property. It burns with a colorful ethereal flame that reflects the casters soul.\n\n    If it inhabits an ignite weapon, that weapons ignite property is doubled and it ignores the resistances of the damage dealt by the flame, and it cannot be put out except by spells that destroy a creatures soul, deal psychic damage and would put out the flame, or spells that banish creatures like the caster. Destroying the receptacle extinguishes the flame.\n\n    If the flame inhabits a lantern or similar receptacle, the caster can use it as the source for any spell he casts while the flame persists, and counts as the caster for the purposes of spell ranges (spells that emanate from the caster also emanate from the flame.) extinguishing the flame counts as a valid sacrifice (small or larger creature slain) for the purposes of spells and magic.\n\n    If the caster dies while the flame remains, creatures can target the flame as though it were the corpse of the caster, and the flame does not die out if enshrined (subject to the GM)\n- name: Storm\n  group: Mystic spells\n  lvl: '5'\n  types: Evocation, Transmutation, Concentration, Mystic 5\n  casting: Full-round action\n  components: Somatic, verbal\n  duration: 1 hour\n  range: special\n  effect: |-\n    As a full round action, invoke deep magic and rile the sky to worsen within a radius of 500 ft per casting modifier bonus. On a clear sky it begins to rain, putting out small and medium fires naturally and reducing the attack range of ranged projectile attacks and spell attack by 10 ft or half, whichever is more. Also causes creatures to be soaked while exposed. In cold weather, it snows instead, reducing vision of creatures to 30 ft instead of soaking them.\n\n    When casting this spell, make an arcana check to amplify the storm. Each consecutive turn you may continue to make an arcana check as a full round action to amplify the storm, up to as many successful times as your casting bonus -4. The DC is the 18.\n\n    Every time you worsen the storm, choose one added condition to apply to the weather:\n\n    * Heavy rain - ground, sand, and clay surfaces become difficult terrain as mud/snow accumulates.\n    * Heavy wind - Flying creatures are grounded or require strength save to maintain flight. Ranged attacks have disadvantage.\n    * Hail - Flying creatures are grounded. Exposed creatures gain a -1d4 penalty to physical skill checks.\n    * Thundering - Creatures gain a +1d8 bonus to stealth checks made to pass undetected and unheard.\n    * Charged atmosphere - Lightning damage dealing spells and abilities have a 1d12<=1 chance to cause an arc from the skies, dealing an extra 2d8 lightning damage to the target.\n    * Acid rain - Exposed creatures take 1 acid damage per turn.\n    * Blood rain - Requires sacrificing a blood token during casting. Causes blood to rain from the sky. Exposed creatures lose resistances, advantages, and bonuses to saves vs fear effects. Creatures with immunity to fear effects now have to make saves at advantage vs fear effects instead. Undead creatures are not affected.\n- name: Worldtree Root-whispers\n  group: Mystic spells\n  lvl: '5'\n  types: Divination, Conjuration, Concentration, Mystic 5\n  casting: full round action\n  components: Somatic, verbal, special\n  duration: concentration\n  range: special\n  effect: |-\n    As a full round action, touch the roots or bark of a living sacred tree, plant, grove, or offshoot of the worldtree which is not potted or removed from the original plant, and begin concentrating.\n\n    If you do, you are able to project your psyche onto the world-tree, having only 1d3 per caster level HP, no access to your items (except ones that are trans-personal and can be carried into dream realms or when astral projecting.)\n\n    You can continue to remain there so long as you maintain concentration. You can choose to do any of the following while there:\n\n    * Leave a message wisp - A wisp of your own mind/being remains dormant and invisible there. It will relay the message and communicate as you would choose to any target of your choice and will vanish afterwards. You must know or know of the target. You can leave one small item to the message wisp. No more than one message wisp can be left at a time. A message wisp can be dismissed only while you are at walking on the worldtree plane.\n    * Sense denizence - Meditate for a minute to determine the planar location (with rough approximation; subject to the GM) of a creature or structure you seek.\n    * Reach down - You may spend an hour descending the roots to find where you touched the worldtree. This location innately calls out to you and can be achieved by anyone using this spell. When you do so, you may take an item from your person in the original plane, or give an item given by another to your original form in your original plane. Giving the single item to your original plane will immediately require a concentration check.\n"
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-55-60.yaml",
+      "content": "section: geomancy-review\nentries:\n- name: Bloomguard\n  group: 5th level\n  level: '5'\n  school: geomorphy\n  casting: 1 action\n  range: Touch\n  components: V, S, M (a seed from a resilient plant, worth at least 100 gp)\n  duration: Instantaneous\n  classes: Druid\n  description: You touch a plant, causing it to grow rapidly and become incredibly resilient. The plant can be used\n    as cover and is nearly impossible to destroy.\n  review: I guess. The wording needs to be better. Nearly impossible seems odd.\n  higher_levels: 'When you cast this spell using a spell slot of 6th level, the duration is 1 day. When you cast\n    this spell using a 7th-level spell slot, the duration is 10 days.\n\n\n    When you cast this spell using an 8th-level spell slot, the duration is 30 days.\n\n\n    When you cast this spell using a 9th-level spell slot, the duration is a year and a day.'\n  source_ref: draft2.pdf / PDF page 59\n  source_notes: The source prints an instantaneous base duration and finite durations at higher levels. A Resilient\n    Plant statblock accompanies the source spell; its converted monster option is separate.\n  summon_label: Related monster option (converted)\n  summons:\n  - monster: Resilient Plant\n"
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-61-67.yaml",
+      "content": "section: geomancy-review\nentries:\n- name: Geochemical Golem\n  group: 5th level\n  level: '5'\n  school: geomorphy\n  casting: 10 minutes (Ritual)\n  range: 30 feet\n  components: V, S, M (a mixture of rare earth elements worth at least 1,000 gp, which the spell consumes)\n  duration: Concentration, up to 1 hour\n  classes: Artificer, Wizard\n  description: 'You draw upon the surrounding earth and rare earth elements, shaping and infusing them with arcane\n    energy to create a Geochemical Golem. This golem acts as an ally and follows your commands, fighting on your\n    behalf.\n\n\n    The Geochemical Golem is designed for combat and possesses unique abilities derived from the rare earth elements\n    used in its creation. It can attack, defend, and perform complex tasks as directed.\n\n\n    The Geochemical Golem remains in this form for the duration of the spell or until it drops to 0 hit points,\n    at which point it crumbles back into the earth. If the golem is ever more than 100 feet away from you, it continues\n    to follow the last command you gave it.\n\n\n    Elemental Infusion (page 62): You can customize the golem''s abilities based on the situation and your preference.\n    You need to have atleast full worth of one element, to gain the effect. You can combine and mix the elements,\n    if you want to.\n\n\n    Basic combination: You can combine up to two different elements for the base casting cost of the spell. The\n    total cost would be the sum of the individual elements chosen.\n\n\n    Advanced combination: For additional element beyond two, you can add a third element for an additional 400 gp,\n    the forth element for an additional 2000 gp.\n\n    '\n  higher_levels: 'When you cast this spell using a spell slot of 6th level, the duration is 8 hours. When you cast\n    this spell using a 7th-level spell slot, the duration is 1 day.\n\n\n    When you cast this spell using an 8th-level spell slot, the duration is 15 days.\n\n\n    When you cast this spell using a 9th-level spell slot, the duration is a month and a day.\n\n\n    You don''t need to concentrate on this spell after 1 hour, when you cast it at higher levels.\n\n    '\n  source_ref: draft2.pdf / PDF pages 61-62\n  review: i gotta think about it. I like the system here, so imo yeah, as a mystic spell perhaps. leveling and scaling\n    needs a rework to fit the 12 level system.\n  source_notes: The source creature block is printed on page 61; the material effects and appearance variations\n    are printed on page 62. The existing Geochemical Golem and material reference pages are separately converted\n    options, not replacements for this original spell text. The relationship between the source's 1,000 gp minimum\n    mixture and summed material prices is not clarified in the original.\n  summon_label: Related monster option (converted)\n  summons:\n  - monster: Geochemical Golem\n"
+    },
+    {
+      "path": "data/geomancy-review-but-like-reviewed-this-time/source-index.json",
+      "content": "{\n  \"source\": \"draft2.pdf / PDF page 40\",\n  \"levels\": {\n    \"5\": [\n      \"Bloomguard\",\n      \"Geochemical Golem\"\n    ]\n  },\n  \"body_title_aliases\": {},\n  \"index_only_titles\": [],\n  \"body_only_titles\": []\n}\n"
+    }
+  ],
+  "author_change_audit": {
+    "base_commit": "cf87035083f04ce7016d87fc7cff9f1f9513cd19",
+    "author_commit": "995991b270b0971f1d93a3ecb9604c950d09f8c0",
+    "scope": "Independent read-only audit of normal spell mechanics and conservation of deleted annotated snapshots. No test policy implementation or unrelated document work.",
+    "source_snapshots": [
+      ".task-tools/nov30-upstream.json",
+      ".task-tools/nov30-presync-values.json"
+    ],
+    "summary": {
+      "added_spells": [
+        "Mystic seal",
+        "Soul strike"
+      ],
+      "renamed_spells": {
+        "Call of the banshee": "Banshee visage"
+      },
+      "changed_existing_spells": [
+        "Animate skull",
+        "Create skeleton",
+        "Banshee visage"
+      ],
+      "deleted_standalone_spells": [],
+      "net_normal_spell_delta": 2,
+      "catalog_before_derived": 474,
+      "catalog_after_observed": 476,
+      "pending_review_after_observed": 2,
+      "ordinary_previous_geomancy_approvals_unchanged": 35,
+      "interpretation": "Arcane1 remains 21 records after a rename. Mystic5 grows from six to eight records. Current compiler emits 476 Spells entries, a +2 change from 474; 473 is not supported."
+    },
+    "file_summaries": [
+      {
+        "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+        "before_entries": 21,
+        "after_entries": 21,
+        "net_delta": 0,
+        "current_file_exactly_matches_upstream": true
+      },
+      {
+        "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+        "before_entries": 6,
+        "after_entries": 8,
+        "net_delta": 2,
+        "current_file_exactly_matches_upstream": true
+      }
+    ],
+    "changes": [
+      {
+        "change": "renamed_and_amended",
+        "source_name": "Call of the banshee",
+        "current_name": "Banshee visage",
+        "mapping": {
+          "magic_class": "Arcane",
+          "level": "1",
+          "group": "Arcane spells"
+        },
+        "before": {
+          "name": "Call of the banshee",
+          "draft_note": "The draft specifies a reaction without naming the event that triggers it.",
+          "group": "Arcane spells",
+          "lvl": "1",
+          "types": "Enchantment, concentration, Arcane 1",
+          "casting": "reaction",
+          "components": "verbal",
+          "duration": "1d6 rounds.",
+          "range": "30 feet",
+          "effect": "As a reaction, assume the voice of the banshee. For the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.\n\nFor the duration of the spell, whenever you deal sonic damage, you deal an additional 1d4 unblockable sonic damage.",
+          "higher_levels": "Per spell slot level above 1st, increase the unblockable damage by 1d4."
+        },
+        "after": {
+          "name": "Banshee visage",
+          "draft_note": "The draft specifies a reaction without naming the event that triggers it.",
+          "group": "Arcane spells",
+          "lvl": "1",
+          "types": "Enchantment, concentration, Arcane 1",
+          "casting": "action",
+          "components": "verbal",
+          "duration": "1d6 rounds.",
+          "range": "30 feet",
+          "effect": "As an action, assume the voice of the banshee. \n\nFor the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.\n\nFor the duration of the spell, whenever you deal sonic damage, increase it by 1d4 (applies to this spell as well.)",
+          "higher_levels": "Per spell slot level above 1st, increase the unblockable damage by 1d4."
+        },
+        "changed_fields": {
+          "casting": {
+            "before": "reaction",
+            "after": "action"
+          },
+          "name": {
+            "before": "Call of the banshee",
+            "after": "Banshee visage"
+          },
+          "effect": {
+            "before": "As a reaction, assume the voice of the banshee. For the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.\n\nFor the duration of the spell, whenever you deal sonic damage, you deal an additional 1d4 unblockable sonic damage.",
+            "after": "As an action, assume the voice of the banshee. \n\nFor the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.\n\nFor the duration of the spell, whenever you deal sonic damage, increase it by 1d4 (applies to this spell as well.)"
+          }
+        },
+        "applied_mechanics": [
+          "Casting changes from reaction to action, including the opening effect sentence.",
+          "The bonus-action voice attack remains 1d6 + casting modifier sonic damage to a creature within 30 feet, Constitution save for half.",
+          "While active, sonic damage now increases by 1d4, explicitly including this spell. The former separate additional unblockable-sonic-damage rider is removed from the base effect.",
+          "Verbal component, concentration tag, 1d6-round duration, 30-foot range and original higher-slot wording are retained."
+        ],
+        "preserved_ambiguities": [
+          "The retained higher_levels still says increase the unblockable damage by 1d4 per slot above 1st, although the revised base effect no longer identifies unblockable damage.",
+          "draft_note still claims a reaction without a trigger, although both current casting field and effect now say action. It is stale metadata, not a missing current casting trigger."
+        ]
+      },
+      {
+        "change": "embedded_creature_statistics_removed",
+        "source_name": "Animate skull",
+        "current_name": "Animate skull",
+        "mapping": {
+          "magic_class": "Arcane",
+          "level": "1",
+          "group": "Arcane spells"
+        },
+        "before": {
+          "name": "Animate skull",
+          "group": "Arcane spells",
+          "lvl": "1",
+          "types": "Necromancy, Arcane 1",
+          "casting": "action",
+          "components": "verbal, somatic, material(1 skull, a drop of blood worth 1 hp)",
+          "range": "touch",
+          "effect": "As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.\n\nA skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1):\n\nType: small undead\n\nHP: 1d4+1\nAC: 12, no block\nSpeed: 30 feet, float up to 10 feet.\n\nPROFICIENCY BONUS: 2\n\nSAVES: charisma\n\nSTR: 7, DEX: 12, CON: 10, INT: 12, WIS: 10, CHA: 10\n\nSkills: 1 skill of choice, using the casters arcana bonus for it.\n\nPerks: Darkvision(60 feet)\n\nAttacks:\n\n* Bite (dex) +3 : 1d4 + 3 piercing damage",
+          "higher_levels": "Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know."
+        },
+        "after": {
+          "name": "Animate skull",
+          "group": "Arcane spells",
+          "lvl": "1",
+          "types": "Necromancy, Arcane 1",
+          "casting": "action",
+          "components": "verbal, somatic, material(1 skull, a drop of blood worth 1 hp)",
+          "range": "touch",
+          "effect": "As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.\n\nA skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1)",
+          "higher_levels": "Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know."
+        },
+        "changed_fields": {
+          "effect": {
+            "before": "As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.\n\nA skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1):\n\nType: small undead\n\nHP: 1d4+1\nAC: 12, no block\nSpeed: 30 feet, float up to 10 feet.\n\nPROFICIENCY BONUS: 2\n\nSAVES: charisma\n\nSTR: 7, DEX: 12, CON: 10, INT: 12, WIS: 10, CHA: 10\n\nSkills: 1 skill of choice, using the casters arcana bonus for it.\n\nPerks: Darkvision(60 feet)\n\nAttacks:\n\n* Bite (dex) +3 : 1d4 + 3 piercing damage",
+            "after": "As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.\n\nA skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1)"
+          }
+        },
+        "preserved_rule_values": {
+          "group": "Arcane spells",
+          "lvl": "1",
+          "types": "Necromancy, Arcane 1",
+          "casting": "action",
+          "components": "verbal, somatic, material(1 skull, a drop of blood worth 1 hp)",
+          "range": "touch",
+          "higher_levels": "Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know."
+        },
+        "removed_text_preservation": ".task-tools/nov30-presync-values.json retains the exact former effect, including the removed statblock.",
+        "current_summon_links": [
+          {
+            "monster": "animated skull",
+            "notes": "Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ."
+          }
+        ],
+        "resolved_linked_monsters": [
+          {
+            "name": "animated skull",
+            "group": "Workbook reference creatures",
+            "details": {
+              "meta": "small undead",
+              "cr": "1/4",
+              "ac": "12",
+              "block": "-",
+              "hp": "1d4+1",
+              "speed": "30ft, float",
+              "abilities": {
+                "str": "7",
+                "dex": "12",
+                "con": "10",
+                "int": "12",
+                "wis": "10",
+                "cha": "9"
+              },
+              "traits": [
+                {
+                  "name": "Traits",
+                  "description": "darkvision"
+                }
+              ],
+              "actions": [
+                {
+                  "name": "Bite +3",
+                  "description": "1d4+3 p, DC 12"
+                }
+              ],
+              "notes": [
+                "Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.",
+                "CR preserves the displayed d/m fraction; Excel stored this cell as a date serial."
+              ],
+              "source_ref": "dnd spreadsheet.xlsx / creatures!A2:P2",
+              "encounter_theme": "Tombs & restless dead"
+            },
+            "source": "monsters.yaml"
+          }
+        ],
+        "conservation_note": "The author removes embedded statistics but leaves the existing canonical summon link. The linked workbook reference is not automatically a newly approved exact replacement for every deleted stat; no removed stats were restored or silently reconciled.",
+        "remaining_wording_issue": "The new effect still announces following stats (MOD represents the casting modifier, minimum 1), but no stat list follows."
+      },
+      {
+        "change": "embedded_creature_statistics_removed",
+        "source_name": "Create skeleton",
+        "current_name": "Create skeleton",
+        "mapping": {
+          "magic_class": "Arcane",
+          "level": "1",
+          "group": "Arcane spells"
+        },
+        "before": {
+          "name": "Create skeleton",
+          "group": "Arcane spells",
+          "lvl": "1",
+          "types": "necromancy, Arcane 1",
+          "casting": "1 action",
+          "components": "verbal, somatic, material (medium skeleton or decaying corpse)",
+          "range": "15",
+          "effect": "As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak. The skeleton has the following stats:\n\nType: medium undead, humanoid\n\nHP: 1d8 + 1\nAC: 10 + dex\nSpeed: 30 feet.\n\nPROFICIENCY BONUS: 3\n\nSAVES: none\n\nSTR: 16, DEX: 14, CON: 10, INT: 8, WIS: 8, CHA: 5\n\nSkills: Skeletons are proficient with simple weapons, light armor, light shields, and perception.\n\nPerks: Darkvision(120), cold resistance, piercing resistance\n\nAttacks:\n\n* Bony claws (dex) +5 1d4+3",
+          "higher_levels": "Per spell slot level above 1st, create an additional skeleton (requires an extra corpse or skeleton.)\n\nScaling: Skeletons are upgraded depending on your casting bonus:\n\n1. no upgrades\n\n2. Skeletons health increased by your intelligence bonus.\n\n3. Skeletons are now proficient with martial weapons\n\n4. Skeletons are now proficient with medium armor\n\n5. Skeletons are now proficient with heavy armor\n\n6. Skeletons gain a +4 bonus to one attribute of choice."
+        },
+        "after": {
+          "name": "Create skeleton",
+          "group": "Arcane spells",
+          "lvl": "1",
+          "types": "necromancy, Arcane 1",
+          "casting": "1 action",
+          "components": "verbal, somatic, material (medium skeleton or decaying corpse)",
+          "range": "15",
+          "effect": "As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak.",
+          "higher_levels": "Per spell slot level above 1st, create an additional skeleton (requires an extra corpse or skeleton.)\n\nScaling: Skeletons are upgraded depending on your casting bonus:\n\n1. no upgrades\n\n2. Skeletons health increased by your intelligence bonus.\n\n3. Skeletons are now proficient with martial weapons\n\n4. Skeletons are now proficient with medium armor\n\n5. Skeletons are now proficient with heavy armor\n\n6. Skeletons gain a +4 bonus to one attribute of choice."
+        },
+        "changed_fields": {
+          "effect": {
+            "before": "As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak. The skeleton has the following stats:\n\nType: medium undead, humanoid\n\nHP: 1d8 + 1\nAC: 10 + dex\nSpeed: 30 feet.\n\nPROFICIENCY BONUS: 3\n\nSAVES: none\n\nSTR: 16, DEX: 14, CON: 10, INT: 8, WIS: 8, CHA: 5\n\nSkills: Skeletons are proficient with simple weapons, light armor, light shields, and perception.\n\nPerks: Darkvision(120), cold resistance, piercing resistance\n\nAttacks:\n\n* Bony claws (dex) +5 1d4+3",
+            "after": "As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak."
+          }
+        },
+        "preserved_rule_values": {
+          "group": "Arcane spells",
+          "lvl": "1",
+          "types": "necromancy, Arcane 1",
+          "casting": "1 action",
+          "components": "verbal, somatic, material (medium skeleton or decaying corpse)",
+          "range": "15",
+          "higher_levels": "Per spell slot level above 1st, create an additional skeleton (requires an extra corpse or skeleton.)\n\nScaling: Skeletons are upgraded depending on your casting bonus:\n\n1. no upgrades\n\n2. Skeletons health increased by your intelligence bonus.\n\n3. Skeletons are now proficient with martial weapons\n\n4. Skeletons are now proficient with medium armor\n\n5. Skeletons are now proficient with heavy armor\n\n6. Skeletons gain a +4 bonus to one attribute of choice."
+        },
+        "removed_text_preservation": ".task-tools/nov30-presync-values.json retains the exact former effect, including the removed statblock.",
+        "current_summon_links": [
+          {
+            "monster": "animated skeleton",
+            "notes": "Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ."
+          }
+        ],
+        "resolved_linked_monsters": [
+          {
+            "name": "animated skeleton",
+            "group": "Workbook reference creatures",
+            "details": {
+              "meta": "medium undead, humanoid",
+              "cr": "1/2",
+              "ac": "12",
+              "block": "2 / +4",
+              "hp": "1d8+1",
+              "speed": "30ft",
+              "abilities": {
+                "str": "16",
+                "dex": "14",
+                "con": "10",
+                "int": "8",
+                "wis": "8",
+                "cha": "5"
+              },
+              "traits": [
+                {
+                  "name": "Traits",
+                  "description": "darkvision 120ft, cold resistance, piercing resistance"
+                }
+              ],
+              "properties": "Peon: is proficient with simple weapons and light armor and shields",
+              "actions": [
+                {
+                  "name": "Claw +5",
+                  "description": "1d4 +3s, DC 13"
+                }
+              ],
+              "notes": [
+                "Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.",
+                "CR preserves the displayed d/m fraction; Excel stored this cell as a date serial."
+              ],
+              "source_ref": "dnd spreadsheet.xlsx / creatures!A3:P3",
+              "encounter_theme": "Tombs & restless dead"
+            },
+            "source": "monsters.yaml"
+          }
+        ],
+        "conservation_note": "The author removes embedded statistics but leaves the existing canonical summon link. The linked workbook reference is not automatically a newly approved exact replacement for every deleted stat; no removed stats were restored or silently reconciled.",
+        "remaining_wording_issue": null
+      },
+      {
+        "change": "added_normal_spell",
+        "source_name": null,
+        "current_name": "Mystic seal",
+        "mapping": {
+          "magic_class": "Mystic",
+          "level": "5",
+          "group": "Mystic spells"
+        },
+        "authored_entry": {
+          "name": "Mystic seal",
+          "group": "Mystic spells",
+          "lvl": "5",
+          "types": "Abjuration, Mystic 5",
+          "casting": "10 minutes",
+          "components": "Somatic, verbal, material(silver dust worth 50gp, crushed gemstones worth 50gp)",
+          "duration": "permanent",
+          "range": "touch",
+          "effect": "Over a 10 minute long ritual, trace our a circular, triangular, or rectangular seal, up to 30ft in diameter.\nThe seal forbids the use of non-mystic magic in its presence once creted, and any attempt to dispell it incurs disadvantage on associated rolls.\n\nDuring creation, you may modify the seal in one of the following ways:\n* The seal will forbid a target creature from leaving. The creature must be present and chosen at some point in the seals creation. Attempts to move, target, or use abilities that would exit the area or brea the seal are instead negated or reverted by means of magic (Subject to GM.)\n* The seal will conceal any creature or object within it from divination magic, making divination magic ignore them entirely.\n* Creatures within the seal cannot be targeted by creatures outside the seal.\n* The DC to dispell the seal is increased by 1.\n* The caster may siphon off the energies of creatures or object within the seal (Subject to GM) granting the caster one permanent ability from the object or creature surrounded by the seal. Unsecured creatures do not permit this. A caster cannot maintain more than 1 such siphoning seal at a time. Creating a new one with this feature dispells the old one and makes it inert.\n* The caster may cast one spell on a creature standing on the seal. This spells duration is changed to permanent. If the caster performs such a feat again in combination with this spell, the previous permanent spell is dispelled. Doing so destroys the seal.\n\nOther casters who can cast this spell may participate in the seals creation, allowing them to modify the seal in a way of their choosing(from the list.)\nIf a circle is chosen, any DC to dispell or break the seal is increased by 2.\nIf a triangly is chosen, the caster may choose an additional modification.\nIf a square is chosen, the caster may target creatures in the area with spells that have a touch or self range, so long as they have a casting focus and are within 1 mile of the seal.",
+          "higher_levels": "If cast using a 6th level spell slot, you may also choose to employ one of the following shapes:\n* pentagram - If a creature within the seal is slain, it either grants the caster a +1 bonus to maximum rest dice, up to a max of +3. Or it makes any stolen ability or benefit(via the 5th upgrade) permanent. No more than 1 such permanent ability can be gained.\n* hexagram - If a non-corporeal creature is moved onto or within the seal, it is immediately imprisoned and cannot leave until the seal is destroyed or broken from outside. The seal will burn and melt itself into the nearest solid surface, creating its own molten base if no solid ground is available."
+        },
+        "ordinary_spell_status": "Explicit ordinary Mystic 5 spell in the normal source file, outside Pending spell reviews."
+      },
+      {
+        "change": "added_normal_spell",
+        "source_name": null,
+        "current_name": "Soul strike",
+        "mapping": {
+          "magic_class": "Mystic",
+          "level": "5",
+          "group": "Mystic spells"
+        },
+        "authored_entry": {
+          "name": "Soul strike",
+          "group": "Mystic spells",
+          "lvl": "5",
+          "types": "Evocation, Divination",
+          "casting": "free action",
+          "components": "verbal, weapon, 1d4 HP",
+          "duration": "instant",
+          "range": "attack",
+          "effect": "When making an attack with a weapon, you may cast this spell as a free action by sacrificing 1d4 HP, enhancing the attack and granting it the following properties:\n* It cannot critically fail. A critical failure is instead treated as a critical strike.\n* The attack adds your casting bonus to hit.\n* If it hits, it deals an additional 5d8 radiant damage, even if it is blocked. The damage is multiplied on a critical hit.\n\nIf this slays the creature, the spell slot used to cast it(or resources) are restored.",
+          "higher_levels": "If cast using a 6th level spell slot, the damage is increased to 7d8 radiant damage, and the attack cannot be blocked."
+        },
+        "ordinary_spell_status": "Explicit ordinary Mystic 5 spell in the normal source file, outside Pending spell reviews."
+      }
+    ],
+    "preserved_rule_values": {
+      "Soul strike": {
+        "casting": "free action when making a weapon attack",
+        "components": "verbal, weapon, 1d4 HP",
+        "duration": "instant",
+        "range": "attack",
+        "hp_cost": "sacrifice 1d4 HP",
+        "critical_failure": "treated as a critical strike",
+        "attack_bonus": "add casting bonus to hit",
+        "radiant_damage": "5d8 on a hit, even if blocked; multiplied on a critical hit",
+        "kill_refund": "If this slays the creature, the spell slot used to cast it(or resources) are restored.",
+        "sixth_slot": "7d8 radiant damage and the attack cannot be blocked"
+      },
+      "Mystic seal": {
+        "casting": "10 minutes; effect describes a 10-minute ritual",
+        "components": "Somatic, verbal, silver dust worth 50gp and crushed gemstones worth 50gp",
+        "material_consumption": "Not explicitly stated; do not silently consume or preserve by a new rule.",
+        "range": "touch",
+        "duration": "permanent",
+        "base_shapes": "circular, triangular or rectangular",
+        "maximum_size": "30 feet in diameter",
+        "base_prohibition": "non-Mystic magic in its presence",
+        "dispel_attempts": "disadvantage on associated rolls",
+        "base_modifications": [
+          "Forbid one creature present and chosen during creation from leaving; exiting or seal-breaking attempts negated or reverted, subject to GM.",
+          "Conceal creatures and objects inside from divination magic.",
+          "Creatures within cannot be targeted by creatures outside.",
+          "Increase dispel DC by 1.",
+          "Siphon one permanent ability from a secured creature or object, subject to GM; at most one such seal maintained, new seal makes previous one inert.",
+          "Make one spell cast on a creature standing on the seal permanent, destroying the seal; doing this again dispels the prior permanent spell."
+        ],
+        "collaborators": "Other casters able to cast this spell may participate and each modify the seal from the list.",
+        "circle": "DC to dispel or break increases by 2",
+        "triangle": "one additional modification",
+        "square": "caster with a casting focus within 1 mile can target creatures in the area with touch- or self-range spells",
+        "sixth_slot_pentagram": "A creature slain within grants +1 maximum rest die up to +3, or makes one stolen ability/benefit permanent; at most one such permanent ability.",
+        "sixth_slot_hexagram": "A non-corporeal creature moved within is imprisoned until the seal is destroyed or broken from outside. The seal burns/melts into the nearest solid surface or creates a molten base."
+      }
+    },
+    "removed_source_conservation": {
+      "deleted_annotated_snapshot_files": [
+        {
+          "path": "data/geomancy-review-but-like-reviewed-this-time/source-55-60.yaml",
+          "entries": [
+            "Bloomguard"
+          ],
+          "author_deletion_preserved": true,
+          "exact_presync_text_in": ".task-tools/nov30-presync-values.json",
+          "record_values_preserved_in": "docs/archives/geomancy-review-2026-11-29.json previous_annotated_entries",
+          "archived_records_equal_deleted_records": true
+        },
+        {
+          "path": "data/geomancy-review-but-like-reviewed-this-time/source-61-67.yaml",
+          "entries": [
+            "Geochemical Golem"
+          ],
+          "author_deletion_preserved": true,
+          "exact_presync_text_in": ".task-tools/nov30-presync-values.json",
+          "record_values_preserved_in": "docs/archives/geomancy-review-2026-11-29.json previous_annotated_entries",
+          "archived_records_equal_deleted_records": true
+        },
+        {
+          "path": "data/geomancy-review-but-like-reviewed-this-time/source-index.json",
+          "author_deletion_preserved": true,
+          "index_preserved_in": "data/geomancy-review/source-index.json",
+          "index_values_identical": true,
+          "exact_presync_text_in": ".task-tools/nov30-presync-values.json"
+        }
+      ],
+      "active_originals_and_decisions": [
+        {
+          "path": "data/geomancy-review/source-55-60.yaml",
+          "unchanged_from_base": true
+        },
+        {
+          "path": "data/geomancy-review/source-61-67.yaml",
+          "unchanged_from_base": true
+        },
+        {
+          "path": "data/geomancy-review/decisions.yaml",
+          "unchanged_from_base": true
+        }
+      ],
+      "active_pending_names": [
+        "Bloomguard",
+        "Geochemical Golem"
+      ],
+      "decision": "The author removed redundant annotated snapshots, not the current source originals or latest decisions. Do not infer either approval or rejection of Bloomguard or Geochemical Golem.",
+      "archive_policy": "Keep the historical archives unchanged; deleted older comments and mechanics are already conserved there and in the exact presync snapshot."
+    },
+    "reference_audit": {
+      "old_name_search_scope": "Live data files with yaml/yml/json/md/txt/csv extensions, case-insensitive and whitespace-tolerant",
+      "old_name_references": [],
+      "required_rename_reference_changes": [],
+      "canonical_links": {
+        "Animate skull": "animated skull",
+        "Create skeleton": "animated skeleton"
+      },
+      "linked_monster_records_resolve": true,
+      "note": "Both existing canonical links compile. Their workbook-reference status and priority notes remain unchanged."
+    },
+    "needed_design_questions": [
+      {
+        "name": "Banshee visage",
+        "authored_wording": "higher_levels: increase the unblockable damage by 1d4",
+        "question": "The revised base effect increases sonic damage but no longer calls it unblockable. What damage does this higher-slot clause increase, and does it preserve unblockability?",
+        "action": "Preserve both current authored fields and report the discrepancy; no mechanical correction."
+      },
+      {
+        "name": "Animate skull",
+        "authored_wording": "A skull servant has the following stats (MOD represents the casting modifier. min 1)",
+        "question": "This introduction remains after the author removed the statblock. Existing linked animated-skull statistics are a workbook reference with differences from the removed source, not a declared exact substitution.",
+        "action": "Preserve the removal and canonical link; no statblock reinsertion or inferred reconciliation."
+      },
+      {
+        "name": "Mystic seal",
+        "authored_wording": "The fifth modification grants one permanent ability; the sixth-slot pentagram can make the fifth modification's stolen ability permanent.",
+        "question": "What distinguishes the fifth modification's already-permanent ability from the pentagram's permanence, especially when a new siphoning seal makes the previous seal inert?",
+        "action": "Preserve all authored permanence and one-seal/one-permanent-ability restrictions without selecting a new duration."
+      },
+      {
+        "name": "Mystic seal",
+        "authored_wording": "Dispel DC modifiers of +1 and +2 are supplied, without a base dispel/break DC or procedure.",
+        "question": "Which base DC and checks/saves apply to dispelling or breaking the seal?",
+        "action": "Do not invent a DC, save or breaking procedure."
+      },
+      {
+        "name": "Mystic seal",
+        "authored_wording": "Initial choices are circular, triangular, or rectangular; the remote touch/self-spell benefit is stated only for a square.",
+        "question": "Does the square benefit apply only to square seals, or also to other rectangular seals?",
+        "action": "Retain the different shape terms and do not broaden the benefit."
+      }
+    ],
+    "other_preserved_authored_wording": [
+      {
+        "name": "Soul strike",
+        "wording": "If this slays the creature, the spell slot used to cast it(or resources) are restored.",
+        "preservation": "The 1d4 HP sacrifice and the exact slot/resource refund wording are retained without adding an HP-refund interpretation, a casting limit or a new timing rule."
+      }
+    ],
+    "policy_note": "FOR_AI requires rule-changing or nonsensical wording to be reported in ai_data_design_points_of_interest.md rather than silently fixed. This audit only records the concrete issues; root owns any append to that log.",
+    "unrelated_work_untouched": [
+      "docs/hardcoded-rules-audit-2026-11-30.md",
+      "data",
+      "tests",
+      "runtime",
+      "historical archives"
+    ]
+  },
+  "consumed_author_note": ", IT IS MADE BY THE ORIGINAL AUTHOR AND INTENDED FOR THE NEXT AI RUN. AFTER THE RUN, REMOVE THE NOTE.\n\n---\nPlease, whatever is being done in tests, do not arbitrarily assert vs hardcoded values about whether or not spells or monster counts are set to something, or at least centralize the values somewhere. I dont want to change it every time.\n\nThan you.",
+  "editorial_cleanup": {
+    "spell": "Banshee visage",
+    "removed_field": "draft_note",
+    "removed_text": "The draft specifies a reaction without naming the event that triggers it.",
+    "reason": "The author explicitly changed casting and effect to action; this old reaction warning is no longer applicable."
+  },
+  "golem_restoration_request": "V. requested the full alchemical/material-infusion golem spell for renewed review, relayed by Nauris on 30 November 2026.",
+  "previous_active_decisions": [
+    {
+      "name": "Bloomguard",
+      "status": "draft",
+      "decision": "Reincorporate the completed author final-answer into one pending review draft. Its mechanics are retained, and Mystic 5 is offered only as a provisional classification for V. to approve. This remains outside the normal spell lists.",
+      "conversion": {
+        "name": "Bloomguard",
+        "magic_class": "Mystic",
+        "level": "5",
+        "casting": "1 action",
+        "components": "A staff, wand, polearm, or stick used as the focus, and dirt, soil, or mud containing a fungal or floral strain or microbe",
+        "range": "Touch to initiate; further directing distance awaits an author ruling",
+        "duration": "Up to 3d4 rounds of growth; 8 hours before deterioration begins",
+        "effect": "As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud. A fungal or floral strain or microbe in that substrate mutates into a rapidly growing large organism. Its growth, size and direction can be directed by you so long as you maintain the same focus tool used to cast the spell.\n\nThe organism grows for up to 3d4 rounds. Each round it grows, you can use an action to direct the new growth, allowing up to a 5-foot cube of mass to grow in an area of your choice. You may also attempt to direct growth as a bonus action by succeeding on a DC 17 Arcana or Nature check. The relationship between that bonus-action attempt and the round's volume limit is an open author question below.\n\nYou may sacrifice one rest die to force a 5-foot area of the organism into a shape or function. Specific functions and any statistics they need remain subject to an author ruling. If you are preoccupied and do not direct its growth, the GM decides how it grows.\n\nThe organism has the following statistics:\n\n* HP: 200.\n* AC: 0.\n* It cannot block and automatically fails all saves.\n* It has resistance to all nonmagical damage.\n* Regeneration: 20.\n* If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.\n\nThe organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth, becoming frail and rapidly mutating. This does not specify immediate disappearance or death at the eight-hour mark; its subsequent decline awaits an author ruling.\n\nIts magically altered nature is closer to algae or lichen, while its macroscopic appearance adapts into a strange tree, mushroom, or sponge-like structure.",
+        "design_notes": "Awaiting V.'s approval. Mystic 5 is a provisional classification, not an author-approved magic class or level: the spell develops an existing organism from natural substrate, and the gradual growth is narrower than the current Mystic 6 Power word: Grow, while its authored 200 HP, regeneration 20, broad nonmagical resistance and eight-hour stable period justify a high slot. The action, focus choices, natural substrate, 3d4 rounds, 5-foot-cube direction, DC 17 bonus-action check, rest-die shaping, GM-directed unattended growth, defensive statistics, reconnection delay and post-eight-hour decline come from the completed final-answer. This draft does not select missing segment-HP, regeneration-timing, function-statistics or reconnection rules; those are listed as author questions. No upcast progression or concentration requirement was supplied by the author, so none is proposed here."
+      },
+      "related_spells": [
+        {
+          "name": "Power word: Grow",
+          "group": "Mystic spells",
+          "notes": "Existing Mystic 6 grows a tree, growth or bush into useful structures within a 60-foot radius. Bloomguard instead starts from a microbe or strain and grows by directed rounds, with authored resilience and reconnection mechanics."
+        },
+        {
+          "name": "Druidic staff",
+          "group": "Mystic spells",
+          "notes": "Existing Mystic 2 staff enchantment has a charged Earthwork option. Bloomguard uses its own focus and organism rather than granting or altering those staff charges."
+        }
+      ],
+      "questions": [
+        "Approve or replace the provisional Mystic 5 classification. The author has not yet assigned a magic class or spell level.",
+        "Does a successful bonus-action DC 17 Arcana or Nature check add another 5-foot cube that round, or replace/direct the same round's growth? What happens to that direction on a failed check?",
+        "When does the 3d4-round growth period begin, what initial size does the organism have, and how does attempted growth interact with occupied spaces or obstacles? No attack, damage, restraint, forced-movement or load-bearing statistics are specified.",
+        "What counts as maintaining the original focus tool, what is the control distance, and can the caster resume directing growth after becoming preoccupied or losing the tool?",
+        "Is the 200 HP one pool for the entire organism or a pool for each segment? When does regeneration 20 occur, and can any regeneration or reconnection happen after the organism reaches 0 HP?",
+        "For segment reconnection, what surviving material must remain, what gaps can be bridged, does regrowth add volume after the initial growth period, and is reconnection guaranteed or only attempted after 1d3+1 rounds?",
+        "What shapes and functions may a sacrificed rest die create in a 5-foot area? Specify any costs in actions and any statistics needed for moving, attacking, restraining, supporting loads or providing cover rather than importing a creature template.",
+        "After eight hours, how quickly does the organism become frail or mutate, which statistics change, and when does it finally die or collapse?"
+      ],
+      "review": "reevaluate final-answer now that it is fixed.",
+      "final-answer": "As an action, using a staff, wand, polearm, or stick, tap a piece of dirt, soil, or mud, forcing a fungal or floral strain or microbe to mutate into a rapidly growing large organism. Its growth, size, and direction can be directed by the caster so long as they maintain the focus tool(staff, wand, polearm, or stick) used for this spell.\n  The plant grows up to 3d4 rounds. \n  Each round plant grows, the caster can use an action to direct the new plant, allowing it to grow up to a 5ft cube worth of mass in an area of the casters choice.\n  The caster may attempt a bonus action to also do it but that should be a DC 17 arcana or nature check.\n  The caster may sacrifice a rest dice to force a 5ft area of the plant into a shape or function.\n  If the caster is preoccupied and does not direct the plants growth, the GM decides (Subject to GM.)\n  The plant has 200HP, AC 0, cannot block, fails all saves, but has resistance to all non-magical damage, regeneration 20, and if a a segment of it is destroyed, it will attempt to regrow and reconnect with itself within 1d3+1 rounds.\n  The plant lasts up to 8 hours, after which it begins to suffer the adverse effects of its accelerated growth, becoming frail and rapidly mutating.\n  Technically, due to its magically altered nature, it is closer to an algae or lychen, though its exact appearance and shape will adapt to the macroscopic world, resembling a weird tree, mushroom, or sponge-like structure.\n\nPlease attempt to reincorporate this into a new spell."
+    },
+    {
+      "name": "Geochemical Golem",
+      "status": "needs-design",
+      "decision": "V. explicitly wants to leave this important golemancy project in review and tackle it last. Preserve the source and open questions; no new spell, archetype or monster is approved here.",
+      "questions": [
+        "Can material-infused creatures remain monster options under a consolidated summon?",
+        "Which template, commands, costs, and scaling fit character levels 1-12?"
+      ],
+      "review": "Leave in review for now. this is equivalent to an important project. I wanna tackle it last."
+    }
+  ],
+  "restored_golem_decision": {
+    "name": "Geochemical Golem",
+    "status": "needs-design",
+    "decision": "Restore the complete Geochemical Golem (Alchemical Golem) source spell and its material-infusion system for a full renewed review, at V.'s request relayed by Nauris on 30 November 2026. The original spell, golem statistics, combination rules, material effects, costs and appearances are included below. Keep this as a review project; it is not an approved player spell or a replacement for the converted monster.",
+    "questions": [
+      "Can material-infused creatures remain monster options under a consolidated summon?",
+      "Which template, commands, costs, and scaling fit character levels 1-12?"
+    ],
+    "review": "30 November 2026 - request from V., relayed by Nauris: bring the alchemical golem spell back into review with all its properties and the system for adding materials, for another full review.",
+    "reference": {
+      "title": "Geochemical Golem / Alchemical Golem: complete original spell and infusion system",
+      "source_ref": "draft2.pdf / PDF pages 61-62",
+      "blocks": [
+        {
+          "title": "Original source for review",
+          "text": "Geochemical Golem is the original source name; Alchemical Golem is a search alias for this review. The spell, creature properties, material prices, infusion effects and appearance variations below are recovered from the original PDF pages 61-62. This is the original fifth-level Geomorphy spell for review, not a newly approved spell or a replacement with the separately converted creature rules."
+        },
+        {
+          "title": "Original spell description",
+          "text": "You draw upon the surrounding earth and rare earth elements, shaping and infusing them with arcane energy to create a Geochemical Golem. This golem acts as an ally and follows your commands, fighting on your behalf.\n\nThe Geochemical Golem is designed for combat and possesses unique abilities derived from the rare earth elements used in its creation. It can attack, defend, and perform complex tasks as directed.\n\nThe Geochemical Golem remains in this form for the duration of the spell or until it drops to 0 hit points, at which point it crumbles back into the earth. If the golem is ever more than 100 feet away from you, it continues to follow the last command you gave it."
+        },
+        {
+          "title": "At Higher Levels (original spell)",
+          "text": "When you cast this spell using a spell slot of 6th level, the duration is 8 hours. When you cast this spell using a 7th-level spell slot, the duration is 1 day.\n\nWhen you cast this spell using an 8th-level spell slot, the duration is 15 days.\n\nWhen you cast this spell using a 9th-level spell slot, the duration is a month and a day.\n\nYou don't need to concentrate on this spell after 1 hour, when you cast it at higher levels."
+        },
+        {
+          "title": "Original golem traits",
+          "text": "Elemental Infusion. The golem can be imbued with specific elemental properties, granting additional abilities such as leaving a trail of difficult terrain, emitting a noxious cloud, or radiating intense heat. The specific abilities are determined by the rare earth elements used in the casting.\n\nEarth Glide. The golem can burrow through nonmagical, unworked earth and stone without disturbing the material it moves through."
+        },
+        {
+          "title": "Original golem actions",
+          "text": "Slam. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 2d8 + 4 bludgeoning damage.\n\nGeochemical Blast. Ranged Spell Attack: +6 to hit, range 60 ft., one target. Hit: 3d6 acid or fire damage."
+        },
+        {
+          "title": "Original Elemental Infusion and combination rules",
+          "text": "Elemental Infusion\nYou can customize the golem's abilities based on the situation and your preference. You need to have atleast full worth of one element, to gain the effect. You can combine and mix the elements, if you want to.\n\nBasic combination\nYou can combine up to two different elements for the base casting cost of the spell. The total cost would be the sum of the individual elements chosen.\n\nAdvanced combination\nFor additional element beyond two, you can add a third element for an additional 400 gp, the forth element for an additional 2000 gp."
+        },
+        {
+          "title": "Unresolved original cost wording",
+          "text": "The spell consumes a mixture worth at least 1,000 gp. The material page separately says the total cost is the sum of the individual elements chosen, with an additional 400 gp for a third element and an additional 2,000 gp for a fourth. The source does not explain the relationship between that minimum and those summed prices. Both original statements are retained here without selecting a new cost formula."
+        },
+        {
+          "title": "Original properties and remaining source gaps",
+          "text": "The following material table contains the original golem effects only. Weapon-infusion and Bastion effects belong to separate source features. The original does not supply a numerical burrow speed for Earth Glide, an activation or saving throw for every infusion, a duplicate-material stacking rule, or all effect durations. The appearance table describes visual variations and adds no separate mechanics. These omissions remain open review points."
+        },
+        {
+          "title": "Earlier author project note (29 November 2026)",
+          "text": "Leave in review for now. this is equivalent to an important project. I wanna tackle it last."
+        }
+      ],
+      "tables": [
+        {
+          "title": "Original spell properties (PDF page 61)",
+          "columns": [
+            "Property",
+            "Original value"
+          ],
+          "rows": [
+            [
+              "Name",
+              "Geochemical Golem"
+            ],
+            [
+              "Level and school",
+              "5th Level geomorphy"
+            ],
+            [
+              "Casting Time",
+              "10 minutes (Ritual)"
+            ],
+            [
+              "Range",
+              "30 feet"
+            ],
+            [
+              "Components",
+              "V, S, M (a mixture of rare earth elements worth at least 1,000 gp, which the spell consumes)"
+            ],
+            [
+              "Duration",
+              "Concentration, up to 1 hour"
+            ],
+            [
+              "Classes",
+              "Artificer, Wizard"
+            ]
+          ]
+        },
+        {
+          "title": "Original Geochemical Golem statistics (PDF page 61)",
+          "columns": [
+            "Property",
+            "Original value"
+          ],
+          "rows": [
+            [
+              "Size, type and alignment",
+              "Large elemental, unaligned"
+            ],
+            [
+              "Armor Class",
+              "16 (natural armor)"
+            ],
+            [
+              "Hit Points",
+              "80 (10d10 + 30)"
+            ],
+            [
+              "Speed",
+              "30 ft."
+            ],
+            [
+              "Damage Resistances",
+              "bludgeoning, piercing and slashing from nonmagical attacks"
+            ],
+            [
+              "Damage Immunities",
+              "poison"
+            ],
+            [
+              "Condition Immunities",
+              "exhaustion, paralyzed, petrified, poisoned"
+            ],
+            [
+              "Senses",
+              "darkvision 60 ft., passive Perception 10"
+            ],
+            [
+              "Languages",
+              "understands the languages of its creator but cannot speak"
+            ],
+            [
+              "Challenge",
+              "5 (1,800 XP)"
+            ]
+          ]
+        },
+        {
+          "title": "Original golem ability scores (PDF page 61)",
+          "columns": [
+            "STR",
+            "DEX",
+            "CON",
+            "INT",
+            "WIS",
+            "CHA"
+          ],
+          "rows": [
+            [
+              "18 (+4)",
+              "10 (+0)",
+              "16 (+3)",
+              "6 (-2)",
+              "10 (+0)",
+              "5 (-3)"
+            ]
+          ]
+        },
+        {
+          "title": "Known Rare Elements: original material additions (PDF page 62)",
+          "columns": [
+            "Name",
+            "Cost",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "Neodrakite",
+              "300 gp",
+              "Allows the Golem to pull or push metallic objects within a 10-foot radius"
+            ],
+            [
+              "Cerithal Stone",
+              "200 gp",
+              "Leaves a trail of difficult terrain."
+            ],
+            [
+              "Lanthara Crystal",
+              "400 gp",
+              "Enhances the golem's density, increasing its Armor Class by 2."
+            ],
+            [
+              "Samarkium Ore",
+              "250 gp",
+              "Emits a noxious cloud, dealing 1d6 poison Damage to creatures in 5 feet radius."
+            ],
+            [
+              "Euralite Gem",
+              "150 gp",
+              "Grants the golem the ability to emit bright light in a 20-foot radius and dim light for an additional 20 feet."
+            ],
+            [
+              "Gadolix Shard",
+              "350 gp",
+              "Radiates intense heat, dealing extra 1d8 fire damage with Slam attack."
+            ],
+            [
+              "Ytriun Metal",
+              "300 gp",
+              "Grants the golem the ability to radiate heat, dealing 1d6 fire damage to creatures within 5 feet at the start of each of the golem's turns."
+            ],
+            [
+              "Erbion Essence",
+              "450 gp",
+              "Enhances the golem's healing capabilities, allowing it to heal itself or an ally within touch range for 1d8 hit points once per turn."
+            ],
+            [
+              "Thulmara Dust",
+              "200 gp",
+              "Grants the golem the ability to emit a chilling aura, slowing enemies within 10 feet by 10 feet of movement until the start of the golem's next turn."
+            ],
+            [
+              "Holmara Rock",
+              "400 gp",
+              "Enhances the golem's physical strength, adding +2 to its melee attack and damage rolls."
+            ],
+            [
+              "Dyspraxium Salt",
+              "350 gp",
+              "Grants the golem the ability to temporarily become incorporeal, allowing it to move through other creatures and objects as if they were difficult terrain."
+            ],
+            [
+              "Terbithal Resin",
+              "300 gp",
+              "Enhances the golem's Geochemical Blast, adding a blinding effect on a failed Constitution saving throw."
+            ]
+          ]
+        },
+        {
+          "title": "Geochemical Golem Appearance Variations (PDF page 62)",
+          "columns": [
+            "Element",
+            "Variation"
+          ],
+          "rows": [
+            [
+              "Neodrakite",
+              "Metallic veins run through its body, and its hands have a magnetic pull, attracting nearby metal objects."
+            ],
+            [
+              "Cerithal Stone",
+              "Its feet leave a trail of jagged rocks and rough terrain, making the ground behind it difficult to traverse."
+            ],
+            [
+              "Lanthara Crystal",
+              "The golem’s outer layer is denser and more reflective, giving it a polished, armored appearance."
+            ],
+            [
+              "Samarkium Ore",
+              "Pockets of noxious gas are visible within its body, occasionally seeping out in a poisonous cloud."
+            ],
+            [
+              "Euralite Gem",
+              "Bright, multicolored lights emanate from within the golem, casting a radiant glow around it."
+            ],
+            [
+              "Gadolix Shard",
+              "Parts of its body radiate intense heat, glowing red-hot and scorching the air around it."
+            ],
+            [
+              "Ytriun Metal",
+              "The golem’s surface seems to ripple with heat, and creatures close to it can feel the warmth emanating from it."
+            ],
+            [
+              "Erbion Essence",
+              "Green, healing energy pulses through its veins, and it has a calming, restorative presence."
+            ],
+            [
+              "Thulmara Dust",
+              "A chilling aura surrounds it, and frost patterns form on its surface."
+            ],
+            [
+              "Holmara Rock",
+              "Its muscles are more pronounced, and it exudes a sense of raw physical strength."
+            ],
+            [
+              "Dyspraxium Salt",
+              "Parts of its body appear translucent or ghostly, hinting at its ability to become incorporeal."
+            ],
+            [
+              "Terbithal Resin",
+              "Its eyes and mouth glow with a blinding light, and its Geochemical Blast is more potent."
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "golem_reference_provenance": {
+    "provenance": {
+      "original_document": "The Tarta Guide - The Homebrewery",
+      "original_author": "nerak",
+      "source_ref": "draft2.pdf / PDF pages 61-62",
+      "original_pdf_file_available_locally": false,
+      "original_rendered_pages_available": true,
+      "full_original_material_table_available": true,
+      "full_original_appearance_table_available": true,
+      "original_pages": [
+        {
+          "pdf_page": 61,
+          "path": ".task-tools/summon-audit-61/page-61.png",
+          "sha256": "ab779440228db1145a8a787f9bf6c9510af9f46ef19d6169630927d42a073872",
+          "visually_read_this_run": true
+        },
+        {
+          "pdf_page": 62,
+          "path": ".task-tools/summon-audit-61/page-62.png",
+          "sha256": "7f12280ce95fc1f6ec18109e7d400d3b01f61939ebecf936069b65b68c52fc61",
+          "visually_read_this_run": true
+        }
+      ],
+      "spell_transcription": {
+        "path": "data/geomancy-review/source-61-67.yaml",
+        "name": "Geochemical Golem",
+        "fields": [
+          "casting",
+          "range",
+          "components",
+          "duration",
+          "classes",
+          "description",
+          "higher_levels"
+        ],
+        "visual_confirmation": "Page 61 visually confirms the complete casting fields, spell effect and higher-slot durations. Page 62 confirms the infusion and combination wording preserved in the source records."
+      },
+      "creature_transcription": {
+        "path": "data/monsters/tarta-summons.yaml",
+        "name": "Geochemical Golem",
+        "field": "original_5e",
+        "status": "Original source stat fields, traits and actions, visually checked against PDF page 61; not the converted top-level profile."
+      },
+      "material_transcription": {
+        "path": "data/draft-reference/tarta-materials.yaml",
+        "field": "source_original.golem_infusion",
+        "status": "All twelve original golem effects and prices, visually checked against the Known Rare Elements table on PDF page 62.",
+        "combination_field": "Geochemical Golem infusion options.source_original"
+      },
+      "appearance_transcription": {
+        "path": ".task-tools/summon-audit-61/page-62.png",
+        "method": "Direct visual transcription of all twelve complete Variation cells from the original rendered source. Line wrapping normalized; wording and punctuation retained."
+      },
+      "material_names": [
+        "Neodrakite",
+        "Cerithal Stone",
+        "Lanthara Crystal",
+        "Samarkium Ore",
+        "Euralite Gem",
+        "Gadolix Shard",
+        "Ytriun Metal",
+        "Erbion Essence",
+        "Thulmara Dust",
+        "Holmara Rock",
+        "Dyspraxium Salt",
+        "Terbithal Resin"
+      ],
+      "counts": {
+        "material_effect_rows": 12,
+        "appearance_rows": 12
+      },
+      "canonical_review_entry_name": "Geochemical Golem",
+      "search_alias": "Alchemical Golem",
+      "approval_state": "Pending review only; the user asks to restore the complete original spell and system to the review interface."
+    },
+    "original_vs_converted_status": [
+      {
+        "topic": "Base creature",
+        "original": "Original page 61 gives walking speed 30 ft. and Earth Glide, with no numerical burrow speed or Varis Block statistics.",
+        "converted_only": "The separate playable monster adds burrow 30 ft., Block values and optional companion-command timing. These completions are not inserted into this original-source payload."
+      },
+      {
+        "topic": "Material effects",
+        "original": "Source_original.golem_infusion contains the original effect and price wording.",
+        "converted_only": "Top-level material_options and source_golem_option contain completed activation costs, DC 14 checks, timings, Block riders, magnetic limits, incorporeal exit damage and other later rulings. Those are not source text and are not used in the original table."
+      },
+      {
+        "topic": "Cost combination",
+        "original": "The consumed 1,000-gp minimum, summed selected prices and third/fourth surcharges coexist without a fully defined relationship.",
+        "converted_only": "The optional converted material_rules max(1,000, subtotal) construction estimate is a later interpretation and is deliberately absent from the source rules."
+      },
+      {
+        "topic": "Repeated materials and configuration",
+        "original": "The source describes up to two different elements in the basic combination and additional third/fourth element charges, without a complete duplicate-stacking or later-reconfiguration rule.",
+        "converted_only": "The later converted configuration adds distinct-selection, no-stacking and configuration-lifetime rules; they are not inserted here."
+      },
+      {
+        "topic": "Source naming",
+        "original": "Geochemical Golem is the page-61 title.",
+        "converted_only": "Alchemical Golem is included solely as the user's search alias, not a mechanical rename or a second creature."
+      }
+    ],
+    "payload_validation": {
+      "reference_keys": [
+        "title",
+        "source_ref",
+        "blocks",
+        "tables"
+      ],
+      "only_generic_reader_shapes": true,
+      "human_readable_content": true,
+      "no_json_statblock_dump": true,
+      "all_table_cells_strings": true,
+      "all_table_widths_match": true,
+      "all_original_material_effects_literal": true,
+      "no_normal_spell_promotion": true,
+      "no_invented_mechanics": true
+    }
+  },
+  "catalog_snapshot": {
+    "spells": 476,
+    "monsters": 302,
+    "pending_reviews": 2
+  },
+  "policy": "Original spell/golem reference content remains pending; catalog tests use source inventories or scoped identity fixtures rather than fixed current totals.",
+  "validation": {
+    "review_python": 47,
+    "catalog_python": 37,
+    "import_completeness": 1,
+    "reader_javascript": 55,
+    "promotion_javascript": 5,
+    "monster_javascript": 8,
+    "result": "all focused checks passed; no fixed current catalog total is a test gate"
+  },
+  "catalog_test_cleanup": {
+    "inventory": "authored source identities vs compiled original targets, import indexes and initial editor profiles",
+    "campaign_import": "removed only redundant total/folder assertions, retaining source ID-set and uniqueness checks",
+    "protected_template_fixture": "unchanged named historical examples and mechanic-specific checks"
+  }
+}

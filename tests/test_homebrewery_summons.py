@@ -4,20 +4,24 @@ import unittest
 
 import yaml
 
+from catalog_expectations import authored_monster_profiles, authored_relocated_monsters
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class HomebrewerySummonsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.document = yaml.safe_load((ROOT / 'data/monsters/tarta-summons.yaml').read_text(encoding='utf-8'))
-        cls.entries = cls.document['entries']
+        cls.entries = authored_relocated_monsters(ROOT / 'data', {'monsters/tarta-summons.yaml'})
+        cls.entries.extend(entry for _, entry in authored_monster_profiles(ROOT / 'data')
+                           if entry['name'] in {'Resilient Plant', 'Geochemical Golem'})
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
     def test_six_source_blocks_and_three_completed_templates_have_stable_identities(self):
-        expected = {'Earth Elemental Servant', 'Resilient Plant', 'Awakened Earth', 'Geochemical Golem', 'Stone Servant', 'Colossal Sand Golem', 'Thorn Spitter', 'Rockplica duplicate', 'Stone illusion duplicate'}
+        expected = {'Earth Elemental Servant', 'Resilient Plant', 'Awakened Earth', 'Geochemical Golem', 'Stone Servant', 'Colossal Sand Golem', 'Thorn Spitter', 'Stoneform Duplicate', 'Stone illusion duplicate'}
         self.assertEqual(set(self.by_name), expected)
-        self.assertEqual(len({entry['id'] for entry in self.entries}), 9)
+        self.assertEqual(self.by_name['Stoneform Duplicate']['source_naming']['original_name'], 'Rockplica duplicate')
+        self.assertEqual(len({(entry['source_ref'], entry['name']) for entry in self.entries}), 9)
         self.assertTrue(all(entry['group'] == 'Tarta Homebrewery - Summons' for entry in self.entries))
         for entry in self.entries:
             self.assertTrue(entry['source_ref'].startswith('draft2.pdf / PDF page '))
@@ -80,10 +84,10 @@ class HomebrewerySummonsTests(unittest.TestCase):
         self.assertIn('Block DC 8 + that spell attack bonus', thorn_attack)
 
     def test_duplicate_defaults_are_complete_and_keep_optional_templates_and_shared_resources(self):
-        for name in ['Rockplica duplicate', 'Stone illusion duplicate']:
+        for name in ['Stoneform Duplicate', 'Stone illusion duplicate']:
             entry = self.by_name[name]
             self.assertEqual(entry['type'], 'construct')
-            self.assertEqual(entry['cr'], '1' if name == 'Rockplica duplicate' else '0')
+            self.assertEqual(entry['cr'], '1' if name == 'Stoneform Duplicate' else '0')
             self.assertTrue(all(str(score).isdigit() for score in entry['abilities'].values()))
             self.assertTrue(all(str(score).startswith('Controller ') for score in entry['source_template']['abilities'].values()))
             self.assertNotIn('xp', entry)
@@ -91,7 +95,7 @@ class HomebrewerySummonsTests(unittest.TestCase):
             self.assertIn('model creature', setup)
             self.assertIn('including an NPC', setup)
             self.assertIn('neither creates a creature nor grants control', setup)
-        rock = ' '.join(row['description'] for row in self.by_name['Rockplica duplicate']['traits'])
+        rock = ' '.join(row['description'] for row in self.by_name['Stoneform Duplicate']['traits'])
         self.assertIn("model creature's existing supply", rock)
         self.assertIn('cannot create another duplicate or summon', rock)
         self.assertIn('no independent concentration capacity', rock)

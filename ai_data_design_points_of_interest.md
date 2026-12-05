@@ -126,3 +126,225 @@ Entries still requiring a complete design decision:
 28:11:2026 configurable initiative movement
 
 - Nauris/V clarified that movement enforcement should be a game toggle. Own-turn-only movement and distance enforcement are separate campaign settings; source rules are unchanged. Own-turn-only defaults off and the prior distance-cap default stays on. Each token, including summons, uses its own initiative entry. GM movement/reposition handles reactions, forced movement and shared-turn exceptions; this does not prevent editing sheets or resolving saves outside a turn.
+
+28:11:2026 removal of upgrade grants
+
+- Deep past's extra feat upgrade is distinct from Bardic traits. The source grants two Bardic traits at level 2 and another at level 3, so clearing selected traits legitimately returns that picker to 0/3 from level 3 onward. Added an allowance explanation and a linked feat-upgrade control to make those separate choices visible.
+- Confirmed and fixed stale dependent choices in Rite magic and Arcane insight: saved bonus-upgrade answers could keep opening spell fields after the granting source was removed. Active values now come only from available slots; inactive answers remain stored without granting spells, modifiers or qualifications. Sworn, Mana-refusal and conditional class/ancestry follow-ups use the same validation.
+- Multiple grant sources now retain separate feat-upgrade choices. Removing one source deactivates its pick instead of silently assigning it to another source or to an empty base slot. Legacy active choices receive source markers when the builder opens or the character is reconciled; source game rules are unchanged.
+- Checked automatic feat-provided class and ancestry selections as well. Expanded alchemy and Mixed elemental descendant previously reinserted a removed bonus because the feat's answer remained set. Removing the bonus now clears that answer. Surviving constrained bonus allowances can recover legal saved picks after an earlier grant is removed, using the existing list prerequisites and repeat limits.
+- Martial artist appears in the Monk's first archetype list at level 4, while the current archetype's earliest explicit feature is level 5. The existing metadata therefore cannot place it in that level-4 slot. Left the rule text and starting-level policy unchanged; this discrepancy needs an author decision. The level-7 upgrade/removal regression uses an eligible later slot.
+
+
+28:11:2026 multiclass progression and Bard learning
+
+- User confirmed Bard learning rounds up: levels 1/2 permit spell level 1, levels 3/4 spell level 2, and Bard 11 permits spell level 6. Added an automatic class-level learning rule without editing the original source prose. Its explicit casting/upcasting rule continues to use total character level rounded up.
+- User requested actual class-level splits, with each class unlocking its own archetypes. Level history preserves when features and prerequisite qualifications were acquired. Classes retain their printed Varis spell progressions rather than importing a standard combined spell-slot table.
+- User specified standard 5e-style reduced multiclass starting training, not a second full skill/save package. Applied the matching 2014 Basic Rules proficiency grants. Alchemist and Occultist lack an identically named entry; their extra multiclass starting proficiencies need an author ruling. No full package or guessed alternate-class mapping is applied. The standard ability-score entry gates are not substituted for missing custom Varis prerequisites.
+- Rest dice follow the classes that grant them, using the existing class hit-die sizes. Class and archetype rest-dice bonuses follow their owning class; unassigned bonuses retain the starting class's die. If a future source grants a differently sized or specially restricted bonus die, it needs an explicit pool rule rather than a guessed change to every rest die. Existing manual base overrides retain a manual pool.
+- Printed class-level thresholds in upgrade counts, rest bonuses and equipment-dependent improvements use the owning class level. Ordinary cantrip milestones and ancestry thresholds continue to use total character level.
+- Spell-learning bases are separate from casting-pool levels. Occultist explicitly learns from half Occultist level but casts at half total level; Druid explicitly learns from half total level while its slot table uses Druid level. Preserved both source statements. A multiclass Druid can therefore record a higher-level known spell before its own slots can cast it; the casting controls require a sufficiently high available pool. If that source's total-level learning wording was intended to mean Druid level, it needs an author ruling.
+
+
+28:11:2026 confirmed multiclass rulings
+
+- Resolved the preceding Druid learning question: the user explicitly confirmed Druid class level, not total character level. Updated the source wording and exported learning rule to half Druid level rounded up. The slot table remains based on Druid level.
+- Resolved the preceding custom-class training question: after discussing standard 5e's reduced proficiency grants, the user identified Alchemist with Artificer and Occultist with Warlock and requested those mappings. Alchemist gains light/medium armor, shields, thieves' tools and tinker's tools when added as a secondary class. Occultist gains light armor and simple weapons. Neither gains another starting save package or skill allowance. Earlier unresolved entries are retained as history and superseded by this confirmation.
+
+
+28:11:2026 declarative character mechanics and remaining scope
+
+- New rules need explicit automation declarations for supported choices/effects; prose alone is not a reliable declaration of new mechanics. The metadata coverage inventory distinguishes declared/manual sources from legacy feat/background entries. Existing bespoke action costs, transformations, rituals, temporary states and special resource pools still need their own interpreter support before new variants can be automated.
+- The first migration preserves existing rule behavior and stored identifiers rather than rebalancing it. Rite magic still explicitly says its Minor rites cantrips cannot be upgraded, while the older progression model combines upgrade allowances by spell identity. A future per-grant restriction must distinguish a cantrip known only through that rule from the same cantrip independently learned through another source; that overlap is not resolved by this migration. The printed rule is unchanged.
+- Conditional spell costs such as psychic/HP damage and once-per-rest limits remain governed by their source text unless a supported explicit resource path is declared. Selecting an upgrade does not imply that its combat trigger, potion effect or temporary condition has occurred.
+
+
+28:11:2026 approved spell wording and pending iterations
+
+- Stoneshell (Rampart of Rubble): V.'s approved text says 3d6 plus casting bonus but gives the minimum as "min 3d8+1." Preserved both dice expressions; choosing a consistent minimum would change the authored rule.
+- Landmemory: the sixth-slot history is "increased by 10000 years" without an explicit reference value. Preserved this wording rather than selecting an absolute 10,000-year ceiling or an inferred total.
+- Crystal Shard: approved as Mystic 3 with its original redirection cone and half-effect rule. Its interactions with attack rolls, saving throws, healing and concentration are not specified. Retained the original fifth-slot upcasting threshold and did not invent a fourth-slot improvement.
+- Rebuke thy Name: the extra 1d3 rounds applies when the target "rolls 5 or lower"; whether this means the natural die or final save total is not explicit. Preserved the phrase.
+- Bestow Comfort: the author changed the base temporary HP, ally cap and duration but did not replace the source's higher-slot doubling. The approved spell keeps that upcasting; interpreting the scaling differently requires an author decision.
+- One with the land retains the author's "For the duration of the casting" sensory restriction. Whether that phrase is intended to cover the whole ongoing spell remains an author wording question. Stoneskin retains "gestone or higher metal dust" as authored; no material tier was inferred.
+- Clay Simulacra remains an unapproved Occult 4 iteration. One-third-max-HP casting cost, clay plus 500 gp of consumed silver, copying half the remaining resources after casting, no recovered resources/free equipment duplication and 3/7-day higher-slot durations are provisional choices, not author approvals. The requested attribute boosts, one-third HP, no spell above level 3 and GM intervention for conspiring multiple copies are retained. Bloomguard is still incomplete at "As an action, using a staff, po" and requires a finished description before a new conversion.
+- The numerical spell-AC rule counts direct temporary spell enchantments and conditional direct bonuses, including Arcane familiar's bond. Ordinary armor/shields, inherent item statistics, base-AC replacements and printed summoned-creature statistics do not become extra numerical spell bonuses. Any future exception to the highest-spell-bonus rule must be stated explicitly rather than inferred from spell names.
+
+
+29:11:2026 newly approved spell wording and remaining author projects
+
+- Dunedash's new base is Occult 3, but its unamended source upcasting begins at slot 6 and adds 1d10 rather than another d8. Slots 4 and 5 have no printed extra benefit. Kept that clause rather than inventing new scaling. Its damage timing says start of each of the caster's rounds and at the start of turns of creatures sharing the area; the affected-creature grouping is not made more specific. Ending the form in another creature's space, transformed size and interaction with outside temporary-HP grants also lack express rules.
+- Seismic Echo is now Mystic 4 with 4d8 damage, but the source upcast requires a ninth-level slot beyond the current sixth-slot ceiling. Preserved the clause for author resolution. The new focus/staff/polearm requirement does not expressly replace the original 500-gold obsidian shard, so that cost remains. Difficult terrain's persistence after concentration ends is still unspecified.
+- Bloomheal opens by targeting a willing living creature, then offers an undead-target alternative. The latter's willingness and concentration interactions are not explicit. Crystal Prison's damage-free version increases DC by 3, but does not identify whether that applies to the initial Dexterity save, later Strength check, or both. Preserved approved text rather than selecting an interpretation.
+- Malefic Mirror can reflect the eligible sub-effect targeting the caster, including from a multiple-target spell. The grouping of repeated bolts/hits directed at the same caster is not further defined. Geomantic Ascendancy's constitution total in rounds and its authored damage categories remain literal. The permitted tremmorsense spelling correction changes no mechanics.
+- Rockrise's permanent duration and revised growth behavior are explicit author changes; no extra dissipation, dispelling or ordinary-terrain rules were invented. Clay Simulacra's earlier provisional costs, copying restrictions and durations were explicitly approved in the latest review and are now ordinary spell rules. Breeze Whisper has no authored upgrade schedule; no schedule is inferred from its cantrip level.
+- Bloomguard remains a proposed Mystic 5 conversion, with that tradition/level awaiting approval. The supplied growth, body and regeneration rules are retained. Its pending questions cover bonus-action growth volume, initial or occupied growth, focus/range/control limits, shared versus segment HP, regeneration timing and zero HP, reconnection, functions created by rest-die shaping and decline after eight hours. These ambiguities were not settled with invented plant statistics. Geochemical Golem is explicitly deferred; the older archetype/Golemancy research ideas remain historical material rather than new active content.
+- The user now rejects entries without a current review. This supersedes the earlier policy of retaining unanswered drafts and missing descriptions. Temblor is now explicitly rejected by V.; Earth's Guidance and Stone's Embrace are rejected under the missing-review instruction. Explicit author holds for Bloomguard and Geochemical Golem remain the exceptions. Earlier archived tentative proposals do not override the current author file.
+- Author cleanup resolves the previous Arcane hex 30/60-foot discrepancy in favor of 30 feet plus the stated range upgrade, and resolves Mindspike's missing reaction event by making its casting a bonus action. Prior historical notes remain above as a record.
+
+
+30:11:2026 author push and restored original Golem system
+
+- Banshee visage now casts as an action and increases sonic damage by 1d4, but higher_levels still says to increase unblockable damage by 1d4. The revised base no longer identifies unblockable damage. Kept both authored rule fields for a decision; removed only the demonstrably obsolete reaction-trigger editorial warning.
+- Animate skull still introduces a following statblock after the author removed that block. Existing linked workbook statistics differ in places from the deleted source, so no exact substitution or stat reconciliation was inferred. The source removal and existing links are retained, with the old text archived.
+- Mystic seal's fifth mode already describes a stolen ability as permanent, while the sixth-slot pentagram offers making that ability permanent. Its base seal-breaking/dispelling DC is not expressly provided, and the rectangle/square shape benefits are not fully distinguished. These rules were preserved as authored, without inventing a DC or narrowing either permanence clause.
+- Soul strike retains its 1d4 HP component, critical-failure conversion, critical damage and the exact slot/resource refund on a kill. The generic resources wording is not expanded into an HP-refund rule, extra casting limit or new trigger engine.
+- Restored Geochemical/Alchemical Golem material is the original source for review, not a new approved spell. The printed 1,000-gp minimum mixture and the summed listed material prices remain an explicit unresolved relationship. A third element's extra 400 gp and a fourth element's extra 2,000 gp are retained literally. No max(1,000, sum) formula from the converted creature was imposed.
+- The restored source includes the original golem statblock and all original infusion effects/prices/appearances. Legacy high-slot upcasts, original damage/condition wording, spell-DC wording and unspecified numeric burrowing are retained for V.'s full review. The converted monster remains a separate comparison; no converted fixed DC, Block, normalised speed or substituted material effect is represented as original. The renewed review request supersedes merely leaving the truncated entry for later, while still granting no player spell.
+
+
+30:11:2026 interactive Golem review versus original source reference
+
+- The review now restores the existing converted configurator that V. requested, including its unchanged preview calculation max(1,000 gp, selected material subtotal), then the existing third/fourth infusion surcharges. This is the same working review prototype, not a new interpretation of the original source's unresolved cost relationship. The complete original wording remains in the folded reference for comparison.
+- The original widget intentionally retains the base statblock and shows selected AC/melee changes and full material properties in its live configuration summary. No new damage, resistance, resource, timing or stat-derivation engine was introduced. The Golem still requires V.'s review and approval before any player spell conversion is incorporated.
+
+
+## 2026-12-01 - Shared condition and property declarations
+
+- Fatigue's source provides penalties at levels 1-5 and 8-10 but omits levels 6 and 7. Preserved that gap in the new shared declarations and reader/sheet explanations; an author ruling is still needed for those levels.
+- Overdraw's interaction with normal ability damage remains unresolved. The existing Strength-based sheet fallback and manual override are retained and labeled; moving its ability parameter into data does not resolve the underlying stacking question. Other condition effects such as Chilled's physical-check modifier still require a supported operation before automation.
+
+## 2026-12-01 - Hex upgrade history and targeted feat boundaries
+
+- The shared hex rule upgrades known hexes whenever a feat is gained, but old class/manual spell saves do not consistently record acquisition history. It also does not specify whether hexes learned through that same feat receive its upgrade. Keep this entitlement manual rather than multiplying current feat and hex counts. A future automatic policy needs same-event timing and explicit ownership for unknown historical entitlements.
+- Hex tier gates currently use the non-chronological known-spell view. Mutually dependent imported tier picks can remain inactive with the existing stability warning. Resolving earlier/later or same-level learning order requires acquisition provenance; no retroactive ordering was invented in this migration.
+- Offensive magic begins by allowing a spell or cantrip, while its effect sentences refer to a cantrip. Preserve the existing spell-and-cantrip scope until the author confirms whether leveled spells qualify.
+- Toxomancy's extra-damage sentence says one known spell or cantrip, while the existing control offers damaging targets. The migration preserves that narrower control; the author should clarify whether a non-damaging spell can acquire this damage effect. Its broader poison-to-acid conversion remains manual.
+
+## 2026-12-01 - Exchange and weapon feat boundaries
+
+- Retrain refers to moving an existing +1, but saves do not record a complete donor-bonus provenance ledger. The migration retains the existing selected-score exchange without inventing validation of the original bonus or a new score floor. Its additional +1 excludes the recipient, not the donor.
+- Symbiosis's disguise penalty is conditional on the printed disguise situation, not a general Deception penalty. Changing or hiding an adaptation takes an action; selecting no active adaptation records the hidden/no-bonus state without an action-spending engine.
+- Warpath's defeated-enemy count and temporary-health/rest timing need manual resolution. Its historical two-answer training field now labels weapon and shield positions; unknown saved shorthand is not automatically converted to a catalog group.
+- Dwarven veteran's existing literal bow/firearm/launcher exclusion with a crossbow exception retains mixed catalog groups such as `thrown & other`, which may contain ranged entries. Whether the feat's restriction should instead classify each weapon requires an author decision.
+- Weapon prowess's existing eligible trained martial weapons select canonical groups, some of which contain both simple and martial weapons. Whether individual-weapon training authorizes the group's full bonus, and whether mixed groups should be split, remain author questions. The migration preserves existing group behavior. Its free maneuver omits action/rest-dice costs but does not state a fatigue waiver; Mastered maneuver explicitly includes fatigue. Both remain manual.
+
+## 2026-12-01 - Contextual resolution boundaries
+
+- The inspected sources do not supply a general advantage/disadvantage cancellation or stacking rule. The shared roller uses two d20s for a single applicable mode; opposing modes require an explicit table ruling. Extra-d20 traits, middle-of-three rules and paid/limited-use activations retain their full manual instructions.
+- Multiple total-damage multipliers require an explicit combined-multiplier ruling. A separate damage instance, multiplication of rolled dice only and multiplication of all normal damage are different authored effects; no one boolean doubling flag is inferred for all of them. Demolisher explicitly doubles normal object damage before resistance, while Fury Carnage's extra-instance wording remains separate.
+- Contextual declarations automate only their named clauses. Prone movement/target-side attack effects, Soaked's low-fire-damage resistance, condition durations/immunities and Demolisher's unblocked-construct rider remain governed by printed rules. Runtime facts such as fear, disease, target creature type, attendance and magical state are supplied explicitly, never guessed from names or arbitrary prose.
+- Expanded metamagic records its two additional effects and maximum-point increase; their individual behavior and additional point recovery remain manual. Elemental sigils now resolves its selected melee damage addition, while the separate once-per-long-rest invocation still needs manual action/use/damage resolution.
+
+## 2026-12-01 - Casting, activation and remaining source questions
+
+- Firbolg spiritsong's "does not deal damage directly" and Latent power's psychic-method prohibition on healing spells lack audited structured classifications. The sheet now requires confirmation tied to the exact selected spell; it does not guess eligibility by searching prose for damage/healing. Firbolg's printed DC includes proficiency plus the selected full Performance/Insight bonus; no proficiency component was silently removed.
+- Occult gnosis does not state its learned spell's casting attribute. Its existing Wisdom default is retained pending clarification. Occultist knowledge now permits current casting abilities beyond Intelligence/Charisma while preserving all historical tokens.
+- Extra occult casting's non-Occultist once-per-long-rest spell benefit has a declared use tracker, but selecting/casting its qualifying known spell remains manual. This does not grant an unbounded free-casting path. Madness magick's upcast costs, usage formula and delayed learning sacrifice also retain their explicit manual boundaries.
+- Paid-roll declarations cover their stated check benefit only. Gambler's GM reroll, Merchant's purchasing effect, non-d20 Talented rolls, reroll histories, triggers/refunds, durations and random HP/fatigue costs need the corresponding shared operation before automation.
+- The Cleric source embeds Oath of power within Oath of vigilance's body instead of making it a separate heading. The current catalog consequently exposes seven oaths and appends the power text to vigilance. Record this for a structural correction with permanent-ID handling; no runtime name exception or unapproved blessing interpretation was added.
+
+## 2026-12-01 - Shared lists, training and partial borrowing
+
+- Expanded alchemy calls its method source the second-level list, while the existing compiled Alchemy methods feature is at level 1. Its source prose and permanent identities were retained. Recipe/item lists, use-time Experiment choices and unrelated class benefits are not treated as permanent archetype upgrade menus.
+- Specialized mycologists kit limits crafted kit upgrades to Intelligence modifier minus 3 (minimum 1, maximum 5) and costs AP during a rest. Its printed available options are exposed for explicit grants, but no ordinary character-pick count or automatic crafting payment is invented from that per-kit limit.
+- Bounty hunter's armor Experience says heavy armor "and/or" heavy shields and then a combat-start Block benefit. Whether someone already trained in heavy armor but missing heavy shields chooses a shield upgrade needs an author ruling. Existing combined armor/shield and armor-tier behavior is preserved rather than silently changing the rule.
+- Oathbound applies only blessing facets. Truth's enchantment removal, Lore keeper scroll preservation, Shepherd healing, Redemption restoration and Vigilance Block timing still need shared event/cost/target operations before execution can be automatic. Their full conditions remain visible; Courage, Justice and Truth's declared check advantage are supported.
+- The general checkbox-based monster composer remains later work. Current creature options provide configuration copies and explicit supported numeric effects; additional source operations require structured metadata before automatic application.
+
+## 2026-12-01 - Authoring-first follow-up boundaries
+
+- Elf's Outcast house descendant grants a minor hex without naming its casting ability. The client previously defaulted to Wisdom. Moving that existing default beside the rule does not settle the missing source wording; author clarification can change it later.
+- Oath of vigilance's half-Wisdom-modifier formula still has no rounding rule. The current authoring-first policy uses a player-recorded agreed bonus and table adjustment for the whole formula. Earlier notes describing automatic integer results record the previous client behavior. Ascended form's agreed routine likewise remains a table decision.
+- Parody's printed "semantic" component wording remains unchanged. Its exceptional alterations, Cantrip mastery, cypher insight upgrades and GM-defined Occultist skill marks are usable as player records; they do not require a more exhaustive spell or skill model before play.
+
+## 2026-12-02 - Class-list source boundaries
+
+- Warmage method clearly adds two picks at Sorcerer 6 and one each at 7 and 8; the client now follows that ordinary schedule. Improved warmage method grants upgrades based on owned methods at 7, but its final "At 8th level, choose another" does not identify a separate allowance or how it relates to the automatic corresponding upgrades. That sentence remains literal and the existing automatic correspondence is retained pending author clarification.
+- Scholar's incomplete Mana extraction clause, Shadow mage's incomplete Consume light entry and the Oath of power passage embedded within Vigilance remain unchanged. The seven recognized oaths are now nested under Oath; this is a source-layout cleanup, not a ruling that the embedded passage creates an eighth option.
+- Adversary's Delve further grants an earlier-list pick through ordinary metadata. Its printed Darkened path correspondence and other exceptional transformations can still be resolved at the table; this batch does not add a universal transformation interpreter. Fool's Special talent and spell-alteration records retain the same player boundary.
+
+## 2026-12-02 - Final target-menu decisions
+
+- Supersedes the earlier Toxomancy control note: the target picker now follows its printed "one spell or cantrip you know" wording and permits utility spells. The +1d4 poison note remains explicit; poison-to-acid conversion is still resolved at the table. No printed requirement or damage amount changed.
+- Great warrior, Stable magic, Violent magic and Offensive magic now use player confirmations bound to the exact selected source/spell and benefit. No new damage/duration/cost taxonomy or prose classifier is required. Their printed rules remain authoritative.
+
+## 2026-12-02 - Spell format questions retained for the authors
+
+- Rune of dispelling is in Major hexes but its printed type tag says Hex 1. The structured source keeps `group: hex`, `hex_tier: major`, `lvl: 0` and the original Hex 1 tag. V can clarify which tier/tag is intended; this migration changes neither fact.
+- Claws' climb and burrow choices grant a movement mode or improve an already-existing speed. The text does not expressly permit selecting either upgrade repeatedly. Their new `solo` fields retain the previous client caps. Whether repeated selection is intended remains an author question; the original descriptions are unchanged.
+
+## 2026-12-02 - Shimmering Hollows source discrepancies
+
+- Djinn Enchanter's supplied source prints HP 220 with 20d10 + 120 (average 230), and Alchemical Homunculus prints HP 20 with 4d6 + 8 (average 22). Both explicit totals are preserved; conflicting formulas are retained only in original source notes. Djinn Slam's fixed +6 damage is retained despite its STR modifier of +5. No unrelated existing creature is changed.
+- Source CR 17 for the djinn and CR 1/2 for the support construct are retained as provisional ratings, not claimed as recalculated Varis balance. Unrestricted wish and an undefined unlimited potion table were replaced with the explicit bounded conversion powers documented on the new profiles.
+
+## 2026-12-02 - Latest author Oath spell wording
+
+- Preserved author commit 88b237d verbatim. Abyssal curse states full necrotic damage on a failed WIS save and then "half as much on a failure" again; the half-damage outcome is ambiguous. No success/failure ruling or numeric change was made during creature import and integration.
+
+## 2026-12-03 - Document and character-sheet conversion questions
+
+- Retained explicit document HP/score totals despite source arithmetic conflicts: Necroplague Rat's CON/dice, Pack Leader's HP 35 versus 6d6+12, Dream Vestige's printed damage average/passive Perception and Mageripper's CON 16 labelled +4. The current records explain each discrepancy; originals remain exact evidence. CRs, including newly assigned character/NPC ratings, are provisional encounter estimates.
+- Arcane Weaver has conflicting mythic triggers (below half HP versus 100 damage taken). The playable completion uses below 135 HP once per 24 hours; both source statements remain archived. Its score CON 24 uses modifier +6 while independently printed CON save +12 remains a fixed statistic. Undefined workshop powers and Goatfolk/Duelist timing receive explicitly bounded completions, not changes to existing player classes.
+- Character-sheet current HP/Block are encounter spending. Frost's source slot rows are 5/6/3/1 at levels 1/2/3/4; the generic creature deliberately uses reduced 4/3/2 and separate daily Levitation. Frost and Bard retain copied Cleric/Wisdom inventory as evidence rather than importing a second cleric package. The ranger's immunity-bearing, flying kobold body is completed as a construct locally; no ancestry/lineage is introduced.
+- Dream Vestige's source stacking temporary HP and recursive spawning conflict with current temporary-HP conventions and lack encounter limits. Its completion uses a separate reserve, one lifetime split and sterile descendants. Mageripper's original highest-slot drain is translated to actual finite current casting opportunities, never free cantrips, martial pools or forced HP/Fatigue payment. These conversions remain explicit creature exceptions for later author balance review.
+- Item sources often omit rarity, attunement, durations or use timing; missing values are labelled conversion decisions. Source prices remain, including the complimentary 0-GP drink as a service price rather than unlimited free stock. Wand/Lantern prices are authored because their source sheets supply none. The elemental band's local summon preserves the reference body's explicit DC 16 as Block DC despite its +6 attack, without rewriting the existing profile.
+- Newly recovered Wraithshifter statistics differ from the already completed playable creature. This batch adds provenance only. A future CR 8 version would require a separate conversion decision; the current reconstructed label and all current mechanics remain intact.
+
+## 2026-12-03 - New upstream Oath spell metadata
+
+- Stillness was added without a level in the level-2 Oath collection, but its higher-level rule says "per spell slot above 1st". Added the explicit level-2 metadata needed by the current source format, following its collection placement, and retained that upcast wording. The author should confirm whether the base level or the upcast reference is intended to change; no scaling ruling was made during delivery integration.
+
+
+## 2026-12-03 - Spell-creature completion questions
+
+- Animate item omits object movement, attack ability/damage and wand-charge handling. The Small tool,20ft movement and strike are labeled standalone-only. Actual spell-created items retain their own functions and the spell's rules.
+- Siege golem has a three-full-round casting field but one-full-round effect text, does not identify whose Arcana supplies Block, and leaves construct immunities undefined. Its piloted reference ram and referenceAC13/check+8 do not grant an actual animated engine a new attack or optional upgrade. Source text remains unchanged.
+- Conjure minor wisp omits Protect duration. Greater elemental omits regeneration timing, own-element healing calculation and attack details; standalone defaults are labeled, while all elemental selection/upgrades stay in the spell.
+- Necrofungus rolls an hourlyd6 without assigning its outcome a role. Keep its exact lifespan, Multi-form and conditional Anti-magic rules; the Small reference body does not replace corpse-size scaling.
+- Shadow apparition's Feed says expends duration; whether that means extending or consuming time remains unresolved. Haunt's Constitution-or-Wisdom choice and omitted power ranges/timing remain source questions. The original text and spell-duration modifiers are preserved.
+- Dark spirit and Bound wraith omit some ranges/DCs; Bound sunlight burning has no explicit damage amount. Standalone references supply labeled encounter parameters, including the existing Medium On-fire/Burning rule for the wraith. They do not rewrite the original summoned profile or settle omitted spell rulings.
+
+
+## 2026-12-03 Urban creature source arithmetic
+
+The eight printed More Monsters of Ravnica blocks contain fixed HP/dice inconsistencies and some inaccurate printed modifiers or skill totals. Rooftop Blooddrinker’s INT 9 is printed with +0; Emberhoof Warsteed’s CON 15 is printed with +3; the drone skills and several attack bonuses are not ordinary proficiency calculations. Their supplied scores, fixed HP and fixed bonuses remain in the playable conversions; original expressions remain in reference/monsters/source/urban-creature-source-2026-12-03.json and provenance. Do not silently normalize these numbers. Broodforming Ooze’s source cold immunity conflicts with cold-stopped regeneration: this conversion explicitly checks cold before immunity, preserving both intended source features. Mammoth Stomp omits damage type; bludgeoning is an identified completion.
+
+The Illusionweaver Tentacle Lurker source likewise prints CHA 5 with a -2 modifier; the playable score remains 5 and its derived modifier is -3. All eight printed modifier arrays and challenge XP values are retained as source facts.
+
+## 2026-12-03 Wild beast source arithmetic and missing procedures
+
+Forgotten Bestiary I, IV and V include conflicting fixed HP, hit dice, damage averages and modifiers. Examples: Black-Eyed Hound HP 27 vs 6d8 + 6; Ghost Beetle HP 8 vs 2d6 + 6 and Bite 2 vs 1d6; Moor Hound passive Perception 15 vs printed Perception +3 and damage 9 vs 2d6 + 4; Giant Python HP 90 vs 12d12 + 24; Giant Rattlesnake HP 65 vs 10d10 + 20. Other attacks also have mismatched fixed/dice choices. Preserve both in reference/monsters/source/wild-beast-source-2026-12-03.json; do not silently normalize them. Missing flock, glow, pounce, jaw escape, gallop, water-support, constriction timing and musk activation procedures receive identified Vara rulings in provenance and docs/creature-source-additions.md. The source constrictors have no Swallow; duplicated cobra/python lore does not grant extra abilities. Rat bites have no disease rider or controller.
+
+## 2026-12-03 Hybrid source ambiguities
+
+Forgotten Bestiary I/V include Sand Swimmer’s literal # target/# damage placeholders and unusual +8 Bite; Alligator-Jawed Frog’s PB +2 at CR 6; Boulder Ambusher’s PB +4 at CR 6; several inconsistent HP/damage expressions; Hawk-Winged Tiger’s undefined bonus Bite; Ice-Burrowing Worm’s aura naming a different worm; and incomplete hold/swallow/ice procedures. Source originals remain in reference/monsters/source/wild-hybrid-source-2026-12-03.json. The conversions explicitly bound capacities and fill procedures rather than normalizing those cores. Crab Shark retains its printed one-turn death deadline for a 0-HP swallowed victim, with defined rescue cancellation; it is an explicit creature ability. Contact-triggered skin/thorn retaliation can occur on a blocked incoming hit under the current Block rule, whereas riders on these monsters’ own attacks require an unblocked strike.
+
+## 2026-12-03 Future GM creature customization and elf review
+
+V.'s feedback is that the elf expansion produced too many separate creatures. A future review may remove or consolidate many of those entries while retaining useful special abilities and other distinctive ideas. **Do not delete, consolidate or replace any existing creatures yet.** The user requested a note for future work, not implementation or a removal list.
+
+The proposed direction is a GM tool built around base creatures, especially humanoids such as elves, dwarves, orcs and goblins. The GM would choose a base and click abilities or other customization options; the displayed creature sheet/statblock would update to reflect those selections. Use Geochemical Golem's selectable configuration as the interaction reference.
+
+Useful abilities from the current elf profiles could become reusable options, allowing varied enemies without maintaining a separate full creature entry for every combination. Preserve those ideas for the later review. Which profiles remain, which abilities become options, selection limits and any resulting stat or CR changes are still undecided and require future design work with the user and V.
+
+Follow-up proposals: the user suggested simple role/strength bases, equipment choices, ancestry traits or feats and magical abilities, with the finished statistics carried into the tabletop. These builder details are the user's ideas, not a joint decision with V. V. separately suggested a category of premade creatures demonstrating what the builder can produce; “Many Dudes” is a working name.
+
+On 4 December, the user proposed an approximate CR calculator shared by the future builder and the compendium's general creature editor. Creating completely new standalone monsters should remain possible; further general-editor work can wait. The estimate should use creature statistics and known abilities to help GMs judge danger and avoid unintentionally overwhelming their party. This is future design work: the scoring method, ability ratings and any party/encounter comparison have not been agreed. Keep estimated CR clearly approximate and keep all current creatures unchanged.
+
+On 4 December, the user authorized a dwarf Many Dudes prototype. Its tier statistics, effective NPC levels, fixed role ancestry allocations, finite rune supplies and CR comparison bands are explicit prototype defaults for playtesting, not changes to V.'s ancestry rules. Six dwarf ancestry choices are supported; drinking, crafting and additional weapon-group subchoices remain later work. Minor telepathy's Mental attack has no explicit source action cost; the prototype labels its one-action completion. Existing creatures are retained.
+
+The user also proposed saved encounter groups: a GM could prepare several creatures together and put that encounter into the tabletop without finding each creature again. Record this for later tabletop and encounter-difficulty work. The current separate tabletop checkout uses an older creature store; the dwarf prototype supplies resolved YAML export as a file handoff and does not claim live synchronization.
+
+## 2026-12-03 Plant, ooze and spider source gaps
+
+The Forgotten Bestiaries retain contradictory HP/damage/modifier/proficiency arithmetic in the new batch. Bloodfed Ooze’s general healing/split rule conflicts with its 42/18/21 example; Adaptive Ooze’s STR 15 prints+3 and HP 90 differs from 12d8+48. Water Pudding omits a damage type; Dread Willow Multiattack names an absent branches attack. Goliath venom lacks any duration/recovery; Black Widow’s printed paralysis conflicts with making recovery saves under current Paralyzed; Brown Recluse infection and Water Pudding drain omit maximum-HP restoration. Source originals remain in reference/monsters/source/web-spore-slime-source-2026-12-03.json. Explicit completions bound split population/turn budgets, copying/engulf procedures, poison recovery, roots, gaze orientation and max-HP endpoints. Current Lesser restoration’s retry and yearly limits replace the source’s instant-cure spell wording; generic magical healing remains the source’s infection cure.
+
+## 2026-12-03 Ionus ogre/troll inheritance and omitted procedures
+
+Ratborn armed loadouts use the p50 base plus p52 overrides: all INT 8; melee replacements differ from added ranged options, and only the stated three armor overrides apply. Printed attack/damage modifiers, Drill 5 (d8), Poison Launcher 23 (5d8), and elder lightning 17 (3d10) remain despite arithmetic oddities. Storm shockwaves occur regardless of hit/miss and are save-only, separate from Block. Elder-only lair/weather rules omit timings and regional lightning statistics, now explicitly completed from named existing/source donors. Troll variants inherit verified SRD Troll numbers and retain its explicit regeneration from 0 HP; condition resistance to Poisoned becomes an identified advantage-on-recovery/avoidance ruling rather than immunity. Stone magical-damage resistance is not advantage on saves. Originals and inheritance remain in reference/monsters/source/ogre-troll-source-2026-12-03.json.
+
+
+## 2026-12-05 - Dwarf builder: Cleanse save header
+
+The current Cleanse spell names a Constitution save in its header, while its effect describes condition removal and unblockable fire damage without a save resolution. The Brew priest card retains the printed damage cost and condition list, notes the missing resolution, and does not invent a failed/successful-save outcome. The source spell remains unchanged.
+
+## 2026-12-05 - Hex conversion proposals awaiting author decisions
+
+- All 31 original hexes remain unchanged. The new spell_review fields propose replacements only; their classifications, slots, concentration, revised limits and scaling need approval before promotion.
+- Hex of paralysis retains the impossible source cooldown 1d12 >101. Decoy hex, Rune of Savat and Ward hex retain Pending author ruling casting lines. The proposed casting times are explicit draft choices.
+- Hex of doom says both 1 minute and 1 hour and lists a surface tile despite affecting a creature. Hex of Syndr has a 15-foot cone header and 10-foot effect. Rune of Njorn lists a 5-foot tile but describes a 10-foot square; several runes print instantaneous duration despite ongoing effects. These conflicts remain in the originals and are called out in the reviews.
+- Rune of dispelling's movement upgrade contradicts its stationary base rule. Rune of Yjs does not specify which rolls receive its +1 bonus. Shielding rune's upgrade calls the Block bonus a strength bonus. Sanguine blade's retroactive critical strike needs damage/Block timing.
+- Decoy has no base HP or defined independent actions, equipment, spellcasting resources or shared-resource budget. Savat lacks a power-dice lifetime, clear expenditure timing and units for modifying duration/range/area. The drafts label their proposed limits rather than treating them as source facts.
+- Lifesight's permanent HP and permanent darkvision purchases, Warping circle's blanket upgrade aura, refresh/free-casting upgrades, combined-spell damage, and all hex-dependent grants/sacrifices need decisions during retirement. No active feature was deleted, rewritten or given replacement spells in this pass.

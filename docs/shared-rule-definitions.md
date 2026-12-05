@@ -1,0 +1,75 @@
+# Shared rule definitions
+
+`data/rules-config.yaml` supplies validated defaults to the compiler, compendium and character sheet. Change the data and rebuild with `python build.py`; an open page offers a reload when the published configuration changes. Configuration changes use the same compatibility boundary as browser code, so an open character does not silently switch formulas. Initial hosted manifests must also match the loaded browser client; cached page code cannot silently adopt a newer configuration.
+
+## Settings and their consumers
+
+| Field | What follows the declaration |
+| --- | --- |
+| `abilities` | Ability labels, parsing and ordinary ability controls. The six persisted keys `str`, `dex`, `con`, `int`, `wis`, `cha` remain the supported schema. |
+| `skills` | Skill names, ability mapping, class skill-choice parsing and sheet controls. Names cannot contain periods or reserved object keys. Saved training currently uses skill names; renaming a skill still requires a save migration. |
+| `magicTraditions` | Generic spell recognition, review filters/validation and unrestricted tradition pickers. A particular feat's restricted tradition list remains part of that feat. |
+| `magicSortOrder` | The existing Arcane/Oath/Occult/Mystic display order. Declaration order separately preserves spell grouping behavior. |
+| `levels.defaultMaximum` | Fallback progression/casting bounds where no source table or explicit class maximum supplies one. Extending an actual source table remains the way to extend its printed progression. |
+| `proficiency` | `base + floor((level - 1) / levelsPerIncrease)` in the sheet, casting and dependent calculations. |
+| `abilityModifiers` | `floor((score - base) / pointsPerModifier)` in the sheet, equipment, casting and monster display. |
+| `conditions` | The already supported healing factors, fatigue penalties and rest recovery. |
+| `equipment` | Attunement warning threshold, armor parameters, supported weapon-property abilities and reach distances. |
+
+The saved-input level bound is separate from the default supported progression. Unsupported fields, duplicate YAML keys, invalid references, invalid numeric ranges and unsafe property patterns fail compilation. These are declarations of supported operations, not executable scripts or automatic interpretations of arbitrary prose.
+
+## Existing conditions
+
+Each healing rule declares a condition `name`, integer `numerator` and positive `divisor`, and `rounding: up` or `down`. Matching conditions apply each factor once. Current Diseased healing remains one half, rounded down, with a minimum of zero.
+
+Fatigue declares its name, maximum, per-level penalties, short-rest recovery ability/minimum, and whether a long rest clears it. Each penalty is either `{flat: 1}` or `{die: 6}`. The current source supplies no penalties for levels 6 and 7: those remain unresolved and request a GM ruling. No intermediate values were invented. Storage retains recorded levels up to its technical bound even if an author later lowers the ordinary maximum.
+
+The reader shows the declared calculations beside the relevant condition/property entry. Keep readable source wording consistent with the declaration; the build does not rewrite it. Other condition effects, such as Chilled's physical-check modifier, timed effects and automatic combat triggers, still need interpreter support before they can be automated.
+
+## Equipment parameters
+
+Armor settings declare Bulk's Dexterity/Strength penalty coefficients, the minimum armor AC, unarmored base AC and Slow's feet-per-point penalty. Weapon settings declare the default melee/ranged/shield abilities, Agile/Balanced/Effort/Overdraw abilities, base reach, Roman-numeral reach tiers and the Block DC base. Property names bind the current printed properties to those operations.
+
+The attunement limit remains a warning, allowing an item-specific exception. Explicit inventory overrides and manual item powers retain their current behavior. Overdraw's unresolved interaction with ordinary ability damage remains a table ruling.
+
+## Conditional feature bonuses
+
+Optional declarations beside their owning source rules can use the existing equipment predicates under an effect's `equipmentRules`:
+
+```yaml
+effects:
+  - add:
+      equipmentRules:
+        - source: Armor training
+          when: armor
+          effects: {ac: 1}
+          upgrades:
+            - level: 5
+              effects: {ac: 1}
+```
+
+The enclosing automation declaration selects the feature or option as usual. Upgrade amounts are cumulative, and class-owned sources use their owning class's level. Removing ownership or unequipping the required equipment removes its contribution; inactive saved answers remain available for restoration.
+
+| `when` | Required state |
+| --- | --- |
+| `armor` | Armor equipped |
+| `no-armor` | No armor equipped |
+| `light-or-no-armor` | Light armor or no armor |
+| `medium-or-heavy-armor` | Medium or heavy armor |
+| `heavy-armor` | Heavy armor |
+| `shield` | Shield equipped |
+| `no-weapons-or-shield` | Neither a weapon nor a shield equipped |
+| `weapons-or-shield` | Weapon or shield equipped |
+| `armor-and-rest-dice` | Armor equipped and rest dice available |
+
+Supported numeric contributions are `ac`, `armorBlock`, `combatBlock`, `blockCheck`, `speed`, `strSave` and `dexSave`. `source` is an optional displayed label. Existing ordinary effects include armor reductions and `ignoreArmorSlow`; boolean effects combine with OR.
+
+Eleven existing sources now use these declarations: Barbarian king, Martial skill, Armor training, Heavy armor training, Defensive training, Self defense training, Shifting step discipline, Bulwark, Dwarven sturdiness, Heavy hauling and Ironbeard. Their original selectors, option IDs and choice keys are unchanged. Existing adapters remain fallbacks for undeclared sources; a declaration bypasses its adapter to prevent double application.
+
+## Publication and limits
+
+Python's list-compatible `CompiledCatalog` carries its validated `.configuration`, with scoped parsing/validation so one build's settings cannot leak into another. In the browser, `RulesConfig` exposes frozen values and the shared supported calculations. Both normal pages load it before their consumers; portable pages embed the same values and interpreter.
+
+`data/catalog-manifest.json` publishes `configuration` (the hashed JavaScript asset) and `definitions` (the hashed JSON data). Another consumer can read `definitions` without evaluating JavaScript. The separate tabletop branch has not yet been migrated to these definitions.
+
+Stable IDs for rename-safe content, remaining bespoke feat controls/grants, new condition operations, tabletop resource/size integration and local-editor invalidation between tabs remain separate work.

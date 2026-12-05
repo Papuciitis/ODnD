@@ -1,0 +1,356 @@
+section: monsters
+entries:
+- name: Ranged Guard
+  group: Chronica · Dastow city guards
+  reference: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15877
+  encounter_theme: Settlements & roads
+  meta: Humanoid
+  ac: '11'
+  hp: '20'
+  speed: '30'
+  abilities:
+    str: '12'
+    dex: '14'
+    con: '12'
+    int: '10'
+    wis: '10'
+    cha: '12'
+  actions:
+  - name: Longbow
+    description: 'Attack +4 to hit; Block DC 12. Reach/range: 150/600 feet. Unblocked strike: 1d8+2 Piercing.'
+  - name: Dagger
+    description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d4+2 Piercing.'
+  additional_rules: |-
+    Human names: Dwarf names: Half-elf/Elf names:
+    Bob Hughe Wynna Magmaforged Taumaillin Khraemorinh
+    Samuel Johnston Ravuli Koboldrock Nelayarel Elsinore
+    Meir Sheppard Lomnoki Largefeet Havefyndar Orikas
+    Julius Tozer Alfostrek Redjaw Urlumin Labas
+    Ram Fields Kirnenelyn Bottletank Jaqtien Holaralei
+    Claudia Black Glarbog Goldenmantle Claunelyn Sheparalei
+  cr: 1/4
+  ability_score_status: reconstructed
+  senses: passive Perception 10 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 2 pool / +2 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  type: humanoid
+- name: Sword Guard
+  group: Chronica · Dastow city guards
+  reference: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15879
+  encounter_theme: Settlements & roads
+  meta: Medium humanoid (any race), any alignment
+  ac: '11'
+  hp: '25'
+  speed: '30'
+  abilities:
+    str: '13'
+    dex: '12'
+    con: '12'
+    int: '10'
+    wis: '11'
+    cha: '10'
+  actions:
+  - name: Shortsword
+    description: 'Attack +3 to hit; Block DC 11. Reach/range: 5 ft. Unblocked strike: 1d6+1 Slashing.'
+  cr: 1/4
+  senses: passive Perception 12
+  languages: any one language (usually Common)
+  ability_score_status: sourced
+  block: 1 pool / +1 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Medium
+  type: humanoid
+- name: Spear Guard
+  group: Chronica · Dastow city guards
+  reference: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15878
+  encounter_theme: Settlements & roads
+  meta: Humanoid
+  ac: '16'
+  hp: '28'
+  speed: '30'
+  abilities:
+    str: '14'
+    dex: '12'
+    con: '14'
+    int: '10'
+    wis: '8'
+    cha: '10'
+  actions:
+  - name: Spear
+    description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft (20/60). Unblocked strike: 1d6+2 Piercing.'
+  additional_rules: |-
+    Human names: Dwarf names: Half-elf/Elf names:
+    Bob Hughe Wynna Magmaforged Taumaillin Khraemorinh
+    Samuel Johnston Ravuli Koboldrock Nelayarel Elsinore
+    Meir Sheppard Lomnoki Largefeet Havefyndar Orikas
+    Julius Tozer Alfostrek Redjaw Urlumin Labas
+    Ram Fields Kirnenelyn Bottletank Jaqtien Holaralei
+    Claudia Black Glarbog Goldenmantle Claunelyn Sheparalei
+  cr: 1/2
+  ability_score_status: reconstructed
+  senses: passive Perception 9 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 1 pool / +1 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  type: humanoid
+- name: Armored Lancer
+  group: Chronica · Dastow city guards
+  reference: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15908
+  encounter_theme: Settlements & roads
+  meta: Humanoid
+  ac: '21'
+  hp: 5d10+15
+  speed: '25'
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '16'
+    int: '12'
+    wis: '12'
+    cha: '12'
+  traits:
+  - name: Lance adept
+    description: By training can hold lance with one hand
+  - name: Evasive Footwork
+    description: |-
+      When you move you can expend one superiority die rolling the die and adding the number rolled to your AC until you stop moving.
+  - name: Shield Master
+    description: |-
+      You use shields not just for protection but also for offense. You gain the following benefits while you are wielding a shield: If you take the Attack action on your turn you can use a bonus action to try to shove a creature within 5 feet of you with your shield. If you aren't incapacitated you can add your shield's AC bonus to any Dexterity saving throw you make against a spell or other harmful effect that targets only you. If you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage you can use your reaction to take no damage if you succeed on the saving throw interposing your shield between yourself and the source of the effect.
+  - name: Heavy Armor Master
+    description: |-
+      While you are wearing heavy armor bludgeoning piercing and slashing damage that you take from nonmagical weapons is reduced by 3.
+  actions:
+  - name: Lance
+    description: 'Attack +8 to hit; Block DC 16. Reach/range: 10 ft. Unblocked strike: 1d12+5 Piercing.'
+  saving_throws: STR +8; CON +6
+  height: 6 feet + 1d10 inches
+  weight: 170 pounds + (rolled height x 1d4)
+  cr: '4'
+  ability_score_status: reconstructed
+  senses: passive Perception 11 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 2 pool / +2 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  type: humanoid
+  source_naming:
+    original_name: Custead Armored Forces
+    generic_name: Armored Lancer
+    changed_on: '2026-11-27'
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
+- name: Armored Greatsword Knight
+  group: 'Chronica · Mercenary group #3'
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15897'
+  meta: Medium humanoid (any race), any alignment
+  ac: 18 (plate)
+  hp: 52 (8d8 + 16)
+  speed: 30 ft.
+  abilities:
+    str: '16'
+    dex: '11'
+    con: '14'
+    int: '11'
+    wis: '11'
+    cha: '15'
+  traits:
+  - name: Brave
+    description: Advantage on saving throws against being Afraid.
+  actions:
+  - name: Multiattack
+    description: Make two melee attacks.
+  - name: Greatsword
+    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 10 (2d6 + 3) slashing damage.'
+  - name: Heavy Crossbow
+    description: 'Block DC 10. +2 to hit; range 100/400 ft.; one target. Unblocked strike: 5 (1d10) piercing damage.'
+  - name: Leadership (Recharges after a Short or Long Rest)
+    description: |-
+      For 1 minute, whenever a nonhostile creature it can see within 30 feet makes an attack roll or a saving throw, it can utter a command or warning. If that creature can hear and understand it, the creature adds 1d4 to the roll. A creature can benefit from one Leadership die at a time. The effect ends if the knight is incapacitated.
+  height: 5 feet
+  weight: 304 pounds
+  cr: '3'
+  senses: passive Perception 10
+  languages: any one language (usually Common)
+  saving_throws: Con +4, Wis +2
+  reactions:
+  - name: Parry
+    description: |-
+      Add 2 to AC against one melee attack that would hit. The knight must see the attacker and wield a melee weapon.
+  ability_score_status: sourced
+  block: 2 pool / +8 check; armor floor 2
+  armor_reference: |-
+    Existing Plated armor suit; armor Block 2, Protection 3. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Medium
+  type: humanoid
+  source_naming:
+    original_name: Ishilb male paladin
+    generic_name: Ishilb Greatsword Knight
+    changed_on: '2026-11-27'
+    note: Reusable encounter title; stable identity and combat statistics retained.
+    previous_names:
+    - Ishilb Greatsword Knight
+  encounter_theme: Settlements & roads
+- name: Magical Guard
+  group: Smash and grab
+  reference: Smash and grab.docx / Magical Guard
+  encounter_theme:
+  - Settlements & roads
+  - Magic & artifice
+  meta: Medium humanoid (any race), any alignment
+  size: Medium
+  type: humanoid
+  alignment: any alignment
+  cr: '5'
+  xp: 1,800
+  ac: 15 (arcane protection)
+  block: 2 / +2
+  hp: 65 (10d8 + 20)
+  speed: 30 ft.
+  abilities:
+    str: '12'
+    dex: '14'
+    con: '14'
+    int: '16'
+    wis: '15'
+    cha: '13'
+  skills: Arcana +6, Perception +5
+  senses: passive Perception 15
+  languages: any two languages
+  traits:
+  - name: Magic Resistance
+    description: Advantage on saves against spells and other magical effects.
+  - name: Geomancy choice
+    description: |-
+      The guard knows the existing Pillar resonance option of Geomancy. Its Intelligence modifier 3 allows one known effect under that spell's current rule.
+  - name: Counterspell Expert (replaced by Dispel magic; Recharge 5-6)
+    description: |-
+      Use current Dispel magic without a spell slot: an action,20-foot range, Arcana+6 check and the current spell's target/DC and permanent-enchantment suppression rules. It ends or suppresses existing effects rather than countering a cast as an old5e reaction. Once used, roll 1d6 at the start of each turn;5-6 restores this free casting.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make one Shortsword attack and perform one cantrip action, using that cantrip's actual sequence and any existing prepared lightning mote. This does not compress both conjuring and launching an arcane dart into one cantrip action.
+  - name: Shortsword
+    description: "Melee attack: +4 to hit; reach 5 ft.; one target; Block DC 12. On an unblocked strike, deal 5\
+      \ (1d6 +2) piercing damage. "
+  - name: Wind Slash
+    description: |-
+      Ranged attack: +6 to hit; range 60 ft.; one target; Block DC 14. On an unblocked strike, deal 12 (2d8 +3) slashing damage. This is the source's self-contained ranged spell attack, not an additional named cantrip.
+  damage_resistances: damage from spells
+  saving_throws: INT +6, WIS +5
+  spellcasting:
+    name: Wizard-style spellcasting
+    description: |-
+      6th-level Intelligence caster; spell save DC14, spell attack+6. Use current spell entries with their actual levels, components, actions, ranges and costs. Slot pool: three1st-level, three2nd-level and two3rd-level slots, from the current Wizard6 table. Cantrips are listed as source NPC capabilities rather than a player-character build. Long rests permit preparing spells; use current Wizard Arcane recovery for slot restoration, without assuming an unstated automatic long-rest reset.
+  spell_references:
+  - name: arcane eye
+    group: Arcane cantrips
+    level: 0
+    source: spells/arcane_cantrips.yaml
+  - name: prestidigitation
+    group: Arcane cantrips
+    level: 0
+    source: spells/arcane_cantrips.yaml
+  - name: minor geomancy
+    group: Arcane cantrips
+    level: 0
+    source: spells/arcane_cantrips.yaml
+  - name: arcane dart
+    group: Arcane cantrips
+    level: 0
+    source: spells/arcane_cantrips.yaml
+  - name: Shield
+    group: Arcane spells
+    level: 1
+    source: draft-spells/lvl-1-arcane-spells.yaml
+  - name: Arcane darts
+    group: Arcane spells
+    level: 1
+    source: draft-spells/lvl-1-arcane-spells.yaml
+  - name: Acid bolt
+    group: Arcane spells
+    level: 1
+    source: draft-spells/lvl-1-arcane-spells.yaml
+  - name: Prismatic shards
+    group: Arcane spells
+    level: 2
+    source: draft-spells/lvl-2-arcane-spells.yaml
+  - name: Geomancy
+    group: Arcane spells
+    level: 2
+    source: draft-spells/lvl-2-arcane-spells.yaml
+  - name: Lock and chain
+    group: Arcane spells
+    level: 2
+    source: draft-spells/lvl-2-arcane-spells.yaml
+  - name: Dispel magic
+    group: Arcane spells
+    level: 3
+    source: draft-spells/lvl-3-arcane-spells.yaml
+  - name: Illusory decoy
+    group: Arcane spells
+    level: 3
+    source: draft-spells/lvl-3-arcane-spells.yaml
+  - name: Aegis
+    group: Arcane spells
+    level: 3
+    source: draft-spells/lvl-3-arcane-spells.yaml
+  spell_slots:
+    '1': '3'
+    '2': '3'
+    '3': '2'
+  hp_max_variant: 100
+- name: Event Guard
+  group: Smash and grab
+  reference: Smash and grab.docx / Event Guard
+  encounter_theme: Settlements & roads
+  meta: Medium humanoid (any race), any alignment
+  size: Medium
+  type: humanoid
+  alignment: any alignment
+  cr: '2'
+  xp: '450'
+  ac: 16 (chain shirt and shield)
+  block: 2 / +4 (Strength); combat armor floor1
+  hp: 58 (9d8 + 18)
+  speed: 30 ft.
+  abilities:
+    str: '14'
+    dex: '12'
+    con: '14'
+    int: '10'
+    wis: '11'
+    cha: '12'
+  skills: Perception +2, Athletics +4
+  senses: passive Perception 12
+  languages: one language, usually Common
+  traits:
+  - name: Brave
+    description: Advantage on saves against the current Shaken, Afraid and Terrified fear conditions.
+  - name: Dutybound
+    description: Protects the event and its attendees and will fight to the death to uphold that duty.
+  - name: Armor and shield training
+    description: |-
+      Using the existing monster-equipment proficiency rule, it is trained with its printed chain shirt and shield. Dexterity supplies 1 Block and armor supplies 1: pool 2, combat floor 1. In medium armor use Strength 2 + proficiency 2 for Block checks, total+4.
+  actions:
+  - name: Multiattack
+    description: Make two melee attacks.
+  - name: Longsword
+    description: |-
+      Melee attack: +4 to hit; reach 5 ft.; one target; Block DC 12. On an unblocked strike, deal 7 (1d8 +3) slashing damage, or 8 (1d10 +3) if wielded with two hands. Its Round shield must be put away to use the two-handed damage; the listed one-handed AC includes the shield.
+  - name: Heavy Crossbow
+    description: |-
+      Ranged attack: +3 to hit; range 100/400 ft.; one target; Block DC 11. On an unblocked strike, deal 5 (1d10) piercing damage. Use the current weapon handling and loading rules; it requires both hands, so its Round shield must be put away while firing.
+  equipment:
+  - name: Chain shirt
+    description: 'Current Chain shirt: Bulk 1, Block 1, Slow 1. Already included in fixed AC 16/speed30.'
+  - name: Round shield
+    description: |-
+      Existing baseline for the unnamed source shield: +2 AC (included in fixed AC), Bolster 1, Brace 2 and Bash 1d6. Spend an action to gain 1 temporary Block via Bolster.
+  hp_max_variant: 90

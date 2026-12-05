@@ -1,13 +1,15 @@
 """Read creature references from XLSX without modifying or exporting the workbook.
 
-Only the two generated YAML files are written. Existing spell and background
-definitions remain authoritative; summon links identify workbook reference variants.
+Exports are staged outside the published catalog. The YAML creatures and JSON
+summon-reference report can be reviewed before placing creatures in canonical
+monster families and referencing them from spells through summon_links.
 """
 
 import argparse
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
 import hashlib
+import json
 from pathlib import Path, PurePosixPath
 import re
 import sys
@@ -16,14 +18,13 @@ from zipfile import ZipFile
 
 import yaml
 
-
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 SOURCE_LABEL = "dnd spreadsheet.xlsx"
 SPELL_ALIASES = {"animate skeleton": "create skeleton"}
 VARIANT_NOTE = (
-    "Workbook reference variant. The existing spell's rules and embedded creature "
-    "statistics take priority where they differ."
+    "Workbook reference variant. Printed spell profiles on the canonical creature "
+    "and explicit spell modifications take priority where they differ."
 )
 
 
@@ -159,31 +160,49 @@ def monster_collection(workbook):
 
 
 def _canonical_spells(data_dir):
-    spells = {}
-    for path in sorted(data_dir.rglob("*")):
-        if path.suffix.lower() not in (".yaml", ".yml"):
+    # Keep the ordinary source parser available when this script runs outside the repository.
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from spell_source import catalog_spell_records
+
+    return {(name.strip().casefold(), group.casefold()): (name, group)
+            for _, group, name, _ in catalog_spell_records(data_dir)}
+
+
+def retain_encounter_themes(document, path):
+    """Keep the staged collection's editable themes when regenerating workbook rules."""
+    if not path.is_file():
+        return
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from monster_themes import normalize_theme
+
+    previous = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
+    themes = {}
+    for collection in previous if isinstance(previous, list) else [previous]:
+        if not isinstance(collection, dict) or collection.get("section") != "monsters":
             continue
-        data = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
-        if isinstance(data, dict) and data.get("section") == "spells":
-            entries = data.get("entries", [])
-        elif path.name == "arcane_cantrips.yaml" and isinstance(data, list):
-            entries = [dict(entry, group="Arcane cantrips") for entry in data]
-        else:
-            continue
-        for entry in entries:
-            identity = (entry["name"].strip().casefold(), entry.get("group", "").strip().casefold())
-            spells[identity] = (entry["name"], entry.get("group", ""))
-    return spells
+        for entry in collection.get("entries", []):
+            fields = entry.get("details", entry)
+            if isinstance(fields, dict) and "encounter_theme" in fields:
+                themes[entry["name"]] = normalize_theme(fields["encounter_theme"], f"{path}: {entry['name']}: encounter_theme")
+    for entry in document["entries"]:
+        if entry["name"] in themes:
+            entry["encounter_theme"] = themes[entry["name"]]
 
 
 def summon_links(workbook, data_dir):
     """Link exact names and one reviewed rename; report other source spells."""
+    spell_rows = [(number, row) for number, row in sorted(workbook.get("spells", {}).items())
+                  if number != 1 and row.get("M")]
+    if not spell_rows:
+        return {"summon_links": []}, []
     canonical = _canonical_spells(data_dir)
     monsters = {row["A"] for number, row in workbook["creatures"].items() if number > 1 and row.get("A")}
     links, unmapped = [], []
-    for number, row in sorted(workbook.get("spells", {}).items()):
-        if number == 1 or not row.get("M"):
-            continue
+    for number, row in spell_rows:
         source_name = row.get("C", "")
         name = SPELL_ALIASES.get(source_name.casefold(), source_name.casefold())
         matches = [record for identity, record in canonical.items() if identity[0] == name]
@@ -203,24 +222,30 @@ def summon_links(workbook, data_dir):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    repository_data = Path(__file__).resolve().parents[1] / "data"
+    repository = Path(__file__).resolve().parents[1]
+    repository_data = repository / "data"
     parser.add_argument("workbook", type=Path)
-    parser.add_argument("--output-dir", type=Path, default=repository_data)
+    parser.add_argument("--output-dir", type=Path, default=repository / "monster-import" / "workbook",
+                        help="Staging directory for reviewed exports (default: monster-import/workbook)")
     parser.add_argument("--catalog-dir", type=Path, default=repository_data,
                         help="Existing YAML spell catalog used to resolve names (default: repository data)")
-    parser.add_argument("--check", action="store_true", help="Compare generated YAML without writing files")
+    parser.add_argument("--check", action="store_true", help="Compare staged exports without writing files")
     args = parser.parse_args(argv)
-    if args.workbook.resolve() in {(args.output_dir / filename).resolve() for filename in ("monsters.yaml", "summon-links.yaml")}:
+    if args.workbook.resolve() in {(args.output_dir / filename).resolve() for filename in ("monsters.yaml", "summon-references.json")}:
         parser.error("The source workbook cannot be an output file")
     workbook = read_workbook(args.workbook)
     monsters = monster_collection(workbook)
+    retain_encounter_themes(monsters, args.output_dir / "monsters.yaml")
     links, unmapped = summon_links(workbook, args.catalog_dir)
     digest = hashlib.sha256(args.workbook.read_bytes()).hexdigest()
     header = f"# Imported read-only from {SOURCE_LABEL}; SHA-256: {digest}\n# Existing Git spell and background rules take priority.\n"
-    outputs = {"monsters.yaml": monsters, "summon-links.yaml": links}
+    outputs = {
+        "monsters.yaml": header + yaml.safe_dump(monsters, allow_unicode=True, sort_keys=False, width=100),
+        "summon-references.json": json.dumps({"source_ref": SOURCE_LABEL, "source_sha256": digest, **links},
+                                             ensure_ascii=False, indent=2) + "\n",
+    }
     different = []
-    for filename, data in outputs.items():
-        text = header + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=100)
+    for filename, text in outputs.items():
         path = args.output_dir / filename
         if args.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != text:

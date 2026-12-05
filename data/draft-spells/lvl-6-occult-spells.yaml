@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Beacon
-  group: Occult spells
+  id: occult_beacon
+  group: occult
   lvl: '6'
-  types: Necromancy, Divination, Occult 6
+  types: [Necromancy, Divination, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic, material (1 scroll or black page, a wand, 100 gold worth crystals or arcane
     dust)
@@ -15,44 +16,24 @@ entries:
 
     While wielding the flame, necromancy and transmutation spells cast within 10 ft of the fame are treated as 1 level higher.
 - name: Bind wraith
-  group: Occult spells
+  id: occult_bind_wraith
+  group: occult
   lvl: '6'
-  types: Necromancy, Divination, Occult 6
+  types: [Necromancy, Divination, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic, material (Corpse or remains)
   duration: special.
-  effect: As an action, bind a recently slain creatures soul to this plane as a wraith under your command.
-    Grant the wraith a purpose that it must execute in order to be released from servitude (subject to
-    the GM). The wraith can be recalled as an action.
-  Bound wraith: |-
-    Type: medium, undead, ethereal
+  effect: |-
+    As an action, bind a recently slain creatures soul to this plane as a wraith under your command. Grant the wraith a purpose that it must execute in order to be released from servitude (subject to the GM). The wraith can be recalled as an action.
 
-    Base stats:
-    HP: 5d12 + casting attribute total
-    BLOCK: +6 / 3
-    AC: 19
-    Physical saves: +3
-    Mental saves: +6
-
-    Move speed 40, regeneration 10
-
-    reconstitute 1d4 - When reduced to 0 health, roll 1d4. On a 1, the creature is recorporated at 1/2 hp and regains 1 block.
-
-    Hated by the light - When exposed to direct open sunlight, make a constitution save. On a failure, the wraith burns, It cannot willingly enter the light unless commanded.
-
-    Skills: +5 to insight and intimidation.
-
-    Attacks & actions:
-
-    * Wraith touch attack +8 - unblockable, 3d8 cold damage. Paralyze for 1d3 rounds on crit.
-    * Suppress - target in range makes wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds.
-    * Seek - Immediately know the path to your target.
-    * Fade - Become invisible until dispelled or making an attack.
-    * Apparate - Teleport 100 ft. Increases to 300 ft when invisible.
+    The wraith cannot willingly enter direct open sunlight unless commanded.
+  summon_links:
+  - Bound wraith
 - name: Chaos flame
-  group: Occult spells
+  id: occult_chaos_flame
+  group: occult
   lvl: '6'
-  types: Evocation, Necromancy, Transmutation, Occult 6
+  types: [Evocation, Necromancy, Transmutation, Occult 6]
   casting: action
   components: Verbal, Somatic, 1d6 HP worth of blood
   duration: instant
@@ -66,9 +47,10 @@ entries:
 
     Sacrifice to the gods of chaos is the most costly
 - name: Chaos mutation
-  group: Occult spells
+  id: occult_chaos_mutation
+  group: occult
   lvl: '6'
-  types: Evocation, Necromancy, Transmutation, Occult 6
+  types: [Evocation, Necromancy, Transmutation, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic, 1d4 HP worth of blood
   duration: special
@@ -86,10 +68,13 @@ entries:
     * Fiendish fangs - Gain an unarmed proficient bite attack that scales with constitution and gains a +3 bonus. It deals for 3d12 necrotic damage and heals for 2d10 for each upgrade of fiendish fangs. If it kills a medium or larger creature, you can consume one of its feats, granting it for yourself. The feat is lost when the spell ends, and you cannot have more than one.
 
     The mutation lasts 10 minutes, at the end of which you must roll a 1d10, resetting the duration on a 6 or below. Once the effect ends, take 1d3 points of fatigue damage for each 10 minutes spent transformed.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: 'Power word: Nightmare'
-  group: Occult spells
+  id: occult_power_word_nightmare
+  group: occult
   lvl: '6'
-  types: Necromancy, Occult 6
+  types: [Necromancy, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic
   duration: instant.
@@ -99,9 +84,10 @@ entries:
 
     Creatures must then take another wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a wisdom save to not contract it for another 3d6 minutes.
 - name: 'Power word: Reap'
-  group: Occult spells
+  id: occult_power_word_reap
+  group: occult
   lvl: '6'
-  types: Necromancy, Occult 6
+  types: [Necromancy, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic
   duration: instant.
@@ -114,9 +100,10 @@ entries:
     * You gain a +1d12 to damage per victim slain by the spell. Resets to 0 every long rest.
     * Slaying a creature heals you or an undead of choice within range for 3d10 HP.
 - name: 'Power word: Rot'
-  group: Occult spells
+  id: occult_power_word_rot
+  group: occult
   lvl: '6'
-  types: Necromancy, Occult 6
+  types: [Necromancy, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic, 1 death save
   duration: 3d4 * 10 minutes.
@@ -130,9 +117,10 @@ entries:
 
     Eldritch rot - deals 1d4 nonlethal poison damage at start of round, all saves reduced by 1, all healing reduced by 1, death feeds nearby undead and eldritch entities (subject to the GM). Is both a curse and disease. Cannot be healed naturally. Disadvantage on dispel checks. Target cannot heal above 1/2 max HP.
 - name: 'Power word: Undeath'
-  group: Occult spells
+  id: occult_power_word_undeath
+  group: occult
   lvl: '6'
-  types: Necromancy, Occult 6
+  types: [Necromancy, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic
   duration: permanent.
@@ -148,9 +136,10 @@ entries:
 
     A true undead cannot be raised by other means than another power word: undeath spell, and their soul is permanently lost if they are completely destroyed (disintegrated, ground to dust, incinerated, discorporated, shattered into a million pieces, etc.)
 - name: 'Power word: Charm'
-  group: Occult spells
+  id: occult_power_word_charm
+  group: occult
   lvl: '6'
-  types: Enchantment, Occult 6
+  types: [Enchantment, Occult 6]
   casting: action
   components: Verbal, Somatic
   duration: 1d12 minutes.
@@ -162,9 +151,10 @@ entries:
 
     Casting a damage dealing spell will end this effect.
 - name: Remember me when you ascend
-  group: Occult spells
+  id: occult_remember_me_when_you_ascend
+  group: occult
   lvl: '6'
-  types: Necromancy, Divination, Occult 6
+  types: [Necromancy, Divination, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic, 2 death saves
   duration: special.
@@ -173,9 +163,10 @@ entries:
 
     The affected ally is granted a temporary extra level (subject to the GM) and feat, which lasts until long rest.
 - name: Vermin-form
-  group: Occult spells
+  id: occult_vermin_form
+  group: occult
   lvl: '6'
-  types: Transmutation, Occult 6
+  types: [Transmutation, Occult 6]
   casting: action or reaction
   components: Verbal, Somatic, 1 death save
   duration: 3d4 * 10 minutes.

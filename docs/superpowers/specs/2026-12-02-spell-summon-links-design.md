@@ -1,0 +1,15 @@
+# Spell creatures through summon links
+
+V's new request supersedes the earlier policy of embedding creatures in spells. Current spell and pending-review YAML must use `summon_links`; monster definitions belong in their canonical creature-family files. Remove base creature statblocks from spell effects and helper fields, while retaining control, duration, costs, selection, material alterations and higher-level changes in the spell. Historical archives remain immutable.
+
+Use the existing public reader projection `details.summons`, including exact monster identity, labels and notes. Source `summon_links` accepts a name/current ID string or a small mapping with `monster`, optional `label` and `notes`. Mappings cannot contain monster definitions. Extend this to pending spell reviews. Reject source `summons` in spells/reviews with an actionable diagnostic; generic non-spell summon declarations remain supported.
+
+Move the 18 existing inline creature records without changing their identities, numbers, source evidence, configurations or material options. Place them in existing undead, construct, elemental, plant and other appropriate family files. Preserve note/label associations in their links. Additional prose-only creature profiles become partial monster entries with exactly the supplied statistics and rules; do not invent missing fields, challenge ratings or ability scores. Ordinary spell-created walls, cages and objects with durability are not automatically creatures.
+
+Some existing converted reference profiles differ from the spell's printed summon profile. Preserve their existing values and place the complete printed profile in a clearly named trait on that same canonical monster. The spell profile retains its existing precedence when that spell creates the creature. This keeps both authored variants together without choosing a new game rule or introducing another profile engine. Keep spell-specific modifications in the spell even when a monster trait also explains them.
+
+Pending-review original creature traits/stat tables move to their monster's source evidence. Retain original spell properties, infusion rules, material choices and author questions in the review. Existing archived originals remain unchanged. Preserve clickable Geochemical Golem material choices and update its reference to the canonical creature source.
+
+Integrate V's latest `46944ec` Oath commit, including Palm of force and the Smite/upcast changes, exactly. Fetch and inspect incoming commits during work and before pushing; integrate applicable changes without overwriting V's rules. No permanent-ID registry, save migration or additional mechanics.
+
+Verify the finite spell/creature inventory, exact relocated typed records, original stat text, remaining modification clauses, reader links and configurations. Add focused source-validation and mapping-link regressions, adapt source-location fixtures, build and smoke-test actual reader and Golem choices. Obtain a fresh whole-change review, run the required complete checks, then commit/push under the existing authorization.

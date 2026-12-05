@@ -1,0 +1,50 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/bard-x/aspirant
+- name: Aspirant
+  group: Bard archetypes
+  sections:
+  - heading: Upgraded inspiration
+    body: At 4th bard level, gain an extra bardic inspiration (Bard 1) upgrade from its list.
+    automation:
+      baseGrants:
+      - target:
+          entry:
+          - classes
+          - Base class
+          - Bard
+          feature: Inspiration dice upgrade
+          group: Choose features
+  - heading: Greater inspiration dice
+    body: At 4th bard level, your bardic inspiration dice is increased by 1 size category.
+  - heading: Pursue excellence
+    intro: |+
+      At 5th bardic level, choose 2 upgrades:
+
+    options:
+    - rules: |
+        * Grace of movement - Gain proficiency with acrobatics. If already proficient, gain expertise. Gain a +1 bonus to dexterity. Gain a +1 bonus to AC while not wearing medium or heavy armor.
+    - rules: |
+        * Physical excellence - Gain proficiency with athletics. Gain a +1 bonus to strength. Increase movement speed by 5 ft. Gain a +1 bonus to persuasion and instinct checks.
+    - rules: |
+        * Culinary arts - Gain proficiency with survival. You can spend 1 rest die during a rest while preparing a meal to do it excellently. Doing so restores 1 rest die to all allies who can eat. Gain a +1 bonus to constitution so long as you maintain your own diet.
+    - rules: |
+        * Exquisite memory - Gain proficiency with either history, religion, or nature. You gain a +1 bonus to intelligence. Your maximum number of talent slots is increased by 1.
+    - rules: |
+        * Masterful insight - Gain proficiency with insight. If already proficient, gain expertise. Gain a +1 bonus to wisdom. Your rest dice maximum is increased by 1.
+      bonuses:
+        restDice: 1
+    - rules: |
+        * Influential presence - Gain proficiency with persuasion, performance, or intimidation. Gain a +1 bonus to charisma. Enchantment and evocation spells you cast gain a +1 bonus to DC.
+    - rules: |
+        * Art of dueling - Gain proficiency with a weapon group of choice. Gain 1 temporary block at the start of combat. Gain a +1 bonus to either strength or dexterity.
+    - rules: |
+        * Depth of soul - Your maximum amount of talent spells that you can learn is increased by 1. You gain a +1 bonus to either wisdom or charisma. You gain a +2 bonus to your talent checks when learning or remembering a spell.
+    - rules: |
+        * The art of music - Gain proficiency with an instrument of choice. If already proficient, gain expertise. You can choose to take no rest dice consuming action during a rest to practice. Doing so restores 2 rest dice to you.
+    - rules: |-
+        * Innate acting - Gain proficiency with deception. If already proficient, gain expertise. Learn 2 languages of choice.
+  - heading: Mastery
+    body: At 6th bard level, choose one skill you are at least proficient with. Grant it a +3 bonus.
+  - heading: Jack of all trades
+    body: At 6th bard level, gain 2 extra feats.

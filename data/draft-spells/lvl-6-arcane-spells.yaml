@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Afterimage
-  group: Arcane spells
+  id: arcane_afterimage
+  group: arcane
   lvl: '6'
-  types: Illusion, Evocation, Arcane 6
+  types: [Illusion, Evocation, Arcane 6]
   casting: 1 action.
   components: verbal, somatic, material (arcane dust or mana potion, which is consumed)
   duration: 2d4 turns
@@ -13,10 +14,13 @@ entries:
     As an action, cause yourself or a target creature to gain a semi-real afterimage which repeats their actions after them. For the duration of the effect, the target has +20 movement speed, +2 AC, +3 to dexterity saves, and any action, attack, ability, or trick they perform is done twice.
 
     After the spell ends, the target must make a constitution save. On a failure, they are exhausted for 1d3 turns.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Arcane copy
-  group: Arcane spells
+  id: arcane_copy
+  group: arcane
   lvl: '6'
-  types: Illusion, Arcane 6
+  types: [Illusion, Arcane 6]
   casting: 1 action.
   components: verbal, somatic
   duration: 1 hour, concentration
@@ -26,9 +30,10 @@ entries:
     new character under your control. This cannot duplicate items. Your perceptions are shared, but your
     mind and soul cannot be accessed by targeting the illusion.
 - name: Arcane jar
-  group: Arcane spells
+  id: arcane_jar
+  group: arcane
   lvl: '6'
-  types: Necromancy, Abjuration, Arcane 6
+  types: [Necromancy, Abjuration, Arcane 6]
   casting: 1 action.
   components: verbal, somatic, material (special)
   duration: 10 minutes.
@@ -44,9 +49,10 @@ entries:
     9 - you gain a random minor mutation (subject to the GM.)
     10 - it is no longer you (subject to the GM.)
 - name: Archstone rune
-  group: Arcane spells
+  id: arcane_archstone_rune
+  group: arcane
   lvl: '6'
-  types: Transmutation, Abjuration, Arcane 6
+  types: [Transmutation, Abjuration, Arcane 6]
   casting: 1 action.
   components: verbal, somatic, material (diamond or arcane pearl worth 1000 gold)
   duration: 1d8 hours
@@ -58,9 +64,10 @@ entries:
 
     You can choose to silence or re-enable to archstones effect at will, to make it conditional, or to trigger it at will, up to once per turn.
 - name: Balefire
-  group: Arcane spells
+  id: arcane_balefire
+  group: arcane
   lvl: '6'
-  types: Evocation, Arcane 6
+  types: [Evocation, Arcane 6]
   casting: 1 full round action
   components: verbal, somatic, 1 death save
   duration: 1 hour, concentration
@@ -74,9 +81,10 @@ entries:
 
     Drawing on such arcane threads immediately alerts all other creatures as the entire area within 1 mile will experience a low harmonic shrieking sound.
 - name: Create greater undead
-  group: Arcane spells
+  id: arcane_create_greater_undead
+  group: arcane
   lvl: '6'
-  types: Necromancy, Arcane 6
+  types: [Necromancy, Arcane 6]
   casting: 1 full round action
   components: verbal, somatic, 1d8 HP worth of a spellcasters blood.
   duration: 1 hour, concentration
@@ -97,9 +105,10 @@ entries:
     * Crucified, Skewered, staked, or speared corpse -> Penitent ghoul - Has +2 max rest dice. Can spend 1 rest die to grant it to an ally or other undead.
     * Headless corpse -> Aspect ghoul - Choose an element. A spark of it occupies the targets head, granting it true sight at a range of 80 ft. Spells the target casts that deal the chosen kind of elemental damage, or are associated with that element have their level increased by 1.
 - name: Crystallize
-  group: Arcane spells
+  id: arcane_crystallize
+  group: arcane
   lvl: '6'
-  types: Transmutation, Arcane 6
+  types: [Transmutation, Arcane 6]
   casting: 1 action
   components: verbal, somatic
   duration: instance
@@ -110,9 +119,10 @@ entries:
     paralyzed until dispelled. In case such a creature is dispelled, a DC 22 arcana check must be made
     to not liquify the encased creature.
 - name: Greater divination
-  group: Arcane spells
+  id: arcane_greater_divination
+  group: arcane
   lvl: '6'
-  types: Divination, Arcane 6
+  types: [Divination, Arcane 6]
   casting: 1 action
   components: verbal, somatic, 1 death save.
   duration: 1 minute, concentration
@@ -122,9 +132,10 @@ entries:
     any dice roll you make. For the duration, the GM must truthfully reveal to the caster if other creatures
     are approaching or pursuing them, or if they are being watched (subject to the GM).
 - name: Summon greater elemental
-  group: Arcane spells
+  id: arcane_summon_greater_elemental
+  group: arcane
   lvl: '6'
-  types: Divination, Arcane 6
+  types: [Divination, Arcane 6]
   casting: 1 full round action
   components: verbal, somatic, 1 rest die lock
   duration: special
@@ -133,24 +144,6 @@ entries:
     As a full round action, conjure a greater elemental. Upon conjuration, make an arcana check vs its AC. On a success, it is your ally and recognizes you as having given it the gift of life. On a failure, it is impulsive, but will still take your orders for the next 3d4 turns.
 
     Doing so requires you to lock a rest die, preventing it from further use. The rest die is restored once the elemental is dispelled or destroyed.
-  Greater elemental: |-
-    Type: Large, Elemental, Golem
-
-    Base stats:
-    HP: 6d10 + casting attribute total, BLOCK +6, 6 block.
-    AC: 18
-    All saves +6.
-
-    Move speed 40, Regeneration 10, Immune to non-magical attacks.
-
-    Skills: +5 to athletics and arcana.
-
-    Attacks:
-
-    * +7 slam attack, dealing 3d6 + 7 damage of its elemental type.
-    * 30/60 ft +8 ranged attack, dealing 2d8 + 7 damage of its elemental type.
-
-    Heals from the elemental damage of its own type.
 
     Choose an elemental type:
 
@@ -161,12 +154,19 @@ entries:
     * Poison - Immune all physical damage. Attack apply poisoned. Enemies within 30 ft lose regeneration, and have all healing reduced by 10.
     * Sonic - Speed is increased by 40 ft. Immune to all physical damage. Attacks deafen for a round and cannot be blocked. Can spend a whole turn to make 4 ranged attacks in a cone.
     * Acid - Immune to necrotic damage. Resistance to physical damage. Attacks apply sickened, poisoned, distracted, and shaken (Disadvantage on skill checks, saves, and block checks.) Creatures within 10 ft take an extra 1d8 damage from all sources.
-
-    A greater elemental has 2 death save slots and a +2 bonus to death saves.
+  summon_links:
+  - Greater elemental
+  - monster: greater ice elemental
+  - monster: greater fire elemental
+  - monster: greater wind elemental
+  - monster: greater lightning elemental
+  - monster: greater crystal elemental
+  summon_source: dnd spreadsheet.xlsx / spells!M126
 - name: Illusory realm
-  group: Arcane spells
+  id: arcane_illusory_realm
+  group: arcane
   lvl: '6'
-  types: Illusion, Conjuration, Arcane 6
+  types: [Illusion, Conjuration, Arcane 6]
   casting: 1 action.
   components: verbal, somatic
   duration: 1 hour
@@ -176,9 +176,10 @@ entries:
 
     You can expend 4 rest dice when casting the spell to make it last for 1d8 days.
 - name: Lesser chronomancy
-  group: Arcane spells
+  id: arcane_lesser_chronomancy
+  group: arcane
   lvl: '6'
-  types: Chronomancy, Divination, Arcane 6
+  types: [Chronomancy, Divination, Arcane 6]
   casting: Bonus action
   components: verbal, somatic, 1 death save.
   duration: instance
@@ -186,9 +187,10 @@ entries:
   effect: As a bonus action, undo the current turn, retaining memories of it, and making one death save
     immediately.
 - name: Mana-prion
-  group: Arcane spells
+  id: arcane_mana_prion
+  group: arcane
   lvl: '6'
-  types: Necromancy, Transmutation, Arcane 6
+  types: [Necromancy, Transmutation, Arcane 6]
   casting: 1 action
   components: verbal, somatic.
   duration: instant
@@ -200,9 +202,10 @@ entries:
 
     Mana-rot can be harvested by those who know this spell to obtain a mana potion. Requires a flask and 1 minute of time to harvest.
 - name: Master weapon enchantment
-  group: Arcane spells
+  id: arcane_master_weapon_enchantment
+  group: arcane
   lvl: '6'
-  types: Transmutation, Arcane 6
+  types: [Transmutation, Arcane 6]
   casting: 6 full round actions.
   components: verbal, somatic
   duration: 1 hour
@@ -214,9 +217,10 @@ entries:
 
     You can also spend 2 extra rest dice during the item enchantment to grant all its attacks an extra 1d8 damage of your choosing.
 - name: Mind override
-  group: Arcane spells
+  id: arcane_mind_override
+  group: arcane
   lvl: '6'
-  types: Enchantment, Arcane 6
+  types: [Enchantment, Arcane 6]
   casting: 1 full round action
   components: verbal, somatic.
   duration: instant
@@ -230,9 +234,10 @@ entries:
     * The target acts and behaves as you desire for the next 1d6 turns. On critical failure, this becomes minutes.
     * The target spends 6 hours in a mental realm of your making with you, in which you can choose to interact with the target as you wish (subject to the GM), and can result in applying the confused, shocked, sickened, weakened, and afraid condition for 1d4 hours afterwards. The entire experience lasts 1 turn in the real world.
 - name: Necrofex
-  group: Arcane spells
+  id: arcane_necrofex
+  group: arcane
   lvl: '6'
-  types: Necromancy, Arcane 6
+  types: [Necromancy, Arcane 6]
   casting: 1 action
   components: verbal, somatic.
   duration: instant
@@ -244,9 +249,10 @@ entries:
 
     You can choose to make a death save to increase the damage by 3d10.
 - name: Obliviate
-  group: Arcane spells
+  id: arcane_obliviate
+  group: arcane
   lvl: '6'
-  types: Enchantment, Abjuration, Arcane 6
+  types: [Enchantment, Abjuration, Arcane 6]
   casting: 1 action
   components: verbal, somatic, 1 fatigue
   duration: instant
@@ -257,9 +263,10 @@ entries:
     of the chosen creature or event and can even learn that they have been made to forget, in which case
     they may recall only vague memories or dreams.
 - name: Psychomancy
-  group: Arcane spells
+  id: arcane_psychomancy
+  group: arcane
   lvl: '6'
-  types: Divination, Enchantment, Arcane 6
+  types: [Divination, Enchantment, Arcane 6]
   casting: 1 action
   components: somatic
   duration: Permanent
@@ -269,9 +276,10 @@ entries:
     gains the exact stats of the target and the spells, abilities, and feats it knows. A creature that
     succeeds from the save is made aware of your observation of it, and will be drawn to your gaze.
 - name: Psychometry
-  group: Arcane spells
+  id: arcane_psychometry
+  group: arcane
   lvl: '6'
-  types: Divination, Arcane 6
+  types: [Divination, Arcane 6]
   casting: 1 action
   components: somatic
   duration: Permanent
@@ -286,9 +294,10 @@ entries:
     * What it is meant for
     * What properties it has
 - name: Rune of reflection
-  group: Arcane spells
+  id: arcane_rune_of_reflection
+  group: arcane
   lvl: '6'
-  types: Abjuration, Arcane 6
+  types: [Abjuration, Arcane 6]
   casting: 1 action
   components: verbal, somatic
   duration: 10 minutes, concentration
@@ -298,9 +307,10 @@ entries:
     cast back from the wearer of the rune or having a copy of the effect returned from the wearer of the
     rune to the original caster.
 - name: Soulbeam arcana
-  group: Arcane spells
+  id: arcane_soulbeam_arcana
+  group: arcane
   lvl: '6'
-  types: Evocation, Arcane 6
+  types: [Evocation, Arcane 6]
   casting: special
   components: verbal, somatic, 1d6 HP
   duration: 1 hour, concentration
@@ -322,9 +332,10 @@ entries:
     * Can concentrate for an extra round, adding an extra 2d10 necrotic damage.
     * When charged, you can move the beam, targeting a flat cone segment of the world and the creatures that intersect it.
 - name: Structure
-  group: Arcane spells
+  id: arcane_structure
+  group: arcane
   lvl: '6'
-  types: Evocation, Arcane 6
+  types: [Evocation, Arcane 6]
   casting: 1 action
   components: verbal, somatic, 1d8 HP
   duration: 1 hour, concentration
@@ -335,9 +346,10 @@ entries:
     that fits within the target area, or to make mechanisms or structures that are clogged or unpowered
     in such an area to free up and function properly for the duration.
 - name: Subdomain
-  group: Arcane spells
+  id: arcane_subdomain
+  group: arcane
   lvl: '6'
-  types: Conjuration, Transmutation, Illusion, Evocation, Arcane 6
+  types: [Conjuration, Transmutation, Illusion, Evocation, Arcane 6]
   casting: 1 action
   components: verbal, somatic, 1 death save
   duration: 10 minutes, concentration
@@ -361,37 +373,26 @@ entries:
     * Unstable domain - All teleportation and blink effects within the area automatically fail or misfire. Portals created within the area are wildly off (subject to the GM), and the area itself becomes a teleportation anchor, pulling in objects from elsewhere, depending on nearby conjuration magic peculiarities (subject to the GM). The caster can pull an object or from one area to another within the area as an action. This causes no damage.
     * Wrinkled time - Time passes faster within the area. For every turn outside, three turns occur within.
 - name: Summon cosmic trigon
-  group: Arcane spells
+  id: arcane_summon_cosmic_trigon
+  group: arcane
   lvl: '6'
-  types: Conjuration, Evocation, Arcane 6
+  types: [Conjuration, Evocation, Arcane 6]
   casting: Full-round action
   components: verbal, somatic, 1 death save
   duration: 1 hour, concentration
   range: special
-  effect: As a full round action, summon a cosmic trigon in an area within range. It ignores you and your
-    allies so long as you maintain concentration, and you can suggest it what to attack as an action (subject
-    to the GM). A caster may spend a full round action to dispel and banish the trigon so long as they
-    maintain concentration.
-  Cosmic trigon: |-
-    Type: Large, Elemental, Eldritch
-    HP: 88, BLOCK +8, 8 block.
-    AC: 18
-    All saves +8.
+  effect: |-
+    As a full round action, summon a cosmic trigon in an area within range. It ignores you and your allies so long as you maintain concentration, and you can suggest it what to attack as an action (subject to the GM). A caster may spend a full round action to dispel and banish the trigon so long as they maintain concentration.
 
-    Fly speed 80 ft, levitates
-
-    Energy beam - As an action, deal 8d8 radiant damage in a 100 ft line.
-    Overloading resonance - As an action, cause an 20 ft sphere area within 200 ft to detonate, dealing 8d8 sonic damage to all creatures within range.
-    Stasis - Cause all moving small or large objects to stop in a 20 ft area around the cosmic trigon as a reaction, creatures movements are interrupted, ranged attacks are interrupted, and collapsing structures are dampened. Deals 2d8 cold damage to creatures caught in the effect.
-    Drain magic - Cause a magical object or item within 80 ft to acquire a -1 penalty as an action and take 2d8 radiant damage. Heal 4d10 health.
-
-    Immune to psychic, necrotic, and fire damage.
-
-    Does not make skill checks. A cosmic trigon is an arcane elemental that can be invoked. They exist to destroy and consume magic, but can be tempted by casters to cross vast distances across the cosmos to obtain new nourishment in exchange for not attacking the caster. It is generally considered insane to seek one out.
+    A cosmic trigon is an arcane elemental that can be invoked. They exist to destroy and consume magic, but can be tempted by casters to cross vast distances across the cosmos to obtain new nourishment in exchange for not attacking the caster. It is generally considered insane to seek one out.
+  summon_links:
+  - monster: cosmic trigon
+  summon_source: dnd spreadsheet.xlsx / spells!M139
 - name: Teleportation circle
-  group: Arcane spells
+  id: arcane_teleportation_circle
+  group: arcane
   lvl: '6'
-  types: Abjuration, Arcane 6
+  types: [Abjuration, Arcane 6]
   casting: 6 full round actions
   components: verbal, somatic, 1 rest die, arcane marking material (chalk, crystal dust, arcane chisel,
     etc. subject to the GM.)
@@ -408,9 +409,10 @@ entries:
 
     A teleportation circle linked to another circle must be of the same size.
 - name: Tap the All-Mind
-  group: Arcane spells
+  id: arcane_tap_the_all_mind
+  group: arcane
   lvl: '6'
-  types: Enchantment, Divination, Concentration, Arcane 6
+  types: [Enchantment, Divination, Concentration, Arcane 6]
   casting: action
   components: verbal, somatic
   duration: special
@@ -447,9 +449,10 @@ entries:
 
     8. Fatigued for 1 round, but lose d-consciousness exposure and regain all-mind exposure condition.
 - name: True blink
-  group: Arcane spells
+  id: arcane_true_blink
+  group: arcane
   lvl: '6'
-  types: Conjuration, Arcane 6
+  types: [Conjuration, Arcane 6]
   casting: 1 bonus action or reaction
   components: somatic
   duration: instant
@@ -457,9 +460,10 @@ entries:
   effect: As a bonus action or reaction, immediately blink to a point within sight that you have a clear
     line to. This movement does not provoke attacks of opportunity.
 - name: Unravel arcane threads
-  group: Arcane spells
+  id: arcane_unravel_arcane_threads
+  group: arcane
   lvl: '6'
-  types: Abjuration, Arcane 6
+  types: [Abjuration, Arcane 6]
   casting: 1 full-round action
   components: Verbal, somatic
   duration: Instant

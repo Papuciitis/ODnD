@@ -12,6 +12,8 @@ import tempfile
 
 from compiler import compile_data
 from character_rules import compile_character_rules
+from monster_source_data import attach_monster_source_records
+from creature_review_pages import DOCUMENTS, review_document_html
 
 
 ROOT = Path(__file__).resolve().parent
@@ -66,6 +68,14 @@ def hashed_file(output_dir, folder, stem, suffix, content):
     return relative
 
 
+def browser_version(web, configuration=None):
+    sources = ''.join(path.name + '\0' + path.read_text(encoding='utf-8')
+                      for path in sorted(web.iterdir()) if path.suffix in {'.js', '.html'})
+    if configuration is not None:
+        sources += json_text(configuration)
+    return 'client-' + hashlib.sha256(sources.encode('utf-8')).hexdigest()[:12]
+
+
 def patch_notes_html():
     """Render the project's headings, paragraphs and flat release-note lists."""
     result, in_list = [], False
@@ -90,8 +100,12 @@ def patch_notes_html():
 
 
 def build(output_dir):
-    sections = compile_data(ROOT / "data")
+    data_dir = ROOT / "data"
+    sections = compile_data(data_dir)
+    configuration = sections.configuration
+    config_payload = json_text(configuration).replace('<', r'\u003c').replace('\u2028', r'\u2028').replace('\u2029', r'\u2029')
     metadata = compile_character_rules(sections)
+    attach_monster_source_records(sections, data_dir)
     # Reuse explicit author levels, without guessing from spell costs or prose.
     archetype_levels = {(item["className"].casefold(), item["name"].casefold()): item["minLevel"]
                        for item in metadata["archetypes"] if item["minLevelSource"] == "explicit"}
@@ -108,27 +122,34 @@ def build(output_dir):
     mechanics = json.dumps(metadata, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     mechanics = mechanics.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     effects = "".join((ROOT / "web" / name).read_text(encoding="utf-8") for name in
-                      ("character-conditions.js", "character-effects.js", "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-feats.js", "character-rules.js"))
-    rules_version = "catalog-" + hashlib.sha256((payload + mechanics + effects).encode("utf-8")).hexdigest()[:12]
+                      ("character-conditions.js", "character-effects.js", "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-actions.js"))
+    client_version = browser_version(ROOT / 'web', configuration)
+    config_source = ('globalThis.DND_CLIENT_VERSION=' + json_text(client_version) + ';\n'
+                     + 'globalThis.DND_RULES_CONFIG ??= ' + config_payload + ';\n'
+                     + (ROOT / 'web/rules-config.js').read_text(encoding='utf-8'))
+    rules_version = "catalog-" + hashlib.sha256((payload + mechanics + effects + client_version).encode("utf-8")).hexdigest()[:12]
     catalog_script = (
-        f"<script>globalThis.DND_CATALOG={payload};\n"
+        f"<script>globalThis.DND_CLIENT_VERSION={json_text(client_version)};\n"
+        f"globalThis.DND_RULES_CONFIG ??= {config_payload};\n"
+        f"globalThis.DND_CATALOG={payload};\n"
         f"globalThis.DND_RULES_VERSION='{rules_version}';\n"
         f"globalThis.DND_CHARACTER_RULES={mechanics};</script>"
     )
     output_dir.mkdir(parents=True, exist_ok=True)
     # Loaded only on file: URLs, keeping old localStorage locations usable.
     write_page(output_dir / "data/portable-catalog.js", catalog_script.removeprefix("<script>").removesuffix("</script>"))
-    manifest = {"version": rules_version, "sections": [], "builder": hashed_file(
+    manifest = {"version": rules_version, "clientVersion": client_version, "sections": [], "builder": hashed_file(
         output_dir, "data", "character-rules", "json", mechanics)}
+    manifest['configuration'] = hashed_file(output_dir, 'assets', 'rules-config', 'js', config_source)
+    manifest['definitions'] = hashed_file(output_dir, 'data', 'rules-definitions', 'json', json_text(configuration))
     for section in sections:
         manifest["sections"].append({"key": section["key"], "title": section["title"],
             "count": len(section["entries"]), "url": hashed_file(
                 output_dir, "data", section["key"], "json", json_text(section))})
-    write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
-    pages = (("index.html", "styles.css", ("entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "app.js")),
-             ("character.html", "character.css", ("entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "character-conditions.js", "character-state.js", "character-effects.js",
-              "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-feats.js", "character-rules.js", "character-builder.js", "character.js")))
-    assets = {}
+    pages = (("index.html", "styles.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "class-skill-tree.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "creature-cr.js", "creature-abilities.js", "many-dudes.js", "many-dudes-ui.js", "app.js")),
+             ("character.html", "character.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "rule-presentation.js", "character-conditions.js", "character-state.js", "character-effects.js",
+              "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-actions.js", "character-builder.js", "character.js")))
+    assets = {'rules-config.js': manifest['configuration']}
     for page, stylesheet, scripts in pages:
         normal = (ROOT / "web" / page).read_text(encoding="utf-8")
         for name in (stylesheet, "catalog-loader.js", *scripts):
@@ -143,17 +164,26 @@ def build(output_dir):
     write_page(output_dir / "patch-notes.html", notes.replace('"styles.css"', f'"{assets["styles.css"]}"'))
     write_page(output_dir / "offline/patch-notes.html", notes.replace('<link rel="stylesheet" href="styles.css">',
                "<style>" + (ROOT / "web/styles.css").read_text(encoding="utf-8") + "</style>"))
+    review_template = (ROOT / 'web/creature-review.html').read_text(encoding='utf-8')
+    for name in DOCUMENTS:
+        source = (ROOT / 'docs' / (name + '.md')).read_text(encoding='utf-8')
+        title = source.splitlines()[0].removeprefix('# ')
+        review = review_template.replace('<!-- REVIEW_TITLE -->', escape(title)).replace(
+            '<!-- REVIEW_CONTENT -->', review_document_html(source, expandable=name.endswith('-reference')))
+        write_page(output_dir / (name + '.html'), review.replace('"styles.css"', f'"{assets["styles.css"]}"'))
+        write_page(output_dir / 'offline' / (name + '.html'), review.replace(
+            '<link rel="stylesheet" href="styles.css">', '<style>' + (ROOT / 'web/styles.css').read_text(encoding='utf-8') + '</style>'))
     (output_dir / ".nojekyll").touch()
     # The prototype has its own page and assets; reader navigation stays separate.
     prototype = ROOT / "tabletop" / "web"
     if prototype.is_dir():
         shutil.copytree(prototype, output_dir / "tabletop", dirs_exist_ok=True)
-        helpers = output_dir / "tabletop" / "sheet"
-        helpers.mkdir(exist_ok=True)
-        for name in ("magic-categories.js", "item-views.js", "magic-items.js", "monster-editor.js",
-                     "character-conditions.js", "character-state.js", "character-effects.js", "character-equipment.js",
-                     "character-casting.js", "character-prerequisites.js", "character-feats.js", "character-rules.js"):
-            shutil.copyfile(ROOT / "web" / name, helpers / name)
+        # Use the same ordered, versioned runtime as the current character page.
+        # Its builder and page controller own UI that the tabletop does not use.
+        manifest["tabletopHelpers"] = [assets[name] for name in pages[1][2]
+                                      if name not in ("character-builder.js", "character.js")]
+        manifest["tabletopHelpers"].append(assets["monster-editor.js"])
+    write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
     print(f"Built {output_dir.name}/ with section data and offline/ portable copies")
     for section in sections:
         print(f"  {section['title']}: {len(section['entries'])}")

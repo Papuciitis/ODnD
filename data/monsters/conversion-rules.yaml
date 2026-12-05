@@ -22,9 +22,9 @@ entries:
       the source panels explain their method. The original text remains available for comparison.
   - heading: Find and compare monsters
     body: >-
-      Monster manual starts with encounter theme and setting cards. Choose a theme for its expandable
-      creature list, or browse all monsters. Theme / setting, Creature type, Challenge rating and text search
-      can be combined. Source details remain in notes. Challenge choices include
+      Monster manual groups profiles by creature family. Choose a family for its expandable creature list,
+      or browse all monsters. Theme / setting, Creature type, Challenge rating and text search can be combined.
+      Source details remain in notes. Challenge choices include
       exact fractions, numeric ranges, and Unrated / unknown; an unknown challenge is not CR 0.
       Display can switch to ordinary Pages. Expanded rows, creature pages and the editor preview use the
       same parchment statblock layout, with two columns on wide screens and one on phones.
@@ -35,8 +35,8 @@ entries:
       and saves the change in this browser. Cancel discards the current draft.
   - heading: Save edits to the shared catalog
     body: >-
-      Save YAML file writes to the file you select when your browser supports direct file access; otherwise
-      it downloads custom.yaml. Save or place this file at data/monsters/custom.yaml, rebuild the compendium,
-      and refresh. Export custom.yaml creates a portable backup. New monsters and targeted overrides are
-      stored together without replacing the imported source collections. Browser edits alone do not update
-      Git, the hosted page, another browser or another device.
+      Use Export source file or Save source file to get the complete editable family YAML with the other
+      creatures in that file. Put it at the indicated path in data/monsters, rebuild the compendium, and
+      refresh. Spell and pending-review creatures use the same canonical family export; retain their
+      spell's summon_links reference and spell-specific modifications. Export browser backup
+      stores the browser's edits for restoration in another browser.

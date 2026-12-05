@@ -5,12 +5,22 @@ const crypto = require('node:crypto').webcrypto;
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 
 const context = vm.createContext({crypto, DND_RULES_VERSION: 'catalog-test-fingerprint'});
 const statePath = path.join(__dirname, '..', 'web', 'character-state.js');
 vm.runInContext(fs.readFileSync(statePath, 'utf8'), context, {filename: statePath});
 const State = context.CharacterState;
+
+test('inventory inheritance mode survives backups and rejects unknown modes',()=>{
+  for(const magicBonusMode of ['source','override']){
+    const saved=State.normalizeCharacter({inventory:[{id:'linked',name:'Linked item',magicBonusMode,magicBonus:0}]});
+    const reopened=State.importCharacter(State.exportCharacter(saved));
+    assert.equal(reopened.inventory[0].magicBonusMode,magicBonusMode);
+    assert.equal(reopened.inventory[0].magicBonus,0);
+  }
+  assert.throws(()=>State.normalizeCharacter({inventory:[{name:'Invalid item',magicBonusMode:'guess'}]}),/bonus.*mode|mode.*bonus/i);
+});
 // Values returned by the browser script have VM prototypes. Compare JSON data.
 const plain = value => JSON.parse(JSON.stringify(value));
 const envelope = character => ({format: 'vara-character-sheet', version: 1, character});
@@ -90,9 +100,9 @@ test('backup rules fingerprint falls back to the envelope while character value 
 for (const [label, input, message] of [
   ['non-text input', {}, /JSON character file/],
   ['malformed JSON', '{', /not valid JSON/],
-  ['null', 'null', /not a Varis/],
-  ['wrong format', '{"format":"other","version":1,"character":{"name":"A"}}', /not a Varis/],
-  ['missing format', '{"version":1,"character":{"name":"A"}}', /not a Varis/],
+  ['null', 'null', /not an ODnD/],
+  ['wrong format', '{"format":"other","version":1,"character":{"name":"A"}}', /not an ODnD/],
+  ['missing format', '{"version":1,"character":{"name":"A"}}', /not an ODnD/],
   ...[undefined, 0, -1, 1.5, '1'].map(version => [
     'invalid version ' + JSON.stringify(version),
     JSON.stringify({...envelope({name: 'A'}), version}),

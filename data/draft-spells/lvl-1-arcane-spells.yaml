@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Chaos arcana
-  group: Arcane spells
+  id: arcane_chaos_arcana
+  group: arcane
   lvl: '1'
-  types: Evocation, Transmutation, Arcane 1
+  types: [Evocation, Transmutation, Arcane 1]
   casting: 1 action
   components: verbal, somatic
   duration: 1d4 rounds
@@ -33,9 +34,10 @@ entries:
 
     If cast at 6th level, instead of granting further bonuses, roll 1d4 (unaltered) when casting the spell, and deal that much extra damage dice to the target.
 - name: Enchanted edge
-  group: Arcane spells
+  id: arcane_enchanted_edge
+  group: arcane
   lvl: '1'
-  types: transmutation, abjuration, arcane 1
+  types: [transmutation, abjuration, arcane 1]
   casting: 1 action
   components: somatic
   range: melee weapon attack
@@ -45,9 +47,10 @@ entries:
     action.
   higher_levels: Per spell slot level above 1st, increase force damage by 1d6.
 - name: Arcane darts
-  group: Arcane spells
+  id: arcane_darts
+  group: arcane
   lvl: '1'
-  types: arcane 1, conjuration, evocation
+  types: [arcane 1, conjuration, evocation]
   casting: 1 action
   components: verbal, somatic
   duration: 4 rounds
@@ -59,9 +62,10 @@ entries:
   higher_levels: Per spell slot level above 1st, increase number of bolts by 1 and increase the duration
     of the spell by 1 round.
 - name: Blur
-  group: Arcane spells
+  id: arcane_blur
+  group: arcane
   lvl: '1'
-  types: arcane 1, illusion
+  types: [arcane 1, illusion]
   casting: 1 action
   components: somatic, concentration
   duration: 1d4 rounds
@@ -71,9 +75,10 @@ entries:
     all attacks against them have disadvantage.
   higher_levels: For every spell slot level above 1st, increase the duration by 1d4 rounds.
 - name: Cone of fire
-  group: Arcane spells
+  id: arcane_cone_of_fire
+  group: arcane
   lvl: '1'
-  types: arcane 1, evocation
+  types: [arcane 1, evocation]
   casting: 1 action
   components: verbal, somatic
   range: 15 ft cone
@@ -84,9 +89,10 @@ entries:
   higher_levels: Per spell slot level above 1st, you can increase the damage by 1d6, and the max range
     by 5 ft.
 - name: Shield
-  group: Arcane spells
+  id: arcane_shield
+  group: arcane
   lvl: '1'
-  types: arcane 1, abjuration
+  types: [arcane 1, abjuration]
   casting: action or reaction
   components: verbal, somatic
   range: self
@@ -95,9 +101,10 @@ entries:
   higher_levels: If cast using a 3rd level spell slot, increase the amount of block gained in either case
     by 1.
 - name: Shocking grasp
-  group: Arcane spells
+  id: arcane_shocking_grasp
+  group: arcane
   lvl: '1'
-  types: arcane 1, evocation
+  types: [arcane 1, evocation]
   casting: 1 action
   components: verbal, somatic
   duration: instant
@@ -105,9 +112,10 @@ entries:
   effect: As an action, make a melee spell attack against a creature. On a successful hit, the target
     takes 3d6 lightning damage and must make a constitution save, becoming stunned for 1 round on a failure.
 - name: Telekinesis
-  group: Arcane spells
+  id: arcane_telekinesis
+  group: arcane
   lvl: '1'
-  types: arcane 1, abjuration, evocation
+  types: [arcane 1, abjuration, evocation]
   casting: 1 action
   components: somatic, concentration
   duration: special
@@ -121,9 +129,10 @@ entries:
     * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.
     * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
 - name: Acid bolt
-  group: Arcane spells
+  id: arcane_acid_bolt
+  group: arcane
   lvl: '1'
-  types: transmutation, Arcane 1
+  types: [transmutation, Arcane 1]
   casting: 1 action
   components: verbal, somatic, material(1 phial of salt worth 1 gold)
   range: ranged 40/80 foot spell attack
@@ -133,41 +142,28 @@ entries:
   higher_levels: Per spell slot level above 1st, you can increase the damage dealt by 1d8 and increase
     the acid duration by 1 turn.
 - name: Animate skull
-  group: Arcane spells
+  id: arcane_animate_skull
+  group: arcane
   lvl: '1'
-  types: Necromancy, Arcane 1
+  types: [Necromancy, Arcane 1]
   casting: action
   components: verbal, somatic, material(1 skull, a drop of blood worth 1 hp)
   range: touch
   effect: |-
     As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.
 
-    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the casting modifier. min 1):
+    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus.
 
-    Type: small undead
-
-    HP: 1d4+1
-    AC: 12, no block
-    Speed: 30 feet, float up to 10 feet.
-
-    PROFICIENCY BONUS: 2
-
-    SAVES: charisma
-
-    STR: 7, DEX: 12, CON: 10, INT: 12, WIS: 10, CHA: 10
-
-    Skills: 1 skill of choice, using the casters arcana bonus for it.
-
-    Perks: Darkvision(60 feet)
-
-    Attacks:
-
-    * Bite (dex) +3 : 1d4 + 3 piercing damage
+    For the skull's statistics, MOD represents the casting modifier (min 1).
   higher_levels: Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know.
+  summon_links:
+  - monster: animated skull
+  summon_source: dnd spreadsheet.xlsx / spells!M24
 - name: Arc lightning
-  group: Arcane spells
+  id: arcane_arc_lightning
+  group: arcane
   lvl: '1'
-  types: Evocation, Arcane 1
+  types: [Evocation, Arcane 1]
   casting: action
   components: verbal, somatic
   range: 20/40
@@ -177,9 +173,10 @@ entries:
     If the target is wearing metal armor, the spell attack has advantage.
   higher_levels: Per spell slot level above 1st, increase the damage by 1d6.
 - name: Assume Image
-  group: Arcane spells
+  id: arcane_assume_image
+  group: arcane
   lvl: '1'
-  types: Enchantment, Arcane 1
+  types: [Enchantment, Arcane 1]
   casting: reaction
   components: none
   range: self
@@ -191,24 +188,27 @@ entries:
     * Unimportant - Creatures that see the effect must make an intelligence save. On a failure, they will believe ignore you. Lasts for 1d12 rounds, or until you move more than 5 feet while they observe you, or until you make an attack. Once the duration is over, they will have the urge to check up on where they last saw you. If the creature was not keenly aware of you, and they do not find you, they will forget about you. If you are in a crowd, all creatures have disadvantage.
     * Friendly - Creatures that see the effect must make an intelligence save. On a failure, they will believe you to be friendly. The effect ends once you attack or damage them or their allies, or make hostile demands of them. Lasts 1 hour
   draft_note: The draft specifies a reaction without naming the event that triggers it.
-- name: Call of the banshee
-  draft_note: The draft specifies a reaction without naming the event that triggers it.
-  group: Arcane spells
+- name: Banshee visage
+  id: arcane_banshee_visage
+  group: arcane
   lvl: '1'
-  types: Enchantment, concentration, Arcane 1
-  casting: reaction
+  types: [Enchantment, concentration, Arcane 1]
+  casting: action
   components: verbal
   duration: 1d6 rounds.
   range: 30 feet
   effect: |-
-    As a reaction, assume the voice of the banshee. For the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.
+    As an action, assume the voice of the banshee. 
+    
+    For the duration of the spell, you can speak as a bonus action and deal 1d6 + casting modifier sonic damage to a creature within range. The creature must make a constitution save. On a success, the damage is halved.
 
-    For the duration of the spell, whenever you deal sonic damage, you deal an additional 1d4 unblockable sonic damage.
+    For the duration of the spell, whenever you deal sonic damage, increase it by 1d4 (applies to this spell as well.)
   higher_levels: Per spell slot level above 1st, increase the unblockable damage by 1d4.
 - name: Conjure minor wisp
-  group: Arcane spells
+  id: arcane_conjure_minor_wisp
+  group: arcane
   lvl: '1'
-  types: conjuration, Arcane 1
+  types: [conjuration, Arcane 1]
   casting: action
   components: verbal, somatic
   range: 15 feet
@@ -220,39 +220,22 @@ entries:
     * Bother a creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round for 1 minute, and once it reaches it, the creature must make a dexterity save every round, for the next 1d6 rounds. On a failure, the creature is distracted for that round, and must remake any concentration check.
     * Protect a creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round. Once it is reached, they can grant disadvantage to one incoming attack per turn.
 
-    A wisp cannot make any other actions. A creature can attempt to target the wisp with an attack. The wisp is always aware of its target, has an AC of 20, and an HP of 4. The wisp automatically fails all saves.
+    A wisp cannot make any other actions.
   higher_levels: When cast from a 2nd level spell slot, when told to bother a creature, the wisp will
     also deal 1d4 lightning damage, and when told to protect, the protected creature can choose to grant
     advantage to one of their saving throws instead.
+  summon_links:
+  - Minor wisp
 - name: Create skeleton
-  group: Arcane spells
+  id: arcane_create_skeleton
+  group: arcane
   lvl: '1'
-  types: necromancy, Arcane 1
+  types: [necromancy, Arcane 1]
   casting: 1 action
   components: verbal, somatic, material (medium skeleton or decaying corpse)
   range: '15'
   effect: |-
-    As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak. The skeleton has the following stats:
-
-    Type: medium undead, humanoid
-
-    HP: 1d8 + 1
-    AC: 10 + dex
-    Speed: 30 feet.
-
-    PROFICIENCY BONUS: 3
-
-    SAVES: none
-
-    STR: 16, DEX: 14, CON: 10, INT: 8, WIS: 8, CHA: 5
-
-    Skills: Skeletons are proficient with simple weapons, light armor, light shields, and perception.
-
-    Perks: Darkvision(120), cold resistance, piercing resistance
-
-    Attacks:
-
-    * Bony claws (dex) +5 1d4+3
+    As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak.
   higher_levels: |-
     Per spell slot level above 1st, create an additional skeleton (requires an extra corpse or skeleton.)
 
@@ -269,10 +252,14 @@ entries:
     5. Skeletons are now proficient with heavy armor
 
     6. Skeletons gain a +4 bonus to one attribute of choice.
+  summon_links:
+  - monster: animated skeleton
+  summon_source: dnd spreadsheet.xlsx / spells!M29
 - name: Foretell
-  group: Arcane spells
+  id: arcane_foretell
+  group: arcane
   lvl: '1'
-  types: Divination, Arcane 1
+  types: [Divination, Arcane 1]
   casting: reaction
   components: verbal, somatic
   range: self/special
@@ -285,9 +272,10 @@ entries:
   higher_levels: When you cast this spell using a 2nd level spell slot, the spell is not wasted if the
     prediction is true, and you regain 1 rest die if you guess the number exactly.
 - name: Flash freeze
-  group: Arcane spells
+  id: arcane_flash_freeze
+  group: arcane
   lvl: '1'
-  types: Evocation, Arcane 1
+  types: [Evocation, Arcane 1]
   casting: action
   components: verbal, somatic
   range: 60 feet
@@ -297,22 +285,23 @@ entries:
     If this reduces the creature to 0 hp, it is frozen solid instead.
   higher_levels: Per spell slot level above 1st, increase the damage by 1d6.
 - name: Mind spike
-  group: Arcane spells
+  id: arcane_mind_spike
+  group: arcane
   lvl: '1'
-  types: Enchantment, Arcane 1
-  casting: reaction
+  types: [Enchantment, Arcane 1]
+  casting: bonus action
   components: verbal, somatic
   range: 60 feet
   effect: |-
-    As a reaction, cause a creature within range to make an intelligence save. On a failure, they take 2d6 unblockable psychic damage and 1 damage to fatigue.
+    As a bonus action, cause a creature within range to make an intelligence save. On a failure, they take 2d6 unblockable psychic damage and 1 damage to fatigue.
 
     On a critical failure, the target takes an extra 1d8 bleed damage.
   higher_levels: Per spell slot level above 1st, increase the damage by 1d6.
-  draft_note: The draft specifies a reaction without naming the event that triggers it.
 - name: Minor invisibility
-  group: Arcane spells
+  id: arcane_minor_invisibility
+  group: arcane
   lvl: '1'
-  types: Illusion, Arcane 1
+  types: [Illusion, Arcane 1]
   casting: action
   components: semantic
   duration: 2d4 rounds
@@ -324,9 +313,10 @@ entries:
   higher_levels: Per spell slot level above 1st, either target an additional creature within touch range
     to also benefit from the effect, or increase the duration by 2d4 rounds.
 - name: Mute
-  group: Arcane spells
+  id: arcane_mute
+  group: arcane
   lvl: '1'
-  types: Enchantment, Arcane 1
+  types: [Enchantment, Arcane 1]
   casting: action
   components: somatic
   range: 60 feet
@@ -336,9 +326,10 @@ entries:
   higher_levels: Per spell slot level above 1st, you can either increase the duration by 1d4 rounds, or
     affect an additional target within range.
 - name: Sleep
-  group: Arcane spells
+  id: arcane_sleep
+  group: arcane
   lvl: '1'
-  types: Enchantment, Arcane 1
+  types: [Enchantment, Arcane 1]
   casting: reaction
   components: verbal, somatic
   range: special

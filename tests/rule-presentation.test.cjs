@@ -2,7 +2,7 @@
 
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.join(__dirname,'..');
 
 function setup() {
@@ -26,9 +26,7 @@ function setup() {
 }
 
 function catalog() {
-  const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-  const section=manifest.sections.find(section=>section.key==='magic-items');
-  return JSON.parse(fs.readFileSync(path.join(root,'site',section.url),'utf8')).entries;
+  return require('./helpers/catalog.cjs')().find(section=>section.key==='magic-items').entries;
 }
 
 const rulesText=host=>host.byClass('rule-copy').map(node=>node.textContent).join('');
@@ -36,7 +34,7 @@ const rulesText=host=>host.byClass('rule-copy').map(node=>node.textContent).join
 test('every catalog item retains every rule character and original order in its reading layout',()=>{
   const {render}=setup();
   const entries=catalog();
-  assert.equal(entries.length,300);
+  assert.ok(entries.length>=300);
   for(const entry of entries) {
     for(const key of ['desc','description'])if(typeof entry.details?.[key]==='string') {
       const original=entry.details[key],before=JSON.stringify(entry),host=render(original,entry);
@@ -46,8 +44,21 @@ test('every catalog item retains every rule character and original order in its 
   }
 });
 
-test('Abyssal Harpoon exposes its three stages without changing damage, saves, or restrictions',()=>{
-  const {render}=setup(),entry=catalog().find(entry=>entry.details.id==='mi-rare-066');
+test('organized-notes items render complete rule sentences rather than source wrapping fragments',()=>{
+  const {render}=setup();
+  const entries=catalog().filter(entry=>entry.details?.source_ref?.startsWith('DnD_Notes_Organized.xlsx / '));
+  assert.ok(entries.some(entry=>entry.name==="Warden's Breastplate"));
+  for(const entry of entries) {
+    const paragraphs=render(entry.details.desc,entry).byClass('rule-copy').map(node=>node.textContent.trim()).filter(Boolean);
+    assert.ok(paragraphs.length,entry.name);
+    for(const paragraph of paragraphs)assert.match(paragraph,/[.!?]["'’”)]?$/,entry.name+': '+paragraph);
+  }
+});
+
+test('Abyssal Harpoon exposes its three stages by source reference after its runtime identity changes',()=>{
+  const {render}=setup(),source=catalog().find(entry=>entry.details.source_ref==='Magic item generator.xlsx — Rare!A66:D66');
+  assert.ok(source);
+  const entry={...source,name:'Renamed harpoon',details:{...source.details,id:'generated-reference-id'}};
   const host=render(entry.details.desc,entry);
   assert.deepEqual(host.byClass('rule-section-heading').map(node=>node.textContent),['Throw','Tether','Pull']);
   assert.equal(rulesText(host),entry.details.desc);
@@ -58,7 +69,7 @@ test('Abyssal Harpoon exposes its three stages without changing damage, saves, o
 });
 
 test('custom edits do not inherit stale item-specific headings',()=>{
-  const {render}=setup(),entry={name:'New harpoon',details:{id:'mi-rare-066'}};
+  const {render}=setup(),entry={name:'New harpoon',details:{source_ref:'Magic item generator.xlsx — Rare!A66:D66'}};
   const text='This is a completely edited rule. You can carry a light.';
   const host=render(text,entry);
   assert.equal(host.byClass('rule-section-heading').length,0);

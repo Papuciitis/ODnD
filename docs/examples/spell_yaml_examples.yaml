@@ -1,0 +1,75 @@
+- name: example     # name, string
+  id: arc_example   # generated id for list.
+  group:            # what group this spell belongs to. it should be either arcane, mystic, oath, or occult. Generally, we shouldnt couple the spell level with the group it belongs to.
+  lvl:              # what level this spell is
+  types:            # what types(tags) this spell has. This is an array of strings.
+  casting:          # what casting time this spell has
+  components:       # what components this spell has
+  duration:         # duration. A spells duration, if given in rounds, means it lasts during the round you have it, and then at the end of your next round. This is to compensate for the fact that most spells cost an action. 
+                    # an "instantaneous" duration means it just happens and theres really no point about how long it takes.
+  range:            # range flag, either self(self targeting only), touch(requires contact directly), attack(requires an attack, can be ranged attack, or melee, or neither, indicating both if given as just attack), or can be a specific range in feet or miles.
+  area:             # area flag. optional
+  effect:           # spell effect text
+  higher_levels:    # what this spell does at higher levels
+  upgrades:         # upgrades denotes an upgrade section. A list with some important meta information and categorized items. So far this is intended for a spell, but it could be used for other things.
+    meta: # the meta information about the list provided is instead stored inside the list.
+      name: upgrades!                                                       # the name of the upgrade list.
+      id: upg_list_1                                                        # the id of the upgrade list. if not given, should be generated as "<spell_id>_upg" or just "upg_<num>" if they are stored relative to the lists.
+      type: upgrade_list                                                    # tentative. I dont know if this is necessary, but theoretically this may be used to give alternate information.
+      desc: this is the description you should see before the upgrade list. # the description given fits inside the list.
+
+    items:
+    - name: upgrade 1
+      id: upg_1   #the id for the list item. largely _SHOULD_ be meaningless, but I am told these might help out in the future. If id is not provided, it should be generated as a simple "upg_<name>" or "upg_<upgrade number>" and added.
+      # the idea is that there could be a system in the future that can reference things like this, so that you could reverence this spell and its upgrade like so "arc_example.upg_1", or "arc_example.upg_list_1.upg_1"
+      # im all in all not sure IDs are necessary. I have no issue changing names. I have no issue breaking past saves. The tech cost of implementing a save system before V1.0 is way too steep to care about. 
+      desc: this upgrade can be taken only once and it also has that specified.
+      type: solo # the type tag is meant to determine how the upgrade works(can it be taken multiple times)
+
+    - name: upgrade 2
+      desc: this is an example upgrade item in a spell that has upgrades. This text in particular is the "desc" section of an upgrade item. It doesnt have a "type" tag, which means its type should be interpreted as "solo" by default.
+      # this upgrade has no other properties. By default that means it is a "solo" upgrade. It has no stacking, cant be taken multiple times, etc.
+
+    - name: upgrade 3
+      desc: this upgrade can be taken multiple times.
+      type: multi # multi in type means that the upgrade can be taken multiple times, assuming you get the chance to pick upgrades multiple times. 
+
+    - name: upgrade 4
+      desc: this upgrade can be taken up to a specific amount of times. In this case it is 3.
+      type: multi-3
+
+    - name: broken upgrade
+      type: multi
+      # this upgrade has no desc. this is a mistake. it should be ignored and information about it should be in ai_data_design_points_of_interest.
+
+    - name: upgrade 5
+      desc: This upgrade can be taken, but not if you have upgrade 6 or upgrade 7. This upgrade has an exclusivity set(list) with them. Their description text might talk about it but the yaml is what really determines this.
+      type: multi
+      exclusivity_set: #an exclusivity set ONLY applies to the list itself. In this case this upgrade list.
+        - upgrade 6 
+        - upgrade 7
+      #IMPORTANT: if we DO end up using IDs, then these will reference the IDs. 
+
+    - name: upgrade 6
+      desc: This upgrade can be taken even if you have upgrade 5, but taking it will block you from taking upgrade 5 again, as this upgrade does not have an exclusivity set itself.
+      # since this upgrade has no exclusivity set, there is no need to check for what other upgrades you have. It also has no type so it is a one-off.
+
+    - name: upgrade 7
+      desc: this is another upgrade that has an exclusivity set with upgrade 5. You can take it up to 3 times, but it bars you from taking upgrade 5.
+      type: multi-3
+      exclusivity_set:
+        - upgrade 5
+      # this is an example of how the upgrade data and the list contains all the information necessary to understand its structure.
+      # In this specific scenario, upgrades 5 to 7 demonstrate an interesting build-path separation. You can begin to take upgrade 5 or upgrade 7, but you cannot have both.
+      # but you can choose to enable upgrade 6 and cease taking upgrade 5 even once you have already obtained one upgrade.
+      # In order for something to be mutually exclusive, both items must be in each others exclusivity test.
+
+    - name: upgrade 8
+      desc: this is an upgrade which 
+      type: solo
+      prerequisite_set:
+        - upgrade 1 #name-based prerequisite. If you have upgrade 1, you may pick upgrade 2. This is largely meaningless in the compendium, though if it appears, it should also be mentioned in the description.
+
+  summon_links:   # if the spell has monster stats that need to be linked, they are added here as a list, by their names.
+  - monster name 1
+  - monster name 2

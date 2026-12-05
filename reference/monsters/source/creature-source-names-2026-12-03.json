@@ -1,0 +1,3302 @@
+{
+  "review_date": "2026-12-03",
+  "policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
+  "family_changes": {
+    "fimir": "mistfolk",
+    "squigs": "fungal-mawbeasts",
+    "bogglyns": "bogfolk",
+    "inuti": "grovefolk"
+  },
+  "entries": [
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Arachnarok",
+      "name": "Colossal Siege Spider",
+      "family": "spiders",
+      "group": "Colossal forest spiders",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Colossal forest spider whose composite profile includes goblin archers and a web catapult."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Bonewheel Skeleton",
+      "name": "Wheelbound Skeleton",
+      "family": "undead",
+      "group": "Bonewheel skeletons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Undead skeleton fused to a cartwheel it uses to roll and strike."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Brood Horror",
+      "name": "Mutant War Rat",
+      "family": "monstrosities",
+      "group": "Warped rat beasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Huge warped rat bred as a mount, with venomous attacks and caustic ichor."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Acid Brumer",
+      "name": "Acid Spore Beetle",
+      "family": "monstrosities",
+      "group": "Fungus-bearing beetles",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Fungus-bearing beetle that emits spores corrosive to weapons and armor."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Poison Brumer",
+      "name": "Poison Spore Beetle",
+      "family": "monstrosities",
+      "group": "Fungus-bearing beetles",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Fungus-bearing beetle with a distinct poisonous cloud."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Cairn Wraith",
+      "name": "Barrow Wraith",
+      "family": "undead",
+      "group": "Restless death shrouds",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Disembodied sorcerer that haunts burial mounds and drains the living."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Chaos Eater",
+      "name": "Many-Eyed Maw Demon",
+      "family": "fiends",
+      "group": "Primordial fire demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Many-eyed lower-domain guardian built around a fanged maw and jaw-tipped limbs."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Chaos Spawn",
+      "name": "Unstable Flesh Mutant",
+      "family": "aberrations",
+      "group": "Chaos mutations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Former mortal remade into an aberration by uncontrolled physical mutation."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Cragspider",
+      "name": "Fire-Spitting Crab Spider",
+      "family": "spiders",
+      "group": "Fire-spitting swamp mutants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Crablike swamp spider that attacks with claws and a stream of fire."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Crystal Golem",
+      "name": "Crystal Golem",
+      "family": "constructs",
+      "group": "Crystal golems",
+      "source_status": "Defined variant",
+      "import_status": "queued",
+      "reason": "Descriptive name for the crystal-bodied Stone Golem variant with added force resistance."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Cygor",
+      "name": "Cyclopean Mage-Hunter",
+      "family": "minotaurs",
+      "group": "Warped minotaur kin",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "One-eyed minotaur kin that perceives magic and hunts spellcasters and souls."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Darksucker",
+      "name": "Tar-Pool Ambusher",
+      "family": "monstrosities",
+      "group": "Tar-pool ambushers",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Tentacled predator that detects surface vibrations and bursts from subterranean tar."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Dragon Ogre",
+      "name": "Storm Ogre",
+      "family": "ogres",
+      "group": "Storm ogres",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Mountain ogre kin with a reptilian body that is roused and restored by lightning."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Dragon Ogre Shaggoth",
+      "name": "Elder Storm Ogre",
+      "family": "ogres",
+      "group": "Storm ogres",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Gargantuan elder of the lightning-fed Storm Ogre lineage with its own profile."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Dread Saurian",
+      "name": "Temple Saurian Titan",
+      "family": "monstrosities",
+      "group": "Sacred reptilian titans",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Enormous jungle reptile that lairs in temples and bears sacred armor."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Fenbeast",
+      "name": "Drowned-Soul Mud Construct",
+      "family": "constructs",
+      "group": "Swamp constructs",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Swamp debris and earth animated by a drowned spirit."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Fimir Warrior",
+      "name": "Mistfolk Warrior",
+      "family": "mistfolk",
+      "group": "Mistfolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "One-eyed swamp humanoid trained for melee in fens and fog."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Fimir Balefiend",
+      "name": "Mistfolk Cursecaster",
+      "family": "mistfolk",
+      "group": "Mistfolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Arcane Mistfolk specialist with a staff and a repertoire of curses and attack spells."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Fimir Noble",
+      "name": "Mistfolk Noble",
+      "family": "mistfolk",
+      "group": "Mistfolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Heavily armored Mistfolk aristocrat who fights with a mace-staff and tail."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Ghorgon",
+      "name": "Four-Armed Bull Devourer",
+      "family": "monstrosities",
+      "group": "Warped bull horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Four-armed ox-headed monstrosity driven by an insatiable appetite for flesh."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Great Taurus",
+      "name": "Winged Furnace Bull",
+      "family": "monstrosities",
+      "group": "Burning winged bulls",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Winged bovine predator with a furnace-hot body wreathed in smoke and flame."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Hell Pit Abomination",
+      "name": "Rat-Flesh Amalgam",
+      "family": "monstrosities",
+      "group": "Warped rat beasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Gargantuan engineered mass of grafted flesh, machinery, and vermin heads."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Hexwraith",
+      "name": "Spectral Reaper Rider",
+      "family": "undead",
+      "group": "Spectral reaper riders",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Soul-hunting specter and incorporeal steed represented by a shared profile."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Hierotitan",
+      "name": "Funerary Titan",
+      "family": "constructs",
+      "group": "Ancient tomb statues",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Colossal animated tomb statue that guides the dead and wields funerary magic."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Jabberslythe",
+      "name": "Madness Chimera",
+      "family": "monstrosities",
+      "group": "Madness-spreading forest horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Winged hybrid forest predator with a madness-inducing presence and acidic blood."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Kharibdyss",
+      "name": "Five-Headed Sea Horror",
+      "family": "monstrosities",
+      "group": "Many-headed sea monsters",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Five-headed predator that hunts the seabed and follows prey into coastal shallows."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Lammasu",
+      "name": "Spellshroud Lammasu",
+      "family": "monstrosities",
+      "group": "Sorcerous winged beasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Uses the mythological creature name and identifies this winged beast's distinctive anti-magic shroud."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Man-Eater Shell",
+      "name": "Razor-Shell Clam",
+      "family": "monstrosities",
+      "group": "Ambush shellfish",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ambush clam that slashes with its shell and clamps shut on prey."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Merwyrm",
+      "name": "Sea Wyrm",
+      "family": "monstrosities",
+      "group": "Marine wyrms",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Wingless marine wyrm that swims with its serpentine body and can pursue prey onto land."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Mortis Engine",
+      "name": "Ghostborne Reliquary",
+      "family": "undead",
+      "group": "Spirit-borne reliquaries",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Floating funerary vessel borne by spirits and radiating necromantic power."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Mourngul",
+      "name": "Frostbound Famine Specter",
+      "family": "undead",
+      "group": "Famine revenants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Cold-haunting specter of a former cannibal condemned to perpetual hunger."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Mutalith Vortex Beast",
+      "name": "Mutation Vortex Beast",
+      "family": "aberrations",
+      "group": "Chaos mutations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Tentacled aberration whose body carries a vortex that mutates those nearby."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Necrosphinx",
+      "name": "Scythewing Sphinx",
+      "family": "constructs",
+      "group": "Ancient tomb statues",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Winged sphinx construct with scythe-like blades and a scorpion tail."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Purple Skullback Spider",
+      "name": "Purple Skullback Spider",
+      "family": "spiders",
+      "group": "Ritual spiders",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Descriptive lore-only name for the small ritual spider associated with colossal forest spiders."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Great Pox Rat",
+      "name": "Great Pox Rat",
+      "family": "monstrosities",
+      "group": "Warped rat beasts",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Descriptive lore-only name for the diseased mount kind in the mutant war rat's ancestry."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Krakanrok the Black",
+      "name": "Primeval Storm Ogre",
+      "family": "ogres",
+      "group": "Dragon ogres",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Reusable title for the legendary ancestor of the storm ogre lineage, mentioned only in lore."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Bale Taurus",
+      "name": "Elder Furnace Bull",
+      "family": "monstrosities",
+      "group": "Burning winged bulls",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Lore-only designation for the mightiest and longest-lived furnace bulls."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Pagowyrm",
+      "name": "Pale Polar Sea Wyrm",
+      "family": "monstrosities",
+      "group": "Marine wyrms",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Lore-only albino sea wyrm of far northern waters."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Sciowyrm",
+      "name": "Black Trench Sea Wyrm",
+      "family": "monstrosities",
+      "group": "Marine wyrms",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Lore-only black sea wyrm that inhabits ocean trenches and hunts krakens."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Phalanx",
+      "name": "Pike Slime",
+      "family": "monstrosities",
+      "group": "Slime guardians",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Guardian with a slime body fused to a shield and able to produce pikes."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Pisaca",
+      "name": "Tentacled Guardian",
+      "family": "humanoid-horrors",
+      "group": "Transformed captives",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Transformed former captive that uses tentacles to seize prey and impale it on a hidden spike."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Preyton",
+      "name": "Serrated-Antler Chimera",
+      "family": "monstrosities",
+      "group": "Winged forest predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Winged forest ambusher with an equine head and jagged antlers."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Prismatic Ooze",
+      "name": "Prismatic Ooze",
+      "family": "oozes",
+      "group": "Prismatic oozes",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Descriptive name for an iridescent ooze with an opalite body that adapts to damage."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Razordon",
+      "name": "Barb-Spitting Lizard",
+      "family": "monstrosities",
+      "group": "Reptilian predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Spiny reptilian predator that hurls a hail of barbs and injures attackers with its hide."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Ripperdactyl",
+      "name": "Jungle Swooping Reptile",
+      "family": "monstrosities",
+      "group": "Reptilian predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Aggressive winged jungle reptile that swoops down on prey with claws and teeth."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Sepulchral Stalker",
+      "name": "Serpentine Tomb Sentinel",
+      "family": "constructs",
+      "group": "Tomb guardians",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Snake-bodied stone sentinel that ambushes intruders from beneath desert sand."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Shard Dragon",
+      "name": "Shardscale Dragon",
+      "family": "dragons",
+      "group": "Subterranean dragons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Burrowing dragon whose mineral scales are sharp enough to cut attackers."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Skaven Assassin",
+      "name": "Ratfolk Assassin",
+      "family": "ratfolk",
+      "group": "Ratfolk specialists",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratfolk elite killer trained in stealth and poison."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Night Runner",
+      "name": "Ratfolk Night Scout",
+      "family": "ratfolk",
+      "group": "Ratfolk specialists",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratfolk reconnaissance fighter that strikes from concealment with blades or a sling."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Gutter Runner",
+      "name": "Ratfolk Infiltrator",
+      "family": "ratfolk",
+      "group": "Ratfolk specialists",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Advanced Ratfolk scout trained in contortion and covert entry."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Jezzail Sharpshooter",
+      "name": "Ratfolk Longrifle Sharpshooter",
+      "family": "ratfolk",
+      "group": "Ratfolk specialists",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratfolk sniper with a long rifle and deployable protective shield."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Poison Wind Globadier",
+      "name": "Ratfolk Poison Grenadier",
+      "family": "ratfolk",
+      "group": "Ratfolk specialists",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratfolk skirmisher who throws poison gas globes by hand."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Rat Ogre",
+      "name": "Ratborn Ogre",
+      "family": "ogres",
+      "group": "Ratborn ogres",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Surgically bred hybrid with ratlike traits and ogre strength."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stormfiend with Doomflayer Gauntlets",
+      "name": "Ratborn Ogre with Crushing Gauntlets",
+      "family": "ogres",
+      "group": "Ratborn ogres",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "Armored Ratborn Ogre that rushes into melee and bludgeons with heavy gauntlets."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stormfiend with Shock Gauntlets",
+      "name": "Ratborn Ogre with Lightning Gauntlets",
+      "family": "ogres",
+      "group": "Ratborn ogres",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "Armored Ratborn Ogre loadout distinguished by electrified gauntlet attacks."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stormfiend with Grinder Fists",
+      "name": "Ratborn Ogre with Drill Fists",
+      "family": "ogres",
+      "group": "Ratborn ogres",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "Burrowing Ratborn Ogre loadout that tunnels and fights using powered drills."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stormfiend with Ratling Cannons",
+      "name": "Ratborn Ogre with Rotary Cannons",
+      "family": "ogres",
+      "group": "Ratborn ogres",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "Ratborn Ogre loadout with rapid-fire rotary cannons."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stormfiend with Globe Launchers",
+      "name": "Ratborn Ogre with Poison Launchers",
+      "family": "ogres",
+      "group": "Ratborn ogres",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "Ratborn Ogre loadout that launches poison globes."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stormfiend with Warpfire Projectors",
+      "name": "Ratborn Ogre with Flame Projectors",
+      "family": "ogres",
+      "group": "Ratborn ogres",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "Ratborn Ogre loadout that projects blasts of magical fire."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stormvermin",
+      "name": "Ratfolk Heavy Infantry",
+      "family": "ratfolk",
+      "group": "Ratfolk infantry",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Elite Ratfolk foot soldier in heavy armor."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Verminlord Warbringer",
+      "name": "Rat Devil Warmaster",
+      "family": "fiends",
+      "group": "Vermin archfiends",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratlike devil that leads troops into battle and urges allies to strike."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Verminlord Deceiver",
+      "name": "Rat Devil Shadow Stalker",
+      "family": "fiends",
+      "group": "Vermin archfiends",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratlike devil that uses shadow to vanish and strikes with summoned blades."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Verminlord Corruptor",
+      "name": "Rat Devil Plaguebringer",
+      "family": "fiends",
+      "group": "Vermin archfiends",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratlike devil that spreads disease through its aura and touch."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Verminlord Warpseer",
+      "name": "Rat Devil Oracle",
+      "family": "fiends",
+      "group": "Vermin archfiends",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratlike devil that manipulates others through powerful spellcasting and a scrying orb."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Skaven Warlord",
+      "name": "Ratfolk Warlord",
+      "family": "ratfolk",
+      "group": "Ratfolk commanders",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Armored Ratfolk commander who emboldens nearby allies."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Clanrat",
+      "name": "Ratfolk Foot Soldier",
+      "family": "ratfolk",
+      "group": "Ratfolk infantry",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Rank-and-file Ratfolk soldier with a shortsword, shield, and pack tactics."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Skavenslave",
+      "name": "Enslaved Ratfolk Laborer",
+      "family": "ratfolk",
+      "group": "Ratfolk infantry",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Ratfolk forced into labor who fights with a dagger and relies on pack tactics."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Warpfire Thrower Team",
+      "name": "Ratfolk Hellfire Crew",
+      "family": "ratfolk",
+      "group": "Ratfolk weapon teams",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Paired Ratfolk crew that projects a cone of supernatural flame."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Ratling Gun Team",
+      "name": "Ratfolk Rotary Gun Crew",
+      "family": "ratfolk",
+      "group": "Ratfolk weapon teams",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Paired Ratfolk crew operating a hand-cranked rotary gun."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Poison Wind Mortar Team",
+      "name": "Ratfolk Poison Mortar Crew",
+      "family": "ratfolk",
+      "group": "Ratfolk weapon teams",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Paired Ratfolk crew launching poison globes with a mortar."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Cave Squig",
+      "name": "Cave Mawbeast",
+      "family": "fungal-mawbeasts",
+      "group": "Fungal mawbeasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Small subterranean fungus-flesh predator with a prominent maw."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Great Cave Squig",
+      "name": "Greater Cave Mawbeast",
+      "family": "fungal-mawbeasts",
+      "group": "Fungal mawbeasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Larger and more aggressive cave form with tougher hide and longer fangs."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Colossal Squig",
+      "name": "Colossal Cave Mawbeast",
+      "family": "fungal-mawbeasts",
+      "group": "Fungal mawbeasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Largest form, able to swallow prey and topple foes with its leaps."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stone Horse Knight",
+      "name": "Petrified Horse-Headed Knight",
+      "family": "guards-and-knights",
+      "group": "Petrified sentinels",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Former soldier turned into a horse-headed stone sentinel."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stonehorn",
+      "name": "Stone-Skulled Behemoth",
+      "family": "monstrosities",
+      "group": "Arctic megafauna",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Horned mountain behemoth with a mineralized skeleton and devastating charge."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Terrorgheist",
+      "name": "Deathshriek Bat",
+      "family": "undead",
+      "group": "Undead beasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Enormous undead cave bat that attacks with a supernatural scream."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Thundertusk",
+      "name": "Frost Mammoth",
+      "family": "monstrosities",
+      "group": "Arctic megafauna",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Mammoth-like arctic beast whose presence slows and freezes prey."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Toad Dragon",
+      "name": "Caustic Toad Behemoth",
+      "family": "monstrosities",
+      "group": "Marsh behemoths",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Primeval toadlike marsh predator with corrosive breath and a long lashing tongue."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Tomb Scorpion",
+      "name": "Burrowing Tomb Scorpion",
+      "family": "constructs",
+      "group": "Tomb guardians",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Animated scorpion guardian that burrows beneath the tombs it protects."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Troglodon",
+      "name": "Venomspitting Grotto Lizard",
+      "family": "monstrosities",
+      "group": "Reptilian predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Nearly blind cave reptile that uses venom to track and disable prey."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Stone Troll",
+      "name": "Stonehide Troll",
+      "family": "trolls",
+      "group": "Stonehide trolls",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "Troll variant distinguished by rock-hard skin, climbing, and resistance to magic."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "River Troll",
+      "name": "Bilefen Troll",
+      "family": "trolls",
+      "group": "Wetland trolls",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "Swamp troll variant with vomit attack, kept distinct from the existing River Troll."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Ushabti",
+      "name": "Soulbound War Statue",
+      "family": "constructs",
+      "group": "Tomb guardians",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Sculpted warrior construct animated by a champion's soul and armed with ritual weapons."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Vargheist",
+      "name": "Winged Feral Vampire",
+      "family": "undead",
+      "group": "Feral vampires",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Starved vampire transformed into a feral flier with leathery wings."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Varghulf",
+      "name": "Vampire Ravager",
+      "family": "undead",
+      "group": "Feral vampires",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Powerful vampire that embraces a muscular beast form and hunts in gliding leaps."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Zoat",
+      "name": "Reptilian Woodland Sage",
+      "family": "aberrations",
+      "group": "Forest sages",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Reclusive reptilian forest guardian with potent healing and plant magic."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Blot Toad",
+      "name": "Foul-Gas Barking Toad",
+      "family": "beasts",
+      "group": "Jungle amphibians",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Lore-only jungle toad that emits a noxious odor and provokes the local dive reptiles."
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Bubebolos",
+      "name": "War-Bound Toad Behemoth",
+      "family": "monstrosities",
+      "group": "Marsh behemoths",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Reusable title for the lore-only behemoth bound by sorcery to carry a warlord."
+    },
+    {
+      "source_id": "bols-weirdest-monsters",
+      "source_name": "Susuruss",
+      "name": "Undead-Quelling Crystal Breather",
+      "family": "aberrations",
+      "group": "Crystalline dungeon dwellers",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Its crystal-like body and breath that subdues undead distinguish this lore profile."
+    },
+    {
+      "source_id": "bols-weirdest-monsters",
+      "source_name": "Spanner",
+      "name": "Sentient Toll Bridge",
+      "family": "constructs",
+      "group": "Living bridges",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "The enchanted bridge speaks to travelers and challenges unauthorized crossings."
+    },
+    {
+      "source_id": "bols-weirdest-monsters",
+      "source_name": "Wolf-in-Sheep’s-Clothing",
+      "name": "Lure-Stump Ambusher",
+      "family": "plants",
+      "group": "Luring ambush plants",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "The plant resembles a stump or log and uses an animal-shaped lure to draw prey close."
+    },
+    {
+      "source_id": "bols-weirdest-monsters",
+      "source_name": "Sheet Phantom",
+      "name": "Bedsheet Phantom",
+      "family": "undead",
+      "group": "Haunted linens",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "The ghostly form is tied to a death in bed and is the source of the related ghoul transformation."
+    },
+    {
+      "source_id": "bols-weirdest-monsters",
+      "source_name": "Zorbo",
+      "name": "Armor-Eating Tree Bear",
+      "family": "monstrosities",
+      "group": "Armor-eating forest predators",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "The bear-like predator ambushes from trees and consumes armor."
+    },
+    {
+      "source_id": "bols-weirdest-monsters",
+      "source_name": "Sheet Ghoul",
+      "name": "Bedsheet Ghoul",
+      "family": "undead",
+      "group": "Haunted linens",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "The name identifies the phantom's transformed victim and shares the phantom's bedsheet motif."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Abyssal Warrior",
+      "name": "Demon Shock Trooper",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the demon's battlefield role and keeps the title independent of a named plane."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Adaptive Ooze",
+      "name": "Adaptive Ooze",
+      "family": "oozes",
+      "group": "Adaptive oozes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name describes an ooze that copies nearby forms."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Beholder-kin, Orachunid",
+      "name": "Web-Weaving Eye Horror",
+      "family": "aberrations",
+      "group": "Eye tyrants-kin",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the web-building, many-eyed arachnid without its source lineage."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Beholder-kin, Umbral Orb",
+      "name": "Umbral Eye Horror",
+      "family": "aberrations",
+      "group": "Eye tyrants-kin",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the floating eye horror that projects a cone of darkness."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Black-Eyed Hound",
+      "name": "Black-Eyed Hound",
+      "family": "beasts",
+      "group": "Hounds",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic title identifies the hunting hound by its distinctive eyes."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Bloodcrow",
+      "name": "Sawtooth Crow",
+      "family": "beasts",
+      "group": "Birds",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the crow by the jagged teeth lining its beak."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Bloodspawn Ooze",
+      "name": "Bloodfed Ooze",
+      "family": "oozes",
+      "group": "Blood oozes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Describes the ooze's feeding, growth, and division."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Bog Giant",
+      "name": "Bog Giant",
+      "family": "giants",
+      "group": "Bog giants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name already identifies this giant's wetland habitat."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Bogglyn",
+      "name": "Bogfolk Ambusher",
+      "family": "bogfolk",
+      "group": "Bogfolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the amphibious marsh humanoid by habitat and ambush tactics."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Boqquan",
+      "name": "Alligatorfolk Drowner",
+      "family": "crocodilefolk",
+      "group": "Alligatorfolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the alligator-headed humanoid by anatomy and its underwater grapple."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Cephalan",
+      "name": "Squidfolk Trident Warden",
+      "family": "folk-of-the-reef",
+      "group": "Cephalans",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the tentacled reef guardian and its signature weapon."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Corpse Hag",
+      "name": "Corpse Hag",
+      "family": "undead",
+      "group": "Undead hags",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the hag and its undead nature."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Croagator",
+      "name": "Alligator-Jawed Frog",
+      "family": "monstrosities",
+      "group": "Amphibious predators",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the amphibious hybrid by its frog body and alligator jaws."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Death Crawler",
+      "name": "Skull-Headed Crawler",
+      "family": "spiders",
+      "group": "Horror arachnids",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the spider-bodied horror by its skull head and crawling silhouette."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Draconda",
+      "name": "Anaconda Dragon",
+      "family": "dragons",
+      "group": "Hybrid dragons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the serpentine dragon by its anaconda anatomy."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Dragonbat",
+      "name": "Cave Bat Dragon",
+      "family": "dragons",
+      "group": "Batlike dragons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the dragon by its bat wings, cavern habitat, and deafening call."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Dragontrap",
+      "name": "Dragon-Mawed Thorn Plant",
+      "family": "plants",
+      "group": "Carnivorous plants",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the predatory plant by its dragonlike jaws and grasping thorn vines."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Dread Willow",
+      "name": "Dread Willow",
+      "family": "plants",
+      "group": "Carnivorous trees",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name identifies this predatory tree as a malign willow."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Eldritch Nihilator",
+      "name": "Many-Eyed Shadow Horror",
+      "family": "monstrosities",
+      "group": "Shadow horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the shadow mass by its all-around sight and life-draining attacks."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Faerie Wisp",
+      "name": "Faerie Wisp",
+      "family": "fey",
+      "group": "Wisps",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the luminous fey and its wisp form."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Flitter",
+      "name": "Dragonfly Sprite",
+      "family": "fey",
+      "group": "Woodland fey",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the woodland fey by its dragonfly wings and tail."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Ghost Beetle",
+      "name": "Ghost Beetle",
+      "family": "beasts",
+      "group": "Beetles",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name describes this luminous beetle's appearance."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Glitterwing",
+      "name": "Shimmerdust Feybird",
+      "family": "fey",
+      "group": "Winged fey",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the beaked flying fey by the dazzling dust shed from its wings."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Gorehound",
+      "name": "Gorehound",
+      "family": "monstrosities",
+      "group": "Demonic hounds",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The descriptive name identifies a bloodthirsty hunting hound."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Horror of Horrors",
+      "name": "Shrieking Tentacle Horror",
+      "family": "aberrations",
+      "group": "Eldritch horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the hovering aberration by its tentacles and psychic shriek."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Inuti",
+      "name": "Fey-Blooded Grove Healer",
+      "family": "grovefolk",
+      "group": "Grovefolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names this fey-descended humanoid by its woodland habitat and healing role."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Jack",
+      "name": "Woodbound Axe Revenant",
+      "family": "undead",
+      "group": "Revenants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Replaces the personal name with the forest-bound revenant's wooden body and ghostly axe."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Kaeorn",
+      "name": "Barkskin Grove Guardian",
+      "family": "fey",
+      "group": "Forest guardians",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the fey guardian by its barklike skin and the groves it protects."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Laeo",
+      "name": "Voice-Mimicking Catfolk",
+      "family": "humanoid-horrors",
+      "group": "Shadow humanoids",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the feline humanoid by its uncanny ability to mimic voices."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Mogg",
+      "name": "Chitinous Mind Stalker",
+      "family": "aberrations",
+      "group": "Psychic stalkers",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the small pack hunter by its dark exoskeleton and telepathy."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Moor Hound",
+      "name": "Moor Hound",
+      "family": "beasts",
+      "group": "Swamp hounds",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic title identifies this amphibious wetland hound."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Netherfiend",
+      "name": "Ethereal Shadow Fiend",
+      "family": "fiends",
+      "group": "Shadow fiends",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the fiend by its shadow form and ethereal movement."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Netherhydra",
+      "name": "Shadow Hydra",
+      "family": "monstrosities",
+      "group": "Netherhydras",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the hydra by its shadow traits and retains the hydra anatomy."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Octocrab",
+      "name": "Tentacled Crab",
+      "family": "monstrosities",
+      "group": "Aquatic hybrids",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the aquatic hybrid by its crab body and grasping octopus tentacles."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Polar Ape",
+      "name": "Polar Ape",
+      "family": "beasts",
+      "group": "Arctic apes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic title identifies the ape and its snowy habitat."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Rattlewyrm",
+      "name": "Rattlesnake Wyrm",
+      "family": "dragons",
+      "group": "Serpentine dragons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the venom-spitting dragon by its serpent form and rattle."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Ravager",
+      "name": "Terrorhowl Ravager",
+      "family": "monstrosities",
+      "group": "Savage predators",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Distinguishes this predator by its fright-inducing howl."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Sand Swimmer",
+      "name": "Sand Swimmer",
+      "family": "monstrosities",
+      "group": "Desert predators",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name describes how this desert predator burrows."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Screaming Skull",
+      "name": "Screaming Skull",
+      "family": "undead",
+      "group": "Floating skulls",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the animated skull and its cry."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Skeleton, Dry Bones",
+      "name": "Dry Bones Skeleton",
+      "family": "undead",
+      "group": "Skeletons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Keeps the variant and skeleton family in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Skeleton, Knightmare",
+      "name": "Flaming Centaur Skeleton",
+      "family": "undead",
+      "group": "Skeletons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the fiery skeletal human-horse form and retains the skeleton family."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Skeleton, Slime Bones",
+      "name": "Slime Bones Skeleton",
+      "family": "undead",
+      "group": "Skeletons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Keeps the slime-composite variant and skeleton family in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Swamptopus",
+      "name": "Swamp Octopus",
+      "family": "monstrosities",
+      "group": "Swamp predators",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the amphibious mud ambusher with ordinary habitat and anatomy terms."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Tigerhawk",
+      "name": "Hawk-Winged Tiger",
+      "family": "monstrosities",
+      "group": "Winged hybrids",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the hybrid by its feline body and raptor wings."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Umbral Fog",
+      "name": "Umbral Fog",
+      "family": "aberrations",
+      "group": "Shadow horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name describes the incorporeal shadow fog."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Velocimare",
+      "name": "Water-Running Steed",
+      "family": "beasts",
+      "group": "Swift mounts",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names this swift mount by its ability to gallop across calm water."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Vyrmix",
+      "name": "Ice-Burrowing Worm",
+      "family": "monstrosities",
+      "group": "Arctic burrowers",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the serpentine predator by its ice-burrowing ability."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Wabbit",
+      "name": "Wolf-Rabbit Pouncer",
+      "family": "monstrosities",
+      "group": "Predatory hybrids",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the long-eared canine hybrid and its pouncing attack."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Walking Dead (Walker)",
+      "name": "Plague Walker",
+      "family": "humanoid-horrors",
+      "group": "Infected humanoids",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the infected humanoid by its condition and gait."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Water Pudding",
+      "name": "Water Pudding",
+      "family": "oozes",
+      "group": "Aquatic oozes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name identifies the aquatic pudding ooze."
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Werewolf, Frostfang",
+      "name": "Frost-Breath Werewolf",
+      "family": "humanoid-horrors",
+      "group": "Lycanthropes",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the cold-adapted lycanthrope by its frost breath."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Astral Hare",
+      "name": "Astral Hare",
+      "family": "celestials",
+      "group": "Astral creatures",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the celestial hare by its astral travel."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Beholder-kin, Ravener",
+      "name": "Corrosive Eye Horror",
+      "family": "aberrations",
+      "group": "Eye tyrants-kin",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the clawed eye horror by its corrosive bite and rotting gaze."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Bone Sentry",
+      "name": "Bone Sentry",
+      "family": "constructs",
+      "group": "Bone constructs",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic title identifies this construct's materials and guard role."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Boogeyman",
+      "name": "Nightmare Lurker",
+      "family": "fiends",
+      "group": "Nightmare predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the nightmare fiend by its habit of stalking victims through enclosed hiding places."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Carcinflora Predator",
+      "name": "Necrotic Vine Predator",
+      "family": "monstrosities",
+      "group": "Blighted hybrids",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the plant-animal hybrid by its grasping tendrils and invasive necrotic growth."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Crab Shark",
+      "name": "Crab Shark",
+      "family": "sharks",
+      "group": "Amphibious hybrids",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name describes the creature's crab and shark anatomy."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Daiel, the Butterfly Queen",
+      "name": "Butterfly Fey Sovereign",
+      "family": "fey",
+      "group": "Fey rulers",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Uses a gender-neutral ruling title and the fey's signature butterfly magic."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Dragon, Verdigris (Adult)",
+      "name": "Adult Verdigris Dragon",
+      "family": "dragons",
+      "group": "Verdigris dragons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Keeps the adult age and corrosion theme in Vara's dragon title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Duskling",
+      "name": "Chittering Alley Stalker",
+      "family": "monstrosities",
+      "group": "Humanoid-shaped horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the urban shadow predator by its fear chitter and hunting grounds."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Enigmorph",
+      "name": "Adaptive Aberration",
+      "family": "aberrations",
+      "group": "Mutable horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the shifting aberration by its changing shape and elemental adaptations."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Fungal Creeper",
+      "name": "Fungal Creeper",
+      "family": "plants",
+      "group": "Fungal predators",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name describes a creeping fungus-and-vine ambusher."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Giant Snake, Anaconda",
+      "name": "Giant Anaconda",
+      "family": "beasts",
+      "group": "Giant snakes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary snake name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Giant Snake, Pit Viper",
+      "name": "Giant Pit Viper",
+      "family": "beasts",
+      "group": "Giant snakes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary snake name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Giant Snake, Python",
+      "name": "Giant Python",
+      "family": "beasts",
+      "group": "Giant snakes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary snake name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Giant Snake, Rattlesnake",
+      "name": "Giant Rattlesnake",
+      "family": "beasts",
+      "group": "Giant snakes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary snake name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Giant Snake, Spitting Cobra",
+      "name": "Giant Spitting Cobra",
+      "family": "beasts",
+      "group": "Giant snakes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary snake name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Glimmershade",
+      "name": "Shadow-Riding Fey",
+      "family": "fey",
+      "group": "Shadow tricksters",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the mischievous fey by its ability to possess a creature's shadow."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Golem, Salt",
+      "name": "Salt Golem",
+      "family": "constructs",
+      "group": "Golems",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Keeps the ordinary material and construct family in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Hag Hound",
+      "name": "Hag Hound",
+      "family": "monstrosities",
+      "group": "Witchbound hounds",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the hound by its bond to hags."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Harrowfiend",
+      "name": "Summoner-Bound Fiend",
+      "family": "fiends",
+      "group": "Summoned pursuers",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the pursuing fiend by its psychic tether to its summoner."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Iskryll",
+      "name": "Lightning Raptor",
+      "family": "elementals",
+      "group": "Storm predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the flying elemental by its hooked beak, predatory flight, and electrical attacks."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Jelly Walker",
+      "name": "Jelly Walker",
+      "family": "oozes",
+      "group": "Walking oozes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name describes the upright ooze and how it moves."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Killer Frog",
+      "name": "Killer Frog",
+      "family": "monstrosities",
+      "group": "Amphibious predators",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic title identifies the predatory frog."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Krag-Jaw",
+      "name": "Boulder Ambusher",
+      "family": "monstrosities",
+      "group": "Stone mimics",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the subterranean ambusher by its boulder disguise."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Lithodrake",
+      "name": "Volcanic Glass Drake",
+      "family": "dragons",
+      "group": "Cavern drakes",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the draconic predator by its volcanic glass scales."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Mosaic Guardian",
+      "name": "Mosaic Guardian",
+      "family": "constructs",
+      "group": "Glass guardians",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the glass construct's form and guardian role."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Odomok",
+      "name": "Komodofolk Venom-Spear Hunter",
+      "family": "lizardfolk",
+      "group": "Marsh lizardfolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the Komodo-like humanoid by its hunting role and venom-coated spear."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Phobrix",
+      "name": "Faceless Thought Feeder",
+      "family": "aberrations",
+      "group": "Psychic horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the tendrilled aberration by its featureless face and diet of fractured thoughts."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Shade Wolf",
+      "name": "Shade Wolf",
+      "family": "monstrosities",
+      "group": "Shadow hounds",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the shadow-traveling wolf."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Skrill",
+      "name": "Clawed Ruin Stalker",
+      "family": "monstrosities",
+      "group": "Ruin stalkers",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the gaunt predator by its talons and ruined habitat."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Soul Collector",
+      "name": "Soul Collector",
+      "family": "fiends",
+      "group": "Soul devourers",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name describes the fiend's appetite for souls."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Spelldrinker",
+      "name": "Spell-Eating Brain",
+      "family": "aberrations",
+      "group": "Arcane predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the floating brain aberration by its ability to absorb spells."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Static Ooze",
+      "name": "Static Ooze",
+      "family": "oozes",
+      "group": "Energized oozes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name describes the ooze's electrical nature."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Thought Render",
+      "name": "Thought Render",
+      "family": "aberrations",
+      "group": "Psychic horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The descriptive name identifies the aberration's attacks on thoughts and memories."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Thornback",
+      "name": "Thornback Canopy Ape",
+      "family": "monstrosities",
+      "group": "Jungle horrors",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Distinguishes the tree-dwelling, thorn-backed ape by its anatomy and habitat."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Werefalcon",
+      "name": "Werefalcon",
+      "family": "humanoid-horrors",
+      "group": "Lycanthropes",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic lycanthrope title identifies the falcon form."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Whipsnare",
+      "name": "Tendril Whip Ambusher",
+      "family": "monstrosities",
+      "group": "Forest ambushers",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the forest predator by its grasping whip-like tendrils."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Wyrmhound",
+      "name": "Winged Dragon Hound",
+      "family": "monstrosities",
+      "group": "Draconic hounds",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the dragon-hound hybrid by its winged anatomy."
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "X",
+      "name": "Unseen Claw Horror",
+      "family": "aberrations",
+      "group": "Unseen horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Replaces the opaque title with the permanently invisible aberration's mass of shifting claws."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Abyssa",
+      "name": "Tidal Merfolk Lich",
+      "family": "undead",
+      "group": "Liches",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Replaces the personal name and aliases with the merfolk lich's tidal magic."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Camp Mimic",
+      "name": "Camp Mimic",
+      "family": "monstrosities",
+      "group": "Mimics",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the mimic by the campsite it imitates."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Chained One",
+      "name": "Chained Spirit",
+      "family": "undead",
+      "group": "Bound spirits",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the undead haunting by its bound-spirit form."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Chatterling",
+      "name": "Chattering Crevice Horror",
+      "family": "aberrations",
+      "group": "Madness horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the small aberration by its psychic chattering and crevice habitat."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Chimoko",
+      "name": "Apefolk Spear Hunter",
+      "family": "apefolk",
+      "group": "Apefolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the simian humanoid by its spear and hunting role."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Coastal Sentinel",
+      "name": "Coastal Sentinel",
+      "family": "fey",
+      "group": "Shore guardians",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the shore guardian by habitat and role."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Demon, Belphagor (Demon of Sloth)",
+      "name": "Demon of Sloth",
+      "family": "fiends",
+      "group": "Demons of vice",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Replaces the personal name with the demon's vice."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Demon, Ghur’zhal (Demon of Gluttony)",
+      "name": "Demon of Gluttony",
+      "family": "fiends",
+      "group": "Demons of vice",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Replaces the personal name with the demon's vice."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Demon, Ismodea (Demoness of Pride)",
+      "name": "Demon of Pride",
+      "family": "fiends",
+      "group": "Demons of vice",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Uses the vice and a gender-neutral creature type."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Demon, Nalazhra (Demoness of Envy)",
+      "name": "Demon of Envy",
+      "family": "fiends",
+      "group": "Demons of vice",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Uses the vice and a gender-neutral creature type."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Demon, Thrassiclus (Demon of Wrath)",
+      "name": "Demon of Wrath",
+      "family": "fiends",
+      "group": "Demons of vice",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Replaces the personal name with the demon's vice."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Demon, Vylisstra (Demoness of Lust)",
+      "name": "Demon of Lust",
+      "family": "fiends",
+      "group": "Demons of vice",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Uses the vice and a gender-neutral creature type."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Demon, Xel’ Nok (Demon of Greed)",
+      "name": "Demon of Greed",
+      "family": "fiends",
+      "group": "Demons of vice",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Replaces the personal name with the demon's vice."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Devilwolf",
+      "name": "Hellfire Werewolf",
+      "family": "humanoid-horrors",
+      "group": "Infernal lycanthropes",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Identifies the infernal wolf shapeshifter by its fiery attacks."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Devling",
+      "name": "Horned Fey Guide",
+      "family": "fey",
+      "group": "Winged tricksters",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the small horned fey by its role guiding travelers."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Dragon, Wraith",
+      "name": "Wraith Dragon",
+      "family": "undead",
+      "group": "Undead dragons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Keeps the generic undead dragon name in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Dread Bat",
+      "name": "Dread Bat",
+      "family": "undead",
+      "group": "Undead beasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies an ominous bat without a personal or setting label."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Filth Worm",
+      "name": "Filth Worm",
+      "family": "monstrosities",
+      "group": "Waste-dwelling worms",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The generic name identifies the waste-burrowing worm."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Fleshdrinker Tree",
+      "name": "Fleshdrinker Tree",
+      "family": "plants",
+      "group": "Carnivorous trees",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The descriptive name identifies the predatory tree and its feeding behavior."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Forest Trapper",
+      "name": "Forest Trapper",
+      "family": "plants",
+      "group": "Forest ambushers",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic name describes the plant creature's forest ambush behavior."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Giant Spider, Black Widow",
+      "name": "Giant Black Widow Spider",
+      "family": "spiders",
+      "group": "Giant spiders",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary species name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Giant Spider, Brown Recluse",
+      "name": "Giant Brown Recluse Spider",
+      "family": "spiders",
+      "group": "Giant spiders",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary species name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Giant Spider, Goliath",
+      "name": "Giant Goliath Spider",
+      "family": "spiders",
+      "group": "Giant spiders",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the goliath spider designation and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Giant Spider, Huntsman",
+      "name": "Giant Huntsman Spider",
+      "family": "spiders",
+      "group": "Giant spiders",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary spider name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Giant Spider, Trapdoor",
+      "name": "Giant Trapdoor Spider",
+      "family": "spiders",
+      "group": "Giant spiders",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Keeps the ordinary spider name and giant size in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Golem, Arcane",
+      "name": "Arcane Golem",
+      "family": "constructs",
+      "group": "Golems",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Keeps the generic golem name and its arcane specialization in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Hag, Grandmother",
+      "name": "Elder Coven Hag",
+      "family": "fey",
+      "group": "Hags",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Describes a powerful coven spellcaster in terms of seniority and role."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Jestyr",
+      "name": "Jester Demon",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the demonic trickster by its jester role and magical laughter."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Lepidari",
+      "name": "Butterfly Fey",
+      "family": "fey",
+      "group": "Butterfly fey",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the humanoid fey by its butterfly wings."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Liramion",
+      "name": "Ram-Horned Lion",
+      "family": "monstrosities",
+      "group": "Hybrid predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the hybrid by its lion body and ramming horns."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Mofo",
+      "name": "Jeering Mouther",
+      "family": "aberrations",
+      "group": "Mouther kin",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the many-mouthed aberration by its deliberate psychic taunts."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Mireborn",
+      "name": "Marsh Fey Caretaker",
+      "family": "fey",
+      "group": "Wetland guardians",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the amphibious fey by its wetland habitat and protective role."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Naktu",
+      "name": "Venomclaw Jungle Stalker",
+      "family": "monstrosities",
+      "group": "Jungle horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the nocturnal jungle predator by its hallucination-inducing claw venom."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Necromantis",
+      "name": "Swarmcalling Undead Mantis",
+      "family": "undead",
+      "group": "Undead arthropods",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the mantislike undead by its ability to call insects."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Nightworm",
+      "name": "Nightworm",
+      "family": "monstrosities",
+      "group": "Subterranean worms",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The descriptive name suits the worm that burrows in dark tunnels."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Orukh",
+      "name": "Orc Battleaxe Soldier",
+      "family": "orcs",
+      "group": "Orukh soldiers",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the orcish warrior by its battleaxe and military discipline."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Petrihawk",
+      "name": "Stone Hawk",
+      "family": "earth-elementals",
+      "group": "Stone birds",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the elemental bird by its stone body and hawk form."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Rakkun",
+      "name": "Raccoonfolk Scavenger",
+      "family": "raccoonfolk",
+      "group": "Raccoonfolk",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the humanoid by its raccoon anatomy and scavenging role."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Skeleton, Ashbone",
+      "name": "Ashbone Skeleton",
+      "family": "undead",
+      "group": "Skeletons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Keeps the ashbone variant and skeleton family in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Skunkbear",
+      "name": "Striped Musk Bear",
+      "family": "beasts",
+      "group": "Forest mammals",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "Names the bearlike animal by its striped coat and defensive spray."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Swarm of Famine Rats",
+      "name": "Swarm of Famine Rats",
+      "family": "beasts",
+      "group": "Rat swarms",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The generic title identifies the swarm and its harvest-devouring behavior."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Triclops",
+      "name": "Three-Eyed Giant",
+      "family": "giants",
+      "group": "Three-eyed giants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Names the giant by its defining third eye."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Zombie, Bile",
+      "name": "Bile Zombie",
+      "family": "undead",
+      "group": "Zombies",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Keeps the zombie family and its acidic bile variant in readable title order."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Hollow Maw / Grain-Thief",
+      "name": "Famine Spirit",
+      "family": "fiends",
+      "group": "Famine-spirit folklore",
+      "source_status": "Lore only",
+      "import_status": "awaiting mechanics",
+      "reason": "Replaces two folklore names for the alleged spirit that sends the famine rats."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Beholder",
+      "name": "Eyestalk Raycaster",
+      "family": "aberrations",
+      "group": "Aberrations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The floating aberration attacks with magical rays from its stalked eyes."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Balor (Type VI)",
+      "name": "Horned Whip Demon",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The horned demon wields a whip and a sword."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Succubi",
+      "name": "Life-Draining Tempter",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "One shapeshifting demon profile uses seduction and energy drain."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Glabrezu (Type III)",
+      "name": "Four-Armed Pincer Demon",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The four-armed demon uses two pincers along with its claws and bite."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Hezrou (Type II)",
+      "name": "Reptilian Ambush Demon",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The troglodyte-like demon approaches prey by stealth before attacking."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Marilith (Type V)",
+      "name": "Six-Armed Serpent Demon",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The demon combines a serpentine lower body with six weapon-wielding arms."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Nalfeshnee (Type IV)",
+      "name": "Winged Boar-Ape Demon",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The demon combines a boar and an ape and flies on small bat wings."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Vrock (Type I)",
+      "name": "Vulture Demon",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The winged demon combines a vulture's plumage and features with a humanoid frame."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Lemure",
+      "name": "Condemned Flesh Blob",
+      "family": "fiends",
+      "group": "Devils",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The source describes a pulpy blob formed from a condemned soul."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Malebranche (Horned Devil)",
+      "name": "Many-Horned Devil",
+      "family": "fiends",
+      "group": "Devils",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Horns cover the devil's body and distinguish it from the barbed-spine profile."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Erinyes",
+      "name": "Ravenwing Snare Devil",
+      "family": "fiends",
+      "group": "Devils",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The raven-winged devil captures victims with an entangling rope."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Gelugon (Ice Devil)",
+      "name": "Ice Mantis Devil",
+      "family": "fiends",
+      "group": "Devils",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The devil resembles an ice-carved mantis and uses cold magic and an enchanted spear."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Hamatula (Barbed Devil)",
+      "name": "Barbhide Devil",
+      "family": "fiends",
+      "group": "Devils",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Barbed spines cover the devil and damage creatures it presses against."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Osyluth (Bone Devil)",
+      "name": "Skeletal Stingtail Devil",
+      "family": "fiends",
+      "group": "Devils",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The skeletal devil has a venomous stinger on its vertebral tail."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Pit Fiend",
+      "name": "Living-Flame Devil Guard",
+      "family": "fiends",
+      "group": "Devils",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The high-ranking infernal bodyguard has a body and weapons of living flame."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Mind Flayer",
+      "name": "Psionic Brain Eater",
+      "family": "aberrations",
+      "group": "Aberrations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The subterranean aberration uses a psionic blast and extracts brains with its tentacles."
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Incubi",
+      "name": "Life-Draining Tempter (Male Guise)",
+      "family": "fiends",
+      "group": "Demons",
+      "source_status": "Cross-reference",
+      "import_status": "cross-reference",
+      "reason": "The name identifies the male guise as a cross-reference to the shared shapeshifter profile."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Haunt of Hightower",
+      "name": "Rooftop Blooddrinker",
+      "family": "undead",
+      "group": "Urban blooddrinkers",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The nocturnal undead hunts around towers and rooftops and drains life from victims."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Mesmerizing Benthid",
+      "name": "Illusionweaver Tentacle Lurker",
+      "family": "aberrations",
+      "group": "Aquatic illusion hunters",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The aquatic tentacled predator uses illusions and conjures duplicates."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Biogenic Ooze",
+      "name": "Broodforming Ooze",
+      "family": "oozes",
+      "group": "Broodforming oozes",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The ooze creates smaller copies of itself."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Azorius Patrol Drone",
+      "name": "Civic Patrol Drone",
+      "family": "constructs",
+      "group": "Observation drones",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The construct conducts remote patrol and surveillance for law enforcement."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Dimir Spybug",
+      "name": "Spybeetle Drone",
+      "family": "constructs",
+      "group": "Observation drones",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The insect-disguised construct observes and records covertly."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Hellsteed",
+      "name": "Emberhoof Warsteed",
+      "family": "monstrosities",
+      "group": "Fire beasts",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The fire-hooved creature serves as a mount."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Inferno Lion",
+      "name": "Cinderhide Lion",
+      "family": "monstrosities",
+      "group": "Fire beasts",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The lion-like predator has a smoke mane and fire-fanged attacks."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Rakdos Mammoth",
+      "name": "Firebreathing Siege Mammoth",
+      "family": "fiends",
+      "group": "Siege beasts",
+      "source_status": "Full statblock",
+      "import_status": "added",
+      "reason": "The fiendish mammoth's breath weapon and heavy frame lend themselves to a siege-beast role."
+    },
+    {
+      "source_id": "more-monsters-ravnica",
+      "source_name": "Biogenic Ooze (replicated offspring)",
+      "name": "Broodforming Ooze Bud",
+      "family": "oozes",
+      "group": "Broodforming oozes",
+      "source_status": "Defined variant",
+      "import_status": "added",
+      "reason": "The adult profile explicitly defines this smaller offspring with reduced current hit points and no replication."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Anomollusk",
+      "name": "Mirror-Shell Snail",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The enormous snail has a light-distorting shell that can reflect spells."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Arcane Wraith",
+      "name": "Arcane Wraith",
+      "family": "undead",
+      "group": "Haze undead",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The descriptive title identifies the skeletal spellcasting spirit."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Beetle Knight",
+      "name": "Beetle Knight",
+      "family": "monstrosities",
+      "group": "Insect horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The descriptive title reflects the beetle-like form, natural armor, and bladed limbs."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Belfray",
+      "name": "Sonic Ambush Bat",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The bat-like creature hides in shadows and attacks with a sonic blast."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Big Linda",
+      "name": "Miasma Stalker",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The acid-spitting reptilian predator regenerates in deep fog."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Bigger Linda",
+      "name": "Miasma Stalker Colossus",
+      "family": "aberrations",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The larger epic profile shares the fog-fed regeneration and has its own contaminated breath and rampage attacks."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Bloated Hive",
+      "name": "Insect Hive Carrier",
+      "family": "monstrosities",
+      "group": "Insect horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The humanoid-shaped creature carries a swarm of tainted insects."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Swarm of Contaminated Insects",
+      "name": "Swarm of Blighted Insects",
+      "family": "beasts",
+      "group": "Contaminated swarms",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "This separately printed swarm can emerge from an Insect Hive Carrier."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Bojack",
+      "name": "Horse-Carcass Ambusher",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The arachnid-like predator passes for a dead horse until it unfolds to strike."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Cacophonous Chimera",
+      "name": "Cacophonous Chimera",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The descriptive title captures the hybrid heads and their maddening chorus."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Crater Wurm",
+      "name": "Crater Worm",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The colossal tunneler has a wormlike body and a petal-shaped toothed maw."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Dark Growth",
+      "name": "Corpse Bramble",
+      "family": "plants",
+      "group": "Contaminated plants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The parasitic black brambles erupt from a dead body."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Dark Growth Shambler",
+      "name": "Corpse Bramble Shambler",
+      "family": "plants",
+      "group": "Contaminated plants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The plant has its own profile for a mobile humanoid host overtaken by the same brambles."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Digipede",
+      "name": "Finger-Legged Centipede",
+      "family": "monstrosities",
+      "group": "Insect horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The centipede-like creature walks on limbs shaped like human fingers."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Drakkenheim Sewer Gator",
+      "name": "Crystal-Crusted Sewer Alligator",
+      "family": "monstrosities",
+      "group": "Sewer horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The giant sewer-dwelling alligator has crystals encrusted over its body."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Effulgent Cnidarian",
+      "name": "Mindbending Air Jellyfish",
+      "family": "aberrations",
+      "group": "Eldritch aberrations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The luminous jellyfish-like creature floats through the air and manipulates minds."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Animated Delerium Sludge",
+      "name": "Blighted Sludge Elemental",
+      "family": "elementals",
+      "group": "Contaminated elementals",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The sludgelike body is animated by the same contamination that affects the surrounding ruins."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Entropic Flame",
+      "name": "Entropic Flame Elemental",
+      "family": "elementals",
+      "group": "Contaminated elementals",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The elemental embodies turbulent magical fire that is difficult to extinguish nearby."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Living Deep Haze",
+      "name": "Living Blight Fog",
+      "family": "elementals",
+      "group": "Contaminated elementals",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The roiling fog has a will of its own and exposes creatures that enter it to contamination."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Walking Delerium Geode",
+      "name": "Walking Crystal Geode",
+      "family": "earth-elementals",
+      "group": "Contaminated elementals",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The earth elemental moves on a body made of rock and crystals."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Eldritch Cataclysm",
+      "name": "Eldritch Storm Elemental",
+      "family": "elementals",
+      "group": "Contaminated elementals",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The elemental is an enormous living storm filled with arcane lightning."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Haze Husk",
+      "name": "Blighted Husk",
+      "family": "undead",
+      "group": "Haze undead",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The title identifies the contaminated corpse that rises and wanders the streets."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Haze Wight",
+      "name": "Blighted Wight",
+      "family": "undead",
+      "group": "Haze undead",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The armored undead warrior can create Blighted Husks from its victims."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Hazewing Moth Adult",
+      "name": "Adult Blight Moth",
+      "family": "aberrations",
+      "group": "Hazewing moths",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The final life stage has hypnotic wings and its own printed profile."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Hazewing Moth Caterpillar",
+      "name": "Blight Moth Larva",
+      "family": "aberrations",
+      "group": "Hazewing moths",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The luminous, spiny larva has its own printed profile."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Hazewing Moth Chrysalis",
+      "name": "Blight Moth Chrysalis",
+      "family": "aberrations",
+      "group": "Hazewing moths",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The anchored metamorphic stage emanates contaminated fog and has its own printed profile."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Hypnotic Eldritch Blossom",
+      "name": "Spell-Reflecting Blossom",
+      "family": "plants",
+      "group": "Contaminated plants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The hypnotic flower reflects incoming spells and spreads contamination."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Kafka",
+      "name": "Infested Cockroach Mutant",
+      "family": "aberrations",
+      "group": "Eldritch aberrations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The humanoid insect mutation has cockroach traits and releases crawling insects."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Last Memory",
+      "name": "Ashen Silhouette Haunt",
+      "family": "undead",
+      "group": "Haze undead",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The undead silhouette is left by a person incinerated in a catastrophe."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Living City",
+      "name": "Structure Mimic",
+      "family": "monstrosities",
+      "group": "Living structures",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The predator takes the shape of structures or vehicles and traps creatures inside."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Lob Frog",
+      "name": "Egg-Hurling Frog",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The spiny frog-like monster attacks by hurling contaminating eggs."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Octarine Tree",
+      "name": "Crystal-Veined Hunting Tree",
+      "family": "plants",
+      "group": "Contaminated plants",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The predatory tree is threaded with luminous mineral veins."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Pyknic Maunder",
+      "name": "Babbling Many-Handed Horror",
+      "family": "aberrations",
+      "group": "Eldritch aberrations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The amorphous creature is covered in hands, eyes, and babbling mouths."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Reality Cyst",
+      "name": "Reality-Warping Cyst",
+      "family": "aberrations",
+      "group": "Eldritch aberrations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The stationary cyst grows in city structures and distorts nearby creatures' sense of reality."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Revolting Gag Fly",
+      "name": "Screaming Giant Fly",
+      "family": "monstrosities",
+      "group": "Insect horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The bloated fly makes a disturbing, human-like scream."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Sewer Thing",
+      "name": "Sewer Weed Ambusher",
+      "family": "plants",
+      "group": "Sewer horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The predatory plant hides amid sewage and vegetation and engulfs prey."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Shardmaul Manticore",
+      "name": "Crystal-Quilled Manticore",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "Crystalline quills jut from the manticore's body and tail."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Skretch",
+      "name": "Two-Headed Acid Bird",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The twin-headed rooftop predator spits corrosive saliva."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Chitter",
+      "name": "Maddening Wall Squirrel",
+      "family": "monstrosities",
+      "group": "Mutated predators",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The squirrel-like monster scales walls and dazes victims with its clattering chatter."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Undulating Polyp",
+      "name": "Undulating Polyp",
+      "family": "aberrations",
+      "group": "Eldritch aberrations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The title describes the boneless growth's form and disconcerting movement."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "Warp Witch",
+      "name": "Wailing Lantern Haunt",
+      "family": "undead",
+      "group": "Haze undead",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The floating spirit carries a lantern, incapacitates victims with a wail, and can possess them."
+    },
+    {
+      "source_id": "hordrakkenror",
+      "source_name": "World Ender",
+      "name": "Storm-Shrouded Colossus",
+      "family": "aberrations",
+      "group": "Eldritch aberrations",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The towering aberration is enveloped by its own storm and unleashes a destructive beam."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Astereater",
+      "name": "Star-Eater Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based reading of the name as a star-eater, with the eye motif drawn from the book's subject."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Beholder Mage",
+      "name": "Ocular Mage",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based substitution that keeps the mage role under an eye-themed name."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Beholder Mage Veteran",
+      "name": "Veteran Ocular Mage",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based substitution that preserves the veteran designation and the relation to Ocular Mage."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Beholder Spawn",
+      "name": "Ocular Brood",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Cross-reference",
+      "import_status": "cross-reference",
+      "reason": "Provisional title-based umbrella heading shared by the two brood entries."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Minor Beholder Spawn",
+      "name": "Lesser Ocular Brood",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based substitution that preserves the lesser tier of the brood."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Elite Beholder Spawn",
+      "name": "Elite Ocular Brood",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based substitution that preserves the elite tier of the brood."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Director",
+      "name": "Ocular Coordinator",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based synonym for the directing role, using the book's eye motif."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Elder Orb",
+      "name": "Elder Eye Orb",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves age and the orb form stated in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Examiner",
+      "name": "Scrutinizing Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based synonym for an examiner, using the book's eye motif."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Eye of Flame",
+      "name": "Flame Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the flame motif named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Eye of Frost",
+      "name": "Frost Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the frost motif named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Eye of Shadow",
+      "name": "Shadow Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the shadow motif named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Eye of the Deep",
+      "name": "Deep Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the depth motif named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Eyeball",
+      "name": "Eye Globe",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based paraphrase of the anatomy named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Ghost Beholder",
+      "name": "Spectral Eye",
+      "family": "undead",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the heading's ghost motif."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Doomsphere",
+      "name": "Ominous Sphere",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based paraphrase of the shape and ominous tone named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Gorbel",
+      "name": "Eye-Kin Creature",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional placeholder based on the book's eye theme. The heading gives no descriptive cues."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Gouger",
+      "name": "Gouging Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the action suggested by the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Hive Mother",
+      "name": "Ocular Hive Matriarch",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based synonym that preserves the hive and maternal role named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Kasharin",
+      "name": "Ocular Aberration",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional placeholder based on the book's eye theme and proposed family. The heading gives no descriptive cues."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Lensman",
+      "name": "Lens-Eyed Creature",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the lens motif named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Observer",
+      "name": "Observing Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the observing role named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Orbus",
+      "name": "Eye Orb",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based reading of the orb motif, with the eye theme drawn from the book's subject."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Overseer",
+      "name": "Ocular Overseer",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based name that preserves the overseeing role named in the heading."
+    },
+    {
+      "source_id": "book-of-many-eyes",
+      "source_name": "Watcher",
+      "name": "Vigilant Eye",
+      "family": "aberrations",
+      "group": "Eye tyrants and Eye tyrants-kin",
+      "source_status": "Contents only",
+      "import_status": "awaiting full source",
+      "reason": "Provisional title-based synonym that keeps the watching motif named in the heading."
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Barrow Wight",
+      "name": "Barrow Wight",
+      "family": "undead",
+      "group": "Barrow wights",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The ordinary undead term and its tomb setting describe the treasure guardian directly."
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Crystalline Horror",
+      "name": "Crystalline Horror",
+      "family": "aberrations",
+      "group": "Living crystal horrors",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The title describes the living crystal-and-glass creature and distinguishes it from the existing Crystal Abomination."
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Devil Dog",
+      "name": "Arctic Dread Hound",
+      "family": "monstrosities",
+      "group": "Northern hunting beasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The canine pack hunter stalks prey in arctic terrain."
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Dragonnel",
+      "name": "Cragwing Sky Hunter",
+      "family": "monstrosities",
+      "group": "Lesser draconic beasts",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The flying magical beast hunts over temperate hills and can serve as a mount or guardian."
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Dinosaur, Dragonnel",
+      "name": "Crestwing Pterosaur",
+      "family": "beasts",
+      "group": "Flying dinosaurs",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The natural animal profile describes a pteranodon offshoot that lives near warm coasts."
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Dragonnel Companion",
+      "name": "Crestwing Pterosaur Companion",
+      "family": "beasts",
+      "group": "Flying dinosaur companions",
+      "source_status": "Defined variant",
+      "import_status": "queued",
+      "reason": "The companion title shares the natural animal profile's root and identifies its companion rules."
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Kech",
+      "name": "Leaf-Skinned Apefolk",
+      "family": "apefolk",
+      "group": "Kech forest hunters",
+      "source_status": "Full statblock",
+      "import_status": "queued",
+      "reason": "The tree-dwelling apefolk have leaf-like skin and ambush prey in forests."
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Barrow Wight Spawn",
+      "name": "Barrow Wight Spawn",
+      "family": "undead",
+      "group": "Barrow wights",
+      "source_status": "Defined variant",
+      "import_status": "queued",
+      "reason": "The name follows the parent profile and identifies the weaker spawn defined by its rules."
+    }
+  ]
+}

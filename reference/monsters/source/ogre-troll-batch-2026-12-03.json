@@ -1,0 +1,206 @@
+{
+  "batch": {
+    "id": "2026-12-03-ogres-trolls",
+    "label": "Storm ogres, armed brutes and trolls",
+    "order": 7
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Storm Ogre",
+      "source_name": "Dragon Ogre",
+      "source_kind": "converted profile",
+      "source_pages": [
+        17
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 17 / Dragon Ogre",
+      "cr": "12",
+      "conversion_notes": [
+        "Retain all printed core values, skills and attack bonuses, including the unusual Intimidation total. Proficiency +4 is derived from source challenge and consistent printed bonuses, not a printed PB line. Formal type remains monstrosity despite the Ogre family placement.",
+        "Source lightning immunity and healing coexist: Storm Renewal determines incoming lightning before that immunity, caps healing at maximum and cannot resurrect the dead. Source Frightened maps to current Afraid and fear immunity covers all three stages.",
+        "The weapon shockwave explicitly occurs on hit or miss. It is a separate save-only effect, still occurring after a Block, with the printed size/radius/DC and no target/ally exemption. Multiattack does not add Frightful Presence."
+      ]
+    },
+    {
+      "name": "Elder Storm Ogre",
+      "source_name": "Dragon Ogre Shaggoth",
+      "source_kind": "converted profile",
+      "source_pages": [
+        16,
+        18
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 18 / Dragon Ogre Shaggoth",
+      "cr": "20",
+      "conversion_notes": [
+        "Retain all printed core values, skills and attack bonuses, including the unusual Intimidation total. Proficiency +6 is derived from source challenge and consistent printed bonuses, not a printed PB line. Formal type remains monstrosity despite the Ogre family placement.",
+        "Source lightning immunity and healing coexist: Storm Renewal determines incoming lightning before that immunity, caps healing at maximum and cannot resurrect the dead. Source Frightened maps to current Afraid and fear immunity covers all three stages.",
+        "The weapon shockwave explicitly occurs on hit or miss. It is a separate save-only effect, still occurring after a Block, with the printed size/radius/DC and no target/ally exemption. Multiattack does not add Frightful Presence.",
+        "Only the elder receives page 16 lair/regional rules. Unannotated legendary costs become 1 point each; self-targeting Sky Bolt is allowed but does not permit choosing to fail a save. Its printed 17 (3d10) and storm increase remain.",
+        "Wind lasts to the next initiative 20, and lair Deafened has the same endpoint. No consecutive-option restriction is invented. Lair tremor and lightning retain their self inclusion.",
+        "Regional strike procedure is completed per traveller with DC 15 and 5 (1d10), borrowed explicitly from the lair bolt; normal cover applies. Growth changes appearance and grants source lightning immunity only, not a new enlarged statblock. Fade ends by the rolled 1d10-day deadline.",
+        "The external control-weather reference is replaced with Djinn Enchanter’s existing 10-minute/8-hour concentration Shape Weather procedure, retaining the source’s lair center, 5-mile range, hail/blizzard choices and no-outdoors exception."
+      ]
+    },
+    {
+      "name": "Ratborn Ogre",
+      "source_name": "Rat Ogre",
+      "source_kind": "converted profile",
+      "source_pages": [
+        50
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 50 / Rat Ogre",
+      "cr": "8",
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +3 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "The printed base routine remains two Claws plus one Bite. No packmaster control, allied turn or self-damage mechanic is invented from the narrative."
+      ]
+    },
+    {
+      "name": "Ratborn Ogre with Crushing Gauntlets",
+      "source_name": "Stormfiend with Doomflayer Gauntlets",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        50,
+        52
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Doomflayer Gauntlets",
+      "cr": "11",
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "This melee loadout replaces all base attack options. The printed attack and damage bonuses remain even where changed STR/proficiency would give different arithmetic.",
+        "Source plating is actual worn gear. Heavy armor training and 2 equipment Block are borrowed from the matching current armor donor, with a matching initiative floor; only those Block rules are imported. Printed AC/speed stay fixed and no unprinted reduction is added."
+      ]
+    },
+    {
+      "name": "Ratborn Ogre with Lightning Gauntlets",
+      "source_name": "Stormfiend with Shock Gauntlets",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        50,
+        52
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Shock Gauntlets",
+      "cr": "10",
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "This melee loadout replaces all base attack options. The printed attack and damage bonuses remain even where changed STR/proficiency would give different arithmetic.",
+        "Source plating is actual worn gear. Heavy armor training and 2 equipment Block are borrowed from the matching current armor donor, with a matching initiative floor; only those Block rules are imported. Printed AC/speed stay fixed and no unprinted reduction is added.",
+        "The arc chooses at most three distinct enemies within 30 ft. of the primary target. Because the source does not say other enemies, the primary target may occupy one of those three slots. The arcs require an unblocked primary strike and allow their own Dexterity saves without Block."
+      ]
+    },
+    {
+      "name": "Ratborn Ogre with Drill Fists",
+      "source_name": "Stormfiend with Grinder Fists",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        50,
+        52
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Grinder Fists",
+      "cr": "10",
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "This melee loadout replaces all base attack options. The printed attack and damage bonuses remain even where changed STR/proficiency would give different arithmetic.",
+        "Source plating is actual worn gear. Heavy armor training and 1 equipment Block are borrowed from the matching current armor donor, with a matching initiative floor; only those Block rules are imported. Printed AC/speed stay fixed and no unprinted reduction is added.",
+        "The printed 5 (d8) necrotic expression is normalized typographically to 5 (1d8), retaining the fixed value. Burrow 15 ft. supplies no unprinted solid-rock tunneling or tunnel dimensions."
+      ]
+    },
+    {
+      "name": "Ratborn Ogre with Rotary Cannons",
+      "source_name": "Stormfiend with Ratling Cannons",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        50,
+        52
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Ratling Cannons",
+      "cr": "11",
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "Ranged options are added, retaining the natural routine with Claw changed to bludgeoning. Each area burst is save-only and separately resolved; no extra recharge, lingering effect, ammo economy or player weapon is invented."
+      ]
+    },
+    {
+      "name": "Ratborn Ogre with Poison Launchers",
+      "source_name": "Stormfiend with Globe Launchers",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        50,
+        52
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Globe Launchers",
+      "cr": "11",
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "Ranged options are added, retaining the natural routine with Claw changed to bludgeoning. Each area burst is save-only and separately resolved; no extra recharge, lingering effect, ammo economy or player weapon is invented.",
+        "Gas Mask retains immunity to gas-based attacks rather than expanding into universal poison damage/Poisoned immunity. Launcher 23 (5d8) preserves its printed arithmetic discrepancy."
+      ]
+    },
+    {
+      "name": "Ratborn Ogre with Flame Projectors",
+      "source_name": "Stormfiend with Warpfire Projectors",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        50,
+        52
+      ],
+      "family": "ogres",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Warpfire Projectors",
+      "cr": "11",
+      "conversion_notes": [
+        "Retain source base HP 162, size, movement, saves and senses; variants apply only their printed INT 8, stated STR/AC/CR and weapon overrides. Changed scores have null original printed modifiers rather than fabricated source modifiers. Proficiency +4 is an explicit challenge-based derivation. Source language becomes Ratfolk cant with the same comprehension-only restriction.",
+        "Charge adds one primary physical damage bonus, not a second copy on the crushing loadout. Its first qualifying hit consumes the opportunity even when Blocked; source damage-type and Block timing omissions are completed explicitly.",
+        "Ranged options are added, retaining the natural routine with Claw changed to bludgeoning. Each area burst is save-only and separately resolved; no extra recharge, lingering effect, ammo economy or player weapon is invented."
+      ]
+    },
+    {
+      "name": "Stonehide Troll",
+      "source_name": "Stone Troll",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        72
+      ],
+      "family": "trolls",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / Stone Troll",
+      "cr": "6",
+      "conversion_notes": [
+        "This is a completed source variant: the verified SRD 5.1 Troll supplies size, type, alignment, HP 84, scores, speed 30, senses/language, Keen Smell, Regeneration and natural attacks; Ionus page 72 supplies the listed variant changes and CR 6. These base numbers are inherited, not claimed as printed on the variant page.",
+        "Keep the donor’s explicit zero-HP regeneration and death timing; do not apply the generic at-least-1-HP regeneration completion. Acid/fire suppression requires damage actually taken. No swamp-only regeneration, amphibious breathing or extra save proficiency is invented.",
+        "The optional greatclub uses the source’s separate two-attack routine. Natural and club loadouts remain alternatives; a move-action switch and occupied-claw handling complete equipment procedure. Printed club attacks are NPC statistics, not a new player weapon profile.",
+        "Stonehide has AC 17, climb 30 and CON save +8 from the printed changes. Its resistance is to damage from spells and other magical effects, not save advantage or all physical damage."
+      ]
+    },
+    {
+      "name": "Bilefen Troll",
+      "source_name": "River Troll",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        72
+      ],
+      "family": "trolls",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / River Troll",
+      "cr": "6",
+      "conversion_notes": [
+        "This is a completed source variant: the verified SRD 5.1 Troll supplies size, type, alignment, HP 84, scores, speed 30, senses/language, Keen Smell, Regeneration and natural attacks; Ionus page 72 supplies the listed variant changes and CR 6. These base numbers are inherited, not claimed as printed on the variant page.",
+        "Keep the donor’s explicit zero-HP regeneration and death timing; do not apply the generic at-least-1-HP regeneration completion. Acid/fire suppression requires damage actually taken. No swamp-only regeneration, amphibious breathing or extra save proficiency is invented.",
+        "The optional greatclub uses the source’s separate two-attack routine. Natural and club loadouts remain alternatives; a move-action switch and occupied-claw handling complete equipment procedure. Printed club attacks are NPC statistics, not a new player weapon profile.",
+        "The source’s undefined condition resistance becomes advantage on saves to avoid/end current Poisoned, explicitly not damage resistance or immunity. Stench retains all-troll exemption, start-turn timing and one-hour success immunity to all Bilefen Troll stenches. Daily spray becomes 1/24 hours.",
+        "The existing River Troll in Giants is a distinct creature and remains unchanged. Its name is not introduced as a broad alias for this variant; original River Troll identity stays in evidence and the naming map."
+      ]
+    }
+  ]
+}

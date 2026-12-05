@@ -145,12 +145,13 @@ catch { $startupError=$_.Exception.Message }
             installed.write_text("# Diagnostic fixture; never executed.\n", encoding="utf-8")
             downloads = profile / "Downloads"
             downloads.mkdir()
-            shutil.copyfile(ROOT / "Open-Vara-Tabletop.cmd", downloads / "Open-Vara-Tabletop.cmd")
+            shutil.copyfile(ROOT / "Open-ODnD-Tabletop.cmd", downloads / "Open-ODnD-Tabletop.cmd")
             environment = os.environ.copy()
             environment["USERPROFILE"] = str(profile)
             environment.pop("VARA_TABLETOP_PROJECT", None)
+            environment.pop("ODND_TABLETOP_PROJECT", None)
             result = subprocess.run(
-                [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/u", "/c", "Open-Vara-Tabletop.cmd --locate"],
+                [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/u", "/c", "Open-ODnD-Tabletop.cmd --locate"],
                 cwd=downloads, env=environment, input=b"\r\n", capture_output=True, timeout=20,
             )
             self.assertEqual(result.returncode, 0, "A downloaded launcher must resolve the actual project before starting PowerShell.")
@@ -164,9 +165,9 @@ catch { $startupError=$_.Exception.Message }
             folder = Path(folder)
             (folder / "scripts").mkdir()
             (folder / "scripts/open-tabletop.ps1").write_text("exit 73\n", encoding="ascii")
-            shutil.copyfile(ROOT / "Open-Vara-Tabletop.cmd", folder / "Open-Vara-Tabletop.cmd")
+            shutil.copyfile(ROOT / "Open-ODnD-Tabletop.cmd", folder / "Open-ODnD-Tabletop.cmd")
             result = subprocess.run(
-                [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c", "Open-Vara-Tabletop.cmd"],
+                [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c", "Open-ODnD-Tabletop.cmd"],
                 cwd=folder, input=b"\r\n", capture_output=True, timeout=20,
             )
             self.assertEqual(result.returncode, 73, "Pausing must not hide the startup failure.")

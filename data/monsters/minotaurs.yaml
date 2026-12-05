@@ -1,0 +1,110 @@
+section: monsters
+entries:
+- name: Minotaur Halberd Berserker
+  group: 'Chronica · Mercenary group #1 - The Shieldwrights'
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15892'
+  encounter_theme: Settlements & roads
+  meta: Humanoid
+  ac: '15'
+  hp: '90'
+  speed: '40'
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '16'
+    int: '10'
+    wis: '8'
+    cha: '10'
+  traits:
+  - name: Rage (Berserker Bloodied Frenzy alternative)
+    description: |-
+      While at or below half maximum HP, the berserker has advantage on attack rolls and saving throws. This is the existing Berserker Bloodied Frenzy trait. It replaces the incomplete class-level Rage package, so it requires no invented barbarian level, Rage damage bonus or use pool.
+  - name: Goring Rush
+    description: |-
+      Immediately after you use the move action on your turn and move at least 20 feet you can make one melee attack with your horns as a bonus action.
+  - name: Hammering Horns
+    description: |-
+      Immediately after an unblocked melee strike made as part of the Attack action, use a bonus action to shove a creature within 5 ft. that is no more than one size larger. It makes a DC 14 Strength save; failure pushes it up to 10 ft. away. DC 14 uses the source feature formula and printed STR +3 / attack proficiency +3.
+  - name: Beastial Soul
+    description: |-
+      When you jump you can make a Strength (Athletics) check and extend your jump by a number of feet equal to the check’s total. You can make this special check only once per turn.
+  - name: Headman's Chop
+    description: |-
+      When a creature falls Prone within your melee reach, you may spend your reaction to make an opportunity attack against it. When you have advantage on an attack against a Prone creature, you may reroll one of those dice once and use the new roll.
+  actions:
+  - name: Halberd
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 10 ft. Unblocked strike: 1d10+3 Slashing.'
+  - name: Horns
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+3 Piercing.'
+  - name: Bite (Bloodied; magical)
+    description: |-
+      Available only while at or below half maximum HP, using the existing Bloodied Frenzy condition as the replacement for Rage. Melee attack +6, reach 5 ft., Block DC 14. Unblocked strike: 1d8 piercing damage; the berserker regains 3 HP. This magical natural attack retains the campaign damage and healing.
+  resistances: Dexterity saving throws
+  saving_throws: STR +6; DEX +2; CON +6; INT 0; WIS -1; CHA 0
+  height: 8 feet 9 inches
+  weight: 588 pounds
+  cr: '4'
+  ability_score_status: reconstructed
+  senses: passive Perception 9 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 2 pool / +2 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  type: humanoid
+  source_naming:
+    original_name: Minotaur female barbarian - Miratrin 'Strongwalker'
+    generic_name: Minotaur Halberd Berserker
+    changed_on: '2026-11-27'
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
+- name: Minotaur Deckbreaker
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=32
+  encounter_theme: Waters & shores
+  meta: Large humanoid, unaligned
+  size: Large
+  type: humanoid
+  alignment: unaligned
+  cr: '4'
+  ac: '13'
+  hp: '45'
+  speed: 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '22'
+    dex: '16'
+    con: '18'
+    int: '14'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Common, Minotaur
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Sure-Footed Sailor
+    description: |-
+      Has advantage on checks/saves against falling Prone from ship motion. It gains no swimming speed from its eight-attribute Swimming focus.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Greataxe attack and one Gore attack, or one Kick and one Gore. Very Inaccurate still applies to the Greataxe.
+  - name: Gore
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 piercing
+      damage. '
+  - name: Kick
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 bludgeoning
+      damage. '
+  - name: Greataxe
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d12 + 6 slashing damage. Two-handed, Very Inaccurate, DC+ included. Disadvantage if it moved since the start of its previous turn.
+  - name: Boarding Axe
+    description: |-
+      Ranged attack: +8 to hit, range 15/30 ft., one target; Block DC 16. Unblocked strike: 1d4 + 6 slashing damage. Balanced, Light, Throw 15/30, Tool. Carries three axes; retrieving one uses a normal object interaction.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +6, DEX +3, CON +4, INT +2, WIS +3, CHA +0
+  equipment: Greataxe; three Boarding axes

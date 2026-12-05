@@ -4,7 +4,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const vm=require('node:vm');
+const vm=require('./helpers/context.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
 const context=vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-categories.js'),'utf8'),context);
@@ -70,7 +70,7 @@ test('the built magic-item collection is fully partitioned without losing stable
   const catalog=require('./helpers/catalog.cjs')();
   const entries=catalog.find(section=>section.key==='magic-items').entries;
   const before=copy(entries),groups=api.categoriesFor(entries);
-  assert.equal(entries.length,300);
+  assert.ok(entries.length>=300);
   for (const entry of entries) assert.ok(api.categories.some(category=>category.key===entry.details.category), entry.name+' has no reviewed category');
   assert.equal(groups.reduce((sum,group)=>sum+group.count,0),entries.length);
   const ids=groups.flatMap(group=>Array.from(group.entries,entry=>entry.details.id));

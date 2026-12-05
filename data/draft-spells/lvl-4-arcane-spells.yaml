@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Accelerate
-  group: Arcane spells
+  id: arcane_accelerate
+  group: arcane
   lvl: '4'
-  types: Evocation, Conjuration, Arcane 4
+  types: [Evocation, Conjuration, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: 1 minute
@@ -15,25 +16,30 @@ entries:
     If the target is a creature, it has their movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.
 
     If the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Animate item
-  group: Arcane spells
+  id: arcane_animate_item
+  group: arcane
   lvl: '4'
-  types: Enchantment, Conjuration, Arcane 4
+  types: [Enchantment, Conjuration, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: 1 hour
   range: Object within 10 ft
-  effect: As an action, animate a wand, tool or tool-set, or weapon to come to life for 1 hour. It has
-    18 AC, 10 HP, no block, +1 to all saves, and a +2 item (prof) bonus. It can be told to patrol, guard,
-    capture, subdue, attack, retain, obstruct or intercept, or to halt, and it can do so within a range
-    of 500 ft of its creation, or to fulfill its function if it is a tool (subject to the GM). If the
+  effect: As an action, animate a wand, tool or tool-set, or weapon to come to life for 1 hour. It can be told
+    to patrol, guard, capture, subdue, attack, retain, obstruct or intercept, or to halt, and it can do so within
+    a range of 500 ft of its creation, or to fulfill its function if it is a tool (subject to the GM). If the
     enchanted object exits this range, it is dispelled.
   higher_levels: At 5th level the duration is permanent, until the item exits the range. Per level above
     4th, +1 to AC, saves, and item bonus.
+  summon_links:
+  - Animated item
 - name: Arcane enervation
-  group: Arcane spells
+  id: arcane_enervation
+  group: arcane
   lvl: '4'
-  types: Transmutation, Divination, Arcane 4
+  types: [Transmutation, Divination, Arcane 4]
   casting: 1 full round action.
   components: verbal, somatic, material (1 mana potion or gemstone, which is consumed)
   duration: 10 minutes.
@@ -43,9 +49,10 @@ entries:
 
     At higher levels: Per level above 4th, increase the intelligence and initiative bonus by 1.
 - name: Arcane gauntlet
-  group: Arcane spells
+  id: arcane_gauntlet
+  group: arcane
   lvl: '4'
-  types: Abjuration, Arcane 4
+  types: [Abjuration, Arcane 4]
   casting: 1 action.
   components: verbal, somatic
   duration: 10 minutes.
@@ -62,10 +69,13 @@ entries:
     * You can spend a rest die to detect magic in a 15 ft cone, highlighting schools of magic used. This cone can be moved and lasts up to 1 minute.
     * You gain a +2 bonus to strength while wielding it.
   higher_levels: Per slot level used above 4th, grant an extra upgrade.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Arcfire
-  group: Arcane spells
+  id: arcane_arcfire
+  group: arcane
   lvl: '4'
-  types: Evocation, Abjuration, Arcane 4
+  types: [Evocation, Abjuration, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: 10 minutes.
@@ -82,9 +92,10 @@ entries:
     Creatures hit are dispelled of magical effects whose remaining duration is less than 4 rounds.
   higher_levels: Per level above 4th, the base damage and all range increments are increased by 10 ft.
 - name: Artifate
-  group: Arcane spells
+  id: arcane_artifate
+  group: arcane
   lvl: '4'
-  types: Transmutation, Arcane 4
+  types: [Transmutation, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: 10 minutes
@@ -96,9 +107,10 @@ entries:
     * target a mechanism, construct, or golem or mechanical structure is either healed for 4d12 hp, has a vital part or mechanical limb restored, or is repaired to basic function or revived with 1 unchecked death save if it was destroyed/slain within the last round.
     * target item or artifact has a -1 penalty removed from it, or a penalty reduced by 1(-3 to -2)
 - name: Cloak of masks
-  group: Arcane spells
+  id: arcane_cloak_of_masks
+  group: arcane
   lvl: '4'
-  types: Illusion, Enchantment, Arcane 4
+  types: [Illusion, Enchantment, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: 10 minutes, concentration.
@@ -110,9 +122,10 @@ entries:
   higher_levels: At 5th level the duration is increased to 1 hour, and at 6th level you can maintain the
     image for allies within 10 ft of you casting the spell.
 - name: Concealment rune
-  group: Arcane spells
+  id: arcane_concealment_rune
+  group: arcane
   lvl: '4'
-  types: Illusion, Arcane 4
+  types: [Illusion, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: 10 minutes, concentration.
@@ -124,9 +137,10 @@ entries:
   higher_levels: At 5th level the duration is increased to 1 hour, and at 6th level, duration is increased
     to 1 day.
 - name: Conjure arcane capture circle
-  group: Arcane spells
+  id: arcane_conjure_arcane_capture_circle
+  group: arcane
   lvl: '4'
-  types: Conjuration, Enchantment, Arcane 4
+  types: [Conjuration, Enchantment, Arcane 4]
   casting: 1 action
   components: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast)
   duration: 10 minutes
@@ -141,9 +155,10 @@ entries:
     * Force dispel - Trapped targets must make a wisdom save vs their highest DC spell effects, going from highest to lowest, dispelling the effect on a success (or suppressing permanent effects) and ending the save checks.
     * Interrogate - Trapped target must make a wisdom save. On a failure they either take 3d6 psychic damage or answer a question from the caster truthfully.
 - name: Crush
-  group: Arcane spells
+  id: arcane_crush
+  group: arcane
   lvl: '4'
-  types: Evocation, Arcane 4
+  types: [Evocation, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: Instant
@@ -152,9 +167,10 @@ entries:
     and objects caught must make a dexterity save. On a failure, they take 8d6 force damage.
   higher_levels: Per level above 4th, deal an extra 2d6 damage.
 - name: Dagger swarm
-  group: Arcane spells
+  id: arcane_dagger_swarm
+  group: arcane
   lvl: '4'
-  types: Conjuration, Arcane 4
+  types: [Conjuration, Arcane 4]
   casting: 1 action
   components: verbal, somatic, material (8 daggers
   duration: Instant
@@ -167,9 +183,10 @@ entries:
     The daggers have advantage to hit against an encircled target, and an encircled target cannot move.
   higher_levels: Per level above 4th, increase weapon bonus by +1 and allow an extra dagger to be enchantable.
 - name: Direfrost
-  group: Arcane spells
+  id: arcane_direfrost
+  group: arcane
   lvl: '4'
-  types: Conjuration, Enchantment, Arcane 4
+  types: [Conjuration, Enchantment, Arcane 4]
   casting: 1 action
   components: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast)
   duration: permanent, special
@@ -183,9 +200,10 @@ entries:
   higher_levels: Per level above 4th, increase the number of tiles per casting bonus by 1d4 (1d4 -> 2d4
     - > 3d4)
 - name: Electrify
-  group: Arcane spells
+  id: arcane_electrify
+  group: arcane
   lvl: '4'
-  types: Evocation, Arcane 4
+  types: [Evocation, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: Instant
@@ -200,9 +218,10 @@ entries:
     Targets that critically fail the save are stunned for 1 round.
   higher_levels: Per level above 4th, increase damage by 1d6.
 - name: Levitate
-  group: Arcane spells
+  id: arcane_levitate
+  group: arcane
   lvl: '4'
-  types: Conjuration, Arcane 4
+  types: [Conjuration, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: 10 minutes.
@@ -210,9 +229,10 @@ entries:
   effect: As an action, gain a flight speed equal to your land speed.
   higher_levels: At 5th level the duration is increased to 1 hour, and at 6th its increased to 6 hours.
 - name: Lull
-  group: Arcane spells
+  id: arcane_lull
+  group: arcane
   lvl: '4'
-  types: Enchantment, Illusion, Arcane 4
+  types: [Enchantment, Illusion, Arcane 4]
   casting: 1 action
   components: verbal, somatic.
   duration: instant.
@@ -226,9 +246,10 @@ entries:
   higher_levels: At 5th level, the max duration is increased to 10 minutes. At 6th level, can instead
     target a creatures in a cone.
 - name: Fascination
-  group: Arcane spells
+  id: arcane_fascination
+  group: arcane
   lvl: '4'
-  types: Enchantment, Arcane 4
+  types: [Enchantment, Arcane 4]
   casting: 1 action
   components: somatic
   duration: 2d4 rounds
@@ -238,9 +259,10 @@ entries:
 
     Alternatively, cast this spell on an object or artifact within range, forcing other non-ally creatures that notice it to become fascinated by it for the duration of the spell if they fail a wisdom check when first seeing it.
 - name: Necrotic pulse
-  group: Arcane spells
+  id: arcane_necrotic_pulse
+  group: arcane
   lvl: '4'
-  types: Necromancy, Arcane 4
+  types: [Necromancy, Arcane 4]
   casting: 1 action
   components: verbal, somatic.
   duration: instant.
@@ -252,9 +274,10 @@ entries:
     abilities until the end of their next round.
   higher_levels: Per level above 4th, increase dice by 1 size category and range by 15 ft.
 - name: Shielding rune
-  group: Arcane spells
+  id: arcane_shielding_rune
+  group: arcane
   lvl: '4'
-  types: Abjuration, Arcane 4
+  types: [Abjuration, Arcane 4]
   casting: 1 action
   components: verbal, somatic.
   duration: 1 hour.
@@ -263,9 +286,10 @@ entries:
     block and 1d6 temporary health at the start of their turn, which lasts 1 round. The target has a +1
     bonus to saves and block checks.
 - name: Siphon
-  group: Arcane spells
+  id: arcane_siphon
+  group: arcane
   lvl: '4'
-  types: Necromancy, Arcane 4
+  types: [Necromancy, Arcane 4]
   casting: 1 action
   components: verbal, somatic.
   duration: instant.
@@ -274,9 +298,10 @@ entries:
     is reduced by half on a successful wisdom save. You are healed for an amount equal to the damage dealt.
   higher_levels: Per level above 4th, increase damage by 2d6
 - name: Supercharge projectile
-  group: Arcane spells
+  id: arcane_supercharge_projectile
+  group: arcane
   lvl: '4'
-  types: Necromancy, Arcane 4
+  types: [Necromancy, Arcane 4]
   casting: 1 bonus
   components: verbal, somatic.
   duration: instant.
@@ -290,9 +315,10 @@ entries:
     * The attacks range is doubled, and any special ammunition conditions it applies are extended by 2 (turns, rounds, or minutes, whichever is applicable)
   higher_levels: Per level above 4th, increase damage by 2d8, and attack and block DC bonus by +2.
 - name: Transpose
-  group: Arcane spells
+  id: arcane_transpose
+  group: arcane
   lvl: '4'
-  types: Conjuration, Arcane 4
+  types: [Conjuration, Arcane 4]
   casting: Full-round action
   components: verbal, somatic.
   duration: instant.
@@ -304,9 +330,10 @@ entries:
     that is large or smaller( that you are aware of) to an adjacent location instead. Fails if the object
     is disturbed.
 - name: Undead Ghoul
-  group: Arcane spells
+  id: arcane_undead_ghoul
+  group: arcane
   lvl: '4'
-  types: Necromancy, Arcane 4
+  types: [Necromancy, Arcane 4]
   casting: 1 action
   components: verbal, somatic, material (corpse)
   duration: special
@@ -319,9 +346,10 @@ entries:
     become agitated (subject to the GM).
   higher_levels: At 5th and 6th level, grant the ghoul an extra level and feat.
 - name: Weaken
-  group: Arcane spells
+  id: arcane_weaken
+  group: arcane
   lvl: '4'
-  types: Necromancy, Transmutation, Arcane 4
+  types: [Necromancy, Transmutation, Arcane 4]
   casting: 1 action
   components: verbal, somatic
   duration: 1 hour
@@ -331,9 +359,10 @@ entries:
     score for 1 hour.
   higher_levels: At 5th and 6th level, choose an extra ability score.
 - name: Raise zombies
-  group: Arcane spells
+  id: arcane_raise_zombies
+  group: arcane
   lvl: '4'
-  types: Necromancy, Transmutation, Enchantment, Arcane 4
+  types: [Necromancy, Transmutation, Enchantment, Arcane 4]
   casting: 1 full round action.
   components: verbal, somatic, material (corpses, 2d4 HP worth of blood)
   duration: 1d8 days
@@ -344,20 +373,8 @@ entries:
     You can choose to lose 1d4 health to upgrade the range and radius by 5 ft. You can do so a number of times up to your casting bonus.
 
     The shambling undead is commanded upon creation, and those that know this spell can command shambling undead as an action. The caster takes precedence.
-  Shambling undead: |-
-    Type: Medium, Elemental, Undead 4
 
-    Base stats:
-    HP: 1d12 + casting bonus
-    BLOCK: -
-    AC: 10
-    All saves, all skills +0
-
-    Move speed 20 ft, undead immunities and resistances, keen scent, no skills
-
-    Cannibalism - Can eat a corpse to restore 1d8 HP and extend its lifetime by 1 day.
-
-    Attacks:
-
-    * Melee claw attack +4 - 1d6 + 3 piercing damage, DC 15 to block. grapple if not blocked.
-    * Bite grappled target +6 - 1d6 + 3 piercing, DC 16 to block, inflicts bleed if not blocked.
+    Eating a corpse extends the shambling undead's lifetime by 1 day.
+  summon_links:
+  - monster: shambling undead
+  summon_source: dnd spreadsheet.xlsx / spells!M98

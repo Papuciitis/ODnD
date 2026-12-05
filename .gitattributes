@@ -1,1 +1,6 @@
 * text=auto eol=lf
+# Archived YAML retains its original line endings and whitespace byte-for-byte.
+reference/classes/before-local-abilities-2026-12-05/**/*.yaml -text -whitespace
+reference/character-options/before-local-effects-2026-12-05/** -text -whitespace
+reference/classes/before-name-first-2026-12-05/** -text -whitespace
+reference/character-options/before-name-first-2026-12-05/** -text -whitespace

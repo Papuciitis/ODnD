@@ -4,9 +4,11 @@ from pathlib import Path
 
 import yaml
 
-from geomancy_review import DECISIONS_PATH, SNAPSHOT_DIRECTORY, apply_geomancy_review
-from monster_themes import apply_monster_themes
+from geomancy_review import apply_geomancy_review, resolve_review_builders
+from monster_themes import validate_monster_themes
 from monster_names import apply_monster_reference_names
+from rule_identities import entry_id
+from spell_source import normalize_spell
 
 
 SECTIONS = {
@@ -18,7 +20,7 @@ SECTIONS = {
     "feats": "Feats",
     "races": "Races",
     "spells": "Spells",
-    "geomancy-review": "Geomancy spell review",
+    "geomancy-review": "Pending reviews",
     "conditions": "Conditions",
     "backgrounds": "Backgrounds",
     "monsters": "Monster manual",
@@ -59,82 +61,56 @@ def name_text(value, label):
     return value.strip()
 
 
-def named_maps(items, label):
-    """Yield all named records in a YAML sequence of mappings."""
-    for record in sequence(items, label):
-        if not mapping(record, label):
-            raise ValueError(f"empty record in {label}")
-        yield from record.items()
-
-
-def named_records(section, records, default_group=""):
+def named_records(section, records):
     for record in sequence(records, "entries"):
         fields = mapping(record, "entry").copy()
         name = fields.pop("name")
-        group = fields.pop("group", default_group)
-        yield section, group, name, fields
-
-
-def weapon_records(data):
-    """Convert weapons and their notation glossary without hiding glossary introductions."""
-    for group, records in named_maps(data["weapons"], "weapon families"):
-        for name, attributes in named_maps(records, group):
-            yield "items", group, name, mapping(attributes, name)
-
-    for section_name, content in data.items():
-        if section_name == "weapons":
-            continue
-        glossary = mapping(content, section_name).copy()
-        group = section_name.rstrip(":").replace("_", " ").capitalize()
-        if "list" in glossary:
-            definitions = list(named_maps(glossary.pop("list"), section_name))
-            if glossary:
-                yield "weapon-rules", group, group, glossary
+        group = fields.pop("group", "")
+        if "details" in fields:
+            if fields.keys() != {"details"}:
+                raise ValueError("entry details cannot be mixed with flat rule fields")
+            details = fields["details"]
+            if not isinstance(details, dict) and not (isinstance(details, str) and details.strip()):
+                raise ValueError("entry details must be a mapping or nonempty text")
         else:
-            definitions = glossary.items()
-        for name, definition in definitions:
-            yield "weapon-rules", group, name, definition
+            details = fields
+        yield section, group, name, details
 
 
-def source_records(path, data):
-    # An explicit section works in every directory, including future collections.
-    if isinstance(data, dict) and "section" in data:
+def collection_documents(data):
+    """A source owns one ordinary collection or an ordered list of collections."""
+    documents = data if isinstance(data, list) else [data]
+    if not documents:
+        raise ValueError("source documents require a section and an entries list")
+    for document in documents:
+        if not isinstance(document, dict) or not {"section", "entries"} <= document.keys():
+            raise ValueError("source documents require a section and an entries list")
+        section = document["section"]
+        if not isinstance(section, str) or section not in SECTIONS:
+            raise ValueError(f"unknown section {section!r}")
         allowed = {"section", "entries"}
-        if data["section"] == "monsters":
+        if document["section"] == "monsters":
             allowed.add("monster_overrides")
-        if data.keys() - allowed:
+        if document["section"] == "magic-items" and "rarity" in document:
+            allowed.update({"rarity", "attunement"})
+        if document.keys() - allowed:
             raise ValueError("collection documents must contain only section and entries")
-        yield from named_records(data["section"], data["entries"])
-    elif path == "weapons.yaml":
-        yield from weapon_records(mapping(data, "weapons document"))
-    elif path == "conditions.yaml":
-        for group, records in unwrapped(data, "conditions").items():
-            for name, details in mapping(records, group).items():
-                yield "conditions", group, name, details
-    elif path == "feats.yaml":
-        for name, details in unwrapped(data, "feats").items():
-            yield "feats", "", name, details
-    elif path == "races.yml":
-        yield from named_records("races", data)
-    elif path == "spells/arcane_cantrips.yaml":
-        yield from named_records("spells", data, "Arcane cantrips")
-    elif path == "class_occultist.yaml":
-        for name, details in mapping(data, "class document").items():
-            yield "classes", "Base class", name, details
-    elif path == "arch_spellblade.yaml":
-        yield "classes", "Occultist archetype", "Spellblade", mapping(data, "archetype")
-    elif path == "maneuver-notes.yaml":
-        fields = mapping(data, "design notes").copy()
-        name = fields.pop("name")
-        yield "design-notes", "Prototype", name, fields
-    else:
-        raise ValueError("new files require a section and an entries list")
+        yield document
 
 
-def unwrapped(data, key):
-    if mapping(data, key).keys() != {key}:
-        raise ValueError(f"expected one top-level {key!r} key")
-    return mapping(data[key], key)
+def source_records(data):
+    for document in collection_documents(data):
+        if document['section'] == 'magic-items' and 'rarity' in document:
+            from magic_item_source import defaults
+            shared = defaults(document)
+            for section, group, name, fields in named_records(document['section'], document['entries']):
+                if group:
+                    raise ValueError(f'{name}: use rarity instead of group in a compact magic-item entry')
+                mapping(fields, f'{name} magic-item fields')
+                fields = {**shared, **fields}
+                yield section, name_text(fields['rarity'], f'{name} rarity'), name, fields
+        else:
+            yield from named_records(document["section"], document["entries"])
 
 
 def apply_monster_overrides(documents, sections):
@@ -164,11 +140,12 @@ def apply_monster_overrides(documents, sections):
                 if identity in targets:
                     raise ValueError(f"duplicate monster override target {identity!r}")
                 targets.add(identity)
-                fields = mapping(record["entry"], "monster override entry").copy()
-                new_name = name_text(fields.pop("name", None), "monster override entry name")
-                new_group = fields.pop("group", "")
+                replacement = mapping(record["entry"], "monster override entry")
+                _, new_group, new_name, fields = next(named_records("monsters", [replacement]))
+                new_name = name_text(new_name, "monster override entry name")
                 if not isinstance(new_group, str):
                     raise ValueError("monster override entry group must be text")
+                fields = mapping(fields, "monster override entry details")
                 if fields.keys() & {"section", "source", "monster_target", "monster_overrides"}:
                     raise ValueError("monster override entry cannot replace section or source identity")
                 index = originals[identity]
@@ -178,83 +155,135 @@ def apply_monster_overrides(documents, sections):
                 origins[index] = path
         except (KeyError, ValueError, TypeError) as exc:
             raise ValueError(f"{path}: {exc}") from exc
-    # Names also identify summon references, so current and original names must
-    # remain unambiguous even when a monster moves to a different group.
-    if documents:
+    # Keep each override's current and original aliases unambiguous. Other
+    # same-name creatures can still be resolved by their current IDs.
+    if origins:
         names = {}
         for index, entry in enumerate(monsters):
             aliases = {entry["name"].casefold()}
             if entry.get("monster_target"):
                 aliases.add(entry["monster_target"]["name"].casefold())
             for alias in aliases:
-                if alias in names:
-                    previous = names[alias]
-                    path = origins.get(index, origins.get(previous, entry["source"]))
+                previous = names.get(alias)
+                if previous is not None and (index in origins or previous in origins):
+                    path = origins.get(index) or origins[previous]
                     raise ValueError(f"{path}: duplicate or ambiguous monster name {alias!r}")
                 names[alias] = index
 
 
-def apply_summon_links(document, sections):
-    """Attach references only; imported creatures never replace a spell's mechanics."""
-    if mapping(document, "summon links document").keys() != {"summon_links"}:
-        raise ValueError("expected only summon_links")
-    spells = {(entry["group"], entry["name"]): entry for entry in sections["spells"]["entries"]}
-    monsters = {}
+def extract_embedded_summons(sections):
+    """Publish creatures embedded in generic nonspell source records."""
+    monsters = sections["monsters"]["entries"]
+    names = {entry["name"].casefold() for entry in monsters}
+    for section in sections.values():
+        for entry in list(section["entries"]):
+            details = entry["details"]
+            if not isinstance(details, dict) or "summons" not in details:
+                continue
+            try:
+                for reference in sequence(details["summons"], "summons"):
+                    reference = mapping(reference, "summon")
+                    if reference.keys() - {"monster", "label", "notes"}:
+                        raise ValueError("unknown summon fields")
+                    if not isinstance(reference.get("monster"), dict):
+                        continue
+                    monster_record = reference["monster"].copy()
+                    monster_record.setdefault("group", "Summoned creatures")
+                    _, group, name, fields = next(named_records("monsters", [monster_record]))
+                    name = name_text(name, "summon name")
+                    if not isinstance(group, str):
+                        raise ValueError("summon group must be text")
+                    fields = mapping(fields, "summon monster details")
+                    if name.casefold() in names:
+                        raise ValueError(f"duplicate embedded monster {name!r}")
+                    names.add(name.casefold())
+                    monsters.append({"name": name, "group": group.strip(), "details": fields, "source": entry["source"]})
+                    reference["monster"] = name
+            except (KeyError, ValueError, TypeError) as exc:
+                raise ValueError(f"{entry['source']}: {entry['name']}: {exc}") from exc
+
+
+def resolve_summon_references(sections):
+    """Validate local and shared references after monster overrides have resolved."""
+    monsters, current_ids = {}, {}
     for entry in sections["monsters"]["entries"]:
-        aliases = {entry["name"]}
-        if entry.get("monster_target"):
-            aliases.add(entry["monster_target"]["name"])
-        for alias in aliases:
-            if alias in monsters:
-                raise ValueError(f"ambiguous monster name {alias!r}")
-            monsters[alias] = entry
-    seen = set()
-    for record in sequence(document["summon_links"], "summon_links"):
-        record = mapping(record, "summon link")
-        if record.keys() - {"spell", "group", "summons", "source_ref"}:
-            raise ValueError("unknown summon link fields")
-        identity = (record.get("group", ""), name_text(record.get("spell"), "spell"))
-        if identity not in spells:
-            raise ValueError(f"Unknown spell {identity!r}")
+        names = {entry["name"].casefold()}
+        original = entry.get("monster_target", {}).get("name")
+        naming = entry["details"].get("source_naming", {})
+        names.update(name.casefold() for name in [original, naming.get("original_name"), *naming.get("previous_names", [])] if name)
+        for name in names:
+            monsters.setdefault(name, []).append(entry)
+        for token in {entry_id("monsters", entry), entry["details"].get("id")} - {None}:
+            current_ids.setdefault(token, []).append(entry)
+
+    def resolve(monster, matches, seen, location=""):
+        if not matches:
+            raise ValueError(f"{location}Unknown monster {monster!r}")
+        if len(matches) != 1:
+            raise ValueError(f"{location}ambiguous monster {monster!r}; use a unique current monster ID")
+        target = matches[0]
+        identity = entry_id("monsters", target)
         if identity in seen:
-            raise ValueError(f"duplicate summon link for {identity!r}")
+            raise ValueError(f"{location}duplicate monster {target['name']!r}")
         seen.add(identity)
-        summons = sequence(record.get("summons"), "summons")
-        if not summons:
-            raise ValueError("summons must not be empty")
-        linked = set()
-        resolved_summons = []
-        for summon in summons:
-            summon = mapping(summon, "summon")
-            if summon.keys() - {"monster", "label", "notes"}:
-                raise ValueError("unknown summon fields")
-            monster = name_text(summon.get("monster"), "monster")
-            if monster not in monsters:
-                raise ValueError(f"Unknown monster {monster!r}")
-            resolved = monsters[monster]["name"]
-            if resolved in linked:
-                raise ValueError(f"duplicate monster {resolved!r}")
-            linked.add(resolved)
-            resolved_summons.append(dict(summon, monster=resolved))
-        details = mapping(spells[identity]["details"], "spell details")
-        if "summons" in details:
-            raise ValueError(f"spell {identity!r} already defines summons")
-        details["summons"] = resolved_summons
-        if record.get("source_ref"):
-            details["summon_source"] = name_text(record["source_ref"], "source_ref")
+        return target
+
+    for section in sections.values():
+        for entry in section["entries"]:
+            details = entry["details"]
+            has_links = section["key"] in {"spells", "geomancy-review"} and isinstance(details, dict) and "summon_links" in details
+            if not isinstance(details, dict) or ("summons" not in details and not has_links):
+                continue
+            try:
+                seen = set()
+                summons = sequence(details.get("summons", []), "summons")
+                for reference in summons:
+                    monster = name_text(reference.get("monster"), "monster")
+                    reference["monster"] = resolve(monster, monsters.get(monster.casefold(), []), seen)["name"]
+                if has_links:
+                    links = sequence(details.pop("summon_links"), "summon_links")
+                    for index, link in enumerate(links, 1):
+                        location = f"summon_links[{index}]"
+                        reference = {"monster": link} if isinstance(link, str) else mapping(link, location).copy()
+                        unknown = reference.keys() - {"monster", "label", "notes"}
+                        if unknown:
+                            raise ValueError(f"{location}: unknown summon link fields: {', '.join(sorted(unknown))}")
+                        monster = name_text(reference.get("monster"), location + ".monster")
+                        for field in ("label", "notes"):
+                            if field in reference:
+                                name_text(reference[field], location + "." + field)
+                        candidates = [*current_ids.get(monster, []), *monsters.get(monster.casefold(), [])]
+                        matches = list({id(candidate): candidate for candidate in candidates}.values())
+                        target = resolve(monster, matches, seen, location + ": ")
+                        summons.append({**reference, "monster": target["name"], "entryId": entry_id("monsters", target)})
+                    details["summons"] = summons
+            except (KeyError, ValueError, TypeError) as exc:
+                raise ValueError(f"{entry['source']}: {entry['name']}: {exc}") from exc
 
 
 def compile_data(data_dir: Path) -> list[dict]:
+    from rules_configuration import CompiledCatalog, decorate_definitions, load_configuration, using
+    from rule_identities import References, using_references
+    path = data_dir / 'rules-config.yaml'
+    selected = load_configuration(path if path.is_file() else None)
+    references = References()
+    with using(selected), using_references(references):
+        result = CompiledCatalog(_compile_data(data_dir), selected)
+        result.references = references
+        decorate_definitions(result, selected)
+        return result
+
+
+def _compile_data(data_dir: Path) -> list[dict]:
     """Build entries in source order, reporting the filename on any invalid record."""
+    from character_prerequisites import validate_requirements
+    from rules_configuration import tradition_ids
+    from source_local_annotations import normalize as normalize_local_annotations
+
     sections = {key: {"key": key, "title": title, "entries": []} for key, title in SECTIONS.items()}
     seen = set()
-    summon_document = None
-    has_summon_document = False
+    spell_ids = set()
     monster_overrides = []
-    monster_theme_document = None
-    has_monster_themes = False
-    geomancy_snapshots = []
-    geomancy_decisions = None
     files = sorted(path for path in data_dir.rglob("*")
                    if path.is_file() and path.suffix.lower() in (".yml", ".yaml"))
     if not files:
@@ -263,52 +292,77 @@ def compile_data(data_dir: Path) -> list[dict]:
         path = file.relative_to(data_dir).as_posix()
         try:
             data = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
-            if path.startswith(SNAPSHOT_DIRECTORY):
-                geomancy_snapshots.append((path, data))
-                continue
-            if path == DECISIONS_PATH:
-                if data is None:
-                    raise ValueError("review decisions document must not be empty")
-                geomancy_decisions = data
-                continue
-            if path == "summon-links.yaml":
-                summon_document = data
-                has_summon_document = True
-                continue
-            if path == "monster-themes.yaml":
-                monster_theme_document = data
-                has_monster_themes = True
-                continue
-            for section, group, name, details in source_records(path, data):
-                if section not in sections:
-                    raise ValueError(f"unknown section {section!r}")
-                name = name_text(name, "entry name")
-                if not isinstance(group, str):
-                    raise ValueError(f"group for {name!r} must be text")
-                group = group.strip()
-                identity = (section, group.casefold(), name.casefold())
-                if identity in seen:
-                    raise ValueError(f"duplicate entry {name!r} in {section!r}, group {group!r}")
-                seen.add(identity)
-                sections[section]["entries"].append(
-                    {"name": name, "group": group, "details": details, "source": path}
-                )
-            if isinstance(data, dict) and data.get("section") == "monsters" and "monster_overrides" in data:
-                monster_overrides.append((path, data["monster_overrides"]))
+            if path == 'rules-config.yaml':
+                continue  # Validated before any source/declaration compilation.
+            for document in collection_documents(data):
+                for section, group, name, details in source_records(document):
+                    name = name_text(name, "entry name")
+                    if not isinstance(group, str):
+                        raise ValueError(f"group for {name!r} must be text")
+                    entry = {"name": name, "group": group.strip(), "details": details, "source": path}
+                    if section == 'magic-items' and 'rarity' in document:
+                        from magic_item_source import prepare
+                        prepare(entry, document)
+                    if section in {"spells", "geomancy-review"} and isinstance(details, dict) and "summons" in details:
+                        raise ValueError(f"{name}.summons: use summon_links to reference creatures in data/monsters")
+                    if section == "spells":
+                        normalize_spell(entry)
+                    if section == 'feats':
+                        from feat_source import normalize as normalize_feat
+                        normalize_feat(entry)
+                    if section == 'backgrounds':
+                        from background_source import normalize as normalize_background
+                        normalize_background(entry)
+                    group = entry["group"]
+                    identity = (section, group.casefold(), name.casefold())
+                    if identity in seen:
+                        raise ValueError(f"duplicate entry {name!r} in {section!r}, group {group!r}")
+                    seen.add(identity)
+                    if section == "spells" and isinstance(details, dict) and "id" in details:
+                        spell_id = entry_id(section, entry)
+                        if spell_id in spell_ids:
+                            raise ValueError(f"{name}.id: duplicate spell ID {details['id']!r}")
+                        spell_ids.add(spell_id)
+                    normalize_local_annotations(section, entry)
+                    if section == "monsters":
+                        mapping(details, f"{name} monster details")
+                        from monster_provenance import prepare as prepare_monster
+                        prepare_monster(entry)
+                    if section == "feats" and isinstance(details, dict):
+                        if 'requirements' in details:
+                            validate_requirements(details['requirements'], tradition_ids(), f'{name}.requirements')
+                    sections[section]["entries"].append(entry)
+            for document in collection_documents(data):
+                if document["section"] == "monsters" and "monster_overrides" in document:
+                    monster_overrides.append((path, document["monster_overrides"]))
         except (KeyError, ValueError, TypeError, yaml.YAMLError) as exc:
             raise ValueError(f"{path}: {exc}") from exc
+    from magic_item_source import complete as complete_magic_items
+    complete_magic_items(sections, data_dir)
+    from monster_provenance import complete as complete_monsters
+    complete_monsters(sections, data_dir)
+    extract_embedded_summons(sections)
     apply_monster_overrides(monster_overrides, sections)
-    if has_monster_themes:
-        try:
-            apply_monster_themes(monster_theme_document, sections)
-        except (KeyError, ValueError, TypeError) as exc:
-            raise ValueError(f"monster-themes.yaml: {exc}") from exc
+    validate_monster_themes(sections)
     sections["classes"]["entries"].sort(key=lambda entry: entry["group"] != "Base class")
-    if has_summon_document:
-        try:
-            apply_summon_links(summon_document, sections)
-        except (KeyError, ValueError, TypeError) as exc:
-            raise ValueError(f"summon-links.yaml: {exc}") from exc
-    apply_geomancy_review(geomancy_snapshots, geomancy_decisions, sections)
+    apply_geomancy_review([], None, sections)
+    from hex_review import apply_hex_review
+    apply_hex_review(sections)
     apply_monster_reference_names(sections)
+    resolve_summon_references(sections)
+    from rule_identities import current_references
+    current_references().attach(sections)
+    from related_content import attach as attach_related_entries
+    attach_related_entries(sections)
+    from class_list_layouts import attach as attach_class_layouts
+    attach_class_layouts(sections)
+    from character_automation import attach
+    attach(sections)
+    from class_mechanics import attach as attach_class_profiles
+    attach_class_profiles(sections)
+    resolve_review_builders(sections)
+    from source_local_annotations import resolve as resolve_local_annotations
+    resolve_local_annotations(list(sections.values()))
+    from class_reading import attach as attach_reading_views
+    attach_reading_views(sections)
     return list(sections.values())

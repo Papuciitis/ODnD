@@ -1,5 +1,7 @@
 # Workbook source review
 
+This records the original workbook review. All current creatures, including spell summons, live in canonical family files under `data/monsters/`; spells use `summon_links`. Later source-backed completions are recorded on the creature itself. The import command below stages editorial files outside the published catalog.
+
 The original Git rules remain the baseline. This import adds a creature reference
 collection and links existing spells to related workbook creatures. It does not
 replace background or spell mechanics, change cantrips, or make workbook variants
@@ -78,16 +80,17 @@ These gaps are not filled by inference.
 
 ## Creature collection and summon links
 
-`data/monsters.yaml` preserves all 20 source blocks as **Workbook reference
-creatures**. The importer preserves nonempty fields as text, retains ability
+All 20 source blocks remain available as **Workbook reference creatures**, either
+in their canonical family files under `data/monsters/`; spells use `summon_links`. The importer
+preserves nonempty fields as text, retains ability
 expressions such as `12 + 1d6` and `14(+4)`, and separates actions only at explicit
 source delimiters. It does not calculate derived statistics, expand immunity
 shorthand, or invent absent fields. Each entry has its exact source range and a
-note that existing spell rules and embedded statistics take priority.
+note that printed spell profiles and spell-specific modifications take priority over differing converted reference defaults.
 
 The workbook's spells!M column contains 15 spell references with 19 edges to 17
-distinct creatures. All source creature names resolve. The sidecar
-`data/summon-links.yaml` adds **11 verified existing-spell links with 15 edges**:
+distinct creatures. All source creature names resolve. The original import added
+**11 verified existing-spell links with 15 edges**, now authored in those spells:
 
 | Existing spell | Workbook spell reference | Creature rows |
 | --- | --- | --- |
@@ -115,7 +118,8 @@ unmapped: Animate zombie (M58), Behold, the eidolon (M225), Raise occult skeleto
 are invented. Their related creatures remain available in the monster collection.
 Manaworm, corridor crawler, and False wisp have no spells!M references in the source.
 
-Known creature issues are preserved and identified:
+The original review identified these creature issues. Subsequent source-backed
+completions retain the original evidence in `source_completion`:
 
 - creatures!C2, C3, and C20 store date serials 46113, 46054, and 46054 with `d/m`
   formatting. Their displayed CR values are retained as text **1/4, 1/2, 1/2**, with
@@ -137,7 +141,10 @@ python scripts/import_monsters.py 'path/to/dnd spreadsheet.xlsx'
 python scripts/import_monsters.py 'path/to/dnd spreadsheet.xlsx' --check
 ```
 
-The default outputs are only `data/monsters.yaml` and `data/summon-links.yaml`.
+The default outputs are `monster-import/workbook/monsters.yaml` and
+`monster-import/workbook/summon-references.json`. They are staging files for review,
+not live compendium sources. After review, place each creature in its canonical
+monster-family file and add `summon_links` in the spell; no separate link table is required.
 `--output-dir PATH` selects another output directory. `--catalog-dir PATH` selects
 the existing YAML catalog used to resolve spell names; it defaults to this
 repository's `data` directory independently of the output directory. `--check`

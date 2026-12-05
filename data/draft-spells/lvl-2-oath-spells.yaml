@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Bestow greatness
-  group: Oath spells
+  id: oath_bestow_greatness
+  group: oath
   lvl: '2'
-  types: abjuration, concentration
+  types: [abjuration, concentration]
   casting: action
   components: verbal, somatic
   duration: 1 hour
@@ -14,12 +15,13 @@ entries:
 
     * Your attacks deal an additional 1d6 radiant damage.
     * Your block checks gain a +1d6 bonus.
-    * Gain a +10 bonus to movement speed.
+    * Gain a +5 bonus to movement speed.
     * You can spend up to 1 rest die as a free action to gain an extra attack.
 - name: Cloak of light
-  group: Oath spells
+  id: oath_cloak_of_light
+  group: oath
   lvl: '2'
-  types: abjuration
+  types: [abjuration]
   casting: action
   components: verbal, somatic
   duration: 1 hour
@@ -27,11 +29,14 @@ entries:
   effect: |-
     As an action, enchant a cloak, causing it to emanate light in a 30 ft radius, and granting a +1 bonus to AC to the wielder. The wielder of the cloak bestows disadvantage on melee attacks of opportunity made against the wielder.
 
-    Upcast: When cast using a 3rd level spell slot, if the caster is the wearer of the cloak, they can leap up to 60 feet by spending a rest die as an action.
+  higher_levels: When cast using a 3rd level spell slot, if the caster is the wearer of the cloak, they can leap up to 60 feet by spending a rest die as an action.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Cloak of mist
-  group: Oath spells
+  id: oath_cloak_of_mist
+  group: oath
   lvl: '2'
-  types: abjuration, transmutation
+  types: [abjuration, transmutation]
   casting: action
   components: verbal, somatic
   duration: 10 minutes
@@ -43,9 +48,10 @@ entries:
 
     Upcast: Per spell slot level used above 2nd level, increase all damage DR by 1, and fire dr by 1 dice size category.
 - name: Holy smite
-  group: Oath spells
+  id: oath_holy_smite
+  group: oath
   lvl: '2'
-  types: evocation
+  types: [evocation]
   casting: bonus action
   components: verbal
   duration: combat
@@ -54,9 +60,10 @@ entries:
     radiant damage. Damage is doubled vs undead.
   higher_levels: For every level above 2nd, deal an additional 1d8 radiant damage.
 - name: Lesser restoration
-  group: Oath spells
+  id: oath_lesser_restoration
+  group: oath
   lvl: '2'
-  types: abjuration
+  types: [abjuration]
   casting: action
   components: verbal, somatic
   duration: combat
@@ -65,9 +72,10 @@ entries:
     that has befallen them, even if not allowed another save during rest. A creature cannot be the target
     of this spell more times than your casting bonus - 2 (min 1) per year.
 - name: Preach death
-  group: Oath spells
+  id: oath_preach_death
+  group: oath
   lvl: '2'
-  types: necromancy
+  types: [necromancy]
   casting: action
   components: verbal
   duration: combat
@@ -76,9 +84,10 @@ entries:
     take 3d8 psychic damage, and you can repeat the effect again on another creature within range so long
     as you do not move.
 - name: Restore fatigue
-  group: Oath spells
+  id: oath_restore_fatigue
+  group: oath
   lvl: '2'
-  types: evocation
+  types: [evocation]
   casting: action
   components: verbal, somatic
   duration: combat
@@ -87,19 +96,21 @@ entries:
     zero.
   higher_levels: at 3rd level, restore 2d4 fatigue. At 4th, restore 3d4.
 - name: Shield of dawn
-  group: Oath spells
+  id: oath_shield_of_dawn
+  group: oath
   lvl: '2'
-  types: abjuration
+  types: [abjuration]
   casting: action
   components: verbal, somatic
   duration: combat
   range: touch
   effect: As an action, bless a shield, granting it a temporary +1 bonus for 1 day, and allowing the wielder
-    to spend 1 block to negate a ray or cone attack as a free action.
+    to spend 1 block to negate a ray or cone attack as a reaction while wielding it. 
 - name: Stand steadfast
-  group: Oath spells
+  id: oath_stand_steadfast
+  group: oath
   lvl: '2'
-  types: necromancy, abjuration, concentration
+  types: [necromancy, abjuration, concentration]
   casting: action
   components: verbal, somatic
   duration: instant
@@ -107,9 +118,10 @@ entries:
   effect: As an action, heal yourself for 3d8 + casting bonus health, restore 1 block, and restore 1 fatigue
     to yourself.
 - name: Thunder god's wrath
-  group: Oath spells
+  id: oath_thunder_god_s_wrath
+  group: oath
   lvl: '2'
-  types: abjuration, concentration
+  types: [abjuration, concentration]
   casting: Full-round action
   components: verbal, somatic
   duration: combat
@@ -119,9 +131,10 @@ entries:
     The target must make a dexterity save, taking 4d8 + casting modifier damage on a failure, and half
     on a success.
 - name: Toll the bell
-  group: Oath spells
+  id: oath_toll_the_bell
+  group: oath
   lvl: '2'
-  types: enchantment, abjuration, concentration
+  types: [enchantment, abjuration, concentration]
   casting: action + bonus action
   components: verbal, somatic, material (bell or gong that must be rung as part of the spell)
   duration: combat
@@ -136,9 +149,10 @@ entries:
 
     You can toll the bell again as an action, but doing so requires a concentration check.
 - name: Bellow flame
-  group: Oath spells
+  id: oath_bellow_flame
+  group: oath
   lvl: '2'
-  types: oath 2, evocation
+  types: [evocation]
   casting: action + bonus action
   components: verbal, somatic, material (source of fire within 5 feet, such as a held torch or candle,
     or a bonfire)
@@ -149,3 +163,62 @@ entries:
     Extra: You can also spend a bonus action before casting this to take a deep breath. If you do so, make a constitution check. For every 4 points above 10, increase the damage by 1d4.
 
     Scaling: The range is increased by 5 feet for every 3 points of constitution above 10. And the damage is increased by 1d4 for every 2 points of constitution above 10.
+
+- name: Stillness
+  id: oath_stillness
+  group: oath
+  lvl: '2'
+  types: [enchantment]
+  casting: action
+  components: verbal, somatic
+  range: 20ft
+  duration: 1 minute
+  effect: |-
+    As an action, speak stillness into a creature, allowing it to make a charisma save to try and negate the effect if it is unwilling.
+    If the creature is willing or fails the save, all fear, rage, and madness effects affecting it are suppressed for the duration of the spell.
+    
+    While under the effects of this spell, a creature cannot raise its voice to a yell and has its critical strike range reduced by 1.
+    Also while under the effects of Stillness, a creature gains advantage on saves vs fear and madness effects.
+  higher_levels: per spell slot above 1st, you may target an additional creature.
+
+- name: Battle prayer
+  id: oath_war_prayer
+  group: oath
+  lvl: '2'
+  types: [enchantment]
+  casting: action
+  components: verbal, somatic
+  range: 30ft
+  duration: 1 minute
+  effect: |-
+    As an action, do one of the following effects:
+    * Dire calling - In combat, grant a creature a +1d10 bonus to initiative. If this causes the targets turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.
+    * Foretell victory - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.
+    * Promise death - Force enemies in a cone to make a charisma save, becoming exposed ( An exposed enemy grants the next attack against it advantage. This also ends the condition.) 
+
+- name: Lesser curse
+  id: oath_lesser_curse
+  group: oath
+  lvl: '2'
+  types: [necromancy, enchantment]
+  casting: action
+  components: verbal, somatic
+  range: 20ft
+  duration: 1 week
+  effect: |-
+    As an action, curse a creature within range, forcing them to make a wisdom save. On a failure, you may apply one of the following conditions to the target:
+    * -2 to an ability score of the casters choice. Multiple lesser curses reduce an ability further than -2.
+    * disadvantage on a skill of the casters choice.
+    * -1 penalty to AC and saves.
+    * lose ability to speak a language of the casters choice.
+
+    If the creature critically fails the save, the duration becomes permanent.
+
+# - name: 
+#   id:
+#   group:
+#   types:
+#   casting:
+#   components:
+#   range:
+#   effect:

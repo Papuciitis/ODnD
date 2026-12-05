@@ -1,39 +1,14 @@
 # Character feat and progression support
 
-Reviewed all 156 current feats against the compiled Git rules. This is the implementation audit for the character creator; full rules remain in the compendium. Conditional controls appear after their parent choice, so the table lists the initial controls.
+The full tabletop rules remain authoritative. All current feats live in one alphabetical `data/feats.yaml`, with bonuses, choices and repeat rules directly beside their descriptions; see [feat authoring](feat-yaml.md). Classes and ancestries keep their own local declarations.
 
-## Applied changes
+Straightforward bonuses and ordinary known-list choices can use the sheet's existing calculations. More upgrades, Deep past, New tricks and Meta-break targets use optional player records. Players apply their printed restrictions and resolve the selected benefit during play, or record it outside the client. A simple accompanying ability bonus still applies automatically.
 
-The builder stores choices per feat grant, applies supported ability/skill/proficiency, HP, rest-dice, save-slot, initiative, speed and casting-capacity changes, and expands the supported class-choice lists. Repeatable feats retain separate decisions and later-tier requirements. Removing a grant deactivates its effects without deleting its stored choices.
+Ordinary fixed grants such as Extra fighting skills and class milestone picks still extend their specified lists. Occult gnosis and Madness magick use normal source choices. Fresh feat creation uses the compiled current definitions; it has no separate old-sheet benefit backend.
 
-Extra spell-list upgrades share the same pool as level-granted upgrades and obey each option's repeat limit. Explicit permanent class/feature upgrades can target known cantrips or hexes; temporary, ritual, equipment-bound and custom-effect changes remain conditional source rules.
+Power source supplies its printed +2 maximum rest dice; Small infiltrator adds its printed +3 Stealth alongside Dexterity +1; Child of Og adds +2 Intimidation and Block checks. Wildspeech applies its proficiency/expertise/Wisdom tier using training acquired before that feat, so it cannot promote its own tier. The documented remnant/Relic prerequisite question remains for the author; these bonuses do not create an ancestry alias.
 
-Named feat/ancestry spells remain separate from the class learning allowance and retain their casting ability. Automatic casting is limited to a supported, explicit resource path; the other action is labelled to resolve the granting rule's costs and limits. Random HP/fatigue costs, once-per-rest limits, special transformations, summoned creatures, per-round changes, potion effects, and combat triggers still need the player to resolve their rule text. The app does not simulate every feat's active power. Existing manual AP, Ki, battle-dice and similar counters remain manual.
-
-Mana-refusal records the actual sacrificed spells and the historical cantrip-upgrade count; level-ups do not enlarge that sacrifice's allowance. The selected spells are retained for provenance and cannot be cast. Meta-break decisions are attached to their chosen target; chance and duration rolls follow the printed rule rather than being applied globally.
-
-## Level progression
-
-The source metadata separates automatic cantrip improvements from selectable upgrades and records their individual level schedules. Level-down deactivates later choices; restoring the level restores valid saved picks. Learned hexes receive upgrade choices only from an explicit granting rule. Class slots, known-spell/cantrip counts, HP, proficiency, supported recurring feature grants, ancestry milestones, selected rest-dice and Metamagic-capacity improvements continue to follow their own sources. Explicit level-dependent clauses are also available on Review.
-
-Spell level and character level are distinct. Call order's explicit spell-level improvements follow the casting selector. Other spell dice, areas, durations and upcast effects remain governed by the full spell rules.
-
-## Permanent upgrade lists
-
-Upgrade eligibility comes from the owned list, not the set of unused options. Selecting an upgrade cannot revoke the bonus slot which selected it. Feat and class grants work between the list's normal level milestones; all picks use the same prerequisite and repeat checks.
-
-| Source | Selection behavior |
-| --- | --- |
-| Bard inspiration | Starting and improvement-level picks, Truly Inspiring, Poet and Aspirant grants share one list. Die-size picks honor the current d12 ceiling. |
-| Bard traits | Follow-ups record expertise, mixed proficiencies, a chosen attribute, weapon training and granted cantrips. Deep past extends an owned eligible list; it cannot create an unowned class. Source-defined feat grants keep their own prerequisites. |
-| Fool | Minor traits belong to their selected top-level ability and require no other top-level ability. Parody learns its cantrip, records its casting ability and opens six special modifications. Its normal extra upgrade uses the spell's pool. |
-| Bounty hunter Experience | Three picks permit repetition. Each copy retains its own skill, language, tool, weapon, armor progression or spell choices, even when an earlier copy is removed. |
-| Stormblade / Scholar | Greater invocations and school secrets are gated by known invocations and the selected school. Category headings do not cost upgrade picks. |
-| Warmage / Ascendant / Ascended sorcerer | The printed automatic improvements follow each original owned ability. They are displayed as current upgrades, not independent ability purchases. |
-| Ascended sorcerer Cantrip mastery | Select an owned arcane cantrip, receive two ordinary upgrades and choose two special modifications. The repeatable additional-upgrade modification grants additional picks in the same canonical spell pool. |
-| Other reviewed permanent grants | Brewer, Experimenter, Warlord, Wildshaper, Knight, Outrider, Seeker, Assassin, Brigand and Monster slayer grants extend their source lists. Explicit later milestones remain conditional on owning the granting trait. |
-
-Finite repeat limits are recognized for both spell and class lists. Permission to repeat an action is not permission to select its upgrade repeatedly. Repeated selections remain visible on the sheet; numerical effects with conditional targets, created items, transformations or custom spell behavior still follow the printed rule. A lowered capacity deactivates excess saved selections without deleting them.
+During pre-version-1 development, old saved references and choice layouts are not compatibility requirements. This table describes available controls, not a promise that every active power, duration, conditional benefit or interpretation is simulated.
 
 ## Feat audit
 
@@ -46,7 +21,7 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Eviscerate | No permanent follow-up choice |
 | Exert + | No permanent follow-up choice |
 | Expanded metamagic | Additional metamagic effects (use the base Sorcerer list) |
-| Expanded alchemy | No permanent follow-up choice |
+| Expanded alchemy | Additional alchemical tool or archetype upgrade; Additional alchemical method |
 | Extra battle dice | No permanent follow-up choice |
 | Extra combat art | Ability score +1 |
 | Extra fighting skills | Ability score +1 |
@@ -58,7 +33,7 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Extreme training | Ability score +1; Lose a skill proficiency; Skill to improve to expertise; Tool expertise (optional) |
 | Flurry of blows | No permanent follow-up choice |
 | Fool's luck | No permanent follow-up choice |
-| Great warrior | Affected ability or spell |
+| Great warrior | Affected ability or spell; confirm its damage and rest cost or limited uses |
 | Greater summoning | No permanent follow-up choice |
 | Hermeticism | No permanent follow-up choice |
 | Hex casting | Hex grant |
@@ -67,28 +42,28 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Inspirational | No permanent follow-up choice |
 | Invoke dark powers | Granted cantrip |
 | Lunge | Ability score +1 |
-| Meta-break: Longer | Ability score +1; Affected ability or spell |
-| Meta-break: More uses | Ability score +1; Affected ability or spell |
-| Meta-break: Greater chance | Ability score +1; Affected ability or spell; Chance improvement |
+| Meta-break: Longer | Ability score +1; optional affected source/duration record |
+| Meta-break: More uses | Ability score +1; optional affected source/use record |
+| Meta-break: Greater chance | Ability score +1; optional affected source record; Chance improvement |
 | More oath spells known | Table ruling: number of extra spells |
 | More occult spells known | Table ruling: number of extra spells; Casting ability |
 | More mystic spells known | Table ruling: number of extra spells; Casting ability |
 | Oathbound | Ability score +1; Cleric oath (blessing only) |
 | Oaths of might | No permanent follow-up choice |
-| Occult gnosis | No permanent follow-up choice |
+| Occult gnosis | Choose two benefits |
 | Occultist knowledge | Additional benefit |
 | Offering | No permanent follow-up choice |
-| Offensive magic | Ability score +1; Spell or cantrip; Improve |
+| Offensive magic | Ability score +1; Spell or cantrip; Improve; confirm the selected spell's attack, save or both |
 | Quick throw | No permanent follow-up choice |
 | Scavenger | No permanent follow-up choice |
 | Second wind + | Ability score +1 |
 | Seize the day | Ability score +1 |
 | Slap sense into people | No permanent follow-up choice |
-| Stable magic | Spell or cantrip |
+| Stable magic | Spell or cantrip; confirm its duration/concentration condition |
 | Templar's might | No permanent follow-up choice |
 | Trigger happy | No permanent follow-up choice |
 | Toxomancy | Spell or cantrip |
-| Violent magic | Spell or cantrip; Remove component |
+| Violent magic | Spell or cantrip; confirm it deals damage; Remove component |
 | Wand training | Ability score +1 |
 | Weapon technique | Named maneuvers |
 | Witching hour | No permanent follow-up choice |
@@ -114,7 +89,7 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Fae luck | No permanent follow-up choice |
 | Firbolg spiritsong | Spiritsong grant; Casting skill |
 | Flight feathers | No permanent follow-up choice |
-| Infernal magic | Cantrip to upgrade; Occult spell, level 1; Occult spell, level 2; Occult spell, level 3 |
+| Infernal magic | Occult spell, level 1; Occult spell, level 2; Occult spell, level 3; extra upgrade belongs to Tiefling |
 | Forbidden magic | Occult spell |
 | Great determination | Ability score +1 |
 | Grit | No permanent follow-up choice |
@@ -131,13 +106,13 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Improved cleave | No permanent follow-up choice |
 | Iron will | No permanent follow-up choice |
 | Lifeforce | No permanent follow-up choice |
-| Madness magick | No permanent follow-up choice |
+| Madness magick | Recorded learning sacrifice (optional) |
 | Farsight | No permanent follow-up choice |
 | Cave explorer | No permanent follow-up choice |
 | Mana-refusal | Permanently sacrificed cantrip; Upgrades the cantrip had when sacrificed; Mana-refusal upgrades |
 | Mastered maneuver | Named maneuver |
 | Moon-blood | No permanent follow-up choice |
-| More upgrades | Two different upgrade lists |
+| More upgrades | Two optional source/upgrade records |
 | Mind palace | No permanent follow-up choice |
 | Mixed elemental descendant | Ability score +1; Additional Ginasi lineage; Proficiency type |
 | Mutant kobold | Choose an upgrade |
@@ -196,9 +171,14 @@ Finite repeat limits are recognized for both spell and class lists. Permission t
 | Shielded mind | No permanent follow-up choice |
 | Moment of glory | No permanent follow-up choice |
 
-- Cryptic cyphers is an explicit exception to normal cantrip leveling. The feature records insights, unlocks its occult cantrip at three, grants one upgrade per three additional insights and caps that pool at five. It does not receive character-level choices or automatic level improvements. Manually added legacy spells have no provenance; choose the cantrip under this feature to bind that record to the insight progression.
+- Cryptic cyphers uses player records for insights, its occult cantrip and chosen upgrades. Its printed rule teaches the cantrip at three insights and permits one upgrade per three further insights, up to five. The client does not create or level a spell row for this record; the player applies that exceptional progression.
 
 
 ## Occultist Mark & Reward
 
-Both the level-one pair and optional later pairs must be complete before their mechanical effects activate. The resistance reward asks for two types; the damage reward records its permanent type; expertise offers already proficient skills; and the feat reward opens the eligible feat picker with ability-increasing feats excluded. Spell-attack penalties are reflected in casting. Subject-to-GM skill marks record their affected classification. The healing mark keeps its source text pending clarification of who receives or performs the reduced healing.
+Both the level-one pair and optional later pairs must be complete before their mechanical effects activate. The resistance reward asks for two types; expertise offers already proficient skills; and the feat reward opens the eligible feat picker with ability-increasing feats excluded. Spell-attack penalties are reflected in casting. The damage reward records its permanent type, with the printed extra 1d4 applied at the table. Subject-to-GM skill marks record the affected checks and their printed penalty is applied manually. The healing mark keeps its source text pending clarification of who receives or performs the reduced healing.
+
+
+## Multiclass ownership
+
+Features and archetypes use their owning class's level, including recurring upgrade counts, repeat limits, Sorcerer Arcane intuition, rest-dice bonuses and equipment-dependent level improvements. Feat prerequisites use the class levels and training already acquired at that character level. Ancestry and ordinary cantrip milestones use total character level. [Multiclass build details](character-multiclass.md) describe spell sources, reduced training and rest-dice pools.

@@ -27,7 +27,14 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are now supported. The source compendium includes main through 51c9f2d.
+movement are supported. The source compendium includes main through `c738d2b`
+(5 December 2026), including the current class and feat declarations, multiclass
+casting, monster families, spell upgrades and ODnD launchers.
+
+The tabletop loads the same generated rules configuration and ordered, versioned
+character helpers as the full sheet. Linked-sheet conditions use the current
+contextual roll flow, and resting refreshes casting resources after removing
+Fatigue. Character and monster sources retain their normal browser storage.
 
 Dynamic lighting, wall tracing, full combat adjudication, a fully synchronized
 multi-device character library, and public hosting at scale are later work. Manual fog conceals the
@@ -70,14 +77,14 @@ Run the existing Python and JavaScript checks to detect regressions in the site.
 
 ## Open the local prototype
 
-Double-click `Open-Vara-Tabletop.cmd` **inside this prototype checkout**. The
+Double-click `Open-ODnD-Tabletop.cmd` **inside this prototype checkout**. The
 launcher builds the site, starts the preview in the background, and opens
 `http://127.0.0.1:8787/tabletop/`. It does not publish anything.
 
 The launcher also locates the installed prototype under
 `Documents/Vara-DnD/.task-tools/tabletop-prototype` when copied to Downloads.
-For a custom checkout location, set `VARA_TABLETOP_PROJECT` to its folder.
-`Open-Vara-Tabletop.cmd --locate` prints the resolved startup script without
+For a custom checkout location, set `ODND_TABLETOP_PROJECT` to its folder.
+`Open-ODnD-Tabletop.cmd --locate` prints the resolved startup script without
 starting a server. Startup failures keep the window open and preserve the exit code.
 
 Use a regular browser window as the DM and a private/incognito window as a player.

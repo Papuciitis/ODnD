@@ -2,53 +2,205 @@
 section: races
 entries:
   - name: Shadowling
+    rules: Also called fetchlings, Shadowlings descend from elves, orcs, humans, or Ginasi who survived
+      a supernatural threat at birth. Ashen hair, gray skin, and pointed ears mark many of them. Some bear
+      a rune-shaped mark or see a color others cannot. They are rare, and no Shadowling settlement is known.
     group: ''
     types:
       - humanoid
     size: Medium
     speed: 30 feet
     attribute_bonuses: +2 to Dexterity, Constitution, Intelligence, or Wisdom
-    description: Also called fetchlings, Shadowlings descend from elves, orcs, humans, or Ginasi who survived
-      a supernatural threat at birth. Ashen hair, gray skin, and pointed ears mark many of them. Some bear
-      a rune-shaped mark or see a color others cannot. They are rare, and no Shadowling settlement is known.
     proficiencies:
       - Two skills of your choice.
     traits:
       - name: Shadowling mark
-        description: Reduce your maximum HP by 2.
+        rules: Reduce your maximum HP by 2.
+        bonuses:
+          hpFlat: -2
       - name: Uncursed
-        description: Gain +1 on saves against curses and against necromancy and transmutation spells.
+        rules: Gain +1 on saves against curses and against necromancy and transmutation spells.
       - name: Shadowling origin
-        description: Choose one origin.
+        rules: Choose one origin.
         minitrait_list:
-          Curse-born: Lose one death save slot. Increase your maximum rest dice by 2 and gain +1 to Arcana
-            checks.
-          Frozen heart: Gain cold resistance and +1 AC. Take a −1 penalty to Persuasion and Insight checks.
-          Hex experiment survivor: Increase maximum rest dice by 1. Learn one hex that costs one rest die to
-            cast.
-          Lycanthropy rejection: Gain advantage on saves against consumables and on scent-based checks. Add
-            +3 to checks to track or pursue a target. Take −1 on mental checks during a full moon or an equivalent
-            event agreed with the GM.
-          Mana contamination: Increase maximum rest dice by 1. Gain +1 on saves against arcane spells and −1
-            on saves against disease.
-          Necrotic contamination: Gain resistance to necrotic and poison damage. Reduce healing received by
-            1 and increase necrotic damage dealt by 1.
-          Occult birth: Learn an occult or mystic cantrip, using Constitution to cast it. Learn one additional
-            language.
-          Polymorphic shock: Increase one physical ability score by 1 at level 1 and whenever you gain a feat
-            or ability score increase. You must attempt saving throws against beneficial transmutation spells
-            too.
-          Rescued by alchemy: Gain poison and acid resistance and lose 1 maximum HP. Extend potion effects
-            on yourself by 2 of the effect’s original time unit (turns, minutes, or hours).
-          Saved by order: Learn an oath cantrip. Cast it with Wisdom and upgrade its casting modifier by 1.
-            The order’s amulet permanently occupies your amulet slot. Attempts to steal it have disadvantage.
-          Severed fate: Double the Uncursed bonus and apply it to saves against divination and detection spells
-            as well.
-          Shadowling descendant: Gain one feat, one language proficiency, and one tool proficiency of your
-            choice.
-          Soulblight survivor: Increase the Uncursed bonus by 1. Gain psychic resistance and take 1 more radiant
-            damage when damaged by it.
-          Vampirism rejection: Gain darkvision to 60 feet, advantage on hearing-based checks, and +2 Dexterity.
-            You have sunlight sensitivity.
-          Wraith-blooded: Take −1 on d20 rolls during the day and gain +1 at night. Apply Uncursed to saves
-            against enchantment and divination spells too.
+          entries:
+            - name: "Curse-born"
+              rules: Lose one death save slot. Increase your maximum rest dice by 2 and gain +1 to Arcana
+                checks.
+              bonuses:
+                deathSaveSlots: -1
+                restDice: 2
+                skillBonuses:
+                  Arcana: 1
+            - name: "Frozen heart"
+              rules: Gain cold resistance and +1 AC. Take a −1 penalty to Persuasion and Insight checks.
+              bonuses:
+                resistances:
+                - cold
+                ac: 1
+                skillBonuses:
+                  Persuasion: -1
+                  Insight: -1
+            - name: "Hex experiment survivor"
+              rules: Increase maximum rest dice by 1. Learn one hex that costs one rest die to
+                cast.
+              bonuses:
+                restDice: 1
+            - name: "Lycanthropy rejection"
+              rules: Gain advantage on saves against consumables and on scent-based checks. Add
+                +3 to checks to track or pursue a target. Take −1 on mental checks during a full moon or an equivalent
+                event agreed with the GM.
+              automation:
+                contextRules:
+                - label: 'Lycanthropy rejection: consumables'
+                  match:
+                    all:
+                    - field: roll.kind
+                      equals: save
+                    - field: roll.tags
+                      in:
+                      - consumable
+                  effects:
+                    advantage: true
+                - label: 'Lycanthropy rejection: scent'
+                  match:
+                    all:
+                    - field: roll.kind
+                      in:
+                      - ability
+                      - skill
+                    - field: roll.tags
+                      in:
+                      - smell
+                  effects:
+                    advantage: true
+                - label: 'Lycanthropy rejection: tracking or pursuit'
+                  match:
+                    all:
+                    - field: roll.kind
+                      in:
+                      - ability
+                      - skill
+                    - field: roll.tags
+                      in:
+                      - tracking
+                      - pursuit
+                  effects:
+                    rollBonus: 3
+                - label: 'Lycanthropy rejection: full moon'
+                  match:
+                    all:
+                    - field: roll.kind
+                      in:
+                      - ability
+                      - skill
+                    - field: roll.ability
+                      in:
+                      - int
+                      - wis
+                      - cha
+                    - field: roll.tags
+                      in:
+                      - full-moon
+                  effects:
+                    rollBonus: -1
+            - name: "Mana contamination"
+              rules: Increase maximum rest dice by 1. Gain +1 on saves against arcane spells and −1
+                on saves against disease.
+              bonuses:
+                restDice: 1
+            - name: "Necrotic contamination"
+              rules: Gain resistance to necrotic and poison damage. Reduce healing received by
+                1 and increase necrotic damage dealt by 1.
+              bonuses:
+                resistances:
+                - necrotic
+                - poison
+            - name: "Occult birth"
+              rules: Learn an occult or mystic cantrip, using Constitution to cast it. Learn one additional
+                language.
+              automation:
+                choices:
+                - key: learn-cantrip
+                  label: Granted occult or mystic cantrip
+                  type: spell
+                  level: 0
+                  traditions:
+                  - occult
+                  - mystic
+                  grantSpell:
+                    ability: con
+                    resource: manual
+                - key: language
+                  label: Extra language
+                  type: text
+                effects:
+                - choice: language
+                  target: proficiencies.languages
+            - name: "Polymorphic shock"
+              rules: Increase one physical ability score by 1 at level 1 and whenever you gain a feat
+                or ability score increase. You must attempt saving throws against beneficial transmutation spells
+                too.
+            - name: "Rescued by alchemy"
+              rules: Gain poison and acid resistance and lose 1 maximum HP. Extend potion effects
+                on yourself by 2 of the effect’s original time unit (turns, minutes, or hours).
+              bonuses:
+                resistances:
+                - poison
+                - acid
+                hpFlat: -1
+            - name: "Saved by order"
+              rules: Learn an oath cantrip. Cast it with Wisdom and upgrade its casting modifier by 1.
+                The order’s amulet permanently occupies your amulet slot. Attempts to steal it have disadvantage.
+              automation:
+                choices:
+                - key: learn-cantrip
+                  label: Granted oath cantrip
+                  type: spell
+                  level: 0
+                  traditions:
+                  - oath
+                  grantSpell:
+                    ability: wis
+                    resource: manual
+                spellModifiers:
+                - targetChoice: learn-cantrip
+                  attack: 1
+                  save: 1
+            - name: "Severed fate"
+              rules: Double the Uncursed bonus and apply it to saves against divination and detection spells
+                as well.
+            - name: "Shadowling descendant"
+              rules: Gain one feat, one language proficiency, and one tool proficiency of your
+                choice.
+              automation:
+                grantsFeat: 1
+            - name: "Soulblight survivor"
+              rules: Increase the Uncursed bonus by 1. Gain psychic resistance and take 1 more radiant
+                damage when damaged by it.
+              bonuses:
+                resistances:
+                - psychic
+            - name: "Vampirism rejection"
+              rules: Gain darkvision to 60 feet, advantage on hearing-based checks, and +2 Dexterity.
+                You have sunlight sensitivity.
+              bonuses:
+                abilities:
+                  dex: 2
+              automation:
+                contextRules:
+                - label: 'Vampirism rejection: hearing'
+                  match:
+                    all:
+                    - field: roll.kind
+                      in:
+                      - ability
+                      - skill
+                    - field: roll.tags
+                      in:
+                      - hearing
+                  effects:
+                    advantage: true
+            - name: "Wraith-blooded"
+              rules: Take −1 on d20 rolls during the day and gain +1 at night. Apply Uncursed to saves
+                against enchantment and divination spells too.

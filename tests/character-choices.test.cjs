@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
 const metadata = JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
@@ -12,7 +12,7 @@ const plain = value => JSON.parse(JSON.stringify(value));
 
 function setup(className='Fighter',level=1) {
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});
-  for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-feats','character-rules','character-builder']) {
+  for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation', 'character-feats','character-rules','character-builder']) {
     vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);
   }
   const State=context.CharacterState,rules=context.CharacterRules.create(metadata,catalog);
@@ -105,10 +105,13 @@ test('specific feats are selected, displayed, saved and gated by their ASI choic
   const asi=rules.derive(character).choices.find(group=>group.label==='Ability score improvement');
   character.build.choices[asi.id]=[asi.featureId+':feat'];
   let d=rules.derive(character),feats=d.choices.find(group=>group.kind==='feat');
-  assert.ok(feats.options.length>0 && feats.options.length<150);
+  const featIds=new Set(catalog.find(section=>section.key==='feats').entries.map(entry=>entry.entryId));
+  assert.ok(feats.options.length>0);assert.equal(new Set(feats.options.map(option=>option.id)).size,feats.options.length);
+  assert.ok(feats.options.every(option=>featIds.has(option.id) && option.eligibility.eligible));
   assert.ok(!feats.options.some(option=>option.name==='Dwarven veteran'));
   assert.ok(d.warnings.some(warning=>warning.includes('for Feat')));
   const feat=feats.options.find(option=>option.name==='Armor proficiency');
+  assert.ok(feat,'Armor proficiency is eligible');
   character.build.choices[feats.id]=[feat.id];
   d=rules.derive(character);
   assert.ok(d.features.some(feature=>feature.parent==='Feat' && feature.entryId===feat.id && feature.details.requirements));

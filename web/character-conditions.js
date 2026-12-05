@@ -136,7 +136,7 @@
     return {rows,speed:movement,blocked,reason,flags,notes,ids:[...ids]};
   }
   function rollPolicy(input,context={},abilities={}) {
-    const state=status(input,{abilities}),ids=new Set(state.ids),flags=state.flags,kind=context.kind || "check";
+    const state=status(input,{abilities}),ids=new Set(state.ids),flags=state.flags,kind=context.kind==='ability'?'check':context.kind || "check";
     const physical=["str","dex","con"].includes(context.ability),mental=["int","wis","cha"].includes(context.ability);
     let advantage=false,disadvantage=ids.has("intoxicated"),blocked="",automaticFailure=false;
     if(kind==="attack"){disadvantage ||= flags.attackDisadvantage || (ids.has("prone") && context.melee===true);if(flags.noActions || ids.has("ethereal"))blocked="This condition prevents attacks.";}

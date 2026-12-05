@@ -1,7 +1,7 @@
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..');
 function setup(){
-  const context={console,structuredClone};context.globalThis=context;vm.createContext(context);
+  const context=vm.createContext({console,structuredClone});
   for(const file of ['character-conditions','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-feats','character-rules']){
     vm.runInContext(fs.readFileSync(path.join(root,'web',file+'.js'),'utf8'),context);
   }

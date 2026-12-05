@@ -1,0 +1,295 @@
+{
+  "batch": {
+    "id": "2026-12-03-webs-spores-slime",
+    "label": "Webs, spores and living slime",
+    "order": 6
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Dragon-Mawed Thorn Plant",
+      "source_name": "Dragontrap",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        979,
+        1013
+      ],
+      "family": "plants",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dragontrap",
+      "cr": "9",
+      "conversion_notes": [
+        "Retain source HP 161, PB +2 at CR 9, printed saves/attacks/passive Perception and fixed/dice damage choices despite contradictory arithmetic. Movement detection 90 ft. comes from the source’s separate Tremorsense trait, without adding an unprinted blindness radius.",
+        "Mouth and six vine capacities remain distinct. Action-based DC 17 escape, occupied-appendage limits and paired release conditions complete the holds. Regeneration requires at least 1 HP, avoiding revival after death.",
+        "Spiked Retribution retains an on-hit trigger even if the incoming strike is Blocked; its own reaction attack is blockable and its hold needs an unblocked strike. Current Poisoned penalizes the printed recovery saves."
+      ]
+    },
+    {
+      "name": "Dread Willow",
+      "source_name": "Dread Willow",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        1037,
+        1061
+      ],
+      "family": "plants",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dread Willow",
+      "cr": "4",
+      "conversion_notes": [
+        "Retain printed cores, passive Perception 13, Bite 10 (3d4 + 6), 5d8 scream and Recharge 6. The source Multiattack names an undefined branches attack; this conversion uses the printed Entangling Roots instead, with no invented branch damage.",
+        "Root capacity one, one target, missing Strength escape DC 16 (matching the initial save), free start-of-turn check and release conditions are completions. Roots cause current Snared only, not a new Grappled condition.",
+        "Scream’s missing deafness duration becomes 1 minute; its owner is explicitly excluded from its own centered blast as a conversion ruling. The source gives no fear effect, so none is added."
+      ]
+    },
+    {
+      "name": "Fungal Creeper",
+      "source_name": "Fungal Creeper",
+      "source_kind": "printed statblock",
+      "source_page": 15,
+      "source_line_range": [
+        620,
+        647
+      ],
+      "family": "plants",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=15 / Fungal Creeper",
+      "cr": "1/2",
+      "conversion_notes": [
+        "Source cores, Proboscis 7 (1d4 + 2), Poisoned immunity without poison-damage immunity, and the resistance punctuation are retained. The nonmagical-weapons qualifier applies to piercing only; bludgeoning resistance is unconditional.",
+        "One attachment, free start-turn escape before that turn’s 1d4 drain, reach/incapacitation release and occupied-proboscis limits complete missing procedures. Attachment does not invent a grapple or movement penalty.",
+        "Spore Burst is centered on the creeper and excludes its owner as an explicit conversion ruling. Its poison damage remains automatic regardless of the save, which only controls Poisoned."
+      ]
+    },
+    {
+      "name": "Fleshdrinker Tree",
+      "source_name": "Fleshdrinker Tree",
+      "source_kind": "printed statblock",
+      "source_page": 24,
+      "source_line_range": [
+        1102,
+        1127
+      ],
+      "family": "plants",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=24 / Fleshdrinker Tree",
+      "cr": "6",
+      "conversion_notes": [
+        "Retain source PB +2, all printed bonuses, Root Slam 18 (2d10 + 6), Flesh Feeding 15 (3d10), unconditional bludgeoning/piercing resistance and the three-target root capacity.",
+        "Root Grab retains its save-only recharge procedure and start-victim-turn recovery, without adding free grapples from the root-sensing prose. Reach/incapacitation/voluntary release are explicit completions. Pull resolves before sap at the shared turn-start timing; sap retains the source’s any-Grappled-creature scope.",
+        "Flesh Feeding is capped at maximum HP, requires a living tree and consumes each corpse once. Its destruction of the body follows the printed dissolution/absorption rather than duplicating remains."
+      ]
+    },
+    {
+      "name": "Forest Trapper",
+      "source_name": "Forest Trapper",
+      "source_kind": "printed statblock",
+      "source_page": 25,
+      "source_line_range": [
+        1145,
+        1169
+      ],
+      "family": "plants",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=25 / Forest Trapper",
+      "cr": "1/2",
+      "conversion_notes": [
+        "Retain source cores, nonmagical piercing/slashing resistance, 30-ft. blindsight and distinct 20-ft. same-ground sense. The leading DC 13 camouflage check is included.",
+        "Vine capacity one, ordinary release, and Engulf adjacency of 5 ft. complete missing procedures. Explicit capacity two Small or one Medium/Large remains; Tiny uses a Small slot and mixed sizes are disallowed as authored completions.",
+        "The source’s undefined engulfed becomes Snared, movement with its captor and a released vine; it does not gain unprinted blindness, suffocation or full cover. Its free start-turn escape check resolves before acid, ends the earlier hold and gives a destination. Incapacitation/voluntary release prevent indefinite captivity."
+      ]
+    },
+    {
+      "name": "Adaptive Ooze",
+      "source_name": "Adaptive Ooze",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        191,
+        221
+      ],
+      "family": "oozes",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Adaptive Ooze",
+      "cr": "6",
+      "conversion_notes": [
+        "Retain source HP 90, STR 15 with printed +3 archived separately, all source attacks and nonmagical B/P/S immunity. Standard proficiency +2 completes an omitted field.",
+        "Adaptability’s undefined defenses and attacks are completed as recorded AC, intrinsic damage resistances/immunities and one natural attack without riders. Original HP, scores, movement, Block and conditions stay; copied extra actions, equipment, spells and other special features are excluded. This bounds the source’s broad copying language.",
+        "Engulf capacity one, free end-turn escape, transportation/release and local suffocation complete missing procedures. Current Snared replaces Restrained; fear immunity covers all current fear stages, Exhaustion becomes Fatigue without importing Poisoned immunity.",
+        "Corrosion resolves after the hit’s damage step even if nonmagical immunity reduces it to zero. This explicit choice follows the source’s hit/contact trigger and preserves its permanent cumulative −1, −5 destruction and ammunition rule; it adds no armor damage."
+      ]
+    },
+    {
+      "name": "Bloodfed Ooze",
+      "source_name": "Bloodspawn Ooze",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        478,
+        503
+      ],
+      "family": "oozes",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodspawn Ooze",
+      "cr": "4",
+      "conversion_notes": [
+        "Retain source cores, STR 15 with printed +3 in evidence, attack +3, fixed damage 10 (3d6 + 1) and nonmagical physical resistances. It has no printed condition immunities; none are borrowed. Standard proficiency +2 completes an omitted field.",
+        "The general split rule is used rather than the contradictory 42/18/21 example. Children divide post-feeding current HP, retain the original maximum and shrink one size, returning to Large at full HP. Two living lineage bodies, a Medium size floor, available placement and shared action/reaction/four-attack budgets are authored limits preventing recursive multiplication and resource refresh. There is no unprinted timed disappearance.",
+        "Engulf gains one Medium-or-smaller captive per body, free start-turn Dexterity recovery, movement/release and a chosen end-captive-turn damage timing. Existing captives transfer to one eligible split body. The source does not prevent breathing, so no suffocation is added."
+      ]
+    },
+    {
+      "name": "Water Pudding",
+      "source_name": "Water Pudding",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        2766,
+        2795
+      ],
+      "family": "oozes",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Water Pudding",
+      "cr": "3",
+      "conversion_notes": [
+        "Printed cores, three attacks, acid resistance, fire/poison damage immunities and condition list remain. Poisoned condition immunity is absent and is not invented. Bludgeoning completes Pseudopod’s omitted damage type.",
+        "The ambiguous singular pseudopod restriction is applied per one of its three attacking appendages. Action-based DC 13 Strength/Dexterity escape and paired release complete the outside holds. Dehydrate remains a movement-triggered save-only feature, not a free attack or an extra action.",
+        "Engulf capacity one Large-or-smaller captive, one entry test per creature per turn from its own movement, released outside hold, placement/transportation/release and local suffocation are completions. Maximum-HP loss uses actual necrotic damage, has floor 1 and lasts through the next long rest after escape, supplying missing endpoints."
+      ]
+    },
+    {
+      "name": "Jelly Walker",
+      "source_name": "Jelly Walker",
+      "source_kind": "printed statblock",
+      "source_page": 26,
+      "source_line_range": [
+        1124,
+        1155
+      ],
+      "family": "oozes",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=26 / Jelly Walker",
+      "cr": "2",
+      "conversion_notes": [
+        "Retain printed cores, saves, Stealth +4, resistances/immunities, two attacks and damage. Source Exhaustion becomes Fatigue and fear immunity covers the three current fear stages.",
+        "The source’s same-turn trail wording conflicts with its one-minute persistence. This conversion keeps every patch active for one minute and tests each creature at most once per turn. Halving all movement speeds, not a new Hobbled condition, follows the stated movement penalty.",
+        "Engulf capacity one, saved-target placement, transportation/release and local suffocation complete omissions. Its action movement and 10-ft. bonus lurch are bounded additional movement. Contact acid retains separate melee-hit triggers, while repeated incidental touches are capped once per creature per turn."
+      ]
+    },
+    {
+      "name": "Static Ooze",
+      "source_name": "Static Ooze",
+      "source_kind": "printed statblock",
+      "source_page": 37,
+      "source_line_range": [
+        1640,
+        1664
+      ],
+      "family": "oozes",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=37 / Static Ooze",
+      "cr": "2",
+      "conversion_notes": [
+        "Source fixed cores, Pseudopod 10 (2d6 + 2), lightning/nonmagical physical resistance, poison damage and Poisoned condition immunity all remain.",
+        "Conductive Mass replaces damage after source lightning resistance, then heals half rounded down, capped at maximum and requiring at least 1 HP. The next-attack charge lasts one minute, does not stack and is spent on the next attempt even if missed or Blocked. These fill source ordering, rounding and duration gaps.",
+        "Static Surge excludes its owner as an explicit centered-effect completion. Contact damage remains automatic on each distinct melee hit, including a blocked hit, with a once-per-turn cap only for incidental repeated touching."
+      ]
+    },
+    {
+      "name": "Skull-Headed Crawler",
+      "source_name": "Death Crawler",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        821,
+        847
+      ],
+      "family": "spiders",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Death Crawler",
+      "cr": "2",
+      "conversion_notes": [
+        "Retain all printed cores, languages, passive Perception 12 and both fixed 7 (2d6 + 4) attacks despite their arithmetic. Gaze has no recovery save, so current Paralyzed is retained rather than granting an impossible repeat save.",
+        "Initial facing, start-turn reorientation, initial/swept exposure, once-per-turn testing and immediate cone/line-of-sight/incapacitation release complete the source’s gaze timing. The printed start-victim-turn range/LOS release check and success immunity for the rest of combat remain. No eye-contact or hearing requirement is added."
+      ]
+    },
+    {
+      "name": "Giant Black Widow Spider",
+      "source_name": "Giant Spider, Black Widow",
+      "source_kind": "printed statblock",
+      "source_page": 26,
+      "source_line_range": [
+        1194,
+        1214
+      ],
+      "family": "spiders",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=26 / Giant Spider, Black Widow",
+      "cr": "2",
+      "conversion_notes": [
+        "Retain source cores, skills, all three web/climb traits, fixed damage choices and DC 13. It has no Web attack in the source; none is added.",
+        "Recovering source paralysis becomes current Stunned so the victim can make the printed end-turn Constitution save; current Paralyzed would prohibit it. The one-minute Poisoned duration and linked disable/recovery remain, with current Poisoned save disadvantage."
+      ]
+    },
+    {
+      "name": "Giant Brown Recluse Spider",
+      "source_name": "Giant Spider, Brown Recluse",
+      "source_kind": "printed statblock",
+      "source_page": 27,
+      "source_line_range": [
+        1240,
+        1259
+      ],
+      "family": "spiders",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=27 / Giant Spider, Brown Recluse",
+      "cr": "2",
+      "conversion_notes": [
+        "Retain source cores, fixed venom 12 (3d6), its poison-damage typo in evidence, daily maximum-HP loss, Constitution checks rather than saves for mundane recovery, and absence of Poisoned or a Web attack.",
+        "Dawn check timing after the loss, failed-check streak reset, nonstacking infection, maximum-HP floor 1 and recovery after a post-cure long rest complete missing procedures. The source disadvantage applies to the victim’s Medicine checks, not every healer’s. Magical healing remains a cure even when the target has no room to regain HP.",
+        "The source’s instantaneous lesser-restoration cure is replaced by the current spell’s permitted save retry and yearly targeting limits. This retries the initial DC 13 Constitution save to end the ongoing infection on success; it does not reverse prior damage or grant new player spell rules."
+      ]
+    },
+    {
+      "name": "Giant Goliath Spider",
+      "source_name": "Giant Spider, Goliath",
+      "source_kind": "printed statblock",
+      "source_page": 28,
+      "source_line_range": [
+        1281,
+        1299
+      ],
+      "family": "spiders",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=28 / Giant Spider, Goliath",
+      "cr": "3",
+      "conversion_notes": [
+        "Retain source cores, Stealth +5, Bite/venom numbers and the specific attack, Dexterity and somatic-casting restrictions. The duplicated plus venom wording is not treated as a second unnamed damage packet. No Web action is invented.",
+        "The source gives no duration or recovery at all. One minute, end-turn DC 14 Constitution recovery and nonstacking refresh are explicit completions using the adjacent spider poison pattern. Current Poisoned adds its own broader save/skill disadvantage."
+      ]
+    },
+    {
+      "name": "Giant Huntsman Spider",
+      "source_name": "Giant Spider, Huntsman",
+      "source_kind": "printed statblock",
+      "source_page": 29,
+      "source_line_range": [
+        1319,
+        1345
+      ],
+      "family": "spiders",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=29 / Giant Spider, Huntsman",
+      "cr": "3",
+      "conversion_notes": [
+        "Retain source cores, speeds, unusual skill totals, attack +5, printed +2 damage modifiers, direct on-hit poison damage and the one-minute recovery procedure. No Web Sense/Walker or Web action is borrowed from other spiders.",
+        "Sudden Pounce remains a recharging bonus action sharing that budget with Dash/Disengage. Its leap uses normal movement, legal landing and reach; its attack and attached knockdown/next-attack penalty require an unblocked strike. Current Poisoned applies to recovery saves."
+      ]
+    },
+    {
+      "name": "Giant Trapdoor Spider",
+      "source_name": "Giant Spider, Trapdoor",
+      "source_kind": "printed statblock",
+      "source_page": 30,
+      "source_line_range": [
+        1362,
+        1385
+      ],
+      "family": "spiders",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=30 / Giant Spider, Trapdoor",
+      "cr": "2",
+      "conversion_notes": [
+        "Retain printed HP 60 despite 9d10 + 9, all skills/senses, direct on-hit poison damage, DC 12 and end-turn recovery. No Web action is invented.",
+        "The current repository already uses a surprise round. This trait permits one paid Bite action in that round rather than creating a free additional attack or turn. Its pull/grapple requires an unblocked strike.",
+        "One Large-or-smaller captive, DC 13 Strength/Dexterity action escape, a bounded 5-ft. pull into a fitting available burrow space and release conditions complete missing procedures. The victim-specific in-burrow advantage persists while both remain inside, independently of the grapple."
+      ]
+    }
+  ]
+}

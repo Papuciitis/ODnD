@@ -4,7 +4,7 @@
   const version = 1;
   const format = "vara-character-sheet";
   const defaultRules = "6a4053a + D&D 5e+ draft (2026-11-19)";
-  const abilities = ["str", "dex", "con", "int", "wis", "cha"];
+  const abilities = globalThis.RulesConfig.abilityCodes;
   const pools = ["hp", "arcaneHealth", "block", "tempBlock", "tempHP"];
   const limit = 1000000;
 
@@ -67,6 +67,20 @@
     return value;
   }
 
+  function choiceStorage(saved, slotSources, key = "upgrade") {
+    const owners = saved[key + "-sources"] || [], values = saved[key] || [], used = new Set();
+    if (!owners.some(Boolean)) return slotSources.map((_, index) => index);
+    return slotSources.map(source => {
+      let index = owners.findIndex((owner, index) => owner === source && !used.has(index));
+      if (index < 0) {
+        index = 0;
+        while (used.has(index) || owners[index] || values[index]) index++;
+      }
+      used.add(index);
+      return index;
+    });
+  }
+
   function pool(value, label, fallback = 0) {
     const item = record(value, label);
     const max = integer(item.max, label + " maximum", fallback);
@@ -101,6 +115,8 @@
         row.quantity = integer(row.quantity, label + " quantity", 1);
         row.equipped = boolean(row.equipped, label + " equipped");
         if(row.attuned !== undefined)row.attuned=boolean(row.attuned,label+" attuned");
+        if(row.magicBonusMode!==undefined && !["source","override"].includes(row.magicBonusMode))throw new Error(label+" magic bonus mode must be source or override.");
+        if(row.magicBonus!==undefined)row.magicBonus=integer(row.magicBonus,label+" magic bonus",0,-limit);
       } else if (kind === "spells") {
         row.prepared = boolean(row.prepared, label + " prepared");
         if(row.classId!==undefined) row.classId=text(row.classId,label+" casting class");
@@ -122,6 +138,10 @@
     source.inspiration = boolean(source.inspiration, "Inspiration");
     source.restDice = pool(source.restDice, "Rest dice");
     source.restDice.die = text(source.restDice.die, "Rest die size", "d6");
+    source.restDice.pools=unique(array(source.restDice.pools,'Rest dice pools').map((raw,index)=>{const row=pool(raw,'Rest dice pool '+index);row.id=text(row.id,'Rest dice pool ID');if(!row.id)throw new Error('Rest dice pools need an ID.');row.label=text(row.label,'Rest dice pool label');row.die=text(row.die,'Rest dice pool die','d6');return row;}),'id','Rest dice pools');
+    source.restDice.spent=record(source.restDice.spent,'Spent rest dice');for(const id of Object.keys(source.restDice.spent))source.restDice.spent[id]=integer(source.restDice.spent[id],'Spent rest dice');
+    source.restDice.unfilled=record(source.restDice.unfilled,'Unrecovered rest dice capacity');for(const id of Object.keys(source.restDice.unfilled))source.restDice.unfilled[id]=integer(source.restDice.unfilled[id],'Unrecovered rest dice capacity');
+    source.restDice.selectedPool=text(source.restDice.selectedPool,'Selected rest dice pool');
     source.deathSaves = record(source.deathSaves, "Death saves");
     source.deathSaves.successes = integer(source.deathSaves.successes, "Successful death saves", 0, 0, source.build?.enabled ? 100 : 3);
     source.deathSaves.failures = integer(source.deathSaves.failures, "Failed death saves", 0, 0, source.build?.enabled ? 100 : 3);
@@ -143,7 +163,7 @@
       source.training.skillBonuses[key] = integer(source.training.skillBonuses[key], key + " skill bonus", 0, -limit);
     }
     for (const key of abilities) {
-      source.abilities[key] = integer(source.abilities[key], key + " score", 10);
+      source.abilities[key] = integer(source.abilities[key], key + " score", globalThis.RulesConfig.values.abilityModifiers.base);
       source.training.saves[key] = boolean(source.training.saves[key], key + " save training");
       source.training.saveBonuses[key] = integer(source.training.saveBonuses[key], key + " save bonus", 0, -limit);
     }
@@ -190,21 +210,28 @@
       build.enabled = boolean(build.enabled, "Builder enabled");
       build.combatActive = boolean(build.combatActive, "Combat active");
       build.combatFloor = integer(build.combatFloor, "Combat Block grant");
+      build.actions=record(build.actions,'Declared actions');build.actions.spent=record(build.actions.spent,'Declared resource spending');
+      for(const [key,value] of Object.entries(build.actions.spent)){
+        const numeric=typeof value==='string' && /^\d+$/.test(value)?Number(value):value;
+        if(!Number.isSafeInteger(numeric) || numeric<0 || numeric>limit)throw new Error('Declared resource spending must be a nonnegative whole number.');
+        build.actions.spent[key]=numeric;
+      }
       for (const key of ["raceId", "classId", "backgroundId"]) build[key] = text(build[key], key);
       for (const key of ["archetypes", "skills", "raceSkills", "weaponGroups"]) {
         build[key] = array(build[key], key).map(value => text(value, key));
       }
+      build.classTools=record(build.classTools,'Class instrument choices');for(const id of Object.keys(build.classTools))build.classTools[id]=text(build.classTools[id],'Class musical instrument');
+      build.classOrder=array(build.classOrder,'Class level history').map(value=>text(value,'Class at this level'));
+      if(build.classOrder.length>100 || build.classOrder.some(value=>!value) || build.classOrder.length && build.classOrder[0]!==build.classId)throw new Error('Class level history must start with the starting class and contain at most 100 named levels.');
+      for(const key of ['classArchetypes','classSkills']){build[key]=record(build[key],key);for(const id of Object.keys(build[key]))build[key][id]=array(build[key][id],key).map(value=>text(value,key));}
       build.choices = record(build.choices, "Feature choices");
       build.qualifications = array(build.qualifications, "Story qualifications").map(value=>{
-        if(!['has-died','righteous-slaying','rest-crafting'].includes(value)) throw new Error('Unknown story qualification.');
-        return value;
+        const qualification=text(value,'Story qualification');
+        if(!qualification.trim() || qualification.length>1000)throw new Error('Story qualification must contain 1 to 1000 characters.');
+        return qualification;
       });
-      build.choiceLocks=record(build.choiceLocks,'Permanent rule choices');for(const id of Object.keys(build.choiceLocks)){build.choiceLocks[id]=record(build.choiceLocks[id],'Permanent choice');for(const key of Object.keys(build.choiceLocks[id]))build.choiceLocks[id][key]=text(build.choiceLocks[id][key],'Permanent choice value');}
       build.featChoices=record(build.featChoices,'Feat choices');
       for(const id of Object.keys(build.featChoices)){build.featChoices[id]=record(build.featChoices[id],'Feat decisions');for(const key of Object.keys(build.featChoices[id]))build.featChoices[id][key]=array(build.featChoices[id][key],'Feat decision values').map(value=>text(value,'Feat decision'));}
-      build.featBenefits=record(build.featBenefits,'Feat benefits');
-      const benefitKeys=['spell','occult-slot','death-bonus','rest-die','learning-sacrifice','cantrip-sacrifice','defensive-rest','spell-sacrifice'];
-      for(const id of Object.keys(build.featBenefits))build.featBenefits[id]=array(build.featBenefits[id],'Feat benefit choices').map(value=>{if(!benefitKeys.includes(value))throw new Error('Unknown feat benefit.');return value;});
       for (const key of Object.keys(build.choices)) build.choices[key] = array(build.choices[key], key).map(value => text(value, key));
       build.abilityChoices = record(build.abilityChoices, "Ability choices");
       for (const key of Object.keys(build.abilityChoices)) {
@@ -221,6 +248,7 @@
         const casting = build.casting = record(build.casting, "Casting settings");
         if (casting.enabled !== undefined) casting.enabled = boolean(casting.enabled, "Automatic casting resources");
         if (casting.maxSlotLevel != null) casting.maxSlotLevel = integer(casting.maxSlotLevel, "Maximum full-slot level", 1, 1, 20);
+        if(casting.classId!==undefined)casting.classId=text(casting.classId,'Selected spellcasting class');
         if (casting.maxLearnLevel != null) casting.maxLearnLevel = integer(casting.maxLearnLevel, "Maximum learned spell level", 1, 0, 20);
         casting.spent = record(casting.spent, "Spent casting resources");
         for (const key of Object.keys(casting.spent)) casting.spent[key] = integer(casting.spent[key], "Spent casting resource");
@@ -242,7 +270,7 @@
       health.firstLevelHP = integer(health.firstLevelHP, "First-level HP", health.baseHP);
       health.perLevelHP = integer(health.perLevelHP, "HP per added level");
       health.conPerLevel = boolean(health.conPerLevel, "CON per level");
-      health.fatigue = integer(health.fatigue, "Fatigue", 0, 0, 10);
+      health.fatigue = integer(health.fatigue, "Fatigue", 0, 0, 100);
       health.poolOrder = array(health.poolOrder, "Damage pool order").map(value => {
         if (!["tempHP", "arcaneHealth", "hp"].includes(value)) throw new Error("Invalid damage pool order.");
         return value;
@@ -271,7 +299,7 @@
     } catch {
       throw new Error("This file is not valid JSON. Choose a character sheet exported as JSON.");
     }
-    if (!envelope || envelope.format !== format) throw new Error("This file is not a Varis character sheet.");
+    if (!envelope || envelope.format !== format) throw new Error("This file is not an ODnD character sheet.");
     if (!Number.isInteger(envelope.version) || envelope.version < 1) throw new Error("The file has an invalid character sheet version.");
     if (envelope.version > version) throw new Error("This file uses a newer character sheet version (" + envelope.version + ").");
     const value = record(envelope.character, "Saved character");
@@ -286,11 +314,44 @@
   }
 
   function abilityModifier(score) {
-    return Math.floor((integer(score, "Ability score", 10) - 10) / 2);
+    return globalThis.RulesConfig.abilityModifier(integer(score, "Ability score", globalThis.RulesConfig.values.abilityModifiers.base));
   }
 
   function proficiencyBonus(level) {
-    return 2 + Math.floor((integer(level, "Character level", 1, 1, 100) - 1) / 3);
+    return globalThis.RulesConfig.proficiencyBonus(integer(level, "Character level", 1, 1, 100));
+  }
+
+  function classHistory(character) {
+    const first=character.build?.classId || '',history=(character.build?.classOrder || []).slice(0,character.level);
+    while(history.length<character.level)history.push(first);
+    return history;
+  }
+  function classLevels(character,atLevel=character.level) {
+    const rows=new Map();
+    for(const [index,id] of classHistory(character).slice(0,atLevel).entries())if(id){const row=rows.get(id) || {id,level:0,levels:[]};row.level++;row.levels.push(index+1);rows.set(id,row);}
+    return [...rows.values()];
+  }
+
+  function syncRestDice(character,definitions) {
+    const rest=character.restDice,old=rest.pools || [],spent=rest.spent ||= {},unfilled=rest.unfilled ||= {},priority=rows=>[...rows].sort((a,b)=>(b.id===rest.selectedPool)-(a.id===rest.selectedPool));
+    if(old.length){
+      for(const row of old){spent[row.id] ??= row.max-row.current;unfilled[row.id] ??= 0;}
+      let delta=rest.current-old.reduce((total,row)=>total+row.current,0);
+      for(const row of priority(old)){
+        if(delta<0){const amount=Math.min(-delta,Math.max(0,row.max-spent[row.id]-(unfilled[row.id] || 0)));spent[row.id]+=amount;delta+=amount;}
+        else if(delta>0){const capacity=Math.min(delta,unfilled[row.id] || 0);unfilled[row.id]-=capacity;delta-=capacity;const amount=Math.min(delta,spent[row.id]);spent[row.id]-=amount;delta-=amount;}
+      }
+      for(const row of definitions){const previous=old.find(item=>item.id===row.id);if(spent[row.id]===undefined){spent[row.id]=0;unfilled[row.id]=row.max;}else if(previous){unfilled[row.id]=Math.max(0,(unfilled[row.id] || 0)+row.max-previous.max);}}
+    }else{
+      for(const row of definitions){spent[row.id] ??= 0;unfilled[row.id] ??= 0;}
+      let missing=Math.max(0,definitions.reduce((total,row)=>total+row.max,0)-rest.current);
+      for(const row of priority(definitions)){const amount=Math.min(missing,row.max);spent[row.id]=amount;missing-=amount;}
+    }
+    rest.pools=definitions.map(row=>({...row,current:Math.max(0,row.max-(spent[row.id] || 0)-(unfilled[row.id] || 0))}));
+    rest.max=rest.pools.reduce((total,row)=>total+row.max,0);rest.current=rest.pools.reduce((total,row)=>total+row.current,0);
+    if(!rest.pools.some(row=>row.id===rest.selectedPool))rest.selectedPool=rest.pools[0]?.id || '';
+    rest.die=rest.pools.find(row=>row.id===rest.selectedPool)?.die || rest.die;
+    return character;
   }
 
   function resourceDelta(input, key, delta) {
@@ -305,6 +366,9 @@
         temporary.current -= used;
         amount += used;
       }
+    } else if (typeof key==='string' && key.startsWith('rest-pool:')) {
+      const row=character.restDice.pools.find(row=>row.id===key.slice('rest-pool:'.length));if(!row)throw new Error('That rest dice pool is unavailable.');
+      const next=Math.max(0,Math.min(row.max,row.current+amount)),change=next-row.current;if(change<0)character.restDice.spent[row.id]=(character.restDice.spent[row.id] || 0)-change;else{const capacity=Math.min(change,character.restDice.unfilled[row.id] || 0);character.restDice.unfilled[row.id]=(character.restDice.unfilled[row.id] || 0)-capacity;character.restDice.spent[row.id]=Math.max(0,(character.restDice.spent[row.id] || 0)-(change-capacity));}row.current=next;character.restDice.current=character.restDice.pools.reduce((total,item)=>total+item.current,0);character.updatedAt=new Date().toISOString();return character;
     } else if (key === "restDice") {
       target = character.restDice;
     } else if (typeof key === "string" && key.startsWith("custom:")) {
@@ -314,12 +378,13 @@
     }
     if (!target) throw new Error("That resource is no longer on this character.");
     target.current = Math.max(0, Math.min(target.max, target.current + amount));
+    if(key==='restDice' && character.restDice.pools.length)syncRestDice(character,character.restDice.pools);
     character.updatedAt = new Date().toISOString();
     return character;
   }
 
   globalThis.CharacterState = Object.freeze({
     version, createCharacter, normalizeCharacter, importCharacter, exportCharacter,
-    abilityModifier, proficiencyBonus, resourceDelta
+    abilityModifier, proficiencyBonus, resourceDelta, classHistory, classLevels, syncRestDice, choiceStorage
   });
 })();

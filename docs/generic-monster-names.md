@@ -1,10 +1,10 @@
 # Creature names
 
-69 reviewed title overrides give reusable encounter names while retaining stable IDs and numerical profiles. The manual contains 302 creatures. Titles identify species, anatomy, role or equipment, without personal or gender labels.
+69 reviewed titles give reusable encounter names while retaining stable IDs and numerical profiles. The manual contains 302 creatures. Titles identify species, anatomy, role or equipment, without personal or gender labels.
 
-The reviewed overrides live in `data/monsters/custom.yaml`; `data/monsters/source/generic-name-index.json` records their immutable targets. Existing imports and archived numerical facts remain traceable. Summon references use the current titles.
+The current names live directly in each creature's family YAML under `data/monsters/`. The original title audit is `reference/monsters/source/generic-name-index.json`; historical converted collections and the retired replacement layer are preserved under `reference/monsters/collections/`. These are reference evidence, not alternate edit locations. Summon references resolve the current titles and their declared source aliases.
 
-Older browser edits adopt current default titles and collection paths while retaining HP changes and other edits. Deliberately chosen custom names remain unchanged. Editor exports preserve the overrides and current targets.
+Edit and export the owning family file. A rename, numerical edit and original source notes remain together in that one current definition.
 
 | Creature |
 | --- |

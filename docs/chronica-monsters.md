@@ -1,8 +1,8 @@
 # Chronica creature import
 
-All 66 entities in the campaign export's 14 enemy, creature, guard and mercenary folders are included in `data/monsters/chronica.yaml`. Blank named NPC records are included with identified existing statblocks. Folder names and campaign names remain searchable. The source misspelling **Darkscale Cave Stalker** is retained.
+The 66 entities from the campaign export's 14 enemy, creature, guard and mercenary folders now live in their appropriate canonical creature-family files under `data/monsters/`. The preserved converted import is `reference/monsters/collections/monsters/chronica.yaml`. Blank named NPC records are included with identified existing statblocks. Folder names and campaign names remain searchable. The source misspelling **Darkscale Cave Stalker** is retained.
 
-The sanitized source snapshot is `data/monsters/source/chronica-monsters.json`. It contains creature descriptions, notes and original stat fields, with unrelated campaign metadata omitted. The full original JSON remains the user's source file.
+The sanitized source snapshot is `reference/monsters/source/chronica-monsters.json`. It contains creature descriptions, notes and original stat fields, with unrelated campaign metadata omitted. The full original JSON remains the user's source file.
 
 Run from the repository root:
 
@@ -11,7 +11,7 @@ Run from the repository root:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_chronica_monsters.py
 ```
 
-`chronica-fills.json` stores identified existing fallback statblocks. `chronica-review.json` stores reviewed repairs to incomplete abilities and the sources used. These files make the conversion repeatable; edit the source manifest or review file before regenerating. Routine webpage edits should use the monster editor's custom YAML file instead, so regeneration preserves them.
+`chronica-fills.json` stores identified existing fallback statblocks. `chronica-review.json` stores reviewed repairs to incomplete abilities and the sources used. These files make the conversion repeatable; edit the source manifest or review file before regenerating. Routine editing uses the current creature-family YAML or its complete browser source export. Regeneration writes a staging proposal, preserving those authored family files.
 
 ## Existing alternatives for missing blocks
 
@@ -41,11 +41,11 @@ Printed senses and languages are promoted from source notes into ordinary stat f
 
 Source AC, HP, speed and attack modifiers remain fixed creature statistics. Block is added from the recorded Dexterity modifier, with explicitly identified current armor Block and Protection where equipment is supplied. Natural armor grants neither armor training nor extra Block. Ordinary attacks identify their Block DC; damage and attached attack riders require an unblocked strike. Saving-throw-only effects do not use Block.
 
-Current Vara conditions apply: imported frightened uses **Afraid**, restrained uses **Pinned**, and exhaustion uses **Fatigue**. Printed DCs, durations and escape procedures remain specific creature rules. A repeated save expressly granted by a paralysis ability remains available even though the general Paralyzed condition prevents ordinary saves.
+Current conditions apply: imported frightened uses **Afraid**, restrained uses **Pinned**, and exhaustion uses **Fatigue**. Printed DCs, durations and escape procedures remain specific creature rules. A repeated save expressly granted by a paralysis ability remains available even though the general Paralyzed condition prevents ordinary saves.
 
 Named spells use identified current compendium alternatives. The converted rule text appears directly in the creature's action or feature. Original 5e spell text and dice remain in `original_5e`. Spellcasting stand-ins retain their published finite slots and casting modifiers; listed spells are regrouped by the current replacement spell's level. This is an NPC resource block, not an assertion that it follows the current player class's progression.
 
-Physical attacks annotated `(2x)` keep their repeated attacks. Spell annotations such as **Burning Hands (4x)** remain use counts and never grant four castings in one action. Source per-day limits remain per-day, recharge dice remain recharge dice, and explicit short/long rest recovery uses Vara's default one-day short rest and one-week long rest.
+Physical attacks annotated `(2x)` keep their repeated attacks. Spell annotations such as **Burning Hands (4x)** remain use counts and never grant four castings in one action. Source per-day limits remain per-day, recharge dice remain recharge dice, and explicit short/long rest recovery uses the default one-day short rest and one-week long rest.
 
 Source CRs are encounter references. Substitution and conversion change encounter strength, so an inherited CR is not a new balance calculation.
 

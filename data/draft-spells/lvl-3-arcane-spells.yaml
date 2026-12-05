@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Aegis
-  group: Arcane spells
+  id: arcane_aegis
+  group: arcane
   lvl: '3'
-  types: Abjuration, Arcane 3
+  types: [Abjuration, Arcane 3]
   casting: action
   components: verbal, somatic
   duration: 1d4 hours, concentration.
@@ -14,47 +15,16 @@ entries:
     check is successful. The temporary block lasts a maximum of 1d4 hours.
   higher_levels: For every level above 3rd, increase bonus by 1d4.
 - name: Animate arcane golem
-  group: Arcane spells
+  id: arcane_animate_arcane_golem
+  group: arcane
   lvl: '3'
-  types: Transmutation, Enchantment, Arcane 3
+  types: [Transmutation, Enchantment, Arcane 3]
   casting: action
   components: verbal, somatic, material (A preexisting artificial form to animate)
   duration: special
   range: touch
-  effect: As 4 full round actions, inscribe arcane runes on a small, medium, or large golem-like creature,
-    puppet, or scarecrow of choice, granting it additional bonuses based on its properties before enchanting.
-    It can understand you and will do its best to obey.
-  Arcane golem: |-
-    HP: 3d8 + 3 + 1d6 per casting bonus
-    Block: +1 / 3
-    AC: 14
-    Movement: 20 feet
-
-    Resistances: non-magical physical damage.
-    Immunities: poison, sleep, sickened, poisoned
-    Saves: con and wis +2
-
-    STR: 14
-    DEX: 14
-    CON: 14
-    INT: 9
-    WIS: 8
-    CHA: 7
-
-    Proficiency: +3
-
-    Skills:
-
-    * Athletics +4
-    * Perception +1
-
-    Actions:
-
-    * Slam +5, 1d8 + 4 bludgeoning damage. DC 15.
-
-    Special:
-
-    * Counts as golem and construct.
+  effect: |-
+    As 4 full round actions, inscribe arcane runes on a small, medium, or large golem-like creature, puppet, or scarecrow of choice, granting it additional bonuses based on its properties before enchanting. It can understand you and will do its best to obey.
 
     Depending on the golem’s properties at creation, grant it the following:
 
@@ -70,10 +40,14 @@ entries:
     * Large - +4d8 max HP. +2 to damage and block DC.
     * Attached weapons, claws, or integrated traps - Golems should be permitted to use their parts (subject to the GM).
   higher_levels: For every level above 3rd, increase all ability scores by 1 and HP by 1d10.
+  summon_links:
+  - monster: animated golem
+  summon_source: dnd spreadsheet.xlsx / spells!M57
 - name: Arcane runes
-  group: Arcane spells
+  id: arcane_runes
+  group: arcane
   lvl: '3'
-  types: Transmutation, Arcane 3
+  types: [Transmutation, Arcane 3]
   casting: action
   components: somatic, material (ink or chalk or similar such substance)
   duration: special
@@ -86,9 +60,10 @@ entries:
     * On area - Any creature that steps on the runes must make an intelligence save. On a failure, they take 3d6 force damage, and are thrown 20 feet into the air, typically taking another 2d6 damage from falling or collisions. On a success, they only take the force damage.
     * On creature - The creature takes 1d4 force damage and must make an intelligence save. On a failure, they become susceptible to your spells, gaining disadvantage on saves against them, but gain advantage on saves against spells from other creatures.
 - name: Blank
-  group: Arcane spells
+  id: arcane_blank
+  group: arcane
   lvl: '3'
-  types: Enchantment, Arcane 3
+  types: [Enchantment, Arcane 3]
   casting: action
   components: somatic, verbal
   duration: concentration, up to 10 minute.
@@ -98,9 +73,10 @@ entries:
 
     If cast at a target within touch range, the save has disadvantage.
 - name: Charm
-  group: Arcane spells
+  id: arcane_charm
+  group: arcane
   lvl: '3'
-  types: Enchantment, Arcane 3
+  types: [Enchantment, Arcane 3]
   casting: action
   components: somatic, verbal
   duration: concentration, up to 10 minute.
@@ -110,9 +86,10 @@ entries:
     critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration.
     In either case, the effect is dispelled if you harm the target.
 - name: Conjuration circle
-  group: Arcane spells
+  id: arcane_conjuration_circle
+  group: arcane
   lvl: '3'
-  types: Conjuration, Arcane 3
+  types: [Conjuration, Arcane 3]
   casting: full round action
   components: somatic, verbal
   duration: instant.
@@ -151,9 +128,10 @@ entries:
     items. At 5th level, allows conjuring medium or large targets creatures, increasing the DC by 3 or
     6 respectively.
 - name: Create undead warrior
-  group: Arcane spells
+  id: arcane_create_undead_warrior
+  group: arcane
   lvl: '3'
-  types: Necromancy, Arcane 3
+  types: [Necromancy, Arcane 3]
   casting: action
   components: somatic, verbal, material ( 1 silver coin )
   duration: special
@@ -162,42 +140,16 @@ entries:
     As an action, create an undead warrior from a medium humanoid corpse within 5 feet. An undead warrior must be anointed by the caster when created, being given a purpose of the casters description. It continues to follow this purpose for the rest of its existence.
 
     On creation, roll 4d4 to determine the undead warriors intelligence.
-  Undead warrior: |-
-    HP: 2d8 + 1d6 * casting bonus
-    Block: +3 / casting bonus
-    Movement: 30 feet
 
-    Resistances: cold, fire
-    Immunities: poison, charm, sleep, sickened, poisoned
-    Saves: con and wis +2
-
-    STR: +3
-    DEX: +3
-    CON: +3
-    INT: 4d4 total
-    WIS: -1
-    CHA: +2
-
-    Skills:
-
-    * Athletics +6
-    * Survival +2
-    * Perception +4
-    * Other +1
-
-    Actions:
-
-    * 2 Attacks, +5, uses any weapon wielded, or claw
-    * 1d4 + 3 slashing claw
-
-    Special:
-
-    * Has 2 reactions
-    * has 2 feats of caster's choice
+    The undead warrior has 2 feats of the caster's choice.
+  summon_links:
+  - monster: undead warrior
+  summon_source: dnd spreadsheet.xlsx / spells!M63
 - name: disregardment
-  group: Arcane spells
+  id: arcane_disregardment
+  group: arcane
   lvl: '3'
-  types: Enchantment, Arcane 3
+  types: [Enchantment, Arcane 3]
   casting: action
   components: verbal, somatic
   duration: 1d4 + casting bonus hours
@@ -208,9 +160,10 @@ entries:
     a -10 penalty to perception and insight checks. Being directly interacted with or rudely disturbed
     will dispel the effect.
 - name: Dispel magic
-  group: Arcane spells
+  id: arcane_dispel_magic
+  group: arcane
   lvl: '3'
-  types: Abjuration, Arcane 3
+  types: [Abjuration, Arcane 3]
   casting: action
   components: somatic, verbal
   duration: special
@@ -222,9 +175,10 @@ entries:
 
     Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
 - name: Energy beam
-  group: Arcane spells
+  id: arcane_energy_beam
+  group: arcane
   lvl: '3'
-  types: Evocation, Arcane 3
+  types: [Evocation, Arcane 3]
   casting: action
   components: verbal, somatic
   duration: special
@@ -235,9 +189,10 @@ entries:
     surfaces.
   higher_levels: For every level above 3rd, increase lightning and fire damage by 1d6.
 - name: Fireball
-  group: Arcane spells
+  id: arcane_fireball
+  group: arcane
   lvl: '3'
-  types: Evocation, Arcane 3
+  types: [Evocation, Arcane 3]
   casting: action
   components: somatic
   duration: instant
@@ -248,9 +203,10 @@ entries:
     corners) to the center of the sphere in order to be affected.
   higher_levels: For every level above 3rd, increase damage dealt by 1d8.
 - name: Force field
-  group: Arcane spells
+  id: arcane_force_field
+  group: arcane
   lvl: '3'
-  types: Abjuration, Conjuration, Arcane 3
+  types: [Abjuration, Conjuration, Arcane 3]
   casting: action or reaction
   components: somatic
   duration: concentration, up to 1 minute
@@ -260,9 +216,10 @@ entries:
 
     Every time the created barrier is damaged, or a great force is exerted on it, create a concentration check. The DC is equal to the 1/3 the damage dealt.
 - name: Geomancer's totem
-  group: Arcane spells
+  id: arcane_geomancer_s_totem
+  group: arcane
   lvl: '3'
-  types: Conjuration, Transmutation, Abjuration, Arcane 3
+  types: [Conjuration, Transmutation, Abjuration, Arcane 3]
   casting: action
   components: somatic, verbal
   duration: 1 hour
@@ -279,9 +236,10 @@ entries:
   higher_levels: Per level above 3rd, increase the totems aura bonus by 1 and radius by 5 ft. At 4th duration
     is 8 hours, at 5th its 1 day, at 6th its 1 year.
 - name: Illusory decoy
-  group: Arcane spells
+  id: arcane_illusory_decoy
+  group: arcane
   lvl: '3'
-  types: Illusion, Arcane 3
+  types: [Illusion, Arcane 3]
   casting: action
   components: somatic, verbal
   duration: '1'
@@ -291,9 +249,10 @@ entries:
     ended if you make an attack against a creature or the decoy is interacted with.
   higher_levels: Grants an extra turn for each level above 3rd.
 - name: Miasma cloud
-  group: Arcane spells
+  id: arcane_miasma_cloud
+  group: arcane
   lvl: '3'
-  types: Transmutation, Arcane 3
+  types: [Transmutation, Arcane 3]
   casting: action
   components: verbal, somatic, material(1 flask of acid, poison, or similar foul substance)
   duration: 1d4 + casting bonus hours
@@ -305,9 +264,10 @@ entries:
   higher_levels: For every level above 3rd, the cloud area increases by 5 ft(25 ft cube, 30 ft cube, etc)
     the necrotic damage increases by 1d6, and the sickened duration is increased by 1 round.
 - name: Override undead
-  group: Arcane spells
+  id: arcane_override_undead
+  group: arcane
   lvl: '3'
-  types: Necromancy, Enchantment, Arcane 3
+  types: [Necromancy, Enchantment, Arcane 3]
   casting: action
   components: verbal, somatic
   duration: special
@@ -316,9 +276,10 @@ entries:
   higher_levels: For every level above 3rd, the cloud area increases by 5 ft(25 ft cube, 30 ft cube, etc)
     the necrotic damage increases by 1d6, and the sickened duration is increased by 1 round.
 - name: Summon elemental
-  group: Arcane spells
+  id: arcane_summon_elemental
+  group: arcane
   lvl: '3'
-  types: conjuration, transmutation, arcane 3
+  types: [conjuration, transmutation, arcane 3]
   casting: special
   components: somatic, verbal, material (gemstone worth 50 gold or more)
   duration: instant
@@ -327,30 +288,6 @@ entries:
     As an action, begin a ritual to summon an elemental that serves you for a day, or until it is destroyed or dispelled. The spell requires a gemstone which is consumed by the spell and becomes the center of the elemental. The gemstone must have a clear line from your person to the target summoning location.
 
     During the ritual, you must invoke (spend slots/points/scroll, but not gain the effect of it) another spell or cantrip that contains or manipulates the appropriate element( subject to the GM ) on the gemstone. This determines the kind of elemental you summon. If no such spell or cantrip is cast, the ritual fails and this spell fizzles. An elemental of multiple elements can be summoned, if such magic is used (subject to the GM).
-
-    HP: 4d8
-    Block: 3 ( +5)
-    Movement: 40 feet
-
-    Resistances: physical, mundane
-    Immunities: poison, sickened, sleep, prone
-    Properties: regeneration 3
-
-    STR: +3
-    DEX: +3
-    CON: +3
-    INT: +2
-    WIS: +2
-    CHA: +2
-
-    Skills:
-
-    * Arcana +5
-    * Athletics +5
-    * Nature +5
-    * Perception +5
-
-    Attacks: +6 melee, 1d4 per native element of its kind of damage, DC 16
 
     Fire elementals
 
@@ -395,10 +332,14 @@ entries:
     * Explode on death, dealing 3d8 poison damage to all creatures in melee range. DC 16 dexterity save halves.
 
     Note: An elemental created in this manner must roll a d100 if they are not dispelled or destroyed for a full day. On a 100, they remain alive in the current realm/plane, but are no longer bound to the caster or their will. On all other rolls they destabilize. Survivor elementals tend to undergo some form of arcane devolution for the sake of stabilization (subject to the GM).
+  summon_links:
+  - monster: summoned arcane elemental
+  summon_source: dnd spreadsheet.xlsx / spells!M73
 - name: Waypoint
-  group: Arcane spells
+  id: arcane_waypoint
+  group: arcane
   lvl: '3'
-  types: Conjuration, Arcane 3
+  types: [Conjuration, Arcane 3]
   casting: action
   components: somatic, verbal
   duration: instant

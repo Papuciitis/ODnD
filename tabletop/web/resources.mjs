@@ -1,5 +1,5 @@
 export const SHEETS_KEY='vara.character-sheets.v1';
-export const MONSTERS_KEY='vara.monsters.v1';
+export const MONSTERS_KEY='vara.monsters.v2';
 export const RESOURCE_NAMES={tempHP:'Temp HP',arcaneHealth:'Arcane Health',armorClass:'AC',block:'Block',tempBlock:'Temp Block',custom1:'Custom resource 1',custom2:'Custom resource 2'};
 export const ABILITIES=['str','dex','con','int','wis','cha'];
 
@@ -113,7 +113,7 @@ export function characterStats(character,derived={},catalog=[]) {
     const resource=character.customResources?.[index];
     if(resource)resources['custom'+(index+1)]={current:count(resource.current),max:count(resource.max)};
   }
-  const references=new Map(catalog.flatMap(section=>(section.entries || []).map(entry=>[JSON.stringify([section.key,entry.group || '',entry.name]),entry])));
+  const references=new Map(catalog.flatMap(section=>(section.entries || []).map(entry=>[entry.entryId || JSON.stringify([section.key,entry.group || '',entry.name]),entry])));
   const rules=[...(derived.features || []),...(character.features || []),...(character.spells || [])]
     .map(row=>{
       const body=prose(row.description || row.details) || prose(references.get(row.entryId)?.details);

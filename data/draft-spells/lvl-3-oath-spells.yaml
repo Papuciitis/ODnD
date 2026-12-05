@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Binding
-  group: Oath spells
+  id: oath_binding
+  group: oath
   lvl: '3'
-  types: oath 3, evocation, abjuration, transmutation
+  types: [oath 3, evocation, abjuration, transmutation]
   casting: free action
   components: verbal,
   range: 15 feet
@@ -19,9 +20,10 @@ entries:
     * The caster can cause the bound target to be still as a free action, or suffer any number of nonlethal damage.
     * The caster can dismiss the target, in which case they resume the death that was prevented by this spell.
 - name: Blessing of fire
-  group: Oath spells
+  id: oath_blessing_of_fire
+  group: oath
   lvl: '3'
-  types: oath 3, evocation, abjuration, transmutation
+  types: [oath 3, evocation, abjuration, transmutation]
   casting: full round action
   components: somatic, material (1d4 health)
   range: self
@@ -31,9 +33,10 @@ entries:
 
     If a critical hit with the blessed weapon kills a creature, the wielder heals 1 fatigue.
 - name: Brimstone projectile
-  group: Oath spells
+  id: oath_brimstone_projectile
+  group: oath
   lvl: '3'
-  types: Evocation, Oath 3
+  types: [Evocation, Oath 3]
   casting: action
   components: verbal, somatic
   range: special
@@ -45,9 +48,10 @@ entries:
   higher_levels: Per level above 3rd, increase damage bonus and contact damage by 1 extra dice, increase
     smoke cloud radius by 10 ft.
 - name: Channel power
-  group: Oath spells
+  id: oath_channel_power
+  group: oath
   lvl: '3'
-  types: oath 3, abjuration, evocation
+  types: [oath 3, abjuration, evocation]
   casting: action
   components: verbal, somatic.
   range: self
@@ -59,9 +63,10 @@ entries:
 
     If you cast this spell while at 15 health or less, you also heal 2d8 health.
 - name: I forsake you
-  group: Oath spells
+  id: oath_i_forsake_you
+  group: oath
   lvl: '3'
-  types: oath 3, necromancy
+  types: [oath 3, necromancy]
   casting: full round action
   components: somatic, verbal, concentration.
   range: 30 feet.
@@ -69,9 +74,10 @@ entries:
   effect: As a full-round action, force a target to take an extra 1d12 damage from all your attacks. This
     lasts so long as you maintain concentration. You have advantage on concentration checks for this spell.
 - name: Invoke elder magic
-  group: Oath spells
+  id: oath_invoke_elder_magic
+  group: oath
   lvl: '3'
-  types: oath 3, evocation, transmutation, abjuration, divination, teleportation
+  types: [oath 3, evocation, transmutation, abjuration, divination, teleportation]
   casting: action
   components: verbal, somatic
   range: self
@@ -80,9 +86,10 @@ entries:
     a gateway, portal, or surface-based incantation to become invoked and stabilized for an hour (subject
     to the GM.)
 - name: Favor the gods
-  group: Oath spells
+  id: oath_favor_the_gods
+  group: oath
   lvl: '3'
-  types: oath 3, evocation, transmutation, abjuration, divination
+  types: [oath 3, evocation, transmutation, abjuration, divination]
   casting: Pending author ruling
   components: verbal, somatic
   range: self
@@ -109,10 +116,13 @@ entries:
     * The Horned One - Choose up to 2 spells that you can cast directly or from a scroll and that restrict how you cast them (such as not allowing to cast during the day, or requiring only a piercing weapon instead of a bludgeoning weapon) and choose said limitation. For the duration, you may ignore such limitations, allowing you to push them by one iteration (subject to the GM).
   draft_note: The casting line specifies bonus action, but the effect specifies full round action. The
     action cost needs an author ruling.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: Ritual of healing
-  group: Oath spells
+  id: oath_ritual_of_healing
+  group: oath
   lvl: '3'
-  types: Transmutation, Abjuration, Oath 3
+  types: [Transmutation, Abjuration, Oath 3]
   casting: full round action
   components: somatic, verbal
   range: touch
@@ -126,9 +136,10 @@ entries:
     * Restore hearing to the target if deafened.
     * Restore missing digits and teeth.
 - name: Sojourn
-  group: Oath spells
+  id: oath_sojourn
+  group: oath
   lvl: '3'
-  types: oath 3, transmutation
+  types: [oath 3, transmutation]
   casting: action
   components: verbal
   range: self
@@ -137,9 +148,10 @@ entries:
     terrains, gain passage, or navigate lands and territories, to avoid traps and misdirection, and checks
     made to notice thieves.
 - name: Soulpyre
-  group: Oath spells
+  id: oath_soulpyre
+  group: oath
   lvl: '3'
-  types: oath 3, abjuration, evocation
+  types: [oath 3, abjuration, evocation]
   casting: action
   components: verbal, somatic, 1 rest die
   range: self
@@ -158,9 +170,10 @@ entries:
 
     The damage type may change depending on the targets alignment (subject to the GM).
 - name: Spirit bombard
-  group: Oath spells
+  id: oath_spirit_bombard
+  group: oath
   lvl: '3'
-  types: transmutation, evocation, oath 3
+  types: [transmutation, evocation, oath 3]
   casting: action and bonus action.
   components: verbal, somatic, material (Gemstone or precious metal ingot worth at least 20 gold,) person
   range: 120 ft
@@ -172,9 +185,10 @@ entries:
   higher_levels: Per spell level above 3rd, increase both force and fire damage by 1d10. If cast at 5th,
     allows creating a great spirit bombard instead, which deals the damage in 60 ft narrow cone instead.
 - name: 6th sense invocation
-  group: Oath spells
+  id: oath_6th_sense_invocation
+  group: oath
   lvl: '3'
-  types: oath 3, abjuration, evocation
+  types: [oath 3, abjuration, evocation]
   casting: action
   components: verbal, somatic, concentration
   range: self
@@ -186,9 +200,10 @@ entries:
 
     While active, your wisdom saves gain advantage.
 - name: Warding rune
-  group: Oath spells
+  id: oath_warding_rune
+  group: oath
   lvl: '3'
-  types: oath 3, abjuration
+  types: [oath 3, abjuration]
   casting: action
   components: verbal, somatic, locked spell slot
   range: 15 feet
@@ -201,3 +216,5 @@ entries:
     If placed on a valid object, the rune provides a +1 bonus to AC and all saves to all creatures that are friendly or aligned with the caster, including the caster, within a range of 100 ft of the rune.
 
     The rune can be dismissed as an action.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.

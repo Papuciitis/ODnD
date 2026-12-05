@@ -50,8 +50,8 @@
     // that change its structure fall back to the ordinary presentation.
     const tether = "After an unblocked thrown strike,";
     const pull = "As a bonus action, pull it";
-    if (entry?.details?.id === "mi-rare-066"
-      && text.startsWith("This magical Varis Spear uses its printed Throw range.")
+    if (entry?.details?.source_ref === "Magic item generator.xlsx — Rare!A66:D66"
+      && text.startsWith("This magical Spear uses its printed Throw range.")
       && text.indexOf(tether) > 0 && text.indexOf(pull) > text.indexOf(tether)) {
       const first = text.indexOf(tether), second = text.indexOf(pull);
       return [{title: "Throw", text: text.slice(0, first)},
@@ -111,5 +111,40 @@
     container.append(description);
   }
 
-  globalThis.RulePresentation = {appendDescription};
+  function spellOptionHeading(name, desc) {
+    const opening=String(desc ?? "").trimStart().replace(/^<(?:b|strong|em|i)>/i, "");
+    const prefix=opening.slice(0,name.length);
+    const next=opening[name.length];
+    return prefix.toLowerCase()===name.toLowerCase() && (!next || /[\s:.;!?()<>–—-]/.test(next)) ? "" : name;
+  }
+
+  function spellUpgrades(entry) {
+    const list=entry.spellUpgrades;
+    if(!list?.meta)return null;
+    return {heading:list.meta.name,intro:list.meta.desc,
+      items:list.items.map(({name,desc})=>({name,desc,heading:spellOptionHeading(name,desc)}))};
+  }
+
+  function spellUpgradeTerms(entry) {
+    const list=entry.spellUpgrades;
+    return list?.meta?[list.meta.name,...list.items.map(item=>item.name)].join(" "):"";
+  }
+
+  const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  function spellOptionHtml(name,desc,renderRule) {
+    const heading=spellOptionHeading(name,desc);
+    return `<section class="detail-section">${heading?`<h4>${escape(heading)}</h4>`:''}${renderRule(desc)}</section>`;
+  }
+
+  function spellRulesHtml(entry,renderRule) {
+    const list=spellUpgrades(entry);
+    if(!entry.details || typeof entry.details!=="object" || Array.isArray(entry.details))return renderRule(entry.details);
+    const {id,hex_tier,...visible}=entry.details;
+    if(Array.isArray(visible.summons))visible.summons=visible.summons.map(({entryId,...summon})=>summon);
+    if(!list)return renderRule(visible);
+    delete visible.upgrades;
+    return renderRule(visible)+`<section class="detail-section"><h3>${escape(list.heading)}</h3>${list.intro?renderRule(list.intro):''}${list.items.map(item=>spellOptionHtml(item.name,item.desc,renderRule)).join('')}</section>`;
+  }
+
+  globalThis.RulePresentation = {appendDescription,spellUpgrades,spellUpgradeTerms,spellOptionHtml,spellRulesHtml};
 })();

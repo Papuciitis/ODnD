@@ -1,0 +1,155 @@
+section: monsters
+entries:
+- name: Blood Boar
+  group: Chronica · Enemies/forest/day
+  reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28875
+  encounter_theme: Forests
+  meta: Large beast
+  ac: '14'
+  hp: '107'
+  speed: '40'
+  abilities:
+    str: '18'
+    dex: '10'
+    con: '17'
+    int: '2'
+    wis: '9'
+    cha: '5'
+  traits:
+  - name: Berserk
+    description: |-
+      At the start of its turn the boar can gain advantage on all melee weapon attack rolls during that turn but attack rolls against it have advantage until the start of its next turn.
+  - name: Charge
+    description: |-
+      If the boar moves at least 20 feet straight toward a target and then lands an unblocked strike against it with a tusk attack on the same turn the target takes an extra 7 (2d6) slashing damage. If the target is a creature it must succeed on a DC 14 Strength saving throw or be knocked prone.
+  actions:
+  - name: Tusks
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 2d8+4 + 2d6 slashing + acid.'
+  additional_rules: |-
+    Senses passive Perception 9
+    Languages —
+    Challenge 4 (1,100 XP)
+  senses: passive Perception 9
+  languages: —
+  height: 6 feet 5 inches
+  weight: 1600 pounds
+  cr: '4'
+  ability_score_status: sourced
+  block: 0 pool / +0 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Large
+  type: beast
+- name: Boar
+  group: Chronica · Enemies/forest/day
+  reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28876
+  encounter_theme: [Forests, Grasslands & savannas]
+  meta: Medium beast
+  ac: '11'
+  hp: '18'
+  speed: 40 ft
+  abilities:
+    str: '13'
+    dex: '11'
+    con: '12'
+    int: '2'
+    wis: '9'
+    cha: '5'
+  traits:
+  - name: Charge
+    description: |-
+      If the boar moves at least 20 ft. straight toward a target and then lands an unblocked strike against it with a tusk attack on the same turn the target takes an extra 3 (1d6) slashing damage. If the target is a creature it must succeed on a DC 11 Strength saving throw or be knocked prone.
+  - name: Relentless
+    description: |-
+      (Recharges after a Short or Long Rest): If the boar takes 7 damage or less that would reduce it to 0 Hit Points it is reduced to 1 hit point instead.
+  actions:
+  - name: Tusk
+    description: 'Attack +3 to hit; Block DC 11. Reach/range: 5 ft. Unblocked strike: 1d6+1 Slashing.'
+  additional_rules: |-
+    Senses Passive Perception 9
+    Languages --
+    Challenge 1/4 (50 XP)
+  senses: Passive Perception 9
+  languages: —
+  height: 3 feet
+  weight: 285 pounds
+  cr: 1/4
+  ability_score_status: sourced
+  block: 0 pool / +0 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Medium
+  type: beast
+- name: Dire Boar
+  group: Chronica · Enemies/forest/day
+  reference: Chronica Tales of Custead pt.2 / Enemies/forest/day / entity 28877
+  encounter_theme: Forests
+  meta: Large Beast
+  ac: '12'
+  hp: '65'
+  speed: '40'
+  abilities:
+    str: '17'
+    dex: '10'
+    con: '16'
+    int: '2'
+    wis: '7'
+    cha: '5'
+  traits:
+  - name: Charge
+    description: |-
+      If the boar moves at least 20 ft. straight toward a target and then lands an unblocked strike against it with a tusk attack on the same turn the target takes an extra 7 (2d6) slashing damage. If the target is a creature it must succeed on a DC 13 Strength saving throw or be knocked prone.
+  - name: Relentless
+    description: |-
+      (Recharges after a Short or Long Rest). If the boar takes 10 damage or less that would reduce it to 0 hit points it is reduced to 1 hit point instead.
+  actions:
+  - name: Tusk
+    description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 2d6+3 Slashing.'
+  additional_rules: |-
+    Senses Passive Perception 8
+    Languages --
+    Challenge 2 (450 XP)
+  senses: Passive Perception 8
+  languages: —
+  height: 6 feet
+  weight: 1200 pounds
+  cr: '2'
+  ability_score_status: sourced
+  block: 0 pool / +0 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Large
+  type: beast
+- name: Golden Sow
+  group: Recovered farm fauna
+  reference: GPT discussion / 2023-06-15 / Golden Sow; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Forests
+  meta: Medium beast, unaligned
+  size: Medium
+  type: beast
+  alignment: unaligned
+  cr: 1/4
+  ac: '10'
+  hp: 11 (2d8 + 2)
+  speed: 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '13'
+    dex: '8'
+    con: '12'
+    int: '4'
+    wis: '9'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: passive Perception 9
+  languages: understands Common but cannot speak
+  traits:
+  - name: Truffle Scent
+    description: Advantage on smell-based Wisdom (Perception) checks to find truffles.
+  actions:
+  - name: Tusk
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 2d4 + 1 slashing
+      damage.'
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.

@@ -1,0 +1,187 @@
+section: monsters
+entries:
+- name: Goblin Shark
+  group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Goblin Shark
+  encounter_theme: Waters & shores
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '5'
+  ac: '16'
+  hp: '85'
+  speed: swim 20 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '22'
+    dex: '18'
+    con: '20'
+    int: '2'
+    wis: '16'
+    cha: '4'
+  proficiency_bonus: '+3'
+  senses: |-
+    electrolocation 20 ft. (precise for living creatures underwater), scent 100 ft. (imprecise), blood scent 1 mile underwater, passive Perception 13
+  languages: —
+  traits:
+  - name: Aquatic
+    description: Breathes water, not air; outside water it uses the current suffocation rules.
+  - name: Underwater Camouflage
+    description: May attempt to Hide underwater without cover; it still must be unseen when the check succeeds.
+  - name: Grasping Jaws
+    description: |-
+      A creature that escapes the jaws receives one stack of current Bleeding. The escape itself does not deal a second bite's damage. Use current Bleeding timing and removal.
+  actions:
+  - name: Jaws
+    description: "Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d8 + 6 piercing\
+      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 17). Only one creature\
+      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. "
+  - name: Lunging Bite
+    description: |-
+      Spends its action and up to 10 ft. of its normal movement to swim straight, then makes one Jaws attack with reach 10 ft. It cannot use Multiattack in the same action.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +6, DEX +4, CON +5, INT -4, WIS +3, CHA -3
+- name: Great White Shark
+  group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Great White Shark
+  encounter_theme: Waters & shores
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '4'
+  ac: '17'
+  hp: '60'
+  speed: swim 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '22'
+    dex: '14'
+    con: '18'
+    int: '2'
+    wis: '12'
+    cha: '2'
+  proficiency_bonus: '+2'
+  senses: scent 100 ft. (imprecise), blood scent 1 mile underwater, passive Perception 11
+  languages: —
+  traits:
+  - name: Aquatic
+    description: Breathes water, not air; outside water it uses the current suffocation rules.
+  actions:
+  - name: Jaws
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d12 + 8 piercing
+      damage. '
+  - name: Breach
+    description: |-
+      Spends its action and normal movement to swim up to its speed and leap up to 25 ft. vertically out of the water. Makes one Jaws attack against a creature along the jump within 30 ft. of the surface, then falls back into water. The leap grants no second move or attack.
+  - name: Savage
+    description: |-
+      Only if it dealt damage with Jaws earlier this turn and the target remains within reach: deals 1d12 slashing damage to that target. Costs its action, so it requires a separately granted earlier attack; it is not a free rider and does not grant another action.
+  - name: Strafing Chomp
+    description: |-
+      Spends its action and normal movement: swims up to half its speed, makes one Jaws attack dealing half its normal damage (round down), then swims up to half its speed. Total movement is at most its speed.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +6, DEX +2, CON +4, INT -4, WIS +1, CHA -4
+- name: Crocshark
+  group: Recovered aquatic fauna
+  reference: GPT discussion / 2025-09-17 / Crocshark; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Waters & shores
+  meta: Medium beast, unaligned
+  size: Medium
+  type: beast
+  alignment: unaligned
+  cr: '1'
+  ac: '14'
+  hp: 27 (5d8 + 5)
+  speed: 20 ft., swim 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '13'
+    int: '2'
+    wis: '12'
+    cha: '7'
+  proficiency_bonus: '+2'
+  senses: darkvision 30 ft., passive Perception 11
+  languages: —
+  traits:
+  - name: Amphibious
+    description: Can breathe air and water.
+  - name: Hold Breath
+    description: Can hold its breath for 30 minutes if a breathing hazard suppresses its normal respiration.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d8 + 3 piercing damage. A Large or smaller target is Grappled (escape DC 13: spend an action to make a Strength (Athletics) or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves its reach. It cannot bite another target until it releases this grapple (free action).
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+- name: Crab Shark
+  group: Amphibious hybrids
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=10 / Crab Shark
+  encounter_theme:
+  - Waters & shores
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '4'
+  ac: '14'
+  hp: '85'
+  speed: 30 ft., swim 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '18'
+    dex: '12'
+    con: '16'
+    int: '3'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., blood sense 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +3
+  saving_throws: Str +6, Con +5
+  description: |-
+    An amphibious shore hunter with a shark’s jaws and a crab’s armored limbs, drawn toward injured prey.
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Shore Ambusher
+    description: |-
+      While partially submerged in water or surf, has advantage on Dexterity (Stealth) checks and attack rolls during the first round of combat.
+  - name: Scent of Weakness
+    description: |-
+      Senses the presence and location of any creature below its maximum HP within 60 ft., in air or water, unless that creature is behind total cover. This does not rely on sight. It has advantage on attacks against creatures detected this way and prioritizes the detected creature with the lowest current HP.
+  - name: Jaw Hold
+    description: |-
+      Can hold one Medium or smaller creature in its jaws, and cannot use Bite and Devour against another target while holding it. Escape costs an action: DC 14 Strength or Dexterity check. Grappled and Snared from this hold end together when the hold ends, including release without an action, the shark becoming Incapacitated or separation beyond 5 ft.
+  - name: Devoured Prey
+    description: |-
+      Stomach capacity is one Medium or smaller creature. A creature swallowed by Bite and Devour is Blinded and Snared, has total cover from outside, and cannot target anything outside except the shark itself. It may attack the stomach using the shark’s AC and ordinary attack/Block rules. While a captive is inside, walking and swimming speeds are each reduced by 10 ft. If still inside at the end of the shark’s next turn after swallowing, the captive dies: this is the source creature’s explicit lethal deadline. Regurgitation or escape before then cancels that deadline and restores the shark’s speeds; it does not restore HP or change the captive’s prior dying state. If one creature within 5 ft. deals at least 20 damage to the shark during one turn while a captive is inside, the shark makes a DC 14 Constitution save at that turn’s end; on failure it regurgitates the captive in an unoccupied space within 5 ft. Teleporting out also escapes. When the shark dies, the deadline ends and the captive can exit Prone by spending 5 ft. of movement.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and Devour attack and one Claw attack, subject to its jaw hold.
+  - name: Bite and Devour
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 15 (2d10 + 4) piercing damage. If this damage reduces a Medium or smaller creature to 0 HP and the stomach is empty, the target is swallowed and the outside jaw hold ends. Otherwise, a Medium or smaller target makes a DC 14 Strength save or is Grappled and Snared in its jaws.
+  - name: Claw
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) slashing damage.
+  - name: Surging Lunge (Recharge 5–6)
+    description: |-
+      Moves up to 20 ft. without provoking opportunity attacks, in addition to its ordinary movement, and can make one Bite and Devour attack against each chosen creature that comes within 5 ft. during that movement, at most once per creature. Each is a normal blockable attack with its full riders. A held creature must be released before biting a different target; the stomach capacity still applies. This whole procedure uses one action. Roll recharge at the start of its turn.
+  - name: Regurgitate
+    description: |-
+      As an action, expels its current swallowed creature or remains into an unoccupied space within 5 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects, including the pending lethal deadline and the shark’s speed reduction. It restores no HP and does not change whether the expelled creature is alive, dead or dying.

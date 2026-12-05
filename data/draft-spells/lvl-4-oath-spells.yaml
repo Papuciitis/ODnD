@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Brand
-  group: Oath spells
+  id: oath_brand
+  group: oath
   lvl: '4'
-  types: Evocation, Oath 4
+  types: [Evocation, Oath 4]
   casting: bonus action
   components: verbal, somatic
   range: 15 ft
@@ -16,9 +17,10 @@ entries:
   higher_levels: At 5th level, damage is increased by 3d6 and penalty is increased to -3/-1d6. At 6th
     level, you can spend a bonus action to set a cursed branded target of choice on fire.
 - name: Clarity
-  group: Oath spells
+  id: oath_clarity
+  group: oath
   lvl: '4'
-  types: Divination, Oath 4
+  types: [Divination, Oath 4]
   casting: 3 full round actions
   components: verbal, somatic
   range: 15 ft
@@ -28,9 +30,10 @@ entries:
     to the GM. )
   higher_levels: Per level above 4th, add an extra maximum word.
 - name: Colossal weapon
-  group: Oath spells
+  id: oath_colossal_weapon
+  group: oath
   lvl: '4'
-  types: Conjuration, Transmutation, Oath 4
+  types: [Conjuration, Transmutation, Oath 4]
   casting: full round action
   components: verbal, somatic
   range: touch
@@ -42,9 +45,10 @@ entries:
 
     It gains +1 damage per 5 ft traveled since start of turn or last attack (whichever occurred last)
 - name: Major blessing
-  group: Oath spells
+  id: oath_major_blessing
+  group: oath
   lvl: '4'
-  types: Abjuration, Oath 4
+  types: [Abjuration, Oath 4]
   casting: action
   components: verbal, somatic
   range: 15 ft
@@ -52,9 +56,10 @@ entries:
   effect: As an action, allow a creature to remake a save vs a spell or ongoing curse to dispel it, and
     grant it a +1d4 bonus to d20 rolls for the next minute.
 - name: Major Curse
-  group: Oath spells
+  id: oath_major_curse
+  group: oath
   lvl: '4'
-  types: Necromancy, Oath 4
+  types: [Necromancy, Oath 4]
   casting: action
   components: verbal, somatic
   range: 25 ft
@@ -64,9 +69,10 @@ entries:
 
     If cast on a creature benefitting from a blessing effect, attempt to dispel the highest level blessing effect on them.
 - name: Greater heal
-  group: Oath spells
+  id: oath_greater_heal
+  group: oath
   lvl: '4'
-  types: Necromancy, Abjuration, Oath 4
+  types: [Necromancy, Abjuration, Oath 4]
   casting: action
   components: verbal, somatic
   range: touch
@@ -76,9 +82,10 @@ entries:
 
     Can be used to revive a character that died in the previous turn, Returning them with 1 remaining death save, restoring only half health to them, but mending their fatal wounds.
 - name: Keening
-  group: Oath spells
+  id: oath_keening
+  group: oath
   lvl: '4'
-  types: Abjuration, Oath 4
+  types: [Abjuration, Oath 4]
   casting: bonus action
   components: verbal, somatic
   range: self
@@ -90,9 +97,10 @@ entries:
   higher_levels: Per level above 4th, can target an extra creature within 15 ft. Spell is ended if additional
     creatures cast spells or cantrips.
 - name: Weigh soul
-  group: Oath spells
+  id: oath_weigh_soul
+  group: oath
   lvl: '4'
-  types: Evocation, Necromancy
+  types: [Evocation, Necromancy]
   casting: bonus action
   components: verbal, somatic, 1 death save
   range: self
@@ -109,9 +117,10 @@ entries:
     dice. At 6th level, make 3 death saves, increase damage by 1d8 and spell duration increase to 1d10
     increments, and increase duration and temporary rest dice by 2,
 - name: 'Power word: Messenger'
-  group: Oath spells
+  id: oath_power_word_messenger
+  group: oath
   lvl: '4'
-  types: Abjuration, Oath 6
+  types: [Abjuration, Oath 6]
   casting: action
   components: verbal, somatic, 1 rest die.
   range: special

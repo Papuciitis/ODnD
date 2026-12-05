@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 const root = path.resolve(__dirname, '..');
 const plain = value => JSON.parse(JSON.stringify(value));
 
@@ -11,7 +11,7 @@ function setup(extraSections = []) {
   const file = path.join(root, 'web/character-builder.js');
   assert.ok(fs.existsSync(file), 'The character creator must provide a six-step draft wizard');
   const context = vm.createContext({crypto:require('node:crypto').webcrypto});
-  for (const name of ['entry-order.js','item-views.js','magic-categories.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-feats.js','character-rules.js','character-builder.js']) {
+  for (const name of ['entry-order.js','item-views.js','magic-categories.js','magic-items.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-builder.js']) {
     vm.runInContext(fs.readFileSync(path.join(root,'web',name),'utf8'),context);
   }
   const metadata = {
@@ -25,6 +25,22 @@ function setup(extraSections = []) {
   return {builder,rules,State:context.CharacterState,shows,finished,cancelled,catalog,context};
 }
 const input=(builderPath,value,type='text')=>({dataset:{builderPath},value,type});
+
+test('owned equipment exposes source inheritance and an explicit editable bonus',()=>{
+  const entry={name:'Declared blade',group:'Rare',source:'magic-items/test.yaml',details:{id:'declared-blade',base_item:'Dagger',magic_bonus:3}};
+  const h=setup([{key:'magic-items',entries:[entry]}]),c=h.rules.enable(h.State.createCharacter());
+  c.build.classId='fighter';c.inventory=[{id:'owned',name:entry.name,entryId:h.context.MagicItems.entryId('magic-items',entry),quantity:1,equipped:true,...h.context.MagicItems.inventoryFields(entry)}];
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'4'}});
+  h.builder.handleAction('builder-equipment-view',{dataset:{equipmentView:'inventory'}});
+  assert.match(h.shows.at(-1)[1],/Follow source/);
+  assert.match(h.shows.at(-1)[1],/data-builder-gear="magicBonus"[^>]*disabled/);
+  h.builder.handleChange({dataset:{builderGear:'magicBonusMode',builderIndex:'0'},value:'override'});
+  assert.doesNotMatch(h.shows.at(-1)[1],/data-builder-gear="magicBonus"[^>]*disabled/);
+  h.builder.handleChange({dataset:{builderGear:'magicBonus',builderIndex:'0'},value:'0'});
+  assert.match(h.shows.at(-1)[1],/value="0"[^>]*data-builder-gear="magicBonus"/);
+  h.builder.handleChange({dataset:{builderGear:'magicBonusMode',builderIndex:'0'},value:'source'});
+  assert.match(h.shows.at(-1)[1],/value="3"[^>]*data-builder-gear="magicBonus"[^>]*disabled/);
+});
 
 test('feature and eligible archetype views use unlock levels before names',()=>{
   const {builder,rules,State,shows}=setup();

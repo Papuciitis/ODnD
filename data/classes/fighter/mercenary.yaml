@@ -1,0 +1,120 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/fighter-x/1-mercenary
+- name: Mercenary
+  group: Fighter archetypes
+  sections:
+  - name: Tactical dice
+    rules: |-
+      At 4th fighter level, gain a number of tactical dice equal to your fighter level. A tactical die can be added to one of the following for either yourself or an ally within 10 ft as a free action:
+
+      * the DC of a block check from an attack by you or an ally within 10 ft
+      * the DC of a maneuver of you or an ally within 10 ft
+      * the damage roll of an attack or trap you set up
+      * the DC of a trap you or an ally within 10 ft sets up
+
+      You can spend up to as many tactical dice at once as your intelligence bonus (min 1)
+
+      The value of a tactical dice is 1d4. All tactical dice are restored every long rest, and 2 tactical dice are restored every rest.
+  - name: Battle training
+    rules: At 4th fighter level, gain 2 upgrades from the tactical training or weapon expertise branches of the fighting
+      skill tree.
+  - name: Weapon training
+    rules: At 4th fighter level, choose a weapon group and, optionally, gain proficiency with it. You can always perform
+      up to one maneuver with weapons of that group without expending the bonus action cost. You can do so up to once per
+      turn.
+  - name: Get a grip
+    rules: At 5th fighter level, second wind restores 2d4 extra health and allows you to remake a save vs an ongoing spell
+      effect or condition.
+  - name: 'Battle tactics:'
+    rules: |-
+      At 5th fighter level, you can spend tactical dice to do the following:
+
+      * Grant yourself a bonus to a block check equal to the tactical dice as a free action.
+      * Grant yourself or an ally a bonus to a wisdom or intelligence save equal to the tactical dice as a reaction.
+  - name: Mercenary trait
+    intro: |+
+      At 5th fighter level, choose 2 upgrades from the list below:
+
+    options:
+    - name: Greater tactical dice
+      rules: |
+        Your tactical dice are increased by 1 size category. Can be taken multiple times.
+    - name: Battle planning
+      rules: |
+        You can grant an ally or parting group a tactical dice for use of their choice later. +1 to max number of tactical dice.
+    - name: Defense tactician
+      rules: |
+        You can spend tactical dice to grant yourself or an ally an instance of block per dice spent as a reaction.
+    - name: Warmasters shout
+      rules: |
+        You can spend battle dice to grant all creatures within range a bonus to saves vs charm, illusion, fear, distraction, or command effects for the next 3 rounds as a bonus action. Also deals sonic damage equal to dice spent to enemies within 10 ft.
+    - name: Keen eye
+      rules: |
+        You can spend tactical dice to grant a thrown or ranged attack a bonus to attack. +1 per dice spent.
+    - name: Strike first
+      rules: |
+        You can spend tactical dice to grant yourself a bonus to initiative rolls.
+    - name: Seasoned talker
+      rules: |
+        You can use a tactical dice to grant yourself or an ally a bonus to disguise, sleight of hand, or deception checks as a free action.
+    - name: Pragmatism
+      rules: |
+        You regain 1 tactical dice extra every rest, and your tactical dice maximum is increased by 2.
+    - name: Ironclad
+      rules: |
+        You ignore 1 bulk from armor and equipment. While wearing heavy armor, your attacks deal 1d4 extra force damage, and you gain a +2 bonus to saves vs move, prone, or displacement effects. You gain +1 block from heavy and medium armor.
+    - name: Trusty Equipment
+      rules: |
+        You can use tactical dice in place of rest dice for items.
+    - name: Personalized equipment
+      rules: |
+        During a rest, lock 1 rest die until the weapon breaks or you abandon it. Choose a number of modifications equal to your Intelligence bonus minus 1 (minimum 1). Options are Reach I, Tool, Ignite with 1d6 fire damage, Follow-up (on a hit, attack with disadvantage), Bleeding or Stunned on an unblocked critical hit, or a serrated edge (on an unblocked hit, roll a 1d4 chance die; a success applies Bleeding). For Wild Swings, Rip on a critical hit, Chop and Hook, follow the specific weapon’s listed maneuver. Granting one to a weapon without a listed sequence is pending.
+    - name: Wandering swordsmith
+      rules: |-
+        You can spend 1 rest die or 2 tactical dice to remove a -1 penalty from a weapon. You can triple the cost to do this as an action outside of a rest. You can spend 1 rest die or tactical dice to maintain a weapon, granting it a +1 bonus while maintained, reducing by 1 every long rest. Gain proficiency with smiths tools.
+
+        At 6th fighter level, choose another upgrade.
+  - name: Warband signature
+    intro: |
+      At 6th fighter level, pick a weapon group and pick a property to add to it. Weapons you wield of this group can be modified during a rest at no cost by you to have them, but prove unwieldy in the hands of those who do not have your particular skills.
+
+      Available properties:
+
+      * Gain Reach I. On a hit, you may forgo damage to make the target attempt a Dexterity or Strength save against the weapon’s block DC. On a failed save, apply Prone.
+    options:
+    - name: Serrated edge
+      rules: |
+        On an unblocked hit, roll a 1d3 chance die. On a success, apply Bleeding.
+        * Critical hits gain block-X and cannot be blocked.
+        * Apply Stunned for 1 round on an unblocked critical hit.
+        * On a critical hit, make a follow-up attack with disadvantage. Use the weapon’s listed Wild Strikes maneuver if present. A version for other weapons is pending.
+        * Breach on a critical hit
+    - name: Clutch / free-handed attack upgrade
+      rules: |-
+        pending. These are attack triggers and the granted attack effect is unspecified.
+        * windup & ram
+        * double-strike
+        * Expose & disarm
+        * Use the weapon’s listed Hook maneuver if present. On a hit, you may forgo damage to contest Athletics against the target’s Athletics or Acrobatics. On a success, swap places. A Hook sequence for other weapons is pending.
+        * Gain Ignite with 1d8 fire damage. You can choose to deal bludgeoning damage.
+  - name: Oath of war
+    intro: |+
+      At 6th fighter level, choose one ability from the list below:
+
+    options:
+    - name: Bloodlust
+      rules: |
+        You regain 1 tactical dice when slaying a sentient small or medium creature.
+    - name: Command
+      rules: |
+        You regain 4 tactical dice and 1 rest die when ending or averting combat. Your battle dice can apply to allies damage as well, and the range is increased to 30 ft. Your tactical dice maximum is increased by 2.
+    - name: Glory
+      rules: |
+        Your tactical dice size is increased by 1 size category. You regain 1 extra tactical dice every rest.
+    - name: Prestige
+      rules: |
+        Your warband signature weapon group is further modified with one of the following additional properties: Reach I, thrust, sidestep, ignite 1d8, agile, effort, swift. You have a +1 bonus to melee weapon attacks. You regain 1 tactical dice when landing an unblocked critical hit.
+    - name: Duty
+      rules: |-
+        Whenever you use second wind, you restore 1d4 extra health, 1 tactical dice, and allows the get a grip save vs ongoing effects to be made against up to two different conditions or effects.

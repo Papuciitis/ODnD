@@ -1,0 +1,981 @@
+section: monsters
+entries:
+- name: Red Sundew
+  group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Red Sundew
+  encounter_theme: Swamps & marshes
+  meta: Huge plant, neutral
+  size: Huge
+  type: plant
+  alignment: neutral
+  cr: '13'
+  ac: '11'
+  hp: '142'
+  speed: 20 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '29'
+    dex: '8'
+    con: '21'
+    int: '2'
+    wis: '13'
+    cha: '8'
+  proficiency_bonus: '+5'
+  senses: woodsense 60 ft. (creatures/objects touching connected vegetation), low-light vision, passive Perception
+    11
+  languages: —
+  traits:
+  - name: Sticky Acid
+    description: |-
+      An unblocked Slam coats the target in acid: 6 acid damage immediately and at the start of each of its turns for 1d4 + 1 rounds. Repeated coating refreshes duration without stacking. Any creature can spend an action and 1 gallon of water within reach to wash it off. Merely Blocked slams do not coat. Contacting its body directly applies the same coating once; a weapon touching it can be withdrawn without coating its wielder.
+  - name: Acid and Objects
+    description: |-
+      A nonmagical wood or metal object continuously coated takes 6 acid damage each round. Washing it ends this. Use the current object's AC/HP; this does not introduce a new permanent armor-rating or Block penalty.
+  actions:
+  - name: Multiattack
+    description: Makes four Slam attacks, distributing them among free tendrils and their held targets.
+  - name: Slam
+    description: "Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 2d6 + 9 bludgeoning\
+      \ damage. A Large or smaller target may be Grappled (escape action STR or DEX DC 22). Each of its four tendrils\
+      \ holds at most one target and cannot strike another target while holding. The target also suffers Sticky\
+      \ Acid. "
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +9, DEX -1, CON +5, INT -4, WIS +1, CHA -1
+  damage_immunities: fire, acid, poison
+  condition_immunities: Poisoned, Paralyzed, Stunned, Charmed, Afraid
+- name: Luminous Strangler Moss
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=11
+  meta: Large plant, unaligned
+  size: Large
+  type: plant
+  alignment: unaligned
+  cr: '3'
+  ac: '10'
+  hp: '45'
+  speed: 10 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '22'
+    dex: '10'
+    con: '18'
+    int: '6'
+    wis: '14'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 30 ft., passive Perception 12
+  languages: —
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 5 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Cavelight
+    description: Sheds dim light within 15 ft.; can suppress or resume the glow as a bonus action.
+  actions:
+  - name: Mossy Tendril
+    description: "Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d6 + 6 bludgeoning\
+      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 16). Holds only one target\
+      \ with this limb and releases it if Incapacitated or separated beyond 10 ft.. "
+  - name: Drain the Held (Recharge 5–6)
+    description: |-
+      One creature Grappled by a tendril makes a DC 14 CON save. Failure: 2d6 necrotic and the moss heals half the actual HP damage dealt; success: half damage and no healing. This costs its whole action and does not include a Tendril attack.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +6, DEX +0, CON +4, INT -2, WIS +2, CHA -2
+  encounter_theme: Dungeons & lairs
+  source_naming:
+    original_name: Cavelight Moss
+    previous_names:
+    - Cavelight Moss
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Sporebound Thrall
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=37
+  meta: Medium plant, unaligned
+  size: Medium
+  type: plant
+  alignment: unaligned
+  cr: '4'
+  ac: '14'
+  hp: '45'
+  speed: 40 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '12'
+    dex: '18'
+    con: '12'
+    int: '16'
+    wis: '16'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Common
+  traits:
+  - name: Fungal Aura
+    description: |-
+      A creature starting its turn within 5 ft. takes 3 acid damage and makes a Spore Infection save. Each target makes at most one infection save per turn from this thrall, regardless of attack/aura overlap.
+  - name: Spore Infection
+    description: |-
+      Exposure requires a DC 11 CON save. Failure: Diseased. At each dawn repeat the save; one success ends it. A failed dawn save adds 1 Fatigue (maximum 3 from this disease). After 3 failed dawn saves, it is Weakened until cured; it does not lose its character or become an NPC automatically. Normal Diseased recovery applies. A creature administering magical affliction-removal ends the infection normally; mundane treatment during a short rest can grant advantage on the next dawn save with a DC 15 WIS (Medicine) check.
+  actions:
+  - name: Fist
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 1 bludgeoning
+      damage. '
+  - name: Spore Breath
+    description: "Ranged attack: +6 to hit, range 10/20 ft., one target; Block DC 14. Unblocked strike: 2d6 + 1\
+      \ acid damage. If it deals HP damage, the target is exposed to Spore Infection. "
+  - name: Spore Cloud (Recharge 5–6)
+    description: |-
+      Creatures in a 10-ft.-radius area within 20 ft. make a DC 11 DEX save. Failure: 2d6 + 1 acid and exposure to Spore Infection; success: half damage, no infection.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +1, DEX +4, CON +1, INT +3, WIS +3, CHA -2
+  casting_ability: INT
+  spell_attack: '+5'
+  spell_save_dc: '13'
+  condition_immunities: Afraid
+  encounter_theme: Horror & hauntings
+  source_naming:
+    original_name: Mindrot Thrall
+    previous_names:
+    - Mindrot Thrall
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Deathcap Fungal Guardian
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=38 / Deathcap Fungal Guardian
+  meta: Medium plant, unaligned
+  size: Medium
+  type: plant
+  alignment: unaligned
+  cr: '3'
+  ac: '12'
+  hp: '47'
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '18'
+    int: '12'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Undercommon; empathic spore communication 30 ft.
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Contact Poison
+    description: |-
+      A living creature starting its turn within 5 ft. makes a DC 14 CON save: 1d6 poison damage on failure, half on success. Other mycolids are immune to this aura.
+  actions:
+  - name: Debilitating Touch
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 poison
+      damage. '
+  - name: Paralytic Spores (Recharge 5–6)
+    description: |-
+      Living creatures within 20 ft. make a DC 14 CON save. Failure: Paralyzed until the end of their next turn; success: unaffected. A creature recovering from or succeeding against these spores is immune for 24 hours.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +5, DEX +2, CON +4, INT +1, WIS +3, CHA +0
+  encounter_theme: Dungeons & lairs
+  source_naming:
+    original_name: Deathcap Mycolid
+    previous_names:
+    - Deathcap Mycolid
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Hallucinogenic Fungal Guardian
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=38 / Hallucinogenic Fungal Guardian
+  meta: Medium plant, unaligned
+  size: Medium
+  type: plant
+  alignment: unaligned
+  cr: '3'
+  ac: '12'
+  hp: '47'
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '18'
+    int: '12'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Undercommon; empathic spore communication 30 ft.
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Hallucinogenic Haze
+    description: |-
+      Other living creatures starting within 5 ft. make a DC 14 CON save; failure: Disoriented until the start of their next turn, success: unaffected. It gains no extra free forced movement from this haze.
+  actions:
+  - name: Debilitating Touch
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 poison
+      damage. '
+  - name: Hallucinogenic Spores (Recharge 5–6)
+    description: |-
+      Living creatures within 30 ft. make a DC 14 WIS save. On failure, they perceive three illusory copies for up to 1 minute, requiring the mycolid's concentration. Copies appear within 20 ft., share its AC and vanish when hit; they have no attacks, turns or object interactions. When an affected creature attacks the mycolid, randomly assign the attack among it and visible copies. A successful WIS save at the end of each turn ends the effect for that creature. Initial success sees through the copies immediately.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +5, DEX +2, CON +4, INT +1, WIS +3, CHA +0
+  bonus_actions:
+  - name: Spore Swap
+    description: |-
+      While its Hallucinogenic Spores are active, may teleport to one copy within 20 ft.; that copy takes its old position. Once per turn, using its sole bonus action, with no attack granted. Creatures that see through the illusion still see the teleport.
+  encounter_theme: Dungeons & lairs
+  source_naming:
+    original_name: Psilocybe Mycolid
+    previous_names:
+    - Psilocybe Mycolid
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Thorn Spitter
+  group: Tarta Homebrewery - Summons
+  reference: draft2.pdf / PDF page 71
+  encounter_theme: [Forests, Jungles]
+  meta: Medium plant, unaligned
+  size: Medium
+  type: plant
+  alignment: unaligned
+  cr: '2'
+  ac: 12 (natural armor)
+  hp: 27 (5d8 + 5)
+  speed: 0 ft.
+  abilities:
+    str: '15'
+    dex: '14'
+    con: '13'
+    int: '6'
+    wis: '12'
+    cha: '7'
+  traits:
+  - name: Optional controlled companion
+    description: |-
+      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
+  - name: Rooted plant
+    description: |-
+      Cannot move from the space where it is placed. It can still take actions and reactions, but has only the attacks listed here.
+  actions:
+  - name: Thorn Spit
+    description: |-
+      Ranged spell attack +4; range 60 ft.; one creature; Block DC 12. Unblocked strike: 4d10 piercing damage. If an existing effect or the GM assigns a controller and calls for its casting statistics, use that controller's spell attack bonus instead of +4, and Block DC 8 + that spell attack bonus. This action makes one attack, not one attack against every creature in range.
+  block: 2 pool / +2 check
+  senses: darkvision 60 ft., passive Perception 13
+  languages: understands its controller's languages but cannot speak
+  damage_vulnerabilities: fire
+  damage_resistances: piercing from nonmagical attacks
+  condition_immunities: Charmed; Shaken, Afraid and Terrified
+- name: Rootbound Stalker
+  group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 7
+  encounter_theme: Forests
+  meta: Medium plant, neutral evil
+  cr: '1'
+  ac: 12 (natural armor)
+  hp: 27 (5d8 + 5)
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '15'
+    dex: '14'
+    con: '13'
+    int: '6'
+    wis: '12'
+    cha: '7'
+  saving_throws: Dex +4
+  skills: Perception +3, Stealth +6
+  damage_vulnerabilities: fire
+  damage_resistances: piercing from nonmagical attacks
+  condition_immunities: Charmed; fear effects (Shaken, Afraid, Terrified)
+  senses: darkvision 60 ft., passive Perception 13
+  languages: understands Common and Sylvan but cannot speak
+  traits:
+  - name: Forest Camouflage
+    description: Advantage on Dexterity (Stealth) checks in forest terrain.
+  - name: Predatory Stillness
+    description: |-
+      If it has not moved since the end of its last turn, creatures have disadvantage on Wisdom (Perception) checks to notice it.
+  actions:
+  - name: Multiattack
+    description: Make two Claw attacks.
+  - name: Claw
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 6 (1d6 + 2) slashing
+      damage.'
+- name: Sprig Buddy
+  group: Creature template monsters
+  reference: Faila DnD 5e StyleTemplate kopija.docx / page 8
+  encounter_theme: Forests
+  meta: Tiny plant, neutral
+  cr: '0'
+  ac: 12 (natural armor)
+  hp: 5 (2d4)
+  speed: 20 ft., climb 20 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '6'
+    dex: '14'
+    con: '10'
+    int: '6'
+    wis: '11'
+    cha: '10'
+  skills: Perception +2, Stealth +4
+  damage_vulnerabilities: fire
+  senses: darkvision 30 ft., passive Perception 12
+  languages: understands Common and Sylvan but cannot speak
+  traits:
+  - name: Just a Little Guy
+    description: May occupy the same space as a Medium or larger creature. It is not hostile unless threatened or
+      attacked.
+  - name: Forest Pal
+    description: |-
+      Within 5 ft. of a friendly creature, it has advantage on Dexterity (Stealth) checks and saves against fear effects.
+  actions:
+  - name: Twig Tap
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 − 2 bludgeoning damage (source lists 1 as its fixed damage).
+- name: Resilient Plant
+  group: Tarta Homebrewery - Summons
+  reference: draft2.pdf / PDF page 59
+  encounter_theme: [Forests, Jungles]
+  meta: Huge plant, unaligned
+  size: Huge
+  type: plant
+  alignment: unaligned
+  cr: '0'
+  ac: 20 (natural armor)
+  hp: '200'
+  speed: 0 ft.
+  abilities:
+    str: '1'
+    dex: '1'
+    con: '22'
+    int: '1'
+    wis: '3'
+    cha: '1'
+  traits:
+  - name: Optional controlled companion
+    description: |-
+      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
+  - name: False Appearance
+    description: While the resilient plant remains motionless, it is indistinguishable from an ordinary, inanimate
+      plant.
+  - name: Regeneration
+    description: The resilient plant regains 10 hit points at the start of its turn if it has at least 1 hit point.
+  - name: Rooted barrier
+    description: |-
+      It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage according to its occupied space; it makes no attacks. It still has a turn for Regeneration.
+  - name: Controller-linked vitality (optional)
+    description: |-
+      If an existing effect or the GM uses the source controller-linked variant, add its assigned controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use the printed 200 HP.
+  - name: Bloomguard differences (pending draft)
+    description: |-
+      For Bloomguard's pending draft, replace differing converted reference values with: AC 0; automatically fails all saves; cannot block; resistance to all nonmagical damage; Regeneration 20. If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.
+  actions:
+  - name: None
+    description: Cannot take actions. This is a stationary created plant, not a combat attacker.
+  block: 0 pool / -5 check
+  damage_resistances: bludgeoning, piercing and slashing from magical attacks
+  damage_immunities: poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks
+  senses: blindsight 30 ft. (blind beyond this radius), passive Perception 6
+  languages: —
+  xp: '10'
+  condition_immunities: Blinded; Deafened; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified; Poisoned;
+    Unconscious
+- name: Elder Grove Shepherd
+  group: Elder living groves
+  reference: Elven resource batch / 2026-12-03 / Elder Grove Shepherd
+  encounter_theme: Forests
+  description: An ancient tree guardian counsels woodland creatures and briefly rouses nearby trees to defend a
+    grove. Its magic is individual power, independent of any universal elven history.
+  meta: Gargantuan plant, chaotic good
+  size: Gargantuan
+  type: plant
+  alignment: chaotic good
+  cr: '17'
+  ac: '17'
+  hp: 264 (16d20 + 96)
+  speed: 40 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '26'
+    dex: '6'
+    con: '23'
+    int: '15'
+    wis: '23'
+    cha: '14'
+  proficiency_bonus: '+6'
+  senses: darkvision 120 ft., passive Perception 22
+  languages: Celestial, Common, Druidic, Elvish, Sylvan
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Legendary action budget
+    description: 3 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
+      end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
+  - name: Elder's Presence
+    description: The shepherd and other plants within 60 ft. have advantage on saves. It can exchange simple ideas
+      with plants and beasts within 60 ft.; willing plants there can do likewise with nearby plants and beasts.
+      This grants no commands, intelligence increase or control.
+  - name: False Appearance
+    description: While motionless it resembles an ordinary enormous tree; physical examination or observing it act
+      reveals its nature.
+  - name: Siege Monster
+    description: Deals double damage to objects and structures, after rolling its normal damage.
+  - name: Healing Reserve
+    description: 90 HP of restorative power per day. Each Heal Flora or Fauna restores up to 15 actual missing HP
+      and subtracts that many from this shared reserve. At zero reserve the option can still extinguish Burning
+      on a plant, but restores no HP.
+  actions:
+  - name: Multiattack
+    description: Make two Slam attacks. Resolve each attack and Block separately.
+  - name: Slam
+    description: 'Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 4d6 + 8 bludgeoning
+      damage.'
+  - name: Rock
+    description: 'Ranged attack: +14 to hit, range 90/270 ft., one target; Block DC 22. Unblocked strike: 5d10 +
+      8 bludgeoning damage. Must have a loose rock to throw; not a player weapon profile.'
+  - name: Animate Grove Trees (3/day)
+    description: Choose one or two ordinary, nonmagical Huge trees rooted in earth within 60 ft., only up to the
+      two-tree active limit. Each uses the exact Awakened Grove Tree profile for up to 1 minute while the shepherd
+      concentrates; no additional trees can be animated at the limit and a failed use consumes nothing. They act
+      immediately after the shepherd on the same initiative. One bonus action commands both to move and attack;
+      otherwise each defends itself and takes Dodge, remaining near its rooted location if safe. The effect ends
+      on a tree at 0 HP, more than 120 ft. from the shepherd, or when concentration/duration ends; any surviving
+      tree returns to an ordinary tree at its current position. This never heals the shepherd or produces permanent
+      creatures/equipment. Concentration is limited to one such ability and ends when Incapacitated, dismissed,
+      or after failing a Constitution save on damage (DC 10 or half damage, whichever is higher). Animated trees
+      cannot animate or summon anything.
+  - name: Binding Roots (3/day)
+    description: Choose a 20-ft.-radius patch of ground within 90 ft. Each creature of its choice there makes a
+      DC 20 Strength save or is Snared for up to 1 minute. An affected creature can spend an action to make a DC
+      20 Athletics or Acrobatics check to escape. Roots end if the shepherd is Incapacitated or uses Binding Roots
+      again. Cannot be Blocked.
+  - name: Briar Wall (1/day)
+    description: Create a wall of thorny vegetation on visible ground within 90 ft., up to 30 ft. long, 10 ft. high
+      and 5 ft. thick, in unoccupied spaces. It lasts 1 minute, blocks sight and is difficult terrain. A creature
+      entering it the first time on a turn or starting there takes 4d8 piercing damage, at most once per turn; automatic
+      damage cannot be Blocked. Each 5-ft. section has AC 12, 20 HP and fire vulnerability. Ends early if the shepherd
+      is Incapacitated; no concentration, summons or permanent materials are created.
+  - name: Grove Counsel
+    description: Spend 1 minute listening to plants within 60 ft. Learn one simple fact they could have perceived
+      during the last day, such as a traveler's direction, recent fire or water location. Plants cannot supply facts
+      outside their senses, and this grants no remote vision.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +4, Con +12, Int +8, Wis +12
+  skills: Insight +12, Nature +8, Perception +12
+  damage_vulnerabilities: fire
+  damage_resistances: bludgeoning, piercing, radiant
+  damage_immunities: poison
+  condition_immunities: Charmed, Afraid, Terrified, Poisoned
+  bonus_actions:
+  - name: Command Trees
+    description: Issue one shared move/attack command to its active Awakened Grove Trees, following Animate Grove
+      Trees. Consumes its one bonus action.
+  legendary_actions:
+  - name: Detect (1 action)
+    description: Make one Nature, Perception or Survival check using its printed ability/proficiency; Survival is
+      +6.
+  - name: Heal Flora or Fauna (1 action)
+    description: One visible beast or plant within 60 ft. regains up to 15 missing HP from the remaining daily Healing
+      Reserve. If that target is a plant, also end its Burning condition. Healing cannot exceed missing HP and grants
+      no temporary HP.
+  - name: Hurl Rock (2 actions)
+    description: Make one Rock attack. This attack ignores disadvantage caused solely by a hostile creature being
+      within 5 ft.; all other disadvantage and normal Block still apply.
+  related_entries:
+  - - monsters
+    - Temporary grove growths
+    - Awakened Grove Tree
+- name: Spellward Grove Sentinel
+  group: Spellward living groves
+  reference: Elven resource batch / 2026-12-03 / Spellward Grove Sentinel
+  encounter_theme: Forests
+  description: A long-limbed plant guardian shields a threatened woodland. Its spell-reactive bark distinguishes
+    it from the separate elemental Forest Guardian already in the catalog.
+  meta: Huge plant, lawful neutral
+  size: Huge
+  type: plant
+  alignment: lawful neutral
+  cr: '8'
+  ac: '14'
+  hp: 136 (13d12 + 52)
+  speed: 20 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '26'
+    dex: '10'
+    con: '18'
+    int: '2'
+    wis: '15'
+    cha: '11'
+  proficiency_bonus: '+3'
+  senses: darkvision 120 ft., passive Perception 15
+  languages: —
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Magic Resistance
+    description: Has advantage on saves against spells and magical abilities, except it deliberately fails saves
+      against damaging magical fire and acid as described below.
+  - name: Magical Branches
+    description: Its Sharp Branch attacks are magical.
+  - name: Acid-Drinking Bark
+    description: When a spell or other magical acid effect would damage it, it automatically fails that effect's
+      damage save, then converts the acid portion instead of taking it. Heal half the acid damage it would take,
+      rounded down, maximum 30 HP per triggering effect and no more than missing HP. Any unused portion of that
+      same maximum-30 healing becomes temporary HP, maximum 20; these do not stack and expire after 1 hour. Non-acid
+      riders resolve normally. Nonmagical acid damages it normally. This cannot restore daily/recharge uses or trigger
+      from self-inflicted/reflected damage.
+  - name: Radiant Dazzle
+    description: After it takes magical radiant damage, make a DC 18 Constitution save; failure makes it Blinded
+      until the end of its next turn. Repeated triggers do not extend an existing blindness beyond that expiry.
+  - name: Guardian's Reach
+    description: It can spend its normal reaction for an opportunity attack with Sharp Branch when a visible hostile
+      creature leaves its 15-ft. reach, even after Disengage. Only an unblocked strike makes that target Snared
+      until the end of the target's next turn. Fixed expiry requires no recovery save; teleportation or the sentinel
+      becoming Incapacitated ends this Snared early. Shares its reaction with Fire Reversal.
+  actions:
+  - name: Multiattack
+    description: Make three Sharp Branch attacks. Resolve each attack and Block separately.
+  - name: Sharp Branch
+    description: 'Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 3d8 + 8 slashing
+      damage.'
+  - name: Razor Leaves (recharge 5–6)
+    description: Each other creature within 15 ft. makes a DC 16 Dexterity save, taking 8d4 slashing damage on failure
+      or half on success. Cannot be Blocked.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Con +7, Wis +5
+  skills: Athletics +11, Perception +5
+  damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
+  condition_immunities: Charmed, Exhausted, Afraid, Terrified, Poisoned
+  reactions:
+  - name: Fire Reversal
+    description: When magical fire from a visible identifiable creature within 120 ft. and clear line of effect
+      would damage it, it automatically fails any damage save and may spend its reaction to prevent up to 40 of
+      that fire damage. Deal the prevented amount as fire damage to that source, which can make a DC 16 Dexterity
+      save for half. Remaining fire damage and non-fire effects resolve normally. This automatic/save-based damage
+      cannot be Blocked or reflect/retaliate, and cannot be triggered by an already reflected or retaliatory effect.
+      Environmental or unidentifiable fire is not reversed. Shares its normal reaction with Guardian's Reach.
+- name: Thornbound Sapling
+  group: Temporary grove growths
+  reference: Elven resource batch / 2026-12-03 / Thornbound Sapling
+  encounter_theme: Forests
+  description: A short-lived thorny plant grown by Woodland Elf Nurturer corpse-seed magic. It cannot plant seeds,
+    reproduce, cast spells or summon more creatures.
+  meta: Small plant, unaligned
+  size: Small
+  type: plant
+  alignment: unaligned
+  cr: 1/2
+  ac: '13'
+  hp: 22 (5d6 + 5)
+  speed: 25 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '14'
+    dex: '10'
+    con: '13'
+    int: '3'
+    wis: '10'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: blindsight 30 ft. (blind beyond), passive Perception 10
+  languages: understands its creator's simple commands but cannot speak
+  traits:
+  - name: Bounded Growth
+    description: 'Only the nurturer''s specified corpse-seed action creates this creature: one actual corpse is
+      consumed once, fire before emergence destroys the seed, and a nurturer can have at most two active saplings.
+      This profile grants no independent creation ability.'
+  - name: Temporary Life
+    description: Lasts no more than one day from emergence, then withers into ordinary nonviable plant matter. At
+      0 HP it is destroyed. It cannot leave viable seeds, spawn creatures, furnish permanent equipment or resurrect
+      the consumed corpse. It immediately withers and is destroyed if its nurturer dies.
+  - name: Commanded Turn
+    description: Acts immediately after its nurturer on the same initiative. The nurturer spends one bonus action
+      to command its active saplings to move and take an attack or other action; otherwise each takes Dodge and
+      moves only to defend itself or avoid immediate danger. Each sapling still has just its own normal action and
+      movement; no command grants an extra turn. On its nurturer's death it immediately withers and is destroyed,
+      ending its turn and this profile.
+  actions:
+  - name: Thorn Lash
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: reconstructed
+  damage_vulnerabilities: fire
+  damage_immunities: poison
+  condition_immunities: Poisoned
+- name: Awakened Grove Tree
+  group: Temporary grove growths
+  reference: Elven resource batch / 2026-12-03 / Awakened Grove Tree
+  encounter_theme: Forests
+  description: An ordinary tree briefly awakened by Elder Grove Shepherd animation. This support creature has no
+    casting, tree animation, creature creation or summoning powers.
+  meta: Huge plant, unaligned
+  size: Huge
+  type: plant
+  alignment: unaligned
+  cr: '5'
+  ac: '16'
+  hp: 85 (10d12 + 20)
+  speed: 20 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '19'
+    dex: '6'
+    con: '15'
+    int: '1'
+    wis: '10'
+    cha: '1'
+  proficiency_bonus: '+3'
+  senses: blindsight 60 ft. (blind beyond), passive Perception 10
+  languages: understands the shepherd's simple commands but cannot speak
+  traits:
+  - name: Temporary Awakening
+    description: 'Exists as a creature only under Elder Grove Shepherd''s Animate Grove Trees: at most two at a
+      time, up to 1 minute of the shepherd''s concentration, and no farther than 120 ft. from it. Acts immediately
+      after the shepherd. One shepherd bonus action commands both active trees to move/attack; otherwise it Dodges
+      and defends itself. It cannot animate trees, cast spells or summon.'
+  - name: Return to Roots
+    description: When animation ends, a surviving tree becomes an ordinary stationary tree at its current location,
+      retaining damage. At 0 HP it is destroyed. Ending or renewing animation never heals the shepherd, makes a
+      new tree, or produces permanent equipment. A reanimated damaged tree retains its prior missing HP.
+  - name: Siege Branches
+    description: Deals double damage to objects and structures.
+  actions:
+  - name: Multiattack
+    description: Make two Slam attacks. Resolve each attack and Block separately.
+  - name: Slam
+    description: 'Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 3d6 + 4 bludgeoning
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: reconstructed
+  damage_vulnerabilities: fire
+  damage_resistances: bludgeoning, piercing
+  damage_immunities: poison
+  condition_immunities: Charmed, Afraid, Terrified, Poisoned
+- name: Dragon-Mawed Thorn Plant
+  group: Carnivorous plants
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dragontrap
+  encounter_theme: Jungles
+  meta: Large plant, unaligned
+  size: Large
+  type: plant
+  alignment: unaligned
+  cr: '9'
+  ac: '15'
+  hp: '161'
+  speed: 20 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '20'
+    dex: '10'
+    con: '17'
+    int: '2'
+    wis: '6'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: movement detection 90 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: STR +9, CON +7
+  damage_resistances: Bludgeoning, Piercing
+  damage_immunities: Poison
+  damage_vulnerabilities: Fire
+  condition_immunities: Blinded, Deafened, Poisoned
+  source_naming:
+    original_name: Dragontrap
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A rooted carnivore with toothed plant jaws and six thorn-covered vines.
+  traits:
+  - name: Tremorsense
+    description: |-
+      Detects movement within a 90-ft. radius.
+  - name: Rooted Defense
+    description: |-
+      While motionless, has advantage on Dexterity saves and checks.
+  - name: Chlorophyll Regeneration
+    description: |-
+      At the start of its turn, regains 10 HP if in sunlight and at least 1 HP remains. If it took fire damage since the start of its previous turn, it gains no HP from this trait this turn.
+  - name: Mouth and Vine Holds
+    description: |-
+      Its mouth holds one creature, with no size cap. Each of its six vines holds one Medium or smaller creature. An occupied appendage cannot attack a different target until released. Escape costs an action: DC 17 Strength or Dexterity check. Grappled and Snared from each hold end together when the hold ends, including release without an action, the plant becoming Incapacitated or separation beyond that appendage’s reach.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and two Thorn Vine attacks. It may replace one of these three attacks with Thorn Darts, subject to occupied appendages.
+  - name: Bite
+    description: |-
+      Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 22 (3d10 + 5) piercing damage. A creature is Grappled and Snared by the mouth, without an initial save.
+  - name: Thorn Vine
+    description: |-
+      Melee attack: +9 to hit, reach 15 ft., one target; Block DC 17. Unblocked strike: 13 (2d6 + 5) piercing damage. A Medium or smaller creature is Grappled and Snared by that vine, without an initial save.
+  - name: Thorn Darts
+    description: |-
+      Ranged attack: +9 to hit, range 30/120 ft., one target; Block DC 17. Unblocked strike: 13 (2d6 + 5) piercing damage.
+  - name: Spore Spray (Recharge 5–6)
+    description: |-
+      Creatures in a 30-ft. cone make a DC 15 Constitution save, taking 35 (10d6) poison damage on failure or half on success. A failure also causes Poisoned for 1 minute; repeat the save at the end of each affected turn, ending this poison on success. Current Poisoned applies to those recovery saves. No Block. Roll recharge at the start of its turn.
+  reactions:
+  - name: Spiked Retribution
+    description: |-
+      When a creature within 10 ft. lands a melee hit against it, even if the plant Blocks that hit, it may spend its reaction to make one Thorn Vine attack against that creature using an available vine. This is a normal blockable attack, with its normal unblocked-strike rider.
+- name: Dread Willow
+  group: Carnivorous trees
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Dread Willow
+  encounter_theme: [Swamps & marshes, Horror & hauntings]
+  meta: Large plant, chaotic evil
+  size: Large
+  type: plant
+  alignment: chaotic evil
+  cr: '4'
+  ac: '17'
+  hp: '105'
+  speed: 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '20'
+    dex: '8'
+    con: '21'
+    int: '2'
+    wis: '6'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: tremorsense 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  damage_resistances: Bludgeoning, Piercing
+  damage_vulnerabilities: Fire
+  description: |-
+    A walking willow with grasping roots and a hidden biting mouth beneath its branches.
+  traits:
+  - name: False Appearance
+    description: |-
+      While motionless, is indistinguishable from an ordinary tree.
+  - name: Root Hold
+    description: |-
+      Can hold one creature with Entangling Roots. At the start of each of its turns, that creature can make a DC 16 Strength check without an action, ending the root hold on success. Snared from this hold also ends on release without an action, the willow becoming Incapacitated or separation beyond 30 ft. Occupied roots cannot attack another target.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Entangling Roots attack and one Bite attack, each against a target in its own reach. It may spend its normal bonus action on Reel between these attacks.
+  - name: Entangling Roots
+    description: |-
+      Melee attack: +5 to hit, reach 30 ft., one target; Block DC 13. Unblocked strike: no damage; the target makes a DC 16 Dexterity save or is Snared by the roots.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 10 (3d4 + 6) piercing damage.
+  - name: Dreadful Scream (Recharge 6)
+    description: |-
+      The scream is audible to 100 ft. Each other creature within 30 ft. makes a DC 16 Constitution save, taking 5d8 thunder damage and becoming Deafened for 1 minute on failure, or half damage with no deafening on success. A target need not hear it to suffer the blast. No Block. Roll recharge at the start of its turn; only a 6 restores it.
+  bonus_actions:
+  - name: Reel
+    description: |-
+      Pulls the creature held by Entangling Roots up to 30 ft. toward the willow, stopping at an obstacle or the nearest available space. This uses its bonus action and grants no free Bite.
+- name: Fungal Creeper
+  group: Fungal predators
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=15 / Fungal Creeper
+  encounter_theme: [Forests, Swamps & marshes, Dungeons & lairs]
+  meta: Small plant, unaligned
+  size: Small
+  type: plant
+  alignment: unaligned
+  cr: 1/2
+  ac: '12'
+  hp: '27'
+  speed: 20 ft., climb 10 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '10'
+    dex: '14'
+    con: '12'
+    int: '3'
+    wis: '10'
+    cha: '3'
+  proficiency_bonus: '+2'
+  senses: tremorsense 30 ft., passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +4
+  saving_throws: Dex +4
+  damage_resistances: bludgeoning; piercing from nonmagical weapons
+  condition_immunities: Poisoned
+  description: |-
+    A creeping fungus with grasping vines and a narrow blood-draining proboscis.
+  traits:
+  - name: Fungal Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks to hide in natural terrain, especially forests, caves and damp places.
+  - name: Spider Climb
+    description: |-
+      Climbs difficult surfaces, including upside down on ceilings, without an ability check.
+  - name: Attached Proboscis
+    description: |-
+      Can attach to one creature at a time. At the start of that creature’s turn it may make a DC 12 Strength check without an action to detach the proboscis; after a failed check it takes 1d4 piercing damage automatically. Attachment does not Grapple or Snare it or reduce its movement. It ends on release without an action, the creeper becoming Incapacitated or separation beyond 5 ft. No Block against the recurring damage.
+  actions:
+  - name: Vine Lash
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 7 (2d4 + 2) bludgeoning damage. A creature makes a DC 12 Strength save or is pulled 5 ft. toward the creeper, stopping at an obstacle or available space.
+  - name: Proboscis
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (1d4 + 2) piercing damage. A creature makes a DC 12 Dexterity save or the proboscis attaches. An occupied proboscis can attack only its captive until detached.
+  - name: Spore Burst (Recharge 5–6)
+    description: |-
+      Each other creature within 15 ft. takes 2d4 poison damage automatically and makes a DC 12 Constitution save or is Poisoned for 1 minute. The save does not reduce the initial damage. Repeat the save at the end of each affected turn, ending this poison on success; current Poisoned applies. No Block. Roll recharge at the start of the creeper’s turn.
+- name: Fleshdrinker Tree
+  group: Carnivorous trees
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=24 / Fleshdrinker Tree
+  encounter_theme: [Forests, Jungles, Horror & hauntings]
+  meta: Huge plant, unaligned
+  size: Huge
+  type: plant
+  alignment: unaligned
+  cr: '6'
+  ac: '16'
+  hp: '136'
+  speed: 10 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '23'
+    dex: '8'
+    con: '18'
+    int: '2'
+    wis: '14'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: tremorsense 90 ft., passive Perception 15
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +5, Stealth +2 (advantage in forested terrain)
+  saving_throws: Con +7, Wis +5
+  damage_resistances: bludgeoning, piercing
+  damage_vulnerabilities: fire
+  condition_immunities: Blinded, Deafened, Prone
+  description: |-
+    An immense hunting tree that draws prey through the soil with long roots and feeds through acidic sap.
+  traits:
+  - name: False Appearance
+    description: |-
+      While motionless, is indistinguishable from an ordinary tree.
+  - name: Grasping Roots
+    description: |-
+      Can hold up to three creatures with roots extending underground to 90 ft. It senses creatures walking on that ground. Root Grab supplies the actual grapple procedure; this trait grants no free grapple. Each captive repeats a DC 16 Strength save at the start of its turn, ending its hold on success. A hold also ends on release without an action, the tree becoming Incapacitated or separation beyond 90 ft.
+  - name: Root Pull and Acidic Sap
+    description: |-
+      At the start of the tree’s turn, first pull each Root Grab captive up to 20 ft. closer, stopping at an obstacle or available space. Then every Grappled creature within 10 ft. of its trunk takes 14 (4d6) acid damage automatically, including creatures grappled by someone else. No Block.
+  - name: Flesh Feeding
+    description: |-
+      When a creature dies within 5 ft. of its trunk, the tree absorbs the corpse and regains 15 (3d10) HP, up to its maximum, provided it has at least 1 HP. Each corpse can be absorbed only once; this destroys those remains and does not revive the tree.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Root Slam attacks against targets within 15 ft.
+  - name: Root Slam
+    description: |-
+      Melee attack: +9 to hit, reach 15 ft., one target; Block DC 17. Unblocked strike: 18 (2d10 + 6) bludgeoning damage. A creature makes a DC 16 Strength save or falls Prone.
+  - name: Root Grab (Recharge 5–6)
+    description: |-
+      One creature it can locate within 90 ft. makes a DC 16 Strength save or is Grappled by a root, subject to the three-captive limit. Roots can pass through the ground and around obstacles; direct sight is not required. This grants no Snared condition. No Block. Roll recharge at the start of its turn.
+- name: Forest Trapper
+  group: Forest ambushers
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=25 / Forest Trapper
+  encounter_theme: Forests
+  meta: Medium plant, neutral evil
+  size: Medium
+  type: plant
+  alignment: neutral evil
+  cr: 1/2
+  ac: '13'
+  hp: '27'
+  speed: 20 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '14'
+    dex: '12'
+    con: '12'
+    int: '5'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 30 ft. (blind beyond this radius), passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +5
+  damage_resistances: piercing and slashing from nonmagical attacks
+  condition_immunities: Blinded, Deafened, Prone
+  description: |-
+    A low mound of flowers and grass that conceals feeding folds beneath its vines.
+  traits:
+  - name: Ambush Camouflage
+    description: |-
+      While motionless, resembles a mound of grass and flowers; a DC 13 Wisdom (Perception) check detects it.
+  - name: Ground Sense
+    description: |-
+      Detects and pinpoints things moving on the same ground within 20 ft.; this is separate from its 30-ft. blindsight.
+  - name: Vine Hold
+    description: |-
+      Can hold one creature with Vine Lash. At the start of its turn the captive repeats a DC 12 Dexterity save without an action, ending the grapple on success. The hold also ends on release without an action, the trapper becoming Incapacitated or separation beyond 20 ft.
+  - name: Engulfed Prey
+    description: |-
+      Capacity is two Small or Tiny creatures, or one Medium or Large creature, with no mixed-size combination. A captive is Snared and moves with the trapper, but gains no added blindness, suffocation or total cover. At the start of the captive’s turn, first make a DC 12 Strength or Dexterity check without an action; success escapes Prone into an available space within 5 ft. and ends this engulfment and its earlier vine hold. If still engulfed after that check, it takes 7 (2d6) acid damage automatically, without Block. Engulfment ends when the trapper is Incapacitated; it can also release a captive without an action, placing it within 5 ft.
+  actions:
+  - name: Vine Lash
+    description: |-
+      Melee attack: +4 to hit, reach 20 ft., one target; Block DC 12. Unblocked strike: 6 (1d8 + 2) bludgeoning damage. A creature makes a DC 12 Dexterity save or is Grappled by the vine.
+  - name: Engulf
+    description: |-
+      One creature already held by Vine Lash within 5 ft., and fitting the remaining engulf capacity, makes a DC 12 Dexterity save. On failure it is engulfed and the outside vine becomes free; success has no effect and leaves that grapple unchanged. This save-only action cannot be Blocked.
+  bonus_actions:
+  - name: Reel
+    description: |-
+      Pulls its Vine Lash captive 5 ft. closer, stopping at an obstacle or available space. This uses its bonus action and grants no attack.

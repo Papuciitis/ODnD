@@ -1,5 +1,6 @@
 """The experiment must not publish backend files or alter main navigation."""
 from pathlib import Path
+import json
 import tempfile
 import unittest
 from build import build
@@ -13,8 +14,14 @@ class TabletopBuildTests(unittest.TestCase):
             self.assertTrue((output / "tabletop/index.html").is_file())
             self.assertTrue((output / "tabletop/app.mjs").is_file())
             self.assertTrue((output / "tabletop/watchtower.svg").is_file())
-            for name in ("magic-items.js", "character-state.js", "character-rules.js"):
-                self.assertTrue((output / "tabletop/sheet" / name).is_file())
+            manifest = json.loads((output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
+            helpers = manifest["tabletopHelpers"]
+            self.assertEqual(helpers[0], manifest["configuration"])
+            for name in helpers:
+                self.assertTrue((output / name).is_file(), name)
+            for stem in ("rule-identities", "character-state", "character-conditions", "character-selections",
+                         "character-training", "character-automation", "character-rules", "character-actions", "monster-editor"):
+                self.assertTrue(any(Path(name).name.startswith(stem + ".") for name in helpers), stem)
             self.assertFalse((output / "tabletop/server").exists())
             self.assertFalse((output / "tabletop/wrangler.jsonc").exists())
             for name in ("index.html", "character.html"):

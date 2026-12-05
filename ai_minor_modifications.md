@@ -31,3 +31,7 @@ These fixes were retained from the earlier recovery task. No additional unrelate
 - Added the requested trigger/effect builder, movement interruption, travel modes and condition/resource timers, with campaign event resolution and linked-sheet updates.
 - Added shared, temporary map pings under the user's request for a useful complementary tabletop feature. Shift-click and a context-menu action share a revealed map point without creating a permanent annotation.
 - Updated launcher fingerprints for the new backend dependencies, documentation and regression/browser checks.
+
+03:12:2026 delivery integration
+
+- Preserved new upstream spell edits while delivering the authorized feat and paragraph changes. The upstream additions Stillness, Battle prayer and Lesser curse lacked the required lvl field and stopped the build. Added explicit level 2 from their level-2 Oath collection, retaining all rule wording and the existing strict compiler. Logged the separate Stillness upcast-level question without changing its rule.

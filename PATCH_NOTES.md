@@ -1,5 +1,361 @@
 # Patch notes
 
+## 2026-12-06 - Refresh the separate tabletop branch
+
+- Brought the prototype up to the current rules and character client while retaining its rooms, private sheets, encounters, conditions, travel and event tools.
+- The tabletop now loads the same generated configuration and versioned character helpers as the full sheet. Condition restrictions work with the current contextual roll flow and rest recovery refreshes casting snapshots.
+- Linked spells resolve current catalog identities, and monster edits from another compendium tab refresh through the current browser store. The launcher is now `Open-ODnD-Tabletop.cmd`.
+- The work remains on `codex/tabletop-prototype`; its validation workflow does not deploy the site.
+
+## 2026-12-05 - Elf ability reuse proposals
+
+- Added the 109 annotated ability selections and the unresolved Net to Pending reviews, alongside the existing spell drafts. Each has its complete source description, V.'s destination note, a proposal, findings and questions; verified existing-rule comparisons link to their owning entries.
+- Added spell/ability review filtering and links from the Monster manual and original elf references. The seven explicit rejects and two merge candidates remain visible with their statuses.
+- These are editorial proposals for V. No class, spell, feat, ancestry, equipment or creature mechanics were adopted or changed.
+
+## 2026-12-04 - Published dwarf starting statblocks
+
+- Replaced invented dwarf job scores and tier stat increases with cited Guard, Pike Guard, Veteran, Bandit, Scout, Captain and published dwarf wizard baselines.
+- Starting scores, hit dice, proficiency, skill training and attack counts now follow those sources. Already-dwarf scores receive no duplicate ancestry bonus. Equipment, selected traits and spells still use the current catalog.
+- Added a source comparison beside the live sheet, separating printed source CR from the recalculated estimate. Boost slots and the editable STR 20 Siegebreaker remain available.
+
+## 2026-12-04 - Upgrades for leveled spells
+
+- Regular spells can use the same named upgrade lists as cantrips and hexes. The builder's **Spell upgrades** workspace and the sheet show their choices and full rules.
+- Seanse of prayer's three original upgrades unlock at Religion bonuses of +7, +10 and +13. Skill-based thresholds can be declared next to the spell's printed introduction; level-based lists keep using their printed schedule.
+- Slot-based upcasting stays separate. General upgradeable-spell target menus include regular spells with upgrade choices; cantrip-only grants retain their scope.
+
+## 2026-12-04 - More useful outdoor monster filters
+
+- Split the 145 Wilderness creatures into Forests, Jungles, Deserts, Grasslands & savannas, Mountains & highlands, Swamps & marshes, and Tundra & taiga.
+- Creatures can appear in several fitting habitats. Their other encounter themes, family organization and combat rules are preserved.
+
+## 2026-12-04 - Cleaner rules wording
+
+- Removed repeated ruleset labels from magic items, creature rules, character-sheet help and the dwarf builder. Spell references now use a simple **Spell:** label.
+- Preserved mechanical values, spell links, item reading layouts and original source history. Updated current guides and authoring guidance to use direct rules wording.
+
+## 2026-12-04 - Build your own Siegebreaker
+
+- Added +2 ability boost slots: one for Recruits, two for Trained dwarves, and four for Veterans, with a score cap of 20. All derived stats and the approximate CR update from the chosen scores.
+- Added selectable Iron Stance using the existing Dwarf Axe Siegebreaker's rules, and a buildable, editable Siegebreaker recipe with STR 20. The original statblock remains a reference.
+- Saved recipes retain boost choices; older builds begin with those slots unspent.
+
+## 2026-12-04 - Many Dudes dwarf builder prototype
+
+- Added a dwarf NPC builder under Monster manual → Many Dudes, with Recruit, Trained and Veteran tiers; Tunnel guard, Bolt keeper and Rune worker jobs; restricted loadouts; two supported ancestry choices; and bounded optional signatures.
+- The live creature sheet uses current Vara ancestry, equipment, Block and spell rules. Four example recipes and the existing Dwarf Axe Siegebreaker provide starting points. Existing creatures are unchanged.
+- Added a clearly provisional CR comparison with separate offense/defense estimates, a range, finite three-round routines and visible assumptions. This is not a party encounter rating.
+- Save multiple personal creatures in the existing browser monster store, reopen their builds, and export resolved creature YAML. Tabletop synchronization and saved encounter groups remain future work.
+- Builder definitions remain together in readable `data/creature-builders/dwarves.yaml`. See [the builder guide](docs/many-dudes.md).
+
+## 2026-12-04 - Elf ability review on the website
+
+- Added **Elf ability review** to the Monster manual. The page presents 232 expandable entries with source-creature links, alongside a quick source list.
+- Published the review documents as hosted and portable pages, preserving distinct versions and their costs and limits. Creature definitions are unchanged.
+
+## 2026-12-03 - Browse newest creature batches
+
+- Added a visible **Newest additions** toggle to the Monster manual. Batches appear newest first with descriptive headings, counts and clear dividers, without timestamps.
+- The latest 67 elven creatures and other monsters appear together; the earlier recorded conversion batch and unmarked earlier additions remain separate. Existing filters work across batches and sorting applies within each batch.
+- The reader URL preserves the toggle. Current creature statistics, source evidence and family exports are unchanged; future batch assignment is documented in the monster organization guide.
+
+## 2026-12-03 - Remove repeated spell-creature statblocks
+
+- Removed twenty full copied statblocks from creature properties. Each creature now shows its organized stats and powers once; genuine spell-specific differences remain visible as concise notes.
+- Moved reference inputs to closed Notes and kept standalone defaults beside the relevant powers. Exact original profiles remain available in closed source history.
+- Preserved existing mechanical values, provisional CRs, creating spells, summon links and Geochemical Golem configuration.
+
+## 2026-12-03 - Complete spell-creature encounter profiles
+
+- Completed the eleven partial spell-creature records with size/type, reconstructed abilities, provisional CRs and named powers. Standalone assumptions are labeled on each creature.
+- Preserved all existing spell-facing statistics and formulas, every creating spell and summon link, and the exact printed source profiles. Optional spell upgrades, pilot costs and caster-triggered effects remain governed by their spells.
+- Added source-preservation and rendered-list checks. The other 386 creatures, character metadata and Geochemical Golem's material configuration remain unchanged.
+
+## 2026-12-03 - Tests allow valid catalog additions
+
+- Removed checks tied to current catalog totals, eligible-feat limits and closed lists of summoning spells. Current-source coverage and individual rule checks remain in place.
+- Picker ordering uses a controlled catalog; a larger fixture verifies every added spell remains accessible through pagination and filtered search. Item and creature tests respect optional source references and encounter themes, while frozen import inventories keep their exact checks.
+
+## 2026-12-03 - Complete paragraphs in recent compendium entries
+
+- Repaired soft line wrapping in 27 recent magic-item descriptions, including Warden's Breastplate, so sentences render as complete paragraphs. Item wording, statistics, intended paragraph breaks and source evidence remain unchanged.
+- Applied the same formatting correction to 24 feat entries. Lists, option headings and statblock lines remain separate. Added rendered-item and feat-reader regression checks and documented how to write paragraph breaks.
+- Validation: fresh build, all 909 JavaScript tests and 23 focused source tests pass. Item rules, mechanics and intended paragraph boundaries match their pre-formatting values.
+
+## 2026-12-03 - Clean feat data and fresh character creation
+
+- Consolidated all 156 feats into alphabetical `data/feats.yaml`. Root bonuses, choices and repeat fields replace feat automation wrappers; local upgrade rules/bonuses and numeric ranges remove repeated author bookkeeping.
+- Updated fresh character creation to consume the compiled current definitions directly. Removed feat prose fallback, duplicate prerequisite handling, the retired requirement alias and unused feat-benefit storage/cache handling. No old-sheet migration, alias registry or compatibility backend was added.
+- Applied four missing printed benefits: Power source's two maximum rest dice, Small infiltrator's Stealth bonus, Child of Og's Intimidation/Block bonuses and Wildspeech's acquisition-time training/Wisdom tier. Existing unresolved ancestry and rule questions remain for the author.
+- Independent verification covers all 156 feats across 2,496 fresh contexts and 11,479 choice branches, plus focused chronological creation/removal checks. Unrelated rules and configuration remain unchanged.
+- Validation: build, all 502 Python tests and 909 JavaScript tests pass. Complete review found no Critical or Important issues.
+- Preserved the author's new upstream spell edits during integration. Added the three missing level fields in the level-2 Oath collection; the combined build and 80 affected Python / 165 JavaScript checks pass. Stillness's conflicting upcast-level wording remains documented for the author.
+
+## 2026-12-03 - Readable creature YAML
+
+- Simplified all 330 creatures in their 40 existing families. Source history lives in a linked archive, generated creature IDs leave the authoring files, and long rules use literal prose. Editable creature YAML shrinks from 46,755 to 18,700 lines.
+- Changed fourteen spell/review summon selectors to current creature names. Current statistics, spell-specific profiles, variants, themes and source evidence remain intact.
+- Geochemical Golem retains all twelve material IDs/effects, its four-material limit, component pricing and review builder. Family source exports preserve compact references and native current values through browser saves, backups and imports.
+- Browser renames keep spell/review links connected through existing creature naming metadata. Import proposals retain current encounter themes by source reference.
+- Validation: build, all 493 Python tests and 895 JavaScript tests pass. Independent comparisons preserve every creature rule and source value; all 40 families and the configured/renamed golem pass browser export/rebuild checks.
+
+## 2026-12-03 - Readable magic-item YAML
+
+- Simplified all 332 magic items: rarity/default attunement live on the collection, internal IDs are generated, and rule text uses literal blocks. Base equipment supplies identical ordinary profiles; meaningful overrides remain beside each item's rules.
+- Moved original source material and conversion history into the reference archive, linked by one readable reference per imported item. Source comparisons remain available in the compendium.
+- The editor has one Rarity control. Source export returns the same clean YAML with complete rules, references and exceptions; browser backups retain their runtime format. Character-sheet equipment behavior is preserved.
+- Editable rarity YAML shrank from 9,964 to 3,404 lines. The build, all 472 Python tests and 885 JavaScript tests pass; complete item/equipment/export comparisons and independent review are clear.
+
+## 2026-12-03 - Crafted equipment in Magic items
+
+- Moved the eight named craftsmanship weapons, breastplate and tower shield into Magic items, under Weapons or Armor & shields. Each is Common and requires no attunement. Their descriptions, prices, equipment statistics and source evidence are retained.
+- Removed the duplicate ordinary-item collection. Base equipment supplies weapon-family training as well as its normal profile, so the move preserves polearm proficiency.
+- Validation: build succeeds; 23 affected Python and 123 JavaScript checks pass. All 48 before/after equipment-profile comparisons match, and independent review is clear.
+
+## 2026-12-03 - Document and character-sheet additions
+
+- Added thirteen creatures from the sewer notes, Dream Vestige, Mageripper Swarm, three named opponents converted to generic roles, four character sheets and the ranger's Stirge companion. They use canonical creature families and the completed eight-theme organization.
+- Added all twenty-one shop equipment designs, six functional drinks with reusable names, Wand of Healing and Searing Lantern. Eight crafted equipment variants are ordinary items; the remaining twenty-one additions are magic items. Original text, names, prices and conversion decisions remain in source notes.
+- Updated Miasmic Wraithshifter's recovered source evidence without changing its current playable profile. Infernal ancestry/lineage work and quest-reward sketches remain deferred.
+- Ordinary weapon variants inherit proficiency in their named base weapon. Magic-item tests now follow the authored inventory and actual filtered counts instead of a fixed total.
+- Validation: the build succeeds; all 464 Python tests and 877 JavaScript tests pass. Independent reviews and full preservation comparisons are clear.
+
+## 2026-12-02 - Broader, cleaner encounter themes
+
+- Replaced fifteen mixed themes with eight broad encounter suggestions. Reviewed all 317 creatures: most retain one theme, while 78 appear in two useful contexts. Families and creature types remain separate.
+- Removed implied species alliances and dark-bargain assumptions, broadened water encounters to include rivers, and made woodland, elemental, magical and haunted overlaps discoverable where supported by the creature's rules.
+- Themes stay beside the creature in YAML as a name or short list. Filtering, search and counts recognize either label. The editor uses one name per line and retains normal save/import/export behavior.
+- Validation included 64 affected Python tests and 122 JavaScript tests, with importer and label-normalization checks repeated after review. The build, mobile/offline browser checks and typed family exports pass. All non-theme source values and character metadata are unchanged.
+
+## 2026-12-02 - Fighter's readable fighting skill tree
+
+- Fighter's class page shows fighting skills in connected progression columns, with a separate disclosure for each skill's full rules and optional branch focus. Small screens use a connected vertical outline. The existing YAML hierarchy remains the source; character-builder choices and game rules are unchanged.
+- Validation: all 106 skills and 101 connections work in Chrome, including keyboard controls, resized branches, recipes, printing and offline use. The complete Python suite passes 458 tests; final integration checks pass 70 Python and 134 JavaScript tests. The build succeeds and resolved character metadata is unchanged.
+
+## 2026-12-02 - Handwritten encounter creatures
+
+- Added Storm Illusionist and Pistol Captain as complete reusable creatures, with the original cards and author clarifications retained in source notes.
+- After feedback that the card HP was too low, the working profiles use 150 and 165 HP; the original ten and eleven five-HP squares remain recorded as 50 and 55 HP. Their CR 9 and CR 8 ratings are provisional encounter estimates.
+- Storm Illusionist gains one-time injury-triggered decoy waves, bonus-action charge/discharge Zap, bonus/reaction swaps, finite counterspell/dispel reserves and a telegraphed, destructible full-turn Lightning Rod.
+- Pistol Captain retains the source AC and weapon damage, with four pistol shots, bonus-action cutlass attacks, an ally reaction command, two damage-negation reactions and a timed Poisoned dagger rider. Current Block, conditions, action costs and complete limits are printed on both profiles.
+
+## 2026-12-02 - Djinn, alchemical homunculus and drugs
+
+- Added Djinn Enchanter as a separate creature alongside Tempest Rhythm Djinn, with the supplied statistics, Varis Block, complete innate powers and a bounded benevolent boon.
+- Added Alchemical Homunculus as a reusable workshop or service construct. Its brewing has two defined recipes, ingredient costs, limited daily uses and a finite stock; language study and levitation share their daily use.
+- Added Dreamdust, Levitation Powder and Phasing Elixir under Magic items / Potions & consumables. Each has a dose, action, duration, drawback and repeat-dose limit. Their effects are resolved manually using the printed rules.
+- Original document excerpts and explicit conversion notes remain with each entry. Printed HP totals are retained despite conflicting source dice formulas.
+
+## 2026-12-02 - Simpler summoned creature cards
+
+- Spell summons show their stat card directly, with its title linking to the creature's monster page. Removed the extra framed box and duplicate heading; creature notes and Previous/Next navigation remain available.
+
+## 2026-12-02 - Canonical creatures and spell summon links
+
+- Spell and pending-review creatures now live in their monster-family YAMLs. Every current spell creature reference uses `summon_links`; labels and notes remain attached to their links.
+- Moved base creature statblocks out of spell effects and helper fields, preserving commands, costs, selection, material changes and upcasting in the spell. Existing converted reference values and exact printed spell profiles remain clearly distinguished on the creature. Partial source profiles keep missing statistics unspecified.
+- Kept the Geochemical Golem's twelve material choices and clickable builder. Original creature evidence is with the canonical monster; original spell and material references remain in the pending review.
+- Incorporated V's Palm of force commit, including its Smite and upcast-text changes, without rewriting those rules.
+- Validation: the build succeeds; all 455 Python tests and 867 JavaScript tests pass. Independent review and complete content comparisons are clear. Chrome verified canonical creature links, printed profiles, Palm of force, the Golem's twelve choices/four-choice cap, complete family exports and mobile layout with zero page errors. Character automation metadata is unchanged.
+
+## 2026-12-02 - Self-contained spell YAML
+
+- Converted all 473 active spells to V's format: short IDs, separate tradition and level, tag lists, and named upgrade lists with their complete rules. Spell-specific creatures remain inside their owning spells. The four general magic articles and pending reviews retain their existing content.
+- The builder and sheet show upgrade titles together with the original descriptions. Local prerequisites, directional restrictions and repeat caps apply across ordinary and bonus picks; complicated spell effects remain player-managed rules.
+- Shared creatures can be linked by name or current ID. V's annotated template is preserved under docs/examples, outside published data, and the author guide explains the supported fields.
+- Corrected Eldritch blast's repeat permission to match its printed rules: its first four upgrades are repeatable and its final two remain one-off choices.
+- Validation: build succeeds; all 445 Python tests and 867 JavaScript tests pass. Independent review, the complete catalog/mechanics comparison and Chrome checks are clear, including upgrade choices, save/reopen, Ward scaling, Call order upcasting, summons and mobile layout.
+
+## 2026-12-02 - Class folders and creature families
+
+- Organized all 92 class-related entries into class folders with a base file and separate subclass files. Occultist and its six subclasses are together; additional ritual and Spellblade options share their owning files. Existing links, printed rules and mechanics are preserved.
+- Gave each of the 284 standalone creatures one current definition in 40 named family files, including separate orcs, gnolls and goblins. The 18 embedded statblocks remain with their spells or reviews. Original imports are reference evidence outside published data, and import commands stage proposals.
+- The manual opens with creature families derived from source files. Encounter themes remain optional filters. The editor exports complete family files while preserving untouched values and named references; inline creatures export a replacement fragment for their existing owner. Browser backups are separate.
+- Validation: build succeeds; all 430 Python tests and 853 JavaScript tests pass. Complete content/mechanics comparisons and independent review are clear. Chrome verified family filters, edit/save/reload, source exports, Occultist subclass links and mobile layout with zero page errors.
+
+## 2026-12-02 - Finished authoring cleanup
+
+- Localized 223 remaining class, archetype and Shadowling declarations beside their rules. Prose options use a shallow mapping keyed by their printed names. The two identically named Fighter Hex training III branches retain their existing selectors as documented exceptions.
+- Replaced the five remaining prose-filtered target menus with actual owned targets and player confirmations where needed. Offensive magic's numeric bonuses remain automated, Toxomancy can target utility spells, and all 20 native upgrade selectors retain their existing rules.
+- The authoring cleanup has a fixed stop condition and documented accepted boundaries. Shared client mechanics, exceptional player records and unresolved author rulings do not form another cleanup queue.
+- Validation: build succeeds; all 417 Python tests and 843 JavaScript tests pass. Independent review and complete content/mechanics comparisons are clear. Chrome verified target/mode changes, the numerical spell bonus and save/reload with zero page errors.
+
+## 2026-12-02 - Readable rule authoring
+
+- Hex casting lists its actual bundles and tier requirements once; the build generates repeated controls, conditions and internal references.
+- Class-list layouts sit beside their features, and unambiguous option mechanics sit beside the option's original rules. Existing numerical effects, choices and manual boundaries remain available.
+- Builder navigation, choice headings and review warnings use readable names for native and borrowed lists while retaining distinct list names and explicit display titles.
+- Author documentation starts with short bonus, choice, confirmation, inline-option and hex examples. The detailed operation reference remains available for implementation work.
+
+## 2026-12-02 - Source collections and prerequisite decisions
+
+- Removed the eight filename-specific catalog loaders. Content uses ordinary collections at any source path, with related collections in one file and explicit rule details where names/groups overlap.
+- Creature themes now live on their own statblocks and survive regeneration; the separate 302-name assignment registry is gone. Existing classifications and creature rules are preserved.
+- Feat casting requirements use declared facts, while uncertain damage, summoning, HP-cost and similar clauses use player confirmations. Printed requirements and their independent score/level/identity conditions remain intact.
+- Corrected future-source and secondary-caster eligibility, self-sacrifice stability and typed requirement display. Reader/importer handling is consistent across the supported source forms.
+
+## 2026-12-02 - Class lists in their owning YAML
+
+- Replaced the remaining named class-list constructors with local counts, prerequisites, automatic correspondences, nested options and alternatives. Existing option text is reused, including Occultist's independently chosen pairs. Earlier-list routes use ordinary declared grants.
+- Moved the seven Cleric oaths under their owning list and made Mycologist's level explicit, preserving their printed rules. Reader supplement links are source owned and generated in both directions. Preparation labels now follow the casting profile.
+- Corrected Warmage method's missing ordinary picks: cumulative 1/3/4/5 at Sorcerer levels 5/6/7/8. Ambiguous upgrade wording and exceptional transformations remain table decisions.
+- Removing one class-list grant preserves other grants' selected options and effects. Borrowed pairs require an actual choice on both sides before either benefit applies.
+- Validation: modular/portable build succeeds; all 346 Python tests and 806 JavaScript tests pass. Independent review is clear, and comparison preserves all 1,930 entries' readable rules, source evidence, names and original values.
+
+## 2026-12-01 - Remaining choices and values in their rules
+
+- Replaced the remaining named feat/trait choice fallbacks, 212-row duplicate effect table, and rest-die/Metamagic prose scanners with fields in the owning YAML. Generated Occultist choices share their original mechanics instead of repeating 24 declarations.
+- Feat story/capability prerequisites now use readable player confirmations. Parody, Cantrip mastery, cypher upgrades, GM skill marks, universal spell alterations and agreed routines use player records where full enforcement would add complexity.
+- Ordinary fixed list/spell grants, training, passive values and class-owned resources remain supported. Native upgrade text can carry a finite repeat cap or supported fixed effect; Ward, Wotan and Shielding rune supply examples.
+- Corrected six list-wide level allowances that required the final option, four Monk archetypes whose printed level-four selection was blocked, and an Arcanist casting-time option that incorrectly granted a permanent upgrade. Printed game rules and values are preserved.
+- Bard's new proficiencies must be distinct and untrained; Spirit journey applies its printed Religion training alternatives. Normal spell upgrades apply from their available level when checking earlier feat prerequisites.
+- Removing a bonus spell-upgrade grant removes its own effect and preserves normal upgrades and other grants' selections.
+- Validation: modular/portable build succeeds; all 333 Python tests and 794 JavaScript tests pass. Independent review is clear, and comparison preserves all 1,930 entries' readable rules, names, source evidence and original values. Remaining irregular class-list adapters are inventoried in `docs/automation-remaining-work.md`.
+
+## 2026-12-01 - Authoring-first tabletop content
+
+- Colocated optional client mechanics and class profiles with their owning rules. Spell-specific summons are full blocks in their spell/review YAML; the build generates the browser's monster index. Geochemical Golem's rule, creature, materials and review notes are together.
+- Removed the separate identity registry, registration command and pre-version-1 reference/save migrations. Current references are generated automatically, with readable nested paths.
+- More upgrades, Deep past, New tricks and Meta-break targets now use optional player records. Their printed rules remain unchanged; straightforward bonuses still apply where supported.
+- Armor/shield Bulk, Block, Slow, Protection and Bolster are direct YAML fields. Existing calculations, magic-item inheritance and visible reader stats remain supported.
+- Workbook creature imports now stage editorial files outside published data. Active authoring guides and FOR_AI.md record the tabletop-first policy.
+- Validation: modular/portable build succeeded; all 325 Python tests and 748 JavaScript tests passed. Catalog comparison preserves all 1,930 entries and their readable rules; all 30 armor/shield calculations are unchanged.
+
+## 2026-12-01 - Shared source selections, training and visible creature options
+
+- Added reusable core-list selections and exact grants, including explicitly borrowed lists and their native follow-ups. Expanded alchemy includes base tools/methods and printed archetype upgrade lists; Mixed elemental descendant retains its original lineage and training choices.
+- Added restricted blessing facets for Oathbound. Supported blessings apply without granting Signs; recorded broken oaths suspend them. Current Wisdom supplies Justice's weapon damage bonus.
+- Declared armor/shield progression and Bounty armor training, respecting earlier declared training and acquisition-time requirements. Armor's printed later-class exception updates its current benefit. Migrated seven more ordinary class follow-ups and removed their named controls and obsolete model tags.
+- Actual Geochemical Golem statblocks show all twelve material options and full effects. Configured selections survive editor save/export; supported numeric bonuses come from option data.
+- Split the 28,328-line permanent identity registry into 54 automatically discovered domain files and a six-line root. The largest file is 1,799 lines. All existing records and mappings are unchanged; registration preserves the layout and rolls back a failed write.
+- Validation: modular/portable build, all 352 Python tests and all 769 JavaScript tests passed. Independent source, chronology, ownership, creature and registry reviews are resolved with regression coverage; historical bonus-slot ownership remains intact.
+
+## 2026-12-01 - Source-owned resources, paid rolls and casting choices
+
+- Added declared use pools, explicit rest recovery and atomic paid-roll benefits, including bonus dice. Costs share existing rest-die balances; cancelled, stale, unaffordable or unresolved rolls spend nothing. Removing a source preserves spent history.
+- Migrated ten paid-roll source families plus Tiefling, six combined casting/capacity feats and four history/count feats. Removed the superseded named selectors, passive feat maps and benefit/rest adapters.
+- Spell grants now declare selected skills, casting methods, exact-spell eligibility confirmations and owned class-slot restrictions. Occult capacity bonuses reach a secondary Occultist even when another class grants the feat. Manual cost alternatives are explicit rather than a universal paid-cast bypass.
+- Preserved historical fields, legacy benefit arrays, spell/source IDs, backups, fatigue, overrides and spending. Combat experience now counts every active class as printed; Infernal extends the owned Tiefling upgrade list.
+- Validation: modular/portable build, all 322 Python tests and all 702 JavaScript tests passed. Independent transaction, casting and source-compatibility reviews report no unresolved production findings.
+
+## 2026-12-01 - Shared contextual mechanics and modular authoring
+
+- Replaced the 4,143-line migration sidecar with automatically discovered domain files. The split preserved all 257 original declarations and produced identical compiled catalog/character data before new migrations. New supported content can keep prose and automation together; no content-name code registration is needed.
+- Added one shared typed resolver for advantage/disadvantage, contextual roll bonuses, typed outgoing damage additions and explicit total-damage multipliers. Actual sheet rolls and generated-attack damage controls consume it. Unknown facts and conflicting rules require explicit context/rulings.
+- Declared contextual portions of 26 existing sources across feats, backgrounds, ancestry traits, conditions and Demolisher. Item benefits bind to the right inventory instance and honor equipment/attunement; inherited mundane base rules survive inactive magic powers. Door-basher exists only as a regression fixture.
+- Migrated 13 further basic feat controls and restored Bard Martial skill's suppressed weapon-group training picker. Preserved published prose, source/save identities, historical fields, backups, fatigue, overrides and spending.
+- Validation: modular/portable build, all 308 Python tests and all 658 JavaScript tests passed. Two independent reviews report no unresolved findings after regression-backed fixes.
+
+## 2026-12-01 - Declared exchanges, weapon groups and maneuvers
+
+- Migrated Retrain, Symbiosis, Warpath, Dwarven veteran, Weapon prowess, Mastered maneuver and Weapon technique into validated declarations, preserving saved answer keys, group/maneuver identities and backups.
+- Added dependent proficiency controls, active-answer filters, labeled positional answers and trained weapon/maneuver selectors. Earlier choices cannot borrow later training.
+- Warpath now applies its weapon and shield training. Symbiosis supports its hidden state without an ability bonus. Group attack/damage bonuses now include inherited magic weapons and honor resolved equipment overrides.
+- Preserved published rule prose and manual critical ranges, disguise checks, temporary-health timing and maneuver costs/uses.
+- Validation: modular/portable build, 290 Python tests and 619 JavaScript tests passed. Independent review found no unresolved production issues.
+
+## 2026-12-01 - Declared hex, sacrifice and targeted feat controls
+
+- Migrated Hex casting, Mana-refusal and nine targeted feat controls into validated declarations, retaining historical fields, repeated-source ownership, target/spell IDs, backups and resource spending.
+- Hex tier gates count unique independently known entries without dropping an external copy because the same hex is also granted by the current source. Added the printed Dexterity/Wisdom casting choice with Wisdom fallback. Shared feat-event hex upgrades remain manual pending acquisition-history and timing decisions.
+- Mana-refusal uses its saved historical sacrifice count, including zero, and valid active sacrifice answers. Casting and upgrade controls honor declared sacrifices without deleting spell rows or introducing an irreversible ledger.
+- Targeted attack/save bonuses and manual notes follow active selected targets. Great warrior includes explicit rest-die-cost abilities and records its printed two free extra uses instead of the broken undefined-improvement note.
+- Target-only eligibility metadata preserves legacy effects. Metadata-only class/option modifiers now reach the sheet, and inactive hex/target aliases normalize without changing custom IDs or literal answers.
+
+## 2026-12-01 - Declared training and extra-spell choices
+
+- Migrated Expertise, Extreme training, weapon proficiency and Worldly into validated declarations, retaining historical field keys and free-text answers. Declared weapon training and skill losses also update chronological eligibility.
+- Earlier choices now use training available at their granting level; a skill or proficiency learned from later multiclass training cannot qualify an earlier expertise choice.
+- Migrated More oath/occult/mystic spells known to declared proficiency-based counts, casting choices and spell grants. Odd proficiency retains the table's numeric ruling; saved answers are not converted into rounding directions.
+- Corrected these extra-spell caps to use their printed magic tradition, including classes that allow any tradition. A higher-level unrelated casting class no longer opens higher-level spells of another tradition.
+- Saved inactive choices and spell IDs survive removal/restoration and backups. Tool checks, language access, casting costs and the unusual Mystic prerequisite retain their existing manual/source boundaries.
+
+## 2026-12-01 - Declared feat grants and latest spell compatibility
+
+- Registered Earth-claw's permanent identity, fixing fresh builds after its addition and preserving the authored Earth-claw, Soul strike and Prone rules.
+- Moved ancestry starting feats and all four restricted Occultist feat rewards from named compiler branches into validated declarations, retaining saved pickers and nested answers.
+- Migrated Innate magic, Invoke dark powers, Veil-magic, Waeld-soul and Forbidden magic to complete spell declarations. Spell counts, traditions, costs and casting abilities now follow those declarations, including explicit manual cantrip costs.
+- Corrected Veil-magic's legacy Wisdom default to its printed highest mental ability and Forbidden magic's default to Intelligence with permitted alternatives. Other random HP/fatigue costs and conditional powers remain explicit manual actions.
+- Added save restoration, resource spending, declaration mutation and validation regressions. Duplicate source declarations and declaration-order-dependent feat exclusions are rejected or resolved consistently.
+
+## 2026-12-01 - Permanent rule links and saved choices
+
+- Pinned existing entry, feature, choice and upgrade IDs without changing their saved values. Source renames/regrouping can retain these IDs through explicit identity bindings and aliases; strict validation rejects missing or ambiguous bindings.
+- Reader links now include permanent IDs and old bookmarked labels remain supported where unambiguous. Builder/sheet controls display renamed labels while existing compatibility mechanics keep working.
+- Alias handling preserves repeated feat answers, dependent grants, item links and casting/rest-dice spending. Conflicting records stay recoverable, with conservative resource totals and a visible explanation.
+- Item and monster editor backups retain immutable catalog identities. Monster editor keys are pinned where native IDs were absent, and duplicates receive separate identities.
+- Added validated new-content registration and explicit retirement/restoration. See the stable identity authoring guide before renaming or moving source choices.
+
+## 2026-12-01 - Shared rule definitions and conditional equipment bonuses
+
+- Shared skill/ability definitions, proficiency and ability math, magic traditions and fallback level bounds now come from validated YAML used by the compiler, reader, spell-review filters/validation and character sheet.
+- Existing Diseased healing, fatigue penalties/recovery, armor Bulk/Slow, supported weapon-property parameters and the attunement warning use shared declarations. Relevant reader entries show their calculated sheet behavior. Unspecified fatigue levels 6 and 7 still require a GM ruling.
+- Moved eleven equipment-dependent race/class/archetype bonuses into declarations, preserving source and choice IDs, class-level scaling and equipment/removal behavior. Original item text and manual powers remain intact.
+- Both normal and portable pages publish the same definitions. Configuration changes require reloading current rules so open characters keep a consistent calculation until the update is chosen. Startup also checks the browser version before loading a manifest, preventing cached page code from mixing configurations across a deployment.
+
+## 2026-12-01 - Recover stale rule links and preserve open work
+
+- Missing old section or builder files now trigger one fresh catalog lookup and a bounded retry when the loaded rules and browser code remain compatible. This addresses pending spell reviews failing after a deployment while Try again kept using the old URL.
+- When a reload is required, the reader and sheet show Reload latest rules. Existing definitions, local editor overrides and character spending stay in place until the update is chosen. Open builder/editor drafts remain open; ordinary sheet edits are saved before reloading, and failed device saves require a backup.
+- Hosted tabs check for updates when revisited, at most once per minute. The sheet also offers More → Check for rule updates. Portable pages keep their bundled rules without update requests. Browser-code-only deployments now change the catalog fingerprint too.
+
+## 2026-12-01 - Class casting and training defined in YAML
+
+- Moved the six existing casting systems and all twelve base classes' reduced multiclass training into validated profiles. Slot and spell counts reference their current source tables; extending those tables updates supported casting levels.
+- Recurring Fighter, Alchemist and Bard choices now use declared rates and improvement features. Preparation, spellbook limits, save-ability floors, point-resource recovery and rest-dice costs use profile fields rather than class names.
+- Retained existing progression values, choice IDs, casting pool IDs and saved spending. Cleric's missing full-slot maximum and rolled/manual recovery remain explicit player decisions. Added an authoring guide for new classes using the supported models.
+
+## 2026-12-01 - Shared passive rules and inherited equipment bonuses
+
+- Moved 137 supported passive sources and 34 simple feats to the existing YAML automation declarations. Fixed bonuses, supported ability/skill choices and repeat limits now follow those declarations while retaining saved choices. Mechanical summaries use the same calculated effects.
+- Preserved Elder blood's additional rest die at Sorcerer level 7, including multiclass builds. Bespoke choices and unsupported conditions retain their established handling.
+- New magic-item copies follow their current source bonus. The builder and saved equipment editor offer Follow source and Use my bonus; explicit zero and negative overrides persist through backups. Existing copies retain their saved values until a mode is chosen, with both values shown when the source differs.
+- Equipment still respects attunement, armor/weapon profiles and shield Bash rules. Published rules need rebuilding and reloading before an open page uses the update.
+
+## 2026-11-28 - Character mechanics defined in YAML
+
+- Added shared declarations for character choices, prerequisite trees, repeat limits, level scaling, conditional follow-ups, supported sheet effects, proficiencies, spell grants and extra feat/upgrade picks. New content using these operations no longer needs its name added to the character code.
+- Moved eight feat upgrade lists, More upgrades, Deep past, New tricks and 27 later-feature list extensions into the character automation data. Existing choice keys, upgrade IDs and granted-spell IDs are retained for saved characters.
+- Repeated upgrades can grant separate follow-ups. Each base or extra pick keeps its own stored answers; removing one source deactivates its dependent choices, spells and effects while preserving another source's answers. Nested feat grants and longer upgrade chains use the same dependency handling.
+- Repeatable feats selected more than once within a single grant now have separate answer records and check each copy's tier requirements. Ability increases inside declared upgrade options also participate in feat restrictions.
+- Added feature tasks for background and other automatically granted choices. Extra choices can be completed beside their granting source, and repeat/prerequisite limits apply in those controls too.
+- Added build-time validation for unsupported mechanics, malformed values, duplicate IDs, missing targets and circular choice dependencies. Runtime upgrade cycles are ignored with an explanation. Added an authoring guide and declaration coverage inventory; older bespoke active powers retain their existing implementation/manual rules.
+
+## 2026-11-28 - Confirmed multiclass training and Druid learning
+
+- Druid spell learning now uses half Druid class level rounded up. Updated both the displayed class rule and automatic spell eligibility so levels in other classes do not unlock higher-level Druid spells.
+- Alchemist now uses Artificer's reduced multiclass proficiencies: light and medium armor, shields, thieves' tools and tinker's tools. Occultist uses Warlock's light armor and simple weapons. These grants do not add starting saving throws or extra skill picks; class-feature grants still apply.
+
+## 2026-11-28 - Bard learning, multiclass characters and rest dice
+
+- Bard spell learning now follows half Bard level rounded up: levels 1–2 learn level-1 spells, levels 3–4 learn level-2 spells, and Bard 11 unlocks level-6 spells. The learning limit is automatic, including for older saves with a manual limit. Its separately stated casting limit still uses half total character level rounded up.
+- Added class level allocation and an editable level order. Each class unlocks its own features, upgrade counts, improvement choices and archetype slots from its class levels. Class prerequisites use the levels already taken when a feat was granted.
+- Multiclass HP uses the hit die of the class taken at each level. The first character level receives the maximum die; later levels use the recorded roll or fixed average. Proficiency still follows total Varis character level.
+- Added reduced multiclass training for the standard matching classes. Additional classes do not repeat starting saving throws or full starting skill selections. Feature-granted training remains active.
+- Each spellcasting class has its own learning choices and printed casting pools. A class selector is available in creation and on the spell sheet. Spells retain their casting class and ability; casting spends that class's selected resource.
+- Added rest-dice pools by class, with the class's own die size. Class and archetype bonuses use their owning class's pool; each pool can be spent or restored separately. Rest-dice costs use the selected pool first. Saved spending and inactive class choices survive removing and restoring class levels.
+
+## 2026-11-28 - Removing upgrade grants and dependent choices
+
+- Fixed Deep past and More upgrades leaving dependent feat choices and granted spells active after their extra upgrade was removed. Follow-ups now use the currently available upgrade picks.
+- Extra feat picks are labeled with their granting source. Deep past and More upgrades show the chosen feat's bonus upgrade and its relevant follow-ups directly beside the grant.
+- Kept base and bonus choices separate when a field is partly empty. Clearing a base choice no longer pulls a removed bonus pick into its place. Multiple feat-list grants retain their own upgrade choices when one source is removed or restored.
+- Removed upgrade spells immediately leave spell-target selectors and feat prerequisite checks. Saved inactive answers remain available for restoring the corresponding grant.
+- Fixed reselecting self-extending class features when their saved dependent picks reactivate. Checked Guardian Security, Martial artist Wind-walker, Brewer Dilute product and Schemer Underling master.
+- Removing an Expanded alchemy or Mixed elemental descendant bonus pick clears its corresponding feat choice, preventing it from immediately returning. Removing an earlier grant also retains legal saved choices still supported by a remaining bonus allowance.
+- Clarified the class allowance beside feature picks. Bard still receives two Bardic traits at level 2 and one extra at level 3; its trait allowance is separate from Deep past's extra feat upgrade.
+
+## 2026-11-28 - Armor, shields and live defence values
+
+- Equipment now shows current AC, speed, maximum Block and Block checks while building a character. Add and equip applies a new armor or shield immediately; Add to pack keeps it carried.
+- Every armor and shield catalog preview compares its resulting AC with your current AC before adding it. All armor calculations use that item's own Base AC and properties with the character's actual abilities and active features.
+- Added an AC breakdown in Equipment and the saved sheet's Block & defence panel, including Dexterity, Bulk, Strength penalties, enchantments, shields and active bonuses. Bulk penalties remain visible with the full breakdown closed. Armor properties, reductions, resistances and shield actions are visible beside the calculation.
+- Fixed Shield-brother and advanced Shield proficiency failing with light shields that provide no extra Block. Hand to hand combat checks held weapons and shields directly.
+- Connected fixed armor-dependent bonuses for Fighter armor training and its Block, Bulk, Slow and shield-defence upgrades; Dwarf Ironbeard, Heavy hauling and Dwarven sturdiness; Barbarian king; Bard Martial skill; Monk Shifting step discipline; and Shield bearer Bulwark. Dwarven veteran reduces armor Bulk. Conditions follow the worn equipment, remaining rest dice and printed level milestones.
+- Equip changes preserve spent Block and existing wounds. Armor Block is granted by Start combat or recovery under the existing rules. Active shield actions, conditional resistances and item enchantment procedures retain their printed costs and durations.
+- Versatile shields retain their AC while sharing a permitted two-handed weapon grip, but no longer generate an unavailable Bash attack. Displayed Block checks and their chosen ability update immediately after ability-score changes.
+
 ## 2026-11-28 - Readable trap events and optional initiative movement rules
 
 - Trap and automatic-effect builders now show a searchable list of all 47 standard conditions on first opening. Custom effects have a separate explicit choice and name field; reopening an existing trigger preserves its condition.

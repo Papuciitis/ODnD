@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Earthshatter
-  group: Oath spells
+  id: oath_earthshatter
+  group: oath
   lvl: '5'
-  types: Evocation, Oath 5
+  types: [Evocation, Oath 5]
   casting: full round action
   components: verbal, somatic
   range: 50 ft cone
@@ -17,9 +18,10 @@ entries:
     Deals double damage to structures.
   higher_levels: At 6th level, the range is either extended to 90 ft, or a 40 ft area around the caster.
 - name: Frostsworn oath
-  group: Oath spells
+  id: oath_frostsworn_oath
+  group: oath
   lvl: '5'
-  types: Evocation, Oath 5
+  types: [Evocation, Oath 5]
   casting: full round action
   components: verbal, somatic
   range: 50 ft cone
@@ -31,9 +33,10 @@ entries:
 
     Once you have 5 direfrost favor, you become resistant to cold damage, or immune if already resistant. If you cast a fire damage dealing spell, the gods remove 1 favor of ice.
 - name: Deathlessness
-  group: Oath spells
+  id: oath_deathlessness
+  group: oath
   lvl: '5'
-  types: Necromancy, Oath 5
+  types: [Necromancy, Oath 5]
   casting: reaction, 1 rest die, 1 death save slot
   components: verbal
   range: self
@@ -41,9 +44,10 @@ entries:
   effect: As a reaction to being reduced to 0hp, be restored to 1d6 HP instead, lose 1 rest die, and lock
     1 death save slot until you finish a long rest.
 - name: Stormcloak
-  group: Oath spells
+  id: oath_stormcloak
+  group: oath
   lvl: '5'
-  types: Evocation, Oath 5
+  types: [Evocation, Oath 5]
   casting: action
   components: verbal, somatic
   range: self, range 40
@@ -61,9 +65,10 @@ entries:
 
     Cannot be cast in an unexposed area, tight subterranean area, or with no atmosphere.
 - name: Summon infernal flame
-  group: Oath spells
+  id: oath_summon_infernal_flame
+  group: oath
   lvl: '5'
-  types: Evocation, Oath 5
+  types: [Evocation, Oath 5]
   casting: action
   components: verbal, somatic
   range: 60 ft
@@ -77,18 +82,20 @@ entries:
 
     This deals double damage to temporary and arcane health, and double damage to fiendish, demonic, and celestial creatures.
 - name: 'Power word: might'
-  group: Oath spells
+  id: oath_power_word_might
+  group: oath
   lvl: '5'
-  types: Transmutation, Oath 5
+  types: [Transmutation, Oath 5]
   casting: action
   components: verbal, somatic
   range: self
   duration: 3d4 rounds
   effect: As an action, gain a +10 bonus to athletics checks and block checks for the next 3d4 rounds.
 - name: 'Power word: shield'
-  group: Oath spells
+  id: oath_power_word_shield
+  group: oath
   lvl: '5'
-  types: Abjuration, Oath 5
+  types: [Abjuration, Oath 5]
   casting: action
   components: verbal, somatic
   range: 30 ft
@@ -96,9 +103,10 @@ entries:
   effect: As an action, grant a creature with a shield 4 temporary block which lasts until rest or until
     the shield is discarded.
 - name: Prayer of life
-  group: Oath spells
+  id: oath_prayer_of_life
+  group: oath
   lvl: '5'
-  types: Abjuration, Oath 5
+  types: [Abjuration, Oath 5]
   casting: full round action
   components: verbal, somatic
   range: 10 ft
@@ -108,9 +116,10 @@ entries:
 
     Not all scars are healed and very old scars are not restored (subject to the GM)
 - name: Prayer of restoration
-  group: Oath spells
+  id: oath_prayer_of_restoration
+  group: oath
   lvl: '5'
-  types: Abjuration, Oath 5
+  types: [Abjuration, Oath 5]
   casting: full round action
   components: verbal, somatic
   range: 30 ft
@@ -120,9 +129,10 @@ entries:
 
     This can be used to force a creature out of a transformation, or to attempt to make a save in place of a creature to dispel an enchantment or illusion effect.
 - name: Wield sunray
-  group: Oath spells
+  id: oath_wield_sunray
+  group: oath
   lvl: '5'
-  types: Abjuration, Oath 5
+  types: [Abjuration, Oath 5]
   casting: full round action
   components: verbal, somatic
   range: 100 ft

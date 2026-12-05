@@ -39,13 +39,10 @@ class MonsterOverrideTests(unittest.TestCase):
         return self.sections()["monsters"]["entries"]
 
     def summon(self, names):
-        self.write("spells.yaml", {"section": "spells", "entries": [
-            {"name": "Summon imp", "group": "Occult", "effect": "Keep this spell"},
+        self.write("spells.yaml", {"section": "rules", "entries": [
+            {"name": "Summon imp", "group": "Occult", "effect": "Keep this spell",
+             "summons": [{"monster": name, "notes": "Original note"} for name in names]},
         ]})
-        self.write("summon-links.yaml", {"summon_links": [{
-            "spell": "Summon imp", "group": "Occult",
-            "summons": [{"monster": name, "notes": "Original note"} for name in names],
-        }]})
 
     def test_export_adds_new_monsters_and_replaces_source_after_all_files_load(self):
         original = (self.root / "z-source.yaml").read_bytes()
@@ -60,6 +57,40 @@ class MonsterOverrideTests(unittest.TestCase):
         self.assertNotIn("monster_target", monsters["Moth"])
         self.assertEqual((self.root / "z-source.yaml").read_bytes(), original)
 
+    def test_nested_override_details_compile_like_the_equivalent_flat_entry(self):
+        flat = self.override(encounter_theme="Airships")
+        self.export([flat])
+        expected = self.monsters()
+        self.export([{"target": flat["target"], "entry": {
+            "name": "Ash imp", "group": "Campaign fiends", "details": {"hp": "24", "encounter_theme": "Airships"},
+        }}])
+        self.assertEqual(self.monsters(), expected)
+
+    def test_nested_override_details_receive_theme_and_mixed_shape_validation(self):
+        for theme in ([], ""):
+            with self.subTest(theme=theme):
+                record = self.override()
+                record["entry"] = {"name": "Ash imp", "details": {"hp": "9", "encounter_theme": theme}}
+                self.export([record])
+                with self.assertRaisesRegex(ValueError, "Ash imp: encounter_theme must be nonempty text"):
+                    self.monsters()
+        record = self.override()
+        record["entry"] = {"name": "Ash imp", "details": {"hp": "9"}, "hp": "10"}
+        self.export([record])
+        with self.assertRaisesRegex(ValueError, "a-custom.yaml:.*details.*flat"):
+            self.monsters()
+
+    def test_monster_details_require_a_statblock_mapping_in_sources_and_overrides(self):
+        self.write("a-text.yaml", {"section": "monsters", "entries": [{"name": "Text moth", "details": "Printed note."}]})
+        with self.assertRaisesRegex(ValueError, "a-text.yaml:.*Text moth.*must be a mapping"):
+            self.monsters()
+        (self.root / "a-text.yaml").unlink()
+        record = self.override()
+        record["entry"] = {"name": "Ash imp", "details": "Printed note."}
+        self.export([record])
+        with self.assertRaisesRegex(ValueError, "a-custom.yaml:.*details must be a mapping"):
+            self.monsters()
+
     def test_repeated_renames_keep_original_target_across_rebuilds(self):
         self.export([self.override()])
         first = next(entry for entry in self.monsters() if entry["name"] == "Ash imp")
@@ -72,21 +103,21 @@ class MonsterOverrideTests(unittest.TestCase):
         self.assertEqual(second["details"], {"ac": "15"})
         self.assertEqual(self.monsters(), self.monsters())
 
-    def test_original_and_current_names_resolve_summon_links_to_renamed_monster(self):
+    def test_original_and_current_names_resolve_generic_summon_references_to_renamed_monster(self):
         self.export([self.override()])
         for name in ("Imp", "Ash imp"):
             with self.subTest(name=name):
                 self.summon([name])
-                spell = self.sections()["spells"]["entries"][0]
-                self.assertEqual(spell["details"]["effect"], "Keep this spell")
-                self.assertEqual(spell["details"]["summons"], [
+                owner = self.sections()["rules"]["entries"][0]
+                self.assertEqual(owner["details"]["effect"], "Keep this spell")
+                self.assertEqual(owner["details"]["summons"], [
                     {"monster": "Ash imp", "notes": "Original note"},
                 ])
 
     def test_summon_link_cannot_reference_same_monster_through_both_aliases(self):
         self.export([self.override()])
         self.summon(["Imp", "Ash imp"])
-        with self.assertRaisesRegex(ValueError, r"summon-links.yaml:.*duplicate"):
+        with self.assertRaisesRegex(ValueError, r"spells.yaml:.*duplicate"):
             self.sections()
 
     def test_target_requires_matching_original_source_group_and_name(self):

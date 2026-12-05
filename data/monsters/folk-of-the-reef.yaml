@@ -1,0 +1,46 @@
+section: monsters
+entries:
+- name: Reef Seahorsefolk
+  group: Recovered creature concepts
+  reference: |-
+    GPT discussion / 2023-05-31 / Sea-horsewoman / sea-horse daddies; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Waters & shores
+  meta: Medium humanoid (reefkin), neutral
+  size: Medium
+  type: humanoid (reefkin)
+  alignment: neutral
+  cr: 1/2
+  ac: '13'
+  hp: '22'
+  speed: 20 ft., swim 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '14'
+    dex: '12'
+    con: '12'
+    int: '10'
+    wis: '12'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Common, Aquan
+  traits:
+  - name: Amphibious
+    description: Can breathe air and water.
+  - name: Reef Grip
+    description: Advantage on checks to hold position against currents while touching a fixed reef or rock.
+  actions:
+  - name: Coral Spear
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 bludgeoning
+      damage.'
+  - name: Ink-Silt Screen (1/day)
+    description: |-
+      While underwater, create a 5-ft.-radius cloud centered on itself for 1 round. Creatures cannot see through the cloud; it grants no damage, teleport or automatic Hide action.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  skills: Athletics +4, Nature+2
+  equipment:
+  - name: Spear
+    description: |-
+      versatile 1d8; balanced. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.

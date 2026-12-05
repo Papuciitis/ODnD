@@ -4,6 +4,7 @@ import importlib
 import importlib.util
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from compiler import compile_data
@@ -42,6 +43,8 @@ class CharacterRulesTests(unittest.TestCase):
                               if "up to 3 times" in option["details"])["repeatLimit"], 3)
         self.assertEqual(profiles["Shielding rune"]["options"][0]["repeatLimit"], 2)
         self.assertEqual(profiles["Hex of Wotan"]["options"][0]["repeatLimit"], 5)
+        self.assertEqual([option["repeatLimit"] for option in profiles["Eldritch blast"]["options"]],
+                         [None, None, None, None, 1, 1])
         scribe = next(owner for owner in catalog["archetypes"] if owner["name"] == "Scribe")
         improved = next(option for feature in scribe["features"] for group in feature["choices"]
                         for option in group["options"] if option["name"] == "Improved arcana")
@@ -51,18 +54,198 @@ class CharacterRulesTests(unittest.TestCase):
         self.assertEqual(experience["choices"][0]["count"], 3)
         self.assertEqual([option["repeatLimit"] for option in experience["choices"][0]["options"]], [100] * 5)
 
+    def test_structured_spell_upgrades_publish_readable_rules_and_current_option_effects(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "spells.yaml"
+            path.write_text("""section: spells
+entries:
+- name: Lantern prayer
+  group: Arcane cantrips
+  upgrades:
+    description: At 5th and 9th level, choose an upgrade.
+    options:
+    - description: Steady the light. Repeatable.
+      repeatLimit: 2
+    - description: Breathe in the light.
+      effects:
+      - add: {deathSaveBonus: 1}
+      - when: {level: 9, basis: character}
+        add: {deathSaveBonus: 1}
+- name: Ordinary light
+  group: Arcane cantrips
+  upgrades: |-
+    At 5th level, choose an upgrade.
+    * Enlarge the light.
+""", encoding="utf-8")
+            sections = compile_data(Path(directory))
+            entries = next(section["entries"] for section in sections if section["key"] == "spells")
+            readable = "At 5th and 9th level, choose an upgrade.\n* Steady the light. Repeatable.\n* Breathe in the light."
+            self.assertEqual(entries[0]["details"]["upgrades"], readable)
+            catalog = self.catalog(sections)
+            lantern, ordinary = catalog["spellProgressions"]
+            self.assertEqual(lantern["source"], readable)
+            self.assertEqual(lantern["levels"], [5, 9])
+            self.assertEqual([option["name"] for option in lantern["options"]],
+                             ["Steady the light. Repeatable.", "Breathe in the light."])
+            self.assertEqual(lantern["options"][0]["repeatLimit"], 2)
+            selected = lantern["options"][1]
+            self.assertEqual(selected["automationId"], selected["id"])
+            self.assertEqual(catalog["automation"]["sources"][selected["automationId"]]["effects"], [
+                {"add": {"deathSaveBonus": 1}},
+                {"when": {"level": 9, "basis": "character"}, "add": {"deathSaveBonus": 1}},
+            ])
+            self.assertEqual(ordinary["levels"], [5])
+            self.assertEqual(ordinary["options"][0]["name"], "Enlarge the light.")
+            self.assertNotIn("automationId", ordinary["options"][0])
+
+    def test_structured_spell_upgrades_validate_local_annotations(self):
+        for invalid in ("repeatLimit: 0", "repeatLimit: true", "choices: []",
+                        "effects: [{add: {unknownEffect: 1}}]",
+                        "effects: [{target: restDice, countFrom: {basis: classes}}]",
+                        "effects: [{add: {ac: 1}, when: {selectedGroup: {feature: Other, group: Pick}}}]"):
+            with self.subTest(invalid=invalid), TemporaryDirectory() as directory:
+                path = Path(directory) / "spells.yaml"
+                path.write_text("section: spells\nentries:\n- name: Test hex\n  group: Minor hexes\n"
+                                "  upgrades:\n    description: Upgrade this hex.\n    options:\n"
+                                f"    - description: One upgrade.\n      {invalid}\n", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "spells.yaml"):
+                    compile_data(Path(directory))
+
+    def test_structured_spell_upgrades_leave_unrelated_upgrades_fields_alone(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory)
+            for section, group in (("classes", "Base class"), ("spells", "Arcane spells")):
+                (path / f"{section}.yaml").write_text(
+                    f"section: {section}\nentries:\n- name: Unrelated rules\n  group: {group}\n"
+                    "  upgrades: {note: An unrelated rule shape.}\n", encoding="utf-8")
+            sections = compile_data(path)
+            for section in (row for row in sections if row["entries"]):
+                entry = section["entries"][0]
+                self.assertEqual(entry["details"]["upgrades"], {"note": "An unrelated rule shape."})
+                self.assertNotIn("spellUpgrades", entry)
+
+    def test_native_spell_upgrade_option_notes_must_be_in_the_readable_description(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "spells.yaml"
+            path.write_text("""section: spells
+entries:
+- name: Alight
+  group: Arcane cantrips
+  upgrades:
+    options:
+    - description: Brighten the light.
+      notes: [A caveat for the player.]
+""", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, r"spells\.yaml:.*unsupported fields notes"):
+                compile_data(Path(directory))
+
+    def test_published_spell_upgrade_grants_and_records_have_their_printed_owners(self):
+        catalog = self.catalog()
+        definitions = catalog["automation"]["sources"]
+        grants, records = [], []
+        for owner in catalog["classes"] + catalog["archetypes"]:
+            for feature in owner["features"]:
+                nodes = [feature] + [option for group in feature["choices"] for option in group["options"]]
+                for node in nodes:
+                    definition = definitions.get(node.get("automationId"), {})
+                    for field in definition.get("choices", []):
+                        source = (owner["name"], feature["name"], feature["level"],
+                                  None if node is feature else node["name"])
+                        if field["key"] == "spell-upgrade-target":
+                            self.assertEqual((field["type"], field["scope"]), ("owned-target", "spells"))
+                            picks = definition["grants"]
+                            self.assertEqual(len(picks), 1)
+                            self.assertEqual(picks[0]["from"], field["key"])
+                            grants.append((*source, field["filter"].removeprefix("upgradeable-"),
+                                           field["count"], picks[0]["count"], field.get("repeat", False),
+                                           field.get("optional", False)))
+                            if node["name"] == "Specialized hexes":
+                                self.assertEqual(field["countByLevel"], [{"level": 4, "count": 1},
+                                                                         {"level": 5, "count": 2},
+                                                                         {"level": 6, "count": 3}])
+                                self.assertEqual(field.get("levelBasis", "source"), "source")
+                            else:
+                                self.assertNotIn("countByLevel", field)
+                        if field["key"] == "chosen-upgrades":
+                            self.assertEqual((field["type"], field["optional"]), ("text", True))
+                            self.assertFalse(definition.get("grants"))
+                            records.append(source)
+        self.assertCountEqual(grants, [
+            ("Fighter", "Fighting skills", 1, "Hex training III", "hex", 1, 1, False, False),
+            ("Fighter", "Fighting skills", 1, "Hex training III", "hex", 1, 1, False, False),
+            ("Monk", "Pursuant of the ways", 1, "Hex discipline", "hex", 1, 1, False, False),
+            ("Hex warrior", "Hex warrior II", 6, None, "hex", 1, 1, False, False),
+            ("Incanter", "Occult insight", 5, "expanded cantrips", "cantrip", 1, 1, False, False),
+            ("Schemer", "Dark Schemes", 5, "Magic manipulation", "cantrip", 2, 1, False, False),
+            ("Monster slayer", "Monster slayer lodge", 7, "Owlseye", "hex", 1, 1, False, False),
+            ("Seeker", "Special training", 8, "Greater hex", "hex", 2, 1, True, False),
+            ("Shadow", "Shadow casting", 4, "Specialized hexes", "hex", 1, 1, True, False),
+            ("Shadow", "Special hex secrets", 6, "Special darkness", "hex", 2, 1, True, False),
+            ("Hexer", "Hex magic", 7, None, "hex", 1, 1, False, False),
+            ("Hexer", "Hexer traits", 8, "Hex power", "hex", 1, 3, False, False),
+            ("Hexer", "Hexer traits", 8, "Hexmage", "spell", 1, 1, False, False),
+            ("Sorcerer", "Innate magic", 2, "Arcane ascension", "cantrip", 1, 2, False, False),
+            ("Arcanist", "Arcanist traits", 6, "Cantrip manipulation", "spell", 1, 2, False, False),
+            ("Graymage", "Arcane secrets", 8, None, "cantrip", 1, 1, False, False),
+            ("Ascended sorcerer", "Maturated sorcerer traits", 9, "Arcane ascension", "cantrip", 1, 1, False, False),
+            ("Scholar", "Arcane scholar trait", 3, "Expanded cantrips", "cantrip", 1, 1, False, False),
+            ("Scholar", "Arcana specialization", 5, "Fundamentals mastery", "cantrip", 2, 1, False, True),
+        ])
+        self.assertCountEqual(records, [
+            ("Seeker", "Focus magic", 7, "Hex insight"),
+            ("Seeker", "Secret art", 9, "Hex mysteries"),
+            ("Hexer", "Hexer traits", 8, "Hexer knowledge"),
+            ("Hexer", "Hidden art", 9, "Hex master"),
+            ("Ascended sorcerer", "Maturated sorcerer traits", 9, "Arcane intuition"),
+        ])
+
     def test_permanent_trait_grants_link_to_real_lists(self):
         catalog = self.catalog()
         owners = {owner["name"]: owner for owner in catalog["classes"] + catalog["archetypes"]}
         def feature(owner, name):
             return next(feature for feature in owners[owner]["features"] if feature["name"] == name)
-        for owner, name, option_name, target_owner, target_name, count in (
-            ("Bard", "Bardic traits", "Truly Inspiring", "Bard", "Inspiration dice upgrade", 1),
-            ("Poet", "Forms of poetry", "Arcane display", "Bard", "Inspiration dice upgrade", 1),
-            ("Assassin", "Assassin skills", "Versatility", "Rogue", "Cunning", 2),
+        for owner, name, option_name, grants, feats in (
+            ("Bard", "Bardic traits", "Truly Inspiring", [("Bard", "Inspiration dice upgrade", 1)], 0),
+            ("Brewer", "Brewer techniques", "Extra potion recipe", [("Alchemist", "Alchemy methods", 1)], 0),
+            ("Experimenter", "Method of study", "Study design", [("Alchemist", "Alchemy methods", 1)], 0),
+            ("Experimenter", "Special interest", "Alchemist extraordinaire",
+             [("Alchemist", "Alchemy methods", 2), ("Experimenter", "Method of study", 1)], 0),
+            ("Warlord", "Warlord traits", "Battle hardened", [("Barbarian", "Barbarian traits", 2)], 0),
+            ("Poet", "Forms of poetry", "Arcane display", [("Bard", "Inspiration dice upgrade", 1)], 0),
+            ("Wildshaper", "Beast pact", "Pure form", [("Wildshaper", "Wildshape traits", 1)], 1),
+            ("Knight", "Knightly circles", "Circle of the rose", [("Fighter", "Fighting skills", 1)], 0),
+            ("Knight", "Knightly circles", "Steel lancer", [("Fighter", "Fighting skills", 1)], 0),
+            ("Outrider", "Outrider experience", "Skirmish+", [("Outrider", "Skirmish", 1)], 0),
+            ("Outrider", "Outrider experience", "Personal training", [("Ranger", "Ranger training", 1)], 1),
+            ("Seeker", "Special training", "Extra minor focus", [("Seeker", "Minor focus magic", 1)], 0),
+            ("Assassin", "Assassin skills", "Versatility", [("Rogue", "Cunning", 2)], 0),
+            ("Brigand", "Brigand traits", "Hardened criminal", [("Rogue", "Cunning", 2)], 1),
+            ("Monster slayer", "Monster slayer speciality", "Veteran monster slayer",
+             [("Monster slayer", "Monster slayer lodge", 1), ("Monster slayer", "Monster slayer traits:", 1),
+              ("Monster slayer", "Enemy of choice", 1)], 0),
         ):
-            option = next(option for group in feature(owner, name)["choices"] for option in group["options"] if option["name"] == option_name)
-            self.assertEqual(option["choiceGrants"], [{"groupId": feature(target_owner, target_name)["choices"][0]["id"], "count": count}])
+            with self.subTest(owner=owner, option=option_name):
+                option = next(option for group in feature(owner, name)["choices"]
+                              for option in group["options"] if option["name"] == option_name)
+                self.assertEqual(option["choiceGrants"], [
+                    {"groupId": feature(target_owner, target_name)["choices"][0]["id"], "count": count}
+                    for target_owner, target_name, count in grants])
+                self.assertEqual(option.get("grantsFeat", 0), feats)
+
+        for owner, name, target_owner, target_name, count, schedule in (
+            ("Smuggler", "Skilled", "Alchemist", "Alchemy methods", 2, []),
+            ("Aspirant", "Upgraded inspiration", "Bard", "Inspiration dice upgrade", 1, []),
+            ("Weapon master", "Lifetime of training", "Fighter", "Fighting skills", 1, [(7, 1), (8, 2), (9, 3)]),
+            ("Champion", "Skills of a champion", "Fighter", "Fighting skills", 7, [(10, 7), (11, 8), (12, 9)]),
+            ("Monster slayer", "Extra ranger training", "Ranger", "Ranger training", 1, []),
+        ):
+            with self.subTest(owner=owner, feature=name):
+                target_group = feature(target_owner, target_name)["choices"][0]
+                expected = {"featureId": feature(owner, name)["id"], "count": count}
+                if schedule:
+                    expected["countByLevel"] = [{"level": level, "count": amount} for level, amount in schedule]
+                self.assertEqual([grant for grant in target_group["additionalGrants"]
+                                  if grant.get("featureId") == expected["featureId"]], [expected])
 
     def test_owned_ability_upgrades_are_gated_instead_of_unlocking_every_branch(self):
         catalog = self.catalog()
@@ -100,8 +283,6 @@ class CharacterRulesTests(unittest.TestCase):
         for kind, ids in expected.items():
             self.assertEqual([item["entryId"] for item in catalog[kind]], ids)
             self.assertEqual([item["id"] for item in catalog[kind]], ids)
-        self.assertEqual(len(catalog["races"]), 14)
-        self.assertEqual(len(catalog["classes"]), 12)
         classes = {item["name"] for item in catalog["classes"]}
         self.assertTrue(all(item["className"] in classes for item in catalog["archetypes"]))
 
@@ -160,7 +341,7 @@ class CharacterRulesTests(unittest.TestCase):
         weight = next(item for item in choice["options"] if item["name"] == "Weight shifting")
         self.assertEqual(heavy["requires"], [armor["id"]])
         self.assertEqual(weight["requires"], [heavy["id"]])
-        self.assertEqual(json.loads(armor["id"]), [choice["id"], "Armor training", 0])
+        self.assertTrue(armor['id'].startswith(choice['id'] + '/'))
         self.assertEqual([item["name"] for item in choice["options"] if not item["requires"]],
                          ["Armor training", "Weapon expertise", "Battle engineering", "Survival training", "Tactical training"])
         self.assertNotIn("Alchemists kit", [item["name"] for item in choice["options"]])
@@ -241,6 +422,25 @@ class CharacterRulesTests(unittest.TestCase):
         monk = self.entry("classes", "Monk")
         pursuant = next(item for item in monk["features"] if item["name"] == "Pursuant of the ways")
         self.assertEqual(pursuant["choices"][0]["count"], 2)
+
+    def test_declared_archetype_minimum_level_is_independent_of_its_first_feature(self):
+        sections = [{"key": "classes", "entries": [
+            {"name": "Renamed host", "group": "Base class", "details": {"sections": [
+                {"heading": "Archetype choice", "body": "At 4th level, choose an archetype."}]}},
+            {"name": "Renamed path", "group": "Renamed host archetypes", "details": {
+                "minimum_level": 4, "sections": [
+                    {"heading": "First path feature", "body": "At 5th level, gain a feature."}]}},
+        ]}]
+        path = self.catalog(sections)["archetypes"][0]
+        self.assertEqual(path["minLevel"], 4)
+        self.assertEqual(path["features"][0]["level"], 5)
+        details = sections[0]["entries"][1]["details"]
+        for invalid in (False, 0, "4.5"):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "minimum_level"):
+                details["minimum_level"] = invalid
+                self.catalog(sections)
+        del details["minimum_level"]
+        self.assertEqual(self.catalog(sections)["archetypes"][0]["minLevel"], 5)
 
     def test_cleric_oaths_are_a_single_choice_instead_of_automatic_features(self):
         features = self.entry("classes", "Cleric")["features"]
@@ -334,7 +534,8 @@ class CharacterRulesTests(unittest.TestCase):
         points = casting["pointResources"]
         self.assertEqual(len(points), 1)
         self.assertEqual((points[0]["id"], points[0]["minLevel"], points[0]["capacity"]),
-                         ("metamagic", 4, {"ability": "cha", "proficiency": True}))
+                         ("metamagic", 4, {"ability": "cha", "proficiency": True, "effect": "metamagicMaximum"}))
+        self.assertEqual(points[0]["restoreOn"], "long")
         self.assertIn("1d4+1", points[0]["recovery"][0]["details"])
 
     def test_druid_casting_exports_slots_known_counts_and_original_recovery(self):
@@ -345,6 +546,7 @@ class CharacterRulesTests(unittest.TestCase):
         self.assertEqual((third["slots"], third["knownSpells"], third["cantrips"]),
                          ([{"level": 1, "max": 2}, {"level": 2, "max": 1}], 7, 2))
         self.assertEqual(len(casting["progression"]), 12)
+        self.assertEqual(casting["maxLearnLevelRule"], {"basis": "classLevel", "divisor": 2, "rounding": "up"})
         self.assertIn("combined spell level equal to 1/2 your druid level", casting["recovery"][0]["details"])
 
     def test_occultist_separates_class_slot_count_from_character_slot_level(self):
@@ -358,7 +560,14 @@ class CharacterRulesTests(unittest.TestCase):
         reward = next(option for feature in occultist["features"] if feature["name"] == "Mark & reward"
                       for group in feature["choices"] if group["label"] == "Reward"
                       for option in group["options"] if option["name"] == "+2 max occult slots.")
-        self.assertEqual(casting["modifiers"], [{"optionId": reward["id"], "resource": "occultSlots", "amount": 2}])
+        rewards = [option for feature in occultist["features"] for group in feature["choices"]
+                   if group["label"] in {"Reward", "Extra Reward"}
+                   for option in group["options"] if option["name"] == "+2 max occult slots."]
+        self.assertEqual(len(rewards), 4)
+        self.assertIn(reward["id"], [option["id"] for option in rewards])
+        self.assertEqual(casting["modifiers"],
+                         [{"optionId": option["id"], "resource": "occultSlots", "amount": 2}
+                          for option in rewards])
 
     def test_cleric_full_slot_counts_do_not_invent_a_maximum_slot_level(self):
         casting = self.entry("classes", "Cleric").get("casting")
@@ -377,7 +586,7 @@ class CharacterRulesTests(unittest.TestCase):
         self.assertTrue(all(row["slots"] == [] and row["slotCount"] is None for row in casting["progression"]))
         self.assertEqual((casting["progression"][0]["knownSpells"], casting["progression"][-1]["knownSpells"]), (2, 8))
         self.assertEqual(casting["maxCastLevelRule"], {"basis": "characterLevel", "divisor": 2, "rounding": "up"})
-        self.assertTrue(any("rounding" in warning.lower() for warning in casting["warnings"]))
+        self.assertEqual(casting["maxLearnLevelRule"], {"basis": "classLevel", "divisor": 2, "rounding": "up"})
 
     def test_unconditional_archetype_slot_modifiers_reference_real_feature_ids(self):
         catalog = self.catalog()

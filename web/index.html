@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19392f">
-  <title>Varis DnD · Rules compendium</title>
-  <meta name="description" content="The Varis rules compendium: characters, spells, equipment and creatures for your table.">
+  <title>ODnD · Rules compendium</title>
+  <meta name="description" content="The ODnD rules compendium: characters, spells, equipment and creatures for your table.">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="rules-config.js"></script>
+  <script defer src="rule-identities.js"></script>
   <script defer src="catalog-loader.js"></script>
   <script defer src="entry-order.js"></script>
   <script defer src="magic-categories.js"></script>
@@ -14,17 +16,22 @@
   <script defer src="browse-views.js"></script>
   <script defer src="magic-items.js"></script>
   <script defer src="rule-presentation.js"></script>
+  <script defer src="class-skill-tree.js"></script>
   <script defer src="monster-editor.js"></script>
   <script defer src="monster-views.js"></script>
   <script defer src="geomancy-review.js"></script>
+  <script defer src="creature-cr.js"></script>
+  <script defer src="creature-abilities.js"></script>
+  <script defer src="many-dudes.js"></script>
+  <script defer src="many-dudes-ui.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#reader" id="skip">Skip to content</a>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="identity" href="#" aria-label="Varis compendium home">
-        <span class="book-mark" aria-hidden="true">V</span><span class="identity-copy">VARIS<span class="identity-subtitle">Rules compendium</span></span>
+      <a class="identity" href="#" aria-label="ODnD compendium home">
+        <span class="book-mark" aria-hidden="true">O</span><span class="identity-copy">ODnD<span class="identity-subtitle">Rules compendium</span></span>
       </a>
       <div class="global-tools">
         <a class="sheet-link" href="character.html">Character sheet</a>
@@ -40,6 +47,7 @@
     </div>
   </header>
   <main class="page">
+    <aside id="rules-update" class="rules-update" role="status" hidden></aside>
     <nav id="trail" aria-label="Breadcrumb"></nav>
     <article id="reader" tabindex="-1" aria-labelledby="entry-title"></article>
     <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>

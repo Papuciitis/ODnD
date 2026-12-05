@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 
 const root = path.join(__dirname, '..');
 const copy = value => JSON.parse(JSON.stringify(value));
@@ -36,6 +36,51 @@ function boot(items) {
   const derive = (inventory,options={}) => copy(browser.CharacterEquipment.derive({inventory},catalog,{...context,...options}));
   return {browser,catalog,row,derive};
 }
+
+test('owned source bonuses follow later catalog edits without adding the item again',()=>{
+  const blade=magic('Changing blade','changing',{base_item:'Longsword',magic_bonus:1});
+  const {row,derive}=boot([blade]),owned=row(blade);
+  assert.equal(derive([owned]).attacks[0].bonus,7);
+  blade.details.magic_bonus=3;
+  assert.equal(derive([owned]).attacks[0].bonus,9);
+  assert.equal(derive([owned]).attacks[0].damage,'1d8s + 6');
+  delete blade.details.magic_bonus;
+  assert.equal(derive([owned]).attacks[0].bonus,6);
+});
+
+test('explicit zero and negative magic overrides survive source edits',()=>{
+  const blade=magic('Adjusted blade','adjusted',{base_item:'Longsword',magic_bonus:3});
+  const {row,derive}=boot([blade]);
+  for(const bonus of [0,-2]){
+    const owned=row(blade,{magicBonusMode:'override',magicBonus:bonus});
+    assert.equal(derive([owned]).attacks[0].bonus,6+bonus);
+    blade.details.magic_bonus=5;
+    assert.equal(derive([owned]).attacks[0].bonus,6+bonus);
+  }
+});
+
+test('historical bonuses remain saved until the player chooses source inheritance',()=>{
+  const blade=magic('Historical blade','historical',{base_item:'Longsword',magic_bonus:3});
+  const {row,derive}=boot([blade]),owned=row(blade,{magicBonus:1});
+  delete owned.magicBonusMode;
+  assert.equal(derive([owned]).attacks[0].bonus,7);
+  assert.ok(derive([owned]).warnings.some(note=>/saved.*bonus|bonus.*saved/i.test(note)));
+  owned.magicBonusMode='source';
+  assert.equal(derive([owned]).attacks[0].bonus,9);
+});
+
+test('armor and shield bonuses inherit while attunement still gates their enchantment',()=>{
+  const armor=magic('Changing armor','changing-armor',{type:'Armor',base_item:'Leather armor',magic_bonus:1});
+  const ward=magic('Changing shield','changing-shield',{type:'Shield',base_item:'Round shield',magic_bonus:1,attunement:'Yes'});
+  const {row,derive}=boot([armor,ward]),ownedArmor=row(armor),ownedShield=row(ward,{attuned:true});
+  assert.equal(derive([ownedArmor]).armorClass,18);
+  armor.details.magic_bonus=3;
+  assert.equal(derive([ownedArmor]).armorClass,20);
+  ward.details.magic_bonus=4;
+  assert.equal(derive([ownedShield]).armorClass,20);
+  ownedShield.attuned=false;
+  assert.equal(derive([ownedShield]).armorClass,16);
+});
 
 test('custom firearm profiles replace inherited damage, range and training without granting crossbow training',()=>{
   const gun = magic('Converted rifle','rifle',{base_item:'Heavy crossbow',damage:'2d8 force',
@@ -83,6 +128,57 @@ test('renamed magic weapons retain proficiency in their named mundane base weapo
   assert.equal(active.bonus,7);
   assert.equal(active.damage,'1d8s + 4');
   assert.equal(derive([row(blade,{attuned:true,weaponTraining:'untrained'})],training).attacks[0].trained,false);
+});
+
+test('ordinary craftsmanship variants retain named base proficiency without becoming magic weapons',()=>{
+  const {browser,catalog}=boot([]);
+  const blade={name:'Forged longsword',group:sword.group,source:'draft-reference/crafted-equipment.yaml',
+    details:{...copy(sword.details),id:'forged-longsword',base_item:'Longsword'}};
+  catalog[0].entries.push(blade);
+  const owned={id:'owned-forged',name:blade.name,entryId:browser.MagicItems.entryId('items',blade),
+    quantity:1,equipped:true};
+  const derive=fields=>copy(browser.CharacterEquipment.derive({inventory:[{...owned,...fields}]},catalog,
+    {...context,proficiencies:{weapons:'longswords'}}));
+  const attack=derive({}).attacks[0];
+  assert.equal(attack.trained,true);
+  assert.equal(attack.bonus,6);
+  assert.equal(attack.damage,'1d8s + 3');
+  assert.equal(attack.blockDC,14);
+  assert.equal(derive({weaponTraining:'untrained'}).attacks[0].trained,false);
+  assert.deepEqual(copy(browser.MagicItems.inventoryFields({...blade,section:'items'})),{});
+});
+
+test('ordinary crafted armor and shields retain proficiency in their named base equipment',()=>{
+  const {browser,catalog}=boot([]);
+  for(const base of [leather,shield]){
+    const variant={name:'Crafted '+base.name,group:base.group,source:'draft-reference/crafted-equipment.yaml',
+      details:{...copy(base.details),id:'crafted-'+base.name,base_item:base.name}};
+    catalog[0].entries.push(variant);
+    const derive=entry=>copy(browser.CharacterEquipment.derive({inventory:[{id:'owned',name:entry.name,
+      entryId:browser.MagicItems.entryId('items',entry),quantity:1,equipped:true}]},catalog,
+      {...context,proficiencies:{armor:base.name}}));
+    const original=derive(base),crafted=derive(variant);
+    assert.equal(original.blockProficient,true,base.name);
+    assert.equal(crafted.blockProficient,true,variant.name);
+    assert.equal(crafted.armorClass,original.armorClass,variant.name);
+    const untrained=copy(browser.CharacterEquipment.derive({inventory:[{name:variant.name,
+      entryId:browser.MagicItems.entryId('items',variant),quantity:1,equipped:true}]},catalog,
+      {...context,proficiencies:{armor:'Unrelated equipment'}}));
+    assert.equal(untrained.blockProficient,false,variant.name);
+  }
+});
+
+test('base equipment supplies its training family when its browse group differs',()=>{
+  const pike={name:'Pike',group:'martial polearms',details:{type:'martial',group:'polearms',
+    damage:'2d4p',properties:'Two-handed, Reach I',maneuvers:[]}};
+  const variant=magic('Crafted pike','crafted-pike',{base_item:'Pike'});
+  const {browser,catalog,row,derive}=boot([variant]);
+  catalog[0].entries.push(pike);
+  assert.equal(browser.MagicItems.equipment({...variant,section:'magic-items'},catalog).details.group,'polearms');
+  const attack=derive([row(variant)],{proficiencies:{weapons:''},weaponGroups:['polearms']}).attacks[0];
+  assert.equal(attack.trained,true);
+  assert.equal(attack.bonus,6);
+  assert.equal(attack.damage,'2d4p + 3');
 });
 
 test('custom weapon training overrides stop inheriting named base proficiency only while active',()=>{

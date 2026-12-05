@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Command lesser being
-  group: Occult spells
+  id: occult_command_lesser_being
+  group: occult
   lvl: '4'
-  types: Enchantment, Occult 4
+  types: [Enchantment, Occult 4]
   casting: reaction
   components: verbal, somatic, 1 rest die
   range: 30 ft
@@ -17,9 +18,10 @@ entries:
     up to 3 targets within range.
   draft_note: The draft specifies a reaction without naming the event that triggers it.
 - name: Overwhelming recollection
-  group: Occult spells
+  id: occult_overwhelming_recollection
+  group: occult
   lvl: '4'
-  types: Enchantment, Divination, Occult 4
+  types: [Enchantment, Divination, Occult 4]
   casting: action
   components: Somatic
   duration: 1d3 + 1 rounds
@@ -29,9 +31,10 @@ entries:
 
     This effect will recall events and moments that may be erased or magically obscured from the target, or which they may have forgotten.
 - name: 'Dragon aspect: Great claw'
-  group: Occult spells
+  id: occult_dragon_aspect_great_claw
+  group: occult
   lvl: '4'
-  types: Enchantment, Divination, Occult 4
+  types: [Enchantment, Divination, Occult 4]
   casting: action
   components: Somatic, Verbal
   duration: 1d3 + 1 rounds
@@ -47,9 +50,10 @@ entries:
     This is a dragon aspect spell, and requires that it be invoked when casting draconic sacrifice ritual (occult 2) or Draconic blood communion ritual (Occult 4) and sacrificing a dragonborn heart or better in order to be able to cast this spell. Alternatively, the caster may sacrifice a true dragon heart during a rest and make a DC 17 arcana check. On a success, the spell is fully learned and castable.
   higher_levels: Per slot above 4th, increase the chance dice by 1 size category.
 - name: Occult Harvest
-  group: Occult spells
+  id: occult_harvest
+  group: occult
   lvl: '4'
-  types: Necromancy, Abjuration, Occult 4
+  types: [Necromancy, Abjuration, Occult 4]
   casting: action
   components: Somatic
   duration: concentration
@@ -68,9 +72,10 @@ entries:
     * Sacrifice the soul to chaos. A sacrificed soul rolls a 1d4 if any attempt to revive it is made. On anything other than a 1, it cannot be restored (subject to the GM).
   higher_levels: Per slot above 4th, increase the DC by 1.
 - name: 'Dragon aspect: Jaws of death'
-  group: Occult spells
+  id: occult_dragon_aspect_jaws_of_death
+  group: occult
   lvl: '4'
-  types: Enchantment, Divination, Occult 4
+  types: [Enchantment, Divination, Occult 4]
   casting: action
   components: Somatic, Verbal
   duration: 1d3 + 1 rounds
@@ -83,9 +88,10 @@ entries:
     This is a dragon aspect spell, and requires that it be invoked when casting draconic sacrifice ritual (occult 2) or Draconic blood communion ritual (Occult 4) in order to be able to cast this spell. Alternatively, the caster may sacrifice a true dragon heart or better during a rest and make a DC 17 arcana check. On a success, the spell is fully learned and castable.
   higher_levels: Increase damage by 1d10 and apply an extra instance of bleed per level above 4th.
 - name: Eldritch infestation
-  group: Occult spells
+  id: occult_eldritch_infestation
+  group: occult
   lvl: '4'
-  types: Transmutation, Conjuration, Occult 4
+  types: [Transmutation, Conjuration, Occult 4]
   casting: action and bonus action
   components: Somatic, Verbal
   duration: 1 minute.
@@ -101,9 +107,10 @@ entries:
 
     After the spell's duration ends, the infested area loses one 5 ft tile per round as the infestation recedes. If an infestation has more than 1000 tiles, it breaks free from the casters control and reduces the recession rate to one 5 ft tile per hour.
 - name: Draconic blood communion ritual
-  group: Occult spells
+  id: occult_draconic_blood_communion_ritual
+  group: occult
   lvl: '4'
-  types: transmutation, necromancy, occult 4
+  types: [transmutation, necromancy, occult 4]
   casting: full round action
   components: Somatic, Verbal, item (Draconic heart, which is consumed)
   duration: special.

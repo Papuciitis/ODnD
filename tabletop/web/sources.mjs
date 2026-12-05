@@ -14,13 +14,13 @@ const sameValue=(a,b)=>{
 let references;
 export function loadReferences() {
   if(!references)references=(async()=>{
-    for(const name of ['magic-categories','item-views','magic-items','monster-editor','character-conditions','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-feats','character-rules']){
+    const manifest=await request('data/catalog-manifest.json');
+    for(const path of manifest.tabletopHelpers){
       await new Promise((resolve,reject)=>{
-        const script=document.createElement('script');script.src=new URL('./sheet/'+name+'.js',import.meta.url);
+        const script=document.createElement('script');script.src=new URL('../'+path,import.meta.url);
         script.onload=resolve;script.onerror=()=>reject(new Error('Character helpers could not load. Rebuild the preview.'));document.head.append(script);
       });
     }
-    const manifest=await request('data/catalog-manifest.json');
     const [metadata,...sections]=await Promise.all([request(manifest.builder),...manifest.sections.map(section=>request(section.url))]);
     for(const section of sections)globalThis.MagicItems.apply(section);
     return {rules:globalThis.CharacterRules.create(metadata,sections),catalog:sections,monsters:sections.find(section=>section.key==='monsters')?.entries || []};

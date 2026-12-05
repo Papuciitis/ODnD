@@ -1,16 +1,36 @@
 'use strict';
 
+
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.join(__dirname,'..');
 const copy=value=>JSON.parse(JSON.stringify(value));
 const magic=(name,id,details={})=>({name,group:'Rare',source:'magic-items/rare.yaml',details:{id,type:'Weapon',rarity:'Rare',desc:'Gain the stated effect.',original_5e:'Obsolete spell slot rule.',...details}});
 function boot(storage=new Map()){
   const context=vm.createContext({localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)}});
-  for(const name of ['magic-items.js','character-equipment.js'])vm.runInContext(fs.readFileSync(path.join(root,'web',name),'utf8'),context);
+  for(const name of ['magic-categories.js','magic-items.js','character-equipment.js'])vm.runInContext(fs.readFileSync(path.join(root,'web',name),'utf8'),context);
   return context;
 }
+function parseYaml(value){
+  const {spawnSync}=require('node:child_process');
+  const interpreters=['.venv/Scripts/python.exe','.venv/bin/python'].map(file=>path.join(root,file));
+  const python=process.env.VARA_TEST_PYTHON || interpreters.find(file=>fs.existsSync(file)) || 'python3';
+  const result=spawnSync(python,['-c','import json,sys,yaml; json.dump(yaml.safe_load(sys.stdin.buffer.read().decode("utf-8")),sys.stdout,ensure_ascii=True)'],{input:value,encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
+  return JSON.parse(result.stdout);
+}
+
+test('magic armor inherits explicit source numbers and attunement gates only its overrides',()=>{
+  const context=boot();
+  const base={name:'Local plate',group:'Heavy armor',details:{'Base AC':'18',bulk:9,block:2,slow:4,protection:3}};
+  const enchanted={name:'Local enchantment',section:'magic-items',group:'Rare',details:{base_item:'Local plate',attunement:'Yes',bulk:1,block:5}};
+  const catalog=[{key:'items',entries:[base]}];
+  let profile=context.MagicItems.equipment(enchanted,catalog,{attuned:false});
+  assert.equal(profile.details.bulk,9);assert.equal(profile.details.block,2);assert.equal(profile.details.slow,4);assert.equal(profile.details.protection,3);
+  profile=context.MagicItems.equipment(enchanted,catalog,{attuned:true});assert.equal(profile.details.bulk,1);assert.equal(profile.details.block,5);assert.equal(profile.details.slow,4);
+  base.details.bulk=7;assert.equal(context.MagicItems.equipment(enchanted,catalog,{attuned:false}).details.bulk,7);
+});
 
 test('magic edits persist by stable ID through renames and restore the compiled original',()=>{
   const storage=new Map(),first=boot(storage),source=magic('Old name','mi-rare-2');
@@ -46,6 +66,82 @@ test('source export contains every item from only the selected source and flatte
   assert.equal(result.entries[0].desc,'Edited rules.');assert.equal(result.entries[0].id,'one');
   assert.equal(result.entries[0].details,undefined);assert.equal(result.entries[1].original_5e,two.details.original_5e);
   assert.equal(context.MagicItems.searchable(one).original_5e,undefined);
+  assert.equal(result.rarity,'Rare');assert.equal(result.attunement,'No');
+  assert.equal(result.entries[0].group,undefined);
+});
+
+test('compact source export retains overrides and authored identities while removing compiled fields',()=>{
+  const context=boot(),reference='Magic item generator.xlsx — Rare!A66:D66';
+  const one={...magic('Source spear','generated-reference',{source_ref:reference,source_name:'Workbook spear',attunement:'No',base_item:'Spear',category:'weapons',conversion_notes:['Reviewed.'],
+    summons:[{monster:'Wolf',entryId:'compiled-wolf',notes:'Follow the printed duration.'}],choices:[{entryId:'authored-choice'}]}),
+    magicSource:{defaults:{rarity:'Rare',attunement:'No'},reference,inferredType:'Weapon'}};
+  const two={...magic('Original ring','my-ring',{type:'Ring',rarity:'Legendary',attunement:'Yes',original_note:{keep:'inline evidence'}}),
+    group:'Legendary',magicSource:{defaults:{rarity:'Rare',attunement:'No'},authoredId:'my-ring'}};
+  const section={key:'magic-items',entries:[one,two]};context.MagicItems.apply(section);
+  context.MagicItems.save(one,{...copy(one),name:'Renamed spear',group:'Very rare',details:{...one.details,rarity:'Very rare',reference:'Forged reference'}});context.MagicItems.apply(section);
+  const result=copy(context.MagicItems.sourceCollection(section,one.source));
+  assert.equal(result.rarity,'Rare');assert.equal(result.attunement,'No');
+  assert.deepEqual(result.entries[0],{name:'Renamed spear',reference,rarity:'Very rare',desc:'Gain the stated effect.',base_item:'Spear',category:'weapons',
+    summons:[{monster:'Wolf',notes:'Follow the printed duration.'}],choices:[{entryId:'authored-choice'}]});
+  assert.equal(result.entries[1].id,'my-ring');assert.equal(result.entries[1].rarity,'Legendary');assert.equal(result.entries[1].attunement,'Yes');
+  assert.equal(result.entries[1].original_5e,'Obsolete spell slot rule.');assert.deepEqual(result.entries[1].original_note,{keep:'inline evidence'});
+  assert.equal(context.MagicItems.id(section.entries[0]),'generated-reference');
+  assert.equal(section.entries[0].details.source_ref,reference);
+  assert.equal(section.entries[0].details.summons[0].entryId,'compiled-wolf');
+});
+
+test('source export retains changed inferred types and uses the collection attunement default',()=>{
+  const context=boot(),one={...magic('Bound item','generated',{attunement:'Yes',type:'Armor'}),
+    magicSource:{defaults:{rarity:'Rare',attunement:'Yes'},inferredType:'Weapon'}};
+  const result=copy(context.MagicItems.sourceCollection({entries:[one]},one.source));
+  assert.equal(result.attunement,'Yes');assert.equal(result.entries[0].type,'Armor');assert.equal(result.entries[0].id,undefined);
+  assert.equal(result.entries[0].attunement,undefined);assert.equal(result.entries[0].rarity,undefined);
+  assert.equal(result.entries[0].original_5e,'Obsolete spell slot rule.');
+});
+
+test('source export restores compiler-extracted item automation after rules are edited',()=>{
+  const context=boot(),automation={contextRules:[{label:'Demolisher: unattended Large or larger object',scope:'item',
+    match:{all:[{field:'roll.kind',equals:'attack'},{field:'attack.mode',equals:'melee'},{field:'target.kind',in:['object','structure']},
+      {field:'target.attended',equals:false},{field:'target.size',in:['large','huge','gargantuan']}]},
+    effects:{damageMultiplier:{factor:2,scope:'total'}}}],notes:['The separate construct rider remains manual.'],
+    choices:[],effects:[],resources:[],actions:[],spellModifiers:[],featGrants:[],grants:[],baseGrants:[]};
+  const reference='Magic item generator.xlsx — Very Rare!A38:D38',one={...magic('Demolisher (War-hammer)','generated-hammer'),automation,
+    magicSource:{defaults:{rarity:'Rare',attunement:'No'},reference,inferredType:'Weapon'}};
+  const section={key:'magic-items',entries:[one]};context.MagicItems.apply(section);
+  context.MagicItems.save(one,{...copy(one),details:{...one.details,desc:'Current printed rules.'}});context.MagicItems.apply(section);
+  const before=JSON.stringify(section),result=copy(context.MagicItems.sourceCollection(section,one.source));
+  assert.deepEqual(result.entries[0].automation,automation);
+  assert.deepEqual(parseYaml(context.MagicItems.sourceYaml(section,one.source)).entries[0].automation,automation);
+  assert.equal(JSON.stringify(section),before);
+});
+
+test('a generic source keeps its original collection default when its first item changes rarity',()=>{
+  const context=boot(),one={name:'One',group:'Rare',source:'magic-items/rare.yaml',details:{id:'one',desc:'Rules.'}};
+  const section={key:'magic-items',entries:[one]};context.MagicItems.apply(section);
+  context.MagicItems.save(one,{...copy(one),group:'Legendary',details:{...one.details,rarity:'Legendary'}});context.MagicItems.apply(section);
+  const result=copy(context.MagicItems.sourceCollection(section,one.source));
+  assert.equal(result.rarity,'Rare');assert.equal(result.entries[0].rarity,'Legendary');assert.equal(result.entries[0].id,'one');
+});
+
+test('source YAML descriptions remain literal and roundtrip exact whitespace and native field types',()=>{
+  const context=boot(),descriptions=['Simple text: # literal rules.','First line.\n\nSecond line.','Leading paragraph.\n','Two trailing lines.\n\n','  Indented first line.\n    Keep its spaces.\n','\n\nLeading blank lines.\n','', '\n', '\n\n'];
+  const entries=descriptions.map((desc,index)=>magic('Item '+index,'authored-'+index,{desc,attunement:'No',price:'12 gp',enabled:false,amount:2,fraction:1e-7,magnitude:1e25,optional:null,
+    properties:['light',{notes:'A note: # literal',cost:3}],unknown:{date:'2026-12-03',answer:'No'}}));
+  const section={key:'magic-items',entries};context.MagicItems.apply(section);
+  const yaml=context.MagicItems.sourceYaml(section,entries[0].source);
+  assert.match(yaml,/^section: magic-items\nrarity: Rare\n/);assert.match(yaml,/\bdesc: \|/);
+  assert.equal(yaml.includes('desc: "'),false);
+  const parsed=parseYaml(yaml);
+  assert.deepEqual(parsed,copy(context.MagicItems.sourceCollection(section,entries[0].source)));
+  assert.deepEqual(parsed.entries.map(entry=>entry.desc),descriptions);
+});
+
+test('source YAML preserves trailing scalar spaces and non-LF rule characters exactly',()=>{
+  const context=boot(),descriptions=['Keep\r\nWindows breaks.','Keep\rCarriage returns.','Keep\u0085the original separator.','Keep\u2028line separation.','Keep\u2029paragraph separation.'];
+  const entries=descriptions.map((desc,index)=>magic('Item '+index,'authored-'+index,{desc,source_name:'Workbook name  ',notes:' A leading space. '}));
+  const section={entries};const parsed=parseYaml(context.MagicItems.sourceYaml(section,entries[0].source));
+  assert.deepEqual(parsed.entries.map(entry=>entry.desc),descriptions);
+  assert.equal(parsed.entries[0].source_name,'Workbook name  ');assert.equal(parsed.entries[0].notes,' A leading space. ');
 });
 
 test('saved edits and imported backups preserve original workbook provenance',()=>{

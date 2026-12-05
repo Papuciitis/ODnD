@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
 function setup(){
   class Node{
@@ -18,6 +18,36 @@ function setup(){
 }
 const entry=(details={})=>({name:'Steel wyrmling',group:'Dragons',source:'monsters/steel-dragons.yaml',details:{meta:'Medium dragon, lawful neutral',cr:'1/2',ac:'16 (natural armor)',hp:'30 (4d8 + 12)',block:'2 / +4',speed:'30 ft., fly 60 ft.',abilities:{str:'15',dex:'10',con:'16',int:'12',wis:'11',cha:'13'},...details}});
 
+test('addition groups use explicit membership newest first and preserve the selected row order',()=>{
+  const {views}=setup(),section={key:'monsters'},row=(name,batch,extra={})=>({section,entry:{...entry({source_addition_batch:batch,...extra}),name}});
+  const old={id:'old',label:'Earlier creature conversions',order:'1'},latest={id:'latest',label:'Elven creatures & other monsters',order:2};
+  const rows=[row('Unmarked',null,{original_5e:{date:'2099-01-01'}}),row('Old',old),row('Latest B',latest),row('Latest A',latest),row('Invalid',{id:'bad',label:'Broken',order:'nope'})],before=JSON.stringify(rows);
+  const groups=views.additionGroups(rows);
+  assert.deepEqual(copy(groups.map(group=>[group.title,group.count,group.rows.map(row=>row.entry.name)])),[
+    ['Elven creatures & other monsters',2,['Latest B','Latest A']],['Earlier creature conversions',1,['Old']],['Earlier additions',2,['Unmarked','Invalid']]
+  ]);
+  assert.equal(JSON.stringify(rows),before);
+  assert.deepEqual(copy(views.additionGroups(rows.filter(row=>row.entry.name==='Latest A')).map(group=>[group.title,group.count])),[['Elven creatures & other monsters',1]]);
+  assert.deepEqual(copy(views.additionGroups([])),[]);
+  assert.equal(views.isFamilyOverview({newest:'1'}),false);
+});
+
+test('addition headings render labels as text and retain lazy canonical creature tools',()=>{
+  const {views,helpers}=setup(),creature=entry({source_addition_batch:{id:'private-id',label:'<b>New creatures</b>',order:3}}),before=JSON.stringify(creature);
+  const list=views.additionList([{section:{key:'monsters'},entry:creature}],helpers);
+  assert.equal(list.all('h2')[0].textContent,'<b>New creatures</b>');assert.equal(list.all('b').length,0);
+  assert.match(list.byClass('monster-batch-count')[0].textContent,/1 creature/);
+  assert.doesNotMatch(list.textContent,/private-id|order/);
+  const disclosure=list.byClass('monster-disclosure')[0];assert.equal(list.byClass('stat-block').length,0);disclosure.toggle(true);
+  assert.equal(list.byClass('stat-block').length,1);assert.match(list.all('a')[0].href,/entry=Steel\+wyrmling/);
+  assert.equal(JSON.stringify(creature),before);
+});
+
+test('batches with equal order stay separate in a deterministic label order',()=>{
+  const {views}=setup(),row=(id,label)=>({section:{key:'monsters'},entry:entry({source_addition_batch:{id,label,order:2}})});
+  assert.deepEqual(copy(views.additionGroups([row('b','Birch creatures'),row('a','Ash creatures')]).map(group=>group.title)),['Ash creatures','Birch creatures']);
+});
+
 test('metadata normalizes sizes, hybrid types, fractions and structured edits without changing source',()=>{
   const{views}=setup(),source=entry({meta:'small humanoid fiend elemental',cr:'1 / 4'}),before=JSON.stringify(source),meta=views.metadata(source);
   assert.deepEqual(copy(meta.types),['elemental','fiend','humanoid']);assert.equal(meta.size,'Small');assert.equal(meta.challenge,.25);assert.equal(meta.summary,source.details.meta);
@@ -33,6 +63,40 @@ test('type and challenge filters intersect, include exact zero and fractions, an
   assert.equal(views.matches(unknown,{cr:'unknown'}),true);assert.equal(views.matches(unknown,{cr:'0-5'}),false);assert.equal(views.matches(hybrid,{cr:'unknown'}),false);
   assert.equal(views.challenge('⅛'),.125);assert.equal(views.challenge('¼'),.25);assert.equal(views.challenge('½'),.5);assert.equal(views.challenge('?'),null);assert.equal(views.challenge('4 (1,100 XP)'),4);assert.equal(views.challenge('1/0'),null);
   assert.deepEqual(copy(views.metadata(entry({type:'Object'})).types),['object']);
+});
+
+test('completed spell creatures show one combat profile and keep printed history in closed source notes',()=>{
+  const {views,helpers}=setup(),section=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters');
+  const names=['Animated item','Bound wraith','Dark spirit','Greater elemental','Lesser skeleton','Minor wisp','Necrofungus undead','Poisoned spiderling','Servant wisp','Shadow apparition','Siege golem'];
+  for(const name of names){
+    const creature=section.entries.find(item=>item.name===name);assert.ok(creature,name);
+    const list=views.expandableList([{section,entry:creature}],helpers),meta=views.metadata(creature);
+    assert.ok(meta.size,name);assert.notEqual(meta.type,'Unknown',name);assert.notEqual(meta.challenge,null,name);
+    assert.equal(list.byClass('monster-list-cr')[0].textContent,'CR '+creature.details.cr,name);
+    assert.ok(!list.byClass('monster-list-type')[0].textContent.includes('Unknown'),name);
+    list.children[0].toggle(true);
+    assert.equal(list.byClass('monster-score').length,6,name);
+    const normalize=text=>text.replace(/\s+/g,'');
+    const printed=normalize(creature.details.source_original.statistics),body=list.byClass('monster-stat-body')[0];
+    assert.ok(!normalize(body.textContent).includes(printed),name+' must not repeat the archived statblock in combat');
+    const history=list.byClass('monster-source-notes')[0];assert.ok(history,name);assert.equal(history.open,false,name);
+    assert.ok(normalize(history.textContent).includes(printed),name+' must retain its exact printed history');
+  }
+});
+
+test('older summon variants expose only live differences and fold their whole printed profiles into source history',()=>{
+  const {views,helpers}=setup(),section=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters');
+  const creators={'Mud Servant':'Mud servant','animated golem':'Animate arcane golem','summoned arcane elemental':'Summon elemental','cosmic trigon':'Summon cosmic trigon','Resilient Plant':'Bloomguard','raised undead':'Create undead','undead warrior':'Create undead warrior','shambling undead':'Raise zombies','skeleton servant':'Skeletal servant'};
+  const normalize=text=>text.replace(/\s+/g,'');
+  for(const [name,spell] of Object.entries(creators)){
+    const creature=section.entries.find(item=>item.name===name);assert.ok(creature,name);
+    assert.ok(!creature.details.traits.some(trait=>trait.name.startsWith('Statistics when created by ')),name+' repeats the entire sheet');
+    const list=views.expandableList([{section,entry:creature}],helpers);list.children[0].toggle(true);
+    const printed=normalize(creature.details.source_spell_profiles[spell].description);
+    assert.ok(!normalize(list.byClass('monster-stat-body')[0].textContent).includes(printed),name+' duplicates its printed history in combat');
+    const history=list.byClass('monster-source-notes')[0];assert.ok(history,name);assert.equal(history.open,false,name);
+    assert.ok(normalize(history.textContent).includes(printed),name+' loses its exact source profile');
+  }
 });
 
 test('ability presentation calculates numeric scores and keeps modifier-only and variable sources truthful',()=>{
@@ -69,11 +133,18 @@ test('monster names and literal mechanics remain text, including markup-looking 
   assert.match(block.textContent,/<Dragon & kin>/);assert.match(block.textContent,/<script>literal attack<\/script>/);assert.equal(block.all('script').length,0);
 });
 
-test('all recovered profiles render complete combat blocks with source aliases kept in collapsed notes',()=>{
+test('archived recovered profiles render complete combat blocks with source aliases kept in collapsed notes',()=>{
   const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
-  const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>entry.source.startsWith('monsters/recovered-'));
-  assert.equal(entries.length,55);
+  const references=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'..','reference/monsters/provenance.json'),'utf8')).entries.filter(entry=>entry.source_recovery).map(entry=>entry.reference));
+  const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>references.has(entry.monsterSource?.reference));
+  assert.ok(references.size>0);assert.equal(entries.length,references.size);
+  assert.deepEqual(entries.map(entry=>entry.monsterSource.reference).sort(),[...references].sort());
+  const servant=entries.find(entry=>entry.name==='Mud Servant');
+  assert.equal(servant.source,'monsters/constructs.yaml');
+  const creator=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name==='Mud servant');
+  assert.ok(creator.details.summons.some(link=>link.entryId===servant.entryId));
   for(const source of entries){
+    assert.ok(source.details.source_recovery,source.name);
     const block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],notes=block.byClass('monster-stat-notes')[0];
     assert.equal(block.byClass('monster-score').length,6,source.name);
     assert.match(body.textContent,/Block DC/,source.name);
@@ -101,19 +172,19 @@ test('import cleanup unifies properties, removes duplicated summary and moves lo
 });
 
 test('multiattack is an action and imported spell replacements become linked compact use pools',()=>{
- const {views,helpers}=setup(),block=views.statblock(entry({multiattack:'The source permits repeated physical attacks: Claw (2x).',actions:[{name:'Claw (2x)',description:'Make two claw attacks as one Attack action, each +4 to hit.'},{name:'Burning Hands (4x)',description:'Existing Vara alternative: Cone of fire (Arcane spells).\n\nEnormous repeated spell text.'}],traits:[{name:'Control Flames',description:'Existing Vara alternative: minor pyromancy (Arcane cantrips).\n\nRepeated pyromancy.'},{name:'Fire Bolt',description:'Existing Vara alternative: minor pyromancy (Arcane cantrips).\n\nRepeated pyromancy.'}],spell_references:[{source_spell:'Burning Hands',name:'Cone of fire',group:'Arcane spells',level:'1'},{name:'minor pyromancy',group:'Arcane cantrips',level:'0'}]}),helpers),body=block.byClass('monster-stat-body')[0];
+ const {views,helpers}=setup(),block=views.statblock(entry({multiattack:'The source permits repeated physical attacks: Claw (2x).',actions:[{name:'Claw (2x)',description:'Make two claw attacks as one Attack action, each +4 to hit.'},{name:'Burning Hands (4x)',description:'Spell: Cone of fire (Arcane spells).\n\nEnormous repeated spell text.'}],traits:[{name:'Control Flames',description:'Spell: minor pyromancy (Arcane cantrips).\n\nRepeated pyromancy.'},{name:'Fire Bolt',description:'Spell: minor pyromancy (Arcane cantrips).\n\nRepeated pyromancy.'}],spell_references:[{source_spell:'Burning Hands',name:'Cone of fire',group:'Arcane spells',level:'1'},{name:'minor pyromancy',group:'Arcane cantrips',level:'0'}]}),helpers),body=block.byClass('monster-stat-body')[0];
  assert.match(body.byClass('monster-stat-actions')[0].textContent,/ActionsMultiattack/);assert.doesNotMatch(body.textContent,/Enormous|Repeated pyromancy|Claw \(2x\)/);assert.match(body.textContent,/4 uses/);assert.equal(body.all('a').filter(node=>node.textContent==='minor pyromancy').length,1);assert.match(body.all('a').find(node=>node.textContent==='Cone of fire').href,/section=spells/);
 });
 
 test('golem infusion selections cap at four, calculate costs and bonuses, and never alter source stats',()=>{
  const {views,helpers}=setup(),options=[
-  {name:'Lanthara Crystal',cost_gp:400,effect:'Armor Class +2.'},
-  {name:'Holmara Rock',cost_gp:400,effect:'Melee attack and damage +2.'},
+  {name:'Lanthara Crystal',cost_gp:400,effect:'Armor Class +2.',effects:{ac:2}},
+  {name:'Holmara Rock',cost_gp:400,effect:'Melee attack and damage +2.',effects:{meleeAttack:2,meleeBlockDC:2,meleeDamage:2}},
   {name:'Euralite Gem',cost_gp:150,effect:'Bright light.'},
   {name:'Samarkium Ore',cost_gp:250,effect:'Poison cloud.'},
   {name:'Erbion Essence',cost_gp:450,effect:'Touch healing.'}
- ],source=entry({ac:'16 (natural armor)',material_options:options,material_rules:'Up to four different materials.'}),before=JSON.stringify(source),block=views.statblock(source,helpers),section=block.byClass('monster-material-infusions')[0],inputs=section.all('input'),summary=()=>section.byClass('monster-infusion-configuration')[0].textContent;
- assert.equal(inputs.length,5);assert.match(summary(),/Base golem.*1,000 gp/);assert.doesNotMatch(summary(),/Poison cloud|Touch healing/);
+ ],source=entry({ac:'16 (natural armor)',material_options:options,material_configuration:{maxChoices:4,minimumCostGp:1000,surcharges:[{count:3,gp:400},{count:4,gp:2000}]},material_rules:'Up to four different materials.'}),before=JSON.stringify(source),block=views.statblock(source,helpers),section=block.byClass('monster-material-infusions')[0],inputs=section.all('input'),summary=()=>section.byClass('monster-infusion-configuration')[0].textContent;
+ assert.equal(inputs.length,5);assert.match(summary(),/Base creature.*1,000 gp/);assert.doesNotMatch(summary(),/Poison cloud|Touch healing/);
  const links=section.all('a');assert.equal(links.length,5);const route=new URLSearchParams(links[0].href.slice(1));assert.equal(route.get('section'),'rules');assert.equal(route.get('entry'),'Lanthara Crystal');assert.equal(route.get('group'),'Tarta Homebrewery - Materials');
  const change=(index,checked)=>{inputs[index].checked=checked;inputs[index].events.change();};
  change(0,true);assert.match(summary(),/Configured Armor Class 18/);assert.doesNotMatch(summary(),/Melee attack and damage \+2/);
@@ -130,33 +201,60 @@ test('summon creator links lead to the controlling spell or feature without impl
  assert.equal(creation.tag,'details');assert.equal(creation.open,false);assert.equal(creation.all('a').length,2);const routes=creation.all('a').map(link=>new URLSearchParams(link.href.slice(1)));assert.equal(routes[0].get('section'),'spells');assert.equal(routes[1].get('section'),'rules');assert.equal(block.byClass('monster-stat-spellcasting').length,0);assert.equal(block.byClass('monster-additional-rule').length,0);
 });
 
-test('theme overview mixes sources, shows exact counts and links directly to themed monster lists',()=>{
- const {views,helpers}=setup(),sea=entry({encounter_theme:'Seas & coasts'}),second={...entry({encounter_theme:'Seas & coasts'}),name:'Crocshark',source:'other.yaml'},snow={...entry({encounter_theme:'Frozen wastes'}),name:'Frost Warden'},records=[sea,second,snow],before=JSON.stringify(records);
- const groups=views.themesFor(records);assert.deepEqual(copy(groups.map(g=>[g.title,g.count])),[['Frozen wastes',1],['Seas & coasts',2]]);
- const cards=views.themeDirectory(records,helpers);assert.equal(cards.children.length,2);assert.match(cards.children[1].textContent,/Seas & coasts2 monsters/);
- const route=new URLSearchParams(cards.children[1].href.slice(1));assert.equal(route.get('theme'),'Seas & coasts');assert.equal(route.get('view'),'list');assert.equal(route.has('group'),false);
- assert.equal(JSON.stringify(records),before);assert.equal(views.theme(entry()),'Other encounters');
+test('family overview separates orcs gnolls and goblins regardless of their encounter theme or old collection',()=>{
+ const {views,helpers}=setup(),records=[
+  {...entry({encounter_theme:'Warbands'}),name:'Orc warrior',group:'Old campaign',source:'monsters/orcs.yaml'},
+  {...entry({encounter_theme:'Caverns'}),name:'Orc shaman',source:'monsters/orcs.yaml'},
+  {...entry({encounter_theme:'Warbands'}),name:'Gnoll hunter',source:'monsters/gnolls.yaml'},
+  {...entry({encounter_theme:'Warbands'}),name:'Goblin guard',source:'monsters/goblins.yaml'},
+  {...entry({encounter_theme:'Caverns'}),name:'Spell familiar',source:'spells/familiars.yaml'}
+ ],before=JSON.stringify(records);
+ assert.deepEqual(copy(views.familiesFor(records).map(g=>[g.title,g.count])),[['Gnolls',1],['Goblins',1],['Orcs',2],['Spell summons',1]]);
+ const cards=views.familyDirectory(records,helpers),orcs=cards.children.find(c=>c.textContent.startsWith('Orcs'));
+ assert.match(orcs.textContent,/Orcs2 monsters/);
+ const route=new URLSearchParams(orcs.href.slice(1));assert.equal(route.get('family'),'Orcs');assert.equal(route.get('view'),'list');assert.equal(route.has('theme'),false);
+ assert.equal(views.matches(records[0],{family:'Orcs',theme:'Warbands'}),true);
+ assert.equal(views.matches(records[1],{family:'Orcs',theme:'Warbands'}),false);
+ assert.equal(views.matches(records[2],{family:'Orcs'}),false);
+ assert.equal(views.family({...entry(),source:'monsters/clockwork-companions.yaml'}),'Clockwork companions');
+ assert.equal(views.family({...entry(),source:'monsters/unregistered-family.yaml'}),'Unregistered family');
+ assert.equal(JSON.stringify(records),before);
 });
 
 test('theme filters intersect type and CR while overview remains separate from explicit lists and pages',()=>{
  const {views}=setup(),source=entry({encounter_theme:'Seas & coasts',type:'beast',cr:'4'});
  assert.equal(views.matches(source,{theme:'seas & coasts',type:'beast',cr:'2-5'}),true);
  assert.equal(views.matches(source,{theme:'Frozen wastes'}),false);assert.equal(views.matches(source,{theme:'Seas & coasts',type:'dragon'}),false);assert.equal(views.matches(source,{theme:'Seas & coasts',cr:'6+'}),false);
- assert.equal(views.isThemeOverview({}),true);assert.equal(views.isThemeOverview({view:'themes'}),true);
- for(const params of [{theme:'Seas & coasts'},{filter:'wolf'},{cr:'2-5'},{type:'undead'},{group:'Legacy source'},{browse:'all'},{view:'pages'},{view:'list'},{sort:'name'}])assert.equal(views.isThemeOverview(params),false,JSON.stringify(params));
+ assert.equal(views.isFamilyOverview({}),true);assert.equal(views.isFamilyOverview({view:'families'}),true);
+ for(const params of [{family:'Orcs'},{theme:'Seas & coasts'},{filter:'wolf'},{cr:'2-5'},{type:'undead'},{group:'Legacy source'},{browse:'all'},{view:'pages'},{view:'list'},{sort:'name'}])assert.equal(views.isFamilyOverview(params),false,JSON.stringify(params));
  const block=views.statblock(source,setup().helpers);assert.doesNotMatch(block.byClass('monster-stat-body')[0].textContent,/Encounter theme|Seas & coasts/);
 });
 
-test('every built monster appears in exactly one of fifteen encounter themes',()=>{
+test('multi-theme monsters match either label and count once on each theme',()=>{
+ const {views}=setup(),shared=entry({encounter_theme:['Seas & coasts','Night encounters','  SEAS  & coasts  ','\uFEFFSeas & coasts']}),single={...entry({encounter_theme:'Night encounters'}),name:'Night shark'},before=JSON.stringify(shared);
+ assert.deepEqual(copy(views.themes(shared)),['Seas & coasts','Night encounters']);
+ assert.equal(views.theme(shared),'Seas & coasts · Night encounters');
+ assert.equal(views.matches(shared,{theme:'night encounters',type:'dragon',cr:'0-1'}),true);
+ assert.equal(views.matches(shared,{theme:'Seas & coasts'}),true);
+ assert.equal(views.matches(shared,{theme:'Seas & coasts,Night encounters'}),false);
+ assert.deepEqual(copy(views.themesFor([shared,single]).map(group=>[group.title,group.count])),[['Night encounters',2],['Seas & coasts',1]]);
+ assert.deepEqual(copy(views.themes(entry())),['Other encounters']);
+ assert.deepEqual(copy(views.themes(entry({encounter_theme:[null,4,{}]}))),['Other encounters']);
+ assert.equal(JSON.stringify(shared),before);
+});
+
+test('every built monster appears once on each authored encounter theme or the unthemed fallback',()=>{
  const {views}=setup(),entries=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);
- assert.equal(groups.length,15);assert.equal(groups.reduce((total,group)=>total+group.count,0),302);assert.equal(groups.some(group=>group.title==='Other encounters'),false);
- assert.equal(groups.find(group=>group.title==='Dragons & their lairs').count,20);
- assert.equal(new Set(groups.find(group=>group.title==='Tombs & restless dead').entries.map(entry=>entry.source)).size>1,true);
+ const authoredThemes=item=>Object.hasOwn(item.details,'encounter_theme')?[].concat(item.details.encounter_theme):['Other encounters'];
+ const themeKey=label=>label.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+ assert.equal(new Set(groups.flatMap(group=>group.entries)).size,entries.length);
+ for(const item of entries){const labels=authoredThemes(item);assert.deepEqual(copy(groups.filter(group=>group.entries.includes(item)).map(group=>themeKey(group.title)).sort()),labels.map(themeKey).sort(),item.name);}
+ assert.equal(groups.reduce((total,group)=>total+group.count,0),entries.reduce((total,item)=>total+authoredThemes(item).length,0));
 });
 
 test('all mixed-system profiles render six scores and keep system facts in closed source notes',()=>{
  const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
- const names=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../data/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));
+ const names=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../reference/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));
  const entries=catalog.find(s=>s.key==='monsters').entries.filter(e=>names.has(e.name));assert.equal(entries.length,87);
  for(const entry of entries){
    const block=views.statblock(entry,helpers),notes=block.byClass('monster-source-notes');

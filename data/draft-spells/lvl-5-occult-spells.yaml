@@ -2,9 +2,10 @@
 section: spells
 entries:
 - name: Burn karmic aura
-  group: Occult spells
+  id: occult_burn_karmic_aura
+  group: occult
   lvl: '5'
-  types: Enchantment, Occult 5
+  types: [Enchantment, Occult 5]
   casting: reaction
   components: verbal, somatic, special.
   range: self
@@ -18,9 +19,10 @@ entries:
     Afterwards, take 1 damage to fatigue and lose the ability to cast spells for the next 1d4+1 rounds.
   draft_note: The draft specifies a reaction without naming the event that triggers it.
 - name: Outer dark invocation
-  group: Occult spells
+  id: occult_outer_dark_invocation
+  group: occult
   lvl: '5'
-  types: Enchantment, Occult 5
+  types: [Enchantment, Occult 5]
   casting: Pending author ruling
   components: verbal, somatic, special.
   range: target 100 ft area within sight or structure
@@ -41,9 +43,10 @@ entries:
   draft_note: The casting line specifies reaction, but the effect specifies full round action. The action
     cost needs an author ruling.
 - name: Pseudolycanthropy
-  group: Occult spells
+  id: occult_pseudolycanthropy
+  group: occult
   lvl: '5'
-  types: Transmutation, Necromancy, Occult 5
+  types: [Transmutation, Necromancy, Occult 5]
   casting: action or reaction
   components: Verbal, Somatic
   duration: 1 hour or special
@@ -64,9 +67,10 @@ entries:
     the +2 to strength and dex. Gain 10 ft extra movement speed, double jump distance, double unnatural
     instincts bonus per spell level above 5th.
 - name: 'Power word: Contract'
-  group: Occult spells
+  id: occult_power_word_contract
+  group: occult
   lvl: '5'
-  types: Enchantment, Occult 5
+  types: [Enchantment, Occult 5]
   casting: reaction
   components: verbal, somatic, 1 rest die
   range: 30 ft
@@ -80,9 +84,10 @@ entries:
   higher_levels: At 6th level, the arcane health is increased by 1d10 and the target must make another
     wisdom save. If it fails three, you can command the characters actions directly at will.
 - name: Shadowwarp
-  group: Occult spells
+  id: occult_shadowwarp
+  group: occult
   lvl: '5'
-  types: Conjuration, Occult 5
+  types: [Conjuration, Occult 5]
   casting: full round action
   components: Somatic
   duration: instant
@@ -97,9 +102,10 @@ entries:
     When cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.
   higher_levels: At 6th, range is extended to 5 miles.
 - name: Hemomancy
-  group: Occult spells
+  id: occult_hemomancy
+  group: occult
   lvl: '5'
-  types: Conjuration, Occult 5
+  types: [Conjuration, Occult 5]
   casting: full round action
   components: Somatic, Verbal
   duration: 1 minute

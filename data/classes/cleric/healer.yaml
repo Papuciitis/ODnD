@@ -1,0 +1,85 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-healer
+- name: Healer
+  group: Cleric archetypes
+  sections:
+  - name: Critical heal
+    rules: |-
+      At 1st cleric, healing provided by your abilities, spells, or created consumables has a chance to critically heal.
+
+      When such healing is applied, roll a 1d10 chance die for each creature. On a 1, the healing for that creature is doubled.
+  - name: Healing touch
+    rules: At 1st cleric level, you may spend a rest die to touch an ally as an action and heal them for 1d10+wisdom bonus
+      (min 1) health.
+  - name: Gifts of life
+    intro: |+
+      At 2nd, 4th, and 6th cleric level, choose an upgrade from the list below:
+
+    options:
+    - name: Aura of life
+      rules: |
+        Any healing done within 10 feet of you is increased by 1 HP per dice healed. +6 max HP.
+    - name: Bless health
+      rules: |
+        When you use healing touch, you also grant that ally resistance to 1 of choice: poison, necrotic, acid, or fire damage. The resistance lasts for 1 hour.
+    - name: Critical help
+      rules: |
+        Your critical heal dice size is reduce by 1 size category (1d10 -> 1d8 -> 1d6 -> 1d4.) Can be taken multiple times.
+    - name: Dire healing touch
+      rules: |
+        You may spend all additional rest dice when using healing touch, healing for an extra 1d6 per rest dice spent beyond the first.
+    - name: Life-saver
+      rules: |
+        If healing touch revives a dying ally, the rest dice cost is refunded.
+    - name: Lucky heal
+      rules: |
+        If you critically heal with healing touch, you restore 1 rest die to either yourself or the ally.
+    - name: Life-force
+      rules: |
+        Your healing spells can be used to deal damage to undead directly, converting all healing into radiant damage. +4 max HP. If rest dice are spent to perform the spell or ability and it kills the undead, then the rest dice are refunded.
+    - name: Lay on hands
+      rules: |
+        If you have both hands free, you can apply healing touch to two creatures at once, or you can enhance healing touch against one target to increase it by 1d10.
+    - name: Powerful heal
+      rules: |
+        The heal provided by healing touch is increased by 1d10. Can be chosen multiple times.
+    - name: Pure heart
+      rules: |-
+        You gain a +2 bonus to saves against spells that deal acid, poison, or necrotic damage, as well as ones that inflict disease or disabilities.
+  - name: Power of light
+    intro: |+
+      At 3rd cleric level, choose an ability:
+
+    options:
+    - name: You gain a +3 bonus on checks made to appease, calm, or pacify a creature, entity, or group
+      rules: |
+        You gain a +3 bonus on checks made to appease, calm, or pacify a creature, entity, or group.
+      format: text
+    - name: You gain a +4 bonus on death saves
+      rules: |
+        You gain a +4 bonus on death saves. +4 max HP.
+      format: text
+    - name: You gain advantage on checks made to identify and study diseases and curses
+      rules: |-
+        You gain advantage on checks made to identify and study diseases and curses.
+      format: text
+    choice_layout:
+      groups:
+      - label: Choose features
+        count: 1
+        bullets: true
+  - name: Hope
+    rules: At 4th cleric level, your rest dice maximum is increased by 1.
+    bonuses:
+      restDice: 1
+  - name: Diligence
+    rules: |-
+      At 5th cleric level, you can spend a rest die to treat a diseased or cursed creature during a rest, allowing it another save against the effect and granting in advantage.
+
+      If this results in the creature being treated, the rest dice cost is refunded.
+  - name: Breath of life
+    rules: |-
+      At 6th cleric level, you can attempt to make a medicine check on a creature that has died within the last 3 rounds as an action.
+
+      The DC is equal to the level of the creature + 8 + number of rounds it has been dead. On a success, the creature is restored to life with one remaining death save, unconsciousness, and 0 hp.

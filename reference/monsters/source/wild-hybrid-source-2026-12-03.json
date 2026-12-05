@@ -1,0 +1,2508 @@
+{
+  "batch": {
+    "id": "2026-12-03-wild-hybrids",
+    "label": "Wild hybrids and ambush predators",
+    "order": 5
+  },
+  "sources": [
+    {
+      "id": "forgotten-bestiary-1",
+      "title": "Forgotten Bestiary",
+      "url": "https://www.scribd.com/document/963637010/Forgotten-Bestiary"
+    },
+    {
+      "id": "forgotten-bestiary-5",
+      "title": "Forgotten Bestiary Volume V",
+      "url": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "Alligator-Jawed Frog",
+      "source_name": "Croagator",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          763,
+          820
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "Chaotic Evil",
+      "type_line": "Large monstrosity, Chaotic Evil",
+      "ac": 15,
+      "ac_qualifier": "natural armor",
+      "hp": 136,
+      "hp_expression": "16d10 + 48",
+      "speed": "30 ft., swim 40 ft.",
+      "scores": [
+        20,
+        12,
+        18,
+        3,
+        12,
+        6
+      ],
+      "printed_ability_modifiers": [
+        "+5",
+        "+1",
+        "+4",
+        "-4",
+        "+1",
+        "-2"
+      ],
+      "cr": "6",
+      "xp": 2300,
+      "proficiency_bonus": 2,
+      "saving_throws": null,
+      "skills": "Perception +3, Stealth +4",
+      "senses": "Darkvision 60 ft., passive Perception 13",
+      "languages": "-",
+      "damage_resistances": null,
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "damage_vulnerabilities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Amphibious",
+          "category": "trait",
+          "source_lines": [
+            782
+          ],
+          "source_text": "The Croagator can breathe air and water."
+        },
+        {
+          "name": "Standing Leap",
+          "category": "trait",
+          "source_lines": [
+            784,
+            785
+          ],
+          "source_text": "The Croagator’s long jump is up to 20 feet and its high jump is up to 10 feet, with or without a running start."
+        },
+        {
+          "name": "Swamp Camouflage",
+          "category": "trait",
+          "source_lines": [
+            786,
+            787
+          ],
+          "source_text": "The Croagator has advantage on Dexterity (Stealth) checks made to hide in swampy terrain."
+        },
+        {
+          "name": "Multiattack",
+          "category": "action",
+          "source_lines": [
+            763,
+            764
+          ],
+          "source_text": "The Croagator makes two attacks: one with its bite and one with its tail.",
+          "attack_count": 2,
+          "composition": [
+            "Bite",
+            "Tail"
+          ]
+        },
+        {
+          "name": "Bite",
+          "category": "action",
+          "source_lines": [
+            766,
+            767,
+            768,
+            769,
+            770
+          ],
+          "source_text": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 18 (3d8 + 5) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 16). Until this grapple ends, the target is restrained, and the Croagator can’t bite another target.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 8,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 18,
+              "expression": "3d8 + 5",
+              "type": "piercing"
+            }
+          ],
+          "rider": {
+            "size_limit": "Medium or smaller creature",
+            "condition": "grappled",
+            "escape_dc": 16,
+            "secondary_condition": "restrained while grappled",
+            "limitation": "Cannot bite another target until this grapple ends"
+          }
+        },
+        {
+          "name": "Tail",
+          "category": "action",
+          "source_lines": [
+            771,
+            772
+          ],
+          "source_text": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 5) bludgeoning damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 8,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 15,
+              "expression": "2d8 + 5",
+              "type": "bludgeoning"
+            }
+          ]
+        },
+        {
+          "name": "Swallow",
+          "category": "bonus action",
+          "source_lines": [
+            774,
+            775,
+            776,
+            777,
+            778,
+            779,
+            780,
+            781,
+            783,
+            784,
+            785,
+            786,
+            787,
+            788
+          ],
+          "source_text": "The Croagator makes one bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is swallowed, and the grapple ends. The swallowed target is blinded and restrained, has total cover against attacks and other effects outside the Croagator, and takes 10 (3d6) acid damage at the start of each of the Croagator’s turns. If the Croagator takes 20 damage or more on a single turn from a creature inside it, the Croagator must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate the swallowed creature, which falls prone in a space within 10 feet of the Croagator. If the Croagator dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone.",
+          "prerequisite": "Medium or smaller target grappled by the Croagator",
+          "attack": "one Bite attack",
+          "on_hit": "swallowed; grapple ends",
+          "swallowed_conditions": [
+            "blinded",
+            "restrained"
+          ],
+          "cover": "total cover against attacks and other effects outside the Croagator",
+          "ongoing_damage": {
+            "average": 10,
+            "expression": "3d6",
+            "type": "acid",
+            "timing": "start of each Croagator turn"
+          },
+          "regurgitation": {
+            "damage_threshold": 20,
+            "damage_window": "a single turn",
+            "damage_source": "a creature inside it",
+            "save": "DC 15 Constitution at the end of that turn",
+            "on_failure": "regurgitate the swallowed creature prone in a space within 10 feet of the Croagator"
+          },
+          "death_escape": {
+            "restrained_ends": true,
+            "movement_cost_ft": 15,
+            "exit_prone": true
+          },
+          "capacity": null
+        }
+      ]
+    },
+    {
+      "name": "Tentacled Crab",
+      "source_name": "Octocrab",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          1893,
+          1953
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "Unaligned",
+      "type_line": "Large monstrosity, Unaligned",
+      "ac": 17,
+      "ac_qualifier": "Natural armor",
+      "hp": 60,
+      "hp_expression": "8d10 + 16",
+      "speed": "30 ft., swim 30 ft.",
+      "scores": [
+        18,
+        14,
+        15,
+        4,
+        12,
+        6
+      ],
+      "printed_ability_modifiers": [
+        "+4",
+        "+2",
+        "+2",
+        "-3",
+        "+1",
+        "-2"
+      ],
+      "cr": "3",
+      "xp": 700,
+      "proficiency_bonus": null,
+      "saving_throws": null,
+      "skills": "Perception +3, Stealth +4",
+      "senses": "Darkvision 60 ft., Passive Perception 13",
+      "languages": "—",
+      "damage_resistances": "Bludgeoning from nonmagical attacks",
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "damage_vulnerabilities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Amphibious",
+          "category": "trait",
+          "source_lines": [
+            1915
+          ],
+          "source_text": "The octocrab can breathe air and water."
+        },
+        {
+          "name": "Camouflage",
+          "category": "trait",
+          "source_lines": [
+            1916,
+            1917,
+            1918
+          ],
+          "source_text": "The octocrab can change the color and texture of its shell and skin to blend into its surroundings. It has advantage on Dexterity (Stealth) checks made to hide."
+        },
+        {
+          "name": "Sticky Grip",
+          "category": "trait",
+          "source_lines": [
+            1893,
+            1894,
+            1896,
+            1897
+          ],
+          "source_text": "The octocrab’s tentacles are lined with powerful suction cups. It has advantage on Strength (Athletics) checks to maintain a grapple, and creatures grappled by the octocrab’s tentacles have disadvantage on checks to escape.",
+          "maintain_grapple": "advantage on Strength (Athletics) checks",
+          "escape_penalty": "disadvantage on escape checks only for creatures grappled by its tentacles"
+        },
+        {
+          "name": "Multiattack",
+          "category": "action",
+          "source_lines": [
+            1901,
+            1902
+          ],
+          "source_text": "The octocrab makes three attacks: two with its pincers and one with its tentacle.",
+          "attack_count": 3,
+          "composition": [
+            "Pincer",
+            "Pincer",
+            "Tentacle"
+          ]
+        },
+        {
+          "name": "Pincer",
+          "category": "action",
+          "source_lines": [
+            1904,
+            1905,
+            1906,
+            1907,
+            1908
+          ],
+          "source_text": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage, and the target must make a DC 14 Dexterity saving throw or it is grappled (escape DC 14). The octocrab can grapple one target up to large size or smaller with each pincer.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 11,
+              "expression": "2d6 + 4",
+              "type": "bludgeoning"
+            }
+          ],
+          "rider": {
+            "save": "DC 14 Dexterity",
+            "on_failure": "grappled",
+            "escape_dc": 14,
+            "size_limit": "Large or smaller",
+            "capacity": "one target per pincer"
+          }
+        },
+        {
+          "name": "Tentacle",
+          "category": "action",
+          "source_lines": [
+            1909,
+            1910,
+            1911,
+            1913,
+            1914
+          ],
+          "source_text": "Melee Weapon Attack: +6 to hit, reach 15 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage, and the target must make a DC 14 Dexterity saving throw or it is grappled (escape DC 14). The octocrab can grapple one target up to large size or smaller with its tentacles.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 15,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 8,
+              "expression": "1d8 + 4",
+              "type": "bludgeoning"
+            }
+          ],
+          "rider": {
+            "save": "DC 14 Dexterity",
+            "on_failure": "grappled",
+            "escape_dc": 14,
+            "size_limit": "Large or smaller",
+            "capacity": "one target with its tentacles"
+          }
+        },
+        {
+          "name": "Ink Cloud",
+          "category": "action",
+          "source_lines": [
+            1915,
+            1916,
+            1917,
+            1918,
+            1919
+          ],
+          "source_text": "(Recharge5-6) While underwater, the octocrab can release a cloud of black ink in a 20-foot-radius sphere. The area is heavily obscured for 1 minute, or until a strong current disperses the ink. After releasing the ink, the octocrab can take the Dash action as a bonus action.",
+          "recharge": "5-6",
+          "environment_requirement": "while underwater",
+          "area": "20-foot-radius sphere",
+          "effect": "heavily obscured",
+          "duration": "1 minute, or until a strong current disperses the ink",
+          "bonus_action": "Dash after releasing the ink"
+        }
+      ]
+    },
+    {
+      "name": "Terrorhowl Ravager",
+      "source_name": "Ravager",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          2068,
+          2125
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "chaotic evil",
+      "type_line": "Large monstrosity, chaotic evil",
+      "ac": 15,
+      "ac_qualifier": "natural armor",
+      "hp": 52,
+      "hp_expression": "7d10 + 14",
+      "speed": "40 ft.",
+      "scores": [
+        18,
+        14,
+        15,
+        8,
+        12,
+        6
+      ],
+      "printed_ability_modifiers": [
+        "+4",
+        "+2",
+        "+2",
+        "-1",
+        "+1",
+        "-2"
+      ],
+      "cr": "3",
+      "xp": 700,
+      "proficiency_bonus": 2,
+      "saving_throws": null,
+      "skills": "Perception +3, Intimidation +2",
+      "senses": "Darkvision 60 ft., passive Perception 13",
+      "languages": "–",
+      "damage_resistances": "Piercing and slashing from nonmagical attacks",
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "damage_vulnerabilities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Frenzied Rage",
+          "category": "trait",
+          "source_lines": [
+            2089,
+            2090,
+            2068,
+            2069
+          ],
+          "source_text": "(1/Day) When reduced to 20 hit points or fewer, the Ravager enters a frenzied rage, gaining advantage on all attack rolls and resistance to all damage types until the end of its next turn.",
+          "uses": "1/Day",
+          "trigger": "when reduced to 20 hit points or fewer",
+          "effects": [
+            "advantage on all attack rolls",
+            "resistance to all damage types"
+          ],
+          "duration": "until the end of its next turn",
+          "action_cost": null
+        },
+        {
+          "name": "Multiattack",
+          "category": "action",
+          "source_lines": [
+            2072,
+            2073
+          ],
+          "source_text": "The Ravager makes three attacks: one with its bite and two with its claws.",
+          "attack_count": 3,
+          "composition": [
+            "Bite",
+            "Claws",
+            "Claws"
+          ]
+        },
+        {
+          "name": "Bite",
+          "category": "action",
+          "source_lines": [
+            2074,
+            2076
+          ],
+          "source_text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) piercing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 9,
+              "expression": "1d10 + 4",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Claws",
+          "category": "action",
+          "source_lines": [
+            2078,
+            2079
+          ],
+          "source_text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 8,
+              "expression": "1d8 + 4",
+              "type": "slashing"
+            }
+          ]
+        },
+        {
+          "name": "Howl of Terror",
+          "category": "action",
+          "source_lines": [
+            2080,
+            2081,
+            2082,
+            2084,
+            2085,
+            2086,
+            2087
+          ],
+          "source_text": "(Recharge 5-6) The Ravager emits a bone-chilling howl. All creatures within 30 feet that can hear it must succeed on a DC 13 Wisdom saving throw or become frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, with disadvantage if the Ravager is within line of sight, ending the effect on itself on a success.",
+          "recharge": "5-6",
+          "targets": "all creatures within 30 feet that can hear it",
+          "save": "DC 13 Wisdom",
+          "on_failure": "frightened",
+          "duration": "1 minute",
+          "repeat_save": "end of each affected creature's turn",
+          "repeat_save_disadvantage": "if the Ravager is within line of sight",
+          "on_success": "end the effect on itself"
+        },
+        {
+          "name": "Savage Assault",
+          "category": "bonus action",
+          "source_lines": [
+            2090,
+            2091
+          ],
+          "source_text": "The Ravager can make an additional bite attack as a bonus action whenever it hits with a melee attack.",
+          "trigger": "whenever it hits with a melee attack",
+          "effect": "one additional Bite attack as a bonus action"
+        }
+      ]
+    },
+    {
+      "name": "Sand Swimmer",
+      "source_name": "Sand Swimmer",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          2126,
+          2158
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Small",
+      "type": "monstrosity",
+      "alignment": "unaligned",
+      "type_line": "Small monstrosity, unaligned",
+      "ac": 11,
+      "ac_qualifier": "natural armor",
+      "hp": 19,
+      "hp_expression": "3d8 + 4",
+      "speed": "30 ft, burrow 60 ft",
+      "scores": [
+        8,
+        14,
+        10,
+        6,
+        12,
+        8
+      ],
+      "printed_ability_modifiers": [
+        "-1",
+        "+2",
+        "0",
+        "-2",
+        "+1",
+        "-1"
+      ],
+      "cr": "1",
+      "xp": 200,
+      "proficiency_bonus": 2,
+      "saving_throws": null,
+      "skills": "Stealth +2",
+      "senses": "Tremorsense 60’, Passive Perception 11",
+      "languages": "–",
+      "damage_resistances": null,
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "damage_vulnerabilities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Blood Frenzy",
+          "category": "trait",
+          "source_lines": [
+            2128,
+            2129
+          ],
+          "source_text": "The creature has advantage on melee attack rolls against any creature that doesn’t have all its hit points.",
+          "trigger": "target is missing any hit points",
+          "effect": "advantage on melee attack rolls against that creature"
+        },
+        {
+          "name": "Peripheral Vision",
+          "category": "trait",
+          "source_lines": [
+            2130,
+            2131,
+            2132
+          ],
+          "source_text": "The size and placement of a sand swimmer’s eyes make it almost impossible to sneak up on, giving it advantage on Perception checks involving sight.",
+          "effect": "advantage on Perception checks involving sight"
+        },
+        {
+          "name": "Bite",
+          "category": "action",
+          "source_lines": [
+            2136,
+            2137
+          ],
+          "source_text": "Melee Weapon Attack: +8 to hit, reach 5 ft., # target. Hit: # (1d4+ 2) [piercing] damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 8,
+          "reach_ft": 5,
+          "targets": "# target",
+          "damage": [
+            {
+              "average": null,
+              "printed_average": "#",
+              "expression": "1d4+ 2",
+              "type": "[piercing]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Swamp Octopus",
+      "source_name": "Swamptopus",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          2394,
+          2444
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "unaligned",
+      "type_line": "Large monstrosity, unaligned",
+      "ac": 14,
+      "ac_qualifier": "Natural armor",
+      "hp": 75,
+      "hp_expression": "8d10 + 12",
+      "speed": "20 ft., swim 60 ft.",
+      "scores": [
+        15,
+        15,
+        11,
+        3,
+        10,
+        4
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "+2",
+        "+0",
+        "-4",
+        "+0",
+        "-3"
+      ],
+      "cr": "1",
+      "xp": 200,
+      "proficiency_bonus": 2,
+      "saving_throws": null,
+      "skills": "Perception +2, Stealth +4",
+      "senses": "Darkvision 60 ft., Passive Perception 12",
+      "languages": "- -",
+      "damage_resistances": "Bludgeoning, fire",
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "damage_vulnerabilities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Camouflage",
+          "category": "trait",
+          "source_lines": [
+            2394,
+            2395
+          ],
+          "source_text": "The swamptopus has advantage on Dexterity (Stealth) checks made while underwater or in thick mud."
+        },
+        {
+          "name": "Amphibious",
+          "category": "trait",
+          "source_lines": [
+            2397
+          ],
+          "source_text": "The swamptopus can breath air or water."
+        },
+        {
+          "name": "Multiattack",
+          "category": "action",
+          "source_lines": [
+            2401,
+            2402
+          ],
+          "source_text": "The swamptopus makes three attacks with its tentacles.",
+          "attack_count": 3,
+          "composition": [
+            "Tentacles",
+            "Tentacles",
+            "Tentacles"
+          ]
+        },
+        {
+          "name": "Tentacles",
+          "category": "action",
+          "source_lines": [
+            2403,
+            2404,
+            2405,
+            2406,
+            2407,
+            2409,
+            2410
+          ],
+          "source_text": "Melee Weapon Attack: +4 to hit, reach 10ft., one target. Hit: 10 (2d6+4) bludgeoning damage, and the target is grappled. Until this grapple ends, the swamptopus can’t use that tentacle on another target. The target can make a DC 14 Strength check each round to break free. A swamptopus can have up to three medium-sized creatures grappled at any one time.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 4,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 10,
+              "expression": "2d6+4",
+              "type": "bludgeoning"
+            }
+          ],
+          "rider": {
+            "condition": "grappled",
+            "save": null,
+            "escape": "DC 14 Strength check each round",
+            "occupied_appendage": "cannot use that tentacle on another target until its grapple ends",
+            "capacity": "up to three medium-sized creatures at any one time",
+            "explicit_attack_target_size_limit": null
+          }
+        },
+        {
+          "name": "Blood Drain",
+          "category": "printed under Actions; automatic timing in its text",
+          "source_lines": [
+            2411,
+            2412,
+            2413
+          ],
+          "source_text": "At the end of a grappled creature’s turn, the swamptopus draws blood through hollow barbs in its tentacles which inflicts 12 (3d6+2) damage per round.",
+          "timing": "end of a grappled creature's turn",
+          "damage": [
+            {
+              "average": 12,
+              "expression": "3d6+2",
+              "type": null
+            }
+          ],
+          "action_cost": null
+        },
+        {
+          "name": "Detection check embedded in descriptive section",
+          "category": "mechanic outside statblock",
+          "source_lines": [
+            2429,
+            2430
+          ],
+          "source_text": "A DC 18 Wisdom (Perception) check will detect that something is not quite right.",
+          "save_or_check": "DC 18 Wisdom (Perception) check",
+          "effect": "detect that something is not quite right",
+          "context_limit": "The source presents this as detection of the concealed creature in its descriptive text; no action cost, exact reveal outcome, or replacement of ordinary hiding rules is given."
+        }
+      ]
+    },
+    {
+      "name": "Hawk-Winged Tiger",
+      "source_name": "Tigerhawk",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          2445,
+          2501
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "unaligned",
+      "type_line": "Large monstrosity, unaligned",
+      "ac": 15,
+      "ac_qualifier": "Natural armor",
+      "hp": 102,
+      "hp_expression": "12d10 + 36",
+      "speed": "50 ft., fly 60 ft.",
+      "scores": [
+        20,
+        14,
+        16,
+        8,
+        16,
+        12
+      ],
+      "printed_ability_modifiers": [
+        "+5",
+        "+2",
+        "+3",
+        "-1",
+        "+3",
+        "+1"
+      ],
+      "cr": "6",
+      "xp": 2300,
+      "proficiency_bonus": 3,
+      "saving_throws": null,
+      "skills": "Perception +6, Stealth +7",
+      "senses": "Darkvision 60 ft., Passive Perception 17",
+      "languages": "–",
+      "damage_resistances": null,
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "damage_vulnerabilities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Keen Sight and Smell",
+          "category": "trait",
+          "source_lines": [
+            2464,
+            2465
+          ],
+          "source_text": "The Tigerhawk has advantage on Wisdom (Perception) checks that rely on sight or smell."
+        },
+        {
+          "name": "Flyby",
+          "category": "trait",
+          "source_lines": [
+            2467,
+            2468
+          ],
+          "source_text": "The Tigerhawk doesn’t provoke opportunity attacks when it flies out of an enemy’s reach."
+        },
+        {
+          "name": "Pounce",
+          "category": "trait with bonus action",
+          "source_lines": [
+            2470,
+            2471,
+            2445,
+            2446,
+            2448,
+            2449
+          ],
+          "source_text": "If the Tigerhawk moves at least 20 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 15 Strength saving throw or be knocked prone. If the target is prone, the Tigerhawk can make one bite attack against it as a bonus action.",
+          "movement_requirement": "at least 20 feet straight toward a creature",
+          "attack_requirement": "hit that creature with a claw attack on the same turn",
+          "save": "DC 15 Strength",
+          "on_failure": "prone",
+          "bonus_action": "one bite attack against that target if it is prone",
+          "bite_definition": null
+        },
+        {
+          "name": "Diving Grab",
+          "category": "trait",
+          "source_lines": [
+            2451,
+            2452,
+            2453,
+            2454,
+            2455,
+            2456,
+            2457,
+            2458,
+            2459
+          ],
+          "source_text": "If the Tigerhawk scores a hit with both of its claws while flying, and the target is medium-sized or smaller, the target must make a DC 16 Dexterity saving throw or become grappled. The Tigerhawk can begin carrying its prey away at the beginning of its next turn. The grappled creature may attack the Tigerhawk with disadvantage. If the Tigerhawk suffers any damage while carrying prey, it must make a DC 15 Constitution saving throw. If it fails, the Tigerhawk immediately drops the prey.",
+          "trigger": "hits with both claws while flying",
+          "target_size": "Medium or smaller",
+          "save": "DC 16 Dexterity",
+          "on_failure": "grappled",
+          "carry_timing": "beginning of its next turn",
+          "special_grapple_effect": "grappled creature may attack the Tigerhawk with disadvantage",
+          "drop_trigger": "Tigerhawk suffers any damage while carrying prey",
+          "drop_save": "DC 15 Constitution",
+          "drop_on_failure": "immediately drops the prey",
+          "escape_dc": null,
+          "capacity": null
+        },
+        {
+          "name": "Multiattack",
+          "category": "action",
+          "source_lines": [
+            2462,
+            2463
+          ],
+          "source_text": "The Tigerhawk makes three attacks: one with its beak and two with its claws.",
+          "attack_count": 3,
+          "composition": [
+            "Beak",
+            "Claw",
+            "Claw"
+          ]
+        },
+        {
+          "name": "Beak",
+          "category": "action",
+          "source_lines": [
+            2465,
+            2466
+          ],
+          "source_text": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) piercing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 8,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 12,
+              "expression": "2d6 + 5",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Claw",
+          "category": "action",
+          "source_lines": [
+            2468,
+            2469
+          ],
+          "source_text": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 10 (2d4 + 5) slashing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 8,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 10,
+              "expression": "2d4 + 5",
+              "type": "slashing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ice-Burrowing Worm",
+      "source_name": "Vyrmix",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          2604,
+          2659
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "unaligned",
+      "type_line": "Large monstrosity, unaligned",
+      "ac": 15,
+      "ac_qualifier": "Natural Armor",
+      "hp": 68,
+      "hp_expression": "8d10 + 24",
+      "speed": "30 ft., burrow 30 ft.",
+      "scores": [
+        18,
+        16,
+        16,
+        2,
+        10,
+        4
+      ],
+      "printed_ability_modifiers": [
+        "+4",
+        "+3",
+        "+3",
+        "-4",
+        "+0",
+        "-3"
+      ],
+      "cr": "4",
+      "xp": 1100,
+      "proficiency_bonus": null,
+      "saving_throws": "CON +5",
+      "skills": "Perception +2",
+      "senses": "Tremorsense 60 ft., darkvision 60 ft., passive Perception 12",
+      "languages": "- -",
+      "damage_resistances": "Cold",
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "damage_vulnerabilities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Cold Aura",
+          "category": "trait",
+          "source_lines": [
+            2627,
+            2628,
+            2629
+          ],
+          "source_text": "A creature that starts its turn within 10 feet of the Boreal Worm must succeed on a DC 13 Constitution saving throw or take 5 (1d10) cold damage.",
+          "printed_creature_reference": "Boreal Worm",
+          "trigger": "a creature starts its turn within 10 feet",
+          "save": "DC 13 Constitution",
+          "damage": [
+            {
+              "average": 5,
+              "expression": "1d10",
+              "type": "cold"
+            }
+          ],
+          "on_success": null
+        },
+        {
+          "name": "Burrower",
+          "category": "trait",
+          "source_lines": [
+            2630,
+            2631,
+            2604
+          ],
+          "source_text": "The Vyrmix can burrow through snow and solid ice as easily as through loose earth. When it burrows, it leaves behind a tunnel in the ice that is 10 feet in diameter.",
+          "media": [
+            "snow",
+            "solid ice",
+            "loose earth"
+          ],
+          "tunnel": "10 feet in diameter in the ice"
+        },
+        {
+          "name": "Keen Smell",
+          "category": "trait",
+          "source_lines": [
+            2605,
+            2606
+          ],
+          "source_text": "The Vyrmix has advantage on Wisdom (Perception) checks that rely on smell."
+        },
+        {
+          "name": "Multiattack",
+          "category": "action",
+          "source_lines": [
+            2610,
+            2611
+          ],
+          "source_text": "The Vyrmix makes two attacks: one with its Bite and one with its Tail.",
+          "attack_count": 2,
+          "composition": [
+            "Bite",
+            "Tail"
+          ]
+        },
+        {
+          "name": "Bite",
+          "category": "action",
+          "source_lines": [
+            2612,
+            2613,
+            2614
+          ],
+          "source_text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 15 (2d8 + 4) piercing damage plus 5 (1d10) cold damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 15,
+              "expression": "2d8 + 4",
+              "type": "piercing"
+            },
+            {
+              "average": 5,
+              "expression": "1d10",
+              "type": "cold"
+            }
+          ]
+        },
+        {
+          "name": "Tail",
+          "category": "action",
+          "source_lines": [
+            2616,
+            2617,
+            2618,
+            2619
+          ],
+          "source_text": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 4) bludgeoning damage plus 5 (1d10) cold damage. The target must succeed on a DC 13 Strength saving throw or be knocked prone.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 12,
+              "expression": "2d6 + 4",
+              "type": "bludgeoning"
+            },
+            {
+              "average": 5,
+              "expression": "1d10",
+              "type": "cold"
+            }
+          ],
+          "rider": {
+            "save": "DC 13 Strength",
+            "on_failure": "prone"
+          }
+        },
+        {
+          "name": "Frost Spit",
+          "category": "action",
+          "source_lines": [
+            2621,
+            2622,
+            2623,
+            2624,
+            2625,
+            2626,
+            2627,
+            2628,
+            2629,
+            2630
+          ],
+          "source_text": "(Recharge 5-6): The Vyrmix spits a glob of saliva up to 60 ft. that freezes solid when it leaves its mouth. A medium-sized or smaller creature that is within 10 ft. must make a DC 13 Dexterity saving throw or be completely encased in ice and is restrained and suffocating. The ice can be chipped away by dealing a total of 36 points of damage to it in order to free that trapped creature. A creature beyond 10 ft. must make a DC 13 Dexterity saving throw or take 25 (6d6) bludgeoning damage and be knocked prone as the solidified saliva slams into them.",
+          "recharge": "5-6",
+          "range_ft": 60,
+          "near_effect": {
+            "distance": "within 10 ft.",
+            "target_size": "Medium or smaller",
+            "save": "DC 13 Dexterity",
+            "on_failure": [
+              "completely encased in ice",
+              "restrained",
+              "suffocating"
+            ],
+            "ice_damage_to_free": 36
+          },
+          "far_effect": {
+            "distance": "beyond 10 ft.",
+            "target_size": null,
+            "save": "DC 13 Dexterity",
+            "on_failure": [
+              "25 (6d6) bludgeoning damage",
+              "prone"
+            ],
+            "damage": [
+              {
+                "average": 25,
+                "expression": "6d6",
+                "type": "bludgeoning"
+              }
+            ]
+          },
+          "target_count": null,
+          "on_success": null
+        }
+      ]
+    },
+    {
+      "name": "Wolf-Rabbit Pouncer",
+      "source_name": "Wabbit",
+      "source_location": {
+        "page": null,
+        "line_range": [
+          2660,
+          2708
+        ],
+        "page_basis": "accessible text; source page not retained"
+      },
+      "size": "Medium",
+      "type": "monstrosity",
+      "alignment": "chaotic evil",
+      "type_line": "Medium monstrosity, chaotic evil",
+      "ac": 14,
+      "ac_qualifier": "Natural Armor",
+      "hp": 37,
+      "hp_expression": "5d8 + 15",
+      "speed": "40 ft., burrow 10 ft.",
+      "scores": [
+        14,
+        16,
+        16,
+        6,
+        14,
+        8
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "+3",
+        "+3",
+        "-2",
+        "+2",
+        "-1"
+      ],
+      "cr": "2",
+      "xp": 450,
+      "proficiency_bonus": null,
+      "saving_throws": null,
+      "skills": "Perception +4, Stealth +6",
+      "senses": "Darkvision 60 ft., Passive Perception 14",
+      "languages": "—",
+      "damage_resistances": null,
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "damage_vulnerabilities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Keen Hearing and Smell",
+          "category": "trait",
+          "source_lines": [
+            2677,
+            2678
+          ],
+          "source_text": "The Wabbit has advantage on Wisdom (Perception) checks that rely on hearing or smell."
+        },
+        {
+          "name": "Pounce",
+          "category": "trait with bonus action",
+          "source_lines": [
+            2679,
+            2680,
+            2660,
+            2661,
+            2663
+          ],
+          "source_text": "If the Wabbit moves at least 20 feet straight toward a creature and then hits it with a claw attack on the same turn, that target must succeed on a DC 13 Strength saving throw or be knocked prone. If the target is prone, the Wabbit can make one bite attack against it as a bonus action.",
+          "movement_requirement": "at least 20 feet straight toward a creature",
+          "attack_requirement": "hit that creature with a claw attack on the same turn",
+          "save": "DC 13 Strength",
+          "on_failure": "prone",
+          "bonus_action": "one Bite attack against that target if it is prone"
+        },
+        {
+          "name": "Nimble Escape",
+          "category": "trait granting bonus action",
+          "source_lines": [
+            2664,
+            2665
+          ],
+          "source_text": "The Wabbit can take the Disengage or Hide action as a bonus action on each of its turns.",
+          "options": [
+            "Disengage",
+            "Hide"
+          ],
+          "timing": "each of its turns",
+          "action_cost": "bonus action"
+        },
+        {
+          "name": "Multiattack",
+          "category": "action",
+          "source_lines": [
+            2668,
+            2669
+          ],
+          "source_text": "The Wabbit makes two attacks: one with its bite and one with its claws.",
+          "attack_count": 2,
+          "composition": [
+            "Bite",
+            "Claws"
+          ]
+        },
+        {
+          "name": "Bite",
+          "category": "action",
+          "source_lines": [
+            2670,
+            2671
+          ],
+          "source_text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) piercing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 7,
+              "expression": "1d8 + 3",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Claws",
+          "category": "action",
+          "source_lines": [
+            2672,
+            2673
+          ],
+          "source_text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d10 + 3) slashing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "average": 8,
+              "expression": "1d10 + 3",
+              "type": "slashing"
+            }
+          ]
+        },
+        {
+          "name": "Terrifying Howl",
+          "category": "action",
+          "source_lines": [
+            2674,
+            2675,
+            2676,
+            2677,
+            2678,
+            2679
+          ],
+          "source_text": "(Recharge 5-6) The Wabbit lets out a chilling howl. Each creature within 30 feet of the Wabbit that can hear it must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "recharge": "5-6",
+          "targets": "each creature within 30 feet of the Wabbit that can hear it",
+          "save": "DC 13 Wisdom",
+          "on_failure": "frightened",
+          "duration": "1 minute",
+          "repeat_save": "end of each affected creature's turn",
+          "on_success": "end the effect on itself"
+        }
+      ]
+    },
+    {
+      "name": "Crab Shark",
+      "source_name": "Crab Shark",
+      "source_location": {
+        "page": 10,
+        "line_range": [
+          393,
+          424
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "unaligned",
+      "ac": 14,
+      "ac_qualifier": "natural armor",
+      "hp": 85,
+      "hp_expression": "10d10 + 30",
+      "speed": "30 ft., swim 40 ft.",
+      "scores": [
+        18,
+        12,
+        16,
+        3,
+        12,
+        6
+      ],
+      "printed_ability_modifiers": [
+        "+4",
+        "+1",
+        "+3",
+        "–4",
+        "+1",
+        "–2"
+      ],
+      "cr": "4",
+      "xp": 1100,
+      "proficiency_bonus": 2,
+      "saving_throws": "Str +6, Con +5",
+      "skills": "Perception +3, Stealth +3",
+      "senses": "darkvision 60 ft., blood sense 60 ft., passive Perception 13",
+      "languages": "—",
+      "damage_vulnerabilities": null,
+      "damage_resistances": null,
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Amphibious",
+          "kind": "trait",
+          "source_lines": [
+            417
+          ],
+          "source_text": "The crab shark can breathe both air and water."
+        },
+        {
+          "name": "Shore Ambusher",
+          "kind": "trait",
+          "source_lines": [
+            419,
+            420,
+            421
+          ],
+          "source_text": "While partially submerged in water or surf, the crab shark has advantage on Dexterity (Stealth) checks and on attack rolls during the first round of combat.",
+          "condition": "partially submerged in water or surf",
+          "benefits": [
+            "advantage on Dexterity (Stealth) checks",
+            "advantage on attack rolls during the first round of combat"
+          ]
+        },
+        {
+          "name": "Scent of Weakness",
+          "kind": "trait",
+          "source_lines": [
+            423,
+            424,
+            393,
+            394,
+            396,
+            397,
+            398,
+            399
+          ],
+          "source_text": "The crab shark can sense the presence and location of any creature that isn’t at full hit points within 60 feet of it, provided the creature is not behind total cover. This sense functions in both air and water and does not rely on sight. The crab shark has advantage on attack rolls against any creature detected by its Scent of Weakness, and it prioritizes the creature with the lowest current hit points it can sense within range.",
+          "range_ft": 60,
+          "target_condition": "not at full hit points",
+          "blocked_by": "total cover",
+          "works_in": [
+            "air",
+            "water"
+          ],
+          "relies_on_sight": false,
+          "attack_benefit": "advantage against a creature detected by this trait",
+          "target_priority": "lowest current hit points among sensed creatures in range"
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            402,
+            403
+          ],
+          "source_text": "The crab shark makes two attacks: one with its bite and one with its claw.",
+          "attacks": [
+            "one bite",
+            "one claw"
+          ]
+        },
+        {
+          "name": "Bite and Devour",
+          "kind": "action",
+          "source_lines": [
+            404,
+            405,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411,
+            412,
+            413,
+            414,
+            416
+          ],
+          "source_text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage. A Medium or smaller target must succeed on a DC 14 Strength saving throw or be grappled (escape DC 14) and restrained; the crab shark cannot use this attack on another target. If this attack reduces a Medium or smaller creature to 0 hit points, the crab shark swallows it. The swallowed creature dies at the end of the crab shark’s next turn, during which the crab shark’s speed is reduced by 10 feet. If the crab shark takes 20 or more damage in a single turn from a creature within 5 feet, it must succeed on a DC 14 Constitution saving throw or regurgitate the corpse in an unoccupied space within 5 feet.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 15,
+              "dice": "2d10 + 4",
+              "type": "piercing"
+            }
+          ],
+          "hit_rider": {
+            "target_size": "Medium or smaller",
+            "save": {
+              "ability": "Strength",
+              "dc": 14
+            },
+            "on_failure": [
+              "grappled (escape DC 14)",
+              "restrained"
+            ],
+            "restriction": "the crab shark cannot use this attack on another target"
+          },
+          "devour": {
+            "trigger": "this attack reduces a Medium or smaller creature to 0 hit points",
+            "effect": "the crab shark swallows it",
+            "death_timing": "end of the crab shark’s next turn",
+            "speed_penalty_ft": 10,
+            "speed_penalty_timing": "during that next turn, as worded",
+            "regurgitation_damage_threshold": 20,
+            "regurgitation_damage_window": "a single turn",
+            "regurgitation_damage_source": "a creature within 5 feet",
+            "regurgitation_save": {
+              "ability": "Constitution",
+              "dc": 14,
+              "roller": "crab shark"
+            },
+            "regurgitation_on_failure": "regurgitate the corpse in an unoccupied space within 5 feet"
+          }
+        },
+        {
+          "name": "Claw",
+          "kind": "action",
+          "source_lines": [
+            417,
+            418
+          ],
+          "source_text": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 6,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 11,
+              "dice": "2d6 + 4",
+              "type": "slashing"
+            }
+          ]
+        },
+        {
+          "name": "Surging Lunge",
+          "kind": "action",
+          "source_lines": [
+            420,
+            421,
+            422,
+            423
+          ],
+          "source_text": "Surging Lunge (Recharge 5–6). The crab shark surges forward in a violent RUSH. It moves up to 20 feet without provoking opportunity attacks and makes one bite attack against each creature of its choice within reach during the movement.",
+          "recharge": "5–6",
+          "movement_ft": 20,
+          "provokes_opportunity_attacks": false,
+          "attacks": "one bite attack against each creature of its choice within reach during the movement"
+        }
+      ]
+    },
+    {
+      "name": "Killer Frog",
+      "source_name": "Killer Frog",
+      "source_location": {
+        "page": 27,
+        "line_range": [
+          1177,
+          1211
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Large",
+      "type": "monstrosity",
+      "alignment": "unaligned",
+      "ac": 15,
+      "ac_qualifier": "rubbery hide",
+      "hp": 85,
+      "hp_expression": "9d10 + 36",
+      "speed": "30 ft., swim 50 ft., jump 40 ft.",
+      "scores": [
+        20,
+        14,
+        18,
+        3,
+        12,
+        5
+      ],
+      "printed_ability_modifiers": [
+        "+5",
+        "+2",
+        "+4",
+        "−4",
+        "+1",
+        "−3"
+      ],
+      "cr": "4",
+      "xp": 1100,
+      "proficiency_bonus": 2,
+      "saving_throws": null,
+      "skills": "Perception +4, Stealth +6",
+      "senses": "darkvision 60 ft., tremorsense 20 ft., passive Perception 14",
+      "languages": "—",
+      "damage_vulnerabilities": null,
+      "damage_resistances": "poison",
+      "damage_immunities": null,
+      "condition_immunities": "poisoned",
+      "ability_and_action_facts": [
+        {
+          "name": "Amphibious",
+          "kind": "trait",
+          "source_lines": [
+            1202
+          ],
+          "source_text": "The killer frog can breathe air and water."
+        },
+        {
+          "name": "Horrid Stillness",
+          "kind": "trait",
+          "source_lines": [
+            1204,
+            1205,
+            1206,
+            1207
+          ],
+          "source_text": "While motionless in water or swamp terrain, the killer frog is indistinguishable from a mound of rot, reeds, and algae. A creature must succeed on a DC 15 Wisdom (Perception) check to notice it before it attacks.",
+          "condition": "motionless in water or swamp terrain",
+          "detection_check": {
+            "ability": "Wisdom",
+            "skill": "Perception",
+            "dc": 15
+          },
+          "detection_timing": "before it attacks"
+        },
+        {
+          "name": "Poisonous Skin",
+          "kind": "trait",
+          "source_lines": [
+            1209,
+            1210,
+            1211,
+            1177,
+            1178,
+            1180
+          ],
+          "source_text": "A creature that touches the killer frog or hits it with a melee attack while within 5 feet of it must succeed on a DC 15 Constitution saving throw or take 10 (3d6) poison damage and be poisoned until the end of its next turn. A creature that is grappled by the killer frog automatically fails this saving throw at the start of each of its turns.",
+          "triggers": [
+            "touches the killer frog",
+            "hits the killer frog with a melee attack while within 5 feet"
+          ],
+          "save": {
+            "ability": "Constitution",
+            "dc": 15
+          },
+          "on_failure": {
+            "damage": {
+              "fixed": 10,
+              "dice": "3d6",
+              "type": "poison"
+            },
+            "condition": "poisoned",
+            "duration": "until the end of its next turn"
+          },
+          "grappled_creature": {
+            "timing": "start of each of its turns",
+            "effect": "automatically fails this saving throw"
+          }
+        },
+        {
+          "name": "Sticky Tongue",
+          "kind": "trait",
+          "source_lines": [
+            1181,
+            1182,
+            1183,
+            1184
+          ],
+          "source_text": "When the killer frog hits a creature with its tongue, the target is grappled (escape DC 15). Until this grapple ends, the target is restrained and pulled up to 15 feet toward the frog.",
+          "trigger": "hits a creature with its tongue",
+          "effect": "grappled (escape DC 15)",
+          "escape_dc": 15,
+          "until_grapple_ends": [
+            "restrained",
+            "pulled up to 15 feet toward the frog"
+          ],
+          "pull_distance_ft": 15
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            1187,
+            1188
+          ],
+          "source_text": "The killer frog makes one Bite attack and one Tongue Lash attack.",
+          "attacks": [
+            "one Bite",
+            "one Tongue Lash"
+          ]
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_lines": [
+            1189,
+            1190
+          ],
+          "source_text": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 19 (2d10 + 5) piercing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 7,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 19,
+              "dice": "2d10 + 5",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Tongue Lash",
+          "kind": "action",
+          "source_lines": [
+            1192,
+            1193,
+            1194
+          ],
+          "source_text": "Melee Weapon Attack: +7 to hit, reach 30 ft., one target. Hit: 14 (2d8 + 5) bludgeoning damage, and the target is grappled by Sticky Tongue.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 7,
+          "reach_ft": 30,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 14,
+              "dice": "2d8 + 5",
+              "type": "bludgeoning"
+            }
+          ],
+          "hit_rider": "target is grappled by Sticky Tongue"
+        },
+        {
+          "name": "Swallow",
+          "kind": "action",
+          "source_lines": [
+            1195,
+            1196,
+            1197,
+            1198,
+            1200,
+            1201,
+            1202,
+            1203,
+            1204,
+            1205
+          ],
+          "source_text": "Swallow (Recharge 5–6). The killer frog makes one bite attack against a Large or smaller creature it is grappling. If the attack hits, the target is swallowed. The swallowed creature is blinded and restrained, has total cover against attacks outside the frog, and takes 21 (6d6) acid damage at the start of each of the frog’s turns. If the killer frog takes 30 damage or more on a single turn from a creature inside it, it must succeed on a DC 15 Constitution saving throw or regurgitate the swallowed creature, which falls prone in a space within 10 feet of the frog.",
+          "recharge": "5–6",
+          "attack": "one bite attack",
+          "target_requirement": "a Large or smaller creature it is grappling",
+          "on_hit": "swallowed",
+          "swallowed_effects": [
+            "blinded",
+            "restrained",
+            "total cover against attacks outside the frog"
+          ],
+          "recurring_damage": {
+            "fixed": 21,
+            "dice": "6d6",
+            "type": "acid",
+            "timing": "start of each of the frog’s turns"
+          },
+          "regurgitation": {
+            "damage_threshold": 30,
+            "damage_window": "a single turn",
+            "damage_source": "a creature inside it",
+            "save": {
+              "ability": "Constitution",
+              "dc": 15,
+              "roller": "killer frog"
+            },
+            "on_failure": "regurgitate the swallowed creature, which falls prone in a space within 10 feet of the frog"
+          }
+        },
+        {
+          "name": "Convulsive Clamp",
+          "kind": "reaction",
+          "source_lines": [
+            1207,
+            1208,
+            1209,
+            1210
+          ],
+          "source_text": "When a grappled creature attempts to escape the killer frog, the creature takes 10 (3d6) bludgeoning damage whether the escape attempt succeeds or fails.",
+          "trigger": "a grappled creature attempts to escape the killer frog",
+          "damage": {
+            "fixed": 10,
+            "dice": "3d6",
+            "type": "bludgeoning"
+          },
+          "regardless_of": "whether the escape attempt succeeds or fails"
+        }
+      ]
+    },
+    {
+      "name": "Boulder Ambusher",
+      "source_name": "Krag-Jaw",
+      "source_location": {
+        "page": 28,
+        "line_range": [
+          1232,
+          1257
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Huge",
+      "type": "monstrosity",
+      "alignment": "unaligned",
+      "ac": 17,
+      "ac_qualifier": "natural armor",
+      "hp": 136,
+      "hp_expression": "13d12 + 52",
+      "speed": "20 ft., burrow 30 ft.",
+      "scores": [
+        22,
+        12,
+        18,
+        3,
+        14,
+        5
+      ],
+      "printed_ability_modifiers": [
+        "+6",
+        "+1",
+        "+4",
+        "−4",
+        "+2",
+        "−3"
+      ],
+      "cr": "6",
+      "xp": 2300,
+      "proficiency_bonus": 4,
+      "saving_throws": null,
+      "skills": "Perception +6, Stealth +5",
+      "senses": "darkvision 60 ft., tremorsense 30 ft., passive Perception 16",
+      "languages": "—",
+      "damage_vulnerabilities": null,
+      "damage_resistances": "bludgeoning from nonmagical attacks",
+      "damage_immunities": null,
+      "condition_immunities": "prone, frightened",
+      "ability_and_action_facts": [
+        {
+          "name": "Stone Camouflage",
+          "kind": "trait",
+          "source_lines": [
+            1253,
+            1254,
+            1255
+          ],
+          "source_text": "While motionless, the Krag-Jaw resembles a jagged boulder or rock formation. Creatures must succeed on a DC 16 Wisdom (Perception) check to detect it before it attacks.",
+          "condition": "motionless",
+          "detection_check": {
+            "ability": "Wisdom",
+            "skill": "Perception",
+            "dc": 16
+          },
+          "detection_timing": "before it attacks"
+        },
+        {
+          "name": "Jaw of the Earth",
+          "kind": "trait",
+          "source_lines": [
+            1256,
+            1257,
+            1232
+          ],
+          "source_text": "The Krag-Jaw’s mouth can open horizontally to an enormous gape, swallowing creatures whole that are Large or smaller.",
+          "swallow_size_cap": "Large or smaller"
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            1236,
+            1237,
+            1238
+          ],
+          "source_text": "The Krag-Jaw makes two attacks: one Bite and one Swallow Attack if a Large or smaller creature is bitten during its turn.",
+          "attacks": [
+            "one Bite",
+            "one Swallow Attack if a Large or smaller creature is bitten during its turn"
+          ]
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_lines": [
+            1239,
+            1241
+          ],
+          "source_text": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 21 (3d10 + 6) piercing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 10,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 21,
+              "dice": "3d10 + 6",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Swallow",
+          "kind": "action",
+          "source_lines": [
+            1242,
+            1243,
+            1244,
+            1245,
+            1246,
+            1247,
+            1248,
+            1249,
+            1250,
+            1251
+          ],
+          "source_text": "The Krag-Jaw targets a Large or smaller creature within its bite. The target is swallowed if it fails a DC 17 Strength saving throw. While swallowed, the creature is blinded and restrained, takes 18 (4d8) acid damage at the start of each of the Krag-Jaw’s turns, and has total cover from attacks outside the creature. If the Krag-Jaw takes 30 damage or more in a single turn from a swallowed creature, it must succeed on a DC 17 Constitution saving throw or regurgitate the creature, which falls prone within 10 ft. of it.",
+          "target_requirement": "a Large or smaller creature within its bite",
+          "save": {
+            "ability": "Strength",
+            "dc": 17
+          },
+          "on_failure": "swallowed",
+          "swallowed_effects": [
+            "blinded",
+            "restrained",
+            "total cover from attacks outside the creature"
+          ],
+          "recurring_damage": {
+            "fixed": 18,
+            "dice": "4d8",
+            "type": "acid",
+            "timing": "start of each of the Krag-Jaw’s turns"
+          },
+          "regurgitation": {
+            "damage_threshold": 30,
+            "damage_window": "a single turn",
+            "damage_source": "a swallowed creature",
+            "save": {
+              "ability": "Constitution",
+              "dc": 17,
+              "roller": "Krag-Jaw"
+            },
+            "on_failure": "regurgitate the creature, which falls prone within 10 ft. of it"
+          }
+        },
+        {
+          "name": "Tongue Slam",
+          "kind": "action",
+          "source_lines": [
+            1252,
+            1253,
+            1254,
+            1255,
+            1256
+          ],
+          "source_text": "Tongue Slam (Recharge 5–6). The Krag-Jaw slams its massive tongue on the ground, up to 15 feet in front of it. Each creature within a 15-foot radius of the impact must succeed on a DC 18 Dexterity saving throw or take 18 (4d8) force damage and be knocked prone.",
+          "recharge": "5–6",
+          "impact_location": "on the ground, up to 15 feet in front of it",
+          "area": "15-foot radius of the impact",
+          "targets": "each creature in the radius",
+          "save": {
+            "ability": "Dexterity",
+            "dc": 18
+          },
+          "on_failure": {
+            "damage": {
+              "fixed": 18,
+              "dice": "4d8",
+              "type": "force"
+            },
+            "condition": "prone"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Thornback Canopy Ape",
+      "source_name": "Thornback",
+      "source_location": {
+        "page": 39,
+        "line_range": [
+          1733,
+          1761
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Medium",
+      "type": "monstrosity",
+      "alignment": "chaotic evil",
+      "ac": 14,
+      "ac_qualifier": "natural armor",
+      "hp": 68,
+      "hp_expression": "8d8 + 32",
+      "speed": "30 ft., climb 30 ft.",
+      "scores": [
+        16,
+        15,
+        18,
+        6,
+        13,
+        10
+      ],
+      "printed_ability_modifiers": [
+        "+3",
+        "+2",
+        "+4",
+        "-2",
+        "+1",
+        "+0"
+      ],
+      "cr": "3",
+      "xp": 700,
+      "proficiency_bonus": 2,
+      "saving_throws": "Dex +4, Con +6",
+      "skills": "Athletics +5, Perception +3, Stealth +6",
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "—",
+      "damage_vulnerabilities": null,
+      "damage_resistances": "poison",
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Forest Stalker",
+          "kind": "trait",
+          "source_lines": [
+            1757,
+            1759
+          ],
+          "source_text": "The thornback has advantage on Dexterity (Stealth) checks made in jungle terrain.",
+          "benefit": "advantage on Dexterity (Stealth) checks",
+          "terrain": "jungle"
+        },
+        {
+          "name": "Thorned Back",
+          "kind": "trait",
+          "source_lines": [
+            1733,
+            1734,
+            1736
+          ],
+          "source_text": "A creature that hits the thornback with a melee attack while within 5 feet takes 5 (1d10) piercing damage unless it is using a reach weapon.",
+          "trigger": "hits the thornback with a melee attack while within 5 feet",
+          "exception": "using a reach weapon",
+          "damage": {
+            "fixed": 5,
+            "dice": "1d10",
+            "type": "piercing"
+          }
+        },
+        {
+          "name": "Predatory Climber",
+          "kind": "trait",
+          "source_lines": [
+            1737,
+            1738,
+            1739
+          ],
+          "source_text": "The thornback can move along vertical surfaces and tree limbs without needing to make an ability check.",
+          "surfaces": [
+            "vertical surfaces",
+            "tree limbs"
+          ],
+          "ability_check_required": false
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            1742,
+            1743
+          ],
+          "source_text": "The thornback makes two attacks: one with its claws and one with its bite.",
+          "attacks": [
+            "one claws",
+            "one bite"
+          ]
+        },
+        {
+          "name": "Claws",
+          "kind": "action",
+          "source_lines": [
+            1745,
+            1746
+          ],
+          "source_text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 3) slashing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 9,
+              "dice": "1d10 + 3",
+              "type": "slashing"
+            }
+          ]
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_lines": [
+            1747,
+            1748
+          ],
+          "source_text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 3) piercing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 11,
+              "dice": "2d6 + 3",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Piercing Screech",
+          "kind": "action",
+          "source_lines": [
+            1750,
+            1751,
+            1752,
+            1753,
+            1754,
+            1756
+          ],
+          "source_text": "Piercing Screech (Recharge 5–6). The thornback emits a bone-rattling shriek. Each creature of the thornback’s choice within 30 feet that can hear it must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. A frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "recharge": "5–6",
+          "targets": "each creature of the thornback’s choice within 30 feet that can hear it",
+          "range_ft": 30,
+          "requires_hearing": true,
+          "save": {
+            "ability": "Wisdom",
+            "dc": 13
+          },
+          "on_failure": {
+            "condition": "frightened",
+            "duration": "1 minute"
+          },
+          "repeat_save": {
+            "timing": "end of each affected creature's turns",
+            "on_success": "ends the effect on itself"
+          }
+        },
+        {
+          "name": "Branch Leap",
+          "kind": "bonus action",
+          "source_lines": [
+            1757,
+            1759,
+            1760,
+            1761
+          ],
+          "source_text": "The thornback jumps up to 20 feet to an unoccupied space it can see, without provoking opportunity attacks, provided it lands on a surface it can cling to.",
+          "jump_distance_ft": 20,
+          "destination": "an unoccupied space it can see on a surface it can cling to",
+          "provokes_opportunity_attacks": false
+        }
+      ]
+    },
+    {
+      "name": "Tendril Whip Ambusher",
+      "source_name": "Whipsnare",
+      "source_location": {
+        "page": 41,
+        "line_range": [
+          1818,
+          1837
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Medium",
+      "type": "monstrosity",
+      "alignment": "unaligned",
+      "ac": 13,
+      "ac_qualifier": "natural armor",
+      "hp": 45,
+      "hp_expression": "6d8 + 18",
+      "speed": "30 ft., climb 20 ft.",
+      "scores": [
+        14,
+        15,
+        16,
+        3,
+        12,
+        6
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "+2",
+        "+3",
+        "−4",
+        "+1",
+        "−2"
+      ],
+      "cr": "1",
+      "xp": 200,
+      "proficiency_bonus": 2,
+      "saving_throws": null,
+      "skills": "Stealth +4",
+      "senses": "darkvision 60 ft., passive Perception 11",
+      "languages": "—",
+      "damage_vulnerabilities": null,
+      "damage_resistances": null,
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Ambush Predator",
+          "kind": "trait",
+          "source_lines": [
+            1818,
+            1819
+          ],
+          "source_text": "The whipsnare has advantage on its first attack roll against a creature it hits while hidden or unseen.",
+          "benefit": "advantage on its first attack roll against a creature it hits while hidden or unseen"
+        },
+        {
+          "name": "Flexible Anatomy",
+          "kind": "trait",
+          "source_lines": [
+            1821,
+            1822
+          ],
+          "source_text": "The whipsnare’s whip-like tendrils allow it to make melee attacks against creatures up to 10 feet away.",
+          "melee_distance_ft": 10
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            1825,
+            1826
+          ],
+          "source_text": "The whipsnare makes two Tendril Whip attacks, or one Tendril Whip attack and one Bite attack.",
+          "options": [
+            [
+              "Tendril Whip",
+              "Tendril Whip"
+            ],
+            [
+              "Tendril Whip",
+              "Bite"
+            ]
+          ]
+        },
+        {
+          "name": "Tendril Whip",
+          "kind": "action",
+          "source_lines": [
+            1828,
+            1829,
+            1830,
+            1831,
+            1832
+          ],
+          "source_text": "Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 6 (1d6 + 2) piercing damage, and the target must succeed on a DC 12 Strength saving throw or be grappled (escape DC 12). Until the grapple ends, the target’s speed is reduced to 0.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 4,
+          "reach_ft": 10,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 6,
+              "dice": "1d6 + 2",
+              "type": "piercing"
+            }
+          ],
+          "hit_rider": {
+            "save": {
+              "ability": "Strength",
+              "dc": 12
+            },
+            "on_failure": "grappled (escape DC 12)",
+            "escape_dc": 12,
+            "until_grapple_ends": "target’s speed is reduced to 0"
+          }
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_lines": [
+            1834,
+            1835
+          ],
+          "source_text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 2) piercing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 4,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 7,
+              "dice": "1d8 + 2",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Reel",
+          "kind": "action",
+          "source_lines": [
+            1836,
+            1837
+          ],
+          "source_text": "The whipsnare pulls one creature it is grappling up to 10 feet toward it and makes one bite attack.",
+          "pull": {
+            "targets": "one creature it is grappling",
+            "distance_ft": 10,
+            "direction": "toward it"
+          },
+          "attack": "one bite attack"
+        }
+      ]
+    },
+    {
+      "name": "Winged Dragon Hound",
+      "source_name": "Wyrmhound",
+      "source_location": {
+        "page": 42,
+        "line_range": [
+          1858,
+          1889
+        ],
+        "page_basis": "printed source page"
+      },
+      "size": "Medium",
+      "type": "monstrosity",
+      "alignment": "neutral good",
+      "ac": 14,
+      "ac_qualifier": "natural armor",
+      "hp": 52,
+      "hp_expression": "8d8 + 16",
+      "speed": "40 ft., climb 20 ft., fly 40 ft.",
+      "scores": [
+        15,
+        16,
+        14,
+        6,
+        13,
+        10
+      ],
+      "printed_ability_modifiers": [
+        "+2",
+        "+3",
+        "+2",
+        "−2",
+        "+1",
+        "+0"
+      ],
+      "cr": "2",
+      "xp": 450,
+      "proficiency_bonus": 2,
+      "saving_throws": "Dex +5",
+      "skills": "Acrobatics +5, Perception +3, Stealth +5",
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "Draconic (understands but can’t speak)",
+      "damage_vulnerabilities": null,
+      "damage_resistances": "fire",
+      "damage_immunities": null,
+      "condition_immunities": null,
+      "ability_and_action_facts": [
+        {
+          "name": "Aerial Agility",
+          "kind": "trait",
+          "source_lines": [
+            1884,
+            1885
+          ],
+          "source_text": "Opportunity attacks against the wyrmhound are made with disadvantage while it is flying.",
+          "condition": "while it is flying",
+          "effect": "opportunity attacks against it have disadvantage"
+        },
+        {
+          "name": "Draconic Scent",
+          "kind": "trait",
+          "source_lines": [
+            1887,
+            1888
+          ],
+          "source_text": "The wyrmhound has advantage on Wisdom (Perception) checks that rely on smell.",
+          "benefit": "advantage on Wisdom (Perception) checks that rely on smell"
+        },
+        {
+          "name": "Forest Glide",
+          "kind": "trait",
+          "source_lines": [
+            1858,
+            1859,
+            1861,
+            1862
+          ],
+          "source_text": "While flying in forested or overgrown terrain, the wyrmhound can move through nonmagical plants and tree branches without treating them as difficult terrain and without provoking opportunity attacks.",
+          "condition": "flying in forested or overgrown terrain",
+          "terrain": "nonmagical plants and tree branches",
+          "benefits": [
+            "not treated as difficult terrain",
+            "without provoking opportunity attacks"
+          ]
+        },
+        {
+          "name": "Guardian Bond",
+          "kind": "trait",
+          "source_lines": [
+            1864,
+            1865,
+            1866,
+            1867
+          ],
+          "source_text": "While within 10 feet of a friendly creature it can see, the wyrmhound has advantage on its first attack roll each turn against a creature that has damaged that ally since the wyrmhound’s last turn.",
+          "condition": "within 10 feet of a friendly creature it can see",
+          "benefit": "advantage on its first attack roll each turn against a creature that damaged that ally since the wyrmhound’s last turn",
+          "range_ft": 10,
+          "frequency": "first attack roll each turn",
+          "damage_window": "since the wyrmhound’s last turn"
+        },
+        {
+          "name": "Multiattack",
+          "kind": "action",
+          "source_lines": [
+            1870,
+            1871
+          ],
+          "source_text": "The wyrmhound makes two attacks: one with its bite and one with its claws.",
+          "attacks": [
+            "one bite",
+            "one claws"
+          ]
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "source_lines": [
+            1873,
+            1874
+          ],
+          "source_text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 10,
+              "dice": "2d6 + 3",
+              "type": "piercing"
+            }
+          ]
+        },
+        {
+          "name": "Claws",
+          "kind": "action",
+          "source_lines": [
+            1875,
+            1876
+          ],
+          "source_text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) slashing damage.",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": "one target",
+          "damage": [
+            {
+              "fixed": 8,
+              "dice": "2d4 + 3",
+              "type": "slashing"
+            }
+          ]
+        },
+        {
+          "name": "Wing Buffet",
+          "kind": "action",
+          "source_lines": [
+            1878,
+            1879,
+            1880,
+            1882,
+            1883
+          ],
+          "source_text": "Wing Buffet (Recharge 5–6). The wyrmhound beats its wings violently. Each creature within 10 feet must succeed on a DC 13 Strength saving throw or be knocked prone. The wyrmhound may then fly up to half its flying speed without provoking opportunity attacks.",
+          "recharge": "5–6",
+          "targets": "each creature within 10 feet",
+          "range_ft": 10,
+          "save": {
+            "ability": "Strength",
+            "dc": 13
+          },
+          "on_failure": "knocked prone",
+          "after_effect": "may fly up to half its flying speed without provoking opportunity attacks",
+          "damage": null
+        },
+        {
+          "name": "Ember Breath",
+          "kind": "action",
+          "source_lines": [
+            1885,
+            1886,
+            1887,
+            1888,
+            1889
+          ],
+          "source_text": "Ember Breath (Recharge 5–6). The wyrmhound exhales searing embers in a 15-foot cone. Each creature in that area must make a DC 13 Dexterity saving throw, taking 14 (4d6) fire damage on a failed save, or half as much damage on a successful one. Flammable, unattended objects in the area are ignited.",
+          "recharge": "5–6",
+          "area": "15-foot cone",
+          "targets": "each creature in the area",
+          "save": {
+            "ability": "Dexterity",
+            "dc": 13
+          },
+          "on_failure": {
+            "damage": {
+              "fixed": 14,
+              "dice": "4d6",
+              "type": "fire"
+            }
+          },
+          "on_success": "half as much damage",
+          "objects": "flammable, unattended objects in the area are ignited"
+        }
+      ]
+    }
+  ]
+}

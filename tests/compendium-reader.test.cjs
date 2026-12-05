@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
+const vm = require('./helpers/context.cjs');
 const source = fs.readFileSync(path.join(__dirname, '../web/app.js'), 'utf8');
 const orderSource = fs.readFileSync(path.join(__dirname, '../web/entry-order.js'), 'utf8');
 const settle = () => new Promise(resolve => setImmediate(resolve));
@@ -14,6 +14,41 @@ const deferred = () => { let resolve, reject; const promise = new Promise((a, b)
 const entry = (name, group = '', details = {description: name + ' rules'}) => ({name, group, details});
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
+
+test('compendium navigation keeps ODnD in the page title',async()=>{
+  const h=boot();await settle();
+  assert.equal(h.document.title,'Rules compendium · ODnD');
+  await h.route('#section=classes&entry=Fighter&group=Base+class');
+  assert.equal(h.document.title,'Fighter · ODnD');
+  await h.route('#section=classes');
+  assert.equal(h.document.title,'Classes · ODnD');
+});
+
+test('ordinary armor numbers remain visible together with its basic stats',async()=>{
+  const h=boot({items:[entry('Local plate','Heavy armor',{'Base AC':18,bulk:9,block:2,slow:4,protection:3,properties:'physical reduction 2.'})]});
+  await h.route('#section=items&entry=Local+plate&group=Heavy+armor');
+  const stats=h.reader.querySelector('.stats');assert.ok(stats);
+  for(const label of ['Bulk','Block','Slow','Protection'])assert.ok(stats.textContent.includes(label),label);
+  assert.equal(h.document.getElementById('chapter-picker'),null);
+});
+
+test('Small infiltrator keeps its secret-door sentence continuous in the reader',async()=>{
+  const feat=require('./helpers/catalog.cjs')().find(section=>section.key==='feats').entries.find(entry=>entry.name==='Small infiltrator');
+  assert.ok(feat);
+  const h=boot({feats:[feat]});
+  await h.route('#'+new URLSearchParams({section:'feats',entryId:feat.entryId}));
+  const paragraphs=h.reader.querySelectorAll('.rule-paragraph').map(node=>node.textContent);
+  assert.ok(paragraphs.some(text=>text.includes('open and detect ducts, small passages, and small secret doors.')));
+  assert.ok(paragraphs.some(text=>text==='You gain 5 ft of climb speed.'));
+});
+
+test('ancestry choice instructions stay before their options after name-first compilation',async()=>{
+  const ancestry=require('./helpers/catalog.cjs')().find(section=>section.key==='races').entries.find(entry=>entry.name==='Dwarf');
+  const h=boot({races:[ancestry]});
+  await h.route('#'+new URLSearchParams({section:'races',entryId:ancestry.entryId}));
+  const text=h.reader.textContent,prompt=text.indexOf('Choose 2 dwarven traits'),first=text.indexOf('Dwarven Drunkard');
+  assert.ok(prompt>=0 && first>prompt,'the choice prompt must precede its option list');
+});
 
 function boot(data = {classes: classData}, initial = '', options = {}) {
   let document;
@@ -33,7 +68,17 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     getAttribute(name) { return this.attributes[name] ?? null; }
     addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
     dispatch(type, extra = {}) { for (const listener of this.listeners[type] || []) listener({target: this, preventDefault() {}, ...extra}); }
-    click() { if (!this.disabled) {if(this.localName==='a'&&this.download)downloads.push({name:this.download,blob:objectUrls.get(this.href)});this.dispatch('click');} }
+    click() {
+      if (this.disabled) return;
+      const checkbox=this.localName==='input'&&this.type==='checkbox';
+      if(checkbox)this.checked=!this.checked;
+      if(this.localName==='a'&&this.download)downloads.push({name:this.download,blob:objectUrls.get(this.href)});
+      this.dispatch('click');
+      if(checkbox){this.dispatch('input');this.dispatch('change');}
+      if(this.localName==='summary'&&this.parentNode?.localName==='details'){
+        this.parentNode.open=!this.parentNode.open;this.parentNode.dispatch('toggle');
+      }
+    }
     focus() { document.activeElement = this; }
     select() {}
     setSelectionRange(start, end) { this.selectionStart = start; this.selectionEnd = end; }
@@ -59,24 +104,26 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
   }
   document = new Node('document');
-  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['search-form','form'], ['skip','a']]) { const node = new Node(tag); node.id = id; document.append(node); }
+  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a']]) { const node = new Node(tag); node.id = id; document.append(node); }
   document.getElementById = id => document.querySelector('#' + id);
   document.createElement = tag => new Node(tag);
+  document.createElementNS = (_namespace, tag) => new Node(tag);
   document.createDocumentFragment = () => new Node('#fragment');
   document.createTextNode = value => { const node = new Node('#text'); node._text = String(value); return node; };
   document.activeElement = document;
   document.body = document;
   const window = new Node('window'); window.scrollTo = () => {};
-  const location = {hash: initial};
+  const location = {hash: initial,reloads:0,reload(){this.reloads++;}};
   const sections = Object.entries(data).map(([key, entries]) => ({key, title: key[0].toUpperCase() + key.slice(1), count: entries.length, entries: []}));
   const calls = [];
   const loaded = new Set();
   const loader = {
+    onUpdate(listener){this.announceUpdate=listener;},
     ready: options.ready ? options.ready.then(() => sections) : Promise.resolve(sections),
     async loadSection(key) { calls.push(key); if (options.load) await options.load(key); const section = sections.find(s => s.key === key); section.entries = data[key]; loaded.add(key); return section; },
     async loadAll() { await Promise.all(sections.filter(s => !loaded.has(s.key)).map(s => loader.loadSection(s.key))); return sections; }
   };
-  const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, DndCatalog: loader,
+  const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, DndCatalog: loader,DND_RULES_CONFIG:options.configuration,
     showSaveFilePicker: options.showSaveFilePicker,
     Blob,setTimeout:fn=>fn(),URL:{createObjectURL(blob){const url='blob:test-'+objectUrls.size;objectUrls.set(url,blob);return url;},revokeObjectURL(url){objectUrls.delete(url);}},
     localStorage: {getItem:key=>options.storage?.get(key) || null,setItem:(key,value)=>{if(options.storageFailure)throw new Error('Storage unavailable');if(options.storage)options.storage.set(key,value);}},
@@ -86,22 +133,361 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   if (options.manifestGlobal) context.DND_CATALOG = sections;
   if (options.portable) { context.DND_CATALOG = sections; sections.forEach(s => { s.entries = data[s.key]; }); delete context.DndCatalog; }
   vm.runInContext(orderSource, context, {filename:'entry-order.js'});
-  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'geomancy-review.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
+  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8'),context,{filename:'magic-items.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-editor.js'),'utf8'),context,{filename:'monster-editor.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
+  for(const name of ['creature-cr','creature-abilities','many-dudes','many-dudes-ui'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/'+name+'.js'),'utf8'),context,{filename:name+'.js'});
   vm.runInContext(source, context, {filename: 'app.js'});
   const reader = document.getElementById('reader');
-  return {document, reader, calls, sections, downloads, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
+  return {context, document, reader, calls, sections, downloads, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
+
+const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
+const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
+
+test('inline score arrows spend and refund points, preserve focus and save their final recipe',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(h.document.getElementById('dude-boost-0'),null);
+  assert.match(h.document.getElementById('dude-score-budget').textContent,/2 points? (?:available|remaining)/i);
+  h.document.getElementById('dude-panel-traits').scrollTop=120;
+  let down=h.document.getElementById('dude-score-down-cha');assert.ok(down);down.focus();down.click();
+  assert.match(h.document.getElementById('dude-score-budget').textContent,/3 points? (?:available|remaining)/i);
+  assert.equal(h.document.activeElement.id,'dude-score-down-cha');assert.equal(h.document.getElementById('dude-panel-traits').scrollTop,120);
+  for(let i=0;i<3;i++)h.document.getElementById('dude-score-up-str').click();
+  assert.match(h.document.getElementById('dude-score-budget').textContent,/0 points? (?:available|remaining)/i);
+  assert.equal(h.document.getElementById('dude-score-up-con').disabled,true);
+  const name=h.document.getElementById('dude-name');name.value='Point-traded guard';name.dispatch('input');
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Point-traded guard');assert.ok(saved);
+  assert.equal(saved.details.abilities.str,18);assert.equal(saved.details.abilities.cha,9);
+  assert.equal(saved.details.builder_recipe.selection.abilityAdjustments.str,3);assert.equal(saved.details.builder_recipe.selection.abilityAdjustments.cha,-1);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.match(fresh.document.getElementById('dude-score-budget').textContent,/0 points? (?:available|remaining)/i);
+  fresh.document.getElementById('dude-scores-reset').click();
+  assert.match(fresh.document.getElementById('dude-score-budget').textContent,/2 points? (?:available|remaining)/i);
+});
+
+test('score arrows stop at their floor and cap and long caster sheets are marked for columns',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.document.getElementById('dude-score-down-cha').click();h.document.getElementById('dude-score-down-cha').click();
+  assert.equal(h.document.getElementById('dude-score-down-cha').disabled,true);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.ok(h.reader.querySelector('.many-dudes-sheet-long'));
+  h.document.getElementById('dude-score-up-int').click();assert.equal(h.document.getElementById('dude-score-up-int').disabled,true);
+  assert.match(h.reader.querySelector('[data-ability="int"]').textContent,/20 \(\+5\)/);
+});
+
+test('builder sheet tabs preserve active view through edits and expose separate actions, spells and items',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  const tabs=h.reader.querySelector('.many-dudes-sheet-tabs');assert.ok(tabs);
+  assert.deepEqual(tabs.querySelectorAll('button').map(node=>node.textContent),['Traits','Actions','Spells','Items']);
+  assert.equal(h.document.getElementById('dude-panel-traits').hidden,false);assert.equal(h.document.getElementById('dude-panel-actions').hidden,true);
+  h.document.getElementById('dude-tab-actions').click();h.document.getElementById('dude-score-up-str').click();
+  assert.equal(h.document.getElementById('dude-panel-actions').hidden,false);
+  h.document.getElementById('dude-tab-actions').dispatch('keydown',{key:'ArrowRight'});
+  assert.equal(h.document.activeElement.id,'dude-tab-spells');assert.equal(h.document.getElementById('dude-panel-spells').hidden,false);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.match(h.document.getElementById('dude-panel-spells').textContent,/Fireball/);
+  assert.doesNotMatch(h.document.getElementById('dude-panel-actions').textContent,/Fireball/);
+  assert.match(h.document.getElementById('dude-panel-items').textContent,/Quarterstaff|Metal breastplate/);
+  assert.match(h.reader.querySelector('.many-dudes-sheet-summary').textContent,/Hit Points.*Armor Class.*Block.*Speed.*Spell slots.*Rest dice/i);
+});
+
+test('spent-slot trackers persist independently of fresh CR and reset for a different archetype',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  const before=h.reader.querySelector('.many-dudes-cr').textContent,slot=h.document.getElementById('dude-slot-1-0');assert.ok(slot);slot.click();
+  assert.equal(h.document.getElementById('dude-slot-1-0').checked,true);assert.equal(h.reader.querySelector('.many-dudes-cr').textContent,before);
+  h.document.getElementById('dude-tab-spells').click();assert.ok(h.document.getElementById('dude-panel-spells').querySelector('.many-dudes-magic-category'));
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf ring mage');
+  assert.equal(saved.details.spell_slots['1'],4);assert.deepEqual(Array.from(saved.details.builder_recipe.spentSpellSlots['1']),[0]);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.document.getElementById('dude-slot-1-0').checked,true);
+  const role=fresh.document.getElementById('dude-role');role.value='priest';role.dispatch('change');
+  assert.equal(fresh.document.getElementById('dude-slot-1-0').checked,false);
+});
+
+test('slot colors describe leveled spell traditions while cantrips keep their individual category',async()=>{
+  const data=dwarfBuilderData();data.spells.find(row=>row.name==='Minor telekinesis').group='Mystic cantrips';
+  const h=boot(data);await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring apprentice').click();
+  const pool=h.reader.querySelector('.many-dudes-slot-pool');assert.ok(pool.querySelector('[data-tradition="arcane"]'));assert.equal(pool.querySelector('[data-tradition="mystic"]'),null);
+  assert.ok(h.document.getElementById('dude-panel-spells').querySelector('[data-tradition="mystic"]'));
+});
+
+test('builder wide mode is removed when navigating back to an ordinary entry',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.match(h.reader.className,/many-dudes-page/);
+  await h.route('#'+new URLSearchParams({section:'races',entry:'Dwarf'}));assert.doesNotMatch(h.reader.className,/many-dudes-page/);
+});
+
+test('dwarf builder shows its starting statblock and adaptations beside the live sheet',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  let evidence=h.reader.querySelector('.many-dudes-benchmark');assert.ok(evidence);
+  assert.match(evidence.textContent,/Guard/);assert.match(evidence.textContent,/source CR.*1\/8/i);
+  assert.ok(evidence.querySelector('a').href.includes('SRD_CC_v5.1.pdf'));
+  const role=h.document.getElementById('dude-role');role.value='caster';role.dispatch('change');
+  evidence=h.reader.querySelector('.many-dudes-benchmark');assert.match(evidence.textContent,/Dwarf rune apprentice/);
+  assert.ok(evidence.querySelector('a').href.includes('koboldpress.com'));
+  assert.match(evidence.textContent,/already.*dwarf|dwarf.*already/i);
+  assert.match(evidence.textContent,/recalculated|re-estimated/i);
+});
+
+test('Siegebreaker example uses editable score points and a selectable stance',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  const example=h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build');assert.ok(example);example.click();
+  assert.match(h.reader.querySelector('[data-ability="str"]').textContent,/20 \(\+5\)/);
+  assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,true);
+  let preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/20 \(\+5\)/);assert.match(preview.textContent,/Iron Stance/);
+  h.document.getElementById('dude-score-down-str').click();h.document.getElementById('dude-score-down-str').click();
+  preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/18 \(\+4\)/);
+  const stance=h.document.getElementById('dude-feature-iron-stance');stance.checked=false;stance.dispatch('change');
+  assert.doesNotMatch(h.reader.querySelector('.many-dudes-preview').textContent,/Iron Stance/);
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Siegebreaker build');assert.ok(saved);assert.equal(saved.details.abilities.str,18);
+  assert.deepEqual(JSON.parse(JSON.stringify(saved.details.builder_recipe.selection.abilityAdjustments)),{dex:2,con:4});
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.match(fresh.reader.querySelector('[data-ability="str"]').textContent,/18 \(\+4\)/);assert.match(fresh.reader.querySelector('[data-ability="con"]').textContent,/20 \(\+5\)/);
+  assert.equal(fresh.reader.querySelector('[data-action="save-dude"]').disabled,false);
+});
+test('dwarf builder loads its rules dependencies and offers a live bounded draft',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.ok(h.reader.querySelector('.many-dudes-builder'),'interactive builder must mount');
+  assert.ok(h.reader.querySelector('.many-dudes-preview').querySelector('.monster-parchment'));
+  assert.equal(h.document.getElementById('dude-weapon').children.length,3);
+  assert.ok(h.reader.textContent.includes('Estimated CR'));
+  for(const key of ['races','items','spells','monsters'])assert.ok(h.calls.includes(key));
+});
+
+test('dwarf archetype controls bound magic choices and retain an intentionally empty selection',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  const role=h.document.getElementById('dude-role');
+  assert.equal(role.closest('label').querySelector('span').textContent,'Archetype');
+  assert.equal(h.document.getElementById('dude-magic-shield'),null,'martial archetypes have no spell checklist');
+  role.value='caster';role.dispatch('change');
+  const group=h.reader.querySelector('.many-dudes-magic');assert.ok(group);
+  assert.match(group.querySelector('legend').textContent,/3\s*\/\s*3/);
+  assert.equal(h.document.getElementById('dude-spell'),null,'one basic-spell dropdown cannot replace several chosen effects');
+  assert.equal(h.document.getElementById('dude-magic-flash-freeze').disabled,true);
+  h.document.getElementById('dude-magic-force-strike').click();
+  assert.equal(h.document.getElementById('dude-magic-flash-freeze').disabled,false);
+  h.document.getElementById('dude-magic-flash-freeze').click();
+  const card=h.document.getElementById('dude-magic-flash-freeze').closest('label');
+  assert.match(card.textContent,/Action.*level 1|level 1.*Action/i);assert.match(card.textContent,/Constitution.*2d6.*cold/i);
+  for(const id of ['ice-spike','shield','flash-freeze'])h.document.getElementById('dude-magic-'+id).click();
+  assert.match(h.reader.querySelector('.many-dudes-magic').querySelector('legend').textContent,/0\s*\/\s*3/);
+  const name=h.document.getElementById('dude-name');name.value='Unenchanted ring worker';name.dispatch('input');
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Unenchanted ring worker');assert.ok(saved);
+  assert.deepEqual(Array.from(saved.details.builder_recipe.selection.magic),[]);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.reader.querySelector('.many-dudes-magic').querySelectorAll('input').filter(node=>node.checked).length,0);
+  assert.equal(fresh.document.getElementById('dude-magic-shield').checked,false);
+  const newRole=fresh.document.getElementById('dude-role');newRole.value='priest';newRole.dispatch('change');
+  assert.equal(fresh.document.getElementById('dude-magic-bless').checked,true);
+  assert.equal(fresh.document.getElementById('dude-magic-heal').checked,true);
+  assert.equal(fresh.document.getElementById('dude-magic-shield'),null);
+});
+
+test('dwarf magic comparison choices persist exact target, recovery and Shield assumptions',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.match(h.reader.querySelector('.many-dudes-magic').querySelector('legend').textContent,/7\s*\/\s*7/);
+  assert.match(h.reader.querySelector('.many-dudes-slots').textContent,/level 1.*4/i);
+  assert.match(h.reader.querySelector('.many-dudes-slots').textContent,/level 2.*3/i);
+  assert.match(h.reader.querySelector('.many-dudes-slots').textContent,/level 3.*3/i);
+  assert.equal(h.document.getElementById('dude-routine'),null,'recovery choice requires selected healing');
+  let targets=h.document.getElementById('dude-area-targets');assert.ok(targets);assert.equal(targets.children.length,6);
+  targets.value='3';targets.dispatch('change');
+  h.document.getElementById('dude-use-shield').click();
+  assert.equal(h.document.getElementById('dude-use-shield').checked,false);
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  let saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf ring mage');assert.ok(saved);
+  assert.equal(saved.details.builder_recipe.selection.areaTargets,3);assert.equal(saved.details.builder_recipe.selection.useShield,false);
+  assert.match(h.reader.querySelector('.many-dudes-estimate').textContent,/3 enemy targets/);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Brew priest').click();
+  assert.equal(h.document.getElementById('dude-use-shield'),null,'Brew magic grants no Shield reaction');
+  assert.equal(h.document.getElementById('dude-area-targets'),null,'support ranges are not damage areas');
+  const routine=h.document.getElementById('dude-routine');assert.ok(routine);routine.value='recovery';routine.dispatch('change');
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Brew priest');assert.equal(saved.details.builder_recipe.selection.routine,'recovery');
+  assert.match(h.reader.querySelector('.many-dudes-estimate').textContent,/Round 1: Greater heal/);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.document.getElementById('dude-routine').value,'recovery');
+});
+
+test('changing dwarf archetype clears a signature even when the new archetype also permits it',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build').click();
+  assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,true);
+  const role=h.document.getElementById('dude-role');role.value='ranged';role.dispatch('change');
+  assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,false);
+  assert.equal(h.document.getElementById('dude-name').value,'Dwarf Siegebreaker build');
+  h.reader.querySelector('[data-action="save-dude"]').click();assert.equal(h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Siegebreaker build').details.builder_recipe.selection.abilityAdjustments.str,2);
+});
+
+test('dwarf source powers show their costs and expected self-damage without invented spell slots',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Firecracker').click();
+  const card=h.document.getElementById('dude-magic-combustion-wave').closest('label');
+  assert.match(card.textContent,/Action/i);assert.match(card.textContent,/including the firecracker/i);assert.match(card.textContent,/Recharge 5–6/);
+  assert.match(h.reader.querySelector('.many-dudes-slots').textContent,/no spell slots/i);
+  const metric=h.reader.querySelector('.many-dudes-estimate').textContent.match(/Expected self-damage:\s*([\d.]+)/i);
+  assert.ok(metric,'the comparison exposes the selected wave\'s own damage');assert.ok(Number(metric[1])>0);
+});
+
+test('strong dwarf builds display and save an extrapolated CR instead of losing the result',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  let targets=h.document.getElementById('dude-area-targets');targets.value='6';targets.dispatch('change');
+  const estimate=h.reader.querySelector('.many-dudes-estimate');
+  assert.match(estimate.querySelector('.many-dudes-cr').textContent,/≈ \d/);
+  assert.doesNotMatch(estimate.textContent,/Outside comparison range|Offense unrated/);
+  assert.match(estimate.textContent,/extrapolat/i);
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf ring mage');
+  assert.match(saved.details.cr,/^\d+$/);assert.match(saved.details.cr_estimate,/extrapolat/i);
+});
+
+test('signature feedback exposes numeric changes inside one CR band and unpriced situational defenses',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  const withRating=h.reader.querySelector('.many-dudes-cr').textContent,withMetrics=h.reader.querySelector('.many-dudes-comparison-metrics').textContent;
+  const impact=h.reader.querySelector('.many-dudes-signature-impact');assert.ok(impact);
+  assert.match(impact.textContent,/Bonded Staff/);assert.match(impact.textContent,/damage.*per round/i);assert.match(impact.textContent,/rounded|same CR/i);
+  h.document.getElementById('dude-feature-bonded-focus').click();
+  assert.equal(h.reader.querySelector('.many-dudes-cr').textContent,withRating,'The damage change need not cross a rounded rating band.');
+  assert.notEqual(h.reader.querySelector('.many-dudes-comparison-metrics').textContent,withMetrics);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build').click();
+  assert.match(h.reader.querySelector('.many-dudes-signature-impact').textContent,/Iron Stance.*situational.*not.*numeric/i);
+});
+
+test('unused signature bonuses are distinguished from resistance modeled in self-damage',async()=>{
+  const data=dwarfBuilderData();
+  data.rules.find(row=>row.details.builder?.kind==='many-dudes').details.builder.examples.find(row=>row.name==='Dwarf ring mage').selection.magic=[];
+  const h=boot(data);await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.match(h.reader.querySelector('.many-dudes-signature-impact').textContent,/Bonded Staff.*no numeric change.*matching attack or spell/i);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Firecracker').click();
+  assert.match(h.reader.querySelector('.many-dudes-signature-impact').textContent,/Fire Hardened.*equivalent HP \+[1-9]/);
+  assert.match(h.reader.querySelector('.many-dudes-signature-impact').textContent,/self-damage.*resistance benefits remain situational/i);
+});
+
+test('dwarf builder saves multiple creatures, updates the selected save and reopens its recipe',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  const name=h.document.getElementById('dude-name');assert.ok(name);name.value='Copper gate watch';name.dispatch('input');
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  assert.equal(h.sections.find(s=>s.key==='monsters').entries.filter(e=>e.name==='Copper gate watch').length,1);
+  name.value='Copper gate captain';name.dispatch('input');h.reader.querySelector('[data-action="save-dude"]').click();
+  let saved=h.sections.find(s=>s.key==='monsters').entries.filter(e=>e.details.builder_recipe?.builderId==='dwarves');
+  assert.equal(saved.length,1);assert.equal(saved[0].name,'Copper gate captain');assert.ok(saved[0].details.cr);
+  name.value='Copper gate archer';name.dispatch('input');h.reader.querySelector('[data-action="save-copy-dude"]').click();
+  saved=h.sections.find(s=>s.key==='monsters').entries.filter(e=>e.details.builder_recipe?.builderId==='dwarves');assert.equal(saved.length,2);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.reader.querySelectorAll('.many-dudes-saved-row').length,2);
+  assert.equal(fresh.document.getElementById('dude-name').value,'Copper gate archer');
+  assert.equal(fresh.reader.querySelector('[data-action="save-dude"]').disabled,false);
+});
+
+test('dwarf draft export is resolved YAML without saving and names remain plain text',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  const name=h.document.getElementById('dude-name');assert.ok(name);name.value='<img src=x onerror=alert(1)> dwarf';name.dispatch('input');
+  const before=h.sections.find(s=>s.key==='monsters').entries.length;
+  h.reader.querySelector('[data-action="export-dude"]').click();assert.equal(h.downloads.length,1);
+  const data=h.context.MonsterEditor.parseYaml(await h.downloads[0].blob.text());assert.equal(data.entries.length,1);
+  assert.equal(data.entries[0].name,name.value);assert.ok(data.entries[0].hp);assert.ok(data.entries[0].ac);assert.ok(data.entries[0].actions.length);
+  assert.equal(h.sections.find(s=>s.key==='monsters').entries.length,before);
+  assert.equal(h.reader.querySelectorAll('img').length,0);
+});
+
+test('reopening a dwarf with freeform statblock edits protects those edits from regeneration',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  let name=h.document.getElementById('dude-name');name.value='Original hold guard';name.dispatch('input');h.reader.querySelector('[data-action="save-dude"]').click();
+  const section=h.sections.find(s=>s.key==='monsters'),saved=section.entries.find(e=>e.name==='Original hold guard');
+  h.context.MonsterEditor.save(section,saved,{...saved,name:'Renamed guard',details:{...saved.details,description:'Campaign lore',encounter_theme:'City watch'}});
+  await h.route('#section=monsters');await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(h.document.getElementById('dude-name').value,'Renamed guard');
+  assert.equal(h.reader.querySelector('[data-action="save-dude"]').disabled,true);
+  assert.match(h.reader.querySelector('.many-dudes-status').textContent,/outside.*builder|freeform/i);
+  assert.equal(section.entries.find(e=>e.name==='Renamed guard').details.description,'Campaign lore');
+});
+
+test('a missing dwarf equipment reference shows the actual failure instead of draft ready',async()=>{
+  const data=dwarfBuilderData();data.items=data.items.filter(e=>e.name!=='Leather armor');
+  const h=boot(data);await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.match(h.reader.querySelector('.many-dudes-status').textContent,/Cannot build.*Leather armor/);
+  assert.equal(h.reader.querySelector('[data-action="save-dude"]').disabled,true);
+});
+
+test('a class reader tree separates each skill rule and retains distinct prerequisite branches', async()=>{
+  const fighter=entry('Fighter','Base class',{sections:[{heading:'Fighting skills',view:'skill-tree',body:'Original printed tree.',reader_tree:{intro:'Choose two skills.',nodes:[
+    {name:'Armor',rules:'Armor - Gain +1 AC.',parent:null},
+    {name:'Heavy armor',rules:'Heavy armor - Gain 1 Block.',parent:0},
+    {name:'Make do',rules:'Make do - Craft an item.\n * Smith tools - Create a trap.',parent:null},
+    {name:'Training',rules:'Training - First rule.',parent:2},
+    {name:'Training',rules:'Training - Later rule.',parent:3}
+  ]}}]});
+  const h=boot({classes:[fighter]});await h.route('#section=classes&entry=Fighter&group=Base+class');
+  const tree=h.reader.querySelector('.class-skill-tree');assert.ok(tree);
+  const skills=tree.querySelectorAll('.skill-tree-rule');assert.equal(skills.length,5);
+  assert.equal(skills[0].querySelector('summary').textContent,'Armor');
+  assert.match(skills[0].textContent,/Gain \+1 AC/);assert.doesNotMatch(skills[0].textContent,/Gain 1 Block/);
+  assert.match(skills[2].textContent,/Smith tools.*Create a trap/s);
+  assert.equal(skills[3].querySelector('summary').textContent,'Training');
+  assert.equal(skills[4].querySelector('summary').textContent,'Training');
+  assert.match(skills[4].textContent,/Later rule/);assert.doesNotMatch(tree.textContent,/Original printed tree/);
+});
+
+test('tree connectors shrink with the layout instead of preserving their own old overflow',async()=>{
+  const fighter=entry('Fighter','Base class',{sections:[{heading:'Skills',body:'Printed tree.',reader_tree:{intro:'Choose skills.',nodes:[
+    {name:'Armor',rules:'Armor - Gain AC.',parent:null},{name:'Heavy',rules:'Heavy - Gain Block.',parent:0}
+  ]}}]});
+  const h=boot({classes:[fighter]});await h.route('#section=classes&entry=Fighter&group=Base+class');
+  const tree=h.reader.querySelector('.class-skill-tree'),canvas=tree.querySelector('.skill-tree-canvas'),svg=tree.querySelector('svg');
+  canvas.getBoundingClientRect=()=>({left:0,top:0,width:1400,height:615});
+  Object.assign(canvas,{clientWidth:1400,clientHeight:615,scrollWidth:1960,scrollHeight:4271});
+  tree.querySelectorAll('.skill-tree-rule').forEach((rule,index)=>{rule.getBoundingClientRect=()=>({left:index*280,right:index*280+240,top:0,width:240,height:44});});
+  tree.dispatch('toggle');assert.equal(svg.getAttribute('width'),'1400');assert.equal(svg.getAttribute('height'),'615');
+  canvas.clientHeight=300;canvas.scrollHeight=615;tree.dispatch('toggle');assert.equal(svg.getAttribute('height'),'300');
+});
+
+test('named spell upgrades show original prose, support search and hide source keys', async () => {
+  const spell = entry('Fixture cantrip','Arcane cantrips',{lvl:0,effect:'Fixture effect.',upgrades:'Intro line.\n\n* First printed rule.\n\nMore text.\n* Named opener. Original wording.'});
+  spell.spellUpgrades = {meta:{id:'hidden-list-key',name:'Arcane variations',desc:'Intro line.'},items:[
+    {id:'hidden-item-key',name:'Bright echo',desc:'First printed rule.\n\nMore text.',excludes:['opaque-option']},
+    {id:'other-item-key',name:'Named opener',desc:'Named opener. Original wording.'}
+  ]};
+  const h=boot({spells:[spell]});
+  await h.route('#section=spells&entry=Fixture+cantrip&group=Arcane+cantrips');
+  assert.ok(h.reader.querySelectorAll('h2').some(node=>node.textContent==='Arcane variations'));
+  assert.match(h.reader.textContent,/Intro line\..*Bright echo.*First printed rule\..*More text\./s);
+  assert.equal((h.reader.textContent.match(/Named opener/g) || []).length,1);
+  assert.doesNotMatch(h.reader.textContent,/hidden-item-key|hidden-list-key|opaque-option/);
+  await h.route('#q=Bright+echo');
+  assert.deepEqual(names(h),['Fixture cantrip']);
+});
+
+test('summon links with an entry ID use the matching creature when names collide', async () => {
+  const spell = entry('Call doubles','Arcane spells',{lvl:1,summons:[{monster:'Twin',entryId:'second-creature'}]});
+  const first={...entry('Twin','First family',{hp:14}),entryId:'first-creature'};
+  const second={...entry('Twin','Second family',{hp:97}),entryId:'second-creature'};
+  const h=boot({spells:[spell],monsters:[first,second]});
+  await h.route('#section=spells&entry=Call+doubles');
+  const card=h.reader.querySelector('.summon-card');
+  assert.match(card.textContent,/97/);
+  assert.doesNotMatch(card.textContent,/14/);
+  assert.match(h.link('Twin').href,/Second\+family/);
+});
 
 test('Geomancy source review stays separate and supports numeric source levels and expandable reading', async () => {
   const sourceSpells = [entry('Genesis','11th level',{level:11,description:'Original demiplane rules.'}),entry('Breeze Whisper','Cantrips',{level:0,description:'Original cantrip rules.'}),entry('Worldshaper','10th level',{level:10,description:'Original world rules.'}),entry('Thorn Spitter','7th level',{level:7,description:'Original plant rules.'})];
   const h = boot({spells:[entry('Current spell','Arcane spells',{lvl:1})],'geomancy-review':sourceSpells});
   await h.route('#section=geomancy-review');
-  assert.match(h.reader.querySelector('.geomancy-review-note').textContent,/Source draft.*awaiting adaptation/);
+  assert.match(h.reader.querySelector('.geomancy-review-note').textContent,/Pending reviews/);
   assert(h.reader.querySelector('.comparison-list'));
   assert.deepEqual(names(h),['Breeze Whisper','Thorn Spitter','Worldshaper','Genesis']);
   assert.deepEqual(h.document.getElementById('spell-level').children.map(n=>n.value),['','0','7','10','11']);
@@ -112,7 +498,7 @@ test('Geomancy source review stays separate and supports numeric source levels a
   assert.match(h.reader.textContent,/Original demiplane rules/);
   await h.route('#section=spells');
   assert.deepEqual(names(h),['Current spell']);
-  assert.equal(h.link('Geomancy spell review').href,'#section=geomancy-review');
+  assert.equal(h.link('Pending reviews').href,'#section=geomancy-review');
 });
 
 test('monster type and fractional CR filters combine with search and preserve display settings', async () => {
@@ -202,6 +588,9 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Create monster').click();
   let dialog = h.document.querySelector('dialog');
   const input = (title, root=dialog) => root.querySelectorAll('label').find(label => label._text === title).querySelector('input');
+  const destination = dialog.querySelectorAll('label').find(label => label._text === 'Source file').querySelector('select');
+  assert.equal(destination.value, 'monsters/new-creatures.yaml');
+  destination.value = 'monsters/guards.yaml';
   input('Name').value = 'Lantern wisp';
   input('Hit points').value = '7';
   dialog.querySelector('form').dispatch('input');
@@ -212,9 +601,14 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   assert.match(h.reader.textContent, /Hit Points\s*7/);
   await h.route('#section=monsters&view=list');
   assert.deepEqual(names(h), ['Lantern wisp', 'City guard']);
-  h.reader.querySelectorAll('button').find(button => button.textContent === 'Export custom.yaml').click();
-  assert.equal(h.downloads[0].name, 'custom.yaml');
-  assert.match(await h.downloads[0].blob.text(), /name: "Lantern wisp"/);
+  const familyTool = h.reader.querySelector('.monster-tools');
+  const family = familyTool.querySelector('select');
+  family.value = 'monsters/guards.yaml';
+  familyTool.querySelectorAll('button').find(button => button.textContent === 'Export source file').click();
+  assert.equal(h.downloads[0].name, 'guards.yaml');
+  const yaml = await h.downloads[0].blob.text();
+  assert.deepEqual(Array.from(h.context.MonsterEditor.parseYaml(yaml).entries,row=>row.name).sort(),['City guard','Lantern wisp']);
+  assert.match(familyTool.textContent, /data\/monsters\/guards\.yaml/);
   const reloaded = boot({monsters:[original]}, '#section=monsters&view=list', {storage});
   await settle();
   assert(names(reloaded).includes('Lantern wisp'));
@@ -225,6 +619,45 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   assert.equal(h.document.querySelector('dialog'), null);
   assert.match(h.reader.textContent, /Lantern wisp/);
   assert.doesNotMatch(h.reader.textContent, /Discard this/);
+});
+
+test('editing one browser statblock field leaves untouched numeric and authored details intact in its family export',async()=>{
+  const creature={...entry('Watch captain','Guard',{id:'watch-captain',ac:14,hp:20,abilities:{str:12},desc:'Stands watch.',
+    actions:[{name:'Spear',description:'Deals damage.',block_dc:0,attack_bonus:3}],material_options:[{id:'one',name:'Stone',cost_gp:10}],
+    material_configuration:{maxChoices:1,minimumCostGp:5},original_5e:{ac:15}}),source:'monsters/guards.yaml'};
+  const h=boot({monsters:[creature]},'',{storage:new Map()});
+  await h.route('#section=monsters&entry=Watch+captain&group=Guard');
+  h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
+  const dialog=h.document.querySelector('dialog');
+  dialog.querySelectorAll('label').find(label=>label._text==='Name').querySelector('input').value='Gate captain';
+  dialog.querySelector('form').dispatch('submit');await settle();
+  const menu=h.reader.querySelector('.monster-entry-menu');
+  menu.querySelectorAll('button').find(button=>button.textContent==='Export source file').click();
+  const yaml=await h.downloads[0].blob.text();
+  const exported=JSON.parse(JSON.stringify(h.context.MonsterEditor.parseYaml(yaml)));
+  assert.deepEqual(exported,{section:'monsters',entries:[{name:'Gate captain',group:'Guard',...creature.details,source_naming:{previous_names:['Watch captain']}}]});
+});
+
+test('multi-theme editing shows one label per line and preserves unedited scalar and list values',async()=>{
+  const make=(name,id,theme)=>({...entry(name,'Guard',{id,hp:20,encounter_theme:theme}),source:'monsters/guards.yaml'});
+  const storage=new Map(),originals=[make('Sea captain','sea',['Seas & coasts','Night encounters']),make('Night guard','night','Night encounters'),make('Lone scout','scout',['Forests & wilds'])];
+  const h=boot({monsters:originals},'',{storage});
+  const open=async name=>{await h.route('#section=monsters&entry='+encodeURIComponent(name)+'&group=Guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();return h.document.querySelector('dialog');};
+  let dialog=await open('Sea captain');
+  const theme=()=>dialog.querySelectorAll('label').find(label=>label._text==='Theme / setting').querySelector('textarea');
+  assert.equal(theme().value,'Seas & coasts\nNight encounters');
+  const extras=dialog.querySelectorAll('label').find(label=>label._text==='Preserved source fields and additional statistics').querySelector('textarea');assert.equal(Object.hasOwn(JSON.parse(extras.value),'encounter_theme'),false);
+  dialog.querySelectorAll('label').find(label=>label._text==='Hit points').querySelector('input').value='42';dialog.querySelector('form').dispatch('submit');await settle();
+  let exported=JSON.parse(JSON.stringify(h.context.MonsterEditor.sourceCollection(h.context.MonsterEditor.apply({key:'monsters',entries:originals}),'monsters/guards.yaml')));
+  assert.deepEqual(exported.entries.map(item=>item.encounter_theme),[['Seas & coasts','Night encounters'],'Night encounters',['Forests & wilds']]);assert.equal(exported.entries[0].hp,'42');
+  dialog=await open('Night guard');assert.equal(theme().value,'Night encounters');dialog.querySelector('form').dispatch('submit');await settle();
+  assert.equal(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Night guard').entry.details.encounter_theme,'Night encounters');
+  dialog=await open('Night guard');theme().value='Night encounters\nSeas & coasts';dialog.querySelector('form').dispatch('submit');await settle();
+  assert.deepEqual(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Night guard').entry.details.encounter_theme,['Night encounters','Seas & coasts']);
+  dialog=await open('Lone scout');assert.equal(theme().value,'Forests & wilds');dialog.querySelector('form').dispatch('submit');await settle();
+  assert.deepEqual(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Lone scout').entry.details.encounter_theme,['Forests & wilds']);
+  dialog=await open('Sea captain');theme().value='Night encounters';dialog.querySelector('form').dispatch('submit');await settle();assert.equal(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Sea captain').entry.details.encounter_theme,'Night encounters');
+  dialog=await open('Sea captain');theme().value='';dialog.querySelector('form').dispatch('submit');await settle();assert.equal(Object.hasOwn(JSON.parse([...storage.values()][0]).changes.find(change=>change.entry.name==='Sea captain').entry.details,'encounter_theme'),false);
 });
 
 test('browser monster renames keep summon cards linked to their original identity', async () => {
@@ -258,19 +691,44 @@ test('monster sources remain collapsed and obsolete source rules are excluded fr
   await h.route('#q=unblocked+strike&scope=monsters'); assert.deepEqual(names(h), ['Ash bird']);
 });
 
-test('saving a selected custom YAML file preserves compiled additions and reuses its handle', async () => {
-  const writes = []; let selections = 0, closes = 0;
-  const custom = {...entry('Saved beast', 'Custom monsters', {id:'custom-saved', hp:'12'}), source:'monsters/custom.yaml'};
-  const h = boot({monsters:[custom]}, '', {showSaveFilePicker:async () => {
-    selections++;
-    return {name:'custom.yaml', createWritable:async () => ({write:async text => writes.push(text), close:async () => {closes++;}})};
+test('saving two families uses their own handles, including after a cancelled file picker', async () => {
+  const writes = [], selections = [], closes = [];
+  const guards = ['City guard','Watch captain'].map(name=>({...entry(name,'Guard',{hp:12}),source:'monsters/guards.yaml'}));
+  const wolves = [{...entry('Wolf','Beast',{hp:7}),source:'monsters/wolves.yaml'}];
+  let cancel = true;
+  const h = boot({monsters:[...guards,...wolves]}, '', {showSaveFilePicker:async ({suggestedName:name}) => {
+    selections.push(name);
+    if (name==='wolves.yaml' && cancel) { cancel=false; throw Object.assign(new Error('Cancelled'),{name:'AbortError'}); }
+    return {name, createWritable:async () => ({write:async text => writes.push({name,text}), close:async () => closes.push(name)})};
   }});
   await h.route('#section=monsters');
-  const save = h.reader.querySelectorAll('button').find(button => button.textContent.startsWith('Save YAML file'));
-  save.click(); await settle(); save.click(); await settle();
-  assert.equal(selections, 1); assert.equal(writes.length, 2); assert.equal(closes, 2);
-  assert.match(writes[0], /name: "Saved beast"/);
-  assert.match(h.reader.querySelector('.monster-tools').textContent, /Saved custom.yaml/);
+  const tools = h.reader.querySelector('.monster-tools');
+  const source = tools.querySelector('select');
+  const save = tools.querySelectorAll('button').find(button => button.textContent === 'Save source file…');
+  for (const family of ['guards','wolves','wolves','guards','wolves']) {
+    source.value = `monsters/${family}.yaml`;save.click();await settle();
+  }
+  assert.deepEqual(selections,['guards.yaml','wolves.yaml','wolves.yaml']);
+  assert.deepEqual(closes,['guards.yaml','wolves.yaml','guards.yaml','wolves.yaml']);
+  for(const {name,text} of writes) {
+    if(name==='guards.yaml') { assert.match(text,/City guard/);assert.match(text,/Watch captain/);assert.doesNotMatch(text,/Wolf/); }
+    else { assert.match(text,/Wolf/);assert.doesNotMatch(text,/City guard|Watch captain/); }
+  }
+  assert.match(tools.textContent,/data\/monsters\/wolves\.yaml/);
+});
+
+test('a spell-owned creature downloads an inline YAML fragment with its owner path and no family collection',async()=>{
+  const creature={...entry('Lantern sprite','Summoned creatures',{hp:7}),source:'draft-spells/lvl-1-arcane-spells.yaml'};
+  const h=boot({monsters:[creature]});
+  await h.route('#section=monsters&entry=Lantern+sprite&group=Summoned+creatures');
+  const tools=h.reader.querySelector('.monster-entry-menu');
+  assert.match(tools.textContent,/data\/draft-spells\/lvl-1-arcane-spells\.yaml/);
+  const buttons=tools.querySelectorAll('button');
+  assert.equal(buttons.some(button=>button.textContent==='Export source file'),false);
+  buttons.find(button=>button.textContent==='Export inline statblock').click();
+  assert.match(h.downloads[0].name,/inline-statblock\.yaml$/);
+  const text=await h.downloads[0].blob.text();
+  assert.match(text,/#.*summons\[\]\.monster/);assert.equal(h.context.MonsterEditor.parseYaml(text).name,'Lantern sprite');assert.doesNotMatch(text,/^section:|^entries:/m);
 });
 const leveledSpells = [entry('Alpha third', 'Arcane', {lvl:'3'}), entry('Zeta first', 'Arcane', {level:1}), entry('Élan first', 'Arcane', {lvl:'1'}), entry('Beta second', 'Mystic', {lvl:'2'}), entry('Zing', 'Arcane cantrips', {description:'A cantrip'}), entry('A missing', 'Arcane', {description:'No stated spell level'})];
 
@@ -298,6 +756,22 @@ test('magic item browsing filters converted rules, hides original comparisons an
   await h.route('#section=magic-items&filter=burst');assert.deepEqual(names(h),['Ember blade']);
 });
 
+test('ordinary equipment keeps source and conversion comparisons closed regardless of filename',async()=>{
+  const item={...entry('Crafted blade','swords',{type:'martial',damage:'1d8s',
+    desc:'Add one damage on an unblocked strike.',maneuvers:[{cut:'Attack.'}],
+    original_5e:{cells:{A2:'Historical product'}},conversion_notes:'A conversion decision.',
+    source_name:'Historical product',source_ref:'Notes!A2:D2'}),source:'equipment/new-crafts.yaml'};
+  const h=boot({items:[item]});await h.route('#section=items&entry=Crafted+blade&group=swords');
+  assert(h.reader.textContent.includes(item.details.desc));
+  const comparisons=h.reader.querySelectorAll('.magic-provenance');
+  assert.equal(comparisons.length,3);
+  assert(comparisons.every(node=>!node.open));
+  assert(comparisons.some(node=>node.textContent.includes('Historical product')));
+  assert(comparisons.some(node=>node.textContent.includes('A conversion decision.')));
+  const activeChapters=h.reader.querySelectorAll('.chapter').filter(node=>!node.className.includes('magic-provenance'));
+  assert(activeChapters.every(node=>!node.textContent.includes('Historical product')));
+});
+
 test('source export validates and saves the unsaved editor draft before downloading its complete collection',async()=>{
   const storage=new Map(),items=['One','Two'].map((name,index)=>({...entry(name,'Rare',{id:'item-'+index,desc:'Original converted rules.',source_name:name,original_5e:'Workbook original.'}),source:'magic-items/rare.yaml'}));
   const h=boot({'magic-items':items},'',{storage});await h.route('#section=magic-items&entry=One&group=Rare');
@@ -306,7 +780,8 @@ test('source export validates and saves the unsaved editor draft before download
   const exportButton=form.querySelectorAll('button').find(node=>node.textContent==='Export source file');
   field('Name').value='Campaign version';field('Converted rules').value='Unsaved converted burst.';exportButton.click();
   assert.equal(h.downloads.length,1);assert.equal(h.downloads[0].name,'rare.yaml');assert.equal(storage.size,1);
-  const exported=JSON.parse(await h.downloads[0].blob.text());assert.equal(exported.entries.length,2);assert.equal(exported.entries[0].name,'Campaign version');assert.equal(exported.entries[0].desc,'Unsaved converted burst.');assert.equal(exported.entries[0].source_name,'One');assert.equal(exported.entries[1].name,'Two');
+  const yaml=await h.downloads[0].blob.text();assert.match(yaml,/desc: \|-/);assert.match(h.downloads[0].blob.type,/yaml/);
+  const exported=h.context.MonsterEditor.parseYaml(yaml);assert.equal(exported.entries.length,2);assert.equal(exported.entries[0].name,'Campaign version');assert.equal(exported.entries[0].desc,'Unsaved converted burst.');assert.equal(exported.entries[0].source_name,'One');assert.equal(exported.entries[1].name,'Two');
   field('Name').value='';exportButton.click();assert.equal(h.downloads.length,1);assert.match(form.textContent,/Each item needs a name/);
   field('Name').value='Two';exportButton.click();assert.equal(h.downloads.length,1);assert.match(form.textContent,/already has this name/);
 });
@@ -317,7 +792,7 @@ test('source export recovers current editor changes when browser storage cannot 
   const form=h.reader.querySelector('.magic-editor').querySelector('form');
   form.querySelectorAll('label').find(node=>node.querySelector('span')?.textContent==='Converted rules').querySelector('textarea').value='Recovered current rules.';
   form.querySelectorAll('button').find(node=>node.textContent==='Export source file').click();
-  assert.equal(h.downloads.length,1);assert.equal(JSON.parse(await h.downloads[0].blob.text()).entries[0].desc,'Recovered current rules.');assert.match(form.textContent,/Source file exported.*could not save/);
+  assert.equal(h.downloads.length,1);assert.equal(h.context.MonsterEditor.parseYaml(await h.downloads[0].blob.text()).entries[0].desc,'Recovered current rules.');assert.match(form.textContent,/Source file exported.*could not save/);
 });
 
 test('hex source tiers order within level zero without changing their spell level', async () => {
@@ -407,44 +882,101 @@ test('monster challenge ordering respects fractions and keeps unknown challenge 
   assert(h.reader.querySelectorAll('.monster-list-cr').some(node=>node.textContent.includes('CR 1/4')));
 });
 
-test('monster manual starts with encounter themes and combines theme, type, CR, text and display filters', async () => {
+test('monster manual starts with creature families and combines family theme type CR text and display filters', async () => {
   const h=boot({monsters:[
-    {...entry('Reef shark','Workbook',{meta:'Large beast',cr:'2',encounter_theme:'Seas & coasts'}),source:'monsters.yaml'},
-    {...entry('Sea guardian','Recovered fauna',{meta:'Large elemental',cr:'4',encounter_theme:'Seas & coasts'}),source:'monsters/recovered-fauna.yaml'},
-    {...entry('Frost wolf','Other import',{meta:'Medium beast',cr:'1',encounter_theme:'Frozen wastes'}),source:'monsters/frost.yaml'}
+    {...entry('Reef shark','Workbook',{meta:'Large beast',cr:'2',encounter_theme:'Seas & coasts'}),source:'monsters/sharks.yaml'},
+    {...entry('Frost shark','Other import',{meta:'Large beast',cr:'4',encounter_theme:'Frozen wastes'}),source:'monsters/sharks.yaml'},
+    {...entry('Sea guardian','Recovered fauna',{meta:'Large elemental',cr:'4',encounter_theme:'Seas & coasts'}),source:'monsters/elemental-guardians.yaml'}
   ]});
   await h.route('#section=monsters');
-  assert.equal(h.document.getElementById('entry-view').value,'themes');
+  assert.equal(h.link('Detailed elf ability reference').href,'elven-ability-reference.html');
+  assert.equal(h.document.getElementById('entry-view').value,'families');
   assert.equal(h.document.getElementById('group'),null);
-  assert.deepEqual(h.reader.querySelectorAll('.panel-name').map(n=>n.textContent),['Frozen wastes','Seas & coasts']);
+  assert.deepEqual(h.reader.querySelectorAll('.panel-name').map(n=>n.textContent),['Elemental guardians','Sharks']);
   assert.deepEqual(h.reader.querySelectorAll('.panel-count').map(n=>n.textContent),['1 monster','2 monsters']);
   assert.equal(names(h).length,0);
-  const sea=h.reader.querySelectorAll('.monster-theme-card').find(n=>n.textContent.startsWith('Seas & coasts'));
-  await h.route(sea.href);assert.deepEqual(names(h),['Reef shark','Sea guardian']);
-  assert.equal(h.reader.querySelector('h1').textContent,'Seas & coasts');
-  assert.equal(h.document.getElementById('monster-theme').value,'Seas & coasts');
+  const sharks=h.reader.querySelectorAll('.monster-family-card').find(n=>n.textContent.startsWith('Sharks'));
+  await h.route(sharks.href);assert.deepEqual(names(h),['Reef shark','Frost shark']);
+  assert.equal(h.reader.querySelector('h1').textContent,'Sharks');
+  assert.equal(h.document.getElementById('monster-family').value,'Sharks');
+  await h.change('monster-theme','Seas & coasts');assert.deepEqual(names(h),['Reef shark']);
   await h.change('monster-cr','2-5');
   const beast=h.reader.querySelectorAll('.monster-type-chip').find(n=>n.textContent==='Beast');await h.route(beast.href);assert.deepEqual(names(h),['Reef shark']);
   const input=h.document.getElementById('section-search');input.value='reef';input.dispatch('input');await settle();
   await h.change('entry-view','pages');assert.deepEqual(names(h),['Reef shark']);
-  let state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('theme'),'Seas & coasts');assert.equal(state.get('cr'),'2-5');assert.equal(state.get('type'),'beast');assert.equal(state.get('filter'),'reef');
-  assert.match(h.reader.querySelector('.applied-filters').textContent,/Seas & coasts/);
-  await h.route(h.link('Clear all').href);state=new URLSearchParams(h.hash.slice(1));assert.equal(state.has('theme'),false);assert.equal(state.get('view'),'pages');assert.equal(names(h).length,3);
-  await h.change('entry-view','themes');assert.equal(h.reader.querySelectorAll('.monster-theme-card').length,2);
+  let state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('family'),'Sharks');assert.equal(state.get('theme'),'Seas & coasts');assert.equal(state.get('cr'),'2-5');assert.equal(state.get('type'),'beast');assert.equal(state.get('filter'),'reef');
+  assert.match(h.reader.querySelector('.applied-filters').textContent,/Sharks/);
+  await h.route(h.link('Clear all').href);state=new URLSearchParams(h.hash.slice(1));assert.equal(state.has('family'),false);assert.equal(state.has('theme'),false);assert.equal(state.get('view'),'pages');assert.equal(names(h).length,3);
+  await h.change('entry-view','families');assert.equal(h.reader.querySelectorAll('.monster-family-card').length,2);
   await h.route('#section=monsters&group=Workbook');assert.deepEqual(names(h),['Reef shark']);
   await h.route('#q=Seas+%26+coasts&scope=monsters');assert.deepEqual(names(h),['Reef shark','Sea guardian']);assert.doesNotMatch(h.reader.querySelector('.result-meta').textContent,/Workbook|Recovered/);
 });
 
-test('monster breadcrumbs and previous-next navigation cross sources within the encounter theme', async () => {
+test('newest additions toggle groups filtered creatures and survives URL navigation without dates',async()=>{
+  const latest={id:'2026-12-03-test',label:'Elven creatures & other monsters',order:2},old={id:'older',label:'Earlier creature conversions',order:1};
   const h=boot({monsters:[
-    entry('A coast guard','Source one',{cr:'1',encounter_theme:'Seas & coasts'}),
-    entry('B desert guard','Source one',{cr:'2',encounter_theme:'Deserts & canyons'}),
-    entry('C sea creature','Source two',{cr:'3',encounter_theme:'Seas & coasts'})
+    {...entry('Old guard','Source',{type:'humanoid',cr:'1',source_addition_batch:old}),source:'monsters/guards.yaml'},
+    {...entry('New guard','Source',{type:'humanoid',cr:'4',encounter_theme:'Wilderness',source_addition_batch:latest}),source:'monsters/guards.yaml'},
+    {...entry('New owl','Source',{type:'beast',cr:'2',source_addition_batch:latest}),source:'monsters/owls.yaml'},
+    {...entry('Unmarked guard','Source',{type:'humanoid',cr:'3'}),source:'monsters/guards.yaml'}
+  ]});
+  await h.route('#section=monsters');assert.equal(h.reader.querySelectorAll('.monster-family-card').length,2);
+  let toggle=h.document.getElementById('monster-newest');assert.ok(toggle);assert.equal(toggle.type,'checkbox');assert.equal(toggle.checked,false);
+  toggle.click();await h.route(h.hash);
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('newest'),'1');assert.equal(h.document.getElementById('monster-newest').checked,true);
+  assert.deepEqual(names(h),['New owl','New guard','Old guard','Unmarked guard']);
+  assert.deepEqual(h.reader.querySelectorAll('.monster-batch-heading').map(node=>node.textContent),['Elven creatures & other monsters','Earlier creature conversions','Earlier additions']);
+  assert.deepEqual(h.reader.querySelectorAll('.monster-batch-count').map(node=>node.textContent),['2 creatures','1 creature','1 creature']);
+  assert.doesNotMatch(h.reader.textContent,/2026-12-03-test/);
+  await h.change('monster-family','Guards');await h.change('monster-cr','2-5');
+  assert.deepEqual(names(h),['New guard','Unmarked guard']);assert.equal(h.reader.querySelectorAll('.monster-batch-heading').length,2);
+  const humanoid=h.reader.querySelectorAll('.monster-type-chip').find(node=>node.textContent==='Humanoid');await h.route(humanoid.href);
+  await h.change('monster-theme','Wilderness');
+  const input=h.document.getElementById('section-search');input.value='new';input.dispatch('input');await settle();await h.route(h.hash);
+  assert.deepEqual(names(h),['New guard']);assert.equal(h.reader.querySelector('.monster-batch-count').textContent,'1 creature');
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('newest'),'1');
+  const open=h.reader.querySelector('.monster-disclosure');open.querySelector('summary').click();
+  assert.match(h.link('Open monster page').href,/entry=New\+guard/);
+  toggle=h.document.getElementById('monster-newest');toggle.click();await h.route(h.hash);
+  const params=new URLSearchParams(h.hash.slice(1));assert.equal(params.has('newest'),false);assert.equal(params.get('family'),'Guards');assert.equal(params.get('theme'),'Wilderness');assert.equal(params.get('cr'),'2-5');assert.equal(params.get('type'),'humanoid');assert.equal(params.get('filter'),'new');
+  assert.equal(h.reader.querySelectorAll('.monster-batch-heading').length,0);assert.deepEqual(names(h),['New guard']);
+  await h.route('#section=monsters&newest=1');h.document.getElementById('monster-newest').click();await h.route(h.hash);
+  assert.equal(h.reader.querySelectorAll('.monster-family-card').length,2);
+});
+
+test('newest mode restores pages when switched off and explicit display selection exits batch view',async()=>{
+  const h=boot({monsters:[{...entry('Guard','Source',{type:'humanoid',cr:'1'}),source:'monsters/guards.yaml'}]});
+  await h.route('#section=monsters&view=pages');h.document.getElementById('monster-newest').click();await h.route(h.hash);
+  assert.equal(h.reader.querySelectorAll('.monster-disclosure').length,1);assert.equal(h.document.getElementById('entry-view').value,'list');
+  h.document.getElementById('monster-newest').click();await h.route(h.hash);
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('view'),'pages');assert.equal(h.reader.querySelectorAll('.monster-disclosure').length,0);
+  await h.route('#section=monsters&newest=1');await h.change('entry-view','pages');
+  assert.equal(new URLSearchParams(h.hash.slice(1)).has('newest'),false);assert.equal(h.document.getElementById('monster-newest').checked,false);
+});
+
+test('multi-theme filters count shared monsters once and find their secondary theme in search',async()=>{
+  const h=boot({monsters:[
+    {...entry('Reef shark','Beasts',{type:'beast',cr:'2',encounter_theme:['Seas & coasts','Night encounters']}),source:'monsters/sharks.yaml'},
+    {...entry('Night watcher','Guard',{type:'humanoid',cr:'4',encounter_theme:'Night encounters'}),source:'monsters/guards.yaml'}
+  ]});
+  await h.route('#section=monsters&view=list');
+  assert.deepEqual(h.document.getElementById('monster-theme').children.map(option=>option.textContent),['All themes & settings','Night encounters (2)','Seas & coasts (1)']);
+  await h.change('monster-theme','Night encounters');assert.deepEqual(names(h),['Reef shark','Night watcher']);
+  const beast=h.reader.querySelectorAll('.monster-type-chip').find(node=>node.textContent==='Beast');await h.route(beast.href);await h.change('monster-cr','2-5');assert.deepEqual(names(h),['Reef shark']);
+  await h.change('monster-theme','Seas & coasts');assert.deepEqual(names(h),['Reef shark']);
+  await h.route('#q=Night+encounters&scope=monsters');assert.deepEqual(names(h),['Night watcher','Reef shark']);
+});
+
+test('monster breadcrumbs and previous-next navigation stay inside their creature family across themes', async () => {
+  const h=boot({monsters:[
+    {...entry('A coast guard','Source one',{cr:'1',encounter_theme:'Seas & coasts'}),source:'monsters/guards.yaml'},
+    {...entry('B desert guard','Source one',{cr:'2',encounter_theme:'Deserts & canyons'}),source:'monsters/guards.yaml'},
+    {...entry('C sea creature','Source two',{cr:'3',encounter_theme:'Seas & coasts'}),source:'monsters/beasts.yaml'}
   ]});
   await h.route('#section=monsters&entry=A+coast+guard&group=Source+one');
-  const trail=h.document.getElementById('trail');assert.match(trail.textContent,/Seas & coasts/);assert.doesNotMatch(trail.textContent,/Source one/);
-  const themeLink=trail.querySelectorAll('a').find(n=>n.textContent==='Seas & coasts');assert.equal(new URLSearchParams(themeLink.href.slice(1)).get('theme'),'Seas & coasts');
-  const next=h.reader.querySelector('.entry-navigation').querySelector('a');assert.equal(next.getAttribute('aria-label'),'Next entry: C sea creature');assert.equal(new URLSearchParams(next.href.slice(1)).get('group'),'Source two');
+  const trail=h.document.getElementById('trail');assert.match(trail.textContent,/Guards/);assert.doesNotMatch(trail.textContent,/Source one/);
+  const familyLink=trail.querySelectorAll('a').find(n=>n.textContent==='Guards');assert.equal(new URLSearchParams(familyLink.href.slice(1)).get('family'),'Guards');
+  const next=h.reader.querySelector('.entry-navigation').querySelector('a');assert.equal(next.getAttribute('aria-label'),'Next entry: B desert guard');
   await h.route(next.href);assert.match(h.reader.querySelector('.entry-navigation').textContent,/2 of 2/);
 });
 
@@ -453,6 +985,13 @@ test('free-text feat requirements and class progression never become guessed dir
   await h.route('#section=feats'); assert.deepEqual(names(h), ['A advanced','Z basic']);
   assert.equal(h.document.getElementById('entry-sort'), null);
   await h.route('#section=classes'); assert.deepEqual(names(h), baseNames);
+});
+
+test('a story confirmation reads as ordinary feat requirement text', async () => {
+  const h=boot({feats:[entry('Charter bearer','Feats',{requirements:[{confirm:'Paid the keeper’s toll.'},'13 Strength.']})]});
+  await h.route('#section=feats&group=Feats&entry=Charter+bearer');
+  assert.match(h.reader.textContent,/RequirementsPaid the keeper’s toll\., 13 Strength\./);
+  assert.doesNotMatch(h.reader.textContent,/ConfirmPaid|\[object Object\]/);
 });
 
 test('archetype links and group lists use only explicitly supplied unlock levels', async () => {
@@ -541,6 +1080,40 @@ test('failed section requests show retry and retry the current route', async () 
   const retry = h.reader.querySelector('button'); assert(retry); assert.match(retry.textContent, /retry|try again/i);
   fail = false; retry.click(); await settle();
   assert.equal(h.reader.querySelectorAll('.result-name').length, 12);
+});
+
+test('a stale version offers reload instead of repeating an obsolete section request',async()=>{
+  const error=Object.assign(new Error('New rules are available.'),{code:'RULES_UPDATED'});
+  const h=boot({classes:classData},'#section=classes',{load:()=>{throw error;}});await settle();
+  assert.match(h.reader.textContent,/new rules|updated/i);
+  const reload=h.reader.querySelector('button');assert.match(reload.textContent,/reload.*rules/i);
+  reload.click();assert.equal(h.context.location.reloads,1);assert.equal(h.calls.length,1);
+});
+
+test('an update notice preserves an editor draft and requires it to be saved or closed before reload',async()=>{
+  const h=boot({classes:classData});await h.route('#section=classes');
+  const editor=h.document.createElement('details'),form=h.document.createElement('form'),input=h.document.createElement('input');editor.open=true;form.append(input);editor.append(form);h.reader.append(editor);input.value='Unfinished edit';
+  h.document.dispatch('input',{target:input});
+  h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
+  const notice=h.document.getElementById('rules-update');assert.equal(notice.hidden,false);assert.equal(input.value,'Unfinished edit');
+  notice.querySelector('button').click();assert.equal(h.context.location.reloads,0);assert.match(notice.textContent,/save|cancel|close/i);
+  editor.open=false;notice.querySelector('button').click();assert.equal(h.context.location.reloads,1);
+});
+
+test('ordinary reader search and filters do not block an explicit rules reload',async()=>{
+  const h=boot({classes:classData});await h.route('#section=classes');
+  const form=h.document.createElement('form'),input=h.document.createElement('input');form.className='filters';form.append(input);h.reader.append(form);
+  h.document.dispatch('input',{target:input});h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
+  h.document.getElementById('rules-update').querySelector('button').click();assert.equal(h.context.location.reloads,1);
+});
+
+test('condition and property summaries follow the shared mechanical values',async()=>{
+  const disease={...entry('Diseased','Conditions'),ruleMechanics:{kind:'healing',name:'Diseased'}};
+  const h=boot({conditions:[disease]});await h.route('#section=conditions&entry=Diseased');assert.match(h.reader.textContent,/Healing × 1\/2/);
+  const config=JSON.parse(JSON.stringify(h.context.RulesConfig.values));config.conditions.healing[0].divisor=4;
+  const changed=boot({conditions:[disease]},'',{configuration:config});await changed.route('#section=conditions&entry=Diseased');assert.match(changed.reader.textContent,/Healing × 1\/4/);
+  const slow={...entry('Slow X','Armor properties'),ruleMechanics:{kind:'equipment',property:'slow'}};config.equipment.armor.slowFeetPerPoint=9;
+  const armor=boot({rules:[slow]},'',{configuration:config});await armor.route('#section=rules&entry=Slow+X');assert.match(armor.reader.textContent,/speed by 9 feet/);
 });
 
 test('summon picker reads canonical monsters on demand and navigates cards', async () => {
@@ -682,7 +1255,8 @@ test('magic categories combine with rarity, type and search while legacy rarity 
 });
 
 test('editing a magic category refreshes browsing and search, persists through reload and exports with stable source identity', async () => {
-  const storage=new Map(),original={...entry('Crystal charm','Rare',{id:'crystal',type:'Wondrous item',category:'misc',rarity:'Rare',desc:'A reusable charm.'}),source:'magic-items/rare.yaml'};
+  const reference='Workbook — Rare!A2:D2',storage=new Map(),original={...entry('Crystal charm','Rare',{id:'crystal',type:'Wondrous item',category:'misc',rarity:'Rare',attunement:'No',desc:'A reusable charm.',source_ref:reference,original_5e:'Archived charm.'}),source:'magic-items/rare.yaml',
+    magicSource:{defaults:{rarity:'Rare',attunement:'No'},reference}};
   const h=boot({'magic-items':[JSON.parse(JSON.stringify(original))]},'',{storage});await h.route('#section=magic-items&entry=Crystal+charm&group=Rare');
   let form=h.reader.querySelector('.magic-editor').querySelector('form');
   let category=form.querySelectorAll('label').find(label=>label.querySelector('span')?.textContent==='Category').querySelector('select');
@@ -692,8 +1266,13 @@ test('editing a magic category refreshes browsing and search, persists through r
   const reloaded=boot({'magic-items':[JSON.parse(JSON.stringify(original))]},'#section=magic-items&category=wearables',{storage});await settle();assert.deepEqual(names(reloaded),['Crystal charm']);
   await h.route('#section=magic-items&entry=Crystal+charm&group=Rare');form=h.reader.querySelector('.magic-editor').querySelector('form');
   form.querySelectorAll('button').find(button=>button.textContent==='Export source file').click();
-  const exported=JSON.parse(await h.downloads[0].blob.text());
-  assert.equal(exported.entries[0].category,'wearables');assert.equal(exported.entries[0].id,'crystal');assert.equal(exported.entries[0].group,'Rare');
+  const exported=h.context.MonsterEditor.parseYaml(await h.downloads[0].blob.text());
+  assert.equal(exported.entries[0].category,'wearables');assert.equal(exported.entries[0].id,undefined);assert.equal(exported.entries[0].group,undefined);
+  assert.equal(exported.rarity,'Rare');assert.equal(exported.entries[0].reference,reference);assert.equal(exported.entries[0].original_5e,undefined);
+  await h.route('#section=magic-items&category=wearables');
+  h.reader.querySelectorAll('button').find(button=>button.textContent==='Export item edits').click();
+  assert.equal(h.downloads[1].name,'ODnD-magic-item-edits.json');
+  const backup=JSON.parse(await h.downloads[1].blob.text());assert.equal(backup.kind,'vara.magic-items');assert.equal(backup.entries[0].entry.details.id,'crystal');
 });
 
 test('magic item entry navigation never crosses its category even within the same rarity collection', async () => {
@@ -718,23 +1297,147 @@ const geomancyFixture = () => [
   entry('Stone mail', '2nd level', {level:'2',description:'Original mail.',
     review_status:'merge',review:'Merge into Geomancy.',review_decision:'Use the existing defensive option.',
     review_related_spells:[{name:'Geomancy',group:'Arcane spells',notes:'Compare Stonemail.'}]}),
-  entry('Magma pebble', 'Cantrips', {level:'0',description:'Original magma.',
-    review_status:'rejected',review:'No to this one.',review_decision:'Rejected by the author.'}),
+  entry('Bloomguard', '5th level', {level:'5',description:'Original bloom rules.',
+    review_status:'needs-design',review:'Needs a defensive direction.',
+    review_author_response:'Have the vines protect an ally, but the rest of this response is unfinished.',
+    review_decision:'The latest author response is incomplete; the design still needs a decision.'}),
+  entry("Earth's Guidance", 'Cantrips', {level:'0',review_status:'source-missing',draft_note:'Original description missing from the supplied PDF.'}),
   entry('Unfinished prism', '8th level', {level:'8',description:'Original prism.',review_status:'unreviewed'})
 ];
 
-test('Geomancy rewritten drafts lead while all source identities and status counts remain accessible', async () => {
+const abilityProposalFixture = () => entry('Fey step', 'Elf ability proposals', {
+  kind:'ability-proposal', category:'Trait', source_creatures:['Moon elf','Wood elf'],
+  description:'Teleport to a space you can see. Keep <img src=x onerror=alert(1)> literal.\n\nThe full second source paragraph remains visible.',
+  proposed_destination:'Future Ranger feature or a magic item.',
+  review_status:'needs-design', review_decision:'Consider a limited travel option; keep <proposal> unresolved.',
+  review_author_response:'V. says: retain <strong>this wording</strong>.',
+  findings:'The current travel spell covers distance, but no class grant is proposed.',
+  current_rules:[{section:'spells',name:'Travel step',group:'Mystic spells',notes:'Compare its range.'},
+    {section:'classes',name:'Ranger',group:'Base class',feature:'Trailcraft',notes:'An existing exploration feature.'}],
+  review_questions:['Which limit should <script>remain</script>?']
+});
+
+test('ability proposals show the full source and editorial fields openly without spell conversion controls', async () => {
+  const proposal=abilityProposalFixture(),before=JSON.stringify(proposal);
+  const h=boot({'geomancy-review':[proposal]});
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Fey+step&group=Elf+ability+proposals']){
+    await h.route(route);
+    const wrap=h.reader.querySelector('.geomancy-review-entry');
+    const description=wrap.querySelector('.geomancy-ability-description');
+    assert(description,'The full ability source must be visible in the review body');
+    assert.equal(description.localName,'section','The ability source must not be hidden in its own disclosure');
+    assert.equal(description.querySelectorAll('p').map(node=>node.textContent).join('\n\n'),proposal.details.description);
+    assert.equal(wrap.querySelector('.geomancy-destination').querySelector('p').textContent,proposal.details.proposed_destination);
+    assert.equal(wrap.querySelector('.geomancy-author-response').querySelector('p').textContent,proposal.details.review_author_response);
+    assert.equal(wrap.querySelector('.geomancy-proposal').querySelector('p').textContent,proposal.details.review_decision);
+    assert.equal(wrap.querySelector('.geomancy-findings').querySelector('p').textContent,proposal.details.findings);
+    assert.match(wrap.querySelector('.geomancy-questions').textContent,/<script>remain<\/script>/);
+    assert.equal(wrap.querySelectorAll('img,script,strong').length,0,'Authored source and review text must remain literal');
+    assert.equal(wrap.querySelectorAll('.geomancy-source,.geomancy-conversion').length,0);
+    assert.doesNotMatch(wrap.textContent,/Original source spell|Proposed spell conversion|Level undefined|Level \?/);
+    const comparison=h.reader.querySelector('.geomancy-comparison-entry');
+    if(comparison){
+      assert.match(comparison.querySelector('.result-meta').textContent,/Trait.*Future Ranger feature or a magic item/);
+      assert.equal(comparison.querySelector('.comparison-open').textContent,'Open proposal page');
+    }
+  }
+  assert.equal(JSON.stringify(proposal),before,'Reading a proposal must not modify its source data');
+});
+
+test('ability proposals retain original title frequency when the proposal name is shortened', async () => {
+  const proposal=abilityProposalFixture();
+  proposal.name='Charmwright’s Chime';
+  proposal.details.source_ability='Charmwright’s Chime (3/day) <source>';
+  proposal.details.description='The chime recovers at dawn.';
+  const h=boot({'geomancy-review':[proposal]});
+  for(const route of ['#section=geomancy-review','#'+new URLSearchParams({section:'geomancy-review',entry:proposal.name,group:proposal.group})]){
+    await h.route(route);
+    const wrap=h.reader.querySelector('.geomancy-review-entry'),source=wrap.querySelector('.geomancy-source-ability');
+    assert(source,'The original source ability title must remain visible beside its description');
+    assert.equal(source.textContent,'Source ability: Charmwright’s Chime (3/day) <source>');
+    assert.notEqual(source.localName,'details');
+    assert(wrap.children.indexOf(source)<wrap.children.indexOf(wrap.querySelector('.geomancy-ability-description')));
+    assert.equal(wrap.querySelectorAll('source').length,0,'Source titles must remain literal text');
+  }
+});
+
+test('ability proposals link source creatures and current rules to their own catalog sections', async () => {
+  const proposal=abilityProposalFixture();
+  const h=boot({'geomancy-review':[proposal],monsters:[entry('Moon elf','Elves',{meta:'Medium humanoid',cr:1,hp:20}),entry('Wood elf','Elves',{meta:'Medium humanoid',cr:1,hp:18})],
+    spells:[entry('Travel step','Mystic spells',{lvl:2,description:'Current travel rule.'})],
+    classes:[entry('Ranger','Base class',{description:'Current Ranger rules.'})]});
+  await h.route('#section=geomancy-review');
+  assert(h.reader.querySelector('.geomancy-source-creatures'),'A proposal must offer source-creature links');
+  const creatures=h.reader.querySelector('.geomancy-source-creatures').querySelectorAll('a');
+  assert.deepEqual(creatures.map(node=>node.textContent),['Moon elf','Wood elf']);
+  const rules=h.reader.querySelector('.geomancy-current-rules').querySelectorAll('a');
+  assert.deepEqual(rules.map(node=>node.textContent),['Travel step','Ranger · Trailcraft']);
+  assert.match(h.reader.querySelector('.geomancy-current-rules').textContent,/Compare its range.*An existing exploration feature/);
+  for(const [node,section,name,group] of [[creatures[0],'monsters','Moon elf',null],[rules[0],'spells','Travel step','Mystic spells'],[rules[1],'classes','Ranger','Base class']]){
+    const route=new URLSearchParams(node.href.slice(1));
+    assert.equal(route.get('section'),section);assert.equal(route.get('entry'),name);assert.equal(route.get('group'),group);
+    await h.route(node.href);
+    assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+    assert.match(h.reader.querySelector('h1').textContent,new RegExp(name));
+  }
+});
+
+test('review kind filters separate ability proposals and clear spell-only filters before showing them', async () => {
+  const proposal=abilityProposalFixture(),rejected=entry('Claw swipe','Elf ability proposals',{
+    kind:'ability-proposal',category:'Action',source_creatures:['Wood elf'],description:'Original claw rules.',
+    proposed_destination:'No future reuse.',findings:'Rejected by the author.',review_status:'rejected',review_decision:'Do not reuse this ability.'});
+  const h=boot({'geomancy-review':[...geomancyFixture(),proposal,rejected]});
+  await h.route('#section=geomancy-review&proposed=Mystic&level=0');
+  assert(h.document.getElementById('review-kind'),'Mixed reviews need a kind filter');
+  assert.deepEqual(h.document.getElementById('review-kind').children.map(option=>[option.value,option.textContent]),
+    [['all','All reviews'],['spells','Spell & hex reviews'],['abilities','Ability proposals']]);
+  await h.change('review-kind','abilities');
+  assert.deepEqual(names(h),['Claw swipe','Fey step']);
+  let route=new URLSearchParams(h.hash.slice(1));
+  assert.equal(route.get('kind'),'abilities');assert.equal(route.get('level'),null);assert.equal(route.get('proposed'),null);
+  assert.equal(h.document.getElementById('spell-level'),null);
+  assert.equal(h.document.getElementById('review-magic-class'),null);
+  assert(!h.document.getElementById('entry-sort').children.some(option=>option.value.startsWith('level-')));
+  await h.change('review-status','rejected');assert.deepEqual(names(h),['Claw swipe']);
+  await h.route('#section=geomancy-review&kind=abilities&level=0&proposed=Mystic&view=pages');
+  assert.deepEqual(names(h),['Claw swipe','Fey step'],'A direct ability route also ignores spell-only filters');
+  assert.match(h.reader.querySelectorAll('.result').find(node=>node.querySelector('.result-name').textContent==='Fey step').querySelector('.result-meta').textContent,
+    /Trait.*Future Ranger feature or a magic item/);
+  await h.change('review-kind','spells');
+  assert.equal(names(h).length,6);assert(!names(h).includes('Fey step'));
+  assert(h.document.getElementById('spell-level'));assert(h.document.getElementById('review-magic-class'));
+  await h.change('review-kind','all');assert.equal(names(h).length,8);
+});
+
+test('the monster manual links to the ability proposal queue and retains the detailed elf reference', async () => {
+  const h=boot({monsters:[entry('Moon elf','Elves',{meta:'Medium humanoid',cr:1,hp:20})],
+    'geomancy-review':[...geomancyFixture(),abilityProposalFixture()]});
+  await h.route('#section=monsters');
+  const queue=h.link('Elf ability proposals');
+  assert(queue,'The manual must offer the editorial proposal queue');
+  assert(h.reader.querySelectorAll('a').some(node=>node.href==='elven-ability-reference.html'));
+  await h.route(queue.href);
+  assert.equal(h.document.getElementById('review-kind').value,'abilities');
+  assert.deepEqual(names(h),['Fey step']);
+});
+
+test('Geomancy opens with all pending reviews while drafts remain outside the active spell lists', async () => {
   const h=boot({'geomancy-review':geomancyFixture(),spells:[entry('Geomancy','Arcane spells',{lvl:'2',effect:'Current rules.'})]});
   await h.route('#section=geomancy-review');
-  assert.equal(h.document.getElementById('review-status').value,'draft');
+  assert.equal(h.document.getElementById('review-status').value,'all');
   assert(h.document.getElementById('entry-sort').children.some(option=>option.textContent==='Source level: low to high'));
-  assert.deepEqual(names(h),['Geomorpher compass','Stone light']);
+  assert.deepEqual(names(h),["Earth's Guidance",'Geomorpher compass','Stone light','Stone mail','Bloomguard','Unfinished prism']);
   const progress=h.reader.querySelector('.geomancy-review-statuses');
-  assert.match(progress.textContent,/All source spells \(5\)/);
+  assert.match(progress.textContent,/All pending reviews \(6\)/);
   assert.match(progress.textContent,/Rewritten drafts \(2\)/);
-  const all=progress.querySelectorAll('a').find(link=>link.textContent==='All source spells (5)');
+  assert.deepEqual(h.document.getElementById('review-status').children.map(option=>option.value),['all','draft','needs-design','merge','unreviewed','source-missing']);
+  assert.doesNotMatch(progress.textContent,/Rejected/);
+  const all=progress.querySelectorAll('a').find(link=>link.textContent==='All pending reviews (6)');
+  assert.equal(all.getAttribute('aria-current'),'true');
+  await h.change('review-status','draft');
+  assert.deepEqual(names(h),['Geomorpher compass','Stone light']);
   await h.route(all.href);
-  assert.equal(names(h).length,5);
+  assert.equal(names(h).length,6);
   await h.change('review-status','merge');
   assert.deepEqual(names(h),['Stone mail']);
   const related=h.reader.querySelector('.geomancy-related-spells').querySelector('a');
@@ -743,11 +1446,15 @@ test('Geomancy rewritten drafts lead while all source identities and status coun
   await h.route('#section=spells');
   assert.deepEqual(names(h),['Geomancy']);
   assert.equal(h.reader.querySelectorAll('.geomancy-conversion').length,0);
+  assert.deepEqual(h.document.getElementById('group').children.map(option=>option.value),['','Arcane','Oath','Occult','Mystic']);
+  await h.route('#q=compass&scope=spells');
+  assert.deepEqual(names(h),[]);
 });
 
 test('Geomancy proposed class, source level, text and display filters combine and persist in the route', async () => {
   const h=boot({'geomancy-review':geomancyFixture()});
   await h.route('#section=geomancy-review');
+  assert.deepEqual(h.document.getElementById('review-magic-class').children.map(option=>option.value),['','Arcane','Oath','Occult','Mystic']);
   await h.change('review-magic-class','Mystic');
   assert.deepEqual(names(h),['Geomorpher compass']);
   await h.change('spell-level','0');
@@ -755,14 +1462,152 @@ test('Geomancy proposed class, source level, text and display filters combine an
   const search=h.document.getElementById('section-search');search.value='Compass';search.dispatch('input');await settle();
   assert.deepEqual(names(h),['Geomorpher compass']);
   const route=new URLSearchParams(h.hash.slice(1));
-  assert.equal(route.get('review'),'draft');assert.equal(route.get('proposed'),'Mystic');
+  assert.equal(route.get('review'),'all');assert.equal(route.get('proposed'),'Mystic');
   assert.equal(route.get('level'),'0');assert.equal(route.get('view'),'pages');
   assert.equal(route.get('filter'),'Compass');
   assert.match(h.reader.textContent,/Compass · Mystic · Level 1/);
-  await h.change('review-status','rejected');
+  await h.change('review-status','needs-design');
   assert.equal(new URLSearchParams(h.hash.slice(1)).get('proposed'),null);
   await h.route('#section=geomancy-review&review=all&filter=Gemlight');
   assert.deepEqual(names(h),['Stone light']);
+  await h.route('#section=geomancy-review&review=merge');
+  await h.change('review-magic-class','Mystic');
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('review'),'all');
+  assert.deepEqual(names(h),['Geomorpher compass']);
+});
+
+test('Geomancy stale status routes show the pending queue and older rejected routes remain supported when present', async () => {
+  const h=boot({'geomancy-review':geomancyFixture()});
+  await h.route('#section=geomancy-review&review=rejected');
+  assert.equal(h.document.getElementById('review-status').value,'all');
+  assert.equal(names(h).length,6);
+  assert(!h.document.getElementById('review-status').children.some(option=>option.value==='rejected'));
+  const legacy=boot({'geomancy-review':[entry('Magma pebble','Cantrips',{level:'0',review_status:'rejected',review:'No to this one.'})]});
+  await legacy.route('#section=geomancy-review&review=rejected');
+  assert.equal(legacy.document.getElementById('review-status').value,'rejected');
+  assert.deepEqual(names(legacy),['Magma pebble']);
+});
+
+test('Geomancy latest incomplete author follow-up is separate from the original review and keeps markup literal', async () => {
+  const records=geomancyFixture(),bloom=records.find(record=>record.name==='Bloomguard');
+  bloom.details.review_author_response+=' Keep <img src=x onerror=alert(1)> and <strong>literal</strong>.\n\nDo not complete <placeholder>.';
+  const before=JSON.stringify(records),h=boot({'geomancy-review':records});
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
+    await h.route(route);
+    const response=h.reader.querySelector('.geomancy-author-response');
+    assert(response);assert.equal(response.localName,'aside');
+    assert.equal(response.querySelector('h3').textContent,"V.'s latest follow-up");
+    assert.match(response.textContent,/the rest of this response is unfinished/);
+    assert.match(response.textContent,/<img src=x onerror=alert\(1\)>/);
+    assert.match(response.textContent,/<strong>literal<\/strong>/);
+    assert.equal(response.querySelectorAll('p').length,2);
+    assert.equal(response.querySelectorAll('img,script,strong,placeholder').length,0);
+    const wrap=response.parentNode,original=wrap.querySelector('.geomancy-author-review');
+    assert(!original.open);assert.equal(original.querySelector('p').textContent,bloom.details.review);
+    assert(wrap.children.indexOf(response)<wrap.children.indexOf(original));
+    assert.match(wrap.querySelector('.geomancy-decision').textContent,/still needs a decision/);
+    assert.doesNotMatch(wrap.querySelector('.geomancy-source').textContent,/Needs a defensive direction|Do not complete/);
+  }
+  assert.equal(JSON.stringify(records),before,'Rendering must not alter the review record');
+});
+
+test('Geomancy latest review coexists with supplied spell wording in page and list views', async () => {
+  const records=geomancyFixture(),bloom=records.find(record=>record.name==='Bloomguard');
+  Object.assign(bloom.details,{
+    review_status:'draft',review_decision:'A complete new draft remains pending author evaluation.',
+    review_author_verdict:'Reevaluate the supplied wording. Keep <img src=x onerror=alert(1)> literal.',
+    review_author_response:'As an action, direct the plant growth.\n\nRetain <strong>the supplied specification</strong>.',
+    review_conversion:{name:'Bloomguard',magic_class:'Mystic',level:'4',casting:'1 action',components:'A staff',range:'Touch',duration:'8 hours',effect:'Proposed complete plant-growth rules.'}
+  });
+  const before=JSON.stringify(records),h=boot({'geomancy-review':records});
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
+    await h.route(route);
+    const wrap=h.reader.querySelectorAll('.geomancy-review-entry').find(node=>node.querySelector('.geomancy-author-verdict'));
+    const verdict=wrap.querySelector('.geomancy-author-verdict'),wording=wrap.querySelector('.geomancy-author-response');
+    assert.equal(verdict.querySelector('h3').textContent,"V.'s latest review");
+    assert.equal(wording.querySelector('h3').textContent,"V.'s supplied wording");
+    assert.equal(verdict.querySelector('p').textContent,bloom.details.review_author_verdict);
+    assert.equal(wording.querySelectorAll('p').length,2);
+    assert.match(wording.textContent,/<strong>the supplied specification<\/strong>/);
+    assert(wrap.children.indexOf(verdict)<wrap.children.indexOf(wording));
+    assert(wrap.children.indexOf(wording)<wrap.children.indexOf(wrap.querySelector('.geomancy-conversion')));
+    assert.equal(wrap.querySelector('.geomancy-author-review').querySelector('p').textContent,bloom.details.review);
+    assert.doesNotMatch(wrap.querySelector('.geomancy-source').textContent,/Reevaluate the supplied|direct the plant growth/);
+    assert.equal(wrap.querySelectorAll('img,script,strong').length,0);
+    assert.match(wrap.querySelector('.geomancy-conversion').textContent,/Proposed complete plant-growth rules/);
+  }
+  assert.equal(JSON.stringify(records),before,'Rendering must preserve all three author text layers');
+});
+
+test('Geomancy conversion verdicts stay separate and approval text cannot grant a current spell', async () => {
+  const source=geomancyFixture()[0];
+  source.details.review_author_verdict='Keep this in review for a later decision.';
+  source.details.review_conversion_verdict='Approved <script>literal verdict</script>.';
+  source.details.review_author_response='Use the supplied bounded compass wording.';
+  const h=boot({'geomancy-review':[source],spells:[entry('Current rule','Mystic spells',{lvl:'1',effect:'Current rules.'})]});
+  await h.route('#section=geomancy-review&entry=Geomorpher+compass&group=Cantrips');
+  const verdict=h.reader.querySelector('.geomancy-conversion-verdict');
+  assert.equal(verdict.querySelector('h3').textContent,"V.'s conversion review");
+  assert.equal(verdict.querySelector('p').textContent,source.details.review_conversion_verdict);
+  assert.equal(verdict.querySelectorAll('script').length,0);
+  assert.equal(h.reader.querySelector('.geomancy-author-verdict').querySelector('p').textContent,source.details.review_author_verdict);
+  assert.doesNotMatch(h.reader.querySelector('.geomancy-conversion').textContent,/Approved|literal verdict/);
+  assert.doesNotMatch(h.reader.querySelector('.geomancy-source').textContent,/Approved|bounded compass wording/);
+  assert.equal(source.details.review_status,'draft');
+  await h.route('#section=spells');
+  assert.deepEqual(names(h),['Current rule']);
+  assert.equal(h.reader.querySelectorAll('.geomancy-conversion,.geomancy-conversion-verdict').length,0);
+});
+
+test('review references expose all source blocks and material rows in page and list views as literal text', async () => {
+  const reference={title:'Original construct and infusion reference',source_ref:'Original author draft, pages 10-12',
+    blocks:[{title:'Original spell',text:'Complete original casting and duration.\n\nKeep <img src=x onerror=alert(1)> literal.'},
+      {title:'Original creature statistics',text:'Armor, health, traits and every original action.'}],
+    tables:[{title:'Original material properties',columns:['Material','Effect'],
+      rows:[['Quartz','Store <script>literal energy</script>.'],['Clay','Reshape the body.'],['Iron','']]}]};
+  const source=entry('Construct project','5th level',{level:'5',description:'Original source body.',review_status:'needs-design',
+    review_author_verdict:'Leave this project pending.',review_reference:reference,review_questions:['Which material rules should survive?']});
+  const before=JSON.stringify(source),h=boot({'geomancy-review':[source],spells:[entry('Current spell','Mystic spells',{lvl:'1'})]});
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Construct+project&group=5th+level']){
+    await h.route(route);
+    const section=h.reader.querySelector('.geomancy-reference');
+    assert(section);assert.equal(section.localName,'section','The reference must be expanded rather than hidden in a disclosure');
+    assert.equal(section.querySelector('h2').textContent,reference.title);
+    assert.equal(section.querySelector('.geomancy-reference-source').textContent,reference.source_ref);
+    const blocks=section.querySelectorAll('.geomancy-reference-block');
+    assert.deepEqual(blocks.map(block=>block.querySelector('h3').textContent),reference.blocks.map(block=>block.title));
+    assert.deepEqual(blocks.map(block=>block.querySelectorAll('p').map(p=>p.textContent).join('\n\n')),reference.blocks.map(block=>block.text));
+    const table=section.querySelector('table');
+    assert.equal(table.querySelector('caption').textContent,reference.tables[0].title);
+    assert.deepEqual(table.querySelectorAll('th').map(cell=>cell.textContent),reference.tables[0].columns);
+    assert(table.querySelectorAll('th').every(cell=>cell.getAttribute('scope')==='col'));
+    assert.deepEqual(table.querySelector('tbody').querySelectorAll('tr').map(row=>row.querySelectorAll('td').map(cell=>cell.textContent)),reference.tables[0].rows);
+    assert.equal(section.querySelector('.geomancy-reference-scroll').getAttribute('tabindex'),'0');
+    assert.equal(section.querySelectorAll('img,script').length,0);
+    const wrap=section.parentNode;
+    assert(wrap.children.indexOf(section)<wrap.children.indexOf(wrap.querySelector('.geomancy-questions')));
+    assert(wrap.children.indexOf(section)<wrap.children.indexOf(wrap.querySelector('.geomancy-source')));
+    assert.doesNotMatch(wrap.querySelector('.geomancy-source').textContent,/Complete original casting|Store|material properties/);
+    assert.equal(wrap.querySelectorAll('.geomancy-conversion').length,0);
+  }
+  assert.equal(JSON.stringify(source),before,'Reference rendering must preserve source material and manual review status');
+  await h.route('#section=spells');
+  assert.deepEqual(names(h),['Current spell']);
+  assert.equal(h.reader.querySelectorAll('.geomancy-reference').length,0);
+});
+
+test('review references support either narrative blocks or material tables without fixed creature assumptions', async () => {
+  for(const content of [{blocks:[{title:'Notes',text:'A complete source note.'}]},
+    {tables:[{title:'Properties',columns:['Property'],rows:[['A complete source property.']]}]}]){
+    const source=entry('Unrelated review project','1st level',{level:'1',description:'Original source.',review_status:'needs-design',
+      review_reference:{title:'Source reference',source_ref:'Another source',...content}});
+    const h=boot({'geomancy-review':[source]});
+    await h.route('#section=geomancy-review');
+    const section=h.reader.querySelector('.geomancy-reference');
+    assert(section);assert.match(section.textContent,/A complete source/);
+    assert.equal(section.querySelectorAll('.geomancy-reference-block').length,content.blocks?.length||0);
+    assert.equal(section.querySelectorAll('table').length,content.tables?.length||0);
+  }
 });
 
 test('Geomancy page and list share the proposed rules, collapsed source and literal author comments', async () => {
@@ -774,11 +1619,11 @@ test('Geomancy page and list share the proposed rules, collapsed source and lite
   let draft=h.reader.querySelector('.geomancy-conversion');
   assert.equal(draft.querySelector('.geomancy-conversion-name').textContent,'Compass');
   assert.match(draft.textContent,/Mystic · Level 1/);
-  let original=h.reader.querySelector('.geomancy-source');
+  let original=draft.parentNode.querySelector('.geomancy-source');
   assert(!original.open);assert.match(original.textContent,/Original unrestricted compass/);
-  let review=h.reader.querySelector('.geomancy-author-review');
+  let review=draft.parentNode.querySelector('.geomancy-author-review');
   assert(!review.open);assert.equal(review.querySelector('p').textContent,source.details.review);
-  assert.equal(h.reader.querySelectorAll('img,script,strong').length,1,'Only the existing notice strong should be present');
+  assert.equal(draft.parentNode.querySelectorAll('img,script,strong').length,0,'Author comments and questions must stay literal text');
   assert.match(h.reader.querySelector('.geomancy-questions').textContent,/<script>literal<\/script>/);
   await h.route('#section=geomancy-review&entry=Geomorpher+compass&group=Cantrips');
   draft=h.reader.querySelector('.geomancy-conversion');
@@ -802,4 +1647,262 @@ test('Geomancy missing source text is visible without opening its preserved sour
   const source=h.reader.querySelector('.geomancy-source');
   assert(!source.open);assert.match(source.textContent,/Original description missing/);
   assert.equal(h.reader.querySelectorAll('.geomancy-author-review').length,0);
+});
+
+function golemBuilderFixture() {
+  const catalog=require('./helpers/catalog.cjs')();
+  const reviews=JSON.parse(JSON.stringify(catalog.find(section=>section.key==='geomancy-review').entries
+    .filter(record=>record.details.kind!=='ability-proposal'&&!record.details.review_kind)));
+  assert.deepEqual(reviews.map(record=>record.name).sort(),['Bloomguard','Geochemical Golem']);
+  const golem=reviews.find(record=>record.name==='Geochemical Golem');
+  const descriptor=golem.details.review_builder;
+  assert.equal(descriptor?.kind,'monster-infusions','The published review must resolve the real builder');
+  const embedded=descriptor.entry;
+  const profile=catalog.find(section=>section.key==='monsters').entries.find(record=>
+    record.source===embedded.source&&record.group===embedded.group&&record.name===embedded.name);
+  assert(profile,'The embedded profile must still identify an actual compendium monster');
+  const {sourceRecord:exportSeed,...readerProfile}=profile;
+  assert.deepEqual(embedded,readerProfile,'The review reuses every field of the final reader profile; typed export data stays separate');
+  const normalSpells=catalog.find(section=>section.key==='spells').entries;
+  for(const record of reviews)assert(!normalSpells.some(spell=>spell.name===record.name),'Pending sources remain review-only');
+  // Keep the legacy summon link and a monster-section manifest available. The
+  // embedded builder must not depend on fetching that section or add a second UI.
+  golem.details.summons=[{monster:profile.name}];
+  return {golem,profile,data:{'geomancy-review':reviews,monsters:[profile]}};
+}
+
+function golemInfusionControl(builder,name) {
+  const input=builder.querySelectorAll('.monster-infusion-choice').find(node=>
+    node.getAttribute('aria-label')==='Add '+name+' infusion');
+  assert(input,'Missing material control: '+name);
+  return input;
+}
+
+function assertGolemSelection(builder,profile,selected) {
+  const options=profile.details.material_options;
+  const chosen=options.filter(option=>selected.has(option.name));
+  const cost=Math.max(1000,chosen.reduce((sum,option)=>sum+Number(option.cost_gp),0))
+    +(chosen.length>=3?400:0)+(chosen.length>=4?2000:0);
+  assert.equal(builder.querySelector('.monster-infusion-cost').textContent,
+    'Creation materials: '+cost.toLocaleString('en-US')+' gp');
+  const summary=builder.querySelector('.monster-infusion-configuration');
+  const active=summary.querySelector('.monster-infusion-active');
+  const names=active?active.querySelectorAll('li').map(row=>row.firstElementChild.textContent.replace(/:\s*$/,'')):[];
+  assert.deepEqual(names,chosen.map(option=>option.name));
+  for(const option of chosen)assert(active.textContent.includes(option.effect),option.name+' must show its actual selected effect');
+  for(const option of options){
+    const input=golemInfusionControl(builder,option.name);
+    assert.equal(Boolean(input.checked),selected.has(option.name),option.name);
+    assert.equal(Boolean(input.disabled),chosen.length>=4&&!selected.has(option.name),option.name);
+  }
+}
+
+function exerciseGolemBuilder(h,fixture) {
+  const builder=h.reader.querySelector('.geomancy-review-builder');
+  assert(builder,'The live builder must be available in the reader');
+  const outer=builder.closest('.comparison-entry');
+  if(outer){outer.querySelector('.comparison-heading').click();assert.equal(outer.open,true);}
+  assert.equal(builder.querySelector('.monster-infusion-picker').open,true,'Materials are directly accessible in review');
+  assert.deepEqual(builder.querySelectorAll('.monster-infusion-choice').map(node=>node.getAttribute('aria-label')).sort(),
+    fixture.profile.details.material_options.map(option=>'Add '+option.name+' infusion').sort());
+  const review=builder.closest('.geomancy-review-entry'),order=review.querySelectorAll('*');
+  for(const selector of ['.geomancy-author-verdict','.geomancy-questions','.geomancy-builder-reference']){
+    const background=review.querySelector(selector);
+    if(background)assert(order.indexOf(builder)<order.indexOf(background),'The builder precedes '+selector);
+  }
+  const reference=review.querySelector('.geomancy-builder-reference');
+  assert.equal(reference.localName,'details');
+  assert.equal(Boolean(reference.open),false,'The full original tables are secondary, collapsed background');
+  assert(reference.querySelector('.geomancy-reference'));
+  assert.equal(h.reader.querySelector('.summon-picker'),null);
+  assert.equal(h.reader.querySelector('.summon-card'),null);
+  const baseLead=builder.querySelector('.monster-stat-lead').textContent;
+  const baseDefenses=builder.querySelector('.monster-stat-secondary').textContent;
+  const baseActions=builder.querySelector('.monster-stat-actions').textContent;
+  assert(baseDefenses.includes(fixture.profile.details.damage_resistances));
+  const selected=new Set();
+  const choose=name=>{
+    const input=golemInfusionControl(builder,name);
+    assert.equal(Boolean(input.disabled),false,name+' must be selectable');
+    input.click();
+    if(selected.has(name))selected.delete(name);else selected.add(name);
+    assertGolemSelection(builder,fixture.profile,selected);
+  };
+  assertGolemSelection(builder,fixture.profile,selected);
+  choose('Lanthara Crystal');
+  const baseAC=Number(String(fixture.profile.details.ac).match(/^\s*(\d+)/)[1]);
+  assert.match(builder.querySelector('.monster-infusion-changes').textContent,
+    new RegExp('Configured Armor Class '+(baseAC+2)));
+  choose('Holmara Rock');
+  assert.match(builder.querySelector('.monster-infusion-changes').textContent,/melee attack rolls, Block DCs and damage \+2/);
+  choose('Gadolix Shard');
+  choose('Dyspraxium Salt');
+  const extra=golemInfusionControl(builder,'Euralite Gem');
+  assert.equal(extra.disabled,true);
+  extra.click();
+  assert.equal(extra.checked,false,'A fifth material cannot be selected');
+  assertGolemSelection(builder,fixture.profile,selected);
+  // Existing behavior previews bonuses and the selected source rules while the
+  // displayed base profile and its resistances remain an immutable reference.
+  assert.equal(builder.querySelector('.monster-stat-lead').textContent,baseLead);
+  assert.equal(builder.querySelector('.monster-stat-secondary').textContent,baseDefenses);
+  assert.equal(builder.querySelector('.monster-stat-actions').textContent,baseActions);
+  choose('Lanthara Crystal');
+  assert.match(builder.querySelector('.monster-infusion-changes').textContent,/Armor Class unchanged/);
+  choose('Euralite Gem');
+  for(const name of Array.from(selected))choose(name);
+  assert.match(builder.querySelector('.monster-infusion-summary-title').textContent,/no infusions selected/);
+  assert.equal(builder.querySelector('.monster-infusion-active'),null);
+  assert.equal(h.calls.includes('monsters'),false,'The embedded builder never fetches the full monster catalog');
+}
+
+for(const layout of ['index','single-entry']){
+  test('the Golem review '+layout+' runs the existing infusion builder through real material clicks',async()=>{
+    const fixture=golemBuilderFixture(),before=JSON.stringify(fixture.data);
+    const h=boot(fixture.data,'',{load:key=>{assert.notEqual(key,'monsters','No separate monster-section fetch is needed');}});
+    const route=layout==='index'?'#section=geomancy-review':'#'+new URLSearchParams({
+      section:'geomancy-review',entry:fixture.golem.name,group:fixture.golem.group});
+    await h.route(route);
+    assert.equal(Boolean(h.reader.querySelector('.comparison-list')),layout==='index');
+    exerciseGolemBuilder(h,fixture);
+    assert.equal(JSON.stringify(fixture.data),before,'Selections must never mutate review or monster source data');
+  });
+}
+
+test('independent review builders do not share selections even when they share one source profile',async()=>{
+  const fixture=golemBuilderFixture(),second=JSON.parse(JSON.stringify(fixture.golem));
+  second.name='Second golem preview';
+  second.details.review_builder.entry=fixture.golem.details.review_builder.entry;
+  fixture.data['geomancy-review'].push(second);
+  const before=JSON.stringify(fixture.data);
+  const h=boot(fixture.data,'',{load:key=>{assert.notEqual(key,'monsters');}});
+  await h.route('#section=geomancy-review');
+  const builders=h.reader.querySelectorAll('.geomancy-review-builder');
+  assert.equal(builders.length,fixture.data['geomancy-review'].filter(record=>record.details.review_builder).length);
+  const firstSelection=new Set(['Lanthara Crystal']),secondSelection=new Set(['Holmara Rock']);
+  golemInfusionControl(builders[0],'Lanthara Crystal').click();
+  assertGolemSelection(builders[0],fixture.profile,firstSelection);
+  assertGolemSelection(builders[1],fixture.profile,new Set());
+  golemInfusionControl(builders[1],'Holmara Rock').click();
+  assertGolemSelection(builders[0],fixture.profile,firstSelection);
+  assertGolemSelection(builders[1],fixture.profile,secondSelection);
+  golemInfusionControl(builders[0],'Lanthara Crystal').click();
+  assertGolemSelection(builders[0],fixture.profile,new Set());
+  assertGolemSelection(builders[1],fixture.profile,secondSelection);
+  assert.equal(h.calls.includes('monsters'),false);
+  assert.equal(JSON.stringify(fixture.data),before);
+});
+
+
+test('current reader tokens and optional authored IDs resolve their own entries',async()=>{
+  const regular={...entry('Local feat','Local group'),entryId:'["feats","Local group","Local feat"]'};
+  const authored={...entry('Authored feat','Local group',{id:'local-feat',description:'Authored feat rules'}),entryId:'["feats","id","local-feat"]'};
+  const h=boot({feats:[regular,authored]});
+  for(const record of [regular,authored]){
+    await h.route('#'+new URLSearchParams({section:'feats',entryId:record.entryId}));
+    assert.match(h.reader.textContent,new RegExp(record.name));assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+    await h.route('#'+new URLSearchParams({section:'feats',entry:record.name,group:record.group}));
+    assert.match(h.reader.textContent,new RegExp(record.name));assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+  }
+  await h.route('#section=feats&entry=Local+feat&entryId=missing');assert.match(h.reader.textContent,/Entry unavailable/);
+});
+
+
+test('duplicate current labels need a group or a unique current token',async()=>{
+  const first={...entry('Shared','One',{description:'First collection rules'}),entryId:'["feats","One","Shared"]'},second={...entry('Shared','Two',{description:'Second collection rules'}),entryId:'["feats","Two","Shared"]'};
+  const h=boot({feats:[first,second]});await h.route('#section=feats&entry=Shared');assert.match(h.reader.textContent,/Entry unavailable/);
+  await h.route('#section=feats&entry=Shared&group=One');assert.match(h.reader.textContent,/First collection rules/);assert.doesNotMatch(h.reader.textContent,/Second collection rules/);
+  await h.route('#section=feats&entry=Shared&group=Two');assert.match(h.reader.textContent,/Second collection rules/);assert.doesNotMatch(h.reader.textContent,/First collection rules/);
+  await h.route('#'+new URLSearchParams({section:'feats',entryId:second.entryId}));assert.match(h.reader.textContent,/Second collection rules/);assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
+});
+
+test('renamed related entries link in both directions using the resolved section and group', async () => {
+  const source = {...entry('Travel charter', 'Base class'), entryId:'travel-charter'};
+  const target = {...entry('Field guide', 'Guides'), entryId:'field-guide'};
+  source.relatedEntries = [{section:'design-notes', group:target.group, name:target.name, entryId:target.entryId}];
+  target.relatedEntries = [{section:'classes', group:source.group, name:source.name, entryId:source.entryId}];
+  const h = boot({classes:[source], 'design-notes':[entry(target.name, 'Logs'), target]});
+
+  await h.route('#section=classes&entry=Travel+charter&group=Base+class');
+  const guideLink = h.reader.querySelector('.related-link');
+  assert.equal(guideLink?.textContent, 'Field guide');
+  const guideRoute = new URLSearchParams(guideLink.href.slice(1));
+  assert.equal(guideRoute.get('section'), 'design-notes');
+  assert.equal(guideRoute.get('group'), 'Guides');
+  assert.equal(guideRoute.get('entryId'), 'field-guide');
+
+  await h.route(guideLink.href);
+  assert.match(h.reader.textContent, /Field guide rules/);
+  const charterLink = h.reader.querySelector('.related-link');
+  assert.equal(charterLink?.textContent, 'Travel charter');
+  assert.equal(new URLSearchParams(charterLink.href.slice(1)).get('entryId'), 'travel-charter');
+  await h.route(charterLink.href);
+  assert.match(h.reader.textContent, /Travel charter rules/);
+});
+
+test('hex-dependent abilities have visible review stars and links in their original entry', async () => {
+  const source=entry('Hexer','Rogue archetypes',{sections:[{heading:'Hex magic',body:'Learn a major and greater hex.'}]});
+  source.hex_review_links=[{section:'geomancy-review',entry:'Hexer — Hex magic',group:'Hex-dependent abilities',feature:'Hex magic'}];
+  const h=boot({classes:[source]});
+  await h.route('#section=classes&entry=Hexer&group=Rogue+archetypes');
+  const flags=h.reader.querySelector('.hex-review-flags');
+  assert(flags,'The source needs a visible review marker');
+  assert.match(flags.textContent,/★.*Hex review/);
+  assert.match(flags.textContent,/Hex magic/);
+  assert.match(flags.querySelector('a').href,/section=geomancy-review/);
+  assert.match(h.reader.textContent,/Learn a major and greater hex/);
+});
+
+test('hex dependency review shows source context, decisions and complete original ability', async () => {
+  const source=entry('Hexer — Hex magic','Hex-dependent abilities',{
+    description:'At 7th rogue level, learn a major and greater hex.',
+    review_kind:'hex-dependency',review_status:'needs-design',
+    review_origin:{section:'classes',entry:'Hexer',group:'Rogue archetypes',source:'classes/rogue/hexer.yaml',feature:'Hex magic'},
+    review_decision:'Review this dependency without changing its rules.',
+    review_questions:['Keep, rewrite, replace, or delete this ability?']
+  });
+  const h=boot({'geomancy-review':[source]});
+  await h.route('#section=geomancy-review');
+  assert.match(h.reader.querySelector('.hex-review-origin').textContent,/Hex magic/);
+  assert.match(h.reader.querySelector('.hex-review-origin').querySelector('a').href,/section=classes/);
+  const original=h.reader.querySelector('.geomancy-source');
+  assert(original.open,'Abilities should be readable immediately for a decision');
+  assert.match(original.textContent,/Original ability/);
+  assert.match(original.textContent,/At 7th rogue level/);
+  assert.doesNotMatch(h.reader.textContent,/Source Level \?|Source Cantrip/);
+  assert.equal(h.reader.querySelectorAll('.geomancy-author-verdict').length,0);
+});
+
+test('review groups let authors focus hex spell drafts or dependent abilities', async () => {
+  const records=[entry('Blink hex','Hex spell drafts',{lvl:'0',review_status:'draft'}),
+    entry('Hexer — Hex magic','Hex-dependent abilities',{description:'Learn a hex.',review_status:'needs-design'})];
+  const h=boot({'geomancy-review':records});
+  await h.route('#section=geomancy-review');
+  const select=h.document.getElementById('group');
+  assert(select,'Pending reviews need the group filter');
+  await h.change('group','Hex-dependent abilities');
+  assert.match(h.hash,/group=Hex-dependent\+abilities/);
+  assert.equal(h.reader.querySelectorAll('.geomancy-comparison-entry').length,1);
+  assert.match(h.reader.querySelector('.geomancy-comparison-entry').textContent,/Hexer/);
+});
+
+test('elf proposals coexist with hex reviews and offer groups from the selected review kind', async () => {
+  const proposal=abilityProposalFixture();
+  const dependency=entry('Hexer — Hex magic','Hex-dependent abilities',{
+    description:'Learn a major hex.',review_kind:'hex-dependency',review_status:'needs-design',
+    review_origin:{section:'classes',entry:'Hexer',group:'Rogue archetypes',source:'classes/rogue/hexer.yaml',feature:'Hex magic'}
+  });
+  const spell=entry('Blink hex','Hex spell drafts',{lvl:'0',review_status:'needs-design'});
+  const h=boot({'geomancy-review':[proposal,dependency,spell]});
+  await h.route('#section=geomancy-review');
+  assert.equal(names(h).length,3);
+  await h.change('review-kind','abilities');
+  assert.deepEqual(names(h),['Fey step']);
+  assert(!h.document.getElementById('group'),'A single ability group should not offer unrelated hex groups');
+  await h.change('review-kind','spells');
+  assert.deepEqual(names(h).sort(),['Blink hex','Hexer — Hex magic']);
+  assert(!h.document.getElementById('group').children.some(option=>option.value===proposal.group));
+  const hex=h.reader.querySelectorAll('.geomancy-review-entry').find(node=>node.querySelector('.hex-review-origin'));
+  assert.match(hex.textContent,/★ Hex-dependent ability/);
+  assert.match(hex.querySelector('.geomancy-source').textContent,/Original ability.*Learn a major hex/);
 });

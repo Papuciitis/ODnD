@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
 import {characterStats,monsterStats,tokenRadius} from '../tabletop/web/resources.mjs';
 
+test('linked spells resolve their full text through current catalog entry IDs',()=>{
+  const entry={entryId:'["spells","id","current-spell"]',group:'Arcane cantrips',name:'Current spell',details:{effect:'Move a nearby unattended object.'}};
+  const character={id:'current-sheet',spells:[{name:entry.name,entryId:entry.entryId}]};
+  const stats=characterStats(character,{},[{key:'spells',entries:[entry]}]);
+  assert.match(stats.statblock.rules,/Current spell:.*Move a nearby unattended object\./s);
+});
+
 async function fixture(){
   const storage=new MemoryStore(),service=new RoomService(storage);
   const dm=await service.create('0123456789abcdef','Initiative','DM'),key='c'.repeat(64),guest=await service.join(key,'Scout');
