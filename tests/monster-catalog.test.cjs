@@ -43,10 +43,10 @@ test('the built monster manual includes every supplied creature and the editor c
   assert.deepEqual(Array.from(section.entries,sourceIdentity).sort(),authored.map(identity=>JSON.stringify(identity)).sort());
   const editor=bootEditor();
   for(const entry of section.entries)assert.doesNotThrow(()=>editor.validate(entry),entry.name);
-  const converted=readAuthored(`[{"id":record.get("id"),"name":record["name"]} for _,record in authored_monster_records("reference/monsters/collections",${JSON.stringify(convertedSources)})]`);
+  const converted=readAuthored(`[{"group":record["group"],"name":record["name"]} for _,record in authored_monster_records("reference/monsters/collections",${JSON.stringify(convertedSources)})]`);
   assert.equal(converted.length,279);
   for(const record of converted){
-    const entry=section.entries.find(entry=>record.id?entry.details.id===record.id:entry.name===record.name);
+    const entry=section.entries.find(entry=>entry.group===record.group&&(entry.name===record.name||[entry.details.source_naming?.original_name,...(entry.details.source_naming?.previous_names||[])].includes(record.name)));
     assert(entry,record.name+' missing from the manual');
     assert(entry.details.original_5e, entry.name + ' lost its original');
     assert(entry.details.source_ref, entry.name + ' lost its source');
@@ -71,11 +71,11 @@ test('every untouched published family export loads as the exact authored YAML, 
   assert.deepEqual(readPython(compare,JSON.stringify(exports)),[]);
 });
 
-test('a renamed ID-less Adult Steel Dragon imports back into the published catalog without a duplicate', () => {
+test('a renamed Adult Steel Dragon imports by its source reference without a duplicate', () => {
   const compiled=builtCatalog().find(section=>section.key==='monsters');
   const section=plain(compiled),editor=bootEditor();editor.apply(section);
   const dragon=section.entries.find(entry=>entry.name==='Adult Steel Dragon');
-  assert.equal(dragon.details.id,undefined);
+  assert.match(dragon.details.id,/^mon-[a-f0-9]{20}$/);
   editor.save(section,dragon,{...dragon,name:'Adult Mercury Dragon'});
   const exported=editor.stringifyYaml(editor.sourceCollection(section,dragon.source));
   const freshEditor=bootEditor(),fresh=plain(compiled);freshEditor.apply(fresh);
@@ -83,14 +83,18 @@ test('a renamed ID-less Adult Steel Dragon imports back into the published catal
   assert.equal(fresh.entries.length,compiled.entries.length);
   const renamed=fresh.entries.find(entry=>entry.name==='Adult Mercury Dragon');
   assert.equal(renamed.source,dragon.source);
-  assert.equal(renamed.details.id,undefined);
+  assert.equal(renamed.details.id,dragon.details.id);
+  assert.equal(renamed.monsterSource.reference,dragon.monsterSource.reference);
   assert.equal(freshEditor.originalName(renamed),'Adult Steel Dragon');
 });
 
-test('built Chronica profiles expose six numeric ability scores with traceable reconstruction status', () => {
-  const entries=builtCatalog().find(section=>section.key==='monsters').entries.filter(entry=>entry.details.id?.startsWith('chronica-'));
+test('archived Chronica profiles expose six numeric ability scores with traceable reconstruction status', () => {
+  const references=readAuthored('[record["source_ref"] for _,record in authored_monster_records("reference/monsters/collections",["monsters/chronica.yaml"])]'),archived=new Set(references);
+  const entries=builtCatalog().find(section=>section.key==='monsters').entries.filter(entry=>archived.has(entry.monsterSource?.reference));
   assert.equal(entries.length,66);
+  assert.deepEqual(entries.map(entry=>entry.monsterSource.reference).sort(),references.slice().sort());
   for (const entry of entries) {
+    assert.ok(entry.details.source_ref?.startsWith('Chronica'),entry.name);
     for (const key of ['str','dex','con','int','wis','cha']) {
       const value=entry.details.abilities[key];
       assert(/^\d+$/.test(String(value)) && Number(value)>=1,entry.name+' '+key+': '+value);

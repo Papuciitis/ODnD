@@ -1,10 +1,10 @@
 section: monsters
 entries:
-
 - name: Reef Seahorsefolk
   group: Recovered creature concepts
-  encounter_theme: Seas & coasts
-  id: recovered-reef-seahorsefolk
+  reference: |-
+    GPT discussion / 2023-05-31 / Sea-horsewoman / sea-horse daddies; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Waters & shores
   meta: Medium humanoid (reefkin), neutral
   size: Medium
   type: humanoid (reefkin)
@@ -31,80 +31,16 @@ entries:
     description: Advantage on checks to hold position against currents while touching a fixed reef or rock.
   actions:
   - name: Coral Spear
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2
-      bludgeoning damage.'
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 bludgeoning
+      damage.'
   - name: Ink-Silt Screen (1/day)
-    description: >-
-      While underwater, create a 5-ft.-radius cloud centered on itself for 1 round. Creatures cannot see through
-      the cloud; it grants no damage, teleport or automatic Hide action.
+    description: |-
+      While underwater, create a 5-ft.-radius cloud centered on itself for 1 round. Creatures cannot see through the cloud; it grants no damage, teleport or automatic Hide action.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: lore-only or fragmentary source
-    original_name: Sea-horsewoman / sea-horse daddies
-    date: '2023-05-31'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Sea-horsewoman / sea-horse daddies
-    date: '2023-05-31'
-    recorded_statistics:
-      concept: Aquatic humanoid/sea-horse creature mentioned only in potion material lore
-    recovered_summary: A reef-dwelling seahorsefolk spear guard.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2023-05-31 / Sea-horsewoman / sea-horse daddies; recovered summaries in the 2026-11-27
-    monster conversation
-  source_completion:
-    fields:
-    - all absent core statistics and six ability scores
-    - provisional challenge, attacks and encounter mechanics
-    - current Block, conditions and explicit equipment/resource rules
-    basis: >-
-      Existing aquatic fauna and current Spear. All body detail,statistics and combat abilities are authorized
-      completion,not recovered original lore.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded AC, HP and six scores are retained where available. Equipment, incomplete powers and missing
-    fields use the documented current-rule completion.
-  - >-
-    Renamed from Sea-horsewoman / sea-horse daddies to a reusable enemy or species profile. Personal names
-    remain only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 1/2 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Coral Spear weapon conversion
-    description: data/weapons.yaml / Spear; historical monster-only dice overrides are identified in conversion
-      notes.
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Athletics +4, Nature+2
   equipment:
   - name: Spear
-    description: >-
-      versatile 1d8; balanced. Current weapon properties and listed maneuvers apply; its trained loadout is
-      included in the fixed monster statistics.
+    description: |-
+      versatile 1d8; balanced. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.

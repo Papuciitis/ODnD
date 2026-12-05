@@ -9,7 +9,7 @@
   const words=value=>normalize(value).replace(/s$/,'');
   const contains=(text,name)=>(' '+normalize(text)+' ').includes(' '+normalize(name)+' ');
   function requirements(entry) {
-    const raw=entry.details?.requirements ?? entry.details?.requires ?? [];
+    const raw=entry.details?.requirements ?? [];
     return Array.isArray(raw)?raw:[raw];
   }
   const confirmation=value=>value && typeof value==='object' && Object.keys(value).length===1 && typeof value.confirm==='string' && value.confirm.trim()?value.confirm:null;

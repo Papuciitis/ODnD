@@ -10,12 +10,10 @@ entries:
   - name: Example feat
     requirements: []
     description: Gain 2 maximum HP.
-    automation:
-      effects:
-        - add: {hpFlat: 2}
+    bonuses: {hpFlat: 2}
 ```
 
-The description is the printed rule. `hpFlat: 2` tells the sheet to add the same two HP. Armor and shields already have straightforward fields such as `bulk`, `block` and `Base AC`; keep using those ordinary fields.
+The description is the printed rule. `hpFlat: 2` tells the sheet to add the same two HP. Current feats use root fields, as described in [feat YAML](feat-yaml.md). Armor and shields already have straightforward fields such as `bulk`, `block` and `Base AC`; keep using those ordinary fields.
 
 ## Offer an ordinary choice
 
@@ -25,16 +23,15 @@ Add this entry to an existing feat collection for an ability bonus with two alte
 - name: Example choice
   requirements: []
   description: Gain +1 Strength or +1 Dexterity.
-  automation:
-    choices:
-      - key: ability
-        label: Choose an ability
-        type: ability
-        abilities: [str, dex]
-    effects:
-      - target: abilities
-        choice: ability
-        amount: 1
+  choices:
+    - key: ability
+      label: Choose an ability
+      type: ability
+      abilities: [str, dex]
+  effects:
+    - target: abilities
+      choice: ability
+      amount: 1
 ```
 
 `label` is the question the player sees. The two `ability` values connect that answer to its bonus. Copy this pattern and change the permitted abilities or amount. A choice has one answer unless it declares another `count`.
@@ -110,19 +107,18 @@ hex_grants:
           ability_bonus: 1
 ```
 
-Put `hex_grants` inside the entry's `automation`. The major-tier requirement says to know at least two more minor hexes than major hexes. Each option gives its actual quantities. The build supplies the matching pickers and answer connections; you do not write repeated condition lists or bundle IDs. Hex costs and the complete printed rules still apply.
+Put `hex_grants` directly on a feat. For other entry kinds, use the existing owning `automation` declaration. The major-tier requirement says to know at least two more minor hexes than major hexes. Each option gives its actual quantities. The build supplies the matching pickers and answer connections; you do not write repeated condition lists or bundle IDs. Hex costs and the complete printed rules still apply.
 
 ## Leave an open-ended decision usable
 
 For an exceptional choice, record the player's answer:
 
 ```yaml
-automation:
-  choices:
-    - key: decision
-      label: Record your chosen upgrade and its source
-      type: text
-      optional: true
+choices:
+  - key: decision
+    label: Record your chosen upgrade and its source
+    type: text
+    optional: true
 ```
 
 More upgrades and Meta-break use this kind of player record. Apply straightforward accompanying bonuses automatically and resolve the exceptional part with the printed rule, notes or a table adjustment.

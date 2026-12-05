@@ -18,7 +18,6 @@ from zipfile import ZipFile
 
 import yaml
 
-
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 SOURCE_LABEL = "dnd spreadsheet.xlsx"
@@ -175,6 +174,11 @@ def retain_encounter_themes(document, path):
     """Keep the staged collection's editable themes when regenerating workbook rules."""
     if not path.is_file():
         return
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from monster_themes import normalize_theme
+
     previous = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
     themes = {}
     for collection in previous if isinstance(previous, list) else [previous]:
@@ -183,7 +187,7 @@ def retain_encounter_themes(document, path):
         for entry in collection.get("entries", []):
             fields = entry.get("details", entry)
             if isinstance(fields, dict) and "encounter_theme" in fields:
-                themes[entry["name"]] = fields["encounter_theme"]
+                themes[entry["name"]] = normalize_theme(fields["encounter_theme"], f"{path}: {entry['name']}: encounter_theme")
     for entry in document["entries"]:
         if entry["name"] in themes:
             entry["encounter_theme"] = themes[entry["name"]]

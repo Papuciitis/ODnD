@@ -156,7 +156,7 @@
     function stages(derived) {
       return ['Ancestry','Class','Abilities','Features',...(derived.casting?.profile || derived.featPlan?.spells?.length || derived.spellProgressions?.length?['Spells']:[]),...(derived.choices.some(featGroup)?['Feats']:[]),'Equipment','Review'];
     }
-    const choiceLevel=(group,derived)=>group.classId && derived.classProgressions.length>1?`${classes.find(item=>item.id===group.classId)?.name || group.parent} level ${group.classRequiredLevel ?? group.level} · Character level ${group.level}`:`Level ${group.level}`;
+    const choiceLevel=(group,derived)=>group.skillUnlock?group.skillUnlock.skill+' bonus':group.classId && derived.classProgressions.length>1?`${classes.find(item=>item.id===group.classId)?.name || group.parent} level ${group.classRequiredLevel ?? group.level} · Character level ${group.level}`:`Level ${group.level}`;
     function taskPane(derived,feats=false,upgrades=false) {
       const groups=tasks(derived,feats,upgrades);
       let task=groups.find(group=>group.id===focusedTask) || groups.find(group=>!group.optional && group.selected.length<group.count) || groups[0];
@@ -189,7 +189,7 @@
       return `${intro}${qualifications}<p class="builder-progress-note">${remaining?`${remaining} selection${remaining===1?'':'s'} remaining`:'Required selections complete'}</p><div id="builder-choice-workspace" class="builder-choice-workspace">${nav}${body}</div>`;
     }
     function featuresStep(derived) {
-      const given=derived.features.filter(feature=>!['Feat','Cantrip'].includes(feature.parent) && !derived.choices.some(group=>group.featureId===feature.id)).sort((a,b)=>order.compare(a,b,'level-asc'));
+      const given=derived.features.filter(feature=>feature.parent!=='Feat' && !feature.spellEntryId && !derived.choices.some(group=>group.featureId===feature.id)).sort((a,b)=>order.compare(a,b,'level-asc'));
       return taskPane(derived)+`<details class="builder-granted"><summary>Automatically granted features (${given.length})</summary>${given.map(feature=>`<details class="builder-rule"><summary>${escape(ruleName(feature))} <small>${escape(feature.parent)} · Level ${feature.requiredLevel ?? feature.level ?? 1}</small></summary>${renderRule(feature.details)}</details>`).join('')}</details>`;
     }
     const featsStep=derived=>taskPane(derived,true);
@@ -208,8 +208,8 @@
     }
     function spellsStep(derived) {
       const upgradeGroups=derived.choices.filter(group=>group.spellEntryId),remaining=upgradeGroups.reduce((sum,group)=>sum+Math.max(0,group.count-group.selected.length),0);
-      const upgradeNav=`<div class="builder-spell-tabs" role="group" aria-label="Spell workspaces"><button type="button" data-action="builder-spell-workspace" data-spell-workspace="library" aria-pressed="${spellWorkspace==='library'}">Learn spells</button><button type="button" data-action="builder-spell-workspace" data-spell-workspace="upgrades" aria-pressed="${spellWorkspace==='upgrades'}">Cantrip &amp; hex upgrades${remaining?' · '+remaining+' remaining':''}</button></div>`;
-      if(spellWorkspace==='upgrades')return `<section class="builder-spells"><h2>Cantrip &amp; hex upgrades</h2>${upgradeNav}<p>Upgrade choices unlock at the levels printed on each cantrip. Extra feat upgrades are chosen with that feat.</p>${taskPane(derived,false,true)}<details class="builder-granted"><summary>Automatic improvements at level ${draft.level}</summary>${(derived.spellProgressions || []).filter(profile=>profile.active.length).map(profile=>`<h3>${escape(ruleName(profile))}</h3>${profile.active.map(rule=>`<p>${escape(rule.text)}${rule.activeLevels.length>1?' (applies at levels '+rule.activeLevels.join(', ')+')':''}</p>`).join('')}`).join('') || '<p>No automatic cantrip improvements apply yet.</p>'}</details></section>`;
+      const upgradeNav=`<div class="builder-spell-tabs" role="group" aria-label="Spell workspaces"><button type="button" data-action="builder-spell-workspace" data-spell-workspace="library" aria-pressed="${spellWorkspace==='library'}">Learn spells</button><button type="button" data-action="builder-spell-workspace" data-spell-workspace="upgrades" aria-pressed="${spellWorkspace==='upgrades'}">Spell upgrades${remaining?' · '+remaining+' remaining':''}</button></div>`;
+      if(spellWorkspace==='upgrades')return `<section class="builder-spells"><h2>Spell upgrades</h2>${upgradeNav}<p>Upgrade choices unlock at the levels or skill bonuses printed on each spell. Extra feat upgrades are chosen with that feat.</p>${taskPane(derived,false,true)}<details class="builder-granted"><summary>Automatic improvements at level ${draft.level}</summary>${(derived.spellProgressions || []).filter(profile=>profile.active.length).map(profile=>`<h3>${escape(ruleName(profile))}</h3>${profile.active.map(rule=>`<p>${escape(rule.text)}${rule.activeLevels.length>1?' (applies at levels '+rule.activeLevels.join(', ')+')':''}</p>`).join('')}`).join('') || '<p>No automatic spell improvements apply yet.</p>'}</details></section>`;
       if(!derived.casting?.profile)return `<section class="builder-spells"><h2>Granted spells</h2>${upgradeNav}<p>Spell grants are chosen with their granting feat or feature.</p>${(derived.featPlan?.spells || []).map(row=>`<p>${escape(ruleName(row))}</p>`).join('')}</section>`;
 
       const casting=globalThis.CharacterCasting,selection=casting.spellSelection(draft,derived,rules.catalog);

@@ -1,9 +1,8 @@
 section: monsters
 entries:
-
 - name: Woodland Grove Druid
   group: 'Chronica · Mercenary group #4'
-  id: chronica-15901
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15901'
   meta: Medium humanoid (any race), any alignment
   ac: 11 (16 with barkskin)
   hp: 27 (5d8 + 5)
@@ -17,51 +16,8 @@ entries:
     cha: '11'
   actions:
   - name: Quarterstaff
-    description: >-
-      Block DC 10. +2 to hit (+4 with shillelagh); reach 5 ft.; one target. Unblocked strike: 3 (1d6) bludgeoning
-      damage, or 4 (1d8 + 2) bludgeoning damage with shillelagh or if wielded with two hands.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. The campaign record has only height and weight. The existing
-    Druid supplies missing combat statistics; no elftaur racial mechanics are invented. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Existing alternative: The campaign record has only height and weight. The existing Druid supplies missing
-    combat statistics; no elftaur racial mechanics are invented. Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-  - >-
-    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
-    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
-    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
-    upcasts.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15901'
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557': []
-      '98558': []
-      '98559': []
-      '98560': []
-      '98561': []
-      '98562': []
-      '98563': []
-      '98564': []
-      '98565': []
-      '98583':
-      - 1085 pounds
-      '98582':
-      - 6 feet 5 inches
+    description: |-
+      Block DC 10. +2 to hit (+4 with shillelagh); reach 5 ft.; one target. Unblocked strike: 3 (1d6) bludgeoning damage, or 4 (1d8 + 2) bludgeoning damage with shillelagh or if wielded with two hands.
   height: 6 feet 5 inches
   weight: 1085 pounds
   cr: '2'
@@ -90,61 +46,21 @@ entries:
       '2':
       - Commune with nature
       - Life shroud
-    rules: >-
-      Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement
-      spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources,
-      not an assertion that this stand-in uses the Vara player class's progression.
-  fallback_reference:
-    baseline: Druid
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    reason: >-
-      The campaign record has only height and weight. The existing Druid supplies missing combat statistics;
-      no elftaur racial mechanics are invented.
+    rules: |-
+      Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression.
   ability_score_status: sourced
-  source_ability_scores:
-    method: srd_standin
-    profile: Druid
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      The campaign record has only height and weight. The existing Druid supplies missing combat statistics;
-      no elftaur racial mechanics are invented.
-    original_modifiers: {}
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   spell_attack: '+4'
   spell_save_dc: '12'
-  source_spellcasting:
-    level: '4'
-    ability: Wisdom
-    save_dc: '12'
-    attack_bonus: '+4'
-    cantrips:
-    - druidcraft
-    - produce flame
-    - shillelagh
-    slots:
-      '1': '4'
-      '2': '3'
-    spells:
-      '1':
-      - entangle
-      - longstrider
-      - speak with animals
-      - thunderwave
-      '2':
-      - animal messenger
-      - barkskin
   spell_references:
   - source_spell: speak with animals
     name: Commune with nature
     group: Mystic spells
     source: draft-spells/lvl-2-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '2'
     current_rule: |-
       Casting: 1 action.
@@ -160,9 +76,8 @@ entries:
     name: Animal companion
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action.
@@ -184,9 +99,8 @@ entries:
     name: minor pyromancy
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -207,9 +121,8 @@ entries:
     name: Wind dash
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: free action.
@@ -223,9 +136,8 @@ entries:
     name: Zaaam
     group: Occult spells
     source: draft-spells/lvl-1-occult-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action + 1 bonus action + 1 move action.
@@ -244,9 +156,8 @@ entries:
     name: Adapt
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: Full-round action.
@@ -258,9 +169,8 @@ entries:
     name: Claws
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -276,9 +186,8 @@ entries:
     name: Command nature
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action.
@@ -297,9 +206,8 @@ entries:
     name: Life shroud
     group: Mystic spells
     source: draft-spells/lvl-2-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '2'
     current_rule: |-
       Casting: 1 action.
@@ -320,11 +228,10 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Elftaur Grove Druid
-  encounter_theme: Forests & wilds
-
+  encounter_theme: [Forests, Magic & artifice]
 - name: Hellborn Battle Mage
   group: 'Chronica · Mercenary group #4'
-  id: chronica-15900
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15900'
   meta: Medium humanoid (any race), any alignment
   ac: 12 (15 with mage armor)
   hp: 40 (9d8)
@@ -338,80 +245,8 @@ entries:
     cha: '11'
   actions:
   - name: Dagger
-    description: >-
-      Block DC 13. +5 to hit; reach 5 ft. or range 20/60 ft.; one target. Unblocked strike: 4 (1d4 + 2) piercing
-      damage.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. The campaign record has only height and weight. The published
-    Mage is an explicit spellcaster stand-in, with its Intelligence casting retained; it does not claim to
-    reconstruct the original sorcerer. Original modifier-only values remain in source_ability_scores and original_5e.
-    Current condition names use data/conditions.yaml; source durations, DCs and escape methods remain specific
-    creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Existing alternative: The campaign record has only height and weight. The published Mage is an explicit
-    spellcaster stand-in, with its Intelligence casting retained; it does not claim to reconstruct the original
-    sorcerer. Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-  - >-
-    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
-    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
-    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
-    upcasts.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15900'
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557': []
-      '98558': []
-      '98559': []
-      '98560': []
-      '98561': []
-      '98562': []
-      '98563': []
-      '98564': []
-      '98565': []
-      '98583':
-      - 192 pounds
-      '98582':
-      - 6 feet 7 inches
-      '98596': []
-      '98595': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98590':
-      - ''
-      '98589':
-      - ''
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98645':
-      - ''
-      '98651':
-      - ''
-      '98650':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
+    description: |-
+      Block DC 13. +5 to hit; reach 5 ft. or range 20/60 ft.; one target. Unblocked strike: 4 (1d4 + 2) piercing damage.
   height: 6 feet 7 inches
   weight: 192 pounds
   cr: '6'
@@ -450,74 +285,21 @@ entries:
       - Transpose
       - Spirit wings
       - Direfrost
-    rules: >-
-      Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement
-      spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources,
-      not an assertion that this stand-in uses the Vara player class's progression.
-  fallback_reference:
-    baseline: Mage
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    reason: >-
-      The campaign record has only height and weight. The published Mage is an explicit spellcaster stand-in,
-      with its Intelligence casting retained; it does not claim to reconstruct the original sorcerer.
+    rules: |-
+      Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression.
   ability_score_status: sourced
-  source_ability_scores:
-    method: srd_standin
-    profile: Mage
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      The campaign record has only height and weight. The published Mage is an explicit spellcaster stand-in,
-      with its Intelligence casting retained; it does not claim to reconstruct the original sorcerer.
-    original_modifiers: {}
   block: 2 pool / +2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   spell_attack: '+6'
   spell_save_dc: '14'
-  source_spellcasting:
-    level: '9'
-    ability: Intelligence
-    save_dc: '14'
-    attack_bonus: '+6'
-    cantrips:
-    - fire bolt
-    - light
-    - mage hand
-    - prestidigitation
-    slots:
-      '1': '4'
-      '2': '3'
-      '3': '3'
-      '4': '3'
-      '5': '1'
-    spells:
-      '1':
-      - detect magic
-      - mage armor
-      - magic missile
-      - shield
-      '2':
-      - misty step
-      - suggestion
-      '3':
-      - counterspell
-      - fireball
-      - fly
-      '4':
-      - greater invisibility
-      - ice storm
-      '5':
-      - cone of cold
   spell_references:
   - source_spell: greater invisibility
     name: Minor invisibility
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: action.
@@ -533,9 +315,8 @@ entries:
     name: prestidigitation
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -561,9 +342,8 @@ entries:
     name: Arcane darts
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action.
@@ -580,9 +360,8 @@ entries:
     name: arcane eye
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -598,9 +377,8 @@ entries:
     name: Direfrost
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
     current_rule: |-
       Casting: 1 action.
@@ -618,9 +396,8 @@ entries:
     name: counteract
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: 1 action.
@@ -636,9 +413,8 @@ entries:
     name: Aegis
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '3'
     current_rule: |-
       Casting: action.
@@ -654,9 +430,8 @@ entries:
     name: Transpose
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
     current_rule: |-
       Casting: Full-round action.
@@ -672,9 +447,8 @@ entries:
     name: Charm
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '3'
     current_rule: |-
       Casting: action.
@@ -690,9 +464,8 @@ entries:
     name: minor pyromancy
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -713,9 +486,8 @@ entries:
     name: Minor telekinesis
     group: Arcane cantrips
     source: draft-spells/arcane-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -732,9 +504,8 @@ entries:
     name: Direfrost
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
     current_rule: |-
       Casting: 1 action.
@@ -752,9 +523,8 @@ entries:
     name: Fireball
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '3'
     current_rule: |-
       Casting: action.
@@ -770,9 +540,8 @@ entries:
     name: Shield
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: action or reaction.
@@ -786,9 +555,8 @@ entries:
     name: minor pyromancy
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -809,9 +577,8 @@ entries:
     name: Spirit wings
     group: Mystic spells
     source: draft-spells/lvl-4-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
     current_rule: |-
       Casting: action or reaction.
@@ -834,12 +601,13 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Tiefling Battle Mage
-  encounter_theme: Cults, mages & dark bargains
-
+  encounter_theme:
+  - Magic & artifice
+  - Settlements & roads
 - name: Forest Child Shaman
   group: 'Chronica · Mercenary group #3'
-  encounter_theme: Forests & wilds
-  id: chronica-15894
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15894'
+  encounter_theme: [Forests, Magic & artifice]
   meta: Medium humanoid (any race), any alignment
   ac: 11 (16 with barkskin)
   hp: 27 (5d8 + 5)
@@ -853,49 +621,8 @@ entries:
     cha: '11'
   actions:
   - name: Quarterstaff
-    description: >-
-      Block DC 10. +2 to hit (+4 with shillelagh); reach 5 ft.; one target. Unblocked strike: 3 (1d6) bludgeoning
-      damage, or 4 (1d8 + 2) bludgeoning damage with shillelagh or if wielded with two hands.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. The campaign record has no combat statistics. The existing
-    Druid supplies missing combat statistics; no forest-child racial mechanics are invented. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Existing alternative: The campaign record has no combat statistics. The existing Druid supplies missing
-    combat statistics; no forest-child racial mechanics are invented. Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-  - >-
-    Spell references below select existing Vara alternatives. Their current printed spell rules take priority
-    over imported 5e spell prose, ranges, damage, levels and durations. Retain printed monster use limits
-    and attack/save modifiers; cast alternatives at their printed level rather than obsolete 7th–9th-level
-    upcasts.
-  - >-
-    Naming-only override: generic encounter title and neutral creature references replace personal names and
-    gender labels. Original source identity and all combat statistics are retained.
-  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15894'
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557': []
-      '98558': []
-      '98559': []
-      '98560': []
-      '98561': []
-      '98562': []
-      '98563': []
-      '98564': []
-      '98565': []
-      '98583': []
-      '98582': []
+    description: |-
+      Block DC 10. +2 to hit (+4 with shillelagh); reach 5 ft.; one target. Unblocked strike: 3 (1d6) bludgeoning damage, or 4 (1d8 + 2) bludgeoning damage with shillelagh or if wielded with two hands.
   cr: '2'
   senses: passive Perception 14
   languages: Druidic plus any two languages
@@ -922,61 +649,21 @@ entries:
       '2':
       - Commune with nature
       - Life shroud
-    rules: >-
-      Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement
-      spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources,
-      not an assertion that this stand-in uses the Vara player class's progression.
-  fallback_reference:
-    baseline: Druid
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    reason: >-
-      The campaign record has no combat statistics. The existing Druid supplies missing combat statistics;
-      no forest-child racial mechanics are invented.
+    rules: |-
+      Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression.
   ability_score_status: sourced
-  source_ability_scores:
-    method: srd_standin
-    profile: Druid
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      The campaign record has no combat statistics. The existing Druid supplies missing combat statistics;
-      no forest-child racial mechanics are invented.
-    original_modifiers: {}
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   spell_attack: '+4'
   spell_save_dc: '12'
-  source_spellcasting:
-    level: '4'
-    ability: Wisdom
-    save_dc: '12'
-    attack_bonus: '+4'
-    cantrips:
-    - druidcraft
-    - produce flame
-    - shillelagh
-    slots:
-      '1': '4'
-      '2': '3'
-    spells:
-      '1':
-      - entangle
-      - longstrider
-      - speak with animals
-      - thunderwave
-      '2':
-      - animal messenger
-      - barkskin
   spell_references:
   - source_spell: speak with animals
     name: Commune with nature
     group: Mystic spells
     source: draft-spells/lvl-2-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '2'
     current_rule: |-
       Casting: 1 action.
@@ -992,9 +679,8 @@ entries:
     name: Animal companion
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action.
@@ -1016,9 +702,8 @@ entries:
     name: minor pyromancy
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -1039,9 +724,8 @@ entries:
     name: Wind dash
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: free action.
@@ -1055,9 +739,8 @@ entries:
     name: Zaaam
     group: Occult spells
     source: draft-spells/lvl-1-occult-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action + 1 bonus action + 1 move action.
@@ -1076,9 +759,8 @@ entries:
     name: Adapt
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: Full-round action.
@@ -1090,9 +772,8 @@ entries:
     name: Claws
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -1108,9 +789,8 @@ entries:
     name: Command nature
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: 1 action.
@@ -1129,9 +809,8 @@ entries:
     name: Life shroud
     group: Mystic spells
     source: draft-spells/lvl-2-mystic-spells.yaml
-    rule: >-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster
-      attack/save modifiers still apply.
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '2'
     current_rule: |-
       Casting: 1 action.
@@ -1149,14 +828,13 @@ entries:
     original_name: Forest child female leader
     generic_name: Forest Child Shaman
     changed_on: '2026-11-27'
-    note: >-
-      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
-      and mechanics are unchanged.
-
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
 - name: Illusion-Boot Arcanist
   group: Recovered enemy archetypes
-  encounter_theme: Cults, mages & dark bargains
-  id: recovered-illusion-boot-arcanist
+  reference: |-
+    GPT discussion / 2024-01-28 / Cxviisele Neverontime; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Magic & artifice
   meta: Small humanoid, chaotic neutral
   size: Small
   type: humanoid
@@ -1183,102 +861,22 @@ entries:
     description: Six d6 rest dice, recovered after a long rest; the creature's explicit counterspelling reserve.
   actions:
   - name: Focus Staff
-    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d3 + 2
-      bludgeoning damage.'
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d3 + 2 bludgeoning
+      damage.'
   - name: Minor invisibility (at will)
-    description: >-
-      Cast on itself, using the current 2d4-round duration and movement/attack visibility restrictions. Use
-      the current spell's casting time, components, duration, concentration and any HP/Fatigue costs. These
-      innate uses replace slot expenditure; no optional upgrades are assumed.
+    description: |-
+      Cast on itself, using the current 2d4-round duration and movement/attack visibility restrictions. Use the current spell's casting time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure; no optional upgrades are assumed.
   - name: Telekinesis (3/day)
-    description: >-
-      Intelligence; spell attack+8 (Block DC 16). Its projectile option uses current 4d4 object damage; all
-      other current options and concentration/backlash remain. Use the current spell's casting time, components,
-      duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure; no optional
-      upgrades are assumed.
+    description: |-
+      Intelligence; spell attack+8 (Block DC 16). Its projectile option uses current 4d4 object damage; all other current options and concentration/backlash remain. Use the current spell's casting time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure; no optional upgrades are assumed.
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Cxviisele Neverontime
-    date: '2024-01-28'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Cxviisele Neverontime
-    date: '2024-01-28'
-    recorded_statistics:
-      ac: '12'
-      hp: '58'
-      speed: '25'
-      scores:
-      - '8'
-      - '14'
-      - '14'
-      - '18'
-      - '12'
-      - '12'
-      spells: Counterspell at will; Invisibility at will; Teleport1/day; INTDC16,+8
-    recovered_summary: Half-halfling/half-human wizard with boots that create the appearance of being2metres
-      tall.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2024-01-28 / Cxviisele Neverontime; recovered summaries in the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Invisibility uses current Minor invisibility; Teleport uses current True blink. Legacy unlimited Counterspell
-    follows the current Scholar's finite rest-die counterspelling instead of a new spell grant.
-  - >-
-    Renamed from Cxviisele Neverontime to a reusable enemy or species profile. Personal names remain only
-    in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Focus Staff weapon conversion
-    description: data/weapons.yaml / Quarterstaff; historical monster-only dice overrides are identified in
-      conversion notes.
-  - name: Invisibility replacement
-    description: Current compendium / Arcane spells / Minor invisibility
-  - name: Teleport replacement
-    description: Current compendium / Arcane spells / True blink
-  - name: Current spell
-    description: Current compendium / Arcane spells / Telekinesis
-  - name: Counterspell procedure
-    description: data/classes/wizard/scholar.yaml / Scholar / Minor counterspell
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Arcana +8, Perception +5
   equipment:
   - name: Quarterstaff
-    description: >-
-      two-handed; balanced. Current weapon properties and listed maneuvers apply; its trained loadout is included
-      in the fixed monster statistics.
+    description: |-
+      two-handed; balanced. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   spell_references:
   - name: Minor invisibility
     group: Arcane spells
@@ -1290,22 +888,20 @@ entries:
     group: Arcane spells
   bonus_actions:
   - name: True blink (1/day)
-    description: >-
-      Use current True blink: somatic, visible destination with a clear line within 2000 ft.; no opportunity
-      attacks. Shares its one daily use with the reaction option.
+    description: |-
+      Use current True blink: somatic, visible destination with a clear line within 2000 ft.; no opportunity attacks. Shares its one daily use with the reaction option.
   reactions:
   - name: True blink (1/day, shared)
     description: Use the same current True blink effect and shared daily use as its bonus-action option.
   - name: Minor Counterspell
-    description: >-
-      Spend 2 rest dice when a visible spell/scroll/cantrip is cast within 50 ft. Make an Arcana check +8
-      against that effect's spell save DC (a scroll uses its printed DC). Success negates it; failure leaves
-      it unchanged. This follows current Scholar minor counterspell and costs its reaction.
-
+    description: |-
+      Spend 2 rest dice when a visible spell/scroll/cantrip is cast within 50 ft. Make an Arcana check +8 against that effect's spell save DC (a scroll uses its printed DC). Success negates it; failure leaves it unchanged. This follows current Scholar minor counterspell and costs its reaction.
 - name: Wasteland Magister
   group: Setting creature conversions
-  encounter_theme: Cults, mages & dark bargains
-  id: converted-wasteland-magister
+  reference: https://www.scribd.com/document/590183663#page=5
+  encounter_theme:
+  - Magic & artifice
+  - Horror & hauntings
   meta: Medium humanoid, unaligned
   size: Medium
   type: humanoid
@@ -1327,140 +923,28 @@ entries:
   languages: Common, Draconic
   traits:
   - name: Runic Ward (3 charges)
-    description: >-
-      Its printed AC 18 includes its standing ward. As a reaction after taking damage, may spend one ward
-      charge to reduce that damage by 8. No equipment Block or automatic spell-countering is granted. Charges
-      recover after a long rest; this replaces source buff Armor Rating 8.
+    description: |-
+      Its printed AC 18 includes its standing ward. As a reaction after taking damage, may spend one ward charge to reduce that damage by 8. No equipment Block or automatic spell-countering is granted. Charges recover after a long rest; this replaces source buff Armor Rating 8.
   - name: Bound Attendants
-    description: >-
-      May begin an encounter with up to 1d3 separately placed Grave Dust Ghoul attendants only if the GM includes
-      them in encounter difficulty. This profile creates or controls no extra creatures and grants no free
-      turns.
+    description: |-
+      May begin an encounter with up to 1d3 separately placed Grave Dust Ghoul attendants only if the GM includes them in encounter difficulty. This profile creates or controls no extra creatures and grants no free turns.
   actions:
   - name: Arcane Lance
-    description: 'Ranged attack: +12 to hit, range 90/180 ft., one target; Block DC 20. Unblocked strike:
-      2d6 + 8 force damage. '
+    description: 'Ranged attack: +12 to hit, range 90/180 ft., one target; Block DC 20. Unblocked strike: 2d6 +
+      8 force damage. '
   - name: Quarterstaff
-    description: >-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d3 + 4 bludgeoning
-      damage. Two-handed, Balanced.
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d3 + 4 bludgeoning damage. Two-handed, Balanced.
   - name: Innate Spellcasting (4/day total)
-    description: >-
-      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration
-      and effects. The listed uses are shared across the whole list; casting consumes a use in addition to
-      any conditions or resources specified by the current spell. No source Mana or fast-casting action is
-      granted. These are monster-only permissions, not character spell grants.
+    description: |-
+      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
   - name: Binding Brand (1/day)
-    description: >-
-      A willing or Incapacitated creature within touch makes a DC 20 WIS save; on success no brand. On failure,
-      gains a visible brand for 24 hours. Once during that period, while within 120 ft., the magister may
-      use an action to make the target take 2d6 psychic damage, with a new WIS save halving it. The brand
-      grants no command control and can be ended by affliction-removal magic. This bounds the source's unlimited-range
-      geas.
+    description: |-
+      A willing or Incapacitated creature within touch makes a DC 20 WIS save; on success no brand. On failure, gains a visible brand for 24 hours. Once during that period, while within 120 ft., the magister may use an action to make the target take 2d6 psychic damage, with a new WIS save halving it. The brand grants no command control and can be ended by affliction-removal magic. This bounds the source's unlimited-range geas.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=5
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Bemmean Wizard
-    page: 5
-    abilities:
-      Communication: 3
-      Constitution: 2
-      Cunning: 5
-      Dexterity: 4
-      Magic: 8
-      Perception: 2
-      Strength: 1
-      Willpower: 5
-    speed_yards: 14
-    other_speed: ''
-    health: 106
-    defense: 18
-    armor_rating: 8
-    challenge: No Varis CR in source
-    mana: 122
-    spellpower: 20
-    armor_status: Arcane Shield and Rock Armor already active in printed defense
-    printed_attacks:
-    - name: Arcane Lance
-      attack_bonus: 10
-      damage: 2d6+8
-    - name: Quarterstaff
-      attack_bonus: 9
-      damage: 1d6+5
-    spells: 'Arcane Bolt, Arcane Shield, Daze, Dispel Magic, Drain Life, Dream Sending, Horror, Memory, Mind
-      Blast, Paralyze, Rock Armor, Spell Shield, Walking Bomb, and Weakness. '
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Cults, mages & dark bargains
-    attack_profiles:
-    - name: Arcane Lance
-      ability: int
-      bonus: 12
-      block_dc: 20
-      dc_adjustment: 0
-      damage_modifier: 8
-      offset: 0
-    - name: Quarterstaff
-      ability: dex
-      bonus: 8
-      block_dc: 16
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +1, DEX +4, CON +2, INT +8, WIS +5, CHA +3
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
-    ratings:
-      Communication: 3
-      Constitution: 2
-      Cunning: 5
-      Dexterity: 4
-      Magic: 8
-      Perception: 2
-      Strength: 1
-      Willpower: 5
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
   casting_ability: INT
   spell_attack: '+12'
   spell_save_dc: '20'
@@ -1473,11 +957,12 @@ entries:
     group: Arcane spells
   - name: Shield
     group: Arcane spells
-
 - name: Storm Illusionist
-  id: storm-illusionist
   group: Spellcasters
-  encounter_theme: Cults, mages & dark bargains
+  reference: User-supplied handwritten combat card / Azamar / image-1796239492763.jpg
+  encounter_theme:
+  - Magic & artifice
+  - Elemental forces
   meta: Medium humanoid (any ancestry), any alignment
   size: Medium
   type: humanoid
@@ -1504,64 +989,38 @@ entries:
   spell_save_dc: '18'
   traits:
   - name: Illusion Swarm
-    description: Once each when damage first leaves the illusionist at or below 120, 75 or 30 HP, if it is
-      still above 0 HP, create two visual duplicates in different unoccupied spaces within 30 ft. This costs
-      no action. Mark every threshold crossed by that damage as spent, creating only one wave even if several
-      thresholds were crossed. Healing does not restore spent thresholds. A new wave replaces previous duplicates.
-      Each wave lasts 1 minute or until the illusionist is incapacitated. Duplicates mimic its appearance and
-      move up to 30 ft. at the start of its turn, remaining within 30 ft. They have no independent turns, attacks,
-      senses, creature occupancy or Block. Any attack, damaging area or physical interaction reaching a duplicate
-      disperses it. A viewer can spend a bonus action on a DC 18 INT (Investigation) check to identify this
-      wave's duplicates; success allows it to distinguish them from the real creature. Duplicates do not automatically
-      redirect attacks against the illusionist; Swap Illusion supplies its actual defensive movement.
+    description: |-
+      Once each when damage first leaves the illusionist at or below 120, 75 or 30 HP, if it is still above 0 HP, create two visual duplicates in different unoccupied spaces within 30 ft. This costs no action. Mark every threshold crossed by that damage as spent, creating only one wave even if several thresholds were crossed. Healing does not restore spent thresholds. A new wave replaces previous duplicates. Each wave lasts 1 minute or until the illusionist is incapacitated. Duplicates mimic its appearance and move up to 30 ft. at the start of its turn, remaining within 30 ft. They have no independent turns, attacks, senses, creature occupancy or Block. Any attack, damaging area or physical interaction reaching a duplicate disperses it. A viewer can spend a bonus action on a DC 18 INT (Investigation) check to identify this wave's duplicates; success allows it to distinguish them from the real creature. Duplicates do not automatically redirect attacks against the illusionist; Swap Illusion supplies its actual defensive movement.
   - name: Innate Magic Reserve
-    description: The illusionist has three Counterspell uses, one Dispel Magic use and one Lightning Rod use.
-      Each spent use returns after 24 hours. Minor Invisibility is available at will. These creature powers
-      replace spell-slot expenditure and grant no player spells or optional upgrades. Current components, concentration
-      and other non-slot costs apply to named spells. Concentrate on only one effect at a time.
+    description: |-
+      The illusionist has three Counterspell uses, one Dispel Magic use and one Lightning Rod use. Each spent use returns after 24 hours. Minor Invisibility is available at will. These creature powers replace spell-slot expenditure and grant no player spells or optional upgrades. Current components, concentration and other non-slot costs apply to named spells. Concentrate on only one effect at a time.
   actions:
   - name: Shocking Grasp
-    description: Make a melee spell attack +10 to hit, reach 5 ft., one creature; Block DC 18. An unblocked
-      strike deals 5d8 lightning damage. The damaged target makes a DC 18 CON save; on failure, it is Stunned
-      for 1 round. A successful Block prevents both damage and the attached stun.
+    description: |-
+      Make a melee spell attack +10 to hit, reach 5 ft., one creature; Block DC 18. An unblocked strike deals 5d8 lightning damage. The damaged target makes a DC 18 CON save; on failure, it is Stunned for 1 round. A successful Block prevents both damage and the attached stun.
   - name: Minor Invisibility (At will)
-    description: Cast the current Minor invisibility spell on itself as an action, using its 2d4-round duration,
-      components and movement/attack visibility restrictions. No spell slot or optional upgrade is granted.
+    description: |-
+      Cast the current Minor invisibility spell on itself as an action, using its 2d4-round duration, components and movement/attack visibility restrictions. No spell slot or optional upgrade is granted.
   - name: Dispel Magic (1/24h)
-    description: As an action, cast the current Dispel magic spell on a creature or object within its printed
-      20-ft. range, using Arcana +10. Follow that spell's effect-ordering and DC rules. Spend one use; the
-      action is not a Counterspell and cannot interrupt a spell still being cast.
+    description: |-
+      As an action, cast the current Dispel magic spell on a creature or object within its printed 20-ft. range, using Arcana +10. Follow that spell's effect-ordering and DC rules. Spend one use; the action is not a Counterspell and cannot interrupt a spell still being cast.
   - name: Lightning Rod (Full turn; 1/24h)
-    description: Spend the action, bonus action and move action, all of which must still be available, to conjure
-      a visibly crackling rod at an unoccupied point within 60 ft. The illusionist cannot use reactions until
-      the start of its next turn and must concentrate on the rod. The rod has AC 15 and 10 HP, and is immune
-      to poison and psychic damage. At the start of the illusionist's next turn, if the rod remains and concentration
-      continues, it erupts in a 15-ft. radius and vanishes. Creatures in the area make a DC 18 DEX save, taking
-      8d8 lightning damage on failure or half on success. This saving-throw damage cannot be Blocked. Destroying
-      the rod or ending concentration prevents the burst.
+    description: |-
+      Spend the action, bonus action and move action, all of which must still be available, to conjure a visibly crackling rod at an unoccupied point within 60 ft. The illusionist cannot use reactions until the start of its next turn and must concentrate on the rod. The rod has AC 15 and 10 HP, and is immune to poison and psychic damage. At the start of the illusionist's next turn, if the rod remains and concentration continues, it erupts in a 15-ft. radius and vanishes. Creatures in the area make a DC 18 DEX save, taking 8d8 lightning damage on failure or half on success. This saving-throw damage cannot be Blocked. Destroying the rod or ending concentration prevents the burst.
   bonus_actions:
   - name: Zap
-    description: One visible creature within 30 ft. makes a DC 15 DEX save. Normally, failure deals 1d12 lightning
-      damage and marks it with Static Charge until the end of the illusionist's next turn; success has no effect.
-      Only one creature can bear this illusionist's charge; a new mark ends the old one. If the target already
-      bears its charge, consume that charge before the save and instead deal 3d8 lightning damage on failure
-      or half on success, without applying a new charge. A charged creature can spend an action to discharge
-      itself safely. This saving-throw damage cannot be Blocked.
+    description: |-
+      One visible creature within 30 ft. makes a DC 15 DEX save. Normally, failure deals 1d12 lightning damage and marks it with Static Charge until the end of the illusionist's next turn; success has no effect. Only one creature can bear this illusionist's charge; a new mark ends the old one. If the target already bears its charge, consume that charge before the save and instead deal 3d8 lightning damage on failure or half on success, without applying a new charge. A charged creature can spend an action to discharge itself safely. This saving-throw damage cannot be Blocked.
   - name: Swap Illusion
-    description: Teleport to the space of one of its visible duplicates within 30 ft. and disperse that duplicate.
-      The destination must be an unoccupied space the illusionist can actually occupy. This uses the same duplicate
-      pool as the reaction and grants no extra turn or attack.
+    description: |-
+      Teleport to the space of one of its visible duplicates within 30 ft. and disperse that duplicate. The destination must be an unoccupied space the illusionist can actually occupy. This uses the same duplicate pool as the reaction and grants no extra turn or attack.
   reactions:
   - name: Swap Illusion
-    description: When targeted by an attack, before its attack roll, teleport to a visible duplicate within
-      30 ft. and disperse it, using the same destination restrictions as the bonus action. Resolve the attack
-      against the illusionist in its new space if it remains a legal target within reach or range and line
-      of sight; otherwise the attack misses. This does not cancel areas or damage already resolved.
+    description: |-
+      When targeted by an attack, before its attack roll, teleport to a visible duplicate within 30 ft. and disperse it, using the same destination restrictions as the bonus action. Resolve the attack against the illusionist in its new space if it remains a legal target within reach or range and line of sight; otherwise the attack misses. This does not cancel areas or damage already resolved.
   - name: Counterspell (3/24h)
-    description: When a visible creature within 60 ft. casts a spell, before the spell resolves, spend a use
-      and make an Arcana check +10 against that spell's save DC. If the spell has no DC, use 10 + its level.
-      On success, the spell has no effect; its caster still spends its action and committed resources. On failure,
-      it resolves normally. This cannot remove an effect that has already resolved.
+    description: |-
+      When a visible creature within 60 ft. casts a spell, before the spell resolves, spend a use and make an Arcana check +10 against that spell's save DC. If the spell has no DC, use 10 + its level. On success, the spell has no effect; its caster still spends its action and committed resources. On failure, it resolves normally. This cannot remove an effect that has already resolved.
   spell_references:
   - name: Minor invisibility
     group: Arcane spells
@@ -1569,75 +1028,422 @@ entries:
     group: Arcane spells
   - name: Shocking grasp
     group: Arcane spells
-  block_rules: Rested Block equals DEX modifier +3; the fixed AC grants no equipment Block or armor training.
-    Temporary Block is spent first and does not stack. Saving-throw-only damage cannot be Blocked.
+  block_rules: |-
+    Rested Block equals DEX modifier +3; the fixed AC grants no equipment Block or armor training. Temporary Block is spent first and does not stack. Saving-throw-only damage cannot be Blocked.
   ability_score_status: reconstructed
-  source_system: Six-score homebrew / handwritten Varis encounter card
-  source_ability_scores:
-    method: Authored completion authorized by the user; no six-score array appears on the card.
-    note: INT 22 and proficiency +4 give spell attack +10 and save DC 18; other scores support a mobile elite
-      caster.
-  source_completion:
-    status: Completed with the user's explicit creative authorization on 2026-12-02.
-    cr_status: Provisional Varis encounter estimate; not a balance certification.
-    fields:
-    - AC, six scores, movement, Block, saves, skills, senses, languages, size, type and CR
-    - Increased HP and percentage-scaled injury triggers
-    - Complete illusion, Zap, swap, full-turn ultimate, counterspell and resource rules
-  source_author_clarification:
-  - i denotes the Illusion Swarm trigger; a means action; b/a means bonus action; b/r means bonus or reaction.
-  - FT means a full turn, like an ultimate ability; the initial F1 transcription is corrected to FT.
-  - Zap's two damage values may represent a secondary activation; the user authorized a creative interpretation
-    of DC 15.
-  - The user said the card HP seemed too low and authorized creative completion.
-  conversion_notes:
-  - 'The card''s ten HP squares at five HP each record 50 HP. The playable elite profile deliberately uses
-    150 HP after the user''s HP feedback. Three i markers above the second, fifth and eighth squares become
-    one-time injury thresholds at 80%, 50% and 20% HP: 120, 75 and 30. A large hit never creates multiple stacked
-    waves, and healing cannot farm new waves.'
-  - Retained +10 Shocking Grasp, DC 18 stun and 5d8 damage as fixed monster statistics. Its melee reach, lightning
-    type, CON save and one-round Stunned duration follow the current named Varis spell. Block DC is attack
-    bonus +8; damage and the stun require an unblocked strike.
-  - Interpreted b/a as bonus action, not either an action or bonus action. Zap's source 1d12/3d8 is a bounded
-    two-step charge/discharge effect using an authored DC 15 DEX save. Swap supports both stated action types
-    and consumes a real active duplicate; it does not automatically erase ranged attacks.
-  - Full-turn Lightning Rod spends all three turn action types and suspends reactions while telegraphing a
-    destructible, concentration-dependent burst. All rod durability, area, damage and timing values are authored
-    completions. No independent summoned creature, recursive action or new player spell is created.
-  - Three Counterspell boxes and one Dispel box become finite 24-hour reserves. Counterspell follows the current
-    warmage's Arcana-versus-spell-DC approach, with an explicit no-DC fallback; Dispel magic and Minor invisibility
-    use their current Varis entries. Source usage counts remain distinct from HP.
-  replacement_sources:
-  - name: Current named spells
-    description: data/draft-spells/lvl-1-arcane-spells.yaml / Shocking grasp; Minor invisibility; data/draft-spells/lvl-3-arcane-spells.yaml
-      / Dispel magic
-  - name: Current counterspell check
-    description: data/classes/sorcerer/warmage.yaml / Force counterspell
-  - name: Current Block and Stunned
-    description: data/draft-reference/combat.yaml; data/conditions.yaml / Stunned
-  source_ref: User-supplied handwritten combat card / Azamar / image-1796239492763.jpg
-  source_original:
-    title: Azamar
-    hp_squares: 10
-    hp_per_square: 5
-    hp: 50
-    transcription: 'Azamar
-
-      HP: 10 squares; i markers above the 2nd, 5th and 8th squares
-
-      Countersp: 3 marked-use boxes
-
-      dispell: 1 box
-
-      i - illusion swarm
-
-      a - invis
-
-      b/a - Zap DC 15, 1d12/3d8, 30 ft
-
-      b/r - swap illusion
-
-      a: shocking grasp +10, DC 18 stun, 5d8
-
-      FT: Lightning rod'
-    image: image-1796239492763.jpg
+- name: Arcane Weaver
+  group: Spellcasters
+  reference: DnD_Notes_Organized.xlsx / Phase I!A1:A3; C4:F66
+  meta: Medium humanoid (any ancestry), any alignment
+  size: Medium
+  type: humanoid
+  alignment: any alignment
+  cr: '21'
+  ac: 18 (21 during Woven Arcana)
+  hp: '270'
+  speed: 30 ft.
+  block: 6 / +6 check
+  abilities:
+    str: '14'
+    dex: '22'
+    con: '24'
+    int: '20'
+    wis: '18'
+    cha: '26'
+  proficiency_bonus: '+5'
+  saving_throws: DEX +11, CON +12, CHA +13
+  damage_resistances: psychic, radiant, force; replaced by Woven Arcana while that phase lasts
+  damage_immunities: bludgeoning, piercing and slashing from nonmagical attacks
+  condition_immunities: Charmed, Afraid, Terrified, Paralyzed
+  skills: Perception +9
+  senses: truesight 60 ft., darkvision 120 ft., passive Perception 19
+  languages: Common, Celestial, Elvish, Infernal
+  description: |-
+    An elite artisan who turns enchanted thread and the fabric of spells into weapons. Use it as a master enchanter, an independent guardian of an arcane workshop or a dangerous patron of magical crafts.
+  traits:
+  - name: Many-Handed Spellweaver
+    description: |-
+      On its turn the weaver has one action, one bonus action and one move action. Multiattack spends its action and makes six attacks; it is not six actions. It has two reactions between the starts of its turns, with at most one reaction to the same trigger. Sever the Thread is still limited to once between the starts of its turns. Legendary actions and loom actions have their own budgets below. It cannot act or react while Incapacitated.
+  - name: Woven Arcana (1/24h)
+    description: |-
+      The first time damage leaves the weaver below 135 HP but above 0 HP, it may enter Woven Arcana without an action. This lasts 1 minute (10 rounds) and ends early if it is Incapacitated. AC becomes 21. Replace its listed damage resistances with resistance to every damage type except force; force resistance is suspended for this phase, while its printed damage immunities remain. Once during the phase, after failing a saving throw, it may choose to succeed instead, without an action. That Legendary Resistance has one use per 24 hours, shared across every activation. The phase does not heal, revive it or reset any other resource; healing cannot restore the spent phase trigger.
+  - name: Synthetic Magic Savant
+    description: |-
+      Damage from the weaver's listed magical powers ignores damage resistance granted by worn armor, a magic-item enchantment or an active spell ward. It does not ignore a creature's innate resistance, any damage immunity, Block, saving throws or an effect that prevents a power from being used. Unravel Countermagic below supplies its finite defense against counterspells.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make six attacks in any combination of Arcane Strands and Unraveling Stitch. Resolve each attack, Block and rider separately.
+  - name: Arcane Strands
+    description: |-
+      Melee spell attack: +11 to hit, reach 15 ft., one creature; Block DC 19. An unblocked strike deals 3d8 +6 force damage. If the target wears armor or magical cloth, it also makes a DC 18 STR save; failure leaves it Snared for 1 minute (it cannot move). It or an adjacent ally can spend an action to make a DC 18 STR check, ending the binding on success. The binding also ends if the weaver becomes Incapacitated. Multiple bindings from this attack do not stack; a new binding refreshes the duration. A successful Block prevents damage and the binding save.
+  - name: Unraveling Stitch
+    description: |-
+      Ranged spell attack: +13 to hit, range 60 ft., one creature; Block DC 21. An unblocked strike deals 4d6 +8 psychic damage. If the target maintains concentration on a spell, it makes a DC 19 CON save; on failure, that concentration ends. This save is additional to any ordinary concentration save caused by the damage. A successful Block prevents damage and this additional save.
+  bonus_actions:
+  - name: Weaver's Step (recharge 4-6)
+    description: |-
+      Teleport up to 60 ft. to an unoccupied space the weaver can see and occupy, without provoking opportunity attacks. This spends the bonus action and this power's recharge.
+  - name: Arcane Threadwork
+    description: |-
+      Manipulate one visible piece of unattended mundane cloth within 15 ft., occupying no more than a 5-ft. cube: fold it, tie or untie one knot, or mend a tear up to 1 ft. long. This harmless work uses no materials it does not already have and creates no enchantment. It cannot move or bind a creature, activate an item, cast a spell or grant a defensive bonus. The weaver may still use its action normally.
+  reactions:
+  - name: Sever the Thread (once per round)
+    description: |-
+      When a visible enemy within 10 ft. begins casting a spell, before the spell resolves, use one reaction to force a DC 18 INT save. On failure, the spell has no effect, its caster still spends the action and committed resources, and that caster takes force damage equal to 5 times the spell's printed level (0 for a cantrip). On success, the spell resolves normally and this power deals no damage. This cannot remove an effect that has already resolved. The saving-throw damage cannot be Blocked.
+  - name: Unravel Countermagic (2/24h)
+    description: |-
+      When a visible creature within 60 ft. would counter or interrupt one of the weaver's listed magical powers before it resolves, use one reaction and one use to cancel that single counter effect; the original power proceeds with its normal attacks, Block and saves. This cannot cancel a save, Block, already-resolved effect or ongoing suppression, and cannot be used recursively on itself or twice on the same casting. Both spent uses return after 24 hours.
+  legendary_actions:
+  - name: Legendary action pool
+    description: |-
+      The weaver has 3 legendary points, regaining spent points at the start of its turn. At the end of another creature's turn, while not Incapacitated, it may use one option and pay its cost. These points are separate from turn actions and the two-reaction budget. It can use only one option at each turn end.
+  - name: Silken Defense (1 point)
+    description: |-
+      Until the start of its next turn, add +5 AC against the next attack roll made against the weaver, then end this defense. If that attack misses, the weaver may immediately teleport up to 10 ft. to a visible unoccupied space it can occupy, without a reaction. Repeated grants do not stack or protect against more than one attack.
+  - name: Thread Snap (2 points)
+    description: |-
+      Choose one visible magic item worn or held by a creature within 60 ft. Its wearer or holder makes a DC 18 CHA save. On failure, that item's magical properties are suppressed for 1 minute; ordinary material properties remain. Artifacts are unaffected. The creature repeats the save at the end of each of its turns, ending suppression on success. Only one item can be suppressed by this weaver at a time; choosing another ends the previous suppression. Suppression also ends if the weaver is Incapacitated. This saving-throw effect cannot be Blocked.
+  - name: Reweave Reality (3 points; recharge 6)
+    description: |-
+      Each other creature within 30 ft., including allies, makes a DC 20 WIS save. On failure, it is Snared in spectral fabric for 1 minute. At the start of each of its turns while bound, it makes a DC 18 INT check without spending an action; on failure, it cannot cast spells that turn. At the end of each of its turns, it repeats the DC 20 WIS save, ending both restrictions on success. Both restrictions end if the weaver is Incapacitated. Success on the initial save has no effect. This saving-throw area cannot be Blocked.
+  lair_actions:
+  - name: Arcane Loom initiative
+    description: |-
+      Only while within an active enchanted loom workshop, on initiative count 20 (losing ties), the weaver may choose one loom action. It cannot act while Incapacitated or choose the same option in consecutive rounds. The workshop grants no additional turns, summons or reaction budget.
+  - name: Fabric of Fate
+    description: |-
+      Gain 5 temporary HP for each hostile creature the weaver can see within 60 ft., to a maximum of 25 temporary HP. These last until the next initiative count 20 and do not stack with other temporary HP; keep the higher amount.
+  - name: Warp the Loom
+    description: |-
+      One visible enemy within 30 ft. makes a DC 17 STR save. On failure, pull it up to 15 ft. along the ground to a visible unoccupied space within 30 ft. of the weaver. The path cannot pass through a solid obstacle or another creature. Success has no effect. This forced movement does not provoke opportunity attacks and cannot be Blocked.
+  - name: Animate the Fabric
+    description: |-
+      One visible enemy within 60 ft. that is within 5 ft. of existing cloth makes a DC 19 DEX save. On failure, the cloth anchors to the workshop and the target is Grappled for 1 minute. It can spend an action to make a DC 19 STR or DEX check, ending the grapple on success; an adjacent ally can make the same check as an action. Anchored cloth has AC 12 and 10 HP, is immune to poison and psychic damage, and cannot Block; destroying it ends the grapple. The grapple also ends if the target is moved more than 5 ft. from the anchor, the weaver is Incapacitated, or this option is used again. The initial saving-throw effect cannot be Blocked.
+  block_rules: |-
+    Rested Block is 6, from DEX 22; the Block check is +6. Woven protection is fixed monster AC and grants no armor training or extra Block. Spend 1 Block after an attack hits and before damage; success negates its blockable damage and unblocked-strike riders. Temporary Block is spent first and does not stack.
+  ability_score_status: sourced
+  source_naming:
+    original_name: Zephyr Quill, Master of The Enchanted Loom
+    generic_name: Arcane Weaver
+    canonical_family_proposal: data/monsters/spellcasters.yaml
+    note: |-
+      Personal identity becomes a reusable creature role. Original aliases and setting context remain in collapsed source notes.
+  encounter_theme:
+  - Magic & artifice
+  - Settlements & roads
+- name: Avian Battle Healer
+  group: Healers
+  reference: dnd-character-sheet-cleric.xlsx / Stats and Profs.; Inventory, Spells; Spellcasting
+  meta: Medium humanoid (griphir), any alignment
+  size: Medium
+  type: humanoid
+  alignment: any alignment
+  cr: '3'
+  block: 4 / +6 check
+  saving_throws: WIS +6, CHA +1
+  skills: Acrobatics +5, Insight +6, Medicine +6, Religion +1, Survival +6
+  senses: passive Perception 14
+  languages: Common, Dwarven
+  equipment: Threaded leather armor; Kite shield; oversized scimitar; light crossbow; Wand of Healing
+  casting_ability: WIS
+  spell_attack: '+6'
+  spell_save_dc: '14'
+  traits:
+  - name: Healing Reserve
+    description: |-
+      Three d6 rest dice, restored after 24 hours; spending never exceeds three remaining. Healing Touch and Redemption share this pool. Morning Caller can restore at most one expended die after a short rest, without exceeding three. The healer also has six Divine Magic uses, restored after 24 hours. These are fixed creature reserves rather than player class progression or additional spell grants.
+  - name: Critical Healing
+    description: |-
+      When its spells, Healing Touch or consumables it created restore HP, roll 1d10 per recipient. On a 1, double that healing. Aura of Life increases healing within 10 ft. by 1 HP per die healed. Power of Light gives the healer +4 on death saves.
+  - name: Morning Caller
+    description: |-
+      After a short rest, regain an additional 1d10 HP and one expended rest die, up to its reserve maximum. This does not refresh daily spell, wand or Redemption uses. Its slashing talons supply the printed unarmed attack.
+  - name: Redemption (Each option 1/short rest)
+    description: |-
+      During combat, deliberately forgo advantage on one attack, save or skill check to restore one rest die, up to three. Separately, as a free action, spend one rest die to stabilize one dying creature within 10 ft., or two dice to return one creature that died since the end of the healer's previous turn to life at 1 HP, provided its body remains intact enough to live. The stabilize/revive option shares one use. A short rest takes one day; a long rest takes one week. Neither option restores the target's resources.
+  actions:
+  - name: Oversized Scimitar
+    description: |-
+      Melee attack +5, reach 5 ft., one target; Block DC 13. Unblocked strike deals 1d8 +3 slashing, or 2d6 +3 while wielded in both hands. The two-handed option requires stowing the shield and loses its +2 AC, +1 rested Block while the shield is unavailable; trained light armor still supplies proficiency to Block checks.
+  - name: Light Crossbow
+    description: |-
+      Ranged attack +5, range 100/200 ft., one target; Block DC 13. Unblocked strike deals 1d6 +3 piercing. Reload III and bolt DC 10 follow the current Light crossbow; the printed damage is retained. Stow the scimitar and free the shield hand to wield and reload the crossbow. While the shield is unavailable, use AC 16, rested Block 3 and Block check +6.
+  - name: Talons
+    description: Melee attack +2, reach 5 ft., one target; Block DC 10. Unblocked strike deals 1d6 slashing damage.
+  - name: Healing Touch
+    description: |-
+      Spend one rest die as an action to touch a creature and restore 1d10 +4 HP, then apply any applicable healing traits.
+  - name: Divine Magic (6/24h total)
+    description: |-
+      Spend one use and the current spell's normal action/components to cast Heal, Rune of light, Temperance or Preach death using WIS, attack +6 and save DC 14. Use printed base levels and all current effects; repeating Preach death requires another action and reserve use. Bolster is available at will with its current duration and nonstacking temporary HP. No optional upgrades are assumed.
+  - name: Wand of Healing
+    description: |-
+      Use the carried wand as an action, spending one of its ten charges to restore 1d8 +4 HP to one visible creature within 20 ft. Apply Aura of Life if applicable. These are the same physical wand's charges, shared with any other wielder; regain 1d6 at dawn, up to ten. Losing the wand removes this action.
+  - name: Shield Bolster
+    description: |-
+      As an action while using the Kite shield, gain one temporary Block until the start of its next turn. Multiple grants keep only the higher temporary amount.
+  bonus_actions:
+  - name: Brace
+    description: While using the Kite shield, gain +2 to Block checks until the start of its next turn.
+  spell_references:
+  - name: Bolster
+    group: Oath cantrips
+  - name: Heal
+    group: Oath spells
+  - name: Rune of light
+    group: Oath spells
+  - name: Temperance
+    group: Oath spells
+  - name: Preach death
+    group: Oath spells
+  block_rules: |-
+    With the shield: DEX +3 and shield Block +1 give four rested Block; DEX +3, proficiency +2 and armor Protection +1 give check +6 (+8 during Brace). Without it: AC 16, rested Block 3 and trained light-armor check +6. On initiative with the shield equipped, raise a depleted pool to at least one Block, spending that shield-granted floor last; this adds nothing to a full pool. Temporary Block is spent first and does not stack. Attacks and their strike riders require an unblocked strike; saving-throw-only effects cannot be Blocked.
+  ac: '18'
+  hp: '34'
+  speed: 30 ft.
+  abilities:
+    str: '10'
+    dex: '16'
+    con: '16'
+    int: '8'
+    wis: '18'
+    cha: '8'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  encounter_theme: Magic & artifice
+- name: Frost Arcanist
+  group: Elemental spellcasters
+  reference: Faila dnd-character-sheet-cleric.xlsx kopija.xlsx / Stats and Profs.; Inventory, Spells; Spellcasting
+  meta: Medium humanoid (ginasi), any alignment
+  size: Medium
+  type: humanoid
+  alignment: any alignment
+  cr: '5'
+  block: 2 / +2 check
+  saving_throws: CON +5, CHA +7
+  skills: Arcana +3, Insight +5, Perception +5, Performance +7, Persuasion +6, Survival +5
+  senses: passive Perception 15
+  languages: Common, Elvish, Primordial, Dwarven
+  damage_resistances: poison
+  equipment: Light crossbow
+  casting_ability: CHA
+  spell_attack: '+7'
+  spell_save_dc: '15'
+  traits:
+  - name: Fixed Defense
+    description: |-
+      AC 15 is a fixed unarmored creature defense. It carries no armor or shield and gains no armor Protection or training bonus to its DEX-based Block check.
+  - name: Spell Reserves
+    description: |-
+      Four level-1, three level-2 and two level-3 spell slots, plus twelve metamagic points. Restore these fixed creature reserves after 24 hours; they are not a player class's recovery rule. Slots pay the current named spell's level; no casting above level 3 or optional upgrade is assumed. The arcanist can concentrate on only one effect. At most one elemental created by it can be active; creating a replacement dismisses the previous one, with all current gemstone, command and duration costs retained.
+  actions:
+  - name: Crossbow
+    description: |-
+      Ranged attack +4, range 100/200 ft., one target; Block DC 12. Unblocked strike deals 1d8 +2 piercing. The source attack and damage are fixed creature exceptions; range, free-hand loading, Reload III and bolt DC 10 use current Light crossbow. No ammunition is created by resting.
+  - name: Spellcasting
+    description: |-
+      Cast a listed spell with its current action, range, components, effects, concentration and other costs, spending a slot of its level. Known spells are Flash freeze, Arc lightning, Arcane darts, Healing wish, Minor invisibility, Cryomancy, Point lightning, Slow, Glimpse, Wither, Summon elemental, Dispel magic and Illusory decoy. For Cryomancy, the two known options are Frost spike and Frost-mail. Levitate from the old sheet is replaced by the self-contained Levitation action. Arcane eye and lesser cryomancy are available at will; the separate Ice Spike preserves its recorded personal upgrade.
+  - name: Arcana Disruption
+    description: |-
+      Spend four metamagic points as an action to attempt to dispel an ongoing spell, magical ability or curse within 30 ft. Make an Arcana check +3 using the current Dispel magic DC/effect ordering. This cannot interrupt a cast already in progress, does not remove every effect at once, and cannot remove a curse whose rules explicitly require a different remedy.
+  - name: Levitation (1/24h)
+    description: |-
+      Concentrate for up to 10 minutes to lift itself or one willing visible creature within 30 ft. up to 20 ft. vertically. A bonus action changes height by up to 20 ft. Horizontal travel requires an existing flying speed or a surface to push against. The target descends safely when the power ends.
+  bonus_actions:
+  - name: Ice Spike
+    description: |-
+      Ranged spell attack +7, range 20 ft., one target; Block DC 15. Unblocked strike deals 7d4 +4 cold damage, with critical multiplier x3. This is the sheet's fixed personal monster power, not a grant of seven cantrip upgrades or a change to the player lesser cryomancy spell.
+  spell_references:
+  - name: lesser cryomancy
+    group: Arcane cantrips
+  - name: arcane eye
+    group: Arcane cantrips
+  - name: Flash freeze
+    group: Arcane spells
+  - name: Arc lightning
+    group: Arcane spells
+  - name: Arcane darts
+    group: Arcane spells
+  - name: Healing wish
+    group: Mystic spells
+  - name: Minor invisibility
+    group: Arcane spells
+  - name: Cryomancy
+    group: Arcane spells
+  - name: Point lightning
+    group: Arcane spells
+  - name: Slow
+    group: Arcane spells
+  - name: Glimpse
+    group: Mystic spells
+  - name: Wither
+    group: Arcane spells
+  - name: Summon elemental
+    group: Arcane spells
+  - name: Dispel magic
+    group: Arcane spells
+  - name: Illusory decoy
+    group: Arcane spells
+  block_rules: |-
+    Rested Block equals DEX +2, with no shield/armor Block or training bonus inferred. The source's current one remaining Block is spending, not a new rested maximum. Temporary Block does not stack.
+  ac: '15'
+  hp: '40'
+  speed: 30 ft.
+  abilities:
+    str: '10'
+    dex: '14'
+    con: '14'
+    int: '10'
+    wis: '14'
+    cha: '18'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  encounter_theme:
+  - Magic & artifice
+  - Elemental forces
+- name: Travelling Bard
+  group: Bards
+  reference: |-
+    Faila Faila dnd-character-sheet-cleric.xlsx kopija.xlsx kopija.xlsx / Stats and Profs.; Inventory, Spells; Spellcasting
+  meta: Medium humanoid (human), any alignment
+  size: Medium
+  type: humanoid
+  alignment: any alignment
+  cr: '1'
+  block: 2 / +4 check
+  saving_throws: WIS +3, CHA +5
+  skills: Arcana +2, Insight +3, Medicine +3, Performance +3, Persuasion +5
+  senses: passive Perception 11
+  languages: Common, Dwarven
+  equipment: Woven armor; Buckler; Rapier
+  casting_ability: CHA
+  spell_attack: '+5'
+  spell_save_dc: '13'
+  traits:
+  - name: Talent Reserve
+    description: |-
+      Two d6 rest dice, restored after 24 hours. Casting a levelled Talent spell spends dice equal to the spell's base level without rolling them; no spell slots or free upcasts are supplied. These creature resets are local, not a change to player rest-die recovery. Concentrate on only one effect.
+  actions:
+  - name: Rapier
+    description: |-
+      Melee attack +4, reach 5 ft., one target; Block DC 12. Unblocked strike deals 1d6 +2 piercing. Uses the current Rapier's properties; no automatic second attack or extra maneuver is granted.
+  - name: Talent Magic
+    description: |-
+      As the current spell's action, cast Healing wish or Arcane darts for one rest die, or Cryomancy for two. Use CHA, spell attack +5 and save DC 13, with current components, range, effects and concentration; Frost spike is its one known Cryomancy option. Lesser cryomancy is available at will as an action at its base form. No optional upgrades are assumed.
+  bonus_actions:
+  - name: Bardic Inspiration (3/24h)
+    description: |-
+      One ally other than the bard within 30 ft. that can hear it gains a d4 inspiration die for 1 minute. The ally may add it to one ability check after rolling but before the outcome is declared, consuming it; this includes skill checks, not attacks or saves. A creature holds only one of this bard's dice at once; no dice stack on one roll. Daily uses refresh after 24 hours. This spends neither an ally's reaction nor an extra turn.
+  spell_references:
+  - name: lesser cryomancy
+    group: Arcane cantrips
+  - name: Healing wish
+    group: Mystic spells
+  - name: Cryomancy
+    group: Arcane spells
+  - name: Arcane darts
+    group: Arcane spells
+  block_rules: |-
+    DEX gives two rested Block. Buckler training gives check +4 while used; without it, AC becomes 13 with the same pool and trained light-armor check +4. Temporary Block is spent first and does not stack. Saving-throw-only effects cannot be Blocked.
+  ac: '14'
+  hp: '14'
+  speed: 30 ft.
+  abilities:
+    str: '8'
+    dex: '14'
+    con: '14'
+    int: '10'
+    wis: '12'
+    cha: '16'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  encounter_theme:
+  - Settlements & roads
+  - Magic & artifice
+- name: Storm Ginasi Druid
+  group: Storm druids
+  reference: Elven resource batch / 2026-12-03 / Storm Ginasi Druid
+  encounter_theme: Mountains & highlands
+  description: An air-descended Ginasi draws storm winds into a hovering mantle. Its lineage has two elemental affinities;
+    flight, wind wards and storm strikes are trained druidic powers.
+  meta: Medium humanoid elemental (ginasi), any alignment
+  size: Medium
+  type: humanoid elemental (ginasi)
+  alignment: any alignment
+  cr: '7'
+  ac: '15'
+  hp: 65 (10d8 + 20)
+  speed: 30 ft., fly 30 ft. (hover)
+  block: 4 / +7 check
+  abilities:
+    str: '10'
+    dex: '18'
+    con: '14'
+    int: '12'
+    wis: '18'
+    cha: '11'
+  proficiency_bonus: '+3'
+  senses: passive Perception 17
+  languages: Common, Primordial (Auran dialect)
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: 'Ginasi: Elemental affinity and Dual-elemental'
+    description: Elemental affinity grants lightning resistance and allows spells that heal elementals to heal it.
+      Its selected Ginasi lineage, Dual-elemental, adds sonic resistance. Its printed final scores already include
+      ancestry. It has humanoid and elemental types, a 30-ft. base walk, Perception proficiency and Primordial language
+      proficiency.
+  - name: Storm Mantle
+    description: Its 30-ft. hover flight is an individual druidic adaptation, not a universal Ginasi lineage effect.
+      It can hover while conscious and not Incapacitated; losing this ability while aloft makes it fall.
+  - name: Storm-imbued Sickle
+    description: A creature-specific enchanted Sickle uses 1d8 slashing instead of the ordinary 1d4, plus the listed
+      lightning rider. It is Agile and Light; its Tool property adds +1 to appropriate noncombat cutting/harvesting
+      checks. It is not Swift.
+  actions:
+  - name: Multiattack
+    description: Make two Storm Sickle attacks. Resolve each attack and Block separately.
+  - name: Storm Sickle
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 4 slashing
+      plus 1d8 lightning damage.'
+  - name: Lightning Strike (recharge 5–6)
+    description: Choose a visible point within 60 ft. Each creature within 5 ft. of it makes a DC 15 Dexterity save,
+      taking 4d10 lightning damage on failure or half on success. Cannot be Blocked.
+  - name: Briar Binding (2/day)
+    description: Choose a visible 15-ft. square of ground within 60 ft. Creatures there make a DC 15 Strength save
+      or are Snared by roots for up to 1 minute. A Snared creature can use an action for a DC 15 Athletics or Acrobatics
+      check to escape. Growth ends if the druid is Incapacitated or uses this ability again. Cannot be Blocked.
+  - name: Restoring Rain (2/day)
+    description: One willing creature within 30 ft. regains 3d8 + 4 HP, capped by missing HP. Requires voice and
+      a free hand holding the focus.
+  - name: Soaring Lift (1/long rest)
+    description: With a free hand and spoken invocation, touch one willing Large or smaller creature or unattended
+      object up to 500 lb. Lift it vertically up to 20 ft. and suspend it for up to 1 minute while the druid concentrates.
+      Once on each of its turns it may spend its move action to move the target up or down up to 20 ft. within 60
+      ft. of itself; no horizontal movement. Ending concentration lowers the target safely 20 ft. per round. Concentration
+      ends when Incapacitated, voluntarily dismissed, or after failing a Constitution save (DC 10 or half damage
+      taken, whichever is higher) on taking damage.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked. Leather armor adds no equipment Block or Protection; training adds PB +3 to Dexterity +4
+    for +7.
+  equipment: Leather armor (trained); storm-imbued Sickle (creature-specific profile below); druidic focus; no shield.
+  ability_score_status: sourced
+  saving_throws: Dex +7, Wis +7
+  skills: Arcana +4, Nature +4, Perception +7
+  damage_resistances: lightning, sonic
+  bonus_actions:
+  - name: Wind Shield
+    description: Until the start of its next turn, the next melee or ranged attack against the druid has disadvantage.
+      Applies to one attack and does not stack with itself.
+  reactions:
+  - name: Storm's Fury
+    description: After taking damage from an identifiable creature it can see within 60 ft., that creature makes
+      a DC 15 Dexterity save, taking 3d6 lightning damage on failure or half on success. Cannot be Blocked. Cannot
+      trigger from reflected or retaliatory damage, and this damage cannot trigger reflection or retaliation.

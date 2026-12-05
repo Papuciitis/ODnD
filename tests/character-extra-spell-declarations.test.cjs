@@ -85,7 +85,7 @@ test('extra spell choices survive backup, source removal and restoration with sp
   const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')()),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
   const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
   const entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='More occult spells known');
-  entry.automation=declaration('occult');entry.details.requirements=[];entry.name='Unregistered extra spell gift';
+  entry.automation={repeatLimit:1,abilityIncrease:false,...declaration('occult')};entry.details.requirements=[];entry.name='Unregistered extra spell gift';
   metadata.automation.sources[entry.entryId]=entry.automation;
   const rules=h.context.CharacterRules.create(metadata,catalog);
   let c=rules.enable(h.context.CharacterState.normalizeCharacter({level:6,abilities:{int:16,wis:16,cha:16},restDice:{current:3,max:6}}));

@@ -91,6 +91,8 @@ def collection_documents(data):
         allowed = {"section", "entries"}
         if document["section"] == "monsters":
             allowed.add("monster_overrides")
+        if document["section"] == "magic-items" and "rarity" in document:
+            allowed.update({"rarity", "attunement"})
         if document.keys() - allowed:
             raise ValueError("collection documents must contain only section and entries")
         yield document
@@ -98,7 +100,17 @@ def collection_documents(data):
 
 def source_records(data):
     for document in collection_documents(data):
-        yield from named_records(document["section"], document["entries"])
+        if document['section'] == 'magic-items' and 'rarity' in document:
+            from magic_item_source import defaults
+            shared = defaults(document)
+            for section, group, name, fields in named_records(document['section'], document['entries']):
+                if group:
+                    raise ValueError(f'{name}: use rarity instead of group in a compact magic-item entry')
+                mapping(fields, f'{name} magic-item fields')
+                fields = {**shared, **fields}
+                yield section, name_text(fields['rarity'], f'{name} rarity'), name, fields
+        else:
+            yield from named_records(document["section"], document["entries"])
 
 
 def apply_monster_overrides(documents, sections):
@@ -193,7 +205,7 @@ def extract_embedded_summons(sections):
 
 def resolve_summon_references(sections):
     """Validate local and shared references after monster overrides have resolved."""
-    monsters, current_names, current_ids = {}, {}, {}
+    monsters, current_ids = {}, {}
     for entry in sections["monsters"]["entries"]:
         names = {entry["name"].casefold()}
         original = entry.get("monster_target", {}).get("name")
@@ -201,7 +213,6 @@ def resolve_summon_references(sections):
         names.update(name.casefold() for name in [original, naming.get("original_name"), *naming.get("previous_names", [])] if name)
         for name in names:
             monsters.setdefault(name, []).append(entry)
-        current_names.setdefault(entry["name"].casefold(), []).append(entry)
         for token in {entry_id("monsters", entry), entry["details"].get("id")} - {None}:
             current_ids.setdefault(token, []).append(entry)
 
@@ -241,7 +252,7 @@ def resolve_summon_references(sections):
                         for field in ("label", "notes"):
                             if field in reference:
                                 name_text(reference[field], location + "." + field)
-                        candidates = [*current_ids.get(monster, []), *current_names.get(monster.casefold(), [])]
+                        candidates = [*current_ids.get(monster, []), *monsters.get(monster.casefold(), [])]
                         matches = list({id(candidate): candidate for candidate in candidates}.values())
                         target = resolve(monster, matches, seen, location + ": ")
                         summons.append({**reference, "monster": target["name"], "entryId": entry_id("monsters", target)})
@@ -283,38 +294,50 @@ def _compile_data(data_dir: Path) -> list[dict]:
             data = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
             if path == 'rules-config.yaml':
                 continue  # Validated before any source/declaration compilation.
-            for section, group, name, details in source_records(data):
-                name = name_text(name, "entry name")
-                if not isinstance(group, str):
-                    raise ValueError(f"group for {name!r} must be text")
-                entry = {"name": name, "group": group.strip(), "details": details, "source": path}
-                if section in {"spells", "geomancy-review"} and isinstance(details, dict) and "summons" in details:
-                    raise ValueError(f"{name}.summons: use summon_links to reference creatures in data/monsters")
-                if section == "spells":
-                    normalize_spell(entry)
-                group = entry["group"]
-                identity = (section, group.casefold(), name.casefold())
-                if identity in seen:
-                    raise ValueError(f"duplicate entry {name!r} in {section!r}, group {group!r}")
-                seen.add(identity)
-                if section == "spells" and isinstance(details, dict) and "id" in details:
-                    spell_id = entry_id(section, entry)
-                    if spell_id in spell_ids:
-                        raise ValueError(f"{name}.id: duplicate spell ID {details['id']!r}")
-                    spell_ids.add(spell_id)
-                normalize_local_annotations(section, entry)
-                if section == "monsters":
-                    mapping(details, f"{name} monster details")
-                if section == "feats" and isinstance(details, dict):
-                    for field in ("requirements", "requires"):
-                        if field in details:
-                            validate_requirements(details[field], tradition_ids(), f"{name}.{field}")
-                sections[section]["entries"].append(entry)
+            for document in collection_documents(data):
+                for section, group, name, details in source_records(document):
+                    name = name_text(name, "entry name")
+                    if not isinstance(group, str):
+                        raise ValueError(f"group for {name!r} must be text")
+                    entry = {"name": name, "group": group.strip(), "details": details, "source": path}
+                    if section == 'magic-items' and 'rarity' in document:
+                        from magic_item_source import prepare
+                        prepare(entry, document)
+                    if section in {"spells", "geomancy-review"} and isinstance(details, dict) and "summons" in details:
+                        raise ValueError(f"{name}.summons: use summon_links to reference creatures in data/monsters")
+                    if section == "spells":
+                        normalize_spell(entry)
+                    if section == 'feats':
+                        from feat_source import normalize as normalize_feat
+                        normalize_feat(entry)
+                    group = entry["group"]
+                    identity = (section, group.casefold(), name.casefold())
+                    if identity in seen:
+                        raise ValueError(f"duplicate entry {name!r} in {section!r}, group {group!r}")
+                    seen.add(identity)
+                    if section == "spells" and isinstance(details, dict) and "id" in details:
+                        spell_id = entry_id(section, entry)
+                        if spell_id in spell_ids:
+                            raise ValueError(f"{name}.id: duplicate spell ID {details['id']!r}")
+                        spell_ids.add(spell_id)
+                    normalize_local_annotations(section, entry)
+                    if section == "monsters":
+                        mapping(details, f"{name} monster details")
+                        from monster_provenance import prepare as prepare_monster
+                        prepare_monster(entry)
+                    if section == "feats" and isinstance(details, dict):
+                        if 'requirements' in details:
+                            validate_requirements(details['requirements'], tradition_ids(), f'{name}.requirements')
+                    sections[section]["entries"].append(entry)
             for document in collection_documents(data):
                 if document["section"] == "monsters" and "monster_overrides" in document:
                     monster_overrides.append((path, document["monster_overrides"]))
         except (KeyError, ValueError, TypeError, yaml.YAMLError) as exc:
             raise ValueError(f"{path}: {exc}") from exc
+    from magic_item_source import complete as complete_magic_items
+    complete_magic_items(sections, data_dir)
+    from monster_provenance import complete as complete_monsters
+    complete_monsters(sections, data_dir)
     extract_embedded_summons(sections)
     apply_monster_overrides(monster_overrides, sections)
     validate_monster_themes(sections)
@@ -335,4 +358,6 @@ def _compile_data(data_dir: Path) -> list[dict]:
     resolve_review_builders(sections)
     from source_local_annotations import resolve as resolve_local_annotations
     resolve_local_annotations(list(sections.values()))
+    from class_reading import attach as attach_reading_views
+    attach_reading_views(sections)
     return list(sections.values())

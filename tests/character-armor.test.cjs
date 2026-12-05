@@ -292,7 +292,7 @@ test('every catalog armor previews the character-specific AC calculation before 
   const armors = catalog.find(section => section.key === 'items').entries.filter(entry => entry.details['Base AC'] !== undefined);
   assert.ok(armors.length >= 22);
   for (const entry of armors) {
-    builder.handleChange({dataset: {builderItem: ''}, value: JSON.stringify(['items', entry.group, entry.name])});
+    builder.handleChange({dataset: {builderItem: ''}, value: h.context.RuleIdentity.entryId('items', entry)});
     const html = shows.at(-1)[1];
     assert.match(html, /aria-label="Defence if equipped"/, entry.name);
     assert.match(html, /If equipped: AC \d+/, entry.name);

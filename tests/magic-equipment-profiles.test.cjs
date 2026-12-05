@@ -130,6 +130,57 @@ test('renamed magic weapons retain proficiency in their named mundane base weapo
   assert.equal(derive([row(blade,{attuned:true,weaponTraining:'untrained'})],training).attacks[0].trained,false);
 });
 
+test('ordinary craftsmanship variants retain named base proficiency without becoming magic weapons',()=>{
+  const {browser,catalog}=boot([]);
+  const blade={name:'Forged longsword',group:sword.group,source:'draft-reference/crafted-equipment.yaml',
+    details:{...copy(sword.details),id:'forged-longsword',base_item:'Longsword'}};
+  catalog[0].entries.push(blade);
+  const owned={id:'owned-forged',name:blade.name,entryId:browser.MagicItems.entryId('items',blade),
+    quantity:1,equipped:true};
+  const derive=fields=>copy(browser.CharacterEquipment.derive({inventory:[{...owned,...fields}]},catalog,
+    {...context,proficiencies:{weapons:'longswords'}}));
+  const attack=derive({}).attacks[0];
+  assert.equal(attack.trained,true);
+  assert.equal(attack.bonus,6);
+  assert.equal(attack.damage,'1d8s + 3');
+  assert.equal(attack.blockDC,14);
+  assert.equal(derive({weaponTraining:'untrained'}).attacks[0].trained,false);
+  assert.deepEqual(copy(browser.MagicItems.inventoryFields({...blade,section:'items'})),{});
+});
+
+test('ordinary crafted armor and shields retain proficiency in their named base equipment',()=>{
+  const {browser,catalog}=boot([]);
+  for(const base of [leather,shield]){
+    const variant={name:'Crafted '+base.name,group:base.group,source:'draft-reference/crafted-equipment.yaml',
+      details:{...copy(base.details),id:'crafted-'+base.name,base_item:base.name}};
+    catalog[0].entries.push(variant);
+    const derive=entry=>copy(browser.CharacterEquipment.derive({inventory:[{id:'owned',name:entry.name,
+      entryId:browser.MagicItems.entryId('items',entry),quantity:1,equipped:true}]},catalog,
+      {...context,proficiencies:{armor:base.name}}));
+    const original=derive(base),crafted=derive(variant);
+    assert.equal(original.blockProficient,true,base.name);
+    assert.equal(crafted.blockProficient,true,variant.name);
+    assert.equal(crafted.armorClass,original.armorClass,variant.name);
+    const untrained=copy(browser.CharacterEquipment.derive({inventory:[{name:variant.name,
+      entryId:browser.MagicItems.entryId('items',variant),quantity:1,equipped:true}]},catalog,
+      {...context,proficiencies:{armor:'Unrelated equipment'}}));
+    assert.equal(untrained.blockProficient,false,variant.name);
+  }
+});
+
+test('base equipment supplies its training family when its browse group differs',()=>{
+  const pike={name:'Pike',group:'martial polearms',details:{type:'martial',group:'polearms',
+    damage:'2d4p',properties:'Two-handed, Reach I',maneuvers:[]}};
+  const variant=magic('Crafted pike','crafted-pike',{base_item:'Pike'});
+  const {browser,catalog,row,derive}=boot([variant]);
+  catalog[0].entries.push(pike);
+  assert.equal(browser.MagicItems.equipment({...variant,section:'magic-items'},catalog).details.group,'polearms');
+  const attack=derive([row(variant)],{proficiencies:{weapons:''},weaponGroups:['polearms']}).attacks[0];
+  assert.equal(attack.trained,true);
+  assert.equal(attack.bonus,6);
+  assert.equal(attack.damage,'2d4p + 3');
+});
+
 test('custom weapon training overrides stop inheriting named base proficiency only while active',()=>{
   for (const overrides of [{weapon_type:'martial'},{weapon_group:'firearms'},
     {weapon_type:'martial',weapon_group:'firearms'}]) {

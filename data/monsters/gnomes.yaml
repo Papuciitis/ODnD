@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Infernal Gnome Enchanter
   group: Setting creature conversions
-  encounter_theme: Infernal invasions
-  id: converted-infernal-gnome-enchanter
+  reference: https://www.scribd.com/document/590183663#page=40
+  encounter_theme: [Forests, Magic & artifice]
   meta: Small humanoid, unaligned
   size: Small
   type: humanoid
@@ -26,151 +25,28 @@ entries:
   languages: Common, Gnomish, Infernal
   traits:
   - name: Fey-Born Guile
-    description: >-
-      Has +1 on DEX (Stealth) checks in woodland and may use its CHA casting modifier for Persuasion. It does
-      not automatically charm willing listeners.
+    description: |-
+      Has +1 on DEX (Stealth) checks in woodland and may use its CHA casting modifier for Persuasion. It does not automatically charm willing listeners.
   actions:
   - name: Dagger
-    description: >-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage.
-      Agile, Light, Swift, Throw 20/40.
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage. Agile, Light, Swift, Throw 20/40.
   - name: Arcane Lance
-    description: 'Ranged attack: +7 to hit, range 60/120 ft., one target; Block DC 15. Unblocked strike: 1d6
-      + 5 fire damage. '
+    description: 'Ranged attack: +7 to hit, range 60/120 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5
+      fire damage. '
   - name: Innate Spellcasting (3/day total)
-    description: >-
-      Casts one linked spell, using CHA and that spell's current casting time, range, components, concentration
-      and effects. The listed uses are shared across the whole list; casting consumes a use in addition to
-      any conditions or resources specified by the current spell. No source Mana or fast-casting action is
-      granted. These are monster-only permissions, not character spell grants.
+    description: |-
+      Casts one linked spell, using CHA and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
   - name: Call Flame (Recharge 5–6)
-    description: >-
-      Creates a 10-ft.-radius flaming area within 30 ft. for up to 3 rounds, requiring concentration. A creature
-      starting its turn there or first entering on its turn makes a DC 15 DEX save: 1d6 + 5 fire on failure,
-      half on success. A target is affected at most once per turn. Only one area can be active.
+    description: |-
+      Creates a 10-ft.-radius flaming area within 30 ft. for up to 3 rounds, requiring concentration. A creature starting its turn there or first entering on its turn makes a DC 15 DEX save: 1d6 + 5 fire on failure, half on success. A target is affected at most once per turn. Only one area can be active.
   - name: Burning Allies (1/day)
-    description: >-
-      From an existing open flame within 60 ft., calls one Ember Wisp for 1 minute with concentration. It
-      uses that complete monster profile and acts after the gnome. Without a bonus-action command, it takes
-      only a move plus Dodge. One summoned ally; no summoning recursion. Replaces the source's 1d3 allies
-      and competes with Call Flame/linked concentration spells.
+    description: |-
+      From an existing open flame within 60 ft., calls one Ember Wisp for 1 minute with concentration. It uses that complete monster profile and acts after the gnome. Without a bonus-action command, it takes only a move plus Dodge. One summoned ally; no summoning recursion. Replaces the source's 1d3 allies and competes with Call Flame/linked concentration spells.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=40
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Niemheim Enchanter
-    page: 40
-    abilities:
-      Communication: 3
-      Constitution: 1
-      Cunning: 2
-      Dexterity: 4
-      Magic: 5
-      Perception: 3
-      Strength: 1
-      Willpower: 2
-    speed_yards: 12
-    other_speed: ''
-    health: 27
-    defense: 14
-    armor_rating: 3
-    challenge: No Varis CR in source
-    mana: 65
-    spellpower: 15
-    spells:
-    - Arcane Bolt
-    - Arcane Shield
-    - Dream Sending
-    - Flame Blast
-    - Flaming Weapons
-    - Mind Blast
-    - Walking Bomb
-    - Spell Shield
-    printed_attacks:
-    - name: Arcane Lance
-      attack_bonus: 7
-      damage: 1d6+5
-    - name: Dagger
-      attack_bonus: 6
-      damage: 1d6+2
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Infernal invasions
-    attack_profiles:
-    - name: Dagger
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-    - name: Arcane Lance
-      ability: cha
-      bonus: 7
-      block_dc: 15
-      dc_adjustment: 0
-      damage_modifier: 5
-      offset: 0
-    equipment:
-      name: Leather
-      baseAC: 13
-      bulk: 0
-      block: 0
-      protection: 0
-      shield: null
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +6 includes proficiency +2
-    and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable
-    damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +6 includes proficiency +2 and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +1, DEX +4, CON +1, INT +2, WIS +3, CHA +5
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, CHA also includes max(existing rating,
-      Magic).
-    ratings:
-      Communication: 3
-      Constitution: 1
-      Cunning: 2
-      Dexterity: 4
-      Magic: 5
-      Perception: 3
-      Strength: 1
-      Willpower: 2
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, CHA also includes max(existing rating,
-      Magic).
   casting_ability: CHA
   spell_attack: '+7'
   spell_save_dc: '15'

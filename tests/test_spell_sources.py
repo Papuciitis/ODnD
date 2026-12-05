@@ -36,6 +36,52 @@ def entries(catalog, section):
 
 
 class StructuredSpellSourceTests(unittest.TestCase):
+    def test_leveled_spells_publish_their_native_upgrade_choices(self):
+        catalog = compile_spells([
+            spell(f'{tradition} lantern', group=tradition, lvl=2, upgrades=upgrades([
+                {'name': 'Extended light', 'desc': 'Extend the light by 10 feet.', 'type': 'multi-2'},
+            ])) for tradition in ['arcane', 'mystic', 'oath', 'occult']
+        ])
+        profiles = compile_character_rules(catalog)['spellProgressions']
+        self.assertEqual(len(profiles), 4)
+        for profile in profiles:
+            self.assertEqual((profile['kind'], profile['levels']), ('spell', [5, 9]))
+            self.assertEqual(profile['options'][0]['name'], 'Extended light')
+            self.assertEqual(profile['options'][0]['repeatLimit'], 2)
+
+    def test_skill_bonus_unlocks_preserve_the_spells_printed_thresholds(self):
+        intro = 'Choose an upgrade once you reach a +7, +10, and +13 bonus to religion:'
+        catalog = compile_spells([spell('Prayer', group='oath', lvl=1, upgrades=upgrades([
+            {'name': 'Endure', 'desc': 'Grant a +1 bonus to saves.'},
+        ], desc=intro, unlock={'skill': 'Religion', 'bonuses': [7, 10, 13]}))])
+        profile, = compile_character_rules(catalog)['spellProgressions']
+        self.assertEqual(profile['levels'], [])
+        self.assertEqual(profile['skillUnlock'], {'skill': 'Religion', 'bonuses': [7, 10, 13]})
+        self.assertEqual(profile['intro'], intro)
+        self.assertEqual(profile['automatic'], [])
+
+    def test_skill_bonus_unlocks_reject_invalid_or_ambiguous_thresholds(self):
+        for unlock in [
+            {'skill': 'Unknown', 'bonuses': [7]}, {'skill': 'Religion', 'bonuses': []},
+            {'skill': 'Religion', 'bonuses': [7, 7]}, {'skill': 'Religion', 'bonuses': [10, 7]},
+            {'skill': 'Religion', 'bonuses': [True]}, {'skill': 'Religion', 'bonuses': ['seven']},
+            {'skill': 'Religion'}, {'skill': 'Religion', 'bonuses': [7], 'count': 2},
+        ]:
+            with self.subTest(unlock=unlock), self.assertRaisesRegex(ValueError, r'Lantern\.upgrades\.meta\.unlock'):
+                compile_spells([spell(lvl=1, upgrades=upgrades([
+                    {'name': 'Endure', 'desc': 'Grant a +1 bonus to saves.'},
+                ], unlock=unlock))])
+
+    def test_seanse_of_prayer_publishes_the_upgrade_rules_from_varis_commit(self):
+        catalog = compile_data(Path(__file__).resolve().parents[1] / 'data')
+        profiles = compile_character_rules(catalog)['spellProgressions']
+        profile = next((profile for profile in profiles if profile['name'] == 'Seanse of prayer'), None)
+        self.assertIsNotNone(profile)
+        self.assertEqual(profile['skillUnlock'], {'skill': 'Religion', 'bonuses': [7, 10, 13]})
+        self.assertEqual([option['name'] for option in profile['options']], [
+            'To overcame mine enemies', 'To have the strength and will to endure', 'To help mine allies',
+        ])
+
     def test_group_and_id_are_derived_before_attaching_literal_rule_references(self):
         catalog = compile_spells([
             spell('Lantern Light', related_entries=[['spells', 'Major hexes', 'Anchor']]),

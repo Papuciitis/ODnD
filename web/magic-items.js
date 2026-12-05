@@ -6,7 +6,7 @@
   const clone = value => JSON.parse(JSON.stringify(value));
   const object = value => value && typeof value === "object" && !Array.isArray(value);
   const originals = new Map();
-  const provenanceKey = key => /^source_/.test(key) || key === "original_5e";
+  const provenanceKey = key => /^(?:source_|original_|conversion_notes$)/.test(key);
   let overrides = new Map();
   let storageError = "";
   const id = entry => String(entry.details?.id || JSON.stringify([entry.source || "", entry.group || "", entry.name]));
@@ -42,6 +42,7 @@
     if(original) {
       result.source=original.source;
       delete result.entryId;if(Object.hasOwn(original,'entryId'))result.entryId=original.entryId;
+      delete result.magicSource;if(Object.hasOwn(original,"magicSource"))result.magicSource=clone(original.magicSource);
       if (!Object.hasOwn(result.details,"category") && Object.hasOwn(original.details || {},"category")) {
         result.details.category=clone(original.details.category);
       }
@@ -116,7 +117,54 @@
     return persist(next);
   }
   function sourceCollection(section, source) {
-    return {section:"magic-items",entries:section.entries.filter(entry => entry.source === source).map(entry => ({...clone(entry.details),name:entry.name,group:entry.group}))};
+    const entries=section.entries.filter(entry=>entry.source===source);
+    const original=entry=>originals.get(id(entry)) || entry;
+    const collection=entries.map(original).find(entry=>entry.magicSource?.defaults)?.magicSource.defaults;
+    const first=entries[0]?original(entries[0]):{};
+    const defaults={rarity:collection?.rarity ?? first.details?.rarity ?? first.group ?? "",attunement:collection?.attunement ?? "No"};
+    return {section:"magic-items",...defaults,entries:entries.map(entry=>{
+      const metadata=original(entry).magicSource,details=clone(entry.details || {}),reference=metadata?.reference;
+      if(object(entry.automation))details.automation=clone(entry.automation);
+      delete details.name;delete details.group;
+      if(metadata) {
+        delete details.id;
+        if(Object.hasOwn(metadata,"authoredId"))details.id=metadata.authoredId;
+        if(details.type===metadata.inferredType)delete details.type;
+      }
+      const rarity=details.rarity ?? entry.group;
+      if(rarity===defaults.rarity)delete details.rarity;else details.rarity=rarity;
+      if(details.attunement===defaults.attunement)delete details.attunement;
+      if(reference)for(const key of Object.keys(details))if(key==="reference" || provenanceKey(key))delete details[key];
+      if(Array.isArray(details.summons))for(const summon of details.summons)if(object(summon))delete summon.entryId;
+      return {name:entry.name,...(reference?{reference}:{}),...details};
+    })};
+  }
+  function stringifyYaml(value, indent=0) {
+    const pad=" ".repeat(indent),nested=item=>(object(item)&&Object.keys(item).length)||(Array.isArray(item)&&item.length);
+    const scalar=item=>{
+      if(typeof item==="string" && item===item.trim() && /^[A-Za-z][A-Za-z0-9 _./’'(),—–+-]*$/.test(item)
+        && !/^(?:y|yes|n|no|true|false|on|off|null)$/i.test(item))return item;
+      const text=JSON.stringify(item);
+      if(typeof item==="number")return text.replace(/^(-?\d+)(e)/i,"$1.0$2");
+      return text.replace(/[\u0085\u2028\u2029]/g,char=>"\\u"+char.charCodeAt(0).toString(16).padStart(4,"0"));
+    };
+    if(Array.isArray(value))return value.length?value.map(item=>nested(item)?pad+"-\n"+stringifyYaml(item,indent+2):pad+"- "+scalar(item)).join("\n"):pad+"[]";
+    if(object(value))return Object.keys(value).length?Object.entries(value).map(([key,item])=>{
+      const label=/^[a-zA-Z_][\w-]*$/.test(key)?key:JSON.stringify(key);
+      // Literal blocks keep ordinary rules readable; quote characters YAML would normalize.
+      if(/^(?:desc|description)$/.test(key)&&typeof item==="string"&&!/[\r\u0085\u2028\u2029\x00-\x08\x0b\x0c\x0e-\x1f]/.test(item)) {
+        const trailing=item.match(/\n*$/)[0].length,lines=item.split("\n");
+        if(trailing)lines.pop();
+        const explicit=/^[ \t]/.test(lines.find(line=>line.length) || "")?"2":"";
+        const chomping=/^\n+$/.test(item)||trailing>1?"+":trailing===1?"":"-";
+        return pad+label+": |"+explicit+chomping+(item?"\n"+lines.map(line=>pad+"  "+line).join("\n"):"");
+      }
+      return nested(item)?pad+label+":\n"+stringifyYaml(item,indent+2):pad+label+": "+scalar(item);
+    }).join("\n"):pad+"{}";
+    return pad+scalar(value);
+  }
+  function sourceYaml(section, source) {
+    return stringifyYaml(sourceCollection(section,source))+"\n";
   }
   function equipment(entry, catalog, row) {
     if (entry?.section !== "magic-items") return entry;
@@ -130,6 +178,7 @@
       if(active && entry.details?.[key]!==undefined)details[key]=clone(entry.details[key]);
     }
     if(base?.details?.type!==undefined)details.type=base.details.type;
+    if(base?.details?.group!==undefined)details.group=base.details.group;
     if(active && ["simple","martial"].includes(String(entry.details?.weapon_type).toLowerCase()))details.type=String(entry.details.weapon_type).toLowerCase();
     const group=(active && entry.details?.weapon_group) || base?.group || entry.group;
     if(active && entry.details?.weapon_group)details.group=entry.details.weapon_group;
@@ -156,8 +205,8 @@
     for(const key of Object.keys(details))if(/^(?:original_|source_|conversion_notes$)/.test(key))delete details[key];
     return details;
   }
-  function download(name, value) {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"}));
+  function download(name, value, type="application/json") {
+    const url = URL.createObjectURL(new Blob([type==="application/json"?JSON.stringify(value,null,2)+"\n":value],{type}));
     const a = document.createElement("a"); a.href=url; a.download=name; a.click();
     setTimeout(() => URL.revokeObjectURL(url),1000);
   }
@@ -203,7 +252,7 @@
       input.value=String(value ?? "");label.append(input);form.append(label);fields.push(() => setter(input.value));
     }
     textField("Name",entry.name,value=>edited.name=value);
-    textField("Collection",entry.group,value=>edited.group=value);
+    textField("Rarity",entry.details?.rarity ?? entry.group,value=>{edited.group=value.trim();edited.details.rarity=value.trim();});
     if (globalThis.MagicCategories) {
       const label=node("label",undefined,"magic-field"), select=node("select");
       label.append(node("span","Category"));
@@ -215,7 +264,7 @@
       label.append(select);form.append(label);fields.push(()=>edited.details.category=select.value);
     }
     for(const [key,value] of Object.entries(entry.details || {})) {
-      if(key === "id" || (key === "category" && globalThis.MagicCategories) || provenanceKey(key))continue;
+      if(key === "id" || key === "rarity" || (key === "category" && globalThis.MagicCategories) || provenanceKey(key))continue;
       const title=/^(?:desc|description)$/.test(key)?"Converted rules":key.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
       if(value===null || typeof value!=="object") {
         textField(title,value,text=>edited.details[key]=typeof value==="number"?Number(text):text,/desc|rules|notes|effect|usage|activation|recharge/i.test(key)||String(value).length>100);
@@ -246,7 +295,7 @@
     sourceActions.append(button("Export source file",() => {
       try {
         const updated=saveDraft();
-        download((entry.source || "magic-items.yaml").split("/").at(-1),sourceCollection(section,entry.source));
+        download((entry.source || "magic-items.yaml").split("/").at(-1),sourceYaml(section,entry.source),"application/yaml");
         if(storageError){status.textContent="Source file exported. "+storageError;return;}
         changed(updated);
       }catch(error){status.textContent=error.message;}
@@ -264,6 +313,6 @@
     form.append(actions,sourceTools);
     wrap.append(form);return wrap;
   }
-  globalThis.MagicItems={id,entryId,apply,save,reset,backup,importBackup,sourceCollection,equipment,inventoryFields,inventoryBonus,requiresAttunement,searchable,toolbar,editor,
+  globalThis.MagicItems={id,entryId,apply,save,reset,backup,importBackup,sourceCollection,sourceYaml,stringifyYaml,equipment,inventoryFields,inventoryBonus,requiresAttunement,searchable,toolbar,editor,
     get storageError(){return storageError;}};
 })();

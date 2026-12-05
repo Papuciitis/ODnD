@@ -10,17 +10,25 @@ For compatible 5e imports, printed creature AC, HP, speed, attacks and six abili
 
 The current compendium's conditions, class features and spells take priority over incompatible 5e wording. Existing fitting abilities and statblocks supply missing mechanics. Each substituted rule is identified in the entry's conversion notes and replacement sources. Daily uses stay daily; short and long rests follow the current one-day and one-week defaults. Printed recharge dice retain their own timing.
 
-Chronica records ability modifiers rather than exact scores. The playable blocks use published scores where a matching profile is available, compatible existing donor scores where identified, and reconstructed scores for the remaining campaign profiles. Reconstruction chooses a score that preserves the recorded modifier and is marked **Reconstructed scores**. Source panels retain the original modifiers and explain the method; a reconstructed score is not claimed as an original source value. Nine otherwise blank NPC records use documented existing NPC baselines. Source challenge values are encounter estimates rather than a balance certification; missing campaign CRs, including Memory Devourer, have explicit provisional Vara estimates documented in conversion notes.
+Chronica records ability modifiers rather than exact scores. The playable blocks use published scores where a matching profile is available, compatible existing donor scores where identified, and reconstructed scores for the remaining campaign profiles. Reconstruction chooses a score that preserves the recorded modifier and is marked **Reconstructed scores**. Source panels retain the original modifiers and explain the method; a reconstructed score is not claimed as an original source value. Nine otherwise blank NPC records use documented existing NPC baselines. Source challenge values are encounter estimates rather than a balance certification; missing campaign CRs, including Memory Devourer, have explicit provisional estimates documented in conversion notes.
 
 Original text, source locations, repairs and donor references remain available in collapsed source panels. The extracted documents and sanitized monster-only Chronica export are tracked under `reference/monsters/source/`. Original unrelated campaign secrets are excluded.
+
+Current family YAML keeps rules separate from historical evidence through one fixed `reference` per imported creature. `reference/monsters/provenance.json` retains the exact original values and conversion notes; the build restores them for source panels and generates creature identity. Renames and family moves keep the same reference. Current copying profiles, spell profiles, variants and material configurations remain in the creature YAML. Spell and review `summon_links` use current creature names.
 
 The 55 recovered profiles use historical chat-search extracts rather than complete transcripts. With the user's explicit authorization, missing scores and mechanics are completed from current rules and compatible monster templates. Personal names become reusable enemy archetypes; the original aliases, recovered numbers, reconstructed values and provisional CRs remain in source notes. The [recovered inventory](recovered-monsters.md) maps every new profile to its source. No new player spells or class grants accompany these entries.
 
 The 69 reviewed generic creature titles now live directly in their canonical family definitions. Original aliases and all combat mechanics remain in the same statblock's source notes; the [name mapping](generic-monster-names.md) remains reference material. New titles should identify species, role, distinctive anatomy or equipment.
 
+The December 3 elven source batch adds 67 profiles, including supporting mounts and growth creatures and the other supplied monsters. Ordinary elves use the setting's existing ancestry traits; named individuals become reusable creature roles. The [coverage and conversion guide](elven-creatures.md) lists the profiles, editable families and source mapping.
+
 ## Add and edit on the webpage
 
+For a guided NPC draft, open **Many Dudes — Dwarf builder** from the Monster manual. The [dwarf builder guide](many-dudes.md) covers training, jobs, current ancestry/equipment rules, approximate CR, personal saves and creature YAML export. Saved builds remain ordinary monster entries; the existing freeform editor remains available.
+
 The manual opens with **creature families**. Choose a family to open expandable statblocks, or **Browse all** for the complete list. Family, CR, type and text filters can be combined. Encounter **Theme / setting** is optional under **More filters**. Breadcrumbs and previous/next navigation follow the creature family, independently of themes.
+
+Themes are eight broad encounter suggestions, independent of species and creature types. A creature can match more than one relevant theme. In the editor, enter one name per line; an untouched name or list retains its source shape in family exports. See [the theme guidance](monster-organization.md).
 
 Open **Create monster** and choose its source family, then enter its rules and stats. New work can use `monsters/new-creatures.yaml` until assigned to an established family. Existing creature tools allow editing or duplicating a statblock. Configurations, numerical previews, cancel and local saving retain their normal behavior. Changes save in this browser; they do not automatically update Git or another device.
 
@@ -28,7 +36,7 @@ For repository changes, select a source file in the collection tools and export 
 
 Spell and pending-review creatures use the same complete family export. Keep the spell's `summon_links` reference and its spell-specific rules. Generic nonspell tooling may still export an inline fragment for a genuinely embedded nonspell record; current spell source does not use that form.
 
-Imports of family files exported by this editor merge into browser edits after validation. Hand-authored YAML is edited in the code editor; the browser importer accepts its own exported format and a limited ordinary YAML subset. A file cannot silently move an existing creature from another source. Invalid imports leave the prior changes intact. Source notes and original numerical evidence remain preserved when editing a creature.
+Imports of family files exported by this editor merge into browser edits after validation. Hand-authored YAML is edited in the code editor; the browser importer accepts its own exported format and a limited ordinary YAML subset. Compact exports preserve known evidence references, omit generated creature IDs and expanded history, and use readable literal prose. A file cannot silently move an existing creature from another source or replace its evidence reference. Unknown evidence references must be authored with their archive record in the repository. Invalid imports leave the prior changes intact. Source notes and original numerical evidence remain preserved when editing a creature.
 
 Importer commands stage proposed historical conversions for review; they never overwrite the authored family files by default. Import snapshots under `reference/monsters/` document provenance and repeatable conversion, rather than supplying a second routine editing location.
 
@@ -60,3 +68,24 @@ These additions are standalone monster options. **Tarta creature options**, in `
 The Geochemical Golem has twelve optional material configurations, with accessible checkboxes, a four-material limit, material-cost preview and active-effect summary. The base profile remains visible; only selected materials contribute to the preview. Material names link to full rules. Per-material golem, weapon and Bastion effects remain separate contexts in `data/draft-reference/tarta-materials.yaml`, alongside the configuration rule and Moissanite. Configuring a preview does not rewrite the source creature or silently alter a saved character. Normal monster editing and YAML export remain available for permanent variants.
 
 All source and completion notes are collapsed outside the combat text. Choosing a creature option does not create or summon it automatically. Standalone NPCs use normal turns; companion control applies only when the GM or an existing effect makes the creature a controlled companion. Magnetite Guardian, Resilient Plant and the utility Stone Servant retain their noncombat roles. Saving-throw-only effects and automatic damage cannot be Blocked; attacks use the printed attack bonus and ordinary Block DC of bonus plus 8 unless a specific rule says otherwise.
+
+
+## Urban hunters and strange menageries
+
+The first reviewed creature-source addition step adds nine profiles with reusable creature titles, including a separate bounded ooze offspring. Their original identities, preserved numbers and conversions are recorded in the [addition guide](creature-source-additions.md). The [complete inventory and naming map](creature-source-inventory.md) tracks later batches, with contents-only and lore-only candidates kept separate from playable additions.
+
+## Wild beasts and venomous predators
+
+The next reviewed source step adds 13 beasts: two hounds, a crow, a beetle, an ape, a water-running steed, five giant snakes, a musk bear and a rat swarm. All live in Beasts and have their own Newest additions heading. The [addition guide](creature-source-additions.md#wild-beasts-and-venomous-predators) records the source identities, preserved numbers and explicit conversion rulings.
+
+## Wild hybrids and ambush predators
+
+The third source step adds 14 reviewed hybrids and ambushers, including a coastal Crab Shark and 13 monstrosities. Their source numbers, current Block/condition handling, explicit swallow/hold limits and original names are recorded in the [addition guide](creature-source-additions.md#wild-hybrids-and-ambush-predators).
+
+## Webs, spores and living slime
+
+The fourth source step adds five plants, five oozes and six spiders. Their source numbers and explicit copying, splitting, engulf, root, gaze, poison and maximum-HP completions are recorded in the [addition guide](creature-source-additions.md#webs-spores-and-living-slime).
+
+## Storm ogres, armed brutes and trolls
+
+The fifth source step adds nine ogre-family profiles and two completed troll variants in a new Trolls family. The [addition guide](creature-source-additions.md#storm-ogres-armed-brutes-and-trolls) records PDF verification, inherited chassis/overrides, the SRD Troll donor and current Block/condition/lair conversions. The existing River Troll in Giants remains separate.

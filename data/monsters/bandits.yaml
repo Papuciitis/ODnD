@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Bandit
   group: Chronica · Enemies/building
-  encounter_theme: Cities, guards & outlaws
-  id: chronica-16349
+  reference: Chronica Tales of Custead pt.2 / Enemies/building / entity 16349
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (any race), any non-lawful alignment
   ac: '12'
   hp: 2d8+2
@@ -21,101 +20,19 @@ entries:
     description: 'Attack +3 to hit; Block DC 11. Reach/range: 5 ft. Unblocked strike: 1d6+1 Slashing.'
   - name: Light crossbow
     description: 'Attack +3 to hit; Block DC 11. Reach/range: 80/320 ft. Unblocked strike: 1d8+1 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/building / entity 16349
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+0'
-      '98558':
-      - '+1'
-      '98559':
-      - '+1'
-      '98560':
-      - '+0'
-      '98561':
-      - '+0'
-      '98562':
-      - '+0'
-      '98563':
-      - 2d8+2
-      '98564':
-      - '12'
-      '98565':
-      - '30'
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Scimitar
-      - '+3'
-      - 5 ft
-      - 1d6+1
-      - Slashing
-      '98589':
-      - Light crossbow
-      - '+3'
-      - 80/320 ft
-      - 1d8+1
-      - Piercing
-      '98588': []
-      '98587': []
-      '98645': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651': []
-      '98650': []
-      '98649': []
-      '98648': []
-      '98647': []
-      '98646': []
   cr: 1/8
   senses: passive Perception 10
   languages: any one language (usually Common)
-  source_original_meta: Humanoid
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Bandit
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+0'
-      dex: '+1'
-      con: '+1'
-      int: '+0'
-      wis: '+0'
-      cha: '+0'
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: humanoid
-
 - name: Thug
   group: Chronica · Enemies/building
-  encounter_theme: Cities, guards & outlaws
-  id: chronica-16350
+  reference: Chronica Tales of Custead pt.2 / Enemies/building / entity 16350
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (any race), any non-good alignment
   ac: '11'
   hp: 5d8+8
@@ -129,121 +46,26 @@ entries:
     cha: '11'
   traits:
   - name: Pack tactics
-    description: >-
-      The Thug has advantage on an attack roll against a creature if atleast one of the thugs allies is within
-      5 ft of the creature and the ally isn't incapacitated
+    description: |-
+      The Thug has advantage on an attack roll against a creature if atleast one of the thugs allies is within 5 ft of the creature and the ally isn't incapacitated
   actions:
   - name: Mace
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d6+2 Bludgeoning.'
   - name: Heavy Crossbow
     description: 'Attack +2 to hit; Block DC 10. Reach/range: 100/400 ft. Unblocked strike: 1d10 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/building / entity 16350
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+2'
-      '98558':
-      - '+0'
-      '98559':
-      - '+2'
-      '98560':
-      - '+0'
-      '98561':
-      - '+0'
-      '98562':
-      - '+0'
-      '98563':
-      - 5d8+8
-      '98564':
-      - '11'
-      '98565':
-      - 30 feet
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Mace
-      - '+4'
-      - 5 ft
-      - 1d6+2
-      - Bludgeoning
-      '98589':
-      - Heavy Crossbow
-      - '+2'
-      - 100/400 ft
-      - 1d10
-      - Piercing
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Pack tactics
-      - >-
-        The Thug has advantage on an attack roll against a creature if atleast one of the thugs allies is
-        within 5 ft of the creature and the ally isn't incapacitated
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98645':
-      - ''
-      '98650':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
   cr: 1/2
   senses: passive Perception 10
   languages: any one language (usually Common)
-  source_original_meta: Humanoid
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Thug
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+2'
-      dex: '+0'
-      con: '+2'
-      int: '+0'
-      wis: '+0'
-      cha: '+0'
   block: 0 pool / +0 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: humanoid
-
 - name: Boarding Rapier Skirmisher
   group: Recovered enemy archetypes
-  encounter_theme: Seas & coasts
-  id: recovered-boarding-rapier-skirmisher
+  reference: GPT discussion / 2023-07-29 / Zephyr Swiftwind; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Waters & shores
   meta: Medium humanoid, chaotic good
   size: Medium
   type: humanoid
@@ -265,125 +87,48 @@ entries:
   languages: Common, Hadozee
   traits:
   - name: Precision Strike
-    description: >-
-      Once on its turn, an unblocked Rapier or Short Bow strike made with advantage adds 4d6 damage of the
-      weapon's type; no additional trigger is inferred.
+    description: |-
+      Once on its turn, an unblocked Rapier or Short Bow strike made with advantage adds 4d6 damage of the weapon's type; no additional trigger is inferred.
   - name: Fancy Footwork
-    description: >-
-      After it makes a melee attack against a creature, that creature cannot make opportunity attacks against
-      it for the rest of the turn.
+    description: |-
+      After it makes a melee attack against a creature, that creature cannot make opportunity attacks against it for the rest of the turn.
   - name: Sea Legs
     description: Advantage on Athletics and Acrobatics checks to keep balance aboard a vessel.
   actions:
   - name: Multiattack
-    description: >-
-      Make two Rapier attacks, or fire two Short Bow shots if it pays the intervening Reload I cost. Resolve
-      each attack and Block separately.
+    description: |-
+      Make two Rapier attacks, or fire two Short Bow shots if it pays the intervening Reload I cost. Resolve each attack and Block separately.
   - name: Rapier
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 3
-      piercing damage.'
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 3 piercing
+      damage.'
   - name: Short Bow
-    description: >-
-      Ranged attack: +7 to hit, range 60/180 ft., one target; Block DC 15. Unblocked strike: 1d4 + 3 piercing
-      damage. Reload I: after each shot, spend one regular, bonus, or move action to reload; Multiattack does
-      not waive this. This weapon critically hits on 19–20.
+    description: |-
+      Ranged attack: +7 to hit, range 60/180 ft., one target; Block DC 15. Unblocked strike: 1d4 + 3 piercing damage. Reload I: after each shot, spend one regular, bonus, or move action to reload; Multiattack does not waive this. This weapon critically hits on 19–20.
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Zephyr Swiftwind
-    date: '2023-07-29'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Zephyr Swiftwind
-    date: '2023-07-29'
-    recorded_statistics:
-      scores:
-      - '12'
-      - '16'
-      - '13'
-      - '10'
-      - '14'
-      - '15'
-      class: Swashbuckler8
-      weapons: Rapier, Shortbow
-      sneak_attack: 4d6
-    recovered_summary: Half-hadozee/half-ondonti sailor, sea-monster-hunting crew member.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2023-07-29 / Zephyr Swiftwind; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - AC,HP,speed and provisionalCR
-    - current Rapier/Short bow and reload rules
-    - explicit attack numbers and once-per-turn precision damage
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +7 with equipment proficiency. Temporary Block is spent first and does not stack; keep the higher
-    grant. A successful Block negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Missing defenses/HP are authorized enemy-profile completions. Uses current Rapier1d6 and Short bow1d4/ReloadI;
-    source precision damage remains once per turn.
-  - >-
-    Renamed from Zephyr Swiftwind to a reusable enemy or species profile. Personal names remain only in collapsed
-    source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 4 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Rapier weapon conversion
-    description: data/weapons.yaml / Rapier; historical monster-only dice overrides are identified in conversion
-      notes.
-  - name: Short Bow weapon conversion
-    description: data/weapons.yaml / Short bow; historical monster-only dice overrides are identified in conversion
-      notes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +7 with equipment proficiency. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   saving_throws: Dex+7, Int+4
   skills: Acrobatics +7, Athletics +5, Perception +6, Stealth +7, Sleight of Hand +7
   equipment:
   - name: Leather armor
     description: Current trained light armor; no equipment Block. Fixed AC 16 includes its agility.
   - name: Rapier
-    description: >-
-      agile; swift. Current weapon properties and listed maneuvers apply; its trained loadout is included
-      in the fixed monster statistics.
+    description: |-
+      agile; swift. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   - name: Short bow
-    description: >-
-      range 60/180 ft.; two-handed; reload I; crit range+. Current weapon properties and listed maneuvers
-      apply; its trained loadout is included in the fixed monster statistics.
+    description: |-
+      range 60/180 ft.; two-handed; reload I; crit range+. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   bonus_actions:
   - name: Cunning Action
     description: Dash, Disengage, or Hide; shares its one bonus action with any Swift attack.
   reactions:
   - name: Uncanny Dodge
-    description: >-
-      When hit by an attack from a creature it can see, halve that attack's damage. Still resolve any Block
-      separately before applying this reduction.
-
+    description: |-
+      When hit by an attack from a creature it can see, halve that attack's damage. Still resolve any Block separately before applying this reduction.
 - name: Veiled Poison Assassin
   group: Setting creature conversions
-  encounter_theme: Cities, guards & outlaws
-  id: converted-veiled-poison-assassin
+  reference: https://www.scribd.com/document/590183663#page=28
+  encounter_theme: Settlements & roads
   meta: Medium humanoid, unaligned
   size: Medium
   type: humanoid
@@ -405,166 +150,37 @@ entries:
   languages: Common
   traits:
   - name: Ambush Damage
-    description: >-
-      Once on its turn, an unblocked weapon strike deals 2d6 extra damage of the weapon's type if it has advantage
-      on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage.
-      This is a creature trait, not a Rogue class grant.
+    description: |-
+      Once on its turn, an unblocked weapon strike deals 2d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
   - name: Poison Doses (5 total)
-    description: >-
-      After an unblocked Hairpin/Stiletto strike, may spend one dose. Target makes a DC 14 CON save; failure:
-      Paralyzed until the end of its next turn, success: no effect. Alternatively the dose deals 1d6 poison
-      and Poisoned for 1 minute on failure, no added effect on success, repeating the CON save at the end
-      of each turn to end Poisoned. Select the dose type before the attack. All poison-bearing attacks share
-      five doses, replaced only with actual prepared poison.
+    description: |-
+      After an unblocked Hairpin/Stiletto strike, may spend one dose. Target makes a DC 14 CON save; failure: Paralyzed until the end of its next turn, success: no effect. Alternatively the dose deals 1d6 poison and Poisoned for 1 minute on failure, no added effect on success, repeating the CON save at the end of each turn to end Poisoned. Select the dose type before the attack. All poison-bearing attacks share five doses, replaced only with actual prepared poison.
   actions:
   - name: Fist
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 2
-      bludgeoning damage. '
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 2 bludgeoning
+      damage. '
   - name: Poison Hairpin
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 1
-      piercing damage. May spend one Poison Dose to apply the dose''s effects. '
+    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 1 piercing\
+      \ damage. May spend one Poison Dose to apply the dose's effects. "
   - name: Stiletto
-    description: >-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage.
-      May spend one Poison Dose to apply the dose's effects. Uses current Dagger: Agile, Light, Swift, Throw
-      20/40 (thrown option uses the same bonus and Block DC).
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage. May spend one Poison Dose to apply the dose's effects. Uses current Dagger: Agile, Light, Swift, Throw 20/40 (thrown option uses the same bonus and Block DC).
   - name: Garrote
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3
-      bludgeoning damage. Only against a creature it had advantage against, its size or smaller. A Medium
-      or smaller target is Grappled (escape action: STR or DEX DC 12). Holds only one target with this limb
-      and releases it if Incapacitated or separated beyond 5 ft.. While holding the garrote with both hands
-      it cannot attack with another weapon. '
+    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 bludgeoning\
+      \ damage. Only against a creature it had advantage against, its size or smaller. A Medium or smaller target\
+      \ is Grappled (escape action: STR or DEX DC 12). Holds only one target with this limb and releases it if Incapacitated\
+      \ or separated beyond 5 ft.. While holding the garrote with both hands it cannot attack with another weapon. "
   - name: Maintain Strangle
-    description: >-
-      One target Grappled by Garrote makes a DC 14 CON save. Failure: 1d6 + 3 bludgeoning damage and cannot
-      speak until the start of the assassin's next turn; success: no damage or speech restriction. The target
-      can breathe normally between attempts; use current suffocation rules only if another effect actually
-      prevents breathing.
+    description: |-
+      One target Grappled by Garrote makes a DC 14 CON save. Failure: 1d6 + 3 bludgeoning damage and cannot speak until the start of the assassin's next turn; success: no damage or speech restriction. The target can breathe normally between attempts; use current suffocation rules only if another effect actually prevents breathing.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=28
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Harem Assassin
-    page: 28
-    abilities:
-      Communication: 3
-      Constitution: 1
-      Cunning: 1
-      Dexterity: 4
-      Magic: 1
-      Perception: 3
-      Strength: 2
-      Willpower: 1
-    speed_yards: 14
-    other_speed: ''
-    health: 27
-    defense: 14
-    armor_rating: 0
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Fist
-      attack_bonus: 6
-      damage: 1d6+2
-    - name: Garrote
-      attack_bonus: 6
-      damage: 1d6+3 penetrating
-    - name: Hairpin
-      attack_bonus: 6
-      damage: 1d3+1 penetrating
-    - name: Stiletto
-      attack_bonus: 6
-      damage: 1d6+2 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - >-
-      Poison capacity, repeat saves and one-round paralysis bound the source's indefinite poison. Hairpin/garrote
-      fixed dice remain creature implements; Stiletto uses current Dagger.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Cities, guards & outlaws
-    attack_profiles:
-    - name: Fist
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 2
-      offset: 0
-    - name: Poison Hairpin
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 1
-      offset: 0
-    - name: Stiletto
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-    - name: Garrote
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +2, DEX +4, CON +1, INT +1, WIS +3, CHA +3
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: 3
-      Constitution: 1
-      Cunning: 1
-      Dexterity: 4
-      Magic: 1
-      Perception: 3
-      Strength: 2
-      Willpower: 1
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-
 - name: Pistol Captain
-  id: pistol-captain
   group: Captains
-  encounter_theme: Cities, guards & outlaws
+  reference: User-supplied handwritten combat card / Captain / image-1796239502306.jpg
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (any ancestry), any alignment
   size: Medium
   type: humanoid
@@ -589,103 +205,28 @@ entries:
   equipment: Pistol with four shots; Cutlass; poisoned throwing daggers
   traits:
   - name: Four Pistol Shots
-    description: The captain starts with four loaded shots and spends one per Pistol attack. It carries no
-      additional pistol ammunition by default. With a suitable replacement cartridge, loading one spent shot
-      takes an action and consumes that cartridge, up to four loaded shots. Resting does not create ammunition.
-      The pistol is this creature's fixed weapon profile and grants no general firearm training or item bonuses.
+    description: |-
+      The captain starts with four loaded shots and spends one per Pistol attack. It carries no additional pistol ammunition by default. With a suitable replacement cartridge, loading one spent shot takes an action and consumes that cartridge, up to four loaded shots. Resting does not create ammunition. The pistol is this creature's fixed weapon profile and grants no general firearm training or item bonuses.
   actions:
   - name: Pistol
-    description: Spend one loaded shot and make a ranged attack +11 to hit, range 30/90 ft., one target; Block
-      DC 19. An unblocked strike deals 3d10 piercing damage. Uses the current point-blank and ranged-attack
-      rules.
+    description: |-
+      Spend one loaded shot and make a ranged attack +11 to hit, range 30/90 ft., one target; Block DC 19. An unblocked strike deals 3d10 piercing damage. Uses the current point-blank and ranged-attack rules.
   - name: Cutlass
-    description: Make a melee attack +9 to hit, reach 5 ft., one target; Block DC 17. An unblocked strike deals
-      1d8 + 12 slashing damage. The same attack is also available as a bonus action. These are fixed creature
-      weapon statistics, including the cutlass damage while wielded in one hand.
+    description: |-
+      Make a melee attack +9 to hit, reach 5 ft., one target; Block DC 17. An unblocked strike deals 1d8 + 12 slashing damage. The same attack is also available as a bonus action. These are fixed creature weapon statistics, including the cutlass damage while wielded in one hand.
   - name: Thrown Dagger
-    description: 'Make a ranged attack +7 to hit, range 20/40 ft., one target; Block DC 15. An unblocked strike
-      deals 1d4 + 5 piercing damage and exposes the target to the blade''s poison: DC 15 CON save, becoming
-      Poisoned on failure for 1d4 of its turns. Reduce the remaining duration at the end of each of its turns.
-      This adds no ongoing poison damage. Repeated exposures keep the longer remaining duration; their penalties
-      do not stack. A successful Block prevents both damage and poison exposure.'
+    description: |-
+      Make a ranged attack +7 to hit, range 20/40 ft., one target; Block DC 15. An unblocked strike deals 1d4 + 5 piercing damage and exposes the target to the blade's poison: DC 15 CON save, becoming Poisoned on failure for 1d4 of its turns. Reduce the remaining duration at the end of each of its turns. This adds no ongoing poison damage. Repeated exposures keep the longer remaining duration; their penalties do not stack. A successful Block prevents both damage and poison exposure.
   bonus_actions:
   - name: Cutlass
     description: Make one Cutlass attack with its listed attack bonus, reach, Block DC and damage.
   - name: Whistle Command
-    description: Choose one willing ally other than the captain within 30 ft. that can hear it. That ally may
-      immediately spend its reaction either to move up to half its speed or to make one weapon attack using
-      its own profile, ammunition and other normal costs. This grants no full turn, Multiattack, spellcasting
-      or additional reaction. An ally without a reaction cannot act on the command.
+    description: |-
+      Choose one willing ally other than the captain within 30 ft. that can hear it. That ally may immediately spend its reaction either to move up to half its speed or to make one weapon attack using its own profile, ammunition and other normal costs. This grants no full turn, Multiattack, spellcasting or additional reaction. An ally without a reaction cannot act on the command.
   reactions:
   - name: Ignore Pain (2/24h)
-    description: When the captain would take damage, after its amount is known, spend one use and a reaction
-      to reduce that single instance of damage to 0 without a Block check or spending Block. This does not
-      negate other attacks, later ongoing damage or non-damage effects of the same ability. Attached effects
-      still resolve unless they explicitly require taking damage. Each spent use returns after 24 hours.
-  block_rules: Rested Block equals the DEX modifier +4. The printed AC 16 alone grants no equipment Block or
-    armor training. Temporary Block is spent first and does not stack. Ordinary saving-throw-only damage cannot
-    be Blocked; Ignore Pain is an explicit separate reaction, not a Block.
+    description: |-
+      When the captain would take damage, after its amount is known, spend one use and a reaction to reduce that single instance of damage to 0 without a Block check or spending Block. This does not negate other attacks, later ongoing damage or non-damage effects of the same ability. Attached effects still resolve unless they explicitly require taking damage. Each spent use returns after 24 hours.
+  block_rules: |-
+    Rested Block equals the DEX modifier +4. The printed AC 16 alone grants no equipment Block or armor training. Temporary Block is spent first and does not stack. Ordinary saving-throw-only damage cannot be Blocked; Ignore Pain is an explicit separate reaction, not a Block.
   ability_score_status: reconstructed
-  source_system: Six-score homebrew / handwritten Varis encounter card
-  source_ability_scores:
-    method: Authored completion authorized by the user; no six-score array appears on the card.
-    note: Source attack, damage and +5/+4 save bands are fixed monster statistics; they are not all recalculated
-      from these scores.
-  source_completion:
-    status: Completed with the user's explicit creative authorization on 2026-12-02.
-    cr_status: Provisional Varis encounter estimate; not a balance certification.
-    fields:
-    - Six scores, movement, Block, skills, senses, languages, size, type and CR
-    - Increased HP; explicit mapping of the source +5/+4 save bands
-    - Pistol attack/range/ammunition, Ignore reaction, Whistle command and poison timing
-  source_author_clarification:
-  - The user considered pistol DC 19 likely to be Block DC and authorized a creative completion.
-  - Ignore meant an ability to negate damage without a Block check; the card has two use boxes.
-  - The user said card HP seemed too low and authorized adjustment.
-  conversion_notes:
-  - Eleven source HP squares in rows of four, four and three, at five HP each, record 55 HP. The working elite
-    profile uses 165 HP after the user's feedback. Crossed-out squares are encounter spending, not reduced
-    template HP. Four pistol boxes and two Ignore boxes are separate resource tracks.
-  - Retained AC 16, cutlass +9 and 1d8 +12, dagger +7 and 1d4 +5, pistol 3d10, poison DC 15 and the two save
-    bands. Assigned +5 to STR/CON saves and +4 to the other four as an explicit completion. Weapon damage and
-    printed accuracy remain monster-specific exceptions. No equipment training is inferred from AC.
-  - Pistol DC 19 is treated as Block DC, deriving the +11 attack from the ordinary +8 rule. Its range, four-shot
-    ammunition procedure and reload action are authored completions. These remain creature rules rather than
-    adding an unrequested global firearm entry. Dagger range follows current Dagger.
-  - Poison 1d4 t is interpreted as 1d4 target turns of current Poisoned, with a CON save and no invented continuing
-    damage. Poison is an unblocked-strike rider. Ignore Pain has two 24-hour uses, costs a reaction and negates
-    one damage instance; it is not immunity to an entire action or a free Block.
-  - Source a/b on Cutlass allows an action or bonus action. The ambiguous compelled ally whistle becomes a
-    bounded command to a willing hearing ally, paid for with that ally's reaction and normal attack costs.
-    It cannot grant an entire turn, recursive command chain or unlimited extra actions.
-  replacement_sources:
-  - name: Current Dagger and Cutlass
-    description: data/weapons.yaml / Dagger; Cutlass
-  - name: Current Block and Poisoned
-    description: data/draft-reference/combat.yaml; data/conditions.yaml / Poisoned
-  source_ref: User-supplied handwritten combat card / Captain / image-1796239502306.jpg
-  source_original:
-    title: Captain
-    hp_squares: 11
-    hp_per_square: 5
-    hp: 55
-    transcription: 'Captain
-
-      HP: 11 squares, arranged 4 + 4 + 3
-
-      AC: 16
-
-      Ignore: 2 boxes
-
-      saves: +5/+4
-
-      a [4 boxes] - Pistol - DC 19, 3d10
-
-      a/b - Cutlass +9, 1d8+12
-
-      b - Whistle, ally is compelled
-
-      a - thrown dagger +7, 1d4+5
-
-      Poison DC 15, 1d4 t'
-    image: image-1796239502306.jpg

@@ -1,10 +1,10 @@
 section: monsters
 entries:
-
 - name: Venom-Hand Chirurgeon
   group: Recovered creature concepts
-  encounter_theme: Constructs & workshops
-  id: recovered-venom-hand-chirurgeon
+  reference: |-
+    GPT discussion / 2025-09-24 / Aragmalaxis Jarzemassa, Poisoned Hand of Custead; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Magic & artifice
   meta: Medium humanoid, neutral evil
   size: Medium
   type: humanoid
@@ -26,99 +26,35 @@ entries:
   languages: Common
   traits:
   - name: Poison Doses
-    description: >-
-      Carries 3 prepared venom doses, replenished after 24 hours of preparation. On an unblocked Needle strike
-      it may consume one dose: DC 15 Constitution; failure 3d6 poison and Poisoned for 1 minute (end-turn
-      save to end); success half poison and no condition.
+    description: |-
+      Carries 3 prepared venom doses, replenished after 24 hours of preparation. On an unblocked Needle strike it may consume one dose: DC 15 Constitution; failure 3d6 poison and Poisoned for 1 minute (end-turn save to end); success half poison and no condition.
   actions:
   - name: Multiattack
     description: Make two Surgical Needle attacks. Resolve each attack and Block separately.
   - name: Surgical Needle
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 4
-      piercing damage.'
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 4 piercing
+      damage.'
   - name: Emergency Surgery (3/day)
-    description: >-
-      Touch one living creature and expend a prepared medical kit to restore 2d8 + 4 HP; the daily use and
-      kit are both consumed.
+    description: |-
+      Touch one living creature and expend a prepared medical kit to restore 2d8 + 4 HP; the daily use and kit are both consumed.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: lore-only or fragmentary source
-    original_name: Aragmalaxis Jarzemassa, Poisoned Hand of Custead
-    date: '2025-09-24'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Aragmalaxis Jarzemassa, Poisoned Hand of Custead
-    date: '2025-09-24'
-    recorded_statistics:
-      concept: Physician and secret executioner;Poisoned Hand title;TinkerClinic
-    recovered_summary: Poison-needle physician and executioner.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2025-09-24 / Aragmalaxis Jarzemassa, Poisoned Hand of Custead; recovered summaries in
-    the 2026-11-27 monster conversation
-  source_completion:
-    fields:
-    - all absent core statistics and six ability scores
-    - provisional challenge, attacks and encounter mechanics
-    - current Block, conditions and explicit equipment/resource rules
-    basis: >-
-      Existing humanoid medicine/poison encounter roles and current Dagger/Poisoned rules; all numbers are
-      newly completed.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded AC, HP and six scores are retained where available. Equipment, incomplete powers and missing
-    fields use the documented current-rule completion.
-  - >-
-    Renamed from Aragmalaxis Jarzemassa, Poisoned Hand of Custead to a reusable enemy or species profile.
-    Personal names remain only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 6 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Surgical Needle weapon conversion
-    description: data/weapons.yaml / Dagger; historical monster-only dice overrides are identified in conversion
-      notes.
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Medicine +10, Deception +4, Stealth +7
   equipment:
   - name: Dagger
-    description: >-
-      agile; light; throw 20/40; swift. Current weapon properties and listed maneuvers apply; its trained
-      loadout is included in the fixed monster statistics.
+    description: |-
+      agile; light; throw 20/40; swift. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   bonus_actions:
   - name: Disengage
     description: Disengage as its bonus action.
-
 - name: Fleshweaver Surgeon
   group: Recovered creature concepts
-  encounter_theme: Constructs & workshops
-  id: recovered-fleshweaver-surgeon
+  reference: |-
+    GPT discussion / 2025-09-24 / Dr. Mathias Renkov, the Flesh Weaver; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme:
+  - Magic & artifice
+  - Horror & hauntings
   meta: Medium humanoid, neutral evil
   size: Medium
   type: humanoid
@@ -141,106 +77,33 @@ entries:
   traits: []
   actions:
   - name: Multiattack
-    description: Make two Suture Cleaver attacks, or one Suture Launcher attack. Resolve each attack and Block
-      separately.
+    description: Make two Suture Cleaver attacks, or one Suture Launcher attack. Resolve each attack and Block separately.
   - name: Suture Cleaver
-    description: >-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 2 slashing damage.
-      Attack with disadvantage if it moved since the start of this turn. A natural 2 is also a critical failure.
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 2 slashing damage. Attack with disadvantage if it moved since the start of this turn. A natural 2 is also a critical failure.
   - name: Suture Launcher
-    description: >-
-      Ranged attack: +7 to hit, range 30/60 ft., one target; Block DC 15. Unblocked strike: 2d6 + 4 piercing
-      damage. DC 15 Strength save or Snared until the end of its next turn. Can spend an action for a DC 15
-      Athletics/Acrobatics check to end it early. Capacity 1, Reload I; must reload after each shot.
+    description: |-
+      Ranged attack: +7 to hit, range 30/60 ft., one target; Block DC 15. Unblocked strike: 2d6 + 4 piercing damage. DC 15 Strength save or Snared until the end of its next turn. Can spend an action for a DC 15 Athletics/Acrobatics check to end it early. Capacity 1, Reload I; must reload after each shot.
   - name: Graft Repair (3/day)
-    description: >-
-      Touch a living creature or construct with flesh components; restore 2d8 + 4 HP. Requires a prepared
-      surgical kit, consumed.
+    description: |-
+      Touch a living creature or construct with flesh components; restore 2d8 + 4 HP. Requires a prepared surgical kit, consumed.
   - name: Build Stitchwork (1/day)
-    description: >-
-      At a working surgical station with four Medium corpses, spend a full-round action to create one Stitched
-      Flesh Hulk within 5 ft.; maximum one living hulk created by this surgeon. It obeys for 1 hour then becomes
-      independent, taking normal turns immediately after the surgeon. This is an enemy-specific construction
-      power, not a player spell.
+    description: |-
+      At a working surgical station with four Medium corpses, spend a full-round action to create one Stitched Flesh Hulk within 5 ft.; maximum one living hulk created by this surgeon. It obeys for 1 hour then becomes independent, taking normal turns immediately after the surgeon. This is an enemy-specific construction power, not a player spell.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: lore-only or fragmentary source
-    original_name: Dr. Mathias Renkov, the Flesh Weaver
-    date: '2025-09-24'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Dr. Mathias Renkov, the Flesh Weaver
-    date: '2025-09-24'
-    recorded_statistics:
-      concept: Exiled fleshcrafter;laboratory;stitched abominations;experiments on perfect forms
-    recovered_summary: Cleaver-and-suture fleshcrafting enemy.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2025-09-24 / Dr. Mathias Renkov, the Flesh Weaver; recovered summaries in the 2026-11-27
-    monster conversation
-  source_completion:
-    fields:
-    - all absent core statistics and six ability scores
-    - provisional challenge, attacks and encounter mechanics
-    - current Block, conditions and explicit equipment/resource rules
-    basis: >-
-      Existing humanoid/construct encounter roles, current Butchers cleaver and current Snared condition;
-      all stats are completions.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    Recorded AC, HP and six scores are retained where available. Equipment, incomplete powers and missing
-    fields use the documented current-rule completion.
-  - >-
-    Renamed from Dr. Mathias Renkov, the Flesh Weaver to a reusable enemy or species profile. Personal names
-    remain only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 6 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  - name: Suture Cleaver weapon conversion
-    description: >-
-      data/weapons.yaml / Butchers cleaver; historical monster-only dice overrides are identified in conversion
-      notes.
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Medicine +7, Arcana +7
   equipment:
   - name: Butchers cleaver
-    description: >-
-      unwieldy; inaccurate; tool. Current weapon properties and listed maneuvers apply; its trained loadout
-      is included in the fixed monster statistics.
+    description: |-
+      unwieldy; inaccurate; tool. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   - name: Suture launcher
     description: Capacity 1, Reload I; 30/60 ft. Its complete monster-specific attack is listed above.
   bonus_actions:
   - name: Command Stitchwork
-    description: >-
-      One Stitched Flesh Hulk within 30 ft. that can hear it may use its reaction to move half speed or make
-      one Slam attack.
+    description: |-
+      One Stitched Flesh Hulk within 30 ft. that can hear it may use its reaction to move half speed or make one Slam attack.
   summons:
   - monster: Stitched Flesh Hulk
     label: Stitched Flesh Hulk

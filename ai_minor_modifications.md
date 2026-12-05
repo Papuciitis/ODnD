@@ -18,3 +18,7 @@ These fixes were retained from the earlier recovery task. No additional unrelate
 - Replaced the growing feature wall with focused choice navigation and one rules preview; separated spell and feat selection into relevant stages.
 - Added literal feat-prerequisite checks, real racial bonus-feat pickers, own-node skill descriptions, rest-dice calculations and clickable death-save dots.
 - Added the requested patch-notes entry and appended the source/reference conflicts to points of interest. The only data change is the author-confirmed base rest-dice formula.
+
+03:12:2026 delivery integration
+
+- Preserved new upstream spell edits while delivering the authorized feat and paragraph changes. The upstream additions Stillness, Battle prayer and Lesser curse lacked the required lvl field and stopped the build. Added explicit level 2 from their level-2 Oath collection, retaining all rule wording and the existing strict compiler. Logged the separate Stillness upcast-level question without changing its rule.

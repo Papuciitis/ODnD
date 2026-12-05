@@ -129,8 +129,8 @@ test('published casting declarations preserve excluded traditions and the printe
 test('an earlier granted spell in the same feat group qualifies a later slot while its own grant cannot qualify itself',()=>{
  const h=fixture(3);h.cls.casting=null;h.cls.features.push({id:'gifts',name:'Renamed grants',level:1,details:'',choices:[],grantsFeat:2});
  const entry={entryId:'fixture-cantrip',name:'Renamed cantrip',group:'Arcane cantrips',details:{effect:'Fixture.'}};h.catalog[2].entries.push(entry);
- const grant={name:'Renamed provider',entryId:'provider',group:'Fixtures',details:{requirements:'None'},automation:{choices:[{key:'learn',label:'Cantrip',type:'spell',count:1,level:0,traditions:['arcane'],grantSpell:{ability:'int',resource:'free'}}]}};
- const dependent={name:'Renamed followup',entryId:'followup',group:'Fixtures',details:{requirements:casting('cantrip',['arcane'])},automation:{choices:[],effects:[{add:{hpFlat:2}}]}};
+ const grant={name:'Renamed provider',entryId:'provider',group:'Fixtures',details:{requirements:'None'},automation:{repeatLimit:1,abilityIncrease:false,choices:[{key:'learn',label:'Cantrip',type:'spell',count:1,level:0,traditions:['arcane'],grantSpell:{ability:'int',resource:'free'}}]}};
+ const dependent={name:'Renamed followup',entryId:'followup',group:'Fixtures',details:{requirements:casting('cantrip',['arcane'])},automation:{repeatLimit:1,abilityIncrease:false,choices:[],effects:[{add:{hpFlat:2}}]}};
  h.catalog[1].entries.push(grant,dependent);h.c.build.choices['gifts:granted-feat']=['provider','followup'];h.c.build.featChoices['gifts:granted-feat:provider']={learn:[entry.entryId]};
  let d=h.derive();assert.ok(d.features.some(source=>source.entryId==='followup'),'earlier same-group provider qualifies the next slot');assert.equal(d.effects.hpFlat,2);
  h.c.build.choices['gifts:granted-feat']=['followup','provider'];d=h.derive();assert.ok(!d.features.some(source=>source.entryId==='followup'),'later slot cannot qualify an earlier acquisition');

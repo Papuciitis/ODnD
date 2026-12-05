@@ -19,7 +19,7 @@ function browser(){
   return context;
 }
 function setup({rules={},features=[],proficiencies={},level=5,abilities={str:14},classes=[]}={}){
-  const context=browser(),entries=Object.entries(rules).map(([id,rule])=>({entryId:id,name:'Renamed '+id,group:'Fixture',details:{requirements:'none'},automation:rule}));
+  const context=browser(),entries=Object.entries(rules).map(([id,rule])=>({entryId:id,name:'Renamed '+id,group:'Fixture',details:{requirements:'none'},automation:{repeatLimit:1,abilityIncrease:false,...rule}}));
   const metadata={races:[],archetypes:[],classes:[{id:'class',name:'Fixture class',hitDie:'d8',saves:[],proficiencies,archetypeLevels:[],features},...classes]};
   const State=context.CharacterState,engine=context.CharacterRules.create(metadata,[{key:'feats',entries}]),c=engine.enable(State.normalizeCharacter({level,abilities}));c.build.classId='class';
   const grant=(id,entry)=>{c.build.choices[id+':granted-feat']=[entry];return id+':granted-feat:'+entry;};
@@ -61,17 +61,17 @@ test('sequential repeated training applies each tier once and retains stable occ
 });
 
 test('training ability requirements exclude their own and future ability bonuses',()=>{
-  const h=setup({abilities:{str:11},rules:{upgrade:{trainingProgressions:[armor()],effects:[{add:{abilities:{str:1}}}]},later:{effects:[{add:{abilities:{str:3}}}]}},features:[feat('early',1),feat('late-grant',3)]});
+  const h=setup({abilities:{str:11},rules:{upgrade:{abilityIncrease:true,trainingProgressions:[armor()],effects:[{add:{abilities:{str:1}}}]},later:{abilityIncrease:true,effects:[{add:{abilities:{str:3}}}]}},features:[feat('early',1),feat('late-grant',3)]});
   h.grant('early','upgrade');h.grant('late-grant','later');const d=h.engine.derive(h.c);assert.equal(d.abilities.str,14);assert.ok(!d.features.some(row=>row.entryId==='upgrade'));assert.doesNotMatch(d.proficiencies.armor,/light armor/);
 });
 
 test('a later acquisition at the same level cannot qualify an earlier training feat',()=>{
-  const h=setup({abilities:{str:11},rules:{upgrade:{trainingProgressions:[armor()]},strength:{effects:[{add:{abilities:{str:1}}}]}},features:[feat('early',1),feat('late-grant',1)]});
+  const h=setup({abilities:{str:11},rules:{upgrade:{trainingProgressions:[armor()]},strength:{abilityIncrease:true,effects:[{add:{abilities:{str:1}}}]}},features:[feat('early',1),feat('late-grant',1)]});
   h.grant('early','upgrade');h.grant('late-grant','strength');const d=h.engine.derive(h.c);assert.equal(d.abilities.str,12);assert.ok(!d.features.some(row=>row.entryId==='upgrade'));assert.doesNotMatch(d.proficiencies.armor,/light armor/);
 });
 
 test('earlier slots in one feat grant can qualify later slots without future or self bonuses',()=>{
-  const h=setup({abilities:{str:11},rules:{strength:{effects:[{add:{abilities:{str:1}}}]},upgrade:{trainingProgressions:[armor()]}},features:[feat('many',1,2)]});
+  const h=setup({abilities:{str:11},rules:{strength:{abilityIncrease:true,effects:[{add:{abilities:{str:1}}}]},upgrade:{trainingProgressions:[armor()]}},features:[feat('many',1,2)]});
   h.c.build.choices['many:granted-feat']=['strength','upgrade'];let d=h.engine.derive(h.c);assert.match(d.proficiencies.armor,/light armor/);assert.equal(d.abilities.str,12);assert.deepEqual(plain(d.choices.find(group=>group.id==='many:granted-feat').selected),['strength','upgrade']);
   h.c.build.choices['many:granted-feat']=['upgrade','strength'];d=h.engine.derive(h.c);assert.doesNotMatch(d.proficiencies.armor,/light armor/);assert.ok(!d.features.some(row=>row.entryId==='upgrade'));assert.deepEqual(plain(h.c.build.choices['many:granted-feat']),['upgrade','strength']);
 });

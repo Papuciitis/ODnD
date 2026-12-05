@@ -408,6 +408,34 @@ test('the spell upgrade chooser shows the list name and each option’s full pri
  });
 });
 
+test('leveled spell upgrades use total skill bonuses and remain selectable through save and recovery',()=>{
+ const h=setup('Cleric','Human',5),entryId=learn(h,'Seanse of prayer');
+ const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.entryId===entryId);
+ const profile={id:'prayer-upgrades',entryId,name:entry.name,kind:'spell',label:'Upgrades',intro:entry.spellUpgrades.meta.desc,source:entry.details.upgrades,levels:[],automatic:[],
+   skillUnlock:{skill:'Religion',bonuses:[7,10,13]},options:entry.spellUpgrades.items.map(item=>({id:item.id,name:item.name,details:item.desc,ownDetails:item.desc,repeatLimit:1}))};
+ h.rules=h.context.CharacterRules.create({spellProgressions:[profile]},catalog);
+ h.c.abilities.int=10;h.c.training.skills.Religion=1;h.c.training.skillBonuses.Religion=3;
+ const current=()=>h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId);
+ for(const [adjustment,count] of [[3,0],[4,1],[6,1],[7,2],[9,2],[10,3]]){
+   h.c.training.skillBonuses.Religion=adjustment;assert.equal(current().count,count,'Religion bonus '+(adjustment+3));
+ }
+ h.c.training.skillBonuses.Religion=4;
+ const ui=builder(h);ui.start(h.c);
+ ui.handleAction('builder-step',{dataset:{builderStep:'Spells'}});
+ ui.handleAction('builder-spell-workspace',{dataset:{spellWorkspace:'upgrades'}});
+ assert.match(h.html,/<h2>Spell upgrades<\/h2>/);
+ assert.match(h.html,/Seanse of prayer/);
+ assert.doesNotMatch(h.html,/Cantrip &amp; hex upgrades/);
+ ui.handleAction('builder-choose-option',{dataset:{choiceId:profile.id,optionId:profile.options[0].id}});
+ ui.handleAction('builder-step',{dataset:{builderStep:'Review'}});ui.handleAction('builder-finish',{});
+ h.c=h.context.CharacterState.importCharacter(h.context.CharacterState.exportCharacter(h.saved));
+ assert.deepEqual(Array.from(current().selected),[profile.options[0].id]);
+ h.c.training.skillBonuses.Religion=3;assert.equal(current().selected.length,0);
+ h.c.training.skillBonuses.Religion=10;assert.deepEqual(Array.from(current().selected),[profile.options[0].id]);
+ assert.equal(current().count,3);
+ h.c.spells=[];assert.equal(current(),undefined);
+});
+
 test('Truly Inspiring grants a usable Bard upgrade outside the ASI schedule and revokes it with its source',()=>{
  const h=setup('Bard','Human',2),source=choose(h,'Truly Inspiring');let d=h.rules.derive(h.c),group=d.choices.find(group=>group.featureName==='Inspiration dice upgrade');assert.equal(group.count,2);h.c.build.choices[group.id]=[group.options[0].id,group.options[0].id];d=h.rules.derive(h.c);assert.equal(d.choices.find(item=>item.id===group.id).selected.length,2);h.c.build.choices[source.id]=[];assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,1);h.c.build.choices[source.id]=[source.options.find(item=>item.name==='Truly Inspiring').id];assert.equal(h.rules.derive(h.c).choices.find(item=>item.id===group.id).selected.length,2);
 });

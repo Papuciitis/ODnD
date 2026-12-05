@@ -12,8 +12,8 @@ function trainingRule(){return {choices:[
 function setup(rule=trainingRule()){
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});
   for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules','character-builder'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);
-  const entry={entryId:'fixture-dependent',name:'Unregistered decisions',group:'Fixtures',details:{requirements:'none',description:'Fixture'},automation:rule};
-  const metadata={automation:{sources:{[entry.entryId]:rule}},races:[],classes:[{id:'class',name:'Fixture class',hitDie:'d8',saves:[],proficiencies:{},castingAbilities:[],archetypeLevels:[],features:[{id:'gift',name:'Gift',level:1,details:'',choices:[],grantsFeat:1}]}],archetypes:[]};
+  const entry={entryId:'fixture-dependent',name:'Unregistered decisions',group:'Fixtures',details:{requirements:'none',description:'Fixture'},automation:{repeatLimit:1,abilityIncrease:false,...rule}};
+  const metadata={automation:{sources:{[entry.entryId]:entry.automation}},races:[],classes:[{id:'class',name:'Fixture class',hitDie:'d8',saves:[],proficiencies:{},castingAbilities:[],archetypeLevels:[],features:[{id:'gift',name:'Gift',level:1,details:'',choices:[],grantsFeat:1}]}],archetypes:[]};
   const item={entryId:'fixture-blade',name:'Fixture blade',group:'new-group',details:{type:'simple',damage:'1d4',maneuvers:[{'new-maneuver':'Perform the named maneuver.'}]}},catalog=[{key:'items',entries:[item]},{key:'feats',entries:[entry]}],State=context.CharacterState,engine=context.CharacterRules.create(metadata,catalog);
   const c=engine.enable(State.normalizeCharacter({level:1,proficiencies:{weapons:'all weapons'}}));c.build.classId='class';c.build.choices['gift:granted-feat']=[entry.entryId];
   const source=()=>engine.derive(c).featPlan.sources.find(source=>source.entryId===entry.entryId),decide=(key,value)=>{(c.build.featChoices[source().id] ||= {})[key]=Array.isArray(value)?value:[value];};
@@ -43,7 +43,7 @@ test('a valid unmapped controller option cannot materialize an inherited object 
 });
 
 test('includeChoices uses the union of active answers and invalidates a removed adaptation until restored',()=>{
-  const h=setup({choices:[
+  const h=setup({abilityIncrease:true,choices:[
     {key:'adaptations',label:'Adaptations',type:'ability',count:3,abilities:['str','dex','con','int','wis','cha']},
     {key:'other',label:'Other permission',type:'ability',count:1,optional:true,abilities:['str','dex','con','int','wis','cha']},
     {key:'active',label:'Active adaptation',type:'ability',count:1,includeChoices:['adaptations','other']}],effects:[{target:'abilities',choice:'active',amount:1}]});

@@ -12,6 +12,80 @@ from test_monsters import workbook_bytes
 
 
 class MonsterImportThemeTests(unittest.TestCase):
+    def test_tarta_retains_themes_from_current_and_renamed_compact_family_exports(self):
+        family = tarta.ROOT / 'data/monsters/dragons.yaml'
+        current = yaml.safe_load(family.read_text(encoding='utf-8'))
+        expected = {entry['reference']: entry['encounter_theme'] for entry in current['entries']
+                    if entry.get('reference', '').startswith('https://tarta.fandom.com/')}
+        self.assertEqual(len(expected), 13)
+        with tempfile.TemporaryDirectory() as directory:
+            exported = Path(directory) / 'dragons.yaml'
+            for entry in current['entries']:
+                entry.update(name='Local ' + entry['name'], hp='999999')
+            exported.write_text(yaml.safe_dump(current, sort_keys=False), encoding='utf-8')
+            for source in (family, exported):
+                with self.subTest(source=source):
+                    proposed = tarta.build(themes_from=source)['entries']
+                    self.assertEqual({entry['source_ref']: entry.get('encounter_theme') for entry in proposed}, expected)
+                    self.assertTrue(all(entry['hp'] != '999999' for entry in proposed))
+
+    def test_chronica_retains_themes_from_current_and_renamed_compact_family_exports(self):
+        family = chronica.ROOT / 'data/monsters/orcs.yaml'
+        current = yaml.safe_load(family.read_text(encoding='utf-8'))
+        expected = {entry['reference']: entry['encounter_theme'] for entry in current['entries']
+                    if entry.get('reference', '').startswith('Chronica ')}
+        self.assertTrue(expected)
+        with tempfile.TemporaryDirectory() as directory:
+            exported = Path(directory) / 'orcs.yaml'
+            for entry in current['entries']:
+                entry.update(name='Local ' + entry['name'], hp='999999')
+            exported.write_text(yaml.safe_dump(current, sort_keys=False), encoding='utf-8')
+            for source in (family, exported):
+                with self.subTest(source=source):
+                    proposed = [{'id': f'proposal-{index}', 'name': f'Imported creature {index}',
+                                 'source_ref': reference, 'hp': 7} for index, reference in enumerate(expected)]
+                    chronica.retain_encounter_themes(proposed, source)
+                    self.assertEqual({entry['source_ref']: entry.get('encounter_theme') for entry in proposed}, expected)
+                    self.assertTrue(all(entry['hp'] == 7 for entry in proposed))
+
+    def test_retention_helpers_preserve_scalar_or_list_shape_and_normalize_labels(self):
+        for module in (workbook, chronica):
+            for value, expected in (
+                    ('  Glass markets  ', 'Glass markets'),
+                    (['  Glass markets  '], ['Glass markets']),
+                    (['Glass markets', '  Night encounters '], ['Glass markets', 'Night encounters'])):
+                with self.subTest(importer=module.__name__, value=value), tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / 'themes.yaml'
+                    path.write_text(yaml.safe_dump({'section': 'monsters', 'entries': [
+                        {'name': 'Glass courier', 'details': {'id': 'courier', 'encounter_theme': value, 'hp': 999}}]}), encoding='utf-8')
+                    entries = [{'name': 'Glass courier', 'id': 'courier', 'hp': 7}]
+                    module.retain_encounter_themes({'entries': entries} if module is workbook else entries, path)
+                    self.assertEqual(entries[0], {'name': 'Glass courier', 'id': 'courier', 'hp': 7, 'encounter_theme': expected})
+
+    def test_retention_helpers_reject_invalid_or_duplicate_theme_labels(self):
+        for module in (workbook, chronica):
+            for value in ([], ['Glass markets', None], ['Night', ' night '], ['Glass markets', 'Glass  markets']):
+                with self.subTest(importer=module.__name__, value=value), tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / 'themes.yaml'
+                    path.write_text(yaml.safe_dump({'section': 'monsters', 'entries': [
+                        {'name': 'Glass courier', 'id': 'courier', 'encounter_theme': value}]}), encoding='utf-8')
+                    entries = [{'name': 'Glass courier', 'id': 'courier', 'hp': 7}]
+                    with self.assertRaisesRegex(ValueError, 'Glass courier: encounter_theme'):
+                        module.retain_encounter_themes({'entries': entries} if module is workbook else entries, path)
+
+    def test_tarta_regeneration_retains_a_nested_list_of_themes_by_stable_id(self):
+        archived = yaml.safe_load(tarta.ARCHIVED.read_text(encoding='utf-8'))
+        identity = archived['entries'][0]['id']
+        with tempfile.TemporaryDirectory() as directory:
+            existing = Path(directory) / 'nested-dragons.yaml'
+            existing.write_text(yaml.safe_dump({'section': 'monsters', 'entries': [
+                {'name': 'Locally renamed dragon', 'details': {'id': identity,
+                 'encounter_theme': [' Glass markets ', 'Night encounters'], 'hp': '999999'}}]}), encoding='utf-8')
+            document = tarta.build(themes_from=existing)
+            entry = next(row for row in document['entries'] if row['id'] == identity)
+            self.assertEqual(entry['encounter_theme'], ['Glass markets', 'Night encounters'])
+            self.assertNotEqual(entry['hp'], '999999')
+
     def test_tarta_regeneration_retains_nested_rule_metadata(self):
         archived = yaml.safe_load(tarta.ARCHIVED.read_text(encoding='utf-8'))
         identity = archived['entries'][0]['id']

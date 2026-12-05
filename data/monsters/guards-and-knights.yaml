@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Ranged Guard
   group: Chronica · Dastow city guards
-  encounter_theme: Cities, guards & outlaws
-  id: chronica-15877
+  reference: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15877
+  encounter_theme: Settlements & roads
   meta: Humanoid
   ac: '11'
   hp: '20'
@@ -21,75 +20,6 @@ entries:
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 150/600 feet. Unblocked strike: 1d8+2 Piercing.'
   - name: Dagger
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d4+2 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 1/4 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  source_ref: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15877
-  original_5e:
-    description: ''
-    notes: |-
-      Human names: Dwarf names: Half-elf/Elf names:
-      Bob Hughe Wynna Magmaforged Taumaillin Khraemorinh
-      Samuel Johnston Ravuli Koboldrock Nelayarel Elsinore
-      Meir Sheppard Lomnoki Largefeet Havefyndar Orikas
-      Julius Tozer Alfostrek Redjaw Urlumin Labas
-      Ram Fields Kirnenelyn Bottletank Jaqtien Holaralei
-      Claudia Black Glarbog Goldenmantle Claunelyn Sheparalei
-    stats:
-      '98557':
-      - '+1'
-      '98558':
-      - '+2'
-      '98559':
-      - '+1'
-      '98560':
-      - '0'
-      '98561':
-      - '0'
-      '98562':
-      - '+1'
-      '98563':
-      - '20'
-      '98565':
-      - '30'
-      '98564':
-      - '11'
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98590':
-      - Longbow
-      - '+4'
-      - 150/600 feet
-      - 1d8+2
-      - Piercing
-      '98589':
-      - Dagger
-      - '+4'
-      - 5 ft
-      - 1d4+2
-      - Piercing
-      '98588':
-      - ''
-      '98587':
-      - ''
   additional_rules: |-
     Human names: Dwarf names: Half-elf/Elf names:
     Bob Hughe Wynna Magmaforged Taumaillin Khraemorinh
@@ -100,37 +30,16 @@ entries:
     Claudia Black Glarbog Goldenmantle Claunelyn Sheparalei
   cr: 1/4
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15877
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+1'
-      dex: '+2'
-      con: '+1'
-      int: '0'
-      wis: '0'
-      cha: '+1'
   senses: passive Perception 10 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 2 pool / +2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   type: humanoid
-
 - name: Sword Guard
   group: Chronica · Dastow city guards
-  encounter_theme: Cities, guards & outlaws
-  id: chronica-15879
+  reference: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15879
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (any race), any alignment
   ac: '11'
   hp: '25'
@@ -145,95 +54,19 @@ entries:
   actions:
   - name: Shortsword
     description: 'Attack +3 to hit; Block DC 11. Reach/range: 5 ft. Unblocked strike: 1d6+1 Slashing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 1/4 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  source_ref: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15879
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+1'
-      '98558':
-      - '+1'
-      '98559':
-      - '+1'
-      '98560':
-      - '+0'
-      '98561':
-      - '+0'
-      '98562':
-      - '+0'
-      '98563':
-      - '25'
-      '98564':
-      - '11'
-      '98565':
-      - '30'
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98590':
-      - Shortsword
-      - '+3'
-      - 5 ft
-      - 1d6+1
-      - Slashing
-      '98589':
-      - ''
-      '98588':
-      - ''
-      '98587':
-      - ''
   cr: 1/4
   senses: passive Perception 12
   languages: any one language (usually Common)
-  source_original_meta: Humanoid
   ability_score_status: sourced
-  source_ability_scores:
-    method: compatible_donor
-    profile: Guard
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+1'
-      dex: '+1'
-      con: '+1'
-      int: '+0'
-      wis: '+0'
-      cha: '+0'
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: humanoid
-
 - name: Spear Guard
   group: Chronica · Dastow city guards
-  encounter_theme: Cities, guards & outlaws
-  id: chronica-15878
+  reference: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15878
+  encounter_theme: Settlements & roads
   meta: Humanoid
   ac: '16'
   hp: '28'
@@ -248,71 +81,6 @@ entries:
   actions:
   - name: Spear
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft (20/60). Unblocked strike: 1d6+2 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 1/2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  source_ref: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15878
-  original_5e:
-    description: ''
-    notes: |-
-      Human names: Dwarf names: Half-elf/Elf names:
-      Bob Hughe Wynna Magmaforged Taumaillin Khraemorinh
-      Samuel Johnston Ravuli Koboldrock Nelayarel Elsinore
-      Meir Sheppard Lomnoki Largefeet Havefyndar Orikas
-      Julius Tozer Alfostrek Redjaw Urlumin Labas
-      Ram Fields Kirnenelyn Bottletank Jaqtien Holaralei
-      Claudia Black Glarbog Goldenmantle Claunelyn Sheparalei
-    stats:
-      '98557':
-      - '+2'
-      '98558':
-      - '+1'
-      '98559':
-      - '+2'
-      '98560':
-      - '+0'
-      '98561':
-      - '-1'
-      '98562':
-      - '+0'
-      '98563':
-      - '28'
-      '98564':
-      - '16'
-      '98565':
-      - '30'
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98590':
-      - Spear
-      - '+4'
-      - 5 ft (20/60)
-      - 1d6+2
-      - Piercing
-      '98589':
-      - ''
-      '98588':
-      - ''
-      '98587':
-      - ''
   additional_rules: |-
     Human names: Dwarf names: Half-elf/Elf names:
     Bob Hughe Wynna Magmaforged Taumaillin Khraemorinh
@@ -323,37 +91,16 @@ entries:
     Claudia Black Glarbog Goldenmantle Claunelyn Sheparalei
   cr: 1/2
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15878
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+2'
-      dex: '+1'
-      con: '+2'
-      int: '+0'
-      wis: '-1'
-      cha: '+0'
   senses: passive Perception 9 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   type: humanoid
-
 - name: Armored Lancer
   group: Chronica · Dastow city guards
-  encounter_theme: Cities, guards & outlaws
-  id: chronica-15908
+  reference: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15908
+  encounter_theme: Settlements & roads
   meta: Humanoid
   ac: '21'
   hp: 5d10+15
@@ -369,164 +116,37 @@ entries:
   - name: Lance adept
     description: By training can hold lance with one hand
   - name: Evasive Footwork
-    description: >-
-      When you move you can expend one superiority die rolling the die and adding the number rolled to your
-      AC until you stop moving.
+    description: |-
+      When you move you can expend one superiority die rolling the die and adding the number rolled to your AC until you stop moving.
   - name: Shield Master
-    description: >-
-      You use shields not just for protection but also for offense. You gain the following benefits while
-      you are wielding a shield: If you take the Attack action on your turn you can use a bonus action to
-      try to shove a creature within 5 feet of you with your shield. If you aren't incapacitated you can add
-      your shield's AC bonus to any Dexterity saving throw you make against a spell or other harmful effect
-      that targets only you. If you are subjected to an effect that allows you to make a Dexterity saving
-      throw to take only half damage you can use your reaction to take no damage if you succeed on the saving
-      throw interposing your shield between yourself and the source of the effect.
+    description: |-
+      You use shields not just for protection but also for offense. You gain the following benefits while you are wielding a shield: If you take the Attack action on your turn you can use a bonus action to try to shove a creature within 5 feet of you with your shield. If you aren't incapacitated you can add your shield's AC bonus to any Dexterity saving throw you make against a spell or other harmful effect that targets only you. If you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage you can use your reaction to take no damage if you succeed on the saving throw interposing your shield between yourself and the source of the effect.
   - name: Heavy Armor Master
-    description: >-
-      While you are wearing heavy armor bludgeoning piercing and slashing damage that you take from nonmagical
-      weapons is reduced by 3.
+    description: |-
+      While you are wearing heavy armor bludgeoning piercing and slashing damage that you take from nonmagical weapons is reduced by 3.
   actions:
   - name: Lance
     description: 'Attack +8 to hit; Block DC 16. Reach/range: 10 ft. Unblocked strike: 1d12+5 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 4 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Naming-only override: generic encounter title and neutral creature references replace personal names and
-    gender labels. Original source identity and all combat statistics are retained.
-  source_ref: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15908
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98596': []
-      '98595': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98557':
-      - '+5'
-      '98558':
-      - '+2'
-      '98559':
-      - '+3'
-      '98560':
-      - '+1'
-      '98561':
-      - '+1'
-      '98562':
-      - '+1'
-      '98565':
-      - '25'
-      '98583':
-      - 170 pounds + (rolled height x 1d4)
-      '98582':
-      - 6 feet + 1d10 inches
-      '98589':
-      - ''
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98563':
-      - 5d10+15
-      '98564':
-      - '21'
-      '98590':
-      - Lance
-      - '+8'
-      - 10 ft
-      - 1d12+5
-      - Piercing
-      '98645':
-      - STR +8
-      - CON +6
-      - ''
-      - ''
-      - ''
-      - ''
-      '98651':
-      - Lance adept
-      - By training can hold lance with one hand
-      '98650':
-      - Evasive Footwork
-      - >-
-        When you move you can expend one superiority die rolling the die and adding the number rolled to your
-        AC until you stop moving.
-      '98648':
-      - Heavy Armor Master
-      - >-
-        While you are wearing heavy armor bludgeoning piercing and slashing damage that you take from nonmagical
-        weapons is reduced by 3.
-      '98649':
-      - Shield Master
-      - >-
-        You use shields not just for protection but also for offense. You gain the following benefits while
-        you are wielding a shield:  If you take the Attack action on your turn you can use a bonus action
-        to try to shove a creature within 5 feet of you with your shield. If you aren't incapacitated you
-        can add your shield's AC bonus to any Dexterity saving throw you make against a spell or other harmful
-        effect that targets only you. If you are subjected to an effect that allows you to make a Dexterity
-        saving throw to take only half damage you can use your reaction to take no damage if you succeed on
-        the saving throw interposing your shield between yourself and the source of the effect.
-      '98647':
-      - ''
-      '98646':
-      - ''
   saving_throws: STR +8; CON +6
   height: 6 feet + 1d10 inches
   weight: 170 pounds + (rolled height x 1d4)
   cr: '4'
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Dastow city guards / entity 15908
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+5'
-      dex: '+2'
-      con: '+3'
-      int: '+1'
-      wis: '+1'
-      cha: '+1'
   senses: passive Perception 11 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 2 pool / +2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   type: humanoid
   source_naming:
     original_name: Custead Armored Forces
     generic_name: Armored Lancer
     changed_on: '2026-11-27'
-    note: >-
-      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
-      and mechanics are unchanged.
-
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
 - name: Armored Greatsword Knight
   group: 'Chronica · Mercenary group #3'
-  id: chronica-15897
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15897'
   meta: Medium humanoid (any race), any alignment
   ac: 18 (plate)
   hp: 52 (8d8 + 16)
@@ -545,56 +165,12 @@ entries:
   - name: Multiattack
     description: Make two melee attacks.
   - name: Greatsword
-    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 10 (2d6 + 3) slashing
-      damage.'
+    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 10 (2d6 + 3) slashing damage.'
   - name: Heavy Crossbow
-    description: 'Block DC 10. +2 to hit; range 100/400 ft.; one target. Unblocked strike: 5 (1d10) piercing
-      damage.'
+    description: 'Block DC 10. +2 to hit; range 100/400 ft.; one target. Unblocked strike: 5 (1d10) piercing damage.'
   - name: Leadership (Recharges after a Short or Long Rest)
-    description: >-
-      For 1 minute, whenever a nonhostile creature it can see within 30 feet makes an attack roll or a saving
-      throw, it can utter a command or warning. If that creature can hear and understand it, the creature
-      adds 1d4 to the roll. A creature can benefit from one Leadership die at a time. The effect ends if the
-      knight is incapacitated.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. The campaign record has only height and weight. The existing
-    Knight supplies missing combat statistics as a martial stand-in; no paladin spellcasting or ish ilb racial
-    mechanics are invented. Original modifier-only values remain in source_ability_scores and original_5e.
-    Current condition names use data/conditions.yaml; source durations, DCs and escape methods remain specific
-    creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Existing alternative: The campaign record has only height and weight. The existing Knight supplies missing
-    combat statistics as a martial stand-in; no paladin spellcasting or ish ilb racial mechanics are invented.
-    Source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15897'
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557': []
-      '98558': []
-      '98559': []
-      '98560': []
-      '98561': []
-      '98562': []
-      '98563': []
-      '98564': []
-      '98565': []
-      '98583':
-      - 304 pounds
-      '98582':
-      - 5 feet
+    description: |-
+      For 1 minute, whenever a nonhostile creature it can see within 30 feet makes an attack roll or a saving throw, it can utter a command or warning. If that creature can hear and understand it, the creature adds 1d4 to the roll. A creature can benefit from one Leadership die at a time. The effect ends if the knight is incapacitated.
   height: 5 feet
   weight: 304 pounds
   cr: '3'
@@ -603,32 +179,14 @@ entries:
   saving_throws: Con +4, Wis +2
   reactions:
   - name: Parry
-    description: >-
-      Add 2 to AC against one melee attack that would hit. The knight must see the attacker and wield a melee
-      weapon.
-  fallback_reference:
-    baseline: Knight
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    reason: >-
-      The campaign record has only height and weight. The existing Knight supplies missing combat statistics
-      as a martial stand-in; no paladin spellcasting or ish ilb racial mechanics are invented.
+    description: |-
+      Add 2 to AC against one melee attack that would hit. The knight must see the attacker and wield a melee weapon.
   ability_score_status: sourced
-  source_ability_scores:
-    method: srd_standin
-    profile: Knight
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters
-    note: >-
-      The campaign record has only height and weight. The existing Knight supplies missing combat statistics
-      as a martial stand-in; no paladin spellcasting or ish ilb racial mechanics are invented.
-    original_modifiers: {}
   block: 2 pool / +8 check; armor floor 2
-  armor_reference: >-
-    Existing Vara Plated armor suit; armor Block 2, Protection 3. Training is evidenced by the named published
-    armor. Fixed source AC/speed are retained as creature statistics.
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  armor_reference: |-
+    Existing Plated armor suit; armor Block 2, Protection 3. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: humanoid
   source_naming:
@@ -638,11 +196,13 @@ entries:
     note: Reusable encounter title; stable identity and combat statistics retained.
     previous_names:
     - Ishilb Greatsword Knight
-  encounter_theme: Cities, guards & outlaws
-
+  encounter_theme: Settlements & roads
 - name: Magical Guard
   group: Smash and grab
-  encounter_theme: Cities, guards & outlaws
+  reference: Smash and grab.docx / Magical Guard
+  encounter_theme:
+  - Settlements & roads
+  - Magic & artifice
   meta: Medium humanoid (any race), any alignment
   size: Medium
   type: humanoid
@@ -667,85 +227,27 @@ entries:
   - name: Magic Resistance
     description: Advantage on saves against spells and other magical effects.
   - name: Geomancy choice
-    description: >-
-      The guard knows the existing Pillar resonance option of Geomancy. Its Intelligence modifier 3 allows
-      one known effect under that spell's current rule.
+    description: |-
+      The guard knows the existing Pillar resonance option of Geomancy. Its Intelligence modifier 3 allows one known effect under that spell's current rule.
   - name: Counterspell Expert (replaced by Dispel magic; Recharge 5-6)
-    description: >-
-      Use current Dispel magic without a spell slot: an action,20-foot range, Arcana+6 check and the current
-      spell's target/DC and permanent-enchantment suppression rules. It ends or suppresses existing effects
-      rather than countering a cast as an old5e reaction. Once used, roll 1d6 at the start of each turn;5-6
-      restores this free casting.
+    description: |-
+      Use current Dispel magic without a spell slot: an action,20-foot range, Arcana+6 check and the current spell's target/DC and permanent-enchantment suppression rules. It ends or suppresses existing effects rather than countering a cast as an old5e reaction. Once used, roll 1d6 at the start of each turn;5-6 restores this free casting.
   actions:
   - name: Multiattack
-    description: >-
-      Make one Shortsword attack and perform one cantrip action, using that cantrip's actual sequence and
-      any existing prepared lightning mote. This does not compress both conjuring and launching an arcane
-      dart into one cantrip action.
+    description: |-
+      Make one Shortsword attack and perform one cantrip action, using that cantrip's actual sequence and any existing prepared lightning mote. This does not compress both conjuring and launching an arcane dart into one cantrip action.
   - name: Shortsword
-    description: 'Melee attack: +4 to hit; reach 5 ft.; one target; Block DC 12. On an unblocked strike, deal
-      5 (1d6 +2) piercing damage. '
+    description: "Melee attack: +4 to hit; reach 5 ft.; one target; Block DC 12. On an unblocked strike, deal 5\
+      \ (1d6 +2) piercing damage. "
   - name: Wind Slash
-    description: >-
-      Ranged attack: +6 to hit; range 60 ft.; one target; Block DC 14. On an unblocked strike, deal 12 (2d8
-      +3) slashing damage. This is the source's self-contained ranged spell attack, not an additional named
-      Varis cantrip.
-  conversion_notes:
-  - >-
-    Printed monster AC, speed, attack bonuses, saves and CR remain fixed source statistics, rather than recalculated
-    player-character equipment totals. Source dice expressions are retained; arithmetic errors in optional
-    damage averages are corrected and recorded. CR has not been recalculated for Varis balance.
-  - >-
-    Uses per day refresh after 24 hours. Rest-based uses retain their stated rest type: default short rest
-    one day, long rest one week. Recharge X-Y is rolled on a d6 at the start of the creature's turn and also
-    recovers after a short or long rest.
-  - >-
-    Weapon and spell attacks use the printed Block DC and require an unblocked strike for damage and attached
-    on-strike effects. Saving-throw-only areas cannot be Blocked unless the particular spell explicitly permits
-    it. Natural armor alone grants no extra Block or worn-armor proficiency.
-  - >-
-    Source6th-level wizard slots4/3/3 replaced by existing Varis Wizard6 table3/3/2. Mage armor is retained
-    only as fixed monster AC15; no unavailable spell definition was invented.
-  - >-
-    Source Detect magic/Identify→arcane eye; Mage hand/Prestidigitation→prestidigitation; Lithoresonance→minor
-    geomancy; Magic missile→Arcane darts; Crystal cascade→Prismatic shards; Crystalize→Lock and chain (Crystallize
-    itself is level6 and this guard has no level6 slot); Mirror image→Illusory decoy; Boulder blast→Geomancy(Pillar
-    resonance); Actinide armor→Aegis; Counterspell→Dispel magic. These are existing alternatives, not assumed
-    mechanically identical spells.
-  - >-
-    Current Shield grants temporary Block instead of+5 AC. Prismatic shards explicitly permits Block; Acid
-    bolt retains its printed acid rider even if blocked. Current spell text overrides the general conversion
-    convention for these cases. Counterspell Expert now uses the existing Dispel magic action instead of an
-    invented instant counterspell.
-  - >-
-    Wind Slash is preserved as the fully specified source monster attack. Its presence does not grant a new
-    spell in the catalog.
-  replacement_sources:
-  - field: spell slot table
-    alternative: Current Wizard level6 slots3/3/2
-    source: data/classes/wizard/base.yaml
-  - field: utility spells
-    alternative: arcane eye, prestidigitation, minor geomancy, arcane dart
-    source: data/spells/arcane_cantrips.yaml
-  - field: level1 magic
-    alternative: Shield, Arcane darts, Acid bolt
-    source: data/draft-spells/lvl-1-arcane-spells.yaml
-  - field: crystal/stone/holding magic
-    alternative: Prismatic shards, Geomancy, Lock and chain
-    source: data/draft-spells/lvl-2-arcane-spells.yaml
-  - field: counterspell/decoy/armor magic
-    alternative: Dispel magic, Illusory decoy, Aegis
-    source: data/draft-spells/lvl-3-arcane-spells.yaml
+    description: |-
+      Ranged attack: +6 to hit; range 60 ft.; one target; Block DC 14. On an unblocked strike, deal 12 (2d8 +3) slashing damage. This is the source's self-contained ranged spell attack, not an additional named cantrip.
   damage_resistances: damage from spells
   saving_throws: INT +6, WIS +5
   spellcasting:
     name: Wizard-style spellcasting
-    description: >-
-      6th-level Intelligence caster; spell save DC14, spell attack+6. Use current Varis spell entries with
-      their actual levels, components, actions, ranges and costs. Slot pool: three1st-level, three2nd-level
-      and two3rd-level slots, from the current Wizard6 table. Cantrips are listed as source NPC capabilities
-      rather than a player-character build. Long rests permit preparing spells; use current Wizard Arcane
-      recovery for slot restoration, without assuming an unstated automatic long-rest reset.
+    description: |-
+      6th-level Intelligence caster; spell save DC14, spell attack+6. Use current spell entries with their actual levels, components, actions, ranges and costs. Slot pool: three1st-level, three2nd-level and two3rd-level slots, from the current Wizard6 table. Cantrips are listed as source NPC capabilities rather than a player-character build. Long rests permit preparing spells; use current Wizard Arcane recovery for slot restoration, without assuming an unstated automatic long-rest reset.
   spell_references:
   - name: arcane eye
     group: Arcane cantrips
@@ -803,50 +305,11 @@ entries:
     '1': '3'
     '2': '3'
     '3': '2'
-  id: smash-magical-guard
-  source_ref: Smash and grab.docx / Magical Guard
-  original_5e: |-
-    Magical Guard
-
-    Medium humanoid (any race), any alignment
-
-    Armor Class: 15 (mage armor) Hit Points: 65 (10d8 + 20) (100 max HP) Speed: 30 ft.
-
-    STR 12 (+1) | DEX 14 (+2) | CON 14 (+2) | INT 16 (+3) | WIS 15 (+2) | CHA 13 (+1)
-
-    Saving Throws: Int +6, Wis +5 Skills: Arcana +6, Perception +5 Damage Resistances:
-    damage from spells Senses: Passive Perception 15 Languages: Any two languages
-    Challenge: 5 (1,800 XP)
-
-    Spellcasting: The guard is a 6th-level spellcaster. Their spellcasting ability is Intelligence
-    (spell save DC 14, +6 to hit with spell attacks). The guard has the following wizard spells
-    prepared:
-
-       ●   Cantrips (at will): detect magic, mage hand, prestidigitation, lithoresonance
-       ●   1st level (4 slots): shield, magic missile, detect magic, identify, crystal cascade
-       ●   2nd level (3 slots): counterspell, mirror image, crystalize
-       ●   3rd level (3 slots): dispel magic, boulder blast, actinide armor
-
-    Actions
-
-       ●   Multiattack: The guard makes two attacks: one with their melee weapon and one
-           with a cantrip.
-       ●   Shortsword: Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2)
-           piercing damage.
-       ●   Wind Slash: Ranged Spell Attack: +6 to hit, reach 60 ft., one target. Hit (2d8+3)
-           slashing damage.
-       ●
-
-    Magic Resistance: The guard has advantage on saving throws against spells and other
-    magical effects.
-
-    Counterspell Expert: The guard can use counterspell as a reaction without expending a
-    spell slot (recharge 5–6).
   hp_max_variant: 100
-
 - name: Event Guard
   group: Smash and grab
-  encounter_theme: Cities, guards & outlaws
+  reference: Smash and grab.docx / Event Guard
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (any race), any alignment
   size: Medium
   type: humanoid
@@ -873,81 +336,21 @@ entries:
   - name: Dutybound
     description: Protects the event and its attendees and will fight to the death to uphold that duty.
   - name: Armor and shield training
-    description: >-
-      Using the existing monster-equipment proficiency rule, it is trained with its printed chain shirt and
-      shield. Dexterity supplies 1 Block and armor supplies 1: pool 2, combat floor 1. In medium armor use
-      Strength 2 + proficiency 2 for Block checks, total+4.
+    description: |-
+      Using the existing monster-equipment proficiency rule, it is trained with its printed chain shirt and shield. Dexterity supplies 1 Block and armor supplies 1: pool 2, combat floor 1. In medium armor use Strength 2 + proficiency 2 for Block checks, total+4.
   actions:
   - name: Multiattack
     description: Make two melee attacks.
   - name: Longsword
-    description: >-
-      Melee attack: +4 to hit; reach 5 ft.; one target; Block DC 12. On an unblocked strike, deal 7 (1d8 +3)
-      slashing damage, or 8 (1d10 +3) if wielded with two hands. Its Round shield must be put away to use
-      the two-handed damage; the listed one-handed AC includes the shield.
+    description: |-
+      Melee attack: +4 to hit; reach 5 ft.; one target; Block DC 12. On an unblocked strike, deal 7 (1d8 +3) slashing damage, or 8 (1d10 +3) if wielded with two hands. Its Round shield must be put away to use the two-handed damage; the listed one-handed AC includes the shield.
   - name: Heavy Crossbow
-    description: >-
-      Ranged attack: +3 to hit; range 100/400 ft.; one target; Block DC 11. On an unblocked strike, deal 5
-      (1d10) piercing damage. Use the current weapon handling and loading rules; it requires both hands, so
-      its Round shield must be put away while firing.
-  conversion_notes:
-  - >-
-    Printed monster AC, speed, attack bonuses, saves and CR remain fixed source statistics, rather than recalculated
-    player-character equipment totals. Source dice expressions are retained; arithmetic errors in optional
-    damage averages are corrected and recorded. CR has not been recalculated for Varis balance.
-  - >-
-    Uses per day refresh after 24 hours. Rest-based uses retain their stated rest type: default short rest
-    one day, long rest one week. Recharge X-Y is rolled on a d6 at the start of the creature's turn and also
-    recovers after a short or long rest.
-  - >-
-    Weapon and spell attacks use the printed Block DC and require an unblocked strike for damage and attached
-    on-strike effects. Saving-throw-only areas cannot be Blocked unless the particular spell explicitly permits
-    it. Natural armor alone grants no extra Block or worn-armor proficiency.
-  - >-
-    The unnamed shield uses the existing Round shield baseline. Fixed source AC16 is retained; removing the
-    shield loses its included+2 AC. Source attacks are monster-specific actions, using current handling rules
-    rather than replacing their source damage with a different PC weapon profile.
-  replacement_sources:
-  - field: chain shirt and unnamed shield
-    alternative: Current Chain shirt and Round shield
-    source: data/draft-reference/armor-and-shields.yaml
-  - field: armor proficiency
-    alternative: Monster Armor, Weapon and Tool Proficiencies
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters#ArmorWeaponandToolProficiencies
-  - field: Frightened immunity/advantage terms
-    alternative: Current Shaken, Afraid, Terrified conditions
-    source: data/conditions.yaml
+    description: |-
+      Ranged attack: +3 to hit; range 100/400 ft.; one target; Block DC 11. On an unblocked strike, deal 5 (1d10) piercing damage. Use the current weapon handling and loading rules; it requires both hands, so its Round shield must be put away while firing.
   equipment:
   - name: Chain shirt
     description: 'Current Chain shirt: Bulk 1, Block 1, Slow 1. Already included in fixed AC 16/speed30.'
   - name: Round shield
-    description: >-
-      Existing baseline for the unnamed source shield: +2 AC (included in fixed AC), Bolster 1, Brace 2 and
-      Bash 1d6. Spend an action to gain 1 temporary Block via Bolster.
-  id: smash-event-guard
-  source_ref: Smash and grab.docx / Event Guard
-  original_5e: |-
-    Event Guard
-
-    Medium humanoid (any race), any alignment
-
-    Armor Class: 16 (Chain Shirt, Shield) Hit Points: 58 (9d8 + 18) (90 max HP) Speed: 30 ft.
-
-    STR 14 (+2) | DEX 12 (+1) | CON 14 (+2) | INT 10 (+0) | WIS 11 (+0) | CHA 12 (+1)
-
-    Skills: Perception +2, Athletics +4 Senses: Passive Perception 12 Languages: Any one
-    language (usually Common) Challenge: 2 (450 XP)
-
-    Actions
-       ●     Multiattack: The guard makes two melee attacks.
-       ●     Longsword: Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3)
-             slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands.
-       ●     Heavy Crossbow: Ranged Weapon Attack: +3 to hit, range 100/400 ft., one target.
-             Hit: 5 (1d10) piercing damage.
-
-    Traits
-
-       ●     Brave: The guard has advantage on saving throws against being frightened.
-       ●     Dutybound: The guard has a sworn duty to protect the event and its attendees.
-             They will fight to the death to uphold their duty.
+    description: |-
+      Existing baseline for the unnamed source shield: +2 AC (included in fixed AC), Bolster 1, Brace 2 and Bash 1d6. Spend an action to gain 1 temporary Block via Bolster.
   hp_max_variant: 90

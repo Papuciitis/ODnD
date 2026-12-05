@@ -5,7 +5,7 @@ const attack={field:'roll.kind',equals:'attack'},object={field:'target.kind',in:
 function setup(){
   const browser=vm.createContext({crypto:require('node:crypto').webcrypto});
   for(const name of ['character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),browser);
-  const automation={choices:[{key:'active',label:'Mode',type:'select',count:1,options:[{id:'yes',name:'Active'}]}],contextRules:[
+  const automation={repeatLimit:1,abilityIncrease:false,choices:[{key:'active',label:'Mode',type:'select',count:1,options:[{id:'yes',name:'Active'}]}],contextRules:[
     {label:'Mundane barriers',when:{choice:'active',includes:'yes'},match:{all:[attack,object,{field:'target.magical',equals:false}]},effects:{advantage:true,damageMultiplier:{factor:2,scope:'total'}}},
     {label:'Enchanted barriers',when:{all:[{choice:'active',includes:'yes'},{level:6,basis:'character'}]},match:{all:[attack,object,{field:'target.magical',equals:true}]},effects:{advantage:true,damageMultiplier:{factor:2,scope:'total'}}}]};
   const entry={name:'Unregistered barrier training',entryId:'fixture-barrier',group:'Fixtures',details:{requirements:'none'},automation};

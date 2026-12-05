@@ -6,7 +6,24 @@ const creature=(name='Guard',group='Humanoids')=>({name,group,source:guards,deta
 const peer={name:'Watch captain',group:'Humanoids',source:guards,details:{id:'captain',hp:25,conversion_notes:['Captain notes']}};
 const wolf={name:'Wolf',group:'Beasts',source:wolves,details:{id:'wolf',hp:12}};
 const inline={name:'Lantern sprite',group:'Summoned creatures',source:'draft-spells/lvl-1-arcane-spells.yaml',details:{hp:4,source_ref:'Notes from the author'}};
-function boot(storage=new Map(),throws=false){const context=vm.createContext({localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>{if(throws)throw new Error('Quota');storage.set(key,value);}}});vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-editor.js'),'utf8'),context);return context.MonsterEditor;}
+function boot(storage=new Map(),throws=false,withViews=false){const context=vm.createContext({localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>{if(throws)throw new Error('Quota');storage.set(key,value);}}});if(withViews)vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-views.js'),'utf8'),context);vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-editor.js'),'utf8'),context);return context.MonsterEditor;}
+function compactCreature(){
+  return {name:'Guard',group:'Humanoids',source:guards,monsterSource:{reference:'archive:guard'},details:{id:'mon-compiled-guard',hp:'20',ac:'12',abilities:{str:'16',dex:'12'},
+    actions:[{name:'Spear',description:'Digs in.',block_dc:'12'}],source_ref:'Archived guard',source_page:7,original_5e:{hp:15},conversion_notes:['Historical conversion'],replacement_sources:['Old donor'],fallback_reference:{hp:13},ability_score_sources:{str:'Imported evidence'}},
+    sourceRecord:{name:'Guard',group:'Humanoids',reference:'archive:guard',hp:20,ac:12,abilities:{str:16,dex:12},actions:[{name:'Spear',description:'Digs in.',block_dc:12}]}};
+}
+
+test('a stale tab cannot overwrite another tabs creature additions or removals',()=>{
+  const storage=new Map(),a=boot(storage),b=boot(storage),sa={key:'monsters',entries:[creature()]},sb=copy(sa);a.apply(sa);b.apply(sb);
+  b.save(sb,null,{name:'Other tab creature',group:'Custom monsters',details:{hp:10}});
+  assert.throws(()=>a.save(sa,null,{name:'Stale dwarf',group:'Custom monsters',details:{hp:20}}),/another tab|changed.*reload/i);
+  const fresh=boot(storage),section={key:'monsters',entries:[creature()]};fresh.apply(section);
+  assert.ok(section.entries.some(e=>e.name==='Other tab creature'));assert.ok(!section.entries.some(e=>e.name==='Stale dwarf'));
+  const c=boot(storage),sc={key:'monsters',entries:[creature()]};c.apply(sc);
+  fresh.reset(section,section.entries.find(e=>e.name==='Other tab creature'));
+  assert.throws(()=>c.save(sc,null,{name:'Late dwarf',group:'Custom monsters',details:{hp:30}}),/another tab|changed.*reload/i);
+  const after=boot(storage),last={key:'monsters',entries:[creature()]};after.apply(last);assert.equal(last.entries.length,1);
+});
 
 test('new statblocks persist across reloads, enter the catalog once, and can be removed',()=>{
   const storage=new Map(),editor=boot(storage),section={key:'monsters',entries:[creature()]};editor.apply(section);
@@ -217,11 +234,149 @@ test('provenance survives direct and imported edits, and reserved metadata canno
   assert.throws(()=>editor.validate({...creature(),details:{source:'arbitrary.yaml'}}),/reserved/);
 });
 
-test('browser edits inherit encounter themes and explicit changes survive exports and reloads',()=>{
+test('browser edits preserve explicit encounter themes through exports and reloads and allow clearing',()=>{
  const storage=new Map(),editor=boot(storage),source=creature();source.details.encounter_theme='Cities, guards & outlaws';const section={key:'monsters',entries:[source]};editor.apply(section);
- const old=copy(section.entries[0]);delete old.details.encounter_theme;old.details.hp='50';editor.save(section,section.entries[0],old);
+ const draft=copy(section.entries[0]);draft.details.hp='50';editor.save(section,section.entries[0],draft);
  const fresh=boot(storage),reloaded={key:'monsters',entries:[copy(source)]};fresh.apply(reloaded);assert.equal(reloaded.entries[0].details.encounter_theme,'Cities, guards & outlaws');assert.equal(reloaded.entries[0].details.hp,'50');
  fresh.save(reloaded,reloaded.entries[0],{...copy(reloaded.entries[0]),details:{...copy(reloaded.entries[0].details),encounter_theme:'Frozen wastes'}});
  const exported=copy(fresh.sourceCollection(reloaded,guards));assert.equal(exported.entries[0].encounter_theme,'Frozen wastes');assert.equal(exported.entries[0].group,'Humanoids');
+ const cleared=copy(reloaded.entries[0]);delete cleared.details.encounter_theme;fresh.save(reloaded,reloaded.entries[0],cleared);assert.equal(Object.hasOwn(fresh.sourceCollection(reloaded,guards).entries[0],'encounter_theme'),false);
  assert.throws(()=>fresh.validate({...creature(),details:{encounter_theme:[]}}),/Theme/);
+});
+
+test('theme arrays survive family imports backups and untouched source exports',()=>{
+ const source=creature();source.details.encounter_theme=['Seas & coasts','Night encounters'];source.sourceRecord={name:source.name,group:source.group,...copy(source.details)};
+ const storage=new Map(),editor=boot(storage),section={key:'monsters',entries:[source]};editor.apply(section);
+ const edited=copy(section.entries[0]);edited.details.hp=42;editor.save(section,section.entries[0],edited);
+ assert.deepEqual(copy(editor.sourceCollection(section,guards).entries[0]),{...source.sourceRecord,hp:42});
+ const fresh=boot(storage),reloaded={key:'monsters',entries:[copy(source)]};fresh.apply(reloaded);
+ assert.deepEqual(copy(reloaded.entries[0].details.encounter_theme),['Seas & coasts','Night encounters']);
+ const payload=copy(fresh.sourceCollection(reloaded,guards));payload.entries[0].encounter_theme=['Night encounters'];
+ fresh.importCollection(fresh.parseYaml(fresh.stringifyYaml(payload)),reloaded,guards);
+ assert.deepEqual(copy(fresh.sourceCollection(reloaded,guards).entries[0].encounter_theme),['Night encounters']);
+ const restored=boot(),target={key:'monsters',entries:[copy(source)]};restored.apply(target);restored.importBackup(copy(fresh.backup()),target);
+ assert.deepEqual(copy(target.entries[0].details.encounter_theme),['Night encounters']);
+});
+
+test('theme validation accepts individual labels and rejects malformed or repeated labels',()=>{
+ const editor=boot();
+ for(const value of ['Night encounters',['Night encounters'],['Seas & coasts','Night encounters']])assert.deepEqual(copy(editor.validate({...creature(),details:{encounter_theme:value}}).details.encounter_theme),value);
+ for(const value of ['', ' ', [], [''], ['Night',null], ['Night',4], ['Night',{}], ['Night',' night '],['Seas & coasts','Seas  & coasts'], ['Wilderness','\uFEFFWilderness'], null, {}, 4])assert.throws(()=>editor.validate({...creature(),details:{encounter_theme:value}}),/Theme/,JSON.stringify(value));
+});
+
+test('compact edits retain protected archive metadata through save backup import and typed family export',()=>{
+  const source=compactCreature(),untouched={name:'Young guard',group:'Humanoids',source:guards,monsterSource:{reference:'archive:young-guard'},
+    details:{id:'mon-compiled-young-guard',hp:'8',amphibious:'False',source_ref:'Archived peer'},sourceRecord:{name:'Young guard',group:'Humanoids',reference:'archive:young-guard',hp:8,amphibious:false}};
+  source.details.source_naming={note:'Live naming note'};source.sourceRecord.source_naming=copy(source.details.source_naming);
+  const editor=boot(),section={key:'monsters',entries:[source,untouched]};editor.apply(section);
+  const draft=copy(section.entries[0]);draft.name='Veteran guard';draft.details.hp=42;draft.details.source_naming={note:'Wrong naming note'};
+  draft.monsterSource={reference:'wrong:reference',authoredId:'wrong-id'};draft.details.reference='wrong:reference';
+  editor.save(section,section.entries[0],draft);
+  assert.deepEqual(copy(section.entries[0].monsterSource),{reference:'archive:guard'});
+  const expected={section:'monsters',entries:[{name:'Veteran guard',group:'Humanoids',reference:'archive:guard',hp:42,ac:12,abilities:{str:16,dex:12},
+    actions:[{name:'Spear',description:'Digs in.',block_dc:12}],source_naming:{note:'Live naming note',previous_names:['Guard']}},untouched.sourceRecord]};
+  assert.deepEqual(copy(editor.sourceCollection(section,guards)),expected);
+  assert.deepEqual(Object.keys(editor.sourceCollection(section,guards).entries[0]).slice(0,3),['name','group','reference']);
+  const backup=copy(editor.backup());assert.deepEqual(backup.changes[0].entry.monsterSource,{reference:'archive:guard'});assert.equal(backup.changes[0].entry.sourceRecord,undefined);
+  const restored=boot(),reloaded={key:'monsters',entries:[copy(source),copy(untouched)]};restored.apply(reloaded);restored.importBackup(backup,reloaded);
+  assert.deepEqual(copy(restored.sourceCollection(reloaded,guards)),expected);
+  const imported=boot(),target={key:'monsters',entries:[copy(source),copy(untouched)]};imported.apply(target);
+  imported.importCollection(imported.parseYaml(imported.stringifyYaml(expected)+'\n'),target,guards);
+  assert.equal(target.entries.length,2);assert.equal(target.entries[0].details.id,'mon-compiled-guard');
+  assert.deepEqual(copy(target.entries[0].monsterSource),{reference:'archive:guard'});assert.deepEqual(copy(imported.sourceCollection(target,guards)),expected);
+  assert.throws(()=>imported.validate({...source,details:{monsterSource:{reference:'nested'}}}),/reserved/);
+});
+
+test('compact exports omit derived IDs and root archive fields without sourceRecord while retaining authored IDs and live nested fields',()=>{
+  const source=compactCreature();delete source.sourceRecord;source.details.source_naming={original_name:'Old guard'};
+  source.details.material_options=[{id:'material:iron',name:'Iron',source_ref:'Live option attribution',original_rule:{id:'rule:iron'},effects:{ac:2}}];
+  source.details.material_selection=['material:iron','retired:option'];
+  source.details.material_configuration={maxChoices:4,minimumCostGp:1000,surcharges:[{count:3,gp:400}]};
+  source.details.source_template={name:'Copied profile',id:'profile:iron',choices:[true,2]};
+  const authored={...copy(source),name:'Authored guard',monsterSource:{reference:'archive:authored-guard',authoredId:'named-guard'},details:{id:'named-guard',hp:22,source_ref:'Archived evidence'}};
+  const legacy={name:'Legacy guard',group:'Humanoids',source:guards,details:{id:'mon-authored-legacy',source_ref:'Authored attribution',hp:18}};
+  const editor=boot(),section={key:'monsters',entries:[source,authored,legacy]};editor.apply(section);
+  const rows=copy(editor.sourceCollection(section,guards).entries);
+  assert.deepEqual(rows[0],{name:'Guard',group:'Humanoids',reference:'archive:guard',hp:'20',ac:'12',abilities:{str:'16',dex:'12'},actions:[{name:'Spear',description:'Digs in.',block_dc:'12'}],
+    source_naming:{original_name:'Old guard'},source_template:{name:'Copied profile',id:'profile:iron',choices:[true,2]},material_options:source.details.material_options,material_selection:['material:iron','retired:option'],material_configuration:source.details.material_configuration});
+  assert.deepEqual(rows[1],{name:'Authored guard',group:'Humanoids',reference:'archive:authored-guard',id:'named-guard',hp:22});
+  assert.deepEqual(rows[2],{name:'Legacy guard',group:'Humanoids',id:'mon-authored-legacy',source_ref:'Authored attribution',hp:18});
+});
+
+test('compact imports use known immutable references for renames and reject missing archive records or family moves atomically',()=>{
+  const source=compactCreature(),other={name:'Wolf',group:'Beasts',source:wolves,monsterSource:{reference:'archive:wolf'},details:{id:'mon-compiled-wolf',hp:'12'}};
+  const editor=boot(),section={key:'monsters',entries:[source,other]};editor.apply(section);
+  editor.importCollection({section:'monsters',entries:[{reference:'archive:guard',name:'Northern guard',group:'City watch',hp:31}]},section,guards);
+  assert.equal(section.entries.length,2);assert.equal(section.entries[0].details.id,'mon-compiled-guard');assert.equal(editor.originalName(section.entries[0]),'Guard');
+  assert.deepEqual(copy(editor.sourceCollection(section,guards).entries[0]),{name:'Northern guard',group:'City watch',reference:'archive:guard',hp:31,source_naming:{previous_names:['Guard']}});
+  const before=copy(section.entries),backup=copy(editor.backup()),row=(reference,name='Another guard')=>({reference,name,group:'Humanoids',hp:20});
+  assert.throws(()=>editor.importCollection({section:'monsters',entries:[row('archive:unknown')]},section,guards),/unknown.*reference|reference.*unknown/i);
+  assert.throws(()=>editor.importCollection({section:'monsters',entries:[row('archive:wolf')]},section,guards),/another source/i);
+  assert.throws(()=>editor.importCollection({section:'monsters',entries:[row('archive:guard'),row('archive:guard','Repeated guard')]},section,guards),/repeats/);
+  assert.deepEqual(copy(section.entries),before);assert.deepEqual(copy(editor.backup()),backup);
+});
+
+test('new and duplicated compact creatures detach donor references and archive metadata without changing nested material identities',()=>{
+  const source=compactCreature();source.details.material_options=[{id:'material:iron',name:'Iron',source_ref:'Option rule'}];source.details.material_selection=['material:iron'];
+  const editor=boot(),section={key:'monsters',entries:[source]};editor.apply(section);
+  for(const [name,duplicate]of [['Guard variant',true],['New guard',false]]){
+    const draft=copy(section.entries[0]);draft.name=name;draft.details.reference='archive:guard';
+    const added=editor.save(section,duplicate?section.entries[0]:null,draft,duplicate),raw=copy(editor.sourceCollection(section,guards).entries.find(row=>row.name===name));
+    assert.equal(added.monsterSource,undefined);assert.equal(added.details.reference,undefined);assert.equal(raw.reference,undefined);assert.notEqual(added.details.id,'mon-compiled-guard');
+    assert.equal(raw.source_ref,undefined);assert.equal(raw.original_5e,undefined);assert.equal(raw.ability_score_sources,undefined);
+    assert.deepEqual(raw.material_options,[{id:'material:iron',name:'Iron',source_ref:'Option rule'}]);assert.deepEqual(raw.material_selection,['material:iron']);
+  }
+});
+
+test('golem compact edits preserve every material ID selection and typed configuration through YAML and backup imports',()=>{
+  const source=compactCreature();source.name=source.sourceRecord.name='Geochemical Golem';source.monsterSource.reference=source.sourceRecord.reference='archive:golem';source.details.id='mon-compiled-golem';
+  const options=[{id:'material:iron',name:'Iron',aliases:['Old iron'],cost_gp:300,effects:{ac:2},effect:'Increase Armor Class by 2.'},{id:'material:crystal',name:'Crystal',cost_gp:400,effects:{meleeAttack:2},effect:'Improve melee attacks.'}],policy={maxChoices:4,minimumCostGp:1000,surcharges:[{count:3,gp:400},{count:4,gp:2000}]};
+  Object.assign(source.sourceRecord,{material_options:copy(options),material_configuration:copy(policy),material_selection:['material:iron','retired:material']});
+  Object.assign(source.details,{material_options:copy(options),material_configuration:copy(policy),material_selection:['material:iron','retired:material']});
+  const editor=boot(new Map(),false,true),section={key:'monsters',entries:[source]};editor.apply(section);const draft=copy(section.entries[0]);draft.details.material_selection.push('material:crystal');editor.save(section,section.entries[0],draft);
+  const expected={...source.sourceRecord,material_selection:['material:iron','material:crystal','retired:material']},raw=copy(editor.parseYaml(editor.stringifyYaml(editor.sourceCollection(section,guards))).entries[0]);
+  assert.deepEqual(raw,expected);assert.deepEqual(copy(section.entries[0].details.material_options),options);
+  const fresh=boot(new Map(),false,true),reloaded={key:'monsters',entries:[copy(source)]};fresh.apply(reloaded);fresh.importBackup(copy(editor.backup()),reloaded);fresh.importCollection({section:'monsters',entries:[raw]},reloaded,guards);
+  assert.deepEqual(copy(fresh.sourceCollection(reloaded,guards).entries[0]),expected);assert.deepEqual(copy(reloaded.entries[0].details.material_configuration),policy);
+});
+
+test('readable YAML uses compact rows and mappings and literal prose without losing blank lines trailing newlines or escaped controls',()=>{
+  const editor=boot(),long='A long rule description explains how the creature holds the gate and keeps all of its current rules together for the person editing the family file.';
+  const values=['',long,'First line\nSecond line','First line\n','First line\n\n','\n','\n\n','\n  Indented line\n\n','  First line\n    Second line\n  \n','\tIndented\n\tAgain','Only spaces follow\n   ','carriage\rreturn','NEL\u0085 separator','line\u2028 separator','paragraph\u2029 separator','nul\0 and bell\x07','DEL\x7f and C1\x9f'];
+  for(const description of values){
+    const value={section:'monsters',entries:[{name:'Guard',group:'Humanoids',abilities:{str:16,dex:12},description,traits:[{name:'Rule',description}],material_selection:['material:iron','retired:option'],number:1e21,empty:{}}]},yaml=editor.stringifyYaml(value);
+    assert.deepEqual(copy(editor.parseYaml(yaml)),value,JSON.stringify(description));assert.deepEqual(copy(editor.parseYaml(yaml+'\n')),value,JSON.stringify(description)+' with final newline');
+    assert.match(yaml,/  - name: Guard\n/);assert.match(yaml,/abilities: \{str: 16, dex: 12\}/);
+    if(description===long)assert.match(yaml,/description: \|-\n/);
+    if(/[\r\x7f-\x9f\u2028\u2029\0\x07]/.test(description))assert.doesNotMatch(yaml,/description: \|/);
+    assert.doesNotMatch(yaml,/[\x7f-\x9f]/);
+  }
+  const unusual={'quoted: key':{'odd key':true},rows:[{'quoted: key':'value\n\n'}],primitiveRows:['one\ntwo',false,null,2],prose:long};
+  assert.deepEqual(copy(editor.parseYaml(editor.stringifyYaml(unusual)+'\n')),unusual);
+});
+
+test('compact flow values preserve commas apostrophes whitespace and quoted keys',()=>{
+  const editor=boot(),value={labels:['First, second',"Marty's guard",' leading ',"'quoted'",'true'],configuration:{languages:'Common, Draconic',owner:"Marty's guard"},'odd: key':{'odd, key':'yes: no',enabled:false}};
+  assert.deepEqual(copy(editor.parseYaml(editor.stringifyYaml(value)+'\n')),value);
+});
+
+test('family YAML imports accept canonical indentless entry and action sequences',()=>{
+  const editor=boot(),yaml='section: monsters\nentries:\n- name: Guard\n  group: Humanoids\n  reference: archive:guard\n  actions:\n  - name: Spear\n    description: |-\n      Holds the gate.\n';
+  assert.deepEqual(copy(editor.parseYaml(yaml)),{section:'monsters',entries:[{name:'Guard',group:'Humanoids',reference:'archive:guard',actions:[{name:'Spear',description:'Holds the gate.'}]}]});
+});
+
+test('quoted scalar list notes containing colons stay text beside compact quoted mapping keys',()=>{
+  const editor=boot(),value={notes:['Source review: its intended subject is unresolved.','Second source: rule remains unchanged.','Third source: its original rule is preserved.'],rows:[{'quoted: key':'Value'}]};
+  assert.deepEqual(copy(editor.parseYaml(editor.stringifyYaml(value)+'\n')),value);
+});
+
+test('compact browser saves and imports preserve protected live source names and copying profiles',()=>{
+  const source=compactCreature(),naming={original_name:'Rockplica duplicate',previous_names:['Stone guardian']},template={name:'Generic rock profile',id:'profile:rock',choices:[true,2]};
+  Object.assign(source.details,{source_naming:copy(naming),source_template:copy(template)});Object.assign(source.sourceRecord,{source_naming:copy(naming),source_template:copy(template)});
+  const editor=boot(),section={key:'monsters',entries:[source]};editor.apply(section);
+  const draft=copy(section.entries[0]);draft.name='Stoneform Duplicate';delete draft.details.source_naming;draft.details.source_template='Replacement profile';editor.save(section,section.entries[0],draft);
+  assert.deepEqual(copy(section.entries[0].details).source_naming,naming);assert.deepEqual(copy(section.entries[0].details).source_template,template);
+  editor.importCollection({section:'monsters',entries:[{name:'Stoneform Duplicate',group:'Humanoids',reference:'archive:guard',hp:30}]},section,guards);
+  const exported=copy(editor.sourceCollection(section,guards).entries[0]);
+  assert.deepEqual(exported.source_naming,{original_name:'Rockplica duplicate',previous_names:['Stone guardian','Guard']});assert.deepEqual(exported.source_template,template);
 });

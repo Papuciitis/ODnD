@@ -1,5 +1,125 @@
 # Patch notes
 
+## 2026-12-04 - Published dwarf starting statblocks
+
+- Replaced invented dwarf job scores and tier stat increases with cited Guard, Pike Guard, Veteran, Bandit, Scout, Captain and published dwarf wizard baselines.
+- Starting scores, hit dice, proficiency, skill training and attack counts now follow those sources. Already-dwarf scores receive no duplicate ancestry bonus. Equipment, selected traits and spells still use the current catalog.
+- Added a source comparison beside the live sheet, separating printed source CR from the recalculated estimate. Boost slots and the editable STR 20 Siegebreaker remain available.
+
+## 2026-12-04 - Upgrades for leveled spells
+
+- Regular spells can use the same named upgrade lists as cantrips and hexes. The builder's **Spell upgrades** workspace and the sheet show their choices and full rules.
+- Seanse of prayer's three original upgrades unlock at Religion bonuses of +7, +10 and +13. Skill-based thresholds can be declared next to the spell's printed introduction; level-based lists keep using their printed schedule.
+- Slot-based upcasting stays separate. General upgradeable-spell target menus include regular spells with upgrade choices; cantrip-only grants retain their scope.
+
+## 2026-12-04 - More useful outdoor monster filters
+
+- Split the 145 Wilderness creatures into Forests, Jungles, Deserts, Grasslands & savannas, Mountains & highlands, Swamps & marshes, and Tundra & taiga.
+- Creatures can appear in several fitting habitats. Their other encounter themes, family organization and combat rules are preserved.
+
+## 2026-12-04 - Cleaner rules wording
+
+- Removed repeated ruleset labels from magic items, creature rules, character-sheet help and the dwarf builder. Spell references now use a simple **Spell:** label.
+- Preserved mechanical values, spell links, item reading layouts and original source history. Updated current guides and authoring guidance to use direct rules wording.
+
+## 2026-12-04 - Build your own Siegebreaker
+
+- Added +2 ability boost slots: one for Recruits, two for Trained dwarves, and four for Veterans, with a score cap of 20. All derived stats and the approximate CR update from the chosen scores.
+- Added selectable Iron Stance using the existing Dwarf Axe Siegebreaker's rules, and a buildable, editable Siegebreaker recipe with STR 20. The original statblock remains a reference.
+- Saved recipes retain boost choices; older builds begin with those slots unspent.
+
+## 2026-12-04 - Many Dudes dwarf builder prototype
+
+- Added a dwarf NPC builder under Monster manual → Many Dudes, with Recruit, Trained and Veteran tiers; Tunnel guard, Bolt keeper and Rune worker jobs; restricted loadouts; two supported ancestry choices; and bounded optional signatures.
+- The live creature sheet uses current Vara ancestry, equipment, Block and spell rules. Four example recipes and the existing Dwarf Axe Siegebreaker provide starting points. Existing creatures are unchanged.
+- Added a clearly provisional CR comparison with separate offense/defense estimates, a range, finite three-round routines and visible assumptions. This is not a party encounter rating.
+- Save multiple personal creatures in the existing browser monster store, reopen their builds, and export resolved creature YAML. Tabletop synchronization and saved encounter groups remain future work.
+- Builder definitions remain together in readable `data/creature-builders/dwarves.yaml`. See [the builder guide](docs/many-dudes.md).
+
+## 2026-12-04 - Elf ability review on the website
+
+- Added **Elf ability review** to the Monster manual. The page presents 232 expandable entries with source-creature links, alongside a quick source list.
+- Published the review documents as hosted and portable pages, preserving distinct versions and their costs and limits. Creature definitions are unchanged.
+
+## 2026-12-03 - Browse newest creature batches
+
+- Added a visible **Newest additions** toggle to the Monster manual. Batches appear newest first with descriptive headings, counts and clear dividers, without timestamps.
+- The latest 67 elven creatures and other monsters appear together; the earlier recorded conversion batch and unmarked earlier additions remain separate. Existing filters work across batches and sorting applies within each batch.
+- The reader URL preserves the toggle. Current creature statistics, source evidence and family exports are unchanged; future batch assignment is documented in the monster organization guide.
+
+## 2026-12-03 - Remove repeated spell-creature statblocks
+
+- Removed twenty full copied statblocks from creature properties. Each creature now shows its organized stats and powers once; genuine spell-specific differences remain visible as concise notes.
+- Moved reference inputs to closed Notes and kept standalone defaults beside the relevant powers. Exact original profiles remain available in closed source history.
+- Preserved existing mechanical values, provisional CRs, creating spells, summon links and Geochemical Golem configuration.
+
+## 2026-12-03 - Complete spell-creature encounter profiles
+
+- Completed the eleven partial spell-creature records with size/type, reconstructed abilities, provisional CRs and named powers. Standalone assumptions are labeled on each creature.
+- Preserved all existing spell-facing statistics and formulas, every creating spell and summon link, and the exact printed source profiles. Optional spell upgrades, pilot costs and caster-triggered effects remain governed by their spells.
+- Added source-preservation and rendered-list checks. The other 386 creatures, character metadata and Geochemical Golem's material configuration remain unchanged.
+
+## 2026-12-03 - Tests allow valid catalog additions
+
+- Removed checks tied to current catalog totals, eligible-feat limits and closed lists of summoning spells. Current-source coverage and individual rule checks remain in place.
+- Picker ordering uses a controlled catalog; a larger fixture verifies every added spell remains accessible through pagination and filtered search. Item and creature tests respect optional source references and encounter themes, while frozen import inventories keep their exact checks.
+
+## 2026-12-03 - Complete paragraphs in recent compendium entries
+
+- Repaired soft line wrapping in 27 recent magic-item descriptions, including Warden's Breastplate, so sentences render as complete paragraphs. Item wording, statistics, intended paragraph breaks and source evidence remain unchanged.
+- Applied the same formatting correction to 24 feat entries. Lists, option headings and statblock lines remain separate. Added rendered-item and feat-reader regression checks and documented how to write paragraph breaks.
+- Validation: fresh build, all 909 JavaScript tests and 23 focused source tests pass. Item rules, mechanics and intended paragraph boundaries match their pre-formatting values.
+
+## 2026-12-03 - Clean feat data and fresh character creation
+
+- Consolidated all 156 feats into alphabetical `data/feats.yaml`. Root bonuses, choices and repeat fields replace feat automation wrappers; local upgrade rules/bonuses and numeric ranges remove repeated author bookkeeping.
+- Updated fresh character creation to consume the compiled current definitions directly. Removed feat prose fallback, duplicate prerequisite handling, the retired requirement alias and unused feat-benefit storage/cache handling. No old-sheet migration, alias registry or compatibility backend was added.
+- Applied four missing printed benefits: Power source's two maximum rest dice, Small infiltrator's Stealth bonus, Child of Og's Intimidation/Block bonuses and Wildspeech's acquisition-time training/Wisdom tier. Existing unresolved ancestry and rule questions remain for the author.
+- Independent verification covers all 156 feats across 2,496 fresh contexts and 11,479 choice branches, plus focused chronological creation/removal checks. Unrelated rules and configuration remain unchanged.
+- Validation: build, all 502 Python tests and 909 JavaScript tests pass. Complete review found no Critical or Important issues.
+- Preserved the author's new upstream spell edits during integration. Added the three missing level fields in the level-2 Oath collection; the combined build and 80 affected Python / 165 JavaScript checks pass. Stillness's conflicting upcast-level wording remains documented for the author.
+
+## 2026-12-03 - Readable creature YAML
+
+- Simplified all 330 creatures in their 40 existing families. Source history lives in a linked archive, generated creature IDs leave the authoring files, and long rules use literal prose. Editable creature YAML shrinks from 46,755 to 18,700 lines.
+- Changed fourteen spell/review summon selectors to current creature names. Current statistics, spell-specific profiles, variants, themes and source evidence remain intact.
+- Geochemical Golem retains all twelve material IDs/effects, its four-material limit, component pricing and review builder. Family source exports preserve compact references and native current values through browser saves, backups and imports.
+- Browser renames keep spell/review links connected through existing creature naming metadata. Import proposals retain current encounter themes by source reference.
+- Validation: build, all 493 Python tests and 895 JavaScript tests pass. Independent comparisons preserve every creature rule and source value; all 40 families and the configured/renamed golem pass browser export/rebuild checks.
+
+## 2026-12-03 - Readable magic-item YAML
+
+- Simplified all 332 magic items: rarity/default attunement live on the collection, internal IDs are generated, and rule text uses literal blocks. Base equipment supplies identical ordinary profiles; meaningful overrides remain beside each item's rules.
+- Moved original source material and conversion history into the reference archive, linked by one readable reference per imported item. Source comparisons remain available in the compendium.
+- The editor has one Rarity control. Source export returns the same clean YAML with complete rules, references and exceptions; browser backups retain their runtime format. Character-sheet equipment behavior is preserved.
+- Editable rarity YAML shrank from 9,964 to 3,404 lines. The build, all 472 Python tests and 885 JavaScript tests pass; complete item/equipment/export comparisons and independent review are clear.
+
+## 2026-12-03 - Crafted equipment in Magic items
+
+- Moved the eight named craftsmanship weapons, breastplate and tower shield into Magic items, under Weapons or Armor & shields. Each is Common and requires no attunement. Their descriptions, prices, equipment statistics and source evidence are retained.
+- Removed the duplicate ordinary-item collection. Base equipment supplies weapon-family training as well as its normal profile, so the move preserves polearm proficiency.
+- Validation: build succeeds; 23 affected Python and 123 JavaScript checks pass. All 48 before/after equipment-profile comparisons match, and independent review is clear.
+
+## 2026-12-03 - Document and character-sheet additions
+
+- Added thirteen creatures from the sewer notes, Dream Vestige, Mageripper Swarm, three named opponents converted to generic roles, four character sheets and the ranger's Stirge companion. They use canonical creature families and the completed eight-theme organization.
+- Added all twenty-one shop equipment designs, six functional drinks with reusable names, Wand of Healing and Searing Lantern. Eight crafted equipment variants are ordinary items; the remaining twenty-one additions are magic items. Original text, names, prices and conversion decisions remain in source notes.
+- Updated Miasmic Wraithshifter's recovered source evidence without changing its current playable profile. Infernal ancestry/lineage work and quest-reward sketches remain deferred.
+- Ordinary weapon variants inherit proficiency in their named base weapon. Magic-item tests now follow the authored inventory and actual filtered counts instead of a fixed total.
+- Validation: the build succeeds; all 464 Python tests and 877 JavaScript tests pass. Independent reviews and full preservation comparisons are clear.
+
+## 2026-12-02 - Broader, cleaner encounter themes
+
+- Replaced fifteen mixed themes with eight broad encounter suggestions. Reviewed all 317 creatures: most retain one theme, while 78 appear in two useful contexts. Families and creature types remain separate.
+- Removed implied species alliances and dark-bargain assumptions, broadened water encounters to include rivers, and made woodland, elemental, magical and haunted overlaps discoverable where supported by the creature's rules.
+- Themes stay beside the creature in YAML as a name or short list. Filtering, search and counts recognize either label. The editor uses one name per line and retains normal save/import/export behavior.
+- Validation included 64 affected Python tests and 122 JavaScript tests, with importer and label-normalization checks repeated after review. The build, mobile/offline browser checks and typed family exports pass. All non-theme source values and character metadata are unchanged.
+
+## 2026-12-02 - Fighter's readable fighting skill tree
+
+- Fighter's class page shows fighting skills in connected progression columns, with a separate disclosure for each skill's full rules and optional branch focus. Small screens use a connected vertical outline. The existing YAML hierarchy remains the source; character-builder choices and game rules are unchanged.
+- Validation: all 106 skills and 101 connections work in Chrome, including keyboard controls, resized branches, recipes, printing and offline use. The complete Python suite passes 458 tests; final integration checks pass 70 Python and 134 JavaScript tests. The build succeeds and resolved character metadata is unchanged.
+
 ## 2026-12-02 - Handwritten encounter creatures
 
 - Added Storm Illusionist and Pistol Captain as complete reusable creatures, with the original cards and author clarifications retained in source notes.

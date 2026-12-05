@@ -243,3 +243,70 @@ Entries still requiring a complete design decision:
 ## 2026-12-02 - Latest author Oath spell wording
 
 - Preserved author commit 88b237d verbatim. Abyssal curse states full necrotic damage on a failed WIS save and then "half as much on a failure" again; the half-damage outcome is ambiguous. No success/failure ruling or numeric change was made during creature import and integration.
+
+## 2026-12-03 - Document and character-sheet conversion questions
+
+- Retained explicit document HP/score totals despite source arithmetic conflicts: Necroplague Rat's CON/dice, Pack Leader's HP 35 versus 6d6+12, Dream Vestige's printed damage average/passive Perception and Mageripper's CON 16 labelled +4. The current records explain each discrepancy; originals remain exact evidence. CRs, including newly assigned character/NPC ratings, are provisional encounter estimates.
+- Arcane Weaver has conflicting mythic triggers (below half HP versus 100 damage taken). The playable completion uses below 135 HP once per 24 hours; both source statements remain archived. Its score CON 24 uses modifier +6 while independently printed CON save +12 remains a fixed statistic. Undefined workshop powers and Goatfolk/Duelist timing receive explicitly bounded completions, not changes to existing player classes.
+- Character-sheet current HP/Block are encounter spending. Frost's source slot rows are 5/6/3/1 at levels 1/2/3/4; the generic creature deliberately uses reduced 4/3/2 and separate daily Levitation. Frost and Bard retain copied Cleric/Wisdom inventory as evidence rather than importing a second cleric package. The ranger's immunity-bearing, flying kobold body is completed as a construct locally; no ancestry/lineage is introduced.
+- Dream Vestige's source stacking temporary HP and recursive spawning conflict with current temporary-HP conventions and lack encounter limits. Its completion uses a separate reserve, one lifetime split and sterile descendants. Mageripper's original highest-slot drain is translated to actual finite current casting opportunities, never free cantrips, martial pools or forced HP/Fatigue payment. These conversions remain explicit creature exceptions for later author balance review.
+- Item sources often omit rarity, attunement, durations or use timing; missing values are labelled conversion decisions. Source prices remain, including the complimentary 0-GP drink as a service price rather than unlimited free stock. Wand/Lantern prices are authored because their source sheets supply none. The elemental band's local summon preserves the reference body's explicit DC 16 as Block DC despite its +6 attack, without rewriting the existing profile.
+- Newly recovered Wraithshifter statistics differ from the already completed playable creature. This batch adds provenance only. A future CR 8 version would require a separate conversion decision; the current reconstructed label and all current mechanics remain intact.
+
+## 2026-12-03 - New upstream Oath spell metadata
+
+- Stillness was added without a level in the level-2 Oath collection, but its higher-level rule says "per spell slot above 1st". Added the explicit level-2 metadata needed by the current source format, following its collection placement, and retained that upcast wording. The author should confirm whether the base level or the upcast reference is intended to change; no scaling ruling was made during delivery integration.
+
+
+## 2026-12-03 - Spell-creature completion questions
+
+- Animate item omits object movement, attack ability/damage and wand-charge handling. The Small tool,20ft movement and strike are labeled standalone-only. Actual spell-created items retain their own functions and the spell's rules.
+- Siege golem has a three-full-round casting field but one-full-round effect text, does not identify whose Arcana supplies Block, and leaves construct immunities undefined. Its piloted reference ram and referenceAC13/check+8 do not grant an actual animated engine a new attack or optional upgrade. Source text remains unchanged.
+- Conjure minor wisp omits Protect duration. Greater elemental omits regeneration timing, own-element healing calculation and attack details; standalone defaults are labeled, while all elemental selection/upgrades stay in the spell.
+- Necrofungus rolls an hourlyd6 without assigning its outcome a role. Keep its exact lifespan, Multi-form and conditional Anti-magic rules; the Small reference body does not replace corpse-size scaling.
+- Shadow apparition's Feed says expends duration; whether that means extending or consuming time remains unresolved. Haunt's Constitution-or-Wisdom choice and omitted power ranges/timing remain source questions. The original text and spell-duration modifiers are preserved.
+- Dark spirit and Bound wraith omit some ranges/DCs; Bound sunlight burning has no explicit damage amount. Standalone references supply labeled encounter parameters, including the existing Medium On-fire/Burning rule for the wraith. They do not rewrite the original summoned profile or settle omitted spell rulings.
+
+
+## 2026-12-03 Urban creature source arithmetic
+
+The eight printed More Monsters of Ravnica blocks contain fixed HP/dice inconsistencies and some inaccurate printed modifiers or skill totals. Rooftop Blooddrinker’s INT 9 is printed with +0; Emberhoof Warsteed’s CON 15 is printed with +3; the drone skills and several attack bonuses are not ordinary proficiency calculations. Their supplied scores, fixed HP and fixed bonuses remain in the playable conversions; original expressions remain in reference/monsters/source/urban-creature-source-2026-12-03.json and provenance. Do not silently normalize these numbers. Broodforming Ooze’s source cold immunity conflicts with cold-stopped regeneration: this conversion explicitly checks cold before immunity, preserving both intended source features. Mammoth Stomp omits damage type; bludgeoning is an identified completion.
+
+The Illusionweaver Tentacle Lurker source likewise prints CHA 5 with a -2 modifier; the playable score remains 5 and its derived modifier is -3. All eight printed modifier arrays and challenge XP values are retained as source facts.
+
+## 2026-12-03 Wild beast source arithmetic and missing procedures
+
+Forgotten Bestiary I, IV and V include conflicting fixed HP, hit dice, damage averages and modifiers. Examples: Black-Eyed Hound HP 27 vs 6d8 + 6; Ghost Beetle HP 8 vs 2d6 + 6 and Bite 2 vs 1d6; Moor Hound passive Perception 15 vs printed Perception +3 and damage 9 vs 2d6 + 4; Giant Python HP 90 vs 12d12 + 24; Giant Rattlesnake HP 65 vs 10d10 + 20. Other attacks also have mismatched fixed/dice choices. Preserve both in reference/monsters/source/wild-beast-source-2026-12-03.json; do not silently normalize them. Missing flock, glow, pounce, jaw escape, gallop, water-support, constriction timing and musk activation procedures receive identified Vara rulings in provenance and docs/creature-source-additions.md. The source constrictors have no Swallow; duplicated cobra/python lore does not grant extra abilities. Rat bites have no disease rider or controller.
+
+## 2026-12-03 Hybrid source ambiguities
+
+Forgotten Bestiary I/V include Sand Swimmer’s literal # target/# damage placeholders and unusual +8 Bite; Alligator-Jawed Frog’s PB +2 at CR 6; Boulder Ambusher’s PB +4 at CR 6; several inconsistent HP/damage expressions; Hawk-Winged Tiger’s undefined bonus Bite; Ice-Burrowing Worm’s aura naming a different worm; and incomplete hold/swallow/ice procedures. Source originals remain in reference/monsters/source/wild-hybrid-source-2026-12-03.json. The conversions explicitly bound capacities and fill procedures rather than normalizing those cores. Crab Shark retains its printed one-turn death deadline for a 0-HP swallowed victim, with defined rescue cancellation; it is an explicit creature ability. Contact-triggered skin/thorn retaliation can occur on a blocked incoming hit under the current Block rule, whereas riders on these monsters’ own attacks require an unblocked strike.
+
+## 2026-12-03 Future GM creature customization and elf review
+
+V.'s feedback is that the elf expansion produced too many separate creatures. A future review may remove or consolidate many of those entries while retaining useful special abilities and other distinctive ideas. **Do not delete, consolidate or replace any existing creatures yet.** The user requested a note for future work, not implementation or a removal list.
+
+The proposed direction is a GM tool built around base creatures, especially humanoids such as elves, dwarves, orcs and goblins. The GM would choose a base and click abilities or other customization options; the displayed creature sheet/statblock would update to reflect those selections. Use Geochemical Golem's selectable configuration as the interaction reference.
+
+Useful abilities from the current elf profiles could become reusable options, allowing varied enemies without maintaining a separate full creature entry for every combination. Preserve those ideas for the later review. Which profiles remain, which abilities become options, selection limits and any resulting stat or CR changes are still undecided and require future design work with the user and V.
+
+Follow-up proposals: the user suggested simple role/strength bases, equipment choices, ancestry traits or feats and magical abilities, with the finished statistics carried into the tabletop. These builder details are the user's ideas, not a joint decision with V. V. separately suggested a category of premade creatures demonstrating what the builder can produce; “Many Dudes” is a working name.
+
+On 4 December, the user proposed an approximate CR calculator shared by the future builder and the compendium's general creature editor. Creating completely new standalone monsters should remain possible; further general-editor work can wait. The estimate should use creature statistics and known abilities to help GMs judge danger and avoid unintentionally overwhelming their party. This is future design work: the scoring method, ability ratings and any party/encounter comparison have not been agreed. Keep estimated CR clearly approximate and keep all current creatures unchanged.
+
+On 4 December, the user authorized a dwarf Many Dudes prototype. Its tier statistics, effective NPC levels, fixed role ancestry allocations, finite rune supplies and CR comparison bands are explicit prototype defaults for playtesting, not changes to V.'s ancestry rules. Six dwarf ancestry choices are supported; drinking, crafting and additional weapon-group subchoices remain later work. Minor telepathy's Mental attack has no explicit source action cost; the prototype labels its one-action completion. Existing creatures are retained.
+
+The user also proposed saved encounter groups: a GM could prepare several creatures together and put that encounter into the tabletop without finding each creature again. Record this for later tabletop and encounter-difficulty work. The current separate tabletop checkout uses an older creature store; the dwarf prototype supplies resolved YAML export as a file handoff and does not claim live synchronization.
+
+## 2026-12-03 Plant, ooze and spider source gaps
+
+The Forgotten Bestiaries retain contradictory HP/damage/modifier/proficiency arithmetic in the new batch. Bloodfed Ooze’s general healing/split rule conflicts with its 42/18/21 example; Adaptive Ooze’s STR 15 prints+3 and HP 90 differs from 12d8+48. Water Pudding omits a damage type; Dread Willow Multiattack names an absent branches attack. Goliath venom lacks any duration/recovery; Black Widow’s printed paralysis conflicts with making recovery saves under current Paralyzed; Brown Recluse infection and Water Pudding drain omit maximum-HP restoration. Source originals remain in reference/monsters/source/web-spore-slime-source-2026-12-03.json. Explicit completions bound split population/turn budgets, copying/engulf procedures, poison recovery, roots, gaze orientation and max-HP endpoints. Current Lesser restoration’s retry and yearly limits replace the source’s instant-cure spell wording; generic magical healing remains the source’s infection cure.
+
+## 2026-12-03 Ionus ogre/troll inheritance and omitted procedures
+
+Ratborn armed loadouts use the p50 base plus p52 overrides: all INT 8; melee replacements differ from added ranged options, and only the stated three armor overrides apply. Printed attack/damage modifiers, Drill 5 (d8), Poison Launcher 23 (5d8), and elder lightning 17 (3d10) remain despite arithmetic oddities. Storm shockwaves occur regardless of hit/miss and are save-only, separate from Block. Elder-only lair/weather rules omit timings and regional lightning statistics, now explicitly completed from named existing/source donors. Troll variants inherit verified SRD Troll numbers and retain its explicit regeneration from 0 HP; condition resistance to Poisoned becomes an identified advantage-on-recovery/avoidance ruling rather than immunity. Stone magical-damage resistance is not advantage on saves. Originals and inheritance remain in reference/monsters/source/ogre-troll-source-2026-12-03.json.
+
+
+## 2026-12-05 - Dwarf builder: Cleanse save header
+
+The current Cleanse spell names a Constitution save in its header, while its effect describes condition removal and unblockable fire damage without a save resolution. The Brew priest card retains the printed damage cost and condition list, notes the missing resolution, and does not invent a failed/successful-save outcome. The source spell remains unchanged.

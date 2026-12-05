@@ -155,22 +155,12 @@ entries:
     * Sonic - Speed is increased by 40 ft. Immune to all physical damage. Attacks deafen for a round and cannot be blocked. Can spend a whole turn to make 4 ranged attacks in a cone.
     * Acid - Immune to necrotic damage. Resistance to physical damage. Attacks apply sickened, poisoned, distracted, and shaken (Disadvantage on skill checks, saves, and block checks.) Creatures within 10 ft take an extra 1d8 damage from all sources.
   summon_links:
-  - summon_greater_elemental
+  - Greater elemental
   - monster: greater ice elemental
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   - monster: greater fire elemental
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   - monster: greater wind elemental
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   - monster: greater lightning elemental
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   - monster: greater crystal elemental
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M126
 - name: Illusory realm
   id: arcane_illusory_realm
@@ -397,8 +387,6 @@ entries:
     A cosmic trigon is an arcane elemental that can be invoked. They exist to destroy and consume magic, but can be tempted by casters to cross vast distances across the cosmos to obtain new nourishment in exchange for not attacking the caster. It is generally considered insane to seek one out.
   summon_links:
   - monster: cosmic trigon
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M139
 - name: Teleportation circle
   id: arcane_teleportation_circle

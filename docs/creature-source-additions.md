@@ -1,0 +1,186 @@
+# Creature source additions
+
+Five incremental source batches add **63 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, and eleven ogres/trolls. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+
+The current manual has **460 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 264 ideas and their readiness.
+
+## Urban hunters and strange menageries
+
+| Creature | Original source identity | CR | Editable family |
+| --- | --- | ---: | --- |
+| Rooftop Blooddrinker | Haunt of Hightower | 6 | [undead](../data/monsters/undead.yaml) |
+| Illusionweaver Tentacle Lurker | Mesmerizing Benthid | 2 | [aberrations](../data/monsters/aberrations.yaml) |
+| Broodforming Ooze | Biogenic Ooze | 4 | [oozes](../data/monsters/oozes.yaml) |
+| Civic Patrol Drone | Azorius Patrol Drone | 1/4 | [constructs](../data/monsters/constructs.yaml) |
+| Spybeetle Drone | Dimir Spybug | 1/2 | [constructs](../data/monsters/constructs.yaml) |
+| Emberhoof Warsteed | Hellsteed | 1 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Cinderhide Lion | Inferno Lion | 2 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Firebreathing Siege Mammoth | Rakdos Mammoth | 7 | [fiends](../data/monsters/fiends.yaml) |
+| Broodforming Ooze Bud | Biogenic Ooze (replicated offspring) | 2 | [oozes](../data/monsters/oozes.yaml) |
+
+## Conversion choices
+
+Printed AC, fixed HP, six ability scores, movement, attack bonuses, skills and source challenge ratings remain. The bud’s CR 2 is an authored estimate and its 48 HP is the full-health-parent example. At creation its maximum and current HP use half the parent’s current HP, rounded down, minimum 1.
+
+The source contains several inconsistent score modifiers, damage averages and hit-dice expressions. Printed modifiers and challenge XP also remain in [the numerical snapshot](../reference/monsters/source/urban-creature-source-2026-12-03.json) and each creature’s source panel. The playable profiles use the supplied scores and fixed HP; no source arithmetic was silently corrected. The lurker’s printed CHA 5 (-2) is retained as evidence while the playable modifier derives to -3. The two drone columns were checked separately, including the spy drone’s 40-foot flight speed in the [original public text](https://homebrewery.naturalcrit.com/share/B18hoAlHE).
+
+Rooftop Blooddrinker’s recovering paralysis becomes Stunned so Constitution recovery saves work under the current conditions. Civic Patrol Drone retains fixed one-turn Paralyzed with an automatic end. Fear uses the current fear stages, and Restrained becomes Snared. Attacks list Block DCs and require an unblocked strike for damage and attached riders; save-only areas remain unblockable.
+
+The blooddrinker’s undefined innate spell references become bounded, self-contained dread, shadow-step and essence-drain abilities using current spell concepts. The tentacle lurker’s images have explicit action costs, concentration, size, range, duration and interaction rules. These are conversions; no spells are added to player lists.
+
+Broodforming Ooze has at most two buds, each lasting 1 minute. The brood shares one action, one bonus action and one reaction per round; each body can move on the parent’s initiative. Buds cannot reproduce. The parent’s profile links directly to the single canonical bud profile. Its cold immunity is preserved, while an explicit conversion lets cold contact suppress regeneration before that immunity.
+
+Spybeetle Drone has an explicit retrieval and playback procedure for its one-hour memory bead. Cinderhide Lion and Firebreathing Siege Mammoth retain their source single-attack actions; neither receives the neighboring horse’s Multiattack. Mammoth Stomp receives bludgeoning as an explicitly completed missing damage type.
+
+## Naming and next batches
+
+The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
+
+The remaining 225 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+
+## Evidence and verification
+
+Source: [More Monsters of Ravnica](https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica), cross-checked against the [original public Homebrewery version](https://homebrewery.naturalcrit.com/share/B18hoAlHE). No artwork or setting lore is imported. The [batch manifest](../reference/monsters/source/urban-creature-batch-2026-12-03.json) maps every profile to its family, source page and conversion notes.
+
+Verification covers canonical membership, source-number retention, the two drone blocks, neutral combat text, Block DCs, evidence joins and the resolved parent/offspring link. After that first batch, the final run passed 517 Python tests; all 917 JavaScript tests passed, with 142 monster reader/editor/catalog checks rerun after review corrections. That build contained 406 creatures. Every one of the prior 397 compiled profiles and their links matched its pre-batch catalog.
+
+## Wild beasts and venomous predators
+
+This second incremental batch adds 13 printed beast profiles, all editable in [beasts.yaml](../data/monsters/beasts.yaml). It appears first in Newest additions as batch order 4.
+
+| Creature | Original source identity | CR | Source |
+| --- | --- | ---: | --- |
+| Black-Eyed Hound | Black-Eyed Hound | 1 | text heading |
+| Sawtooth Crow | Bloodcrow | 1 | text heading |
+| Ghost Beetle | Ghost Beetle | 1/8 | text heading |
+| Moor Hound | Moor Hound | 1 | text heading |
+| Polar Ape | Polar Ape | 3 | text heading |
+| Water-Running Steed | Velocimare | 3 | text heading |
+| Giant Anaconda | Giant Snake, Anaconda | 3 | p. 16 |
+| Giant Pit Viper | Giant Snake, Pit Viper | 2 | p. 17 |
+| Giant Python | Giant Snake, Python | 4 | p. 18 |
+| Giant Rattlesnake | Giant Snake, Rattlesnake | 2 | p. 19 |
+| Giant Spitting Cobra | Giant Snake, Spitting Cobra | 1 | p. 20 |
+| Striped Musk Bear | Skunkbear | 2 | p. 45 |
+| Swarm of Famine Rats | Swarm of Famine Rats | 1 | p. 46 |
+
+Sources: [Forgotten Bestiary I](https://www.scribd.com/document/963637010/Forgotten-Bestiary) supplies the six hound, bird, beetle, ape and steed profiles; [Volume V](https://www.scribd.com/document/978541541/Forgotten-Bestiary-5) supplies the five snakes (pp. 16–20); [Volume IV](https://www.scribd.com/document/998809930/Forgotten-Bestiary-4) supplies the musk bear and rat swarm (pp. 45–46). The accessible Volume I text did not retain page numbers, so its headings and extraction line ranges are recorded without invented pages.
+
+The [numerical and ability snapshot](../reference/monsters/source/wild-beast-source-2026-12-03.json) retains fixed values, dice, printed modifiers and XP. The [batch manifest](../reference/monsters/source/wild-beast-batch-2026-12-03.json) records per-creature conversions. Printed core statistics stay fixed even where their arithmetic disagrees. Natural armor adds no Block training; attacks use bonus + 8 for Block DC. Automatic constriction and save-only displays or sprays cannot be Blocked.
+
+Conversion rulings complete these missing procedures:
+
+- Sawtooth Crow keeps its individual turn and HP in a tight three-to-six-crow formation; its source count-based damage bonus is capped at +6. Each crow benefits from one flock, and must leave a shared target space using normal movement before attacking after formation breaks. No merged swarm profile or extra attacks are created.
+- Ghost Beetle glows with dim light for 10 ft.; new light exposure replaces its stored duration. Radius, brightness and nonaccumulating storage are completions.
+- Moor Hound holds one target. Its missing escape DC becomes 14, and Pounce uses a +4 body check, no damage, the printed DC 14 knockdown save and normal movement.
+- Water-Running Steed activates Full Gallop as a bonus action, once per 24 hours. Continued running supports it over quiet water; stopping, inability to move or expiry removes that support.
+- Giant Anaconda and Giant Python resolve the start-of-turn escape save before crushing damage. They hold one target each, with Grappled and Snared, and have no Swallow.
+- Cobra Spit’s successful-save next-attack penalty expires at the end of the target’s next turn. Striped Musk Bear uses an action for its otherwise unspecified spray activation.
+
+Black-Eyed Hound’s two fear effects retain separate success immunities and use current Afraid rules, including repeated fear. Polar Ape’s display and Cobra Threat Display remain narrow attack penalties rather than global fear conditions. Current Poisoned affects recovery saves. Swarm of Famine Rats retains the source’s unrestricted fire and physical resistances; it has one HP pool and normal turn, reduced bites at half HP, and no disease-on-hit or controller.
+
+Verification for the second batch passed 61 targeted Python tests and 80 JavaScript catalog/editor/view checks. After review corrections, the 15 Python batch/content checks and all 80 JavaScript checks passed again. The rebuilt catalog contains 419 creatures. All 406 prior canonical profiles, compiled profiles and links, and archive records match the saved baseline. The independent review confirmed all 13 printed cores, attack bonuses and damage choices; its two important and three minor findings were corrected.
+
+## Wild hybrids and ambush predators
+
+This third incremental batch adds 14 profiles, shown first in Newest additions as batch order 5. Their original names and all numerical evidence remain traceable in the [source snapshot](../reference/monsters/source/wild-hybrid-source-2026-12-03.json) and [batch manifest](../reference/monsters/source/wild-hybrid-batch-2026-12-03.json).
+
+| Creature | Original source identity | CR | Editable family |
+| --- | --- | ---: | --- |
+| Alligator-Jawed Frog | Croagator | 6 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Tentacled Crab | Octocrab | 3 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Terrorhowl Ravager | Ravager | 3 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Sand Swimmer | Sand Swimmer | 1 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Swamp Octopus | Swamptopus | 1 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Hawk-Winged Tiger | Tigerhawk | 6 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Ice-Burrowing Worm | Vyrmix | 4 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Wolf-Rabbit Pouncer | Wabbit | 2 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Crab Shark | Crab Shark | 4 | [sharks](../data/monsters/sharks.yaml) |
+| Killer Frog | Killer Frog | 4 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Boulder Ambusher | Krag-Jaw | 6 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Thornback Canopy Ape | Thornback | 3 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Tendril Whip Ambusher | Whipsnare | 1 | [monstrosities](../data/monsters/monstrosities.yaml) |
+| Winged Dragon Hound | Wyrmhound | 2 | [monstrosities](../data/monsters/monstrosities.yaml) |
+
+Sources: eight profiles come from [Forgotten Bestiary I](https://www.scribd.com/document/963637010/Forgotten-Bestiary), where extraction headings and numbered line ranges replace unavailable page numbers. Six come from [Volume V](https://www.scribd.com/document/978541541/Forgotten-Bestiary-5): Crab Shark p. 10, Killer Frog p. 27, Boulder Ambusher p. 28, Thornback Canopy Ape p. 39, Tendril Whip Ambusher p. 41 and Winged Dragon Hound p. 42.
+
+Source AC, fixed HP, six scores, movement, skills, saves, attack bonuses, damage choices and CR stay fixed. Alligator-Jawed Frog keeps printed proficiency +2 at CR 6; Boulder Ambusher keeps +4 at CR 6. Sand Swimmer keeps its printed +8 Bite and 1d4 + 2 damage: one target completes its literal # target placeholder, and no fabricated fixed damage average is shown. Hawk-Winged Tiger’s undefined bonus Bite uses its actual Beak profile.
+
+Grapples have explicit capacities, occupied-limb rules, escape costs and paired-condition release. Swamp Octopus holds three Medium-or-smaller captives; blood drain is once per captive per round and receives piercing as its missing damage type. Tentacled Crab’s escape disadvantage applies only to its tentacle hold. Hawk-Winged Tiger retains delayed carrying, target-specific attack disadvantage and the printed damage-triggered drop save.
+
+Swallowers have one stomach captive each, internal attack and cover rules, regurgitation timing and a corpse exit. Each can also use an action to regurgitate living prey or remains, clearing stomach capacity and its swallow effects without changing HP or life state. Crab Shark only swallows a creature its bite reduces to 0 HP. Its printed end-of-next-turn death deadline remains an explicit creature ability; rescue or shark death cancels that deadline and preserves the victim’s actual HP/life state. Boulder Ambusher’s standalone Swallow uses a Strength save within 10 ft.; the efficient Multiattack version requires its qualifying unblocked Bite.
+
+Ice-Burrowing Worm’s Frost Spit has one target measured from the worm, distinct near/far branches, and a 36-HP encasement. AC 10, one-minute duration and nonstacking coatings are completions. Its local breathing procedure adapts Sea Elf Sentinel’s existing Gills completion, with twice-Constitution rounds of grace followed by escalating saves; it grants no new global suffocation rule. The aura’s stray source name refers to this worm, and the conversion excludes the worm itself.
+
+Killer Frog’s skin and Thornback Canopy Ape’s thorns are contact-triggered retaliation and can apply even when they Block the incoming hit, as allowed by current Block’s hit-trigger distinction. Their automatic damage cannot be Blocked. Attached riders on the hybrids’ own attacks require unblocked strikes. Normal fear escalation applies. Lunge/wing-buffet movement is bounded within its paid action; leaps use the ordinary movement budget. Separate dragon-hound recharge actions do not share a pool or join Multiattack.
+
+Verification for the third batch passed 65 targeted Python tests and 80 JavaScript catalog/editor/view checks. Following the independent review’s voluntary-regurgitation completion, 11 affected Python batch/content checks and all 80 JavaScript checks passed again. The final build contains 433 creatures. All 419 previous canonical profiles, compiled profiles and links, and archive records match the saved baseline. The review confirmed all fourteen source cores, bonuses, attacks, damage choices and defenses.
+
+## Webs, spores and living slime
+
+This fourth step adds 16 profiles under batch order 6. Their [source snapshot](../reference/monsters/source/web-spore-slime-source-2026-12-03.json) retains all printed numbers/modifiers and mechanical source facts; the [batch manifest](../reference/monsters/source/web-spore-slime-batch-2026-12-03.json) records placement and explicit conversions.
+
+| Creature | Original source identity | CR | Editable family |
+| --- | --- | ---: | --- |
+| Dragon-Mawed Thorn Plant | Dragontrap | 9 | [plants](../data/monsters/plants.yaml) |
+| Dread Willow | Dread Willow | 4 | [plants](../data/monsters/plants.yaml) |
+| Fungal Creeper | Fungal Creeper | 1/2 | [plants](../data/monsters/plants.yaml) |
+| Fleshdrinker Tree | Fleshdrinker Tree | 6 | [plants](../data/monsters/plants.yaml) |
+| Forest Trapper | Forest Trapper | 1/2 | [plants](../data/monsters/plants.yaml) |
+| Adaptive Ooze | Adaptive Ooze | 6 | [oozes](../data/monsters/oozes.yaml) |
+| Bloodfed Ooze | Bloodspawn Ooze | 4 | [oozes](../data/monsters/oozes.yaml) |
+| Water Pudding | Water Pudding | 3 | [oozes](../data/monsters/oozes.yaml) |
+| Jelly Walker | Jelly Walker | 2 | [oozes](../data/monsters/oozes.yaml) |
+| Static Ooze | Static Ooze | 2 | [oozes](../data/monsters/oozes.yaml) |
+| Skull-Headed Crawler | Death Crawler | 2 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Black Widow Spider | Giant Spider, Black Widow | 2 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Brown Recluse Spider | Giant Spider, Brown Recluse | 2 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Goliath Spider | Giant Spider, Goliath | 3 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Huntsman Spider | Giant Spider, Huntsman | 3 | [spiders](../data/monsters/spiders.yaml) |
+| Giant Trapdoor Spider | Giant Spider, Trapdoor | 2 | [spiders](../data/monsters/spiders.yaml) |
+
+Sources: [Forgotten Bestiary I](https://www.scribd.com/document/963637010/Forgotten-Bestiary) supplies six profiles using extraction headings/line ranges because page numbers were not retained. [Volume V](https://www.scribd.com/document/978541541/Forgotten-Bestiary-5) supplies Fungal Creeper p. 15, Jelly Walker p. 26 and Static Ooze p. 37. [Volume IV](https://www.scribd.com/document/998809930/Forgotten-Bestiary-4) supplies the two hunting plants pp. 24–25 and five spider variants pp. 26–30.
+
+Printed cores, attacks and source contradictions remain. Dragon-Mawed Thorn Plant keeps PB +2 at CR 9; Fleshdrinker Tree keeps PB +2 at CR 6. Adaptive and Bloodfed Ooze retain STR 15 while preserving the printed +3 as evidence. Water Pudding receives bludgeoning as its missing Pseudopod damage type. Dread Willow’s undefined branches attack becomes its printed Entangling Roots in Multiattack, with no invented branch damage.
+
+Bloodfed Ooze uses the general split rule instead of the contradictory source example. A lineage has at most two living bodies and shares one action, bonus action and reaction, with at most four Pseudopods attacks per round. Split current HP divides after feeding, maximum HP stays fixed, size shrinks with a Medium floor and returns to Large at full HP, and splitting never refreshes resources. Adaptive Ooze’s copied AC, intrinsic damage defenses and one natural attack have explicit exclusions; it gains no copied items, turns, spellcasting or special features.
+
+Engulf/hold effects have capacities, transportation, escape timing and release procedures. Existing Sea Elf Sentinel Gills supplies the local airless-enclosure completion where a source says the captive cannot breathe. Bloodfed Ooze and Forest Trapper gain no unprinted suffocation. Poison damage immunity does not automatically grant Poisoned condition immunity; Bloodfed Ooze receives no generic ooze condition immunities.
+
+Spider variants remain distinct. Black Widow’s recovering paralysis becomes Stunned so its printed Constitution retry works. Goliath’s indefinite venom gains a one-minute limit and end-turn recovery. Brown Recluse keeps its infected wound, dawn loss, daily Constitution checks and magical-healing cure; maximum HP returns after a post-cure long rest, and current Lesser restoration gives its permitted retry rather than the source’s instant cure. Huntsman and Trapdoor retain direct on-hit poison damage before the condition save. No spider receives an unprinted Web attack.
+
+Skull-Headed Crawler keeps fixed conditional Paralyzed without impossible recovery saves, plus explicit gaze facing/exposure/release. Jelly Walker’s trail remains active for its full minute with one test per creature per turn. Static Ooze’s lightning replacement/healing order and next-attack charge have a defined cap and duration. Owner exclusions for the centered willow scream, fungal burst and static surge are explicit conversion choices. Contact effects can follow blocked incoming hits; these monsters’ own attached attack riders require an unblocked strike.
+
+Verification for the fourth batch passed 69 targeted Python tests and 80 JavaScript catalog/editor/view checks. The build contains 449 creatures. The independent review found no Critical, Important or Minor issues and confirmed all 16 source/evidence joins and exact preservation of the 433 previous canonical profiles, compiled profiles/links and archive records. Printed CRs remain source encounter estimates.
+
+## Storm ogres, armed brutes and trolls
+
+The fifth source step adds eleven profiles under batch order 7. Nine join [Ogres](../data/monsters/ogres.yaml), and two complete variants activate the ordinary [Trolls](../data/monsters/trolls.yaml) family. The [source snapshot](../reference/monsters/source/ogre-troll-source-2026-12-03.json) distinguishes original printed values, inherited chassis and exact variant overrides; the [batch manifest](../reference/monsters/source/ogre-troll-batch-2026-12-03.json) records the conversions.
+
+| Creature | Original source identity | CR | Source page |
+| --- | --- | ---: | --- |
+| Storm Ogre | Dragon Ogre | 12 | 17 |
+| Elder Storm Ogre | Dragon Ogre Shaggoth | 20 | 16, 18 |
+| Ratborn Ogre | Rat Ogre | 8 | 50 |
+| Ratborn Ogre with Crushing Gauntlets | Stormfiend with Doomflayer Gauntlets | 11 | 50, 52 |
+| Ratborn Ogre with Lightning Gauntlets | Stormfiend with Shock Gauntlets | 10 | 50, 52 |
+| Ratborn Ogre with Drill Fists | Stormfiend with Grinder Fists | 10 | 50, 52 |
+| Ratborn Ogre with Rotary Cannons | Stormfiend with Ratling Cannons | 11 | 50, 52 |
+| Ratborn Ogre with Poison Launchers | Stormfiend with Globe Launchers | 11 | 50, 52 |
+| Ratborn Ogre with Flame Projectors | Stormfiend with Warpfire Projectors | 11 | 50, 52 |
+| Stonehide Troll | Stone Troll | 6 | 72 |
+| Bilefen Troll | River Troll | 6 | 72 |
+
+Source: the supplied Ionus’ Compendium of Strange Creatures 2021 PDF. Pages 16–18, 50–52 and 72 were rendered and visually checked. The base Ratborn Ogre’s six scores are 24/14/22/5/11/3; OCR had omitted or misplaced some mental scores. Every armed loadout inherits HP 162, movement, saves and senses, but uses INT 8 and its own explicit overrides. Gauntlet/drill routines replace the natural attacks; three ranged loadouts add their volleys and retain the natural routine with bludgeoning Claw damage. Duplicate Charge does not stack.
+
+Both storm weapons produce a separate knockdown shockwave whether their attack hits, misses or is Blocked. That save-only effect retains the printed target-centered radius and size limit. Frightful Presence remains a separate action. Only Elder Storm Ogre receives legendary actions and the lair/regional rules from page 16. Missing legendary costs, wind/deafness endpoints and regional strike procedure are documented completions. Its external control-weather reference uses the current Djinn Enchanter’s Shape Weather procedure, retaining the source’s lair-centered range, weather choices and indoor permission.
+
+Actual plate armor supplies the three armored loadouts’ Block assumptions: the two AC-18 gauntlet profiles use 2 armor Block and trained Strength checks; the AC-16 drill profile uses 1 armor Block. Matching initiative floors are explicit. Fixed AC/speed stay printed, and no unprinted reduction is imported. Ranged loadouts retain natural AC 13 and DEX-only Block. Their lines, clouds and cones are save-only with no Block, not new player weapon profiles.
+
+The two troll variants use the [official SRD 5.1 Troll](https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=351) as their declared donor, because Ionus reprints only variant changes. WotC’s SRD 5.1 is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); existing attribution is in [the monster guide](monsters.md#attribution). Both keep HP 84, donor scores and the explicit regeneration-at-zero exception. Stonehide’s CON +8 is a save bonus, not a score change; magical-damage resistance is not save advantage. Bilefen’s undefined Poisoned condition resistance becomes advantage on avoidance/recovery saves, while Stench keeps its all-troll exemption and one-hour success immunity. Its spray remains 1/24 hours.
+
+Optional clubs use an alternative two-attack routine with explicit equipment handling, not extra attacks on top of the three natural attacks. The existing River Troll in Giants is unchanged; Bilefen’s original source identity is evidence-only rather than an alias that could rewrite that creature. Lore-only Primeval Storm Ogre remains awaiting mechanics.
+
+Verification for the fifth batch passed 74 targeted Python tests and 80 JavaScript catalog/editor/view checks. The build contains 460 creatures. Exact comparisons preserve all 449 previous canonical profiles, compiled profiles/links and provenance entries. Printed CRs remain source encounter estimates.
+
+The independent review found no Critical, Important or Minor issues after visually checking the source pages and confirming inheritance, source joins, inventory totals and prior-record preservation. Encounter balance and printed arithmetic were not reassessed.

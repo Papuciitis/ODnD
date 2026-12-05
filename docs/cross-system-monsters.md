@@ -15,7 +15,7 @@ The natural Goblin Shark, Shark-Shifting Goblin and Sharkskin Goblin remain dist
 
 ## Conversion rules
 
-All playable blocks use current Varis proficiency, attacks, saves, Block, equipment, conditions and action costs. Incompatible old accuracy bonuses, size adjustments and extra-action economies are replaced explicitly.
+All playable blocks use current proficiency, attacks, saves, Block, equipment, conditions and action costs. Incompatible old accuracy bonuses, size adjustments and extra-action economies are replaced explicitly.
 
 Where a reference supplies eight ability ratings, six-score reconstruction uses `10 + 2 × rating`: Strength/DEX/CON directly, Cunning for INT, maximum Perception/Willpower for WIS and Communication for CHA. A caster's chosen mental ability also includes the higher Magic rating. Modifier-only arrays reconstruct with `10 + 2 × modifier`. These scores are marked as reconstructed, with the exact calculation in their numerical notes. Supplied six-score arrays stay intact.
 

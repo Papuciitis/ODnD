@@ -107,12 +107,10 @@ entries:
     action, in which case it will crumble. If concentration is lost, the golem will break free of the casters
     command, and will have a will of its own, and can no longer be dispelled.
   summon_links:
-  - monster: recovered-mud-servant
+  - monster: Mud Servant
     notes: Current spell-scaling profile with complete standalone defaults. Use the creating spell's casting
       bonus, spell attack bonus and explicit Block DC instead of those defaults when summoned.
   - monster: mud golem
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M327
 - name: Shiva's scythes
   id: occult_shiva_s_scythes

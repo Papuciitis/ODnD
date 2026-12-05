@@ -225,7 +225,7 @@ entries:
     also deal 1d4 lightning damage, and when told to protect, the protected creature can choose to grant
     advantage to one of their saving throws instead.
   summon_links:
-  - summon_minor_wisp
+  - Minor wisp
 - name: Create skeleton
   id: arcane_create_skeleton
   group: arcane
@@ -254,8 +254,6 @@ entries:
     6. Skeletons gain a +4 bonus to one attribute of choice.
   summon_links:
   - monster: animated skeleton
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M29
 - name: Foretell
   id: arcane_foretell

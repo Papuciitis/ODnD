@@ -2,6 +2,8 @@
 
 This reference describes the supported fields and implementation boundaries. For ordinary content edits, start with the short [bonuses and choices recipes](character-automation.md). Storage and execution details here are for maintaining the client.
 
+Feats use the current [root source fields](feat-yaml.md), which compile directly to this shared mechanics model. Class and ancestry features still use their local `automation` annotations. Do not put that wrapper or a relative `automation_rules` block into a current feat.
+
 New feats, backgrounds, ancestry traits, classes and archetypes can declare supported character mechanics in YAML. The compiler validates them and the character sheet uses one shared interpreter. No JavaScript registration by the new content's name is needed.
 
 The optional client declaration lives beside the readable rule. Keep the rule's costs, triggers, exceptions and examples in its description. A declaration automates only the supported operations it explicitly lists; it does not infer mechanics from new prose.
@@ -16,7 +18,7 @@ Local source annotations are processed in two build-time steps. The normalizer r
 
 An ordinary annotation follows its explicit owning container level; later improvements mentioned in prose do not duplicate that grant. A layout's explicit `allLevels` literal options follow its actual recurring rows. No separate level inference model or author-maintained identity registry is involved.
 
-Start with [Authoring tabletop content](content-authoring.md). Add `automation:` beside the rule in its original YAML entry when a supported calculation or choice is useful.
+Start with [Authoring tabletop content](content-authoring.md). Use direct feat fields for feats; add `automation:` beside other rules in their owning YAML entries when a supported calculation or choice is useful.
 
 For an ordinary class/race feature or option, put `automation:` beside its local `rules`, description or section body. [The author recipes](character-automation.md) show that form. The compiler extracts the source selectors from the surrounding structure.
 

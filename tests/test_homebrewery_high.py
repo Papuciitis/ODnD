@@ -16,7 +16,7 @@ class HomebreweryHighTests(unittest.TestCase):
 
     def test_all_thirteen_keep_numeric_abilities_and_source(self):
         self.assertEqual(len(self.entries), 13)
-        self.assertEqual(len({entry['id'] for entry in self.entries}), 13)
+        self.assertEqual(len({(entry['source_ref'], entry['name']) for entry in self.entries}), 13)
         for entry in self.entries:
             self.assertEqual(set(entry['abilities']), {'str', 'dex', 'con', 'int', 'wis', 'cha'})
             self.assertTrue(all(int(score) >= 1 for score in entry['abilities'].values()))

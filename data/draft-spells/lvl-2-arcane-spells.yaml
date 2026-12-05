@@ -79,8 +79,6 @@ entries:
     to any ability score (after they are rolled). The ability scores cannot be raised above 22.
   summon_links:
   - monster: raised undead
-    notes: Workbook reference variant. The existing spell's rules and embedded creature statistics take priority
-      where they differ.
   summon_source: dnd spreadsheet.xlsx / spells!M40
 - name: Cryomancy
   id: arcane_cryomancy
@@ -248,7 +246,7 @@ entries:
     It has a +3 proficiency bonus with one tool of choice.
   higher_levels: If cast as a 4th level spell, the skeletons duration is made permanent.
   summon_links:
-  - summon_lesser_skeleton
+  - Lesser skeleton
 - name: Lock and chain
   id: arcane_lock_and_chain
   group: arcane

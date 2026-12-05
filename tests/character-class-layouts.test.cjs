@@ -44,9 +44,9 @@ function pairedFeature(id, name, level, optionalGate) {
 
 function pairedBuild(optionalGate) {
   const catalog = [{key:'feats', entries:[
-    {entryId:'eligible', name:'Eligible feat', details:{description:'Gain a token.'}},
-    {entryId:'ability', name:'Ability feat', details:{description:'Increase an ability score by 1.'}},
-    {entryId:'unmet', name:'Unmet feat', details:{description:'Gain a token.', requirements:'Strength 30'}}
+    {entryId:'eligible', name:'Eligible feat', details:{description:'Gain a token.'}, automation:{repeatLimit:1, abilityIncrease:false}},
+    {entryId:'ability', name:'Ability feat', details:{description:'Increase an ability score by 1.'}, automation:{repeatLimit:1, abilityIncrease:true}},
+    {entryId:'unmet', name:'Unmet feat', details:{description:'Gain a token.', requirements:'Strength 30'}, automation:{repeatLimit:1, abilityIncrease:false}}
   ]}];
   const features = [
     pairedFeature('regular', 'Founding covenant', 1),

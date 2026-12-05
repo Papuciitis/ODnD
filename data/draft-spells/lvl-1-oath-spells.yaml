@@ -238,7 +238,7 @@ entries:
   types: [evocation, divination, conjuration]
   casting: action
   components: verbal(Infernal), somatic, material(fire)
-  duration: instant
+  duration: varies
   range: 30ft
   effect: |-
     As an action, speak the language of fire into a flame and achieve one of the following effects:
@@ -268,9 +268,68 @@ entries:
   types: [abjuration, divination]
   casting: action
   components: verbal(dwarven)
-  duration: varies
+  duration: 1 minute
   range: 10ft
   effect: |-
     As an action, speak the forgefathers blessing on creature, restoring 1 block to them, and granting them a +1 bonus to AC and block checks for 1 minute.
   higher_levels: |-
     Per spell slot level above 1st, increase number of creatures you can bless at once with this spell by 1. 
+    If cast using a lvl 3 spell slot or higher, the duration is increased to 1 hour.
+
+- name: Golden spear
+  id: oath_golden_spear
+  group: oath
+  lvl: '1'
+  types: [evocation]
+  casting: bonus action
+  components: verbal, thrown attack(spear throw)
+  duration: instant
+  range: touch
+  effect: |-
+    When making a thrown spear or polearm attack, you may cast this spell as a bonus action to infuse it with power, granting the spear the following bonuses for the attack:
+    * an extra 20/40 ft of range
+    * +1d8 bonus lightning damage
+    * +1d8 bonus radiant damage
+    * The attack gains the breach property, requiring 2 instances of block to negate.
+
+  higher_levels: Per spell slot level above 1st, increase lightning and radiant damage by 1d8.
+
+- name: Seanse of prayer
+  id: oath_seanse_of_prayer
+  group: oath
+  lvl: '1'
+  types: [divination]
+  casting: 10 minutes(ritual)
+  duration: 1 hour
+  range: self
+  effect: |-
+    Over the course of 10 minutes, prepare yourself and invoke a prayer to the powers above(the gods, the ancestors, or the embodiment of your oaths.)
+
+    The caster must speak the prayer, gaining (at least one) the following benefits, if the GM deems it worthy and within the power of the higher powers to grant:
+    * Restore 1 block, 1 fatigue, and 1d6 HP.
+    * +1 bonus to a skill of choice for the duration.
+    * Grant a small insight into a subject matter, or a direct message from the GM. The information may not exceed the complexity and format of a simple sentence to the caster (Subject to GM.)
+
+    Depending on the skill of the performed prayer, the higher powers being prayed to, and the casters nature, the GM may extend the duration, increase one or multiple bonuses granted by the spell, 
+    or permit the effect to target a close ally of the caster.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: 'Choose an upgrade once you reach a +7, +10, and +13 bonus to religion:'
+      unlock:
+        skill: Religion
+        bonuses: [7, 10, 13]
+    items:
+      - name: To overcame mine enemies
+        id: upgrade_1
+        desc: The spell may grant a +1 bonus to weapon and spell damage as one of its benefits to the caster.
+        type: solo
+      - name: To have the strength and will to endure
+        id: upgrade_2
+        desc: The spell may grant a +1 bonus to saves as one of its benefits to the caster.
+        type: solo
+      - name: To help mine allies
+        id: upgrade_3
+        desc: The spell may grant its benefits to an ally instead of yourself
+        type: solo

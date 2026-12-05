@@ -77,7 +77,7 @@
     if (row.weaponTraining === "untrained") return false;
     const groups = [lower(entry.group), lower(entry.details?.group)];
     const names = [entry.name];
-    if (entry.section === "magic-items" && entry.details?.base_item) {
+    if (entry.details?.base_item) {
       const active = !globalThis.MagicItems?.requiresAttunement(entry) || row.attuned === true;
       const customTraining = active && (["simple", "martial"].includes(lower(entry.details.weapon_type))
         || lower(entry.details.weapon_group));
@@ -102,13 +102,14 @@
 
   function defenseTrained(entry, context) {
     if (!entry) return false;
+    const names = [entry.name, entry.details?.base_item].filter(Boolean).map(lower);
     const group = lower(entry.group).replace(/shields$/, "shield");
     const kind = category(entry);
     const declarations = lower(context.proficiencies?.armor).replace(/\barmour\b/g, "armor")
       .replace(/\b(light|medium|heavy)\s+and\s+(light|medium|heavy)\s+(armor|shields?)\b/g, "$1 $3, $2 $3");
     return trainingClauses(declarations).some(clause => {
       const value = clause.replace(/shields$/, "shield");
-      return value === lower(entry.name) || value === group
+      return names.includes(value) || value === group
         || value === "all armor and shields" || value === "all armor and shield"
         || (kind === "armor" && /^(?:all )?armou?r$/.test(value))
         || (kind === "shield" && /^(?:all )?shield$/.test(value));

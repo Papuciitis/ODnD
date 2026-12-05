@@ -50,8 +50,8 @@
     // that change its structure fall back to the ordinary presentation.
     const tether = "After an unblocked thrown strike,";
     const pull = "As a bonus action, pull it";
-    if (entry?.details?.id === "mi-rare-066"
-      && text.startsWith("This magical Varis Spear uses its printed Throw range.")
+    if (entry?.details?.source_ref === "Magic item generator.xlsx — Rare!A66:D66"
+      && text.startsWith("This magical Spear uses its printed Throw range.")
       && text.indexOf(tether) > 0 && text.indexOf(pull) > text.indexOf(tether)) {
       const first = text.indexOf(tether), second = text.indexOf(pull);
       return [{title: "Throw", text: text.slice(0, first)},

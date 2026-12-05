@@ -1,10 +1,12 @@
 # Character feat and progression support
 
-The full tabletop rules remain authoritative. Optional client fields are now beside the owning feat/class/race in source YAML; see [Authoring tabletop content](content-authoring.md).
+The full tabletop rules remain authoritative. All current feats live in one alphabetical `data/feats.yaml`, with bonuses, choices and repeat rules directly beside their descriptions; see [feat authoring](feat-yaml.md). Classes and ancestries keep their own local declarations.
 
 Straightforward bonuses and ordinary known-list choices can use the sheet's existing calculations. More upgrades, Deep past, New tricks and Meta-break targets use optional player records. Players apply their printed restrictions and resolve the selected benefit during play, or record it outside the client. A simple accompanying ability bonus still applies automatically.
 
-Ordinary fixed grants such as Extra fighting skills and class milestone picks still extend their specified lists. Occult gnosis and Madness magick use normal source choices, without an older-save benefit backend.
+Ordinary fixed grants such as Extra fighting skills and class milestone picks still extend their specified lists. Occult gnosis and Madness magick use normal source choices. Fresh feat creation uses the compiled current definitions; it has no separate old-sheet benefit backend.
+
+Power source supplies its printed +2 maximum rest dice; Small infiltrator adds its printed +3 Stealth alongside Dexterity +1; Child of Og adds +2 Intimidation and Block checks. Wildspeech applies its proficiency/expertise/Wisdom tier using training acquired before that feat, so it cannot promote its own tier. The documented remnant/Relic prerequisite question remains for the author; these bonuses do not create an ancestry alias.
 
 During pre-version-1 development, old saved references and choice layouts are not compatibility requirements. This table describes available controls, not a promise that every active power, duration, conditional benefit or interpretation is simulated.
 

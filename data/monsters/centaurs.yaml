@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Centaur Lance Roughneck
   group: Setting creature conversions
-  encounter_theme: Cities, guards & outlaws
-  id: converted-centaur-lance-roughneck
+  reference: https://www.scribd.com/document/590183663#page=42
+  encounter_theme: Settlements & roads
   meta: Large humanoid, unaligned
   size: Large
   type: humanoid
@@ -26,177 +25,36 @@ entries:
   languages: Common, Centaur
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 2 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 2 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Thundering Charge
-    description: >-
-      After moving at least 20 ft. straight before an unblocked Lance attack, may push a Large or smaller
-      target 5 ft. if it fails a DC 16 STR save. Once per turn.
+    description: |-
+      After moving at least 20 ft. straight before an unblocked Lance attack, may push a Large or smaller target 5 ft. if it fails a DC 16 STR save. Once per turn.
   actions:
   - name: Multiattack
-    description: Makes one Lance or Saber attack and one Kick. Cannot also fire or reload a crossbow as part
-      of Multiattack.
+    description: Makes one Lance or Saber attack and one Kick. Cannot also fire or reload a crossbow as part of
+      Multiattack.
   - name: Lance
-    description: >-
-      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 1d8 + 6 piercing damage.
-      Current Longspear equivalent, Two-handed and Reach I; holds the saber sheathed while using it.
+    description: |-
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 1d8 + 6 piercing damage. Current Longspear equivalent, Two-handed and Reach I; holds the saber sheathed while using it.
   - name: Saber
-    description: >-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 slashing damage.
-      Current Cutlass equivalent: Balanced, Light, Versatile 1d8, critical multiplier +1.
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 slashing damage. Current Cutlass equivalent: Balanced, Light, Versatile 1d8, critical multiplier +1.
   - name: Throwing Spear
-    description: >-
-      Ranged attack: +8 to hit, range 30/60 ft., one target; Block DC 16. Unblocked strike: 1d4 + 6 piercing
-      damage. Current Javelin equivalent: Balanced, Throw 30/60.
+    description: |-
+      Ranged attack: +8 to hit, range 30/60 ft., one target; Block DC 16. Unblocked strike: 1d4 + 6 piercing damage. Current Javelin equivalent: Balanced, Throw 30/60.
   - name: Kick
-    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6
-      bludgeoning damage. '
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 bludgeoning
+      damage. '
   - name: Heavy Crossbow
-    description: >-
-      Ranged attack: +6 to hit, range 150/300 ft., one target; Block DC 14. Unblocked strike: 1d10 + 4 piercing
-      damage. Two-handed, Reload IV (two of any actions), Bolt DC 12 STR check per reload.
+    description: |-
+      Ranged attack: +6 to hit, range 150/300 ft., one target; Block DC 14. Unblocked strike: 1d10 + 4 piercing damage. Two-handed, Reload IV (two of any actions), Bolt DC 12 STR check per reload.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=42
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Rhoetian Roughneck
-    page: 42
-    abilities:
-      Communication: 0
-      Constitution: 5
-      Cunning: 1
-      Dexterity: 4
-      Magic: 0
-      Perception: 2
-      Strength: 6
-      Willpower: 2
-    speed_yards: 16
-    other_speed: ''
-    health: 55
-    defense: 14
-    armor_rating: 8
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Crossbow
-      attack_bonus: 6
-      damage: 2d6+3
-    - name: Throwing Spear
-      attack_bonus: 8
-      damage: 1d6+9
-    - name: Kick
-      attack_bonus: 6
-      damage: 1d6+6
-    - name: Lance
-      attack_bonus: 6
-      damage: 3d6+6
-    - name: Saber
-      attack_bonus: 8
-      damage: 2d6+7
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Cities, guards & outlaws
-    attack_profiles:
-    - name: Lance
-      ability: str
-      bonus: 8
-      block_dc: 16
-      dc_adjustment: 0
-      damage_modifier: 6
-      offset: 0
-    - name: Saber
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-    - name: Throwing Spear
-      ability: str
-      bonus: 8
-      block_dc: 16
-      dc_adjustment: 0
-      damage_modifier: 6
-      offset: 0
-    - name: Kick
-      ability: str
-      bonus: 8
-      block_dc: 16
-      dc_adjustment: 0
-      damage_modifier: 6
-      offset: 0
-    - name: Heavy Crossbow
-      ability: dex
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 4
-      offset: 0
-    equipment:
-      name: Lamellar barding
-      baseAC: 17
-      bulk: 7
-      block: 1
-      protection: 2
-      shield: null
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Trained Lamellar barding. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +10 includes proficiency
-    +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates
-    blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does
-    not stack.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    Full barding becomes current Lamellar barding, and saber/lance/throwing spear use current weapon equivalents.
-    A lance remains two-handed under the current Longspear rules; being a centaur grants no extra hands.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Trained Lamellar barding. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +10 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
   saving_throws: STR +6, DEX +4, CON +5, INT +1, WIS +2, CHA +0
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
-    ratings:
-      Communication: 0
-      Constitution: 5
-      Cunning: 1
-      Dexterity: 4
-      Magic: 0
-      Perception: 2
-      Strength: 6
-      Willpower: 2
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication.
   equipment: Lamellar barding; lance; Cutlass (saber); Javelins; Heavy crossbow
   bonus_actions:
   - name: Steelshod Strike (Recharge 5–6)
-    description: >-
-      After an unblocked melee weapon strike, makes one Kick against the same target. If that Kick deals damage,
-      target makes a DC 16 STR save or falls Prone.
+    description: |-
+      After an unblocked melee weapon strike, makes one Kick against the same target. If that Kick deals damage, target makes a DC 16 STR save or falls Prone.

@@ -1,9 +1,8 @@
 section: monsters
 entries:
-
 - name: Plaguebow Fiend
   group: Chronica · Enemies/building
-  id: chronica-16348
+  reference: Chronica Tales of Custead pt.2 / Enemies/building / entity 16348
   meta: Monstrosity
   ac: '16'
   hp: 18d8+20
@@ -17,21 +16,11 @@ entries:
     cha: '10'
   traits:
   - name: Sewer Plague
-    description: >-
-      Each time a target takes damage from an arrow they must make a DC 11 Constitution saving throw or suffer
-      the effects of Sewer Plague. It takes 1d4 days for sewer plague's symptoms to manifest in an infected
-      creature. Symptoms include fatigue and cramps. The infected creature suffers one level of Fatigue and
-      it regains only half the normal number of hit points from spending rest dice and no hit points from
-      finishing a long rest. At the end of each long rest an infected creature must make a DC 11 Constitution
-      saving throw. On a failed save the character gains one level of Fatigue. On a successful save the character's
-      Fatigue level decreases by one level. If a successful saving throw reduces the infected creature's level
-      of Fatigue below 1 the creature recovers from the disease.
+    description: |-
+      Each time a target takes damage from an arrow they must make a DC 11 Constitution saving throw or suffer the effects of Sewer Plague. It takes 1d4 days for sewer plague's symptoms to manifest in an infected creature. Symptoms include fatigue and cramps. The infected creature suffers one level of Fatigue and it regains only half the normal number of hit points from spending rest dice and no hit points from finishing a long rest. At the end of each long rest an infected creature must make a DC 11 Constitution saving throw. On a failed save the character gains one level of Fatigue. On a successful save the character's Fatigue level decreases by one level. If a successful saving throw reduces the infected creature's level of Fatigue below 1 the creature recovers from the disease.
   - name: Plague Arrow
-    description: >-
-      The target must succeed on a DC 14 Constitution saving throw or become poisoned. Each day the target
-      must succeed on another DC 14 Constitution saving throw or it reduces its hit point maximum by five
-      points if the hit point maximum is reduced to zero the target dies and a Plaguebow Fiend is born from
-      the remains. This disease requires magical restoration to cure it.
+    description: |-
+      The target must succeed on a DC 14 Constitution saving throw or become poisoned. Each day the target must succeed on another DC 14 Constitution saving throw or it reduces its hit point maximum by five points if the hit point maximum is reduced to zero the target dies and a Plaguebow Fiend is born from the remains. This disease requires magical restoration to cure it.
   actions:
   - name: Longbow
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 600 ft. Unblocked strike: 2d8+2 Piercing.'
@@ -39,151 +28,28 @@ entries:
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d4+3 Piercing.'
   - name: Claw
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 2d4 +1 slashing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 5 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/building / entity 16348
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+2'
-      '98558':
-      - '+4'
-      '98559':
-      - '+2'
-      '98560':
-      - '+1'
-      '98561':
-      - '+3'
-      '98562':
-      - '0'
-      '98564':
-      - '16'
-      '98565':
-      - 30 ft; fly 70 ft
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Longbow
-      - '+7'
-      - 600 ft
-      - 2d8+2
-      - Piercing
-      '98589':
-      - Bite
-      - '+6'
-      - 5 ft
-      - 1d4+3
-      - Piercing
-      '98588':
-      - Claw
-      - '+6'
-      - 5 ft
-      - 2d4 +1
-      - slashing
-      '98645':
-      - DEX +7
-      - WIS +6
-      - Acrobatics +6
-      - Perception +6
-      - ''
-      - ''
-      '98593': []
-      '98651':
-      - Sewer Plague
-      - >-
-        Each time a target takes damage from an arrow they must make a DC 11 Constitution saving throw or
-        suffer the effects of Sewer Plague.  It takes 1d4 days for sewer plague's symptoms to manifest in
-        an infected creature. Symptoms include fatigue and cramps. The infected creature suffers one level
-        of exhaustion and it regains only half the normal number of hit points from spending Hit Dice and
-        no hit points from finishing a long rest. At the end of each long rest an infected creature must make
-        a DC 11 Constitution saving throw. On a failed save the character gains one level of exhaustion. On
-        a successful save the character's exhaustion level decreases by one level. If a successful saving
-        throw reduces the infected creature's level of exhaustion below 1 the creature recovers from the disease.
-      '98650':
-      - Tarkir Arrow
-      - >-
-        The target must succeed on a DC 14 Constitution saving throw or become poisoned. Each day the target
-        must succeed on another DC 14 Constitution saving throw or it reduces its hit point maximum by five
-        points if the hit point maximum is reduced to zero the target dies and a Marrashi is born from the
-        remains. This disease requires magical restoration to cure it.
-      '98587':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98563':
-      - 18d8+20
-      '98592':
-      - Poison
-      '98591':
-      - Piercing
-      '98647':
-      - ''
-      '98646':
-      - ''
   immunities: Piercing
   resistances: Poison
   saving_throws: DEX +7; WIS +6; Acrobatics +6; Perception +6
   cr: '5'
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Enemies/building / entity 16348
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+2'
-      dex: '+4'
-      con: '+2'
-      int: '+1'
-      wis: '+3'
-      cha: '0'
   senses: passive Perception 13 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 4 pool / +4 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   type: monstrosity
-  encounter_theme: Deserts & canyons
+  encounter_theme:
+  - Settlements & roads
+  - Horror & hauntings
   source_naming:
     original_name: Marrashi
     previous_names:
     - Marrashi
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Darkscale Cave Stalker
   group: Chronica · Enemies/forest/night
-  id: chronica-15902
+  reference: Chronica Tales of Custead pt.2 / Enemies/forest/night / entity 15902
   meta: Medium monstrosity
   ac: '13'
   hp: 8d8+8
@@ -197,151 +63,35 @@ entries:
     cha: '8'
   actions:
   - name: Bite
-    description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d8+2 + 1d8 Piercing
-      + acid.'
+    description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d8+2 + 1d8 Piercing + acid.'
   - name: Tails
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 2d4 + 2 Bludgeoning.'
   - name: Web (Recharge 5-6)
-    description: >-
-      Ranged attack +4; range 30/60 ft.; Block DC 12. On an unblocked strike, the target is Pinned by webbing.
-      As an action it can make the source DC 11 Strength check to escape. The web can also be destroyed: AC
-      10, HP 5, vulnerability to fire, immunity to bludgeoning, poison and psychic damage (existing SRD Giant
-      Spider web alternative).
+    description: |-
+      Ranged attack +4; range 30/60 ft.; Block DC 12. On an unblocked strike, the target is Pinned by webbing. As an action it can make the source DC 11 Strength check to escape. The web can also be destroyed: AC 10, HP 5, vulnerability to fire, immunity to bludgeoning, poison and psychic damage (existing SRD Giant Spider web alternative).
   - name: Acid Breath (Recharge 5-6)
-    description: >-
-      Action; 15-foot line, 5 feet wide. Each creature in the line makes a DC 11 Dexterity save, taking 5d8
-      acid damage on a failure, half on a success. This is a saving-throw area, so it cannot be Blocked. The
-      repeated +4 attack field is not a second attack roll.
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    Source spelling 'Balckspawn' is retained so saved campaign names remain searchable. Empty linked ability
-    IDs do not identify a rule; no unidentified feature was silently imported. Missing web-object and half-on-save
-    details use existing SRD Giant Spider / black dragon breath conventions.
-  - >-
-    CR 3 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/forest/night / entity 15902
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+2'
-      '98558':
-      - '+2'
-      '98559':
-      - '+1'
-      '98560':
-      - '-2'
-      '98561':
-      - '+1'
-      '98562':
-      - '-1'
-      '98563':
-      - 8d8+8
-      '98564':
-      - '13'
-      '98565':
-      - 30 ft climb 30 ft
-      '98583':
-      - 5000 pounds
-      '98582':
-      - 6 - 8 feet
-      '98590':
-      - Bite
-      - '+4'
-      - 5 ft
-      - 1d8+2 + 1d8
-      - Piercing + acid
-      '98589':
-      - Tails
-      - '+4'
-      - 5 ft
-      - 2d4 + 2
-      - Bludgeoning
-      '98588':
-      - Web (Recharge 5-6)
-      - '+4'
-      - 30/60 ft
-      - DC 11 STR check
-      - Restrained
-      '98587':
-      - Acid Breath (Recharge 5-6)
-      - '+4'
-      - 15 ft line; 5 feet wide
-      - DC 11 DEX SAVE
-      - 5d8 acid
-      '98593': []
-      '98592': []
-      '98591': []
-      '98596': []
-      '98595': []
-      '98645': []
-      '98651': []
-      '98650': []
-      '98649': []
-      '98648': []
-      '98647': []
-      '98646': []
+    description: |-
+      Action; 15-foot line, 5 feet wide. Each creature in the line makes a DC 11 Dexterity save, taking 5d8 acid damage on a failure, half on a success. This is a saving-throw area, so it cannot be Blocked. The repeated +4 attack field is not a second attack roll.
   height: 6 - 8 feet
   weight: 5000 pounds
   cr: '3'
   type: monstrosity
   size: Medium
-  replacement_sources:
-  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
-  - https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-b
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Enemies/forest/night / entity 15902
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+2'
-      dex: '+2'
-      con: '+1'
-      int: '-2'
-      wis: '+1'
-      cha: '-1'
   senses: passive Perception 11 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 2 pool / +2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
-  encounter_theme: Caverns & lost ruins
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  encounter_theme: [Dungeons & lairs, Mountains & highlands]
   source_naming:
     original_name: Balckspawn Stalker
     previous_names:
     - Balckspawn Stalker
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Flayface Prowler
   group: Chronica · Enemies/gnolls
-  id: chronica-15913
+  reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15913
   meta: Monstrosity
   ac: '13'
   hp: 2d8+2
@@ -356,119 +106,23 @@ entries:
   actions:
   - name: Bite
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 2d4+2 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 1/2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15913
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+1'
-      '98558':
-      - '+2'
-      '98559':
-      - '+1'
-      '98560':
-      - '-4'
-      '98561':
-      - '+1'
-      '98562':
-      - '-2'
-      '98563':
-      - 2d8+2
-      '98564':
-      - '13'
-      '98565':
-      - '40'
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+4'
-      - 5 ft
-      - 2d4+2
-      - Piercing
-      '98593': []
-      '98592': []
-      '98591': []
-      '98589':
-      - ''
-      '98588':
-      - ''
-      '98587':
-      - ''
-      '98645':
-      - ''
-      '98651':
-      - ''
-      '98650':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
   cr: 1/2
   ability_score_status: sourced
-  source_ability_scores:
-    method: compatible_donor
-    profile: Krenshar
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-w
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+1'
-      dex: '+2'
-      con: '+1'
-      int: '-4'
-      wis: '+1'
-      cha: '-2'
   senses: passive Perception 11 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 2 pool / +2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   type: monstrosity
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   source_naming:
     original_name: Krenshar
     previous_names:
     - Krenshar
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Dire Flayface Prowler
   group: Chronica · Enemies/gnolls
-  id: chronica-15914
+  reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15914
   meta: Large monstrosity
   ac: '15'
   hp: 5d10+10
@@ -482,144 +136,37 @@ entries:
     cha: '7'
   traits:
   - name: Knocking prone
-    description: >-
-      on an unblocked claw strike if the target is a creature it must succeed on a DC 13 Strength saving throw
-      or be knocked prone.
+    description: |-
+      on an unblocked claw strike if the target is a creature it must succeed on a DC 13 Strength saving throw or be knocked prone.
   - name: Scare
-    description: >-
-      A flayface prowler can pull the skin back from its head revealing the musculature and bony structures
-      of its skull. Combining this with a loud screech produces an unsettling effect on a single creature
-      within 100 feet. The target must succeed on a DC 12 Charisma saving throw or suffer the Afraid condition.
-      The target can make a new saving throw at the end of each of its turns. A creature that successfully
-      saves cannot be affected again by the same flayface prowler’s scare ability for 24 hours. The shriek
-      does not affect other flayface prowlers.
+    description: |-
+      A flayface prowler can pull the skin back from its head revealing the musculature and bony structures of its skull. Combining this with a loud screech produces an unsettling effect on a single creature within 100 feet. The target must succeed on a DC 12 Charisma saving throw or suffer the Afraid condition. The target can make a new saving throw at the end of each of its turns. A creature that successfully saves cannot be affected again by the same flayface prowler’s scare ability for 24 hours. The shriek does not affect other flayface prowlers.
   actions:
   - name: Bite
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 2d6+3 Piercing.'
   - name: Claws
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d4 Slashing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15914
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+3'
-      '98558':
-      - '+2'
-      '98559':
-      - '+2'
-      '98560':
-      - '-4'
-      '98561':
-      - '+1'
-      '98562':
-      - '-2'
-      '98563':
-      - 5d10+10
-      '98564':
-      - '15'
-      '98565':
-      - 50 feet
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+5'
-      - 5 ft
-      - 2d6+3
-      - Piercing
-      '98589':
-      - Claws
-      - '+5'
-      - 5 ft
-      - 1d4
-      - Slashing
-      '98588': []
-      '98587': []
-      '98645': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Knocking prone
-      - >-
-        When hitting with claws if the target is a creature it must succeed on a DC 13 Strength saving throw
-        or be knocked prone.
-      '98650':
-      - Scare
-      - >-
-        A krenshar can pull the skin back from its head revealing the musculature and bony structures of its
-        skull. Combining this with a loud screech produces an unsettling effect on a single creature within
-        100 feet. The target must succeed on a DC 12 Charisma saving throw or suffer the Frightened condition.
-        The target can make a new saving throw at the end of each of its turns. A creature that successfully
-        saves cannot be affected again by the same krenshar’s scare ability for 24 hours. The shriek does
-        not affect other krenshars.
-      '98649': []
-      '98648': []
-      '98647': []
-      '98646': []
   cr: '2'
   ability_score_status: sourced
-  source_ability_scores:
-    method: compatible_donor
-    profile: Dire Krenshar
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+3'
-      dex: '+2'
-      con: '+2'
-      int: '-4'
-      wis: '+1'
-      cha: '-2'
   senses: passive Perception 11 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 2 pool / +2 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Large
   type: monstrosity
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme:
+  - Settlements & roads
+  - Horror & hauntings
   source_naming:
     original_name: Dire Krenshar
     previous_names:
     - Dire Krenshar
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Grootslang
   group: Chronica · The Fuckening Middle
-  encounter_theme: Caverns & lost ruins
-  id: chronica-26577
+  reference: Chronica Tales of Custead pt.2 / The Fuckening Middle / entity 26577
+  encounter_theme: Dungeons & lairs
   meta: Gargantuan monstrosity, neutral evil
   ac: '15'
   hp: 10d20+40
@@ -637,125 +184,19 @@ entries:
   - name: Magic resistance
     description: Grootslang has advantage on saving throws made against spells and other magical effects.
   - name: Serpentine Charge
-    description: >-
-      If Grootslang moves at least 20 feet straight toward a creature and then lands an unblocked strike against
-      it with a bite or gore attack on the same turn that target must succeed on a DC 18 Strength saving throw
-      or be knocked prone. If the target is prone Grootslang can make one constrict attack against it as a
-      bonus action.
+    description: |-
+      If Grootslang moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with a bite or gore attack on the same turn that target must succeed on a DC 18 Strength saving throw or be knocked prone. If the target is prone Grootslang can make one constrict attack against it as a bonus action.
   actions:
   - name: Bite
     description: 'Attack +10 to hit; Block DC 18. Reach/range: 15 ft. Unblocked strike: 2d8 + 7 Piercing.'
   - name: Gore
-    description: 'Attack +10 to hit; Block DC 18. Reach/range: 10 ft (target is prone). Unblocked strike:
-      2d10+7 Piercing.'
+    description: 'Attack +10 to hit; Block DC 18. Reach/range: 10 ft (target is prone). Unblocked strike: 2d10+7
+      Piercing.'
   - name: Constrict
-    description: >-
-      Melee attack +10, reach 5 ft., Block DC 18. Unblocked strike: 2d10+7 bludgeoning damage, and the target
-      is Grappled and Pinned until the grapple ends. Escape DC 18: spend an action and make a Strength (Athletics)
-      or Dexterity (Acrobatics) check. Grootslang cannot constrict another target while this grapple continues.
-      These omitted restraint, escape and occupancy details use the existing SRD Giant Constrictor Snake;
-      source attack, damage and DC remain.
-  - name: Swallow
-    description: 'Saving throw/effect: DC 18. Effect: 2d8 Bludgeoning. This saving-throw effect cannot be
-      Blocked.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  source_ref: Chronica Tales of Custead pt.2 / The Fuckening Middle / entity 26577
-  original_5e:
     description: |-
-      Senses blindsight 30 ft., darkvision 60 ft., passive Perception 15
-      Languages Common
-      Challenge 8 (3,900 XP)
-    notes: |-
-      Swallow. Grootslang makes one bite attack against a Medium or smaller creature it is grappling. If the attack hits, that creature takes the bite's damage and is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside Grootslang, and it takes 9 (2d8) bludgeoning damage at the start of each of Grootslang's turns.
-      If Grootslang takes 30 damage or more on a single turn from a creature inside it, Grootslang must succeed on a DC 18 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of Grootslang. If Grootslang dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement per round it was swallowed, exiting prone.
-    stats:
-      '98557':
-      - '+7'
-      '98558':
-      - '+1'
-      '98559':
-      - '+4'
-      '98560':
-      - '+4'
-      '98561':
-      - '+2'
-      '98562':
-      - '-1'
-      '98563':
-      - 10d20+40
-      '98564':
-      - '15'
-      '98565':
-      - 40 ft; swim 40 ft
-      '98583': []
-      '98582':
-      - '30 feet '
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+10'
-      - 15 ft
-      - 2d8 + 7
-      - Piercing
-      '98589':
-      - Gore
-      - '+10'
-      - 10 ft (target is prone)
-      - 2d10+7
-      - Piercing
-      '98588':
-      - Constrict
-      - +10 (DC 18)
-      - 5 ft
-      - 2d10+7
-      - Bludgeoning
-      '98587':
-      - Swallow
-      - DC 18
-      - ''
-      - 2d8
-      - Bludgeoning
-      '98645':
-      - '+10'
-      - '+4'
-      - '+4'
-      - '+4'
-      - '+4'
-      - '+2'
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Ageless
-      - Grootslang cannot suffer from frailty of old age die from old age or be aged magically.
-      '98650':
-      - Magic resistance
-      - Grootslang has advantage on saving throws made against spells and other magical effects.
-      '98649':
-      - Serpentine Charge
-      - >-
-        If Grootslang moves at least 20 feet straight toward a creature and then hits it with a bite or gore
-        attack on the same turn that target must succeed on a DC 18 Strength saving throw or be knocked prone.
-        If the target is prone Grootslang can make one constrict attack against it as a bonus action.
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
+      Melee attack +10, reach 5 ft., Block DC 18. Unblocked strike: 2d10+7 bludgeoning damage, and the target is Grappled and Pinned until the grapple ends. Escape DC 18: spend an action and make a Strength (Athletics) or Dexterity (Acrobatics) check. Grootslang cannot constrict another target while this grapple continues. These omitted restraint, escape and occupancy details use the existing SRD Giant Constrictor Snake; source attack, damage and DC remain.
+  - name: Swallow
+    description: 'Saving throw/effect: DC 18. Effect: 2d8 Bludgeoning. This saving-throw effect cannot be Blocked.'
   description: |-
     Senses blindsight 30 ft., darkvision 60 ft., passive Perception 15
     Languages Common
@@ -768,37 +209,16 @@ entries:
   saving_throws: STR +10; DEX +4; CON +4; INT +4; WIS +4; CHA +2
   height: 30 feet
   cr: '8'
-  replacement_sources:
-  - https://www.dndbeyond.com/monsters/16878-giant-constrictor-snake
   ability_score_status: sourced
-  source_ability_scores:
-    method: published_profile
-    profile: Grootslang
-    source: https://www.5esrd.com/gamemastering/monsters-foes/mythological-and-historical-figures/grootslang/
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    matching_evidence: All six modifiers, HP145(10d20+40), AC15, movement, traits, attacks and Swallow text
-      match.
-    original_modifiers:
-      str: '+7'
-      dex: '+1'
-      con: '+4'
-      int: '+4'
-      wis: '+2'
-      cha: '-1'
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Gargantuan
   type: monstrosity
   alignment: neutral evil
-
 - name: Adhesive Bog Colossus
   group: Cross-system creature conversions
-  id: converted-froghemoth
+  reference: User-supplied statblock screenshot / Froghemoth
   meta: Huge monstrosity, neutral
   size: Huge
   type: monstrosity
@@ -820,141 +240,39 @@ entries:
   languages: —
   traits:
   - name: Adhesive Skin
-    description: >-
-      A Medium or smaller creature that touches its skin or makes an unarmed/natural melee strike against
-      it must pass a DC 18 DEX save or become Grappled (escape action STR or DEX DC 20). A weapon alone can
-      stick without grappling its wielder; a bonus action releases the weapon. A target cannot be stuck through
-      a successfully Blocked adhesive bog colossus strike.
+    description: |-
+      A Medium or smaller creature that touches its skin or makes an unarmed/natural melee strike against it must pass a DC 18 DEX save or become Grappled (escape action STR or DEX DC 20). A weapon alone can stick without grappling its wielder; a bonus action releases the weapon. A target cannot be stuck through a successfully Blocked adhesive bog colossus strike.
   actions:
   - name: Multiattack
-    description: >-
-      Makes two Slam attacks and two Stomp attacks, or one Tongue attack and one Slam attack. Swallow is a
-      separate action.
+    description: |-
+      Makes two Slam attacks and two Stomp attacks, or one Tongue attack and one Slam attack. Swallow is a separate action.
   - name: Slam
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d8 +
-      6 bludgeoning damage. '
+    description: "Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d8 + 6 bludgeoning\
+      \ damage. "
   - name: Stomp
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d10
-      + 8 bludgeoning damage. '
+    description: "Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d10 + 8 bludgeoning\
+      \ damage. "
   - name: Tongue
-    description: 'Melee attack: +12 to hit, reach 30 ft., one target; Block DC 20. Unblocked strike: 1d8 +
-      4 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 20).
-      Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the
-      target leaves its reach. The tongue can hold only one target; a held target is pulled up to 20 ft. closer. '
+    description: "Melee attack: +12 to hit, reach 30 ft., one target; Block DC 20. Unblocked strike: 1d8 + 4 bludgeoning\
+      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 20). Only one creature\
+      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach.\
+      \ The tongue can hold only one target; a held target is pulled up to 20 ft. closer. "
   - name: Swallow
-    description: >-
-      One Medium or smaller creature Grappled by the tongue within 5 ft. makes a DC 20 STR save. Failure:
-      it is swallowed, ending the tongue's hold. Success: it remains Grappled outside. One creature can be
-      swallowed. Inside it is Blinded, has no line of effect outside, and takes 4d6 acid damage at the start
-      of the adhesive bog colossus's turn. It can attack the stomach (AC 15); 25 damage in one turn opens
-      an escape and deposits it Prone within 5 ft. Teleporting out or incapacitating the adhesive bog colossus
-      also releases it. There is no automatic death timer.
+    description: |-
+      One Medium or smaller creature Grappled by the tongue within 5 ft. makes a DC 20 STR save. Failure: it is swallowed, ending the tongue's hold. Success: it remains Grappled outside. One creature can be swallowed. Inside it is Blinded, has no line of effect outside, and takes 4d6 acid damage at the start of the adhesive bog colossus's turn. It can attack the stomach (AC 15); 25 damage in one turn opens an escape and deposits it Prone within 5 ft. Teleporting out or incapacitating the adhesive bog colossus also releases it. There is no automatic death timer.
   ability_score_status: sourced
-  source_system: Legacy d20 homebrew
-  source_ref: User-supplied statblock screenshot / Froghemoth
-  original_5e:
-    source_system: Legacy d20 homebrew
-    name: Froghemoth
-    printed_scores:
-    - '24'
-    - '13'
-    - '21'
-    - '1'
-    - '6'
-    - '1'
-    printed_cr: not supplied
-    printed_ac: -4 size, +1 DEX, +18 natural; touch 10, flat-footed 15 (inconsistent)
-    printed_hp: 25d10 + 150, no fixed total
-    printed_speed: 30 ft., swim 80 ft.
-    printed_attacks:
-    - two slams +18 (2d8+6)
-    - two stomps +18 (2d10+8)
-    - tongue +22 (1d8+4)
-    - swallow +30 (4d12+10)
-    legacy_saves: Fort +25, Ref +13, Will +4
-    legacy_adhesive_dc: '33'
-    legacy_swallow: Automatic death after three rounds unless immune to acid.
-    alignment: neutral
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - AC 25 from 10 - 4 + 1 + 18; HP 287 from the supplied hit dice; CR 15 estimate; tongue reach 30 ft.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Forests & wilds
-    attack_profiles:
-    - name: Slam
-      ability: str
-      bonus: '12'
-      block_dc: '20'
-      dc_adjustment: '0'
-      damage_modifier: '6'
-      offset: '0'
-    - name: Stomp
-      ability: str
-      bonus: '12'
-      block_dc: '20'
-      dc_adjustment: '0'
-      damage_modifier: '8'
-      offset: '0'
-    - name: Tongue
-      ability: str
-      bonus: '12'
-      block_dc: '20'
-      dc_adjustment: '0'
-      damage_modifier: '4'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    Source +24/+13/etc are treated as ability scores, not enormous modifiers. The contradictory touch/flat-footed
-    ACs, BAB and Reflex DC are archived. Instant-death digestion becomes damage with a defined rescue.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +7, DEX +1, CON +5, INT -5, WIS -2, CHA -5
-  source_ability_scores:
-    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-    scores:
-      str: '24'
-      dex: '13'
-      con: '21'
-      int: '1'
-      wis: '6'
-      cha: '1'
-    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-  encounter_theme: Forests & wilds
+  encounter_theme: [Swamps & marshes, Waters & shores]
   source_naming:
     original_name: Froghemoth
     previous_names:
     - Froghemoth
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Spineback Devourer
   group: Cross-system creature conversions
-  id: converted-borogon
+  reference: User-supplied statblock screenshot / Borogon
   meta: Huge monstrosity, chaotic neutral
   size: Huge
   type: monstrosity
@@ -979,123 +297,33 @@ entries:
   - name: Multiattack
     description: Makes one Bite attack and two Claw attacks.
   - name: Bite
-    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 3d10
-      + 10 piercing damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 22).
-      Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the
-      target leaves its reach. '
+    description: "Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 3d10 + 10 piercing\
+      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 22). Only one creature\
+      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. "
   - name: Claw
-    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 2d8 +
-      10 slashing damage. '
+    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 2d8 + 10 slashing
+      damage. '
   - name: Swallow
-    description: >-
-      One Medium or smaller target already Grappled by Bite within 5 ft. makes a DC 22 STR save; failure:
-      swallowed, capacity one; success: stays outside. Inside it is Blinded, has no line of effect outside,
-      and takes 3d6 acid at the start of the spineback devourer's turn. An action STR or DEX check DC 22 escapes
-      into a space within 5 ft.; dealing 25 damage in one turn to its stomach (AC 15), teleportation, or incapacitating
-      it also releases the target.
+    description: |-
+      One Medium or smaller target already Grappled by Bite within 5 ft. makes a DC 22 STR save; failure: swallowed, capacity one; success: stays outside. Inside it is Blinded, has no line of effect outside, and takes 3d6 acid at the start of the spineback devourer's turn. An action STR or DEX check DC 22 escapes into a space within 5 ft.; dealing 25 damage in one turn to its stomach (AC 15), teleportation, or incapacitating it also releases the target.
   ability_score_status: sourced
-  source_system: Legacy d20 homebrew
-  source_ref: User-supplied statblock screenshot / Borogon
-  original_5e:
-    source_system: Legacy d20 homebrew
-    name: Borogon
-    printed_scores:
-    - '30'
-    - '10'
-    - '10'
-    - '8'
-    - '1'
-    - '1'
-    printed_cr: '10'
-    printed_ac: '17'
-    printed_hp: 180 (18d8+98; inconsistent)
-    printed_speed: 80 ft.
-    printed_attack: +14; full attack 20 (routine and damage absent)
-    printed_feats: Awesome Blow, Power Attack, Improved Bull Rush, Snatch, Swallow Whole, Track
-    printed_mutation: morphs into dire form when hit by negative energy
-    alignment: chaotic neutral
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Missing bite/claw damage, attack routine, swallowing limits and dire-form statistics completed below;
-      printed HP 180 is retained despite the formula.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Forests & wilds
-    attack_profiles:
-    - name: Bite
-      ability: str
-      bonus: '14'
-      block_dc: '22'
-      dc_adjustment: '0'
-      damage_modifier: '10'
-      offset: '0'
-    - name: Claw
-      ability: str
-      bonus: '14'
-      block_dc: '22'
-      dc_adjustment: '0'
-      damage_modifier: '10'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    Undefined attacks and dire mutation are documented completions. Source touch/flat-footed AC and inconsistent
-    hit-dice formula do not override its printed fixed AC/HP.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +10, DEX +0, CON +0, INT -1, WIS -5, CHA -5
   reactions:
   - name: Dire Mutation (1/day)
-    description: >-
-      After taking necrotic damage, becomes Gargantuan for 1 minute. Gains 20 temporary HP (nonstacking),
-      +5-ft. melee reach and +2 natural-weapon damage. It retains the same current/max HP and ability scores;
-      there is no second health bar. It then reverts. This completes the source's unspecified dire form.
-  source_ability_scores:
-    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-    scores:
-      str: '30'
-      dex: '10'
-      con: '10'
-      int: '8'
-      wis: '1'
-      cha: '1'
-    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-  encounter_theme: Forests & wilds
+    description: |-
+      After taking necrotic damage, becomes Gargantuan for 1 minute. Gains 20 temporary HP (nonstacking), +5-ft. melee reach and +2 natural-weapon damage. It retains the same current/max HP and ability scores; there is no second health bar. It then reverts. This completes the source's unspecified dire form.
+  encounter_theme: [Grasslands & savannas, Mountains & highlands]
   source_naming:
     original_name: Borogon
     previous_names:
     - Borogon
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Frost Salamander
   group: Cross-system creature conversions
-  encounter_theme: Frozen wastes
-  id: converted-frost-salamander
+  reference: User-supplied statblock screenshot / Frost Salamander
+  encounter_theme: [Tundra & taiga, Elemental forces]
   meta: Medium monstrosity, chaotic evil
   size: Medium
   type: monstrosity
@@ -1117,111 +345,30 @@ entries:
   languages: —
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 15 (minimum 0). Damage from magical
-      weapons bypasses this reduction. Natural body protection grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 15 (minimum 0). Damage from magical weapons bypasses this reduction. Natural body protection grants no equipment Block.
   - name: Cold Aura
-    description: >-
-      A creature that starts its turn within 20 ft. takes 1d8 cold damage, once per turn. There is no saving
-      throw and it cannot be Blocked. Current cold resistance/immunity applies.
+    description: |-
+      A creature that starts its turn within 20 ft. takes 1d8 cold damage, once per turn. There is no saving throw and it cannot be Blocked. Current cold resistance/immunity applies.
   actions:
   - name: Multiattack
-    description: >-
-      Makes four Claw attacks and one Bite attack. These are natural weapons; the bite retains the source's
-      -2 secondary-attack difference after recalculation.
+    description: |-
+      Makes four Claw attacks and one Bite attack. These are natural weapons; the bite retains the source's -2 secondary-attack difference after recalculation.
   - name: Claw
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3
-      slashing damage. Critical range 19–20. '
+    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 slashing\
+      \ damage. Critical range 19–20. "
   - name: Bite
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 3
-      piercing damage. '
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 3 piercing
+      damage. '
   ability_score_status: sourced
-  source_system: Legacy d20 / creature reference volume 2
-  source_ref: User-supplied statblock screenshot / Frost Salamander
-  original_5e:
-    source_system: Legacy d20 / creature reference volume 2
-    name: Frost Salamander
-    printed_scores:
-    - 16
-    - 15
-    - 12
-    - 6
-    - 12
-    - 7
-    printed_cr: 7
-    printed_ac: 17
-    printed_hp: 78
-    printed_speed: 30 ft., climb 30 ft.
-    printed_attacks: four claws +12 (1d6, 19–20); bite +10 (1d6)
-    printed_aura: 20 ft.; 1d8 cold per round, no save
-    printed_DR: 15/+1
-    legacy_saves: Fort +9, Ref +10, Will +5
-    alignment: chaotic evil
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Frozen wastes
-    attack_profiles:
-    - name: Claw
-      ability: str
-      bonus: 6
-      block_dc: 14
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: 0
-    - name: Bite
-      ability: str
-      bonus: 4
-      block_dc: 12
-      dc_adjustment: 0
-      damage_modifier: 3
-      offset: -2
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    Old +1 weapon-based damage reduction is expressed as physical reduction bypassed by magical weapons. Accuracy
-    uses current proficiency; the unlisted damage modifier is completed with STR +3.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +3, DEX +2, CON +1, INT -2, WIS +1, CHA -2
   damage_immunities: cold
   damage_vulnerabilities: fire
-  source_ability_scores:
-    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-    scores:
-      str: '16'
-      dex: '15'
-      con: '12'
-      int: '6'
-      wis: '12'
-      cha: '7'
-    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-
 - name: Bounding Jungle Predator
   group: Cross-system creature conversions
-  id: converted-gambol
+  reference: User-supplied statblock screenshot / Gambol
   meta: Large monstrosity, chaotic neutral
   size: Large
   type: monstrosity
@@ -1243,126 +390,42 @@ entries:
   languages: —
   traits:
   - name: Evasion
-    description: >-
-      When a DEX save would halve damage, takes none on success and half on failure; cannot use this while
-      Incapacitated.
+    description: |-
+      When a DEX save would halve damage, takes none on success and half on failure; cannot use this while Incapacitated.
   - name: Great Leap
-    description: >-
-      Its long jump reaches 30 ft. without a running start, using movement normally; this grants no extra
-      move action.
+    description: |-
+      Its long jump reaches 30 ft. without a running start, using movement normally; this grants no extra move action.
   actions:
   - name: Multiattack
     description: Makes one Bite and two Claw attacks.
   - name: Bite
-    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d8 + 6
-      piercing damage. '
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d8 + 6 piercing
+      damage. '
   - name: Claw
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 3
-      slashing damage. '
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 3 slashing
+      damage. '
   ability_score_status: sourced
-  source_system: Legacy d20 / creature reference volume 2
-  source_ref: User-supplied statblock screenshot / Gambol
-  original_5e:
-    source_system: Legacy d20 / creature reference volume 2
-    name: Gambol
-    printed_scores:
-    - '23'
-    - '18'
-    - '15'
-    - '2'
-    - '12'
-    - '9'
-    printed_cr: '5'
-    printed_ac: '18'
-    printed_hp: '60'
-    printed_speed: 30 ft., climb 15 ft.
-    printed_attacks: bite +13 (2d8), two claws +11 (1d4)
-    printed_features: Evasion, Haste, Great Leap, Masterful Dodge
-    legacy_saves: Fort +8, Ref +12, Will +3
-    alignment: chaotic neutral
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Source Haste and Masterful Dodge lack text in the supplied crop; their bounded effects above are completed,
-      not quoted. Bite adds STR, secondary claws add half STR.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Forests & wilds
-    attack_profiles:
-    - name: Bite
-      ability: str
-      bonus: '9'
-      block_dc: '17'
-      dc_adjustment: '0'
-      damage_modifier: '6'
-      offset: '0'
-    - name: Claw
-      ability: str
-      bonus: '7'
-      block_dc: '15'
-      dc_adjustment: '0'
-      damage_modifier: '3'
-      offset: '-2'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +6, DEX +4, CON +2, INT -4, WIS +1, CHA -1
   bonus_actions:
   - name: Burst of Haste (1/day)
-    description: >-
-      For 3 rounds, speed increases by 15 ft. and gains +2 AC. It gains no additional actions, bonus actions
-      or attacks. Repeated grants do not stack.
+    description: |-
+      For 3 rounds, speed increases by 15 ft. and gains +2 AC. It gains no additional actions, bonus actions or attacks. Repeated grants do not stack.
   reactions:
   - name: Masterful Dodge
-    description: >-
-      When a visible attack targets it and it can move, gives that attack disadvantage. It may move 5 ft.
-      using remaining movement after the attack; this does not cancel a hit already resolved.
-  source_ability_scores:
-    method: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-    scores:
-      str: '23'
-      dex: '18'
-      con: '15'
-      int: '2'
-      wis: '12'
-      cha: '9'
-    note: Six numeric scores copied from the supplied statblock; incompatible derived bonuses are converted
-      separately.
-  encounter_theme: Forests & wilds
+    description: |-
+      When a visible attack targets it and it can move, gives that attack disadvantage. It may move 5 ft. using remaining movement after the attack; this does not cancel a hit already resolved.
+  encounter_theme: Jungles
   source_naming:
     original_name: Gambol
     previous_names:
     - Gambol
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Ashmaw Tramplefire
   group: Recovered monstrous beasts
-  encounter_theme: Fire, storms & sky
-  id: recovered-ashmaw-tramplefire
+  reference: GPT discussion / 2025-06-01 / Ashmaw Tramplefire; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Elemental forces
   meta: Huge monstrosity, unaligned
   size: Huge
   type: monstrosity
@@ -1384,108 +447,37 @@ entries:
   languages: —
   traits:
   - name: Trampling Charge
-    description: >-
-      After moving 20 ft. straight toward a target and making an unblocked Trunk Slam, the target makes a
-      DC 17 Strength save or falls Prone. It may then spend its bonus action to Stomp that prone target.
+    description: |-
+      After moving 20 ft. straight toward a target and making an unblocked Trunk Slam, the target makes a DC 17 Strength save or falls Prone. It may then spend its bonus action to Stomp that prone target.
   - name: Molten Core (1/day)
-    description: >-
-      After taking more than 40 total damage during one creature's turn, it may enter Molten Core as a free
-      action for 1 minute. At each of its turn starts Fire Breath fully recharges, and its melee strikes add
-      1d6 fire.
+    description: |-
+      After taking more than 40 total damage during one creature's turn, it may enter Molten Core as a free action for 1 minute. At each of its turn starts Fire Breath fully recharges, and its melee strikes add 1d6 fire.
   - name: Heat Vision
-    description: >-
-      Detects heat-emitting creatures through smoke, fog and nonmagical darkness within 60 ft.; solid barriers
-      and non-heat-emitting creatures defeat this sense.
+    description: |-
+      Detects heat-emitting creatures through smoke, fog and nonmagical darkness within 60 ft.; solid barriers and non-heat-emitting creatures defeat this sense.
   - name: Charged Core
-    description: While Fire Breath is charged, it is immune to fire damage; otherwise its fire resistance
-      applies.
+    description: While Fire Breath is charged, it is immune to fire damage; otherwise its fire resistance applies.
   - name: Legendary action budget
-    description: >-
-      2 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another
-      creature's turn. Each listed cost is deducted from this shared budget.
+    description: |-
+      2 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another creature's turn. Each listed cost is deducted from this shared budget.
   actions:
   - name: Multiattack
     description: Make one Trunk Slam and one Bite attack. Resolve each attack and Block separately.
   - name: Trunk Slam
-    description: >-
-      Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 3d8 + 7 bludgeoning
-      damage.
+    description: 'Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 3d8 + 7 bludgeoning
+      damage.'
   - name: Bite
-    description: >-
-      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 4d8 + 7 piercing damage.
-      A Large or smaller target makes a DC 15 Strength save or is Grappled (escape DC 17 using an action and
-      Athletics/Acrobatics). It can hold one target; release as a free action.
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 4d8 + 7 piercing damage. A Large or smaller target makes a DC 15 Strength save or is Grappled (escape DC 17 using an action and Athletics/Acrobatics). It can hold one target; release as a free action.
   - name: Stomp
-    description: >-
-      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 4d10 + 4 bludgeoning
-      damage. Can target only a Prone creature; decide eligibility before making the attack.
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 4d10 + 4 bludgeoning damage. Can target only a Prone creature; decide eligibility before making the attack.
   - name: Fire Breath (recharge 5-6)
-    description: >-
-      A 60-ft. line 10 ft. wide; DC 17 Dexterity save. Failure: 10d8 fire damage. Success: half damage and
-      no other effect. Saving-throw-only damage cannot be Blocked. The line becomes difficult terrain for
-      1 minute; it causes no additional damage unless another ability says so.
+    description: |-
+      A 60-ft. line 10 ft. wide; DC 17 Dexterity save. Failure: 10d8 fire damage. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked. The line becomes difficult terrain for 1 minute; it causes no additional damage unless another ability says so.
   ability_score_status: sourced
-  source_recovery:
-    kind: numerical profile
-    original_name: Ashmaw Tramplefire
-    date: '2025-06-01'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Ashmaw Tramplefire
-    date: '2025-06-01'
-    recorded_statistics:
-      ac: '17'
-      hp: '195'
-      scores:
-      - '25'
-      - '11'
-      - '20'
-      - '3'
-      - '12'
-      - '6'
-      breath: 10d8fire,line60x10,recharge5-6
-      core: '>40damagein1turn,1day,1min'
-    recovered_summary: Fire-breathing trampling monstrosity with conditional fire immunity and Molten Core.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2025-06-01 / Ashmaw Tramplefire; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - proficiency, senses and language defaults
-    - complete action timings, save outcomes and escape procedures
-    - current Block, conditions and weapon conversion
-    basis: >-
-      Existing monster templates and current combat rules; new completion values are conversions rather than
-      recovered source claims.
-    cr_status: Recorded encounter estimate; not a Varis balance certification
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    The unnamed Gore in Trampling Charge uses the source's actual Trunk Slam. Molten Core activation is a
-    free choice after taking the triggering damage; it never interrupts an unresolved attack.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   saving_throws: Con+9, Wis+5
   skills: Perception +5
   damage_resistances: fire; bludgeoning from nonmagical attacks
@@ -1494,13 +486,11 @@ entries:
   - name: Stomp (1 action)
     description: Make one Stomp against a Prone creature.
   - name: Trumpet Roar (2 actions)
-    description: >-
-      Creatures within 30 ft. that hear it make a DC 15 Wisdom save or become Afraid until the end of their
-      next turn.
-
+    description: |-
+      Creatures within 30 ft. that hear it make a DC 15 Wisdom save or become Afraid until the end of their next turn.
 - name: Deep Tentacle Reaper
   group: Recovered creature concepts
-  id: recovered-rhedottoia-reaper
+  reference: GPT discussion / 2023-07-28 / Rhedottoia Reaper; recovered summaries in the 2026-11-27 monster conversation
   meta: Huge monstrosity, unaligned
   size: Huge
   type: monstrosity
@@ -1529,94 +519,30 @@ entries:
   - name: Multiattack
     description: Make one Bite and two Tentacle attacks. Resolve each attack and Block separately.
   - name: Bite
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 4d8 +
-      7 piercing damage.'
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 4d8 + 7 piercing
+      damage.'
   - name: Tentacle
-    description: >-
-      Melee attack: +11 to hit, reach 20 ft., one target; Block DC 19. Unblocked strike: 3d6 + 7 bludgeoning
-      damage. A Large or smaller target is Grappled (escape DC 18: spend an action to make a Strength (Athletics)
-      or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves
-      its reach. Each of its two tentacles holds at most one target.
+    description: |-
+      Melee attack: +11 to hit, reach 20 ft., one target; Block DC 19. Unblocked strike: 3d6 + 7 bludgeoning damage. A Large or smaller target is Grappled (escape DC 18: spend an action to make a Strength (Athletics) or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves its reach. Each of its two tentacles holds at most one target.
   - name: Constrict
-    description: >-
-      Melee attack: +11 to hit, reach 20 ft., one target; Block DC 19. Unblocked strike: 4d8 + 7 bludgeoning
-      damage. May target only a creature it currently grapples; an unblocked strike also applies Snared until
-      that grapple ends.
+    description: |-
+      Melee attack: +11 to hit, reach 20 ft., one target; Block DC 19. Unblocked strike: 4d8 + 7 bludgeoning damage. May target only a creature it currently grapples; an unblocked strike also applies Snared until that grapple ends.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: lore-only or fragmentary source
-    original_name: Rhedottoia Reaper
-    date: '2023-07-28'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Rhedottoia Reaper
-    date: '2023-07-28'
-    recorded_statistics:
-      concept: Reaper Leviathan/Ottoia/Rhedosaurus hybrid;deep-sea predator;tendrils,teeth,camouflage;Umberlee/butchery
-        lore
-    recovered_summary: Large blue-green abyssal hybrid with constricting tentacles and armored scales.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: GPT discussion / 2023-07-28 / Rhedottoia Reaper; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - all absent core statistics and six ability scores
-    - provisional challenge, attacks and encounter mechanics
-    - current Block, conditions and explicit equipment/resource rules
-    basis: >-
-      User-authorized 2026-11-27 reconstruction from the recovered description and existing monster/weapon
-      templates. New numerical fields are not claimed as recovered originals.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    No numerical block was recovered. This entire combat profile is an authorized completion using the existing
-    Grootslang/tentacled-aberration structure, not a recovered sea-monster statblock.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 12 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Perception +6, Stealth +5
   damage_resistances: cold
-  encounter_theme: Seas & coasts
+  encounter_theme: Waters & shores
   source_naming:
     original_name: Rhedottoia Reaper
     previous_names:
     - Rhedottoia Reaper
     note: Reusable encounter title; stable identity and combat statistics retained.
-
 - name: Worldshell Great Turtle
   group: Recovered creature concepts
-  encounter_theme: Seas & coasts
-  id: recovered-worldshell-great-turtle
+  reference: |-
+    GPT discussion / 2024-10-26 / Eubur Colli, the Great Turtle; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: [Waters & shores, Jungles, Swamps & marshes]
   meta: Colossal monstrosity, neutral
   size: Colossal
   type: monstrosity
@@ -1640,96 +566,29 @@ entries:
   - name: Amphibious
     description: Can breathe air and water.
   - name: Worldshell
-    description: >-
-      Occupies at least a 200-ft.-square footprint. Its back is climbable terrain; moving across the shell
-      does not itself damage it. Physical Reduction 10 does not grant Block or armor training.
+    description: |-
+      Occupies at least a 200-ft.-square footprint. Its back is climbable terrain; moving across the shell does not itself damage it. Physical Reduction 10 does not grant Block or armor training.
   - name: Crystal Attractor
-    description: >-
-      When an existing teleport effect would arrive on its shell, it arrives in the nearest unoccupied crystal-adjacent
-      space on the shell instead. This never extends the teleport's normal range or grants anyone a spell.
-      If no such unoccupied destination is available, the original destination is unchanged.
+    description: |-
+      When an existing teleport effect would arrive on its shell, it arrives in the nearest unoccupied crystal-adjacent space on the shell instead. This never extends the teleport's normal range or grants anyone a spell. If no such unoccupied destination is available, the original destination is unchanged.
   - name: Legendary action budget
-    description: >-
-      3 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another
-      creature's turn. Each listed cost is deducted from this shared budget.
+    description: |-
+      3 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another creature's turn. Each listed cost is deducted from this shared budget.
   actions:
   - name: Multiattack
     description: Make one Bite and one Tail Sweep attack. Resolve each attack and Block separately.
   - name: Bite
-    description: 'Melee attack: +19 to hit, reach 40 ft., one target; Block DC 27. Unblocked strike: 6d12
-      + 10 piercing damage.'
+    description: 'Melee attack: +19 to hit, reach 40 ft., one target; Block DC 27. Unblocked strike: 6d12 + 10 piercing
+      damage.'
   - name: Tail Sweep
-    description: >-
-      Melee attack: +19 to hit, reach 60 ft., one target; Block DC 27. Unblocked strike: 6d10 + 10 bludgeoning
-      damage. A Huge or smaller target makes a DC 24 Strength save or is pushed 30 ft. and falls Prone.
+    description: |-
+      Melee attack: +19 to hit, reach 60 ft., one target; Block DC 27. Unblocked strike: 6d10 + 10 bludgeoning damage. A Huge or smaller target makes a DC 24 Strength save or is pushed 30 ft. and falls Prone.
   - name: Worldstep (recharge 5-6)
-    description: >-
-      Other creatures on ground within 60 ft.; DC 24 Dexterity save. Failure: 8d10 bludgeoning damage; Prone.
-      Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
+    description: |-
+      Other creatures on ground within 60 ft.; DC 24 Dexterity save. Failure: 8d10 bludgeoning damage; Prone. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: reconstructed
-  source_recovery:
-    kind: lore-only or fragmentary source
-    original_name: Eubur Colli, the Great Turtle
-    date: '2024-10-26'
-    note: >-
-      Recovered chat-search summary, not a verbatim transcript. Missing and conflicting rules were completed
-      with explicit user authorization on 2026-11-27.
-  original_5e:
-    name: Eubur Colli, the Great Turtle
-    date: '2024-10-26'
-    recorded_statistics:
-      concept: >-
-        Kilometre-high living turtle with forest ecosystem;teleportation-attracting erythrocyte crystals;ooze-like
-        immune cells
-    recovered_summary: World-bearing turtle whose shell supports a forest ecosystem.
-    format: Recovered search extract/summary; not a verbatim transcript or claim of an official published
-      statblock.
-  source_ref: >-
-    GPT discussion / 2024-10-26 / Eubur Colli, the Great Turtle; recovered summaries in the 2026-11-27 monster
-    conversation
-  source_completion:
-    fields:
-    - all absent core statistics and six ability scores
-    - provisional challenge, attacks and encounter mechanics
-    - current Block, conditions and explicit equipment/resource rules
-    basis: >-
-      User-authorized 2026-11-27 reconstruction from the recovered description and existing monster/weapon
-      templates. New numerical fields are not claimed as recovered originals.
-    cr_status: Provisional Varis encounter estimate for the completed profile
-  block_rules: >-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training.
-    Check -2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block
-    negates damage and attached strike effects.
-  conversion_notes:
-  - >-
-    Uses current Vara Block and conditions. Saving-throw-only and automatic damage cannot be Blocked; attack
-    damage and attached strike effects require an unblocked strike.
-  - >-
-    Daily uses recover after 24 hours. Short-rest and long-rest uses follow the current one-day and one-week
-    defaults. Recharge X-Y rolls 1d6 at the start of its turn while expended.
-  - >-
-    No combat numbers existed in the recovered lore. Colossal profile and provisionalCR30 are explicitly new;
-    shell habitat is terrain, not an extra automatic attack or a granted teleport spell.
-  - >-
-    Renamed from Eubur Colli, the Great Turtle to a reusable enemy or species profile. Personal names remain
-    only in collapsed source notes.
-  - >-
-    Legacy frightened/restraint/confusion terminology is expressed through current Afraid/Snared/Confused
-    conditions where applicable; legacy thunder damage is sonic. New completion values are not advertised
-    as recovered source facts.
-  - CR 30 is a provisional Varis encounter estimate; no original numerical CR was recovered.
-  replacement_sources:
-  - name: Current monster conversion guide
-    description: docs/monsters.md / Conversion conventions
-  - name: Block and checks
-    description: data/draft-reference/combat.yaml / Block; Making a block check
-  - name: Conditions and recovery
-    description: data/conditions.yaml; data/draft-reference/progression.yaml
-  source_ability_scores:
-    method: reconstructed
-    note: >-
-      User-authorized reconstructed scores; either the recovered modifiers are preserved or a fitting existing
-      creature baseline supplies missing attributes.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   saving_throws: Str+19, Con+19, Wis+14
   skills: Perception +14
   damage_immunities: poison
@@ -1739,15 +598,12 @@ entries:
   - name: Shell Tremor (1 action)
     description: Creatures on its shell make a DC 20 Dexterity save or fall Prone; no damage.
   - name: Slow Advance (2 actions)
-    description: Move 10 ft.; creatures cannot be carried through solid barriers and use normal occupied-space
-      rules.
-  description: >-
-    A vast living turtle bearing an inhabited forest. These are provisional encounter statistics for the creature,
-    not measurements of its whole habitat.
-
+    description: Move 10 ft.; creatures cannot be carried through solid barriers and use normal occupied-space rules.
+  description: |-
+    A vast living turtle bearing an inhabited forest. These are provisional encounter statistics for the creature, not measurements of its whole habitat.
 - name: Vulture Sphinx
   group: Setting creature conversions
-  id: converted-gypsosphinx
+  reference: https://www.scribd.com/document/590183663#page=27
   meta: Huge monstrosity, unaligned
   size: Huge
   type: monstrosity
@@ -1769,161 +625,1126 @@ entries:
   languages: Common, Sphinx
   traits:
   - name: Physical Reduction
-    description: >-
-      Reduce bludgeoning, piercing and slashing damage from each source by 7 (minimum 0). This is natural
-      body protection; it grants no equipment Block.
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 7 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Carrion Stench
-    description: >-
-      A creature beginning its turn within 20 ft. makes a DC 16 CON save. Failure: Sickened until the start
-      of its next turn. Success grants immunity to the stench for 24 hours.
+    description: |-
+      A creature beginning its turn within 20 ft. makes a DC 16 CON save. Failure: Sickened until the start of its next turn. Success grants immunity to the stench for 24 hours.
   - name: Cryptic Evasion
     description: Has +2 to saves against spells and magical effects, in addition to its listed base saves.
   - name: Riddle Bargain
-    description: >-
-      Outside combat, it can offer a riddle to willing listeners. If they solve it, it cannot use Mystic Gaze
-      against them for 24 hours and they gain +2 to attacks against it for that period. If they fail or refuse,
-      it gains +2 to attacks against those listeners for 24 hours. One bargain per group per day; the GM states
-      the stakes before they choose.
+    description: |-
+      Outside combat, it can offer a riddle to willing listeners. If they solve it, it cannot use Mystic Gaze against them for 24 hours and they gain +2 to attacks against it for that period. If they fail or refuse, it gains +2 to attacks against those listeners for 24 hours. One bargain per group per day; the GM states the stakes before they choose.
   actions:
   - name: Multiattack
     description: Makes one Bite and one Claw attack.
   - name: Bite
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d6 +
-      10 piercing damage. '
+    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d6 + 10 piercing
+      damage. '
   - name: Claw
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d6 +
-      10 slashing damage. '
+    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d6 + 10 slashing
+      damage. '
   - name: Mystic Gaze
-    description: 'Ranged attack: +10 to hit, range 50 ft., one target; Block DC 18. Unblocked strike: 2d6
-      + 2 psychic damage. The target makes a DC 13 WIS save; failure: Dazed until the end of its next turn;
-      success: no Dazed. A target that cannot see it is unaffected. '
+    description: "Ranged attack: +10 to hit, range 50 ft., one target; Block DC 18. Unblocked strike: 2d6 + 2 psychic\
+      \ damage. The target makes a DC 13 WIS save; failure: Dazed until the end of its next turn; success: no Dazed.\
+      \ A target that cannot see it is unaffected. "
   - name: Raking Assault (Recharge 5–6)
-    description: >-
-      Uses its action and normal flying movement to fly up to its speed and make one Claw attack against each
-      of up to two different creatures encountered along the path. Targets must be within its normal reach.
-      Grants no extra full movement or Multiattack.
+    description: |-
+      Uses its action and normal flying movement to fly up to its speed and make one Claw attack against each of up to two different creatures encountered along the path. Targets must be within its normal reach. Grants no extra full movement or Multiattack.
   ability_score_status: reconstructed
-  source_system: Eight-attribute reference / Provided creature reference
-  source_ref: https://www.scribd.com/document/590183663#page=27
-  original_5e:
-    source_system: Eight-attribute reference / Provided creature reference
-    name: Gypsosphinx
-    page: '27'
-    abilities:
-      Communication: '2'
-      Constitution: '5'
-      Cunning: '1'
-      Dexterity: '7'
-      Magic: '2'
-      Perception: '5'
-      Strength: '9'
-      Willpower: '3'
-    speed_yards: '12'
-    other_speed: ''
-    health: '110'
-    defense: '17'
-    armor_rating: '7'
-    challenge: No Varis CR in source
-    printed_attacks:
-    - name: Bite
-      attack_bonus: '9'
-      damage: 2d6+10
-    - name: Claws
-      attack_bonus: '11'
-      damage: 3d6+10
-    - name: Mystic Gaze
-      attack_bonus: '9'
-      damage: 2d6+2 penetrating
-  source_completion:
-    fields:
-    - current proficiency, saves, Block, action costs, durations and escape procedures
-    - >-
-      Eight-to-six-score reconstruction; yards ×3 rounded to nearest 5 ft.; inferred creature size/type, languages
-      and provisional CR.
-    - The source describes flight but omits its flying speed; 60 ft. is completed.
-    cr_status: Provisional Varis encounter estimate; not a balance certification
-  source_conversion:
-    theme: Deserts & canyons
-    attack_profiles:
-    - name: Bite
-      ability: str
-      bonus: '12'
-      block_dc: '20'
-      dc_adjustment: '0'
-      damage_modifier: '10'
-      offset: '0'
-    - name: Claw
-      ability: str
-      bonus: '12'
-      block_dc: '20'
-      dc_adjustment: '0'
-      damage_modifier: '10'
-      offset: '0'
-    - name: Mystic Gaze
-      ability: dex
-      bonus: '10'
-      block_dc: '18'
-      dc_adjustment: '0'
-      damage_modifier: '2'
-      offset: '0'
-    batch: 2026-11-28-cross-system
-  block_rules: >-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training.
-    Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and
-    attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  conversion_notes:
-  - >-
-    Adapted to current Varis rules. Source-system bonuses and action economies are not interchangeable; original
-    statistics remain in the source panel.
-  - >-
-    Daily uses recover after 24 hours; a short rest is one day and a long rest is one week. Recharge rolls
-    1d6 at the start of its turn while expended.
-  - >-
-    CR is a provisional encounter estimate. Powers with completed timings, limits or escape methods are conversions,
-    not missing published text.
-  - >-
-    eight-attribute Defense becomes fixed AC, Health becomes HP, and natural Armor Rating becomes explicit
-    physical reduction. Worn armor uses current equipment instead; its Armor Rating is not added again. eight-attribute
-    Mana, focus bonuses, stunt points and extra-attack chains do not carry over. Penetrating damage does not
-    automatically bypass Block.
-  - >-
-    The source's inconsistent 'Mystic Sight' sidebar refers here to Mystic Gaze. Riddle rewards apply only
-    to participating listeners and are not repeatedly stackable.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  replacement_sources:
-  - name: Current monster template
-    description: docs/monsters.md
-  - name: Block, equipment, conditions and rests
-    description: >-
-      data/draft-reference/combat.yaml; data/draft-reference/armor-and-shields.yaml; data/weapons.yaml; data/conditions.yaml;
-      data/draft-reference/progression.yaml
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +9, DEX +7, CON +5, INT +2, WIS +5, CHA +2
-  source_ability_scores:
-    method: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
-    ratings:
-      Communication: '2'
-      Constitution: '5'
-      Cunning: '1'
-      Dexterity: '7'
-      Magic: '2'
-      Perception: '5'
-      Strength: '9'
-      Willpower: '3'
-    note: >-
-      Score = 10 + 2 × eight-attribute rating: STR=Strength, DEX=Dexterity, CON=Constitution, INT=Cunning,
-      WIS=max(Perception, Willpower), CHA=Communication. For this caster, INT also includes max(existing rating,
-      Magic).
   casting_ability: INT
   spell_attack: '+5'
   spell_save_dc: '13'
-  encounter_theme: Deserts & canyons
+  encounter_theme: Deserts
   source_naming:
     original_name: Gypsosphinx
     previous_names:
     - Gypsosphinx
     note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Stormcrowned Sky Titan
+  group: Epic sky titans
+  reference: Elven resource batch / 2026-12-03 / Stormcrowned Sky Titan
+  encounter_theme: Mountains & highlands
+  description: An immense crested bird whose passage breaks storm fronts. Its wind and voice can devastate a battlefield;
+    this exceptional encounter exceeds ordinary level-12 play.
+  meta: Gargantuan monstrosity, neutral
+  size: Gargantuan
+  type: monstrosity
+  alignment: neutral
+  cr: '30'
+  ac: '22'
+  hp: 700 (40d20 + 280)
+  speed: 30 ft., fly 90 ft.
+  block: 10 / +10 check
+  abilities:
+    str: '22'
+    dex: '30'
+    con: '24'
+    int: '16'
+    wis: '20'
+    cha: '26'
+  proficiency_bonus: '+9'
+  senses: sight to 1 mile in clear conditions, passive Perception 15
+  languages: —
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Legendary action budget
+    description: 3 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
+      end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
+  - name: Legendary Resistance (3/day)
+    description: When it fails a saving throw, it may choose to succeed instead; each choice consumes one daily
+      use.
+  - name: Titanic anatomy
+    description: Occupies a 40-ft. square. Claws and beak use Dexterity; wings use Strength, as reflected in their
+      printed totals. Its natural attacks are magical. It has advantage on saves against spells and magical abilities.
+  - name: Eagle Eye
+    description: In clear conditions it can resolve creature-sized detail within 1 mile. Dim light does not impose
+      disadvantage on its sight-based Perception; darkness and solid barriers still prevent sight.
+  actions:
+  - name: Multiattack
+    description: Use Torrential Winds once, then make one Beak, two Wing and two Claw attacks. Resolve each attack
+      and Block separately.
+  - name: Claw
+    description: 'Melee attack: +19 to hit, reach 10 ft., one target; Block DC 27. Unblocked strike: 4d12 + 10 slashing
+      damage. A Large or smaller target is Grappled (escape action: DC 20 Athletics or Acrobatics). Each of its
+      two claws holds at most one creature and cannot attack another while holding. Grapple ends if it releases
+      the target (free on its turn), is Incapacitated, or the target leaves its reach.'
+  - name: Beak
+    description: 'Melee attack: +19 to hit, reach 10 ft., one target; Block DC 27. Unblocked strike: 4d12 + 10 piercing
+      damage.'
+  - name: Wing
+    description: 'Melee attack: +15 to hit, reach 20 ft., one target; Block DC 23. Unblocked strike: 2d12 + 6 bludgeoning
+      damage.'
+  - name: Torrential Winds
+    description: 'Each other creature in a 50-ft. cone makes a DC 20 Strength save. Failure: 2d12 bludgeoning damage
+      and Prone. Success: half damage and no Prone. Cannot be Blocked. A Prone creature can spend a bonus action
+      to stand and end Prone.'
+  - name: Sky-Rending Cry (1/day)
+    description: 'Each other creature within 100 ft. makes a DC 20 Dexterity save. Failure: 10d12 sonic damage and
+      Prone. Success: half damage and no Prone. Cannot be Blocked. A Prone creature can spend a bonus action to
+      stand and end Prone.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +19, Con +16, Wis +14
+  damage_resistances: bludgeoning, piercing
+  condition_immunities: Charmed, Afraid, Terrified, Exhausted
+  legendary_actions:
+  - name: Wing (1 action)
+    description: Make one Wing attack.
+  - name: Typhoon (2 actions)
+    description: Each other creature within 60 ft. makes a DC 20 Dexterity save, taking 6d12 lightning damage on
+      failure or half on success. Cannot be Blocked.
+- name: Thornback Land Titan
+  group: Living land titans
+  reference: Elven resource batch / 2026-12-03 / Thornback Land Titan
+  encounter_theme: Forests
+  description: A forest-crowned quadruped can be mistaken for a wooded hill. Some willingly bear enormous riders,
+    but this profile supplies no rider, automatic bond or summon.
+  meta: Gargantuan monstrosity, unaligned
+  size: Gargantuan
+  type: monstrosity
+  alignment: unaligned
+  cr: '13'
+  ac: '18'
+  hp: 247 (15d20 + 90)
+  speed: 80 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '25'
+    dex: '9'
+    con: '22'
+    int: '5'
+    wis: '16'
+    cha: '11'
+  proficiency_bonus: '+5'
+  senses: darkvision 120 ft., truesight 30 ft., passive Perception 18
+  languages: understands Giant; communicates simple ideas with plants
+  traits:
+  - name: Living hill
+    description: Occupies a 30-ft. square. Ignores nonmagical difficult terrain and can pass through nonmagical
+      plants without slowing or damage from their thorns. It can communicate simple ideas and emotions with plants,
+      without commanding them.
+  - name: Regeneration
+    description: At the start of its turn regain 10 HP, up to maximum, unless its next regeneration check is suppressed
+      or it is currently Burning. Whenever it takes magical fire damage, suppress its next start-of-turn regeneration
+      check; clear that suppression only after that check has been skipped. This includes magical fire taken during
+      its own turn. At 0 HP it falls Prone and is Incapacitated; regeneration at its next turn ends that Incapacitated
+      state. If it starts a turn at 0 HP and regeneration is suppressed by magical fire or Burning, it dies. Restoring
+      HP does not automatically stand it up.
+  - name: Temporal Lapse
+    description: When first subjected to Charmed, Deafened, Paralyzed or Stunned, delay that one application until
+      the end of its next turn. Its original duration continues running, and any allowed end-turn recovery save
+      is resolved before activation while it can still make saves. If the effect has already ended, it never activates.
+      Only one application can be delayed at a time; each application can be delayed once, and continuing sources
+      or repeated applications never restart its delay. Once active, Paralyzed prevents all saves under current
+      rules; expiry or an eligible external cure still ends it.
+  - name: Trampling Charge
+    description: After moving at least 20 ft. straight toward a target and landing an unblocked Gore against it
+      on the same turn, the target makes a DC 20 Strength save or falls Prone. It may then spend its bonus action
+      for one Stomp against that Prone target. A Prone creature can spend a bonus action to stand and end Prone.
+  actions:
+  - name: Multiattack
+    description: Make two Gore attacks. Resolve each attack and Block separately.
+  - name: Gore
+    description: 'Melee attack: +12 to hit, reach 15 ft., one target; Block DC 20. Unblocked strike: 4d8 + 7 piercing
+      damage.'
+  - name: Stomp
+    description: 'Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 4d10 + 7 bludgeoning
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +4, Con +11, Int +2, Wis +8
+  skills: Athletics +12, Perception +8, Intimidation +5
+  damage_immunities: poison
+  condition_immunities: Blinded, Exhausted, Afraid, Terrified, Poisoned
+  bonus_actions:
+  - name: Trampling Stomp
+    description: Make the one Stomp permitted by Trampling Charge; this consumes its bonus action.
+- name: Horror Hare
+  group: Leaping pack horrors
+  reference: Elven resource batch / 2026-12-03 / Horror Hare
+  encounter_theme: [Forests, Grasslands & savannas]
+  description: A long-limbed carnivorous hare hunts in shrieking packs, bounding through brush to topple prey.
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '3'
+  ac: '14'
+  hp: '45'
+  speed: 60 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '14'
+    dex: '18'
+    con: '13'
+    int: '4'
+    wis: '13'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 120 ft., passive Perception 13
+  languages: —
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Keen Hearing and Smell
+    description: Has advantage on Perception checks relying on hearing or smell.
+  - name: Pack Tactics
+    description: Has advantage on an attack against a target while another non-Incapacitated hare ally is within
+      5 ft. of that target.
+  - name: Longjump
+    description: Can cover up to its remaining movement in a straight leap without a running start; jumping spends
+      movement and does not grant extra distance or flight. After leaping at least 20 ft. straight toward a creature
+      and landing an unblocked Claw against it that turn, the target makes a DC 12 Strength save or falls Prone.
+      A Prone creature can spend a bonus action to stand and end Prone.
+  actions:
+  - name: Multiattack
+    description: Make two Claw attacks. It may then use its one bonus action for Bite only if an eligible Prone
+      target is in reach. Resolve each attack and Block separately.
+  - name: Claw
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 slashing
+      damage.'
+  - name: Shrill Screech (recharge 5–6)
+    description: 'Each other creature in a 30-ft. cone makes a DC 13 Constitution save. Failure: 5d4 sonic damage,
+      Disoriented and Deafened for up to 1 minute. Success: half damage and no conditions. An affected creature
+      repeats the Constitution save at the end of each turn, ending both conditions on success; it can also spend
+      an action on a DC 13 Wisdom (Perception) check to end both early (this orientation check does not require
+      hearing). Uses the current Disoriented condition: attack/Block disadvantage and cannot target beyond 15 ft.
+      Cannot be Blocked.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  saving_throws: Dex +6
+  skills: Acrobatics +6, Perception +3, Stealth +6
+  bonus_actions:
+  - name: Dash
+    description: Take Dash, spending its bonus action.
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 piercing
+      damage. Can target only a Prone creature; this is a bonus-action attack.'
+  - name: Thump
+    description: Each other creature standing on the same connected ground surface within 30 ft. makes a DC 12 Dexterity
+      save or falls Prone. Cannot be Blocked. A Prone creature can spend a bonus action to stand and end Prone.
+      Shares its single bonus action with Dash and Bite.
+- name: Emberhoof Warsteed
+  group: Fire beasts
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=6 / Hellsteed
+  encounter_theme:
+  - Settlements & roads
+  - Fiends & cults
+  description: |-
+    A trained but dangerous warhorse stamps burning hoofprints into the ring and surges toward the noise of a crowd.
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  ac: '12'
+  hp: '32'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '17'
+    dex: '14'
+    con: '15'
+    int: '4'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: None
+  traits:
+  - name: Trampling Charge
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Hooves strike against it on the same turn, the target makes a DC 13 Strength save; on failure it falls Prone.
+  actions:
+  - name: Multiattack
+    description: As an action, make two Hooves attacks.
+  - name: Hooves
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d6 + 3) bludgeoning damage plus 7 (2d6) fire damage.
+  - name: Dreadful Neigh
+    description: |-
+      As an action, chosen creatures within 30 ft. that can hear it make a DC 12 Charisma save. On failure a creature is Afraid of the warsteed until the end of its next turn. This save-only effect cannot be Blocked.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Hellsteed
+    method: Reusable species or role title; original identity retained in evidence.
+  damage_resistances: Fire
+  condition_immunities: Shaken, Afraid, Terrified
+- name: Cinderhide Lion
+  group: Fire beasts
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=6 / Inferno Lion
+  encounter_theme:
+  - Settlements & roads
+  - Fiends & cults
+  description: |-
+    Smoke tangles in the mane of this gaunt hunting cat. Its heated claws and teeth make it a feared arena predator.
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '2'
+  ac: '13'
+  hp: '56'
+  speed: 50 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '18'
+    dex: '15'
+    con: '16'
+    int: '8'
+    wis: '11'
+    cha: '12'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: None
+  traits:
+  - name: Keen Smell
+    description: It has advantage on Wisdom (Perception) checks using smell.
+  - name: Pack Hunter
+    description: |-
+      It has advantage on an attack against a creature if a non-incapacitated ally is within 5 ft. of that target.
+  - name: Pounce
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Claw strike against it on the same turn, the target makes a DC 12 Strength save; on failure it falls Prone.
+  - name: Running Leap
+    description: |-
+      After moving at least 10 ft., it can long-jump up to 25 ft. This movement spends its available movement normally.
+  - name: Smoke Mane
+    description: It has advantage on Dexterity (Stealth) checks in dim light or darkness.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) piercing damage plus 7 (2d6) fire damage.
+  - name: Claw
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) slashing damage plus 7 (2d6) fire damage.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Inferno Lion
+    method: Reusable species or role title; original identity retained in evidence.
+  skills: Perception +3, Stealth +5
+  damage_resistances: Fire
+  condition_immunities: Shaken, Afraid, Terrified
+- name: Alligator-Jawed Frog
+  group: Amphibious predators
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Croagator
+  encounter_theme: [Swamps & marshes, Waters & shores]
+  meta: Large monstrosity, chaotic evil
+  size: Large
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '6'
+  ac: '15'
+  hp: '136'
+  speed: 30 ft., swim 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '20'
+    dex: '12'
+    con: '18'
+    int: '3'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  source_naming:
+    original_name: Croagator
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A long-tailed marsh predator with a frog’s powerful legs and a broad, toothed jaw.
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Standing Leap
+    description: |-
+      Can jump up to 20 ft. horizontally or 10 ft. vertically, with or without a running start; jumping spends that distance from its remaining movement.
+  - name: Swamp Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks to hide in swampy terrain.
+  - name: Jaw Hold
+    description: |-
+      Can hold one Medium or smaller creature in its jaws. That target can use an action for a DC 16 Strength or Dexterity check to escape. Grappled and Snared from this hold end together when the hold ends, including release without an action, the frog becoming Incapacitated or separation beyond 5 ft.
+  - name: Swallowed Prey
+    description: |-
+      Stomach capacity is one Medium or smaller creature. A swallowed creature is Blinded and Snared, has total cover from attacks and effects outside the frog, and cannot target anything outside except the frog itself. It can attack the stomach using the frog’s AC and ordinary attack/Block rules. At the start of the frog’s turn it takes 10 (3d6) acid damage automatically, without Block. If it deals at least 20 damage to the frog in one turn, the frog makes a DC 15 Constitution save at that turn’s end; on failure it regurgitates the captive Prone in a space within 10 ft. Teleporting out also escapes. When the frog dies, its swallowing effects end and the captive can exit Prone by spending 15 ft. of movement.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Tail attack.
+  - name: Bite
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 18 (3d8 + 5) piercing damage. A Medium or smaller creature is Grappled and Snared, without an initial save, until the jaw hold ends. While holding it, the frog cannot bite another target.
+  - name: Tail
+    description: |-
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 15 (2d8 + 5) bludgeoning damage.
+  - name: Regurgitate
+    description: |-
+      As an action, expels its current swallowed creature or remains into an unoccupied space within 10 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects. It restores no HP and does not change whether the expelled creature is alive, dead or dying.
+
+  bonus_actions:
+  - name: Swallow
+    description: |-
+      If its stomach is empty, makes one Bite attack against a Medium or smaller creature held in its jaws within 5 ft. An unblocked strike deals the Bite damage and swallows the target instead of applying another jaw hold. The outside grapple ends. A blocked strike does not swallow or end the existing hold.
+- name: Tentacled Crab
+  group: Aquatic hybrids
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Octocrab
+  encounter_theme:
+  - Waters & shores
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '3'
+  ac: '17'
+  hp: '60'
+  speed: 30 ft., swim 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '15'
+    int: '4'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  damage_resistances: Bludgeoning from nonmagical attacks
+  source_naming:
+    original_name: Octocrab
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A heavy-shelled coastal hunter that holds prey with crushing pincers and a mass of suction-lined tentacles.
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks to hide.
+  - name: Sticky Grip
+    description: |-
+      Advantage on Strength (Athletics) checks to maintain a grapple. A creature held by its tentacles has disadvantage on checks to escape that tentacle hold; this penalty does not apply to a pincer hold.
+  - name: Three Holds
+    description: |-
+      Each of its two pincers can hold one Large or smaller creature; its tentacles can hold one further Large or smaller creature in total. An occupied appendage can attack its captive but cannot attack a different target until released. Escape costs an action: DC 14 Strength or Dexterity check. A hold ends on release without an action, the crab becoming Incapacitated or separation beyond that appendage’s reach.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Pincer attacks and one Tentacle attack, subject to occupied appendages.
+  - name: Pincer
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) bludgeoning damage. A Large or smaller creature makes a DC 14 Dexterity save or is Grappled by that pincer.
+  - name: Tentacle
+    description: |-
+      Melee attack: +6 to hit, reach 15 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) bludgeoning damage. A Large or smaller creature makes a DC 14 Dexterity save or is Grappled by the tentacles.
+  - name: Ink Cloud (Recharge 5–6)
+    description: |-
+      While underwater, releases a stationary 20-ft.-radius sphere of ink centered on its current position. It lasts 1 minute or until a strong current disperses it. Sight through, into or out of the ink is blocked; nonvisual senses work normally. After releasing it, the crab may take Dash as its bonus action on that same turn. Roll recharge at the start of its turn.
+- name: Terrorhowl Ravager
+  group: Savage predators
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ravager
+  encounter_theme: [Forests, Grasslands & savannas, Horror & hauntings]
+  meta: Large monstrosity, chaotic evil
+  size: Large
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '3'
+  ac: '15'
+  hp: '52'
+  speed: 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '15'
+    int: '8'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Intimidation +2
+  damage_resistances: Piercing and slashing from nonmagical attacks
+  source_naming:
+    original_name: Ravager
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A hulking, clawed hunter whose howl scatters prey and whose wounds drive it into a brief frenzy.
+  traits:
+  - name: Frenzied Rage (1/24 hours)
+    description: |-
+      When damage reduces it to 20 HP or fewer, it automatically gains advantage on all attack rolls and resistance to all damage until the end of its next turn. This spends no action or reaction and restores no HP. Its resistances do not stack with each other. It regains this trigger 24 hours after use.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and two Claws attacks.
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 9 (1d10 + 4) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) slashing damage.
+  - name: Howl of Terror (Recharge 5–6)
+    description: |-
+      Each creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the ravager for 1 minute. Repeat the save at the end of each affected turn, with disadvantage if the ravager is in the target’s line of sight; success ends this howl’s effect. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of the ravager’s turn. No Block.
+  bonus_actions:
+  - name: Savage Assault
+    description: |-
+      After landing an unblocked melee strike on its turn, it can spend its bonus action to make one Bite attack. This uses the ordinary one bonus action; it grants no additional bonus action and cannot recursively grant another Bite.
+- name: Sand Swimmer
+  group: Desert predators
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Sand Swimmer
+  encounter_theme: Deserts
+  meta: Small monstrosity, unaligned
+  size: Small
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  ac: '11'
+  hp: '19'
+  speed: 30 ft., burrow 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '8'
+    dex: '14'
+    con: '10'
+    int: '6'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: tremorsense 60 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +2
+  description: |-
+    A small, broad-eyed desert hunter that swims through loose sand and erupts beneath wounded prey.
+  traits:
+  - name: Blood Frenzy
+    description: |-
+      Advantage on melee attack rolls against a creature below its maximum HP.
+  - name: Peripheral Vision
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on sight.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d4 + 2 piercing damage.
+- name: Swamp Octopus
+  group: Swamp predators
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Swamptopus
+  encounter_theme: [Swamps & marshes, Waters & shores]
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  ac: '14'
+  hp: '75'
+  speed: 20 ft., swim 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '15'
+    dex: '15'
+    con: '11'
+    int: '3'
+    wis: '10'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 12
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +2, Stealth +4
+  damage_resistances: Bludgeoning, fire
+  source_naming:
+    original_name: Swamptopus
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A mud-colored, single-eyed marsh hunter that anchors prey with barbed tentacles.
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks while underwater or in thick mud. A creature examining the motionless, concealed octopus’s position can notice its presence with a DC 18 Wisdom (Perception) check; this does not let it see through opaque obstacles.
+  - name: Tentacle Holds
+    description: |-
+      Can hold up to three Medium or smaller creatures, one per attacking tentacle. An occupied tentacle can attack its captive but cannot attack another target. Once on each of its turns a captive may use an action for a DC 14 Strength check to escape. Each hold ends on release without an action, the octopus becoming Incapacitated or separation beyond 10 ft.
+  - name: Blood Drain
+    description: |-
+      At the end of a creature’s turn, if it is still Grappled by these tentacles, it takes 12 (3d6 + 2) piercing damage automatically. Each captive takes this damage at most once per round, regardless of how many tentacles hold it. No Block.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes three Tentacles attacks, subject to occupied tentacles.
+  - name: Tentacles
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 10 (2d6 + 4) bludgeoning damage. A Medium or smaller creature is Grappled, without an initial save, while the tentacle holds it.
+- name: Hawk-Winged Tiger
+  group: Winged hybrids
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Tigerhawk
+  encounter_theme: [Jungles, Mountains & highlands]
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '6'
+  ac: '15'
+  hp: '102'
+  speed: 50 ft., fly 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '16'
+    int: '8'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 17
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +6, Stealth +7
+  source_naming:
+    original_name: Tigerhawk
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A striped, beaked cat with broad wings and talons built to seize prey from above.
+  traits:
+  - name: Keen Sight and Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on sight or smell.
+  - name: Flyby
+    description: |-
+      Its flight does not provoke opportunity attacks when it leaves a creature’s reach.
+  - name: Pounce
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Claw strike against it on the same turn, the target makes a DC 15 Strength save or falls Prone. If that target is Prone, the tiger can make one Beak attack against it as its bonus action.
+  - name: Diving Grab
+    description: |-
+      If both Claw strikes of one Multiattack land unblocked on the same Medium or smaller creature while the tiger is flying, that creature makes a DC 16 Dexterity save or is Grappled. It can hold only one creature this way; occupied claws cannot attack a different target. A captive can use an action for a DC 16 Strength or Dexterity check to escape and has disadvantage on attacks against this tiger. The hold ends on release without an action, the tiger becoming Incapacitated or separation beyond 5 ft. Beginning on its next turn, the tiger can carry its captive during flight within its ordinary carrying capacity. Whenever it takes damage while carrying the captive, it makes a DC 15 Constitution save, immediately dropping the captive on failure; a released airborne creature falls normally.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Beak and two Claw attacks, subject to occupied claws.
+  - name: Beak
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 12 (2d6 + 5) piercing damage.
+  - name: Claw
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 10 (2d4 + 5) slashing damage.
+- name: Ice-Burrowing Worm
+  group: Arctic burrowers
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Vyrmix
+  encounter_theme: [Tundra & taiga, Elemental forces]
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '4'
+  ac: '15'
+  hp: '68'
+  speed: 30 ft., burrow 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '18'
+    dex: '16'
+    con: '16'
+    int: '2'
+    wis: '10'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: tremorsense 60 ft., darkvision 60 ft., passive Perception 12
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +2
+  saving_throws: CON +5
+  damage_resistances: Cold
+  source_naming:
+    original_name: Vyrmix
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A frost-sheathed tunneler that drives through packed snow and solid ice, spitting freezing saliva at prey.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Burrower
+    description: |-
+      Can burrow through snow, solid ice and loose earth, leaving a tunnel 10 ft. in diameter.
+  - name: Cold Aura
+    description: |-
+      Each other creature that starts its turn within 10 ft. makes a DC 13 Constitution save, taking 5 (1d10) cold damage on failure and none on success. Allies are not exempt. No Block.
+  - name: Ice Encasement
+    description: |-
+      Near Frost Spit encases a target in ice, making it Snared and unable to breathe for 1 minute or until the ice breaks. The coating has AC 10 and 36 HP, no Block, and can be attacked from inside or outside. It provides no additional cover or resistance. One coating per creature; reapplication refreshes duration without restoring damaged ice HP. A creature that needs to breathe has grace equal to twice its Constitution score in rounds, counted across uninterrupted encasement. After that grace it makes a DC 10 Constitution save at each turn’s end, increasing DC by 1 for each previous check; failure reduces it to 0 HP and begins dying. It cannot regain HP until it can breathe again. Breathing resumes when the ice breaks or melts. Creatures that need no breath ignore this suffocation procedure.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Tail attack.
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 15 (2d8 + 4) piercing plus 5 (1d10) cold damage.
+  - name: Tail
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 12 (2d6 + 4) bludgeoning plus 5 (1d10) cold damage. The target makes a DC 13 Strength save or falls Prone.
+  - name: Frost Spit (Recharge 5–6)
+    description: |-
+      Choose one creature within 60 ft. and measure distance from the worm. Within 10 ft., the target must be Medium or smaller: it makes a DC 13 Dexterity save, becoming encased by Ice Encasement on failure. Beyond 10 ft., any size target makes a DC 13 Dexterity save, taking 25 (6d6) bludgeoning damage and falling Prone on failure. Either success has no effect. This is a save-only attack; no Block. Roll recharge at the start of the worm’s turn.
+- name: Wolf-Rabbit Pouncer
+  group: Predatory hybrids
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Wabbit
+  encounter_theme: [Forests, Grasslands & savannas, Horror & hauntings]
+  meta: Medium monstrosity, chaotic evil
+  size: Medium
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '2'
+  ac: '14'
+  hp: '37'
+  speed: 40 ft., burrow 10 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '16'
+    int: '6'
+    wis: '14'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 14
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +4, Stealth +6
+  source_naming:
+    original_name: Wabbit
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A long-eared, fanged burrower that strikes with a wolf’s jaws and a rabbit’s sudden acceleration.
+  traits:
+  - name: Keen Hearing and Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on hearing or smell.
+  - name: Pounce
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Claws strike against it on the same turn, the target makes a DC 13 Strength save or falls Prone. If that target is Prone, the pouncer can make one Bite attack against it as its bonus action.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Claws attack.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) slashing damage.
+  - name: Terrifying Howl (Recharge 5–6)
+    description: |-
+      Each creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the pouncer for 1 minute. Repeat the save at the end of each affected turn, ending this howl’s effect on success. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of its turn. No Block.
+  bonus_actions:
+  - name: Nimble Escape
+    description: |-
+      Takes Disengage or Hide, spending its one bonus action. It cannot also take the Pounce bonus Bite on the same turn.
+- name: Killer Frog
+  group: Amphibious predators
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=27 / Killer Frog
+  encounter_theme: [Swamps & marshes, Waters & shores]
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '4'
+  ac: '15'
+  hp: '85'
+  speed: 30 ft., swim 50 ft., jump 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '18'
+    int: '3'
+    wis: '12'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., tremorsense 20 ft., passive Perception 14
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +4, Stealth +6
+  damage_resistances: poison
+  description: |-
+    A huge-mouthed swamp frog that waits among rotting reeds before lashing prey with its sticky tongue.
+  condition_immunities: Poisoned
+  traits:
+  - name: Amphibious
+    description: |-
+      Breathes air and water.
+  - name: Horrid Stillness
+    description: |-
+      While motionless in water or swamp terrain, resembles a mound of rot, reeds and algae. A creature must succeed on a DC 15 Wisdom (Perception) check to notice it before it attacks.
+  - name: Long Jump
+    description: |-
+      Its printed jump 40 ft. is a maximum horizontal jump, without a running start. Jumping spends that distance from its remaining movement and grants no separate movement pool.
+  - name: Poisonous Skin
+    description: |-
+      A creature that touches the frog from outside, or lands a melee hit against it while within 5 ft., makes a DC 15 Constitution save. On failure it takes 10 (3d6) poison damage and is Poisoned until the end of its next turn; success has no effect. This contact trigger still occurs if the frog Blocks that melee strike. In addition, a creature that starts its turn Grappled by Sticky Tongue automatically fails this save and suffers its effects. Apply the skin effect at most once per creature per turn; swallowed creatures are not held by Sticky Tongue. This is automatic/save-only damage; no Block.
+  - name: Sticky Tongue
+    description: |-
+      An unblocked Tongue Lash Grapples and Snares its target, pulling it up to 15 ft. toward the frog once as part of that strike. It can hold one creature with its tongue, with no outside target-size cap; it cannot lash a different target while the tongue is occupied. Escape costs an action: DC 15 Strength or Dexterity check. Both conditions end together when the hold ends, including release without an action, the frog becoming Incapacitated or separation beyond 30 ft.
+  - name: Swallowed Prey
+    description: |-
+      Stomach capacity is one Large or smaller creature. A swallowed creature is Blinded and Snared, has total cover from attacks outside the frog, and cannot target anything outside except the frog itself. It may attack the stomach using the frog’s AC and ordinary attack/Block rules. At the start of the frog’s turn it takes 21 (6d6) acid damage automatically, without Block. If it deals at least 30 damage to the frog in one turn, the frog makes a DC 15 Constitution save at that turn’s end; on failure it regurgitates the captive Prone in a space within 10 ft. Teleporting out also escapes. On the frog’s death, its swallowing effects end and the captive can exit Prone by spending 5 ft. of movement.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Tongue Lash attack, subject to the occupied tongue.
+  - name: Bite
+    description: |-
+      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 19 (2d10 + 5) piercing damage.
+  - name: Tongue Lash
+    description: |-
+      Melee attack: +7 to hit, reach 30 ft., one target; Block DC 15. Unblocked strike: 14 (2d8 + 5) bludgeoning damage. The target is held and pulled by Sticky Tongue, without an initial save.
+  - name: Swallow (Recharge 5–6)
+    description: |-
+      If its stomach is empty, makes one Bite attack against a Large or smaller creature held by Sticky Tongue within the Bite’s 10-ft. reach. An unblocked strike deals Bite damage and swallows the target; the outside tongue hold ends and the tongue becomes free. A blocked strike does not swallow or end that hold. This is a separate action, not part of Multiattack. Roll recharge at the start of the frog’s turn.
+  - name: Regurgitate
+    description: |-
+      As an action, expels its current swallowed creature or remains into an unoccupied space within 10 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects. It restores no HP and does not change whether the expelled creature is alive, dead or dying.
+
+  reactions:
+  - name: Convulsive Clamp
+    description: |-
+      When a creature attempts to escape its Sticky Tongue hold, the frog can spend its reaction to deal 10 (3d6) bludgeoning damage to that creature after the attempt resolves, whether it succeeds or fails. This is automatic damage; no Block. This reaction does not trigger on escape from inside the stomach.
+- name: Boulder Ambusher
+  group: Stone mimics
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=28 / Krag-Jaw
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Huge monstrosity, unaligned
+  size: Huge
+  type: monstrosity
+  alignment: unaligned
+  cr: '6'
+  ac: '17'
+  hp: '136'
+  speed: 20 ft., burrow 30 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '22'
+    dex: '12'
+    con: '18'
+    int: '3'
+    wis: '14'
+    cha: '5'
+  proficiency_bonus: '+4'
+  senses: darkvision 60 ft., tremorsense 30 ft., passive Perception 16
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +6, Stealth +5
+  damage_resistances: bludgeoning from nonmagical attacks
+  source_naming:
+    original_name: Krag-Jaw
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A broad-mouthed burrower that conceals itself as a broken boulder before engulfing passing creatures.
+  condition_immunities: Prone, Shaken, Afraid, Terrified
+  traits:
+  - name: Stone Camouflage
+    description: |-
+      While motionless, resembles a jagged boulder or rock formation. A creature must succeed on a DC 16 Wisdom (Perception) check to detect it before it attacks.
+  - name: Jaw of the Earth
+    description: |-
+      Can swallow one Large or smaller creature. Inside, the captive is Blinded and Snared, has total cover from attacks outside the ambusher, and cannot target anything outside except the ambusher itself. It may attack the stomach using the ambusher’s AC and ordinary attack/Block rules. At the start of the ambusher’s turn it takes 18 (4d8) acid damage automatically, without Block. If it deals at least 30 damage to the ambusher in one turn, the ambusher makes a DC 17 Constitution save at that turn’s end; on failure it regurgitates the captive Prone within 10 ft. Teleporting out also escapes. On the ambusher’s death its swallowing effects end, and the captive can exit Prone by spending 5 ft. of movement.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite attack. If it lands unblocked on a Large or smaller creature within 10 ft. on this turn, it may then use Swallow against that same creature as part of this action, if its stomach is empty.
+  - name: Bite
+    description: |-
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 21 (3d10 + 6) piercing damage.
+  - name: Swallow
+    description: |-
+      If its stomach is empty, one Large or smaller creature within 10 ft. makes a DC 17 Strength save. On failure it is swallowed; success has no effect. Used as its own action, this needs no earlier Bite or grapple. Used during Multiattack, it requires that action’s qualifying unblocked Bite. This save-only effect cannot be Blocked.
+  - name: Tongue Slam (Recharge 5–6)
+    description: |-
+      Choose a point on the ground up to 15 ft. in front of it. Each creature within a separate 15-ft. radius of that point makes a DC 18 Dexterity save, taking 18 (4d8) force damage and falling Prone on failure; success has no effect. No ally or self exemption is granted if they are in the area. No Block. Roll recharge at the start of its turn.
+  - name: Regurgitate
+    description: |-
+      As an action, expels its current swallowed creature or remains into an unoccupied space within 10 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects. It restores no HP and does not change whether the expelled creature is alive, dead or dying.
+
+- name: Thornback Canopy Ape
+  group: Jungle horrors
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=39 / Thornback
+  encounter_theme: [Jungles, Horror & hauntings]
+  meta: Medium monstrosity, chaotic evil
+  size: Medium
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '3'
+  ac: '14'
+  hp: '68'
+  speed: 30 ft., climb 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '15'
+    con: '18'
+    int: '6'
+    wis: '13'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Athletics +5, Perception +3, Stealth +6
+  saving_throws: Dex +4, Con +6
+  damage_resistances: poison
+  source_naming:
+    original_name: Thornback
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A lean forest climber with hooked claws and a ridge of barbed thorns along its back.
+  traits:
+  - name: Forest Stalker
+    description: |-
+      Advantage on Dexterity (Stealth) checks in jungle terrain.
+  - name: Thorned Back
+    description: |-
+      A creature that lands a melee hit against the ape while within 5 ft. takes 5 (1d10) piercing damage, unless it used a reach weapon. This contact retaliation still occurs if the ape Blocks the triggering strike. The retaliation is automatic damage and cannot be Blocked.
+  - name: Predatory Climber
+    description: |-
+      Moves along vertical surfaces and tree limbs using its climb speed without an ability check.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Claws and one Bite attack.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 9 (1d10 + 3) slashing damage.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 11 (2d6 + 3) piercing damage.
+  - name: Piercing Screech (Recharge 5–6)
+    description: |-
+      Each chosen creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the ape for 1 minute; repeat the save at the end of each affected turn, ending this screech’s effect on success. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of the ape’s turn. No Block.
+  bonus_actions:
+  - name: Branch Leap
+    description: |-
+      Jumps up to 20 ft. to a visible, unoccupied space on a surface it can cling to, spending that distance from its remaining movement. This jump does not provoke opportunity attacks. It cannot leap to a destination without that landing surface.
+- name: Tendril Whip Ambusher
+  group: Forest ambushers
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=41 / Whipsnare
+  encounter_theme: Forests
+  meta: Medium monstrosity, unaligned
+  size: Medium
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  ac: '13'
+  hp: '45'
+  speed: 30 ft., climb 20 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '14'
+    dex: '15'
+    con: '16'
+    int: '3'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +4
+  source_naming:
+    original_name: Whipsnare
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A low, spine-backed forest hunter that catches passing creatures with thick, barbed tendrils.
+  traits:
+  - name: Ambush Predator
+    description: |-
+      On its first attack roll of a combat, it has advantage if the target cannot see it. Becoming hidden again does not renew this benefit.
+  - name: Flexible Anatomy
+    description: |-
+      Its tendrils reach 10 ft.; Bite retains its separately printed 5-ft. reach.
+  - name: Tendril Holds
+    description: |-
+      Can hold at most two creatures, one per tendril, with no target-size cap. An occupied tendril can attack its captive but cannot attack a different target until released. A target held by Tendril Whip is Grappled and cannot move. Escape costs an action: DC 12 Strength or Dexterity check. The movement restriction ends with that grapple, including release without an action, the ambusher becoming Incapacitated or separation beyond 10 ft.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Tendril Whip attacks, or one Tendril Whip and one Bite, subject to occupied tendrils.
+  - name: Tendril Whip
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 6 (1d6 + 2) piercing damage. The target makes a DC 12 Strength save or is held by a tendril.
+  - name: Bite
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (1d8 + 2) piercing damage.
+  - name: Reel
+    description: |-
+      As its action, pulls one creature held by Tendril Whip up to 10 ft. toward it, stopping at an obstacle or the nearest unoccupied space. If that target is then within 5 ft., makes one normal Bite attack against that same target. The pull has no save or Block; the Bite is blockable. Reel is separate from Multiattack and grants no bonus action.
+- name: Winged Dragon Hound
+  group: Draconic hounds
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=42 / Wyrmhound
+  encounter_theme: [Forests, Mountains & highlands, Magic & artifice]
+  meta: Medium monstrosity, neutral good
+  size: Medium
+  type: monstrosity
+  alignment: neutral good
+  cr: '2'
+  ac: '14'
+  hp: '52'
+  speed: 40 ft., climb 20 ft., fly 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '15'
+    dex: '16'
+    con: '14'
+    int: '6'
+    wis: '13'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Draconic (understands but can’t speak)
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor or hide grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Acrobatics +5, Perception +3, Stealth +5
+  saving_throws: Dex +5
+  damage_resistances: fire
+  source_naming:
+    original_name: Wyrmhound
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A scaled, winged hound that tracks by scent and turns fiercely on creatures threatening its companions.
+  traits:
+  - name: Aerial Agility
+    description: |-
+      Opportunity attacks against it have disadvantage while it is flying.
+  - name: Draconic Scent
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Forest Glide
+    description: |-
+      While flying in forested or overgrown terrain, moves through nonmagical plants and tree branches without treating them as difficult terrain; that flight does not provoke opportunity attacks.
+  - name: Guardian Bond
+    description: |-
+      On its first attack roll of any turn, it has advantage if it can see a friendly creature within 10 ft. and the attack’s target has damaged that friend since the hound’s last turn. This does not grant an additional attack, reaction, permanent bond or controller.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Claws attack.
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 10 (2d6 + 3) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (2d4 + 3) slashing damage.
+  - name: Wing Buffet (Recharge 5–6)
+    description: |-
+      Each creature within 10 ft. makes a DC 13 Strength save or falls Prone; success has no effect. Regardless of those saves, the hound may then fly up to half its current flying speed without provoking opportunity attacks. This bounded flight is part of the action in addition to ordinary movement. No Block. Roll this action’s recharge at the start of its turn, separately from Ember Breath.
+  - name: Ember Breath (Recharge 5–6)
+    description: |-
+      Creatures in a 15-ft. cone make a DC 13 Dexterity save, taking 14 (4d6) fire damage on failure or half on success. Unattended flammable objects in the cone ignite. This grants no additional damage-over-time effect against creatures. No Block. Roll this action’s recharge at the start of its turn, separately from Wing Buffet.

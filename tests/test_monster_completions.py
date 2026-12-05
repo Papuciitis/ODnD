@@ -4,7 +4,7 @@ import hashlib
 import json
 import unittest
 import yaml
-from catalog_expectations import authored_monster_records
+from catalog_expectations import authored_monster_profiles
 
 ROOT=Path(__file__).resolve().parents[1]
 ORIGINAL_HASHES={'raised undead': '87fb05023c26b54c0110254f75b2e347ad4d6a8457101d475af27de8c1863f80', 'undead warrior': '4e5a5d6bd3ac968c7d1a8ac6ba961f917f75cc881118f2e88ba5fa054b157d23', 'False wisp': '9779627e082032dcf3c53c46d3016ed28d50034487b53b10c3431f1451abb413', 'greater wind elemental': 'c46cdf91a99b849aef78d7926e511d212b59b106b17174877a43afe4be22f255'}
@@ -12,7 +12,7 @@ ORIGINAL_HASHES={'raised undead': '87fb05023c26b54c0110254f75b2e347ad4d6a8457101
 class MonsterCompletionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries=[entry for source,entry in authored_monster_records(ROOT/'data')
+        cls.entries=[entry for source,entry in authored_monster_profiles(ROOT/'data')
                      if entry['group']=='Workbook reference creatures'
                      and entry.get('source_ref','').startswith('dnd spreadsheet.xlsx / creatures!')]
         cls.by_name={entry['name']:entry for entry in cls.entries}
@@ -24,8 +24,11 @@ class MonsterCompletionTests(unittest.TestCase):
             entry=dict(self.by_name[name])
             # Local editorial themes were not part of the original workbook rules.
             theme=entry.pop('encounter_theme')
-            self.assertIsInstance(theme,str)
-            self.assertTrue(theme.strip())
+            labels=theme if isinstance(theme,list) else [theme]
+            self.assertTrue(labels)
+            for label in labels:
+                self.assertIsInstance(label,str)
+                self.assertTrue(label.strip())
             completion=entry.pop('source_completion')
             self.assertTrue(completion['note'])
             self.assertTrue(completion['donors'])
@@ -34,12 +37,16 @@ class MonsterCompletionTests(unittest.TestCase):
                 self.assertTrue(any(key in donor['fields'] and donor['source'] and donor['link'] for donor in completion['donors']))
             printed_profiles = {'raised undead': 'Create undead', 'undead warrior': 'Create undead warrior'}
             if name in printed_profiles:
-                # Only the one newly relocated profile is outside the frozen original hash.
-                entry['traits'] = list(entry['traits'])
-                profile = entry['traits'].pop()
-                self.assertEqual(profile['name'], 'Statistics when created by ' + printed_profiles[name])
-                self.assertTrue(profile['description'].startswith('When created by ' + printed_profiles[name] + ','))
+                # The original whole profile is history; only actual differences are live.
+                spell = printed_profiles[name]
+                profile = entry.pop('source_spell_profiles')[spell]
+                self.assertEqual(profile['name'], 'Statistics when created by ' + spell)
+                self.assertTrue(profile['description'].startswith('When created by ' + spell + ','))
                 self.assertIn('HP:', profile['description'])
+                difference, = [trait for trait in entry['traits'] if trait['name'] == spell + ' differences']
+                self.assertTrue(difference['description'].startswith('When created by ' + spell + ':'))
+                self.assertNotIn(profile['description'], difference['description'])
+                entry['traits'] = [trait for trait in entry['traits'] if trait is not difference]
             actual=hashlib.sha256(json.dumps(entry,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
             self.assertEqual(actual,expected,name)
 
@@ -64,7 +71,7 @@ class MonsterCompletionTests(unittest.TestCase):
         donor=next(entry for entry in spell['entries'] if entry['name']=='Conjure minor wisp')
         for fragment in ['25 feet','60 feet','1d12 minutes','1d6 rounds']:
             self.assertIn(fragment,donor['effect'])
-        profiles = {entry['id']: entry for _, entry in authored_monster_records(ROOT/'data') if 'id' in entry}
+        profiles = {entry['name']: entry for _, entry in authored_monster_profiles(ROOT/'data')}
         self.assertEqual(len(donor['summon_links']), 1)
         profile = profiles[donor['summon_links'][0]]
         self.assertEqual(profile['name'], 'Minor wisp')

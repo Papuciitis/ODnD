@@ -357,7 +357,8 @@
     const reviewCounts = review && geomancyReview ? geomancyReview.counts(section.entries).filter(({count}) => count) : [];
     const compareEntries = ["races", "feats", "backgrounds", "geomancy-review"].includes(section.key);
     const listView = compareEntries && (params.view === "list" || ["races", "geomancy-review"].includes(section.key) && params.view !== "pages");
-    const monsterList = section.key === "monsters" && monsterViews && params.view !== "pages";
+    const monsterNewest = section.key === "monsters" && params.newest === "1";
+    const monsterList = section.key === "monsters" && monsterViews && (monsterNewest || params.view !== "pages");
     const monsterHome = monsterList && monsterViews.isFamilyOverview(params);
     const monsterTheme = section.key === "monsters" ? params.theme || "" : "";
     const monsterFamily = section.key === "monsters" ? params.family || "" : "";
@@ -406,7 +407,7 @@
       head.append(link("Pending spell reviews", {section: "geomancy-review"}, "text-link"));
     }
     if (section.key === "magic-items" && globalThis.MagicItems) {
-      head.append(el("p", "index-intro", "Treasured finds and curious creations for the Varis rules."));
+      head.append(el("p", "index-intro", "Treasured finds and curious creations for your adventures."));
       const tools = globalThis.MagicItems.toolbar(section, () => {indexSection(section);draw();});
       tools.querySelector(".magic-tools-content")?.append(link("Using converted magic items",{section:"rules",group:"Magic items",entry:"Using converted magic items"},"text-link"));
       reader.append(tools);
@@ -420,8 +421,14 @@
       tools.querySelector(".utility-menu-content")?.append(link("Monster conversion and editing", {section:"rules", group:"Monsters", entry:"Using converted monsters"}, "text-link"));
       reader.append(tools);
     }
-    if (section.key === "monsters" && monsterViews && !monsterHome) {
-      head.append(link("Browse themes & settings", base, "text-link"));
+    if (section.key === "monsters") {
+      const references = el("nav", "related monster-reference-links");
+      references.setAttribute("aria-label", "Monster manual references");
+      references.append(link("Many Dudes — Dwarf builder", {section:"rules",entry:"Many Dudes — Dwarf builder"}, "text-link"));
+      if (monsterViews && !monsterHome) references.append(link("Browse themes & settings", base, "text-link"));
+      const review = el("a", "text-link", "Elf ability review");
+      review.href = "elven-ability-reference.html";
+      references.append(review);head.append(references);
     }
     let creatureTypes;
     if (section.key === "monsters" && monsterViews) {
@@ -479,7 +486,7 @@
       const options = section.key === "monsters" ? [["families", "Creature families"], ["list", "Expandable list"], ["pages", "Pages"]] : compareEntries ? [["pages", "Pages"], ["list", "Expandable list"]] : [["tree", "Weapon groups"], ["pages", "Pages"]];
       for (const [value, text] of options) select.append(new Option(text, value));
       select.value = section.key === "monsters" ? monsterHome ? "families" : monsterList ? "list" : "pages" : compareEntries ? listView ? "list" : "pages" : weaponTree ? "tree" : "pages";
-      select.addEventListener("change", () => openFilters(section.key === "monsters" && select.value === "families" ? base : {...params, view: select.value, page: "", browse: "all"}));
+      select.addEventListener("change", () => openFilters(section.key === "monsters" && select.value === "families" ? base : {...params, ...(section.key === "monsters" ? {newest:""} : {}), view: select.value, page: "", browse: "all"}));
       secondary.append(field);
     }
     if (section.key === "spells") {
@@ -569,6 +576,10 @@
       crSelect.value = params.cr || "";
       crSelect.addEventListener("change", () => openFilters({...params, cr:crSelect.value, page:"", browse:"all"}));
       form.append(crField);
+      const newestLabel = el("label", "monster-newest-toggle"), newest = el("input");
+      newest.type = "checkbox"; newest.id = "monster-newest"; newest.checked = monsterNewest;
+      newest.addEventListener("change", () => openFilters({...params, newest:newest.checked ? "1" : "", page:""}));
+      newestLabel.append(newest, el("span", "", "Newest additions"));form.append(newestLabel);
     }
     if (advanced) form.append(advanced);
     reader.append(form);
@@ -648,7 +659,7 @@
       const matches = matching(rows, filter, sort);
       if (matches.length && monsterList) {
         const count = countText(matches.length); byId("announcement").textContent = count;
-        reader.append(el("p", "result-count", count), monsterViews.expandableList(matches, {
+        reader.append(el("p", "result-count", count), (monsterNewest ? monsterViews.additionList : monsterViews.expandableList)(matches, {
           el, link, entryRoute, renderDetails:(entry, body)=>body.append(monsterBlock(entry)),
           editor:(currentSection, entry)=>globalThis.MonsterEditor?.editor(currentSection, entry, updated=>{
             indexSection(currentSection); if (updated) openFilters(entryRoute(currentSection, updated)); else draw();
@@ -795,7 +806,13 @@
   }
   function isSections(value) {
     return Array.isArray(value) && value.length && value.every(x => x && typeof x.heading === "string" &&
-      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body"].includes(k)));
+      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body", "view", "reader_tree"].includes(k)));
+  }
+  function readerSection(section) {
+    return section.reader_tree && globalThis.ClassSkillTree ? {
+      heading: section.heading, body: section.reader_tree,
+      renderBody: (tree, _depth, title) => globalThis.ClassSkillTree.render(tree, {el, prose, title})
+    } : section;
   }
   function textField(key, value, depth, renderBody = renderValue) {
     const block = el("section", "field");
@@ -827,7 +844,7 @@
     if (isTable(value)) return table(value, depth, title);
     if (isSections(value)) {
       const output = fragment();
-      for (const s of value) output.append(textField(s.heading, s.body, depth));
+      for (const raw of value) { const s = readerSection(raw);output.append(textField(s.heading, s.body, depth, s.renderBody)); }
       return output;
     }
     if (Array.isArray(value)) {
@@ -888,7 +905,7 @@
         chapters.push({heading:upgrades.heading,body:upgrades,renderBody:spellUpgradeProse});
         continue;
       }
-      if ((entry.source?.startsWith("magic-items/") || /(?:^|\/)tarta-/.test(entry.source || "")) && /^(?:original_|source_|conversion_notes$)/.test(key)) {
+      if (/^(?:original_|source_|conversion_notes$)/.test(key)) {
         if(/^source_/.test(key)){sourceFields[key.replace(/^source_/,"")]=item;continue;}
         const block=el("details","chapter magic-provenance");
         block.append(el("summary","",key === "original_5e" ? "Original 5e text" : label(key)),renderValue(item,3,label(key)));
@@ -896,7 +913,7 @@
       }
       if (key === "summons" || key === "summon_label") continue;
       if (key === "minitrait_list") { intro.append(traitChildren(item, 2)); continue; }
-      if (key === "sections" && isSections(item)) { chapters.push(...item); continue; }
+      if (key === "sections" && isSections(item)) { chapters.push(...item.map(readerSection)); continue; }
       if (key === "draft_note" && plain(item)) {
         const note = el("aside", "draft-note");
         note.append(el("strong", "", "Draft note"), prose(item));
@@ -1180,7 +1197,19 @@
       const archetypes = classArchetypes(section, entry);
       if (archetypes) reader.append(archetypes);
     }
-    if (section.key === "monsters") reader.append(monsterBlock(entry));
+    if (entry.details?.builder?.kind === "many-dudes" && globalThis.ManyDudesUI) {
+      reader.append(globalThis.ManyDudesUI.mount(entry, {
+        el,
+        loadCatalog: async () => {
+          const keys=["races","items","spells","monsters"];
+          const values=await Promise.all(keys.map(loadSection));
+          return Object.fromEntries(keys.map((key,i)=>[key,values[i].entries]));
+        },
+        monsterSection: () => sectionByKey.get("monsters"),
+        onSave: indexSection
+      }));
+    }
+    else if (section.key === "monsters") reader.append(monsterBlock(entry));
     else details(entry);
     if (itemEditor) reader.append(itemEditor);
     const summons = hasReviewBuilder(entry) ? null : summonPicker(entry);

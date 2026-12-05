@@ -70,20 +70,20 @@ test('ineligible imported feats remain stored but contribute no feature or rest-
  assert.equal(h.c.build.choices[group.id][0],id);assert.ok(d.warnings.some(warning=>/Elven power.*prerequisites/.test(warning)));
 });
 
-test('AND, OR, alternative ability scores and requires fields follow their literal conditions',()=>{
+test('AND, OR and alternative ability scores follow current requirements',()=>{
  const h=setup(),check=req=>h.context.CharacterPrerequisites.evaluate({details:{requirements:req}},h.context.CharacterPrerequisites.context(h.c,h.rules.derive(h.c),catalog)).eligible;
  h.c.abilities.int=15;h.c.abilities.wis=8;h.c.training.skills.Arcana=1;
  assert.equal(check('15 Intelligence or Wisdom, and proficiency with arcana, insight, or investigation.'),true);
  h.c.training.skills.Arcana=0;assert.equal(check('15 Intelligence or Wisdom, and proficiency with arcana, insight, or investigation.'),false);
  h.c.training.skills.Nature=1;h.c.training.skills.Medicine=1;assert.equal(check('Proficiency with nature, investigation or survival, and proficiency with medicine.'),true);
  h.c.training.skills.Medicine=0;assert.equal(check('Proficiency with nature, investigation or survival, and proficiency with medicine.'),false);
- assert.equal(h.context.CharacterPrerequisites.evaluate({details:{requires:['human']}},h.context.CharacterPrerequisites.context(h.c,h.rules.derive(h.c),catalog)).eligible,true);
+ assert.equal(check('human'),true);assert.equal(check('dwarf'),false);
  assert.equal(check('A deliberately unmodeled requirement'),false);
 });
 
 test('a newly named feat confirmation appears in the builder and survives normalization without authorizing unknown prose',()=>{
  const label='Paid the keeper’s toll & recovered <the charter>.';
- const entry={name:'Renamed charter bearer',group:'Character feats',details:{requirements:[{confirm:label},'13 Strength'],description:'Carry the charter.'}};
+ const entry={name:'Renamed charter bearer',group:'Character feats',details:{requirements:[{confirm:label},'13 Strength'],description:'Carry the charter.'},automation:{repeatLimit:1,abilityIncrease:false}};
  const entries=catalog.map(section=>section.key==='feats'?{...section,entries:[entry,...section.entries]}:section);
  const h=setup('Fighter','Human',1,entries),prerequisites=h.context.CharacterPrerequisites;
  const offered=c=>h.rules.derive(c).choices.find(group=>group.kind==='feat').options.some(option=>option.name===entry.name);

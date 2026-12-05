@@ -12,6 +12,7 @@ import tempfile
 from compiler import compile_data
 from character_rules import compile_character_rules
 from monster_source_data import attach_monster_source_records
+from creature_review_pages import DOCUMENTS, review_document_html
 
 
 ROOT = Path(__file__).resolve().parent
@@ -145,7 +146,7 @@ def build(output_dir):
             "count": len(section["entries"]), "url": hashed_file(
                 output_dir, "data", section["key"], "json", json_text(section))})
     write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
-    pages = (("index.html", "styles.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "app.js")),
+    pages = (("index.html", "styles.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "class-skill-tree.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "creature-cr.js", "creature-abilities.js", "many-dudes.js", "many-dudes-ui.js", "app.js")),
              ("character.html", "character.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "rule-presentation.js", "character-state.js", "character-effects.js",
               "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-actions.js", "character-builder.js", "character.js")))
     assets = {'rules-config.js': manifest['configuration']}
@@ -163,6 +164,15 @@ def build(output_dir):
     write_page(output_dir / "patch-notes.html", notes.replace('"styles.css"', f'"{assets["styles.css"]}"'))
     write_page(output_dir / "offline/patch-notes.html", notes.replace('<link rel="stylesheet" href="styles.css">',
                "<style>" + (ROOT / "web/styles.css").read_text(encoding="utf-8") + "</style>"))
+    review_template = (ROOT / 'web/creature-review.html').read_text(encoding='utf-8')
+    for name in DOCUMENTS:
+        source = (ROOT / 'docs' / (name + '.md')).read_text(encoding='utf-8')
+        title = source.splitlines()[0].removeprefix('# ')
+        review = review_template.replace('<!-- REVIEW_TITLE -->', escape(title)).replace(
+            '<!-- REVIEW_CONTENT -->', review_document_html(source, expandable=name.endswith('-reference')))
+        write_page(output_dir / (name + '.html'), review.replace('"styles.css"', f'"{assets["styles.css"]}"'))
+        write_page(output_dir / 'offline' / (name + '.html'), review.replace(
+            '<link rel="stylesheet" href="styles.css">', '<style>' + (ROOT / 'web/styles.css').read_text(encoding='utf-8') + '</style>'))
     (output_dir / ".nojekyll").touch()
     print(f"Built {output_dir.name}/ with section data and offline/ portable copies")
     for section in sections:

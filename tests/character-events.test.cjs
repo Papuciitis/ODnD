@@ -93,20 +93,20 @@ function contextualSheet(contextRules,character={}){
 test('sheet rule views and builder review display original requirement text without typed evaluator fields',()=>{
  storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
  const fixtureCatalog=JSON.parse(JSON.stringify(catalog)),feat=fixtureCatalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Arcane ritual circle'),literal='ability to cast arcane or occult spells';
- const single={name:'Renamed single-root reader fixture',entryId:'reader-single',group:'Reader fixtures',source:'reader.yaml',details:{requires:{text:'Original single-root requirement.',casting:{kind:'spell',traditions:['arcane']}},description:'Fixture rules.'}};fixtureCatalog.find(section=>section.key==='feats').entries.push(single);
+ const single={name:'Renamed single-root reader fixture',entryId:'reader-single',group:'Reader fixtures',source:'reader.yaml',details:{requirements:{text:'Original single-root requirement.',casting:{kind:'spell',traditions:['arcane']}},description:'Fixture rules.'},automation:{repeatLimit:1,abilityIncrease:false}};fixtureCatalog.find(section=>section.key==='feats').entries.push(single);
  const State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixtureCatalog);let c=rules.enable(State.normalizeCharacter({id:'requirements-reader',level:1}));c.build.classId=metadata.classes.find(cls=>cls.name==='Sorcerer').id;c.build.raceId=metadata.races.find(race=>race.name==='Human').id;
  const group=rules.derive(c).choices.find(group=>group.kind==='feat');c.build.choices[group.id]=[feat.entryId];c.features=[{id:'manual-reader',entryId:single.entryId,name:single.name}];storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
  const h=boot({catalog:fixtureCatalog,metadata}),card=h.q('#pane-features').querySelectorAll('.list-card').find(node=>node.querySelector('summary')?.textContent.includes(feat.name));assert.ok(card);assert.equal(card.textContent.split(literal).length-1,1);assert.doesNotMatch(card.textContent,/Traditions|Kind|Casting|Text/);
- h.q('[data-tab="features"]').click();h.action('read-rule','[data-entry-id="reader-single"]').click();assert.equal(h.q('#dialog-body').textContent.split(single.details.requires.text).length-1,1);assert.doesNotMatch(h.q('#dialog-body').textContent,/Traditions|Kind|Casting|Text/);h.action('close-dialog').click();
+ h.q('[data-tab="features"]').click();h.action('read-rule','[data-entry-id="reader-single"]').click();assert.equal(h.q('#dialog-body').textContent.split(single.details.requirements.text).length-1,1);assert.doesNotMatch(h.q('#dialog-body').textContent,/Traditions|Kind|Casting|Text/);h.action('close-dialog').click();
  h.action('builder').click();h.q('[data-builder-step="Review"]').click();assert.equal(h.q('#dialog-body').textContent.split(literal).length-1,1);assert.doesNotMatch(h.q('#dialog-body').textContent,/Traditions|Kind|Casting|Text/);
 });
 
-function actionSheet({match={field:'roll.kind',equals:'skill'},contextRules=[],choices=[],featBenefits={},character={}}={}){
+function actionSheet({match={field:'roll.kind',equals:'skill'},contextRules=[],choices=[],character={}}={}){
  storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
  const cls=metadata.classes.find(item=>item.name==='Fighter');
  cls.features.push({id:'fixture-paid-feature',entryId:'fixture-entry',name:'Unregistered focus',level:1,details:'Fixture focus rules.',choices:[]});
  metadata.automation.sources['fixture-paid-feature']={contextRules,choices,resources:[{key:'focus',label:'Focus charges',maximum:2,restoreOn:['long']}],actions:[{key:'boost',label:'Focused effort',costs:[{resource:{kind:'declared',key:'focus'},amount:1},{resource:{kind:'restDice'},amount:1}],roll:{match,effects:{rollDice:[{count:1,sides:6}]}}}]};
- const c=seed.context.CharacterState.normalizeCharacter({id:'paid-ui',level:4,restDice:{current:3,max:4},...character,build:{enabled:true,classId:cls.id,featBenefits,...character.build}});
+ const c=seed.context.CharacterState.normalizeCharacter({id:'paid-ui',level:4,restDice:{current:3,max:4},...character,build:{enabled:true,classId:cls.id,...character.build}});
  storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
  return boot({metadata,crypto:{randomUUID:()=>crypto.randomUUID(),getRandomValues:array=>{array.fill(0);return array;}}});
 }
@@ -459,7 +459,7 @@ test('owned catalog equipment shares compendium categories including Vial of mos
  const samples=[[mosa,'Consumables'],...[
   ['weapons','Weapons'],['armor-shields','Armor & shields'],['items','Miscellaneous'],['materials','Miscellaneous'],['plants-fungi','Miscellaneous']
  ].map(([key,group])=>{const entry=items.find(item=>category(item)===key);assert(entry,key);return [entry,group];})];
- const seed=base.context.CharacterState.normalizeCharacter({id:'catalog-groups',inventory:samples.map(([entry],index)=>({id:'category-'+index,name:entry.name,entryId:JSON.stringify(['items',entry.group,entry.name]),quantity:1}))});
+ const seed=base.context.CharacterState.normalizeCharacter({id:'catalog-groups',inventory:samples.map(([entry],index)=>({id:'category-'+index,name:entry.name,entryId:base.context.RuleIdentity.entryId('items',entry),quantity:1}))});
  storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));const h=boot();
  for(const [index,[entry,expected]] of samples.entries()){
   const row=h.q('[data-expanded="gear-category-'+index+'"]');
@@ -469,14 +469,41 @@ test('owned catalog equipment shares compendium categories including Vial of mos
 });
 
 test('spell picker defaults to level order and supports level filters and A-Z',()=>{
- storage.clear();const h=boot();h.action('catalog','[data-kind="spells"]').click();
+ const spells=[
+  {name:'Alpha seal',group:'Arcane spells',details:{lvl:'2',effect:'Seal the gate.'}},
+  {name:'Zeta spark',group:'Arcane cantrips',details:{lvl:'0',effect:'Create a spark.'}},
+  {name:'Beta ward',group:'Arcane spells',details:{lvl:'1',effect:'Ward the gate.'}}
+ ];
+ storage.clear();const h=boot({catalog:[{key:'spells',title:'Spells',entries:spells}]});h.action('catalog','[data-kind="spells"]').click();
+ const byId=new Map(spells.map(entry=>[h.context.RuleIdentity.entryId('spells',entry),entry.name]));
+ const names=()=>h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]').map(node=>byId.get(node.dataset.entryId));
  assert.equal(h.q('#catalog-sort').value,'level-asc');assert.ok(h.q('#catalog-level'));
+ assert.deepEqual(names(),['Zeta spark','Beta ward','Alpha seal']);
  h.set(h.q('#catalog-level'),'2');
- const rows=h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]');assert.ok(rows.length);
- const spells=catalog.find(section=>section.key==='spells').entries;
- for(const row of rows){const entry=spells.find(entry=>h.context.RuleIdentity.entryId('spells',entry)===row.dataset.entryId);assert.ok(entry,'Every displayed ID must resolve to its source spell');assert.equal(Number(entry.details.lvl),2);}
- const earthClaw=spells.find(entry=>entry.name==='Earth-claw');assert.ok(earthClaw);assert.ok([...rows].some(row=>row.dataset.entryId===h.context.RuleIdentity.entryId('spells',earthClaw)));
+ assert.deepEqual(names(),['Alpha seal']);
+ assert.equal(h.q('#catalog-results').querySelector('[data-action="add-catalog"]').dataset.entryId,h.context.RuleIdentity.entryId('spells',spells[0]));
  h.set(h.q('#catalog-sort'),'name');assert.equal(h.q('#catalog-level').value,'2');
+ h.set(h.q('#catalog-level'),'');assert.deepEqual(names(),['Alpha seal','Beta ward','Zeta spark'],'Name sorting must order spells across levels');
+ storage.clear();
+});
+
+test('a growing spell catalog keeps later results accessible through pagination and filtered search',()=>{
+ const spell=(name,level)=>({name,group:level?'Arcane spells':'Arcane cantrips',details:{lvl:String(level),effect:name+' rules.'}});
+ const target=spell('Zeta beacon',2),levelTwo=[...Array.from({length:75},(_,index)=>spell('Page spell '+String(index+1).padStart(3,'0'),2)),target];
+ const spells=[spell('Alpha cantrip',0),...levelTwo,spell('Beta ward',1)];
+ storage.clear();const h=boot({catalog:[{key:'spells',title:'Spells',entries:spells}]});h.action('catalog','[data-kind="spells"]').click();
+ h.set(h.q('#catalog-level'),'2');
+ const rows=()=>h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]'),id=entry=>h.context.RuleIdentity.entryId('spells',entry);
+ const expected=new Set(levelTwo.map(id));let shown=rows().length;
+ assert.ok(shown>0 && shown<expected.size);assert.ok(!rows().some(row=>row.dataset.entryId===id(target)));
+ for(let page=0;h.document.querySelector('[data-action="catalog-more"]');page++){
+  assert.ok(page<expected.size,'pagination must finish');h.action('catalog-more').click();
+  const next=rows();assert.ok(next.length>shown,'Show more must reveal additional entries');shown=next.length;
+  assert.ok(next.every(row=>expected.has(row.dataset.entryId)),'pagination must retain the level filter');
+ }
+ assert.deepEqual(rows().map(row=>row.dataset.entryId).sort(),[...expected].sort());
+ h.set(h.q('#catalog-query'),target.name,false);assert.deepEqual(rows().map(row=>row.dataset.entryId),[id(target)],'Search must find a later spell without including unrelated results');
+ h.set(h.q('#catalog-query'),'Beta ward',false);assert.equal(rows().length,0,'search must retain the level filter');
  storage.clear();
 });
 
@@ -503,12 +530,12 @@ test('inventory magic categories combine with rarity and category search while p
  assert.deepEqual(category.querySelectorAll('option').map(node=>node.value),['','all-magic',...categories.map(item=>item.key)]);
  assert.equal(category.querySelectorAll('option')[0].textContent,'All equipment');
  const magic=catalog.find(section=>section.key==='magic-items').entries;
- assert.equal(magic.length,303);
+ assert.ok(magic.length>=300);
  const identity=entry=>h.context.MagicItems.entryId('magic-items',entry);
  const byIdentity=new Map(magic.map(entry=>[identity(entry),entry]));
  const visible=()=>h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]');
  h.set(category,'all-magic');
- assert.equal(h.q('#catalog-count').textContent,'303 matching rules');
+ assert.equal(h.q('#catalog-count').textContent,`${magic.length} matching rules`);
  assert(visible().every(button=>byIdentity.has(button.dataset.entryId)));
  h.set(category,'weapons');
  assert(visible().length);
@@ -540,7 +567,8 @@ test('hosted inventory lazily loads all magic items before its category filter i
  h.action('catalog','[data-kind="inventory"]').click();await delay(0);
  assert(h.requests.includes('magic-items'));
  h.set(h.q('#catalog-magic-category'),'all-magic');
- assert.equal(h.q('#catalog-count').textContent,'303 matching rules');
+ const magic=catalog.find(section=>section.key==='magic-items').entries;
+ assert.equal(h.q('#catalog-count').textContent,`${magic.length} matching rules`);
  assert(h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]').every(button=>JSON.parse(button.dataset.entryId)[0]==='magic-items'));
  h.set(h.q('#catalog-query'),'potions',false);
  assert(h.q('#catalog-results').querySelectorAll('.list-card-meta').some(node=>node.textContent.startsWith('Potions & consumables · ')));

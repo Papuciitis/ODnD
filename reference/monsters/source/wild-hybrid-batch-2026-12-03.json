@@ -1,0 +1,265 @@
+{
+  "batch": {
+    "id": "2026-12-03-wild-hybrids",
+    "label": "Wild hybrids and ambush predators",
+    "order": 5
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Alligator-Jawed Frog",
+      "source_name": "Croagator",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        763,
+        820
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Croagator",
+      "cr": "6",
+      "conversion_notes": [
+        "Source fixed cores and attacks remain, including printed PB +2 at CR 6 and Tail 15 (2d8 + 5). Source hit-dice expression is retained even though its +48 differs from the CON-based bonus.",
+        "Current Snared replaces Restrained. DC 16 escape becomes an action-based Strength or Dexterity check; release ends both conditions. Swallow remains a bonus-action Bite requiring an unblocked strike.",
+        "Stomach capacity one, internal attacks using the frog’s AC, teleport escape and the complete death-exit procedure are explicit completions. Printed acid, 20-damage trigger, DC 15 regurgitation and 15-ft. corpse exit remain.",
+        "Voluntary Regurgitate uses one action to expel living prey or remains, end this creature’s swallow effects and clear stomach capacity without restoring HP or changing life state. This completes the source’s missing ordinary stomach-release procedure."
+      ]
+    },
+    {
+      "name": "Tentacled Crab",
+      "source_name": "Octocrab",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        1893,
+        1953
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Octocrab",
+      "cr": "3",
+      "conversion_notes": [
+        "Printed cores, resistance specifically to nonmagical bludgeoning attacks, two pincer holds and one total tentacle hold remain. Standard proficiency +2 completes an omitted field; the original field remains null.",
+        "Occupied-appendage limits, action-based DC 14 Strength/Dexterity escape and ordinary release conditions complete the grapples. Sticky Grip’s escape disadvantage applies only to tentacles.",
+        "Ink is centered at the release position and remains stationary. The granted Dash uses that same turn’s one bonus action. These complete the source’s missing location and timing."
+      ]
+    },
+    {
+      "name": "Terrorhowl Ravager",
+      "source_name": "Ravager",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        2068,
+        2125
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ravager",
+      "cr": "3",
+      "conversion_notes": [
+        "Printed cores, nonmagical piercing/slashing resistance and attack numbers remain. Frenzied Rage is an automatic triggered trait, lasts only through the end of its next turn and refreshes after 24 hours. It does not prevent death or grant actions while Incapacitated.",
+        "Source attack advantage remains attack advantage; Block is a separate optional defense after a hit. Source Frightened becomes current Afraid with escalation and the printed line-of-sight penalty only on recovery saves. Savage Assault requires an unblocked triggering strike and one ordinary bonus action."
+      ]
+    },
+    {
+      "name": "Sand Swimmer",
+      "source_name": "Sand Swimmer",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        2126,
+        2158
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Sand Swimmer",
+      "cr": "1",
+      "conversion_notes": [
+        "The source’s unusual +8 Bite, HP 19, burrow 60 ft., Stealth +2 and all core values remain. Its HP expression 3d8 + 4 and attack arithmetic are not normalized.",
+        "The source literally prints # target and # (1d4 + 2) [piercing]. This conversion supplies one target, retains the printed die expression and piercing type, and omits a fabricated fixed average. Burrowing grants no hard-stone tunneling."
+      ]
+    },
+    {
+      "name": "Swamp Octopus",
+      "source_name": "Swamptopus",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        2394,
+        2444
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Swamptopus",
+      "cr": "1",
+      "conversion_notes": [
+        "Printed HP 75, attack damage 10 (2d6 + 4), Blood Drain 12 (3d6 + 2) and unconditional bludgeoning/fire resistances remain despite arithmetic inconsistencies.",
+        "The source permits three medium-sized captives without resolving other sizes. Medium or smaller and one captive per attacking tentacle are conversion limits. Escape becomes an action on the captive’s turn, once per turn, using the printed DC 14 Strength check.",
+        "Blood Drain’s source placement is Actions but its timing is automatic at the captive’s turn end. Piercing is an authored damage type for its hollow barbs; once per captive per round prevents multiple drain ticks from overlapping holds. DC 18 detection comes from a mechanical statement outside the printed statblock and is preserved as the motionless camouflage clue."
+      ]
+    },
+    {
+      "name": "Hawk-Winged Tiger",
+      "source_name": "Tigerhawk",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        2445,
+        2501
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Tigerhawk",
+      "cr": "6",
+      "conversion_notes": [
+        "Source fixed cores, Stealth +7, passive Perception 17 and three-attack routine remain. The Pounce bonus Bite has no source stat line; this conversion uses the printed Beak instead.",
+        "Diving Grab requires both unblocked claws of one Multiattack, holds one target, gains action-based DC 16 Strength/Dexterity escape, and uses ordinary carry capacity. These complete missing procedures; the source’s delayed carrying, target-specific attack disadvantage and DC 15 drop save after any damage remain."
+      ]
+    },
+    {
+      "name": "Ice-Burrowing Worm",
+      "source_name": "Vyrmix",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        2604,
+        2659
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Vyrmix",
+      "cr": "4",
+      "conversion_notes": [
+        "Printed cores, CON save +5, cold resistance, bite/tail/cold damage and Frost Spit 25 (6d6) remain. Source damage averages disagree with dice. Standard proficiency +2 completes an omitted field. Cold Aura’s Boreal Worm wording is a source naming error, not another creature.",
+        "Frost Spit becomes one target within 60 ft., with near/far measured from the worm. The near branch accepts only Medium or smaller targets; no larger near-target outcome is invented. Cold Aura excludes its owner while retaining the source’s lack of an ally exemption.",
+        "Ice AC 10, one-minute duration, one nonstacking coating with retained damage, internal/outside attacks and no added cover complete the source’s sole 36-damage escape threshold. Suffocation uses the existing Gills NPC procedure (twice-CON grace, escalating DC 10 Constitution saves, 0 HP/dying without healing until breathing), adapted locally to ice. These are authored completions, not printed ice rules."
+      ]
+    },
+    {
+      "name": "Wolf-Rabbit Pouncer",
+      "source_name": "Wabbit",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        2660,
+        2708
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Wabbit",
+      "cr": "2",
+      "conversion_notes": [
+        "All source core numbers, Stealth +6, attacks, 20-ft. Pounce and fear DC/duration remain. Standard proficiency +2 completes an omitted field.",
+        "Source Frightened becomes current Afraid including escalation. Pounce and Nimble Escape share the normal one bonus action. Its burrow speed grants no new hard-material tunneling."
+      ]
+    },
+    {
+      "name": "Crab Shark",
+      "source_name": "Crab Shark",
+      "source_kind": "printed statblock",
+      "source_page": 10,
+      "source_line_range": [
+        393,
+        424
+      ],
+      "family": "sharks",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=10 / Crab Shark",
+      "cr": "4",
+      "conversion_notes": [
+        "Printed cores, saves, blood sense, injury detection, first-round shore advantage and all attacks remain. Source bite only swallows a Medium or smaller creature it reduces to 0 HP; it does not swallow a healthy creature on a failed grapple save.",
+        "The source’s lethal deadline at the end of the shark’s next turn is retained as an explicit monster ability. The source inconsistently calls an early regurgitated captive a corpse; this conversion preserves the captive’s actual life/HP state, cancels the deadline on rescue or shark death, and never grants resurrection.",
+        "One outside hold, one stomach captive, action-based DC 14 escape, internal attack/cover rules, 5-ft. corpse exit and speed restoration on release complete omissions. The regurgitation trigger remains 20 damage from one creature within 5 ft. in one turn, resolved at that turn’s end.",
+        "Lunge uses each target at most once and respects occupied jaws and stomach capacity. Its bounded 20-ft. movement is part of the action in addition to ordinary movement, not an extra turn or action.",
+        "Voluntary Regurgitate uses one action to expel living prey or remains, end this creature’s swallow effects and clear stomach capacity without restoring HP or changing life state. This completes the source’s missing ordinary stomach-release procedure. It also cancels the pending deadline and speed reduction."
+      ]
+    },
+    {
+      "name": "Killer Frog",
+      "source_name": "Killer Frog",
+      "source_kind": "printed statblock",
+      "source_page": 27,
+      "source_line_range": [
+        1177,
+        1211
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=27 / Killer Frog",
+      "cr": "4",
+      "conversion_notes": [
+        "Printed cores, poison resistance, Poisoned immunity, attack damage choices and DCs remain, including Bite 19 (2d10 + 5). Printed jump 40 ft. becomes a standing horizontal jump limit paid from ordinary movement, not a separate speed pool.",
+        "Sticky Tongue holds one target, pulls once per unblocked hit, ends both conditions together and receives an action-based DC 15 Strength/Dexterity escape. The source gives no tongue size cap; Large or smaller applies only to Swallow. A target still beyond Bite reach cannot be swallowed without closing that distance.",
+        "Skin retains its contact trigger even on a blocked incoming hit and automatic failure at a tongue-held creature’s turn start. Once per creature per turn prevents repeated incidental-contact ticks. Current Poisoned includes save disadvantage. Swallow ends the outside tongue hold, so the stomach uses its printed acid rather than the tongue’s start-turn skin trigger.",
+        "Swallow gains capacity one, internal attacks, teleport escape and a 5-ft. death exit. Convulsive Clamp remains one reaction, resolves after the outside escape attempt regardless of its success, and does not become an unlimited stomach escape tax.",
+        "Voluntary Regurgitate uses one action to expel living prey or remains, end this creature’s swallow effects and clear stomach capacity without restoring HP or changing life state. This completes the source’s missing ordinary stomach-release procedure."
+      ]
+    },
+    {
+      "name": "Boulder Ambusher",
+      "source_name": "Krag-Jaw",
+      "source_kind": "printed statblock",
+      "source_page": 28,
+      "source_line_range": [
+        1232,
+        1257
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=28 / Krag-Jaw",
+      "cr": "6",
+      "conversion_notes": [
+        "Source PB +4 at CR 6, Bite +10, Bite 21 (3d10 + 6), nonmagical bludgeoning resistance, Prone immunity and all cores remain. Fear immunity maps to the three current fear stages.",
+        "The source’s within its bite is completed as the printed Bite reach of 10 ft. Standalone Swallow is a save-only action against an eligible target in reach; Multiattack specifically requires its unblocked Bite against that same target on that turn. No outside grapple or automatic hold is invented.",
+        "Capacity one, internal attacks, teleport escape, end-of-turn damage-trigger resolution and a 5-ft. death exit complete swallowing. Tongue Slam retains a ground impact up to 15 ft. away plus its separate 15-ft. radius, no success damage and no unprinted target exemptions.",
+        "Voluntary Regurgitate uses one action to expel living prey or remains, end this creature’s swallow effects and clear stomach capacity without restoring HP or changing life state. This completes the source’s missing ordinary stomach-release procedure."
+      ]
+    },
+    {
+      "name": "Thornback Canopy Ape",
+      "source_name": "Thornback",
+      "source_kind": "printed statblock",
+      "source_page": 39,
+      "source_line_range": [
+        1733,
+        1761
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=39 / Thornback",
+      "cr": "3",
+      "conversion_notes": [
+        "Printed cores, saves, poison resistance and both mismatched fixed/dice damage choices remain. Source melee-hit thorn retaliation retains its 5-ft. limit and reach-weapon exception, including a reach weapon used within 5 ft.",
+        "Thorn retaliation is a contact-triggered automatic effect, not a rider on an ape attack. Following current Block’s explicit hit-trigger distinction, it occurs even if the ape Blocks the incoming hit. Source Frightened becomes current Afraid with escalation.",
+        "Branch Leap consumes ordinary movement and requires the source’s visible, unoccupied, clingable destination. Its bonus action grants opportunity-attack protection for that jump, not extra flight or a separate movement pool."
+      ]
+    },
+    {
+      "name": "Tendril Whip Ambusher",
+      "source_name": "Whipsnare",
+      "source_kind": "printed statblock",
+      "source_page": 41,
+      "source_line_range": [
+        1818,
+        1837
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=41 / Whipsnare",
+      "cr": "1",
+      "conversion_notes": [
+        "Printed cores, attack numbers and fixed/dice damage choices remain. Flexible Anatomy’s general 10-ft. statement does not override the specific printed Bite reach of 5 ft.",
+        "The circular source first attack against a creature it hits while hidden or unseen becomes its first attack of the combat if unseen by its target. This bounded trigger is a conversion choice, not a claim that the source defined its reset timing.",
+        "Two tendrils, one hold each, occupied-tendril limits, action-based DC 12 escape and release conditions complete the source’s unspecified hold capacity. Its source speed-zero rider is explicit movement prevention alongside Grappled, without inventing a Snared label or extra attack penalties.",
+        "Reel remains a separate action, pulls the held target and only bites that same target if it is in the printed 5-ft. reach afterward. No free pull, additional attack or expanded reach is granted."
+      ]
+    },
+    {
+      "name": "Winged Dragon Hound",
+      "source_name": "Wyrmhound",
+      "source_kind": "printed statblock",
+      "source_page": 42,
+      "source_line_range": [
+        1858,
+        1889
+      ],
+      "family": "monstrosities",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=42 / Wyrmhound",
+      "cr": "2",
+      "conversion_notes": [
+        "Printed monstrosity type, neutral good alignment, Draconic comprehension without speech, fire resistance, saves, speeds, attacks and all cores remain. It is not recategorized as a dragon.",
+        "Guardian Bond applies only to its first attack roll of a turn and retains visible nearby friend and recent-damage gates. It grants no new player companion control. Forest flight immunity and ordinary airborne opportunity-attack disadvantage keep their separate conditions.",
+        "Wing Buffet and Ember Breath retain separate recharge rolls and each uses a full action instead of Multiattack. The action’s half-speed flight is bounded additional movement; no extra action or turn is granted. Ignition retains unattended-object scope rather than inventing creature burning damage."
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ function setup(rule=offensive(),count=1){
     {entryId:'spell-both',name:'Both attacks',group:'Arcane cantrips',details:{lvl:'0',effect:'Make a spell attack, then the target makes a saving throw.',save:'Dexterity',duration:'2 turns'}},
     {entryId:'spell-attack',name:'Only attack',group:'Arcane spells',details:{lvl:'1',effect:'Make a spell attack dealing damage.'}},
     {entryId:'spell-quiet',name:'Quiet effect',group:'Oath spells',details:{lvl:'1',effect:'A gentle glow.',duration:'1 hour'}}];
-  const entry={entryId:'fixture-targeted',name:'Unregistered targeted gift',group:'Fixtures',details:{requirements:'none',description:'Fixture'},automation:rule};
+  const entry={entryId:'fixture-targeted',name:'Unregistered targeted gift',group:'Fixtures',details:{requirements:'none',description:'Fixture'},automation:{repeatLimit:1,abilityIncrease:false,...rule}};
   const metadata={races:[],classes:[{id:'class',name:'Fixture class',hitDie:'d8',saves:[],proficiencies:{},castingAbilities:[],archetypeLevels:[],features:[
     {id:'gift',name:'Gift',level:1,details:'',choices:[],grantsFeat:count},
     {id:'breath',name:'Breath',level:1,details:'Spend one rest die to deal 1d8 damage.',choices:[]},
@@ -83,10 +83,10 @@ test('metadata-only class modifier declarations reach the public sheet modifier 
 });
 
 test('target eligibility metadata preserves native passive and declared rest-dice effects',()=>{
-  const h=setup();delete h.entry.automation;
+  const h=setup();h.entry.automation={repeatLimit:1,abilityIncrease:false};
   const withoutPassive=h.engine.derive(h.c),passive=h.metadata.classes[0].features.find(feature=>feature.id==='container').choices[0].options[0];passive.name='Unregistered endurance';passive.effects={hpFlat:2};
   const base=h.engine.derive(h.c);assert.equal(base.hpMaximum,withoutPassive.hpMaximum+2);
-  h.entry.details.description='Damage per rest.';h.entry.automation={effects:[{add:{restDice:2,abilities:{dex:1}}}]};
+  h.entry.details.description='Damage per rest.';h.entry.automation={repeatLimit:1,abilityIncrease:true,effects:[{add:{restDice:2,abilities:{dex:1}}}]};
   const granted=h.engine.derive(h.c);assert.equal(granted.restMaximum,base.restMaximum+2);assert.equal(granted.abilities.dex,base.abilities.dex+1);
   passive.automation={targetable:false};h.entry.automation.targetable=false;
   const d=h.engine.derive(h.c);assert.equal(d.hpMaximum,granted.hpMaximum);assert.equal(d.abilities.dex,granted.abilities.dex);
@@ -97,7 +97,7 @@ test('target eligibility metadata preserves native passive and declared rest-dic
 });
 
 test('migrated feat names alone cannot trigger removed passive adapters',()=>{
-  const h=setup();delete h.entry.automation;const base=h.engine.derive(h.c);
+  const h=setup();h.entry.automation={repeatLimit:1,abilityIncrease:false};const base=h.engine.derive(h.c);
   for(const name of ['Swift','Grit','Farsight','Occultist knowledge','Mixed elemental descendant','Oathbound']){
     h.entry.name=name;const d=h.engine.derive(h.c);
     assert.equal(d.speed,base.speed);assert.deepEqual(plain(d.abilities),plain(base.abilities));assert.deepEqual(plain(d.saveBonuses),plain(base.saveBonuses));
@@ -194,15 +194,16 @@ test('native target selectors require owned unsacrificed spells of the declared 
   h.metadata.spellProgressions=[
     {entryId:'spell-both',kind:'cantrip',options:[{id:'one'}]},
     {entryId:'spell-attack',kind:'hex',options:[{id:'two'}]},
-    {entryId:'spell-quiet',kind:'cantrip',options:[]},
+    {entryId:'spell-quiet',kind:'spell',options:[{id:'leveled-upgrade'}]},
     {entryId:'unowned',kind:'cantrip',options:[{id:'three'}]}
   ];
   const ctx={c:h.c,d,catalog:h.catalog,spells:h.spells,knownSpellRows:h.c.spells,metadata:h.metadata};
   const ids=capability=>plain(h.context.CharacterAutomation.ownedTargets(source,ctx,'spells',capability).map(item=>item.id));
   assert.deepEqual(ids('upgradeable-cantrip'),['spell-both']);
   assert.deepEqual(ids('upgradeable-hex'),['spell-attack']);
-  assert.deepEqual(ids('upgradeable-spell'),['spell-both','spell-attack']);
-  d.featPlan.sacrificedSpells=['spell-both'];assert.deepEqual(ids('upgradeable-cantrip'),[]);assert.deepEqual(ids('upgradeable-spell'),['spell-attack']);
+  assert.deepEqual(ids('upgradeable-spell'),['spell-both','spell-attack','spell-quiet']);
+  d.featPlan.sacrificedSpells=['spell-both'];assert.deepEqual(ids('upgradeable-cantrip'),[]);assert.deepEqual(ids('upgradeable-spell'),['spell-attack','spell-quiet']);
+  h.metadata.spellProgressions[2].options=[];assert.deepEqual(ids('upgradeable-spell'),['spell-attack']);
   h.metadata.spellProgressions=[];assert.deepEqual(ids('upgradeable-spell'),[]);
   assert.ok(!ids().includes('custom:handwritten'),'custom sources are excluded from spell scope');
   assert.ok(!ids().includes('unowned'),'unowned spells stay excluded even without a filter');

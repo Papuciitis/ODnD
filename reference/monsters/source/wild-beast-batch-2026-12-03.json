@@ -1,0 +1,236 @@
+{
+  "batch": {
+    "id": "2026-12-03-wild-beasts",
+    "label": "Wild beasts and venomous predators",
+    "order": 4
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Black-Eyed Hound",
+      "source_name": "Black-Eyed Hound",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        361,
+        420
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Black-Eyed Hound",
+      "cr": "1",
+      "conversion_notes": [
+        "Printed AC, fixed HP 27, scores, speeds, skills, attack bonuses, damage choices and CR remain. Source HP 27 conflicts with 6d8 + 6 (mean 33); both are preserved separately.",
+        "Source Frightened becomes current Afraid. Grin and Howl retain their separate 24-hour success immunities and different save timings. No damage or strike is needed for either save-only effect. Reapplication uses current Afraid escalation rather than introducing a separate fear-stacking exception."
+      ]
+    },
+    {
+      "name": "Sawtooth Crow",
+      "source_name": "Bloodcrow",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        421,
+        477
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodcrow",
+      "cr": "1",
+      "conversion_notes": [
+        "The source Bloodcrow becomes Sawtooth Crow. Core statistics and both advantage traits remain.",
+        "The source permits a swarm of at least three crows but gives no turn, HP or population procedure. The conversion keeps individual profiles and normal turns, permits shared target space, and caps each tight flock at six (+6 damage). The cap is authored; the source has none. Each crow benefits from one flock; losing formation requires leaving a shared target space with normal movement before attacking again. These exit rules are authored completions."
+      ]
+    },
+    {
+      "name": "Ghost Beetle",
+      "source_name": "Ghost Beetle",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        1231,
+        1254
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ghost Beetle",
+      "cr": "1/8",
+      "conversion_notes": [
+        "Fixed HP 8 and Bite 2 (1d6) remain despite inconsistent source dice. Six scores remain; CON 12 does not explain its printed +6 HP bonus.",
+        "The source gives glow charging and equal exposure/glow duration but no radius or brightness. Dim light 10 ft. and replacement rather than accumulating stored exposure are authored completions. Passive Perception 8, no languages and standard +2 proficiency complete omitted fields without adding special senses."
+      ]
+    },
+    {
+      "name": "Moor Hound",
+      "source_name": "Moor Hound",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        1734,
+        1779
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Moor Hound",
+      "cr": "1",
+      "conversion_notes": [
+        "Printed HP 16 (3d8 + 4), damage 9 (2d6 + 4), Perception +3 and passive Perception 15 disagree arithmetically. Fixed printed numbers and source expressions are retained rather than recalculated.",
+        "The source jaw-prying action lacks a DC/contest. A DC 14 Strength check (matching the initial save) and one held target complete it; the check may be taken as an action during the target’s turn rather than only at its beginning.",
+        "Pounce lacks an attack procedure. The conversion uses the bite’s +4 attack bonus, no damage, a DC 14 Strength save after an unblocked body check, and ordinary movement for its 10-ft. jump. Miss protection covers only the printed 10-ft. downward leap."
+      ]
+    },
+    {
+      "name": "Polar Ape",
+      "source_name": "Polar Ape",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        1954,
+        2009
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Polar Ape",
+      "cr": "3",
+      "conversion_notes": [
+        "Printed beast type is retained despite lore calling it a monstrosity. Source Bite 8 (1d8 + 3) retains both the fixed value and dice. Standard +2 proficiency completes an omitted field.",
+        "Intimidating Stance retains its target-specific melee disadvantage and start-of-turn recovery. It does not inflict Afraid or global Weakened. Snow Walk grants no other ice or cold hazard immunity."
+      ]
+    },
+    {
+      "name": "Water-Running Steed",
+      "source_name": "Velocimare",
+      "source_kind": "printed statblock",
+      "source_page": null,
+      "source_line_range": [
+        2557,
+        2603
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Velocimare",
+      "cr": "3",
+      "conversion_notes": [
+        "Velocimare becomes Water-Running Steed. Source CR 3, fixed HP 19, attack, charge save and all scores remain, even though its HP expression uses +3 while CON 14 implies +2 per die.",
+        "Full Gallop’s missing activation cost becomes a bonus action, sharing that budget with the bonus Hooves attack. Its source daily use becomes one use per 24 hours, with doubled walking speed for 1 hour.",
+        "Water support requires continued running during Full Gallop. The conversion defines loss of support on stopping, inability to move or expiry, rather than granting indefinite water standing or a swim speed."
+      ]
+    },
+    {
+      "name": "Giant Anaconda",
+      "source_name": "Giant Snake, Anaconda",
+      "source_kind": "printed statblock",
+      "source_page": 16,
+      "source_line_range": [
+        669,
+        718
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=16 / Giant Snake, Anaconda",
+      "cr": "3",
+      "conversion_notes": [
+        "Source core numbers and both damage choices remain. Fixed attack bonus is retained rather than rebuilt from Strength and proficiency. Printed HP/damage expressions with inconsistent averages remain evidence. Standard +2 proficiency completes an omitted field.",
+        "Source Grappled plus Restrained becomes current Grappled plus Snared. One held target, reach-based release and release on Incapacitated are explicit. The source gives a start-of-turn save and damage without ordering them; this conversion resolves the save first, with damage only after failure.",
+        "No Swallow, venom or other ability is borrowed from duplicated source lore."
+      ]
+    },
+    {
+      "name": "Giant Pit Viper",
+      "source_name": "Giant Snake, Pit Viper",
+      "source_kind": "printed statblock",
+      "source_page": 17,
+      "source_line_range": [
+        719,
+        752
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=17 / Giant Snake, Pit Viper",
+      "cr": "2",
+      "conversion_notes": [
+        "Source damage 12 (2d6 + 3), fixed +6 attack, poison damage, DC 15 and all core values remain. The poison damage has no save; only the separate Poisoned rider has a save. Standard +2 proficiency completes an omitted field.",
+        "Pit Senses retains heat detection and advantage within 30 ft. but cannot bypass a physical barrier. Current Poisoned includes disadvantage on the recovery Constitution saves."
+      ]
+    },
+    {
+      "name": "Giant Python",
+      "source_name": "Giant Snake, Python",
+      "source_kind": "printed statblock",
+      "source_page": 18,
+      "source_line_range": [
+        753,
+        795
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=18 / Giant Snake, Python",
+      "cr": "4",
+      "conversion_notes": [
+        "Source core numbers and both damage choices remain. Fixed attack bonus is retained rather than rebuilt from Strength and proficiency. Printed HP/damage expressions with inconsistent averages remain evidence. Standard +2 proficiency completes an omitted field.",
+        "Source Grappled plus Restrained becomes current Grappled plus Snared. One held target, reach-based release and release on Incapacitated are explicit. The source gives a start-of-turn save and damage without ordering them; this conversion resolves the save first, with damage only after failure.",
+        "No Swallow, venom or other ability is borrowed from duplicated source lore."
+      ]
+    },
+    {
+      "name": "Giant Rattlesnake",
+      "source_name": "Giant Snake, Rattlesnake",
+      "source_kind": "printed statblock",
+      "source_page": 19,
+      "source_line_range": [
+        796,
+        838
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=19 / Giant Snake, Rattlesnake",
+      "cr": "2",
+      "conversion_notes": [
+        "Fixed HP 65 remains despite source 10d10 + 20 (mean 75). Bite 12 (2d6 + 3) retains both conflicting choices. The source’s repeated python lore does not add constriction. Standard +2 proficiency completes an omitted field.",
+        "Rattle Warning’s disadvantage on all attack rolls becomes current Weakened for the same duration, rather than a fear condition. Current Poisoned applies to the bite’s recovery saves."
+      ]
+    },
+    {
+      "name": "Giant Spitting Cobra",
+      "source_name": "Giant Snake, Spitting Cobra",
+      "source_kind": "printed statblock",
+      "source_page": 20,
+      "source_line_range": [
+        839,
+        892
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=20 / Giant Snake, Spitting Cobra",
+      "cr": "1",
+      "conversion_notes": [
+        "Source fixed HP, scores, reach 10 ft. bite, range 20/40 ft. spit, damage, attack bonuses and DCs remain. Neither attack gains an unprinted Poisoned condition. Standard +2 proficiency completes an omitted field.",
+        "Spit’s successful-save next-attack penalty has no source expiry; the conversion ends it at the end of the target’s next turn, matching the failure duration. Threat Display affects only the next attack against this snake, without adding global Weakened or fear. All attack damage and riders require an unblocked strike."
+      ]
+    },
+    {
+      "name": "Striped Musk Bear",
+      "source_name": "Skunkbear",
+      "source_kind": "printed statblock",
+      "source_page": 45,
+      "source_line_range": [
+        2037,
+        2077
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=45 / Skunkbear",
+      "cr": "2",
+      "conversion_notes": [
+        "Skunkbear becomes Striped Musk Bear. Source fixed numbers remain, including Claws 9 (2d4 + 3), whose dice average is 8. The source explicitly prints proficiency +2, which is retained.",
+        "The source places Stink Spray among traits without an activation cost. It becomes a standard action, replacing rather than accompanying Multiattack. Blindness and smell penalty end with this spray’s Poisoned effect; its Constitution recovery saves use current Poisoned disadvantage."
+      ]
+    },
+    {
+      "name": "Swarm of Famine Rats",
+      "source_name": "Swarm of Famine Rats",
+      "source_kind": "printed statblock",
+      "source_page": 46,
+      "source_line_range": [
+        2078,
+        2122
+      ],
+      "family": "beasts",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=46 / Swarm of Famine Rats",
+      "cr": "1",
+      "conversion_notes": [
+        "Source Small size, unaligned alignment, beast basis, DEX save +4, all core numbers and unrestricted fire/physical resistances remain. Fiendish evil is source flavor, not a change to fiend type. The source explicitly prints proficiency +2, which is retained.",
+        "Source Frightened immunity maps to Shaken, Afraid and Terrified; Restrained immunity maps to Snared. Petrification immunity stays an explicit trait rather than a new global condition. Disease immunity includes current Diseased.",
+        "The swarm is one creature; its half-HP bite is 5 (2d4). There is no disease-on-hit, summoned controller or rat command feature. Crop feeding stays an encounter consequence without an invented combat multiplier."
+      ]
+    }
+  ]
+}

@@ -12,9 +12,9 @@ function items(){return [
   weapon('Sling','thrown & other','thrown & other',{type:'simple',properties:'Range 30 ft'}),
   {name:'Armor',group:'Light armor',entryId:id('items','Light armor','Armor'),details:{'Base AC':13,properties:'Bulk 3'}}
 ];}
-function prowess(){return {choices:[{key:'weapon-groups',label:'Weapon group',type:'weapon-group',groupSource:'profile',trainedOnly:true,weaponTypes:['martial']}],effects:[{target:'weaponGroupAttack',choice:'weapon-groups',amount:1},{target:'weaponGroupDamage',choice:'weapon-groups',amount:1}]};}
-function veteran(){return {choices:[{key:'weapon-groups',label:'Weapon group',type:'weapon-group',groupSource:'catalog',excludeGroupTerms:['bow','firearm','launcher'],allowGroupTerms:['crossbow']}],effects:[{add:{armorBulkReduction:1}}]};}
-function maneuver(count=1){return {choices:[{key:'maneuvers',label:'Named maneuvers',type:'maneuver',trainedOnly:true,count}]};}
+function prowess(){return {repeatLimit:1,abilityIncrease:false,choices:[{key:'weapon-groups',label:'Weapon group',type:'weapon-group',groupSource:'profile',trainedOnly:true,weaponTypes:['martial']}],effects:[{target:'weaponGroupAttack',choice:'weapon-groups',amount:1},{target:'weaponGroupDamage',choice:'weapon-groups',amount:1}]};}
+function veteran(){return {repeatLimit:1,abilityIncrease:false,choices:[{key:'weapon-groups',label:'Weapon group',type:'weapon-group',groupSource:'catalog',excludeGroupTerms:['bow','firearm','launcher'],allowGroupTerms:['crossbow']}],effects:[{add:{armorBulkReduction:1}}]};}
+function maneuver(count=1){return {repeatLimit:1,abilityIncrease:false,choices:[{key:'maneuvers',label:'Named maneuvers',type:'maneuver',trainedOnly:true,count}]};}
 function context(){
   const result=vm.createContext({crypto:require('node:crypto').webcrypto});
   for(const name of ['magic-items','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),result);

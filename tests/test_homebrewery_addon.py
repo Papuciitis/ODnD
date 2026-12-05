@@ -7,7 +7,7 @@ from catalog_expectations import (ARCHIVED_ORIGINAL_MONSTER_SOURCES, archived_mo
 from compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
-REVIEW_CREATURE_IDS = {'homebrewery-resilient-plant', 'homebrewery-geochemical-golem'}
+REVIEW_CREATURE_NAMES = {'Resilient Plant', 'Geochemical Golem'}
 TARTA_CREATURE_OPTION_SOURCES = {'monsters/tarta-elementals-low.yaml', 'monsters/tarta-elementals-high.yaml',
                                  'monsters/tarta-summons.yaml'}
 
@@ -25,8 +25,7 @@ class HomebreweryAddonTests(unittest.TestCase):
         for source, original in self.archived:
             with self.subTest(source=source, name=original['name']):
                 entry = self.by_original[(original['group'], original['name'])]
-                if 'id' in original:
-                    self.assertEqual(entry['details']['id'], str(original['id']))
+                self.assertRegex(entry['details']['id'], r'^mon-[a-f0-9]{20}$')
                 if source.startswith('monsters/tarta-'):
                     self.assertTrue(entry['details']['original_5e'])
                     self.assertTrue(entry['details']['source_ref'])
@@ -36,7 +35,7 @@ class HomebreweryAddonTests(unittest.TestCase):
             ('homebrewery-geochemical-golem', 'Geochemical Golem', 'monsters/earth-elementals.yaml'),
         ]:
             with self.subTest(monster=identity):
-                entry = self.by_id[identity]
+                entry = self.monsters[name]
                 self.assertEqual((entry['source'], entry['group'], entry['name']),
                                  (source, 'Tarta Homebrewery - Summons', name))
                 self.assertTrue(entry['details']['original_5e'])
@@ -85,7 +84,7 @@ class HomebreweryAddonTests(unittest.TestCase):
         names = {reference['monster'] for reference in options['details']['summons']}
         expected = {self.by_original[(entry['group'], entry['name'])]['name']
                     for source, entry in self.archived if source in TARTA_CREATURE_OPTION_SOURCES}
-        expected.update(self.by_id[identity]['name'] for identity in REVIEW_CREATURE_IDS)
+        expected.update(REVIEW_CREATURE_NAMES)
         self.assertEqual(names, expected)
         self.assertEqual(options['details']['summon_label'], 'Creature options')
         for name in expected:

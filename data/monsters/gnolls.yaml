@@ -1,10 +1,9 @@
 section: monsters
 entries:
-
 - name: Gnoll Spear Raider
   group: Chronica · Enemies/gnolls
-  encounter_theme: Orc & gnoll warbands
-  id: chronica-15910
+  reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15910
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (gnoll), chaotic evil
   ac: '15'
   hp: 5d8
@@ -18,9 +17,8 @@ entries:
     cha: '7'
   traits:
   - name: Rampage
-    description: >-
-      When the gnoll reduces a creature to 0 hit points with a melee attack on its turn the gnoll can take
-      a bonus action to move up to half its speed and make a bite attack.
+    description: |-
+      When the gnoll reduces a creature to 0 hit points with a melee attack on its turn the gnoll can take a bonus action to move up to half its speed and make a bite attack.
   actions:
   - name: Bite
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d4+2 Piercing.'
@@ -28,125 +26,17 @@ entries:
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft (20/60 ft). Unblocked strike: 1d6+2 Piercing.'
   - name: Spear (Two handed)
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d8+2 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 1/2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Naming-only override: generic encounter title and neutral creature references replace personal names and
-    gender labels. Original source identity and all combat statistics are retained.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15910
-  original_5e:
-    description: >-
-      Gnolls are feral, hyena-headed humanoids that attack without warning, slaughtering their victims and
-      devouring their flesh.
-    notes: ''
-    stats:
-      '98557':
-      - '+2'
-      '98558':
-      - '+1'
-      '98559':
-      - '+0'
-      '98560':
-      - '-2'
-      '98561':
-      - '+0'
-      '98562':
-      - '-2'
-      '98563':
-      - 5d8
-      '98564':
-      - '15'
-      '98565':
-      - '30'
-      '98583':
-      - 280-320 pounds
-      '98582':
-      - 7 feet - 7 feet 6 inches
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+4'
-      - 5 ft
-      - 1d4+2
-      - Piercing
-      '98589':
-      - Spear
-      - '+4'
-      - 5 ft (20/60 ft)
-      - 1d6+2
-      - Piercing
-      '98588':
-      - Spear (Two handed)
-      - '+4'
-      - 5 ft
-      - 1d8+2
-      - Piercing
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Rampage
-      - >-
-        When the gnoll reduces a creature to 0 hit points with a melee attack on its turn the gnoll can take
-        a bonus action to move up to half its speed and make a bite attack.
-      '98587':
-      - ''
-      '98645':
-      - ''
-      '98650':
-      - ''
-      '98649':
-      - ''
-      '98648':
-      - ''
-      '98647':
-      - ''
-      '98646':
-      - ''
-  description: >-
-    Gnolls are feral, hyena-headed humanoids that attack without warning, slaughtering their victims and devouring
-    their flesh.
+  description: |-
+    Gnolls are feral, hyena-headed humanoids that attack without warning, slaughtering their victims and devouring their flesh.
   height: 7 feet - 7 feet 6 inches
   weight: 280-320 pounds
   cr: 1/2
   senses: darkvision 60 ft., passive Perception 10
   languages: Gnoll
-  source_original_meta: Humanoid
   ability_score_status: sourced
-  source_ability_scores:
-    method: compatible_donor
-    profile: Gnoll
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+2'
-      dex: '+1'
-      con: '+0'
-      int: '-2'
-      wis: '+0'
-      cha: '-2'
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: humanoid
   alignment: chaotic evil
@@ -154,14 +44,12 @@ entries:
     original_name: Gnoll Spearmen
     generic_name: Gnoll Spear Raider
     changed_on: '2026-11-27'
-    note: >-
-      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment
-      and mechanics are unchanged.
-
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
 - name: Gnoll Ranger
   group: Chronica · Enemies/gnolls
-  encounter_theme: Orc & gnoll warbands
-  id: chronica-15911
+  reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15911
+  encounter_theme: Settlements & roads
   meta: Medium humanoid (gnoll), chaotic evil
   ac: '15'
   hp: 5d8
@@ -175,116 +63,26 @@ entries:
     cha: '7'
   traits:
   - name: Rampage
-    description: >-
-      When the gnoll reduces a creature to 0 hit points with a melee attack on its turn the gnoll can take
-      a bonus action to move up to half its speed and make a bite attack.
+    description: |-
+      When the gnoll reduces a creature to 0 hit points with a melee attack on its turn the gnoll can take a bonus action to move up to half its speed and make a bite attack.
   actions:
   - name: Bite
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d4+2 Piercing.'
   - name: Longbow
     description: 'Attack +3 to hit; Block DC 11. Reach/range: 150/600 ft. Unblocked strike: 1d8+1 Piercing.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. Selected existing published scores; all six modifiers match
-    the campaign. This does not claim the unrecorded original exact score was recovered. Original modifier-only
-    values remain in source_ability_scores and original_5e. Current condition names use data/conditions.yaml;
-    source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 1/2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15911
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+2'
-      '98558':
-      - '+1'
-      '98559':
-      - '+0'
-      '98560':
-      - '-2'
-      '98561':
-      - '+0'
-      '98562':
-      - '-2'
-      '98563':
-      - 5d8
-      '98564':
-      - '15'
-      '98565':
-      - '30'
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+4'
-      - 5 ft
-      - 1d4+2
-      - Piercing
-      '98589':
-      - Longbow
-      - '+3'
-      - 150/600 ft
-      - 1d8+1
-      - Piercing
-      '98588': []
-      '98587': []
-      '98645': []
-      '98593': []
-      '98592': []
-      '98591': []
-      '98651':
-      - Rampage
-      - >-
-        When the gnoll reduces a creature to 0 hit points with a melee attack on its turn the gnoll can take
-        a bonus action to move up to half its speed and make a bite attack.
-      '98650': []
-      '98649': []
-      '98648': []
-      '98647': []
-      '98646': []
   cr: 1/2
   senses: darkvision 60 ft., passive Perception 10
   languages: Gnoll
-  source_original_meta: Humanoid
   ability_score_status: sourced
-  source_ability_scores:
-    method: compatible_donor
-    profile: Gnoll
-    source: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-g
-    note: >-
-      Selected existing published scores; all six modifiers match the campaign. This does not claim the unrecorded
-      original exact score was recovered.
-    original_modifiers:
-      str: '+2'
-      dex: '+1'
-      con: '+0'
-      int: '-2'
-      wis: '+0'
-      cha: '-2'
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: humanoid
   alignment: chaotic evil
-
 - name: Gnoll Flayface Rider
   group: Chronica · Enemies/gnolls
-  id: chronica-15915
+  reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15915
   meta: Humanoid
   ac: '16'
   hp: 5d10+10
@@ -298,124 +96,23 @@ entries:
     cha: '6'
   traits:
   - name: Unwavering Mark
-    description: >-
-      After landing an unblocked melee weapon strike, the gnoll may mark the target until the end of the gnoll's
-      next turn. The mark ends early if the gnoll is Incapacitated or dies, or someone else marks the target.
-      While the target is within 5 ft. of the gnoll, it has disadvantage on attack rolls that do not target
-      the gnoll. The missing trigger and duration use the existing Cavalier Unwavering Mark feature; no unrecorded
-      fighter-level retaliation is added.
+    description: |-
+      After landing an unblocked melee weapon strike, the gnoll may mark the target until the end of the gnoll's next turn. The mark ends early if the gnoll is Incapacitated or dies, or someone else marks the target. While the target is within 5 ft. of the gnoll, it has disadvantage on attack rolls that do not target the gnoll. The missing trigger and duration use the existing Cavalier Unwavering Mark feature; no unrecorded fighter-level retaliation is added.
   actions:
   - name: Bite
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d4+3 Piercing.'
   - name: Flail
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d8+2 Bludgeoning.'
-  conversion_notes:
-  - >-
-    Converted to Vara Block, unblocked-strike riders, current named conditions and current spell references.
-    AC, HP and attack modifiers remain the campaign creature's fixed statistics; no equipment is inferred
-    from AC alone.
-  - >-
-    The six ability fields are numerical scores. User-authorized reconstruction: choose the lower valid score
-    for each recorded modifier (minimum 1). These are playable replacements, not claims about unrecorded original
-    scores. Original modifier-only values remain in source_ability_scores and original_5e. Current condition
-    names use data/conditions.yaml; source durations, DCs and escape methods remain specific creature rules.
-  - >-
-    Short rest takes one day and long rest takes one week by default. Printed per-day uses remain per-day.
-    Recharge X–Y is a d6 roll at the start of the creature's turn.
-  - >-
-    CR 2 is a provisional Vara encounter estimate based on this converted creature's HP, defenses, attacks
-    and control effects; validate against party performance in play.
-  - >-
-    Naming-only override: reusable creature title and consistent creature references; combat statistics and
-    equipment retained.
-  source_ref: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15915
-  original_5e:
-    description: ''
-    notes: ''
-    stats:
-      '98557':
-      - '+3'
-      '98558':
-      - '+1'
-      '98559':
-      - '+2'
-      '98560':
-      - '-1'
-      '98561':
-      - '+0'
-      '98562':
-      - '-2'
-      '98563':
-      - 5d10+10
-      '98564':
-      - '16'
-      '98565':
-      - '30'
-      '98583': []
-      '98582': []
-      '98596': []
-      '98595': []
-      '98590':
-      - Bite
-      - '+5'
-      - 5 ft
-      - 1d4+3
-      - Piercing
-      '98589':
-      - Flail
-      - '+5'
-      - 5 ft
-      - 1d8+2
-      - Bludgeoning
-      '98588': []
-      '98587': []
-      '98645': []
-      '98593': []
-      '98592':
-      - Falling of mount
-      '98591': []
-      '98651':
-      - Unwavering Mark
-      - >-
-        While it is within 5 feet of you a creature marked by you has disadvantage on any attack roll that
-        doesn't target you.
-      '98650': []
-      '98649': []
-      '98648': []
-      '98647': []
-      '98646': []
   resistances: Falling of mount
   cr: '2'
-  replacement_sources:
-  - https://www.dndbeyond.com/sheet-pdfs/Morberis_163063989.pdf
   ability_score_status: reconstructed
-  source_ability_scores:
-    method: reconstructed
-    profile: Compatible playable scores
-    source: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15915
-    note: >-
-      User-authorized reconstruction: choose the lower valid score for each recorded modifier (minimum 1).
-      These are playable replacements, not claims about unrecorded original scores.
-    original_modifiers:
-      str: '+3'
-      dex: '+1'
-      con: '+2'
-      int: '-1'
-      wis: '+0'
-      cha: '-2'
   senses: passive Perception 10 (untrained default; special senses not recorded)
-  source_general_stats:
-    senses: >-
-      Standard passive-check total 10 + recorded Wisdom modifier; no perception training or special sense
-      is invented.
   languages: Not recorded
   block: 1 pool / +1 check
-  block_rules: >-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate
-    blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block.
-    Saving-throw-only effects cannot be Blocked.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   type: humanoid
-  encounter_theme: Orc & gnoll warbands
+  encounter_theme: Settlements & roads
   source_naming:
     original_name: Gnoll Krenshar rider
     previous_names:

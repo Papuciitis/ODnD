@@ -6,7 +6,6 @@
   const abilityNames=globalThis.RulesConfig.abilityNames;
   const codes=Object.keys(abilityNames);
   const clone=value=>JSON.parse(JSON.stringify(value));
-  const prose=value=>typeof value==='string'?value:Array.isArray(value)?value.map(prose).join('\n'):value && typeof value==='object'?Object.values(value).map(prose).join('\n'):'';
   const idOf=entry=>entry.entryId || globalThis.RuleIdentity.entryId('spells',entry);
   function fieldSelection(field,saved) {
     if(!field)return {slots:[],values:[],inactive:[]};
@@ -31,15 +30,13 @@
       }
     }
   }
-  function grantsAbility(entry) {
-    if(entry.automation && (globalThis.CharacterAutomation?.hasMechanics(entry.automation) ?? true)){const rule=entry.automation,positive=changes=>Object.values(changes || {}).some(amount=>amount>0);return rule.abilityIncrease ?? (!!rule.effects?.some(effect=>effect.target==='abilities' && (effect.amount ?? 1)>0 || positive(effect.add?.abilities)) || !!rule.choices?.some(field=>field.options?.some(option=>positive(option.effects?.abilities))));}
-    const raw=entry.details?.description || '';
-    return /(?:increase|gain)[^.\n]*(?:ability score|attribute)[^.\n]*(?:by 1|\+1)|\+\d+ (?:to |bonus to )?(?:strength|dexterity|constitution|intelligence|wisdom|charisma)(?! checks?| saves?| rolls?)\b/i.test(raw);
+  function currentFeat(entry) {
+    const rule=entry.automation;
+    if(!rule || typeof rule.abilityIncrease!=='boolean' || !Number.isSafeInteger(rule.repeatLimit) || rule.repeatLimit<1)throw new Error('Character creation requires a compiled feat: '+entry.name+'.');
+    return rule;
   }
-  function repeatLimit(entry) {
-    if(entry.automation?.repeatLimit)return entry.automation.repeatLimit;
-    return /can be taken multiple times/i.test(prose(entry.details))?100:1;
-  }
+  function grantsAbility(entry) {return currentFeat(entry).abilityIncrease;}
+  function repeatLimit(entry) {return currentFeat(entry).repeatLimit;}
   function tierRequirements(entry,taken,derived) {
     if(entry.automation?.repeatRequirements?.length)return entry.automation.repeatRequirements[Math.min(taken,entry.automation.repeatRequirements.length-1)];
     return (entry.automation?.trainingProgressions || []).map(rule=>globalThis.CharacterTraining?.resolve(rule,derived || {}).requires).filter(Boolean).map(rule=>abilityNames[rule.ability]+' '+rule.minimum).join(' and ');

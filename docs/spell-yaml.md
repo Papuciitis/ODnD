@@ -35,7 +35,24 @@ Leave fields absent when the rule does not supply them. Optional `area`, `higher
 
 ## Upgrades
 
-`meta.name` is the heading, and `meta.desc` is the introduction. Keep level instructions and automatic improvements there. Current cantrip pick schedules are derived from that introduction, so retain its complete wording when editing. An automatic improvement section can have `items: []`.
+`upgrades` works on cantrips, hexes and leveled spells. Keep the spell's actual `lvl`; an upgrade list does not make it a cantrip. `meta.name` is the heading, and `meta.desc` is the introduction. Keep character-level instructions and automatic improvements there. Character-level pick schedules are derived from that introduction, so retain its complete wording when editing. An automatic improvement section can have `items: []`. Spell-slot improvements stay in `higher_levels`.
+
+For upgrades unlocked by a skill bonus, add `meta.unlock` beside the printed introduction. Seanse of prayer uses its original rule:
+
+```yaml
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: 'Choose an upgrade once you reach a +7, +10, and +13 bonus to religion:'
+        unlock:
+          skill: Religion
+          bonuses: [7, 10, 13]
+      items:
+        # Keep the spell's existing named upgrade items here.
+```
+
+Each threshold grants one choice. Use a configured skill name and an increasing list of distinct bonuses. The client checks the current total skill bonus, including the linked ability, proficiency/expertise and additional bonuses. Saved picks remain available when a threshold becomes active again. Choose these upgrades in **Spells → Spell upgrades** in the builder; the sheet shows selected upgrade rules with the spell.
 
 Each item has a short `name` and its complete `desc`. The picker and sheet show the rule text as well as the title. Choose the item's repeat permission explicitly:
 

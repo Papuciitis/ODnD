@@ -1,0 +1,432 @@
+{
+  "source_url": "https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica",
+  "original_public_source": "https://homebrewery.naturalcrit.com/share/B18hoAlHE",
+  "retrieved": "2026-12-03",
+  "profiles": [
+    {
+      "source_name": "Haunt of Hightower",
+      "source_page": 2,
+      "source_kind": "printed statblock",
+      "original_5e": {
+        "name": "Haunt of Hightower",
+        "ac": 15,
+        "hp": 102,
+        "cr": "6",
+        "speed": "30 ft., fly 60 ft.",
+        "scores": [
+          15,
+          18,
+          20,
+          9,
+          13,
+          14
+        ],
+        "hp_expression": "102 (13d8 + 50)",
+        "printed_ability_modifiers": [
+          "+2",
+          "+4",
+          "+5",
+          "+0",
+          "+1",
+          "+2"
+        ],
+        "saving_throws": "Str +5, Dex +7, Cha +5",
+        "skills": "Perception +4, Stealth +7",
+        "attacks": [
+          {
+            "name": "Bite",
+            "bonus": 5,
+            "reach": 5,
+            "piercing": "6 (1d8+2)",
+            "necrotic": "12 (4d6)"
+          },
+          {
+            "name": "Claws",
+            "bonus": 5,
+            "reach": 5,
+            "slashing": "6 (1d8+2)",
+            "save": 14,
+            "source_condition": "paralyzed",
+            "duration": "1 minute, Constitution recovery each turn"
+          }
+        ],
+        "innate_spells": {
+          "dc": 13,
+          "attack": 5,
+          "uses_each_per_day": 3,
+          "spells": [
+            "Fear",
+            "Misty Step",
+            "Vampiric Touch"
+          ]
+        },
+        "regeneration": 5,
+        "xp": 2300
+      }
+    },
+    {
+      "source_name": "Mesmerizing Benthid",
+      "source_page": 3,
+      "source_kind": "printed statblock",
+      "original_5e": {
+        "name": "Mesmerizing Benthid",
+        "ac": 13,
+        "hp": 70,
+        "cr": "2",
+        "speed": "10 ft., swim 60 ft.",
+        "scores": [
+          17,
+          14,
+          15,
+          14,
+          11,
+          5
+        ],
+        "hp_expression": "70 (10d10 + 20)",
+        "skills": "Stealth +5, Perception +3",
+        "innate_spells": {
+          "dc": 13,
+          "attack": 5,
+          "at_will": [
+            "Minor Illusion",
+            "Mirror Image"
+          ],
+          "uses_per_day": 2,
+          "limited": [
+            "Major Image (self image only)"
+          ]
+        },
+        "tentacles": {
+          "attack": 6,
+          "reach": 15,
+          "damage": "9 (2d6+3) bludgeoning",
+          "escape_dc": 16,
+          "max_grapples": 4
+        },
+        "illusion_backlash": {
+          "save": 12,
+          "ability": "Wisdom",
+          "condition": "stunned",
+          "end": "end of target next turn"
+        },
+        "printed_ability_modifiers": [
+          "+3",
+          "+2",
+          "+2",
+          "+2",
+          "+0",
+          "-2"
+        ],
+        "xp": 450
+      }
+    },
+    {
+      "source_name": "Biogenic Ooze",
+      "source_page": 4,
+      "source_kind": "printed statblock",
+      "original_5e": {
+        "name": "Biogenic Ooze",
+        "ac": 8,
+        "hp": 96,
+        "cr": "4",
+        "speed": "30 ft., climb 30 ft.",
+        "scores": [
+          16,
+          8,
+          18,
+          1,
+          6,
+          1
+        ],
+        "hp_expression": "96 (12d8 + 48)",
+        "damage_immunities": [
+          "Acid",
+          "Cold"
+        ],
+        "regeneration": 10,
+        "cold_suppresses_regeneration": true,
+        "pseudopod": {
+          "attack": 6,
+          "reach": 5,
+          "damage": "10 (3d6) acid"
+        },
+        "replication": {
+          "adjacent_distance": 5,
+          "size": "Medium",
+          "hp": "half parent current HP",
+          "can_replicate": false,
+          "printed_duration": null,
+          "printed_population_limit": null
+        },
+        "printed_ability_modifiers": [
+          "+3",
+          "-1",
+          "+4",
+          "-5",
+          "-2",
+          "-5"
+        ],
+        "xp": 1100
+      }
+    },
+    {
+      "source_name": "Azorius Patrol Drone",
+      "source_page": 5,
+      "source_kind": "printed statblock",
+      "original_5e": {
+        "name": "Azorius Patrol Drone",
+        "ac": 13,
+        "hp": 15,
+        "cr": "1/4",
+        "speed": "0 ft., fly 40 ft.",
+        "scores": [
+          3,
+          17,
+          10,
+          16,
+          14,
+          8
+        ],
+        "hp_expression": "15 (5d6 + 0)",
+        "skills": "Perception +8",
+        "passive_perception": 18,
+        "ray": {
+          "attack": 3,
+          "range": 30,
+          "damage": "5 (1d4+3) lightning",
+          "save": 12,
+          "ability": "Constitution",
+          "condition": "paralyzed",
+          "end": "end of target next turn"
+        },
+        "precision_lens": "double proficiency to Perception",
+        "printed_ability_modifiers": [
+          "-4",
+          "+3",
+          "+0",
+          "+3",
+          "+2",
+          "-1"
+        ],
+        "xp": 50
+      }
+    },
+    {
+      "source_name": "Dimir Spybug",
+      "source_page": 5,
+      "source_kind": "printed statblock",
+      "original_5e": {
+        "name": "Dimir Spybug",
+        "ac": 14,
+        "hp": 12,
+        "cr": "1/2",
+        "speed": "10 ft., fly 40 ft.",
+        "scores": [
+          2,
+          18,
+          11,
+          12,
+          16,
+          12
+        ],
+        "hp_expression": "12 (6d4 + 0)",
+        "skills": "Perception +6, Stealth +7",
+        "passive_perception": 16,
+        "stinger": {
+          "attack": 4,
+          "reach": 5,
+          "piercing": "2 (1d4)",
+          "poison": "6 (2d6)"
+        },
+        "recording_limit": "1 hour",
+        "recording_lost_on_destroy": true,
+        "source_speed_verified": "https://homebrewery.naturalcrit.com/share/B18hoAlHE",
+        "printed_ability_modifiers": [
+          "-4",
+          "+4",
+          "+0",
+          "+1",
+          "+3",
+          "+1"
+        ],
+        "xp": 100
+      }
+    },
+    {
+      "source_name": "Hellsteed",
+      "source_page": 6,
+      "source_kind": "printed statblock",
+      "original_5e": {
+        "name": "Hellsteed",
+        "ac": 12,
+        "hp": 32,
+        "cr": "1",
+        "speed": "40 ft.",
+        "scores": [
+          17,
+          14,
+          15,
+          4,
+          12,
+          8
+        ],
+        "hp_expression": "32 (4d10 + 12)",
+        "printed_con_modifier": "+3",
+        "hooves": {
+          "attack": 5,
+          "reach": 5,
+          "bludgeoning": "7 (1d6+3)",
+          "fire": "7 (2d6)"
+        },
+        "charge": {
+          "distance": 20,
+          "save": 13,
+          "ability": "Strength",
+          "condition": "prone"
+        },
+        "neigh": {
+          "range": 30,
+          "save": 12,
+          "ability": "Charisma",
+          "source_condition": "frightened",
+          "end": "end of target next turn"
+        },
+        "printed_ability_modifiers": [
+          "+3",
+          "+2",
+          "+3",
+          "-3",
+          "+1",
+          "-1"
+        ],
+        "xp": 200
+      }
+    },
+    {
+      "source_name": "Inferno Lion",
+      "source_page": 6,
+      "source_kind": "printed statblock",
+      "original_5e": {
+        "name": "Inferno Lion",
+        "ac": 13,
+        "hp": 56,
+        "cr": "2",
+        "speed": "50 ft.",
+        "scores": [
+          18,
+          15,
+          16,
+          8,
+          11,
+          12
+        ],
+        "hp_expression": "56 (7d10 + 21)",
+        "skills": "Perception +3, Stealth +5",
+        "bite": {
+          "attack": 6,
+          "reach": 5,
+          "piercing": "8 (1d8+4)",
+          "fire": "7 (2d6)"
+        },
+        "claw": {
+          "attack": 6,
+          "reach": 5,
+          "slashing": "8 (1d8+4)",
+          "fire": "7 (2d6)"
+        },
+        "pounce": {
+          "distance": 20,
+          "save": 12,
+          "ability": "Strength"
+        },
+        "running_leap": 25,
+        "printed_multiattack": false,
+        "printed_ability_modifiers": [
+          "+4",
+          "+2",
+          "+3",
+          "-1",
+          "+0",
+          "+1"
+        ],
+        "xp": 450
+      }
+    },
+    {
+      "source_name": "Rakdos Mammoth",
+      "source_page": 7,
+      "source_kind": "printed statblock",
+      "original_5e": {
+        "name": "Rakdos Mammoth",
+        "ac": 13,
+        "hp": 132,
+        "cr": "7",
+        "speed": "40 ft.",
+        "scores": [
+          22,
+          11,
+          20,
+          5,
+          12,
+          8
+        ],
+        "hp_expression": "132 (12d12 + 60)",
+        "gore": {
+          "attack": 8,
+          "reach": 5,
+          "damage": "18 (3d8+6) piercing"
+        },
+        "stomp": {
+          "attack": 8,
+          "reach": 5,
+          "damage": "21 (3d10+6)",
+          "source_damage_type": null
+        },
+        "fire_trunk": {
+          "recharge": "5-6",
+          "cone": 30,
+          "save": 14,
+          "ability": "Dexterity",
+          "damage": "24 (8d6) fire",
+          "successful_save": "half"
+        },
+        "charge": {
+          "distance": 20,
+          "save": 15,
+          "ability": "Strength"
+        },
+        "printed_multiattack": false,
+        "printed_ability_modifiers": [
+          "+6",
+          "+0",
+          "+5",
+          "-3",
+          "+1",
+          "-1"
+        ],
+        "xp": 2900
+      }
+    },
+    {
+      "source_name": "Biogenic Ooze (replicated offspring)",
+      "source_page": 4,
+      "source_kind": "defined offspring variant",
+      "original_5e": {
+        "derived_from": "Biogenic Ooze",
+        "has_separate_full_statblock": false,
+        "size": "Medium",
+        "hp_rule": "half parent current HP",
+        "replication": false,
+        "inherited_scores": [
+          16,
+          8,
+          18,
+          1,
+          6,
+          1
+        ],
+        "source_cr": null
+      }
+    }
+  ]
+}

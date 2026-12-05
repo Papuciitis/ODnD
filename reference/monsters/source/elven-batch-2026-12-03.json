@@ -1,0 +1,936 @@
+{
+  "batch": "2026-12-03-elven-creatures",
+  "sources": {
+    "T": "https://proficiency-in-brewers-supplies.tumblr.com/post/631561089504739328/25-elf-subraces",
+    "N": "https://nerdarchy.com/dd-subraces-for-elves-winged-wild-and-fierce/",
+    "images": [
+      {
+        "key": "1",
+        "filename": "codex-clipboard-6ea99e6d-b910-4782-ba2d-867c1c29f682.png",
+        "sha256": "7d6baf61d9470b8d413d80f1d0d5c5947446dad1f278536bc3ae7e8d5fdada28"
+      },
+      {
+        "key": "2",
+        "filename": "codex-clipboard-090afc38-73c1-4ecc-80a4-d6bcfde85516.png",
+        "sha256": "31956d6b4094bbec211c0882ebc3e25bf6afb7e26186b006da0a5114c0c83461"
+      },
+      {
+        "key": "3",
+        "filename": "codex-clipboard-dfd3efcf-6e06-447e-a7e4-207cd4494bf3.png",
+        "sha256": "fb93089d7a63df51e9fb07d0f81522325a814b70c45b104e045ef5d34edaa0cb"
+      },
+      {
+        "key": "4",
+        "filename": "codex-clipboard-5e618339-8772-4244-93ab-5028acb0bec4.png",
+        "sha256": "daa585088987fbbdf185da14a7c27e1fb258865c3f4e918738a04b216af8f89c"
+      },
+      {
+        "key": "5",
+        "filename": "codex-clipboard-dd06501b-acf7-43f8-9aff-cf88116dcfc7.png",
+        "sha256": "d18bac07bc0a1547620b7272777cf160a4d8c4c848b815d6a24040a8e43aa0bd"
+      },
+      {
+        "key": "6",
+        "filename": "codex-clipboard-ad0a36dc-e580-4341-90b0-96f1ba66ed97.png",
+        "sha256": "29d2e3bf70e8a22e88ed60b4798763eb12929e65802c0b8c9f8224c3bafd4697"
+      },
+      {
+        "key": "7",
+        "filename": "codex-clipboard-90a6993d-9eaa-4b43-a78c-782a3d87a948.png",
+        "sha256": "d5a434ebeab57ebbc4e4bbb098f907c2680a9c158ba19790b3b4475a5d664423"
+      },
+      {
+        "key": "8",
+        "filename": "codex-clipboard-f7cc17f1-c09c-4ee1-bee3-b8d96ec8b9ae.png",
+        "sha256": "3e7f3d41c95f9244565b7b7425d365e5af7a2726b7ddc3f643bedabf5fc12186"
+      },
+      {
+        "key": "9",
+        "filename": "codex-clipboard-abf1cd88-8c66-4c28-a495-54e3f4f20288.png",
+        "sha256": "3b5b65f672ee573e24e8a22c946c33adcc9d9b7aef9f67c48ab15db0e00ae1fa"
+      },
+      {
+        "key": "10",
+        "filename": "codex-clipboard-fcfbc8f9-1f63-423f-a9a0-253bddd4f431.png",
+        "sha256": "9594b090a38fa84ab859c540552c68248fd00b1af131a87740a37ebe8aace468"
+      },
+      {
+        "key": "11",
+        "filename": "codex-clipboard-5a2d8889-27ad-4bfd-890f-248eb50c765f.png",
+        "sha256": "46335515a7aa43b70976a8b35702ee0d68a7217930a5a99913d575e6acfdda76"
+      },
+      {
+        "key": "12",
+        "filename": "codex-clipboard-3db00b6b-1b52-45b0-8b8e-b2ab29fc285b.png",
+        "sha256": "3783067c522335229ad27dcdcd170499d3e29d0f9eedd11854aace64d2fa256c"
+      },
+      {
+        "key": "13",
+        "filename": "codex-clipboard-f09c42dc-655d-468b-b304-35861f496895.png",
+        "sha256": "1fbeca5a2af696f4eeabe8201846e777025f5768840f83742b7d43491db4acf3"
+      },
+      {
+        "key": "14",
+        "filename": "codex-clipboard-70ae95f4-98ba-4b96-af1c-03984831168e.png",
+        "sha256": "b02338d0766609b175332e5544a768da2c711fe44f2791b4aeb30fcc4442ddca"
+      },
+      {
+        "key": "15",
+        "filename": "codex-clipboard-43e3681d-c54a-4a15-9704-dbcd6e28a0cd.png",
+        "sha256": "4ab8f33c6b825202c4c8c9556a64dcba4893b4debb46954fc5cec4769fec1f9a",
+        "superseded_by": "15-replacement"
+      },
+      {
+        "key": "16",
+        "filename": "codex-clipboard-097bde34-3984-417e-a487-e25b056fe34e.png",
+        "sha256": "3deffad482aa63eac9f747d7b7ad823a977407707abce9f79f5445b424300707"
+      },
+      {
+        "key": "17",
+        "filename": "codex-clipboard-fd2d0ef2-7381-4b93-9d70-bb4925f79626.png",
+        "sha256": "d9b62743d8bfc11e39428ebb0321d366186fbcb3769068718c1fbf9ea5526515"
+      },
+      {
+        "key": "18",
+        "filename": "codex-clipboard-f217f7f9-8a0a-47c8-b7cc-002ddad733da.png",
+        "sha256": "d6e96b59046c0f142e440a097a0da973959cef4c98cfb089ffaefa4485864cc2"
+      },
+      {
+        "key": "19",
+        "filename": "codex-clipboard-f1680295-402d-4aae-b11e-b0bdf7b3c2f0.png",
+        "sha256": "6400ab154aaddda49c5222634a144bfa21bb1618802820955dbb7d9c589fef75"
+      },
+      {
+        "key": "20",
+        "filename": "codex-clipboard-da3f5f62-5fdb-46f0-8c41-151027ef3b03.png",
+        "sha256": "a6adf5f4dd4bea67121d53844e6ecdbe09a751523c0c444632be9412a47ae6f1"
+      },
+      {
+        "key": "21",
+        "filename": "codex-clipboard-3794a6f7-e78b-41b7-b6c1-212ccdc57e28.png",
+        "sha256": "ffc41ccce1b4737c8d7d110d2d048cc2a0bb260074786ed3ac6c63e5d4225efa"
+      },
+      {
+        "key": "22",
+        "filename": "codex-clipboard-b782d47c-79ab-4f86-935d-cc0d5a9c943c.png",
+        "sha256": "5de20db1a07c18c1729563bfbc7f85d81730080fd936c6f5257af7e4e20172a9"
+      },
+      {
+        "key": "23",
+        "filename": "codex-clipboard-a8fdeaa7-5c6c-46eb-a461-d9e201237f60.png",
+        "sha256": "1f21bdb656ac4db33bf07f3ca0b87446ef5fe75aa6968ab2fd2095e639df11f2"
+      },
+      {
+        "key": "24",
+        "filename": "codex-clipboard-e5a61f7a-c167-4ce6-881b-78d7359f257b.png",
+        "sha256": "05e5dd8a47db80d6524b2739726bc74e5f21fd957a566933aaab0021bb4229bf"
+      },
+      {
+        "key": "25",
+        "filename": "codex-clipboard-d9adbbe4-6057-4560-8c83-e1b0bd0197f3.png",
+        "sha256": "64d461c4794710eeab34d9e148fd21130824325366444aa4b8ce2d68c4225b95"
+      },
+      {
+        "key": "26",
+        "filename": "codex-clipboard-6306270f-14c9-4d43-9a58-64581ca839b6.png",
+        "sha256": "85496b1799b6695b5bc0a04cf41156c1ae36f645413b63ce9775126ca89a70c3"
+      },
+      {
+        "key": "27",
+        "filename": "codex-clipboard-f955871f-0ccc-416f-b8bf-72b9dc848b34.png",
+        "sha256": "3d4e8860ad33de0ac14afd167fc7a26c7be3861c0238f6dab43096ea65046c0c"
+      },
+      {
+        "key": "28",
+        "filename": "codex-clipboard-0687d851-35be-4b2d-8ef0-796675f7dfb7.png",
+        "sha256": "26d9b829f272d5f2ad9c31a757369cb0fb2b5c11c81bef5f0c8b2ad2b5105ec2"
+      },
+      {
+        "key": "29",
+        "filename": "codex-clipboard-ee8596d7-0bc3-45db-8d10-bfb2c1d0728d.png",
+        "sha256": "4afaac70577ccb00f665913c765bf0eff5a813aa0f5565fee9ffdacc1b99a385"
+      },
+      {
+        "key": "30",
+        "filename": "codex-clipboard-eac7abf6-277e-42e0-9488-71022b750faa.png",
+        "sha256": "4faaeb578ae00930694107d25b18f10d282c58dc8b67a8e1a33a35005a6c45d2"
+      },
+      {
+        "key": "31",
+        "filename": "codex-clipboard-1bd77eba-e689-4035-8321-7beea74b1124.png",
+        "sha256": "e117f4ad3ce0acfc2664202b20cb0be91f109c6b4a7ad8574da694cfc8a89728"
+      },
+      {
+        "key": "32",
+        "filename": "codex-clipboard-d17dbe45-1100-4676-b424-6ccc60846209.png",
+        "sha256": "0de36093942f8fa6027a332950dbdaa68bda6fd19d771b86616da7aa99805261"
+      },
+      {
+        "key": "33",
+        "filename": "codex-clipboard-ee3052dd-c494-428b-9639-8b4727bdd76b.png",
+        "sha256": "3dbb5be9e039be7765c6f238d74fdd870bd49399c78f1ee8f8ab54e194e22a66"
+      },
+      {
+        "key": "34",
+        "filename": "codex-clipboard-ea264ab8-5bec-421d-bcd3-91abefaa39bc.png",
+        "sha256": "2ec3028c515e1a25dc80edf43f430dda4bb4c8ba231bea67575da34ca89ca430"
+      },
+      {
+        "key": "35",
+        "filename": "codex-clipboard-b15e6811-ab6b-4535-a3c9-e36386d420d5.png",
+        "sha256": "71125b32d271395b6035369a4271fe1106a4725a4ae32eff247b6316851e13a6"
+      },
+      {
+        "key": "15-replacement",
+        "filename": "codex-clipboard-19f272b2-fd06-4f94-ac8c-313a29296606.png",
+        "sha256": "eb4ceb15aceb23be1f1a716fc2dc52c2e0a990cfe5e43522a0f9bdaecbdb221e"
+      }
+    ]
+  },
+  "creatures": [
+    {
+      "name": "Bladesworn Elf Duelist",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Bladesworn Elf Duelist",
+      "kind": "elf",
+      "ancestry_trait": "Noble-line",
+      "sources": [
+        "T:Bladesworn"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Corrupted Elf Avenger",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Corrupted Elf Avenger",
+      "kind": "elf",
+      "ancestry_trait": "Heavy soul",
+      "sources": [
+        "T:Corrupted"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Mountain Elf Axeguard",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Mountain Elf Axeguard",
+      "kind": "elf",
+      "ancestry_trait": "Fae luck",
+      "sources": [
+        "T:Mountain"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Titanblood Elf Hauler",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Titanblood Elf Hauler",
+      "kind": "elf",
+      "ancestry_trait": "Eladrii descendant",
+      "sources": [
+        "T:Titanborne"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Wild Elf Hunter",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Wild Elf Hunter",
+      "kind": "elf",
+      "ancestry_trait": "Fae-blooded",
+      "sources": [
+        "T:Wild",
+        "N:Wild elves",
+        "image:2"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Alluvium Elf Slinker",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Alluvium Elf Slinker",
+      "kind": "elf",
+      "ancestry_trait": "Attuned form",
+      "sources": [
+        "T:Alluvium"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Mire Elf Netguard",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Mire Elf Netguard",
+      "kind": "elf",
+      "ancestry_trait": "Heavy soul",
+      "sources": [
+        "T:Mire"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Planewalker Elf Envoy",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Planewalker Elf Envoy",
+      "kind": "elf",
+      "ancestry_trait": "Arcane intuition",
+      "sources": [
+        "T:Planewalker"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Silt Elf Wayfarer",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Silt Elf Wayfarer",
+      "kind": "elf",
+      "ancestry_trait": "Moon-blooded",
+      "sources": [
+        "T:Silt"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Snow Elf Scout",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Snow Elf Scout",
+      "kind": "elf",
+      "ancestry_trait": "Moon-blooded",
+      "sources": [
+        "T:Snow"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Bowsworn Elf Hunter",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Bowsworn Elf Hunter",
+      "kind": "elf",
+      "ancestry_trait": "Elven marksmanship",
+      "sources": [
+        "T:Bowsworn"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Grave Elf Watcher",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Grave Elf Watcher",
+      "kind": "elf",
+      "ancestry_trait": "Heavy soul",
+      "sources": [
+        "T:Grave"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Green Elf Speaker",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Green Elf Speaker",
+      "kind": "elf",
+      "ancestry_trait": "Fae-blooded",
+      "sources": [
+        "T:Green"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Silver Elf Exorcist",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Silver Elf Exorcist",
+      "kind": "elf",
+      "ancestry_trait": "Heavy soul",
+      "sources": [
+        "T:Silver"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Shadow-Line Elf Infiltrator",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Shadow-Line Elf Infiltrator",
+      "kind": "elf",
+      "ancestry_trait": "Shadow-lineage",
+      "sources": [
+        "T:Shadowsworn",
+        "image:1:shadow"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Bone Elf Carver",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Bone Elf Carver",
+      "kind": "elf",
+      "ancestry_trait": "Attuned form",
+      "sources": [
+        "T:Bone"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Bronze Elf Artisan",
+      "family": "constructs",
+      "reference": "Elven resource batch / 2026-12-03 / Bronze Elf Artisan",
+      "kind": "constructs",
+      "ancestry_trait": null,
+      "sources": [
+        "T:Bronze"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Omen Elf Hexer",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Omen Elf Hexer",
+      "kind": "elf",
+      "ancestry_trait": "Outcast house descendant",
+      "sources": [
+        "T:Omen"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Star Elf Mindseer",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Star Elf Mindseer",
+      "kind": "elf",
+      "ancestry_trait": "Heavy soul",
+      "sources": [
+        "T:Star"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Wandsworn Elf Mage",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Wandsworn Elf Mage",
+      "kind": "elf",
+      "ancestry_trait": "Arcane intuition",
+      "sources": [
+        "T:Wandsworn"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Radiant Elf Healer",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Radiant Elf Healer",
+      "kind": "elf",
+      "ancestry_trait": "Fae-blooded",
+      "sources": [
+        "T:Aether"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Beach Elf Mariner",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Beach Elf Mariner",
+      "kind": "elf",
+      "ancestry_trait": "Fae luck",
+      "sources": [
+        "T:Beach"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Blood Elf Ancestorcaller",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Blood Elf Ancestorcaller",
+      "kind": "elf",
+      "ancestry_trait": "Noble-line",
+      "sources": [
+        "T:Blood"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Horned Elf Pact Envoy",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Horned Elf Pact Envoy",
+      "kind": "elf",
+      "ancestry_trait": "Tiefling",
+      "sources": [
+        "T:Hell"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Wyrmscale Elf Skirmisher",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Wyrmscale Elf Skirmisher",
+      "kind": "elf",
+      "ancestry_trait": "Attuned form",
+      "sources": [
+        "T:Wyrmscale"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Elven Evoker",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Elven Evoker",
+      "kind": "elf",
+      "ancestry_trait": "Arcane intuition",
+      "sources": [
+        "image:1"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Moonwolf Elf Scout",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Moonwolf Elf Scout",
+      "kind": "elf",
+      "ancestry_trait": "Moon-blooded",
+      "sources": [
+        "image:2",
+        "N:Lythari elves"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Veiled Star Elf Warden",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Veiled Star Elf Warden",
+      "kind": "elf",
+      "ancestry_trait": "Arcane intuition",
+      "sources": [
+        "image:2"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Winged Elf Skirmisher",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Winged Elf Skirmisher",
+      "kind": "elf",
+      "ancestry_trait": "Noble-line",
+      "sources": [
+        "image:2",
+        "N:Winged Elves"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Bright Elf Lightbearer",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Bright Elf Lightbearer",
+      "kind": "elf",
+      "ancestry_trait": "Sun-blooded",
+      "sources": [
+        "image:3"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Woodshaper Elf Militia",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Woodshaper Elf Militia",
+      "kind": "elf",
+      "ancestry_trait": "Fae luck",
+      "sources": [
+        "image:4"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Elven Spellblade Master",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Elven Spellblade Master",
+      "kind": "elf",
+      "ancestry_trait": "Arcane intuition",
+      "sources": [
+        "image:6"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Elven Arcane Archer",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Elven Arcane Archer",
+      "kind": "elf",
+      "ancestry_trait": "Elven marksmanship",
+      "sources": [
+        "image:7"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Elven Chamberlain",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Elven Chamberlain",
+      "kind": "elf",
+      "ancestry_trait": "Noble-line",
+      "sources": [
+        "image:8"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Aether-Warped Elf Elder",
+      "family": "aberrations",
+      "reference": "Elven resource batch / 2026-12-03 / Aether-Warped Elf Elder",
+      "kind": "aberrations",
+      "ancestry_trait": null,
+      "sources": [
+        "image:9"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Sea Elf Sentinel",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Sea Elf Sentinel",
+      "kind": "elf",
+      "ancestry_trait": "Fae-blooded",
+      "sources": [
+        "image:10",
+        "image:12"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Ember Elf Warden",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Ember Elf Warden",
+      "kind": "elf",
+      "ancestry_trait": "Sun-blooded",
+      "sources": [
+        "image:11"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Desert Elf Rider",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Desert Elf Rider",
+      "kind": "elf",
+      "ancestry_trait": "Elven marksmanship",
+      "sources": [
+        "image:13"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Jungle Elf Ruinkeeper",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Jungle Elf Ruinkeeper",
+      "kind": "elf",
+      "ancestry_trait": "Heavy soul",
+      "sources": [
+        "image:14"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Elven Severed Blade Dancer",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Elven Severed Blade Dancer",
+      "kind": "elf",
+      "ancestry_trait": "Elven marksmanship",
+      "sources": [
+        "image:15",
+        "image:15-replacement"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Woodland Elf Nurturer",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Woodland Elf Nurturer",
+      "kind": "elf",
+      "ancestry_trait": "Fae-blooded",
+      "sources": [
+        "image:16"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Elven Grove Sage",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Elven Grove Sage",
+      "kind": "elf",
+      "ancestry_trait": "Moon-blooded",
+      "sources": [
+        "image:20"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Woodland Elf Thornfletcher",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Woodland Elf Thornfletcher",
+      "kind": "elf",
+      "ancestry_trait": "Elven marksmanship",
+      "sources": [
+        "image:21"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Woodland Elf Owlbound",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Woodland Elf Owlbound",
+      "kind": "elf",
+      "ancestry_trait": "Eladrii descendant",
+      "sources": [
+        "image:21"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Sun Elf Outrider",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Sun Elf Outrider",
+      "kind": "elf",
+      "ancestry_trait": "Sun-blooded",
+      "sources": [
+        "image:22"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Sun Elf Loremaster",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Sun Elf Loremaster",
+      "kind": "elf",
+      "ancestry_trait": "Sun-blooded",
+      "sources": [
+        "image:22"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Blue Elf Spellcatcher",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Blue Elf Spellcatcher",
+      "kind": "elf",
+      "ancestry_trait": "Heavy soul",
+      "sources": [
+        "image:27"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Swamp Elf Charmwright",
+      "family": "elves",
+      "reference": "Elven resource batch / 2026-12-03 / Swamp Elf Charmwright",
+      "kind": "elf",
+      "ancestry_trait": "Attuned form",
+      "sources": [
+        "image:32"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Scrapwork Elf",
+      "family": "constructs",
+      "reference": "Elven resource batch / 2026-12-03 / Scrapwork Elf",
+      "kind": "constructs",
+      "ancestry_trait": null,
+      "sources": [
+        "image:5"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Stormcrowned Sky Titan",
+      "family": "monstrosities",
+      "reference": "Elven resource batch / 2026-12-03 / Stormcrowned Sky Titan",
+      "kind": "monstrosities",
+      "ancestry_trait": null,
+      "sources": [
+        "image:17"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Pale Elf Bloodfeeder",
+      "family": "humanoid-horrors",
+      "reference": "Elven resource batch / 2026-12-03 / Pale Elf Bloodfeeder",
+      "kind": "humanoid-horrors",
+      "ancestry_trait": null,
+      "sources": [
+        "image:18"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Thornback Land Titan",
+      "family": "monstrosities",
+      "reference": "Elven resource batch / 2026-12-03 / Thornback Land Titan",
+      "kind": "monstrosities",
+      "ancestry_trait": null,
+      "sources": [
+        "image:19"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Orc Butcher",
+      "family": "orcs",
+      "reference": "Elven resource batch / 2026-12-03 / Orc Butcher",
+      "kind": "orcs",
+      "ancestry_trait": null,
+      "sources": [
+        "image:23"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Goblin Tyrant",
+      "family": "goblins",
+      "reference": "Elven resource batch / 2026-12-03 / Goblin Tyrant",
+      "kind": "goblins",
+      "ancestry_trait": null,
+      "sources": [
+        "image:24"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Graveyard Golem",
+      "family": "constructs",
+      "reference": "Elven resource batch / 2026-12-03 / Graveyard Golem",
+      "kind": "constructs",
+      "ancestry_trait": null,
+      "sources": [
+        "image:25"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Storm Ginasi Druid",
+      "family": "spellcasters",
+      "reference": "Elven resource batch / 2026-12-03 / Storm Ginasi Druid",
+      "kind": "spellcasters",
+      "ancestry_trait": null,
+      "sources": [
+        "image:26"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Storm Elemental",
+      "family": "elementals",
+      "reference": "Elven resource batch / 2026-12-03 / Storm Elemental",
+      "kind": "elementals",
+      "ancestry_trait": null,
+      "sources": [
+        "image:28"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Emberhorn Satyr",
+      "family": "fiends",
+      "reference": "Elven resource batch / 2026-12-03 / Emberhorn Satyr",
+      "kind": "fiends",
+      "ancestry_trait": null,
+      "sources": [
+        "image:29"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Gloamknife Satyr",
+      "family": "fiends",
+      "reference": "Elven resource batch / 2026-12-03 / Gloamknife Satyr",
+      "kind": "fiends",
+      "ancestry_trait": null,
+      "sources": [
+        "image:29"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Celestial Storm Dragon",
+      "family": "dragons",
+      "reference": "Elven resource batch / 2026-12-03 / Celestial Storm Dragon",
+      "kind": "dragons",
+      "ancestry_trait": null,
+      "sources": [
+        "image:30"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Half-Elf Vigilant Monk",
+      "family": "half-elves",
+      "reference": "Elven resource batch / 2026-12-03 / Half-Elf Vigilant Monk",
+      "kind": "half-elf",
+      "ancestry_trait": null,
+      "sources": [
+        "image:31"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Elder Grove Shepherd",
+      "family": "plants",
+      "reference": "Elven resource batch / 2026-12-03 / Elder Grove Shepherd",
+      "kind": "plants",
+      "ancestry_trait": null,
+      "sources": [
+        "image:33"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Spellward Grove Sentinel",
+      "family": "plants",
+      "reference": "Elven resource batch / 2026-12-03 / Spellward Grove Sentinel",
+      "kind": "plants",
+      "ancestry_trait": null,
+      "sources": [
+        "image:34"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Horror Hare",
+      "family": "monstrosities",
+      "reference": "Elven resource batch / 2026-12-03 / Horror Hare",
+      "kind": "monstrosities",
+      "ancestry_trait": null,
+      "sources": [
+        "image:35"
+      ],
+      "supporting": false
+    },
+    {
+      "name": "Giant Riding Owl",
+      "family": "beasts",
+      "reference": "Elven resource batch / 2026-12-03 / Giant Riding Owl",
+      "kind": "beasts",
+      "ancestry_trait": null,
+      "sources": [
+        "supporting"
+      ],
+      "supporting": true
+    },
+    {
+      "name": "Thornbound Sapling",
+      "family": "plants",
+      "reference": "Elven resource batch / 2026-12-03 / Thornbound Sapling",
+      "kind": "plants",
+      "ancestry_trait": null,
+      "sources": [
+        "supporting"
+      ],
+      "supporting": true
+    },
+    {
+      "name": "Awakened Grove Tree",
+      "family": "plants",
+      "reference": "Elven resource batch / 2026-12-03 / Awakened Grove Tree",
+      "kind": "plants",
+      "ancestry_trait": null,
+      "sources": [
+        "supporting"
+      ],
+      "supporting": true
+    }
+  ]
+}

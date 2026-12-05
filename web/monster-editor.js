@@ -6,10 +6,12 @@
   const originals=new Map(),fileHandles=new Map();
   const clone=value=>JSON.parse(JSON.stringify(value));
   const object=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
-  let changes=new Map(),storageError="",selectedSource;
+  let changes=new Map(),storageError="",selectedSource,persistedSnapshot=null;
   const id=entry=>entry._monsterEditorKey||(entry.details?.id?"id:"+entry.details.id:JSON.stringify([entry.source||"",entry.group||"",entry.name]));
   const originalName=entry=>originals.get(id(entry))?.name||entry.name;
   const provenance=key=>/^(?:source_|original_|conversion_|replacement_sources$|fallback_reference$)/.test(key);
+  const protectedEvidence=key=>provenance(key)||key==="ability_score_sources";
+  const archived=key=>!["source_naming","source_template"].includes(key)&&protectedEvidence(key);
   const normalizeName=name=>name.trim().normalize("NFKC").toLowerCase();
   function legacyNames(entry){
     const naming=entry.details?.source_naming;
@@ -22,7 +24,7 @@
   function validate(entry){
     if(!object(entry)||typeof entry.name!=="string"||!entry.name.trim()||entry.name.length>300||typeof entry.group!=="string"||!entry.group.trim()||!object(entry.details))throw new Error("A monster needs a name, a collection, and statblock fields.");
     const result=clone(entry);result.name=result.name.trim();result.group=result.group.trim();
-    if(["name","group","source","sourceRecord","section","details","monster_target","monster_overrides","_monsterEditorKey","entryId"].some(key=>Object.hasOwn(result.details,key)))throw new Error("Additional fields cannot contain reserved catalog fields.");
+    if(["name","group","source","sourceRecord","monsterSource","section","details","monster_target","monster_overrides","_monsterEditorKey","entryId"].some(key=>Object.hasOwn(result.details,key)))throw new Error("Additional fields cannot contain reserved catalog fields.");
     const authoredId=result.details.id;
     if(authoredId!=null&&(typeof authoredId!=="string"||!authoredId||authoredId!==authoredId.trim()))throw new Error("A monster ID must be nonempty text without surrounding whitespace.");
     const naming=result.details.source_naming,validName=name=>typeof name==="string"&&name.trim();
@@ -31,7 +33,11 @@
       if(result.details[field]!=null&&(!Array.isArray(result.details[field])||result.details[field].some(row=>!object(row)||typeof row.name!=="string"||!row.name.trim()||typeof row.description!=="string")))throw new Error(field.replace(/_/g," ")+" must contain named descriptions.");
     if(result.details.abilities!=null&&!object(result.details.abilities))throw new Error("Ability scores must be a mapping.");
     for(const field of ["ac","hp","speed","block","cr"])if(result.details[field]!=null&&typeof result.details[field]==="object")throw new Error(field.toUpperCase()+" must be text or a number.");
-    if(result.details.encounter_theme!=null&&(typeof result.details.encounter_theme!=="string"||!result.details.encounter_theme.trim()))throw new Error("Theme / setting must be nonempty text.");
+    if(Object.hasOwn(result.details,"encounter_theme")){
+      const value=result.details.encounter_theme,labels=Array.isArray(value)?value:[value];
+      const key=title=>title.normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
+      if(!labels.length||labels.some(title=>typeof title!=="string"||!title.trim())||new Set(labels.map(key)).size!==labels.length)throw new Error("Theme / setting must be nonempty text or a list of unique nonempty labels.");
+    }
     if(Array.isArray(result.details.material_selection)&&globalThis.MonsterViews)result.details.material_selection=globalThis.MonsterViews.configuredEntry(result).details.material_selection;
     return result;
   }
@@ -52,15 +58,20 @@
     return rows;
   }
   function persist(next){
+    let current;
+    try{current=globalThis.localStorage?.getItem(storageKey)??null;}catch(_){}
+    if(current!==undefined&&current!==persistedSnapshot)throw new Error("Monster saves changed in another tab. Export your draft if needed, then reload this page before saving; the other tab's changes have been kept.");
     changes=next;
     try{
       if(!globalThis.localStorage)throw new Error("Storage unavailable");
-      globalThis.localStorage.setItem(storageKey,JSON.stringify(backup()));storageError="";
+      const serialized=JSON.stringify(backup());
+      globalThis.localStorage.setItem(storageKey,serialized);persistedSnapshot=serialized;storageError="";
     }catch(_){storageError="This browser could not save your changes. Export the source file or a browser backup before closing the page.";}
     return !storageError;
   }
   try{
     const saved=globalThis.localStorage?.getItem(storageKey);
+    persistedSnapshot=saved??null;
     if(saved)changes=backupRows(JSON.parse(saved));
   }catch(_){storageError="Saved monster edits could not be loaded. Import a browser backup to recover them.";}
   function cleanEntry(entry,retainSourceRecord=false){
@@ -70,6 +81,8 @@
   }
   function ownAddition(entry,source){
     const result=cleanEntry(entry);result.source=source;
+    if(result.monsterSource)for(const key of Object.keys(result.details))if(archived(key))delete result.details[key];
+    delete result.monsterSource;delete result.details.reference;
     result.details.id??=nativeId();
     result.entryId=JSON.stringify(["monsters","id",result.details.id]);
     return result;
@@ -78,10 +91,15 @@
     const result=cleanEntry({...entry,source:original.source});
     delete result.entryId;
     if(Object.hasOwn(original,"entryId"))result.entryId=original.entryId;
+    delete result.monsterSource;
+    if(Object.hasOwn(original,"monsterSource"))result.monsterSource=clone(original.monsterSource);
+    if(original.monsterSource){
+      delete result.details.reference;
+      if(Object.hasOwn(original.details,"reference"))result.details.reference=clone(original.details.reference);
+    }
     if(legacyNames(original).includes(result.name))result.name=original.name;
-    if(!Object.hasOwn(result.details,"encounter_theme")&&original.details.encounter_theme)result.details.encounter_theme=original.details.encounter_theme;
-    for(const key of Object.keys(result.details))if(provenance(key))delete result.details[key];
-    for(const[key,value]of Object.entries(original.details||{}))if(provenance(key))result.details[key]=clone(value);
+    for(const key of Object.keys(result.details))if(protectedEvidence(key))delete result.details[key];
+    for(const[key,value]of Object.entries(original.details||{}))if(protectedEvidence(key))result.details[key]=clone(value);
     return result;
   }
   function apply(section){
@@ -112,7 +130,7 @@
       entry.details.id=nativeId();
       if(duplicate&&entry.details.source_naming){
         const {source_naming:naming,source_template_naming:prior}=entry.details;
-        entry.details.source_template_naming=prior?[].concat(prior,naming):naming;
+        if(!entry.monsterSource)entry.details.source_template_naming=prior?[].concat(prior,naming):naming;
         delete entry.details.source_naming;
       }
       const added=ownAddition(entry,source);key=id(added);
@@ -161,11 +179,17 @@
     const configured=Array.isArray(entry.details?.material_selection)&&globalThis.MonsterViews?globalThis.MonsterViews.configuredEntry(entry):entry;
     const values=object(original.sourceRecord)?sourceValue(original.sourceRecord,flat(original),flat(entry)):flat(configured);
     const result=clone(values);
+    if(original.monsterSource){
+      delete result.id;delete result.reference;
+      for(const key of Object.keys(result))if(archived(key))delete result[key];
+      if(Object.hasOwn(original.monsterSource,"authoredId"))result.id=original.monsterSource.authoredId;
+      result.reference=original.monsterSource.reference;
+    }
     if(entry.name!==original.name&&!legacyNames({details:result}).some(name=>normalizeName(name)===normalizeName(original.name))){
       const naming=result.source_naming||{};
       result.source_naming={...naming,previous_names:[...(naming.previous_names||[]),original.name]};
     }
-    return result;
+    return original.monsterSource?{name:result.name,group:result.group,reference:result.reference,...result}:result;
   }
   function sourceChoices(section){
     return [...new Set([newSource,...section.entries.map(entry=>entry.source).filter(standalone)])].sort();
@@ -182,8 +206,10 @@
     requireSource(section,source);
     if(!object(value)||value.section!=="monsters"||!Array.isArray(value.entries)||Object.keys(value).some(key=>!["section","entries"].includes(key)))throw new Error("Choose an ordinary monster YAML family collection.");
     const known=[...originals,...section.entries.map(entry=>[id(entry),entry])];
-    const byId=new Map(known.filter(([,entry])=>entry.details.id)),byName=new Map();
+    const byId=new Map(known.filter(([,entry])=>entry.details.id)),byName=new Map(),byReference=new Map();
     for(const [key,entry]of known){
+      const reference=entry.monsterSource?.reference;
+      if(reference){if(!byReference.has(reference))byReference.set(reference,new Map());byReference.get(reference).set(key,entry);}
       for(const name of [entry.name,...legacyNames(entry)]){
         const title=normalizeName(name);
         if(!byName.has(title))byName.set(title,new Map());
@@ -193,9 +219,14 @@
     const next=new Map(changes),seen=new Set();
     for(const raw of value.entries){
       if(!object(raw))throw new Error("Every monster must be a mapping.");
-      const {name,group,...details}=raw;
+      const {name,group,reference,...details}=raw;
+      if(Object.hasOwn(raw,"reference")&&(typeof reference!=="string"||!reference||reference!==reference.trim()))throw new Error("A monster reference must be nonempty text without surrounding whitespace.");
       const entry=validate({name,group,source,details});
       const native=entry.details.id&&byId.get(id(entry)),matches=new Map();
+      if(reference){
+        if(!byReference.has(reference))throw new Error("Unknown monster reference: "+reference+".");
+        for(const [key,candidate]of byReference.get(reference))matches.set(key,candidate);
+      }
       if(native)matches.set(id(native),native);
       for(const title of [entry.name,...legacyNames(entry)])for(const [key,candidate]of byName.get(normalizeName(title))||[])matches.set(key,candidate);
       if([...matches.values()].some(candidate=>candidate.source!==source))throw new Error("This monster belongs to another source file: "+name);
@@ -229,26 +260,94 @@
     if(!entry.source||standalone(entry.source))throw new Error("Choose an embedded monster statblock.");
     return `# Owning source file: data/${entry.source}\n# Replace the existing summons[].monster mapping named ${JSON.stringify(originalName(entry))}.\n# Keep the rest of the owner file and its other summons.\n${stringifyYaml(flatten(entry))}\n`;
   }
-  // Quoted scalars keep dice, dates, colons and multiline descriptions intact.
+  // Keep short data compact and prose readable without changing scalar values.
   function stringifyYaml(value,indent=0){
-    const pad=" ".repeat(indent);
-    if(Array.isArray(value))return value.length?value.map(item=>(object(item)&&Object.keys(item).length)||(Array.isArray(item)&&item.length)?pad+"-\n"+stringifyYaml(item,indent+2):pad+"- "+JSON.stringify(item)).join("\n"):pad+"[]";
-    if(object(value))return Object.entries(value).map(([key,item])=>{const label=/^[a-zA-Z_][\w-]*$/.test(key)?key:JSON.stringify(key);if((object(item)&&Object.keys(item).length)||(Array.isArray(item)&&item.length))return pad+label+":\n"+stringifyYaml(item,indent+2);return pad+label+": "+JSON.stringify(item);}).join("\n");
-    return pad+JSON.stringify(value);
+    const pad=" ".repeat(indent),primitive=item=>!object(item)&&!Array.isArray(item);
+    const quoted=item=>JSON.stringify(item).replace(/[\x7f-\x9f\u2028\u2029]/g,char=>"\\u"+char.charCodeAt(0).toString(16).padStart(4,"0"));
+    const scalar=item=>{
+      if(typeof item==="string"&&item===item.trim()&&/^[A-Za-z][A-Za-z0-9 _./’'(),—–+-]*$/.test(item)&&!/^(?:y|yes|n|no|true|false|on|off|null)$/i.test(item))return item;
+      const text=quoted(item);return typeof item==="number"?text.replace(/^(-?\d+)(e)/i,"$1.0$2"):text;
+    };
+    const label=key=>/^[a-zA-Z_][\w-]*$/.test(key)?key:quoted(key);
+    const prose=(item,key="")=>typeof item==="string"&&item.length>0&&(/^(?:desc|description)$/.test(key)||item.includes("\n")||item.length>120&&/\s/.test(item))&&!/[\r\x7f-\x9f\u2028\u2029\x00-\x08\x0b\x0c\x0e-\x1f]/.test(item);
+    const block=item=>{
+      const trailing=item.match(/\n*$/)[0].length,lines=item.split("\n");if(trailing)lines.pop();
+      const explicit=/^[ \t]/.test(lines.find(line=>line.length)||"")?"2":"",chomping=/^\n+$/.test(item)||trailing>1?"+":trailing===1?"":"-";
+      return "|"+explicit+chomping+"\n"+lines.map(line=>pad+"  "+line).join("\n");
+    };
+    const flow=item=>{
+      let text;const flowScalar=row=>typeof row==="string"?quoted(row):scalar(row);
+      if(Array.isArray(item)&&item.every(row=>primitive(row)&&!prose(row)))text="["+item.map(flowScalar).join(", ")+"]";
+      else if(object(item)&&Object.entries(item).every(([key,row])=>primitive(row)&&!prose(row,key)))text="{"+Object.entries(item).map(([key,row])=>label(key)+": "+flowScalar(row)).join(", ")+"}";
+      else if(primitive(item)&&!prose(item))return scalar(item);
+      return text?.length<=100?text:undefined;
+    };
+    if(Array.isArray(value))return value.length?value.map(item=>{
+      if(prose(item))return pad+"- "+block(item);
+      if(object(item)&&Object.keys(item).length){const body=stringifyYaml(item,indent+2);return pad+"- "+body.slice(indent+2);}
+      const inline=flow(item);return inline!==undefined?pad+"- "+inline:pad+"-\n"+stringifyYaml(item,indent+2);
+    }).join("\n"):pad+"[]";
+    if(object(value))return Object.keys(value).length?Object.entries(value).map(([key,item])=>{
+      if(prose(item,key))return pad+label(key)+": "+block(item);
+      const inline=flow(item);return inline!==undefined?pad+label(key)+": "+inline:pad+label(key)+":\n"+stringifyYaml(item,indent+2);
+    }).join("\n"):pad+"{}";
+    return pad+(prose(value)?block(value):scalar(value));
   }
   function parseYaml(text){
     if(typeof text!=="string"||text.length>10000000)throw new Error("The YAML file is too large.");
     const source=text.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");try{return JSON.parse(source);}catch(_){}
-    const lines=source.split("\n");let position=0;
+    const lines=source.split("\n");if(source.endsWith("\n"))lines.pop();let position=0;
     const error=()=>new Error("Unsupported or invalid YAML near line "+(position+1)+". Use a file exported from this editor."),skip=()=>{while(position<lines.length&&(!lines[position].trim()||/^\s*(?:#|---\s*$|\.\.\.\s*$)/.test(lines[position])))position++;},indentation=line=>line.match(/^ */)[0].length;
-    const scalar=text=>{text=text.trim();if(/^[!&*]/.test(text))throw error();if(text.startsWith('"')||text.startsWith("[")||text.startsWith("{")){try{return JSON.parse(text);}catch(_){throw error();}}if(text.startsWith("'")){if(!text.endsWith("'"))throw error();return text.slice(1,-1).replace(/''/g,"'");}if(text==="null"||text==="~")return null;if(text==="true")return true;if(text==="false")return false;if(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(text))return Number(text);return text.replace(/\s+#.*$/,"");};
+    const mapping=text=>text.match(/^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^:#"'][^:]*):(?:\s+(.*)|\s*)$/);
+    const safeKey=(result,key)=>{if(["__proto__","prototype","constructor"].includes(key)||Object.hasOwn(result,key))throw error();};
+    function flowParts(text){
+      if(!text.trim())return[];
+      const parts=[];let start=0,quote="",depth=0;
+      for(let index=0;index<text.length;index++){
+        const char=text[index];
+        if(quote){if(quote==='"'&&char==="\\")index++;else if(char===quote){if(quote==="'"&&text[index+1]==="'")index++;else quote="";}continue;}
+        if(char==='"'||char==="'")quote=char;
+        else if(char==="["||char==="{")depth++;
+        else if(char==="]"||char==="}"){if(--depth<0)throw error();}
+        else if(char===","&&depth===0){parts.push(text.slice(start,index));start=index+1;}
+      }
+      if(quote||depth)throw error();parts.push(text.slice(start));return parts;
+    }
+    function scalar(text){
+      text=text.trim();if(/^[!&*]/.test(text))throw error();
+      if(text.startsWith('"')){try{return JSON.parse(text);}catch(_){throw error();}}
+      if(text.startsWith("[")){if(!text.endsWith("]"))throw error();return flowParts(text.slice(1,-1)).map(scalar);}
+      if(text.startsWith("{")){
+        if(!text.endsWith("}"))throw error();const result={};
+        for(const part of flowParts(text.slice(1,-1))){const pair=mapping(part.trim());if(!pair||!pair[2])throw error();const key=String(scalar(pair[1]));safeKey(result,key);result[key]=scalar(pair[2]);}return result;
+      }
+      if(text.startsWith("'")){if(!text.endsWith("'"))throw error();return text.slice(1,-1).replace(/''/g,"'");}
+      if(text==="null"||text==="~")return null;if(text==="true")return true;if(text==="false")return false;
+      if(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(text))return Number(text);return text.replace(/\s+#.*$/,"");
+    }
+    const blockHeader=text=>text.match(/^([|>])(?:(\d)([+-]?)|([+-])(\d?)|())$/);
+    function readBlock(tail,indent){
+      const match=blockHeader(tail),explicit=match[2]||match[5],chomping=match[3]||match[4]||"",raw=[];let textIndent=explicit?indent+Number(explicit):undefined;
+      if(explicit==="0")throw error();
+      while(position<lines.length){
+        const line=lines[position];if(line.trim()&&indentation(line)<=indent)break;
+        if(line.trim()&&textIndent===undefined)textIndent=indentation(line);
+        if(line.trim()&&indentation(line)<textIndent)throw error();raw.push(line);position++;
+      }
+      const values=raw.map(line=>line.slice(textIndent??indent+2));
+      let value=values.join(match[1]===">"?" ":"\n")+(values.length?"\n":"");
+      if(chomping==="-")return value.replace(/\n+$/,"");
+      if(chomping!=="+")value=value.replace(/\n+$/,"")+(values.some(line=>line.length)?"\n":"");
+      return value;
+    }
     function read(indent){
-      skip();if(position>=lines.length)return{};const list=/^(?:-\s|-$)/.test(lines[position].slice(indent)),result=list?[]:{};
+      skip();if(position>=lines.length)return{};const first=lines[position].slice(indent),list=/^(?:-\s|-$)/.test(first),result=list?[]:{};
+      if(!list&&!mapping(first)){position++;return blockHeader(first)?readBlock(first,indent):scalar(first);}
       while(position<lines.length){skip();if(position>=lines.length)break;const line=lines[position],depth=indentation(line);if(depth<indent)break;if(depth!==indent||line.includes("\t"))throw error();let content=line.slice(indent);
-        if(list){if(!/^(?:-\s|-$)/.test(content))break;content=content.slice(1).trimStart();position++;if(!content){skip();result.push(position<lines.length&&indentation(lines[position])>indent?read(indentation(lines[position])):null);continue;}if(/^[^\[\{"'].*?:\s/.test(content)||/^[\w-]+:$/.test(content)){lines.splice(position,0," ".repeat(indent+2)+content);result.push(read(indent+2));}else result.push(scalar(content));}
-        else{const match=content.match(/^("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^:#][^:]*):(?:\s+(.*)|\s*)$/);if(!match)throw error();const key=String(scalar(match[1]));if(["__proto__","prototype","constructor"].includes(key)||Object.hasOwn(result,key))throw error();const tail=match[2]?.trim()||"";position++;
-          if(/^[|>][+-]?$/.test(tail)){const values=[];let textIndent;while(position<lines.length&&(!lines[position].trim()||indentation(lines[position])>indent)){if(lines[position].trim()&&textIndent===undefined)textIndent=indentation(lines[position]);values.push(lines[position].slice(textIndent||indent+2));position++;}result[key]=values.join(tail.startsWith(">")?" ":"\n")+(tail.endsWith("-")?"":"\n");}
-          else if(tail)result[key]=scalar(tail);else{skip();result[key]=position<lines.length&&indentation(lines[position])>indent?read(indentation(lines[position])):null;}
+        if(list){if(!/^(?:-\s|-$)/.test(content))break;content=content.slice(1).trimStart();position++;if(!content){skip();result.push(position<lines.length&&indentation(lines[position])>indent?read(indentation(lines[position])):null);continue;}if(blockHeader(content))result.push(readBlock(content,indent));else if(!/^[\[{]/.test(content)&&mapping(content)){lines.splice(position,0," ".repeat(indent+2)+content);result.push(read(indent+2));}else result.push(scalar(content));}
+        else{const match=mapping(content);if(!match)throw error();const key=String(scalar(match[1]));safeKey(result,key);const tail=match[2]?.trim()||"";position++;
+          if(blockHeader(tail))result[key]=readBlock(tail,indent);
+          else if(tail)result[key]=scalar(tail);else{skip();const depth=position<lines.length?indentation(lines[position]):-1,child=depth>indent||depth===indent&&/^(?:-\s|-$)/.test(lines[position].slice(indent));result[key]=child?read(depth):null;}
         }
       }return result;
     }
@@ -329,12 +428,15 @@
       contents.append(button(family?"Export source file":"Export inline statblock",action),status);
       if(!family)contents.append(node("p","Replace the existing summons[].monster mapping in this owner file.","state-message"));
     }
-    if(changes.has(id(entry)))contents.append(button(originals.has(id(entry))?"Reset browser edit":"Remove browser monster",()=>{if(globalThis.confirm?.("Remove this browser change? Export a browser backup if you want to keep it.")===false)return;reset(section,entry);changed();},"button-link button-danger"));
+    if(changes.has(id(entry)))contents.append(button(originals.has(id(entry))?"Reset browser edit":"Remove browser monster",()=>{
+      if(globalThis.confirm?.("Remove this browser change? Export a browser backup if you want to keep it.")===false)return;
+      try{reset(section,entry);changed();}catch(error){const status=node("p",error.message,"state-message");status.setAttribute("role","status");wrap.append(status);}
+    },"button-link button-danger"));
     menu.append(contents);wrap.append(menu);if(storageError){const warning=node("p",storageError,"state-message");warning.setAttribute("role","status");wrap.append(warning);}return wrap;
   }
   const scalarFields=[
     ["meta","Creature summary","e.g. Medium humanoid, neutral"],["cr","Challenge","e.g. 2"],["ac","Armor class","e.g. 14"],["hp","Hit points","e.g. 32 (5d8 + 10)"],["block","Block pool / check","e.g. 3 / +5"],["speed","Speed","e.g. 30 ft., climb 20 ft."],["proficiency_bonus","Proficiency bonus","e.g. +2"],["saving_throws","Saving throws","e.g. STR +5, CON +4"],["skills","Skills","e.g. Perception +4"],["senses","Senses","e.g. darkvision 60 ft."],["languages","Languages","e.g. Common, Draconic"],["damage_resistances","Damage resistances","e.g. cold"],["damage_immunities","Damage immunities","e.g. poison"],["damage_vulnerabilities","Damage vulnerabilities",""],["condition_immunities","Condition immunities",""],
-    ["encounter_theme","Theme / setting","e.g. Seas & coasts"]
+    ["encounter_theme","Theme / setting","e.g. Wilderness"]
   ];
   const actionFields=[["traits","Traits"],["actions","Actions"],["bonus_actions","Bonus actions"],["reactions","Reactions"],["legendary_actions","Legendary actions"],["mythic_actions","Mythic actions"],["lair_actions","Lair actions"],["regional_effects","Regional effects"]];
   function preview(entry,helpers={}){
@@ -360,8 +462,11 @@
       const {label,select}=sourceSelect(section,newSource);identity.append(label);fields.set("source",select);
     }else if(seed.source)identity.append(node("p",`Source file: data/${seed.source}`,"state-message"));
     const combat=node("fieldset"),defenses=node("fieldset");combat.append(node("legend","Combat statistics"));defenses.append(node("legend","Senses and defenses"));
-    for(const[key,title,placeholder]of scalarFields){if(object(seed.details[key])||Array.isArray(seed.details[key]))continue;const parent=["meta","cr","encounter_theme"].includes(key)?identity:["ac","hp","block","speed","proficiency_bonus"].includes(key)?combat:defenses;field(parent,key,title,seed.details[key],placeholder);}form.append(identity,combat,defenses);
-    const themeOptions=node("datalist");themeOptions.id="monster-theme-options";fields.get("encounter_theme").setAttribute("list",themeOptions.id);for(const title of [...new Set(section.entries.map(entry=>entry.details?.encounter_theme).filter(Boolean))].sort()){const option=node("option");option.value=title;themeOptions.append(option);}identity.append(themeOptions);
+    const themeText=value=>Array.isArray(value)?value.join("\n"):value??"";
+    for(const[key,title,placeholder]of scalarFields){
+      if(key==="encounter_theme"){field(identity,key,title,themeText(seed.details[key]),placeholder,true);identity.append(node("p","One theme per line. Leave blank for no theme.","state-message"));continue;}
+      if(object(seed.details[key])||Array.isArray(seed.details[key]))continue;const parent=["meta","cr"].includes(key)?identity:["ac","hp","block","speed","proficiency_bonus"].includes(key)?combat:defenses;field(parent,key,title,seed.details[key],placeholder);
+    }form.append(identity,combat,defenses);
     const abilities=node("fieldset");abilities.append(node("legend","Ability scores"));for(const key of globalThis.RulesConfig.abilityCodes)field(abilities,"ability_"+key,key.toUpperCase(),seed.details.abilities?.[key]??"");form.append(abilities);
     const descriptionKey=Object.hasOwn(seed.details,"desc")&&!seed.details.description?"desc":"description";
     const story=node("fieldset");story.append(node("legend","Description"));field(story,"description","Description and lore",seed.details[descriptionKey],"",true);form.append(story);
@@ -369,7 +474,7 @@
       const add=(value={name:"",description:""})=>{const wrap=node("div",undefined,"monster-action-row"),nameLabel=node("label","Name"),name=node("input"),descLabel=node("label","Description"),description=node("textarea"),blockLabel=node("label","Block DC (if applicable)"),block=node("input");name.value=value.name||"";description.value=value.description||"";description.rows=3;block.value=String(value.block_dc??"");nameLabel.append(name);descLabel.append(description);blockLabel.append(block);const row={seed:clone(value),name,description,block,wrap};list.push(row);wrap.append(nameLabel,descLabel,blockLabel,button("Remove",()=>{list.splice(list.indexOf(row),1);wrap.remove();update();}));rows.append(wrap);update();};
       box.append(button("Add "+title.toLowerCase().replace(/s$/,""),()=>add()));form.append(box);box._populate=()=>{for(const row of seed.details[key]||[])add(row);};
     }
-    const known=new Set([...scalarFields.map(row=>row[0]),...actionFields.map(row=>row[0]),"abilities","description","desc"]),extras=Object.fromEntries(Object.entries(seed.details).filter(([key])=>!known.has(key)||object(seed.details[key])||Array.isArray(seed.details[key])&&!actionFields.some(row=>row[0]===key)));
+    const known=new Set([...scalarFields.map(row=>row[0]),...actionFields.map(row=>row[0]),"abilities","description","desc"]),extras=Object.fromEntries(Object.entries(seed.details).filter(([key])=>key!=="encounter_theme"&&(!known.has(key)||object(seed.details[key])||Array.isArray(seed.details[key])&&!actionFields.some(row=>row[0]===key))));
     const advanced=node("details");advanced.append(node("summary","Additional fields (JSON)"));field(advanced,"extras","Preserved source fields and additional statistics",JSON.stringify(extras,null,2),"",true);fields.get("extras").rows=8;form.append(advanced);
     const message=node("p","","monster-editor-message");message.setAttribute("role","status");const footer=node("footer",undefined,"monster-editor-footer"),actions=node("div",undefined,"monster-editor-actions"),submit=node("button","Save monster","monster-primary");submit.type="submit";submit.setAttribute("form",form.id);actions.append(submit,button("Cancel",()=>dialog.close()));footer.append(message,actions);body.append(form,previewHost);dialog.append(body,footer);
     function collect(){
@@ -382,7 +487,10 @@
         else if(value)into[key]=value;
         else delete into[key];
       };
-      for(const [key]of scalarFields)if(fields.has(key))read(details,key,fields.get(key),seed.details);
+      for(const [key]of scalarFields)if(key!=="encounter_theme"&&fields.has(key))read(details,key,fields.get(key),seed.details);
+      const themeInput=fields.get("encounter_theme").value;
+      if(themeInput===themeText(seed.details.encounter_theme)&&Object.hasOwn(seed.details,"encounter_theme"))details.encounter_theme=clone(seed.details.encounter_theme);
+      else{const labels=themeInput.split(/\r?\n/).map(title=>title.trim()).filter(Boolean);if(labels.length)details.encounter_theme=labels.length===1?labels[0]:labels;else delete details.encounter_theme;}
       for(const key of ["desc","description"])if(Object.hasOwn(seed.details,key))details[key]=seed.details[key];
       read(details,descriptionKey,fields.get("description"),seed.details);
       const abilities={...seed.details.abilities};
