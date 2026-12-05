@@ -98,7 +98,7 @@ class GeomancyPromotionTests(unittest.TestCase):
         cls.promoted = {entry['name']: entry for entry in cls.spells if entry['source'] == APPROVED_SOURCE}
         document = yaml.load((ROOT / 'data' / APPROVED_SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
         cls.promoted_sources = {record['name']: record for record in document['entries']}
-        cls.pending = {entry['name']: entry for entry in cls.sections['geomancy-review']['entries']}
+        cls.pending = {entry['name']: entry for entry in cls.sections['geomancy-review']['entries'] if not entry['details'].get('review_kind')}
         cls.decisions = authored_review_records(ROOT / 'data')
 
     def details(self, name):

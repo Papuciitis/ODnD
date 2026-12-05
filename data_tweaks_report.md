@@ -553,3 +553,10 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 
 - data/creature-builders/dwarves.yaml: replaced the prototype's +2 boost slots with the user-approved 2/4/8 ability-point budgets. Each +1 spends one point; reducing a score below its source-plus-ancestry baseline refunds one point, with adjustable scores bounded at 8–20. The readable recipe uses signed `abilityAdjustments`; the Siegebreaker keeps +2 STR, +4 CON and +2 DEX and reaches STR 20.
 - Source baselines, original creature profiles and native ancestry/equipment/spell rules are unchanged. The wider tabbed builder sheet, colored native spell-category labels and manually checked spent slots are presentation/draft features. Checked slots do not alter maximum spell slots or fresh-creature CR.
+
+## 2026-12-05 - Hex spells and dependency review
+
+- data/draft-spells/hex-magic.yaml: added a provisional spell_review beside each of the 31 hexes, with tradition, level, complete proposed spell rules, slot/cantrip scaling, conversion notes and decision questions. Every original hex field, value, cost, cooldown and upgrade remains unchanged.
+- The build places these proposals only in Pending spell reviews. Original active hexes and character behavior remain available while decisions are pending; no spell is approved or promoted.
+- The shared review page also derives 97 current dependency reviews from 34 source entries: 89 class/subclass abilities or granting progression records, 3 ancestry options, 3 NPC abilities, Hex casting, and the shared casting/feat-upgrade rule. Original entries show ★ links to their reviews; review entries link back. All 116 backgrounds were checked; none currently use hexes.
+- Ordinary curse spells and unrelated names/examples are excluded. See docs/hex-spell-review.md for coverage and authoring, and ai_data_design_points_of_interest.md for retained source ambiguities.

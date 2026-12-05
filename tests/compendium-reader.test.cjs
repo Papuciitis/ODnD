@@ -1517,7 +1517,7 @@ test('Geomancy missing source text is visible without opening its preserved sour
 
 function golemBuilderFixture() {
   const catalog=require('./helpers/catalog.cjs')();
-  const reviews=JSON.parse(JSON.stringify(catalog.find(section=>section.key==='geomancy-review').entries));
+  const reviews=JSON.parse(JSON.stringify(catalog.find(section=>section.key==='geomancy-review').entries.filter(record=>!record.details.review_kind)));
   assert.deepEqual(reviews.map(record=>record.name).sort(),['Bloomguard','Geochemical Golem']);
   const golem=reviews.find(record=>record.name==='Geochemical Golem');
   const descriptor=golem.details.review_builder;
@@ -1703,4 +1703,50 @@ test('renamed related entries link in both directions using the resolved section
   assert.equal(new URLSearchParams(charterLink.href.slice(1)).get('entryId'), 'travel-charter');
   await h.route(charterLink.href);
   assert.match(h.reader.textContent, /Travel charter rules/);
+});
+
+test('hex-dependent abilities have visible review stars and links in their original entry', async () => {
+  const source=entry('Hexer','Rogue archetypes',{sections:[{heading:'Hex magic',body:'Learn a major and greater hex.'}]});
+  source.hex_review_links=[{section:'geomancy-review',entry:'Hexer — Hex magic',group:'Hex-dependent abilities',feature:'Hex magic'}];
+  const h=boot({classes:[source]});
+  await h.route('#section=classes&entry=Hexer&group=Rogue+archetypes');
+  const flags=h.reader.querySelector('.hex-review-flags');
+  assert(flags,'The source needs a visible review marker');
+  assert.match(flags.textContent,/★.*Hex review/);
+  assert.match(flags.textContent,/Hex magic/);
+  assert.match(flags.querySelector('a').href,/section=geomancy-review/);
+  assert.match(h.reader.textContent,/Learn a major and greater hex/);
+});
+
+test('hex dependency review shows source context, decisions and complete original ability', async () => {
+  const source=entry('Hexer — Hex magic','Hex-dependent abilities',{
+    description:'At 7th rogue level, learn a major and greater hex.',
+    review_kind:'hex-dependency',review_status:'needs-design',
+    review_origin:{section:'classes',entry:'Hexer',group:'Rogue archetypes',source:'classes/rogue/hexer.yaml',feature:'Hex magic'},
+    review_decision:'Review this dependency without changing its rules.',
+    review_questions:['Keep, rewrite, replace, or delete this ability?']
+  });
+  const h=boot({'geomancy-review':[source]});
+  await h.route('#section=geomancy-review');
+  assert.match(h.reader.querySelector('.hex-review-origin').textContent,/Hex magic/);
+  assert.match(h.reader.querySelector('.hex-review-origin').querySelector('a').href,/section=classes/);
+  const original=h.reader.querySelector('.geomancy-source');
+  assert(original.open,'Abilities should be readable immediately for a decision');
+  assert.match(original.textContent,/Original ability/);
+  assert.match(original.textContent,/At 7th rogue level/);
+  assert.doesNotMatch(h.reader.textContent,/Source Level \?|Source Cantrip/);
+  assert.equal(h.reader.querySelectorAll('.geomancy-author-verdict').length,0);
+});
+
+test('review groups let authors focus hex spell drafts or dependent abilities', async () => {
+  const records=[entry('Blink hex','Hex spell drafts',{lvl:'0',review_status:'draft'}),
+    entry('Hexer — Hex magic','Hex-dependent abilities',{description:'Learn a hex.',review_status:'needs-design'})];
+  const h=boot({'geomancy-review':records});
+  await h.route('#section=geomancy-review');
+  const select=h.document.getElementById('group');
+  assert(select,'Pending reviews need the group filter');
+  await h.change('group','Hex-dependent abilities');
+  assert.match(h.hash,/group=Hex-dependent\+abilities/);
+  assert.equal(h.reader.querySelectorAll('.geomancy-comparison-entry').length,1);
+  assert.match(h.reader.querySelector('.geomancy-comparison-entry').textContent,/Hexer/);
 });
