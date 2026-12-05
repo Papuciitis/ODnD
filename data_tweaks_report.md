@@ -564,3 +564,8 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 ## 2026-12-05 - Readable Fighter Fighting skills block
 
 - data/classes/fighter/base.yaml: replaced the escaped, double-quoted Fighting skills body with a literal multiline YAML block (`|-`). Original wording, line breaks, tree indentation, upgrades and automation are preserved; trailing spaces were removed. Verified parsed rule equality apart from trailing spaces and unchanged character metadata. This is an authoring-format change only.
+
+## 2026-12-05 - Readable multiline text across class YAML
+
+- Checked all 90 class YAML files and converted 12 escaped, quoted multiline bodies in 10 files to literal YAML blocks: Bard, Wizard, Seer, Adversary, Ki channeler, Devotee, Sorcerer, Ascended sorcerer, Evoker and Huntsman. Other source fields and comments retain their existing format.
+- Preserved wording, numeric rules, line breaks, leading indentation, skill-tree view declarations, skill identities and prerequisite branches. Removed only trailing prose spaces. Verified unchanged parsed rules, complete compiled catalog and all character metadata apart from trailing spaces, including each converted body's generated skill hierarchy.

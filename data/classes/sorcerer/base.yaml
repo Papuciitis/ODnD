@@ -218,32 +218,29 @@ entries:
       a spell to increase the level at which the spell is cast by 1. Make a DC 15 constitution check when doing so. On a
       success the rest dice is refunded.
   - heading: Innate magic
-    body: "At 2nd level, your innate magic manifests, which grants both new abilities, and downsides. Choose two of the\
-      \ following:\n\n* Arcane dreams - You have strange lucid dreams. You gain a dream spell slot. It can be occupied by\
-      \ any arcane spell. You can swap it for another arcane spell during a long rest, or spend 1 rest die to swap it during\
-      \ a short rest. This does not need to be a spell known. You can cast your dream spell once per long rest, at the highest\
-      \ spell level you could cast from any class or source. \nDownside: Your maximum number of spells known is reduced\
-      \ by 1.\n* Arcane intuition - It all seems to just make sense. +1 to arcana checks. Learn the use of an extra arcane\
-      \ cantrip. Learn another cantrip at 6th level.\nDownside: You gain a -1 penalty to strength.\n* Blood-infused - Your\
-      \ blood is tainted from an arcane source. Gain a +1 bonus to constitution, and a +1 bonus to medicine and initiative\
-      \ checks. You always heal 1d4 health when entering a rest. At 6th level, you gain a +1 bonus to either dexterity or\
-      \ strength (your choice.)\nDownside: you heal 1 HP less from all other sources.\n* Determination - The arcane chose\
-      \ you. You can use overcharge and spell recovery even when at 0 rest dice, instead taking 1d3 damage to fatigue.\n\
-      Downside: You have 2 less max HP.\n* Elder blood - You are oddly pale and distant. Any spell you cast that requires\
-      \ any HP or death save cost as a component has its duration doubled. Your rest dice maximum is increased by 1. At\
-      \ 7th level, your rest dice maximum further increases by 1.\nDownside: You gain a -2 penalty to saves vs divination\
-      \ spells.\n* Elemental soul - Your eyes shimmer. You reduce all fire, cold, lightning, acid, and sonic damage that\
-      \ you take by 1, and deal 1 more damage of those types with your spells, cantrips, abilities, and attacks. Increases\
-      \ to 2 at 6th level, and 3 at 10th level.\nDownside: You take a -1 penalty to wisdom.\n* Mana-symbiosis - You have\
-      \ survived mana-exposure, and gotten stronger. You have a number of mana points equal to half your rest dice (rounded\
-      \ up.) You can spend 1 mana point as a bonus action to regain 1 fatigue, or you can spend 2 mana points to use overcharge\
-      \ without paying any rest dice cost. \nDownside: You have a -1 penalty to death saves.\n* Odd aura - Detection spells\
-      \ never quite read you right. You gain a +1 bonus to saves vs spells. Once per long rest, you can ignore the effect\
-      \ of a hostile or negative spell.\nDownside: You have a -3 penalty to handle animal checks.\n* Serpentine blood -\
-      \ You gain scaled flesh. Your dexterity increases by 1. At 5th level you gain resistance to poison. At 9th level gain\
-      \ immunity to poison.\nDownside: Gain a -1 penalty to persuasion checks.\n* Arcane ascension - You made yourself become\
-      \ a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by\
-      \ 1. At 8th level, your MP maximum is further increased by 3.\nDownside: You take a -1 penalty to constitution."
+    body: |-
+      At 2nd level, your innate magic manifests, which grants both new abilities, and downsides. Choose two of the following:
+
+      * Arcane dreams - You have strange lucid dreams. You gain a dream spell slot. It can be occupied by any arcane spell. You can swap it for another arcane spell during a long rest, or spend 1 rest die to swap it during a short rest. This does not need to be a spell known. You can cast your dream spell once per long rest, at the highest spell level you could cast from any class or source.
+      Downside: Your maximum number of spells known is reduced by 1.
+      * Arcane intuition - It all seems to just make sense. +1 to arcana checks. Learn the use of an extra arcane cantrip. Learn another cantrip at 6th level.
+      Downside: You gain a -1 penalty to strength.
+      * Blood-infused - Your blood is tainted from an arcane source. Gain a +1 bonus to constitution, and a +1 bonus to medicine and initiative checks. You always heal 1d4 health when entering a rest. At 6th level, you gain a +1 bonus to either dexterity or strength (your choice.)
+      Downside: you heal 1 HP less from all other sources.
+      * Determination - The arcane chose you. You can use overcharge and spell recovery even when at 0 rest dice, instead taking 1d3 damage to fatigue.
+      Downside: You have 2 less max HP.
+      * Elder blood - You are oddly pale and distant. Any spell you cast that requires any HP or death save cost as a component has its duration doubled. Your rest dice maximum is increased by 1. At 7th level, your rest dice maximum further increases by 1.
+      Downside: You gain a -2 penalty to saves vs divination spells.
+      * Elemental soul - Your eyes shimmer. You reduce all fire, cold, lightning, acid, and sonic damage that you take by 1, and deal 1 more damage of those types with your spells, cantrips, abilities, and attacks. Increases to 2 at 6th level, and 3 at 10th level.
+      Downside: You take a -1 penalty to wisdom.
+      * Mana-symbiosis - You have survived mana-exposure, and gotten stronger. You have a number of mana points equal to half your rest dice (rounded up.) You can spend 1 mana point as a bonus action to regain 1 fatigue, or you can spend 2 mana points to use overcharge without paying any rest dice cost.
+      Downside: You have a -1 penalty to death saves.
+      * Odd aura - Detection spells never quite read you right. You gain a +1 bonus to saves vs spells. Once per long rest, you can ignore the effect of a hostile or negative spell.
+      Downside: You have a -3 penalty to handle animal checks.
+      * Serpentine blood - You gain scaled flesh. Your dexterity increases by 1. At 5th level you gain resistance to poison. At 9th level gain immunity to poison.
+      Downside: Gain a -1 penalty to persuasion checks.
+      * Arcane ascension - You made yourself become a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by 1. At 8th level, your MP maximum is further increased by 3.
+      Downside: You take a -1 penalty to constitution.
     option_automation:
       Blood-infused:
         effects:

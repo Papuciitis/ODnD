@@ -210,12 +210,20 @@ entries:
       * Also gain an extra bonus action.
       * Reduce HP cost by 1 dice size category. Repeatable.
   - heading: Mind trick
-    body: "Type: occultist, devotee, enchantment, illusion, cantrip\nCasting time: action\nComponents: somatic, verbal\n\
-      Duration: 1 minute. \nRange: 15 ft.\n\nEffect: As an action, force an uninjured or resting sentient creature to make\
-      \ a wisdom save. On a failure, you may compel them to do one action, they are hobbled and distracted for the duration.\
-      \ If their actions cause them harm or shock, they may retry the save to break free.\n\nAt 11th level and 12th character\
-      \ level choose 1 upgrade:\n\n* Increase duration to 1d4 minutes.\n* Allow targeting creatures in a cone by also spending\
-      \ an extra bonus action to cast.\n* Can target allies to instead make a wisdom or charisma save in place of them."
+    body: |-
+      Type: occultist, devotee, enchantment, illusion, cantrip
+      Casting time: action
+      Components: somatic, verbal
+      Duration: 1 minute.
+      Range: 15 ft.
+
+      Effect: As an action, force an uninjured or resting sentient creature to make a wisdom save. On a failure, you may compel them to do one action, they are hobbled and distracted for the duration. If their actions cause them harm or shock, they may retry the save to break free.
+
+      At 11th level and 12th character level choose 1 upgrade:
+
+      * Increase duration to 1d4 minutes.
+      * Allow targeting creatures in a cone by also spending an extra bonus action to cast.
+      * Can target allies to instead make a wisdom or charisma save in place of them.
   - heading: Psychic projection
     body: |-
       Type: occultist, devotee, divination, abjuration, cantrip
@@ -241,14 +249,23 @@ entries:
   - heading: Occult ascension magic
     body: 'At 12th occultist level, you learn the following spell:'
   - heading: Occult ascension
-    body: "Type: occultist 6, devotee, transmutation\nCasting time: full round action\nComponents: somatic, verbal, material\
-      \ (1000 gold worth of gold dust, 5 mana potions, 1 gemstone worth 1000 gold.)\nDuration: 1 minute. \nRange: self\n\
-      \nEffect: As an action, force yourself to make 5 death saves. If you survive, you gain a permanent transformation\
-      \ associated with your patron, and you become untargetable by the spell afterwards.\n\nChoose 4 upgrades from the\
-      \ list below:\n\n* Your rest dice maximum is increased by 3.\n* You permanently lose 1 death save are now considered\
-      \ undead. You can ignore the HP cost of spells you cast.\n* You gain regeneration 2 and are now considered a moonkin.\n\
-      * You gain a levitation and flight speed of 40 ft.\n* You gain perfect blindsight and simply see all space in an outward\
-      \ sphere from your head as though you had perfect 360 vision.\n* You gain a permanent extra attack.\n* You can resist\
-      \ anything that requires a save as a reaction, granting yourself a +5 bonus to the save.\n* You gain an extra reaction\
-      \ and a +5 bonus to initiative checks.\n* You learn 4 spells that are either arcane, mystic, or oath spells. You can\
-      \ now cast them as occult spells using occult slots."
+    body: |-
+      Type: occultist 6, devotee, transmutation
+      Casting time: full round action
+      Components: somatic, verbal, material (1000 gold worth of gold dust, 5 mana potions, 1 gemstone worth 1000 gold.)
+      Duration: 1 minute.
+      Range: self
+
+      Effect: As an action, force yourself to make 5 death saves. If you survive, you gain a permanent transformation associated with your patron, and you become untargetable by the spell afterwards.
+
+      Choose 4 upgrades from the list below:
+
+      * Your rest dice maximum is increased by 3.
+      * You permanently lose 1 death save are now considered undead. You can ignore the HP cost of spells you cast.
+      * You gain regeneration 2 and are now considered a moonkin.
+      * You gain a levitation and flight speed of 40 ft.
+      * You gain perfect blindsight and simply see all space in an outward sphere from your head as though you had perfect 360 vision.
+      * You gain a permanent extra attack.
+      * You can resist anything that requires a save as a reaction, granting yourself a +5 bonus to the save.
+      * You gain an extra reaction and a +5 bonus to initiative checks.
+      * You learn 4 spells that are either arcane, mystic, or oath spells. You can now cast them as occult spells using occult slots.
