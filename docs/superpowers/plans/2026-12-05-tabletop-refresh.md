@@ -14,8 +14,8 @@
 - [x] Merge current `main`, retaining both branches' documentation and functionality.
 - [x] Reproduce missing character dependencies with build/runtime regression coverage, then repair the build and loader.
 - [x] Check current character and monster links, resource round trips, condition handling and the renamed Windows launcher.
-- [ ] Run Python, character JavaScript, tabletop, browser and Cloudflare validation; review the final diff.
-- [ ] Commit and push only `codex/tabletop-prototype`; verify the main checkout and remote main were not changed by this work.
+- [x] Run Python, character JavaScript, tabletop, browser and Cloudflare validation; review the final diff.
+- [x] Commit and push only `codex/tabletop-prototype`; verify the main checkout and remote main were not changed by this work.
 
 ## Review focus
 
@@ -34,3 +34,7 @@
 - Browser QA reproduced bypassed condition save failures in the new contextual roll flow; that flow is now connected and the complete two-context browser scenario passes with no page errors.
 - Independent read-only review found two current-source adapter defects: spell rules looked up old identities and monster edits watched the retired storage key. Both were reproduced by failing tests, fixed and verified; all 110 tabletop and condition checks pass.
 - A newer main commit, `4ee9d43`, landed during validation. Its unified Pending reviews update was merged cleanly in `16a9198`.
+- Complete branch validation passed at `be9a566`: 618 Python tests, 1,053 character/compendium JavaScript tests, 101 tabletop tests, Cloudflare dry-run, two-context browser QA and preview-artifact upload. [Validation run](https://github.com/Papuciitis/ODnD/actions/runs/47575298403).
+- The final local build/launcher suite passed all 21 tests, including copied launchers, verified server restart handling and deployable browser assets. The real launcher opened the preview and both health and tabletop HTTP checks passed.
+- The local Wrangler dependency install could not execute its Windows esbuild binary (`EFTYPE`); the clean Linux validation successfully installed dependencies and verified the Cloudflare bundle. The local tabletop uses its existing preview runtime.
+- Superseded broad local test runs were stopped after their current equivalents passed in branch validation. The separate prototype checkout and local preview are retained; no merge or deployment to main was performed.
