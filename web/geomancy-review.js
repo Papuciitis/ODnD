@@ -16,7 +16,7 @@
   const title = entry => statuses.find(([key]) => key === status(entry))[2];
   const conversion = entry => entry.details?.review_conversion;
   const isAbility = entry => entry.details?.kind === "ability-proposal";
-  const kind = entry => isAbility(entry) ? "abilities" : "spells";
+  const kind = entry => isAbility(entry) || entry.details?.review_kind === "hex-dependency" ? "abilities" : "spells";
   const selectedKind = params => ["spells", "abilities"].includes(params.kind) ? params.kind : "all";
   const abilityLabel = entry => [entry.details?.category, entry.details?.proposed_destination].filter(Boolean).join(" · ");
   const isReview = entry => Object.hasOwn(entry.details || {}, "review_status");

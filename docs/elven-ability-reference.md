@@ -1,6 +1,6 @@
 # Elven ability rules for V
 
-Open the [annotated ability proposals](index.html#section=geomancy-review&kind=abilities) for the selected shortlist, full descriptions, V.'s destination notes, proposals and existing-rule findings. Rejected ideas remain marked for traceability. This full reference retains the original extraction, including abilities outside the shortlist.
+Open the shared [Pending reviews](index.html#section=geomancy-review) page for the selected shortlist, full descriptions, V.'s destination notes, proposals and existing-rule findings, alongside hex and geomancy reviews. Rejected ideas remain marked for traceability. This full reference retains the original extraction, including abilities outside the shortlist, in the repository outside the published site. Its former public URL redirects to Pending reviews.
 
 Current abilities from **47 elf-family profiles and 7 related profiles**, arranged as **232 review entries**. Different versions remain identified by their source creature. The [quick list](elven-ability-review.md) contains the same names without the rule descriptions.
 

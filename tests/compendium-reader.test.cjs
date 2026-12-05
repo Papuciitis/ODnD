@@ -889,7 +889,7 @@ test('monster manual starts with creature families and combines family theme typ
     {...entry('Sea guardian','Recovered fauna',{meta:'Large elemental',cr:'4',encounter_theme:'Seas & coasts'}),source:'monsters/elemental-guardians.yaml'}
   ]});
   await h.route('#section=monsters');
-  assert.equal(h.link('Detailed elf ability reference').href,'elven-ability-reference.html');
+  assert.equal(h.link('Pending reviews').href,'#section=geomancy-review');
   assert.equal(h.document.getElementById('entry-view').value,'families');
   assert.equal(h.document.getElementById('group'),null);
   assert.deepEqual(h.reader.querySelectorAll('.panel-name').map(n=>n.textContent),['Elemental guardians','Sharks']);
@@ -1390,7 +1390,7 @@ test('review kind filters separate ability proposals and clear spell-only filter
   await h.route('#section=geomancy-review&proposed=Mystic&level=0');
   assert(h.document.getElementById('review-kind'),'Mixed reviews need a kind filter');
   assert.deepEqual(h.document.getElementById('review-kind').children.map(option=>[option.value,option.textContent]),
-    [['all','All reviews'],['spells','Spell & hex reviews'],['abilities','Ability proposals']]);
+    [['all','All reviews'],['spells','Spell drafts'],['abilities','Ability reviews']]);
   await h.change('review-kind','abilities');
   assert.deepEqual(names(h),['Claw swipe','Fey step']);
   let route=new URLSearchParams(h.hash.slice(1));
@@ -1409,16 +1409,23 @@ test('review kind filters separate ability proposals and clear spell-only filter
   await h.change('review-kind','all');assert.equal(names(h).length,8);
 });
 
-test('the monster manual links to the ability proposal queue and retains the detailed elf reference', async () => {
+test('the monster manual and spells link to the same unfiltered pending reviews page', async () => {
   const h=boot({monsters:[entry('Moon elf','Elves',{meta:'Medium humanoid',cr:1,hp:20})],
+    spells:[entry('Geomancy','Arcane spells',{lvl:'2',effect:'Current rules.'})],
     'geomancy-review':[...geomancyFixture(),abilityProposalFixture()]});
   await h.route('#section=monsters');
-  const queue=h.link('Elf ability proposals');
-  assert(queue,'The manual must offer the editorial proposal queue');
-  assert(h.reader.querySelectorAll('a').some(node=>node.href==='elven-ability-reference.html'));
+  const queue=h.link('Pending reviews');
+  assert(queue,'The manual must offer the shared review queue');
+  assert.equal(queue.href,'#section=geomancy-review');
+  assert.equal(h.reader.querySelectorAll('a').filter(node=>node.href.includes('section=geomancy-review')).length,1);
+  assert(!h.reader.querySelectorAll('a').some(node=>node.href.includes('elven-ability-')));
   await h.route(queue.href);
-  assert.equal(h.document.getElementById('review-kind').value,'abilities');
-  assert.deepEqual(names(h),['Fey step']);
+  assert.equal(h.document.getElementById('review-kind').value,'all');
+  assert.equal(names(h).length,7);
+  assert.equal(new Set(names(h)).size,7);
+  assert(names(h).includes('Fey step'));
+  await h.route('#section=spells');
+  assert.equal(h.link('Pending reviews').href,queue.href);
 });
 
 test('Geomancy opens with all pending reviews while drafts remain outside the active spell lists', async () => {
@@ -1897,12 +1904,17 @@ test('elf proposals coexist with hex reviews and offer groups from the selected 
   await h.route('#section=geomancy-review');
   assert.equal(names(h).length,3);
   await h.change('review-kind','abilities');
-  assert.deepEqual(names(h),['Fey step']);
-  assert(!h.document.getElementById('group'),'A single ability group should not offer unrelated hex groups');
-  await h.change('review-kind','spells');
-  assert.deepEqual(names(h).sort(),['Blink hex','Hexer — Hex magic']);
-  assert(!h.document.getElementById('group').children.some(option=>option.value===proposal.group));
+  assert.deepEqual(names(h).sort(),['Fey step','Hexer — Hex magic']);
+  assert.deepEqual(h.document.getElementById('group').children.map(option=>option.value),['','Elf ability proposals','Hex-dependent abilities']);
   const hex=h.reader.querySelectorAll('.geomancy-review-entry').find(node=>node.querySelector('.hex-review-origin'));
   assert.match(hex.textContent,/★ Hex-dependent ability/);
   assert.match(hex.querySelector('.geomancy-source').textContent,/Original ability.*Learn a major hex/);
+  await h.change('group','Hex-dependent abilities');
+  assert.deepEqual(names(h),['Hexer — Hex magic']);
+  await h.change('review-kind','spells');
+  assert.deepEqual(names(h),['Blink hex']);
+  assert(!h.document.getElementById('group'),'The sole spell group needs no group filter');
+  await h.change('review-kind','all');
+  assert.equal(names(h).length,3);
+  assert.equal(new Set(names(h)).size,3);
 });

@@ -1,4 +1,4 @@
-"""Publish the review documents' headings, nested lists and inline formatting."""
+"""Redirect retired public reviews and retain the extraction renderer for archives."""
 from html import escape
 import re
 from urllib.parse import urlencode
@@ -8,15 +8,35 @@ INLINE = re.compile(r'\*\*(.+?)\*\*|\*([^*\n]+)\*|\[([^]\n]+)\]\(([^)\s]+)\)')
 LIST = re.compile(r'^( *)- (.*)$')
 ABILITY = re.compile(r'^(\*\*(.+?)\*\*(?: \([^)]+\))? — \*.+?\*\.)\s*(.*)$')
 DOCUMENTS = ('elven-ability-review', 'elven-ability-reference')
+PENDING_REVIEWS = 'index.html#section=geomancy-review'
+
+
+def pending_review_redirect():
+    """Use the same relative destination on hosted and portable copies."""
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pending reviews · ODnD</title>
+  <meta http-equiv="refresh" content="0; url={PENDING_REVIEWS}">
+  <link rel="canonical" href="{PENDING_REVIEWS}">
+</head>
+<body>
+  <p><a href="{PENDING_REVIEWS}">Open Pending reviews</a></p>
+  <script>location.replace("{PENDING_REVIEWS}");</script>
+</body>
+</html>
+'''
 
 
 def review_link(label, target):
-    if target == 'index.html#section=geomancy-review&kind=abilities':
-        return target
+    if target in {PENDING_REVIEWS, PENDING_REVIEWS + '&kind=abilities'}:
+        return PENDING_REVIEWS
     if target.startswith('../data/monsters/'):
         return 'index.html#' + urlencode({'section': 'monsters', 'entry': label})
     if target in {name + '.md' for name in DOCUMENTS}:
-        return target.removesuffix('.md') + '.html'
+        return PENDING_REVIEWS
     if re.fullmatch(r'#[a-zA-Z0-9_-]+', target):
         return target
     return None

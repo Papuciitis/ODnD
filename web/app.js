@@ -436,10 +436,8 @@
       references.setAttribute("aria-label", "Monster manual references");
       references.append(link("Many Dudes — Dwarf builder", {section:"rules",entry:"Many Dudes — Dwarf builder"}, "text-link"));
       if (monsterViews && !monsterHome) references.append(link("Browse themes & settings", base, "text-link"));
-      references.append(link("Elf ability proposals", {section:"geomancy-review",kind:"abilities"}, "text-link"));
-      const review = el("a", "text-link", "Detailed elf ability reference");
-      review.href = "elven-ability-reference.html";
-      references.append(review);head.append(references);
+      references.append(link("Pending reviews", {section:"geomancy-review"}, "text-link"));
+      head.append(references);
     }
     let creatureTypes;
     if (section.key === "monsters" && monsterViews) {
@@ -529,7 +527,7 @@
     }
     if (review && geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
       const [kindField, kindSelect] = labelledSelect("Review kind", "review-kind");
-      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell & hex reviews"], ["abilities", "Ability proposals"]]) {
+      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell drafts"], ["abilities", "Ability reviews"]]) {
         kindSelect.append(new Option(text, value));
       }
       kindSelect.value = params.kind;
