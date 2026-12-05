@@ -103,15 +103,22 @@ entries:
     targets. The current weapon has arc and very inaccurate: disadvantage if the wielder moved since its
     previous turn started. Reload III costs a separate full action after each shot, never a Multiattack
     replacement; reaction shots require an already-loaded bow. No shield while firing.'
-  proposed_destination: Magic items — weapon; Fighter / Ranger training
-  findings: Great-bow loading and movement penalties are ordinary weapon rules; elevated-target advantage
-    is personal training.
+  proposed_destination: Magic items — weapon; existing Fighter training comparison
+  findings: Fighter now has High-ground, granting +1d3 to ranged attacks against a lower target; the elf
+    instead has advantage. The bow's loading and movement penalties still apply.
+  current_rules:
+  - section: classes
+    name: Fighter
+    feature: Fighting skills / High-ground
+    notes: V. has now added a +1d3 ranged attack bonus against lower targets; compare that current rule
+      with the source elf's advantage rather than creating a duplicate.
   review:
     status: needs-design
     author_response: weapon ; high-ground training could go into fighter or ranger
-    decision: Review the bow separately from a high-ground fighting option.
+    decision: Keep the bow as an item candidate and compare its training with V.'s current Fighter High-ground
+      before adding another option.
     questions:
-    - Which item benefit remains after separating the high-ground technique?
+    - Reuse the current Fighter option or deliberately retain a distinct source-only advantage?
 - name: Living Lacquer / Lacquered Blade
   group: Elf ability reuse
   kind: ability-proposal

@@ -9,7 +9,10 @@
 - [x] Add the complete, human-readable editorial collection and validate coverage, sources, explicit rejections, duplicate findings and separation from character rules.
 - [x] Extend the existing reader for ability proposals, retain spell review behavior, and test full descriptions, safe text, source/current-rule links and filters.
 - [x] Update navigation and the existing elf review documents to point to this shortlist; record the data addition and patch notes.
-- [ ] Build, run focused regression checks, review the complete change and inspect the published experience where browser access permits.
-- [ ] Commit, push main and verify deployment.
+- [x] Build, run focused regression checks, review the complete change and inspect the published experience where browser access permits.
+
+Release: commit, push main and verify the deployed catalog and assets.
 
 Validation so far: 104 reader tests, 39 editorial/renderer/review tests and 32 remaining spell-review/build checks passed. Independent review verified all 110 source descriptions and creature sets, original first-batch author notes and unique current-rule links. A missing visible use-count suffix was fixed by rendering the full source ability title, with a regression test. The browser preview could not attach to its webview; no visual verification is claimed. Release checks follow integration with current main.
+
+Integration: retained the newly published hex drafts and dependency reviews; added a regression for coexistence and scoped group choices. All 72 relevant Python checks and 108 reader tests passed; the five promotion checks passed after scoping their spell-only fixture. The full Windows Node run encountered seven unavailable-python3 environment errors and a subsequently fixed old navigation assertion; Linux CI runs the complete suite for the pushed commit. V.'s subsequent Fighter High-ground addition is now an existing-rule comparison, not another proposed grant.
