@@ -1,6 +1,8 @@
 # Elven abilities for V
 
-The [annotated ability proposals](index.html#section=geomancy-review&kind=abilities) contain the 109 selected entries plus the unresolved Net, with full descriptions, V.'s notes, proposed destinations, existing-rule comparisons and seven explicit rejections. They are editorial proposals in Pending reviews; they grant no character abilities and change no creatures.
+The shared [Pending reviews](index.html#section=geomancy-review) page contains the 109 selected entries plus the unresolved Net, with full descriptions, V.'s notes, proposed destinations, existing-rule comparisons and seven explicit rejections, alongside hex and geomancy reviews. They are editorial proposals; they grant no character abilities and change no creatures.
+
+This document is the historical extraction, kept in the repository outside the published site. Its former public URL redirects to Pending reviews.
 
 **232 review entries from 54 current profiles:** 47 elf-family creatures plus 7 related cases. Each entry names the ability and its source elf. See the [rules reference](elven-ability-reference.md) for effects, costs, triggers, limits and distinct versions.
 

@@ -1,4 +1,4 @@
-"""Published review documents stay readable, linked and portable."""
+"""Archived extraction documents retain their complete rules and source links."""
 from html.parser import HTMLParser
 import importlib
 from pathlib import Path
@@ -48,7 +48,7 @@ class CreatureReviewPageTests(unittest.TestCase):
         self.assertIn('Spend 2 rest dice.', html)
         self.assertIn('reactions', parsed.ids)
         self.assertIn('index.html#section=monsters&entry=First+elf', parsed.links)
-        self.assertIn('elven-ability-review.html', parsed.links)
+        self.assertIn('index.html#section=geomancy-review', parsed.links)
         self.assertFalse(any('../data/' in link or '.md' in link for link in parsed.links))
 
     def test_quick_index_has_no_empty_disclosures_and_escapes_text(self):
@@ -59,12 +59,12 @@ class CreatureReviewPageTests(unittest.TestCase):
         self.assertIn('<strong>A &amp; B</strong>', html)
         self.assertNotIn('javascript:', html)
 
-    def test_existing_reference_links_to_the_pending_ability_shortlist(self):
+    def test_archived_documents_link_to_the_shared_pending_reviews(self):
         root = Path(__file__).resolve().parents[1]
         for name in ('elven-ability-review', 'elven-ability-reference'):
             source = (root / 'docs' / (name + '.md')).read_text(encoding='utf-8')
             parsed = ReviewHTML(self.renderer().review_document_html(source))
-            self.assertIn('index.html#section=geomancy-review&kind=abilities', parsed.links)
+            self.assertIn('index.html#section=geomancy-review', parsed.links)
 
     def test_both_actual_documents_preserve_every_review_entry_and_source_name(self):
         root = Path(__file__).resolve().parents[1]
@@ -74,5 +74,5 @@ class CreatureReviewPageTests(unittest.TestCase):
         parsed = ReviewHTML(self.renderer().review_document_html(full, expandable=True))
         self.assertEqual(parsed.details, count)
         self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
-        self.assertIn('elven-ability-review.html', parsed.links)
+        self.assertIn('index.html#section=geomancy-review', parsed.links)
         self.assertTrue(any('entry=Elven+Severed+Blade+Dancer' in link for link in parsed.links))

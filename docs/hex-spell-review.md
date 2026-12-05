@@ -1,6 +1,6 @@
 # Hex spell review
 
-Open **Magic & equipment → Pending spell reviews**. Choose **Hex spell drafts** for all 31 provisional conversions, or **Hex-dependent abilities** for the current rules that need a keep, rewrite, replace or delete decision. The two remaining geomancy reviews stay on this same page.
+Open **Magic & equipment → Pending reviews**. The same page contains the 110 elf proposals, all 31 provisional hex spell conversions, 97 hex-dependent abilities and two remaining geomancy spells. It opens with all reviews. Optionally filter by **Spell drafts** or **Ability reviews**, then choose a group such as **Hex spell drafts** or **Hex-dependent abilities**. The latter need a keep, rewrite, replace or delete decision.
 
 Every hex has a proposed spell name, tradition, level, casting time, components, range, duration, effect and appropriate slot scaling or cantrip upgrades. Drafting notes explain changes from the original, including costs, cooldown removal and balance restrictions. These are proposals, not V.'s approvals. The complete original hex and all its upgrades are retained in a collapsed comparison beneath each proposal.
 
