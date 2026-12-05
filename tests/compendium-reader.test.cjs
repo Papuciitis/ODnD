@@ -131,6 +131,83 @@ const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name')
 const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
 const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
 
+test('inline score arrows spend and refund points, preserve focus and save their final recipe',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(h.document.getElementById('dude-boost-0'),null);
+  assert.match(h.document.getElementById('dude-score-budget').textContent,/2 points? (?:available|remaining)/i);
+  h.document.getElementById('dude-panel-traits').scrollTop=120;
+  let down=h.document.getElementById('dude-score-down-cha');assert.ok(down);down.focus();down.click();
+  assert.match(h.document.getElementById('dude-score-budget').textContent,/3 points? (?:available|remaining)/i);
+  assert.equal(h.document.activeElement.id,'dude-score-down-cha');assert.equal(h.document.getElementById('dude-panel-traits').scrollTop,120);
+  for(let i=0;i<3;i++)h.document.getElementById('dude-score-up-str').click();
+  assert.match(h.document.getElementById('dude-score-budget').textContent,/0 points? (?:available|remaining)/i);
+  assert.equal(h.document.getElementById('dude-score-up-con').disabled,true);
+  const name=h.document.getElementById('dude-name');name.value='Point-traded guard';name.dispatch('input');
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Point-traded guard');assert.ok(saved);
+  assert.equal(saved.details.abilities.str,18);assert.equal(saved.details.abilities.cha,9);
+  assert.equal(saved.details.builder_recipe.selection.abilityAdjustments.str,3);assert.equal(saved.details.builder_recipe.selection.abilityAdjustments.cha,-1);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.match(fresh.document.getElementById('dude-score-budget').textContent,/0 points? (?:available|remaining)/i);
+  fresh.document.getElementById('dude-scores-reset').click();
+  assert.match(fresh.document.getElementById('dude-score-budget').textContent,/2 points? (?:available|remaining)/i);
+});
+
+test('score arrows stop at their floor and cap and long caster sheets are marked for columns',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.document.getElementById('dude-score-down-cha').click();h.document.getElementById('dude-score-down-cha').click();
+  assert.equal(h.document.getElementById('dude-score-down-cha').disabled,true);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.ok(h.reader.querySelector('.many-dudes-sheet-long'));
+  h.document.getElementById('dude-score-up-int').click();assert.equal(h.document.getElementById('dude-score-up-int').disabled,true);
+  assert.match(h.reader.querySelector('[data-ability="int"]').textContent,/20 \(\+5\)/);
+});
+
+test('builder sheet tabs preserve active view through edits and expose separate actions, spells and items',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  const tabs=h.reader.querySelector('.many-dudes-sheet-tabs');assert.ok(tabs);
+  assert.deepEqual(tabs.querySelectorAll('button').map(node=>node.textContent),['Traits','Actions','Spells','Items']);
+  assert.equal(h.document.getElementById('dude-panel-traits').hidden,false);assert.equal(h.document.getElementById('dude-panel-actions').hidden,true);
+  h.document.getElementById('dude-tab-actions').click();h.document.getElementById('dude-score-up-str').click();
+  assert.equal(h.document.getElementById('dude-panel-actions').hidden,false);
+  h.document.getElementById('dude-tab-actions').dispatch('keydown',{key:'ArrowRight'});
+  assert.equal(h.document.activeElement.id,'dude-tab-spells');assert.equal(h.document.getElementById('dude-panel-spells').hidden,false);
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.match(h.document.getElementById('dude-panel-spells').textContent,/Fireball/);
+  assert.doesNotMatch(h.document.getElementById('dude-panel-actions').textContent,/Fireball/);
+  assert.match(h.document.getElementById('dude-panel-items').textContent,/Quarterstaff|Metal breastplate/);
+  assert.match(h.reader.querySelector('.many-dudes-sheet-summary').textContent,/Hit Points.*Armor Class.*Block.*Speed.*Spell slots.*Rest dice/i);
+});
+
+test('spent-slot trackers persist independently of fresh CR and reset for a different archetype',async()=>{
+  const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  const before=h.reader.querySelector('.many-dudes-cr').textContent,slot=h.document.getElementById('dude-slot-1-0');assert.ok(slot);slot.click();
+  assert.equal(h.document.getElementById('dude-slot-1-0').checked,true);assert.equal(h.reader.querySelector('.many-dudes-cr').textContent,before);
+  h.document.getElementById('dude-tab-spells').click();assert.ok(h.document.getElementById('dude-panel-spells').querySelector('.many-dudes-magic-category'));
+  h.reader.querySelector('[data-action="save-dude"]').click();
+  const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf ring mage');
+  assert.equal(saved.details.spell_slots['1'],4);assert.deepEqual(Array.from(saved.details.builder_recipe.spentSpellSlots['1']),[0]);
+  const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
+  assert.equal(fresh.document.getElementById('dude-slot-1-0').checked,true);
+  const role=fresh.document.getElementById('dude-role');role.value='priest';role.dispatch('change');
+  assert.equal(fresh.document.getElementById('dude-slot-1-0').checked,false);
+});
+
+test('slot colors describe leveled spell traditions while cantrips keep their individual category',async()=>{
+  const data=dwarfBuilderData();data.spells.find(row=>row.name==='Minor telekinesis').group='Mystic cantrips';
+  const h=boot(data);await h.route(dwarfBuilderRoute);await settle();await settle();
+  h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring apprentice').click();
+  const pool=h.reader.querySelector('.many-dudes-slot-pool');assert.ok(pool.querySelector('[data-tradition="arcane"]'));assert.equal(pool.querySelector('[data-tradition="mystic"]'),null);
+  assert.ok(h.document.getElementById('dude-panel-spells').querySelector('[data-tradition="mystic"]'));
+});
+
+test('builder wide mode is removed when navigating back to an ordinary entry',async()=>{
+  const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
+  assert.match(h.reader.className,/many-dudes-page/);
+  await h.route('#'+new URLSearchParams({section:'races',entry:'Dwarf'}));assert.doesNotMatch(h.reader.className,/many-dudes-page/);
+});
+
 test('dwarf builder shows its starting statblock and adaptations beside the live sheet',async()=>{
   const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
   let evidence=h.reader.querySelector('.many-dudes-benchmark');assert.ok(evidence);
@@ -143,21 +220,21 @@ test('dwarf builder shows its starting statblock and adaptations beside the live
   assert.match(evidence.textContent,/recalculated|re-estimated/i);
 });
 
-test('Siegebreaker example uses editable score boosts and a selectable stance',async()=>{
+test('Siegebreaker example uses editable score points and a selectable stance',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   const example=h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build');assert.ok(example);example.click();
-  assert.equal(h.document.getElementById('dude-boost-0').value,'str');
+  assert.match(h.reader.querySelector('[data-ability="str"]').textContent,/20 \(\+5\)/);
   assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,true);
   let preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/20 \(\+5\)/);assert.match(preview.textContent,/Iron Stance/);
-  const boost=h.document.getElementById('dude-boost-0');boost.value='';boost.dispatch('change');
+  h.document.getElementById('dude-score-down-str').click();h.document.getElementById('dude-score-down-str').click();
   preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/18 \(\+4\)/);
   const stance=h.document.getElementById('dude-feature-iron-stance');stance.checked=false;stance.dispatch('change');
   assert.doesNotMatch(h.reader.querySelector('.many-dudes-preview').textContent,/Iron Stance/);
   h.reader.querySelector('[data-action="save-dude"]').click();
   const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Siegebreaker build');assert.ok(saved);assert.equal(saved.details.abilities.str,18);
-  assert.deepEqual(Array.from(saved.details.builder_recipe.selection.abilityBoosts),['','con','con','dex']);
+  assert.deepEqual(JSON.parse(JSON.stringify(saved.details.builder_recipe.selection.abilityAdjustments)),{dex:2,con:4});
   const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
-  assert.equal(fresh.document.getElementById('dude-boost-0').value,'');assert.equal(fresh.document.getElementById('dude-boost-1').value,'con');
+  assert.match(fresh.reader.querySelector('[data-ability="str"]').textContent,/18 \(\+4\)/);assert.match(fresh.reader.querySelector('[data-ability="con"]').textContent,/20 \(\+5\)/);
   assert.equal(fresh.reader.querySelector('[data-action="save-dude"]').disabled,false);
 });
 test('dwarf builder loads its rules dependencies and offers a live bounded draft',async()=>{
@@ -233,7 +310,7 @@ test('changing dwarf archetype clears a signature even when the new archetype al
   const role=h.document.getElementById('dude-role');role.value='ranged';role.dispatch('change');
   assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,false);
   assert.equal(h.document.getElementById('dude-name').value,'Dwarf Siegebreaker build');
-  assert.equal(h.document.getElementById('dude-boost-0').value,'str');
+  h.reader.querySelector('[data-action="save-dude"]').click();assert.equal(h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Siegebreaker build').details.builder_recipe.selection.abilityAdjustments.str,2);
 });
 
 test('dwarf source powers show their costs and expected self-damage without invented spell slots',async()=>{
@@ -1440,7 +1517,7 @@ test('Geomancy missing source text is visible without opening its preserved sour
 
 function golemBuilderFixture() {
   const catalog=require('./helpers/catalog.cjs')();
-  const reviews=JSON.parse(JSON.stringify(catalog.find(section=>section.key==='geomancy-review').entries));
+  const reviews=JSON.parse(JSON.stringify(catalog.find(section=>section.key==='geomancy-review').entries.filter(record=>!record.details.review_kind)));
   assert.deepEqual(reviews.map(record=>record.name).sort(),['Bloomguard','Geochemical Golem']);
   const golem=reviews.find(record=>record.name==='Geochemical Golem');
   const descriptor=golem.details.review_builder;
@@ -1626,4 +1703,50 @@ test('renamed related entries link in both directions using the resolved section
   assert.equal(new URLSearchParams(charterLink.href.slice(1)).get('entryId'), 'travel-charter');
   await h.route(charterLink.href);
   assert.match(h.reader.textContent, /Travel charter rules/);
+});
+
+test('hex-dependent abilities have visible review stars and links in their original entry', async () => {
+  const source=entry('Hexer','Rogue archetypes',{sections:[{heading:'Hex magic',body:'Learn a major and greater hex.'}]});
+  source.hex_review_links=[{section:'geomancy-review',entry:'Hexer — Hex magic',group:'Hex-dependent abilities',feature:'Hex magic'}];
+  const h=boot({classes:[source]});
+  await h.route('#section=classes&entry=Hexer&group=Rogue+archetypes');
+  const flags=h.reader.querySelector('.hex-review-flags');
+  assert(flags,'The source needs a visible review marker');
+  assert.match(flags.textContent,/★.*Hex review/);
+  assert.match(flags.textContent,/Hex magic/);
+  assert.match(flags.querySelector('a').href,/section=geomancy-review/);
+  assert.match(h.reader.textContent,/Learn a major and greater hex/);
+});
+
+test('hex dependency review shows source context, decisions and complete original ability', async () => {
+  const source=entry('Hexer — Hex magic','Hex-dependent abilities',{
+    description:'At 7th rogue level, learn a major and greater hex.',
+    review_kind:'hex-dependency',review_status:'needs-design',
+    review_origin:{section:'classes',entry:'Hexer',group:'Rogue archetypes',source:'classes/rogue/hexer.yaml',feature:'Hex magic'},
+    review_decision:'Review this dependency without changing its rules.',
+    review_questions:['Keep, rewrite, replace, or delete this ability?']
+  });
+  const h=boot({'geomancy-review':[source]});
+  await h.route('#section=geomancy-review');
+  assert.match(h.reader.querySelector('.hex-review-origin').textContent,/Hex magic/);
+  assert.match(h.reader.querySelector('.hex-review-origin').querySelector('a').href,/section=classes/);
+  const original=h.reader.querySelector('.geomancy-source');
+  assert(original.open,'Abilities should be readable immediately for a decision');
+  assert.match(original.textContent,/Original ability/);
+  assert.match(original.textContent,/At 7th rogue level/);
+  assert.doesNotMatch(h.reader.textContent,/Source Level \?|Source Cantrip/);
+  assert.equal(h.reader.querySelectorAll('.geomancy-author-verdict').length,0);
+});
+
+test('review groups let authors focus hex spell drafts or dependent abilities', async () => {
+  const records=[entry('Blink hex','Hex spell drafts',{lvl:'0',review_status:'draft'}),
+    entry('Hexer — Hex magic','Hex-dependent abilities',{description:'Learn a hex.',review_status:'needs-design'})];
+  const h=boot({'geomancy-review':records});
+  await h.route('#section=geomancy-review');
+  const select=h.document.getElementById('group');
+  assert(select,'Pending reviews need the group filter');
+  await h.change('group','Hex-dependent abilities');
+  assert.match(h.hash,/group=Hex-dependent\+abilities/);
+  assert.equal(h.reader.querySelectorAll('.geomancy-comparison-entry').length,1);
+  assert.match(h.reader.querySelector('.geomancy-comparison-entry').textContent,/Hexer/);
 });

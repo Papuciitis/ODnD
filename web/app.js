@@ -215,6 +215,7 @@
     note.append(el("strong", "", "Pending spell reviews"));
     note.append(el("p", "", "Drafts, unresolved decisions and source gaps that still need V.'s attention. Proposed conversions, the latest feedback and original source spells appear together. Drafts await approval before joining the current spell lists and character sheet."));
     note.append(link("Current spell rules", {section: "spells"}, "text-link"));
+    note.append(el("p", "", "Hex spell drafts and ★ hex-dependent abilities are included here. Use the group or status filters to focus the review. Stars on original entries link to their abilities; keep, rewrite, replace and delete decisions are still pending."));
     return note;
   }
   function crumbs(parts) {
@@ -290,7 +291,7 @@
     for (const {section, entry} of rows.slice(first, first + perPage)) {
       const li = el("li");
       const a = link("", entryRoute(section, entry), "result");
-      a.append(el("span", "result-name", cap(entry.name)));
+      a.append(el("span", "result-name", cap(entry.name) + (entry.hex_review_links?.length ? " ★" : "")));
       const displayGroup = section.key === "monsters" && monsterViews ? monsterViews.family(entry) : entry.group;
       const info = [!params.section ? section.title : "", (section.key === "monsters" ? params.family : params.group) === displayGroup ? "" : displayGroup];
       if (section.key === "magic-items") {
@@ -496,7 +497,7 @@
       select.value = magicClass;
       select.addEventListener("change", () => openFilters({...params, group: select.value, browse: "all", page: ""}));
       secondary.append(field);
-    } else if (grouped.length > 1 && !baseClassView && !["magic-items", "monsters"].includes(section.key) && !itemHome && !review) {
+    } else if (grouped.length > 1 && !baseClassView && !["magic-items", "monsters"].includes(section.key) && !itemHome) {
       const [field, select] = labelledSelect("Group", "group");
       select.append(new Option("All groups", ""));
       for (const [title] of grouped) select.append(new Option(cap(title), title));
@@ -872,6 +873,7 @@
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
     "price", "base_item", "magic_bonus", "category", "bulk", "block", "slow", "protection", "bolster"]);
   function details(entry, target = reader, original = false) {
+    if (!original) geomancyReview?.sourceFlags(entry, target, {el, link});
     if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
       geomancyReview.renderEntry(entry, target, {el, link,
@@ -1198,6 +1200,7 @@
       if (archetypes) reader.append(archetypes);
     }
     if (entry.details?.builder?.kind === "many-dudes" && globalThis.ManyDudesUI) {
+      reader.classList.add("many-dudes-page");
       reader.append(globalThis.ManyDudesUI.mount(entry, {
         el,
         loadCatalog: async () => {

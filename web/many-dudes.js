@@ -33,11 +33,17 @@
     const tier=choose("tier",tiers,tiers[0].id),roles=rows(def,"roles").filter(row=>!row.tiers||list(row.tiers).includes(tier.id)),role=choose("role",roles,roles[0].id);
     const baseline=role.baselines?.[tier.id]||role.baseline;
     if(!baseline?.abilities||!baseline.name||!baseline.source||!baseline.url)throw new Error("This job and tier need a cited starting baseline.");
-    const boostSlots=num(tier.boostSlots??0,"Ability boost slots"),boostAmount=num(def.ability_boosts?.amount??2,"Ability boost amount"),boostMaximum=num(def.ability_boosts?.maximum??20,"Ability score maximum");
-    if(!Number.isInteger(boostSlots)||boostSlots<0||boostSlots>20||!Number.isInteger(boostAmount)||boostAmount<1||!Number.isInteger(boostMaximum)||boostMaximum<1)throw new Error("Ability boosts need bounded whole-number slots, amount and maximum.");
-    const boostCodes=Object.keys(baseline.abilities),requestedBoosts=list(source.abilityBoosts);
-    selection.abilityBoosts=Array.from({length:boostSlots},(_,i)=>boostCodes.includes(requestedBoosts[i])?requestedBoosts[i]:"");
-    if(requestedBoosts.length>boostSlots||requestedBoosts.some(code=>code!==""&&!boostCodes.includes(code)))notes.push("Unavailable or excess ability boosts were removed; this tier allows "+boostSlots+" boost slots.");
+    const abilityPoints=num(tier.abilityPoints,"Ability point budget"),abilityMinimum=num(def.ability_adjustments?.minimum,"Ability score minimum"),abilityMaximum=num(def.ability_adjustments?.maximum,"Ability score maximum");
+    if(![abilityPoints,abilityMinimum,abilityMaximum].every(Number.isSafeInteger)||abilityPoints<0||abilityMinimum<0||abilityMaximum<abilityMinimum)throw new Error("Ability points need a nonnegative whole-number budget and ordered score bounds.");
+    const abilityCodes=Object.keys(baseline.abilities),rawAdjustments=source.abilityAdjustments;
+    const requestedAdjustments=rawAdjustments&&typeof rawAdjustments==="object"&&!Array.isArray(rawAdjustments)?rawAdjustments:{};
+    selection.abilityAdjustments={};let invalidAdjustments=rawAdjustments!==undefined&&requestedAdjustments!==rawAdjustments;
+    for(const [code,value]of Object.entries(requestedAdjustments)){
+      const valid=abilityCodes.includes(code)&&(typeof value==="number"||typeof value==="string"&&/^[+-]?\d+$/.test(value))&&Number.isSafeInteger(Number(value));
+      if(!valid){invalidAdjustments=true;continue;}
+      if(Number(value))selection.abilityAdjustments[code]=Number(value);
+    }
+    if(invalidAdjustments)notes.push("Unavailable or invalid ability adjustments were removed; score changes must be whole numbers.");
     const equipment=field=>list(def.equipment?.[field]).filter(row=>allowed(row,selection)).map(row=>({...clone(row),id:row.name}));
     const weapons=equipment("weapons"),armors=equipment("armors");
     const weapon=choose("weapon",weapons,role.defaults?.weapon);
@@ -63,7 +69,7 @@
     const targets=Number(source.areaTargets??2);selection.areaTargets=Number.isInteger(targets)&&targets>=1&&targets<=6?targets:2;
     selection.useShield=source.useShield===undefined?true:yes(source.useShield);
     selection.name=typeof source.name==="string"&&source.name.trim()?source.name.trim().slice(0,300):"Dwarf "+role.name.toLowerCase();
-    return {selection,tiers,roles,baseline:clone(baseline),weapons,armors,shields,ancestry,features,magic,magicLimit,featureLimit,boostSlots,boostAmount,boostMaximum,boostCodes,notes};
+    return {selection,tiers,roles,baseline:clone(baseline),weapons,armors,shields,ancestry,features,magic,magicLimit,featureLimit,abilityPoints,abilityMinimum,abilityMaximum,abilityCodes,notes};
   }
   const defaults=def=>options(def).selection;
   function find(catalog,section,name) {
@@ -168,11 +174,23 @@
       }
     }
     const baseAbilities=clone(abilities);
-    selection.abilityBoosts.forEach((code,i)=>{
-      if(!code)return;
-      if(abilities[code]+choices.boostAmount>choices.boostMaximum){selection.abilityBoosts[i]="";notes.push("Boost "+(i+1)+" was removed: "+code.toUpperCase()+" cannot exceed the score cap of "+choices.boostMaximum+".");}
-      else abilities[code]+=choices.boostAmount;
-    });
+    const requestedChanges=selection.abilityAdjustments,changes={};let refunded=0,increased=0;
+    // Derive refunds first, so YAML key order cannot change a legal trade.
+    for(const code of abilityCodes){
+      const requested=requestedChanges[code]||0,lower=Math.min(0,choices.abilityMinimum-baseAbilities[code]),upper=Math.max(0,choices.abilityMaximum-baseAbilities[code]);
+      const bounded=Math.max(lower,Math.min(upper,requested));
+      if(bounded!==requested)notes.push(code.toUpperCase()+" adjustment was limited by the minimum "+choices.abilityMinimum+" or maximum "+choices.abilityMaximum+" score.");
+      if(bounded<0){changes[code]=bounded;refunded-=bounded;}
+    }
+    let remaining=choices.abilityPoints+refunded;
+    for(const code of abilityCodes){
+      const wanted=Math.max(0,Math.min(requestedChanges[code]||0,Math.max(0,choices.abilityMaximum-baseAbilities[code]))),used=Math.min(wanted,remaining);
+      if(used<wanted)notes.push(code.toUpperCase()+" increase was reduced to fit the ability point budget.");
+      if(used){changes[code]=used;remaining-=used;increased+=used;}
+      abilities[code]=baseAbilities[code]+(changes[code]||0);
+    }
+    selection.abilityAdjustments=Object.fromEntries(abilityCodes.filter(code=>changes[code]).map(code=>[code,changes[code]]));
+    const abilityAdjustments={base:baseAbilities,changes:clone(selection.abilityAdjustments),budget:choices.abilityPoints,increased,refunded,spent:increased-refunded,remaining,minimum:choices.abilityMinimum,maximum:choices.abilityMaximum};
     const selectedTraits=ancestryRules(race,choices.ancestry.filter(row=>selection.ancestry.includes(row.id))),traits=new Map(selectedTraits.map(row=>[row.effect,row]));
     const mods=Object.fromEntries(abilityCodes.map(code=>[code,config.abilityModifier(abilities[code])])),fortitude=traits.get("fortitude"),hauling=traits.get("heavy-hauling"),ironbeard=traits.get("ironbeard"),sturdiness=traits.get("sturdiness");
     const hpBonus=effectNumber(fortitude,"hpPerLevel")*level,hp=Math.max(1,Math.floor(hitDice*(hitDie+1)/2)+hitDice*mods.con+hpBonus);
@@ -289,7 +307,7 @@
     details.notes=[def.prototype_note,"Ancestry: "+selectedTraits.map(trait=>trait.name).join("; ")+". "+def.ancestry_scope,...notes,...routine];
     details.builder_recipe={kind:"many-dudes",builderId:def.id,version:Number(def.version),selection:clone(selection)};
     const evidence={...clone(baseline),abilities:Object.fromEntries(abilityCodes.map(code=>[code,num(baseline.abilities[code],code)])),cr:String(baseline.cr),ancestryNote};
-    const breakdown={tier:tier.name,role:role.name,baseline:evidence,level,proficiency,abilityBoosts:{base:baseAbilities,amount:choices.boostAmount,maximum:choices.boostMaximum,slots:choices.boostSlots,used:selection.abilityBoosts.filter(Boolean).length},hp:{hitDice,hitDie,constitution:hitDice*mods.con,fortitude:hpBonus,total:hp},ac:{base:armorBase,bulk,dexterity,strengthPenalty,shield:shieldAC,ironbeard:ironAC,total:ac},speed:{base:speedBase,penalty:speedPenalty,total:speed},restDice:{maximum:level,remaining:restDice},block:{dexterity:Math.max(0,mods.dex),armor:armorBlock,shield:shieldBlock,sturdiness:sturdyBlock,pool,check:blockCheck},routine,...(magicResult?{magic:magicResult}:{})};
+    const breakdown={tier:tier.name,role:role.name,baseline:evidence,level,proficiency,abilityAdjustments,hp:{hitDice,hitDie,constitution:hitDice*mods.con,fortitude:hpBonus,total:hp},ac:{base:armorBase,bulk,dexterity,strengthPenalty,shield:shieldAC,ironbeard:ironAC,total:ac},speed:{base:speedBase,penalty:speedPenalty,total:speed},restDice:{maximum:level,remaining:restDice},block:{dexterity:Math.max(0,mods.dex),armor:armorBlock,shield:shieldBlock,sturdiness:sturdyBlock,pool,check:blockCheck},routine,...(magicResult?{magic:magicResult}:{})};
     return {selection,entry:{name:selection.name,group:"Many Dudes — Dwarves",source:"monsters/new-creatures.yaml",details},facts:{hp,ac,attackBonus,saveDC,usesSaves,rounds,accuracyByRound,block:{pool:pool+blockBonus,check:blockCheck},healing,selfDamage,flags:[...flags]},notes,breakdown};
   }
   globalThis.ManyDudes=Object.freeze({defaults,options,resolve});

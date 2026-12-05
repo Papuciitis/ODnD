@@ -548,3 +548,19 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 - data/creature-builders/dwarves.yaml: replaced four shared signature runes with archetype-specific choices: Ring mage, Brew priest and Firecracker join the martial guard/scout. Added 22 selected magic/source-power cards and eight equipment/role-specific signatures, including pike bracing, Bonded Staff, Divine Strike and Explosive Maul. Named source NPCs remain generic in output.
 - Current catalog spells retain their exact selected effects. Caster choices use shared slot pools and explicit action costs; higher modes/upcasts are excluded. Priest uses Wisdom; Firecracker uses its single published body, recharge limit and self-inclusive split fire/thunder wave. Optional fire resistance applies only to its matching damage type. Source CR remains evidence, not the result.
 - Added source citations and editable examples; preserved boost slots, the buildable STR 20 Siegebreaker and existing source creatures. Selected dwarf traits and current equipment still govern ancestry and loadouts. No ancestry, item or source spell rules were changed. Cleanse's unresolved save header is recorded without a new ruling.
+
+## 2026-12-05 - Inline dwarf ability points and live sheet
+
+- data/creature-builders/dwarves.yaml: replaced the prototype's +2 boost slots with the user-approved 2/4/8 ability-point budgets. Each +1 spends one point; reducing a score below its source-plus-ancestry baseline refunds one point, with adjustable scores bounded at 8–20. The readable recipe uses signed `abilityAdjustments`; the Siegebreaker keeps +2 STR, +4 CON and +2 DEX and reaches STR 20.
+- Source baselines, original creature profiles and native ancestry/equipment/spell rules are unchanged. The wider tabbed builder sheet, colored native spell-category labels and manually checked spent slots are presentation/draft features. Checked slots do not alter maximum spell slots or fresh-creature CR.
+
+## 2026-12-05 - Hex spells and dependency review
+
+- data/draft-spells/hex-magic.yaml: added a provisional spell_review beside each of the 31 hexes, with tradition, level, complete proposed spell rules, slot/cantrip scaling, conversion notes and decision questions. Every original hex field, value, cost, cooldown and upgrade remains unchanged.
+- The build places these proposals only in Pending spell reviews. Original active hexes and character behavior remain available while decisions are pending; no spell is approved or promoted.
+- The shared review page also derives 97 current dependency reviews from 34 source entries: 89 class/subclass abilities or granting progression records, 3 ancestry options, 3 NPC abilities, Hex casting, and the shared casting/feat-upgrade rule. Original entries show ★ links to their reviews; review entries link back. All 116 backgrounds were checked; none currently use hexes.
+- Ordinary curse spells and unrelated names/examples are excluded. See docs/hex-spell-review.md for coverage and authoring, and ai_data_design_points_of_interest.md for retained source ambiguities.
+
+## 2026-12-05 - Readable Fighter Fighting skills block
+
+- data/classes/fighter/base.yaml: replaced the escaped, double-quoted Fighting skills body with a literal multiline YAML block (`|-`). Original wording, line breaks, tree indentation, upgrades and automation are preserved; trailing spaces were removed. Verified parsed rule equality apart from trailing spaces and unchanged character metadata. This is an authoring-format change only.

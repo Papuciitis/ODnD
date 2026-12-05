@@ -18,13 +18,14 @@
     const ruleLink=el("a","text-link","Read dwarf ancestry");ruleLink.href="#"+new URLSearchParams({section:"races",entry:def.race});intro.append(ruleLink);
     host.append(intro);
     const status=el("p","many-dudes-status","Loading dwarf rules and equipment…");status.setAttribute("role","status");host.append(status);
-    let catalog,selection,result,original,loadMessage="",manualConflict=false,draftStorageError="";
+    let catalog,selection,result,original,loadMessage="",manualConflict=false,draftStorageError="",activeSheetTab="traits",spentSpellSlots={};
+    const sheetScroll={};
     const controls=el("div","many-dudes-controls"),preview=el("section","many-dudes-preview"),layout=el("div","many-dudes-layout");
-    preview.setAttribute("aria-label","Live creature sheet");layout.append(controls,preview);host.append(layout);
+    preview.setAttribute("aria-label","Live creature sheet");preview.setAttribute("tabindex","0");layout.append(controls,preview);host.append(layout);
     const savedHost=el("section","many-dudes-saved");host.append(savedHost);
     const button=(title,action,kind="")=>{const b=el("button",kind,title);b.type="button";b.addEventListener("click",action);return b;};
     function remember(){
-      try{globalThis.localStorage.setItem(storageKey,JSON.stringify({selection,originalId:identity(original)}));draftStorageError="";}
+      try{globalThis.localStorage.setItem(storageKey,JSON.stringify({selection,originalId:identity(original),spentSpellSlots}));draftStorageError="";}
       catch(_){draftStorageError="Draft could not be stored in this browser. Export creature YAML before closing the page.";status.textContent=draftStorageError;}
     }
     function textList(values,className="") {const ul=el("ul",className);for(const value of values)ul.append(el("li","",value));return ul;}
@@ -57,10 +58,20 @@
       if(source.localName==="a"){source.href=row.url;source.target="_blank";source.rel="noopener noreferrer";}
       host.append(source);
     }
+    function spellCategory(name){
+      const spell=catalog.spells.find(row=>row.name.toLowerCase()===String(name).toLowerCase()),id=globalThis.RulesConfig.traditionId(spell?.group||"",true);
+      if(!id)return null;
+      const color=({arcane:"#6a4aa2",oath:"#9b6b16",occult:"#a34262",mystic:"#227a78"})[id]||"#60705f";
+      return {id,name:globalThis.RulesConfig.traditionName(id,true),color};
+    }
+    function categoryBadge(category){
+      const badge=el("span","many-dudes-magic-category",category.name);badge.setAttribute("data-tradition",category.id);badge.setAttribute("style","--dude-magic-color: "+category.color);return badge;
+    }
     function redrawFields(choices) {
       const activeId=document.activeElement?.id;fields.replaceChildren();
       for(const [key,title,rows]of[["tier","Tier",choices.tiers],["role","Archetype",choices.roles],["weapon","Weapon",choices.weapons],["armor","Armor",choices.armors],["shield","Shield",choices.shields]]){
         fields.append(field(title,"dude-"+key,rows,selection[key],value=>{
+          if((key==="role"||key==="tier")&&value!==selection[key])spentSpellSlots={};
           if(key==="role"&&value!==selection.role){delete selection.magic;delete selection.features;}
           selection[key]=value;update(true);
         }));
@@ -82,6 +93,7 @@
           const action=({action:"Action",reaction:"Reaction",bonus:"Bonus action","full-round":"Full-round action"})[row.action]||row.action;
           const cost=Number(row.level)>0?"one shared level "+row.level+" slot":"no spell slot";
           const text=el("span");text.append(el("strong","",row.name),el("span","many-dudes-hint",action+" · "+cost+" · "+(row.spell?"Spell: "+row.spell:"Archetype power")),el("span","many-dudes-hint",row.description));
+          const category=row.spell?spellCategory(row.spell):null;if(category){label.classList.add("many-dudes-magic-effect");label.setAttribute("style","--dude-magic-color: "+category.color);text.replaceChildren(text.children[0],categoryBadge(category),...Array.from(text.children).slice(1));}
           appendSource(text,row);
           label.append(input,text);magic.append(label);
         }
@@ -98,10 +110,6 @@
           label.append(input,el("span","","Reserve one Shield reaction and its shared slot in the comparison"));fields.append(label);
         }
       }
-      const boosts=el("fieldset","many-dudes-choice-group");boosts.append(el("legend","","Ability boosts · "+selection.abilityBoosts.filter(Boolean).length+" / "+choices.boostSlots+" slots"));
-      boosts.append(el("p","many-dudes-hint","Each slot adds +"+choices.boostAmount+" to one score, up to "+choices.boostMaximum+". Slots may be left unspent; repeated picks stack up to the cap."));
-      selection.abilityBoosts.forEach((value,i)=>boosts.append(field("Boost "+(i+1),"dude-boost-"+i,[{id:"",name:"Unspent"},...choices.boostCodes.map(code=>({id:code,name:code.toUpperCase()+" +"+choices.boostAmount}))],value,next=>{selection.abilityBoosts[i]=next;update(true);})));
-      boosts.append(el("p","many-dudes-hint",choices.boostCodes.map(code=>code.toUpperCase()+" "+result.entry.details.abilities[code]).join(" · ")));fields.append(boosts);
       const ancestry=el("fieldset","many-dudes-choice-group");ancestry.append(el("legend","","Two dwarf traits"));
       selection.ancestry.forEach((value,i)=>ancestry.append(field("Trait "+(i+1),"dude-ancestry-"+i,choices.ancestry.filter(row=>row.id===value||!selection.ancestry.includes(row.id)),value,next=>{selection.ancestry[i]=next;update(true);})));
       fields.append(ancestry);
@@ -118,7 +126,100 @@
       rest.addEventListener("change",()=>{selection.rested=rest.checked;update(true);});restLabel.append(rest,el("span","","Rest dice available (for Dwarven sturdiness)"));fields.append(restLabel);
       if(activeId)document.getElementById(activeId)?.focus();
     }
+    function scoreSheet(){
+      const sheet=globalThis.MonsterEditor.preview(result.entry),grid=sheet.querySelector(".monster-score-grid"),points=result.breakdown.abilityAdjustments;
+      if(!grid)throw new Error("The live sheet needs its ability score grid.");
+      const names={str:"Strength",dex:"Dexterity",con:"Constitution",int:"Intelligence",wis:"Wisdom",cha:"Charisma"};
+      const budget=el("div","many-dudes-score-budget"),balance=el("p","",points.remaining+" point"+(points.remaining===1?"":"s")+" remaining");
+      budget.id="dude-score-budget";budget.setAttribute("aria-live","polite");budget.append(balance,el("span","many-dudes-hint","+1 / −1 per click · minimum "+points.minimum+" · maximum "+points.maximum));
+      const reset=button("Reset scores",()=>{selection.abilityAdjustments={};update(true);});reset.id="dude-scores-reset";reset.disabled=!Object.keys(selection.abilityAdjustments).length;budget.append(reset);
+      const parent=sheet.querySelector(".monster-overview-column");parent.replaceChildren(...Array.from(parent.children).flatMap(child=>child===grid?[budget,grid]:[child]));
+      grid.setAttribute("aria-describedby","dude-score-budget");
+      for(const [code,name]of Object.entries(names)){
+        const cell=grid.querySelector('[data-ability="'+code+'"]'),score=cell?.querySelector("dd");
+        if(!score)throw new Error("The live sheet needs its "+name+" score.");
+        const current=result.entry.details.abilities[code],value=el("span","many-dudes-score-value",score.textContent),controls=el("div","many-dudes-score-controls");
+        const arrow=(direction,label)=>{
+          const control=button(direction<0?"▾":"▴",()=>{
+            control.focus({preventScroll:true});
+            const change=(selection.abilityAdjustments[code]||0)+direction;
+            if(change)selection.abilityAdjustments[code]=change;else delete selection.abilityAdjustments[code];update(true);
+          },"many-dudes-score-control");
+          control.id="dude-score-"+(direction<0?"down-":"up-")+code;control.setAttribute("aria-label",label+" "+name+" by 1");control.title=label+" "+name+" by 1";
+          control.disabled=direction<0?current<=points.minimum:current>=points.maximum||points.remaining<=0;return control;
+        };
+        controls.append(arrow(-1,"Decrease"),value,arrow(1,"Increase"));score.replaceChildren(controls);
+      }
+      return sheet;
+    }
+    function slotTracker(){
+      const wrap=el("div","many-dudes-slot-pool"),pools=result.entry.details.spell_slots||{},normalized={};
+      for(const [level,count]of Object.entries(pools))normalized[level]=[...new Set((Array.isArray(spentSpellSlots[level])?spentSpellSlots[level]:[]).filter(index=>Number.isInteger(index)&&index>=0&&index<count))].sort((a,b)=>a-b);
+      spentSpellSlots=normalized;result.entry.details.builder_recipe.spentSpellSlots=clone(spentSpellSlots);
+      if(!Object.keys(pools).length){wrap.append(el("span","","None"));return wrap;}
+      const categories=new Map();for(const row of globalThis.ManyDudes.options(def,selection).magic.filter(row=>selection.magic.includes(row.id)&&row.spell&&Number(row.level)>0)){const category=spellCategory(row.spell);if(category)categories.set(category.id,category);}
+      if(categories.size){const labels=el("div");if(categories.size>1)labels.append(el("span","many-dudes-hint","Shared slot pool"));for(const category of categories.values())labels.append(categoryBadge(category));wrap.append(labels);if(categories.size===1)wrap.setAttribute("style","--dude-magic-color: "+[...categories.values()][0].color);}
+      for(const [level,count]of Object.entries(pools)){
+        const row=el("div","many-dudes-slot-level"),countLabel=el("span");
+        const showCount=()=>{countLabel.textContent="Level "+level+": "+(count-spentSpellSlots[level].length)+" / "+count;};showCount();row.append(countLabel);
+        for(let index=0;index<count;index++){
+          const slot=el("input","many-dudes-slot-check");slot.type="checkbox";slot.id="dude-slot-"+level+"-"+index;slot.checked=spentSpellSlots[level].includes(index);
+          slot.setAttribute("aria-label","Level "+level+" spell slot "+(index+1)+" spent");slot.title="Tick when this slot is spent";
+          slot.addEventListener("change",()=>{spentSpellSlots[level]=slot.checked?[...new Set([...spentSpellSlots[level],index])].sort((a,b)=>a-b):spentSpellSlots[level].filter(value=>value!==index);result.entry.details.builder_recipe.spentSpellSlots=clone(spentSpellSlots);showCount();remember();});row.append(slot);
+        }wrap.append(row);
+      }
+      const reset=button("Reset slot tracker",()=>{spentSpellSlots={};update(false);},"many-dudes-slot-reset");reset.id="dude-slots-reset";wrap.append(reset);return wrap;
+    }
+    function tabbedSheet(sheet){
+      const d=result.entry.details,top=el("div","many-dudes-sheet-top"),header=sheet.querySelector(".monster-stat-header"),scores=sheet.querySelector(".monster-score-grid"),budget=sheet.querySelector(".many-dudes-score-budget");
+      const tabs=el("div","many-dudes-sheet-tabs"),panels=el("div","many-dudes-sheet-panels"),views=new Map();tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Creature sheet sections");
+      const tabNames=[["traits","Traits"],["actions","Actions"],["spells","Spells"],["items","Items"]];
+      for(const [key,title]of tabNames){
+        const tab=button(title,()=>activate(key,true)),panel=el("section","many-dudes-sheet-panel"),content=el("div","many-dudes-sheet-panel-content");
+        tab.id="dude-tab-"+key;tab.setAttribute("role","tab");tab.setAttribute("aria-controls","dude-panel-"+key);
+        panel.id="dude-panel-"+key;panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",tab.id);panel.setAttribute("tabindex","0");panel.append(content);
+        tab.addEventListener("keydown",event=>{const index=tabNames.findIndex(row=>row[0]===key);let next;if(event.key==="ArrowRight")next=(index+1)%tabNames.length;else if(event.key==="ArrowLeft")next=(index+tabNames.length-1)%tabNames.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=tabNames.length-1;else return;event.preventDefault();activate(tabNames[next][0],true);});
+        views.set(key,{tab,panel,content});tabs.append(tab);panels.append(panel);
+      }
+      function activate(key,focus=false){
+        const previous=views.get(activeSheetTab);if(previous&&!previous.panel.hidden)sheetScroll[activeSheetTab]=previous.panel.scrollTop||0;
+        activeSheetTab=key;
+        for(const [name,view]of views){const active=name===key;view.tab.setAttribute("aria-selected",String(active));view.tab.setAttribute("tabindex",active?"0":"-1");view.panel.hidden=!active;}
+        const selected=views.get(key);selected.panel.scrollTop=sheetScroll[key]||0;if(focus)selected.tab.focus({preventScroll:true});
+      }
+      const move=(node,target)=>{if(node){node.remove();target.append(node);}};
+      const selectedSpells=globalThis.ManyDudes.options(def,selection).magic.filter(row=>selection.magic.includes(row.id)&&row.spell),spellNames=new Set(selectedSpells.map(row=>row.name));
+      const spellContent=views.get("spells").content,actionContent=views.get("actions").content,traitContent=views.get("traits").content,itemContent=views.get("items").content;
+      for(const field of ["actions","bonus_actions","reactions"]){
+        const section=sheet.querySelector(".monster-stat-"+field);if(!section)continue;
+        const spells=Array.from(section.querySelectorAll(".monster-named-rule")).filter(row=>spellNames.has(row.getAttribute("data-action-name")));
+        for(const row of spells){const card=selectedSpells.find(card=>card.name===row.getAttribute("data-action-name")),category=spellCategory(card.spell);if(category){row.classList.add("many-dudes-magic-effect");row.setAttribute("style","--dude-magic-color: "+category.color);row.replaceChildren(categoryBadge(category),...Array.from(row.children));}}
+        if(spells.length){const group=el("section","monster-stat-section");group.append(el("h3","monster-section-heading",({actions:"Spell actions",bonus_actions:"Spell bonus actions",reactions:"Spell reactions"})[field]));for(const row of spells)move(row,group);spellContent.append(group);}
+        if(section.querySelector(".monster-named-rule"))move(section,actionContent);
+      }
+      move(sheet.querySelector(".monster-stat-spellcasting"),spellContent);
+      move(sheet.querySelector(".monster-spell-references"),spellContent);
+      if(spellNames.size)spellContent.append(el("p","many-dudes-hint","Ticked slots are spent. The tracker records encounter use; the CR comparison uses the full spell-slot supply."));
+      else spellContent.append(el("p","many-dudes-hint","No catalog spells selected. Source powers are listed under Actions."));
+      move(sheet.querySelector(".monster-stat-secondary"),traitContent);move(sheet.querySelector(".monster-stat-traits"),traitContent);
+      for(const section of Array.from(sheet.querySelectorAll(".monster-additional-rule"))){const field=section.getAttribute("data-field");if(field==="equipment")move(section,itemContent);else if(field!=="cr_estimate")move(section,traitContent);}
+      move(sheet.querySelector(".monster-stat-notes"),traitContent);
+      const items=el("ul");for(const name of [selection.weapon,selection.armor,selection.shield]){
+        const item=catalog.items.find(row=>row.name===name);if(!item)continue;const row=el("li"),link=el("a","text-link",item.name);link.href="#"+new URLSearchParams({section:"items",entry:item.name,group:item.group});row.append(link);items.append(row);
+      }if(items.children.length)itemContent.append(items);else itemContent.append(el("p","many-dudes-hint","No equipment selected."));
+      const summary=el("div","many-dudes-sheet-summary"),left=el("div"),right=el("div");
+      const fact=(target,label,value)=>{const line=el("p");line.append(el("strong","",label+": "),el("span","",String(value)));target.append(line);};
+      fact(left,"Hit Points",d.hp);fact(left,"Armor Class",d.ac);fact(left,"Block",d.block);fact(right,"Speed",d.speed);
+      const slots=el("div");slots.append(el("strong","","Spell slots: "),slotTracker());right.append(slots);fact(right,"Rest dice",result.breakdown.restDice.remaining+" / "+result.breakdown.restDice.maximum);summary.append(left,right);
+      for(const child of Array.from(sheet.children))child.remove();
+      top.append(header,summary,budget,scores);sheet.classList.add("many-dudes-tabbed-sheet");sheet.append(top,tabs,panels);
+      // Initial restoration must not overwrite remembered scroll with a fresh empty panel.
+      for(const [key,view]of views){const active=key===activeSheetTab;view.tab.setAttribute("aria-selected",String(active));view.tab.setAttribute("tabindex",active?"0":"-1");view.panel.hidden=!active;view.panel.scrollTop=sheetScroll[key]||0;}
+      return sheet;
+    }
     function update(redraw) {
+      const activeId=document.activeElement?.id,previewScroll=preview.scrollTop;
+      const oldPanel=document.getElementById("dude-panel-"+activeSheetTab);if(oldPanel)sheetScroll[activeSheetTab]=oldPanel.scrollTop||0;
       try{
         const resolved=globalThis.ManyDudes.resolve(def,selection,catalog),estimate=globalThis.CreatureCR.estimate(resolved.facts);
         result={...resolved,estimate};selection=clone(resolved.selection);
@@ -128,8 +229,14 @@
         if(redraw)redrawFields(globalThis.ManyDudes.options(def,selection));
         const live=el("p","many-dudes-live-summary","AC "+result.entry.details.ac+" · HP "+result.facts.hp+" · Block "+result.entry.details.block+" · Estimated CR "+(estimate.rating??"unavailable"));
         live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
-        preview.replaceChildren(live,globalThis.MonsterEditor.preview(result.entry));
-        renderEstimate();saveButton.textContent=original?"Update saved creature":"Save creature";copyButton.hidden=!original;
+        const d=result.entry.details,long=Boolean(d.spellcasting)||["traits","actions","bonus_actions","reactions"].reduce((count,field)=>count+(d[field]?.length||0),0)>=8;
+        preview.className="many-dudes-preview"+(long?" many-dudes-sheet-long":"");
+        preview.replaceChildren(live,tabbedSheet(scoreSheet()));
+        preview.scrollTop=previewScroll;
+        renderEstimate();
+        const activePanel=document.getElementById("dude-panel-"+activeSheetTab);if(activePanel)activePanel.scrollTop=sheetScroll[activeSheetTab]||0;
+        if(activeId){let target=document.getElementById(activeId);if(target?.disabled&&/^dude-score-(?:up|down)-/.test(activeId))target=document.getElementById(activeId.includes("-up-")?activeId.replace("-up-","-down-"):activeId.replace("-down-","-up-"));target?.focus({preventScroll:true});}
+        saveButton.textContent=original?"Update saved creature":"Save creature";copyButton.hidden=!original;
         if(resolved.notes.some(note=>/unavailable|removed|repaired|changed to/.test(note)))status.textContent=resolved.notes.filter(note=>/unavailable|removed|repaired|changed to/.test(note)).join(" ");
         remember();
       }catch(error){status.textContent="Cannot build this creature: "+error.message;result=null;}
@@ -174,10 +281,10 @@
       const evidence=disclosure("Starting statblock & adaptations",el("p","",source.name+" · source CR "+source.cr+" (reference only) · source HP "+source.hp),link,
         el("p","","Printed scores: "+Object.entries(source.abilities).map(([code,value])=>code.toUpperCase()+" "+value).join(" · ")+"."),
         el("p","",source.ancestryNote),el("p","","Current equipment, selected traits and selected magic replace the source options. Each selected spell effect uses its current rules and the shared source slot supply; selected archetype powers retain their cited limits. Other source powers and higher-level spells are not automatically granted. Changing tiers changes the starting statblock and can lower individual scores. The resulting CR is recalculated; tiers do not mean equal threat across archetypes."));
-      evidence.classList.add("many-dudes-benchmark");preview.append(evidence);
-      preview.append(disclosure("How this sheet was calculated",textList([
+      evidence.classList.add("many-dudes-benchmark");const context=preview.querySelector("#dude-panel-traits .many-dudes-sheet-panel-content")||preview;context.append(evidence);
+      context.append(disclosure("How this sheet was calculated",textList([
         b.tier+" "+b.role+"; trait-scaling level "+b.level+", source proficiency +"+b.proficiency+".",
-        "Ability boosts: "+b.abilityBoosts.used+" of "+b.abilityBoosts.slots+" slots used, +"+b.abilityBoosts.amount+" each; maximum score "+b.abilityBoosts.maximum+".",
+        "Ability points: "+b.abilityAdjustments.budget+" from this tier + "+b.abilityAdjustments.refunded+" from lowered scores − "+b.abilityAdjustments.increased+" allocated = "+b.abilityAdjustments.remaining+" remaining. Score bounds "+b.abilityAdjustments.minimum+"–"+b.abilityAdjustments.maximum+"; one point per score change.",
         "HP: "+b.hp.hitDice+"d"+b.hp.hitDie+", Constitution "+b.hp.constitution+", Fortitude "+b.hp.fortitude+" → "+b.hp.total+".",
         "AC: base "+b.ac.base+", Dexterity after Bulk "+b.ac.dexterity+", Strength penalty −"+b.ac.strengthPenalty+", shield +"+b.ac.shield+", Ironbeard +"+b.ac.ironbeard+" → "+b.ac.total+".",
         "Rest dice: "+b.restDice.remaining+" of "+b.restDice.maximum+" assumed available. Speed: "+b.speed.base+" − "+b.speed.penalty+" = "+b.speed.total+" ft.",...result.notes])));
@@ -192,14 +299,14 @@
       }
     }
     function openSaved(row){
-      original=row;selection=clone(recipe(row).selection);selection.name=row.name;name.value=selection.name;
+      original=row;spentSpellSlots=clone(recipe(row).spentSpellSlots||{});selection=clone(recipe(row).selection);selection.name=row.name;name.value=selection.name;
       manualConflict=recipe(row).generatedFingerprint!==fingerprint(row);
     }
     function save(asNew){
       if(!result||manualConflict&&!asNew)return;
       try{
         const section=helpers.monsterSection(),draft=clone(result.entry);
-        draft.details.builder_recipe.generatedFingerprint=fingerprint(draft);
+        draft.details.builder_recipe.spentSpellSlots=clone(spentSpellSlots);draft.details.builder_recipe.generatedFingerprint=fingerprint(draft);
         if(original&&!asNew)draft.details.id=original.details.id;
         const saved=globalThis.MonsterEditor.save(section,asNew?null:original,draft);
         original=saved;manualConflict=false;catalog.monsters=section.entries;helpers.onSave(section);remember();renderSaved();
@@ -212,14 +319,14 @@
       try{
         const raw=globalThis.localStorage?.getItem(storageKey);
         if(raw){const stored=JSON.parse(raw);if(stored&&typeof stored.selection==="object"&&!Array.isArray(stored.selection)){
-          selection=globalThis.ManyDudes.options(def,stored.selection).selection;
+          selection=globalThis.ManyDudes.options(def,stored.selection).selection;spentSpellSlots=stored.spentSpellSlots||{};
           original=catalog.monsters.find(row=>identity(row)===stored.originalId&&recipe(row)?.builderId===def.id);
           if(original){manualConflict=recipe(original).generatedFingerprint!==fingerprint(original);if(manualConflict)selection.name=original.name;}
         }}
       }catch(_){loadMessage="The previous draft could not be restored; a new draft is ready.";}
       const examples=el("section","many-dudes-examples");examples.append(el("h2","","Start from an example"));
       for(const example of def.examples||[])examples.append(button(example.name,()=>{
-        original=null;manualConflict=false;selection=globalThis.ManyDudes.options(def,{...clone(example.selection),name:example.name}).selection;name.value=selection.name;if(update(true))status.textContent=(example.description?example.description+" ":"")+"Example loaded as a draft. Save it when ready.";
+        original=null;manualConflict=false;spentSpellSlots={};selection=globalThis.ManyDudes.options(def,{...clone(example.selection),name:example.name}).selection;name.value=selection.name;if(update(true))status.textContent=(example.description?example.description+" ":"")+"Example loaded as a draft. Save it when ready.";
       },"many-dudes-example"));
       const premades=el("div","many-dudes-premades");
       for(const premade of def.premades||[]){const existing=catalog.monsters.find(row=>row.name===premade.name);if(existing){const a=el("a","text-link",existing.name+" · existing creature");a.href=route(existing);premades.append(a,el("p","many-dudes-hint",premade.description));}}

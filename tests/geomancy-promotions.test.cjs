@@ -99,9 +99,10 @@ test('normal level gates apply to the promoted Barkskin, Quake Hammer and Seal o
 
 test('pending conversions remain in review and cannot enter character spell discovery', () => {
   assert.match(review.title, /pending/i);
-  assert.deepEqual(review.entries.map(entry => entry.name).sort(), ['Bloomguard', 'Geochemical Golem']);
+  const geomancy=review.entries.filter(entry=>!entry.details.review_kind);
+  assert.deepEqual(geomancy.map(entry => entry.name).sort(), ['Bloomguard', 'Geochemical Golem']);
   assert.ok(review.entries.every(entry => !['approved', 'rejected'].includes(entry.details.review_status)));
-  const proposals = review.entries.filter(entry => entry.details.review_conversion);
+  const proposals = geomancy.filter(entry => entry.details.review_conversion);
   assert.deepEqual(proposals.map(entry => entry.name), ['Bloomguard']);
   for (const entry of proposals) {
     assert.ok(!spells.some(spell => spell.name === entry.details.review_conversion.name), entry.name);

@@ -21,8 +21,8 @@ entries:
       Ring mages and Brew priests choose more magical effects as their training increases. Each leveled effect spends a shared slot of exactly its listed level; these selections grant no additional spell modes or automatic upcasting.
       Published archetype powers are identified separately from current spell counterparts. Lower-tier Brew priests adapt generic Acolyte and Priest blocks; the published Cleric of the Brew supplies the veteran baseline.
     ancestry_count: 2
-    ability_boosts:
-      amount: 2
+    ability_adjustments:
+      minimum: 8
       maximum: 20
     default_ancestry: [fortitude, sturdiness]
     ancestry_scope: |-
@@ -32,17 +32,17 @@ entries:
     - id: recruit
       name: Recruit
       description: A lightly equipped worker or novice with one optional signature.
-      boostSlots: 1
+      abilityPoints: 2
       featureLimit: 1
     - id: trained
       name: Trained
       description: A practiced guard, crossbow worker or rune apprentice.
-      boostSlots: 2
+      abilityPoints: 4
       featureLimit: 1
     - id: veteran
       name: Veteran
       description: An experienced specialist with two optional signatures. Its job's published baseline determines attacks and durability.
-      boostSlots: 4
+      abilityPoints: 8
       featureLimit: 2
     # Each baseline keeps printed source scores. Skill values multiply proficiency:
     # 1 = trained, 2 = expertise. Listed saves also add the source proficiency.
@@ -756,7 +756,7 @@ entries:
         weapon: Battle axe
         armor: Metal breastplate
         shield: Round shield
-        abilityBoosts: [str, con, con, dex]
+        abilityAdjustments: {str: 2, con: 4, dex: 2}
         ancestry: [sturdiness, tunnel-sighted]
         features: [iron-stance]
         magic: []
