@@ -630,3 +630,7 @@ Added seven complete Ionus profiles in constructs.yaml: Crystal Golem, Drowned-S
 ## 2026-12-06 Barrow spirits and vampiric horrors
 
 Added eight visually checked Ionus full profiles in undead.yaml: Wheelbound Skeleton, Barrow Wraith, Spectral Reaper Rider, Ghostborne Reliquary, Frostbound Famine Specter, Deathshriek Bat, Winged Feral Vampire and Vampire Ravager. Retained printed cores, irregular bonuses/dice and creature-specific immunity lists. Completed current Block/Ethereal/conditions, wheel and claw repeats, aura/wail/shriek timing, holds, maximum-HP drain and regeneration. Archived source facts/anomalies, attached order 11 and updated inventory/naming counts. No player equipment, spell or class grants are added.
+
+## 2026-12-06 Marsh, sea and grotto predators
+
+Added six visually checked Ionus full profiles in monstrosities.yaml: Tar-Pool Ambusher, Five-Headed Sea Horror, Razor-Shell Clam, Sea Wyrm, Caustic Toad Behemoth and Venomspitting Grotto Lizard. Retained all printed numeric cores, defense lists and attack anomalies. Completed current Block/conditions, head/reaction counters, clamp recovery, healing/stench, legendary costs, power classifications and hit-triggered venom/tongue effects. Archived source facts/gaps, attached order 12 and updated inventory/naming counts. No player equipment, spell or class grants are added.

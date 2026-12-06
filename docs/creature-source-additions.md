@@ -1,8 +1,8 @@
 # Creature source additions
 
-Nine incremental source batches add **98 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, and eight undead. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Ten incremental source batches add **104 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, and six marsh/sea/grotto predators. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **495 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 229 ideas and their readiness.
+The current manual has **501 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 223 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -323,3 +323,38 @@ Etherealness and completed supernatural fear, aura, death-burst, wail/shriek, co
 The queue now contains 229 ideas: 190 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas.
 
 Verification for the ninth batch passed 50 targeted Python tests and 81 JavaScript catalog/editor/view checks. The build contains 495 creatures. Exact comparisons preserve all 487 prior native profiles, compiled profiles/IDs/links, build source records and provenance entries (plus the separate conversion-rule helper). Fresh independent review visually checked all eight pages and confirmed source, playability and preservation. Its one Important finding—magical-effect classifications appearing only in source notes—was resolved by adding a compact Magical Powers trait to each affected playable profile. No Critical or Minor findings were reported. The four batch checks, build, JavaScript checks and exact preservation comparison were repeated after that correction.
+
+## Marsh, sea and grotto predators
+
+The tenth source step adds six complete profiles under batch order 12 in [Monstrosities](../data/monsters/monstrosities.yaml). The [source snapshot](../reference/monsters/source/marsh-sea-source-2026-12-06.json) retains printed cores, actions and ambiguities; the [batch manifest](../reference/monsters/source/marsh-sea-batch-2026-12-06.json) records current conversions.
+
+| Creature | Original source identity | CR | Source page |
+| --- | --- | ---: | ---: |
+| Tar-Pool Ambusher | Darksucker | 1/2 | 15 |
+| Five-Headed Sea Horror | Kharibdyss | 10 | 29 |
+| Razor-Shell Clam | Man-Eater Shell | 2 | 31 |
+| Sea Wyrm | Merwyrm | 6 | 32 |
+| Caustic Toad Behemoth | Toad Dragon | 19 | 69 |
+| Venomspitting Grotto Lizard | Troglodon | 7 | 71 |
+
+Source: the supplied Ionus compendium PDF, pages 15, 29, 31, 32, 69 and 71, rendered and visually checked. Preserve every printed numeric core, including the behemoth's Tail +17 / 2d8+10 and the lizard's Perception +5/passive 12. The lizard's source type is blank: current type is explicitly completed as monstrosity, with null retained in the source snapshot. Derive PB from CR without recalculating printed attacks/saves. Both DEX 8 creatures retain Block 0/check −1 despite natural armor. No new damage/condition immunity list is inferred.
+
+Tar-Pool Ambusher breathes mud/water and has submerged Stealth advantage. It receives no lore-only tremorsense. Mouthgrab retains damage and current Grappled/Snared on an unblocked strike; one captive, DC 14 Strength/Dexterity action escape, release/separation, and carrying are explicit. Its printed prohibition against attacking another target remains.
+
+Five-Headed Sea Horror starts with five heads, loses one after cumulative actual damage reaches 30 during a single turn, and can lose at most one head per turn by this trait. Each living head supplies one Bite in Multiattack. Head count, mid-routine loss and a spent-reaction counter are explicit; extra reactions permit opportunity attacks only and do not multiply a single provoking event. Dead heads do not regrow from healing/rest. At zero heads it cannot Bite and has no extra head reactions, while normal HP/dying rules remain; no unprinted Hydra instant-death or regeneration rule is imported. Its many-head save advantage covers current fear stages, without overriding automatic failures. Submerged Dexterity advantage includes Block.
+
+The horror's Poison Coated bonus checks whether a victim was already Poisoned by this individual before the strike; first-time poisoning adds no retroactive damage. Positive unblocked melee damage then prompts the printed DC 14 save. Poisoned from other sources does not qualify. Current Poisoned disadvantage applies to recovery saves and skill checks, without creating attack disadvantage. For both this horror and the grotto lizard, only a new hit’s failed save refreshes the one-minute poison clock; failed recovery saves never extend it, and a successful new-hit save does not cure an existing application.
+
+Razor-Shell Clam retains the initial DC 13 Dexterity clamp and the delayed restriction: a current-turn Multiattack may finish. The victim is Snared immediately; on later turns both participants are Snared and cannot use actions/bonus actions, with reactions/Block/Dexterity saves still available. Exactly one failed retry at the end of the clam's next turn causes 17 (2d12 + 4) crushing damage. Subsequent end-clam-turn retries cause no additional damage: they complete recovery without inventing repeat DPR. Voluntary release, external DC 13 Strength prying, death/Incapacitation/separation exits and a no-reset rule are declared completions. No Grappled, Paralyzed, impossible-save state or extra damage rider is added.
+
+Sea Wyrm retains Bite/two Claws/Tail and its separate Recharge 6 Cold Breath: 25-foot cone, DC 15 Constitution, 27 (6d8) cold, half on success. Bite alone heals half actual post-defense damage, rounded down, including temporary-HP absorption and capped at maximum; there is no general regeneration or breath healing. Claw's missing target count is one. Stench retains a start-next-target-turn Poisoned duration and species-wide 1-hour immunity only on a successful save. Expiry happens before a new start-turn exposure. Bite healing is explicitly magical; breath and stench are nonmagical. No venomous sub-breed or special sense is inferred from lore.
+
+Caustic Toad Behemoth retains its exact attacks, saves, speed 40 and acid/poison resistance. Claw's missing damage type is completed as slashing from the verified Sea Wyrm Claw. Acid Breath uses its heading and explicit acid damage despite the stray word fire; the missing half-damage result is completed as success. Tongue's hit-triggered attack disadvantage becomes Weakened even through Block; damage still requires an unblocked strike. It grants no tongue grapple/pull, swim/burrow speed or Amphibious trait. Frightful Presence plus Bite/two Claws remains its Multiattack; Tail/Tongue/Breath remain separate. The source three-point legendary budget has explicit one-point costs and current incapacitation limits. Frightful Presence is magical; acid breath and physical tongue effects are nonmagical, visible in its Power Nature trait.
+
+Venomspitting Grotto Lizard keeps blind-beyond-180-foot blindsight, acid Venomspit and nonmagical Bite poisoning. The missing successful-repeat-save result ends poison. Sizzling Venom is hit-triggered tracking: a blocked or acid-prevented hit still marks, while a miss does not. The one-minute individual mark grants melee advantage only, without new sight, range or shared marks. Multiattack allows its three attacks in any order, and Bite/Tail must target different creatures; if no legal second target exists, one is omitted. No poison/acid immunity is added.
+
+All ordinary strike Block DCs use printed attack bonus +8. Automatic/save-only effects remain outside Block. Explicit on-hit tracking/weakening survives Block separately from strike damage; all other listed strike riders require unblocked strikes. Source CRs remain encounter estimates.
+
+The queue now contains 223 ideas: 184 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas.
+
+Verification for the tenth batch passed 50 targeted Python tests, the four batch checks repeated after corrections, and 81 JavaScript catalog/editor/view checks. The build contains 501 creatures. Exact comparisons preserve all 495 prior native profiles, compiled profiles/IDs/links, build source records and provenance entries (plus the separate conversion-rule helper). Fresh independent review visually checked all six pages and found one Important poison-duration ambiguity and three Minor action-order/evidence-format issues; all were resolved in one correction pass. Initial editor validation caught movement objects, which were normalized to readable text while preserving source movement dictionaries. The final build, JavaScript checks and full preservation comparison passed after the corrections.

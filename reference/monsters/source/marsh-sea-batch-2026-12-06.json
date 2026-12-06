@@ -1,0 +1,121 @@
+{
+  "batch": {
+    "id": "2026-12-06-marsh-sea-predators",
+    "label": "Marsh, sea and grotto predators",
+    "order": 12
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Tar-Pool Ambusher",
+      "source_name": "Darksucker",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        15
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 15 / Darksucker",
+      "cr": "1/2",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Source vibration detection appears only in lore; no tremorsense is added. Current Grappled/Snared replaces the printed grapple/restraint, with explicit single-target capacity, escape, carrying and release. Source imposes no target-size cap; larger captives anchor movement instead of receiving an invented immunity."
+      ]
+    },
+    {
+      "name": "Five-Headed Sea Horror",
+      "source_name": "Kharibdyss",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        29
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 29 / Kharibdyss",
+      "cr": "10",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Head loss uses cumulative actual damage with a once-per-turn threshold, not one head per hit or per 30 damage. Dead heads remain lost; no Hydra regeneration, separate head HP, severing requirement or automatic death at 0 heads is imported. At 0 heads Bite and extra head reactions cease while ordinary HP/dying rules remain; this explicitly completes the source’s missing last-head outcome without adding a new instant-kill condition. Reaction bookkeeping prevents head changes from refreshing spent opportunities.",
+        "Poison bonus is evaluated before the strike’s new save and requires this individual’s existing Poisoned effect; no same-hit bonus is backdated. Current Poisoned disadvantage applies to recovery saves and skill checks, not attack rolls. Submerged Dexterity advantage includes Block.",
+        "Only a failed save against a new qualifying hit refreshes the individual’s one-minute poisoning. Failed end-turn recovery saves leave the existing clock running; a successful new-hit save does not clear an older application. The recovery wording was clarified after independent review to preserve the printed one-minute cap."
+      ]
+    },
+    {
+      "name": "Razor-Shell Clam",
+      "source_name": "Man-Eater Shell",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        31
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 31 / Man-Eater Shell",
+      "cr": "2",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Retain the source’s delayed action restriction: current-turn Multiattack may finish. Source Restrained becomes Snared without inventing Grappled/Paralyzed or a ban on Dexterity saves. The printed next-turn failed retry causes exactly one 17 (2d12 + 4) crush. Later non-damaging retries, bonus-action/reaction scope, voluntary release, external pry DC 13 and death/Incapacitation/separation exits are declared completions; no extra recurring damage or permanent no-save prison is inferred. Negative Dexterity gives Block 0/check −1 despite natural AC 18."
+      ]
+    },
+    {
+      "name": "Sea Wyrm",
+      "source_name": "Merwyrm",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        32
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 32 / Merwyrm",
+      "cr": "6",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Claw’s missing target count is completed as one target. Bite heals half actual post-defense damage, rounded down and capped; this supplies no general Regeneration or Cold Breath healing. Stench retains species-wide 1-hour immunity only on a successful save and its start-next-target-turn endpoint. No venomous bite, special sense, legendary action or lore-only sub-breed is added. Magical bite healing versus nonmagical breath/stench is an explicit current-rule classification shown in playable text."
+      ]
+    },
+    {
+      "name": "Caustic Toad Behemoth",
+      "source_name": "Toad Dragon",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        69
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 69 / Toad Dragon",
+      "cr": "19",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Retain Tail +17 / 2d8 + 10 independently of its other +14/+8 strikes; no arithmetic repair. Complete Claw’s missing damage type as slashing from the same batch’s verified Sea Wyrm Claw. Interpret the contradictory Acid Breath sentence using its heading and explicit acid damage, with half on success; no fire damage is added. Tongue’s on-hit attack disadvantage becomes Weakened through Block, separately from its unblocked damage; no snatch/grapple/pull is added from lore. The printed 3-option legendary economy uses explicit 1-point costs and current incapacitation limits. Frightful Presence is completed as magical while breath/physical tongue effects remain nonmagical, stated in playable text. No swim/burrow speed or Amphibious trait is inferred."
+      ]
+    },
+    {
+      "name": "Venomspitting Grotto Lizard",
+      "source_name": "Troglodon",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        71
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 71 / Troglodon",
+      "cr": "7",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "The printed creature-type slot is blank. Complete current type as monstrosity to match its proposed family and the other saurian predators, while original_5e.type remains null. Preserve Perception +5/passive 12, speed 50 and blind-beyond-180-ft. blindsight without new vision. Complete the missing repeated-save success result as ending Bite poison. Preserve Sizzling Venom’s hit-triggered mark through Block or acid prevention; damage and Bite poisoning still require unblocked strikes. Bite/Tail target separation remains mandatory in Multiattack. No poison/acid immunity is added.",
+        "Only a failed save against a new qualifying hit refreshes the individual’s one-minute poisoning. Failed end-turn recovery saves leave the existing clock running; a successful new-hit save does not clear an older application. The recovery wording was clarified after independent review to preserve the printed one-minute cap."
+      ]
+    }
+  ]
+}

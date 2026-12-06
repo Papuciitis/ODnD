@@ -43958,6 +43958,773 @@
         "Regeneration requires at least1HP and is suppressed only by its printed conditions and positive radiant/holy-water damage. No flight or gliding is inferred from winglike limbs in lore; source speed is walk50 only. No generic undead immunities or bite healing are added. Two-claw capacity, escape/carrying and regeneration ordering are declared completions; grappling replaces Claws damage.",
         "Playable Magical Powers explicitly classifies Regeneration and Bite’s maximum-HP reduction for current magical-effect defenses. This classification does not make ordinary weapon damage magical or turn an ability into a cast spell."
       ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 15 / Darksucker",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 15 / Darksucker",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 15,
+          "creature": "Darksucker"
+        }
+      ],
+      "original_name": "Darksucker",
+      "original_5e": {
+        "size": "Medium",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 11,
+        "armor": null,
+        "hp": 22,
+        "hp_dice": "4d8 + 4",
+        "speed": {
+          "walk": 30,
+          "swim": 15
+        },
+        "scores": [
+          14,
+          12,
+          12,
+          3,
+          10,
+          4
+        ],
+        "printed_ability_modifiers": [
+          2,
+          1,
+          1,
+          -4,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/2",
+        "xp": 100,
+        "saves": {},
+        "skills": {
+          "Stealth": 3
+        },
+        "senses": {
+          "description": [
+            "darkvision 60 ft."
+          ],
+          "passive_perception": 10
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "poison"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Darksucker",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Pool Ambusher",
+              "summary": "Can breathe in mud or water and has advantage on Stealth checks while submerged."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Mouthgrab",
+              "summary": "Melee weapon attack, +4 to hit, 5 ft. reach, one target. Hit deals 16 (4d6 + 2) piercing damage and grapples the target (escape DC 14). The grappled target is restrained. The creature cannot attack a different target until the grapple ends."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "14",
+          "dex": "12",
+          "con": "12",
+          "int": "3",
+          "wis": "10",
+          "cha": "4"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-marsh-sea-predators",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-marsh-sea-predators",
+        "label": "Marsh, sea and grotto predators",
+        "order": 12
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Source vibration detection appears only in lore; no tremorsense is added. Current Grappled/Snared replaces the printed grapple/restraint, with explicit single-target capacity, escape, carrying and release. Source imposes no target-size cap; larger captives anchor movement instead of receiving an invented immunity."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 29 / Kharibdyss",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 29 / Kharibdyss",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 29,
+          "creature": "Kharibdyss"
+        }
+      ],
+      "original_name": "Kharibdyss",
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 16,
+        "armor": "natural armour",
+        "hp": 212,
+        "hp_dice": "17d12 + 102",
+        "speed": {
+          "walk": 30,
+          "swim": 50
+        },
+        "scores": [
+          22,
+          14,
+          22,
+          6,
+          13,
+          4
+        ],
+        "printed_ability_modifiers": [
+          6,
+          2,
+          6,
+          -2,
+          1,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": 10,
+        "xp": 5900,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": {
+            "blindsight": 60
+          },
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "cold"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Kharibdyss",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Many Headed",
+              "summary": "It has five heads. With more than one head, it has advantage on saves against being blinded, charmed, deafened, frightened, stunned, or knocked unconscious. Taking at least 30 damage in a single turn kills one head."
+            },
+            {
+              "name": "Poison Coated",
+              "summary": "Whenever its melee weapon attack deals damage, the targeted creature makes a DC 14 Constitution saving throw. Failure poisons the creature for 1 minute. The creature can end the effect on itself by succeeding on a repeat save at the end of one of its turns. Its attacks against targets suffering from this trait's poisoned condition deal an extra 3 (1d6) poison damage."
+            },
+            {
+              "name": "Reactive Heads",
+              "summary": "Each head after the first grants one extra reaction usable only for opportunity attacks."
+            },
+            {
+              "name": "Sea Beast",
+              "summary": "While submerged in water, it has advantage on Dexterity ability checks and saving throws. It can breathe air and water."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "It makes one Bite attack per head."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +10 to hit, 10-foot reach, one target. Hit for 13 (2d6 + 6) piercing damage."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "22",
+          "dex": "14",
+          "con": "22",
+          "int": "6",
+          "wis": "13",
+          "cha": "4"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-marsh-sea-predators",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-marsh-sea-predators",
+        "label": "Marsh, sea and grotto predators",
+        "order": 12
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Head loss uses cumulative actual damage with a once-per-turn threshold, not one head per hit or per 30 damage. Dead heads remain lost; no Hydra regeneration, separate head HP, severing requirement or automatic death at 0 heads is imported. At 0 heads Bite and extra head reactions cease while ordinary HP/dying rules remain; this explicitly completes the source’s missing last-head outcome without adding a new instant-kill condition. Reaction bookkeeping prevents head changes from refreshing spent opportunities.",
+        "Poison bonus is evaluated before the strike’s new save and requires this individual’s existing Poisoned effect; no same-hit bonus is backdated. Current Poisoned disadvantage applies to recovery saves and skill checks, not attack rolls. Submerged Dexterity advantage includes Block.",
+        "Only a failed save against a new qualifying hit refreshes the individual’s one-minute poisoning. Failed end-turn recovery saves leave the existing clock running; a successful new-hit save does not clear an older application. The recovery wording was clarified after independent review to preserve the printed one-minute cap."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 31 / Man-Eater Shell",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 31 / Man-Eater Shell",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 31,
+          "creature": "Man-Eater Shell"
+        }
+      ],
+      "original_name": "Man-Eater Shell",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 18,
+        "armor": "natural armour",
+        "hp": 45,
+        "hp_dice": "6d10 + 12",
+        "speed": {
+          "walk": 30,
+          "swim": 15
+        },
+        "scores": [
+          18,
+          8,
+          15,
+          2,
+          12,
+          5
+        ],
+        "printed_ability_modifiers": [
+          4,
+          -1,
+          2,
+          -4,
+          1,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": 2,
+        "xp": 450,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": {},
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Man-Eater Shell",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Amphibious",
+              "summary": "It can breathe air and water."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "It makes one Bite and one Shell Slash."
+            },
+            {
+              "name": "Shell Slash",
+              "summary": "Melee weapon attack, +6 to hit, 5-foot reach, one target. Hit for 10 (1d12 + 4) slashing damage."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +6 to hit, 5-foot reach, one target. Hit for 9 (1d10 + 4) bludgeoning damage. On that hit, a Medium or smaller target must make a DC 13 Dexterity saving throw or become restrained in the shell. Once clamped, both the shell and the target cannot move or take actions on subsequent turns. At the end of the shell's next turn, the target makes another DC 13 Dexterity saving throw. Failure deals 17 (2d12 + 4) bludgeoning damage. Success ends the restraint and both may act normally on subsequent turns."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "18",
+          "dex": "8",
+          "con": "15",
+          "int": "2",
+          "wis": "12",
+          "cha": "5"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-marsh-sea-predators",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-marsh-sea-predators",
+        "label": "Marsh, sea and grotto predators",
+        "order": 12
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Retain the source’s delayed action restriction: current-turn Multiattack may finish. Source Restrained becomes Snared without inventing Grappled/Paralyzed or a ban on Dexterity saves. The printed next-turn failed retry causes exactly one 17 (2d12 + 4) crush. Later non-damaging retries, bonus-action/reaction scope, voluntary release, external pry DC 13 and death/Incapacitation/separation exits are declared completions; no extra recurring damage or permanent no-save prison is inferred. Negative Dexterity gives Block 0/check −1 despite natural AC 18."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 32 / Merwyrm",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 32 / Merwyrm",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 32,
+          "creature": "Merwyrm"
+        }
+      ],
+      "original_name": "Merwyrm",
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "chaotic evil",
+        "ac": 16,
+        "armor": "natural armour",
+        "hp": 147,
+        "hp_dice": "14d12 + 56",
+        "speed": {
+          "walk": 30,
+          "swim": 75
+        },
+        "scores": [
+          19,
+          14,
+          19,
+          6,
+          12,
+          5
+        ],
+        "printed_ability_modifiers": [
+          4,
+          2,
+          4,
+          -2,
+          1,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": 6,
+        "xp": 2300,
+        "saves": {
+          "CON": 7,
+          "WIS": 4
+        },
+        "skills": {},
+        "senses": {
+          "description": {},
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "cold"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Merwyrm",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Amphibious",
+              "summary": "It can breathe air and water."
+            },
+            {
+              "name": "Stench Of The Deep",
+              "summary": "A creature other than a merwyrm that starts its turn within 5 feet of it makes a DC 12 Constitution saving throw. Failure poisons the creature until the start of its next turn. Success grants immunity to the stench of every merwyrm for 1 hour."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "It makes four attacks, one Bite, two Claws, and one Tail."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +7 to hit, 5-foot reach, one target. Hit for 13 (2d8 + 4) piercing damage. It regains hit points equal to half the total damage dealt by the Bite."
+            },
+            {
+              "name": "Claw",
+              "summary": "Melee weapon attack, +7 to hit, 5-foot reach. Hit for 8 (1d8 + 4) slashing damage. The number of targets is not printed."
+            },
+            {
+              "name": "Tail",
+              "summary": "Melee weapon attack, +7 to hit, 10-foot reach, one target. Hit for 9 (1d10 + 4) bludgeoning damage."
+            },
+            {
+              "name": "Cold Breath",
+              "summary": "Recharge 6. It exhales cold in a 25-foot cone. Every creature in the cone makes a DC 15 Constitution saving throw, taking 27 (6d8) cold damage on failure or half on success."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "19",
+          "dex": "14",
+          "con": "19",
+          "int": "6",
+          "wis": "12",
+          "cha": "5"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-marsh-sea-predators",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-marsh-sea-predators",
+        "label": "Marsh, sea and grotto predators",
+        "order": 12
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Claw’s missing target count is completed as one target. Bite heals half actual post-defense damage, rounded down and capped; this supplies no general Regeneration or Cold Breath healing. Stench retains species-wide 1-hour immunity only on a successful save and its start-next-target-turn endpoint. No venomous bite, special sense, legendary action or lore-only sub-breed is added. Magical bite healing versus nonmagical breath/stench is an explicit current-rule classification shown in playable text."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 69 / Toad Dragon",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 69 / Toad Dragon",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 69,
+          "creature": "Toad Dragon"
+        }
+      ],
+      "original_name": "Toad Dragon",
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 20,
+        "armor": "natural armour",
+        "hp": 348,
+        "hp_dice": "17d20 + 170",
+        "speed": {
+          "walk": 40
+        },
+        "scores": [
+          26,
+          8,
+          30,
+          7,
+          13,
+          6
+        ],
+        "printed_ability_modifiers": [
+          8,
+          -1,
+          10,
+          -2,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "19",
+        "xp": 22000,
+        "saves": {
+          "DEX": 5,
+          "CON": 16,
+          "INT": 4,
+          "WIS": 7,
+          "CHA": 4
+        },
+        "skills": {},
+        "senses": {
+          "description": [
+            "darkvision 60 ft.",
+            "tremorsense 30 ft."
+          ],
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "acid",
+          "poison"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Toad Dragon",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Legendary Resistance",
+              "summary": "3/day. After failing a saving throw, it can choose to succeed."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "May first use Frightful Presence, then makes one Bite and two Claw attacks."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +14 to hit, 15 ft. reach, one target. Hit deals 24 (3d10 + 8) piercing damage."
+            },
+            {
+              "name": "Claw",
+              "summary": "Melee weapon attack, +14 to hit, 10 ft. reach, one target. Hit deals 15 (2d6 + 8) damage. Damage type is unprinted."
+            },
+            {
+              "name": "Tail",
+              "summary": "Melee weapon attack, +17 to hit, 20 ft. reach, one target. Hit deals 19 (2d8 + 10) bludgeoning damage."
+            },
+            {
+              "name": "Tongue",
+              "summary": "Melee weapon attack, +14 to hit, 30 ft. reach, one target. Hit deals 12 (1d8 + 8) bludgeoning damage plus 7 (2d6) acid damage. A creature hit has disadvantage on all attack rolls until the end of its next turn."
+            },
+            {
+              "name": "Acid Breath",
+              "summary": "Recharge 5–6. The description says it exhales fire in a 60 ft. cone. Each creature in the cone makes a DC 20 Dexterity saving throw, taking 70 (20d6) acid damage on failure or half damage on a saving throw. The outcome required for the half-damage clause is unprinted."
+            },
+            {
+              "name": "Frightful Presence",
+              "summary": "Each chosen creature within 120 ft. that is aware of the behemoth makes a DC 19 Wisdom saving throw. On failure it is frightened for 1 minute. It can repeat the save at the end of each of its turns, ending the effect on a success. A success or the effect ending makes the creature immune to this behemoth's Frightful Presence for 24 hours."
+            }
+          ],
+          "legendary_actions": {
+            "uses": 3,
+            "timing": "One option at a time, only at the end of another creature's turn. All spent legendary actions return at the start of the behemoth's turn.",
+            "options": [
+              {
+                "name": "Detect",
+                "summary": "Makes a Wisdom (Perception) check."
+              },
+              {
+                "name": "Tail Attack",
+                "summary": "Makes a Tail attack."
+              },
+              {
+                "name": "Tongue Lash",
+                "summary": "Makes a Tongue attack."
+              }
+            ]
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "26",
+          "dex": "8",
+          "con": "30",
+          "int": "7",
+          "wis": "13",
+          "cha": "6"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-marsh-sea-predators",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-marsh-sea-predators",
+        "label": "Marsh, sea and grotto predators",
+        "order": 12
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/monsters/monstrosities.yaml / Sea Wyrm / Claw (slashing type completion)"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "Retain Tail +17 / 2d8 + 10 independently of its other +14/+8 strikes; no arithmetic repair. Complete Claw’s missing damage type as slashing from the same batch’s verified Sea Wyrm Claw. Interpret the contradictory Acid Breath sentence using its heading and explicit acid damage, with half on success; no fire damage is added. Tongue’s on-hit attack disadvantage becomes Weakened through Block, separately from its unblocked damage; no snatch/grapple/pull is added from lore. The printed 3-option legendary economy uses explicit 1-point costs and current incapacitation limits. Frightful Presence is completed as magical while breath/physical tongue effects remain nonmagical, stated in playable text. No swim/burrow speed or Amphibious trait is inferred."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 71 / Troglodon",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 71 / Troglodon",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 71,
+          "creature": "Troglodon"
+        }
+      ],
+      "original_name": "Troglodon",
+      "original_5e": {
+        "size": "Huge",
+        "type": null,
+        "alignment": "unaligned",
+        "ac": 13,
+        "armor": "natural armor",
+        "hp": 126,
+        "hp_dice": "12d12 + 48",
+        "speed": {
+          "walk": 50
+        },
+        "scores": [
+          20,
+          12,
+          18,
+          5,
+          14,
+          9
+        ],
+        "printed_ability_modifiers": [
+          5,
+          1,
+          4,
+          -3,
+          2,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "7",
+        "xp": 2900,
+        "saves": {},
+        "skills": {
+          "Perception": 5
+        },
+        "senses": {
+          "description": [
+            "blindsight 180 ft. (blind beyond this radius)"
+          ],
+          "passive_perception": 12
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Troglodon",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Sizzling Venom",
+              "summary": "Has advantage on melee weapon attacks against any creature hit by its Venomspit attack within the last minute."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes one Venomspit, one Bite, and one Tail attack. Bite and Tail must target different creatures."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +8 to hit, 10 ft. reach, one target. Hit deals 27 (4d10 + 5) piercing damage. The target makes a DC 16 Constitution saving throw or is poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns. The effect of success on a repeated save is unprinted."
+            },
+            {
+              "name": "Tail",
+              "summary": "Melee weapon attack, +8 to hit, 10 ft. reach, one target. Hit deals 14 (2d8 + 5) bludgeoning damage."
+            },
+            {
+              "name": "Venomspit",
+              "summary": "Ranged weapon attack, +4 to hit, range 60/120 ft., one target. Hit deals 11 (3d6 + 1) acid damage."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "20",
+          "dex": "12",
+          "con": "18",
+          "int": "5",
+          "wis": "14",
+          "cha": "9"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-marsh-sea-predators",
+        "status": "converted full statblock",
+        "authored_challenge": false,
+        "authored_type": "monstrosity; source type blank"
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-marsh-sea-predators",
+        "label": "Marsh, sea and grotto predators",
+        "order": 12
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; current PB is derived from CR without recalculating printed bonuses. Unarmored/natural-armored bodies and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need an unblocked strike; automatic and saving-throw-only effects have no Block. Tongue’s Weakened and Venomspit’s tracking mark are expressly hit-triggered and survive Block, as current combat allows. No Magic Weapons or generic creature immunities are inferred.",
+        "Source restrained maps to current Snared, with Grappled only where actually printed. Frightened maps to Afraid; relevant save advantage covers the current fear stages. Poisoned uses current disadvantage on saves and skill checks, including recovery saves, without adding attack disadvantage. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Missing mechanics are completed beside their profiles and explained separately here. Magical/nonmagical classifications needed for current defenses are explicit in playable Power Nature/poison text; none of these powers becomes a cast spell. No lore-only tremorsense, swallow, tongue pull, regeneration or special senses are added.",
+        "The printed creature-type slot is blank. Complete current type as monstrosity to match its proposed family and the other saurian predators, while original_5e.type remains null. Preserve Perception +5/passive 12, speed 50 and blind-beyond-180-ft. blindsight without new vision. Complete the missing repeated-save success result as ending Bite poison. Preserve Sizzling Venom’s hit-triggered mark through Block or acid prevention; damage and Bite poisoning still require unblocked strikes. Bite/Tail target separation remains mandatory in Multiattack. No poison/acid immunity is added.",
+        "Only a failed save against a new qualifying hit refreshes the individual’s one-minute poisoning. Failed end-turn recovery saves leave the existing clock running; a successful new-hit save does not clear an older application. The recovery wording was clarified after independent review to preserve the printed one-minute cap."
+      ]
     }
   ]
 }

@@ -105,3 +105,7 @@ The eighth reviewed source step adds seven construct profiles. The [addition gui
 ## Barrow spirits and vampiric horrors
 
 The ninth reviewed source step adds eight complete undead profiles. The [addition guide](creature-source-additions.md#barrow-spirits-and-vampiric-horrors) records printed discrepancies, current Ethereal/Block/conditions, wheel and claw repeats, aura/wail/shriek differences, vampire drain/regeneration and explicit procedural completions.
+
+## Marsh, sea and grotto predators
+
+The tenth reviewed source step adds six complete monstrosity profiles. The [addition guide](creature-source-additions.md#marsh-sea-and-grotto-predators) records verified source cores, head/reaction accounting, clamp recovery, bite healing, stench, legendary actions, hit-triggered marks/weakening, and declared source completions.

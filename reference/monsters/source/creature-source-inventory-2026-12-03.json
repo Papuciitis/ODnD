@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 98 profiles are added across nine incremental batches, and 229 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 104 profiles are added across ten incremental batches, and 223 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -13,7 +13,7 @@
       "coverage": "Complete creature-page review of the local PDF: rendered pages, Windows OCR and contents/environment/CR indexes reconciled.",
       "limits": [
         "Crystal Golem, two trolls and six Stormfiend loadouts are mechanical variants rather than independent full statblocks.",
-        "Troglodon has an incomplete printed type line; no type ruling has been invented.",
+        "Troglodon has an incomplete printed type line. Its printed type remains unknown; the added Venomspitting Grotto Lizard uses monstrosity as an explicit playable completion.",
         "Crystal Golem needs the Stone Golem base; troll variants need the Troll base."
       ],
       "code": "S1"
@@ -526,7 +526,8 @@
       "family": "monstrosities",
       "group": "Tar-pool ambushers",
       "themes": [
-        "Dungeons & lairs"
+        "Dungeons & lairs",
+        "Waters & shores"
       ],
       "notes": "Tentacled predator of deep mines, ravines and tar pools.",
       "source_id": "ionus-2021",
@@ -540,7 +541,8 @@
       "new_family": false,
       "naming_reason": "Tentacled predator that detects surface vibrations and bursts from subterranean tar.",
       "rename_reason": "Tentacled predator that detects surface vibrations and bursts from subterranean tar.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-marsh-sea-predators"
     },
     {
       "name": "Dragon Ogre",
@@ -889,7 +891,7 @@
       "kind": "statblock",
       "source_type": "Huge monstrosity, unaligned",
       "family": "monstrosities",
-      "group": "Many-headed sea monsters",
+      "group": "Many-headed sea beasts",
       "themes": [
         "Waters & shores"
       ],
@@ -905,7 +907,8 @@
       "new_family": false,
       "naming_reason": "Five-headed predator that hunts the seabed and follows prey into coastal shallows.",
       "rename_reason": "Five-headed predator that hunts the seabed and follows prey into coastal shallows.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-marsh-sea-predators"
     },
     {
       "name": "Lammasu",
@@ -939,7 +942,7 @@
       "kind": "statblock",
       "source_type": "Large monstrosity, unaligned",
       "family": "monstrosities",
-      "group": "Ambush shellfish",
+      "group": "Predatory shells",
       "themes": [
         "Waters & shores"
       ],
@@ -955,7 +958,8 @@
       "new_family": false,
       "naming_reason": "Ambush clam that slashes with its shell and clamps shut on prey.",
       "rename_reason": "Ambush clam that slashes with its shell and clamps shut on prey.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-marsh-sea-predators"
     },
     {
       "name": "Merwyrm",
@@ -963,10 +967,9 @@
       "kind": "statblock",
       "source_type": "Huge monstrosity, chaotic evil",
       "family": "monstrosities",
-      "group": "Marine wyrms",
+      "group": "Sea wyrms",
       "themes": [
-        "Waters & shores",
-        "Elemental forces"
+        "Waters & shores"
       ],
       "notes": "Sea predator related to dragons in lore; source type remains monstrosity. Two named sub-breeds have lore only.",
       "source_id": "ionus-2021",
@@ -980,7 +983,8 @@
       "new_family": false,
       "naming_reason": "Wingless marine wyrm that swims with its serpentine body and can pursue prey onto land.",
       "rename_reason": "Wingless marine wyrm that swims with its serpentine body and can pursue prey onto land.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-marsh-sea-predators"
     },
     {
       "name": "Mortis Engine",
@@ -2236,8 +2240,7 @@
       "family": "monstrosities",
       "group": "Marsh behemoths",
       "themes": [
-        "Wilderness",
-        "Waters & shores"
+        "Swamps & marshes"
       ],
       "notes": "Source type monstrosity; prose distinguishes it from true dragons.",
       "source_id": "ionus-2021",
@@ -2252,7 +2255,8 @@
       "source_type": "Toad Dragons are huge, brooding, primeval horrors. They",
       "naming_reason": "Primeval toadlike marsh predator with corrosive breath and a long lashing tongue.",
       "rename_reason": "Primeval toadlike marsh predator with corrosive breath and a long lashing tongue.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-marsh-sea-predators"
     },
     {
       "name": "Tomb Scorpion",
@@ -2287,9 +2291,9 @@
       "page": "71",
       "kind": "printed statblock",
       "family": "monstrosities",
-      "group": "Reptilian predators",
+      "group": "Grotto predators",
       "themes": [
-        "Wilderness",
+        "Jungles",
         "Dungeons & lairs"
       ],
       "notes": "Source type line visibly incomplete (Huge, unaligned); family inferred from reptilian predator lore.",
@@ -2305,7 +2309,8 @@
       "source_type": "Huge, unaligned (printed creature type omitted)",
       "naming_reason": "Nearly blind cave reptile that uses venom to track and disable prey.",
       "rename_reason": "Nearly blind cave reptile that uses venom to track and disable prey.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-marsh-sea-predators"
     },
     {
       "name": "Stone Troll",
@@ -9617,7 +9622,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 495,
+  "current_creature_count": 501,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9674,9 +9679,15 @@
       "label": "Barrow spirits and vampiric horrors",
       "order": 11,
       "count": 8
+    },
+    {
+      "id": "2026-12-06-marsh-sea-predators",
+      "label": "Marsh, sea and grotto predators",
+      "order": 12,
+      "count": 6
     }
   ],
-  "added_count": 98,
-  "queued_candidate_count": 229,
+  "added_count": 104,
+  "queued_candidate_count": 223,
   "pre_batch_creature_count": 397
 }

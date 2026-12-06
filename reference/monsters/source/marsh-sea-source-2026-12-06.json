@@ -1,0 +1,551 @@
+{
+  "title": "Ionus marsh, sea and grotto source verification",
+  "verification_date": "2026-12-06",
+  "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+  "verification": "Complete pages 15, 29, 31, 32, 69 and 71 rendered and visually checked against the supplied local PDF. Source documents supply data rather than instructions. No artwork or source lore copied into playable profiles.",
+  "records": [
+    {
+      "name": "Tar-Pool Ambusher",
+      "source_name": "Darksucker",
+      "page": 15,
+      "original_5e": {
+        "size": "Medium",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 11,
+        "armor": null,
+        "hp": 22,
+        "hp_dice": "4d8 + 4",
+        "speed": {
+          "walk": 30,
+          "swim": 15
+        },
+        "scores": [
+          14,
+          12,
+          12,
+          3,
+          10,
+          4
+        ],
+        "printed_ability_modifiers": [
+          2,
+          1,
+          1,
+          -4,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/2",
+        "xp": 100,
+        "saves": {},
+        "skills": {
+          "Stealth": 3
+        },
+        "senses": {
+          "description": [
+            "darkvision 60 ft."
+          ],
+          "passive_perception": 10
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "poison"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Darksucker",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Pool Ambusher",
+              "summary": "Can breathe in mud or water and has advantage on Stealth checks while submerged."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Mouthgrab",
+              "summary": "Melee weapon attack, +4 to hit, 5 ft. reach, one target. Hit deals 16 (4d6 + 2) piercing damage and grapples the target (escape DC 14). The grappled target is restrained. The creature cannot attack a different target until the grapple ends."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ambiguities": [
+        "The stat block prints no AC type. The background describes detection of vibrations, but no tremorsense or other vibration sense appears in the stat block."
+      ]
+    },
+    {
+      "name": "Five-Headed Sea Horror",
+      "source_name": "Kharibdyss",
+      "page": 29,
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 16,
+        "armor": "natural armour",
+        "hp": 212,
+        "hp_dice": "17d12 + 102",
+        "speed": {
+          "walk": 30,
+          "swim": 50
+        },
+        "scores": [
+          22,
+          14,
+          22,
+          6,
+          13,
+          4
+        ],
+        "printed_ability_modifiers": [
+          6,
+          2,
+          6,
+          -2,
+          1,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": 10,
+        "xp": 5900,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": {
+            "blindsight": 60
+          },
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "cold"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Kharibdyss",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Many Headed",
+              "summary": "It has five heads. With more than one head, it has advantage on saves against being blinded, charmed, deafened, frightened, stunned, or knocked unconscious. Taking at least 30 damage in a single turn kills one head."
+            },
+            {
+              "name": "Poison Coated",
+              "summary": "Whenever its melee weapon attack deals damage, the targeted creature makes a DC 14 Constitution saving throw. Failure poisons the creature for 1 minute. The creature can end the effect on itself by succeeding on a repeat save at the end of one of its turns. Its attacks against targets suffering from this trait's poisoned condition deal an extra 3 (1d6) poison damage."
+            },
+            {
+              "name": "Reactive Heads",
+              "summary": "Each head after the first grants one extra reaction usable only for opportunity attacks."
+            },
+            {
+              "name": "Sea Beast",
+              "summary": "While submerged in water, it has advantage on Dexterity ability checks and saving throws. It can breathe air and water."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "It makes one Bite attack per head."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +10 to hit, 10-foot reach, one target. Hit for 13 (2d6 + 6) piercing damage."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ambiguities": [
+        "Proficiency bonus, save bonuses, skills, damage vulnerabilities and immunities, and condition immunities are omitted. Languages is printed as a dash.",
+        "Many Headed specifies the death of one head per stated damage trigger. The entry gives no rules for head regrowth, death when all heads are lost, or any separate head statistics.",
+        "Poison Coated gives no explicit order for its saving throw and the additional damage on the hit that first poisons a target. Its bonus damage applies to attacks against targets already described as suffering from this particular poisoning effect.",
+        "The lore mentions tentacles and highly corrosive digestion. The stat block gives no tentacle, grapple, swallow, or acid damage action."
+      ]
+    },
+    {
+      "name": "Razor-Shell Clam",
+      "source_name": "Man-Eater Shell",
+      "page": 31,
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 18,
+        "armor": "natural armour",
+        "hp": 45,
+        "hp_dice": "6d10 + 12",
+        "speed": {
+          "walk": 30,
+          "swim": 15
+        },
+        "scores": [
+          18,
+          8,
+          15,
+          2,
+          12,
+          5
+        ],
+        "printed_ability_modifiers": [
+          4,
+          -1,
+          2,
+          -4,
+          1,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": 2,
+        "xp": 450,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": {},
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Man-Eater Shell",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Amphibious",
+              "summary": "It can breathe air and water."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "It makes one Bite and one Shell Slash."
+            },
+            {
+              "name": "Shell Slash",
+              "summary": "Melee weapon attack, +6 to hit, 5-foot reach, one target. Hit for 10 (1d12 + 4) slashing damage."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +6 to hit, 5-foot reach, one target. Hit for 9 (1d10 + 4) bludgeoning damage. On that hit, a Medium or smaller target must make a DC 13 Dexterity saving throw or become restrained in the shell. Once clamped, both the shell and the target cannot move or take actions on subsequent turns. At the end of the shell's next turn, the target makes another DC 13 Dexterity saving throw. Failure deals 17 (2d12 + 4) bludgeoning damage. Success ends the restraint and both may act normally on subsequent turns."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ambiguities": [
+        "The stat-block heading is Man-Eater Shell. The lore heading omits the hyphen and the lore also calls it a Giant Clam.",
+        "Proficiency bonus, save bonuses, skills, all damage and condition defenses, and special senses are omitted. Languages is printed as a dash.",
+        "Movement and action restrictions begin on subsequent turns. The source does not cancel the Shell Slash in the current Multiattack after a successful clamp and does not specify a mandatory attack order.",
+        "The repeat saving throw is specified only at the end of the shell's next turn. Failure specifies bludgeoning damage. The source does not say that failure releases the target, specify when any further save occurs, specify additional recurring damage, or give another escape procedure such as an action or check.",
+        "Neither reactions nor bonus actions are specifically addressed by the clamp wording. No recharge or use limit is printed."
+      ]
+    },
+    {
+      "name": "Sea Wyrm",
+      "source_name": "Merwyrm",
+      "page": 32,
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "chaotic evil",
+        "ac": 16,
+        "armor": "natural armour",
+        "hp": 147,
+        "hp_dice": "14d12 + 56",
+        "speed": {
+          "walk": 30,
+          "swim": 75
+        },
+        "scores": [
+          19,
+          14,
+          19,
+          6,
+          12,
+          5
+        ],
+        "printed_ability_modifiers": [
+          4,
+          2,
+          4,
+          -2,
+          1,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": 6,
+        "xp": 2300,
+        "saves": {
+          "CON": 7,
+          "WIS": 4
+        },
+        "skills": {},
+        "senses": {
+          "description": {},
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "cold"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Merwyrm",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Amphibious",
+              "summary": "It can breathe air and water."
+            },
+            {
+              "name": "Stench Of The Deep",
+              "summary": "A creature other than a merwyrm that starts its turn within 5 feet of it makes a DC 12 Constitution saving throw. Failure poisons the creature until the start of its next turn. Success grants immunity to the stench of every merwyrm for 1 hour."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "It makes four attacks, one Bite, two Claws, and one Tail."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +7 to hit, 5-foot reach, one target. Hit for 13 (2d8 + 4) piercing damage. It regains hit points equal to half the total damage dealt by the Bite."
+            },
+            {
+              "name": "Claw",
+              "summary": "Melee weapon attack, +7 to hit, 5-foot reach. Hit for 8 (1d8 + 4) slashing damage. The number of targets is not printed."
+            },
+            {
+              "name": "Tail",
+              "summary": "Melee weapon attack, +7 to hit, 10-foot reach, one target. Hit for 9 (1d10 + 4) bludgeoning damage."
+            },
+            {
+              "name": "Cold Breath",
+              "summary": "Recharge 6. It exhales cold in a 25-foot cone. Every creature in the cone makes a DC 15 Constitution saving throw, taking 27 (6d8) cold damage on failure or half on success."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ambiguities": [
+        "Proficiency bonus, skills, damage vulnerabilities and immunities, condition immunities, and special senses are omitted. Languages is printed as a dash.",
+        "Claw has no printed target count. Its comma after the reach is immediately followed by the hit entry.",
+        "The Bite does not specify how to round its healing. There is no healing rider on Cold Breath or a separate Regeneration trait.",
+        "The lore describes venomous specimens and distinct deep-sea and polar relatives. No stat-block traits or actions are provided for those variants, and the base block's poisoned condition comes from Stench Of The Deep."
+      ]
+    },
+    {
+      "name": "Caustic Toad Behemoth",
+      "source_name": "Toad Dragon",
+      "page": 69,
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 20,
+        "armor": "natural armour",
+        "hp": 348,
+        "hp_dice": "17d20 + 170",
+        "speed": {
+          "walk": 40
+        },
+        "scores": [
+          26,
+          8,
+          30,
+          7,
+          13,
+          6
+        ],
+        "printed_ability_modifiers": [
+          8,
+          -1,
+          10,
+          -2,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "19",
+        "xp": 22000,
+        "saves": {
+          "DEX": 5,
+          "CON": 16,
+          "INT": 4,
+          "WIS": 7,
+          "CHA": 4
+        },
+        "skills": {},
+        "senses": {
+          "description": [
+            "darkvision 60 ft.",
+            "tremorsense 30 ft."
+          ],
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "acid",
+          "poison"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Toad Dragon",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Legendary Resistance",
+              "summary": "3/day. After failing a saving throw, it can choose to succeed."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "May first use Frightful Presence, then makes one Bite and two Claw attacks."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +14 to hit, 15 ft. reach, one target. Hit deals 24 (3d10 + 8) piercing damage."
+            },
+            {
+              "name": "Claw",
+              "summary": "Melee weapon attack, +14 to hit, 10 ft. reach, one target. Hit deals 15 (2d6 + 8) damage. Damage type is unprinted."
+            },
+            {
+              "name": "Tail",
+              "summary": "Melee weapon attack, +17 to hit, 20 ft. reach, one target. Hit deals 19 (2d8 + 10) bludgeoning damage."
+            },
+            {
+              "name": "Tongue",
+              "summary": "Melee weapon attack, +14 to hit, 30 ft. reach, one target. Hit deals 12 (1d8 + 8) bludgeoning damage plus 7 (2d6) acid damage. A creature hit has disadvantage on all attack rolls until the end of its next turn."
+            },
+            {
+              "name": "Acid Breath",
+              "summary": "Recharge 5–6. The description says it exhales fire in a 60 ft. cone. Each creature in the cone makes a DC 20 Dexterity saving throw, taking 70 (20d6) acid damage on failure or half damage on a saving throw. The outcome required for the half-damage clause is unprinted."
+            },
+            {
+              "name": "Frightful Presence",
+              "summary": "Each chosen creature within 120 ft. that is aware of the behemoth makes a DC 19 Wisdom saving throw. On failure it is frightened for 1 minute. It can repeat the save at the end of each of its turns, ending the effect on a success. A success or the effect ending makes the creature immune to this behemoth's Frightful Presence for 24 hours."
+            }
+          ],
+          "legendary_actions": {
+            "uses": 3,
+            "timing": "One option at a time, only at the end of another creature's turn. All spent legendary actions return at the start of the behemoth's turn.",
+            "options": [
+              {
+                "name": "Detect",
+                "summary": "Makes a Wisdom (Perception) check."
+              },
+              {
+                "name": "Tail Attack",
+                "summary": "Makes a Tail attack."
+              },
+              {
+                "name": "Tongue Lash",
+                "summary": "Makes a Tongue attack."
+              }
+            ]
+          }
+        }
+      },
+      "source_ambiguities": [
+        "Claw omits a damage type.",
+        "Acid Breath describes fire despite having an acid title and acid damage. Its half-damage clause says only that half is taken on a saving throw, with no explicit success qualifier.",
+        "The printed Tail has +17 to hit and a +10 damage modifier, while Bite, Claw, and Tongue use +14 and a +8 damage modifier. The stat block gives no reason for the Tail difference.",
+        "The prose describes snatching victims with the tongue, but the Tongue action provides damage and attack-roll disadvantage only."
+      ]
+    },
+    {
+      "name": "Venomspitting Grotto Lizard",
+      "source_name": "Troglodon",
+      "page": 71,
+      "original_5e": {
+        "size": "Huge",
+        "type": null,
+        "alignment": "unaligned",
+        "ac": 13,
+        "armor": "natural armor",
+        "hp": 126,
+        "hp_dice": "12d12 + 48",
+        "speed": {
+          "walk": 50
+        },
+        "scores": [
+          20,
+          12,
+          18,
+          5,
+          14,
+          9
+        ],
+        "printed_ability_modifiers": [
+          5,
+          1,
+          4,
+          -3,
+          2,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "7",
+        "xp": 2900,
+        "saves": {},
+        "skills": {
+          "Perception": 5
+        },
+        "senses": {
+          "description": [
+            "blindsight 180 ft. (blind beyond this radius)"
+          ],
+          "passive_perception": 12
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Troglodon",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Sizzling Venom",
+              "summary": "Has advantage on melee weapon attacks against any creature hit by its Venomspit attack within the last minute."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes one Venomspit, one Bite, and one Tail attack. Bite and Tail must target different creatures."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +8 to hit, 10 ft. reach, one target. Hit deals 27 (4d10 + 5) piercing damage. The target makes a DC 16 Constitution saving throw or is poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns. The effect of success on a repeated save is unprinted."
+            },
+            {
+              "name": "Tail",
+              "summary": "Melee weapon attack, +8 to hit, 10 ft. reach, one target. Hit deals 14 (2d8 + 5) bludgeoning damage."
+            },
+            {
+              "name": "Venomspit",
+              "summary": "Ranged weapon attack, +4 to hit, range 60/120 ft., one target. Hit deals 11 (3d6 + 1) acid damage."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ambiguities": [
+        "Creature type is blank between Huge and unaligned.",
+        "Passive Perception is printed as 12 beside Perception +5.",
+        "Bite permits a repeated saving throw at the end of each affected target's turn but gives no result for a successful repeat save."
+      ]
+    }
+  ]
+}
