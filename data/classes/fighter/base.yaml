@@ -426,76 +426,11 @@ entries:
         - name: Marching orders
           rules: |-
             You can spend 1 rest die to restore 1 fatigue to an ally and grant them an immediate movement action.
-      - name: Rudimentary arcane ward training
-        rules: |-
-          You can spend a reaction to gain a +1d4 bonus to a save against a spell. If you fail the save, you can choose to either spend 1 rest die or take 1 damage to fatigue.
-        children:
-        - name: Crude counterspell
-          rules: |-
-            You can choose to attempt to counterspell a spell or magical ability that is targeting you by taking 1d3 points of fatigue damage. You can use either your arcana, sleight of hand, dexterity, wisdom, or intelligence bonus as the bonus to the counterspell roll.
-        - name: Sigil training
-          rules: |-
-            Gain a +1 bonus to arcana. Increase the rudimentary arcane ward bonus to 1d6, and gain a +1 bonus to all checks made to interact with magical items and objects.
-          bonuses:
-            skillBonuses:
-              Arcana: 1
-          children:
-          - name: Cantrip training
-            rules: |-
-              Learn an arcana or oath cantrip. Use intelligence or wisdom as the casting attribute. If the cantrip has only somatic components, you can use dexterity as the casting attribute. If the cantrip has only a verbal casting component, you can use constitution as the casting attribute.
-          - name: Hex training
-            rules: |-
-              Learn 2 lesser hexes.
-            children:
-            - name: Hex training II
-              rules: |-
-                Learn 1 major hex.
-              children:
-              - name: Hex training III
-                rules: |-
-                  Learn either 2 lesser hexes or 1 major hex. Upgrade 1 hex of choice once.
-                automation:
-                  choices:
-                  - key: spell-upgrade-target
-                    label: Hex to upgrade
-                    type: owned-target
-                    scope: spells
-                    filter: upgradeable-hex
-                  grants:
-                  - from: spell-upgrade-target
-                    count: 1
-                children:
-                - name: Hex training III
-                  rules: |-
-                    Learn 1 greater hex. Upgrade one hex of choice once.
-                  automation:
-                    choices:
-                    - key: spell-upgrade-target
-                      label: Hex to upgrade
-                      type: owned-target
-                      scope: spells
-                      filter: upgradeable-hex
-                    grants:
-                    - from: spell-upgrade-target
-                      count: 1
       - name: Tactical preparation
         rules: |-
           Your rest dice maximum is increased by 1.
         bonuses:
           restDice: 1
-      - name: Vital strike
-        rules: |-
-          Your critical attacks deal an extra 1d8 damage.
-        children:
-        - name: Brutal tactics
-          rules: |-
-            Increase the damage die of a Regards effect you can use by one size category.
-        - name: Critical mastery
-          rules: |-
-            Treat all force critical weapon properties as being 1 tier higher.
-        - name: Improved vital strike
-          rules: |-
-            Increase the extra damage to 2d8.
   - name: Second wind
     rules: |-
       At 1st level, you may spend any number of rest dice (up to your constitution bonus, min 1) as a bonus action do one of the following per rest dice spent
