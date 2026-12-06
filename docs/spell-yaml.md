@@ -109,3 +109,9 @@ Keep the spell's command rules, costs, duration, material choices and higher-lev
 Pending spell reviews use the same links. The compiler rejects the retired `summons` property and nested monster mappings in spell links. Unknown, ambiguous and duplicate targets produce source-local errors. No second source definition, registration file or generated-data edit is needed.
 
 V's original annotated [spell example](examples/spell_yaml_examples.yaml) is preserved as a reference. It includes placeholders and an intentionally broken option, so it lives outside published `data/`.
+
+## User-requested source spell drafts
+
+Place new proposals in a file under `data/spell-review/` with `section: geomancy-review` and `review_kind: source-spell` on each entry. A user-requested `review.status: draft` may be prepared before V. comments; leave author-review, verdict and response fields absent until the author supplies them. The exemption applies only to source-spell drafts; existing review workflows retain their author-feedback requirement. A draft does not publish an active spell or grant it to a creature or character.
+
+Each `review.conversion` requires `name`, `magic_class` (Arcane, Mystic, Oath or Occult), string `level` (0–6), `casting`, `components`, `range`, `duration` and `effect`. Include the proposed spell type/school in displayed `design_notes`; the review conversion format has no separate `types` field. Optional `higher_levels` and `upgrades` retain full proposed rules. Distinguish source mechanics from the proposed conversion, spell out current Block/save/condition and cost procedures, and keep source names in metadata when the draft uses an invented title. See the [Cursecaster draft guide](cursecaster-spells-and-review.md).

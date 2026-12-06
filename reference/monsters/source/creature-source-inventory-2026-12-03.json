@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 122 profiles are added across fourteen incremental batches, and 205 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 134 profiles are added across fifteen incremental batches, and 193 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -2954,7 +2954,8 @@
       "family_file": "data/monsters/giants.yaml",
       "new_family": false,
       "naming_reason": "The generic name already identifies this giant's wetland habitat.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Bogglyn",
@@ -2984,10 +2985,11 @@
       "existing_name_matches": [],
       "source_page": "page not retained",
       "family_file": "data/monsters/bogfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "naming_reason": "Names the amphibious marsh humanoid by habitat and ambush tactics.",
       "rename_reason": "Names the amphibious marsh humanoid by habitat and ambush tactics.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Boqquan",
@@ -3017,17 +3019,18 @@
       "existing_name_matches": [],
       "source_page": "page not retained",
       "family_file": "data/monsters/crocodilefolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "naming_reason": "Names the alligator-headed humanoid by anatomy and its underwater grapple.",
       "rename_reason": "Names the alligator-headed humanoid by anatomy and its underwater grapple.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Cephalan",
       "page": null,
       "kind": "statblock",
       "family": "folk-of-the-reef",
-      "group": "Cephalans",
+      "group": "Squidfolk wardens",
       "themes": [
         "Waters & shores",
         "Magic & artifice"
@@ -3053,7 +3056,8 @@
       "new_family": false,
       "naming_reason": "Names the tentacled reef guardian and its signature weapon.",
       "rename_reason": "Names the tentacled reef guardian and its signature weapon.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Corpse Hag",
@@ -3352,7 +3356,8 @@
       "family_file": "data/monsters/fey.yaml",
       "new_family": false,
       "naming_reason": "The generic name identifies the luminous fey and its wisp form.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Flitter",
@@ -3385,7 +3390,8 @@
       "new_family": false,
       "naming_reason": "Names the woodland fey by its dragonfly wings and tail.",
       "rename_reason": "Names the woodland fey by its dragonfly wings and tail.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Ghost Beetle",
@@ -3452,7 +3458,8 @@
       "new_family": false,
       "naming_reason": "Names the beaked flying fey by the dazzling dust shed from its wings.",
       "rename_reason": "Names the beaked flying fey by the dazzling dust shed from its wings.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Gorehound",
@@ -3547,10 +3554,11 @@
       "existing_name_matches": [],
       "source_page": "page not retained",
       "family_file": "data/monsters/grovefolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "naming_reason": "Names this fey-descended humanoid by its woodland habitat and healing role.",
       "rename_reason": "Names this fey-descended humanoid by its woodland habitat and healing role.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Jack",
@@ -3584,7 +3592,8 @@
       "new_family": false,
       "naming_reason": "Replaces the personal name with the forest-bound revenant's wooden body and ghostly axe.",
       "rename_reason": "Replaces the personal name with the forest-bound revenant's wooden body and ghostly axe.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Kaeorn",
@@ -3617,7 +3626,8 @@
       "new_family": false,
       "naming_reason": "Names the fey guardian by its barklike skin and the groves it protects.",
       "rename_reason": "Names the fey guardian by its barklike skin and the groves it protects.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Laeo",
@@ -3651,7 +3661,8 @@
       "new_family": false,
       "naming_reason": "Names the feline humanoid by its uncanny ability to mimic voices.",
       "rename_reason": "Names the feline humanoid by its uncanny ability to mimic voices.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Mogg",
@@ -3684,7 +3695,8 @@
       "new_family": false,
       "naming_reason": "Names the small pack hunter by its dark exoskeleton and telepathy.",
       "rename_reason": "Names the small pack hunter by its dark exoskeleton and telepathy.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-wild-folk-fey"
     },
     {
       "name": "Moor Hound",
@@ -9644,7 +9656,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 519,
+  "current_creature_count": 531,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9731,9 +9743,15 @@
       "label": "Arcane predators and mutation horrors",
       "order": 16,
       "count": 3
+    },
+    {
+      "id": "2026-12-06-wild-folk-fey",
+      "label": "Wild folk, fey and forest guardians",
+      "order": 17,
+      "count": 12
     }
   ],
-  "added_count": 122,
-  "queued_candidate_count": 205,
+  "added_count": 134,
+  "queued_candidate_count": 193,
   "pre_batch_creature_count": 397
 }

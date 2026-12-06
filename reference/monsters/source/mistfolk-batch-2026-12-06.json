@@ -70,10 +70,10 @@
     {
       "source_spell": "chill touch",
       "source_level": 0,
-      "name": "Ghostly Grasp",
+      "name": "minor necromancy",
       "minimum_current_slot": 0,
-      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=124",
-      "conversion": "At will. Creature-only SRD 5.1 donor, using its 11th-level cantrip dice at printed caster level 12."
+      "source": "spells/arcane_cantrips.yaml",
+      "conversion": "The Suppress mode is a direct ranged necrotic cantrip. It deals 1d4 to a creature in 30 feet and doubles that against temporary health. It adds neither an attack roll nor the previous healing lock and undead rider. False life and Shortcut remain the other printed modes."
     },
     {
       "source_spell": "minor illusion",
@@ -81,31 +81,31 @@
       "name": "minor illusion",
       "minimum_current_slot": 0,
       "source": "spells/arcane_cantrips.yaml",
-      "conversion": "At will. Base current cantrip at equivalent level 1; no automatic range increases or optional upgrades from printed wizard level 12. Per-turn maintenance and end-of-turn expiry are explicit timing completions."
+      "conversion": "Keep the current visual, sound, or light modes and the action to perform or maintain them. The canonical 30 foot range, 10 minute duration, and concentration type apply. No creature-specific maintenance timing or optional caster-level upgrades."
     },
     {
       "source_spell": "thunderclap",
       "source_level": 0,
-      "name": "Thunder Pulse",
+      "name": "Devitalize",
       "minimum_current_slot": 0,
-      "source": "monsters/warriors.yaml",
-      "conversion": "At will. Existing current creature power retains 2d6, without level scaling. Verbal/somatic components are a declared spellcasting completion."
+      "source": "draft-spells/occult-cantrips.yaml",
+      "conversion": "Preserves a small burst and Constitution save at will. Its printed 10 foot sphere can be placed within 30 feet; it deals cold instead of sonic and adds a one-turn Weakened rider on failure. Success halves damage."
     },
     {
       "source_spell": "bane",
       "source_level": 1,
-      "name": "Crippling Hex",
+      "name": "Black speck",
       "minimum_current_slot": 1,
-      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=120",
-      "conversion": "Minimum slot 1. Creature-only SRD 5.1 donor."
+      "source": "draft-spells/lvl-1-occult-spells.yaml",
+      "conversion": "A failed Constitution save applies native Shaken (the current d20 penalty), for 1d6+1 turns after dealing damage. It affects one creature, with a spell attack normally or a direct save within 15 feet in the crush-and-blow mode. No source Charisma save, concentration, or extra targets. Higher slots change damage and range only as printed."
     },
     {
       "source_spell": "hellish rebuke",
       "source_level": 1,
-      "name": "Searing Retort",
+      "name": "Palm of force",
       "minimum_current_slot": 1,
-      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=154",
-      "conversion": "Minimum slot 1. Current fiend reaction, completed by SRD 5.1 first-level dice and scaling; shared slots replace the fiend's daily limit."
+      "source": "draft-spells/lvl-1-oath-spells.yaml",
+      "conversion": "Retains a damaging reaction and Dexterity save at the original general tier. Its reaction triggers on an enemy entering within 15 feet, inflicts bludgeoning instead of fire, and knocks Prone on a critical failure. Its printed action ray and cone remain available."
     },
     {
       "source_spell": "witch bolt",
@@ -113,7 +113,7 @@
       "name": "Arc lightning",
       "minimum_current_slot": 1,
       "source": "draft-spells/lvl-1-arcane-spells.yaml",
-      "conversion": "Minimum slot 1 at the current level. The current chain replaces sustained single-target lightning. INT casting bonus is +4, distinct from attack +6."
+      "conversion": "Keep instantaneous lightning jumps on successful attacks and advantage against targets in metal armor. Damage is unblockable. Use printed chain limits and higher-slot damage in place of the old copy; no sustained lightning link."
     },
     {
       "source_spell": "crown of madness",
@@ -121,23 +121,23 @@
       "name": "Enchant: Rage",
       "minimum_current_slot": 5,
       "source": "draft-spells/lvl-5-arcane-spells.yaml",
-      "conversion": "Minimum slot 5 at the current level, replacing source preparation tier 2. Current ten-minute control replaces source maintenance; optional sixth-level two-target upgrade is not selected."
+      "conversion": "Preserves control that turns a creature against another. Current level 5, with a 10-minute Intelligence-save charm and GM-adjudicated chances for intervention. Use the current spell text without a creature-only maintenance or timing rule."
     },
     {
       "source_spell": "heat metal",
       "source_level": 2,
-      "name": "Heat Clamp",
+      "name": "Hellfire",
       "minimum_current_slot": 2,
-      "source": "monsters/warriors.yaml",
-      "conversion": "Minimum slot 2. Existing current one-shot power replaces sustained heating. Shared slots replace engineer daily uses; verbal/somatic components are declared."
+      "source": "draft-spells/lvl-2-occult-spells.yaml",
+      "conversion": "Preserves sustained fire and threatening a single creature at level 2. Current concentration, 15-foot single-target or cone mode, and Burning apply. No metal restriction, heating of a worn object, or short-lived Shaken conversion. With casting bonus +4 the single-target mode calls for two Constitution saves."
     },
     {
       "source_spell": "phantasmal force",
       "source_level": 2,
-      "name": "Private Phantasm",
+      "name": "Enchant",
       "minimum_current_slot": 2,
-      "source": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151",
-      "conversion": "Minimum slot 2. Later SRD 5.2.1 creature-only donor: 2d8 damage is an explicit conversion, not reconstructed 2021 mechanics."
+      "source": "draft-spells/lvl-2-arcane-spells.yaml",
+      "conversion": "Preserves a private altered perception that can unravel when a contradiction is noticed. A Wisdom save resists the false but plausible statement; no invented multisensory image, physical effect, damage, or fleece component. The printed ending, repeat saves, and one-hour duration apply."
     },
     {
       "source_spell": "bestow curse",
@@ -145,7 +145,7 @@
       "name": "Lesser curse",
       "minimum_current_slot": 2,
       "source": "draft-spells/lvl-2-oath-spells.yaml",
-      "conversion": "Minimum slot 2 at the current level, replacing source preparation tier 3. Current week-long curse replaces touch/concentration; ability penalties are not ability damage."
+      "conversion": "Keep the current selectable Wisdom-save curse, 20-foot range, and week-long or critical-failure permanent duration. Use the Oath spell; the Occult cantrip bearing the same title is a different entry."
     },
     {
       "source_spell": "counterspell",
@@ -153,15 +153,15 @@
       "name": "Dispel magic",
       "minimum_current_slot": 3,
       "source": "draft-spells/lvl-3-arcane-spells.yaml",
-      "conversion": "Minimum slot 3. Existing action-dispel replacement. Arcana +6 is printed; rounding and missing-level assignment are declared completions. An ordinary object uses object level 0; missing intrinsic magic-item levels are assigned by the GM."
+      "conversion": "Keep level 3 and the Arcana +6 approach to ending or suppressing ongoing magic on a creature or object. Use the compiled DC procedure and action timing; there is no interrupt reaction. Raw text leaves assigning missing levels to the GM without a monster-specific formula."
     },
     {
       "source_spell": "lightning bolt",
       "source_level": 3,
-      "name": "Lightning Line",
+      "name": "Energy beam",
       "minimum_current_slot": 3,
-      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=159",
-      "conversion": "Minimum slot 3. Current item line geometry and ignition, completed by SRD 5.1 baseline dice and components; no item attunement or rest-use limit."
+      "source": "draft-spells/lvl-3-arcane-spells.yaml",
+      "conversion": "Best current match for an immediate multi-target lightning line: a 60-foot reflective ray. The spell uses both fire and lightning, and a successful Dexterity save negates fire rather than halving the total. No unattended-object ignition. Printed upcasting adds 1d6 fire and 1d6 lightning per slot level above 3."
     },
     {
       "source_spell": "blight",
@@ -169,7 +169,7 @@
       "name": "Wither",
       "minimum_current_slot": 2,
       "source": "draft-spells/lvl-2-arcane-spells.yaml",
-      "conversion": "Minimum slot 2 at the current level, replacing source preparation tier 4. No special plant clauses or automatic upgrades. Current higher-level phrase all damage is ambiguous, so no upcast option is selected."
+      "conversion": "Keep the direct Constitution-save necrotic attack and Fatigue rider. Use current level 2 and printed critical failure and higher-slot rules; no special plant clauses."
     },
     {
       "source_spell": "phantasmal killer",
@@ -177,7 +177,7 @@
       "name": "Enchant: Fear",
       "minimum_current_slot": 5,
       "source": "draft-spells/lvl-5-arcane-spells.yaml",
-      "conversion": "Minimum slot 5 at the current level, replacing source preparation tier 4. Current fear replaces damaging nightmares; no sixth-level area upgrade selected."
+      "conversion": "Keep the current Intelligence-save fear enchantment. On failure it imposes Afraid, or Terrified on a critical failure, without nightmare damage. Use its printed duration and intervention; any higher-slot option comes from the current spell, not printed caster level."
     },
     {
       "source_spell": "contagion",
@@ -185,7 +185,7 @@
       "name": "Bestow affliction",
       "minimum_current_slot": 3,
       "source": "draft-spells/lvl-3-occult-spells.yaml",
-      "conversion": "Minimum slot 3 at the current level, replacing source preparation tier 5. Touch overrides contradictory header. All ordinary victims share the one-minute concentration limit, including ordinary undead. Contact spread only occurs during that casting; corpse/specially raised-undead persistence does not create later infections. Permanent-undead save and removal procedures are declared completions."
+      "conversion": "Keep current touch delivery, Constitution save, concentration, contact transmission, and the corpse and raised undead provisions. The effect says touch while the range header says 80/240 feet. The catalog supplies no one-minute cap or bespoke epidemiology, so use the spell effect and ordinary concentration rules."
     },
     {
       "source_spell": "destructive wave",
@@ -193,16 +193,17 @@
       "name": "Earthshatter",
       "minimum_current_slot": 5,
       "source": "draft-spells/lvl-5-oath-spells.yaml",
-      "conversion": "Minimum slot 5. Current terrain-breaking procedure replaces selective sonic/necrotic wave. Full-round cost, durable ground, force collision and sixth-level radius are explicit completions."
+      "conversion": "Preserves the area knockdown and heavy damage with a ground strike. Current full-round casting, 50-foot cone, difficult terrain, force damage and collateral targeting apply, with the printed higher-slot area when explicitly upcast."
     },
     {
       "source_spell": "eyebite",
       "source_level": 6,
-      "name": "Withering Gaze",
+      "name": "Mind override",
       "minimum_current_slot": 6,
-      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=141",
-      "conversion": "Minimum slot 6. Creature-only SRD 5.1 donor. Current Afraid replaces frightened, sleep is self-contained because there is no Unconscious entry, and the donor attack/check penalty is retained explicitly. Continuing actions spend no new slots. The Cursecaster chooses; sleep ends concentration and Retching affects every ability check."
+      "source": "draft-spells/lvl-6-arcane-spells.yaml",
+      "conversion": "Closest six-tier match for choosing between different effects after a failed Wisdom save. It begins with a full-round mental duel at 60 feet and offers psychic damage/permanent illusion, behavioral control, or mental-realm consequences. The current repeated saves concern the one target; no repeat targeting loop, sleep, or source panic/retch riders."
     }
   ],
-  "spell_attribution": "docs/mistfolk-spell-attribution.md"
+  "spell_attribution": "docs/mistfolk-spell-attribution.md",
+  "current_revision": "User-requested existing-compendium-only spell loadout; invented candidates moved to Pending review for V."
 }

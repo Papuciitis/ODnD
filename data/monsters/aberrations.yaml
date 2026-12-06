@@ -996,3 +996,60 @@ entries:
   block_rules: |-
     Rested Block 1 = max(0, DEX +1); check +1 uses Dexterity only. Natural armor and weapons supply no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the check. Automatic and save-only damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
   summon_label: Spawnchange replacement
+- name: Chitinous Mind Stalker
+  group: Psychic stalkers
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Mogg
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Small aberration, chaotic evil
+  size: Small
+  type: aberration
+  alignment: chaotic evil
+  cr: '3'
+  xp: '700'
+  ac: '15'
+  hp: '45'
+  speed: 10 ft., fly 40 ft. (hover)
+  block: 2 / +2 check
+  abilities:
+    str: '8'
+    dex: '14'
+    con: '18'
+    int: '18'
+    wis: '10'
+    cha: '6'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 12
+  languages: Deep Speech, Telepathy 60 ft.
+  source_naming:
+    original_name: Mogg
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A hovering chitinous hunter that weakens prey through telepathic pressure.
+  traits:
+  - name: Telepathic Link
+    description: |-
+      Can communicate telepathically with any creature it can see within 60 ft. That creature understands it even without a shared language. This is communication, not mind reading or detection.
+  - name: Aberrant Resilience
+    description: |-
+      Has advantage on saves against Charmed and all current fear stages, alongside its listed immunity to those effects. Keep both benefits; immunity normally makes the redundant saves unnecessary.
+  - name: Power Nature
+    description: Psychic Drain and Telepathic Disruption are magical creature effects, not cast spells. Claws are nonmagical.
+  actions:
+  - name: Multiattack
+    description: Makes two Claws attacks.
+  - name: Claws
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 9 (3d4 + 2) slashing damage.'
+  - name: Psychic Drain
+    description: |-
+      Action; one visible creature within 30 ft. makes a DC 14 Wisdom save, taking 22 (4d10) psychic damage on failure or half on success. After resolving the target’s defenses, the stalker regains half the damage actually dealt, rounded down, up to its maximum 45 HP. If no damage is dealt it heals nothing. No creature-type exclusion, extra maximum-HP reduction, attack or Block.
+  - name: Telepathic Disruption
+    description: |-
+      Action; one visible creature within 60 ft. makes a DC 14 Intelligence save. Failure gives disadvantage on attack rolls and all ability checks, including skill, raw ability and Block checks, until the end of that target’s next turn; success avoids it. It does not penalize saves or stop concentration or reactions. No damage, attack or Block.
+  skills: Stealth +4, Perception +2
+  damage_resistances: psychic; bludgeoning from nonmagical attacks; piercing from nonmagical attacks; slashing from nonmagical
+    attacks
+  condition_immunities: Charmed, Shaken, Afraid, Terrified
+  block_rules: |-
+    Rested Block 2, check +2. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

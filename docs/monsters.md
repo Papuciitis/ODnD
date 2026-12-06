@@ -121,3 +121,5 @@ The twelfth reviewed source step adds six profiles across Fiends, Aberrations, M
 The [Mistfolk marsh-clan batch](creature-source-additions.md#mistfolk-marsh-clans) activates the Mistfolk family with Warrior, Cursecaster and Noble; its 17 spell mappings and source evidence remain with those profiles.
 
 The [arcane predator and mutation-horror batch](creature-source-additions.md#arcane-predators-and-mutation-horrors) adds Cyclopean Mage-Hunter, Mutation Vortex Beast and Prismatic Ooze to their canonical families, including a link to the existing Unstable Flesh Mutant replacement.
+
+The [twelve-creature wild-folk/fey batch](creature-source-additions.md#wild-folk-fey-and-forest-guardians) activates Bogfolk, Crocodilefolk and Grovefolk. [Cursecaster spells and pending drafts](cursecaster-spells-and-review.md) records its existing-compendium loadout and the ten ODnD proposals awaiting V.

@@ -44,3 +44,60 @@ entries:
   - name: Spear
     description: |-
       versatile 1d8; balanced. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
+- name: Squidfolk Trident Warden
+  group: Squidfolk wardens
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Cephalan
+  encounter_theme:
+  - Waters & shores
+  meta: Medium humanoid, chaotic good
+  size: Medium
+  type: humanoid
+  alignment: chaotic good
+  cr: '1'
+  xp: '200'
+  ac: '16'
+  hp: '45'
+  speed: swim 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '18'
+    dex: '16'
+    con: '14'
+    int: '14'
+    wis: '13'
+    cha: '10'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  senses: darkvision 120 ft., passive Perception 12
+  languages: Common, Aquan
+  source_naming:
+    original_name: Cephalan
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: An aquatic warden that fights with a trident, grasping tentacles and a screen of ink.
+  traits:
+  - name: Water Breathing
+    description: |-
+      Breathes only underwater. Outside water use the Unbreathable Air procedure. It has only the printed swim speed; no walking or climbing speed is added.
+  - name: Camouflage
+    description: Advantage on Dexterity (Stealth) checks through changes in skin color and texture.
+  - name: Tentacle Hold
+    description: |-
+      Grappled prevents move actions except its contested Strength option to move both creatures 5 ft., and gives disadvantage on Block checks. The hold ends if the grappler is Incapacitated or the captive leaves its reach. Its tentacles together can hold one Medium or smaller creature. While holding one they can attack only that target; its Trident remains usable. At the start of each captive turn it may make a DC 15 Strength check without an action to escape. It may also use an action for the same check. Release costs no action. Carrying the captive halves its swim speed once, and requires a legal space for both creatures.
+  - name: Unbreathable Air
+    description: |-
+      A creature that needs to breathe has grace equal to twice its Constitution score in rounds without breathable air, counting any uninterrupted time already spent without it. After that, at each end of its turn it makes a DC 10 Constitution save, increasing DC by 1 for every previous such check. Failure, including being unable to make the save, reduces it to 0 HP and begins dying; it cannot regain HP until it can breathe again. Breathing again resets the timer. Creatures needing no breath ignore this procedure.
+  actions:
+  - name: Multiattack
+    description: Makes one Trident attack and two Tentacle attacks. Both tentacles remain restricted to the same captive while
+      a hold lasts.
+  - name: Trident
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 7 (1d8 + 3) piercing damage.'
+  - name: Tentacle
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 7 (3d8 + 3) bludgeoning damage. A Medium or smaller creature becomes Grappled in its Tentacle Hold if it is not already holding a different creature. Another strike against its captive deals damage without creating a second hold.
+  - name: Ink Cloud (Recharge 5–6)
+    description: |-
+      Action; expel a 20-ft.-radius ink cloud centered on itself, lasting 1 minute or until a strong current disperses it. The cloud remains at its creation point. It heavily obscures the area: sight through the ink is blocked, though nonvisual senses work normally. A creature unable to see a target follows normal unseen-target rules; ink does not grant permanent Blinded or suppress nonvisual abilities. The warden gets no ability to see through its own ink. As a creature-specific completion, ink requires it to be submerged. It may then take Hide as its bonus action on that same turn, subject to normal hiding rules. Roll recharge at the start of its turns while unavailable; initially available. No attack, damage or Block.
+  skills: Perception +5, Stealth +9
+  block_rules: |-
+    Rested Block 3, check +3. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

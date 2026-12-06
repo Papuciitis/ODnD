@@ -650,3 +650,13 @@ Added three profiles in data/monsters/mistfolk.yaml: Mistfolk Warrior, Cursecast
 ## 6 December 2026 — Arcane predators and mutation horrors
 
 Added Cyclopean Mage-Hunter, Mutation Vortex Beast and Prismatic Ooze in Minotaurs, Aberrations and Oozes from visually verified Ionus pages 14, 35 and 41. Preserved all printed cores and anomalies, current Block/fear conversions, spell-only resistance, random legendary budget and source mutation/engulf outcomes. Added explicit marker, mutation recovery, canonical Spawnchange, adaptive damage, shared captivity and breathing procedures; original facts and completions are separated in evidence. Updated inventory, names, source snapshots, batch metadata and docs. No prior creature or player rule changed. Manual 516 → 519; source additions 119 → 122; queue 208 → 205.
+
+## 6 December 2026 — Wild folk, fey and forest guardians; spell proposals
+
+Added twelve full Forgotten Bestiary I profiles: Bog Giant, Bogfolk Ambusher, Alligatorfolk Drowner, Squidfolk Trident Warden, Faerie Wisp, Dragonfly Sprite, Shimmerdust Feybird, Fey-Blooded Grove Healer, Woodbound Axe Revenant, Barkskin Grove Guardian, Voice-Mimicking Catfolk and Chitinous Mind Stalker. Activated Bogfolk, Crocodilefolk and Grovefolk; retained source numeric cores and archived full source facts, transcript ranges, limits and explicit current-rule completions. Updated order-17 batch joins, inventory/naming status and authoring documentation. Manual 519 → 531; source additions 122 → 134; queue 205 → 193.
+
+At the user’s request, Mistfolk Cursecaster now references 17 existing compendium spells with their actual levels, costs, components and rules. Its printed core and original source preparations are preserved. Faerie Wisp and Dragonfly Sprite also use existing Faefire/Charm entries. No active player spell is changed.
+
+Added ten complete ODnD proposals to Pending review for V., retaining Ghostly Grasp, Thunder Pulse, Crippling Hex, Searing Retort, Heat Clamp, Private Phantasm, Lightning Line, Withering Gaze, Revealing Glow and Fey Glamour. Proposed type, tradition/class, level, effects and open questions are present; no author verdict or approval is fabricated. A narrow review compiler allowance admits user-requested source-spell drafts without prior author comments while retaining conversion validation and all other review gates. The 486 active spells remain unchanged.
+
+Review corrected the two new fey Charm descriptions so targets roll their own Charisma checks, and fixed draft source/mapping notes. Replacing the retired Crippling Hex also removes its automatically generated Cursecaster hex-dependency card: 240 prior reviews remain unchanged and ten drafts bring Pending review to 250.

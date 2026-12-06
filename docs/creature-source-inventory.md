@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 6 December 2026 after the arcane-horror additions. **122 profiles are added** across fourteen incremental batches, most recently **Arcane predators and mutation horrors**. The other **205 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 6 December 2026 after the wild-folk/fey additions. **134 profiles are added** across fifteen incremental batches, most recently **Wild folk, fey and forest guardians**. The other **193 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -10,9 +10,9 @@ Proposed names identify species, anatomy, role or equipment. Named characters, g
 
 Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk Lich**, Daiel → **Butterfly Fey Sovereign**, X → **Unseen Claw Horror**, and River Troll → **Bilefen Troll**. The complete [naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) covers all 329 records, including the two cross-references. Titles are checked for collisions against the 397 creatures that preceded these batches and against one another.
 
-A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts and Mistfolk are now active; Bogfolk and Grovefolk remain proposed families.
+A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts, Mistfolk, Bogfolk, Crocodilefolk and Grovefolk are active families.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 122 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 134 currently integrated profiles.
 
 ## Source coverage
 
@@ -20,7 +20,7 @@ A family is the proposed compendium section; subgroup identifies the kind or rol
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 70 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
-| [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
+| [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 32 |
 | [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
 | [S5](#s5-forgotten-bestiary-volume-iv) Forgotten Bestiary Volume IV | 43 | 0 | 0 | 1 | 9 |
 | [S6](#s6-missing-monsters) Missing Monsters | 16 | 0 | 0 | 0 | 0 |
@@ -35,24 +35,24 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 
 | Family | Creature or variant ideas | Added now | Location |
 | --- | ---: | ---: | --- |
-| [Aberrations](#aberrations) | 54 | 3 | [data/monsters/aberrations.yaml](../data/monsters/aberrations.yaml) |
+| [Aberrations](#aberrations) | 54 | 4 | [data/monsters/aberrations.yaml](../data/monsters/aberrations.yaml) |
 | [Apefolk](#apefolk) (proposed) | 2 | 0 | `data/monsters/apefolk.yaml` |
 | [Beasts](#beasts) | 17 | 13 | [data/monsters/beasts.yaml](../data/monsters/beasts.yaml) |
-| [Bogfolk](#bogfolk) (proposed) | 1 | 0 | `data/monsters/bogfolk.yaml` |
+| [Bogfolk](#bogfolk) | 1 | 1 | [data/monsters/bogfolk.yaml](../data/monsters/bogfolk.yaml) |
 | [Celestials](#celestials) (proposed) | 1 | 0 | `data/monsters/celestials.yaml` |
 | [Constructs](#constructs) | 14 | 9 | [data/monsters/constructs.yaml](../data/monsters/constructs.yaml) |
-| [Crocodilefolk](#crocodilefolk) (proposed) | 1 | 0 | `data/monsters/crocodilefolk.yaml` |
+| [Crocodilefolk](#crocodilefolk) | 1 | 1 | [data/monsters/crocodilefolk.yaml](../data/monsters/crocodilefolk.yaml) |
 | [Dragons](#dragons) | 6 | 1 | [data/monsters/dragons.yaml](../data/monsters/dragons.yaml) |
 | [Earth Elementals](#earth-elementals) | 2 | 0 | [data/monsters/earth-elementals.yaml](../data/monsters/earth-elementals.yaml) |
 | [Elementals](#elementals) | 5 | 0 | [data/monsters/elementals.yaml](../data/monsters/elementals.yaml) |
-| [Fey](#fey) | 11 | 0 | [data/monsters/fey.yaml](../data/monsters/fey.yaml) |
+| [Fey](#fey) | 11 | 4 | [data/monsters/fey.yaml](../data/monsters/fey.yaml) |
 | [Fiends](#fiends) | 34 | 2 | [data/monsters/fiends.yaml](../data/monsters/fiends.yaml) |
-| [Folk Of The Reef](#folk-of-the-reef) | 1 | 0 | [data/monsters/folk-of-the-reef.yaml](../data/monsters/folk-of-the-reef.yaml) |
+| [Folk Of The Reef](#folk-of-the-reef) | 1 | 1 | [data/monsters/folk-of-the-reef.yaml](../data/monsters/folk-of-the-reef.yaml) |
 | [Fungal Mawbeasts](#fungal-mawbeasts) | 3 | 3 | [data/monsters/fungal-mawbeasts.yaml](../data/monsters/fungal-mawbeasts.yaml) |
-| [Giants](#giants) | 2 | 0 | [data/monsters/giants.yaml](../data/monsters/giants.yaml) |
-| [Grovefolk](#grovefolk) (proposed) | 1 | 0 | `data/monsters/grovefolk.yaml` |
+| [Giants](#giants) | 2 | 1 | [data/monsters/giants.yaml](../data/monsters/giants.yaml) |
+| [Grovefolk](#grovefolk) | 1 | 1 | [data/monsters/grovefolk.yaml](../data/monsters/grovefolk.yaml) |
 | [Guards And Knights](#guards-and-knights) | 1 | 0 | [data/monsters/guards-and-knights.yaml](../data/monsters/guards-and-knights.yaml) |
-| [Humanoid Horrors](#humanoid-horrors) | 6 | 1 | [data/monsters/humanoid-horrors.yaml](../data/monsters/humanoid-horrors.yaml) |
+| [Humanoid Horrors](#humanoid-horrors) | 6 | 2 | [data/monsters/humanoid-horrors.yaml](../data/monsters/humanoid-horrors.yaml) |
 | [Lizardfolk](#lizardfolk) (proposed) | 1 | 0 | `data/monsters/lizardfolk.yaml` |
 | [Minotaurs](#minotaurs) | 1 | 1 | [data/monsters/minotaurs.yaml](../data/monsters/minotaurs.yaml) |
 | [Mistfolk](#mistfolk) | 3 | 3 | [data/monsters/mistfolk.yaml](../data/monsters/mistfolk.yaml) |
@@ -66,7 +66,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Sharks](#sharks) | 1 | 1 | [data/monsters/sharks.yaml](../data/monsters/sharks.yaml) |
 | [Spiders](#spiders) | 9 | 7 | [data/monsters/spiders.yaml](../data/monsters/spiders.yaml) |
 | [Trolls](#trolls) | 2 | 2 | [data/monsters/trolls.yaml](../data/monsters/trolls.yaml) |
-| [Undead](#undead) | 32 | 9 | [data/monsters/undead.yaml](../data/monsters/undead.yaml) |
+| [Undead](#undead) | 32 | 10 | [data/monsters/undead.yaml](../data/monsters/undead.yaml) |
 
 The existing River Troll remains in Giants. Bilefen Troll is now a distinct addition in the Trolls family. No new dwarf statblocks were found in these sources.
 
@@ -127,7 +127,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Miasma Stalker Colossus | Bigger Linda | Mutated predators | Horror & hauntings; Settlements & roads | [S8](#s8-horrors-of-drakkenheim) PDF 5 | Full statblock |
 | Faceless Thought Feeder | Phobrix | Psychic horrors | Horror & hauntings | [S4](#s4-forgotten-bestiary-volume-v) p. 32 | Full statblock |
 | Thought Render | Thought Render | Psychic horrors | Horror & hauntings | [S4](#s4-forgotten-bestiary-volume-v) p. 38 | Full statblock |
-| Chitinous Mind Stalker | Mogg | Psychic stalkers | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Chitinous Mind Stalker | Mogg | Psychic stalkers | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Umbral Fog | Umbral Fog | Shadow horrors | Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Unseen Claw Horror | X | Unseen horrors | Horror & hauntings | [S4](#s4-forgotten-bestiary-volume-v) p. 43 | Full statblock |
 
@@ -164,7 +164,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Bogfolk Ambusher | Bogglyn | Bogfolk | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Bogfolk Ambusher | Bogglyn | Bogfolk | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 
 ### Celestials
 
@@ -195,7 +195,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Alligatorfolk Drowner | Boqquan | Alligatorfolk | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Alligatorfolk Drowner | Boqquan | Alligatorfolk | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 
 ### Dragons
 
@@ -230,16 +230,16 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
 | Butterfly Fey | Lepidari | Butterfly fey | Wilderness; Magic & artifice | [S5](#s5-forgotten-bestiary-volume-iv) p. 34 | Full statblock |
-| Barkskin Grove Guardian | Kaeorn | Forest guardians | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Barkskin Grove Guardian | Kaeorn | Forest guardians | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Elder Coven Hag | Hag, Grandmother | Hags | Wilderness; Horror & hauntings; Magic & artifice | [S5](#s5-forgotten-bestiary-volume-iv) p. 32 | Full statblock |
 | Butterfly Fey Sovereign | Daiel, the Butterfly Queen | Fey rulers | Wilderness; Magic & artifice | [S4](#s4-forgotten-bestiary-volume-v) p. 11 | Full statblock |
 | Shadow-Riding Fey | Glimmershade | Shadow tricksters | Wilderness; Magic & artifice | [S4](#s4-forgotten-bestiary-volume-v) p. 21 | Full statblock |
 | Coastal Sentinel | Coastal Sentinel | Shore guardians | Waters & shores; Horror & hauntings | [S5](#s5-forgotten-bestiary-volume-iv) p. 11 | Full statblock |
 | Marsh Fey Caretaker | Mireborn | Wetland guardians | Wilderness; Waters & shores | [S5](#s5-forgotten-bestiary-volume-iv) p. 37 | Full statblock |
-| Shimmerdust Feybird | Glitterwing | Winged fey | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Shimmerdust Feybird | Glitterwing | Winged fey | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Horned Fey Guide | Devling | Winged tricksters | Wilderness; Magic & artifice | [S5](#s5-forgotten-bestiary-volume-iv) p. 20 | Full statblock |
-| Faerie Wisp | Faerie Wisp | Wisps | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Dragonfly Sprite | Flitter | Woodland fey | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Faerie Wisp | Faerie Wisp | Wisps | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
+| Dragonfly Sprite | Flitter | Woodland fey | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 
 ### Fiends
 
@@ -284,7 +284,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Squidfolk Trident Warden | Cephalan | Cephalans | Waters & shores; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Squidfolk Trident Warden | Cephalan | Cephalans | Waters & shores; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 
 ### Fungal Mawbeasts
 
@@ -298,14 +298,14 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Bog Giant | Bog Giant | Bog giants | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Bog Giant | Bog Giant | Bog giants | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Three-Eyed Giant | Triclops | Three-eyed giants | Wilderness; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 47 | Full statblock |
 
 ### Grovefolk
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Fey-Blooded Grove Healer | Inuti | Grovefolk | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Fey-Blooded Grove Healer | Inuti | Grovefolk | Wilderness; Magic & artifice | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 
 ### Guards And Knights
 
@@ -321,7 +321,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Hellfire Werewolf | Devilwolf | Infernal lycanthropes | Fiends & cults; Horror & hauntings | [S5](#s5-forgotten-bestiary-volume-iv) p. 19 | Full statblock |
 | Frost-Breath Werewolf | Werewolf, Frostfang | Lycanthropes | Wilderness; Horror & hauntings; Elemental forces | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Werefalcon | Werefalcon | Lycanthropes | Wilderness | [S4](#s4-forgotten-bestiary-volume-v) p. 40 | Full statblock |
-| Voice-Mimicking Catfolk | Laeo | Shadow humanoids | Wilderness; Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Voice-Mimicking Catfolk | Laeo | Shadow humanoids | Wilderness; Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Tentacled Guardian | Pisaca | Transformed captives | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 39 | **Added** — Full statblock |
 
 ### Lizardfolk
@@ -543,7 +543,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Blighted Wight | Haze Wight | Haze undead | Horror & hauntings; Settlements & roads | [S8](#s8-horrors-of-drakkenheim) PDF 18 | Full statblock |
 | Wailing Lantern Haunt | Warp Witch | Haze undead | Horror & hauntings; Magic & artifice | [S8](#s8-horrors-of-drakkenheim) PDF 32 | Full statblock |
 | Tidal Merfolk Lich | Abyssa | Liches | Waters & shores; Horror & hauntings; Magic & artifice | [S5](#s5-forgotten-bestiary-volume-iv) p. 5 | Full statblock |
-| Woodbound Axe Revenant | Jack | Revenants | Horror & hauntings; Wilderness; Settlements & roads | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
+| Woodbound Axe Revenant | Jack | Revenants | Horror & hauntings; Wilderness; Settlements & roads | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Barrow Wraith | Cairn Wraith | Restless death shrouds | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 9 | **Added** — Full statblock |
 | Ashbone Skeleton | Skeleton, Ashbone | Skeletons | Horror & hauntings; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 44 | Full statblock |
 | Dry Bones Skeleton | Skeleton, Dry Bones | Skeletons | Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |

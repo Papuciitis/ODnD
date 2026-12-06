@@ -1,8 +1,8 @@
 # Creature source additions
 
-Fourteen incremental source batches add **122 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, three Mistfolk, and three arcane predators/mutation horrors. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Fifteen incremental source batches add **134 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, three Mistfolk, three arcane predators/mutation horrors, and twelve wild folk/fey/forest guardians. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **519 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 205 ideas and their readiness.
+The current manual has **531 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 193 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 166 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 154 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -427,6 +427,8 @@ Verification for the twelfth batch passed 50 targeted Python tests, the four bat
 
 ## Mistfolk marsh clans
 
+**Historical import note:** The spell mapping below records the initial conversion. It is superseded by the user-requested [existing-compendium loadout and separate Pending drafts](cursecaster-spells-and-review.md). The eight custom creature powers described here are retired.
+
 The thirteenth incremental batch activates [Mistfolk](../data/monsters/mistfolk.yaml), with three profiles from Ionus pages 21–22. It appears first in Newest additions as batch order 15.
 
 | Creature | Source identity | CR | Source page |
@@ -500,3 +502,40 @@ The [batch manifest](../reference/monsters/source/arcane-horror-batch-2026-12-06
 Review clarified that Mage Terror’s end-turn retry is optional and any successful save against this hunter clears its existing fear before immunity begins. Interior acid, airlessness and the plain Strength escape apply only to engulfed creatures. An outside hold halves the ooze’s current movement once; every held or engulfed occupant travels at that actual speed. The replacement section is labeled Spawnchange replacement and its link displays Unstable Flesh Mutant. Prayer of restoration keeps separate saves against each mutation.
 
 Verification for the fourteenth batch passed **50 targeted Python tests**, **82 JavaScript checks** and the build. Exact comparisons preserve all **516 prior creatures**, compiled IDs/links, build source records and provenance entries, plus the separate conversion-rule helper. All 519 built source records equal their native definitions. One fresh review independently checked all three PDF pages; two Important and two Minor findings were resolved in one correction pass, followed by the final suite/build/preservation runs. The replacement identity regression was observed failing before the label correction and passing afterward.
+
+## Wild folk, fey and forest guardians
+
+The fifteenth incremental batch adds **twelve creatures**, as requested for larger batches, with addition order 17. Bogfolk, Crocodilefolk and Grovefolk become active families.
+
+| Creature | Source identity | Editable family |
+| --- | --- | --- |
+| Bog Giant | Bog Giant | [giants](../data/monsters/giants.yaml) |
+| Bogfolk Ambusher | Bogglyn | [bogfolk](../data/monsters/bogfolk.yaml) |
+| Alligatorfolk Drowner | Boqquan | [crocodilefolk](../data/monsters/crocodilefolk.yaml) |
+| Squidfolk Trident Warden | Cephalan | [folk-of-the-reef](../data/monsters/folk-of-the-reef.yaml) |
+| Faerie Wisp | Faerie Wisp | [fey](../data/monsters/fey.yaml) |
+| Dragonfly Sprite | Flitter | [fey](../data/monsters/fey.yaml) |
+| Shimmerdust Feybird | Glitterwing | [fey](../data/monsters/fey.yaml) |
+| Fey-Blooded Grove Healer | Inuti | [grovefolk](../data/monsters/grovefolk.yaml) |
+| Woodbound Axe Revenant | Jack | [undead](../data/monsters/undead.yaml) |
+| Barkskin Grove Guardian | Kaeorn | [fey](../data/monsters/fey.yaml) |
+| Voice-Mimicking Catfolk | Laeo | [humanoid-horrors](../data/monsters/humanoid-horrors.yaml) |
+| Chitinous Mind Stalker | Mogg | [aberrations](../data/monsters/aberrations.yaml) |
+
+All twelve full statblocks were checked against the complete public Forgotten Bestiary transcript preserved during the original source review. The live exact-URL preview currently exposes contents only. Physical pages were not retained, so the [source snapshot](../reference/monsters/source/wild-folk-fey-source-2026-12-06.json) records exact transcript ranges instead of invented pages. The [manifest](../reference/monsters/source/wild-folk-fey-batch-2026-12-06.json) separates printed facts from current completions. No art or source lore is copied into playable profiles.
+
+Printed cores, attack bonuses/dice, passives and proficiencies remain even when inconsistent: Bog Giant keeps WIS 9 with printed +5, 85 HP and 10d10 + 20; the squidfolk keeps CR 1/PB +3 and Tentacle 7 (3d8 + 3); catfolk keeps CR 5/PB +2 and Claw +7. The revenant source says Unique instead of a standard size; native Medium is a stated human-body completion. Its medium hide-armor Block donor gives pool 2/check +7, floor 1, fixed AC/speed and no extra damage reduction. Natural armor on the other eleven grants no training.
+
+Current grapple/escape/carrying and no-air procedures complete Death Roll and the squidfolk hold. Death Roll retains normal Bite plus its separately printed additional damage. Ink keeps same-turn bonus Hide, with no special sight through it. The catfolk Step restricts destination light only, while its audible mimicry remains distinct from ordinary telepathic speech. The mind stalker retains direct attack/all-ability-check penalties rather than a different condition.
+
+Feybird venom has a finite one-minute sleep and damage/adjacent-action waking; its initial strike precedes sleep. Healing Touch has two daily uses from the source Wisdom clause. Defensive reactions are completed at post-hit/pre-Block/damage timing with normal disadvantage cancellation. Guardian invisibility has two stated 24-hour recovery uses because its source omitted a reset. Revenant roots, tracker, Fortitude, regeneration and one-use legendary budget retain their separate source conditions; narrative resurrection is not an extra power. Details and alternative source ambiguities remain in evidence.
+
+### Existing-compendium spell correction
+
+Per the user’s correction, Mistfolk Cursecaster now uses **17 existing compendium spells** at their current levels, timings, costs, components and outcomes. Its source core, original preparations, DC/attack and 4/4/4/3/2/1 pool remain. The retired custom powers are no longer active creature spells. The new Faerie Wisp and Dragonfly Sprite also use existing Faefire/Charm entries, keeping source use limits and explicit creature targeting/component exceptions without importing old multi-target charm scaling. See the [current spell mapping](cursecaster-spells-and-review.md).
+
+### New spell drafts for V.
+
+Ten ODnD proposals are in **Pending review**, under their requested invented names. Each has a proposed magic class/tradition, level, spell type, complete casting/components/range/duration/effects, source references and review questions. They are outside the active spell catalog and character grants; no review, wording or approval is attributed to V. The [draft guide](cursecaster-spells-and-review.md) links the owning YAML.
+
+The manual now contains **531 creatures** and **134 source-added profiles**. The queue contains **193 ideas**: 154 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas. All 518 prior creatures other than the explicitly updated Cursecaster remain unchanged; all 519 prior source originals are preserved.

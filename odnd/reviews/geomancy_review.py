@@ -124,7 +124,8 @@ def apply_geomancy_review(snapshots, decisions, sections):
             if "builder" in record:
                 validate_review_builder(record["builder"])
             source_review = details.get("review")
-            if not ((isinstance(source_review, str) and source_review.strip())
+            user_source_draft = status == "draft" and details.get("review_kind") == "source-spell"
+            if not (user_source_draft or (isinstance(source_review, str) and source_review.strip())
                     or response is not None or verdict is not None or conversion_verdict is not None):
                 raise ValueError(f"decision for {name!r} has no author review")
             details.update(review_status=status, review_decision=record["decision"])

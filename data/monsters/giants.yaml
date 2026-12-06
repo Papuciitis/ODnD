@@ -466,3 +466,46 @@ entries:
     previous_names:
     - Merrow
     note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Bog Giant
+  group: Bog giants
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bog Giant
+  encounter_theme:
+  - Waters & shores
+  - Swamps & marshes
+  meta: Huge giant, chaotic evil
+  size: Huge
+  type: giant
+  alignment: chaotic evil
+  cr: '5'
+  xp: '1800'
+  ac: '13'
+  hp: '85'
+  speed: 40 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '21'
+    dex: '8'
+    con: '19'
+    int: '5'
+    wis: '9'
+    cha: '6'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  senses: passive Perception 12
+  languages: Common, Giant
+  source_naming:
+    original_name: Bog Giant
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A foul-smelling giant that stalks marshes with an immense club.
+  traits:
+  - name: Stench
+    description: |-
+      Every creature, including the giant and allies, that starts its turn within 10 ft. makes a DC 15 Constitution save. Failure gives disadvantage on attack rolls and skill checks while within 10 ft. of this giant. Leaving that distance ends its penalty; a later successful start-turn save also ends an existing penalty from this giant. Repeated failures do not stack, and success grants no immunity. This odor is nonmagical and does not apply Poisoned or penalize saves or raw ability/Block checks.
+  actions:
+  - name: Multiattack
+    description: Makes two Greatclub attacks.
+  - name: Greatclub
+    description: 'Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 18 (3d8 + 5) bludgeoning
+      damage.'
+  block_rules: |-
+    Rested Block 0, check -1. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

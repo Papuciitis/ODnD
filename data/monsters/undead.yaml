@@ -3269,3 +3269,88 @@ entries:
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: DEX +5, WIS +2
   skills: Perception +2
+- name: Woodbound Axe Revenant
+  group: Revenants
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Jack
+  encounter_theme:
+  - Forests
+  - Horror & hauntings
+  meta: Medium undead, chaotic evil
+  size: Medium
+  type: undead
+  alignment: chaotic evil
+  cr: '6'
+  xp: '2300'
+  ac: '15'
+  hp: '97'
+  speed: 30 ft.
+  block: 2 / +7 check
+  abilities:
+    str: '18'
+    dex: '12'
+    con: '16'
+    int: '10'
+    wis: '12'
+    cha: '10'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 14
+  languages: Common
+  source_naming:
+    original_name: Jack
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A forest-bound revenant whose spectral axe cuts through flesh and spirit.
+  traits:
+  - name: Magic Resistance
+    description: Advantage on saves against spells and other magical effects.
+  - name: Undead Fortitude
+    description: |-
+      If positive damage would reduce it from above 0 HP to 0 HP, it makes a Constitution save +6 against DC 5 + that event’s damage after defenses, without limiting the DC to HP actually lost. Success leaves it at 1 HP instead. It cannot use this against radiant damage or a critical hit; if unable to make the save it fails. This grants no resurrection after death.
+  - name: Vengeful Tracker
+    description: |-
+      Knows the direction and distance to any creature it has seen within the past 24 hours while that creature remains on the same plane. It gains no sight through walls or ability to target through cover from this knowledge.
+  - name: Regeneration
+    description: |-
+      At the start of its turn, if it has at least 1 HP and is not in sunlight, it regains 10 HP up to its maximum 97. Positive radiant or holy-water damage suppresses this at the start of its next turn only. It cannot regenerate from 0 HP or return from death through this trait.
+  - name: Power Nature
+    description: |-
+      Its axe, roots, glare and supernatural tracking are magical creature effects, not cast spells. The ghostly axe attack is magical. The source’s narrative return from death supplies no additional combat rejuvenation.
+  actions:
+  - name: Multiattack
+    description: Makes two Ghostly Axe attacks.
+  - name: Ghostly Axe
+    description: |-
+      Magical melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 17 (2d10 + 4) slashing plus 9 (2d8) necrotic damage.
+  - name: Root Snare (Recharge 5–6)
+    description: |-
+      Action; choose a visible ground point within 60 ft. Each creature in a 20-ft.-radius sphere centered there makes a DC 15 Strength save, becoming Snared on failure. Snared prevents movement. An affected creature can spend an action for a DC 15 Strength check to free itself or another creature held by these roots within 5 ft. Roots end when this revenant uses Root Snare again or dies; Incapacitation alone does not end them. Only initially present creatures save; no entry damage, new entry saves or difficult terrain is added. No concentration, attack or Block. Initially available; roll recharge at turn start while unavailable.
+  - name: Vengeful Glare
+    description: |-
+      Action; choose one visible creature within 30 ft. that can also see it. The target makes a DC 15 Wisdom save, becoming Paralyzed until the end of the revenant’s next turn on failure. Current Paralyzed is Incapacitated, cannot Block, speak or make saves, and automatically fails STR/DEX/INT/WIS saves. This fixed-duration effect ends automatically without an impossible repeat-save requirement. No damage, attack or Block.
+  reactions:
+  - name: Revenge Strike
+    description: |-
+      When a creature within 5 ft. hits it with an attack, including a Blocked hit, it may use its reaction before that attack’s damage to make one Ghostly Axe attack against the attacker. The original incoming hit still resolves.
+  legendary_action_rules: |-
+    It has one legendary use initially and regains it at the start of its turn. It can spend that use only at the end of another creature’s turn, choosing one of the following options; it cannot do so while Incapacitated. Each option costs one use and spends no reaction.
+  legendary_actions:
+  - name: Detect (1 action)
+    description: Makes a Wisdom (Perception) check +4 using its normal senses.
+  - name: Ghostly Axe Attack (1 action)
+    description: Makes one Ghostly Axe attack with its listed attack bonus, reach, Block DC and damage.
+  - name: Move (1 action)
+    description: Moves up to its current speed without provoking opportunity attacks, following normal terrain and movement
+      restrictions.
+  equipment:
+  - name: Hide armor
+    description: |-
+      Trained medium hide armor contributes 1 armor Block and an initiative floor of 1, with Strength allowed for its trained Block check. Fixed AC 15 and speed 30 ft. already describe this creature; no extra equipment damage reduction is included.
+  - name: Ghostly Axe
+    description: Uses the listed magical attack; no extra weapon maneuvers or shield Block are added.
+  saving_throws: STR +7, CON +6
+  skills: Perception +4, Stealth +4, Survival +4
+  damage_resistances: Cold; Necrotic; Bludgeoning, Piercing, and Slashing from Nonmagical Attacks
+  damage_immunities: Poison
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
+  block_rules: |-
+    Rested Block 2, check +7. Trained medium hide armor contributes 1 armor Block and PB 3 once, using STR 4 for check +7; at initiative raise remaining Block to 1 if lower and spend that minimum last. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
