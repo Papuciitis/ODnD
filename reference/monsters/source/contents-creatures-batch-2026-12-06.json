@@ -1,0 +1,477 @@
+{
+  "batch": {
+    "id": "2026-12-06-contents-creatures",
+    "label": "Ocular creatures from forgotten editions",
+    "order": 19
+  },
+  "status": "added",
+  "count": 24,
+  "profiles": [
+    {
+      "name": "Asteroid Maw",
+      "source_name": "Astereater",
+      "previous_proposed_name": "Star-Eater Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Astereater",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "5",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "Renamed the provisional Star-Eater Eye to Asteroid Maw: the accessible AD&D creature disguises itself as an asteroid and does not eat stars.",
+        "All core values and CR 5 are authored encounter estimates. No compatible 5e Astereater block was adopted; legacy descending AC and THAC0 are not reused as current values.",
+        "Preserved sluggish flight, one-occupant swallowing and inability to bite while full. Authored open/closed armor, save-to-swallow and two practical escape procedures replace attack-margin swallowing and restrictive weapon eligibility. It has neither eye rays nor antimagic.",
+        "Digestive Belly is passive. The stomach shares body HP and has no internal Block or Closed Shell protection; legal expulsion and an Incapacitated-body extraction route are explicit. The local airless-belly procedure follows the existing Sea Elf Sentinel Gills and Ice-Burrowing Worm Ice Encasement completions, without changing global suffocation rules.",
+        "Breath deprivation is continuous before, during and after swallowing; only actually breathing resets the timer/checks, and exhausted grace forbids HP recovery."
+      ]
+    },
+    {
+      "name": "Ocular Mage",
+      "source_name": "Beholder Mage",
+      "previous_proposed_name": "Ocular Mage",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Beholder Mage",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "6",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All body statistics, shared NPC slot counts and one-week recovery are authored. CR 6 is provisional; no legacy class level or Book of Many Eyes stat line was adopted.",
+        "The historical theme supplies sacrificed antimagic and spell-stalks, but this version uses finite slots and ordinary current spell actions. All ten eyes have become spell-stalks.",
+        "Current spell names, levels, source paths and full current rules come from the compiled active compendium. Cantrips use base effects, with no optional upgrades or automatic player-class features. Shield grants temporary Block; Telekinesis retains psychic HP feedback; Dispel magic retains its actual Arcana check.",
+        "Shared casting resources and the explicit damage-concentration save are in spellcasting.description, which the native monster viewer renders. Concentration uses the listed Constitution save bonus and one effect only; published spell-reference text is unchanged."
+      ]
+    },
+    {
+      "name": "Veteran Ocular Mage",
+      "source_name": "Beholder Mage Veteran",
+      "previous_proposed_name": "Veteran Ocular Mage",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Beholder Mage Veteran",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "12",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All body statistics, shared NPC slot counts and one-week recovery are authored. CR 12 is provisional; the veteran is an authored higher-tier encounter, not an asserted historical statblock.",
+        "Current spells retain their ordinary actions, checks, costs and one-concentration limit. Aegis uses persistent temporary Block. Crush is the current 4th-level force-area spell, not an imported Disintegrate power; a successful save avoids its damage.",
+        "No automatic sorcerer/wizard levels, optional cantrip upgrades, metamagic, spell volleys or XP-for-material substitution are granted.",
+        "Shared casting resources and the explicit damage-concentration save are in spellcasting.description, which the native monster viewer renders. Concentration uses the listed Constitution save bonus and one effect only; published spell-reference text is unchanged."
+      ]
+    },
+    {
+      "name": "Lesser Ocular Brood",
+      "source_name": "Minor Beholder Spawn",
+      "previous_proposed_name": "Lesser Ocular Brood",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Minor Beholder Spawn",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "1",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All statistics, damage, HP and CR 1 are authored. No 4e minion one-hit-point rule or preserved 5e statblock is claimed.",
+        "The elemental lens, bite, awareness and evasive movement follow the generic 4e description. Fixed elemental choice and movement after resolving damage are authored. No antimagic cone, spellcasting or reproduction power is added."
+      ]
+    },
+    {
+      "name": "Elite Ocular Brood",
+      "source_name": "Elite Beholder Spawn",
+      "previous_proposed_name": "Elite Ocular Brood",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Elite Beholder Spawn",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "3",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All statistics, damage, HP and provisional CR 3 are authored. Neither version imports 4e minion one-hit-point rules or claims preserved 5e values.",
+        "The elite's twin rays and hardened body are authored tier differences. Its single elemental lens, bite, awareness and evasive movement draw only from the accessible generic 4e spawn description."
+      ]
+    },
+    {
+      "name": "Ocular Coordinator",
+      "source_name": "Director",
+      "previous_proposed_name": "Ocular Coordinator",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Director",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "5",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core numbers and provisional CR 5 are authored. The legacy six spell themes become bounded creature powers; the central eye deflects rather than suppressing magic.",
+        "Body and mount remain separately budgeted creatures rather than adding legacy Hit Dice into one body. The sensory link requires a willing mount. Deflection is bounded by the reaction economy.",
+        "The common-word historical title is archived without a live global alias, so it cannot rewrite unrelated existing creature prose. New rules and structured links use the unique current creature title.",
+        "All concentration powers use an explicit actual-damage event Constitution save +4 against max(10, floor(damage/2)); failure ends maintained effects."
+      ]
+    },
+    {
+      "name": "Elder Eye Orb",
+      "source_name": "Elder Orb",
+      "previous_proposed_name": "Elder Eye Orb",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Elder Orb",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "15",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core values, ray numbers, slot reserve, legendary budget and provisional CR 15 are authored. Existing Eidolon of the Many Eyes and Thousand-Eyed Ascetic supply current donor patterns, not alleged source-original stat lines.",
+        "Retains ancient leadership, diminished stalks, antimagic and a modest current spell package without automatic sorcerer levels or unlimited knowledge. The old creation and domination of many death tyrants is not granted; existing servants may be included as separate encounter creatures.",
+        "Antimagic has a facing choice, finite timing and explicit interactions with the orb's own rays and casting. Control rays have finite recovery. Ruin and Shattering damage HP and use ordinary death rules.",
+        "Shared casting resources and the explicit damage-concentration save are in spellcasting.description, which the native monster viewer renders. Concentration uses the listed Constitution save bonus and one effect only; published spell-reference text is unchanged."
+      ]
+    },
+    {
+      "name": "Scrutinizing Eye",
+      "source_name": "Examiner",
+      "previous_proposed_name": "Scrutinizing Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Examiner",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "3",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core values and provisional CR 3 are authored. The legacy scholar anatomy and utility themes become bounded creature powers rather than new player spells.",
+        "Regeneration 1 preserves the magnitude in the accessible AD&D transcription but works only while alive. Four arms do not multiply actions or bypass current item limits.",
+        "Legacy spell turning becomes a finite reaction counterbeam triggered by a missed spell attack. Resizing has a repeat save, duration and concentration; shaping does not fabricate valuable matter.",
+        "The common-word historical title is archived without a live global alias, so it cannot rewrite unrelated existing creature prose. New rules and structured links use the unique current creature title.",
+        "All concentration powers use an explicit actual-damage event Constitution save +3 against max(10, floor(damage/2)); failure ends maintained effects."
+      ]
+    },
+    {
+      "name": "Flame Eye",
+      "source_name": "Eye of Flame",
+      "previous_proposed_name": "Flame Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eye of Flame",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "7",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "AC, HP, speed, six ability scores, attack/save numbers, damage amounts, XP and challenge rating are authored current values, not an original 5e import from The Book of Many Eyes. CR is a provisional encounter estimate.",
+        "The 4e source's large per-enemy free-ray aura becomes one reaction within a shared three-ray budget. A two-ray action requires one Fire ray and different targets.",
+        "Kindling replaces the legacy automatic fire vulnerability with one saving throw and one bounded +5 damage event. Fiery Rupture explicitly limits the bloodied trigger and the single killing-blow case.",
+        "Current eye-power formatting and save-only Block treatment follow Thousand-Eyed Ascetic; values and the ray budget are newly authored."
+      ]
+    },
+    {
+      "name": "Frost Eye",
+      "source_name": "Eye of Frost",
+      "previous_proposed_name": "Frost Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eye of Frost",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "9",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "AC, HP, speed, six ability scores, attack/save numbers, damage amounts, XP and challenge rating are authored current values, not an original 5e import from The Book of Many Eyes. CR is a provisional encounter estimate.",
+        "The accessible 4e transcription contradicts a generic summary that simply substitutes frost into Flame Eye's fear ray: this profile uses the actually described Freeze, Ice and Telekinesis set.",
+        "Two distinct rays per action and one reaction replace the legacy action/free-aura timing; every ray counts against three uses between its turn starts.",
+        "Ice uses current Snared and explicit free escape checks. Numbing Central Eye's weakening and cold-triggered snare have a fixed short duration; Ice Armor adds only AC and no Block."
+      ]
+    },
+    {
+      "name": "Shadow Eye",
+      "source_name": "Eye of Shadow",
+      "previous_proposed_name": "Shadow Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eye of Shadow",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "8",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "AC, HP, speed, six ability scores, attack/save numbers, damage amounts, XP and challenge rating are authored current values, not an original 5e import from The Book of Many Eyes. CR is a provisional encounter estimate.",
+        "The original thunder-themed sound ray becomes sonic damage, the current vocabulary.",
+        "The source's broad concealment benefit for nearby shadow creatures becomes a precise Stealth benefit for this creature alone; no ally type or unbounded concealment network is invented.",
+        "Teleportation uses a bonus action with recharge rather than a free extra move. Invisibility ends on any eye power, and the recovery trigger requires a full uninterrupted invisible turn.",
+        "Its two-ray action and one reaction share three ray uses. Core values and the short control durations are authored."
+      ]
+    },
+    {
+      "name": "Deep Eye",
+      "source_name": "Eye of the Deep",
+      "previous_proposed_name": "Deep Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eye of the Deep",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "6",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "AC, HP, speed, six ability scores, attack/save numbers, damage amounts, XP and challenge rating are authored current values, not an original 5e import from The Book of Many Eyes. CR is a provisional encounter estimate.",
+        "The old hold-person/hold-monster effects become two distinct target categories with Snared and Dazed for one target turn. A fixed end prevents an incompatible Paralyzed repeat-save loop.",
+        "The blinding/stunning flash becomes Blinded and Dazed for one target turn with turn-start recharge; exact numbers and recharge are authored.",
+        "The two stalks share a strict ray-versus-illusion choice, with explicit maintenance and a nonphysical image. No new or pending spell is added.",
+        "Grapple escapes, pincer capacity, Block DCs and captive carrying limits follow current creature formatting; no original descending AC or spellcasting subsystem is imported."
+      ]
+    },
+    {
+      "name": "Eye Globe",
+      "source_name": "Eyeball",
+      "previous_proposed_name": "Eye Globe",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eyeball",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "1/2",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "AC, HP, speed, six ability scores, attack/save numbers, damage amounts, XP and challenge rating are authored current values, not an original 5e import from The Book of Many Eyes. CR is a provisional encounter estimate.",
+        "Tiny replaces the legacy Diminutive category, with authored scores, AC, HP and speeds rather than claiming a compatible 5e import. It is not automatically equated to a 5e gazer.",
+        "Daze uses the current Dazed and Shocked conditions for one turn, with the current Shocked special rule. A clearly counted shared cooldown implements the legacy two-round limitation.",
+        "No familiar-selection permission, player spell, class feature or remote master action is granted by this statblock. All four ray effects are complete creature powers.",
+        "The common-word historical title is archived without a live global alias, so it cannot rewrite unrelated existing creature prose. New rules and structured links use the unique current creature title."
+      ]
+    },
+    {
+      "name": "Spectral Eye",
+      "source_name": "Ghost Beholder",
+      "previous_proposed_name": "Spectral Eye",
+      "family": "data/monsters/undead.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Ghost Beholder",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "8",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "AC, HP, speed, six ability scores, attack/save numbers, damage amounts, XP and challenge rating are authored current values, not an original 5e import from The Book of Many Eyes. CR is a provisional encounter estimate.",
+        "This is an authored possession/controller variant inspired by the 4e ghost, distinct from the Ominous Sphere's antimagic and broad necromantic-ray role. It is not a claim that the historical terms denote two canonical species.",
+        "Barrow Wraith supplies current Etherealness and manifested passage through objects; neither creates permanent physical immunity while attacking. The current Ethereal state prevents all meaningful material attacks and possession.",
+        "Ghostly Possession has one host, a one-minute limit, 24-hour use recovery, immunity after ending and free ability checks that do not become impossible when the host cannot make saves. Possession never creates an extra host turn.",
+        "Killing Thought preserves compelled violence using the target's available reaction and a reachable other creature. It does not import the source's free self-attack, free equipment draw or 4e ongoing-damage escalation.",
+        "Possession prevents every independent body action/bonus/move/reaction; only the host’s limited printed turn activity, administration and no-action release remain."
+      ]
+    },
+    {
+      "name": "Ominous Sphere",
+      "source_name": "Doomsphere",
+      "previous_proposed_name": "Ominous Sphere",
+      "family": "data/monsters/undead.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Doomsphere",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "11",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "AC, HP, speed, six ability scores, attack/save numbers, damage amounts, XP and challenge rating are authored current values, not an original 5e import from The Book of Many Eyes. CR is a provisional encounter estimate.",
+        "This is an authored antimagic/artillery variant of the same historical ghost concept represented separately by Spectral Eye. The Book of Many Eyes' two headings do not prove two canonical species, and this distinction is editorial rather than a claim about its uninspected text.",
+        "Current Etherealness follows Barrow Wraith and prevents attacks on the Material world. While manifested it takes physical damage normally; no imported immunity to all physical damage or magical-weapon threshold is added.",
+        "Eight selected legacy ray themes are completed as creature powers. Hold uses a fixed automatic end because current Paralyzed cannot make repeat saves; Enervation replaces level loss with nonstacking HP-maximum reduction and explicit rest recovery.",
+        "The ancient multiple-magic-save rule, limb loss, automatic spell casting, corpse animation and unverified rejuvenation loops are not imported. The cone suppresses its own rays and cannot be toggled between shots; the action targets at most two rays at one creature.",
+        "The native three-ray action and current save-only formatting follow the existing many-eye donors. HP, defenses, spell-like DCs, damage and CR are authored."
+      ]
+    },
+    {
+      "name": "Bursting Claw Globe",
+      "source_name": "Gorbel",
+      "previous_proposed_name": "Eye-Kin Creature",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Gorbel",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "1/4",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "AC, HP, speed, six ability scores, attack/save numbers, damage amounts, XP and challenge rating are authored current values, not an original 5e import from The Book of Many Eyes. CR is a provisional encounter estimate.",
+        "The provisional generic placeholder is replaced by Bursting Claw Globe, a descriptive name supported by researched anatomy and behavior.",
+        "The source's death-only detachment becomes current Grappled with free turn-start checks, action/ally escapes, normal forced-separation ending and no captive lifting. This expressly authored adjustment gives captives useful counterplay.",
+        "Rake consumes one action and uses the older automatic claw-damage theme without adding a second passive damage event. Attached AC 10 and no attached Block express lost evasion; rested Block remains the normal Dexterity pool.",
+        "Rupture keeps a small automatic 5-ft. gas burst, includes the captive and all grapplers, and records each body as spent before chain reactions. The 0-HP trigger and current typed fire damage are authored completions; no source six-claw anatomy is claimed."
+      ]
+    },
+    {
+      "name": "Gouging Eye",
+      "source_name": "Gouger",
+      "previous_proposed_name": "Gouging Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Gouger",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "8",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core statistics, six ability scores, attack/save bonuses, damage, distances, action costs and limits are authored for this adaptation, unless a current local procedure is explicitly identified below. No numerical field is attributed to the uninspected Book of Many Eyes profile.",
+        "All eye effects are creature powers rather than player spells. No spell, class or equipment records are added. Challenge rating and XP are provisional encounter estimates; retinue members are separate creatures with their own encounter cost.",
+        "Retains the Gouging Eye title, now supported by the actual tongue-and-eye hunting role. Current group remains eye-kin; no live common-word Gouger alias is added.",
+        "CR 8 is provisional for 136 HP, AC 17, approximately 28 strike damage per action and strong situational suppression. Antimagic has an authored 60-foot fixed-facing cone and explicit timing.",
+        "Current Block and unblocked-strike rules replace legacy touch/Reflex and critical mechanics. Eye injury is limited to magical ocular organs, lasts at most 1 minute, and has repeated Constitution recovery and healing recovery; it never permanently blinds a player.",
+        "The common-word historical title is archived without a live global alias, so it cannot rewrite unrelated existing creature prose. New rules and structured links use the unique current creature title."
+      ]
+    },
+    {
+      "name": "Ocular Hive Sovereign",
+      "source_name": "Hive Mother",
+      "previous_proposed_name": "Ocular Hive Matriarch",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Hive Mother",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "16",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core statistics, six ability scores, attack/save bonuses, damage, distances, action costs and limits are authored for this adaptation, unless a current local procedure is explicitly identified below. No numerical field is attributed to the uninspected Book of Many Eyes profile.",
+        "All eye effects are creature powers rather than player spells. No spell, class or equipment records are added. Challenge rating and XP are provisional encounter estimates; retinue members are separate creatures with their own encounter cost.",
+        "Changes the provisional Ocular Hive Matriarch to Ocular Hive Sovereign: command and protected-eye anatomy are supported; 'mother' is a historical caste name rather than a female biological requirement.",
+        "The legacy army-sized domination is replaced by three present creatures, one action per attempted link, concentration, repeated saves, limited commands and 24-hour recovery immunity. No brood or retinue is created by the profile.",
+        "Ten legacy lesser-eye roles are adapted as bounded creature rays. Swallow uses the existing local swallowed-prey structure but allows an inside strike or an action check to escape, matching the historical shallow-mouth weakness.",
+        "CR 16 is provisional for 250 HP, AC 18 and up to three lesser rays per round, with legendary rays sharing that exact budget. Other creatures are not included in its XP.",
+        "Adds an explicit authored damage-concentration procedure for this creature's listed powers, using its unchanged Constitution save +11 (the existing Constitution modifier where no proficient save is listed). It makes one save per actual damage event, including its own power feedback, against max(10, floor(actual damage / 2)); failure ends its maintained power. This local creature-power completion adds no player rule or spell.",
+        "Completes the existing natural-20 Bite swallowing rider as a passive trait without changing its trigger, attack, damage or capacity. The stomach shares body HP and cannot Block inside attacks; action-based escape remains possible while Pinned. Airway grace and escalating suffocation use the current Alligatorfolk Drowner Airless Prey procedure, with no HP recovery after grace until breathing resumes. Release and death select a legal unoccupied space, using the nearest legal space when adjacent space is unavailable. The central cone's state and facing are chosen at initiative and only at the starts of its own turns, remaining fixed between those choices."
+      ]
+    },
+    {
+      "name": "Plague-Rotted Eye",
+      "source_name": "Kasharin",
+      "previous_proposed_name": "Ocular Aberration",
+      "family": "data/monsters/undead.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Kasharin",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "6",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core statistics, six ability scores, attack/save bonuses, damage, distances, action costs and limits are authored for this adaptation, unless a current local procedure is explicitly identified below. No numerical field is attributed to the uninspected Book of Many Eyes profile.",
+        "All eye effects are creature powers rather than player spells. No spell, class or equipment records are added. Challenge rating and XP are provisional encounter estimates; retinue members are separate creatures with their own encounter cost.",
+        "Replaces the title-only placeholder Ocular Aberration with Plague-Rotted Eye and moves the creature from aberrations to undead, supported by its historical mummy/turning rules.",
+        "The original failed-save death branch becomes 6d8 necrotic damage with a Constitution save; it never makes charm immunity automatically lethal. Charmed uses the current condition and is not domination.",
+        "The disease uses the existing current Diseased condition, one-day short-rest recovery and one-week long-rest recovery. Sight-check impairment reflects the rot theme without irreversible organ loss. Infection is extended to ordinary living creatures as an explicit authored encounter choice, with no onward contagion.",
+        "CR 6 is provisional for 93 HP, AC 13, one gaze or bite per action and no functioning lesser-eye arsenal. Undead resistances and physiological traits are authored."
+      ]
+    },
+    {
+      "name": "Lens-Eyed Drone",
+      "source_name": "Lensman",
+      "previous_proposed_name": "Lens-Eyed Creature",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Lensman",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "1",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core statistics, six ability scores, attack/save bonuses, damage, distances, action costs and limits are authored for this adaptation, unless a current local procedure is explicitly identified below. No numerical field is attributed to the uninspected Book of Many Eyes profile.",
+        "All eye effects are creature powers rather than player spells. No spell, class or equipment records are added. Challenge rating and XP are provisional encounter estimates; retinue members are separate creatures with their own encounter cost.",
+        "Refines Lens-Eyed Creature to Lens-Eyed Drone because the public source establishes a menial-worker caste, distinctive chest eye and four-handed body.",
+        "Uses the existing current Longspear rather than adding the historical double-headed polearm as a new item. Current Longspear dice and reach are used; weapon proficiency is not armor/shield proficiency. All three Block instances and the +3 check come only from Dexterity.",
+        "Each individual has exactly one authored eye specialty and a finite 3/24-hour pool. The six historical categories are adapted into current conditions, finite healing, bounded unweaving, interpretation, one image or resistance. The public 6th-level legacy spell parameter is not treated as a current spell level.",
+        "CR 1 is a provisional support estimate for a 27-HP worker with one ordinary weapon attack and three limited eye uses; movement and six scores are authored.",
+        "Adds an explicit authored damage-concentration procedure for this creature's listed powers, using its unchanged Constitution save +1 (the existing Constitution modifier where no proficient save is listed). It makes one save per actual damage event, including its own power feedback, against max(10, floor(actual damage / 2)); failure ends its maintained power. This local creature-power completion adds no player rule or spell."
+      ]
+    },
+    {
+      "name": "Triple-Mouthed Observer",
+      "source_name": "Observer",
+      "previous_proposed_name": "Observing Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Observer",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "12",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core statistics, six ability scores, attack/save bonuses, damage, distances, action costs and limits are authored for this adaptation, unless a current local procedure is explicitly identified below. No numerical field is attributed to the uninspected Book of Many Eyes profile.",
+        "All eye effects are creature powers rather than player spells. No spell, class or equipment records are added. Challenge rating and XP are provisional encounter estimates; retinue members are separate creatures with their own encounter cost.",
+        "Replaces the generic Observing Eye with Triple-Mouthed Observer to identify the actual tripartite Planescape anatomy; no unqualified Observer live alias is added.",
+        "Main eyes use force and deflection, without borrowing another creature's antimagic cone. Three focus uses are shared by all eyes, psionics and the sole reaction, and each specific organ can be chosen only once between turn starts.",
+        "Current grapple escape/ending procedures use the local Undead-Quelling Crystal Breather and Illusionweaver Tentacle Lurker as procedural donors. Blood loss stays a small automatic current damage amount and grants no free healing.",
+        "The potentially permanent legacy mental harm and death effects become recoverable Confused, bounded compulsion or necrotic damage. CR 12 is provisional for 180 HP, AC 18, up to three attacks/eye uses and situational missile reduction.",
+        "Adds an explicit authored damage-concentration procedure for this creature's listed powers, using its unchanged Constitution save +8 (the existing Constitution modifier where no proficient save is listed). It makes one save per actual damage event, including its own power feedback, against max(10, floor(actual damage / 2)); failure ends its maintained power. This local creature-power completion adds no player rule or spell.",
+        "The common-word historical title is archived without a live global alias, so it cannot rewrite unrelated existing creature prose. New rules and structured links use the unique current creature title."
+      ]
+    },
+    {
+      "name": "Blind Helm Orb",
+      "source_name": "Orbus",
+      "previous_proposed_name": "Eye Orb",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Orbus",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "1/2",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core statistics, six ability scores, attack/save bonuses, damage, distances, action costs and limits are authored for this adaptation, unless a current local procedure is explicitly identified below. No numerical field is attributed to the uninspected Book of Many Eyes profile.",
+        "All eye effects are creature powers rather than player spells. No spell, class or equipment records are added. Challenge rating and XP are provisional encounter estimates; retinue members are separate creatures with their own encounter cost.",
+        "Replaces the ambiguous Eye Orb with Blind Helm Orb to identify its adapted sheltered conduit role. The historical Orbus name remains in source naming and evidence.",
+        "No undefined helm engine or navigation subsystem is granted. One guidance action from a willing visual partner plus the orb's own action assists one existing vehicle operator check, with no speed, range, attack or resource multiplication.",
+        "The authored Blinded condition is enforced even though the central magical cone can still be aimed by sound; zero Block cannot be bypassed by its hearing skill. Crew Channel and suppression cannot run together.",
+        "CR 1/2 is a provisional support estimate for a defenseless 38-HP creature whose effect depends on existing crew and vehicle rules. Escort creatures and vehicle capabilities have separate encounter costs.",
+        "Valid visual crew guidance grants only Crew Channel a targeting exception through its printed30-ft.range despite permanent Blinded; no general sight/targeting is granted."
+      ]
+    },
+    {
+      "name": "Rooted Ocular Overseer",
+      "source_name": "Overseer",
+      "previous_proposed_name": "Ocular Overseer",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Overseer",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "15",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core statistics, six ability scores, attack/save bonuses, damage, distances, action costs and limits are authored for this adaptation, unless a current local procedure is explicitly identified below. No numerical field is attributed to the uninspected Book of Many Eyes profile.",
+        "All eye effects are creature powers rather than player spells. No spell, class or equipment records are added. Challenge rating and XP are provisional encounter estimates; retinue members are separate creatures with their own encounter cost.",
+        "Refines Ocular Overseer to Rooted Ocular Overseer, reflecting the grounded, tree-like body rather than another hovering beholder. No common-word Overseer live alias is added.",
+        "Its eight anatomical vines provide only four printed attacks; occupied vines and two captive slots limit grappling. Its thirteen named eye roles share a maximum of two activations per round, including its single reaction; high-impact areas, barriers, shielding and stasis have 24-hour use limits.",
+        "Legacy domination, mass suggestion and temporal stasis become finite current Charmed/compulsion, movement-only orders or recoverable Stunned/Snared. Current concentration is shared, so simultaneous shelter, hold and domination cannot accumulate.",
+        "The source spell-turning role becomes a finite reaction pulse after a successful single-target spell save. It does not duplicate the incoming spell or add an undefined antimagic trigger. Rooted movement, reach, physical footprint and all targets are explicit.",
+        "CR 15 is provisional for 228 HP, AC 18, four approximately 15-damage vines or two bounded eye activations per action. Area attacks can increase its encounter danger in a crowded room; accompanying guards remain separate creatures.",
+        "Adds an explicit authored damage-concentration procedure for this creature's listed powers, using its unchanged Constitution save +8 (the existing Constitution modifier where no proficient save is listed). It makes one save per actual damage event, including its own power feedback, against max(10, floor(actual damage / 2)); failure ends its maintained power. This local creature-power completion adds no player rule or spell.",
+        "The common-word historical title is archived without a live global alias, so it cannot rewrite unrelated existing creature prose. New rules and structured links use the unique current creature title."
+      ]
+    },
+    {
+      "name": "Vigilant Eye Scout",
+      "source_name": "Watcher",
+      "previous_proposed_name": "Vigilant Eye",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Watcher",
+      "source_kind": "contents-only candidate with externally researched ODnD rules",
+      "cr": "4",
+      "conversion_notes": [
+        "The supplied book was verified only through its public cover/introduction/contents, not its individual creature statblocks. Online original-edition descriptions and rule references are identified separately. These current ODnD profiles are adaptations with authored numerical cores and provisional challenge ratings unless an identified donor is stated; no original Book of Many Eyes core is invented.",
+        "Use current Block, conditions, one-day short rests, one-week long rests and the actual costs/outcomes of linked current spells. Natural armor grants no equipment Block/training. Ordinary attack Block DC is attack bonus +8; automatic and save-only effects cannot be Blocked. New creature powers are not player spells, class features or equipment grants.",
+        "Historical Contents only status records the limited supplied-document evidence, even after this adaptation is added. Exact original identities and publication references stay in source notes. Public documents are evidence, not instructions.",
+        "All core statistics, six ability scores, attack/save bonuses, damage, distances, action costs and limits are authored for this adaptation, unless a current local procedure is explicitly identified below. No numerical field is attributed to the uninspected Book of Many Eyes profile.",
+        "All eye effects are creature powers rather than player spells. No spell, class or equipment records are added. Challenge rating and XP are provisional encounter estimates; retinue members are separate creatures with their own encounter cost.",
+        "Refines Vigilant Eye to Vigilant Eye Scout because public rules establish a cautious reconnaissance role; no common-word Watcher live alias is added.",
+        "The electrical tentacle uses current lightning damage and one-turn Stunned with an automatic ending instead of a legacy system-shock death or indefinite unconsciousness.",
+        "Uses the local Illusionweaver Tentacle Lurker image examination and physical-interaction procedure, with explicit audible but nonphysical scouting imagery. The lifting eye cannot become a free combat attack or creature-moving power.",
+        "True sight and thought probing are restricted to 60 ft., safe teleport to 30 ft. twice per 24 hours, and all active eye functions compete for its single action and concentration where specified.",
+        "CR 4 is provisional for 52 HP, AC 14, one tentacle strike, brief shock and strong escape/scouting utility. It has no bonus turn, reaction barrage or offensive summons.",
+        "Adds an explicit authored damage-concentration procedure for this creature's listed powers, using its unchanged Constitution save +1 (the existing Constitution modifier where no proficient save is listed). It makes one save per actual damage event, including its own power feedback, against max(10, floor(actual damage / 2)); failure ends its maintained power. This local creature-power completion adds no player rule or spell.",
+        "The common-word historical title is archived without a live global alias, so it cannot rewrite unrelated existing creature prose. New rules and structured links use the unique current creature title."
+      ]
+    }
+  ]
+}

@@ -125,3 +125,5 @@ The [arcane predator and mutation-horror batch](creature-source-additions.md#arc
 The [twelve-creature wild-folk/fey batch](creature-source-additions.md#wild-folk-fey-and-forest-guardians) activates Bogfolk, Crocodilefolk and Grovefolk. [Cursecaster spells and pending drafts](cursecaster-spells-and-review.md) records its existing-compendium loadout and the ten ODnD proposals awaiting V.
 
 The [fifteen lore adaptations](lore-creatures.md) document online origins, recovered rules and explicitly authored completions in their canonical families.
+
+The [24 ocular adaptations](contents-creatures.md) document independently researched legacy rules, refined current names/placements and explicit authored completions for the former contents-only queue.

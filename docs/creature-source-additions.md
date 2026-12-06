@@ -1,8 +1,8 @@
 # Creature source additions
 
-Sixteen incremental source batches add **149 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, three Mistfolk, three arcane predators/mutation horrors, twelve wild folk/fey/forest guardians, and fifteen creatures from legend and forgotten lore. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Seventeen incremental source batches add **173 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, three Mistfolk, three arcane predators/mutation horrors, twelve wild folk/fey/forest guardians, fifteen creatures from legend and forgotten lore, and 24 ocular creatures from forgotten editions. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **546 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 178 ideas and their readiness.
+The current manual has **570 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 154 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -545,3 +545,9 @@ The manual now contains **531 creatures** and **134 source-added profiles**. The
 All fifteen historical lore-only candidates have been adapted after online origin/rule research. The user expressly authorized authoring missing rules. These are new current profiles rather than claims of recovered six-score source blocks. See the [complete online-origin guide](lore-creatures.md) for all fifteen names, original settings, publications, accessible rules and source limits. They appear in Newest additions as order 18.
 
 The manual now contains **546 creatures** and **149 source-inspired additions**. The remaining **178 ideas** comprise 154 mechanically backed candidates and 24 contents-only candidates; no lore-only idea remains awaiting mechanics. The original fifteen Lore only labels remain historical evidence. All 531 prior creatures, all 531 prior archive records, all 486 active spells and all 250 pending reviews are preserved. No new player spell, equipment or class grant accompanies these creature powers.
+
+## Ocular creatures from forgotten editions
+
+Added all 24 contents-only candidates after online origin and rule research. The current profiles distinguish recovered legacy mechanics from authored cores/completions, with names and undead placements refined from actual descriptions. The [complete origin and adaptation guide](contents-creatures.md) lists all 24 profiles and their sources, original-book access limits, overlapping ghost terminology and unverified spawn tiers. They appear in Newest additions as order 19.
+
+The manual now contains **570 creatures** and **173 source-inspired additions**. The remaining **154 ideas** are mechanically backed (152 full blocks and two defined variants); no contents-only or lore-only idea remains awaiting adaptation. Historical source labels remain unchanged. All 546 prior creatures and archive records, all 486 active spells and all 245 pending reviews from the updated main are preserved. No new player spell, equipment, ancestry or class grant accompanies these profiles.

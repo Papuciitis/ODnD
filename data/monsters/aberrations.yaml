@@ -1133,3 +1133,2382 @@ entries:
     cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after
     a rest.'
   reference: https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Susuruss
+- name: Asteroid Maw
+  group: Eye tyrants and eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Large aberration, lawful evil
+  size: Large
+  type: aberration
+  alignment: lawful evil
+  cr: '5'
+  xp: '1800'
+  ac: '18'
+  hp: 114 (12d10 + 48)
+  speed: 0 ft., fly 15 ft. (hover)
+  abilities:
+    str: '18'
+    dex: '8'
+    con: '18'
+    int: '8'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 0 / -1 check
+  senses: darkvision 60 ft., passive Perception 11
+  languages: the language of asteroid maws
+  description: A craggy floating globe with one eye and a cavernous mouth waits among drifting stones for warm prey. Its shut
+    face resembles an asteroid; teeth and digestive acid replace the magical eyes of its distant kin.
+  traits:
+  - name: Stone Camouflage
+    description: While motionless with eye and mouth closed, the maw resembles a rough boulder or asteroid. A creature examining
+      it within 30 ft. can use an action for a DC 15 Intelligence (Investigation) check to recognize the living seams; contact
+      with its mouth or eye reveals it. It is Blinded while shut.
+  - name: Closed Shell
+    description: As a bonus action, close or open the eye and mouth. While shut, AC is 21 and it has resistance to nonmagical
+      bludgeoning, piercing and slashing damage, but it cannot Bite. Opening ends this protection. It begins a disguised ambush
+      shut.
+  - name: Digestive Belly
+    description: |-
+      A swallowed creature is Blinded and Snared, with total cover from effects outside the maw, and takes 2d6 acid damage at the start of each of the maw's turns, without Block. It can attack the stomach at AC 12 with unarmed attacks or a weapon it can wield in the cramped space. The stomach shares the maw's HP, cannot Block internal attacks, and gains no Closed Shell protection. Count damage actually dealt from inside during each turn; after 12 damage in one turn, the creature is immediately expelled. A swallowed creature can instead spend an action for a DC 15 Strength (Athletics) check to force its way out; success expels it. The maw may expel it as a bonus action. Expulsion places it Prone in a legal unoccupied space within 5 ft., or the nearest legal unoccupied space if none is available, and ends Blinded and Snared from swallowing.
+
+      The sealed stomach has no breathable airway. A creature that needs to breathe has grace equal to twice its Constitution score in rounds without breathable air, counting any prior uninterrupted deprivation before swallowing. After that grace, at the end of each of its own turns it makes a DC 10 Constitution save, increasing the DC by 1 for every previous such suffocation check. Failure, including being unable to make the save, reduces it to 0 HP and begins dying. Once that grace is exhausted, it cannot regain HP until it can actually breathe again. Swallowing, expulsion or extraction into an airless space does not reset grace or checks; they reset only when the creature can actually breathe. A creature that needs no breath ignores only this suffocation procedure.
+
+      If the maw becomes Incapacitated or dies, its mouth and gullet relax to provide a physical exit. The occupant can use 5 ft. of movement to crawl out despite the swallowing Snare. An adjacent creature can instead spend an action to pull the occupant out, including an unconscious occupant. Place it using the same legal-space rule as expulsion; leaving ends the swallowing conditions and the physical obstruction of its airway. Breath deprivation continues unless it can actually breathe in the space it reaches. The occupant remains inside until it leaves or is extracted.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +7 to hit, reach 5 ft., one creature; Block DC 15. Unblocked strike: 3d8 + 4 piercing damage.
+      A Medium or smaller target must also succeed on a DC 15 Dexterity save or be swallowed. Only one creature fits, and
+      the maw cannot Bite while it holds one.'
+  block_rules: 'Rested Block is max(0, Dexterity modifier): 0; check -1. After an attack hits, spend one Block as a free action
+    before damage and check against its Block DC. Success prevents blockable damage and attached strike effects. The Block
+    is spent on success or failure; critical hits impose disadvantage. A rest restores the pool. Natural armor grants no equipment
+    Block or training. Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic
+    damage cannot be Blocked.'
+  source_naming:
+    original_name: Astereater
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Astereater
+- name: Ocular Mage
+  group: Eye tyrants and eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large aberration, neutral evil
+  size: Large
+  type: aberration
+  alignment: neutral evil
+  cr: '6'
+  xp: '2300'
+  ac: '16'
+  hp: 114 (12d10 + 48)
+  speed: 0 ft., fly 20 ft. (hover)
+  abilities:
+    str: '12'
+    dex: '14'
+    con: '18'
+    int: '18'
+    wis: '16'
+    cha: '14'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 2 / +2 check
+  senses: darkvision 120 ft., passive Perception 16
+  languages: Deep Speech, Undercommon
+  skills: Arcana +7, Investigation +7, Perception +6
+  saving_throws: Int +7, Wis +6
+  description: A scarred eye tyrant whose ruined central eye is surrounded by spell-stalks. It has traded natural eye weapons
+    for studied spellcraft and uses its many lenses to aim ordinary spells.
+  traits:
+  - name: Sacrificed Eye
+    description: The central eye is nonfunctional and emits no antimagic cone. Its ten smaller eyes are spell-stalks; this
+      profile has no remaining ordinary eye-ray attacks.
+  - name: Spell-Stalk Gestures
+    description: Each free, mobile spell-stalk performs the somatic gestures of one free hand. The mage speaks verbal components
+      normally. Restraining all stalks prevents somatic components. Stalks are parts of the creature and grant no extra actions.
+  - name: Many-Eyed Awareness
+    description: Advantage on sight-based Wisdom (Perception) checks while at least one spell-stalk can see.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2d6 + 1 piercing damage.'
+  - name: Spellcasting
+    description: 'Cast one listed current spell, paying its listed action and one matching shared slot unless it is a cantrip.
+      Intelligence casting modifier +4, spell attack +7 (ordinary Block DC 15), spell save DC 15, Arcana check +7. Attack
+      spells require their printed attack; automatic or save-only effects cannot be Blocked. Shield grants its printed temporary
+      Block. Dispel magic uses its actual Arcana check: effect level +10, increased by 1 per half the unwilling target level
+      or by 2 per level for an item or object; process effects and temporary suppression exactly as printed. Telekinesis retains
+      its listed psychic feedback from actual HP: 1d4 per 10 ft. fallen past 40 ft. when arresting a fall; half of prevented
+      attack/projectile damage when shielding; or 1d4 at each turn start while lifting an object heavier than the caster.
+      These selected spells require no material, Fatigue or rest-die expenditure beyond their printed psychic feedback and
+      the shared slots. Full current rules appear in Spell references. Arcane darts uses its bonus-action launch and permits
+      the target to spend a reaction for the printed Dexterity save.'
+  block_rules: 'Rested Block is max(0, Dexterity modifier): 2; check +2. After an attack hits, spend one Block as a free action
+    before damage and check against its Block DC. Success prevents blockable damage and attached strike effects. The Block
+    is spent on success or failure; critical hits impose disadvantage. A rest restores the pool. Natural armor grants no equipment
+    Block or training. Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic
+    damage cannot be Blocked.'
+  source_naming:
+    original_name: Beholder Mage
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  spell_references:
+  - name: Minor telekinesis
+    group: Arcane cantrips
+    source: draft-spells/arcane-cantrips.yaml
+    level: '0'
+    current_rule:
+      id: arcane_minor_telekinesis
+      lvl: '0'
+      types:
+      - conjuration
+      - cantrip
+      casting: action
+      components: somatic
+      range: special
+      effect: |-
+        As an action, do one of the following effects:
+
+        * Force strike - Make a spell attack against a creature within 30 feet, dealing 2d4 + casting bonus force damage.
+        * Levitate - Cause an object or creature within 30 feet to be levitated into the air, allowing it to be moved up to 30 feet, or be held suspended in the air. You can sustain this effect so long as you concentrate on it and do not use other effects of this spell. The maximum weight you can move is determined as though your casting bonus was the total strength score used.
+        * Force shield - As a reaction to a ranged or melee attack, cause the attack to gain disadvantage. for ranged attacks, the trajectory of the attack must intersect an area within 10 feet of you.
+      upgrades: |-
+        At 2nd, 5th, 8th, and 11th level, increase the range of all effects by 10 feet.
+        Also at those levels, choose one upgrade:
+        * Increase the damage dice of force strike by 1 size category, and the spell attack gains the critical property, allowing it to crit on a natural 19. This upgrade can be taken twice.
+        * Increase the number of damage dice for force strike by 2.
+        * Increase the distance you can move an object with levitate by 20 feet, and gain a +3 bonus to the calculated strength score for it. Can be taken twice.
+        * Once per round, the reaction is not spent on force shield, if the reduced attack does not hit. This upgrade can be taken twice to increase this to twice per round.
+        * Learn Force choke - target large or smaller creature within 30 range must make a strength save. On a failure, it takes 1 damage to fatigue and is hobbled.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: minor pyromancy
+    group: Arcane cantrips
+    source: spells/arcane_cantrips.yaml
+    level: '0'
+    current_rule:
+      id: arcane_minor_pyromancy
+      lvl: '0'
+      types:
+      - arcane
+      - evocation
+      components:
+      - somatic
+      - verbal
+      range: 30 ft
+      duration: 1 minute
+      casting: action
+      effect: "As an action, produce one of the following effects:\n  * Singe - make a melee spell attack against a target,\
+        \ dealing 1d4 + casting bonus fire damage\n  \n  * Fire bolt - Make a 30/60 foot spell attack against a target, dealing\
+        \ 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.\n  \n  * Spark - Cause\
+        \ an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.\n  \n\
+        \  * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern,\
+        \ or a campfire to extinguish.\n\nIf you have access to a source of fire within 5 ft, such as a torch, lantern, or\
+        \ campfire, then any creature that is critically hit by singe or fire bolt is also set on fire."
+      upgrades: |-
+        At 4th, 7th, and 10th level, increase the number of damage dice of any spell effect by 1.
+        Also at those levels, choose one upgrade from the list below:
+        * Increase the number of times you can cast spark with or without a source of fire by 1. Can be taken multiple times.
+        * If your source of fire is an item you wield, which can be used to make a melee attack, then singe may be cast as a bonus action on any creature you strike with it.
+        * Extinguish removes all instances of burning from 1 creature.
+        * Increase fire bolt range by 30/60 feet.
+        * If your source of fire is a campfire or brazier, or similar powerful source, you may choose to cast a new effect, Fireflies: Cause 2d4 arcane sparks to rise from the source of fire and land in a 20 ft cone. The cone originates from the source of fire, and it always points from the caster toward the source of fire. You may choose where each spark lands, but no more than 1 spark may land in the same tile. Any creature in a tile where a spark lands must make a dexterity save, taking 1d6 + casting mod (min 1) damage, and only half damage on a success.
+        * Increase all fire damage you deal by 1.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Arcane darts
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_darts
+      lvl: '1'
+      types:
+      - arcane 1
+      - conjuration
+      - evocation
+      casting: 1 action
+      components: verbal, somatic
+      duration: 4 rounds
+      range: 40 ft.
+      effect: |-
+        As an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.
+
+        If a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success.
+      higher_levels: Per spell slot level above 1st, increase number of bolts by 1 and increase the duration of the spell
+        by 1 round.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Shield
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_shield
+      lvl: '1'
+      types:
+      - arcane 1
+      - abjuration
+      casting: action or reaction
+      components: verbal, somatic
+      range: self
+      effect: As an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction to an incoming
+        attack, reducing the amount of temporary block to 1 and the duration to 1 turn.
+      higher_levels: If cast using a 3rd level spell slot, increase the amount of block gained in either case by 1.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Blur
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_blur
+      lvl: '1'
+      types:
+      - arcane 1
+      - illusion
+      casting: 1 action
+      components: somatic, concentration
+      duration: 1d4 rounds
+      range: 30 feet
+      effect: As an action, shroud yourself or an ally within 30 feet and blur their image for 1d4 rounds. So long as the
+        target has moved, cast a spell, or attacked since the beginning of their last turn, all attacks against them have
+        disadvantage.
+      higher_levels: For every spell slot level above 1st, increase the duration by 1d4 rounds.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Telekinesis
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_telekinesis
+      lvl: '1'
+      types:
+      - arcane 1
+      - abjuration
+      - evocation
+      casting: 1 action
+      components: somatic, concentration
+      duration: special
+      range: 60 feet
+      effect: |-
+        As an action, cause one of the following effects:
+
+        * Stop a falling characters descent, taking 1d4 psychic damage per every 10 feet fallen past 40.
+        * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.
+        * Propel a small or smaller object, such as a stone or tool at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).
+        * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.
+        * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Dispel magic
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    current_rule:
+      id: arcane_dispel_magic
+      lvl: '3'
+      types:
+      - Abjuration
+      - Arcane 3
+      casting: action
+      components: somatic, verbal
+      duration: special
+      range: 20 feet
+      effect: |-
+        As an action, cause a creature or object to be dispelled. Make an arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the targets level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.
+
+        On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
+
+        Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Fireball
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    current_rule:
+      id: arcane_fireball
+      lvl: '3'
+      types:
+      - Evocation
+      - Arcane 3
+      casting: action
+      components: somatic
+      duration: instant
+      range: 20 foot radius sphere within 80 ft
+      effect: As an action, cause all creatures and objects in a 20 foot radius sphere within 80 feet to make a dexterity
+        or constitution save, respectively. On a failure, they take 6d8 fire damage. On a success they take half. Any potentially
+        affected area must have line of sight (with permittance for slight corners) to the center of the sphere in order to
+        be affected.
+      higher_levels: For every level above 3rd, increase damage dealt by 1d8.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  casting_ability: Intelligence
+  spell_attack: '+7'
+  spell_save_dc: '15'
+  spellcasting:
+    ability: Intelligence
+    save_dc: '15'
+    attack_bonus: '+7'
+    cantrips:
+    - Minor telekinesis
+    - minor pyromancy
+    slots:
+      '1': '4'
+      '3': '2'
+    spells:
+      '1':
+      - Arcane darts
+      - Shield
+      - Blur
+      - Telekinesis
+      '3':
+      - Dispel magic
+      - Fireball
+    description: All eyes share these finite NPC slots. Cast each spell at its listed current level and spend one slot of
+      that level; cantrips spend no slot. All slots recover after a long rest of one week. Cast using the current spell action,
+      components and checks; spell-stalks grant no extra actions. Maintain only one concentration effect at a time; it ends
+      on Incapacitation, death, voluntary dismissal, a failed required concentration check, or beginning another concentration
+      effect. No optional upgrades, higher-level casting benefits or player-class progression are included. After taking damage
+      while concentrating, make one Constitution save per damage event at +4 (Constitution +4), against DC max(10, floor(actual
+      damage taken / 2)); use damage after Block, resistance and immunity. Failure ends concentration. Damage taken from Telekinesis
+      feedback also triggers this save. Concentration is limited to one effect; no stalk grants an additional concentration.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Beholder Mage
+- name: Veteran Ocular Mage
+  group: Eye tyrants and eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large aberration, neutral evil
+  size: Large
+  type: aberration
+  alignment: neutral evil
+  cr: '12'
+  xp: '8400'
+  ac: '17'
+  hp: 195 (26d10 + 52)
+  speed: 0 ft., fly 20 ft. (hover)
+  abilities:
+    str: '12'
+    dex: '14'
+    con: '14'
+    int: '20'
+    wis: '16'
+    cha: '16'
+  proficiency_bonus: '+4'
+  ability_score_status: authored
+  block: 2 / +2 check
+  senses: darkvision 120 ft., passive Perception 17
+  languages: Deep Speech, Undercommon
+  skills: Arcana +9, Investigation +9, Perception +7
+  saving_throws: Int +9, Wis +7
+  description: An experienced ocular arcanist with a sealed central eye and rune-marked stalks, skilled in defensive wards,
+    destructive force and unraveling enemy enchantments.
+  traits:
+  - name: Sacrificed Eye
+    description: The central eye is nonfunctional and emits no antimagic cone. Its ten smaller eyes are spell-stalks; this
+      profile has no remaining ordinary eye-ray attacks.
+  - name: Spell-Stalk Gestures
+    description: Each free, mobile spell-stalk performs the somatic gestures of one free hand. The mage speaks verbal components
+      normally. Restraining all stalks prevents somatic components. Stalks are parts of the creature and grant no extra actions.
+  - name: Many-Eyed Awareness
+    description: Advantage on sight-based Wisdom (Perception) checks while at least one spell-stalk can see.
+  - name: Magic Resistance
+    description: Advantage on saving throws against spells and other magical effects.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 1 piercing damage.'
+  - name: Spellcasting
+    description: 'Cast one listed current spell, paying its listed action and one matching shared slot unless it is a cantrip.
+      Intelligence casting modifier +5, spell attack +9 (ordinary Block DC 17), spell save DC 17, Arcana check +9. Attack
+      spells require their printed attack; automatic or save-only effects cannot be Blocked. Shield grants its printed temporary
+      Block. Dispel magic uses its actual Arcana check: effect level +10, increased by 1 per half the unwilling target level
+      or by 2 per level for an item or object; process effects and temporary suppression exactly as printed. Telekinesis retains
+      its listed psychic feedback from actual HP: 1d4 per 10 ft. fallen past 40 ft. when arresting a fall; half of prevented
+      attack/projectile damage when shielding; or 1d4 at each turn start while lifting an object heavier than the caster.
+      These selected spells require no material, Fatigue or rest-die expenditure beyond their printed psychic feedback and
+      the shared slots. Full current rules appear in Spell references. Arcane darts uses its bonus-action launch and permits
+      the target to spend a reaction for the printed Dexterity save. Crush deals its printed damage only on a failed Dexterity
+      save; success avoids it. Aegis uses its printed persistent temporary Block and concentration.'
+  block_rules: 'Rested Block is max(0, Dexterity modifier): 2; check +2. After an attack hits, spend one Block as a free action
+    before damage and check against its Block DC. Success prevents blockable damage and attached strike effects. The Block
+    is spent on success or failure; critical hits impose disadvantage. A rest restores the pool. Natural armor grants no equipment
+    Block or training. Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic
+    damage cannot be Blocked.'
+  source_naming:
+    original_name: Beholder Mage Veteran
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  spell_references:
+  - name: Minor telekinesis
+    group: Arcane cantrips
+    source: draft-spells/arcane-cantrips.yaml
+    level: '0'
+    current_rule:
+      id: arcane_minor_telekinesis
+      lvl: '0'
+      types:
+      - conjuration
+      - cantrip
+      casting: action
+      components: somatic
+      range: special
+      effect: |-
+        As an action, do one of the following effects:
+
+        * Force strike - Make a spell attack against a creature within 30 feet, dealing 2d4 + casting bonus force damage.
+        * Levitate - Cause an object or creature within 30 feet to be levitated into the air, allowing it to be moved up to 30 feet, or be held suspended in the air. You can sustain this effect so long as you concentrate on it and do not use other effects of this spell. The maximum weight you can move is determined as though your casting bonus was the total strength score used.
+        * Force shield - As a reaction to a ranged or melee attack, cause the attack to gain disadvantage. for ranged attacks, the trajectory of the attack must intersect an area within 10 feet of you.
+      upgrades: |-
+        At 2nd, 5th, 8th, and 11th level, increase the range of all effects by 10 feet.
+        Also at those levels, choose one upgrade:
+        * Increase the damage dice of force strike by 1 size category, and the spell attack gains the critical property, allowing it to crit on a natural 19. This upgrade can be taken twice.
+        * Increase the number of damage dice for force strike by 2.
+        * Increase the distance you can move an object with levitate by 20 feet, and gain a +3 bonus to the calculated strength score for it. Can be taken twice.
+        * Once per round, the reaction is not spent on force shield, if the reduced attack does not hit. This upgrade can be taken twice to increase this to twice per round.
+        * Learn Force choke - target large or smaller creature within 30 range must make a strength save. On a failure, it takes 1 damage to fatigue and is hobbled.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: minor pyromancy
+    group: Arcane cantrips
+    source: spells/arcane_cantrips.yaml
+    level: '0'
+    current_rule:
+      id: arcane_minor_pyromancy
+      lvl: '0'
+      types:
+      - arcane
+      - evocation
+      components:
+      - somatic
+      - verbal
+      range: 30 ft
+      duration: 1 minute
+      casting: action
+      effect: "As an action, produce one of the following effects:\n  * Singe - make a melee spell attack against a target,\
+        \ dealing 1d4 + casting bonus fire damage\n  \n  * Fire bolt - Make a 30/60 foot spell attack against a target, dealing\
+        \ 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.\n  \n  * Spark - Cause\
+        \ an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.\n  \n\
+        \  * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern,\
+        \ or a campfire to extinguish.\n\nIf you have access to a source of fire within 5 ft, such as a torch, lantern, or\
+        \ campfire, then any creature that is critically hit by singe or fire bolt is also set on fire."
+      upgrades: |-
+        At 4th, 7th, and 10th level, increase the number of damage dice of any spell effect by 1.
+        Also at those levels, choose one upgrade from the list below:
+        * Increase the number of times you can cast spark with or without a source of fire by 1. Can be taken multiple times.
+        * If your source of fire is an item you wield, which can be used to make a melee attack, then singe may be cast as a bonus action on any creature you strike with it.
+        * Extinguish removes all instances of burning from 1 creature.
+        * Increase fire bolt range by 30/60 feet.
+        * If your source of fire is a campfire or brazier, or similar powerful source, you may choose to cast a new effect, Fireflies: Cause 2d4 arcane sparks to rise from the source of fire and land in a 20 ft cone. The cone originates from the source of fire, and it always points from the caster toward the source of fire. You may choose where each spark lands, but no more than 1 spark may land in the same tile. Any creature in a tile where a spark lands must make a dexterity save, taking 1d6 + casting mod (min 1) damage, and only half damage on a success.
+        * Increase all fire damage you deal by 1.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Arcane darts
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_darts
+      lvl: '1'
+      types:
+      - arcane 1
+      - conjuration
+      - evocation
+      casting: 1 action
+      components: verbal, somatic
+      duration: 4 rounds
+      range: 40 ft.
+      effect: |-
+        As an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.
+
+        If a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success.
+      higher_levels: Per spell slot level above 1st, increase number of bolts by 1 and increase the duration of the spell
+        by 1 round.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Shield
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_shield
+      lvl: '1'
+      types:
+      - arcane 1
+      - abjuration
+      casting: action or reaction
+      components: verbal, somatic
+      range: self
+      effect: As an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction to an incoming
+        attack, reducing the amount of temporary block to 1 and the duration to 1 turn.
+      higher_levels: If cast using a 3rd level spell slot, increase the amount of block gained in either case by 1.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Blur
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_blur
+      lvl: '1'
+      types:
+      - arcane 1
+      - illusion
+      casting: 1 action
+      components: somatic, concentration
+      duration: 1d4 rounds
+      range: 30 feet
+      effect: As an action, shroud yourself or an ally within 30 feet and blur their image for 1d4 rounds. So long as the
+        target has moved, cast a spell, or attacked since the beginning of their last turn, all attacks against them have
+        disadvantage.
+      higher_levels: For every spell slot level above 1st, increase the duration by 1d4 rounds.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Telekinesis
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_telekinesis
+      lvl: '1'
+      types:
+      - arcane 1
+      - abjuration
+      - evocation
+      casting: 1 action
+      components: somatic, concentration
+      duration: special
+      range: 60 feet
+      effect: |-
+        As an action, cause one of the following effects:
+
+        * Stop a falling characters descent, taking 1d4 psychic damage per every 10 feet fallen past 40.
+        * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.
+        * Propel a small or smaller object, such as a stone or tool at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).
+        * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.
+        * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Dispel magic
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    current_rule:
+      id: arcane_dispel_magic
+      lvl: '3'
+      types:
+      - Abjuration
+      - Arcane 3
+      casting: action
+      components: somatic, verbal
+      duration: special
+      range: 20 feet
+      effect: |-
+        As an action, cause a creature or object to be dispelled. Make an arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the targets level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.
+
+        On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
+
+        Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Fireball
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    current_rule:
+      id: arcane_fireball
+      lvl: '3'
+      types:
+      - Evocation
+      - Arcane 3
+      casting: action
+      components: somatic
+      duration: instant
+      range: 20 foot radius sphere within 80 ft
+      effect: As an action, cause all creatures and objects in a 20 foot radius sphere within 80 feet to make a dexterity
+        or constitution save, respectively. On a failure, they take 6d8 fire damage. On a success they take half. Any potentially
+        affected area must have line of sight (with permittance for slight corners) to the center of the sphere in order to
+        be affected.
+      higher_levels: For every level above 3rd, increase damage dealt by 1d8.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Aegis
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    current_rule:
+      id: arcane_aegis
+      lvl: '3'
+      types:
+      - Abjuration
+      - Arcane 3
+      casting: action
+      components: verbal, somatic
+      duration: 1d4 hours, concentration.
+      range: self
+      effect: As an action, gain an instance of temporary block and gain a +1d4 bonus to block checks for as long as you retain
+        the temporary instance of block. This temporary block is not lost if the block check is successful. The temporary
+        block lasts a maximum of 1d4 hours.
+      higher_levels: For every level above 3rd, increase bonus by 1d4.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Crush
+    group: Arcane spells
+    source: draft-spells/lvl-4-arcane-spells.yaml
+    level: '4'
+    current_rule:
+      id: arcane_crush
+      lvl: '4'
+      types:
+      - Evocation
+      - Arcane 4
+      casting: 1 action
+      components: verbal, somatic
+      duration: Instant
+      range: 70 ft
+      effect: As an action, force a 10 ft sphere within range to experience a crushing arcane force. Creatures and objects
+        caught must make a dexterity save. On a failure, they take 8d6 force damage.
+      higher_levels: Per level above 4th, deal an extra 2d6 damage.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  casting_ability: Intelligence
+  spell_attack: '+9'
+  spell_save_dc: '17'
+  spellcasting:
+    ability: Intelligence
+    save_dc: '17'
+    attack_bonus: '+9'
+    cantrips:
+    - Minor telekinesis
+    - minor pyromancy
+    slots:
+      '1': '5'
+      '3': '3'
+      '4': '2'
+    spells:
+      '1':
+      - Arcane darts
+      - Shield
+      - Blur
+      - Telekinesis
+      '3':
+      - Dispel magic
+      - Fireball
+      - Aegis
+      '4':
+      - Crush
+    description: All eyes share these finite NPC slots. Cast each spell at its listed current level and spend one slot of
+      that level; cantrips spend no slot. All slots recover after a long rest of one week. Cast using the current spell action,
+      components and checks; spell-stalks grant no extra actions. Maintain only one concentration effect at a time; it ends
+      on Incapacitation, death, voluntary dismissal, a failed required concentration check, or beginning another concentration
+      effect. No optional upgrades, higher-level casting benefits or player-class progression are included. After taking damage
+      while concentrating, make one Constitution save per damage event at +2 (Constitution +2), against DC max(10, floor(actual
+      damage taken / 2)); use damage after Block, resistance and immunity. Failure ends concentration. Damage taken from Telekinesis
+      feedback also triggers this save. Concentration is limited to one effect; no stalk grants an additional concentration.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Beholder Mage Veteran
+- name: Lesser Ocular Brood
+  group: Eye tyrants and eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Medium aberration, lawful evil
+  size: Medium
+  type: aberration
+  alignment: lawful evil
+  cr: '1'
+  xp: '200'
+  ac: '13'
+  hp: 27 (6d8)
+  speed: 0 ft., fly 30 ft. (hover)
+  abilities:
+    str: '10'
+    dex: '14'
+    con: '10'
+    int: '10'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 2 / +2 check
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Undercommon
+  description: A small-bodied, many-eyed offshoot of an eye tyrant moves in sudden starts, using a single elemental lens to
+    guard its lair.
+  traits:
+  - name: All-Around Eyes
+    description: Advantage on sight-based Wisdom (Perception) checks while awake and able to see.
+  - name: Elemental Lens
+    description: Choose acid, cold, fire or lightning when placing the creature in an encounter. Its ray always deals that
+      one damage type.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +2 to hit, reach 5 ft., one target; Block DC 10. Unblocked strike: 1d6 piercing damage.'
+  - name: Elemental Ray
+    description: 'Ranged magical attack: +4 to hit, range 60 ft., one visible creature; Block DC 12. Unblocked strike: 2d8
+      + 2 damage of its chosen lens type. This ray has no additional condition or save.'
+  reactions:
+  - name: Desperate Flight
+    description: After resolving a Dexterity save against an area effect, move up to 10 ft. without provoking opportunity
+      attacks, provided it can move. The original effect resolves fully before this movement; the reaction does not change
+      its save or damage.
+  block_rules: 'Rested Block is max(0, Dexterity modifier): 2; check +2. After an attack hits, spend one Block as a free action
+    before damage and check against its Block DC. Success prevents blockable damage and attached strike effects. The Block
+    is spent on success or failure; critical hits impose disadvantage. A rest restores the pool. Natural armor grants no equipment
+    Block or training. Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic
+    damage cannot be Blocked.'
+  source_naming:
+    original_name: Minor Beholder Spawn
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  skills: Perception +3
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Minor Beholder Spawn
+- name: Elite Ocular Brood
+  group: Eye tyrants and eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Medium aberration, lawful evil
+  size: Medium
+  type: aberration
+  alignment: lawful evil
+  cr: '3'
+  xp: '700'
+  ac: '15'
+  hp: 67 (9d8 + 27)
+  speed: 0 ft., fly 30 ft. (hover)
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '16'
+    int: '12'
+    wis: '12'
+    cha: '10'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 3 / +3 check
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Undercommon
+  description: A hardened ocular brood survivor with thicker plates and practiced control of its single elemental lens. It
+    guards a tyrant's approaches alongside lesser brood.
+  traits:
+  - name: All-Around Eyes
+    description: Advantage on sight-based Wisdom (Perception) checks while awake and able to see.
+  - name: Elemental Lens
+    description: Choose acid, cold, fire or lightning when placing the creature in an encounter. Its ray always deals that
+      one damage type.
+  actions:
+  - name: Twin Rays
+    description: Make two Elemental Ray attacks against two different visible creatures. Resolve each attack and Block separately.
+  - name: Bite
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d8 + 1 piercing damage.'
+  - name: Elemental Ray
+    description: 'Ranged magical attack: +5 to hit, range 60 ft., one visible creature; Block DC 13. Unblocked strike: 3d8
+      + 3 damage of its chosen lens type. This ray has no additional condition or save.'
+  reactions:
+  - name: Desperate Flight
+    description: After resolving a Dexterity save against an area effect, move up to 10 ft. without provoking opportunity
+      attacks, provided it can move. The original effect resolves fully before this movement; the reaction does not change
+      its save or damage.
+  block_rules: 'Rested Block is max(0, Dexterity modifier): 3; check +3. After an attack hits, spend one Block as a free action
+    before damage and check against its Block DC. Success prevents blockable damage and attached strike effects. The Block
+    is spent on success or failure; critical hits impose disadvantage. A rest restores the pool. Natural armor grants no equipment
+    Block or training. Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic
+    damage cannot be Blocked.'
+  source_naming:
+    original_name: Elite Beholder Spawn
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  skills: Perception +3
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Elite Beholder Spawn
+- name: Ocular Coordinator
+  group: Eye tyrants and eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large aberration, lawful evil
+  size: Large
+  type: aberration
+  alignment: lawful evil
+  cr: '5'
+  xp: '1800'
+  ac: '16'
+  hp: 95 (10d10 + 40)
+  speed: 15 ft., fly 20 ft. (hover)
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '18'
+    int: '12'
+    wis: '14'
+    cha: '14'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 1 / +1 check
+  senses: darkvision 120 ft., passive Perception 15
+  languages: Deep Speech, Undercommon
+  skills: Animal Handling +5, Perception +5
+  description: A social warrior eye tyrant with six retractable lenses and three grasping tendrils beneath its body. It rides
+    a trained crawling monster and uses rays to divide an enemy line.
+  traits:
+  - name: Linked Mount
+    description: As an action within 5 ft., grip one willing Huge or larger beast or monstrosity with Intelligence 5 or lower
+      and establish a sensory link while attached. It can communicate simple directions without a shared language, using ordinary
+      mounted movement and action rules. The mount remains a separate creature with its own HP, defenses and normal turn,
+      included separately in encounter difficulty. The link ends when either dies or the coordinator dismounts. Mounting creates
+      no creature.
+  - name: Eye-Power Concentration
+    description: Only one Ice Barrier or Mirage from this creature can persist at a time. Both require concentration and end
+      when it loses concentration, becomes Incapacitated, dies, or begins the other power.
+  - name: Concentration Damage Checks
+    description: While maintaining any listed concentration power, each separate event in which it actually takes damage requires
+      a Constitution save +4. The DC is the higher of 10 and half the actual damage from that event, rounded down, after Block
+      and other defenses. Combine damage types from one attack or one separately resolved effect; separate attacks or damage
+      effects require separate saves. Its own damage or feedback also counts. Failure, including being unable to make the
+      save, ends that concentration and every effect maintained through it. Incapacitation, death and the power’s other printed
+      ending conditions still apply.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d8 + 3 piercing damage.'
+  - name: Six-Eye Volley
+    description: |-
+      Action; choose two different powers below and resolve each once, in either order. These are creature powers with the printed ranges. Save-only powers cannot be Blocked.
+
+      Force Bolts: one visible creature within 60 ft. makes a DC 14 Dexterity save, taking 3d6 force damage on failure or half on success.
+
+      Flame Fan: creatures in a 15-ft. cone make DC 14 Dexterity saves, taking 3d6 fire damage on failure or half on success.
+
+      Ice Barrier: create a wall in an unoccupied space on a supporting surface within 60 ft., up to 15 ft. long, 10 ft. high and 1 ft. thick. It lasts up to 1 minute with concentration, has AC 13 and 20 HP, and is vulnerable to fire. It blocks movement and sight; 0 HP destroys it. It cannot appear through a creature or object.
+
+      Slowing Eye: one visible creature within 60 ft. makes a DC 14 Wisdom save. Failure halves its speed and prevents reactions until the end of its next turn; success avoids both effects.
+
+      Withering Eye: one visible creature within 60 ft. makes a DC 14 Constitution save, taking 3d6 necrotic damage on failure or half on success.
+
+      Mirage: create a moving visual image with quiet sounds in one 5-ft. cube within 60 ft., lasting up to 1 minute with concentration. It deals no damage or physical cover. A creature examining it as an action makes a DC 14 Intelligence save, recognizing the illusion on success; physical interaction also reveals it.
+  reactions:
+  - name: Deflection Eye
+    description: When hit by an attack made by a visible creature within 60 ft., impose a -2 penalty on that attack roll,
+      potentially causing it to miss. If it still hits, reduce its damage by 1d8 + 2, minimum 0. This reaction is separate
+      from any Block attempt and does not affect save-only effects.
+  block_rules: 'Rested Block is max(0, Dexterity modifier): 1; check +1. After an attack hits, spend one Block as a free action
+    before damage and check against its Block DC. Success prevents blockable damage and attached strike effects. The Block
+    is spent on success or failure; critical hits impose disadvantage. A rest restores the pool. Natural armor grants no equipment
+    Block or training. Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic
+    damage cannot be Blocked.'
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Director
+- name: Elder Eye Orb
+  group: Eye tyrants and eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large aberration, lawful evil
+  size: Large
+  type: aberration
+  alignment: lawful evil
+  cr: '15'
+  xp: '13000'
+  ac: '18'
+  hp: 238 (28d10 + 84)
+  speed: 0 ft., fly 20 ft. (hover)
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '16'
+    int: '22'
+    wis: '20'
+    cha: '18'
+  proficiency_bonus: '+5'
+  ability_score_status: authored
+  block: 2 / +2 check
+  senses: darkvision 120 ft., passive Perception 20
+  languages: Deep Speech, Undercommon
+  skills: Arcana +11, Insight +10, Perception +10
+  saving_throws: Con +8, Int +11, Wis +10
+  description: An ancient eye tyrant with several shriveled stalks and a patient, calculating central gaze. It has accumulated
+    a small arsenal of spells and relies on servants, sight lines and disciplined ray fire.
+  traits:
+  - name: Many-Eyed Awareness
+    description: Advantage on sight-based Wisdom (Perception) checks; it cannot be surprised while awake and able to see.
+  - name: Magic Resistance
+    description: Advantage on saving throws against spells and other magical effects.
+  - name: Antimagic Cone
+    description: 'At the start of its own turn, the orb chooses to close its central eye or open it facing a chosen direction.
+      The choice and facing remain fixed until the start of its next turn; it cannot re-aim or voluntarily close the eye between
+      those choices. While open it projects a 90-ft. cone until the start of its next turn. Spells and other magical effects
+      are suppressed within the cone: spells cannot be cast from within it, and magic cannot affect a target or portion of
+      an area inside it. Existing durations continue to elapse; suppressed effects resume outside the cone if their durations
+      remain. It does not dispel them. The orb cannot cast spells while its central eye is open. Its own magical rays cannot
+      affect a creature inside the cone or pass through it. Choosing to close the eye at the start of its own turn, becoming
+      Blinded or Incapacitated, or dying ends the cone. Ordinary attacks and movement remain available.'
+  - name: Legendary Action Budget
+    description: Three legendary actions, restored at the start of its turn. Spend one listed option at a time at the end
+      of another creature's turn; each cost comes from this shared pool.
+  - name: Spell Components
+    description: Mobile stalks perform somatic gestures as free hands; the orb speaks required verbal components. It must
+      close its central eye before casting. All listed spells use their ordinary components and psychic feedback.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 3d8 + 3 piercing damage.'
+  - name: Eye Rays
+    description: |-
+      Action; choose three different rays below, each against one visible creature within 90 ft. A creature may be targeted by more than one different ray. Resolve each separately. Save-only rays cannot be Blocked and obey the Antimagic Cone restrictions.
+
+      Flame: DC 19 Dexterity save; 6d6 fire damage on failure or half on success.
+
+      Ruin: DC 19 Constitution save; 6d6 necrotic damage on failure or half on success. At 0 HP use ordinary dying and death rules.
+
+      Dread: DC 19 Wisdom save. Failure: Afraid of the orb for up to 1 minute; repeat at the end of each affected turn, ending on success. The condition also ends if the orb dies.
+
+      Arresting: DC 19 Constitution save. Failure: Stunned until the end of the target's next turn; success avoids it.
+
+      Gravitic: DC 19 Strength save. Failure: Snared until the end of the target's next turn. The target can spend an action for a DC 19 Strength (Athletics) check to end it early; initial success avoids it.
+
+      Shattering: DC 19 Dexterity save; 8d6 force damage on failure or half on success. This damages creatures through HP and does not automatically slay or turn them to dust.
+  - name: Spellcasting
+    description: 'Cast one listed current spell, paying its listed action and one matching shared slot unless it is a cantrip.
+      Intelligence casting modifier +6, spell attack +11 (ordinary Block DC 19), spell save DC 19, Arcana check +11. Attack
+      spells require their printed attack; automatic or save-only effects cannot be Blocked. Shield grants its printed temporary
+      Block. Dispel magic uses its actual Arcana check: effect level +10, increased by 1 per half the unwilling target level
+      or by 2 per level for an item or object; process effects and temporary suppression exactly as printed. Telekinesis retains
+      its listed psychic feedback from actual HP: 1d4 per 10 ft. fallen past 40 ft. when arresting a fall; half of prevented
+      attack/projectile damage when shielding; or 1d4 at each turn start while lifting an object heavier than the caster.
+      These selected spells require no material, Fatigue or rest-die expenditure beyond their printed psychic feedback and
+      the shared slots. Full current rules appear in Spell references.'
+  legendary_actions:
+  - name: Drift (1 action)
+    description: Move up to 10 ft. using its flying speed; this movement provokes opportunity attacks normally.
+  - name: Single Ray (2 actions)
+    description: Use one ray from Eye Rays against one visible creature within 90 ft., obeying its antimagic cone. It cannot
+      use the same named ray more than once through legendary actions between the starts of its turns.
+  block_rules: 'Rested Block is max(0, Dexterity modifier): 2; check +2. After an attack hits, spend one Block as a free action
+    before damage and check against its Block DC. Success prevents blockable damage and attached strike effects. The Block
+    is spent on success or failure; critical hits impose disadvantage. A rest restores the pool. Natural armor grants no equipment
+    Block or training. Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic
+    damage cannot be Blocked.'
+  source_naming:
+    original_name: Elder Orb
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  spell_references:
+  - name: Minor telekinesis
+    group: Arcane cantrips
+    source: draft-spells/arcane-cantrips.yaml
+    level: '0'
+    current_rule:
+      id: arcane_minor_telekinesis
+      lvl: '0'
+      types:
+      - conjuration
+      - cantrip
+      casting: action
+      components: somatic
+      range: special
+      effect: |-
+        As an action, do one of the following effects:
+
+        * Force strike - Make a spell attack against a creature within 30 feet, dealing 2d4 + casting bonus force damage.
+        * Levitate - Cause an object or creature within 30 feet to be levitated into the air, allowing it to be moved up to 30 feet, or be held suspended in the air. You can sustain this effect so long as you concentrate on it and do not use other effects of this spell. The maximum weight you can move is determined as though your casting bonus was the total strength score used.
+        * Force shield - As a reaction to a ranged or melee attack, cause the attack to gain disadvantage. for ranged attacks, the trajectory of the attack must intersect an area within 10 feet of you.
+      upgrades: |-
+        At 2nd, 5th, 8th, and 11th level, increase the range of all effects by 10 feet.
+        Also at those levels, choose one upgrade:
+        * Increase the damage dice of force strike by 1 size category, and the spell attack gains the critical property, allowing it to crit on a natural 19. This upgrade can be taken twice.
+        * Increase the number of damage dice for force strike by 2.
+        * Increase the distance you can move an object with levitate by 20 feet, and gain a +3 bonus to the calculated strength score for it. Can be taken twice.
+        * Once per round, the reaction is not spent on force shield, if the reduced attack does not hit. This upgrade can be taken twice to increase this to twice per round.
+        * Learn Force choke - target large or smaller creature within 30 range must make a strength save. On a failure, it takes 1 damage to fatigue and is hobbled.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Shield
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_shield
+      lvl: '1'
+      types:
+      - arcane 1
+      - abjuration
+      casting: action or reaction
+      components: verbal, somatic
+      range: self
+      effect: As an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction to an incoming
+        attack, reducing the amount of temporary block to 1 and the duration to 1 turn.
+      higher_levels: If cast using a 3rd level spell slot, increase the amount of block gained in either case by 1.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Telekinesis
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    current_rule:
+      id: arcane_telekinesis
+      lvl: '1'
+      types:
+      - arcane 1
+      - abjuration
+      - evocation
+      casting: 1 action
+      components: somatic, concentration
+      duration: special
+      range: 60 feet
+      effect: |-
+        As an action, cause one of the following effects:
+
+        * Stop a falling characters descent, taking 1d4 psychic damage per every 10 feet fallen past 40.
+        * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.
+        * Propel a small or smaller object, such as a stone or tool at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).
+        * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.
+        * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Aegis
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    current_rule:
+      id: arcane_aegis
+      lvl: '3'
+      types:
+      - Abjuration
+      - Arcane 3
+      casting: action
+      components: verbal, somatic
+      duration: 1d4 hours, concentration.
+      range: self
+      effect: As an action, gain an instance of temporary block and gain a +1d4 bonus to block checks for as long as you retain
+        the temporary instance of block. This temporary block is not lost if the block check is successful. The temporary
+        block lasts a maximum of 1d4 hours.
+      higher_levels: For every level above 3rd, increase bonus by 1d4.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  - name: Dispel magic
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    current_rule:
+      id: arcane_dispel_magic
+      lvl: '3'
+      types:
+      - Abjuration
+      - Arcane 3
+      casting: action
+      components: somatic, verbal
+      duration: special
+      range: 20 feet
+      effect: |-
+        As an action, cause a creature or object to be dispelled. Make an arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the targets level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.
+
+        On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
+
+        Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
+    rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
+      and outcomes.
+  casting_ability: Intelligence
+  spell_attack: '+11'
+  spell_save_dc: '19'
+  spellcasting:
+    ability: Intelligence
+    save_dc: '19'
+    attack_bonus: '+11'
+    cantrips:
+    - Minor telekinesis
+    slots:
+      '1': '3'
+      '3': '2'
+    spells:
+      '1':
+      - Shield
+      - Telekinesis
+      '3':
+      - Aegis
+      - Dispel magic
+    description: All eyes share these finite NPC slots. Cast each spell at its listed current level and spend one slot of
+      that level; cantrips spend no slot. All slots recover after a long rest of one week. Cast using the current spell action,
+      components and checks; spell-stalks grant no extra actions. Maintain only one concentration effect at a time; it ends
+      on Incapacitation, death, voluntary dismissal, a failed required concentration check, or beginning another concentration
+      effect. No optional upgrades, higher-level casting benefits or player-class progression are included. After taking damage
+      while concentrating, make one Constitution save per damage event at +8 (Constitution +3, proficiency +5), against DC
+      max(10, floor(actual damage taken / 2)); use damage after Block, resistance and immunity. Failure ends concentration.
+      Damage taken from Telekinesis feedback also triggers this save. Concentration is limited to one effect; no stalk grants
+      an additional concentration.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Elder Orb
+- name: Scrutinizing Eye
+  group: Eye tyrants and eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Medium aberration, lawful neutral
+  size: Medium
+  type: aberration
+  alignment: lawful neutral
+  cr: '3'
+  xp: '700'
+  ac: '14'
+  hp: 60 (8d8 + 24)
+  speed: 0 ft., fly 30 ft. (hover)
+  abilities:
+    str: '10'
+    dex: '14'
+    con: '16'
+    int: '18'
+    wis: '16'
+    cha: '14'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 2 / +2 check
+  senses: darkvision 120 ft., passive Perception 15
+  languages: Deep Speech, Undercommon
+  skills: Arcana +6, Investigation +6, Mechanism +6, Perception +5
+  description: A four-eyed floating scholar with no central eye, a small feeding mouth beneath it and four jointed arms ending
+    in delicate gripping pads. It studies curiosities and reshapes workshop materials, retreating when a fight threatens its
+    tools.
+  traits:
+  - name: Four Tool Arms
+    description: It can hold and manipulate four objects or tools. These arms grant no extra actions, extra magic-item activations
+      or additional attunement capacity. Magical items require their ordinary activation and limited charges.
+  - name: Regeneration
+    description: At the start of its turn while it has at least 1 HP, regain 1 HP, up to its maximum.
+  - name: No Central Eye
+    description: It has four antenna-like eye stalks and no antimagic cone.
+  - name: Concentration
+    description: Maintain only one concentration effect at a time; it ends on Incapacitation, death, voluntary dismissal,
+      a failed required concentration check, or beginning another concentration effect. Use the ordinary current concentration
+      rules.
+  - name: Concentration Damage Checks
+    description: While maintaining any listed concentration power, each separate event in which it actually takes damage requires
+      a Constitution save +3. The DC is the higher of 10 and half the actual damage from that event, rounded down, after Block
+      and other defenses. Combine damage types from one attack or one separately resolved effect; separate attacks or damage
+      effects require separate saves. Its own damage or feedback also counts. Failure, including being unable to make the
+      save, ends that concentration and every effect maintained through it. Incapacitation, death and the power’s other printed
+      ending conditions still apply.
+  actions:
+  - name: Multiattack
+    description: Make two Tool Arm attacks, or one Tool Arm attack and one Bite. Resolve each attack and Block separately.
+  - name: Tool Arm
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 bludgeoning damage.'
+  - name: Bite
+    description: 'Melee attack: +2 to hit, reach 5 ft., one target; Block DC 10. Unblocked strike: 1d4 piercing damage.'
+  - name: Resize Eye (1/24h)
+    description: Action; choose one visible creature or unattended object within 60 ft. An unwilling creature makes a DC 14
+      Constitution save, resisting on success. On failure or if willing, increase or reduce its size by one category, no smaller
+      than Tiny or larger than Huge, for up to 1 minute with concentration. Enlarged creatures gain advantage on Strength
+      checks and deal +1d4 melee damage; reduced creatures have disadvantage on Strength checks and deal 1d4 less melee damage,
+      minimum 0. An unwilling creature repeats the save at each turn's end to end the effect. Incapacitation, death or lost
+      concentration also ends it. Recover the use after 24 hours.
+  - name: Appraisal Eye
+    description: Study one held object for 1 minute, then make an Intelligence (Arcana) check at +6 against DC 15. Success
+      reveals one ordinary magical property and its activation method, chosen by the GM; failure reveals no magical property.
+      This cannot reveal information absent from the object's defined rules. After failure it may retry that object after
+      a short rest of one day.
+  - name: Shaping Eye (1/24h)
+    description: Action; reshape up to a 5-ft. cube of nonmagical, nonliving material within 30 ft. into a simple solid shape
+      of equal volume. The material cannot be worn, carried, occupied by a creature, or supporting a creature when selected.
+      The new shape lasts 10 minutes and then returns harmlessly to its previous form, depositing items on the nearest stable
+      surface. This creates no new material, magic item or precision mechanism. Recover the use after 24 hours.
+  reactions:
+  - name: Returning Eye (3/24h)
+    description: After a spell attack cast by a visible creature within 60 ft. misses the Scrutinizing Eye, expend one use
+      to send a counterbeam at that caster. Make a ranged magical attack at +6, range 60 ft.; Block DC 14. An unblocked strike
+      deals 3d6 force damage. This does not duplicate or recast the missed spell, or work on automatic or save-only effects.
+      Each use recovers 24 hours after expenditure.
+  block_rules: 'Rested Block is max(0, Dexterity modifier): 2; check +2. After an attack hits, spend one Block as a free action
+    before damage and check against its Block DC. Success prevents blockable damage and attached strike effects. The Block
+    is spent on success or failure; critical hits impose disadvantage. A rest restores the pool. Natural armor grants no equipment
+    Block or training. Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic
+    damage cannot be Blocked.'
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Examiner
+- name: Flame Eye
+  group: Elemental eye kin
+  encounter_theme:
+  - Elemental forces
+  - Dungeons & lairs
+  meta: Large aberration, lawful evil
+  size: Large
+  type: aberration
+  alignment: lawful evil
+  cr: '7'
+  xp: '2900'
+  ac: '15'
+  hp: 119 (14d10 + 42)
+  speed: 0 ft., fly 30 ft. (hover)
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '16'
+    int: '13'
+    wis: '14'
+    cha: '18'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 3 / +3 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 3; check +3 using Dexterity only. Natural armor, hovering
+    and claws grant no equipment Block or training. After a hit and before damage, spend 1 Block as a free action and make
+    the check against that attack''s Block DC; success negates blockable damage and attached unblocked-strike effects. Critical
+    hits impose disadvantage. Saving-throw-only and automatic damage cannot be Blocked. Current conditions that prevent Block
+    still apply. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest;
+    a short rest normally takes one day and a long rest one week.'
+  description: A furnace-bright floating orb whose many stalk eyes herd prey into overlapping streams of fire. Its kind readily
+    cooperate with stronger eye tyrants.
+  senses: darkvision 120 ft., passive Perception 15
+  skills: Perception +5
+  languages: Deep Speech
+  damage_resistances: fire
+  traits:
+  - name: Many-Eyed Watch
+    description: While conscious and able to see, it has advantage on sight-based Wisdom (Perception) checks and cannot be
+      flanked. This does not reveal invisible creatures or grant sight through cover.
+  - name: Optical Powers
+    description: Eye rays and central-eye powers are magical creature powers, not cast spells, and use no spell slots, mana
+      or components. A visible target and an unobstructed line of effect are required; darkness, cover and invisibility affect
+      sight normally. Blinded prevents these sight-dependent powers and Block checks. An antimagic area suppresses a ray or
+      gaze whose origin, target or path is inside it; ongoing magical effects are suppressed there while their durations continue.
+      Leaving the area can restore an unexpired effect. Hovering is bodily buoyancy and continues in antimagic. This creature's
+      central eye has only its listed power.
+  - name: Ray Budget
+    description: It begins combat with 3 ray uses and resets the remaining number to 3 at the start of each of its turns;
+      unused uses do not accumulate. Every ray fired by its action or reaction spends one use. It cannot fire rays without
+      remaining uses, and a reaction still requires its one reaction. A central-eye power is not a ray and uses its own listed
+      action cost. This budget grants no additional actions or reactions.
+  - name: Fiery Rupture
+    description: The first time in a 24-hour period that damage reduces it from above half its HP maximum to half or less
+      while it remains above 0 HP, it bursts. It bursts again when killed, once per body. Each other creature within 10 ft.
+      makes a DC 15 Dexterity save, taking 10 (3d6) fire damage on failure or half on success. A single killing blow that
+      crosses half HP produces only the death burst. These bursts require no action, spend no ray uses, and cannot be Blocked.
+  actions:
+  - name: Bite
+    description: 'Action; melee attack: +4 to hit, reach 5 ft., one creature; Block DC 12. Unblocked strike: 8 (2d6 + 1) piercing
+      damage.'
+  - name: Eye Rays
+    description: 'Action; spend up to two ray uses and choose that many rays, each aimed at a different visible creature within
+      60 ft. At least one must be Fire; Fire may be chosen twice, while each other ray may be chosen once. Fire: DC 15 Dexterity
+      save, 18 (4d8) fire damage on failure, half on success. Telekinesis: DC 15 Strength save; failure moves the target up
+      to 15 ft. along a route the eye chooses, entirely within range and without passing through solids or occupied spaces;
+      success causes no movement. It cannot lift a target more than 5 ft. from a supporting surface. Fear: DC 15 Wisdom save
+      or Afraid of this eye for 1 minute; repeat the save at the end of each affected turn, ending on success. A successful
+      fear save or that fear ending grants immunity to this eye''s Fear ray for 24 hours; reapplication does not escalate
+      fear. These saving-throw-only rays cannot be Blocked.'
+  bonus_actions:
+  - name: Kindling Gaze
+    description: 'Choose one visible creature within 60 ft. It makes a DC 15 Constitution save. On failure it is kindled until
+      the end of the eye''s next turn: the next time it takes fire damage during that duration, add 5 fire damage to that
+      event, then end the mark. On success nothing happens. Only one mark from this eye can affect a creature at a time; a
+      new one refreshes the duration. This is a magical gaze, not a ray or an antimagic cone, and cannot be Blocked.'
+  reactions:
+  - name: Reflex Ray
+    description: 'When an enemy starts its turn within 25 ft. and is visible, the eye may spend its reaction and one remaining
+      ray use. Roll 1d3: 1 Fire, 2 Telekinesis, 3 Fear. Resolve that ray against the triggering enemy using Eye Rays. An immune
+      or otherwise ineligible target does not permit a reroll. At most one Reflex Ray is possible before its reaction refreshes.'
+  source_naming:
+    original_name: Eye of Flame
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eye of Flame
+- name: Frost Eye
+  group: Elemental eye kin
+  encounter_theme:
+  - Tundra & taiga
+  - Elemental forces
+  meta: Large aberration, neutral evil
+  size: Large
+  type: aberration
+  alignment: neutral evil
+  cr: '9'
+  xp: '5000'
+  ac: '16'
+  hp: 152 (16d10 + 64)
+  speed: 0 ft., fly 20 ft. (hover)
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '18'
+    int: '12'
+    wis: '16'
+    cha: '18'
+  proficiency_bonus: '+4'
+  ability_score_status: authored
+  block: 3 / +3 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 3; check +3 using Dexterity only. Natural armor, hovering
+    and claws grant no equipment Block or training. After a hit and before damage, spend 1 Block as a free action and make
+    the check against that attack''s Block DC; success negates blockable damage and attached unblocked-strike effects. Critical
+    hits impose disadvantage. Saving-throw-only and automatic damage cannot be Blocked. Current conditions that prevent Block
+    still apply. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest;
+    a short rest normally takes one day and a long rest one week.'
+  description: A solitary ice-crusted eye predator. It locks victims in place with hoarfrost before drawing them over the
+    slick floor toward its jaws.
+  senses: darkvision 120 ft., passive Perception 17
+  skills: Perception +7
+  languages: Deep Speech
+  damage_resistances: cold
+  traits:
+  - name: Many-Eyed Watch
+    description: While conscious and able to see, it has advantage on sight-based Wisdom (Perception) checks and cannot be
+      flanked. This does not reveal invisible creatures or grant sight through cover.
+  - name: Optical Powers
+    description: Eye rays and central-eye powers are magical creature powers, not cast spells, and use no spell slots, mana
+      or components. A visible target and an unobstructed line of effect are required; darkness, cover and invisibility affect
+      sight normally. Blinded prevents these sight-dependent powers and Block checks. An antimagic area suppresses a ray or
+      gaze whose origin, target or path is inside it; ongoing magical effects are suppressed there while their durations continue.
+      Leaving the area can restore an unexpired effect. Hovering is bodily buoyancy and continues in antimagic. This creature's
+      central eye has only its listed power.
+  - name: Ray Budget
+    description: It begins combat with 3 ray uses and resets the remaining number to 3 at the start of each of its turns;
+      unused uses do not accumulate. Every ray fired by its action or reaction spends one use. It cannot fire rays without
+      remaining uses, and a reaction still requires its one reaction. A central-eye power is not a ray and uses its own listed
+      action cost. This budget grants no additional actions or reactions.
+  - name: Ice Armor
+    description: The first time in a 24-hour period that damage leaves it at half its HP maximum or less but above 0 HP, AC
+      increases from 16 to 18 until it finishes a rest. Further crossings do not stack or refresh this bonus. A killing blow
+      does not activate the armor.
+  actions:
+  - name: Bite
+    description: 'Action; melee attack: +6 to hit, reach 5 ft., one creature; Block DC 14. Unblocked strike: 11 (2d8 + 2)
+      piercing damage.'
+  - name: Eye Rays
+    description: 'Action; spend up to two ray uses and choose that many different rays, each targeting a different visible
+      creature within 60 ft. Freeze: DC 16 Dexterity save, taking 22 (5d8) cold damage on failure or half on success. Telekinesis:
+      DC 16 Strength save; failure moves the creature up to 20 ft. along a legal route entirely within range without passing
+      through solids or occupied spaces, never more than 5 ft. above a supporting surface; success means no movement. Ice:
+      DC 16 Constitution save, taking 13 (3d8) cold damage and becoming Snared by ice for up to 1 minute on failure, or half
+      damage without Snared on success. At the start of each affected turn, the creature makes a free DC 16 Strength check
+      to break the ice before acting; it or an ally within 5 ft. can also spend an action for this check, ending Snared on
+      success. Snared also ends when this eye dies or uses Ice on a new target; at most one creature is held by its Ice ray.
+      These save-only rays cannot be Blocked.'
+  bonus_actions:
+  - name: Numbing Central Eye
+    description: 'One visible creature within 40 ft. makes a DC 16 Constitution save. Failure: Weakened until the end of the
+      eye''s next turn. If that creature then takes cold damage before this effect ends, it is also Snared for the remainder
+      of the same duration. Success: no effect. This fixed-duration control ends automatically; it is not Paralyzed. One application
+      refreshes rather than stacks the duration. This magical gaze is not an antimagic cone and cannot be Blocked.'
+  reactions:
+  - name: Reflex Ray
+    description: 'When a visible enemy starts its turn within 25 ft., spend its reaction and one ray use; roll 1d3: 1 Freeze,
+      2 Telekinesis, 3 Ice. Resolve the rolled ray against that enemy with Eye Rays. This obeys the three-ray shared budget.
+      There is no reroll for immunity, and at most one Reflex Ray can occur before its reaction refreshes.'
+  source_naming:
+    original_name: Eye of Frost
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eye of Frost
+- name: Shadow Eye
+  group: Shadow eye kin
+  encounter_theme:
+  - Horror & hauntings
+  - Dungeons & lairs
+  meta: Large aberration, neutral evil
+  size: Large
+  type: aberration
+  alignment: neutral evil
+  cr: '8'
+  xp: '3900'
+  ac: '16'
+  hp: 127 (15d10 + 45)
+  speed: 0 ft., fly 30 ft. (hover)
+  abilities:
+    str: '12'
+    dex: '18'
+    con: '16'
+    int: '14'
+    wis: '14'
+    cha: '18'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 4 / +4 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 4; check +4 using Dexterity only. Natural armor, hovering
+    and claws grant no equipment Block or training. After a hit and before damage, spend 1 Block as a free action and make
+    the check against that attack''s Block DC; success negates blockable damage and attached unblocked-strike effects. Critical
+    hits impose disadvantage. Saving-throw-only and automatic damage cannot be Blocked. Current conditions that prevent Block
+    still apply. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest;
+    a short rest normally takes one day and a long rest one week.'
+  description: A dark orb whose stalk eyes shine like distant lamps. It hides in the gloom cast by its own victims and escapes
+    by folding itself into nearby shadows.
+  senses: darkvision 120 ft., passive Perception 15
+  skills: Perception +5, Stealth +7
+  languages: Deep Speech
+  traits:
+  - name: Many-Eyed Watch
+    description: While conscious and able to see, it has advantage on sight-based Wisdom (Perception) checks and cannot be
+      flanked. This does not reveal invisible creatures or grant sight through cover.
+  - name: Optical Powers
+    description: Eye rays and central-eye powers are magical creature powers, not cast spells, and use no spell slots, mana
+      or components. A visible target and an unobstructed line of effect are required; darkness, cover and invisibility affect
+      sight normally. Blinded prevents these sight-dependent powers and Block checks. An antimagic area suppresses a ray or
+      gaze whose origin, target or path is inside it; ongoing magical effects are suppressed there while their durations continue.
+      Leaving the area can restore an unexpired effect. Hovering is bodily buoyancy and continues in antimagic. This creature's
+      central eye has only its listed power.
+  - name: Ray Budget
+    description: It begins combat with 3 ray uses and resets the remaining number to 3 at the start of each of its turns;
+      unused uses do not accumulate. Every ray fired by its action or reaction spends one use. It cannot fire rays without
+      remaining uses, and a reaction still requires its one reaction. A central-eye power is not a ray and uses its own listed
+      action cost. This budget grants no additional actions or reactions.
+  - name: Shadow Recovery
+    description: At the end of its turn, it regains 10 HP if it was Invisible continuously from the start through the end
+      of that turn and has at least 1 HP. It cannot exceed its HP maximum. Becoming visible for even an instant prevents this
+      recovery. This is a magical effect and is suppressed in antimagic.
+  - name: Recharge
+    description: Vanish into Shadow starts available. While it is unavailable, roll 1d6 at the start of the eye's turn; a
+      5 or 6 restores it. Recharge grants no additional bonus action.
+  actions:
+  - name: Bite
+    description: 'Action; Dexterity-based melee attack: +7 to hit, reach 5 ft., one creature; Block DC 15. Unblocked strike:
+      13 (2d8 + 4) piercing damage.'
+  - name: Eye Rays
+    description: 'Action; spend up to two ray uses and choose that many different rays, each targeting a different visible
+      creature within 60 ft. Blinding: DC 15 Dexterity save; failure takes 13 (3d8) radiant damage and is Blinded until the
+      end of its next turn; success takes half without blindness. Resounding: DC 15 Constitution save; failure takes 18 (4d8)
+      sonic damage and is Deafened until the end of its next turn; success takes half without deafness. Shadowbond: DC 15
+      Wisdom save; failure takes 13 (3d8) necrotic damage and is Snared for up to 1 minute; success takes half without Snared.
+      At the start of each affected turn, make a free DC 15 Charisma check to break the bond before acting; the target or
+      an ally within 5 ft. can also spend an action for a DC 15 Strength check to tear it free. Shadowbond ends on a successful
+      check, when this eye dies or becomes Incapacitated, or when it affects a new target with Shadowbond; only one bond can
+      persist. While within 20 ft. of that bound target, this eye has advantage on Dexterity (Stealth) checks in dim light
+      or darkness, but does not become Invisible. These save-only rays cannot be Blocked.'
+  bonus_actions:
+  - name: Dread Central Eye
+    description: 'One visible creature within 40 ft. makes a DC 15 Wisdom save. Failure: Afraid of this eye until the end
+      of its next turn; success: no effect. The duration ends automatically. Reapplication refreshes this duration without
+      escalating fear. This magical gaze is not an antimagic cone and cannot be Blocked.'
+  - name: Vanish into Shadow (Recharge 5-6)
+    description: 'Teleport up to 60 ft. to a visible unoccupied space in dim light or darkness, then become Invisible until
+      it attacks, uses any ray or central-eye power, or reaches the end of its next turn. It can end invisibility without
+      an action. This spends its bonus action, so it cannot also use Dread Central Eye that turn. Use current Invisible: noises
+      and tracks can reveal its position, and attacks against it have disadvantage. Antimagic prevents the teleport and suppresses
+      invisibility.'
+  reactions:
+  - name: Reflex Ray
+    description: When a visible enemy starts its turn within 25 ft., spend its reaction and one remaining ray use, roll 1d3
+      (1 Blinding, 2 Resounding, 3 Shadowbond), and resolve the selected Eye Rays effect against that enemy. There is no immunity
+      reroll. It has at most one such reaction before its reaction refreshes; a ray also ends its Vanish invisibility.
+  source_naming:
+    original_name: Eye of Shadow
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eye of Shadow
+- name: Deep Eye
+  group: Deep-sea eye kin
+  encounter_theme:
+  - Waters & shores
+  - Dungeons & lairs
+  meta: Large aberration, lawful evil
+  size: Large
+  type: aberration
+  alignment: lawful evil
+  cr: '6'
+  xp: '2300'
+  ac: '15'
+  hp: 105 (14d10 + 28)
+  speed: 5 ft., swim 40 ft.
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '14'
+    int: '12'
+    wis: '14'
+    cha: '16'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 1 / +1 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 1; check +1 using Dexterity only. Natural armor, hovering
+    and claws grant no equipment Block or training. After a hit and before damage, spend 1 Block as a free action and make
+    the check against that attack''s Block DC; success negates blockable damage and attached unblocked-strike effects. Critical
+    hits impose disadvantage. Saving-throw-only and automatic damage cannot be Blocked. Current conditions that prevent Block
+    still apply. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest;
+    a short rest normally takes one day and a long rest one week.'
+  description: A bottom-dwelling orb with two crablike pincers, a toothed mouth and two long eye stalks. Its dazzling central
+    eye and shifting lures draw swimmers into claw range.
+  senses: darkvision 120 ft., passive Perception 15
+  skills: Perception +5
+  languages: Deep Speech
+  traits:
+  - name: Many-Eyed Watch
+    description: While conscious and able to see, it has advantage on sight-based Wisdom (Perception) checks and cannot be
+      flanked. This does not reveal invisible creatures or grant sight through cover.
+  - name: Optical Powers
+    description: Eye rays and central-eye powers are magical creature powers, not cast spells, and use no spell slots, mana
+      or components. A visible target and an unobstructed line of effect are required; darkness, cover and invisibility affect
+      sight normally. Blinded prevents these sight-dependent powers and Block checks. An antimagic area suppresses a ray or
+      gaze whose origin, target or path is inside it; ongoing magical effects are suppressed there while their durations continue.
+      Leaving the area can restore an unexpired effect. Hovering is bodily buoyancy and continues in antimagic. This creature's
+      central eye has only its listed power.
+  - name: Water Breathing
+    description: It breathes water rather than air. It swims naturally and has no land-hovering speed. Outside water, use
+      the ordinary suffocation rules.
+  - name: Two Pincers
+    description: Each pincer can hold one creature, at most two total. A held creature is Grappled and can spend an action
+      for a DC 14 Strength or Dexterity check to escape. Release without an action, the eye becoming Incapacitated or separation
+      beyond 10 ft. ends that hold. A Pincer attack requires a free pincer or one already holding that target. Captives remain
+      in legal spaces. Carrying a captive no larger than Medium halves the eye's swim speed, once regardless of captive count;
+      a larger captive anchors it until released. The current Grappled move-action contested Strength option still applies.
+  - name: Recharge
+    description: Dazzling Cone starts available; while expended, roll 1d6 at the start of its turn and recover it on a 5 or
+      6.
+  actions:
+  - name: Multiattack
+    description: Make two Pincer attacks and one Bite attack, in any order. Resolve each attack and Block separately. Eye
+      Rays, Illusory Lure and Dazzling Cone are separate actions and cannot be substituted into this routine.
+  - name: Pincer
+    description: 'Melee attack: +6 to hit, reach 10 ft., one creature; Block DC 14. Unblocked strike: 10 (2d6 + 3) bludgeoning
+      damage. A Large or smaller creature is also held by that pincer using Two Pincers; a blocked strike neither damages
+      nor seizes.'
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 5 ft., one creature; Block DC 14. Unblocked strike: 10 (2d6 + 3) piercing
+      damage.'
+  - name: Eye Rays
+    description: 'Action; its two stalk eyes may each fire once, at two different visible creatures within 60 ft. The first
+      targets a humanoid; the second targets a non-humanoid creature. Each target makes a DC 14 Wisdom save. Failure: Snared
+      and Dazed until the end of that target''s next turn; success: no effect. These conditions end automatically and do not
+      become Paralyzed. Both eyes are spent whether it fires one or both; they are available again on its next turn. This
+      saving-throw-only effect cannot be Blocked. Firing either ray immediately ends Illusory Lure.'
+  - name: Illusory Lure
+    description: Action; both stalk eyes create one moving visual and sound illusion within a 20-ft. cube centered at a visible
+      point within 60 ft. It can resemble creatures, objects or an opening, but causes no actual damage, light, force, terrain
+      or movement. It lasts up to 1 minute. To maintain it beyond each following turn, the eye must spend its bonus action
+      while it can see the image; otherwise it ends at that turn's end. It ends immediately if it uses Eye Rays, creates another
+      lure, becomes Incapacitated or loses sight of the image. A creature that touches the image or spends an action examining
+      it with a successful DC 14 Intelligence (Investigation) check recognizes it as an illusion and sees through it thereafter.
+      Until recognized, an apparently opaque visual can obstruct that creature's ordinary sight through its pictured surface;
+      it never grants physical cover. This is a magical creature effect, not a cast spell.
+  - name: Dazzling Cone (Recharge 5-6)
+    description: 'Action; the central eye emits a 30-ft. cone. Each other creature in the cone that can see its light makes
+      a DC 14 Constitution save. Failure: Blinded and Dazed until the end of that creature''s next turn; success: no effect.
+      An already Blinded creature is unaffected. This is a magical flash rather than an antimagic cone, has no attack roll
+      and cannot be Blocked.'
+  source_naming:
+    original_name: Eye of the Deep
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eye of the Deep
+- name: Eye Globe
+  group: Lesser eye kin
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Tiny aberration, neutral evil
+  size: Tiny
+  type: aberration
+  alignment: neutral evil
+  cr: 1/2
+  xp: '100'
+  ac: '14'
+  hp: 10 (4d4)
+  speed: 5 ft., fly 30 ft. (hover)
+  abilities:
+    str: '6'
+    dex: '16'
+    con: '10'
+    int: '4'
+    wis: '12'
+    cha: '10'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 3 / +3 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 3; check +3 using Dexterity only. Natural armor, hovering
+    and claws grant no equipment Block or training. After a hit and before damage, spend 1 Block as a free action and make
+    the check against that attack''s Block DC; success negates blockable damage and attached unblocked-strike effects. Critical
+    hits impose disadvantage. Saving-throw-only and automatic damage cannot be Blocked. Current conditions that prevent Block
+    still apply. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest;
+    a short rest normally takes one day and a long rest one week.'
+  description: A hand-sized buoyant eye with four twitching stalks. Packs distract prey with frightening images and numbness
+    while the bolder members dart close to bite.
+  senses: darkvision 60 ft., passive Perception 13
+  skills: Perception +3, Stealth +5
+  languages: understands simple Deep Speech but cannot speak
+  condition_immunities: Charmed
+  traits:
+  - name: Many-Eyed Watch
+    description: While conscious and able to see, it has advantage on sight-based Wisdom (Perception) checks and cannot be
+      flanked. This does not reveal invisible creatures or grant sight through cover.
+  - name: Optical Powers
+    description: Eye rays and central-eye powers are magical creature powers, not cast spells, and use no spell slots, mana
+      or components. A visible target and an unobstructed line of effect are required; darkness, cover and invisibility affect
+      sight normally. Blinded prevents these sight-dependent powers and Block checks. An antimagic area suppresses a ray or
+      gaze whose origin, target or path is inside it; ongoing magical effects are suppressed there while their durations continue.
+      Leaving the area can restore an unexpired effect. Hovering is bodily buoyancy and continues in antimagic. This creature's
+      central eye has only its listed power.
+  - name: Command Ward
+    description: Magical effects cannot compel it to move, attack or obey a command. This does not prevent fear, damage or
+      ordinary nonmagical training.
+  - name: Small Ray Reserve
+    description: It can fire only one ray on its turn and has no reaction rays. After using Daze or Frost, it cannot use either
+      of those two rays on its next two turns; both become available at the start of its third following turn. Fear and Manipulation
+      remain available during that interval. Ending combat does not remove this timing.
+  actions:
+  - name: Bite
+    description: 'Action; melee attack: +0 to hit, reach 5 ft., one creature; Block DC 8. Unblocked strike: 1d4 - 2 piercing
+      damage, minimum 0.'
+  - name: Eye Ray
+    description: 'Action; choose exactly one ray and one visible target within 30 ft., subject to Small Ray Reserve. Fear:
+      one creature makes a DC 10 Wisdom save; failure is Afraid of the globe for up to 1 minute, repeating the save at the
+      end of each affected turn and ending on success. A successful save or the fear ending grants immunity to that globe''s
+      Fear ray for 24 hours; this ray never escalates fear. Daze: one creature makes a DC 10 Intelligence save, becoming Dazed
+      and Shocked until the end of its next turn on failure; success has no effect. Use Shocked''s low-Constitution special
+      rule normally. Frost: one creature makes a DC 10 Dexterity save, taking 3 (1d6) cold damage on failure or half on success.
+      Manipulation: move one unattended object weighing no more than 5 pounds up to 15 ft., keeping it within range and without
+      passing through solids or occupied spaces. Manipulation cannot make an attack, activate a magic item, manipulate a worn/carried
+      item or perform a precise task such as picking a lock. All four are magical creature powers; the save-only effects cannot
+      be Blocked.'
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eyeball
+- name: Bursting Claw Globe
+  group: Balloon eye kin
+  encounter_theme:
+  - Jungles
+  - Dungeons & lairs
+  meta: Small aberration, neutral
+  size: Small
+  type: aberration
+  alignment: neutral
+  cr: 1/4
+  xp: '50'
+  ac: '14'
+  hp: 7 (2d6)
+  speed: 5 ft., fly 40 ft. (hover)
+  abilities:
+    str: '8'
+    dex: '18'
+    con: '10'
+    int: '1'
+    wis: '8'
+    cha: '2'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 4 / +4 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 4; check +4 using Dexterity only. Natural armor, hovering
+    and claws grant no equipment Block or training. After a hit and before damage, spend 1 Block as a free action and make
+    the check against that attack''s Block DC; success negates blockable damage and attached unblocked-strike effects. Critical
+    hits impose disadvantage. Saving-throw-only and automatic damage cannot be Blocked. Current conditions that prevent Block
+    still apply. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest;
+    a short rest normally takes one day and a long rest one week.'
+  description: A red balloonlike globe with six tiny eyes and two clawed legs. It fastens to moving prey with both claws;
+    puncturing the thin hide ignites the gas inside.
+  senses: darkvision 60 ft., passive Perception 9
+  languages: —
+  damage_immunities: bludgeoning damage from nonmagical sources
+  traits:
+  - name: Buoyant Body
+    description: Its flight is bodily gas buoyancy and continues in antimagic. It has no eye rays, spellcasting or antimagic
+      cone. While conscious and able to see its six eyes prevent flanking; they do not grant immunity to Blinded.
+  - name: Claw Hold
+    description: It can hold only one Small, Medium or Large creature with both claws, keeping that captive within 5 ft. The
+      captive is Grappled, without Snared, and can attack the globe normally. At the start of each captive turn, before any
+      other effect of this hold, it may make a free DC 12 Strength or Dexterity check to escape. It or an ally within 5 ft.
+      may also spend an action for that check. Success ends the hold; there is no requirement to kill the globe. The current
+      Grappled move-action contested Strength option also applies. Release without an action, either participant reaching
+      0 HP, the globe becoming Incapacitated or separation beyond 5 ft. ends it. The globe cannot drag or lift its captive.
+      While holding, its AC is 10 and it cannot make Block checks; it retains its listed Block pool for after release.
+  - name: Rupture
+    description: When an unblocked attack deals piercing or slashing damage to it, when it takes at least 1 damage from a
+      magical source, or when it is reduced to 0 HP, it bursts and dies. Resolve the triggering damage and any applicable
+      Block first. A blocked strike with no remaining magical damage does not rupture it. Each other creature within 5 ft.
+      of its body takes 2 (1d4) fire damage automatically, without a save or Block; this includes its captive, any creature
+      grappling the globe and other claw globes. Determine affected creatures from their positions immediately before releasing
+      its Claw Hold, then end the hold and apply the blast. Record this body as burst before resolving blast damage, so each
+      globe produces only one explosion and a chain reaction cannot detonate an already burst body again. It has no immunity
+      to another globe's fire. This is a nonmagical gas explosion and works in antimagic.
+  actions:
+  - name: Latch with Claws
+    description: 'Action; Dexterity-based melee attack: +6 to hit, reach 5 ft., one Small, Medium or Large creature; Block
+      DC 14. An unblocked strike deals 2 (1d4) slashing damage and applies Claw Hold if it is not already holding a creature.
+      A blocked strike neither damages nor seizes. The globe remains in a legal adjacent space and does not enter the target''s
+      space.'
+  - name: Rake Captive
+    description: Action; only its own captive within 5 ft. takes 3 (1d6) slashing damage automatically, without an attack
+      roll or Block. This spends its action and causes no additional free damage at turn start. It cannot use this on another
+      creature or combine it with Latch.
+  source_naming:
+    original_name: Gorbel
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Gorbel
+- name: Gouging Eye
+  group: Eye tyrants and eye-kin
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Large aberration, neutral evil
+  size: Large
+  type: aberration
+  alignment: neutral evil
+  cr: '8'
+  xp: '3900'
+  ac: '17'
+  hp: 136 (16d10 + 48)
+  speed: 10 ft., fly 40 ft. (hover)
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '16'
+    int: '8'
+    wis: '12'
+    cha: '10'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 2 / +2 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 2; the Block check uses Dexterity only (+2). Natural armor
+    and natural weapons grant no equipment Block or armor/shield training. After a hit and before damage, spend 1 Block and
+    make the check against the printed Block DC. Success negates blockable damage and all riders requiring an unblocked strike;
+    failure still spends the Block. Critical hits impose disadvantage. Automatic and saving-throw-only effects cannot be Blocked.
+    Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest
+    takes one day; a long rest takes one week.'
+  description: A thick-shelled hunter with ten powerless eyestalks, four vestigial legs and a long, barbed tongue. Bred to
+    hunt other eye tyrants, it pins their magic beneath its central gaze before tearing at their vulnerable eyes.
+  senses: darkvision 60 ft., passive Perception 15
+  skills: Perception +5
+  languages: understands Common, Undercommon and the language of eye tyrants; communicates in shrieks
+  traits:
+  - name: Biological Buoyancy
+    description: The Gouging Eye's hover is nonmagical. Its small eyes provide ordinary all-around sight and no rays. It has
+      advantage on sight-based Perception checks and cannot be surprised by a creature it can see; this does not detect hidden
+      creatures automatically.
+  - name: Always-Open Suppressing Eye
+    description: While conscious and not Blinded, it projects a 60-foot cone from its central eye. Choose the cone's direction
+      when initiative is rolled and at the start of each of its turns; that direction remains fixed until its next turn. It
+      cannot voluntarily close this eye. Spells, magical creature powers and magical item properties are suppressed in the
+      cone, and magical attacks or rays cannot pass through it. An ongoing effect's duration and concentration continue while
+      its effects are suppressed; it resumes outside the cone if its duration remains. Mundane item functions, existing creature
+      bodies and the lasting physical results of instantaneous magic remain. Suppression neither dispels an effect nor removes
+      a curse or disease. Artifacts and divine interventions are unaffected. This is a magical creature power, not a cast
+      spell.
+  - name: Recoverable Eye Injury
+    description: Its Eye Gouge injures one magical eye rather than creating permanent blindness. A disabled eye loses only
+      its associated magical power. This does not apply the Blinded condition or remove ordinary sight from other functioning
+      eyes. Multiple injuries to the same eye do not stack or extend the duration.
+  actions:
+  - name: Multiattack
+    description: Makes one Barbed Tongue attack and one Bite attack, in either order. These are separate attacks and Block
+      checks.
+  - name: Barbed Tongue
+    description: 'Melee attack: +8 to hit, reach 15 ft., one target; Block DC 16. Unblocked strike: 9 (1d8 + 5) piercing damage.
+      If the target is an eye tyrant or related ocular aberration with a visible, functioning magical eye, resolve Eye Gouge.
+      Other targets take only the strike damage.'
+  - name: Bite
+    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 19 (4d6 + 5) piercing damage.'
+  - name: Eye Gouge (Barbed Tongue rider)
+    description: 'This is part of an unblocked Barbed Tongue strike, not another action or attack. The eligible target makes
+      a DC 15 Dexterity save. On failure, randomly choose one of its visible, functioning magical eyes: that eye''s associated
+      power is unavailable for up to 1 minute. A fully closed or armored eye cannot be chosen. The target repeats a DC 15
+      Constitution save at the end of each of its turns, restoring that eye on success. Any effect that restores at least
+      1 HP to the target may also restore one such disabled eye, chosen by the target. All such injuries end after 1 minute,
+      even without treatment. A successful initial save prevents the injury. The save rider cannot be Blocked separately;
+      a successful Block against the tongue prevents it.'
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Gouger
+- name: Ocular Hive Sovereign
+  group: Eye tyrants and eye-kin
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Huge aberration, lawful evil
+  size: Huge
+  type: aberration
+  alignment: lawful evil
+  cr: '16'
+  xp: '15000'
+  ac: '18'
+  hp: 250 (20d12 + 120)
+  speed: fly 20 ft. (hover)
+  abilities:
+    str: '22'
+    dex: '12'
+    con: '22'
+    int: '18'
+    wis: '18'
+    cha: '20'
+  proficiency_bonus: '+5'
+  ability_score_status: authored
+  block: 1 / +1 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 1; the Block check uses Dexterity only (+1). Natural armor
+    and natural weapons grant no equipment Block or armor/shield training. After a hit and before damage, spend 1 Block and
+    make the check against the printed Block DC. Success negates blockable damage and all riders requiring an unblocked strike;
+    failure still spends the Block. Critical hits impose disadvantage. Automatic and saving-throw-only effects cannot be Blocked.
+    Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest
+    takes one day; a long rest takes one week.'
+  description: An immense floating tyrant whose ten lesser eyes sit beneath fleshy hoods rather than on stalks. Its cavernous
+    mouth and commanding telepathy make it the center of a hive of otherwise hostile eye creatures.
+  senses: darkvision 120 ft., passive Perception 19
+  skills: Perception +9, Insight +9
+  saving_throws: Con +11, Wis +9, Cha +10
+  languages: Deep Speech, Undercommon, the language of eye tyrants; telepathy 120 ft.
+  traits:
+  - name: Hooded Eyes
+    description: Its lesser eyes are embedded in its hide. They cannot be severed as exposed eyestalks. It has one normal
+      HP pool; attacks against an eye use its printed AC and damage that pool. Gouging Eye injury can affect only an eye whose
+      hood is open at the moment of the strike.
+  - name: Central Suppressing Eye
+    description: When initiative is rolled, and thereafter only at the start of each of its own turns, it chooses whether
+      its central eye is open and fixes a direction for its 90-foot cone. The open/closed state and facing remain fixed until
+      the start of its next own turn; movement shifts the cone's origin without changing that facing, and other creatures'
+      turns or its legendary actions give no new choice. The cone operates while the eye is open and the Ocular Hive Sovereign
+      is conscious and not Blinded. Spells, magical creature powers and magical item properties are suppressed in the cone,
+      and magical attacks or rays cannot pass through it. An ongoing effect's duration and concentration continue while its
+      effects are suppressed; it resumes outside the cone if its duration remains. Mundane item functions, existing creature
+      bodies and the lasting physical results of instantaneous magic remain. Suppression neither dispels an effect nor removes
+      a curse or disease. Artifacts and divine interventions are unaffected. This is a magical creature power, not a cast
+      spell.
+  - name: Three-Ray Budget
+    description: It begins combat with 3 ray uses and resets its remaining uses to 3 at the start of each of its turns; unused
+      uses do not accumulate. Every lesser-eye activation, including a legendary Eye Ray, spends one use. It cannot activate
+      a lesser eye at zero uses. Each of its ten ray eyes can activate only once between the starts of its turns. Opening
+      the central eye does not spend this budget, but the cone suppresses its own lesser-eye effects in affected spaces. All
+      lesser rays are magical, save-only effects and cannot be Blocked.
+  - name: Hive Links
+    description: Hive Claim can maintain at most three links, each with its own 1-minute limit. Together the active links
+      require one concentration effect; adding a link does not extend an existing link. A link immediately ends if the Ocular
+      Hive Sovereign is Incapacitated, loses concentration, dies, or the linked creature is more than 120 ft. away. Links
+      never summon creatures, change their underlying allegiance or add actions.
+  - name: Legendary Action Budget
+    description: It has 3 legendary actions, restored at the start of its turn. Use one option at a time at the end of another
+      creature's turn, deducting its listed cost. Lesser rays also spend the shared Three-Ray Budget.
+  - name: Bodily Hover
+    description: Its bodily buoyancy is nonmagical and continues inside its central suppressing cone.
+  - name: Swallowed Prey (Bite rider)
+    description: |-
+      This is the ongoing result of Bite's natural-20 swallowing rider, not another action. It can hold only one swallowed creature. The captive is Blinded and Pinned and has total cover from outside. Pinned prevents movement but permits actions and bonus actions; Blinded prevents the captive's Block checks and imposes its usual attack disadvantage. The stomach uses the Ocular Hive Sovereign's AC 18 and shares its body HP; damage dealt from inside reduces that same HP pool. The Ocular Hive Sovereign cannot Block an attack originating inside its body. At the start of the Ocular Hive Sovereign's own turn, the captive takes 10 (3d6) acid damage automatically, without Block.
+      The captive can spend an action to make a DC 18 Strength or Dexterity check, escaping on success. Alternatively, an unblocked melee strike made from inside against AC 18 lets it escape immediately after resolving that strike's damage. Neither escape option costs a move action. The Ocular Hive Sovereign may release it without an action; Incapacitation or death releases it automatically. Escape or release ends the swallowing conditions and places the captive Prone in a legal unoccupied space within 5 ft. of the Ocular Hive Sovereign that can hold its body, or the nearest such legal space if none exists within 5 ft. Placement cannot be inside a solid or another creature; normal falling applies if the legal space is unsupported.
+      A captive that needs breathable air has grace equal to twice its Constitution score in rounds without breathable air, counting any uninterrupted deprivation already suffered before swallowing. After that grace, at the end of each of its own turns it makes a DC 10 Constitution save, increasing the DC by 1 for every previous such suffocation check. Failure, including being unable to make the save, reduces it to 0 HP and begins dying. Once that grace is exhausted, it cannot regain HP until it can breathe again. Breathing again resets the timer; mere escape into an airless space does not. A creature that needs no breath ignores only this suffocation procedure, not the other swallowing effects.
+  - name: Power Concentration
+    description: While concentrating on one of its listed creature powers, each separate event in which it actually takes
+      damage requires a Constitution save +11. The DC is the higher of 10 and half the actual damage taken from that event,
+      rounded down, after Block, immunity, resistance and damage reduction. Combine damage types from one attack or one separately
+      resolved effect into that event; separate attacks or damage effects require separate saves. Damage or feedback from
+      its own powers also counts. Failure, including being unable to make the save, ends its concentration and every power
+      maintained through that concentration effect; success maintains them. Its existing Incapacitated, death and other printed
+      ending conditions still apply.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 24 (4d8 + 6) piercing
+      damage. If the attack roll was a natural 20, it may swallow one Medium or smaller creature struck, provided its mouth
+      is empty.'
+  - name: Hive Claim
+    description: Action; choose one visible eye tyrant or eye-kin aberration within 120 ft. that is not already under another
+      creature's compulsion. A willing creature accepts the link; an unwilling creature makes a DC 18 Wisdom save. Failure
+      links it for up to 1 minute and applies Charmed and compulsion; success prevents the link. A creature immune to Charmed
+      cannot be linked against its will. A linked creature repeats the save at the end of each of its turns and whenever it
+      takes damage, ending the link on success; damage from the Ocular Hive Sovereign or its allies gives advantage on that
+      save. At the maximum three links, an existing link must be released before choosing another target. Success on any save,
+      or the link ending for any reason, grants immunity to unwilling Hive Claim from any Ocular Hive Sovereign for 24 hours.
+      Save-only; cannot be Blocked.
+  - name: Eye Rays
+    description: |-
+      Action; use up to three different available lesser eyes, each against one visible eligible creature within 90 ft. outside its suppressing cone. Each activation spends one use of the shared Three-Ray Budget. Resolve each ray separately.
+      1. Mortal Charm: a humanoid makes a DC 18 Wisdom save or is Charmed for 1 minute; repeat the save at the end of each affected turn and whenever it takes damage, ending on success. This gives no orders or allegiance.
+      2. Alien Charm: the same procedure against a nonhumanoid creature.
+      3. Lull: DC 18 Constitution save or Incapacitated and Prone until the end of the target's next turn; taking damage ends Incapacitated early.
+      4. Kinesis: a Large or smaller target makes a DC 18 Strength save or is moved up to 20 ft. horizontally to an unoccupied space the Ocular Hive Sovereign can see and is Pinned until the start of the Ocular Hive Sovereign's next turn. Movement stops before solid obstacles and cannot move it into a damaging space or unsupported air.
+      5. Calcification: DC 18 Constitution save or Snared for up to 1 minute; repeat the save at each affected turn's end, ending on success. It also ends if the Ocular Hive Sovereign is Incapacitated. The creature remains living flesh and stone does not permanently replace its body.
+      6. Ruin: DC 18 Dexterity save; 27 (6d8) force damage on failure, half on success.
+      7. Dread: DC 18 Wisdom save or Afraid for up to 1 minute; repeat the save at each affected turn's end, ending on success. A success or any ending grants immunity to this creature's Dread for 24 hours; reapplying this ray never escalates a fear stage.
+      8. Burden: DC 18 Constitution save or Hobbled for up to 1 minute; repeat the save at each affected turn's end, ending on success.
+      9. Pain: DC 18 Constitution save; 22 (5d8) necrotic damage on failure, half on success.
+      10. Withering: DC 18 Constitution save; 27 (6d8) necrotic damage on failure, half on success. On failure the target also cannot regain HP until the start of the Ocular Hive Sovereign's next turn. Reaching 0 HP follows the normal dying rules. A successful save against either charm ray, or the end of either ray's charm for any reason, grants immunity to both charm rays from this creature for 24 hours.
+  bonus_actions:
+  - name: Direct the Hive
+    description: Give one brief telepathic order to any number of currently linked creatures within 120 ft. The order can
+      require movement, an ordinary attack or another available action on each creature's own turn. It supplies no additional
+      action, attack, reaction or resource. A linked creature follows its latest order as safely as it can; an obviously suicidal
+      order is ignored. The link cannot compel it to expend limited-use powers, spell slots, consumables or its own HP. Without
+      an order it defends itself and takes no hostile action on the Ocular Hive Sovereign's behalf. Willing links can be ended
+      by the linked creature without an action.
+  legendary_actions:
+  - name: Drift (1 action)
+    description: Move up to 10 ft. using its fly speed.
+  - name: Bite (2 actions)
+    description: Make one Bite attack, respecting the one-captive limit.
+  - name: Eye Ray (2 actions)
+    description: Use one available lesser ray from Eye Rays. This spends one remaining use of the Three-Ray Budget; it grants
+      no extra eye activation.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Hive Mother
+  source_naming:
+    original_name: Hive Mother
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+- name: Lens-Eyed Drone
+  group: Eye tyrants and eye-kin
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Medium aberration, neutral evil
+  size: Medium
+  type: aberration
+  alignment: neutral evil
+  cr: '1'
+  xp: '200'
+  ac: '13'
+  hp: 27 (5d8 + 5)
+  speed: 30 ft., climb 20 ft.
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '12'
+    int: '6'
+    wis: '12'
+    cha: '14'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 3 / +3 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 3; the Block check uses Dexterity only (+3). Natural armor
+    and natural weapons grant no equipment Block or armor/shield training. After a hit and before damage, spend 1 Block and
+    make the check against the printed Block DC. Success negates blockable damage and all riders requiring an unblocked strike;
+    failure still spends the Block. Critical hits impose disadvantage. Automatic and saving-throw-only effects cannot be Blocked.
+    Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest
+    takes one day; a long rest takes one week.'
+  description: A hairy, soft-shelled worker with a single chest eye, a toothy mouth and a five-limbed body. Four clawed limbs
+    carry tools and a current Longspear; a flexible upper tentacle steadies its load. Its chest eye has one permanent specialty.
+  senses: darkvision 60 ft., passive Perception 11
+  languages: understands the language of eye tyrants; speaks in short phrases
+  source_naming:
+    original_name: Lensman
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  equipment:
+  - name: Longspear
+    description: Uses the current Longspear in two hands; the profile lists its ordinary thrust. Its harness carries mundane
+      tools and grants no armor or shield benefit. It has weapon proficiency, no armor/shield training and no equipment Block.
+  traits:
+  - name: One Chest-Eye Specialty
+    description: Before play, choose one of the six specialties in Lens Power, or roll 1d6; Mending is the default. The Lens-Eyed
+      Drone has only that specialty and cannot change it through rests. All specialties share the same 3-use supply, which
+      recovers after 24 hours; no specialty is a spell or adds player options.
+  - name: Climbing Worker
+    description: It can climb with its clawed limbs while holding one two-handed weapon in the others, but cannot attack with
+      that weapon while all four clawed limbs are needed to support its body. The upper tentacle handles light tools but supplies
+      no extra attack, action, shield or Block.
+  - name: Power Nature
+    description: Lens Power is magical and requires the chest eye to be open and able to perceive its target. It can concentrate
+      on only one sustained effect; losing concentration or becoming Incapacitated ends it.
+  - name: Power Concentration
+    description: While concentrating on one of its listed creature powers, each separate event in which it actually takes
+      damage requires a Constitution save +1. The DC is the higher of 10 and half the actual damage taken from that event,
+      rounded down, after Block, immunity, resistance and damage reduction. Combine damage types from one attack or one separately
+      resolved effect into that event; separate attacks or damage effects require separate saves. Damage or feedback from
+      its own powers also counts. Failure, including being unable to make the save, ends its concentration and every power
+      maintained through that concentration effect; success maintains them. Its existing Incapacitated, death and other printed
+      ending conditions still apply.
+  actions:
+  - name: Longspear
+    description: 'Melee weapon attack: +3 to hit, reach 10 ft., one target; Block DC 11. Unblocked strike: 5 (1d8 + 1) piercing
+      damage. It uses both hands and no shield.'
+  - name: Claw
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 3 (1d4 + 1) slashing damage.'
+  - name: Lens Power (3/24 hours)
+    description: |-
+      Action; expend one use to activate only the chosen chest-eye specialty. Affected targets or points must be visible within 30 ft. Save-only and automatic effects cannot be Blocked.
+      1. Feeling: one creature makes a DC 12 Wisdom save or is Charmed until the end of its next turn; this grants no order or allegiance. Alternatively, end one current fear-stage condition on one willing creature.
+      2. Mending (default): one willing creature, including itself, regains 11 (2d8 + 2) HP, up to its HP maximum. Apply current Diseased or other healing restrictions.
+      3. Unweaving: choose one ongoing spell or magical creature-power effect on one creature or a point in range. Roll 1d20 + 4 against that effect's printed save DC, or DC 18 if it has no DC. On success that one effect ends on the chosen creature or point; an area effect elsewhere continues. This does not remove curses, diseases, innate anatomy, magic-item properties or instantaneous consequences.
+      4. Interpretation: for 10 minutes with concentration, it can speak and understand one spoken language known by a willing creature present when this power starts. It gains no reading, code-breaking, telepathy or knowledge beyond the words spoken.
+      5. Mirage: create one silent image in a 10-foot cube for up to 1 minute with concentration. It emits no light and has no physical body or actions. On later turns the Lens-Eyed Drone must spend an action to move the image up to 20 ft. or change its appearance, keeping it in range. Physical interaction reveals it as insubstantial; an observer can spend an action to examine it and make a DC 12 Intelligence save, recognizing the illusion on success.
+      6. Ward: one willing creature gains resistance to one selected damage type—acid, cold, fire, lightning or sonic—for up to 1 minute with concentration. One creature and one type only; a new ward replaces the old one.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Lensman
+- name: Triple-Mouthed Observer
+  group: Eye tyrants and eye-kin
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large aberration, lawful neutral
+  size: Large
+  type: aberration
+  alignment: lawful neutral
+  cr: '12'
+  xp: '8400'
+  ac: '18'
+  hp: 180 (19d10 + 76)
+  speed: fly 20 ft. (hover)
+  abilities:
+    str: '14'
+    dex: '12'
+    con: '18'
+    int: '18'
+    wis: '16'
+    cha: '18'
+  proficiency_bonus: '+4'
+  ability_score_status: authored
+  block: 1 / +1 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 1; the Block check uses Dexterity only (+1). Natural armor
+    and natural weapons grant no equipment Block or armor/shield training. After a hit and before damage, spend 1 Block and
+    make the check against the printed Block DC. Success negates blockable damage and all riders requiring an unblocked strike;
+    failure still spends the Block. Critical hits impose disadvantage. Automatic and saving-throw-only effects cannot be Blocked.
+    Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest
+    takes one day; a long rest takes one week.'
+  description: A pink-and-purple chitinous sphere with three evenly spaced main eyes and three mouths on retractable stalks.
+    Six smaller eyes crown the shell. Its precise telekinetic fields and patient mental probes suit a planar manipulator more
+    than a ravening hive soldier.
+  senses: truesight 60 ft., passive Perception 17
+  skills: Perception +7, Insight +7, Arcana +8
+  languages: Deep Speech, Common; telepathy 120 ft.
+  saving_throws: Con +8, Int +8, Wis +7
+  traits:
+  - name: Threefold Anatomy
+    description: It has three mouths, three force-projecting main eyes and six lesser-ray eyes. Label the mouths A–C, main
+      eyes A–C and the six lesser eyes by their powers. Each individual mouth and each individual eye can be used at most
+      once between the starts of its turns; Deflecting Gaze counts as using its chosen main eye. It has one turn, one HP pool
+      and one reaction. A disabled organ cannot be chosen until recovered.
+  - name: Shared Eye Focus
+    description: It begins combat with 3 eye-focus uses and resets its remaining uses to 3 at the start of its turn; unused
+      uses do not accumulate. Every Kinetic Gaze, Lesser Ray, Mental Probe and Deflecting Gaze spends one use. None works
+      with zero uses, and nothing grants another action. Its passive truesight and nonmagical hover do not spend focus. All
+      focus powers are magical and can be suppressed by antimagic.
+  - name: Blood-Draining Holds
+    description: Each mouth can hold one Medium or smaller captive; at most three captives in total. A held creature is Grappled
+      and has disadvantage on Block checks. An occupied mouth can Bite only its captive. At the start of each of the Triple-Mouthed
+      Observer's turns, each living, blood-bearing captive loses 2 HP to blood drain; this automatic damage cannot be Blocked
+      and does not heal the Triple-Mouthed Observer. At the start of a captive's turn it can make a DC 16 Strength or Dexterity
+      check without an action, escaping on success, and can spend an action to repeat that check. The hold also ends on release
+      without an action, separation beyond 5 ft., or the Triple-Mouthed Observer becoming Incapacitated. Carrying any captive
+      halves its movement and requires room for both bodies.
+  - name: One Mental Link
+    description: Dominion requires concentration and can affect only one creature. It ends on lost concentration, Incapacitation,
+      death, separation beyond 90 ft. or voluntary release without an action. Other eye powers do not supply additional concentration.
+      Charmed grants no loyalty beyond the particular compulsion described in Dominion.
+  - name: Power Concentration
+    description: While concentrating on one of its listed creature powers, each separate event in which it actually takes
+      damage requires a Constitution save +8. The DC is the higher of 10 and half the actual damage taken from that event,
+      rounded down, after Block, immunity, resistance and damage reduction. Combine damage types from one attack or one separately
+      resolved effect into that event; separate attacks or damage effects require separate saves. Damage or feedback from
+      its own powers also counts. Failure, including being unable to make the save, ends its concentration and every power
+      maintained through that concentration effect; success maintains them. Its existing Incapacitated, death and other printed
+      ending conditions still apply.
+  actions:
+  - name: Threefold Assault
+    description: Action; choose up to three attacks or activations in any combination from Bite, Kinetic Gaze and Lesser Ray.
+      Each requires a different available organ, and each eye activation spends one Shared Eye Focus use. Resolve the options
+      one at a time; it cannot use a ray a second time through another eye. Mental Probe is a separate action and cannot replace
+      an option.
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 6 (1d8 + 2) piercing damage.
+      If the chosen mouth is free, a Medium or smaller creature struck makes a DC 16 Strength save or is held in its Blood-Draining
+      Holds. A Block prevents the damage and hold.'
+  - name: Kinetic Gaze
+    description: 'One available main eye projects one of these two effects at a visible target within 90 ft., spending one
+      focus. Force Blow: ranged magical attack, +8 to hit; Block DC 16; unblocked strike deals 15 (2d10 + 4) force damage.
+      Push: a Large or smaller creature makes a DC 16 Strength save or moves up to 20 ft. horizontally directly away, stopping
+      in the last unoccupied supported space before any obstacle or hazard; success prevents movement. Push is save-only and
+      cannot be Blocked. The third use of a main eye, Deflecting Gaze, is a reaction listed separately.'
+  - name: Lesser Ray
+    description: |-
+      Activate one available lesser eye against one visible eligible creature within 90 ft., spending one focus. These effects use saves or automatic damage and cannot be Blocked.
+      1. Dominion: a creature not under another creature's compulsion makes a DC 16 Wisdom save. Failure applies Charmed and compulsion for up to 1 minute with concentration. It obeys one brief telepathic order issued when the ray starts, using only its own ordinary movement and actions. It cannot be ordered to harm itself, enter an obvious hazard or spend a limited-use resource. With no valid order it defends itself. Repeat the save at each affected turn's end and whenever it takes damage, ending on success; damage from the Triple-Mouthed Observer or its allies gives advantage. A creature immune to Charmed is unaffected. Any successful save or any ending of the effect grants immunity to unwilling Dominion from any Triple-Mouthed Observer for 24 hours.
+      2. Enervation: DC 16 Constitution save; 18 (4d8) necrotic damage on failure, half on success. No ability-score or maximum-HP loss.
+      3. Fear: DC 16 Wisdom save or Afraid for up to 1 minute; repeat at each affected turn's end, ending on success. A successful save or any ending grants immunity to this creature's Fear ray for 24 hours; reapplying this ray never escalates a fear stage.
+      4. Deathly Ray: DC 16 Constitution save; 27 (6d8) necrotic damage on failure, half on success. At 0 HP use normal dying rules.
+      5. Force Darts: three darts strike the one chosen target for a combined 10 (3d4 + 3) force damage, automatically. Total cover prevents all darts. This is one activation, not three attacks.
+      6. Freezing Ray: DC 16 Dexterity save; 21 (6d6) cold damage on failure, half on success.
+  - name: Mental Probe
+    description: Action; spend one focus. One visible creature within 60 ft. makes a DC 16 Intelligence save, taking 14 (4d6)
+      psychic damage on failure or half on success. On failure it is also Confused until the end of its next turn. This recovers
+      automatically; it does not permanently alter memories, personality or ability scores. The save-only power cannot be
+      Blocked.
+  reactions:
+  - name: Deflecting Gaze
+    description: When a physical projectile from a ranged weapon attack hits the Triple-Mouthed Observer and the attacker
+      is within 90 ft. and visible, it can spend its reaction, one focus and one unused main eye to reduce that attack's damage
+      by 16 (3d10), to a minimum of 0. This can affect a magical arrow or bolt but not a spell, an area effect or an entire
+      volley. It does not reflect the missile or grant Block. If damage remains, ordinary Block can be attempted separately,
+      subject to the normal timing and pool.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Observer
+- name: Blind Helm Orb
+  group: Eye tyrants and eye-kin
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Medium aberration, neutral
+  size: Medium
+  type: aberration
+  alignment: neutral
+  cr: 1/2
+  xp: '100'
+  ac: '12'
+  hp: 38 (7d8 + 7)
+  speed: fly 20 ft. (hover)
+  abilities:
+    str: '6'
+    dex: '8'
+    con: '12'
+    int: '3'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 0 / -1 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 0; the Block check uses Dexterity only (-1). Natural armor
+    and natural weapons grant no equipment Block or armor/shield training. After a hit and before damage, spend 1 Block and
+    make the check against the printed Block DC. Success negates blockable damage and all riders requiring an unblocked strike;
+    failure still spends the Block. Critical hits impose disadvantage. Automatic and saving-throw-only effects cannot be Blocked.
+    Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest
+    takes one day; a long rest takes one week.'
+  description: A chalk-white orb with a toothless mouth, useless small eyes and an oversized milky central eye. It lives sheltered
+    among an eye-crewed vessel's inner chambers, where a willing partner can feed it sight and help it coordinate the crew.
+  senses: blind; hearing-based passive Perception 13
+  skills: Perception +3 (hearing only)
+  languages: understands the language of eye tyrants; cannot speak
+  source_naming:
+    original_name: Orbus
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  traits:
+  - name: Blind, Buoyant Body
+    description: It is Blinded and has no blindsight or truesight. It cannot make Block checks or vision-based checks. Its
+      nonmagical hover works without sight, and it can orient its central eye toward an audible direction without choosing
+      a visible target. It has no functional bite or lesser-eye attack.
+  - name: Crew Conduit
+    description: Crew Channel works only aboard a vehicle that already has working propulsion, controls and sufficient crew
+      under its own rules. A willing eye tyrant or eye-kin within 30 ft. must spend its action each round supplying visual
+      impressions and magical guidance to the Blind Helm Orb. The partner must see the route or maneuver and cannot supply
+      guidance through total cover. Each partner can feed only one Blind Helm Orb at a time; multiple orbs cannot assist the
+      same vehicle check. This never establishes control over a creature.
+  - name: Sheltered Specialist
+    description: Crew Channel assists one existing vehicle check. The vehicle continues to use its own movement, propulsion,
+      resource and crew rules; a Blind Helm Orb supplies no separate movement ability. It can take ordinary nonattack actions
+      such as moving away from danger.
+  actions:
+  - name: Crew Channel
+    description: Action; while touching its vehicle's controls and receiving this round's willing guidance through Crew Conduit,
+      choose that vehicle's operator within 30 ft. Before the start of the Blind Helm Orb's next turn, the operator may add
+      1d4 to one check to navigate a visible route, steer through a hazard or avoid a collision, declaring the die before
+      rolling the check. It cannot modify an attack, damage, save, Block or a check unrelated to operating that vehicle. The
+      assistance expires if the vehicle, operator or visual partner is no longer in the required position, the partner becomes
+      Incapacitated, or the Blind Helm Orb starts Suppressing Eye. The 1d4 never stacks with another Crew Channel. For Crew
+      Channel only, the willing visual partner may identify an operator it can see within that 30-ft. range, letting the orb
+      target that operator without sight despite Blinded. This exception grants no sight and does not permit other distant
+      targeting.
+  - name: Suppressing Eye
+    description: Action; fix a direction and project a 30-foot cone until the start of its next turn, or until it is Incapacitated.
+      It can repeat this action to continue a cone, choosing its new direction each time. This action does not require sight
+      and is an exception to Blinded's targeting limit for this cone only. Spells, magical creature powers and magical item
+      properties are suppressed in the cone, and magical attacks or rays cannot pass through it. An ongoing effect's duration
+      and concentration continue while its effects are suppressed; it resumes outside the cone if its duration remains. Mundane
+      item functions, existing creature bodies and the lasting physical results of instantaneous magic remain. Suppression
+      neither dispels an effect nor removes a curse or disease. Artifacts and divine interventions are unaffected. This is
+      a magical creature power, not a cast spell. Its own Crew Conduit and Crew Channel are unavailable while this cone operates.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Orbus
+- name: Rooted Ocular Overseer
+  group: Eye tyrants and eye-kin
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Huge aberration, lawful evil
+  size: Huge
+  type: aberration
+  alignment: lawful evil
+  cr: '15'
+  xp: '13000'
+  ac: '18'
+  hp: 228 (24d12 + 72)
+  speed: 5 ft.
+  abilities:
+    str: '22'
+    dex: '8'
+    con: '16'
+    int: '20'
+    wis: '18'
+    cha: '20'
+  proficiency_bonus: '+5'
+  ability_score_status: authored
+  block: 0 / -1 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 0; the Block check uses Dexterity only (-1). Natural armor
+    and natural weapons grant no equipment Block or armor/shield training. After a hit and before damage, spend 1 Block and
+    make the check against the printed Block DC. Success negates blockable damage and all riders requiring an unblocked strike;
+    failure still spends the Block. Critical hits impose disadvantage. Automatic and saving-throw-only effects cannot be Blocked.
+    Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest
+    takes one day; a long rest takes one week.'
+  description: A vast fleshy tree anchored on creeping roots. Thirteen eye buds cap its upper branches, three mouths mutter
+    around the trunk, and eight thorned vines manipulate its surroundings. Its changing fungal coat blends into the chambers
+    from which it directs a hive.
+  senses: darkvision 120 ft., passive Perception 19
+  skills: Arcana +10, Insight +9, Perception +9
+  languages: Deep Speech, Undercommon, the language of eye tyrants; telepathy 120 ft.
+  saving_throws: Con +8, Int +10, Wis +9
+  traits:
+  - name: Rooted Body
+    description: It occupies a 15-foot square and crawls on its root base; it cannot levitate or fly. Its vines reach 15 ft.
+      It has eight vines but only the attacks printed in Vine Assault, one ordinary turn and one reaction. Its body and eyes
+      share one HP pool; attacks use the printed AC. No automatic guard, retinue or offspring appears with it.
+  - name: Thirteen-Eye Budget
+    description: It begins combat with 2 eye activations and resets the remaining number to 2 at the start of each of its
+      turns; unused activations do not accumulate. Every numbered eye use spends one activation, including Rebounding Eye.
+      Each specific eye can be used only once between the starts of its turns. Finite 24-hour uses are separate limits; an
+      eye lacking either an activation or a daily use cannot operate. Each eye uses an action unless activated through Eye
+      Council; Rebounding Eye instead uses its reaction. Eyes require an open, functioning bud and line of effect. Unless
+      stated otherwise, targets must be visible. All eye effects are magical, save-only or automatic, and cannot be Blocked.
+  - name: Single Concentration
+    description: Kinetic Hold, Dominion, Shelter and Stasis use concentration. It can concentrate on only one of these at
+      a time; beginning another ends the previous one. Concentration also ends on Incapacitation or death. The temporary barrier
+      from Shaping lasts its printed hour independently.
+  - name: Fungal Camouflage
+    description: It can change the color of its fungal coat without an action. While it has not moved since its last turn,
+      it has advantage on Stealth checks among similarly colored vegetation, fungi or stone. This does not make it Invisible
+      or hide it from a creature already watching it.
+  - name: Vine Captives
+    description: At most two vines can each hold one Large or smaller creature, and an occupied vine can attack only its own
+      captive. A held creature is Grappled, has disadvantage on Block checks, and cannot take move actions except the current
+      contested Strength option to move both creatures 5 ft. At the start of its turn the captive can make a DC 18 Strength
+      or Dexterity check without an action, escaping on success; it can also spend an action to repeat. The hold ends on release
+      without an action, separation beyond 15 ft., or the Rooted Ocular Overseer becoming Incapacitated.
+  - name: Power Concentration
+    description: While concentrating on one of its listed creature powers, each separate event in which it actually takes
+      damage requires a Constitution save +8. The DC is the higher of 10 and half the actual damage taken from that event,
+      rounded down, after Block, immunity, resistance and damage reduction. Combine damage types from one attack or one separately
+      resolved effect into that event; separate attacks or damage effects require separate saves. Damage or feedback from
+      its own powers also counts. Failure, including being unable to make the save, ends its concentration and every power
+      maintained through that concentration effect; success maintains them. Its existing Incapacitated, death and other printed
+      ending conditions still apply.
+  actions:
+  - name: Vine Assault
+    description: Action; make four Thorned Vine attacks using different vines. It cannot combine Eye Council with this action.
+  - name: Thorned Vine
+    description: 'Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 15 (2d8 + 6) slashing
+      damage. If the chosen vine is free, a Large or smaller creature struck makes a DC 18 Strength save or is held in Vine
+      Captives. A Block prevents damage and the hold.'
+  - name: Eye Council
+    description: Action; activate up to two different available eye actions listed below, respecting Thirteen-Eye Budget and
+      every 24-hour use limit. Eye Council supplies no extra vine attack. Rebounding Eye is a reaction and cannot be chosen
+      here.
+  - name: 1. Rime Eye (3/24 hours)
+    description: Activate this eye to project a 60-foot cone. Creatures in the cone make a DC 18 Dexterity save, taking 28
+      (8d6) cold damage on failure or half on success. Total cover prevents the effect. Each of its three uses returns after
+      24 hours.
+  - name: 2. Unweaving Eye
+    description: Choose one ongoing spell or magical creature-power effect on one creature or a point within 90 ft. Roll 1d20
+      + 10 against its printed save DC, or DC 18 if it has no DC. On success that one effect ends on the chosen creature or
+      point; an area effect elsewhere continues. This does not remove diseases, curses, magic-item properties, innate anatomy
+      or instantaneous consequences.
+  - name: 3. Arresting Eye
+    description: One creature within 90 ft. makes a DC 18 Constitution save or is Stunned until the end of its next turn.
+      Success has no effect; the short duration ends automatically.
+  - name: 4. Forked Lightning Eye (3/24 hours)
+    description: Choose one creature within 90 ft. and up to two other creatures within 30 ft. of the first target; each must
+      be visible and in line of effect from the Rooted Ocular Overseer. Each makes a DC 18 Dexterity save, taking 21 (6d6)
+      lightning damage on failure or half on success. No creature can be targeted twice by this activation. Each of its three
+      uses returns after 24 hours.
+  - name: 5. Kinetic Hold Eye
+    description: Choose one Large or smaller creature within 60 ft. It makes a DC 18 Strength save or is moved up to 20 ft.
+      horizontally to an unoccupied supported space the Rooted Ocular Overseer can see, then Pinned until the start of the
+      Rooted Ocular Overseer's next turn with concentration. Movement stops before an obstacle or damaging space. Success
+      prevents all effects. Instead, it may move one unattended object weighing at most 250 lb. up to 20 ft. to a supported
+      space within range; this cannot strike or crush a creature, manipulate worn or held gear, or deal falling damage.
+  - name: 6. Dread Eye
+    description: One creature within 90 ft. makes a DC 18 Wisdom save or is Afraid for up to 1 minute. Repeat the save at
+      each affected turn's end, ending on success. The effect also ends if the Rooted Ocular Overseer dies. A successful save
+      or any ending grants immunity to Dread Eye from this creature for 24 hours; reapplying it never escalates a fear stage.
+  - name: 7. Accord Eye
+    description: Up to three creatures within 60 ft. each make a DC 18 Wisdom save or are Charmed by the Rooted Ocular Overseer
+      for up to 1 minute. Each repeats the save at its turn's end and whenever it takes damage, ending on success. This gives
+      no orders or allegiance. A creature immune to Charmed is unaffected. Success or any ending of this charm grants immunity
+      to Accord Eye from any Rooted Ocular Overseer for 24 hours.
+  - name: 8. Dominion Eye
+    description: One creature within 90 ft. that is not under another creature's compulsion makes a DC 18 Wisdom save. Failure
+      applies Charmed and compulsion for up to 1 minute with concentration. The Rooted Ocular Overseer issues one brief telepathic
+      order when the eye starts and can change it with a bonus action while the target remains in range. The target uses only
+      its own ordinary actions and movement, cannot be ordered into an obvious hazard or self-harm, and cannot be compelled
+      to spend a limited resource. Without a valid order it defends itself. It repeats the save at its turn's end and whenever
+      it takes damage; damage from the Rooted Ocular Overseer or its allies grants advantage. The effect ends on success,
+      separation beyond 90 ft., lost concentration or Incapacitation of the Rooted Ocular Overseer. A creature immune to Charmed
+      is unaffected. Any successful save or ending grants immunity to unwilling Dominion Eye from any Rooted Ocular Overseer
+      for 24 hours.
+  - name: 9. Counsel Eye
+    description: 'Up to three creatures within 60 ft. that can understand its words each make a DC 18 Wisdom save. Failure
+      applies compulsion until the end of that creature''s next turn: choose one order for all targets—halt, withdraw by a
+      safe route, or approach one visible safe location. The order can spend only each target''s ordinary movement; it cannot
+      require an attack, resource expenditure, self-harm or entry into a hazard. Damage ends it for that target. A creature
+      immune to Charmed is unaffected. Success or any ending grants immunity to Counsel Eye from any Rooted Ocular Overseer
+      for 24 hours.'
+  - name: 10. Shaping Eye (1/24 hours)
+    description: Create one plain wood-like or stone-like barricade on supported unoccupied ground within 30 ft., occupying
+      at most a 10-foot cube and weighing at most 500 lb. It has AC 15 and 30 HP and lasts 1 hour or until destroyed. It cannot
+      enclose a creature, appear in a creature's space, create food, valuables, reagents, armor, weapons or machinery, or
+      move after creation. Its shape must leave every creature a legal unoccupied space. The use returns after 24 hours.
+  - name: 12. Shelter Eye (3/24 hours)
+    description: One willing creature within 30 ft., including itself, has advantage on saves against spells and magical creature
+      effects for up to 1 minute with concentration. One creature only; starting another concentration effect ends this shelter.
+      Each of its three uses returns after 24 hours.
+  - name: 13. Stasis Eye (1/24 hours)
+    description: One creature within 90 ft. makes a DC 18 Constitution save. Failure applies Stunned and Snared for up to
+      1 minute with concentration; success prevents both. The target repeats the Constitution save at the start of each of
+      its turns without an action, ending both conditions on success. Any damage ends both after resolving the damage. Separation
+      beyond 90 ft. also ends the effect. This is temporary immobilization, not halted aging or permanent imprisonment. The
+      use returns after 24 hours.
+  reactions:
+  - name: 11. Rebounding Eye (3/24 hours)
+    description: After it succeeds on a save against a spell that targets only the Rooted Ocular Overseer, it may spend its
+      reaction, one available eye activation and one daily use to send a force pulse toward the caster, if the caster is visible
+      within 90 ft. The caster makes a DC 18 Constitution save, taking 13 (3d8) force damage on failure or half on success.
+      The original spell retains its normal successful-save result; the pulse does not recast or duplicate it. This save-only
+      pulse cannot be Blocked. Each of the three uses returns after 24 hours.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Overseer
+- name: Vigilant Eye Scout
+  group: Eye tyrants and eye-kin
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Large aberration, neutral
+  size: Large
+  type: aberration
+  alignment: neutral
+  cr: '4'
+  xp: '1100'
+  ac: '14'
+  hp: 52 (8d10 + 8)
+  speed: fly 30 ft. (hover)
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '12'
+    int: '4'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 3 / +3 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 3; the Block check uses Dexterity only (+3). Natural armor
+    and natural weapons grant no equipment Block or armor/shield training. After a hit and before damage, spend 1 Block and
+    make the check against the printed Block DC. Success negates blockable damage and all riders requiring an unblocked strike;
+    failure still spends the Block. Critical hits impose disadvantage. Automatic and saving-throw-only effects cannot be Blocked.
+    Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest
+    takes one day; a long rest takes one week.'
+  description: A cautious sphere with three huge unlidded eyes around its body, a compound crown eye, six small eye spots
+    and a barbed underside tentacle. It gathers information, deceives pursuers and escapes rather than defending a hive to
+    the death.
+  senses: truesight 60 ft., passive Perception 17
+  skills: Perception +7, Stealth +5
+  languages: the language of eye tyrants; temporary spoken languages through Crown Speech
+  traits:
+  - name: Watchful Eyes
+    description: Its main eyes and crown give advantage on sight-based Perception checks and prevent surprise by a creature
+      it can see. They do not automatically reveal a successfully hidden creature. Truesight is magical and works only within
+      60 ft. The six small eye spots provide sight but no additional powers or actions.
+  - name: One Eye Task
+    description: It has one action on its turn and can use only one listed eye task with that action. Surface Probe, False
+      Image, Lift, Short Step, Crown Speech, Whisper and Safe Diversion are all eye tasks. It cannot take several tasks because
+      it has several eyes. Truesight is passive; its hover is nonmagical.
+  - name: One Concentration
+    description: Surface Probe, False Image and Crown Speech require concentration; starting one ends the previous one. Becoming
+      Incapacitated or dying ends concentration. All eye tasks are magical creature powers; they do not cast or grant spells.
+  - name: Power Concentration
+    description: While concentrating on one of its listed creature powers, each separate event in which it actually takes
+      damage requires a Constitution save +1. The DC is the higher of 10 and half the actual damage taken from that event,
+      rounded down, after Block, immunity, resistance and damage reduction. Combine damage types from one attack or one separately
+      resolved effect into that event; separate attacks or damage effects require separate saves. Damage or feedback from
+      its own powers also counts. Failure, including being unable to make the save, ends its concentration and every power
+      maintained through that concentration effect; success maintains them. Its existing Incapacitated, death and other printed
+      ending conditions still apply.
+  actions:
+  - name: Barbed Shock Tentacle
+    description: 'Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 9 (2d6 + 2) piercing plus
+      3 (1d6) lightning damage. A creature struck makes a DC 13 Constitution save or is Stunned until the end of its next
+      turn. The condition ends automatically; a successful Block prevents the damage and the save.'
+  - name: Surface Probe
+    description: Action; choose one visible creature within 60 ft. It makes a DC 13 Intelligence save. Failure lets the Vigilant
+      Eye Scout read only its immediate emotional state and whether it currently intends to approach, flee or attack, for
+      up to 1 minute with concentration while it stays visible and in range. The target knows that its mind is being probed.
+      It repeats the save at each turn's end, ending on success. Any success or any ending grants immunity to Surface Probe
+      from every Vigilant Eye Scout for 24 hours. This does not read memories, passwords, hidden identities or exact plans.
+      No damage or Block.
+  - name: False Image
+    description: Action; create one image with sound in a 10-foot cube at a visible point within 60 ft. for up to 1 minute
+      with concentration. It can resemble a creature, object or scene but cannot deal damage, impede movement, emit light
+      or create physical shadow creatures. On later turns the Vigilant Eye Scout must spend its action to move the image up
+      to 30 ft. or change its appearance or sounds, keeping it in range. Physical interaction reveals it as insubstantial.
+      A creature can spend an action to examine it and make a DC 13 Intelligence save, recognizing the illusion on success.
+      Truesight or another precise sense that does not use sight ignores the image.
+  - name: Lift
+    description: Action; move one visible unattended object weighing no more than 1,000 lb. within 30 ft. up to 20 ft. to
+      another supported unoccupied space in that range. The movement stops before an obstacle or occupied space. It cannot
+      move a creature, seize worn or held gear, strike a target, crush it or drop an object to deal damage. The object settles
+      at the end of the action; no ongoing telekinetic creature or extra action is created.
+  - name: Short Step (2/24 hours)
+    description: Action; teleport itself and its carried gear up to 30 ft. to one visible unoccupied supported space. It cannot
+      carry another creature with this task or cross to another plane. Each of the two uses returns after 24 hours.
+  - name: Crown Speech
+    description: Action; for up to 10 minutes with concentration, it can speak and understand spoken languages used by creatures
+      it can currently hear within 60 ft. This grants no reading, code-breaking, telepathy or knowledge beyond the words spoken.
+  - name: Whisper
+    description: Action; send up to 25 words to one visible creature within 120 ft. and not behind total cover. Only that
+      creature hears the magical whisper; it must know a language used in the message to understand. It may immediately answer
+      up to 25 words without an action. This supplies no compulsion, mind reading or continuing link.
+  - name: Safe Diversion (2/24 hours)
+    description: 'Action; one visible creature within 60 ft. that can hear and understand it makes a DC 13 Wisdom save. Failure
+      applies Charmed and compulsion until the end of the target''s next turn: choose one simple instruction to look toward
+      a harmless visible distraction, halt, or move by a safe route toward a visible exit. It uses only ordinary movement
+      and does not require an attack, resource expenditure, self-harm or entry into a hazard. Damage ends both conditions.
+      A creature immune to Charmed is unaffected. Success or any ending grants immunity to Safe Diversion from every Vigilant
+      Eye Scout for 24 hours. Each of the two uses returns after 24 hours. The save-only task cannot be Blocked.'
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Watcher

@@ -43,7 +43,8 @@ class HexReviewTests(unittest.TestCase):
     def test_dependencies_include_ancestries_feats_classes_and_npc_rules(self):
         dependencies = [entry for entry in self.reviews if entry['details'].get('review_kind') == 'hex-dependency']
         owners = {entry['details']['review_origin']['entry'] for entry in dependencies}
-        self.assertTrue({'Hexer', 'Hex warrior', 'Fighter', 'Hex casting', 'elf', 'Gnome', 'Shadowling', 'Omen Elf Hexer'} <= owners, owners)
+        self.assertTrue({'Hexer', 'Hex warrior', 'Monk', 'Hex casting', 'elf', 'Gnome', 'Shadowling', 'Omen Elf Hexer'} <= owners, owners)
+        self.assertNotIn('Fighter', owners)
         for entry in dependencies:
             details = entry['details']
             self.assertEqual(details['review_status'], 'needs-design')

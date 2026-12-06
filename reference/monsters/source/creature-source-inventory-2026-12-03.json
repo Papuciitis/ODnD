@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 149 profiles are added across sixteen incremental batches, including fifteen authored lore adaptations; 178 candidates remain queued.",
+  "scope": "Reviewed source inventory with reusable names; 173 profiles are added across seventeen incremental batches, including 24 researched contents-only adaptations; 154 mechanically backed candidates remain queued.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -201,13 +201,15 @@
         "25 named contents candidates recorded, including Beholder Spawn umbrella and its two subtypes; 0 complete creature statblocks verified.",
         "TOC OCR damages several names/page numbers. Public contents thumbnail was inspected and resolves 'Bite Beholder Spawn' to Elite Beholder Spawn. Page 22 and 27 are sequence inferences marked explicitly.",
         "Beholders p7 and Magic Eye Ray p7 are section/ability headings, not treated as confirmed creature statblocks.",
-        "Full-source exhaustiveness cannot be claimed. Statblock counts, formal types and themes need full-page review."
+        "Full-source exhaustiveness cannot be claimed. Statblock counts, formal types and themes need full-page review.",
+        "All 24 current adaptations are added using independently retrieved legacy descriptions/rules and explicit authored completions; no full statblock from the supplied book is claimed."
       ],
       "counts": {
         "reported_pages": 37,
         "complete_statblocks_verified": 0,
         "named_contents_candidates_including_umbrella": 25,
-        "umbrella_headings": 1
+        "umbrella_headings": 1,
+        "current_adaptations_added": 24
       },
       "code": "S9"
     },
@@ -8889,35 +8891,41 @@
       "page": "10",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Astereater",
-      "proposed_name": "Star-Eater Eye",
+      "proposed_name": "Asteroid Maw",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "10",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based reading of the name as a star-eater, with the eye motif drawn from the book's subject.",
-      "rename_reason": "Provisional title-based reading of the name as a star-eater, with the eye motif drawn from the book's subject.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Star-Eater Eye",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional title-based reading of the name as a star-eater, with the eye motif drawn from the book's subject."
+      }
     },
     {
       "name": "Beholder Mage",
       "page": "11 (TOC OCR: 'u')",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye kin",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Beholder Mage",
@@ -8927,21 +8935,22 @@
       "source_page": "11 (TOC OCR: 'u')",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based substitution that keeps the mage role under an eye-themed name.",
-      "rename_reason": "Provisional title-based substitution that keeps the mage role under an eye-themed name.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Beholder Mage Veteran",
       "page": "12",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye kin",
       "themes": [
         "Dungeons & lairs",
         "Magic & artifice"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Beholder Mage Veteran",
@@ -8951,9 +8960,10 @@
       "source_page": "12",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based substitution that preserves the veteran designation and the relation to Ocular Mage.",
-      "rename_reason": "Provisional title-based substitution that preserves the veteran designation and the relation to Ocular Mage.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Beholder Spawn",
@@ -8983,11 +8993,11 @@
       "page": "13",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Minor Beholder Spawn",
@@ -8997,20 +9007,21 @@
       "source_page": "13",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based substitution that preserves the lesser tier of the brood.",
-      "rename_reason": "Provisional title-based substitution that preserves the lesser tier of the brood.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Elite Beholder Spawn",
       "page": "14",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Public contents thumbnail inspected: Elite Beholder Spawn resolves OCR's erroneous Bite Beholder Spawn. Thumbnail URL: https://screenshots.scribd.com/Scribd/252_100_85/326/524727600/4.jpeg",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Public contents thumbnail inspected: Elite Beholder Spawn resolves OCR's erroneous Bite Beholder Spawn. Thumbnail URL: https://screenshots.scribd.com/Scribd/252_100_85/326/524727600/4.jpeg Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Elite Beholder Spawn",
@@ -9020,20 +9031,21 @@
       "source_page": "14",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based substitution that preserves the elite tier of the brood.",
-      "rename_reason": "Provisional title-based substitution that preserves the elite tier of the brood.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Director",
       "page": "15 (TOC OCR: '1s')",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Director",
@@ -9043,20 +9055,21 @@
       "source_page": "15 (TOC OCR: '1s')",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based synonym for the directing role, using the book's eye motif.",
-      "rename_reason": "Provisional title-based synonym for the directing role, using the book's eye motif.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Elder Orb",
       "page": "16",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Elder Orb",
@@ -9066,20 +9079,21 @@
       "source_page": "16",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves age and the orb form stated in the heading.",
-      "rename_reason": "Provisional title-based name that preserves age and the orb form stated in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Examiner",
       "page": "18",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Examiner",
@@ -9089,21 +9103,22 @@
       "source_page": "18",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based synonym for an examiner, using the book's eye motif.",
-      "rename_reason": "Provisional title-based synonym for an examiner, using the book's eye motif.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Eye of Flame",
       "page": "19",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Elemental eye kin",
       "themes": [
         "Dungeons & lairs",
         "Elemental forces"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Eye of Flame",
@@ -9113,21 +9128,22 @@
       "source_page": "19",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the flame motif named in the heading.",
-      "rename_reason": "Provisional title-based name that preserves the flame motif named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Eye of Frost",
       "page": "20",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Elemental eye kin",
       "themes": [
         "Dungeons & lairs",
         "Elemental forces"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Eye of Frost",
@@ -9137,21 +9153,22 @@
       "source_page": "20",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the frost motif named in the heading.",
-      "rename_reason": "Provisional title-based name that preserves the frost motif named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Eye of Shadow",
       "page": "21",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Shadow eye kin",
       "themes": [
         "Dungeons & lairs",
         "Horror & hauntings"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Eye of Shadow",
@@ -9161,21 +9178,22 @@
       "source_page": "21",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the shadow motif named in the heading.",
-      "rename_reason": "Provisional title-based name that preserves the shadow motif named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Eye of the Deep",
       "page": "22 (TOC OCR: '2'; sequence inference)",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Deep-sea eye kin",
       "themes": [
         "Waters & shores",
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Eye of the Deep",
@@ -9185,20 +9203,21 @@
       "source_page": "22 (TOC OCR: '2'; sequence inference)",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the depth motif named in the heading.",
-      "rename_reason": "Provisional title-based name that preserves the depth motif named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Eyeball",
       "page": "23",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Lesser eye kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Eyeball",
@@ -9208,21 +9227,22 @@
       "source_page": "23",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based paraphrase of the anatomy named in the heading.",
-      "rename_reason": "Provisional title-based paraphrase of the anatomy named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Ghost Beholder",
       "page": "24",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "undead",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Ocular spirits",
       "themes": [
         "Dungeons & lairs",
         "Horror & hauntings"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Undead family is inferred from 'Ghost', not an inspected type line.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Undead family is inferred from 'Ghost', not an inspected type line. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Ghost Beholder",
@@ -9232,21 +9252,22 @@
       "source_page": "24",
       "family_file": "data/monsters/undead.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the heading's ghost motif.",
-      "rename_reason": "Provisional title-based name that preserves the heading's ghost motif.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Doomsphere",
       "page": "25",
       "kind": "contents-only creature candidate; statblock unverified",
-      "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "family": "undead",
+      "group": "Ocular spirits",
       "themes": [
         "Dungeons & lairs",
         "Horror & hauntings"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Doomsphere",
@@ -9254,45 +9275,57 @@
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "25",
-      "family_file": "data/monsters/aberrations.yaml",
+      "family_file": "data/monsters/undead.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based paraphrase of the shape and ominous tone named in the heading.",
-      "rename_reason": "Provisional title-based paraphrase of the shape and ominous tone named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Ominous Sphere",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional title-based paraphrase of the shape and ominous tone named in the heading."
+      }
     },
     {
       "name": "Gorbel",
       "page": "26 (outline spells Gorbel; TOC OCR 'Corel')",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Balloon eye kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Gorbel",
-      "proposed_name": "Eye-Kin Creature",
+      "proposed_name": "Bursting Claw Globe",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "26 (outline spells Gorbel; TOC OCR 'Corel')",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional placeholder based on the book's eye theme. The heading gives no descriptive cues.",
-      "rename_reason": "Provisional placeholder based on the book's eye theme. The heading gives no descriptive cues.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Eye-Kin Creature",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional placeholder based on the book's eye theme. The heading gives no descriptive cues."
+      }
     },
     {
       "name": "Gouger",
       "page": "27 (TOC OCR: '7'; sequence inference)",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye-kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Gouger",
@@ -9302,170 +9335,213 @@
       "source_page": "27 (TOC OCR: '7'; sequence inference)",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the action suggested by the heading.",
-      "rename_reason": "Provisional title-based name that preserves the action suggested by the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures"
     },
     {
       "name": "Hive Mother",
       "page": "28",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye-kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Hive Mother",
-      "proposed_name": "Ocular Hive Matriarch",
+      "proposed_name": "Ocular Hive Sovereign",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "28",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based synonym that preserves the hive and maternal role named in the heading.",
-      "rename_reason": "Provisional title-based synonym that preserves the hive and maternal role named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Ocular Hive Matriarch",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional title-based synonym that preserves the hive and maternal role named in the heading."
+      }
     },
     {
       "name": "Kasharin",
       "page": "30",
       "kind": "contents-only creature candidate; statblock unverified",
-      "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "family": "undead",
+      "group": "Undead eye tyrants",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Kasharin",
-      "proposed_name": "Ocular Aberration",
+      "proposed_name": "Plague-Rotted Eye",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "30",
-      "family_file": "data/monsters/aberrations.yaml",
+      "family_file": "data/monsters/undead.yaml",
       "new_family": false,
-      "naming_reason": "Provisional placeholder based on the book's eye theme and proposed family. The heading gives no descriptive cues.",
-      "rename_reason": "Provisional placeholder based on the book's eye theme and proposed family. The heading gives no descriptive cues.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Ocular Aberration",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional placeholder based on the book's eye theme and proposed family. The heading gives no descriptive cues."
+      }
     },
     {
       "name": "Lensman",
       "page": "31",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye-kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Lensman",
-      "proposed_name": "Lens-Eyed Creature",
+      "proposed_name": "Lens-Eyed Drone",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "31",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the lens motif named in the heading.",
-      "rename_reason": "Provisional title-based name that preserves the lens motif named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Lens-Eyed Creature",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional title-based name that preserves the lens motif named in the heading."
+      }
     },
     {
       "name": "Observer",
       "page": "32",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye-kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Observer",
-      "proposed_name": "Observing Eye",
+      "proposed_name": "Triple-Mouthed Observer",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "32",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the observing role named in the heading.",
-      "rename_reason": "Provisional title-based name that preserves the observing role named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Observing Eye",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional title-based name that preserves the observing role named in the heading."
+      }
     },
     {
       "name": "Orbus",
       "page": "33",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye-kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Orbus",
-      "proposed_name": "Eye Orb",
+      "proposed_name": "Blind Helm Orb",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "33",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based reading of the orb motif, with the eye theme drawn from the book's subject.",
-      "rename_reason": "Provisional title-based reading of the orb motif, with the eye theme drawn from the book's subject.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Eye Orb",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional title-based reading of the orb motif, with the eye theme drawn from the book's subject."
+      }
     },
     {
       "name": "Overseer",
       "page": "34",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye-kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Overseer",
-      "proposed_name": "Ocular Overseer",
+      "proposed_name": "Rooted Ocular Overseer",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "34",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based name that preserves the overseeing role named in the heading.",
-      "rename_reason": "Provisional title-based name that preserves the overseeing role named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Ocular Overseer",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional title-based name that preserves the overseeing role named in the heading."
+      }
     },
     {
       "name": "Watcher",
       "page": "36",
       "kind": "contents-only creature candidate; statblock unverified",
       "family": "aberrations",
-      "group": "Eye tyrants and Eye tyrants-kin",
+      "group": "Eye tyrants and eye-kin",
       "themes": [
         "Dungeons & lairs"
       ],
-      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected.",
+      "notes": "Only name and contents/outline placement are visible. Book identifies its subject as beholders and beholder-kin. Family and themes are provisional editorial proposals; source type, flavor, abilities, and individual statblock presence were not inspected. Current ODnD adaptation added after external online research; the original supplied-book statblock remains unverified.",
       "source_id": "book-of-many-eyes",
       "source_code": "S9",
       "source_name": "Watcher",
-      "proposed_name": "Vigilant Eye",
+      "proposed_name": "Vigilant Eye Scout",
       "status": "Contents only",
       "existing_name_matches": [],
       "source_page": "36",
       "family_file": "data/monsters/aberrations.yaml",
       "new_family": false,
-      "naming_reason": "Provisional title-based synonym that keeps the watching motif named in the heading.",
-      "rename_reason": "Provisional title-based synonym that keeps the watching motif named in the heading.",
-      "import_status": "awaiting full source"
+      "naming_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "rename_reason": "Descriptive title reviewed against independent online original descriptions and rules; original identity retained in evidence.",
+      "import_status": "added",
+      "addition_batch": "2026-12-06-contents-creatures",
+      "initial_proposal": {
+        "name": "Vigilant Eye",
+        "family_file": "data/monsters/aberrations.yaml",
+        "reason": "Provisional title-based synonym that keeps the watching motif named in the heading."
+      }
     },
     {
       "name": "Barrow Wight",
@@ -9671,7 +9747,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 546,
+  "current_creature_count": 570,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9770,9 +9846,15 @@
       "label": "Creatures from legend and forgotten lore",
       "order": 18,
       "count": 15
+    },
+    {
+      "id": "2026-12-06-contents-creatures",
+      "label": "Ocular creatures from forgotten editions",
+      "order": 19,
+      "count": 24
     }
   ],
-  "added_count": 149,
-  "queued_candidate_count": 178,
+  "added_count": 173,
+  "queued_candidate_count": 154,
   "pre_batch_creature_count": 397
 }

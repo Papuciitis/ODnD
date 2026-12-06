@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 6 December 2026 after the lore adaptations. **149 profiles are added** across sixteen incremental batches, most recently **Creatures from legend and forgotten lore**. The other **178 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 6 December 2026 after the ocular adaptations. **173 profiles are added** across seventeen incremental batches, most recently **Ocular creatures from forgotten editions**. The other **154 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -12,7 +12,7 @@ Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk
 
 A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts, Mistfolk, Bogfolk, Crocodilefolk and Grovefolk are active families.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** still needs mechanics review. All fifteen historical **Lore only** ideas now have authored current profiles after online origin research; the source status remains unchanged. **Added** marks the 149 currently integrated profiles. See [online origins and authored rules](lore-creatures.md).
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. All 24 historical **Contents only** and fifteen **Lore only** ideas now have current adaptations after online research. These labels still describe what the supplied sources exposed. **Added** marks the 173 currently integrated profiles. See [ocular origins and rules](contents-creatures.md) and [lore origins and rules](lore-creatures.md).
 
 ## Source coverage
 
@@ -26,16 +26,16 @@ A family is the proposed compendium section; subgroup identifies the kind or rol
 | [S6](#s6-missing-monsters) Missing Monsters | 16 | 0 | 0 | 0 | 0 |
 | [S7](#s7-more-monsters-of-ravnica) More Monsters of Ravnica | 8 | 1 | 0 | 0 | 9 |
 | [S8](#s8-horrors-of-drakkenheim) Horrors of Drakkenheim | 42 | 0 | 0 | 0 | 0 |
-| [S9](#s9-book-of-many-eyes) Book of Many Eyes | 0 | 0 | 24 | 0 | 0 |
+| [S9](#s9-book-of-many-eyes) Book of Many Eyes | 0 | 0 | 24 | 0 | 24 |
 | [S10](#s10-monsters-unleashed) Monsters Unleashed | 6 | 2 | 0 | 0 | 0 |
 
-All nine supplied links and the local PDF were reviewed. The Book of Many Eyes remains a partial contents preview: its 24 creature candidates have provisional names and placements, with no verified statblocks. The other web documents were reviewed through accessible public text; Ionus was checked with rendered pages, OCR and indexes.
+All nine supplied links and the local PDF were reviewed. The Book of Many Eyes remains a partial contents preview, with no verified individual book statblocks. Its 24 candidates now have researched current names, placements and ODnD adaptations from independently retrieved references. See [the source guide](contents-creatures.md). The other web documents were reviewed through accessible public text; Ionus was checked with rendered pages, OCR and indexes.
 
 ## Family overview
 
 | Family | Creature or variant ideas | Added now | Location |
 | --- | ---: | ---: | --- |
-| [Aberrations](#aberrations) | 54 | 5 | [data/monsters/aberrations.yaml](../data/monsters/aberrations.yaml) |
+| [Aberrations](#aberrations) | 52 | 26 | [data/monsters/aberrations.yaml](../data/monsters/aberrations.yaml) |
 | [Apefolk](#apefolk) (proposed) | 2 | 0 | `data/monsters/apefolk.yaml` |
 | [Beasts](#beasts) | 17 | 14 | [data/monsters/beasts.yaml](../data/monsters/beasts.yaml) |
 | [Bogfolk](#bogfolk) | 1 | 1 | [data/monsters/bogfolk.yaml](../data/monsters/bogfolk.yaml) |
@@ -66,7 +66,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Sharks](#sharks) | 1 | 1 | [data/monsters/sharks.yaml](../data/monsters/sharks.yaml) |
 | [Spiders](#spiders) | 9 | 8 | [data/monsters/spiders.yaml](../data/monsters/spiders.yaml) |
 | [Trolls](#trolls) | 2 | 2 | [data/monsters/trolls.yaml](../data/monsters/trolls.yaml) |
-| [Undead](#undead) | 32 | 12 | [data/monsters/undead.yaml](../data/monsters/undead.yaml) |
+| [Undead](#undead) | 34 | 15 | [data/monsters/undead.yaml](../data/monsters/undead.yaml) |
 
 The existing River Troll remains in Giants. Bilefen Troll is now a distinct addition in the Trolls family. No new dwarf statblocks were found in these sources.
 
@@ -83,29 +83,6 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Mutation Vortex Beast | Mutalith Vortex Beast | Chaos mutations | Horror & hauntings; Magic & artifice; Fiends & cults | [S1](#s1-ionus-compendium) p. 35 | **Added** — Full statblock |
 | Unstable Flesh Mutant | Chaos Spawn | Unstable flesh mutants | Horror & hauntings; Fiends & cults | [S1](#s1-ionus-compendium) p. 11 | **Added** — Full statblock |
 | Undead-Quelling Crystal Breather | Susuruss | Crystalline dungeon dwellers | Dungeons & lairs; Horror & hauntings | [S2](#s2-five-weird-monsters-article) article heading: Susuruss | **Added** — Lore only; authored rules |
-| Deep Eye | Eye of the Deep | Eye tyrants and Eye tyrants-kin | Waters & shores; Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 22 (inferred sequence) | Contents only — provisional |
-| Eye Globe | Eyeball | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 23 (contents) | Contents only — provisional |
-| Eye Orb | Orbus | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 33 (contents) | Contents only — provisional |
-| Eye-Kin Creature | Gorbel | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 26 (contents) | Contents only — provisional |
-| Elder Eye Orb | Elder Orb | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 16 (contents) | Contents only — provisional |
-| Elite Ocular Brood | Elite Beholder Spawn | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 14 (contents) | Contents only — provisional |
-| Flame Eye | Eye of Flame | Eye tyrants and Eye tyrants-kin | Dungeons & lairs; Elemental forces | [S9](#s9-book-of-many-eyes) p. 19 (contents) | Contents only — provisional |
-| Frost Eye | Eye of Frost | Eye tyrants and Eye tyrants-kin | Dungeons & lairs; Elemental forces | [S9](#s9-book-of-many-eyes) p. 20 (contents) | Contents only — provisional |
-| Gouging Eye | Gouger | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 27 (inferred sequence) | Contents only — provisional |
-| Lens-Eyed Creature | Lensman | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 31 (contents) | Contents only — provisional |
-| Lesser Ocular Brood | Minor Beholder Spawn | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 13 (contents) | Contents only — provisional |
-| Observing Eye | Observer | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 32 (contents) | Contents only — provisional |
-| Ocular Aberration | Kasharin | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 30 (contents) | Contents only — provisional |
-| Ocular Coordinator | Director | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 15 (contents) | Contents only — provisional |
-| Ocular Hive Matriarch | Hive Mother | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 28 (contents) | Contents only — provisional |
-| Ocular Mage | Beholder Mage | Eye tyrants and Eye tyrants-kin | Dungeons & lairs; Magic & artifice | [S9](#s9-book-of-many-eyes) p. 11 (contents) | Contents only — provisional |
-| Ocular Overseer | Overseer | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 34 (contents) | Contents only — provisional |
-| Ominous Sphere | Doomsphere | Eye tyrants and Eye tyrants-kin | Dungeons & lairs; Horror & hauntings | [S9](#s9-book-of-many-eyes) p. 25 (contents) | Contents only — provisional |
-| Scrutinizing Eye | Examiner | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 18 (contents) | Contents only — provisional |
-| Shadow Eye | Eye of Shadow | Eye tyrants and Eye tyrants-kin | Dungeons & lairs; Horror & hauntings | [S9](#s9-book-of-many-eyes) p. 21 (contents) | Contents only — provisional |
-| Star-Eater Eye | Astereater | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 10 (contents) | Contents only — provisional |
-| Veteran Ocular Mage | Beholder Mage Veteran | Eye tyrants and Eye tyrants-kin | Dungeons & lairs; Magic & artifice | [S9](#s9-book-of-many-eyes) p. 12 (contents) | Contents only — provisional |
-| Vigilant Eye | Watcher | Eye tyrants and Eye tyrants-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 36 (contents) | Contents only — provisional |
 | Corrosive Eye Horror | Beholder-kin, Ravener | Eye tyrants-kin | Dungeons & lairs; Horror & hauntings | [S4](#s4-forgotten-bestiary-volume-v) p. 6 | Full statblock |
 | Umbral Eye Horror | Beholder-kin, Umbral Orb | Eye tyrants-kin | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Web-Weaving Eye Horror | Beholder-kin, Orachunid | Eye tyrants-kin | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
@@ -130,6 +107,27 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Chitinous Mind Stalker | Mogg | Psychic stalkers | Dungeons & lairs; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Umbral Fog | Umbral Fog | Shadow horrors | Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Unseen Claw Horror | X | Unseen horrors | Horror & hauntings | [S4](#s4-forgotten-bestiary-volume-v) p. 43 | Full statblock |
+| Deep Eye | Eye of the Deep | Deep-sea eye kin | Waters & shores; Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 22 (inferred sequence) | **Added** — Contents only; researched rules |
+| Eye Globe | Eyeball | Lesser eye kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 23 (contents) | **Added** — Contents only; researched rules |
+| Blind Helm Orb | Orbus | Eye tyrants and eye-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 33 (contents) | **Added** — Contents only; researched rules |
+| Bursting Claw Globe | Gorbel | Balloon eye kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 26 (contents) | **Added** — Contents only; researched rules |
+| Elder Eye Orb | Elder Orb | Eye tyrants and eye kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 16 (contents) | **Added** — Contents only; researched rules |
+| Elite Ocular Brood | Elite Beholder Spawn | Eye tyrants and eye kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 14 (contents) | **Added** — Contents only; researched rules |
+| Flame Eye | Eye of Flame | Elemental eye kin | Dungeons & lairs; Elemental forces | [S9](#s9-book-of-many-eyes) p. 19 (contents) | **Added** — Contents only; researched rules |
+| Frost Eye | Eye of Frost | Elemental eye kin | Dungeons & lairs; Elemental forces | [S9](#s9-book-of-many-eyes) p. 20 (contents) | **Added** — Contents only; researched rules |
+| Gouging Eye | Gouger | Eye tyrants and eye-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 27 (inferred sequence) | **Added** — Contents only; researched rules |
+| Lens-Eyed Drone | Lensman | Eye tyrants and eye-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 31 (contents) | **Added** — Contents only; researched rules |
+| Lesser Ocular Brood | Minor Beholder Spawn | Eye tyrants and eye kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 13 (contents) | **Added** — Contents only; researched rules |
+| Triple-Mouthed Observer | Observer | Eye tyrants and eye-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 32 (contents) | **Added** — Contents only; researched rules |
+| Ocular Coordinator | Director | Eye tyrants and eye kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 15 (contents) | **Added** — Contents only; researched rules |
+| Ocular Hive Sovereign | Hive Mother | Eye tyrants and eye-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 28 (contents) | **Added** — Contents only; researched rules |
+| Ocular Mage | Beholder Mage | Eye tyrants and eye kin | Dungeons & lairs; Magic & artifice | [S9](#s9-book-of-many-eyes) p. 11 (contents) | **Added** — Contents only; researched rules |
+| Rooted Ocular Overseer | Overseer | Eye tyrants and eye-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 34 (contents) | **Added** — Contents only; researched rules |
+| Scrutinizing Eye | Examiner | Eye tyrants and eye kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 18 (contents) | **Added** — Contents only; researched rules |
+| Shadow Eye | Eye of Shadow | Shadow eye kin | Dungeons & lairs; Horror & hauntings | [S9](#s9-book-of-many-eyes) p. 21 (contents) | **Added** — Contents only; researched rules |
+| Asteroid Maw | Astereater | Eye tyrants and eye kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 10 (contents) | **Added** — Contents only; researched rules |
+| Veteran Ocular Mage | Beholder Mage Veteran | Eye tyrants and eye kin | Dungeons & lairs; Magic & artifice | [S9](#s9-book-of-many-eyes) p. 12 (contents) | **Added** — Contents only; researched rules |
+| Vigilant Eye Scout | Watcher | Eye tyrants and eye-kin | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 36 (contents) | **Added** — Contents only; researched rules |
 
 ### Apefolk
 
@@ -530,7 +528,6 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Barrow Wight Spawn | Barrow Wight Spawn | Barrow wights | Dungeons & lairs; Horror & hauntings | [S10](#s10-monsters-unleashed) 1 | Defined variant |
 | Wheelbound Skeleton | Bonewheel Skeleton | Wheelbound skeletons | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 6 | **Added** — Full statblock |
 | Chained Spirit | Chained One | Bound spirits | Horror & hauntings; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 8 | Full statblock |
-| Spectral Eye | Ghost Beholder | Eye tyrants and Eye tyrants-kin | Dungeons & lairs; Horror & hauntings | [S9](#s9-book-of-many-eyes) p. 24 (contents) | Contents only — provisional |
 | Frostbound Famine Specter | Mourngul | Famine revenants | Tundra & taiga; Elemental forces; Horror & hauntings | [S1](#s1-ionus-compendium) p. 34 | **Added** — Full statblock |
 | Vampire Ravager | Varghulf | Feral vampires | Forests; Horror & hauntings | [S1](#s1-ionus-compendium) p. 75 | **Added** — Full statblock |
 | Winged Feral Vampire | Vargheist | Feral vampires | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 74 | **Added** — Full statblock |
@@ -558,6 +555,9 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Corpse Hag | Corpse Hag | Undead hags | Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Rooftop Blooddrinker | Haunt of Hightower | Urban blooddrinkers | Settlements & roads; Horror & hauntings | [S7](#s7-more-monsters-of-ravnica) PDF 2 | **Added** — Full statblock |
 | Bile Zombie | Zombie, Bile | Zombies | Horror & hauntings; Fiends & cults | [S5](#s5-forgotten-bestiary-volume-iv) p. 48 | Full statblock |
+| Plague-Rotted Eye | Kasharin | Undead eye tyrants | Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 30 (contents) | **Added** — Contents only; researched rules |
+| Ominous Sphere | Doomsphere | Ocular spirits | Dungeons & lairs; Horror & hauntings | [S9](#s9-book-of-many-eyes) p. 25 (contents) | **Added** — Contents only; researched rules |
+| Spectral Eye | Ghost Beholder | Ocular spirits | Dungeons & lairs; Horror & hauntings | [S9](#s9-book-of-many-eyes) p. 24 (contents) | **Added** — Contents only; researched rules |
 
 ## Cross references
 

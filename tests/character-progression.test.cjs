@@ -492,13 +492,13 @@ test('separate level grants can target the same hex again and retain its repeate
 });
 
 test('a saved spell-upgrade target stays bound when its granting class choice moves to another slot',()=>{
- const h=setup('Fighter','Human',6),entryId=learn(h,'Disruption'),native=choose(h,'Hex training III');
- const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Hex training III');
+ const h=setup('Sorcerer','Human',2),entryId=learn(h,'Minor telekinesis'),native=choose(h,'Arcane ascension');
+ const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Arcane ascension');
  decisions(h,source,{[field.key]:entryId});
  h.c.build.choices[native.id]=['',...h.c.build.choices[native.id]];
  const d=h.rules.derive(h.c);
- assert.equal(spellUpgradeControls(d,'Hex training III')[0].source.id,source.id);
- assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,1);
+ assert.equal(spellUpgradeControls(d,'Arcane ascension')[0].source.id,source.id);
+ assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,3);
 });
 
 test('Bounty hunter repeats keep independent decisions when an earlier copy is removed and restored',()=>{
@@ -636,13 +636,20 @@ test('class feature upgrades add real spell-list picks and disappear when their 
  assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId).count,1);
 });
 
-test('both Fighter Hex training III branches independently grant one hex upgrade',()=>{
- const h=setup('Fighter','Human',6),firstHex=learn(h,'Disruption'),secondHex=learn(h,'Hex of Wotan');
- const native=choose(h,'Hex training III'),[first,second]=native.options.filter(option=>option.name==='Hex training III');
+test('same-named test-only options independently grant one hex upgrade',()=>{
+ const h=setup('Monk','Human',6),firstHex=learn(h,'Disruption'),secondHex=learn(h,'Hex of Wotan');
+ const fixture=JSON.parse(JSON.stringify(metadata)),monk=fixture.classes.find(owner=>owner.name==='Monk');
+ const options=monk.features.find(feature=>feature.name==='Pursuant of the ways').choices[0].options;
+ const first=options.find(option=>option.name==='Hex discipline');
+ first.name='Fixture hex grant';
+ const second={...first,id:first.id+':second',requires:[first.id]};
+ options.push(second);
+ h.rules=h.context.CharacterRules.create(fixture,catalog);
+ const native=choose(h,'Fixture hex grant');
  assert.ok(second.requires.includes(first.id));
  h.c.build.choices[native.id].push(second.id);
  let d=h.rules.derive(h.c);
- const controls=spellUpgradeControls(d,'Hex training III');
+ const controls=spellUpgradeControls(d,'Fixture hex grant');
  assert.deepEqual(Array.from(controls,item=>item.source.optionId),[first.id,second.id]);
  decisions(h,controls[0].source,{[controls[0].field.key]:firstHex});
  decisions(h,controls[1].source,{[controls[1].field.key]:secondHex});

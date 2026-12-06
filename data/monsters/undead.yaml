@@ -3529,3 +3529,288 @@ entries:
     effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns
     after a rest.'
   reference: https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Sheet Ghoul
+- name: Spectral Eye
+  group: Ocular spirits
+  encounter_theme:
+  - Horror & hauntings
+  - Dungeons & lairs
+  meta: Large undead, lawful evil
+  size: Large
+  type: undead
+  alignment: lawful evil
+  cr: '8'
+  xp: '3900'
+  ac: '14'
+  hp: 117 (18d10 + 18)
+  speed: 0 ft., fly 30 ft. (hover)
+  abilities:
+    str: '10'
+    dex: '14'
+    con: '12'
+    int: '16'
+    wis: '16'
+    cha: '18'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 2 / +2 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 2; check +2 using Dexterity only. Natural armor, hovering
+    and claws grant no equipment Block or training. After a hit and before damage, spend 1 Block as a free action and make
+    the check against that attack''s Block DC; success negates blockable damage and attached unblocked-strike effects. Critical
+    hits impose disadvantage. Saving-throw-only and automatic damage cannot be Blocked. Current conditions that prevent Block
+    still apply. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest;
+    a short rest normally takes one day and a long rest one week.'
+  description: A translucent eye spirit that drifts after the living, whispering alien impulses into their thoughts. It prefers
+    a borrowed body to an exposed fight.
+  senses: darkvision 120 ft., passive Perception 16
+  skills: Perception +6
+  languages: Deep Speech; telepathy 60 ft.
+  damage_resistances: cold, necrotic
+  damage_immunities: poison
+  condition_immunities: Fatigue, Exhausted, Poisoned
+  traits:
+  - name: Many-Eyed Watch
+    description: While conscious and able to see, it has advantage on sight-based Wisdom (Perception) checks and cannot be
+      flanked. This does not reveal invisible creatures or grant sight through cover.
+  - name: Optical Powers
+    description: Eye rays and central-eye powers are magical creature powers, not cast spells, and use no spell slots, mana
+      or components. A visible target and an unobstructed line of effect are required; darkness, cover and invisibility affect
+      sight normally. Blinded prevents these sight-dependent powers and Block checks. An antimagic area suppresses a ray or
+      gaze whose origin, target or path is inside it; ongoing magical effects are suppressed there while their durations continue.
+      Leaving the area can restore an unexpired effect. Hovering is bodily buoyancy and continues in antimagic. This creature's
+      central eye has only its listed power.
+  - name: Ray Budget
+    description: It begins combat with 2 ray uses and resets the remaining number to 2 at the start of each of its turns;
+      unused uses do not accumulate. Every ray fired by its action or reaction spends one use. It cannot fire rays without
+      remaining uses, and a reaction still requires its one reaction. A central-eye power is not a ray and uses its own listed
+      action cost. This budget grants no additional actions or reactions.
+  - name: Undead Nature
+    description: It requires no air, food, drink or sleep.
+  - name: Manifest Spirit
+    description: While not Ethereal it can move through creatures and objects as difficult terrain. If it ends its turn inside
+      a solid, it takes 5 (1d10) force damage and is moved to the nearest unoccupied space outside; this automatic damage
+      cannot be Blocked. This movement grants no immunity to physical damage. While Ethereal, use that condition's different
+      movement and forced-exit rules.
+  - name: Possession Recovery
+    description: Ghostly Possession starts available and recovers 24 hours after use, regardless of rests. Only one host can
+      be possessed. A successful initial save or this possession ending grants that host immunity to this individual eye's
+      Ghostly Possession for 24 hours.
+  actions:
+  - name: Withering Bite
+    description: 'Action; Dexterity-based magical melee attack: +5 to hit, reach 5 ft., one creature; Block DC 13. Unblocked
+      strike: 12 (3d6 + 2) necrotic damage.'
+  - name: Eye Ray
+    description: 'Action; spend one ray use and choose one visible creature within 60 ft. Chill of the Grave: DC 15 Constitution
+      save; failure takes 9 (2d8) cold plus 9 (2d8) necrotic damage and has all speeds halved until the end of its next turn;
+      success takes half of each damage component without the speed change. Killing Thought: DC 15 Wisdom save; failure takes
+      13 (3d8) psychic damage and, if its reaction is available, must spend it to make one ordinary melee weapon attack against
+      another creature the eye chooses within its reach. The target chooses which currently held melee weapon to use, or an
+      unarmed strike if it holds none; it draws no weapon, gains no movement and spends no spell, charge or limited resource.
+      The ordinary attack roll and target''s Block apply. Success takes half psychic damage without the compelled attack.
+      The ray itself is save-only and cannot be Blocked.'
+  - name: Ghostly Possession (1/24 hours)
+    description: 'Action; one visible Medium or smaller humanoid within 30 ft. makes a DC 15 Wisdom save. Success: no effect.
+      Failure: the eye enters that host and disappears from separate targeting for up to 1 minute; this is possession, not
+      the Ethereal condition. The host remains present, conscious and aware. At the start of every host turn, before any commanded
+      activity, the host may make a free DC 15 Charisma check to end the possession, even if a condition prevents actions
+      or saves. The host may also make that check whenever it takes damage. During the host''s turn the eye chooses how its
+      normal move action is spent and may use its normal action for one ordinary melee weapon attack with a currently held
+      weapon or unarmed strike. It cannot force additional actions, a Multiattack, spellcasting, charges, voluntary falling
+      or other directly destructive movement; the host controls any remaining bonus action or reaction. The host uses its
+      own statistics and obeys its own conditions, costs and movement limits. While inside, the eye cannot take independent
+      actions, bonus actions, movement or reactions, including Withering Bite, rays, central-eye powers and Etherealness.
+      On its own turn it may only use the printed no-action release and resolve automatic possession administration, durations
+      or required recovery. Directing the host uses only the host’s printed turn and resources. The eye retains its own HP
+      and gains no host defenses. An effect that turns undead can target this possessing eye through the host, using its own
+      statistics; successful turning ends possession. Antimagic affecting the host ends possession. It also ends at 1 minute,
+      if the host reaches 0 HP, the eye is Incapacitated, or the eye releases it at the start of its own turn without an action.
+      On ending, the eye appears in the nearest free space within 5 ft. of the host, or the nearest free space beyond that
+      if necessary. No damage automatically transfers between host and eye. A failed free check never prevents a later check.'
+  - name: Etherealness
+    description: Action; gain or end the current Ethereal condition, changing state rather than plane or position. While Ethereal
+      it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material
+      world, and has perfect darkvision. It can pass through solids at its fly speed and walk on solid surfaces. Ending this
+      state inside a solid shunts it to the nearest free physical space, taking falling damage for twice the distance moved.
+      It cannot use rays, a central-eye power, possession or a damaging action against material creatures while Ethereal.
+      Other damage and effects follow their own rules; no blanket magical immunity is granted. Antimagic suppresses this magical
+      state and applies its forced-exit rule if necessary.
+  bonus_actions:
+  - name: Poltergeist Central Eye
+    description: While manifested and not possessing, choose one visible creature within 40 ft. It makes a DC 15 Strength
+      save, moving up to 10 ft. along a legal route chosen by the eye on failure, or not moving on success. The route remains
+      within range and never rises more than 5 ft. above a supporting surface. It cannot pass through solids or occupied spaces.
+      This gaze has no damage, is not an antimagic cone and cannot be Blocked.
+  reactions:
+  - name: Reflex Ray
+    description: 'When a visible enemy starts its turn within 25 ft., while this eye is manifested and not possessing, spend
+      its reaction and one remaining ray use. Roll 1d2: 1 Chill of the Grave, 2 Killing Thought, and resolve that Eye Ray
+      against the triggering enemy. There is no immunity reroll. Its own action and reaction share two ray uses.'
+  source_naming:
+    original_name: Ghost Beholder
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Ghost Beholder
+- name: Ominous Sphere
+  group: Ocular spirits
+  encounter_theme:
+  - Horror & hauntings
+  - Magic & artifice
+  meta: Large undead, lawful evil
+  size: Large
+  type: undead
+  alignment: lawful evil
+  cr: '11'
+  xp: '7200'
+  ac: '17'
+  hp: 161 (17d10 + 68)
+  speed: 0 ft., fly 30 ft. (hover)
+  abilities:
+    str: '12'
+    dex: '14'
+    con: '18'
+    int: '16'
+    wis: '16'
+    cha: '20'
+  proficiency_bonus: '+4'
+  ability_score_status: authored
+  block: 2 / +2 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 2; check +2 using Dexterity only. Natural armor, hovering
+    and claws grant no equipment Block or training. After a hit and before damage, spend 1 Block as a free action and make
+    the check against that attack''s Block DC; success negates blockable damage and attached unblocked-strike effects. Critical
+    hits impose disadvantage. Saving-throw-only and automatic damage cannot be Blocked. Current conditions that prevent Block
+    still apply. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest;
+    a short rest normally takes one day and a long rest one week.'
+  description: A glowing remnant of an eye tyrant whose preparations for death went catastrophically wrong. Its stalk eyes
+    focus necromantic beams around the dark wedge cast by its central eye.
+  senses: darkvision 120 ft., passive Perception 17
+  skills: Perception +7
+  languages: understands Deep Speech and Common but cannot speak; can write with suitable tools
+  damage_immunities: cold, lightning, poison
+  condition_immunities: Fatigue, Exhausted, Charmed, Poisoned
+  traits:
+  - name: Many-Eyed Watch
+    description: While conscious and able to see, it has advantage on sight-based Wisdom (Perception) checks and cannot be
+      flanked. This does not reveal invisible creatures or grant sight through cover.
+  - name: Undead Nature
+    description: It requires no air, food, drink or sleep.
+  - name: Manifestation
+    description: While manifested it takes physical damage normally and cannot pass through solid matter. To cross a wall
+      it must use Etherealness, during which it cannot meaningfully affect material creatures. Its supernatural nature alone
+      adds no permanent physical damage immunity.
+  - name: Antimagic Central Eye
+    description: 'At the start of its turn while manifested and able to see, it chooses whether its central eye is open and,
+      if open, aims a 90-ft. cone from the front edge of its space. Its own space is excluded. The choice and direction last
+      until the start of its next turn; it cannot re-aim or close the cone between rays. It closes immediately if the eye
+      becomes Blinded, Incapacitated or Ethereal. Magic items, spells, magical rays and other magical effects are suppressed
+      in the cone rather than dispelled; their durations continue. Apart from the cone itself, magic cannot originate within,
+      enter or pass through the cone. This includes all of its own rays: it must choose targets and paths outside its cone.
+      Suppressed effects can resume when outside if their durations remain. The cone does not remove creature bodies, HP,
+      nonmagical attacks, bodily hovering or the undead creature type.'
+  - name: Ray Rules
+    description: Its rays are magical creature powers, not cast spells, and use no spell slots, mana or components. They need
+      a visible target and an unobstructed path within 120 ft. Blinded prevents these sight-dependent powers and Block checks.
+      Other antimagic areas suppress the rays and Etherealness as well; ongoing ray effects are suppressed while inside antimagic
+      with durations continuing. It has no reaction rays, legendary rays or automatic ray aura. Eye Rays is one action with
+      a maximum of three rays; no trait grants additional ray actions.
+  actions:
+  - name: Chilling Maw
+    description: 'Action; Dexterity-based magical melee attack: +6 to hit, reach 5 ft., one creature; Block DC 14. Unblocked
+      strike: 15 (3d8 + 2) necrotic damage. A living target also makes a DC 17 Constitution save, becoming Weakened until
+      the end of its next turn on failure. A successful Block prevents damage and the attached save.'
+  - name: Eye Rays
+    description: 'Action; choose up to three different rays below, each once, and assign each to one visible creature within
+      120 ft. A creature may be targeted by at most two rays from this action. Resolve rays separately in the chosen order,
+      checking sight, range and antimagic for each. All ray effects are saving-throw-only and cannot be Blocked. Vitality
+      Chill: a living creature makes a DC 17 Constitution save, taking 18 (4d8) necrotic damage on failure or half on success;
+      undead and constructs are ineligible. Withering: DC 17 Constitution save; failure takes 13 (3d8) necrotic damage and
+      is Weakened until the end of its next turn; success takes half without Weakened. Boneshatter: a creature with bones
+      or an external rigid shell makes a DC 17 Constitution save; failure takes 18 (4d8) force damage and has all speeds halved
+      until the end of its next turn; success takes half without slowing. Gaseous or Ethereal creatures and creatures without
+      bones or a rigid shell are ineligible. Flesh Sear: DC 17 Dexterity save, taking 18 (4d8) acid damage on failure or half
+      on success. Undeath Assault: DC 17 Strength save; failure takes 13 (3d8) force damage, is pushed up to 10 ft. directly
+      away along a legal path and falls Prone; success takes half without movement or Prone. Fear: DC 17 Wisdom save or Afraid
+      of the sphere for up to 1 minute; repeat the save at the end of each affected turn to end it. Any successful fear save
+      or that fear ending grants immunity to this sphere''s Fear ray for 24 hours; reapplication never escalates fear. Hold
+      Being: DC 17 Wisdom save or Paralyzed until the end of that target''s next turn; success has no effect. This duration
+      ends automatically with no repeat-save requirement. Enervation: DC 17 Constitution save, taking 18 (4d8) necrotic damage
+      on failure or half on success; on failure also reduce HP maximum by the necrotic damage actually taken after resistance/immunity,
+      including damage absorbed by temporary HP. Clamp current HP to the new maximum. This reduction lasts until the target
+      finishes a short or long rest and does not itself heal when removed; reductions from this sphere do not stack, retaining
+      only the largest. A creature dies if its HP maximum reaches 0. No ray creates undead or casts a player spell.'
+  - name: Etherealness
+    description: Action; gain or end the current Ethereal condition, changing state rather than plane or position. While Ethereal
+      it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material
+      world, and has perfect darkvision. It can pass through solids at its fly speed and walk on solid surfaces. Ending this
+      state inside a solid shunts it to the nearest free physical space, taking falling damage for twice the distance moved.
+      It cannot use rays, a central-eye power, possession or a damaging action against material creatures while Ethereal.
+      Other damage and effects follow their own rules; no blanket magical immunity is granted. Antimagic suppresses this magical
+      state and applies its forced-exit rule if necessary.
+  source_naming:
+    original_name: Doomsphere
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Doomsphere
+- name: Plague-Rotted Eye
+  group: Undead eye tyrants
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Medium undead, neutral evil
+  size: Medium
+  type: undead
+  alignment: neutral evil
+  cr: '6'
+  xp: '2300'
+  ac: '13'
+  hp: 93 (11d8 + 44)
+  speed: fly 20 ft. (hover)
+  abilities:
+    str: '16'
+    dex: '8'
+    con: '18'
+    int: '14'
+    wis: '14'
+    cha: '18'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 0 / -1 check
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 0; the Block check uses Dexterity only (-1). Natural armor
+    and natural weapons grant no equipment Block or armor/shield training. After a hit and before damage, spend 1 Block and
+    make the check against the printed Block DC. Success negates blockable damage and all riders requiring an unblocked strike;
+    failure still spends the Block. Critical hits impose disadvantage. Automatic and saving-throw-only effects cannot be Blocked.
+    Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest
+    takes one day; a long rest takes one week.'
+  description: A blackened eye tyrant preserved in a mummy-like state by a rotting plague. Its charred stalks are useless,
+    but its surviving central eye promises obedience to the susceptible and deathly force to those it cannot charm.
+  senses: darkvision 60 ft., passive Perception 12
+  languages: the language of eye tyrants, Undercommon
+  saving_throws: Con +7, Wis +5
+  damage_resistances: necrotic
+  damage_immunities: poison
+  condition_immunities: Diseased, Poisoned
+  source_naming:
+    original_name: Kasharin
+    method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
+  traits:
+  - name: Mummified Eye Tyrant
+    description: Its central eye supplies ordinary sight and Deathcharm Gaze. The dead eyestalks supply no rays. It is an
+      undead creature for rules that affect or repel undead; it does not need to breathe, eat or drink. Its hover is nonmagical.
+  - name: Blinding Rot
+    description: A living creature infected by its Bite is Diseased for 7 days, until cured, or until it recovers by the current
+      disease rules. Healing received is halved, rounded down, and sight-based Perception checks have disadvantage. The disease
+      causes no automatic blindness, death, ability-score loss or transformation. During a short rest of one day in which
+      the patient spends no rest dice, it can make a DC 15 Constitution save to end this disease. A long rest of one week
+      in good conditions also ends it. A current effect that removes a mundane disease ends it immediately. New infections
+      do not stack or restart the 7-day duration, and this authored disease does not spread onward from its victims.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (2d6 + 3) piercing plus
+      3 (1d6) necrotic damage. A living creature other than a construct makes a DC 15 Constitution save or contracts Blinding
+      Rot. A successful Block prevents both damage and the disease save.'
+  - name: Deathcharm Gaze
+    description: Action; one visible creature within 60 ft. The central eye uses one of two effects according to the target's
+      defenses, never both. If the target can be Charmed, it makes a DC 15 Wisdom save or is Charmed by the Plague-Rotted
+      Eye for up to 1 minute. It repeats that save at each affected turn's end and whenever it takes damage, ending on success.
+      This gives no orders, loyalty or control, and ends if the Plague-Rotted Eye is Incapacitated or dies. If the target
+      is immune to Charmed, it instead makes a DC 15 Constitution save, taking 27 (6d8) necrotic damage on failure or half
+      on success. Immunity does not remove that save, and reaching 0 HP follows normal dying rules. A successful initial or
+      repeat Wisdom save grants immunity to this creature's charm gaze for 24 hours. The eye is a magical creature power,
+      not an antimagic cone; both branches are save-only and cannot be Blocked.
+  reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Kasharin

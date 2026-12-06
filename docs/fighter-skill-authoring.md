@@ -40,7 +40,7 @@ Other existing Fighter examples use `speed`, `armorBulkReduction`, `armorSlowRed
 
 Equipment-dependent bonuses use a list of conditions. Existing examples use `armor`, `medium-or-heavy-armor`, `shield`, `no-weapons-or-shield` and `weapons-or-shield`. Self defense training has two rows for its two cases. Keep the condition and numbers together. Unsupported fields or conditions produce a build error naming the affected skill.
 
-The two Hex training III entries retain their existing advanced `automation` controls directly beside their own rules. Their position distinguishes them; there is no separate occurrence selector for an author to maintain. Those controls use the existing [choices and grants fields](character-automation.md). A wholly new kind of automatic mechanic can still require engine support; ordinary supported numeric changes do not require AI or code edits.
+The author removed the arcane ward and Vital strike branches, including both Hex training III entries, on 6 December 2026. The snapshots below preserve that older content as reference evidence. Advanced `automation` controls use the existing [choices and grants fields](character-automation.md). A wholly new kind of automatic mechanic can still require engine support; ordinary supported numeric changes do not require AI or code edits.
 
 ## Rebuild and restore
 

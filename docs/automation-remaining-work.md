@@ -4,15 +4,17 @@ Status: complete. The final planned authoring cleanup is delivered. The accepted
 
 ## Fixed scope
 
-The final inventory contained 225 relative declarations across 67 owners in 13 source files, including 13 Shadowling ancestry declarations. Of these, 223 use local forms beside their own feature or option: 101 existing wrappers and 122 option entries across 60 short local maps. Exactly two functioning occurrence selectors remain as accepted exceptions below. The inventory reconciles to 225 without omissions.
+The final inventory contained 225 relative declarations across 67 owners in 13 source files, including 13 Shadowling ancestry declarations. Of these, 223 used local forms beside their own feature or option: 101 existing wrappers and 122 option entries across 60 short local maps. At completion, two functioning occurrence selectors remained as accepted exceptions. That cleanup inventory reconciled to 225 without omissions.
 
-The five prose-filtered target menus are Great warrior, Offensive magic, Stable magic, Toxomancy and Violent magic. Their ownership comes from actual selected features/spells. Questions requiring interpretation use explicit player decisions tied to the selected target. Offensive magic's four word-based target predicates are replaced; the 20 native cantrip/hex upgrade selectors continue using actual progression data.
+The author removed Fighter's arcane ward and Vital strike branches on 6 December 2026, including both Hex training III upgrade declarations. Those declarations are no longer published. The counts above record the completed cleanup, rather than a current catalog inventory.
+
+The five prose-filtered target menus are Great warrior, Offensive magic, Stable magic, Toxomancy and Violent magic. Their ownership comes from actual selected features/spells. Questions requiring interpretation use explicit player decisions tied to the selected target. Offensive magic's four word-based target predicates are replaced; native cantrip/hex upgrade selectors continue using actual progression data.
 
 ## Accepted boundaries
 
 | Boundary | Final treatment |
 | --- | --- |
-| Fighter's two Hex training III options | Their printed names are identical. Keep the two existing occurrence selectors in Fighting skills, level 1, Choose features, for occurrences 1 and 2. Their distinct identities and automated mechanics remain unchanged. These are closed source exceptions, not another migration task. |
+| Fighter's former Hex training III options | The author removed both options on 6 December 2026. Their declarations and occurrence selectors are retired with those rules. |
 | Open-ended upgrades and transformations | More upgrades, Meta-break, Deep past, special talents and arbitrary spell alterations remain usable through player records, printed rules and table adjustments. |
 | Unclear or incomplete game rules | Improved warmage method's later pick, Scholar/Shadow passages, Wildshaper details, embedded Oath of power and Bounty armor wording retain their current rules until an author decision. See the existing author notes. |
 | Runtime implementation | Shared arithmetic, dice, ordinary requirement checks, configuration, casting pools and UI controls remain reusable code. They are accepted implementation rather than a hardcoding backlog. |
