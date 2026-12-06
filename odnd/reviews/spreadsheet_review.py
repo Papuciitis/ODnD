@@ -93,8 +93,15 @@ def apply_spreadsheet_review(sections, document, aliases):
         if spell['group'] != 'Magic rules':
             by_name.setdefault(title_key(spell['name']), []).append(spell)
     by_identity = {(spell['name'], spell['group']): spell for spell in spells}
+    imports_by_origin = {}
+    for spell in spells:
+        source = spell.get('details', {}).get('source_workbook')
+        if isinstance(source, dict):
+            key = tuple(str(source.get(field, '')) for field in ('file', 'sheet', 'row'))
+            imports_by_origin.setdefault(key, []).append(spell)
     aliases = {record['row']: record for record in aliases}
     report = {'source': deepcopy(document['source']), 'named': 0, 'matched': 0, 'unmatched': 0, 'possible': 0,
+              'imported': 0, 'missing': 0,
               'rows': [], 'incomplete_rows': []}
     for record in document['rows']:
         row, cells = record['row'], record['cells']
@@ -102,18 +109,27 @@ def apply_spreadsheet_review(sections, document, aliases):
             report['incomplete_rows'].append(deepcopy(record))
             continue
         name = cells['C']
-        candidates = list(by_name.get(title_key(name), []))
+        origin = (document['source']['file'], document['source']['sheet'], str(row))
+        imported = imports_by_origin.get(origin, [])
+        own_versions = {id(spell) for spell in imported}
+        candidates = [spell for spell in by_name.get(title_key(name), []) if id(spell) not in own_versions]
         direct = bool(candidates)
         alias = aliases.get(row)
         if alias:
             candidates.extend(by_identity[(target['name'], target['group'])] for target in alias['targets']
-                              if (target['name'], target['group']) in by_identity)
+                              if (target['name'], target['group']) in by_identity
+                              and id(by_identity[(target['name'], target['group'])]) not in own_versions)
         candidates = list({(spell['name'], spell['group']): spell for spell in candidates}.values())
         matches = [{'name': spell['name'], 'group': spell['group']} for spell in candidates]
         possible = bool(matches) and not direct and alias is not None and alias.get('certainty') == 'possible'
         group = 'Spreadsheet · ' + cells.get('A', 'Unclassified').capitalize()
         coverage = {'row': row, 'name': name, 'magic_class': cells.get('A', ''), 'level': cells.get('B', ''),
                     'matches': matches, 'url': row_url(document['source'], row)}
+        if imported:
+            coverage['imported'] = [{'name': spell['name'], 'group': spell['group']} for spell in imported]
+            report['imported'] += 1
+        if not matches and not imported:
+            report['missing'] += 1
         if alias:
             coverage['match_note'] = alias['reason']
         if possible:
@@ -140,6 +156,8 @@ def apply_spreadsheet_review(sections, document, aliases):
                                    'cells': deepcopy(cells)},
             'review_current_spells': matches,
         }
+        if imported:
+            details['review_imported_spells'] = deepcopy(coverage['imported'])
         if possible:
             details['review_match_certainty'] = 'possible'
             details['review_decision'] = 'Possible overlap: first confirm whether these are versions of the same spell or separate spells. Then choose a version or revision. No identity or replacement has been approved.'

@@ -199,10 +199,16 @@
   function coverage(report, {el, link}) {
     if (!report) return null;
     const [root, body] = disclosure("Spreadsheet coverage · " + report.named + " named spells checked", "spreadsheet-coverage", el);
+    const unmatched = report.imported ? report.unmatched + " without another site version to compare. "
+      : report.unmatched + " spreadsheet-only or without a confirmed match. ";
     body.append(el("p", "geomancy-copy", report.named + " named spells checked: " + report.matched + " overlap or candidate comparisons with current site rules; "
-      + report.unmatched + " spreadsheet-only or without a confirmed match. " + report.incomplete_rows.length + " incomplete unnamed row(s)."));
+      + unmatched + report.incomplete_rows.length + " incomplete unnamed row(s)."));
+    if (report.imported) body.append(el("p", "geomancy-copy", report.imported + " worksheet spells added to the spell list. "
+      + report.missing + " named worksheet spells missing from the spell list. Open an added spell below to read or use its current rules."));
     if (report.possible) body.append(el("p", "geomancy-copy", report.possible + " comparisons are possible overlaps requiring an author to confirm whether they are the same spell. They are marked below and on their review cards."));
-    body.append(el("p", "geomancy-copy", "Every named row is listed below. Overlapping spells open a comparison; unmatched rows remain source evidence and have not been added to the spell lists. Spelling and inspected title changes are included. No version has been chosen automatically."));
+    body.append(el("p", "geomancy-copy", report.imported
+      ? "Every named row is listed below. Added worksheet spells link to the spell list; independent existing versions still open a comparison. A spell is not compared with its own imported source as a new pending decision. Possible counterparts remain unresolved."
+      : "Every named row is listed below. Overlapping spells open a comparison; unmatched rows remain source evidence and have not been added to the spell lists. Spelling and inspected title changes are included. No version has been chosen automatically."));
     const scroll = el("div", "geomancy-reference-scroll");
     const table = el("table", "geomancy-reference-table spreadsheet-coverage-table");
     const head = el("thead"), headings = el("tr");
@@ -218,7 +224,9 @@
       else name.append(el("span", "", record.name));
       classification.append(el("span", "", record.magic_class + " / " + record.level));
       for (const match of record.matches) matches.append(el("p", "", match.name + " · " + match.group));
-      if (!record.matches.length) matches.append(el("span", "", "No confirmed site match"));
+      for (const added of record.imported || []) matches.append(link("Added to spell list · " + added.name,
+        {section: "spells", entry: added.name, group: added.group}, "text-link"));
+      if (!record.matches.length && !record.imported?.length) matches.append(el("span", "", "No confirmed site match"));
       if (record.possible) matches.append(el("strong", "", "Possible overlap — confirm spell identity"));
       if (record.match_note) matches.append(el("p", "spreadsheet-match-note", record.match_note));
       row.append(source, name, classification, matches); rows.append(row);
@@ -245,6 +253,8 @@
     const details = Object.fromEntries(Object.entries(source.cells).filter(([column]) => column !== "C")
       .map(([column, value]) => [fields[column] || source.headers[column] || column, value]));
     original.append(el("h3", "", source.cells.C));
+    for (const added of data.review_imported_spells || []) original.append(link("Open added spell · " + added.name,
+      {section: "spells", entry: added.name, group: added.group}, "text-link"));
     renderOriginal({...entry, details}, original);
     const current = el("section", "spreadsheet-version");
     current.append(el("h2", "geomancy-rule-heading", "Current site version"));

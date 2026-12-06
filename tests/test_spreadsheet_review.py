@@ -125,6 +125,34 @@ class SpreadsheetReviewTests(unittest.TestCase):
         self.assertEqual(card['details']['review_match_certainty'], 'possible')
         self.assertIn('first confirm', card['details']['review_decision'])
 
+    def test_imported_source_spell_is_listed_without_an_identical_pending_comparison(self):
+        sections = fixture()
+        imported = spell('Unmatched blessing', 'Oath spells', 'Source only.')
+        imported['details']['source_workbook'] = {'file': 'test.xlsx', 'sheet': 'spells', 'row': '5'}
+        sections['spells']['entries'].append(imported)
+        self.apply(sections)
+        section = sections['geomancy-review']
+        report = section['spreadsheet_review']
+        self.assertEqual(len(section['entries']), 3)
+        self.assertEqual(report['imported'], 1)
+        self.assertEqual(report['missing'], 0)
+        row = next(row for row in report['rows'] if row['row'] == 5)
+        self.assertEqual(row['imported'], [{'name': 'Unmatched blessing', 'group': 'Oath spells'}])
+        self.assertNotIn('review', row)
+
+    def test_importing_an_uncertain_source_does_not_confirm_or_remove_its_other_counterpart(self):
+        sections = fixture()
+        imported = spell('Animate moth')
+        imported['details']['source_workbook'] = {'file': 'test.xlsx', 'sheet': 'spells', 'row': '4'}
+        sections['spells']['entries'].append(imported)
+        matches = aliases()
+        matches[0]['certainty'] = 'possible'
+        self.apply(sections, matches=matches)
+        card = next(row for row in sections['geomancy-review']['entries'] if row['name'] == 'animate moth')
+        self.assertEqual(card['details']['review_match_certainty'], 'possible')
+        self.assertEqual(card['details']['review_current_spells'], [{'name': 'Create moth', 'group': 'Arcane spells'}])
+        self.assertEqual(card['details']['review_imported_spells'], [{'name': 'Animate moth', 'group': 'Arcane spells'}])
+
 
 class LiveSpreadsheetReviewTests(unittest.TestCase):
     @classmethod

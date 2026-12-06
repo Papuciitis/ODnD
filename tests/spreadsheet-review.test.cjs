@@ -66,3 +66,23 @@ test('current spell creature references include names and full per-profile notes
   api.renderEntry(card(), host, {el, link, resolveSpell: () => current, renderOriginal() {}});
   for (const text of ['Reference creatures', 'Fragile moth', 'Paper moth', 'Add casting bonus to HP and use caster Block DC.', 'Large paper moth', 'Second profile rules.']) assert.ok(host.textContent.includes(text), text);
 });
+
+test('coverage links added source spells and does not call them absent from the spell list', () => {
+  const api = boot();
+  const node = api.coverage({named: 1, matched: 0, unmatched: 1, imported: 1, missing: 0,
+    incomplete_rows: [], source: {file: 'test.xlsx'}, rows: [
+      {row: 2, name: 'Paper light', magic_class: 'arcane', level: '1', matches: [],
+        imported: [{name: 'Paper light', group: 'Arcane spells'}]}]}, {el, link});
+  assert.match(node.textContent, /1.*added.*spell list/i);
+  assert.match(node.textContent, /0.*missing.*spell list/i);
+  assert.doesNotMatch(node.textContent, /spreadsheet-only|No confirmed site match/);
+  const collect = root => [root, ...root.children.flatMap(collect)];
+  assert.ok(collect(node).some(item => item.route?.section === 'spells' && item.route.entry === 'Paper light'));
+});
+
+test('an existing comparison links the newly published spreadsheet version separately', () => {
+  const api = boot(), host = el('div'), entry = card();
+  entry.details.review_imported_spells = [{name: 'Paper light', group: 'Arcane spells'}];
+  api.renderEntry(entry, host, {el, link, resolveSpell: () => undefined, renderOriginal() {}});
+  assert.match(host.textContent, /Open added spell/);
+});

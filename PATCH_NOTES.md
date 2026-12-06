@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-06 - Add the missing Excel spells and cantrips
+
+- Added all 117 previously unrepresented named worksheet entries to the normal spell list: 5 cantrips and 112 levelled spells. Their rules, levels, tags, passives, higher-level effects and upgrades are authored in five readable YAML collections under `data/spells/`.
+- Kept existing spell versions and their pending comparisons. Worksheet coverage now links the added spells and reports no named entries missing from the spell list, without opening new comparisons against a spell's own imported source.
+- Retained the workbook's two missing-effect entries and copied Jackal TODO as visibly incomplete source material. No missing rules were invented. Four creature references use existing canonical profiles.
+- Spell upgrade choices now recognize the final plain number in an explicit level list and a single choice when learning a spell. Existing character metadata and existing upgrade profiles are preserved.
+
 ## 2026-12-06 - Complete spreadsheet spell comparisons and review notes
 
 - Checked all 364 named spells and the incomplete unnamed row in the supplied workbook. Pending reviews now compares 247 supported overlaps and 15 explicitly marked possible overlaps with complete current site versions, including upgrades, passive rules and higher-level effects. The coverage list accounts for all rows, including those without a confirmed counterpart.
