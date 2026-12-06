@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 import yaml
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED={
  'Tar-Pool Ambusher':(11,22,'1/2',[14,12,12,3,10,4],100,2),
