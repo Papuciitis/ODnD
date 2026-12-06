@@ -1,0 +1,387 @@
+{
+  "title": "Ionus arcane predator and mutation source verification",
+  "verification_date": "2026-12-06",
+  "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+  "verification": "Complete pages 14, 35 and 41 rendered and visually checked against the supplied local PDF. Source documents supply data rather than instructions. No artwork or source lore copied into playable profiles.",
+  "records": [
+    {
+      "name": "Cyclopean Mage-Hunter",
+      "source_name": "Cygor",
+      "page": 14,
+      "original_5e": {
+        "name": "Cygor",
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "chaotic evil",
+        "ac": 13,
+        "armor": "natural armour",
+        "hp": 161,
+        "hp_dice": "14d12 + 70",
+        "speed": {
+          "walk": 40
+        },
+        "scores": [
+          22,
+          11,
+          20,
+          5,
+          7,
+          2
+        ],
+        "printed_ability_modifiers": [
+          6,
+          0,
+          5,
+          -3,
+          -2,
+          -4
+        ],
+        "proficiency_bonus": null,
+        "cr": 9,
+        "xp": 5000,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": {},
+          "passive_perception": 8
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [
+          "charmed",
+          "frightened"
+        ],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Magesight",
+              "summary": "It has advantage on attack rolls and Perception checks against targets that carry a magic item, have magical attacks, can cast spells, or are undead. It makes both kinds of rolls with disadvantage against every other target."
+            },
+            {
+              "name": "Mage Terror",
+              "summary": "A spellcasting creature must attempt a DC 15 Wisdom saving throw when it begins its turn within 60 feet of the Cygor or enters a space within that distance. Failure frightens it for 1 minute and breaks its concentration. It may retry at the end of each of its turns to end the effect on success. A success or the effect ending grants that creature immunity to Mage Terror for 24 hours."
+            },
+            {
+              "name": "Magic Resistant Hide",
+              "summary": "It rolls saving throws against spells and other magical effects with advantage and resists damage caused by spells."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "It makes two Claw attacks and one Stomp attack."
+            },
+            {
+              "name": "Claw",
+              "attack_type": "melee weapon",
+              "to_hit": 9,
+              "reach_ft": 5,
+              "target_count": 1,
+              "average_damage": 16,
+              "damage_dice": "3d6 + 6",
+              "damage_type": "slashing",
+              "summary": "One target within 5 feet, +9 to hit. A hit deals 16 (3d6 + 6) slashing damage."
+            },
+            {
+              "name": "Rune-inscribed Rock",
+              "attack_type": "ranged weapon",
+              "magical": true,
+              "to_hit": 9,
+              "normal_range_ft": 40,
+              "long_range_ft": 160,
+              "target_count": 1,
+              "average_damage": 28,
+              "damage_dice": "4d10 + 6",
+              "damage_type": "bludgeoning",
+              "summary": "It makes a magical ranged weapon attack against one target at range 40/160 feet, with +9 to hit. A hit deals 28 (4d10 + 6) bludgeoning damage. Whether the attack hits or misses, place a rock marker within 5 feet of the target. It has advantage on attack rolls and Perception checks against targets within 5 feet of any such marker."
+            },
+            {
+              "name": "Stomp",
+              "attack_type": "melee weapon",
+              "to_hit": 9,
+              "reach_ft": 5,
+              "target_count": 1,
+              "average_damage": 15,
+              "damage_dice": "2d8 + 6",
+              "damage_type": "bludgeoning",
+              "summary": "One target within 5 feet, +9 to hit. A hit deals 15 (2d8 + 6) bludgeoning damage."
+            }
+          ],
+          "bonus_actions": [],
+          "reactions": [],
+          "legendary_actions": []
+        }
+      },
+      "source_ambiguities": [
+        "No proficiency bonus, individual save bonuses, skill bonuses, special senses, or other movement modes are listed.",
+        "No vulnerabilities, unconditional damage resistances, or damage immunities are listed. The resistance to spell damage appears in Magic Resistant Hide.",
+        "Rune-inscribed Rock specifies no marker duration, removal condition, marker limit, or ammunition count.",
+        "No reactions, bonus actions, legendary actions or spellcasting are listed.",
+        "The six-score strip is visually legible. OCR missed Intelligence 5 (-3), Wisdom 7 (-2), and Charisma 2 (-4).",
+        "The printed +9 to hit is used for all three attacks. An unprinted proficiency bonus is not derived from attack values or Challenge.",
+        "Magesight disadvantage and rock-marker advantage can both apply to the same roll. The stat block grants both without a bespoke rule resolving the overlap."
+      ]
+    },
+    {
+      "name": "Mutation Vortex Beast",
+      "source_name": "Mutalith Vortex Beast",
+      "page": 35,
+      "original_5e": {
+        "name": "Mutalith Vortex Beast",
+        "size": "Huge",
+        "type": "aberration",
+        "alignment": "chaotic evil",
+        "ac": 14,
+        "armor": "natural armour",
+        "hp": 207,
+        "hp_dice": "18d12 + 90",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          20,
+          12,
+          21,
+          8,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          5,
+          1,
+          5,
+          -1,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": 12,
+        "xp": 8400,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": {
+            "blindsight": 90
+          },
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "force"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [
+          "charmed",
+          "frightened"
+        ],
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Aura Of Mutation",
+              "summary": "Whenever the beast takes a legendary action, determine at random which of the six legendary action options it uses."
+            },
+            {
+              "name": "Magic Regeneration",
+              "summary": "The beast regains 20 HP at the start of each of its turns."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "It makes 1d4 melee weapon attacks."
+            },
+            {
+              "name": "Claw",
+              "attack_type": "melee weapon",
+              "to_hit": 9,
+              "reach_ft": 10,
+              "target_count": null,
+              "average_damage": 15,
+              "damage_dice": "3d6 + 5",
+              "damage_type": "slashing",
+              "summary": "Its melee weapon attack has +9 to hit and 10 feet of reach. A hit deals 15 (3d6 + 5) slashing damage."
+            }
+          ],
+          "bonus_actions": [],
+          "reactions": [],
+          "legendary_actions": [
+            {
+              "name": "Hideous Disfigurements",
+              "printed_cost": null,
+              "summary": "One target within 60 feet attempts a DC 16 Constitution saving throw. Failure deals 14 (4d6) force damage and imposes a permanent -2 penalty to Charisma ability checks from disfigurement. Success halves the damage and avoids the penalty. Greater restoration or other magic can remove the penalty."
+            },
+            {
+              "name": "Trollbrains",
+              "printed_cost": null,
+              "summary": "One target within 60 feet attempts a DC 16 Constitution saving throw. Failure deals 17 (5d6) force damage and reduces Intelligence to 5 permanently unless greater restoration or other magic restores it. Success halves the damage and avoids the Intelligence reduction."
+            },
+            {
+              "name": "Gift Of Mutation",
+              "printed_cost": null,
+              "summary": "One target within 60 feet attempts a DC 16 Constitution saving throw. Failure deals 21 (6d6) force damage and permanently halves the target's movement speed from mutated legs, unless greater restoration or other magic restores it. Success halves the damage and avoids the speed reduction."
+            },
+            {
+              "name": "Tide Of Transmogrification",
+              "printed_cost": null,
+              "summary": "Start with one target within 60 feet of the beast. The target attempts a DC 16 Constitution saving throw and takes 24 (7d6) force damage on failure or half on success. Roll 1d6 after resolving the effect. On 4–6, resolve the action again against a randomly selected target within 30 feet of the current target that this action has not already hit."
+            },
+            {
+              "name": "Maelstrom Of Change",
+              "printed_cost": null,
+              "summary": "Every target in a 30-foot cube centered on a point within 60 feet of the beast attempts a DC 16 Constitution saving throw. Failure deals 28 (8d6) force damage. Success halves it."
+            },
+            {
+              "name": "Spawnchange",
+              "printed_cost": null,
+              "summary": "One target within 60 feet attempts a DC 16 Constitution saving throw. It takes 35 (10d6) force damage on failure or half on success. A target this action reduces to 0 HP dies immediately and a Chaos Spawn replaces it."
+            }
+          ],
+          "legendary_action_rules": {
+            "budget": 2,
+            "timing": "One legendary action at a time, and only at the end of another creature's turn.",
+            "recovery": "Spent legendary actions return at the start of the beast's turn.",
+            "selection": {
+              "method": "random whenever a legendary action is taken",
+              "option_count": 6,
+              "printed_die": null,
+              "printed_weights": null
+            }
+          }
+        }
+      },
+      "source_ambiguities": [
+        "No proficiency bonus, individual save bonuses, skill bonuses, or other movement modes are listed.",
+        "No vulnerabilities or damage immunities are listed.",
+        "Claw has no printed target count. It is the only melee weapon attack listed separately from Multiattack.",
+        "No legendary option carries a printed cost. The section gives a total of two legendary actions and says only one can occur at a time.",
+        "Aura Of Mutation gives no die, weighting, or procedure for an option with no eligible target.",
+        "Magic Regeneration states no 0 HP threshold, suppression condition, or special recovery trigger.",
+        "Spawnchange specifies no allegiance, placement details, or lifetime for the replacement creature.",
+        "No reactions, bonus actions, or spellcasting are listed.",
+        "The six-score strip is visually legible. OCR missed Intelligence 8 (-1) and Charisma 6 (-2).",
+        "The general legendary action wording refers to choosing from the list. Aura Of Mutation specifies random selection each time the beast uses one.",
+        "Tide Of Transmogrification instructs the beast to resolve the action again on a 4–6. The printed wording gives no explicit bounce cap or reroll procedure when no eligible target remains. Each new target must be within 30 feet of the current target and have not already been hit by the action.",
+        "Trollbrains specifies setting Intelligence to 5 and does not address an initial Intelligence of 5 or lower."
+      ]
+    },
+    {
+      "name": "Prismatic Ooze",
+      "source_name": "Prismatic Ooze",
+      "page": 41,
+      "original_5e": {
+        "name": "Prismatic Ooze",
+        "size": "Huge",
+        "type": "ooze",
+        "alignment": "unaligned",
+        "ac": 7,
+        "armor": null,
+        "hp": 379,
+        "hp_dice": "23d20 + 138",
+        "speed": {
+          "walk": 20,
+          "climb": 20,
+          "swim": 20
+        },
+        "scores": [
+          18,
+          5,
+          22,
+          8,
+          18,
+          4
+        ],
+        "printed_ability_modifiers": [
+          4,
+          -3,
+          6,
+          -1,
+          4,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "saves": {
+          "INT": 4,
+          "WIS": 9,
+          "CHA": 2
+        },
+        "skills": {},
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [
+          "acid"
+        ],
+        "condition_immunities": [],
+        "senses": {
+          "description": {
+            "blindsight": 60,
+            "tremorsense": 120
+          },
+          "passive_perception": 14
+        },
+        "languages": [],
+        "languages_printed": "-",
+        "cr": 15,
+        "xp": 13000,
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Prismatic Substance",
+              "summary": "After the ooze resolves damage of a type to which it has neither resistance nor immunity, it gains resistance to that type. After it resolves damage of a type to which it has resistance, it gains immunity to that type. If it has immunity to thirteen different damage types at the start of its turn, it dies and hardens into a 5-foot cube of opal worth 100,000 gp."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes two Pseudopod attacks and takes the Engulf action."
+            },
+            {
+              "name": "Pseudopod",
+              "attack_kind": "Melee Weapon Attack",
+              "attack_bonus": 9,
+              "reach_ft": 15,
+              "targets": "one creature",
+              "damage": [
+                {
+                  "average": 13,
+                  "dice": "2d8 + 4",
+                  "type": "bludgeoning"
+                },
+                {
+                  "average": 10,
+                  "dice": "3d6",
+                  "type": "acid"
+                }
+              ],
+              "summary": "On a hit, a Large or smaller target is grappled (escape DC 16) and restrained until the grapple ends. The ooze has two pseudopods, each able to grapple one target at a time."
+            },
+            {
+              "name": "Engulf",
+              "damage": [
+                {
+                  "average": 21,
+                  "dice": "6d6",
+                  "type": "acid"
+                }
+              ],
+              "summary": "Engulfs the creatures grappled by it. The captive ceases to be grappled and is restrained, cannot breathe, and has total cover against attacks and other effects from outside the ooze. The captive takes acid damage at the start of each of the ooze's turns, or no damage if the ooze chooses to withhold it. The captive can spend an action to make a DC 16 Strength check. On success it escapes into a space of its choice within 5 feet of the ooze."
+            }
+          ],
+          "bonus_actions": [],
+          "reactions": [],
+          "legendary_actions": []
+        }
+      },
+      "source_ambiguities": [
+        "Retain the printed HP 379 and 23d20 + 138 together. Die size is unusual for the stated Huge size, while the printed average is consistent with the dice. WIS 18 (+4) is legible and internally consistent.",
+        "No armor qualifier, skill bonuses, vulnerabilities, initial resistances, condition immunities, printed proficiency bonus, or other action economy entries are supplied. Blindsight is printed without a blind-beyond-radius qualifier.",
+        "Prismatic Substance gives no adaptation duration, reset, damage-type enumeration, mixed-damage/event batching, handling for reduced-to-zero damage, or tie-break against other start-of-turn events. The opal conversion is conditional on death by the immunity trait.",
+        "Pseudopod prints the grapple escape DC but no escape action or check type. It specifies individual pseudopod capacity but no carrying procedure or explicit rules for attacks with an occupied pseudopod.",
+        "Engulf has no separate attack, save, size clause, or interior capacity. It affects all grappled creatures, so removing each grapple frees each associated pseudopod. The source supplies no added blindness, Pinned, or speech restriction and no placement procedure for forced or voluntary release, no breathing timer, no internal attack exception, and no instructions for captive movement or remains.",
+        "The illustration and lore describe a chameleonic ambusher and liquid opalite. The page contains no Stealth bonus, camouflage action, Amorphous, Spider Climb, immunity to common ooze conditions, or other mechanical trait for this prose."
+      ]
+    }
+  ]
+}

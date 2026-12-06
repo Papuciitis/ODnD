@@ -646,3 +646,7 @@ Added Many-Eyed Maw Demon in fiends.yaml, Unstable Flesh Mutant in aberrations.y
 ## 6 December 2026 — Mistfolk marsh clans
 
 Added three profiles in data/monsters/mistfolk.yaml: Mistfolk Warrior, Cursecaster and Noble, from visually verified Ionus pages 21–22. Retained printed cores, passive discrepancies, senses, attacks, caster level and unusual slot array; public subtype/language use Mistfolk. Declared heavy-armor Block donors, current fear advantage, ranged-only mist cover and 17 complete spell mappings with current slot costs and bounded procedures. Added original-source snapshots, source/provenance joins, inventory activation, attribution and docs. No prior creature or player spell changed. Manual 513 → 516; source additions 116 → 119; queue 211 → 208.
+
+## 6 December 2026 — Arcane predators and mutation horrors
+
+Added Cyclopean Mage-Hunter, Mutation Vortex Beast and Prismatic Ooze in Minotaurs, Aberrations and Oozes from visually verified Ionus pages 14, 35 and 41. Preserved all printed cores and anomalies, current Block/fear conversions, spell-only resistance, random legendary budget and source mutation/engulf outcomes. Added explicit marker, mutation recovery, canonical Spawnchange, adaptive damage, shared captivity and breathing procedures; original facts and completions are separated in evidence. Updated inventory, names, source snapshots, batch metadata and docs. No prior creature or player rule changed. Manual 516 → 519; source additions 119 → 122; queue 208 → 205.

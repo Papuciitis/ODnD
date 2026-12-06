@@ -108,3 +108,62 @@ entries:
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +6, DEX +3, CON +4, INT +2, WIS +3, CHA +0
   equipment: Greataxe; three Boarding axes
+- name: Cyclopean Mage-Hunter
+  group: Warped minotaur kin
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 14 / Cygor
+  encounter_theme:
+  - Forests
+  - Magic & artifice
+  meta: Huge monstrosity, chaotic evil
+  size: Huge
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '9'
+  xp: '5000'
+  ac: '13'
+  hp: '161'
+  speed: 40 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '22'
+    dex: '11'
+    con: '20'
+    int: '5'
+    wis: '7'
+    cha: '2'
+  proficiency_bonus: '+4'
+  ability_score_status: sourced
+  senses: passive Perception 8
+  languages: —
+  source_naming:
+    original_name: Cygor
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A cyclopean giant that hunts spellcasters and hurls rune-marked masonry.
+  damage_resistances: damage from spells
+  condition_immunities: Charmed, Shaken, Afraid, Terrified
+  traits:
+  - name: Magesight
+    description: |-
+      Advantage on attack rolls and Wisdom (Perception) checks against a target carrying a magic item, possessing an explicitly magical attack, able to cast spells, or undead. Against every other target those rolls have disadvantage. A magical creature effect without an attack roll is not itself a magical attack or spellcasting. Spending all slots does not remove a creature’s spellcasting capability.
+  - name: Mage Terror
+    description: |-
+      A creature with spellcasting capability must make a DC 15 Wisdom save whenever it starts its turn within 60 ft. or enters a new space within 60 ft., including movement within that radius, forced movement and teleportation. Movement of the hunter alone does not count as a target entering a space. A failed trigger save ends the target's concentration and makes it Afraid of this hunter for 1 minute. Afraid imposes -1d8 on d20 rolls; at the start of its turn it must spend movement actions moving away from a detectable fear source or forfeit them. At the end of each of its turns it may repeat the Wisdom save; failure on this optional retry merely leaves the fear in place. Success on any save against Mage Terror, including a new entry or start-turn trigger, ends any active fear from this hunter and grants immunity to its entire Mage Terror for 24 hours. Ending this fear by another means also grants that immunity. Repeated trigger failures refresh the duration without escalating fear. Fear immunity prevents Afraid but does not prevent the separate concentration loss on a failed trigger save; a fear condition that never applied does not grant 24-hour immunity. No sight or hearing requirement or once-per-turn limit is added. This save-only effect cannot be Blocked.
+  - name: Magic Resistant Hide
+    description: |-
+      Advantage on saves against spells and other magical effects. Resistance applies only to damage from spells, including spell attacks and spell areas, not every magical creature ability or magic weapon. Apply this resistance once; the defense line and this trait describe the same benefit.
+  - name: Power Nature
+    description: Mage Terror and the runes on its thrown rocks are magical creature effects, not cast spells. Claw and Stomp
+      are nonmagical.
+  actions:
+  - name: Multiattack
+    description: Makes two Claw attacks and one Stomp attack. Rune-inscribed Rock is a separate action.
+  - name: Claw
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 16 (3d6 + 6) slashing damage.'
+  - name: Rune-inscribed Rock
+    description: |-
+      Magical ranged weapon attack: +9 to hit, range 40/160 ft., one target; Block DC 17. Attacks beyond 40 ft. have disadvantage. Unblocked strike: 28 (4d10 + 6) bludgeoning damage. Hit, Block or miss, the thrown rock lands in a legal space within 5 ft. of the target; if none exists, use the nearest legal space. Mark that rock. The hunter has advantage on attacks and Wisdom (Perception) checks against targets within 5 ft. of any of its marked rocks. Marker advantage does not stack; if Magesight or another rule also imposes disadvantage, resolve advantage and disadvantage normally, cancelling them rather than overriding the disadvantage. Markers have no timed expiry, remain with their physical rocks when moved, and cease when the rock or its runes are destroyed. They do not create more rocks, supply an attack or permit attacks through cover.
+  - name: Stomp
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 15 (2d8 + 6) bludgeoning
+      damage.'
+  block_rules: |-
+    Rested Block 0 = max(0, DEX +0); check +0 uses Dexterity only. Natural armor and weapons supply no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the check. Automatic and save-only damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

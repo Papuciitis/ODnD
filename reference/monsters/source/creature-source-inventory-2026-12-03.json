@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 119 profiles are added across thirteen incremental batches, and 208 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 122 profiles are added across fourteen incremental batches, and 205 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -518,7 +518,8 @@
       "new_family": false,
       "naming_reason": "One-eyed minotaur kin that perceives magic and hunts spellcasters and souls.",
       "rename_reason": "One-eyed minotaur kin that perceives magic and hunts spellcasters and souls.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-arcane-horrors"
     },
     {
       "name": "Darksucker",
@@ -1073,7 +1074,8 @@
       "new_family": false,
       "naming_reason": "Tentacled aberration whose body carries a vortex that mutates those nearby.",
       "rename_reason": "Tentacled aberration whose body carries a vortex that mutates those nearby.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-arcane-horrors"
     },
     {
       "name": "Necrosphinx",
@@ -1351,7 +1353,8 @@
       "new_family": false,
       "source_type": "Huge ooze, unaligned",
       "naming_reason": "Descriptive name for an iridescent ooze with an opalite body that adapts to damage.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-arcane-horrors"
     },
     {
       "name": "Razordon",
@@ -9641,7 +9644,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 516,
+  "current_creature_count": 519,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9722,9 +9725,15 @@
       "label": "Mistfolk marsh clans",
       "order": 15,
       "count": 3
+    },
+    {
+      "id": "2026-12-06-arcane-horrors",
+      "label": "Arcane predators and mutation horrors",
+      "order": 16,
+      "count": 3
     }
   ],
-  "added_count": 119,
-  "queued_candidate_count": 208,
+  "added_count": 122,
+  "queued_candidate_count": 205,
   "pre_batch_creature_count": 397
 }

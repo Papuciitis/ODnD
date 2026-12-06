@@ -747,3 +747,66 @@ entries:
   - name: Static Surge (Recharge 5–6)
     description: |-
       Each other creature within 10 ft. makes a DC 13 Dexterity save, taking 13 (3d8) lightning damage on failure or half on success. A creature wearing metal armor has disadvantage on this save. No Block. Roll recharge at the start of its turn.
+- name: Prismatic Ooze
+  group: Prismatic oozes
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 41 / Prismatic Ooze
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Huge ooze, unaligned
+  size: Huge
+  type: ooze
+  alignment: unaligned
+  cr: '15'
+  xp: '13000'
+  ac: '7'
+  hp: '379'
+  speed: 20 ft., climb 20 ft., swim 20 ft.
+  block: 0 / -3 check
+  abilities:
+    str: '18'
+    dex: '5'
+    con: '22'
+    int: '8'
+    wis: '18'
+    cha: '4'
+  proficiency_bonus: '+5'
+  ability_score_status: sourced
+  senses: blindsight 60 ft., tremorsense 120 ft., passive Perception 14
+  languages: —
+  source_naming:
+    original_name: Prismatic Ooze
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: An iridescent mass of gel that hardens against successive kinds of damage.
+  damage_immunities: acid
+  saving_throws: INT +4, WIS +9, CHA +2
+  traits:
+  - name: Prismatic Substance
+    description: |-
+      Begin with acid immunity. Track adaptation separately for bludgeoning, piercing, slashing, fire, cold, acid, lightning, sonic, poison, necrotic, radiant, psychic and force; thunder is sonic, not a fourteenth type. Untyped damage and Fatigue are not additional damage types. For each damage event, use the defenses in effect before it began, including applicable defenses from other sources. After resolving its Block, saves, reductions and all damage components, each type that dealt positive damage advances once: no applicable resistance/immunity becomes resistance; applicable resistance becomes immunity. Damage absorbed by temporary HP still counts as damage taken. A blocked or fully prevented component does not advance. Multiple components of the same type in one event advance it only once; separate strikes or recurring damage ticks are separate events. Its own adaptation persists for its lifetime without a rest reset. External defenses keep their own durations; they are not made permanent unless this trait actually grants an adaptation after positive damage.
+  - name: Opal Collapse
+    description: |-
+      At the very start of its turn, before any other start-turn effect or Engulf damage, count its currently active immunities to those thirteen types, including acid and any from other sources. If it has all thirteen, it dies immediately, releases every captive and hardens into a 5-ft. cube of opal worth 100,000 gp. Place the cube within its former space and released creatures in legal unoccupied spaces within 5 ft. of its former body, or the nearest legal spaces. No crushing damage is added. Only death from this trait creates this prize; ordinary death does not.
+  - name: Captive Capacity
+    description: |-
+      It has two shared captive places across outside Pseudopod holds and engulfed creatures, including remains until removed. Each pseudopod can hold one Large or smaller creature. A holding pseudopod may attack only its own captive; the other pseudopod remains usable. A free pseudopod can attack even when both captive places are full, dealing its damage but taking no new hold. Releasing an outside hold needs no action. While carrying at least one outside hold, halve each of the ooze’s current movement speeds once, regardless of how many outside holds it has. All held and engulfed creatures travel with the body at its actual speed; engulfed occupants alone do not halve that speed. It cannot carry a captive through an opening too small for that captive. Capacity does not increase when a captive dies.
+  - name: Enclosed Prey
+    description: |-
+      Engulfed creatures are Snared (cannot move themselves), cannot breathe, cease to be Grappled and have total cover against attacks and effects originating outside the ooze. They gain no added Blinded, Pinned or speech restriction. They may attack the enclosing ooze itself using its ordinary defenses; this exception does not let them target anything else outside. At the start of each ooze turn, after checking Opal Collapse, each engulfed creature takes 21 (6d6) acid damage automatically, unless the ooze chooses separately to withhold that engulfed creature’s damage. No Block. An engulfed creature can spend an action to make a DC 16 Strength check, escaping on success into a legal unoccupied space of its choice within 5 ft., or the nearest legal space if none is available. Teleporting outside also escapes. The ooze may use an action to expel one engulfed creature or its remains into such a space, clearing the place without healing or changing life state. Incapacitation or death of the ooze ends all its holds and engulfments and releases captives into such spaces; it does not erase unrelated conditions.
+  - name: Airless Enclosure
+    description: |-
+      An engulfed creature that needs to breathe has grace equal to twice its Constitution score in rounds without air, counting any uninterrupted time already spent unable to breathe. After that, at each end of its turn it makes a DC 10 Constitution save, increasing DC by 1 for each previous such check. Failure reduces it to 0 HP and begins dying; if it cannot make the save it fails. It cannot regain HP until it can breathe again. Breathing again resets this timer. Creatures that need no breath ignore this procedure.
+  - name: Power Nature
+    description: Prismatic Substance, the resulting opal, Pseudopod and Engulf are bodily effects, not cast spells.
+  actions:
+  - name: Multiattack
+    description: Makes two Pseudopod attacks, then uses Engulf once. Resolve the attacks and their holds before the Engulf
+      transfer.
+  - name: Pseudopod
+    description: |-
+      Melee attack: +9 to hit, reach 15 ft., one creature; Block DC 17. Unblocked strike: 13 (2d8 + 4) bludgeoning plus 10 (3d6) acid damage. If it has a free pseudopod and a free captive place, a Large or smaller target is also Grappled (escape DC 16) and Snared until that hold ends. Grappled gives disadvantage on Block checks and ends if the ooze is Incapacitated or the target leaves its 15-ft. reach. The captive cannot move itself while Snared, but may use an action for a Strength or Dexterity check against DC 16 to escape both holding conditions. Another unblocked strike against the same captive causes damage but does not use a second place. A successful Block prevents the strike damage and this hold.
+  - name: Engulf
+    description: |-
+      Using an action, transfer every creature currently Grappled by its pseudopods into its interior, ending those outside holds and freeing the pseudopods without freeing the occupied captive places. There is no new attack roll, save, size reduction or immediate damage. All already held creatures fit because outside holds and the interior share the two-place capacity. Resolve Enclosed Prey and Airless Enclosure thereafter. It cannot engulf by walking over a creature.
+  block_rules: |-
+    Rested Block 0 = max(0, DEX -3); check -3 uses Dexterity only. Natural armor and weapons supply no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the check. Automatic and save-only damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

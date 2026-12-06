@@ -1,8 +1,8 @@
 # Creature source additions
 
-Thirteen incremental source batches add **119 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, and three Mistfolk. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Fourteen incremental source batches add **122 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, three Mistfolk, and three arcane predators/mutation horrors. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **516 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 208 ideas and their readiness.
+The current manual has **519 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 205 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 169 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 166 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -472,3 +472,31 @@ The manual now contains **516 creatures**, including **119 source-added profiles
 The eight local spell powers are seven actual actions plus the Searing Retort reaction; only the nine genuine current player spells use spell-reference links. Shared costs, recovery and concentration appear in the visible casting description. Withering Gaze names the Cursecaster as chooser, sleep imposes Incapacitated and ends concentration, and Retching affects all ability checks. Minor illusion requires an action on each subsequent turn or ends at that turn end. Dispel uses object level 0 for an ordinary enchanted host and a GM-assigned comparable item level for intrinsic magic. All ordinary afflictions end with concentration; permanent corpses/specially raised undead cannot transmit after that casting ends.
 
 Verification for the thirteenth batch passed **50 targeted Python tests**, **82 JavaScript checks** and the build. The new renderer regression was observed failing on hidden casting rules and passing after correction. Exact comparisons preserve all **513 prior creatures**, compiled IDs/links, build source records and provenance entries, plus the separate conversion-rule helper. All 516 built source records equal their native definitions. One fresh review verified both PDF pages and all 17 preparations; four Important and two Minor findings were resolved in one correction pass, followed by the final suite/build/preservation runs.
+
+## Arcane predators and mutation horrors
+
+The fourteenth incremental batch adds three profiles from visually checked Ionus pages 14, 35 and 41. It appears first in Newest additions as batch order 16.
+
+| Creature | Source identity | CR | Editable family | Source page |
+| --- | --- | ---: | --- | ---: |
+| Cyclopean Mage-Hunter | Cygor | 9 | [Minotaurs](../data/monsters/minotaurs.yaml) | 14 |
+| Mutation Vortex Beast | Mutalith Vortex Beast | 12 | [Aberrations](../data/monsters/aberrations.yaml) | 35 |
+| Prismatic Ooze | Prismatic Ooze | 15 | [Oozes](../data/monsters/oozes.yaml) | 41 |
+
+All printed cores, scores, modifiers, movement, saves/senses/passive, attacks and CR/XP remain in [the source snapshot](../reference/monsters/source/arcane-horror-source-2026-12-06.json). None prints PB; current CR gives +4/+4/+5 without recalculating attack bonuses. Every printed attack is +9 with Block DC 17. Natural armor gives no equipment training: rested pools/checks are 0/+0, 1/+1 and 0/-3. Mage-Hunter remains formally a monstrosity in the editorial Minotaurs family. The Huge ooze retains 379 HP with its unusual 23d20 + 138 hit dice and all three printed saves.
+
+Mage-Hunter retains the two-sided Magesight advantage/disadvantage rule. Rune rocks leave markers even on misses or Blocks; normal advantage/disadvantage cancellation applies, and the marker follows its physical rock without a timed expiry. Its hide resists spell damage only, while its save advantage covers other magical effects too. Mage Terror uses current Afraid, separate concentration loss and the printed 24-hour success/end immunity. The literal new-space trigger, fear immunity interaction and nonescalating refresh are explicit completions; no long-range magical sense or soul-devouring mechanic is added from lore.
+
+Vortex Beast retains its 2-use legendary budget and six randomly selected options. Missing costs become one use each, chosen by a uniform d6 after expenditure, without rerolling an unusable result. Tide visits each reached creature only once, may chain beyond the initial range and stops when no eligible target remains. Repeated permanent mutations of the same name do not stack. Current Prayer of restoration supplies a concrete DC 16 Wisdom removal procedure at its normal casting cost; each successful per-mutation save permanently ends that mutation as a creature-specific completion despite the spell's “until rest” header. No player spell changes. Regeneration remains 20 HP while alive, with no new resurrection or special zero-HP survival.
+
+Spawnchange uses the single existing **Unstable Flesh Mutant** profile at full HP, replacing a victim killed by this action even on a successful damage save. Placement, dropped gear, retained victim initiative and independent GM control are explicit completions. It grants no compelled allegiance, instant extra turn, concentration or timed expiry. The creature's canonical link opens that existing profile; its definition is unchanged.
+
+Prismatic Ooze tracks the 13 current types, with sonic replacing thunder and acid already immune. Positive damage advances each affected type once per event after all components resolve against prior defenses. Separate hits/ticks adapt separately; zero damage, untyped input and Fatigue do not. Self-granted adaptations last for its life; external defenses keep their own durations. The 13-immunity death check precedes all other start-turn effects and Engulf acid. Only that death produces the printed 5-ft., 100,000-gp opal cube.
+
+Two shared captive places cover pseudopod holds, engulfed creatures and remains. Engulf transfers all current holds without another roll or immediate damage, frees the limbs, and keeps those places occupied. Current Grappled/Snared, action escapes, carrying, internal attacks, release and physical-fit procedures are explicit. Source Engulf adds no Blinded, Pinned or speech ban. Adaptive Ooze supplies the current twice-CON-score breathing grace and escalating end-turn saves; no external donor or new global suffocation rule is introduced.
+
+The [batch manifest](../reference/monsters/source/arcane-horror-batch-2026-12-06.json) records each completion separately from printed facts. The manual now contains **519 creatures**, including **122 source-added profiles**. The queue contains **205 ideas**: 166 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas.
+
+Review clarified that Mage Terror’s end-turn retry is optional and any successful save against this hunter clears its existing fear before immunity begins. Interior acid, airlessness and the plain Strength escape apply only to engulfed creatures. An outside hold halves the ooze’s current movement once; every held or engulfed occupant travels at that actual speed. The replacement section is labeled Spawnchange replacement and its link displays Unstable Flesh Mutant. Prayer of restoration keeps separate saves against each mutation.
+
+Verification for the fourteenth batch passed **50 targeted Python tests**, **82 JavaScript checks** and the build. Exact comparisons preserve all **516 prior creatures**, compiled IDs/links, build source records and provenance entries, plus the separate conversion-rule helper. All 519 built source records equal their native definitions. One fresh review independently checked all three PDF pages; two Important and two Minor findings were resolved in one correction pass, followed by the final suite/build/preservation runs. The replacement identity regression was observed failing before the label correction and passing afterward.

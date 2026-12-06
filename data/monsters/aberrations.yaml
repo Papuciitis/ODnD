@@ -917,3 +917,82 @@ entries:
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 3; check +3. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   condition_immunities: Shaken, Afraid, Terrified
+- name: Mutation Vortex Beast
+  group: Chaos mutations
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 35 / Mutalith Vortex Beast
+  encounter_theme:
+  - Horror & hauntings
+  - Magic & artifice
+  meta: Huge aberration, chaotic evil
+  size: Huge
+  type: aberration
+  alignment: chaotic evil
+  cr: '12'
+  xp: '8400'
+  ac: '14'
+  hp: '207'
+  speed: 30 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '20'
+    dex: '12'
+    con: '21'
+    int: '8'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+4'
+  ability_score_status: sourced
+  senses: blindsight 90 ft., passive Perception 11
+  languages: —
+  source_naming:
+    original_name: Mutalith Vortex Beast
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A hulking aberration carrying a seething vortex that reshapes nearby flesh.
+  damage_resistances: force
+  condition_immunities: Charmed, Shaken, Afraid, Terrified
+  traits:
+  - name: Aura of Mutation
+    description: |-
+      It has 2 legendary actions available at the start of combat, regaining spent uses at the start of its turn. At the end of another creature’s turn it may spend 1 use, at most once at that turn end, then roll 1d6 and resolve that numbered legendary option. It cannot choose the result or reroll an unusable option; if no legal target exists, that use is still spent. It cannot use these actions while Incapacitated. These six options are legendary actions only, not extra actions on its own turn.
+  - name: Magic Regeneration
+    description: |-
+      While alive, at the start of its turn it regains 20 HP, up to its maximum 207. This may heal a still-living beast at 0 HP but does not keep it alive at 0 HP or return a dead beast to life. No acid/fire suppression or additional regeneration is granted.
+  - name: Mutation Recovery
+    description: |-
+      Disfigurement, Dulled Mind and Twisted Limbs are permanent magical mutation effects, not ability damage or diseases. Repeated applications of the same named mutation do not stack, and ordinary rests do not remove them. Prayer of restoration lets its caster make a separate DC 16 Wisdom save against each such mutation on the target, using the spell’s normal slot, full-round casting, components and range. Each success permanently ends that mutation as a creature-specific removal; other ongoing modifiers remain. Other magic works only according to its own ability to remove that mutation. The beast cannot cast Prayer of restoration.
+  - name: Power Nature
+    description: |-
+      Regeneration and all six legendary options are magical creature effects, not cast spells. The Claw attack is nonmagical. These mutation options target creatures, including allies and the beast itself when eligible; no sight requirement is added, but normal cover and line-of-effect rules apply. Mutation damage is save-only and cannot be Blocked.
+  actions:
+  - name: Multiattack
+    description: Roll 1d4 when using this action and make that many Claw attacks, resolving each attack and Block separately.
+  - name: Claw
+    description: 'Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 15 (3d6 + 5) slashing
+      damage.'
+  legendary_action_rules: |-
+    Two uses between the starts of its turns. At most one option at the end of any other creature’s turn; spend one use and roll 1d6 for the option. Each costs one use. See Aura of Mutation; no reaction is spent.
+  legendary_actions:
+  - name: 1 — Disfigurement (1 action)
+    description: |-
+      One creature within 60 ft. makes a DC 16 Constitution save. Failure: 14 (4d6) force damage and a permanent -2 penalty to Charisma ability checks. Success: half damage and no mutation. This does not reduce Charisma score, saving throws or spell DCs. See Mutation Recovery; this penalty does not stack with itself.
+  - name: 2 — Dulled Mind (1 action)
+    description: |-
+      One creature within 60 ft. makes a DC 16 Constitution save. Failure: 17 (5d6) force damage and its Intelligence score is reduced to 5. A score already 5 or lower is not increased or reduced further. Success: half damage and no mutation. Record the score before the first application; removing this mutation undoes only its score override, preserving other modifiers. See Mutation Recovery.
+  - name: 3 — Twisted Limbs (1 action)
+    description: |-
+      One creature within 60 ft. makes a DC 16 Constitution save. Failure: 21 (6d6) force damage and all its movement speeds are permanently halved, rounding down to whole feet. Success: half damage and no mutation. This halving does not stack with itself; other speed modifiers apply normally. See Mutation Recovery.
+  - name: 4 — Tide of Transmogrification (1 action)
+    description: |-
+      Start with one creature within 60 ft. It makes a DC 16 Constitution save, taking 24 (7d6) force damage on failure or half on success. After resolving it, roll 1d6. On 4–6, uniformly select a random creature within 30 ft. of the last target that has not already resolved a save against this use of Tide, and repeat the save, damage and continuation roll against it. Include allies and the beast itself if eligible. Bounces may leave the original 60-ft. range. Success still counts as a resolved target; never revisit a target during this use. Stop on 1–3 or when no eligible creature remains. All bounces share this one legendary use, with no arbitrary extra bounce cap.
+  - name: 5 — Maelstrom of Change (1 action)
+    description: |-
+      Choose a point within 60 ft. Every creature in a 30-ft. cube centered there makes a DC 16 Constitution save, taking 28 (8d6) force damage on failure or half on success. Allies and the beast itself are included if in the cube. This does not create lingering terrain or a continuing vortex.
+  - name: 6 — Spawnchange (1 action)
+    description: |-
+      One creature within 60 ft. makes a DC 16 Constitution save, taking 35 (10d6) force damage on failure or half on success. If positive damage from this action reduces it from above 0 HP to 0 HP, it dies immediately, whether the save succeeded or failed, and becomes one Unstable Flesh Mutant using that existing profile at full 76 HP. A target already at 0 HP does not create another mutant. Use the victim’s space or the nearest legal unoccupied space if the Large body does not fit. Its old body is replaced; worn/carried equipment drops there, and no former abilities or equipment transfer into the mutant’s profile. The mutant inherits the victim’s initiative and first acts when that victim would next act, with no immediate or extra turn. It is an independent creature under GM control, with no compelled allegiance to this beast, concentration, dismissal or timed expiry. This is death and replacement, not a temporary polymorph. The link below opens the one canonical replacement profile.
+  summons:
+  - monster: Unstable Flesh Mutant
+    label: Unstable Flesh Mutant
+  block_rules: |-
+    Rested Block 1 = max(0, DEX +1); check +1 uses Dexterity only. Natural armor and weapons supply no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the check. Automatic and save-only damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
+  summon_label: Spawnchange replacement

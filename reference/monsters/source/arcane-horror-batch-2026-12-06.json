@@ -1,0 +1,79 @@
+{
+  "batch": {
+    "id": "2026-12-06-arcane-horrors",
+    "label": "Arcane predators and mutation horrors",
+    "order": 16
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Cyclopean Mage-Hunter",
+      "source_name": "Cygor",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        14
+      ],
+      "family": "data/monsters/minotaurs.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 14 / Cygor",
+      "cr": "9",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/senses/passive, attacks/dice and CR/XP. PB is unprinted and derives from current CR, without recalculating printed attack bonuses. Keep formal type independent of editorial family; the mage-hunter remains a monstrosity in Minotaurs.",
+        "Block pools are max(0, DEX modifier), with Dexterity-only checks and no equipment training from natural armor or weapons. Ordinary printed +9 attacks use Block DC 17. Damage and bundled strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Source frightened immunity maps to all three current fear stages, with Charmed retained where printed.",
+        "Complete procedures are stated in native profiles and recorded separately from printed facts. No extra senses, generic ooze defenses, lore-only tentacles/swallow/camouflage/Amorphous, player spells, equipment profiles or caster classes are inferred.",
+        "Preserve STR 22/printed attack +9 even though current CR 9 PB 4 would give +10; do not repair it. Retain passive 8 without a special magical sense or leagues-away range. Its hide resists spell damage only, while advantage on saves covers spells and other magical effects.",
+        "Rune marker on hit/miss also appears on a blocked hit. Marker advantage and Magesight disadvantage use normal cancellation, without stacking. Physical marker persistence, relocation and destruction have no timed expiry; nearby legal landing fallback is explicit. No generated ammunition or attack routine is added.",
+        "Mage Terror uses the literal source entry-into-a-space trigger, including movement within the radius, forced movement and teleportation; moving the aura alone is not target entry. No once-per-turn cap is printed. Fear is Afraid, concentration loss is separately resolved on failure, and source success/end immunity lasts 24 hours for this individual. Reapplications refresh without escalation. The spellcasting-capability and fear-immunity interactions are declared completions.",
+        "Review clarifications: Mage Terror end-turn retries remain optional; any success on this hunter's power clears its existing fear before granting 24-hour whole-power immunity. Only engulfed creatures receive interior acid, raw-Strength escape and no-air procedures. Any outside hold halves the ooze's speed once, and all held/engulfed occupants travel at that actual speed. Spawnchange uses its own replacement section label and the canonical mutant name as link label. Prayer of restoration retains its current separate save against each mutation; each success removes that mutation permanently."
+      ]
+    },
+    {
+      "name": "Mutation Vortex Beast",
+      "source_name": "Mutalith Vortex Beast",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        35
+      ],
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 35 / Mutalith Vortex Beast",
+      "cr": "12",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/senses/passive, attacks/dice and CR/XP. PB is unprinted and derives from current CR, without recalculating printed attack bonuses. Keep formal type independent of editorial family; the mage-hunter remains a monstrosity in Minotaurs.",
+        "Block pools are max(0, DEX modifier), with Dexterity-only checks and no equipment training from natural armor or weapons. Ordinary printed +9 attacks use Block DC 17. Damage and bundled strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Source frightened immunity maps to all three current fear stages, with Charmed retained where printed.",
+        "Complete procedures are stated in native profiles and recorded separately from printed facts. No extra senses, generic ooze defenses, lore-only tentacles/swallow/camouflage/Amorphous, player spells, equipment profiles or caster classes are inferred.",
+        "Retain source 2 legendary budget, end-other-turn timing and start-owner-turn recovery. All 6 options have no printed cost; complete each as 1 use, with uniform 1d6 selection after spending it. A result without a legal target is spent without reroll; random rays target creatures, including allies/self. Claw missing target count is one. No lore tentacle, bite, grapple or spellcasting is added.",
+        "Magic Regeneration 20 works while alive, including a living zero-HP creature, but grants no special survival at 0 HP, resurrection or unprinted acid/fire suppression. The 2-use initial combat budget and inability to act while Incapacitated are explicit procedural completions.",
+        "Permanent mutation applications of the same name do not stack. Disfigurement changes Charisma ability checks only; Dulled Mind reduces Intelligence to 5 without raising a lower score and records the pre-override value; Twisted Limbs halves all movement modes, rounding down. Current Prayer of restoration is an explicit removal donor using its caster Wisdom save DC 16 and normal slot/full-round/components/range. On success this creature-specific removal permanently ends each successfully saved-against mutation, despite that spell header until rest; no player spell is globally edited and the beast cannot cast it.",
+        "Tide checks each reached creature once regardless of save result, rolls continuation 4–6 after each, randomly selects among unvisited creatures within 30 ft. of the last target, can leave the initial 60-ft. radius, and stops when no eligible target remains. It has no arbitrary bounce cap and shares one legendary cost. Maelstrom includes allies/self and has no lingering terrain.",
+        "Spawnchange can kill on failed or successful saves when positive damage reduces above 0 HP to 0 HP, but not create repeated mutants from an existing zero-HP target. It replaces that creature with the existing full 76 HP Large Unstable Flesh Mutant, dropping old equipment, preserving victim initiative without an extra turn, and using nearest legal placement if necessary. No compelled allegiance, control, temporary duration or second profile is inferred. Body/gear/initiative/placement/HP are explicit completions; source only prints death and replacement.",
+        "Review clarifications: Mage Terror end-turn retries remain optional; any success on this hunter's power clears its existing fear before granting 24-hour whole-power immunity. Only engulfed creatures receive interior acid, raw-Strength escape and no-air procedures. Any outside hold halves the ooze's speed once, and all held/engulfed occupants travel at that actual speed. Spawnchange uses its own replacement section label and the canonical mutant name as link label. Prayer of restoration retains its current separate save against each mutation; each success removes that mutation permanently."
+      ]
+    },
+    {
+      "name": "Prismatic Ooze",
+      "source_name": "Prismatic Ooze",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        41
+      ],
+      "family": "data/monsters/oozes.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 41 / Prismatic Ooze",
+      "cr": "15",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/senses/passive, attacks/dice and CR/XP. PB is unprinted and derives from current CR, without recalculating printed attack bonuses. Keep formal type independent of editorial family; the mage-hunter remains a monstrosity in Minotaurs.",
+        "Block pools are max(0, DEX modifier), with Dexterity-only checks and no equipment training from natural armor or weapons. Ordinary printed +9 attacks use Block DC 17. Damage and bundled strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Source frightened immunity maps to all three current fear stages, with Charmed retained where printed.",
+        "Complete procedures are stated in native profiles and recorded separately from printed facts. No extra senses, generic ooze defenses, lore-only tentacles/swallow/camouflage/Amorphous, player spells, equipment profiles or caster classes are inferred.",
+        "Keep Huge size with 23d20 + 138 HP, all 379 fixed HP, STR 18/DEX 5/CON 22/INT 8/WIS 18/CHA 4, printed INT +4/WIS +9/CHA +2 saves and passive 14. Blindsight lacks a blind-beyond-radius clause. Acid alone is initially immune; no condition immunities, Spider Climb, Amorphous, chameleon Stealth or corrosive equipment damage is inferred.",
+        "Adapt once per positively damaging type per event after all components resolve using prior defenses; separate attacks/ticks adapt separately. Temporary-HP damage counts, but blocked/zero-damage components and Fatigue/untyped input do not. Use 13 current types with sonic replacing thunder, count currently active external immunities for collapse, and retain self-granted adaptations for life without making external buffs permanent. Check all 13 at very start before Engulf damage; only this death creates the 5-ft./100,000-gp opal cube.",
+        "Two shared places across held/engulfed creatures and remains bound the missing interior capacity. Engulf transfers every existing hold without another roll or immediate damage, frees limbs without freeing captive places, and adds no source-unprinted blindness, Pinned, speech prohibition or engulf-on-movement. Outside holds use current Grappled+Snared, an action STR/DEX escape DC 16 and half-speed carrying. Interior escape is the printed action/raw STR check DC 16; no grapple disadvantage remains inside.",
+        "Adaptive Ooze supplies the current no-air twice-CON-score grace, escalating end-turn CON save DC 10, dying/HP-recovery restriction and no-breath exemption, rather than a new outside donor. Carrying, physical fit, voluntary expel, teleport escape, incapacitation/death release, remains occupancy, nearest-legal placement and inside attack exception are explicit completions. No crushing damage is added by cube formation.",
+        "Review clarifications: Mage Terror end-turn retries remain optional; any success on this hunter's power clears its existing fear before granting 24-hour whole-power immunity. Only engulfed creatures receive interior acid, raw-Strength escape and no-air procedures. Any outside hold halves the ooze's speed once, and all held/engulfed occupants travel at that actual speed. Spawnchange uses its own replacement section label and the canonical mutant name as link label. Prayer of restoration retains its current separate save against each mutation; each success removes that mutation permanently."
+      ]
+    }
+  ],
+  "existing_dependency": {
+    "name": "Unstable Flesh Mutant",
+    "group": "Unstable flesh mutants",
+    "family": "data/monsters/aberrations.yaml",
+    "use": "Spawnchange replacement; existing profile unchanged"
+  }
+}

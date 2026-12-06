@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 6 December 2026 after the Mistfolk additions. **119 profiles are added** across thirteen incremental batches, most recently **Mistfolk marsh clans**. The other **208 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 6 December 2026 after the arcane-horror additions. **122 profiles are added** across fourteen incremental batches, most recently **Arcane predators and mutation horrors**. The other **205 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -12,13 +12,13 @@ Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk
 
 A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts and Mistfolk are now active; Bogfolk and Grovefolk remain proposed families.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 119 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 122 currently integrated profiles.
 
 ## Source coverage
 
 | Source | Full statblocks | Defined variants | Contents only | Lore only | Added now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 67 |
+| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 70 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
 | [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
 | [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
@@ -35,7 +35,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 
 | Family | Creature or variant ideas | Added now | Location |
 | --- | ---: | ---: | --- |
-| [Aberrations](#aberrations) | 54 | 2 | [data/monsters/aberrations.yaml](../data/monsters/aberrations.yaml) |
+| [Aberrations](#aberrations) | 54 | 3 | [data/monsters/aberrations.yaml](../data/monsters/aberrations.yaml) |
 | [Apefolk](#apefolk) (proposed) | 2 | 0 | `data/monsters/apefolk.yaml` |
 | [Beasts](#beasts) | 17 | 13 | [data/monsters/beasts.yaml](../data/monsters/beasts.yaml) |
 | [Bogfolk](#bogfolk) (proposed) | 1 | 0 | `data/monsters/bogfolk.yaml` |
@@ -54,11 +54,11 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Guards And Knights](#guards-and-knights) | 1 | 0 | [data/monsters/guards-and-knights.yaml](../data/monsters/guards-and-knights.yaml) |
 | [Humanoid Horrors](#humanoid-horrors) | 6 | 1 | [data/monsters/humanoid-horrors.yaml](../data/monsters/humanoid-horrors.yaml) |
 | [Lizardfolk](#lizardfolk) (proposed) | 1 | 0 | `data/monsters/lizardfolk.yaml` |
-| [Minotaurs](#minotaurs) | 1 | 0 | [data/monsters/minotaurs.yaml](../data/monsters/minotaurs.yaml) |
+| [Minotaurs](#minotaurs) | 1 | 1 | [data/monsters/minotaurs.yaml](../data/monsters/minotaurs.yaml) |
 | [Mistfolk](#mistfolk) | 3 | 3 | [data/monsters/mistfolk.yaml](../data/monsters/mistfolk.yaml) |
 | [Monstrosities](#monstrosities) | 73 | 33 | [data/monsters/monstrosities.yaml](../data/monsters/monstrosities.yaml) |
 | [Ogres](#ogres) | 10 | 9 | [data/monsters/ogres.yaml](../data/monsters/ogres.yaml) |
-| [Oozes](#oozes) | 8 | 7 | [data/monsters/oozes.yaml](../data/monsters/oozes.yaml) |
+| [Oozes](#oozes) | 8 | 8 | [data/monsters/oozes.yaml](../data/monsters/oozes.yaml) |
 | [Orcs](#orcs) | 1 | 0 | [data/monsters/orcs.yaml](../data/monsters/orcs.yaml) |
 | [Plants](#plants) | 11 | 5 | [data/monsters/plants.yaml](../data/monsters/plants.yaml) |
 | [Raccoonfolk](#raccoonfolk) (proposed) | 1 | 0 | `data/monsters/raccoonfolk.yaml` |
@@ -80,7 +80,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Psionic Brain Eater | Mind Flayer | Aberrations | Dungeons & lairs; Horror & hauntings | [S6](#s6-missing-monsters) PDF 6 (printed 5) | Full statblock |
 | Illusionweaver Tentacle Lurker | Mesmerizing Benthid | Aquatic illusion hunters | Waters & shores; Magic & artifice | [S7](#s7-more-monsters-of-ravnica) PDF 3 | **Added** — Full statblock |
 | Spell-Eating Brain | Spelldrinker | Arcane predators | Magic & artifice; Horror & hauntings | [S4](#s4-forgotten-bestiary-volume-v) p. 36 | Full statblock |
-| Mutation Vortex Beast | Mutalith Vortex Beast | Chaos mutations | Horror & hauntings; Magic & artifice; Fiends & cults | [S1](#s1-ionus-compendium) p. 35 | Full statblock |
+| Mutation Vortex Beast | Mutalith Vortex Beast | Chaos mutations | Horror & hauntings; Magic & artifice; Fiends & cults | [S1](#s1-ionus-compendium) p. 35 | **Added** — Full statblock |
 | Unstable Flesh Mutant | Chaos Spawn | Unstable flesh mutants | Horror & hauntings; Fiends & cults | [S1](#s1-ionus-compendium) p. 11 | **Added** — Full statblock |
 | Undead-Quelling Crystal Breather | Susuruss | Crystalline dungeon dwellers | Dungeons & lairs; Horror & hauntings | [S2](#s2-five-weird-monsters-article) article heading: Susuruss | Lore only |
 | Deep Eye | Eye of the Deep | Eye tyrants and Eye tyrants-kin | Waters & shores; Dungeons & lairs | [S9](#s9-book-of-many-eyes) p. 22 (inferred sequence) | Contents only — provisional |
@@ -334,7 +334,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Cyclopean Mage-Hunter | Cygor | Warped minotaur kin | Wilderness; Magic & artifice; Horror & hauntings | [S1](#s1-ionus-compendium) p. 14 | Full statblock |
+| Cyclopean Mage-Hunter | Cygor | Warped minotaur kin | Wilderness; Magic & artifice; Horror & hauntings | [S1](#s1-ionus-compendium) p. 14 | **Added** — Full statblock |
 
 ### Mistfolk
 
@@ -447,7 +447,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Broodforming Ooze | Biogenic Ooze | Broodforming oozes | Magic & artifice; Settlements & roads; Dungeons & lairs | [S7](#s7-more-monsters-of-ravnica) PDF 4 | **Added** — Full statblock |
 | Broodforming Ooze Bud | Biogenic Ooze (replicated offspring) | Broodforming oozes | Magic & artifice; Settlements & roads; Dungeons & lairs | [S7](#s7-more-monsters-of-ravnica) PDF 4 | **Added** — Defined variant |
 | Static Ooze | Static Ooze | Energized oozes | Magic & artifice; Elemental forces | [S4](#s4-forgotten-bestiary-volume-v) p. 37 | **Added** — Full statblock |
-| Prismatic Ooze | Prismatic Ooze | Prismatic oozes | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 41 | Full statblock |
+| Prismatic Ooze | Prismatic Ooze | Prismatic oozes | Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 41 | **Added** — Full statblock |
 | Jelly Walker | Jelly Walker | Walking oozes | Dungeons & lairs | [S4](#s4-forgotten-bestiary-volume-v) p. 26 | **Added** — Full statblock |
 
 ### Orcs
