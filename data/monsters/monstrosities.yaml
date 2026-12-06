@@ -2280,3 +2280,401 @@ entries:
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Perception +5
+- name: Temple Saurian Titan
+  group: Primeval saurian titans
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 19 / Dread Saurian
+  encounter_theme:
+  - Jungles
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Gargantuan monstrosity, unaligned
+  size: Gargantuan
+  type: monstrosity
+  alignment: unaligned
+  cr: '24'
+  xp: '62000'
+  ac: '23'
+  hp: '390'
+  speed: 60 ft., swim 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '30'
+    dex: '14'
+    con: '29'
+    int: '4'
+    wis: '13'
+    cha: '5'
+  proficiency_bonus: '+7'
+  ability_score_status: sourced
+  senses: darkvision 120 ft., passive Perception 11
+  languages: —
+  source_naming:
+    original_name: Dread Saurian
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    An immense temple-kept reptile carrying ancient relics that kindle flames, slow nearby creatures and harden its armored hide.
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: |-
+      When it fails a saving throw, it can choose to succeed instead, without an action. Three uses, regained after 24 hours.
+  - name: Shadow Veil
+    description: |-
+      Has advantage on Dexterity (Stealth) checks. This grants no invisibility or extra concealment.
+  - name: Legendary Actions
+    description: |-
+      Has 3 legendary points, regaining all spent points at the start of its turn. At the end of another creature’s turn it may use one listed option for its stated cost. It cannot use these options while Incapacitated or otherwise unable to take actions. One instance of each of Flame Mantle and Stoneheart Ward may be active at the same time. Activating the same relic again refreshes only its own duration without stacking that relic’s benefits.
+  - name: Power Nature
+    description: |-
+      Frightful Presence, Flame Mantle, Golden Shroud and Stoneheart Ward are magical creature effects, not cast spells. Crystalline Passage is an innate spell. These powers do not make its weapon attacks magical.
+  actions:
+  - name: Multiattack
+    description: |-
+      May use Frightful Presence, then makes two Bite attacks and one Trample attack. Resolve each attack and Block separately. Crystalline Passage cannot replace or join this routine.
+  - name: Bite
+    description: |-
+      Melee attack: +17 to hit, reach 15 ft., one target; Block DC 25. Unblocked strike: 49 (6d12 + 10) piercing damage.
+  - name: Trample
+    description: |-
+      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 20 (3d6 + 10) bludgeoning damage.
+  - name: Frightful Presence
+    description: |-
+      Each creature of its choice within 120 ft. that is aware of it makes a DC 17 Wisdom save. Failure: Afraid of this titan for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or the effect ending for any reason, grants immunity to this individual’s Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
+  - name: Crystalline Passage (1/day; innate spell)
+    description: |-
+      As an action with verbal and somatic components, cast a self-only innate spell without a slot or material component. Gain the current Ethereal condition for up to 8 hours, without concentration; it may end the spell early with an action. One use, regained after 24 hours. While Ethereal it is visible as a ghostly image, immune to physical damage, unable to attack or meaningfully affect the Material world, and has perfect darkvision. It may walk on solid surfaces and pass through solids at its fastest climb, swim or fly speed, here swim 30 ft. This grants no independent flying speed. Ending the state inside solid matter shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and slowing powers cannot affect material creatures while it is Ethereal. Other damage/effects follow their normal rules; this state changes its condition rather than transporting it to another plane. This spell uses the referenced seventh-level Etherealness timing/components with the current Ethereal rules, and adds no player spell.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  legendary_actions:
+  - name: Flame Mantle (1 point)
+    description: |-
+      Until the end of the titan’s next turn, the next attack it makes that hits a creature adds 28 (8d6) fire damage to that strike. Consume this grant on that hit even if the strike is Blocked or the creature is immune to fire. The fire is part of the strike’s blockable damage. A miss or an attack hitting only an object does not consume it. Reapplying before consumption refreshes the expiry and never adds another fire grant.
+  - name: Golden Shroud (1 point)
+    description: |-
+      Every creature within 30 ft., including the titan and its allies, makes a DC 17 Wisdom save. Failure for 1 minute: Maimed and Shocked, all movement speeds halved, and at most one attack may be made on each of its own turns. Apply current Shocked’s low-Constitution special rule normally. Affected creatures repeat the save at the end of each of their turns, ending this titan’s shroud on success. Failure against a fresh activation refreshes this titan’s shroud to 1 minute. Success against a fresh activation prevents that new application without ending an earlier one. A failed end-turn recovery save leaves the existing duration running and never refreshes it. Repeated applications from this titan do not stack its halving or action limits. Its halving can combine with Stoneheart Ward’s distinct halving. The attack limit does not give an attack to a creature that otherwise cannot attack. This saving-throw-only effect cannot be Blocked.
+  - name: Stoneheart Ward (1 point)
+    description: |-
+      Until the end of the titan’s next turn, replace its listed natural AC 23 with AC 25 and halve its movement speeds. Other independent AC modifiers apply normally. Reapplication refreshes the duration without stacking AC or another halving from this ward. This grants no extra Block or armor training.
+  - name: Tail Sweep (2 points)
+    description: |-
+      Make one Trample attack using its printed +17 attack, 5-ft. reach, Block DC 25 and 20 (3d6 + 10) bludgeoning damage. This is the complete profile for the relic’s sweep, not an additional attack on top of Trample.
+  saving_throws: DEX +9, CON +16
+  skills: Athletics +17, Intimidation +17, Perception +8, Stealth +9
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+- name: Four-Armed Bull Devourer
+  group: Four-armed devourers
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 23 / Ghorgon
+  encounter_theme:
+  - Forests
+  - Horror & hauntings
+  meta: Huge monstrosity, chaotic evil
+  size: Huge
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '10'
+  xp: '5900'
+  ac: '14'
+  hp: '207'
+  speed: 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '23'
+    dex: '12'
+    con: '20'
+    int: '3'
+    wis: '7'
+    cha: '1'
+  proficiency_bonus: '+4'
+  ability_score_status: sourced
+  senses: passive Perception 8
+  languages: —
+  source_naming:
+    original_name: Ghorgon
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A towering four-armed bovine horror that tears with two limbs while the others seize prey for its healing bite.
+  traits:
+  - name: Reckless Rage
+    description: |-
+      If it starts its turn below half its HP maximum, it enters or refreshes a rage lasting 1 hour from that start. While raging, it has resistance to bludgeoning, piercing and slashing damage, advantage on melee weapon attack rolls and Strength checks/saves, and all attack rolls against it have advantage. Healing above half does not end an existing rage. Repeated triggers refresh one timer without stacking benefits; there is no rest or use limit.
+  - name: Grasping Arms
+    description: |-
+      Its two grasping arms can each hold one creature, at most two total. After a Grab hits, it may use that free arm to attempt a grapple without another action: Athletics +10 opposed by the target’s Strength (Athletics) or Dexterity (Acrobatics) check, target’s choice. A win grapples the target; a tie keeps the previous state. This hit-triggered attempt remains available when the Grab’s damage is Blocked. The target is Grappled without Snared and may spend an action to contest the same checks to escape. Release without an action, the devourer becoming Incapacitated or separation beyond 5 ft. ends that hold. The current Grappled move-action contested Strength option still applies. Held creatures occupy legal adjacent spaces. Carrying any captive no larger than the devourer halves speed once; a larger captive anchors it until released.
+  - name: Feeding
+    description: |-
+      Whenever Bite hits a target, regains 10 HP up to its maximum, even if the damage is Blocked or prevented. If that Bite actually reduces a creature from positive HP to 0, the creature dies and is swallowed whole, and the devourer regains 20 additional HP up to its maximum. An already 0-HP creature or corpse does not supply the additional 20 HP. A Block prevents the Bite’s damage and death-on-reduction rider, but not its printed hit-triggered 10 HP healing. No living-target restriction is added to the initial healing.
+  - name: Power Nature
+    description: |-
+      Feeding’s healing is a magical creature effect, not a cast spell. Its rage, grapple attempts and weapon damage are nonmagical.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make two Claw attacks and two Grab attacks, in any order. Resolve each hit, Block and free grapple attempt separately. Bite cannot replace a listed attack in this routine.
+  - name: Claw
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 16 (3d6 + 6) slashing damage.
+  - name: Grab
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 8 (1d4 + 6) bludgeoning damage. On a hit, it may attempt one free grapple using Grasping Arms, even if the damage is Blocked.
+  - name: Bite
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 24 (4d8 + 6) slashing damage. Apply Feeding’s on-hit healing and death-on-reduction rider. This is available as an ordinary action against any legal target; its bonus-action version needs a Grappled target.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  bonus_actions:
+  - name: Feeding Bite
+    description: |-
+      Make one Bite attack against a creature within 5 ft. that is Grappled by any creature. Spend the normal bonus action; this grants no free extra bonus action.
+  skills: Athletics +10
+  condition_immunities: Shaken, Afraid, Terrified, Charmed
+- name: Winged Furnace Bull
+  group: Winged furnace beasts
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 24 / Great Taurus
+  encounter_theme:
+  - Mountains & highlands
+  - Elemental forces
+  meta: Large monstrosity, neutral evil
+  size: Large
+  type: monstrosity
+  alignment: neutral evil
+  cr: '8'
+  xp: '3900'
+  ac: '16'
+  hp: '172'
+  speed: 40 ft., fly 80 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '22'
+    dex: '15'
+    con: '20'
+    int: '7'
+    wis: '13'
+    cha: '6'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  senses: passive Perception 11
+  languages: Understands Ignan but cannot speak
+  source_naming:
+    original_name: Great Taurus
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A winged bull of furnace-hot flesh whose ambient flames burn nearby creatures and whose body drinks incoming fire.
+  traits:
+  - name: Blazing Body
+    description: |-
+      Each other creature that ends its turn within 5 ft. takes 7 (2d6) fire damage. This affects allies and enemies; the bull is excluded from its own aura. The automatic damage cannot be Blocked.
+  - name: Blunting Flames
+    description: |-
+      For each damage event from a nonmagical weapon, reduce its combined bludgeoning, piercing and slashing damage by 5, minimum 0. Subtract this reduction once, before physical resistance/vulnerability, from physical components in their listed order. It does not reduce fire or other damage types, magical-weapon damage, or physical damage that is not from a weapon.
+  - name: Fuelled by Fire
+    description: |-
+      When an event would deal it fire damage, replace that fire damage with equal HP healing before its own fire immunity is applied, up to its HP maximum. Use the amount remaining after the event’s save, Block and other modifiers, so prevented fire grants no healing. Resolve other damage types and riders normally. One event replaces its fire component once; this never restores a dead bull. Its own Blazing Body does not target it.
+  - name: Trampling Charge
+    description: |-
+      After moving at least 20 ft. straight toward a creature and hitting it with Gore on that turn, an unblocked strike requires a DC 18 Strength save; failure knocks that creature Prone. After the qualifying hit resolves, if that target is Prone, the bull may spend its bonus action for one Hooves attack against it. An already-Prone target can qualify even if the Gore damage is Blocked; a Block prevents the new knockdown. This grants no extra bonus action.
+  - name: Power Nature
+    description: |-
+      Blazing Body, Fuelled by Fire and Fire Breath are magical creature effects, not cast spells. They do not make its weapon attacks magical.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make two Hooves attacks. Resolve each attack and Block separately. Gore and Fire Breath cannot replace or join this routine.
+  - name: Gore
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 12 (1d12 + 6) piercing plus 7 (1d12) fire damage.
+  - name: Hooves
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 11 (1d10 + 6) bludgeoning plus 6 (1d10) fire damage.
+  - name: Fire Breath (Recharge 6)
+    description: |-
+      Exhale a 30-ft. cone. Each creature in it makes a DC 16 Dexterity save, taking 27 (6d8) fire damage on failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge only on 6.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: STR +9, CON +7
+  damage_immunities: fire
+  condition_immunities: Charmed, Shaken, Afraid, Terrified
+- name: Serrated-Antler Chimera
+  group: Antlered chimeras
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 40 / Preyton
+  encounter_theme:
+  - Forests
+  - Horror & hauntings
+  meta: Huge monstrosity, chaotic evil
+  size: Huge
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '5'
+  xp: '1800'
+  ac: '15'
+  hp: '161'
+  speed: 30 ft., fly 60 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '20'
+    dex: '13'
+    con: '20'
+    int: '12'
+    wis: '13'
+    cha: '6'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 11
+  languages: —
+  source_naming:
+    original_name: Preyton
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A hateful winged stag-lion hybrid bearing serrated antlers and a violent self-destructive temper.
+  traits:
+  - name: Charge
+    description: |-
+      After moving at least 10 ft. straight toward a target and hitting it with Gore on that turn, an unblocked strike requires a DC 16 Strength save; failure knocks the target Prone. After the qualifying hit resolves, if the target is Prone, it may spend its bonus action for one Bite against that target. An already-Prone target can qualify even if Gore’s damage is Blocked. A Block prevents new knockdown; this grants no extra bonus action.
+  - name: Consuming Hatred
+    description: |-
+      If the retained d20 for one of its attack rolls is a natural 1, that attack automatically hits the chimera instead of its intended target, without a new attack roll. With advantage/disadvantage, only the retained die counts. Resolve the same weapon’s normal damage against itself; it may Block the redirected strike at that weapon’s normal DC 16, spending its own Block. The original target is not hit. This consumes the original attack, grants no new attack, and does not qualify as charging toward itself.
+  - name: Reckless
+    description: |-
+      At the start of its turn it may choose advantage on all its melee weapon attack rolls for that turn. If it does, all attack rolls against it have advantage until the start of its next turn.
+  - name: Power Nature
+    description: |-
+      The fear pulse of Endless Malice is a magical creature effect, not a cast spell. Its execution, charge, reckless attacks, self-hit and weapon damage are nonmagical.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make two Claw attacks and one Bite or Gore attack, in any order. Resolve each attack and Block separately. Endless Malice cannot replace or join this routine.
+  - name: Bite
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 16 (2d10 + 5) piercing damage.
+  - name: Claw
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 12 (2d6 + 5) slashing damage.
+  - name: Gore
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 14 (2d8 + 5) piercing damage.
+  - name: Endless Malice
+    description: |-
+      Spend an action to kill one not-already-dead creature at 0 HP within 5 ft., without an attack roll or save. Ordinary effects that prevent death still apply. If the victim actually dies, every creature within 60 ft. of the chimera that can see the slain creature, including allies, makes a DC 15 Wisdom save. Failure: Afraid of the chimera until the end of that target’s next turn. During that duration it must use available movement to get as far from the chimera as possible by a legal route, spending its action to Dash if able to increase that escape movement; it cannot choose to forfeit movement instead. It need not make an obviously deadly jump. Success has no fear effect. There is no repeated save or granted immunity. Reapplication refreshes this short fear without escalating it. Execution and the saving-throw-only pulse cannot be Blocked.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: INT +4, WIS +4
+  damage_resistances: poison
+  condition_immunities: Shaken, Afraid, Terrified, Charmed
+- name: Stone-Skulled Behemoth
+  group: Stone-skulled behemoths
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 66 / Stonehorn
+  encounter_theme:
+  - Mountains & highlands
+  meta: Huge monstrosity, unaligned
+  size: Huge
+  type: monstrosity
+  alignment: unaligned
+  cr: '14'
+  xp: '11500'
+  ac: '22'
+  hp: '202'
+  speed: 40 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '25'
+    dex: '7'
+    con: '24'
+    int: '5'
+    wis: '11'
+    cha: '5'
+  proficiency_bonus: '+5'
+  ability_score_status: sourced
+  senses: passive Perception 10
+  languages: —
+  source_naming:
+    original_name: Stonehorn
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A dense, mineral-boned brute that barrels through smaller foes and pulverizes them beneath its feet.
+  traits:
+  - name: Creature of Stone
+    description: |-
+      For each resolved damage event, combine its bludgeoning, piercing and slashing components and reduce that total by 20, minimum 0. Apply this reduction once, before physical resistance/vulnerability, to physical components in their listed order. It applies to magical and nonmagical physical damage, including physical damage without an attack roll; it grants no reduction to other damage types.
+  - name: Petrification Ward
+    description: |-
+      Immune to petrification and to effects that turn its body or limbs into stone or sand. This grants no general form-change immunity or unlisted Paralyzed immunity.
+  - name: Devastating Charge
+    description: |-
+      Once during its turn, after moving at least 20 ft. in a straight line, it may continue that same straight movement through Medium or smaller creatures’ spaces. This uses only movement already available; an action spent Dashing before the charge can supply extra movement. During the charge it cannot turn or take ordinary actions or bonus actions until it ends the movement. Its granted Gore attacks are exceptions; reactions and Block follow their normal rules. Just before passing through each creature’s space, it may make one Gore against that creature without an action, once per creature in this charge, with normal attack, Block and knockdown. It must have enough movement and a legal path to finish in unoccupied space before entering an occupied space; it cannot pass through larger creatures by this trait. Ending the charge ends this use for the turn. If interrupted inside an occupied space, place it at the nearest unoccupied point it already traversed, without refunding movement. After the charge ends it may use remaining actions and bonus actions normally.
+  actions:
+  - name: Gore
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 23 (3d10 + 7) piercing damage. A creature struck makes a DC 17 Strength save; failure knocks it Prone. The damage and knockdown require an unblocked strike.
+  - name: Stomp
+    description: |-
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 26 (3d12 + 7) bludgeoning damage.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check -2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  bonus_actions:
+  - name: Gore after Dash
+    description: |-
+      After spending an action to Dash on this turn, make one Gore attack. The charge must be finished first. This spends the normal bonus action.
+  - name: Stomp Prone Target
+    description: |-
+      Make one Stomp attack against a Prone target in reach. This spends the same normal bonus action as Gore after Dash, so both cannot be used on one turn.
+  damage_resistances: cold; fire; lightning
+  damage_immunities: poison
+  condition_immunities: Shaken, Afraid, Terrified, Poisoned
+- name: Frost Mammoth
+  group: Frost mammoths
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 68 / Thundertusk
+  encounter_theme:
+  - Tundra & taiga
+  - Mountains & highlands
+  - Elemental forces
+  meta: Huge monstrosity, unaligned
+  size: Huge
+  type: monstrosity
+  alignment: unaligned
+  cr: '10'
+  xp: '5900'
+  ac: '17'
+  hp: '212'
+  speed: 40 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '25'
+    dex: '9'
+    con: '22'
+    int: '6'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+4'
+  ability_score_status: sourced
+  senses: passive Perception 11
+  languages: —
+  source_naming:
+    original_name: Thundertusk
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A shaggy, cold-wreathed giant that numbs nearby foes and hurls exploding orbs of ice.
+  traits:
+  - name: Numbing Chill
+    description: |-
+      An enemy that starts its turn within 5 ft. makes a DC 14 Constitution save. Failure: Dazed and Shocked until the start of that enemy’s next turn; success: no effect. Use both current conditions, including Shocked’s low-Constitution special rule. At the next turn start, the prior application expires before a fresh exposure save. This saving-throw-only effect cannot be Blocked.
+  - name: Trampling Charge
+    description: |-
+      After moving at least 20 ft. straight toward a creature and hitting it with Gore on that turn, an unblocked strike requires a DC 18 Strength save; failure knocks that creature Prone. After the qualifying hit resolves, if that target is Prone, it may spend its bonus action for one Stomp against it. An already-Prone target can qualify even if Gore damage is Blocked; a Block prevents new knockdown. This uses the same single bonus action as Gore after Dash.
+  - name: Power Nature
+    description: |-
+      Numbing Chill and Frozen Orb’s cold explosion are magical creature effects, not cast spells. Its weapon damage, including the orb’s direct bludgeoning impact, is nonmagical unless another effect changes it.
+  actions:
+  - name: Gore
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 29 (4d10 + 7) piercing damage. A qualifying charge may apply Trampling Charge.
+  - name: Stomp
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 33 (4d12 + 7) bludgeoning damage. A creature struck makes a DC 14 Dexterity save; failure knocks it Prone. The damage and knockdown require an unblocked strike.
+  - name: Frozen Orb (Recharge 5–6)
+    description: |-
+      Ranged attack: +11 to hit, range 60/120 ft., one target; Block DC 19. Unblocked strike: 23 (3d10 + 7) bludgeoning damage. Declare the target’s current space as the explosion point when making the attack. Hit, miss or Block, the original target and every creature within 20 ft. of that point then make a DC 18 Dexterity save, taking 21 (6d6) cold damage on failure or half on success. Resolve each creature once, even if it is both the original target and in the area. The area may include the mammoth and allies; its cold immunity applies normally. Blocking the direct impact prevents neither the explosion nor its saving-throw-only damage. Normal long-range disadvantage applies to the attack only. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check -1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  bonus_actions:
+  - name: Gore after Dash
+    description: |-
+      After spending an action to Dash on this turn, make one Gore attack. This spends the normal bonus action; it cannot also use the charge’s bonus Stomp on this turn.
+  damage_immunities: cold

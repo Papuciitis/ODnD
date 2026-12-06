@@ -109,3 +109,7 @@ The ninth reviewed source step adds eight complete undead profiles. The [additio
 ## Marsh, sea and grotto predators
 
 The tenth reviewed source step adds six complete monstrosity profiles. The [addition guide](creature-source-additions.md#marsh-sea-and-grotto-predators) records verified source cores, head/reaction accounting, clamp recovery, bite healing, stench, legendary actions, hit-triggered marks/weakening, and declared source completions.
+
+## Primeval behemoths and winged hunters
+
+The eleventh reviewed source step adds six complete monstrosity profiles. The [addition guide](creature-source-additions.md#primeval-behemoths-and-winged-hunters) records the verified Etherealness timing reference, retained numerical exceptions, relic/charge/feeding procedures, self-hit/fear handling, physical damage reduction and frozen-orb targeting.

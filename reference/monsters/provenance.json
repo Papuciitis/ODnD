@@ -44725,6 +44725,892 @@
         "The printed creature-type slot is blank. Complete current type as monstrosity to match its proposed family and the other saurian predators, while original_5e.type remains null. Preserve Perception +5/passive 12, speed 50 and blind-beyond-180-ft. blindsight without new vision. Complete the missing repeated-save success result as ending Bite poison. Preserve Sizzling Venom’s hit-triggered mark through Block or acid prevention; damage and Bite poisoning still require unblocked strikes. Bite/Tail target separation remains mandatory in Multiattack. No poison/acid immunity is added.",
         "Only a failed save against a new qualifying hit refreshes the individual’s one-minute poisoning. Failed end-turn recovery saves leave the existing clock running; a successful new-hit save does not clear an older application. The recovery wording was clarified after independent review to preserve the printed one-minute cap."
       ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 19 / Dread Saurian",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 19 / Dread Saurian",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 19,
+          "creature": "Dread Saurian"
+        }
+      ],
+      "original_name": "Dread Saurian",
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 23,
+        "armor": "natural armour",
+        "hp": 390,
+        "hp_dice": "20d20 + 180",
+        "speed": {
+          "walk": 60,
+          "swim": 30
+        },
+        "scores": [
+          30,
+          14,
+          29,
+          4,
+          13,
+          5
+        ],
+        "printed_ability_modifiers": [
+          10,
+          2,
+          9,
+          -3,
+          1,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": 24,
+        "xp": 62000,
+        "saves": {
+          "DEX": 9,
+          "CON": 16
+        },
+        "skills": {
+          "Athletics": 17,
+          "Intimidation": 17,
+          "Perception": 8,
+          "Stealth": 9
+        },
+        "senses": {
+          "description": {
+            "darkvision": 120
+          },
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Dread Saurian",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Legendary Resistance",
+              "summary": "3/Day. On failing a saving throw, the saurian can choose to succeed instead."
+            },
+            {
+              "name": "Tepok's Crystalline Eye",
+              "summary": "1/day. The saurian can cast etherealness innately without material components."
+            },
+            {
+              "name": "Shadow Rebus Of Huanchi",
+              "summary": "Advantage on Dexterity (Stealth) checks."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "May use Frightful Presence, then makes two Bite attacks and one Trample attack."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +17 to hit, 15-foot reach, one target. Hit: 49 (6d12 + 10) piercing damage."
+            },
+            {
+              "name": "Trample",
+              "summary": "Melee weapon attack, +17 to hit, 5-foot reach, one target. Hit: 20 (3d6 + 10) bludgeoning damage."
+            },
+            {
+              "name": "Frightful Presence",
+              "summary": "Each creature of its choice within 120 feet and aware of the saurian must make a DC 17 Wisdom save or become frightened for 1 minute. An affected creature repeats the save at the end of each of its turns, ending the effect on itself on success. A successful save or the effect ending grants that creature immunity to this saurian's Frightful Presence for 24 hours."
+            }
+          ],
+          "bonus_actions": [],
+          "legendary_actions": {
+            "pool": 3,
+            "timing": "One option at a time, only at the end of another creature's turn. The saurian regains spent legendary actions at the start of its turn.",
+            "options": [
+              {
+                "name": "Blazing Conflagaration Of Chotec",
+                "cost": 1,
+                "cost_printed": false,
+                "summary": "The next creature hit by any of the saurian's attacks takes an extra 28 (8d6) fire damage. No duration or expiration apart from the next hit is stated."
+              },
+              {
+                "name": "Golden Shroud Of Tlazcotl",
+                "cost": 1,
+                "cost_printed": false,
+                "summary": "All creatures within 30 feet must make a DC 17 Wisdom save. On failure, a target cannot take reactions, its speed is halved, and it can make at most one attack on its turn. It can take either an action or a bonus action on its turn, with both together prohibited. The effects last 1 minute. A target repeats the save at the end of each of its turns, ending the effects on itself on success. The wording gives no exception for the saurian itself or its allies."
+              },
+              {
+                "name": "Quetzl's Flawless Heartstone",
+                "cost": 1,
+                "cost_printed": false,
+                "summary": "Until the end of the saurian's next turn, its AC rises to 25 and its movement speed is halved."
+              },
+              {
+                "name": "Tail Attack",
+                "cost": 2,
+                "cost_printed": true,
+                "summary": "The saurian makes a tail attack. The page supplies no attack bonus, reach, damage, or other statistics for it."
+              }
+            ]
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "30",
+          "dex": "14",
+          "con": "29",
+          "int": "4",
+          "wis": "13",
+          "cha": "5"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-primeval-behemoths",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-primeval-behemoths",
+        "label": "Primeval behemoths and winged hunters",
+        "order": 13
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "System Reference Document 5.1 / p140 / Etherealness (timing and components only)",
+        "data/monsters/monstrosities.yaml / Temple Saurian Titan / Trample (missing Tail Attack profile completion)"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Preserve CR 24, +17 attacks, Intimidation+17 despite CHA 5, Perception +8/passive 11 and source nonmagical-weapon resistance. Its decorated natural armor grants no inferred worn-armor Block/training. Crystalline Passage retains the printed 1/day innate cast, completed with official SRD 5.1 Etherealness p.140 action/self/V,S/eight-hour/action-dismissal parameters, while the current Ethereal condition replaces legacy plane isolation and movement. No slot/material component or player spell is added.",
+        "Relic options use reusable names. The three unlabeled costs are completed as 1 point each; source Tail Attack keeps cost 2 but uses the same block’s printed Trample profile because no Tail statistics exist. Flame Mantle has one nonstacking pending 28 (8d6) fire grant, expires end-next-titan-turn, and is consumed by the next creature hit even if Blocked/immune. Golden Shroud retains every creature including the titan and allies, with current Maimed/Shocked plus printed speed/attack limits. Ward sets listed AC 25 and halves movement through end-next-turn without equipment Block. Endpoints, stacking and fallback attack are declared completions.",
+        "One Flame Mantle and one Stoneheart Ward may coexist; each refreshes only itself. A fresh Golden Shroud failure refreshes its one-minute clock, a fresh success leaves an existing application alone, and only successful end-turn recovery ends that application early. Failed recovery does not reset expiry. These wording clarifications resolve independent review findings without changing the source relic powers."
+      ],
+      "source_donor": {
+        "name": "Etherealness",
+        "document": "System Reference Document 5.1",
+        "publisher": "Wizards of the Coast LLC",
+        "url": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "printed_page": 140,
+        "pdf_index": 139,
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "attribution": "See docs/monsters.md#attribution for the required SRD 5.1 attribution statement.",
+        "sha256": "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0",
+        "verification_date": "2026-12-06",
+        "verification": "Opened the official WotC URL, downloaded that PDF, extracted printed p140 and visually inspected its complete rendered page. Borrowed timing/components only; current Ethereal condition replaces the source spell effect.",
+        "facts": {
+          "level": 7,
+          "casting": "1 action",
+          "range": "self",
+          "components": [
+            "V",
+            "S"
+          ],
+          "duration": "up to 8 hours",
+          "concentration": false,
+          "dismissal": "action"
+        }
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 23 / Ghorgon",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 23 / Ghorgon",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 23,
+          "creature": "Ghorgon"
+        }
+      ],
+      "original_name": "Ghorgon",
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "chaotic evil",
+        "ac": 14,
+        "armor": "natural armour",
+        "hp": 207,
+        "hp_dice": "18d12 + 90",
+        "speed": {
+          "walk": 40
+        },
+        "scores": [
+          23,
+          12,
+          20,
+          3,
+          7,
+          1
+        ],
+        "printed_ability_modifiers": [
+          6,
+          1,
+          5,
+          -4,
+          -2,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 10,
+        "xp": 5900,
+        "saves": {},
+        "skills": {
+          "Athletics": 10
+        },
+        "senses": {
+          "description": {},
+          "passive_perception": 8
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [
+          "frightened",
+          "charmed"
+        ],
+        "name": "Ghorgon",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Reckless Rage",
+              "summary": "When it starts its turn below half its maximum hit points, it enters a rage for 1 hour. In that state, it resists bludgeoning, piercing and slashing damage, has advantage on all melee weapon attack rolls, Strength checks and Strength saving throws, and grants advantage to all attack rolls against it."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes two Claw attacks and two Grab attacks."
+            },
+            {
+              "name": "Claw",
+              "summary": "Melee weapon attack, +9 to hit, 5-foot reach, one target. On a hit, 16 (3d6 + 6) slashing damage."
+            },
+            {
+              "name": "Grab",
+              "summary": "Melee weapon attack, +9 to hit, 5-foot reach, one target. On a hit, 8 (1d4 + 6) bludgeoning damage and the creature may attempt to grapple the target as a free action."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +10 to hit, 5-foot reach, one target. On a hit, 24 (4d8 + 6) slashing damage and the attacker regains 10 hit points. A creature reduced to 0 hit points by Bite dies as it is swallowed whole, and the attacker regains 20 additional hit points. Bite is also available as a bonus action against a grappled target."
+            }
+          ],
+          "bonus_actions": [
+            {
+              "name": "Bite",
+              "summary": "May use the Bite action as a bonus action against a grappled target, with the same damage and riders."
+            }
+          ],
+          "legendary_actions": []
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "23",
+          "dex": "12",
+          "con": "20",
+          "int": "3",
+          "wis": "7",
+          "cha": "1"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-primeval-behemoths",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-primeval-behemoths",
+        "label": "Primeval behemoths and winged hunters",
+        "order": 13
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Preserve printed +9 Claw/Grab versus +10 Bite and source slashing Bite. Free grapple attempts and 10 HP feeding are expressly on-hit triggers, so they survive Block; Bite’s damage/0HP-death/additional 20 HP require actual reduction by an unblocked strike. Bonus Bite may target a creature Grappled by any grappler, as source says a grappled target without ownership restriction. No smell sense or live-victim swallowing procedure is added.",
+        "Complete grappling with the printed Athletics +10 opposed by target Athletics/Acrobatics, two holding arms, action escape, release/carrying limits and normal current Grappled movement. One-hour Rage refreshes from each below-half start; healing above half does not clear it. Source gives no living-target restriction for the initial on-hit 10 HP heal, so none is invented. Magical healing is explicit in playable text."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 24 / Great Taurus",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 24 / Great Taurus",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 24,
+          "creature": "Great Taurus"
+        }
+      ],
+      "original_name": "Great Taurus",
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "alignment": "neutral evil",
+        "ac": 16,
+        "armor": "natural armour",
+        "hp": 172,
+        "hp_dice": "15d12 + 75",
+        "speed": {
+          "walk": 40,
+          "fly": 80
+        },
+        "scores": [
+          22,
+          15,
+          20,
+          7,
+          13,
+          6
+        ],
+        "printed_ability_modifiers": [
+          6,
+          2,
+          5,
+          -2,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": 8,
+        "xp": 3900,
+        "saves": {
+          "STR": 9,
+          "CON": 7
+        },
+        "skills": {},
+        "senses": {
+          "description": {},
+          "passive_perception": 11
+        },
+        "languages": [
+          "understands Ignan but can't speak"
+        ],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [
+          "fire"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "frightened"
+        ],
+        "name": "Great Taurus",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Blazing Body",
+              "summary": "A creature ending its turn within 5 feet of the bull takes 7 (2d6) fire damage."
+            },
+            {
+              "name": "Blunting Flames",
+              "summary": "Reduces bludgeoning, piercing and slashing damage taken from nonmagical weapons by a flat 5."
+            },
+            {
+              "name": "Fuelled By Fire",
+              "summary": "Whenever subjected to fire damage, the bull takes none and instead regains hit points equal to the fire damage dealt. The stat block also lists fire immunity."
+            },
+            {
+              "name": "Trampling Charge",
+              "summary": "After moving at least 20 feet straight toward a creature and hitting it with Gore that turn, the creature must make a DC 18 Strength saving throw or fall prone. If that target is prone, the bull can make one Hooves attack against it as a bonus action. The actor is misprinted as 'the gorgon' in that bonus-action sentence."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes two Hooves attacks."
+            },
+            {
+              "name": "Gore",
+              "summary": "Melee weapon attack, +9 to hit, 5-foot reach, one target. On a hit, 12 (1d12 + 6) piercing damage plus 7 (1d12) fire damage."
+            },
+            {
+              "name": "Hooves",
+              "summary": "Melee weapon attack, +9 to hit, 5-foot reach. On a hit, 11 (1d10 + 6) bludgeoning damage plus 6 (1d10) fire damage."
+            },
+            {
+              "name": "Fire Breath",
+              "summary": "Recharge 6. Each creature in a 30-foot cone makes a DC 16 Dexterity saving throw, taking 27 (6d8) fire damage on a failed save or half as much on a success."
+            }
+          ],
+          "bonus_actions": [
+            {
+              "name": "Trampling Charge Hooves",
+              "summary": "After the qualifying Gore hit in Trampling Charge, may make one Hooves attack against the target if it is prone."
+            }
+          ],
+          "legendary_actions": []
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "22",
+          "dex": "15",
+          "con": "20",
+          "int": "7",
+          "wis": "13",
+          "cha": "6"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-primeval-behemoths",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-primeval-behemoths",
+        "label": "Primeval behemoths and winged hunters",
+        "order": 13
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Keep Large size with 15d12 + 75 HP, CON save +7, fire immunity and printed upward-rounded fire averages 7 (1d12) / 6 (1d10). Hooves’ missing target count is one. Correct the charge’s stray gorgon actor to this bull only; Multiattack remains two Hooves, separate Gore/Breath, with one normal bonus-action Hooves opportunity.",
+        "Flat 5 reduction applies once to nonmagical-weapon physical damage, not all physical damage or elemental components. Fire healing replaces the post-save/Block fire amount before the printed immunity, capped at maximum and once per event. Own-aura exclusion is a declared completion to avoid inferring automatic self-generated healing; other bulls can still expose it to fire. Classifications and timing are in playable text.",
+        "Preserve understood Ignan with no speech, matching the printed language and existing catalog language identity."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 40 / Preyton",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 40 / Preyton",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 40,
+          "creature": "Preyton"
+        }
+      ],
+      "original_name": "Preyton",
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "chaotic evil",
+        "ac": 15,
+        "armor": "natural armour",
+        "hp": 161,
+        "hp_dice": "14d12 + 70",
+        "speed": {
+          "walk": 30,
+          "fly": 60
+        },
+        "scores": [
+          20,
+          13,
+          20,
+          12,
+          13,
+          6
+        ],
+        "printed_ability_modifiers": [
+          5,
+          1,
+          5,
+          1,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": 5,
+        "xp": 1800,
+        "saves": {
+          "INT": 4,
+          "WIS": 4
+        },
+        "skills": {},
+        "senses": {
+          "description": {
+            "darkvision": 60
+          },
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "poison"
+        ],
+        "damage_immunities": [],
+        "condition_immunities": [
+          "frightened",
+          "charmed"
+        ],
+        "name": "Preyton",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Charge",
+              "summary": "After moving at least 10 feet straight toward a target and hitting it with Gore that turn, the target makes a DC 16 Strength saving throw or falls prone. If the target is prone, the chimera may make a Bite attack against it as a bonus action."
+            },
+            {
+              "name": "Consuming Hatred",
+              "summary": "When it rolls a natural 1 on an attack roll, the attack hits itself in place of its original target."
+            },
+            {
+              "name": "Endless Malice",
+              "summary": "It can spend its action to kill a creature at 0 hit points within 5 feet. All creatures within 60 feet that can see the dead creature then make a DC 15 Wisdom saving throw. On a failure, a creature is frightened until the end of its next turn and must use its movement to get as far from the chimera as possible, taking the Dash action if able."
+            },
+            {
+              "name": "Reckless",
+              "summary": "At the start of its turn, it may gain advantage on all its melee weapon attack rolls for that turn. Attack rolls against it then have advantage until the start of its next turn."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes two Claw attacks and one Bite or Gore attack."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee weapon attack, +8 to hit, 5-foot reach, one target. On a hit, 16 (2d10 + 5) piercing damage."
+            },
+            {
+              "name": "Claw",
+              "summary": "Melee weapon attack, +8 to hit, 5-foot reach, one target. On a hit, 12 (2d6 + 5) slashing damage."
+            },
+            {
+              "name": "Gore",
+              "summary": "Melee weapon attack, +8 to hit, 5-foot reach, one target. On a hit, 14 (2d8 + 5) piercing damage."
+            }
+          ],
+          "bonus_actions": [
+            {
+              "name": "Charge Bite",
+              "summary": "After the qualifying Gore hit in Charge, may make one Bite attack against the target if it is prone."
+            }
+          ],
+          "legendary_actions": []
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "20",
+          "dex": "13",
+          "con": "20",
+          "int": "12",
+          "wis": "13",
+          "cha": "6"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-primeval-behemoths",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-primeval-behemoths",
+        "label": "Primeval behemoths and winged hunters",
+        "order": 13
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Consuming Hatred uses the retained natural 1 after advantage/disadvantage; redirected weapon damage permits current Block, with no second attack roll or Charge reward. Endless Malice remains an action despite its source trait placement. Use the chimera as the 60-foot radius origin while sight must be to the slain creature; all creatures are eligible, and its own fear immunity still applies. A corpse cannot be killed again to farm pulses.",
+        "Short Afraid retains source forced maximum retreat and Dash instead of allowing the usual movement forfeit. No retry/immunity is invented. Natural1/self-Block handling, radius origin, safe-route handling and nonstacking short fear are declared completions. Charge’s one bonus Bite keeps the normal bonus-action budget."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 66 / Stonehorn",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 66 / Stonehorn",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 66,
+          "creature": "Stonehorn"
+        }
+      ],
+      "original_name": "Stonehorn",
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 22,
+        "armor": "natural armour",
+        "hp": 202,
+        "hp_dice": "15d12 + 105",
+        "speed": {
+          "walk": 40
+        },
+        "scores": [
+          25,
+          7,
+          24,
+          5,
+          11,
+          5
+        ],
+        "printed_ability_modifiers": [
+          7,
+          -2,
+          7,
+          -3,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": 14,
+        "xp": 11500,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": {},
+          "passive_perception": 10
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "cold",
+          "fire",
+          "lightning"
+        ],
+        "damage_immunities": [
+          "poison"
+        ],
+        "condition_immunities": [
+          "frightened",
+          "petrified",
+          "poisoned"
+        ],
+        "name": "Stonehorn",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Creature Of Stone",
+              "summary": "Reduces all bludgeoning, piercing and slashing damage dealt to the stonehorn by 20. No restriction to nonmagical damage is stated."
+            },
+            {
+              "name": "Devastating Charge",
+              "summary": "After moving at least 20 feet in a straight line, it may move through the spaces of Medium or smaller creatures while continuing in that same straight line. It may make one Gore attack against each creature it passes through this way without a stated action cost. While using the ability it cannot take an action until it has finished its movement, and cannot end its move in another creature's space."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Gore",
+              "summary": "Melee weapon attack, +12 to hit, 10-foot reach, one target. Hit: 23 (3d10 + 7) piercing damage and the target must succeed on a DC 17 Strength save or be knocked prone. Can also be taken as a bonus action after dashing."
+            },
+            {
+              "name": "Stomp",
+              "summary": "Melee weapon attack, +12 to hit, 5-foot reach, one target. Hit: 26 (3d12 + 7) bludgeoning damage. Can also be made as a bonus action against a prone target."
+            }
+          ],
+          "bonus_actions": [
+            {
+              "name": "Gore",
+              "summary": "May make one Gore attack as a bonus action after dashing. Use the same attack profile and on-hit prone rider."
+            },
+            {
+              "name": "Stomp",
+              "summary": "May make one Stomp attack as a bonus action against a prone target. Use the same attack profile."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "25",
+          "dex": "7",
+          "con": "24",
+          "int": "5",
+          "wis": "11",
+          "cha": "5"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-primeval-behemoths",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-primeval-behemoths",
+        "label": "Primeval behemoths and winged hunters",
+        "order": 13
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Preserve flat 20 reduction against all B/P/S, including magical or save-only physical damage, distinct from cold/fire/lightning resistance and poison immunity. Damage-event pooling and defense order are explicit to prevent subtracting 20 per die or component. Petrification becomes a narrow current ward, without new general form/Paralyzed immunity.",
+        "Complete one continuous charge per turn with one free Gore per passed creature, before overlap, normal movement cost and required legal exit. Source action prohibition covers ordinary/bonus actions during traversal; granted Gores remain available, with Block/reactions normal. Dash can be spent before starting. Mid-path interruption returns to traversed free space. Dash-Gore and prone-target Stomp share one normal bonus action; no Multiattack is added."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 68 / Thundertusk",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 68 / Thundertusk",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 68,
+          "creature": "Thundertusk"
+        }
+      ],
+      "original_name": "Thundertusk",
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 17,
+        "armor": "natural armour",
+        "hp": 212,
+        "hp_dice": "17d12 + 102",
+        "speed": {
+          "walk": 40
+        },
+        "scores": [
+          25,
+          9,
+          22,
+          6,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          7,
+          -1,
+          6,
+          -2,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": 10,
+        "xp": 5900,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": {},
+          "passive_perception": 11
+        },
+        "languages": [],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [
+          "cold"
+        ],
+        "condition_immunities": [],
+        "name": "Thundertusk",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Numbing Chill",
+              "summary": "An enemy starting its turn within 5 feet must succeed on a DC 14 Constitution save or be unable to take ‘bonus reactions or reactions’ until the start of its next turn."
+            },
+            {
+              "name": "Trampling Charge",
+              "summary": "If it moves at least 20 feet straight toward a creature and then hits that creature with Gore on the same turn, the creature must succeed on a DC 18 Strength save or be knocked prone. If that target is prone, the thundertusk may make one Stomp against it as a bonus action."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Gore",
+              "summary": "Melee weapon attack, +11 to hit, 5-foot reach, one target. Hit: 29 (4d10 + 7) piercing damage. Can also be taken as a bonus action after dashing."
+            },
+            {
+              "name": "Stomp",
+              "summary": "Melee weapon attack, +11 to hit, 5-foot reach, one target. Hit: 33 (4d12 + 7) bludgeoning damage and the target must succeed on a DC 14 Dexterity save or be knocked prone."
+            },
+            {
+              "name": "Frozen Orb",
+              "summary": "Recharge 5-6. Ranged weapon attack, +11 to hit, range 60/120 feet, one target. Hit: 23 (3d10 + 7) bludgeoning damage. Hit or miss, the orb explodes. The initial target and each creature within 20 feet of the explosion point must make a DC 18 Dexterity save, taking 21 (6d6) cold damage on failure or half on success. The page gives no rule to locate the explosion point on a miss or on a hit."
+            }
+          ],
+          "bonus_actions": [
+            {
+              "name": "Gore",
+              "summary": "May make one Gore attack as a bonus action after dashing. Use the same attack profile."
+            },
+            {
+              "name": "Stomp",
+              "summary": "Trampling Charge permits one bonus-action Stomp against the prone target after the same-turn qualifying movement and Gore hit. Use the same Stomp profile."
+            }
+          ],
+          "legendary_actions": null
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "25",
+          "dex": "9",
+          "con": "22",
+          "int": "6",
+          "wis": "12",
+          "cha": "6"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-primeval-behemoths",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-primeval-behemoths",
+        "label": "Primeval behemoths and winged hunters",
+        "order": 13
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Retain cold immunity only; no generic poison or condition immunities and no Multiattack are added. Interpret undefined bonus reactions as bonus actions, mapping Numbing Chill to current Dazed/Shocked through start-next-target-turn, with current low-CON special rule and expiry before new exposure.",
+        "Frozen Orb retains hit-or-miss detonation and the mandatory original-target save. Complete its origin as the declared target space even on a miss/Block, resolve each eligible target once and preserve all other creatures including allies/owner; no scatter is invented. Only direct impact is blockable. Dash-Gore and charge-Stomp share a single bonus action. Magical cold effects versus nonmagical weapon damage are explicit."
+      ]
     }
   ]
 }

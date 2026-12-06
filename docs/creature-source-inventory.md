@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 6 December 2026 after the predator additions. **104 profiles are added** across ten incremental batches, most recently **Marsh, sea and grotto predators**. The other **223 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 6 December 2026 after the behemoth additions. **110 profiles are added** across eleven incremental batches, most recently **Primeval behemoths and winged hunters**. The other **217 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -12,13 +12,13 @@ Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk
 
 A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts is now active; Mistfolk, Bogfolk and Grovefolk remain proposed families.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 104 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 110 currently integrated profiles.
 
 ## Source coverage
 
 | Source | Full statblocks | Defined variants | Contents only | Lore only | Added now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 52 |
+| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 58 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
 | [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
 | [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
@@ -56,7 +56,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Lizardfolk](#lizardfolk) (proposed) | 1 | 0 | `data/monsters/lizardfolk.yaml` |
 | [Minotaurs](#minotaurs) | 1 | 0 | [data/monsters/minotaurs.yaml](../data/monsters/minotaurs.yaml) |
 | [Mistfolk](#mistfolk) (proposed) | 3 | 0 | `data/monsters/mistfolk.yaml` |
-| [Monstrosities](#monstrosities) | 73 | 25 | [data/monsters/monstrosities.yaml](../data/monsters/monstrosities.yaml) |
+| [Monstrosities](#monstrosities) | 73 | 31 | [data/monsters/monstrosities.yaml](../data/monsters/monstrosities.yaml) |
 | [Ogres](#ogres) | 10 | 9 | [data/monsters/ogres.yaml](../data/monsters/ogres.yaml) |
 | [Oozes](#oozes) | 8 | 7 | [data/monsters/oozes.yaml](../data/monsters/oozes.yaml) |
 | [Orcs](#orcs) | 1 | 0 | [data/monsters/orcs.yaml](../data/monsters/orcs.yaml) |
@@ -353,12 +353,12 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Killer Frog | Killer Frog | Amphibious predators | Wilderness; Waters & shores | [S4](#s4-forgotten-bestiary-volume-v) p. 27 | **Added** — Full statblock |
 | Tentacled Crab | Octocrab | Aquatic hybrids | Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Ice-Burrowing Worm | Vyrmix | Arctic burrowers | Wilderness; Elemental forces | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
-| Frost Mammoth | Thundertusk | Arctic megafauna | Wilderness; Elemental forces | [S1](#s1-ionus-compendium) p. 68 | Full statblock |
-| Stone-Skulled Behemoth | Stonehorn | Arctic megafauna | Wilderness | [S1](#s1-ionus-compendium) p. 66 | Full statblock |
+| Frost Mammoth | Thundertusk | Frost mammoths | Tundra & taiga; Mountains & highlands; Elemental forces | [S1](#s1-ionus-compendium) p. 68 | **Added** — Full statblock |
+| Stone-Skulled Behemoth | Stonehorn | Stone-skulled behemoths | Mountains & highlands | [S1](#s1-ionus-compendium) p. 66 | **Added** — Full statblock |
 | Armor-Eating Tree Bear | Zorbo | Armor-eating forest predators | Wilderness; Magic & artifice | [S2](#s2-five-weird-monsters-article) article heading: Zorbo | Lore only |
 | Necrotic Vine Predator | Carcinflora Predator | Blighted hybrids | Wilderness; Horror & hauntings; Magic & artifice | [S4](#s4-forgotten-bestiary-volume-v) p. 9 | Full statblock |
 | Elder Furnace Bull | Bale Taurus | Burning winged bulls | Wilderness; Elemental forces | [S1](#s1-ionus-compendium) p. 24 | Lore only |
-| Winged Furnace Bull | Great Taurus | Burning winged bulls | Wilderness; Elemental forces | [S1](#s1-ionus-compendium) p. 24 | Full statblock |
+| Winged Furnace Bull | Great Taurus | Winged furnace beasts | Mountains & highlands; Elemental forces | [S1](#s1-ionus-compendium) p. 24 | **Added** — Full statblock |
 | Gorehound | Gorehound | Demonic hounds | Wilderness; Fiends & cults; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Sand Swimmer | Sand Swimmer | Desert predators | Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Winged Dragon Hound | Wyrmhound | Draconic hounds | Wilderness; Magic & artifice | [S4](#s4-forgotten-bestiary-volume-v) p. 42 | **Added** — Full statblock |
@@ -402,7 +402,7 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Jungle Swooping Reptile | Ripperdactyl | Reptilian predators | Wilderness | [S1](#s1-ionus-compendium) p. 43 | Full statblock |
 | Venomspitting Grotto Lizard | Troglodon | Grotto predators | Jungles; Dungeons & lairs | [S1](#s1-ionus-compendium) p. 71 | **Added** — Full statblock |
 | Clawed Ruin Stalker | Skrill | Ruin stalkers | Horror & hauntings; Dungeons & lairs | [S4](#s4-forgotten-bestiary-volume-v) p. 34 | Full statblock |
-| Temple Saurian Titan | Dread Saurian | Sacred reptilian titans | Wilderness; Magic & artifice | [S1](#s1-ionus-compendium) p. 19 | Full statblock |
+| Temple Saurian Titan | Dread Saurian | Primeval saurian titans | Jungles; Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 19 | **Added** — Full statblock |
 | Terrorhowl Ravager | Ravager | Savage predators | Wilderness; Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Crystal-Crusted Sewer Alligator | Drakkenheim Sewer Gator | Sewer horrors | Waters & shores; Dungeons & lairs; Horror & hauntings | [S8](#s8-horrors-of-drakkenheim) PDF 12 | Full statblock |
 | Many-Eyed Shadow Horror | Eldritch Nihilator | Shadow horrors | Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
@@ -413,12 +413,12 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Nightworm | Nightworm | Subterranean worms | Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 40 | Full statblock |
 | Swamp Octopus | Swamptopus | Swamp predators | Wilderness; Waters & shores | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Tar-Pool Ambusher | Darksucker | Tar-pool ambushers | Dungeons & lairs; Waters & shores | [S1](#s1-ionus-compendium) p. 15 | **Added** — Full statblock |
-| Four-Armed Bull Devourer | Ghorgon | Warped bull horrors | Wilderness; Horror & hauntings | [S1](#s1-ionus-compendium) p. 23 | Full statblock |
+| Four-Armed Bull Devourer | Ghorgon | Four-armed devourers | Forests; Horror & hauntings | [S1](#s1-ionus-compendium) p. 23 | **Added** — Full statblock |
 | Great Pox Rat | Great Pox Rat | Warped rat beasts | Horror & hauntings; Magic & artifice | [S1](#s1-ionus-compendium) p. 7 | Lore only |
 | Mutant War Rat | Brood Horror | Warped rat beasts | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 7 | **Added** — Full statblock |
 | Rat-Flesh Amalgam | Hell Pit Abomination | Warped rat beasts | Dungeons & lairs; Horror & hauntings; Magic & artifice | [S1](#s1-ionus-compendium) p. 25 | Full statblock |
 | Filth Worm | Filth Worm | Waste-dwelling worms | Dungeons & lairs; Settlements & roads | [S5](#s5-forgotten-bestiary-volume-iv) p. 23 | Full statblock |
-| Serrated-Antler Chimera | Preyton | Winged forest predators | Wilderness; Horror & hauntings | [S1](#s1-ionus-compendium) p. 40 | Full statblock |
+| Serrated-Antler Chimera | Preyton | Antlered chimeras | Forests; Horror & hauntings | [S1](#s1-ionus-compendium) p. 40 | **Added** — Full statblock |
 | Hawk-Winged Tiger | Tigerhawk | Winged hybrids | Wilderness | [S3](#s3-forgotten-bestiary); entry name (page not retained) | **Added** — Full statblock |
 | Hag Hound | Hag Hound | Witchbound hounds | Wilderness; Horror & hauntings | [S4](#s4-forgotten-bestiary-volume-v) p. 23 | Full statblock |
 

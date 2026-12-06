@@ -634,3 +634,7 @@ Added eight visually checked Ionus full profiles in undead.yaml: Wheelbound Skel
 ## 2026-12-06 Marsh, sea and grotto predators
 
 Added six visually checked Ionus full profiles in monstrosities.yaml: Tar-Pool Ambusher, Five-Headed Sea Horror, Razor-Shell Clam, Sea Wyrm, Caustic Toad Behemoth and Venomspitting Grotto Lizard. Retained all printed numeric cores, defense lists and attack anomalies. Completed current Block/conditions, head/reaction counters, clamp recovery, healing/stench, legendary costs, power classifications and hit-triggered venom/tongue effects. Archived source facts/gaps, attached order 12 and updated inventory/naming counts. No player equipment, spell or class grants are added.
+
+## 2026-12-06 Primeval behemoths and winged hunters
+
+Added six visually checked Ionus full profiles in monstrosities.yaml: Temple Saurian Titan, Four-Armed Bull Devourer, Winged Furnace Bull, Serrated-Antler Chimera, Stone-Skulled Behemoth and Frost Mammoth. Retained printed numerical cores, defense lists and attack anomalies. Completed current Block/conditions, SRD-timed current Ethereal innate spell, relic costs/endpoints, grapple/feeding, fire replacement, self-hit/execution fear, continuous charge, damage-reduction order and orb origin. Archived source/donor facts and gaps, attached order 13 and updated inventory/naming counts. No player equipment, spell or class grants are added.

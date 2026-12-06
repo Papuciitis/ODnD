@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 104 profiles are added across ten incremental batches, and 223 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 110 profiles are added across eleven incremental batches, and 217 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -606,9 +606,10 @@
       "kind": "statblock",
       "source_type": "Gargantuan monstrosity, unaligned",
       "family": "monstrosities",
-      "group": "Sacred reptilian titans",
+      "group": "Primeval saurian titans",
       "themes": [
-        "Wilderness",
+        "Jungles",
+        "Dungeons & lairs",
         "Magic & artifice"
       ],
       "notes": "Jungle/temple giant. Named relic powers are already standard traits/actions, not separately defined creature variants.",
@@ -623,7 +624,8 @@
       "new_family": false,
       "naming_reason": "Enormous jungle reptile that lairs in temples and bears sacred armor.",
       "rename_reason": "Enormous jungle reptile that lairs in temples and bears sacred armor.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-primeval-behemoths"
     },
     {
       "name": "Fenbeast",
@@ -737,9 +739,9 @@
       "kind": "statblock",
       "source_type": "Huge monstrosity, chaotic evil",
       "family": "monstrosities",
-      "group": "Warped bull horrors",
+      "group": "Four-armed devourers",
       "themes": [
-        "Wilderness",
+        "Forests",
         "Horror & hauntings"
       ],
       "notes": "Four-armed ox-headed carnivore; name is Ghorgon in body despite occasional OCR Chorgon.",
@@ -754,7 +756,8 @@
       "new_family": false,
       "naming_reason": "Four-armed ox-headed monstrosity driven by an insatiable appetite for flesh.",
       "rename_reason": "Four-armed ox-headed monstrosity driven by an insatiable appetite for flesh.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-primeval-behemoths"
     },
     {
       "name": "Great Taurus",
@@ -762,9 +765,9 @@
       "kind": "statblock",
       "source_type": "Large monstrosity, neutral evil",
       "family": "monstrosities",
-      "group": "Burning winged bulls",
+      "group": "Winged furnace beasts",
       "themes": [
-        "Wilderness",
+        "Mountains & highlands",
         "Elemental forces"
       ],
       "notes": "Fire-fed winged bull; not a formal fiend. Bale Taurus is lore-only elder designation.",
@@ -779,7 +782,8 @@
       "new_family": false,
       "naming_reason": "Winged bovine predator with a furnace-hot body wreathed in smoke and flame.",
       "rename_reason": "Winged bovine predator with a furnace-hot body wreathed in smoke and flame.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-primeval-behemoths"
     },
     {
       "name": "Hell Pit Abomination",
@@ -1296,9 +1300,9 @@
       "page": "40",
       "kind": "printed statblock",
       "family": "monstrosities",
-      "group": "Winged forest predators",
+      "group": "Antlered chimeras",
       "themes": [
-        "Wilderness",
+        "Forests",
         "Horror & hauntings"
       ],
       "notes": "Antlered predator; source spelling Preyton retained.",
@@ -1311,10 +1315,11 @@
       "source_page": "40",
       "family_file": "data/monsters/monstrosities.yaml",
       "new_family": false,
-      "source_type": "Preytons are a savage and hateful breed of creature that",
+      "source_type": "Huge monstrosity, chaotic evil",
       "naming_reason": "Winged forest ambusher with an equine head and jagged antlers.",
       "rename_reason": "Winged forest ambusher with an equine head and jagged antlers.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-primeval-behemoths"
     },
     {
       "name": "Prismatic Ooze",
@@ -2163,9 +2168,9 @@
       "page": "66",
       "kind": "printed statblock",
       "family": "monstrosities",
-      "group": "Arctic megafauna",
+      "group": "Stone-skulled behemoths",
       "themes": [
-        "Wilderness"
+        "Mountains & highlands"
       ],
       "notes": "",
       "source_id": "ionus-2021",
@@ -2180,7 +2185,8 @@
       "source_type": "Huge monstrosity, unaligned",
       "naming_reason": "Horned mountain behemoth with a mineralized skeleton and devastating charge.",
       "rename_reason": "Horned mountain behemoth with a mineralized skeleton and devastating charge.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-primeval-behemoths"
     },
     {
       "name": "Terrorgheist",
@@ -2213,9 +2219,10 @@
       "page": "68",
       "kind": "printed statblock",
       "family": "monstrosities",
-      "group": "Arctic megafauna",
+      "group": "Frost mammoths",
       "themes": [
-        "Wilderness",
+        "Tundra & taiga",
+        "Mountains & highlands",
         "Elemental forces"
       ],
       "notes": "Winter-imbued mammoth-like monster.",
@@ -2228,10 +2235,11 @@
       "source_page": "68",
       "family_file": "data/monsters/monstrosities.yaml",
       "new_family": false,
-      "source_type": "Thundertusks are creatures of ice and doom, ancient",
+      "source_type": "Huge monstrosity, unaligned",
       "naming_reason": "Mammoth-like arctic beast whose presence slows and freezes prey.",
       "rename_reason": "Mammoth-like arctic beast whose presence slows and freezes prey.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-primeval-behemoths"
     },
     {
       "name": "Toad Dragon",
@@ -9622,7 +9630,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 501,
+  "current_creature_count": 507,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9685,9 +9693,15 @@
       "label": "Marsh, sea and grotto predators",
       "order": 12,
       "count": 6
+    },
+    {
+      "id": "2026-12-06-primeval-behemoths",
+      "label": "Primeval behemoths and winged hunters",
+      "order": 13,
+      "count": 6
     }
   ],
-  "added_count": 104,
-  "queued_candidate_count": 223,
+  "added_count": 110,
+  "queued_candidate_count": 217,
   "pre_batch_creature_count": 397
 }

@@ -1,0 +1,126 @@
+{
+  "batch": {
+    "id": "2026-12-06-primeval-behemoths",
+    "label": "Primeval behemoths and winged hunters",
+    "order": 13
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Temple Saurian Titan",
+      "source_name": "Dread Saurian",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        19
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 19 / Dread Saurian",
+      "cr": "24",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Preserve CR 24, +17 attacks, Intimidation+17 despite CHA 5, Perception +8/passive 11 and source nonmagical-weapon resistance. Its decorated natural armor grants no inferred worn-armor Block/training. Crystalline Passage retains the printed 1/day innate cast, completed with official SRD 5.1 Etherealness p.140 action/self/V,S/eight-hour/action-dismissal parameters, while the current Ethereal condition replaces legacy plane isolation and movement. No slot/material component or player spell is added.",
+        "Relic options use reusable names. The three unlabeled costs are completed as 1 point each; source Tail Attack keeps cost 2 but uses the same block’s printed Trample profile because no Tail statistics exist. Flame Mantle has one nonstacking pending 28 (8d6) fire grant, expires end-next-titan-turn, and is consumed by the next creature hit even if Blocked/immune. Golden Shroud retains every creature including the titan and allies, with current Maimed/Shocked plus printed speed/attack limits. Ward sets listed AC 25 and halves movement through end-next-turn without equipment Block. Endpoints, stacking and fallback attack are declared completions.",
+        "One Flame Mantle and one Stoneheart Ward may coexist; each refreshes only itself. A fresh Golden Shroud failure refreshes its one-minute clock, a fresh success leaves an existing application alone, and only successful end-turn recovery ends that application early. Failed recovery does not reset expiry. These wording clarifications resolve independent review findings without changing the source relic powers."
+      ]
+    },
+    {
+      "name": "Four-Armed Bull Devourer",
+      "source_name": "Ghorgon",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        23
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 23 / Ghorgon",
+      "cr": "10",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Preserve printed +9 Claw/Grab versus +10 Bite and source slashing Bite. Free grapple attempts and 10 HP feeding are expressly on-hit triggers, so they survive Block; Bite’s damage/0HP-death/additional 20 HP require actual reduction by an unblocked strike. Bonus Bite may target a creature Grappled by any grappler, as source says a grappled target without ownership restriction. No smell sense or live-victim swallowing procedure is added.",
+        "Complete grappling with the printed Athletics +10 opposed by target Athletics/Acrobatics, two holding arms, action escape, release/carrying limits and normal current Grappled movement. One-hour Rage refreshes from each below-half start; healing above half does not clear it. Source gives no living-target restriction for the initial on-hit 10 HP heal, so none is invented. Magical healing is explicit in playable text."
+      ]
+    },
+    {
+      "name": "Winged Furnace Bull",
+      "source_name": "Great Taurus",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        24
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 24 / Great Taurus",
+      "cr": "8",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Keep Large size with 15d12 + 75 HP, CON save +7, fire immunity and printed upward-rounded fire averages 7 (1d12) / 6 (1d10). Hooves’ missing target count is one. Correct the charge’s stray gorgon actor to this bull only; Multiattack remains two Hooves, separate Gore/Breath, with one normal bonus-action Hooves opportunity.",
+        "Flat 5 reduction applies once to nonmagical-weapon physical damage, not all physical damage or elemental components. Fire healing replaces the post-save/Block fire amount before the printed immunity, capped at maximum and once per event. Own-aura exclusion is a declared completion to avoid inferring automatic self-generated healing; other bulls can still expose it to fire. Classifications and timing are in playable text.",
+        "Preserve understood Ignan with no speech, matching the printed language and existing catalog language identity."
+      ]
+    },
+    {
+      "name": "Serrated-Antler Chimera",
+      "source_name": "Preyton",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        40
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 40 / Preyton",
+      "cr": "5",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Consuming Hatred uses the retained natural 1 after advantage/disadvantage; redirected weapon damage permits current Block, with no second attack roll or Charge reward. Endless Malice remains an action despite its source trait placement. Use the chimera as the 60-foot radius origin while sight must be to the slain creature; all creatures are eligible, and its own fear immunity still applies. A corpse cannot be killed again to farm pulses.",
+        "Short Afraid retains source forced maximum retreat and Dash instead of allowing the usual movement forfeit. No retry/immunity is invented. Natural1/self-Block handling, radius origin, safe-route handling and nonstacking short fear are declared completions. Charge’s one bonus Bite keeps the normal bonus-action budget."
+      ]
+    },
+    {
+      "name": "Stone-Skulled Behemoth",
+      "source_name": "Stonehorn",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        66
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 66 / Stonehorn",
+      "cr": "14",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Preserve flat 20 reduction against all B/P/S, including magical or save-only physical damage, distinct from cold/fire/lightning resistance and poison immunity. Damage-event pooling and defense order are explicit to prevent subtracting 20 per die or component. Petrification becomes a narrow current ward, without new general form/Paralyzed immunity.",
+        "Complete one continuous charge per turn with one free Gore per passed creature, before overlap, normal movement cost and required legal exit. Source action prohibition covers ordinary/bonus actions during traversal; granted Gores remain available, with Block/reactions normal. Dash can be spent before starting. Mid-path interruption returns to traversed free space. Dash-Gore and prone-target Stomp share one normal bonus action; no Multiattack is added."
+      ]
+    },
+    {
+      "name": "Frost Mammoth",
+      "source_name": "Thundertusk",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        68
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 68 / Thundertusk",
+      "cr": "10",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Natural armor and wielded weapons alone grant no equipment Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only damage has no Block. Express on-hit grapple attempts, initial feeding and consumption of the next-hit fire grant survive Block as stated. No Magic Weapons or generic immunities are inferred.",
+        "Source frightened maps to current Afraid/fear-stage immunity; printed petrification immunity becomes a narrow current ward. Maimed/Shocked/Dazed use their current rules, including Shocked’s low-CON special rule. Extra forced flight/retreat, movement and attack limits remain explicit. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical creature effects and the single innate spell are classified in playable text. No unprinted senses, live-victim swallowing, generic regeneration or extra player spell/equipment grant is inferred.",
+        "Retain cold immunity only; no generic poison or condition immunities and no Multiattack are added. Interpret undefined bonus reactions as bonus actions, mapping Numbing Chill to current Dazed/Shocked through start-next-target-turn, with current low-CON special rule and expiry before new exposure.",
+        "Frozen Orb retains hit-or-miss detonation and the mandatory original-target save. Complete its origin as the declared target space even on a miss/Block, resolve each eligible target once and preserve all other creatures including allies/owner; no scatter is invented. Only direct impact is blockable. Dash-Gore and charge-Stomp share a single bonus action. Magical cold effects versus nonmagical weapon damage are explicit."
+      ]
+    }
+  ]
+}
