@@ -324,7 +324,7 @@ entries:
       level: 0
       kind: attack
       action: action
-      spell: lesser cryomancy
+      spell: "Lesser Cryomancy"
       damage: 1d4
       abilityDamage: true
       damageType: cold
@@ -340,7 +340,7 @@ entries:
       level: 0
       kind: attack
       action: action
-      spell: Minor telekinesis
+      spell: "Minor Telekinesis"
       damage: 2d4
       abilityDamage: true
       damageType: force
@@ -369,7 +369,7 @@ entries:
       level: 1
       kind: save
       action: action
-      spell: Flash freeze
+      spell: "Flash Freeze"
       damage: 2d6
       abilityDamage: false
       damageType: cold
@@ -388,7 +388,7 @@ entries:
       level: 1
       kind: save
       action: action
-      spell: Cone of fire
+      spell: "Cone of Fire"
       damage: 2d6
       abilityDamage: false
       damageType: fire
@@ -531,7 +531,7 @@ entries:
       level: 1
       kind: support
       action: action
-      spell: Forgefathers Blessing
+      spell: "Forgefather's Blessing"
       abilityDamage: false
       rangeFeet: 10
       flags: []
@@ -543,7 +543,7 @@ entries:
       level: 2
       kind: support
       action: action
-      spell: Battle prayer
+      spell: "Battle Prayer"
       abilityDamage: false
       rangeFeet: 30
       flags: []
@@ -555,7 +555,7 @@ entries:
       level: 3
       kind: heal
       action: full-round
-      spell: Ritual of healing
+      spell: "Ritual of Healing"
       damage: 4d10
       abilityDamage: false
       rangeFeet: 5
@@ -568,7 +568,7 @@ entries:
       level: 4
       kind: heal
       action: action
-      spell: Greater heal
+      spell: "Greater Heal"
       damage: 6d8
       ability: wis
       abilityDamage: true

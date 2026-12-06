@@ -119,7 +119,7 @@ entries:
   spell_save_dc: '14'
   spell_references:
   - source_spell: flaming sphere
-    name: Fire flask
+    name: "Fire Flask"
     group: Occult spells
     source: draft-spells/lvl-2-occult-spells.yaml
     rule: |-
@@ -137,7 +137,7 @@ entries:
       Throw an enchanted flask of oil at a 10-foot square within 40 feet. Each creature in the square or within 5 feet of it makes a Dexterity save. On a failure, it takes 2d8 + casting bonus fire damage. On a success, it takes half.
       Creatures in the square have disadvantage on this save and must also make a Constitution save. On a failed Constitution save, they gain Burning. The enchanted oil sets the ongoing damage from this spell to 1d6 fire damage at the start of each affected creature’s turn.
   - source_spell: control flames
-    name: minor pyromancy
+    name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -159,7 +159,7 @@ entries:
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
   - source_spell: burning hands
-    name: Cone of fire
+    name: "Cone of Fire"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     rule: |-
@@ -175,7 +175,7 @@ entries:
       As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.
       If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
   - source_spell: fire bolt
-    name: minor pyromancy
+    name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-

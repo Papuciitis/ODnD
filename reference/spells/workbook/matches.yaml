@@ -3,21 +3,21 @@ matches:
 - row: 2
   name: animate skeleton
   targets:
-  - name: Create skeleton
+  - name: "Create Skeleton"
     group: Arcane spells
   reason: Both animate a medium undead skeleton, subservient to the caster and understanding commands without
     speaking; the workbook adds upcasting extra skeletons.
 - row: 7
   name: lesser wind binding
   targets:
-  - name: lesser ethurgy
+  - name: "Lesser Ethurgy"
     group: Arcane cantrips
   reason: Both have the same head/5-ft underwater Bubble, 10-ft target range, 5-minute air supply, casting-bonus-minus-2
     bubble cap, wind jump, and several identical upgrades. Site replaces Blast with Zap and revises upgrades.
 - row: 28
   name: tremmorvoice
   targets:
-  - name: Banshee visage
+  - name: "Banshee Visage"
     group: Arcane spells
   reason: Both assume the voice of the banshee, deal 1d6 plus casting modifier sonic damage by speaking as
     a bonus action with a Constitution save for half, and add 1d4 to other sonic/voice damage. Timing and duration
@@ -25,42 +25,42 @@ matches:
 - row: 31
   name: flash frost
   targets:
-  - name: Flash freeze
+  - name: "Flash Freeze"
     group: Arcane spells
   reason: 'The complete effect agrees: 10-ft area Constitution save, 1 fatigue and 2d6 cold, half on success,
     submerged disadvantage and resistance bypass, and freezing creatures reduced to 0 HP.'
 - row: 32
   name: mind-stab
   targets:
-  - name: Mind spike
+  - name: "Mind Spike"
     group: Arcane spells
   reason: Both use an Intelligence save for 2d6 psychic damage plus 1 fatigue and extra 1d8 bleed on a critical
     failure. Site changes action to bonus action and adds unblockable damage.
 - row: 48
   name: lock & chain
   targets:
-  - name: Lock and chain
+  - name: "Lock and Chain"
     group: Arcane spells
   reason: All four conjured-restraint uses, escape DC 10 plus Arcana, fatigue on failed Strength checks, and
     metal-key dismissal behavior agree. Title uses and instead of &.
 - row: 65
   name: dispell magic
   targets:
-  - name: Dispel magic
+  - name: "Dispel Magic"
     group: Arcane spells
   reason: Spelling correction; both order magical effects by DC, check Arcana against level plus 10, and temporarily
     suppress permanent effects for 1d8 turns. The unwilling-target level multiplier differs.
 - row: 77
   name: arcane innervation
   targets:
-  - name: Arcane enervation
+  - name: "Arcane Enervation"
     group: Arcane spells
   reason: Spelling/name variation; both full-round self enhancements grant +4 Intelligence and initiative,
     300-ft darkvision, echolocation, and +1 saves, with the same higher-level bonus.
 - row: 83
   name: conjure arcane containment circle
   targets:
-  - name: Conjure arcane capture circle
+  - name: "Conjure Arcane Capture Circle"
     group: Arcane spells
   reason: Containment/capture rename; the trapping circle and all four Syphon, Transfer, Force dispel, and
     Interrogate actions agree in detail.
@@ -75,7 +75,7 @@ matches:
 - row: 99
   name: acane bombardment
   targets:
-  - name: Arcane bombardment
+  - name: "Arcane Bombardment"
     group: Arcane spells
   reason: Title typo; both full-round arcane projectiles deal 6d10 selected elemental damage in a 40-ft radius
     with Dexterity save for half and double structural damage. Site adds critical-failure double damage and
@@ -83,7 +83,7 @@ matches:
 - row: 100
   name: arcane binding chains
   targets:
-  - name: Arcane chains
+  - name: "Arcane Chains"
     group: Arcane spells
   reason: Binding omitted from title; both manifest runed chains tethered to 1d4+1 surfaces within 50 ft, put
     the target in stasis, prevent damage and teleportation, and allow chain-breaking attempts. Saves, cost,
@@ -112,7 +112,7 @@ matches:
 - row: 108
   name: etheric gate
   targets:
-  - name: Ethereal gate
+  - name: "Ethereal Gate"
     group: Arcane spells
   reason: Etheric/ethereal rename; the hour-long inscribed gate ritual, 2nd-level opening cost, 6d10-turn forward
     gate, DC20 reverse gate, and portal interference agree.
@@ -128,7 +128,7 @@ matches:
   name: heightened vigor
   certainty: possible
   targets:
-  - name: Bestow might
+  - name: "Bestow Might"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Bestow might: Both grant temporary
     health and physical prowess, but source is a level-1 Mystic self-buff while site is a level-1 Oath touch-buff
@@ -137,7 +137,7 @@ matches:
 - row: 157
   name: fire, take my blade
   targets:
-  - name: Purifying fire
+  - name: "Purifying Fire"
     group: Oath cantrips
   reason: Both level-0 Oath effects enchant/ignite a wielded melee weapon for 1d6 rounds with +1d6 fire damage.
     Site adds unblockable fire and critical doubling; workbook restricts weapon material and has a different
@@ -152,7 +152,7 @@ matches:
 - row: 177
   name: invoke greatness
   targets:
-  - name: Bestow greatness
+  - name: "Bestow Greatness"
     group: Oath spells
   reason: Invoke/bestow rename; both level-2 Oath blessings combine a die bonus to block checks, +5-ft movement,
     and spending a rest die for an extra attack. Friendship restriction, die values, and other benefits differ.
@@ -160,7 +160,7 @@ matches:
   name: rebuke
   certainty: possible
   targets:
-  - name: Piercing word
+  - name: "Piercing Word"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Piercing word: Both are verbal
     Oath psychic direct-damage effects, but source oath-enemy bonus and no save are absent from site. No distinctive
@@ -177,7 +177,7 @@ matches:
 - row: 204
   name: curse
   targets:
-  - name: Lesser curse
+  - name: "Lesser Curse"
     group: Oath spells
   reason: Both are the level-2 member of the Oath curse/major curse/greater curse progression and use a Wisdom
     save to impose a selected ability penalty. Site adds Lesser to the title, changes the penalty, and expands
@@ -186,7 +186,7 @@ matches:
   name: wrathful thunder
   certainty: possible
   targets:
-  - name: Thunder god's wrath
+  - name: "Thunder God's Wrath"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Thunder god''s wrath: Both call
     sky lightning only under clouds/storm conditions. Source is a three-full-round area strike for 10d10 lightning
@@ -203,7 +203,7 @@ matches:
   name: rune of home
   certainty: possible
   targets:
-  - name: Warding rune
+  - name: "Warding Rune"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Warding rune: Both level-3 runes
     placed on an object/structure confer an area +1 saving-throw bonus. Source heals +1 in 40 ft; site adds
@@ -212,7 +212,7 @@ matches:
   name: rune of battle
   certainty: possible
   targets:
-  - name: Warding rune
+  - name: "Warding Rune"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Warding rune: Both level-3 area
     runes grant allied +1 AC, but source marks ground and restores block on critical hits. Site marks creatures/large
@@ -220,7 +220,7 @@ matches:
 - row: 222
   name: invoke the signs
   targets:
-  - name: Favor the gods
+  - name: "Favor the Gods"
     group: Oath spells
   reason: 'The long sign-selection spell is the same: full-round invocation, learn three signs, and the same
     Hunter, Thunderer, Sage, Smith, Fisher, Shepherd, Scribe, Raven, Lion, Serpent, Eternal Flame, Champion,
@@ -228,7 +228,7 @@ matches:
 - row: 235
   name: major heal
   targets:
-  - name: Greater heal
+  - name: "Greater Heal"
     group: Oath spells
   reason: Major/greater rename; both level-4 touch heals revive creatures dead in the previous turn with one
     death save, half healing, and mended fatal wounds. Healing dice differ, 6d10 versus 6d8.
@@ -236,7 +236,7 @@ matches:
   name: shield of faith
   certainty: possible
   targets:
-  - name: Force field
+  - name: "Force Field"
     group: Arcane spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Force field: Both project a concentration
     barrier, but tradition/level differ and site Force field already has workbook row68 as a direct counterpart;
@@ -245,7 +245,7 @@ matches:
   name: oath and blessing of the frostsworn
   certainty: possible
   targets:
-  - name: Frostsworn oath
+  - name: "Frostsworn Oath"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Frostsworn oath: The specific
     Frostsworn oath title and cold divine theme match, but source is a passive level-4 oath with enemy categories,
@@ -255,7 +255,7 @@ matches:
   name: oath and blessing of the forgefather
   certainty: possible
   targets:
-  - name: Forgefathers Blessing
+  - name: "Forgefather's Blessing"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Forgefathers Blessing: Same named
     divine blessing theme and combat block benefit, but source is a passive level-4 locked-oath package and
@@ -263,7 +263,7 @@ matches:
 - row: 261
   name: summon infernal pyre
   targets:
-  - name: Summon infernal flame
+  - name: "Summon Infernal Flame"
     group: Oath spells
   reason: Pyre/flame rename; the forbidden fire effect agrees in detail, including 6d10 fire, Wisdom/Dexterity
     save, ignition, necromancy/curse bonus dice, DC20 Religion failure, and double damage against specified
@@ -271,7 +271,7 @@ matches:
 - row: 265
   name: wield sunlight
   targets:
-  - name: Wield sunray
+  - name: "Wield Sunray"
     group: Oath spells
   reason: Both level-5 Oath spells require sunlight, gather radiant light into the palms, hold it before bonus-action
     release, and offer a 100-ft radiant ray plus alternate area releases and a collapsing-light effect. Site
@@ -280,7 +280,7 @@ matches:
   name: sunspike
   certainty: possible
   targets:
-  - name: Wield sunray
+  - name: "Wield Sunray"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Wield sunray: Both level-5 sunlight
     radiant attacks, but source is an immediate single-target ranged spell attack; Wield sunlight row265 is
@@ -289,7 +289,7 @@ matches:
   name: banish
   certainty: possible
   targets:
-  - name: 'Power word: Banish'
+  - name: "Power Word: Banish"
     group: Oath spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Power word: Banish: Both banish
     extraplanar creatures with force damage and a save, and no direct Power word: Banish title appears in the
@@ -298,7 +298,7 @@ matches:
 - row: 294
   name: death and ascension
   targets:
-  - name: Today you ascend!
+  - name: "Today You Ascend!"
     group: Oath spells
   reason: Both trigger around an ally death, target self plus casting-modifier-minus-3 allies, make death saves
     per target, revive deaths within three turns or heal 3d20 and restore two rest dice, remove binding magic,
@@ -306,7 +306,7 @@ matches:
 - row: 297
   name: onto glory
   targets:
-  - name: Last stand
+  - name: "Last Stand"
     group: Oath spells
   reason: Both level-6 Oath death-defiance spells leave the caster at 1 HP and require recording all prevented
     damage and applying it together when the spell ends. Site changes reaction/two rounds to bonus action/three
@@ -322,7 +322,7 @@ matches:
 - row: 305
   name: oath and blessing of the shieldbearer
   targets:
-  - name: Shield of dawn
+  - name: "Shield of Dawn"
     group: Oath spells
   reason: Both bless/enchant a shield and explicitly let the wielder spend one block to negate a ray or cone
     while wielding it. Site turns the larger oath/passive package into a shorter shield blessing, so this is
@@ -338,21 +338,21 @@ matches:
 - row: 315
   name: eldrich blast
   targets:
-  - name: Eldritch blast
+  - name: "Eldritch Blast"
     group: Occult cantrips
   reason: Title spelling correction; both make ranged spell attacks for 1d8 plus casting modifier force damage
     and share the characteristic Eldritch blast upgrade family.
 - row: 316
   name: falsify
   targets:
-  - name: False image
+  - name: "False Image"
     group: Occult cantrips
   reason: 'The complete disguise effect agrees: change object/creature appearance to a similar-sized counterpart;
     Wisdom save on inspection; new saves when its false nature is pointed out. Source explicitly requires concentration.'
 - row: 320
   name: psychic attack
   targets:
-  - name: Mind-spike
+  - name: "Mind-Spike"
     group: Occult cantrips
   reason: Both level-0 Occult Wisdom-save psychic attacks have half damage on success and the same 2/5/8/11
     upgrade schedule. Exact upgrade overlaps include increasing die size and range by 10 ft and choosing sickened/weakened/distracted/shocked/shaken
@@ -375,7 +375,7 @@ matches:
 - row: 347
   name: offer intelligence
   targets:
-  - name: Bestow insight
+  - name: "Bestow Insight"
     group: Occult spells
   reason: 'The full effect agrees: offer a low-intelligence critter/pest +1 Intelligence, request a task it
     may reject, exclude Intelligence 4+, and communicate telepathically.'
@@ -391,9 +391,9 @@ matches:
   name: jackal spirits. todo
   certainty: possible
   targets:
-  - name: Bestow insight
+  - name: "Bestow Insight"
     group: Occult spells
-  - name: Aspect of the jackal
+  - name: "Aspect of the Jackal"
     group: Occult spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Bestow insight: Source row350
     is named jackal spirits. todo but copies row347 offer intelligence verbatim. The body matches Bestow insight,
@@ -403,7 +403,7 @@ matches:
 - row: 351
   name: assassins arrow
   targets:
-  - name: Cursed bolt
+  - name: "Cursed Bolt"
     group: Occult spells
   reason: Both level-2 Occult spells enchant ammunition to improve its attack and damage and, distinctively,
     return that projectile to the caster if it slays the target. Source additionally names a favored target
@@ -412,7 +412,7 @@ matches:
   name: burst shards
   certainty: possible
   targets:
-  - name: Prismatic shards
+  - name: "Prismatic Shards"
     group: Arcane spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Prismatic shards: Prismatic shards
     is one named variant inside source Burst shards and shares cone force damage plus blinding. However site
@@ -424,7 +424,7 @@ matches:
   targets:
   - name: Shadowwarp
     group: Occult spells
-  - name: Shadow warp
+  - name: "Shadow Warp"
     group: Occult spells
   reason: 'Possible counterparts; confirm identity before choosing a version. Shadowwarp: Both blink to an
     aware point of darkness with a Somatic-only teleportation, but source is level2 short-range action, site
@@ -435,7 +435,7 @@ matches:
   name: infuse flask
   certainty: possible
   targets:
-  - name: Enchant flask
+  - name: "Enchant Flask"
     group: Mystic cantrips
   reason: 'Possible counterparts; confirm identity before choosing a version. Enchant flask: Both enhance liquid
     consumables with healing/temp-health/duration/DC bonuses; source is a level2 Occult spell with damage/regeneration/area
@@ -443,7 +443,7 @@ matches:
 - row: 361
   name: dragon heart ritual
   targets:
-  - name: Draconic blood communion ritual
+  - name: "Draconic Blood Communion Ritual"
     group: Occult spells
   reason: Both consume draconic hearts for health benefits and, distinctively, permanently increase maximum
     HP by 1 capped at +10 and grant a limited permanent benefit capped at three uses for stronger hearts. Site
@@ -451,7 +451,7 @@ matches:
 - row: 365
   name: cursed ghoul
   targets:
-  - name: Raise occult ghoul
+  - name: "Raise Occult Ghoul"
     group: Occult spells
   reason: 'Both raise an obedient occult ghoul and contain the same distinctive dismissal clause: willingly
     dismissing forces a death saving throw against the caster spell DC and kills it on failure. Source has

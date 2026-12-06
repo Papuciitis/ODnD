@@ -70,7 +70,7 @@ entries:
   spell_save_dc: 15
   spell_references:
   - source_spell: speak with dead
-    name: Question evil
+    name: "Question Evil"
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
     rule: |-
@@ -88,7 +88,7 @@ entries:
       As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
       The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
   - source_spell: detect magic
-    name: arcane eye
+    name: "Arcane Eye"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -105,7 +105,7 @@ entries:
 
       As an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft.
   - source_spell: animate dead
-    name: Raise zombies
+    name: "Raise Zombies"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-
@@ -238,7 +238,7 @@ entries:
   spell_save_dc: 20
   spell_references:
   - source_spell: speak with dead
-    name: Question evil
+    name: "Question Evil"
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
     rule: |-
@@ -256,7 +256,7 @@ entries:
       As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
       The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
   - source_spell: circle of death
-    name: Necrotic pulse
+    name: "Necrotic Pulse"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-
@@ -273,7 +273,7 @@ entries:
 
       As an action, project a wave of energy out up to 50 ft around the caster. Enemy creatures struck take 1d6 + casting bonus necrotic damage and the caster gains 1d3 arcane health per creature hit. The effect restores 1d20 health to the caster if it slays at least a small or larger creature, and that creatures remains are considered as touch range of the caster for the purposes of spells and abilities until the end of their next round.
   - source_spell: create undead
-    name: Create greater undead
+    name: "Create Greater Undead"
     group: Arcane spells
     source: draft-spells/lvl-6-arcane-spells.yaml
     rule: |-
@@ -301,7 +301,7 @@ entries:
       * Crucified, Skewered, staked, or speared corpse -> Penitent ghoul - Has +2 max rest dice. Can spend 1 rest die to grant it to an ally or other undead.
       * Headless corpse -> Aspect ghoul - Choose an element. A spark of it occupies the targets head, granting it true sight at a range of 80 ft. Spells the target casts that deal the chosen kind of elemental damage, or are associated with that element have their level increased by 1.
   - source_spell: detect magic
-    name: arcane eye
+    name: "Arcane Eye"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -318,7 +318,7 @@ entries:
 
       As an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft.
   - source_spell: animate dead
-    name: Raise zombies
+    name: "Raise Zombies"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-

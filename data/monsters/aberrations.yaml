@@ -1281,7 +1281,7 @@ entries:
     original_name: Beholder Mage
     method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
   spell_references:
-  - name: Minor telekinesis
+  - name: "Minor Telekinesis"
     group: Arcane cantrips
     source: draft-spells/arcane-cantrips.yaml
     level: '0'
@@ -1310,7 +1310,7 @@ entries:
         * Learn Force choke - target large or smaller creature within 30 range must make a strength save. On a failure, it takes 1 damage to fatigue and is hobbled.
     rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
       and outcomes.
-  - name: minor pyromancy
+  - name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     level: '0'
@@ -1344,7 +1344,7 @@ entries:
         * Increase all fire damage you deal by 1.
     rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
       and outcomes.
-  - name: Arcane darts
+  - name: "Arcane Darts"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     level: '1'
@@ -1430,7 +1430,7 @@ entries:
         * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
     rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
       and outcomes.
-  - name: Dispel magic
+  - name: "Dispel Magic"
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
     level: '3'
@@ -1481,19 +1481,19 @@ entries:
     save_dc: '15'
     attack_bonus: '+7'
     cantrips:
-    - Minor telekinesis
-    - minor pyromancy
+    - "Minor Telekinesis"
+    - "Minor Pyromancy"
     slots:
       '1': '4'
       '3': '2'
     spells:
       '1':
-      - Arcane darts
+      - "Arcane Darts"
       - Shield
       - Blur
       - Telekinesis
       '3':
-      - Dispel magic
+      - "Dispel Magic"
       - Fireball
     description: All eyes share these finite NPC slots. Cast each spell at its listed current level and spend one slot of
       that level; cantrips spend no slot. All slots recover after a long rest of one week. Cast using the current spell action,
@@ -1569,7 +1569,7 @@ entries:
     original_name: Beholder Mage Veteran
     method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
   spell_references:
-  - name: Minor telekinesis
+  - name: "Minor Telekinesis"
     group: Arcane cantrips
     source: draft-spells/arcane-cantrips.yaml
     level: '0'
@@ -1598,7 +1598,7 @@ entries:
         * Learn Force choke - target large or smaller creature within 30 range must make a strength save. On a failure, it takes 1 damage to fatigue and is hobbled.
     rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
       and outcomes.
-  - name: minor pyromancy
+  - name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     level: '0'
@@ -1632,7 +1632,7 @@ entries:
         * Increase all fire damage you deal by 1.
     rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
       and outcomes.
-  - name: Arcane darts
+  - name: "Arcane Darts"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     level: '1'
@@ -1718,7 +1718,7 @@ entries:
         * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
     rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
       and outcomes.
-  - name: Dispel magic
+  - name: "Dispel Magic"
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
     level: '3'
@@ -1808,20 +1808,20 @@ entries:
     save_dc: '17'
     attack_bonus: '+9'
     cantrips:
-    - Minor telekinesis
-    - minor pyromancy
+    - "Minor Telekinesis"
+    - "Minor Pyromancy"
     slots:
       '1': '5'
       '3': '3'
       '4': '2'
     spells:
       '1':
-      - Arcane darts
+      - "Arcane Darts"
       - Shield
       - Blur
       - Telekinesis
       '3':
-      - Dispel magic
+      - "Dispel Magic"
       - Fireball
       - Aegis
       '4':
@@ -2121,7 +2121,7 @@ entries:
     original_name: Elder Orb
     method: Descriptive generic title; original source identity and independent online evidence remain in source notes.
   spell_references:
-  - name: Minor telekinesis
+  - name: "Minor Telekinesis"
     group: Arcane cantrips
     source: draft-spells/arcane-cantrips.yaml
     level: '0'
@@ -2213,7 +2213,7 @@ entries:
       higher_levels: For every level above 3rd, increase bonus by 1d4.
     rule: Use the current spell at its listed level, preserving its casting time, components, targets, checks, costs, concentration
       and outcomes.
-  - name: Dispel magic
+  - name: "Dispel Magic"
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
     level: '3'
@@ -2243,7 +2243,7 @@ entries:
     save_dc: '19'
     attack_bonus: '+11'
     cantrips:
-    - Minor telekinesis
+    - "Minor Telekinesis"
     slots:
       '1': '3'
       '3': '2'
@@ -2253,7 +2253,7 @@ entries:
       - Telekinesis
       '3':
       - Aegis
-      - Dispel magic
+      - "Dispel Magic"
     description: All eyes share these finite NPC slots. Cast each spell at its listed current level and spend one slot of
       that level; cantrips spend no slot. All slots recover after a long rest of one week. Cast using the current spell action,
       components and checks; spell-stalks grant no extra actions. Maintain only one concentration effect at a time; it ends

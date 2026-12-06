@@ -106,8 +106,8 @@ entries:
     save_dc: '14'
     attack_bonus: '+6'
     cantrips:
-    - minor necromancy
-    - minor illusion
+    - "Minor Necromancy"
+    - "Minor Illusion"
     - Devitalize
     slots:
       '1': '4'
@@ -118,29 +118,29 @@ entries:
       '6': '1'
     spells:
       '1':
-      - Black speck
-      - Palm of force
-      - Arc lightning
+      - "Black Speck"
+      - "Palm of Force"
+      - "Arc Lightning"
       '2':
       - Hellfire
       - Enchant
-      - Lesser curse
+      - "Lesser Curse"
       - Wither
       '3':
-      - Dispel magic
-      - Energy beam
-      - Bestow affliction
+      - "Dispel Magic"
+      - "Energy Beam"
+      - "Bestow Affliction"
       '5':
       - 'Enchant: Rage'
       - 'Enchant: Fear'
       - Earthshatter
       '6':
-      - Mind override
+      - "Mind Override"
     description: |-
       Only the linked existing compendium spells are prepared. Spend one shared slot at least as high as its current level; the three listed cantrips are at will. Preserve the printed reserve 4/4/4/3/2/1, recovered on a completed long rest (1 week). Caster level 12 is source context, not automatic current cantrip upgrades. Casting bonus is Intelligence +4, spell attack +6 and save DC 14 when the current spell calls for those values. An explicitly named ability or skill check uses that check instead: Arcana +6, Charisma +2 or the appropriate printed ability modifier. Pay every current HP, rest-die, material and other cost, including at-will modes. A higher slot grants only the current entry’s stated higher-slot benefits. A full-round spell spends this creature’s action, bonus action and move action. Concentrate on one spell at a time; starting another concentration ends the first. Concentration also ends on death, Incapacitated or an effect that forbids it; after damage make CON save +4 against DC 10 or half damage rounded down, whichever is higher, or lose it. Ordinary spell attacks use Block DC 8 + their attack bonus unless the spell says damage is unblockable; saves and automatic damage have no Block. Current spell rules apply without the retired custom spell-power exceptions.
   spell_references:
   - source_spell: chill touch
-    name: minor necromancy
+    name: "Minor Necromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     level: '0'
@@ -171,7 +171,7 @@ entries:
         * Double the duration of one of the cantrip abilities, if possible. Can be taken multiple times. Progression is linear, not geometric.
         * Learn a new ability: fleshmend - As an action, heal a non-construct non-elemental creature below 10 health by 1d4 HP.
   - source_spell: minor illusion
-    name: minor illusion
+    name: "Minor Illusion"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     level: '0'
@@ -232,7 +232,7 @@ entries:
         * The area affected has its small and medium fires put out, as well as minor magical lights dispelled. You can spend a rest dice to freeze liquids solid in the area of effect.
         * The cold damage is increased by 2d4 and scales with casting modifier. Can be taken multiple times, increasing the damage by 2d4 extra each time.
   - source_spell: bane
-    name: Black speck
+    name: "Black Speck"
     group: Occult spells
     source: draft-spells/lvl-1-occult-spells.yaml
     level: '1'
@@ -252,7 +252,7 @@ entries:
         If the target is within 15 feet, you can instead simply crush the vial and blow it at them, forcing them to immediately make a constitution save against the effect.
       higher_levels: For every spell slot level above 1st, increase the damage dealt by 1d6, and increase range by 20/40 feet.
   - source_spell: hellish rebuke
-    name: Palm of force
+    name: "Palm of Force"
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
     level: '1'
@@ -279,7 +279,7 @@ entries:
         Creatures that critically fail their dexterity save are knocked prone.
       higher_levels: per slot level above 1st, increase all damage by 1d4, and increase the cone and ray distance by 5ft.
   - source_spell: witch bolt
-    name: Arc lightning
+    name: "Arc Lightning"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     level: '1'
@@ -367,7 +367,7 @@ entries:
       higher_levels: Per spell slot level above 2nd, increase the range by 10 feet and the number of targets it can affect
         by 1.
   - source_spell: bestow curse
-    name: Lesser curse
+    name: "Lesser Curse"
     group: Oath spells
     source: draft-spells/lvl-2-oath-spells.yaml
     level: '2'
@@ -392,7 +392,7 @@ entries:
 
         If the creature critically fails the save, the duration becomes permanent.
   - source_spell: counterspell
-    name: Dispel magic
+    name: "Dispel Magic"
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
     level: '3'
@@ -415,7 +415,7 @@ entries:
 
         Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
   - source_spell: lightning bolt
-    name: Energy beam
+    name: "Energy Beam"
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
     level: '3'
@@ -480,7 +480,7 @@ entries:
         If the target is tackled/intercepted, they can be allowed another save vs the spell (subject to the GM).
       higher_levels: At 6th level, can target creatures within a 30 ft sphere, within a range of 60 ft.
   - source_spell: contagion
-    name: Bestow affliction
+    name: "Bestow Affliction"
     group: Occult spells
     source: draft-spells/lvl-3-occult-spells.yaml
     level: '3'
@@ -530,7 +530,7 @@ entries:
         Deals double damage to structures.
       higher_levels: At 6th level, the range is either extended to 90 ft, or a 40 ft area around the caster.
   - source_spell: eyebite
-    name: Mind override
+    name: "Mind Override"
     group: Arcane spells
     source: draft-spells/lvl-6-arcane-spells.yaml
     level: '6'

@@ -1,6 +1,6 @@
 section: spells
 entries:
-  - name: animate zombie
+  - name: "Animate Zombie"
     id: arcane_animate_zombie
     group: arcane
     lvl: 3
@@ -9,9 +9,7 @@ entries:
     components: verbal, somatic
     range: touch
     effect: |-
-      As an action, touch the remains of a medium or smaller humanoid to animate it as a shambling undead. You
-      may raise as many corpses at once as you have creatures within touch range when casting the spell. Those
-      that know this spell can command such undead, though their creator takes priority in cases of dispute.
+      As an action, touch the remains of a medium or smaller humanoid to animate it as a shambling undead. You may raise as many corpses at once as you have creatures within touch range when casting the spell. Those that know this spell can command such undead, though their creator takes priority in cases of dispute.
     summon_links:
       - shambling undead
     source_workbook:

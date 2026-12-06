@@ -45,7 +45,7 @@ entries:
   spell_save_dc: 10
   spell_references:
   - source_spell: eldritch blast
-    name: Eldritch blast
+    name: "Eldritch Blast"
     group: Occult cantrips
     source: draft-spells/occult-cantrips.yaml
     rule: |-
@@ -114,7 +114,7 @@ entries:
   spell_save_dc: 14
   spell_references:
   - source_spell: fire bolt
-    name: minor pyromancy
+    name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-

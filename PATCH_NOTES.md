@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-06 - Polish confirmed spell names and rules
+
+- Reviewed all 568 active spells and cantrips, including upgrades. Corrected spelling and title capitalization, cleaned paragraphs and lists, and removed two editorial notes from ability text.
+- Kept authored mechanics, numeric values and IDs; updated current spell links to the cleaned titles. Source evidence, unfinished spells and pending decisions remain available.
+- Saved the originals outside the site and recorded substantive rule questions in the AI notes of interest.
+
 ## 2026-12-06 - Track incomplete workbook spells in Pending reviews
 
 - Added missing-source review cards for Staff of thorns enchantment and Cloud-burst, explaining their absent effects and other unspecified fields.

@@ -31,21 +31,21 @@ entries:
     attack_bonus: '+4'
     cantrips:
     - Adapt
-    - minor pyromancy
+    - "Minor Pyromancy"
     - Claws
     slots:
       '1': '4'
       '2': '3'
     spells:
       '1':
-      - Command nature
+      - "Command Nature"
       - Zaaam
-      - Animal companion
+      - "Animal Companion"
       '0':
-      - Wind dash
+      - "Wind Dash"
       '2':
-      - Commune with nature
-      - Life shroud
+      - "Commune with Nature"
+      - "Life Shroud"
     rules: |-
       Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression.
   ability_score_status: sourced
@@ -56,7 +56,7 @@ entries:
   spell_save_dc: '12'
   spell_references:
   - source_spell: speak with animals
-    name: Commune with nature
+    name: "Commune with Nature"
     group: Mystic spells
     source: draft-spells/lvl-2-mystic-spells.yaml
     rule: |-
@@ -73,7 +73,7 @@ entries:
 
       As an action, make yourself known to a creature. You can understand its intent, recent past, and nature, and charm it, asking of it one task in return for it making one request. If the creature is unwilling, it must make a charisma save to resist. If you do not complete the request, the spell is dispelled.
   - source_spell: animal messenger
-    name: Animal companion
+    name: "Animal Companion"
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
     rule: |-
@@ -96,7 +96,7 @@ entries:
       * The caster may dismiss the animal companion during a rest by spending a rest die.
       While the companion remains linked to the caster, the spell slot used is locked, and cannot be regained until the companion is either dismissed, or slain.
   - source_spell: produce flame
-    name: minor pyromancy
+    name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -118,7 +118,7 @@ entries:
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
   - source_spell: longstrider
-    name: Wind dash
+    name: "Wind Dash"
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
     rule: |-
@@ -183,7 +183,7 @@ entries:
 
       As an action, manifest claws. Wielding most weapons or shields with claws either incurs disadvantage or is impossible while the claws remain, but your unarmed attacks deal an extra 1d6 slashing damage.
   - source_spell: entangle
-    name: Command nature
+    name: "Command Nature"
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
     rule: |-
@@ -203,7 +203,7 @@ entries:
       * Grow: Target vegetation (Such as roots, vines, wood, or even fungus) grows to occupy target area, up to a 5 ft cube within 5 feet of the vegetation. You can choose to concentrate on this spell and continue this effect on a nearby 5 ft cube area. The exact nature of the growth is up to you. It can be difficult terrain or solid.
       * Wither: Cause up to a 5 ft cube of vegetation to recede and wither, or deal 3d8 damage to all plant or fungus based creatures within the area.
   - source_spell: barkskin
-    name: Life shroud
+    name: "Life Shroud"
     group: Mystic spells
     source: draft-spells/lvl-2-mystic-spells.yaml
     rule: |-
@@ -260,9 +260,9 @@ entries:
     save_dc: '14'
     attack_bonus: '+6'
     cantrips:
-    - minor pyromancy
-    - Minor telekinesis
-    - prestidigitation
+    - "Minor Pyromancy"
+    - "Minor Telekinesis"
+    - "Prestidigitation"
     slots:
       '1': '4'
       '2': '3'
@@ -271,19 +271,19 @@ entries:
       '5': '1'
     spells:
       '0':
-      - arcane eye
-      - counteract
+      - "Arcane Eye"
+      - "Counteract"
       '3':
       - Aegis
       - Charm
       - Fireball
       '1':
-      - Arcane darts
+      - "Arcane Darts"
       - Shield
-      - Minor invisibility
+      - "Minor Invisibility"
       '4':
       - Transpose
-      - Spirit wings
+      - "Spirit Wings"
       - Direfrost
     rules: |-
       Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression.
@@ -295,7 +295,7 @@ entries:
   spell_save_dc: '14'
   spell_references:
   - source_spell: greater invisibility
-    name: Minor invisibility
+    name: "Minor Invisibility"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     rule: |-
@@ -312,7 +312,7 @@ entries:
 
       As an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
   - source_spell: prestidigitation
-    name: prestidigitation
+    name: "Prestidigitation"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -339,7 +339,7 @@ entries:
       * Cause a small, light object such as a dagger, cup, or book to levitate lightly within range.
       If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action.
   - source_spell: magic missile
-    name: Arcane darts
+    name: "Arcane Darts"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     rule: |-
@@ -357,7 +357,7 @@ entries:
       As an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.
       If a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success.
   - source_spell: detect magic
-    name: arcane eye
+    name: "Arcane Eye"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -393,7 +393,7 @@ entries:
       Direfrost is difficult terrain, creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increases by 1 per turn spent in direfrost (maximum 10.)
       Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM).
   - source_spell: counterspell
-    name: counteract
+    name: "Counteract"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -461,7 +461,7 @@ entries:
 
       As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
   - source_spell: fire bolt
-    name: minor pyromancy
+    name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -483,7 +483,7 @@ entries:
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
   - source_spell: mage hand
-    name: Minor telekinesis
+    name: "Minor Telekinesis"
     group: Arcane cantrips
     source: draft-spells/arcane-cantrips.yaml
     rule: |-
@@ -552,7 +552,7 @@ entries:
 
       As an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction to an incoming attack, reducing the amount of temporary block to 1 and the duration to 1 turn.
   - source_spell: light
-    name: minor pyromancy
+    name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -574,7 +574,7 @@ entries:
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
   - source_spell: fly
-    name: Spirit wings
+    name: "Spirit Wings"
     group: Mystic spells
     source: draft-spells/lvl-4-mystic-spells.yaml
     rule: |-
@@ -634,21 +634,21 @@ entries:
     attack_bonus: '+4'
     cantrips:
     - Adapt
-    - minor pyromancy
+    - "Minor Pyromancy"
     - Claws
     slots:
       '1': '4'
       '2': '3'
     spells:
       '1':
-      - Command nature
+      - "Command Nature"
       - Zaaam
-      - Animal companion
+      - "Animal Companion"
       '0':
-      - Wind dash
+      - "Wind Dash"
       '2':
-      - Commune with nature
-      - Life shroud
+      - "Commune with Nature"
+      - "Life Shroud"
     rules: |-
       Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression.
   ability_score_status: sourced
@@ -659,7 +659,7 @@ entries:
   spell_save_dc: '12'
   spell_references:
   - source_spell: speak with animals
-    name: Commune with nature
+    name: "Commune with Nature"
     group: Mystic spells
     source: draft-spells/lvl-2-mystic-spells.yaml
     rule: |-
@@ -676,7 +676,7 @@ entries:
 
       As an action, make yourself known to a creature. You can understand its intent, recent past, and nature, and charm it, asking of it one task in return for it making one request. If the creature is unwilling, it must make a charisma save to resist. If you do not complete the request, the spell is dispelled.
   - source_spell: animal messenger
-    name: Animal companion
+    name: "Animal Companion"
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
     rule: |-
@@ -699,7 +699,7 @@ entries:
       * The caster may dismiss the animal companion during a rest by spending a rest die.
       While the companion remains linked to the caster, the spell slot used is locked, and cannot be regained until the companion is either dismissed, or slain.
   - source_spell: produce flame
-    name: minor pyromancy
+    name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -721,7 +721,7 @@ entries:
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
   - source_spell: longstrider
-    name: Wind dash
+    name: "Wind Dash"
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
     rule: |-
@@ -786,7 +786,7 @@ entries:
 
       As an action, manifest claws. Wielding most weapons or shields with claws either incurs disadvantage or is impossible while the claws remain, but your unarmed attacks deal an extra 1d6 slashing damage.
   - source_spell: entangle
-    name: Command nature
+    name: "Command Nature"
     group: Mystic spells
     source: draft-spells/lvl-1-mystic-spells.yaml
     rule: |-
@@ -806,7 +806,7 @@ entries:
       * Grow: Target vegetation (Such as roots, vines, wood, or even fungus) grows to occupy target area, up to a 5 ft cube within 5 feet of the vegetation. You can choose to concentrate on this spell and continue this effect on a nearby 5 ft cube area. The exact nature of the growth is up to you. It can be difficult terrain or solid.
       * Wither: Cause up to a 5 ft cube of vegetation to recede and wither, or deal 3d8 damage to all plant or fungus based creatures within the area.
   - source_spell: barkskin
-    name: Life shroud
+    name: "Life Shroud"
     group: Mystic spells
     source: draft-spells/lvl-2-mystic-spells.yaml
     rule: |-
@@ -878,10 +878,10 @@ entries:
     description: |-
       two-handed; balanced. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   spell_references:
-  - name: Minor invisibility
+  - name: "Minor Invisibility"
     group: Arcane spells
     source_spell: Invisibility
-  - name: True blink
+  - name: "True Blink"
     group: Arcane spells
     source_spell: Teleport
   - name: Telekinesis
@@ -951,9 +951,9 @@ entries:
   spell_references:
   - name: Telekinesis
     group: Arcane spells
-  - name: Arc lightning
+  - name: "Arc Lightning"
     group: Arcane spells
-  - name: Mind override
+  - name: "Mind Override"
     group: Arcane spells
   - name: Shield
     group: Arcane spells
@@ -1022,11 +1022,11 @@ entries:
     description: |-
       When a visible creature within 60 ft. casts a spell, before the spell resolves, spend a use and make an Arcana check +10 against that spell's save DC. If the spell has no DC, use 10 + its level. On success, the spell has no effect; its caster still spends its action and committed resources. On failure, it resolves normally. This cannot remove an effect that has already resolved.
   spell_references:
-  - name: Minor invisibility
+  - name: "Minor Invisibility"
     group: Arcane spells
-  - name: Dispel magic
+  - name: "Dispel Magic"
     group: Arcane spells
-  - name: Shocking grasp
+  - name: "Shocking Grasp"
     group: Arcane spells
   block_rules: |-
     Rested Block equals DEX modifier +3; the fixed AC grants no equipment Block or armor training. Temporary Block is spent first and does not stack. Saving-throw-only damage cannot be Blocked.
@@ -1191,11 +1191,11 @@ entries:
     group: Oath cantrips
   - name: Heal
     group: Oath spells
-  - name: Rune of light
+  - name: "Rune of Light"
     group: Oath spells
   - name: Temperance
     group: Oath spells
-  - name: Preach death
+  - name: "Preach Death"
     group: Oath spells
   block_rules: |-
     With the shield: DEX +3 and shield Block +1 give four rested Block; DEX +3, proficiency +2 and armor Protection +1 give check +6 (+8 during Brace). Without it: AC 16, rested Block 3 and trained light-armor check +6. On initiative with the shield equipped, raise a depleted pool to at least one Block, spending that shield-granted floor last; this adds nothing to a full pool. Temporary Block is spent first and does not stack. Attacks and their strike riders require an unblocked strike; saving-throw-only effects cannot be Blocked.
@@ -1255,23 +1255,23 @@ entries:
     description: |-
       Ranged spell attack +7, range 20 ft., one target; Block DC 15. Unblocked strike deals 7d4 +4 cold damage, with critical multiplier x3. This is the sheet's fixed personal monster power, not a grant of seven cantrip upgrades or a change to the player lesser cryomancy spell.
   spell_references:
-  - name: lesser cryomancy
+  - name: "Lesser Cryomancy"
     group: Arcane cantrips
-  - name: arcane eye
+  - name: "Arcane Eye"
     group: Arcane cantrips
-  - name: Flash freeze
+  - name: "Flash Freeze"
     group: Arcane spells
-  - name: Arc lightning
+  - name: "Arc Lightning"
     group: Arcane spells
-  - name: Arcane darts
+  - name: "Arcane Darts"
     group: Arcane spells
-  - name: Healing wish
+  - name: "Healing Wish"
     group: Mystic spells
-  - name: Minor invisibility
+  - name: "Minor Invisibility"
     group: Arcane spells
   - name: Cryomancy
     group: Arcane spells
-  - name: Point lightning
+  - name: "Point Lightning"
     group: Arcane spells
   - name: Slow
     group: Arcane spells
@@ -1279,11 +1279,11 @@ entries:
     group: Mystic spells
   - name: Wither
     group: Arcane spells
-  - name: Summon elemental
+  - name: "Summon Elemental"
     group: Arcane spells
-  - name: Dispel magic
+  - name: "Dispel Magic"
     group: Arcane spells
-  - name: Illusory decoy
+  - name: "Illusory Decoy"
     group: Arcane spells
   block_rules: |-
     Rested Block equals DEX +2, with no shield/armor Block or training bonus inferred. The source's current one remaining Block is spending, not a new rested maximum. Temporary Block does not stack.
@@ -1336,13 +1336,13 @@ entries:
     description: |-
       One ally other than the bard within 30 ft. that can hear it gains a d4 inspiration die for 1 minute. The ally may add it to one ability check after rolling but before the outcome is declared, consuming it; this includes skill checks, not attacks or saves. A creature holds only one of this bard's dice at once; no dice stack on one roll. Daily uses refresh after 24 hours. This spends neither an ally's reaction nor an extra turn.
   spell_references:
-  - name: lesser cryomancy
+  - name: "Lesser Cryomancy"
     group: Arcane cantrips
-  - name: Healing wish
+  - name: "Healing Wish"
     group: Mystic spells
   - name: Cryomancy
     group: Arcane spells
-  - name: Arcane darts
+  - name: "Arcane Darts"
     group: Arcane spells
   block_rules: |-
     DEX gives two rested Block. Buckler training gives check +4 while used; without it, AC becomes 13 with the same pool and trained light-armor check +4. Temporary Block is spent first and does not stack. Saving-throw-only effects cannot be Blocked.

@@ -138,7 +138,7 @@ entries:
   - name: Swift Blade
     description: Makes one Rapier or Dagger attack through Swift. It has only one bonus action each turn.
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
 - name: Corrupted Elf Avenger
   group: Scarred oathkeepers
@@ -650,7 +650,7 @@ entries:
     description: Makes one Rapier attack through Swift. This competes with Elemental Edge and prestidigitation for
       its single bonus action.
   spell_references:
-  - name: prestidigitation
+  - name: "Prestidigitation"
     group: Arcane cantrips
 - name: Silt Elf Wayfarer
   group: Dryland guides
@@ -1475,7 +1475,7 @@ entries:
     description: May launch its conjured arcane dart using its selected cantrip upgrade, or make one Dagger attack
       through Swift. Either uses its one bonus action.
   spell_references:
-  - name: arcane dart
+  - name: "Arcane Dart"
     group: Arcane cantrips
 - name: Radiant Elf Healer
   group: Radiant field healers
@@ -1720,7 +1720,7 @@ entries:
       be Blocked. Does not trigger from damage reflected or caused by another Raging Essence, and cannot trigger
       a retaliation loop. All three uses return after a long rest.
   spell_references:
-  - name: arcane inscription
+  - name: "Arcane Inscription"
     group: Arcane cantrips
 - name: Horned Elf Pact Envoy
   group: Pact negotiators
@@ -1799,7 +1799,7 @@ entries:
   - name: Swift Dagger
     description: Makes one Dagger attack through Swift. Eldritch blast remains an action.
   spell_references:
-  - name: Eldritch blast
+  - name: "Eldritch Blast"
     group: Occult cantrips
 - name: Wyrmscale Elf Skirmisher
   group: Winged scale skirmishers
@@ -1933,7 +1933,7 @@ entries:
   - name: Travel clothes
     description: No armor or shield; no equipment Block.
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Arcana +5, History +5, Perception +3
   bonus_actions:
@@ -2082,7 +2082,7 @@ entries:
   - name: Travel clothes
     description: No armor or shield; no equipment Block.
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Arcana +5, Perception +4, Stealth +5
 - name: Winged Elf Skirmisher
@@ -2158,7 +2158,7 @@ entries:
       action or move action before firing again; each paid reload is separate from attacks inside Multiattack. Long
       range imposes disadvantage.'
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Perception +4, Acrobatics +5, Persuasion +5
   bonus_actions:
@@ -2376,7 +2376,7 @@ entries:
       1d8. Swift grants one bonus-action attack only when wielded in two hands; the usual single bonus action is
       shared with all other options.'
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Acrobatics +7, Arcana +9, History +9, Perception +7, Performance +5
   saves: Int +9, Wis +7
@@ -2542,7 +2542,7 @@ entries:
   - name: Longsword
     description: 'Trained current Longsword: 1d8 slashing, versatile 1d10. Two-handed use prevents shield benefits.'
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Insight +5, Perception +5, Persuasion +4
   reactions:

@@ -258,19 +258,19 @@ entries:
     description: |-
       6th-level Intelligence caster; spell save DC14, spell attack+6. Use current spell entries with their actual levels, components, actions, ranges and costs. Slot pool: three1st-level, three2nd-level and two3rd-level slots, from the current Wizard6 table. Cantrips are listed as source NPC capabilities rather than a player-character build. Long rests permit preparing spells; use current Wizard Arcane recovery for slot restoration, without assuming an unstated automatic long-rest reset.
   spell_references:
-  - name: arcane eye
+  - name: "Arcane Eye"
     group: Arcane cantrips
     level: 0
     source: spells/arcane_cantrips.yaml
-  - name: prestidigitation
+  - name: "Prestidigitation"
     group: Arcane cantrips
     level: 0
     source: spells/arcane_cantrips.yaml
-  - name: minor geomancy
+  - name: "Minor Geomancy"
     group: Arcane cantrips
     level: 0
     source: spells/arcane_cantrips.yaml
-  - name: arcane dart
+  - name: "Arcane Dart"
     group: Arcane cantrips
     level: 0
     source: spells/arcane_cantrips.yaml
@@ -278,15 +278,15 @@ entries:
     group: Arcane spells
     level: 1
     source: draft-spells/lvl-1-arcane-spells.yaml
-  - name: Arcane darts
+  - name: "Arcane Darts"
     group: Arcane spells
     level: 1
     source: draft-spells/lvl-1-arcane-spells.yaml
-  - name: Acid bolt
+  - name: "Acid Bolt"
     group: Arcane spells
     level: 1
     source: draft-spells/lvl-1-arcane-spells.yaml
-  - name: Prismatic shards
+  - name: "Prismatic Shards"
     group: Arcane spells
     level: 2
     source: draft-spells/lvl-2-arcane-spells.yaml
@@ -294,15 +294,15 @@ entries:
     group: Arcane spells
     level: 2
     source: draft-spells/lvl-2-arcane-spells.yaml
-  - name: Lock and chain
+  - name: "Lock and Chain"
     group: Arcane spells
     level: 2
     source: draft-spells/lvl-2-arcane-spells.yaml
-  - name: Dispel magic
+  - name: "Dispel Magic"
     group: Arcane spells
     level: 3
     source: draft-spells/lvl-3-arcane-spells.yaml
-  - name: Illusory decoy
+  - name: "Illusory Decoy"
     group: Arcane spells
     level: 3
     source: draft-spells/lvl-3-arcane-spells.yaml

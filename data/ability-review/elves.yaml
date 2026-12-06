@@ -421,7 +421,7 @@ entries:
   findings: The source is eight hours of tool work on living growth, not instant cover or tree creation.
   current_rules:
   - section: spells
-    name: Command nature
+    name: "Command Nature"
     feature: Grow
     notes: Existing vegetation shaping is an action-based magical growth effect; the source is slow tool-based
       training.
@@ -951,7 +951,7 @@ entries:
     also has a concentration interaction.
   current_rules:
   - section: spells
-    name: Minor telepathy
+    name: "Minor Telepathy"
     notes: Existing telepathic messages and voluntary replies; compare concentration and range restrictions.
   review:
     status: needs-design
@@ -1343,7 +1343,7 @@ entries:
     daily uses are not a spell specification.
   current_rules:
   - section: spells
-    name: Cone of fire
+    name: "Cone of Fire"
     notes: Existing Arcane cone; damage, burning and free-hand effects differ from the NPC sweep.
   review:
     status: needs-design
@@ -1485,7 +1485,7 @@ entries:
     effect.
   current_rules:
   - section: spells
-    name: Commune with nature
+    name: "Commune with Nature"
     notes: 'Name trap: current spell targets a creature and exchanges requests; it does not survey environmental
       area facts.'
   review:
@@ -1510,7 +1510,7 @@ entries:
     already done.
   current_rules:
   - section: spells
-    name: Disenchantment ritual
+    name: "Disenchantment Ritual"
     notes: Existing repeated dispelling checks while concentrating, rather than guaranteed removal under
       a fixed curse ceiling.
   - section: classes
@@ -1540,7 +1540,7 @@ entries:
     to Overwhelming recollection.
   current_rules:
   - section: spells
-    name: Overwhelming recollection
+    name: "Overwhelming Recollection"
     notes: Related memory-overload spell; touch, repeated damage and stun differ from brief sensory disruption.
   review:
     status: needs-design
@@ -1684,7 +1684,7 @@ entries:
     concentration and repeated saves.
   current_rules:
   - section: spells
-    name: Know other
+    name: "Know Other"
     notes: Existing emotional-state perception through a save; range, saving ability, concentration and
       recovery differ.
   review:
@@ -1773,7 +1773,7 @@ entries:
   findings: The source chooses one sense and allows repeated recovery saves; it is save-only.
   current_rules:
   - section: spells
-    name: Lesser arcane curse
+    name: "Lesser Arcane Curse"
     notes: Existing choice of blindness or deafness; saving ability, duration, recovery and additional
       options differ.
   review:
@@ -1867,11 +1867,11 @@ entries:
     benefits.
   current_rules:
   - section: spells
-    name: Aspect of the weaver
+    name: "Aspect of the Weaver"
     feature: Wall-crawler
     notes: Existing wall/ceiling movement within a larger spider transformation.
   - section: spells
-    name: Lesser gift of the spider queen
+    name: "Lesser Gift of the Spider Queen"
     notes: Existing wall-walking within a broader buff; compare duration, movement and extra benefits.
   review:
     status: needs-design
@@ -1948,7 +1948,7 @@ entries:
     restrictions differ.
   current_rules:
   - section: spells
-    name: Wind dash
+    name: "Wind Dash"
     notes: Existing action-based magical leap; not the same bonus action.
   - section: classes
     name: Monk

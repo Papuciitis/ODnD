@@ -6,104 +6,102 @@ entries:
   group: oath
   lvl: '4'
   types: [Evocation, Oath 4]
-  casting: bonus action
-  components: verbal, somatic
+  casting: "Bonus action"
+  components: "Verbal, somatic"
   range: 15 ft
-  duration: permanent
-  effect: As a bonus action, cause a creature to take 4d8 + casting bonus fire damage. A successful constitution
-    or dexterity save halves the damage. If the creature is hostile towards you or under the command of
-    eldritch, undead, or occult powers, then they are cursed with the brand and take a permanent -2 penalty
-    to saves vs your spells, and a -1d4 penalty to death saves until dispelled.
-  higher_levels: At 5th level, damage is increased by 3d6 and penalty is increased to -3/-1d6. At 6th
-    level, you can spend a bonus action to set a cursed branded target of choice on fire.
+  duration: "Permanent"
+  effect: |-
+    As a bonus action, cause a creature to take 4d8 + casting bonus fire damage. A successful Constitution or Dexterity save halves the damage. If the creature is hostile towards you or under the command of eldritch, undead, or occult powers, then they are cursed with the brand and take a permanent -2 penalty to saves vs your spells, and a -1d4 penalty to death saves until dispelled.
+  higher_levels: |-
+    At 5th level, damage is increased by 3d6 and penalty is increased to -3/-1d6. At 6th level, you can spend a bonus action to set a cursed branded target of choice on fire.
 - name: Clarity
   id: oath_clarity
   group: oath
   lvl: '4'
   types: [Divination, Oath 4]
   casting: 3 full round actions
-  components: verbal, somatic
+  components: "Verbal, somatic"
   range: 15 ft
-  duration: permanent
-  effect: As 3 full round actions, meditate and gain an answer to a question pertaining to a location,
-    creature you have met, or object you have found. The answer cannot be longer than 2 words ( subject
-    to the GM. )
-  higher_levels: Per level above 4th, add an extra maximum word.
-- name: Colossal weapon
+  duration: "Permanent"
+  effect: |-
+    As 3 full round actions, meditate and gain an answer to a question pertaining to a location, creature you have met, or object you have found. The answer cannot be longer than 2 words ( subject to the GM. )
+  higher_levels: |-
+    Per level above 4th, add an extra maximum word.
+- name: "Colossal Weapon"
   id: oath_colossal_weapon
   group: oath
   lvl: '4'
   types: [Conjuration, Transmutation, Oath 4]
-  casting: full round action
-  components: verbal, somatic
-  range: touch
+  casting: "Full round action"
+  components: "Verbal, somatic"
+  range: "Touch"
   duration: 1d4 minutes
   effect: |-
-    As a full-round action, enchant a weapon to enlarge by size category. It remains wieldable by magical means by those who can cast this spell and has its rune on their hand or arm.
+    As a full-round action, enchant a weapon to enlarge by size category. It remains wieldable by magical means by those who can cast this spell and have its rune on their hand or arm.
 
-    The weapons damage dice are increased by 1 size category. The weapon has a +3 bonus to block DC and gains reach I.
+    The weapon's damage dice are increased by 1 size category. The weapon has a +3 bonus to block DC and gains reach I.
 
     It gains +1 damage per 5 ft traveled since start of turn or last attack (whichever occurred last)
-- name: Major blessing
+- name: "Major Blessing"
   id: oath_major_blessing
   group: oath
   lvl: '4'
   types: [Abjuration, Oath 4]
-  casting: action
-  components: verbal, somatic
+  casting: "Action"
+  components: "Verbal, somatic"
   range: 15 ft
   duration: 1 minute
-  effect: As an action, allow a creature to remake a save vs a spell or ongoing curse to dispel it, and
-    grant it a +1d4 bonus to d20 rolls for the next minute.
+  effect: |-
+    As an action, allow a creature to remake a save vs a spell or ongoing curse to dispel it, and grant it a +1d4 bonus to d20 rolls for the next minute.
 - name: Major Curse
   id: oath_major_curse
   group: oath
   lvl: '4'
   types: [Necromancy, Oath 4]
-  casting: action
-  components: verbal, somatic
+  casting: "Action"
+  components: "Verbal, somatic"
   range: 25 ft
   duration: 1 minute.
   effect: |-
-    As an action, force a creature to make a wisdom save. On a failure, it is cursed for 1d8 days, taking a penalty to d20 rolls. On the first round, the target has a -1d12 penalty, which decreases by 1 size category each consecutive round until it becomes -1d3 for the remaining duration.
+    As an action, force a creature to make a Wisdom save. On a failure, it is cursed for 1d8 days, taking a penalty to d20 rolls. On the first round, the target has a -1d12 penalty, which decreases by 1 size category each consecutive round until it becomes -1d3 for the remaining duration.
 
     If cast on a creature benefitting from a blessing effect, attempt to dispel the highest level blessing effect on them.
-- name: Greater heal
+- name: "Greater Heal"
   id: oath_greater_heal
   group: oath
   lvl: '4'
   types: [Necromancy, Abjuration, Oath 4]
-  casting: action
-  components: verbal, somatic
-  range: touch
-  duration: instant
+  casting: "Action"
+  components: "Verbal, somatic"
+  range: "Touch"
+  duration: "Instant"
   effect: |-
     As an action, touch and heal a living creature for 6d8 + casting bonus health.
 
-    Can be used to revive a character that died in the previous turn, Returning them with 1 remaining death save, restoring only half health to them, but mending their fatal wounds.
+    Can be used to revive a character that died in the previous turn, returning them with 1 remaining death save, restoring only half health to them, but mending their fatal wounds.
 - name: Keening
   id: oath_keening
   group: oath
   lvl: '4'
   types: [Abjuration, Oath 4]
-  casting: bonus action
-  components: verbal, somatic
-  range: self
-  duration: concentration
+  casting: "Bonus action"
+  components: "Verbal, somatic"
+  range: "Self"
+  duration: "Concentration"
   effect: |-
     As a bonus action, invoke a protective prayer. You must retain concentration. If you cast a spell or cantrip, the spell is ended. For the duration of the spell, you are immune to 3rd or lower level spells, and gain a +3 bonus to saves vs other spells and magical effects.
 
     Make a save vs all ongoing spells, curses, and diseases to remove them.
-  higher_levels: Per level above 4th, can target an extra creature within 15 ft. Spell is ended if additional
-    creatures cast spells or cantrips.
-- name: Weigh soul
+  higher_levels: |-
+    Per level above 4th, can target an extra creature within 15 ft. Spell is ended if additional creatures cast spells or cantrips.
+- name: "Weigh Soul"
   id: oath_weigh_soul
   group: oath
   lvl: '4'
   types: [Evocation, Necromancy]
-  casting: bonus action
-  components: verbal, somatic, 1 death save
-  range: self
+  casting: "Bonus action"
+  components: "Verbal, somatic, 1 death save"
+  range: "Self"
   duration: 2 rounds
   effect: |-
     As a bonus action, tempt the gods to gain a bonus to your next spell or attack you make within the next 2 rounds.
@@ -112,19 +110,18 @@ entries:
 
     In case of an attack, it deals an extra 6d8 radiant damage and has a +4 to block DC.
 
-    In case of a spell, deal an extra 1d8 radiant damage, last 1 increment longer (turn, minutes, hours, or days), and has its level upgraded by 1 level.
-  higher_levels: At 5th level, make two death saves, increase damage by 1d8, also gain 2 temporary rest
-    dice. At 6th level, make 3 death saves, increase damage by 1d8 and spell duration increase to 1d10
-    increments, and increase duration and temporary rest dice by 2,
-- name: 'Power word: Messenger'
+    In case of a spell, it deals an extra 1d8 radiant damage, lasts 1 increment longer (turn, minutes, hours, or days), and has its level upgraded by 1 level.
+  higher_levels: |-
+    At 5th level, make two death saves, increase damage by 1d8, also gain 2 temporary rest dice. At 6th level, make 3 death saves, increase damage by 1d8 and spell duration increases to 1d10 increments, and increase duration and temporary rest dice by 2.
+- name: "Power Word: Messenger"
   id: oath_power_word_messenger
   group: oath
   lvl: '4'
   types: [Abjuration, Oath 6]
-  casting: action
-  components: verbal, somatic, 1 rest die.
-  range: special
-  duration: special
+  casting: "Action"
+  components: "Verbal, somatic, 1 rest die."
+  range: "Special"
+  duration: "Special"
   effect: |-
     As an action, send out a message to targets of your choosing at a range of up to 500 miles within the same plane of existence. The message is whispered to them, awakes them, or appears in their dreams. It can convey up to 30 words, and is psychic and bypasses deafness. Doing so costs 1 rest die.
 

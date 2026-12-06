@@ -6,92 +6,92 @@ entries:
   group: occult
   lvl: '6'
   types: [Necromancy, Divination, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic, material (1 scroll or black page, a wand, 100 gold worth crystals or arcane
     dust)
   duration: 6d10 minutes
-  range: touch
+  range: "Touch"
   effect: |-
     As an action, light an arcane violet flame by sacrificing a spell, a wand, and 100 gold worth of arcane components. The beacon is visible in the ethereal plane, disrupts divination magic and conjuration magic within 1 mile ( subject to the GM, ) and can be held in a torch or lantern for 6d10 minutes.
 
-    While wielding the flame, necromancy and transmutation spells cast within 10 ft of the fame are treated as 1 level higher.
-- name: Bind wraith
+    While wielding the flame, necromancy and transmutation spells cast within 10 ft of the flame are treated as 1 level higher.
+- name: "Bind Wraith"
   id: occult_bind_wraith
   group: occult
   lvl: '6'
   types: [Necromancy, Divination, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic, material (Corpse or remains)
-  duration: special.
+  duration: "Special."
   effect: |-
-    As an action, bind a recently slain creatures soul to this plane as a wraith under your command. Grant the wraith a purpose that it must execute in order to be released from servitude (subject to the GM). The wraith can be recalled as an action.
+    As an action, bind a recently slain creature's soul to this plane as a wraith under your command. Grant the wraith a purpose that it must execute in order to be released from servitude (subject to the GM). The wraith can be recalled as an action.
 
     The wraith cannot willingly enter direct open sunlight unless commanded.
   summon_links:
   - Bound wraith
-- name: Chaos flame
+- name: "Chaos Flame"
   id: occult_chaos_flame
   group: occult
   lvl: '6'
   types: [Evocation, Necromancy, Transmutation, Occult 6]
-  casting: action
+  casting: "Action"
   components: Verbal, Somatic, 1d6 HP worth of blood
-  duration: instant
+  duration: "Instant"
   range: 40 ft
   effect: |-
-    As an action, make a spell attack against a target creature, dealing 7d6 fire damage. For every dice roll that lands in a 6, roll an extra d6 damage dice and repeat the process. For every additional damage dice, deal diminishing damage spreading out in a sphere around the target, which can be reduced by half with a dexterity save.
+    As an action, make a spell attack against a target creature, dealing 7d6 fire damage. For every die roll that lands on a 6, roll an extra d6 damage die and repeat the process. For every additional damage dice, deal diminishing damage spreading out in a sphere around the target, which can be reduced by half with a Dexterity save.
 
-    Example: If you have 3 extra damage dice, the target takes 3d6, creatures at 5 ft take 2d6, and creatures at 10 ft take 1d6, and this extra damage can be reduced by a dex save.
+    Example: If you have 3 extra damage dice, the target takes 3d6, creatures at 5 ft take 2d6, and creatures at 10 ft take 1d6, and this extra damage can be reduced by a Dexterity save.
 
     Creatures slain by a chaos flame have their soul incinerated (subject to the GM) and leave behind null embers, which have a powerful necrotic, evocation, and transmutation affinity, and have all their items incinerated or melted ( subject to the GM. )
 
     Sacrifice to the gods of chaos is the most costly
-- name: Chaos mutation
+- name: "Chaos Mutation"
   id: occult_chaos_mutation
   group: occult
   lvl: '6'
   types: [Evocation, Necromancy, Transmutation, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic, 1d4 HP worth of blood
-  duration: special
+  duration: "Special"
   range: 20 ft
   effect: |-
-    As an action, cause a creature to violently mutate by magical means. An unwilling creature can make a constitution or wisdom save to resist.
+    As an action, cause a creature to violently mutate by magical means. An unwilling creature can make a Constitution or Wisdom save to resist.
 
-    On mutation, the target must roll 8d6, granting a +1 bonus to the attribute (str, dex, con, int, wis, cha) for the duration. And the target gains 4 of the following traits at random (roll 1d6):
+    On mutation, the target must roll 8d6, granting a +1 bonus to the attribute (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma) for the duration. And the target gains 4 of the following traits at random (roll 1d6):
 
-    * Claws - Gain or increase claw attack damage by 2d8 damage. Claw attack damage is cursed and cannot be healed, and ignore damage resistance.
-    * Eldritch eyes - Gain 50 ft of darkvision, tremorsense. Can stare as an action, forcing an intelligence or dexterity save from a target within sight, taking 3d6 radiant damage on a failure.
+    * Claws - Gain or increase claw attack damage by 2d8 damage. Claw attack damage is cursed and cannot be healed, and ignores damage resistance.
+    * Eldritch eyes - Gain 50 ft of darkvision, tremorsense. Can stare as an action, forcing an Intelligence or Dexterity save from a target within sight, taking 3d6 radiant damage on a failure.
     * Draconic scales - Gain a +1 bonus to AC and resistance to one of: fire, cold, acid, necrotic, or lightning damage.
     * Bioplasticity - Gain a climb, glide, and swim speed of 40 ft and gain waterbreathing. Gain a +5 bonus to movement speed.
-    * Psionic horns - Gain a psionic strike, which can deal 4d10 psychic damage to a creature within 40 ft as a bonus action, allowing for half damage with a successful intelligence save. Gain aura-detection. If taken multiple times, for each time, increase damage by 2d10 and range by 40 ft.
-    * Fiendish fangs - Gain an unarmed proficient bite attack that scales with constitution and gains a +3 bonus. It deals for 3d12 necrotic damage and heals for 2d10 for each upgrade of fiendish fangs. If it kills a medium or larger creature, you can consume one of its feats, granting it for yourself. The feat is lost when the spell ends, and you cannot have more than one.
+    * Psionic horns - Gain a psionic strike, which can deal 4d10 psychic damage to a creature within 40 ft as a bonus action, allowing for half damage with a successful Intelligence save. Gain aura-detection. If taken multiple times, for each time, increase damage by 2d10 and range by 40 ft.
+    * Fiendish fangs - Gain an unarmed proficient bite attack that scales with Constitution and gains a +3 bonus. It deals 3d12 necrotic damage and heals for 2d10 for each upgrade of fiendish fangs. If it kills a medium or larger creature, you can consume one of its feats, granting it for yourself. The feat is lost when the spell ends, and you cannot have more than one.
 
     The mutation lasts 10 minutes, at the end of which you must roll a 1d10, resetting the duration on a 6 or below. Once the effect ends, take 1d3 points of fatigue damage for each 10 minutes spent transformed.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
-- name: 'Power word: Nightmare'
+- name: "Power Word: Nightmare"
   id: occult_power_word_nightmare
   group: occult
   lvl: '6'
   types: [Necromancy, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic
-  duration: instant.
-  range: special, 30 ft
+  duration: "Instant."
+  range: "Special, 30 ft"
   effect: |-
-    As an action, force creatures within a 50 ft area within range to make a wisdom or charisma save. On a failed save they take 6d6 + casting bonus psychic damage.
+    As an action, force creatures within a 50 ft area within range to make a Wisdom or Charisma save. On a failed save they take 6d6 + casting bonus psychic damage.
 
-    Creatures must then take another wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a wisdom save to not contract it for another 3d6 minutes.
-- name: 'Power word: Reap'
+    Creatures must then take another Wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a Wisdom save to not contract it for another 3d6 minutes.
+- name: "Power Word: Reap"
   id: occult_power_word_reap
   group: occult
   lvl: '6'
   types: [Necromancy, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic
-  duration: instant.
-  range: special, 30 ft
+  duration: "Instant."
+  range: "Special, 30 ft"
   effect: |-
     As an action, appear next to a target and make a melee spell attack against the target. On a success, deal 7d12 necrotic or psychic damage (your choice) to the target. If this kills the target, gain a +1 bonus to max HP (max +7)
 
@@ -99,83 +99,83 @@ entries:
 
     * You gain a +1d12 to damage per victim slain by the spell. Resets to 0 every long rest.
     * Slaying a creature heals you or an undead of choice within range for 3d10 HP.
-- name: 'Power word: Rot'
+- name: "Power Word: Rot"
   id: occult_power_word_rot
   group: occult
   lvl: '6'
   types: [Necromancy, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic, 1 death save
   duration: 3d4 * 10 minutes.
   range: 30 ft
   effect: |-
-    As an action, curse a creature within 30 ft. The target must make a constitution and wisdom save.
+    As an action, curse a creature within 30 ft. The target must make a Constitution and Wisdom save.
 
     If either save is a failure, they take 13d6 poison damage.
 
     If both saves are failures, the target and all creatures within 25 ft of it, and within 25 ft of the target when it dies, are afflicted by eldritch rot.
 
     Eldritch rot - deals 1d4 nonlethal poison damage at start of round, all saves reduced by 1, all healing reduced by 1, death feeds nearby undead and eldritch entities (subject to the GM). Is both a curse and disease. Cannot be healed naturally. Disadvantage on dispel checks. Target cannot heal above 1/2 max HP.
-- name: 'Power word: Undeath'
+- name: "Power Word: Undeath"
   id: occult_power_word_undeath
   group: occult
   lvl: '6'
   types: [Necromancy, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic
-  duration: permanent.
+  duration: "Permanent."
   range: 30 ft
   effect: |-
     As an action, reanimate a creature as a true undead, retaining its soul but poisoning it. A true undead cannot heal from spells that do not specifically heal undead, has a +10 bonus to max HP, and can no longer cast abjuration spells.
 
-    A true undead must be willing to return, otherwise it must make a wisdom save to resist.
+    A true undead must be willing to return, otherwise it must make a Wisdom save to resist.
 
     A true undead has all cold, acid, and poison damage reduced by 1d8.
 
-    It has undead fortitude 5, making a constitution save vs 5 + the damage taken in order to be reduced to 5 hp instead of 0.
+    It has undead fortitude 5, making a Constitution save vs 5 + the damage taken in order to be reduced to 5 HP instead of 0.
 
     A true undead cannot be raised by other means than another power word: undeath spell, and their soul is permanently lost if they are completely destroyed (disintegrated, ground to dust, incinerated, discorporated, shattered into a million pieces, etc.)
-- name: 'Power word: Charm'
+- name: "Power Word: Charm"
   id: occult_power_word_charm
   group: occult
   lvl: '6'
   types: [Enchantment, Occult 6]
-  casting: action
+  casting: "Action"
   components: Verbal, Somatic
   duration: 1d12 minutes.
-  range: self
+  range: "Self"
   effect: |-
-    As an action, grant yourself a +6 bonus to charisma for 1d12 minutes.
+    As an action, grant yourself a +6 bonus to Charisma for 1d12 minutes.
 
     For the duration of the spell, you can reroll any social check you make up to 3 times, and magic that would determine if you are telling the truth will detect you as truthful.
 
     Casting a damage dealing spell will end this effect.
-- name: Remember me when you ascend
+- name: "Remember Me When You Ascend"
   id: occult_remember_me_when_you_ascend
   group: occult
   lvl: '6'
   types: [Necromancy, Divination, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic, 2 death saves
-  duration: special.
+  duration: "Special."
   effect: |-
     As an action when below 4 HP or about to die, or as a reaction when being reduced to 0 HP, bless an ally within 30 ft, at the cost of losing 2 death save slots.
 
     The affected ally is granted a temporary extra level (subject to the GM) and feat, which lasts until long rest.
-- name: Vermin-form
+- name: "Vermin-Form"
   id: occult_vermin_form
   group: occult
   lvl: '6'
   types: [Transmutation, Occult 6]
-  casting: action or reaction
+  casting: "Action or reaction"
   components: Verbal, Somatic, 1 death save
   duration: 3d4 * 10 minutes.
-  range: self
+  range: "Self"
   effect: |-
     As an action or reaction, undergo a transformation. Make 1 death save. For the next 3d4 * 10 minutes, you can become a swarm of vermin of your choice as an action, and return back as an action. For the duration, you have swarm movement 60 ft.
 
     As a swarm, you can choose to be burrowing, flying, or crawling, gaining the associated type of movement at 50 ft. Once chosen, it remains the same for the duration of the spell.
 
-    During swarm form, you cannot cast, cannot make regular attacks or access and use your items, can make a 4d4 + casting bonus slashing damage swarm attack.
+    During swarm form, you cannot cast, cannot make regular attacks or access and use your items, and can make a 4d4 + casting bonus slashing damage swarm attack.
 
     The swarm has darkvision, echolocation, tremorsense, keen scent, 5d8 health which is reset every time upon entering the form, and +6 to physical saves.

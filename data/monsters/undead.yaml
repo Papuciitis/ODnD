@@ -77,7 +77,7 @@ entries:
   spell_save_dc: '17'
   spell_references:
   - source_spell: see invisibility
-    name: Third eye
+    name: "Third Eye"
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
     rule: |-
@@ -93,7 +93,7 @@ entries:
       Passive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.
       Active: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light.
   - source_spell: finger of death
-    name: 'Power word: Perish'
+    name: "Power Word: Perish"
     group: Oath spells
     source: draft-spells/lvl-6-oath-spells.yaml
     rule: |-
@@ -111,7 +111,7 @@ entries:
       As an action, spend 1 rest die and speak a word of power to attack a creatures soul directly, dealing 7d10 necrotic damage, and half as much on a successful wisdom save.
       If this kills the target, the spell slot is refunded, and your lifespan is extended by 1 year if the target is a small or larger sentient humanoid that is not undead.
   - source_spell: hold monster
-    name: Arcane chains
+    name: "Arcane Chains"
     group: Arcane spells
     source: draft-spells/lvl-5-arcane-spells.yaml
     rule: |-
@@ -129,7 +129,7 @@ entries:
       As an action, force a creature within range to make a charisma save. On a failure, you manifest runed chains that bind the creature in place, and tether to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.
       Other creatures can also attempt to break or dispel the chains.
   - source_spell: detect magic
-    name: arcane eye
+    name: "Arcane Eye"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -146,7 +146,7 @@ entries:
 
       As an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft.
   - source_spell: dispel magic
-    name: Dispel magic
+    name: "Dispel Magic"
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
     rule: |-
@@ -165,7 +165,7 @@ entries:
       On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
       Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
   - source_spell: invisibility
-    name: Minor invisibility
+    name: "Minor Invisibility"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     rule: |-
@@ -201,7 +201,7 @@ entries:
       Direfrost is difficult terrain, creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increases by 1 per turn spent in direfrost (maximum 10.)
       Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM).
   - source_spell: plane shift
-    name: Ethereal gate
+    name: "Ethereal Gate"
     group: Arcane spells
     source: draft-spells/lvl-5-arcane-spells.yaml
     rule: |-
@@ -220,7 +220,7 @@ entries:
       An equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).
       Portals that are placed too close to one another may disrupt one another ( subject to the GM. )
   - source_spell: contagion
-    name: Bestow affliction
+    name: "Bestow Affliction"
     group: Occult spells
     source: draft-spells/lvl-3-occult-spells.yaml
     rule: |-
@@ -560,7 +560,7 @@ entries:
   spell_save_dc: 14
   spell_references:
   - source_spell: see invisibility
-    name: Third eye
+    name: "Third Eye"
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
     rule: |-
@@ -576,7 +576,7 @@ entries:
       Passive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.
       Active: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light.
   - source_spell: hold monster
-    name: Arcane chains
+    name: "Arcane Chains"
     group: Arcane spells
     source: draft-spells/lvl-5-arcane-spells.yaml
     rule: |-
@@ -594,7 +594,7 @@ entries:
       As an action, force a creature within range to make a charisma save. On a failure, you manifest runed chains that bind the creature in place, and tether to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.
       Other creatures can also attempt to break or dispel the chains.
   - source_spell: detect magic
-    name: arcane eye
+    name: "Arcane Eye"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -611,7 +611,7 @@ entries:
 
       As an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft.
   - source_spell: contagion
-    name: Bestow affliction
+    name: "Bestow Affliction"
     group: Occult spells
     source: draft-spells/lvl-3-occult-spells.yaml
     rule: |-
@@ -733,7 +733,7 @@ entries:
   spell_save_dc: '22'
   spell_references:
   - source_spell: greater invisibility
-    name: Minor invisibility
+    name: "Minor Invisibility"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     rule: |-
@@ -750,7 +750,7 @@ entries:
 
       As an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
   - source_spell: speak with dead
-    name: Question evil
+    name: "Question Evil"
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
     rule: |-
@@ -768,7 +768,7 @@ entries:
       As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
       The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
   - source_spell: elemental bane
-    name: Arcane enervation
+    name: "Arcane Enervation"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-
@@ -786,7 +786,7 @@ entries:
       As a full-round action, enhance your own abilities. For the duration, gain a +4 bonus to intelligence and initiative checks, gain 300 ft darkvision, gain echolocation, and a +1 bonus to saves.
       At higher levels: Per level above 4th, increase the intelligence and initiative bonus by 1.
   - source_spell: dispel magic
-    name: Dispel magic
+    name: "Dispel Magic"
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
     rule: |-
@@ -824,7 +824,7 @@ entries:
       Direfrost is difficult terrain, creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increases by 1 per turn spent in direfrost (maximum 10.)
       Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM).
   - source_spell: nondetection
-    name: Concealment rune
+    name: "Concealment Rune"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-
@@ -841,7 +841,7 @@ entries:
 
       As an action weave illusory runes around the target creature, object, or location, projecting an illusory bubble of obfuscation up to a range of 30 ft. Creatures and objects of the caster's choice within the area of effect are made invisible. Such Invisible creatures have aurasight to detect one another. Detection or scry abilities will not show the chosen targets for the duration of the spell.
   - source_spell: plane shift
-    name: Ethereal gate
+    name: "Ethereal Gate"
     group: Arcane spells
     source: draft-spells/lvl-5-arcane-spells.yaml
     rule: |-
@@ -899,7 +899,7 @@ entries:
 
       As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.
   - source_spell: mislead
-    name: Illusory decoy
+    name: "Illusory Decoy"
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
     rule: |-
@@ -935,7 +935,7 @@ entries:
       If the target is a creature, it has their movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.
       If the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration.
   - source_spell: weird
-    name: 'Power word: Nightmare'
+    name: "Power Word: Nightmare"
     group: Occult spells
     source: draft-spells/lvl-6-occult-spells.yaml
     rule: |-
@@ -1975,9 +1975,9 @@ entries:
   spell_attack: '+9'
   spell_save_dc: '17'
   spell_references:
-  - name: Mind spike
+  - name: "Mind Spike"
     group: Arcane spells
-  - name: Shield of pain
+  - name: "Shield of Pain"
     group: Occult spells
   - name: Charm
     group: Arcane spells
@@ -2700,7 +2700,7 @@ entries:
     description: |-
       Trigger: another creature ends its turn within 80 ft. Cast the current Sleep with verbal and somatic components, DC 18 and casting bonus +5, centered on a point within 80 ft.; no spell slot is spent. In the 15-ft.-radius sphere, resolve Constitution saves starting with the highest-current-HP creature, stopping after five creatures have fallen asleep or all targets have saved. Each failed save causes sleep for 1 minute, ending early on damage or when another creature uses an action to wake the sleeper. If five creatures fall asleep, the vestige makes the current spell's DC 18 Wisdom backlash save and on failure chooses to sleep itself for 1 minute or take 1 Fatigue, subject to its normal immunities. The reaction trigger and finite waking procedure complete the current spell's missing timing/duration only for this creature. This saving-throw-only effect cannot be Blocked.
   spell_references:
-  - name: Dream warp
+  - name: "Dream Warp"
     group: Occult spells
   - name: 'Enchant: Fear'
     group: Arcane spells

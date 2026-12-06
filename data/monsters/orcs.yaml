@@ -266,7 +266,7 @@ entries:
   spell_save_dc: '14'
   spell_references:
   - source_spell: cloud of daggers
-    name: Dagger swarm
+    name: "Dagger Swarm"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-
@@ -300,7 +300,7 @@ entries:
 
       As an action, cause a gemstone or similar item worth 50 gold or more (subject to the GM) in your possession to dissolve, and regain 1 rest die and 1d4 health. A creature cannot benefit from this cantrip more than 2 times per rest.
   - source_spell: ray of sickness
-    name: Acid bolt
+    name: "Acid Bolt"
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
     rule: |-
@@ -315,7 +315,7 @@ entries:
 
       As an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8 + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their turn for the next 1d4 turns even if they block the attack.
   - source_spell: enlarge/reduce
-    name: 'Power word: Grow'
+    name: "Power Word: Grow"
     group: Mystic spells
     source: draft-spells/lvl-6-mystic-spells.yaml
     rule: |-
@@ -332,7 +332,7 @@ entries:
 
       As an action, cause a tree, growth, or bush of choice to grow to your liking, building structures from its roots, enveloping nearby structures, carving tunnels or walls, bear fruit, or create platforms or thorny traps to your liking within a 60 ft radius of the casting point.
   - source_spell: control flames
-    name: minor pyromancy
+    name: "Minor Pyromancy"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -370,7 +370,7 @@ entries:
       As an action, target an item. The item must make a constitution save, or the wielder must make a wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty. Can be used to reduce a creature
       Can be cast on a construct, in which case you choose the save type and double the damage.
   - source_spell: hold person
-    name: Lock and chain
+    name: "Lock and Chain"
     group: Arcane spells
     source: draft-spells/lvl-2-arcane-spells.yaml
     rule: |-

@@ -1,0 +1,63 @@
+section: monsters
+entries:
+- name: Infernal Gnome Enchanter
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=40
+  encounter_theme: [Forests, Magic & artifice]
+  meta: Small humanoid, unaligned
+  size: Small
+  type: humanoid
+  alignment: unaligned
+  cr: '4'
+  ac: '17'
+  hp: '27'
+  speed: 35 ft.
+  block: 4 / +6 check
+  abilities:
+    str: '12'
+    dex: '18'
+    con: '12'
+    int: '14'
+    wis: '16'
+    cha: '20'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Common, Gnomish, Infernal
+  traits:
+  - name: Fey-Born Guile
+    description: |-
+      Has +1 on DEX (Stealth) checks in woodland and may use its CHA casting modifier for Persuasion. It does not automatically charm willing listeners.
+  actions:
+  - name: Dagger
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage. Agile, Light, Swift, Throw 20/40.
+  - name: Arcane Lance
+    description: 'Ranged attack: +7 to hit, range 60/120 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5
+      fire damage. '
+  - name: Innate Spellcasting (3/day total)
+    description: |-
+      Casts one linked spell, using CHA and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
+  - name: Call Flame (Recharge 5–6)
+    description: |-
+      Creates a 10-ft.-radius flaming area within 30 ft. for up to 3 rounds, requiring concentration. A creature starting its turn there or first entering on its turn makes a DC 15 DEX save: 1d6 + 5 fire on failure, half on success. A target is affected at most once per turn. Only one area can be active.
+  - name: Burning Allies (1/day)
+    description: |-
+      From an existing open flame within 60 ft., calls one Ember Wisp for 1 minute with concentration. It uses that complete monster profile and acts after the gnome. Without a bonus-action command, it takes only a move plus Dodge. One summoned ally; no summoning recursion. Replaces the source's 1d3 allies and competes with Call Flame/linked concentration spells.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +6 includes proficiency +2 and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +1, DEX +4, CON +1, INT +2, WIS +3, CHA +5
+  casting_ability: CHA
+  spell_attack: '+7'
+  spell_save_dc: '15'
+  equipment: Leather; Dagger; wand
+  spell_references:
+  - name: Charm
+    group: Arcane spells
+  - name: Shield
+    group: Arcane spells
+  - name: Brimstone projectile
+    group: Oath spells
+  summons:
+  - monster: Ember Wisp
+    label: Called Ember Wisp
