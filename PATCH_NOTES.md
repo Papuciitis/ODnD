@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-06 - Complete spreadsheet spell comparisons and review notes
+
+- Checked all 364 named spells and the incomplete unnamed row in the supplied workbook. Pending reviews now compares 247 supported overlaps and 15 explicitly marked possible overlaps with complete current site versions, including upgrades, passive rules and higher-level effects. The coverage list accounts for all rows, including those without a confirmed counterpart.
+- Added Approved, Rejected and More review checkboxes with editable notes to every pending spell and ability review. Feedback saves in the browser; JSON backup export/import supports sharing and recovery.
+- Kept the original workbook and complete spell-row evidence outside the published site. No current spells, abilities or character calculations were replaced or approved by these additions.
+
 ## 2026-12-05 - Elf ability reuse proposals
 
 - Added the 109 annotated ability selections and the unresolved Net to Pending reviews, alongside the existing spell drafts. Each has its complete source description, V.'s destination note, a proposal, findings and questions; verified existing-rule comparisons link to their owning entries.

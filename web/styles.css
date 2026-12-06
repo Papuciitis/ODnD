@@ -837,3 +837,37 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
   .many-dudes-builder .monster-score-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .many-dudes-builder .many-dudes-score-controls { display: block; }
 }
+
+/* Browser-local decisions and notes accompany the authored pending review. */
+.spreadsheet-comparison-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-block: 1rem; }
+.spreadsheet-version { min-width: 0; padding: 1rem; border: 1px solid #c8c3ad; border-radius: .3rem; overflow-wrap: anywhere; }
+.spreadsheet-version > h3, .spreadsheet-current-spell > h3 { font: 650 1.05rem/1.4 var(--serif); color: var(--green); }
+.spreadsheet-version .stats { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.spreadsheet-current-spell + .spreadsheet-current-spell { border-top: 1px solid #c8c3ad; margin-top: 1.5rem; padding-top: 1rem; }
+.spreadsheet-match-note { font-size: .85rem; color: var(--muted); }
+.spreadsheet-coverage-table td { vertical-align: top; }
+.spreadsheet-coverage-table td p { margin: 0 0 .4rem; }
+.spreadsheet-comparison .geomancy-related-spells a { display: block; margin-block: .4rem; }
+@media (max-width: 850px) { .spreadsheet-comparison-columns { grid-template-columns: 1fr; } }
+.review-feedback, .review-feedback-toolbar { min-width: 0; margin: 1rem 0 1.3rem; padding: 1rem; border: 1px solid #b5bfad; border-radius: .35rem; background: #f0f3e9; }
+.review-feedback-toolbar > h2 { margin: 0 0 .45rem; color: var(--green); font: 650 1.15rem/1.35 var(--serif); }
+.review-feedback-decisions { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.review-feedback-decisions > legend { margin-bottom: .35rem; padding: 0; color: var(--green); font: 650 1rem/1.4 var(--sans); }
+.review-feedback-choice { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; font: 600 .93rem/1.4 var(--sans); }
+.review-feedback-choice > input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--green); }
+.review-feedback-hint { margin: .25rem 0 .65rem; color: var(--muted); font: 400 .83rem/1.5 var(--sans); }
+.review-feedback-notes-label { display: block; margin: .75rem 0 .35rem; font: 600 .9rem/1.4 var(--sans); color: var(--green); }
+.review-feedback-notes { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 7rem; resize: vertical; padding: .65rem .75rem; border: 1px solid #aeb9a6; border-radius: .25rem; background: #fffef9; color: var(--ink); font: 400 .95rem/1.5 var(--sans); }
+.review-feedback-save-status, .review-feedback-backup-status { margin: .5rem 0 0; color: var(--muted); font: 400 .8rem/1.5 var(--sans); overflow-wrap: anywhere; }
+.review-feedback-error { color: #8a3026; font-weight: 600; }
+.review-feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .8rem; margin: .75rem 0; }
+.review-feedback-actions > button { min-height: 44px; color: var(--green); font: 600 .85rem/1.4 var(--sans); cursor: pointer; }
+.review-feedback-import-label { font: 600 .85rem/1.4 var(--sans); color: var(--green); }
+.review-feedback-import { width: min(100%, 22rem); min-width: 0; padding-block: .4rem; color: var(--ink); font: 400 .85rem/1.4 var(--sans); }
+.review-feedback :is(input, textarea):focus-visible, .review-feedback-toolbar :is(input, button):focus-visible { outline: 3px solid #527b65; outline-offset: 3px; }
+@media (max-width: 420px) {
+  .review-feedback, .review-feedback-toolbar { padding: .8rem; }
+  .review-feedback-decisions { gap: .2rem .85rem; }
+  .review-feedback-choice { font-size: .87rem; }
+  .review-feedback-import-label { flex-basis: 100%; }
+}

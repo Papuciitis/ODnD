@@ -1,0 +1,68 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict');
+const fs = require('node:fs'), vm = require('node:vm');
+
+class Node {
+  constructor(tag, className = '', text = '') { this.tag = tag; this.className = className; this.text = text; this.children = []; this.attributes = {}; }
+  append(...nodes) { this.children.push(...nodes); }
+  setAttribute(name, value) { this.attributes[name] = value; }
+  get textContent() { return this.text + this.children.map(node => node.textContent).join(' '); }
+}
+const el = (tag, cls, text) => new Node(tag, cls, text);
+function boot() {
+  const c = vm.createContext({RulesConfig: {magicClasses: ['Arcane', 'Oath']}});
+  vm.runInContext(fs.readFileSync('web/geomancy-review.js', 'utf8'), c);
+  return c.GeomancyReview;
+}
+function card() { return {name: 'Paper light', group: 'Spreadsheet · Arcane', details: {
+  review_kind: 'spreadsheet-comparison', review_status: 'needs-design',
+  review_spreadsheet: {file: 'example.xlsx', sheet: 'spells', row: 3,
+    url: 'https://docs.google.com/spreadsheets/d/example/edit#gid=1&range=A3:M3',
+    cells: {A: 'arcane', B: '0', C: 'Paper light', I: 'Source full wording | Second effect.',
+      J: 'Source higher-level rule.', K: 'Source passive rule.', L: 'Source upgrade <literal>.', M: 'Paper moth'}, headers: {}},
+  review_current_spells: [{name: 'Paper light', group: 'Arcane cantrips'}],
+  review_related_reviews: [{name: 'Paper light', group: 'Hex spell drafts'}],
+}}; }
+const link = (text, route) => { const node = el('a', '', text); node.route = route; return node; };
+
+test('comparison renders complete spreadsheet and current spell versions with linked existing review', () => {
+  const api = boot(), host = el('div'), seen = [];
+  const current = {name: 'Paper light', group: 'Arcane cantrips', details: {effect: 'Current full wording.', upgrades: 'Current upgrade.'}};
+  api.renderEntry(card(), host, {el, link, resolveSpell: () => current,
+    renderOriginal(entry, target) { seen.push(entry); target.append(el('p', '', JSON.stringify(entry.details))); }});
+  assert.ok(host.textContent.includes('Spreadsheet version'));
+  assert.ok(host.textContent.includes('Current site version'));
+  for (const text of ['Source full wording | Second effect.', 'Source higher-level rule.', 'Source passive rule.',
+    'Source upgrade <literal>.', 'Paper moth', 'Current full wording.', 'Current upgrade.', 'Hex spell drafts', 'Row 3']) {
+    assert.ok(host.textContent.includes(text), text);
+  }
+  assert.ok(seen.some(row => row === current), 'Resolve current rules without a second stale copy in the review data');
+  assert.equal(api.kind(card()), 'spells');
+});
+
+test('coverage shows every workbook spell including unmatched and incomplete rows', () => {
+  const api = boot(); assert.equal(typeof api.coverage, 'function');
+  const report = {named: 2, matched: 1, unmatched: 1, incomplete_rows: [{row: 9, cells: {A: 'occult', B: '2'}}],
+    source: {original_file: 'test.xlsx'}, rows: [
+      {row: 2, name: 'Paper light', magic_class: 'arcane', level: '0', url: 'https://example.com',
+        matches: [{name: 'Paper light', group: 'Arcane cantrips'}], review: {name: 'Paper light', group: 'Spreadsheet · Arcane'}},
+      {row: 3, name: 'Source-only spell', magic_class: 'oath', level: '1', url: 'https://example.com', matches: []}]};
+  const node = api.coverage(report, {el, link});
+  for (const text of ['2 named spells', '1 overlap', '1 spreadsheet-only', 'Paper light', 'Source-only spell', 'Row 9']) assert.ok(node.textContent.includes(text), text);
+});
+
+test('unavailable current version is explicit instead of rendering an empty comparison', () => {
+  const api = boot(), host = el('div');
+  api.renderEntry(card(), host, {el, link, resolveSpell: () => undefined, renderOriginal() {}});
+  assert.match(host.textContent, /current.*unavailable|could not.*current/i);
+});
+
+test('current spell creature references include names and full per-profile notes', () => {
+  const api = boot(), host = el('div');
+  const current = {name: 'Paper light', group: 'Arcane cantrips', details: {
+    summon_label: 'Reference creatures', summons: [
+      {monster: 'Paper moth', label: 'Fragile moth', entryId: 'moth-id', notes: 'Add casting bonus to HP and use caster Block DC.'},
+      {monster: 'Large paper moth', notes: 'Second profile rules.'}]}};
+  api.renderEntry(card(), host, {el, link, resolveSpell: () => current, renderOriginal() {}});
+  for (const text of ['Reference creatures', 'Fragile moth', 'Paper moth', 'Add casting bonus to HP and use caster Block DC.', 'Large paper moth', 'Second profile rules.']) assert.ok(host.textContent.includes(text), text);
+});

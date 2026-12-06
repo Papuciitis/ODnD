@@ -45,7 +45,7 @@ def compiled_inventory(sections):
                     entry.get('monster_target', entry)['name'])
         for section in sections for entry in section['entries']
         if not (isinstance(entry['details'], dict)
-                and entry['details'].get('review_kind') in {'hex-conversion', 'hex-dependency'}))
+                and entry['details'].get('review_kind') in {'hex-conversion', 'hex-dependency', 'spreadsheet-comparison'}))
 
 
 class LiveCatalogTests(unittest.TestCase):

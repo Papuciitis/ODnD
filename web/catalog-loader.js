@@ -142,6 +142,7 @@
             throw new Error(`Invalid rules data for ${section.title}. Please retry.`);
           }
           section.entries.splice(0, section.entries.length, ...data.entries);
+          if (key === "geomancy-review" && data.spreadsheet_review) section.spreadsheet_review = data.spreadsheet_review;
           loaded.add(key);
           return section;
         }).finally(() => pending.delete(key)));

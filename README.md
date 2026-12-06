@@ -6,6 +6,8 @@ Start with [Authoring tabletop content](docs/content-authoring.md). Keep readabl
 
 [Spell YAML](docs/spell-yaml.md) follows V's self-contained format: tradition and level, tag lists, named upgrades with their own rules, and `summon_links` to canonical creature profiles.
 
+[Pending reviews](https://papuciitis.github.io/ODnD/index.html#section=geomancy-review) includes complete spreadsheet/current-spell comparisons and a coverage list for every supplied worksheet row. Use Approved, Rejected or More review and add notes. Feedback autosaves in that browser; Export backup / Import backup shares it between people or browsers. It does not change published rules. The original workbook and inspected title matches are kept [outside the site](reference/spells/workbook/README.md).
+
 Optional client choices and effects use `automation:` beside their rule or option; class-list layouts can sit beside their feature too. Base-class casting and progression use `class_mechanics:` beside that class's sections. Open-ended exceptions can use player records and table adjustments. Start with the short [bonuses and choices examples](docs/character-automation.md); the [technical field reference](docs/character-automation-reference.md) and [class fields](docs/character-class-profiles.md) cover less common declarations.
 
 Shared skills, ability math, magic traditions and ordinary calculation parameters come from `data/rules-config.yaml`. Item-specific numbers belong on the item. See [Shared rule definitions](docs/shared-rule-definitions.md).

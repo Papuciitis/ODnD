@@ -15,6 +15,36 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
+test('spreadsheet reviews load current rules, show coverage and save decisions in list and page views', async () => {
+  const comparison = entry('Paper light', 'Spreadsheet · Arcane', {
+    review_kind: 'spreadsheet-comparison', review_status: 'needs-design',
+    review_spreadsheet: {file: 'example.xlsx', sheet: 'spells', row: 2, headers: {},
+      url: 'https://example.com/worksheet', cells: {A: 'arcane', B: '0', C: 'Paper light', I: 'Complete workbook rules.', L: 'Workbook upgrade.'}},
+    review_current_spells: [{name: 'Paper light', group: 'Arcane cantrips'}]});
+  const data = {'geomancy-review': [comparison], spells: [entry('Paper light', 'Arcane cantrips', {lvl: '0', effect: 'Complete current rules.',
+    summons: [{monster: 'Paper moth', notes: 'Profile notes retained.'}]})]};
+  const storage = new Map(), h = boot(data, '', {storage});
+  h.sections.find(section => section.key === 'geomancy-review').spreadsheet_review = {named: 1, matched: 1, unmatched: 0,
+    source: {file: 'example.xlsx'}, incomplete_rows: [], rows: [{row: 2, name: 'Paper light', magic_class: 'arcane', level: '0',
+      matches: [{name: 'Paper light', group: 'Arcane cantrips'}], review: {name: 'Paper light', group: 'Spreadsheet · Arcane'}}]};
+  await h.route('#section=geomancy-review');
+  assert.ok(h.calls.includes('spells'), 'Current spell data is required before rendering comparisons');
+  assert.ok(h.reader.querySelector('.spreadsheet-coverage'));
+  assert.match(h.reader.textContent, /Complete workbook rules/);
+  assert.match(h.reader.textContent, /Complete current rules/);
+  assert.match(h.reader.textContent, /Profile notes retained/);
+  let editor = h.reader.querySelector('.review-feedback');
+  editor.querySelector('textarea').value = 'Prefer the current casting time.';
+  editor.querySelector('textarea').dispatch('input');
+  editor.querySelectorAll('input')[2].click();
+  await h.route('#section=geomancy-review&entry=Paper+light&group=Spreadsheet+%C2%B7+Arcane');
+  editor = h.reader.querySelector('.review-feedback');
+  assert.equal(editor.querySelector('textarea').value, 'Prefer the current casting time.');
+  assert.equal(editor.querySelectorAll('input')[2].checked, true);
+  assert.ok(h.reader.querySelector('.review-feedback-toolbar'));
+  assert.ok(h.reader.querySelector('.spreadsheet-coverage'));
+});
+
 test('compendium navigation keeps ODnD in the page title',async()=>{
   const h=boot();await settle();
   assert.equal(h.document.title,'Rules compendium · ODnD');
@@ -133,7 +163,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   if (options.manifestGlobal) context.DND_CATALOG = sections;
   if (options.portable) { context.DND_CATALOG = sections; sections.forEach(s => { s.entries = data[s.key]; }); delete context.DndCatalog; }
   vm.runInContext(orderSource, context, {filename:'entry-order.js'});
-  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
+  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js', 'review-feedback.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8'),context,{filename:'magic-items.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-editor.js'),'utf8'),context,{filename:'monster-editor.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
