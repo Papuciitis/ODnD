@@ -1,0 +1,208 @@
+{
+  "batch": {
+    "id": "2026-12-06-mistfolk-clans",
+    "label": "Mistfolk marsh clans",
+    "order": 15
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Mistfolk Warrior",
+      "source_name": "Fimir Warrior",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        21
+      ],
+      "family": "data/monsters/mistfolk.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 21 / Fimir Warrior",
+      "cr": "2",
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Declared Ring coat heavy-armor Block/training donor keeps printed AC 17 and speed 30. Tail missing target count is completed as one target. No extra tail attack or spellcasting is inferred."
+      ]
+    },
+    {
+      "name": "Mistfolk Cursecaster",
+      "source_name": "Fimir Balefiend",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        22
+      ],
+      "family": "data/monsters/mistfolk.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Balefiend",
+      "cr": "4",
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Keep printed caster level 12, Intelligence DC 14/+6, all 17 prepared source entries and unusual slots 4/4/4/3/2/1 in original_5e. Playable mapped spells spend at least their CURRENT level; local donors use declared minimums. Original preparation tiers are evidence, not player-level pricing. Long-rest recovery, ordinary concentration checks, component handling and explicit higher-slot selections are procedural completions.",
+        "Current substitutions include Arc lightning, Enchant: Rage (5), Heat Clamp (2), Lesser curse (2), action Dispel magic (3), Wither (2), Enchant: Fear (5), Bestow affliction (3) and full-round Earthshatter (5). They change source procedures, durations, damage, targeting or cost; no source reaction interrupt, sustained heating, damaging nightmare or selective wave survives implicitly.",
+        "Local Ghostly Grasp, Crippling Hex, Searing Retort baseline, Lightning Line and Withering Gaze adapt SRD 5.1. Private Phantasm explicitly uses later SRD 5.2.1 2d8 damage; it is not reconstructed 2021 text. Required attribution and adaptation notices are tracked separately.",
+        "Minor illusion uses base equivalent level 1 and Thunder Pulse retains current 2d6; no wizard-level upgrades are inferred. Wither has no chosen upcast because all damage is ambiguous. Source cold-blooded defense does not protect from its own magical side costs.",
+        "Bestow affliction uses touch over its contradictory header, explicit one-minute ordinary-victim concentration, once-per-turn contact transmission of only the ongoing affliction, and separately permanent corpse/raised-undead persistence/removal. Earthshatter full round spends action/bonus/move, sixth-level area is interpreted as 40-ft. radius, and collision damage is force. Dispel missing levels are assigned by the GM and half-level rounds down. These are declared conversion completions, not edits to current player spells.",
+        "Review completions: creature-only powers are actual actions/reactions, not unresolved player-spell links; nine genuine native spell references remain. Shared casting is in the visible description. All ordinary afflictions including ordinary undead expire with concentration, and permanent corpses/specially raised undead cannot transmit after that casting ends. Gaze explicitly names the caster as chooser, sleep applies Incapacitated and ends concentration, and Retching penalizes all ability checks. Minor illusion requires an action every subsequent turn or ends at that turn end. Ordinary enchanted objects have object level 0 for Dispel; intrinsically magical objects receive a GM-assigned comparable item level."
+      ]
+    },
+    {
+      "name": "Mistfolk Noble",
+      "source_name": "Fimir Noble",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        22
+      ],
+      "family": "data/monsters/mistfolk.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Noble",
+      "cr": "4",
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Declared Plated armor suit heavy-armor Block/training donor keeps printed AC 18 and speed 30. Tail missing target count is completed as one target. No extra tail attack or spellcasting is inferred."
+      ]
+    }
+  ],
+  "spell_mapping": [
+    {
+      "source_spell": "chill touch",
+      "source_level": 0,
+      "name": "Ghostly Grasp",
+      "minimum_current_slot": 0,
+      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=124",
+      "conversion": "At will. Creature-only SRD 5.1 donor, using its 11th-level cantrip dice at printed caster level 12."
+    },
+    {
+      "source_spell": "minor illusion",
+      "source_level": 0,
+      "name": "minor illusion",
+      "minimum_current_slot": 0,
+      "source": "spells/arcane_cantrips.yaml",
+      "conversion": "At will. Base current cantrip at equivalent level 1; no automatic range increases or optional upgrades from printed wizard level 12. Per-turn maintenance and end-of-turn expiry are explicit timing completions."
+    },
+    {
+      "source_spell": "thunderclap",
+      "source_level": 0,
+      "name": "Thunder Pulse",
+      "minimum_current_slot": 0,
+      "source": "monsters/warriors.yaml",
+      "conversion": "At will. Existing current creature power retains 2d6, without level scaling. Verbal/somatic components are a declared spellcasting completion."
+    },
+    {
+      "source_spell": "bane",
+      "source_level": 1,
+      "name": "Crippling Hex",
+      "minimum_current_slot": 1,
+      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=120",
+      "conversion": "Minimum slot 1. Creature-only SRD 5.1 donor."
+    },
+    {
+      "source_spell": "hellish rebuke",
+      "source_level": 1,
+      "name": "Searing Retort",
+      "minimum_current_slot": 1,
+      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=154",
+      "conversion": "Minimum slot 1. Current fiend reaction, completed by SRD 5.1 first-level dice and scaling; shared slots replace the fiend's daily limit."
+    },
+    {
+      "source_spell": "witch bolt",
+      "source_level": 1,
+      "name": "Arc lightning",
+      "minimum_current_slot": 1,
+      "source": "draft-spells/lvl-1-arcane-spells.yaml",
+      "conversion": "Minimum slot 1 at the current level. The current chain replaces sustained single-target lightning. INT casting bonus is +4, distinct from attack +6."
+    },
+    {
+      "source_spell": "crown of madness",
+      "source_level": 2,
+      "name": "Enchant: Rage",
+      "minimum_current_slot": 5,
+      "source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "conversion": "Minimum slot 5 at the current level, replacing source preparation tier 2. Current ten-minute control replaces source maintenance; optional sixth-level two-target upgrade is not selected."
+    },
+    {
+      "source_spell": "heat metal",
+      "source_level": 2,
+      "name": "Heat Clamp",
+      "minimum_current_slot": 2,
+      "source": "monsters/warriors.yaml",
+      "conversion": "Minimum slot 2. Existing current one-shot power replaces sustained heating. Shared slots replace engineer daily uses; verbal/somatic components are declared."
+    },
+    {
+      "source_spell": "phantasmal force",
+      "source_level": 2,
+      "name": "Private Phantasm",
+      "minimum_current_slot": 2,
+      "source": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151",
+      "conversion": "Minimum slot 2. Later SRD 5.2.1 creature-only donor: 2d8 damage is an explicit conversion, not reconstructed 2021 mechanics."
+    },
+    {
+      "source_spell": "bestow curse",
+      "source_level": 3,
+      "name": "Lesser curse",
+      "minimum_current_slot": 2,
+      "source": "draft-spells/lvl-2-oath-spells.yaml",
+      "conversion": "Minimum slot 2 at the current level, replacing source preparation tier 3. Current week-long curse replaces touch/concentration; ability penalties are not ability damage."
+    },
+    {
+      "source_spell": "counterspell",
+      "source_level": 3,
+      "name": "Dispel magic",
+      "minimum_current_slot": 3,
+      "source": "draft-spells/lvl-3-arcane-spells.yaml",
+      "conversion": "Minimum slot 3. Existing action-dispel replacement. Arcana +6 is printed; rounding and missing-level assignment are declared completions. An ordinary object uses object level 0; missing intrinsic magic-item levels are assigned by the GM."
+    },
+    {
+      "source_spell": "lightning bolt",
+      "source_level": 3,
+      "name": "Lightning Line",
+      "minimum_current_slot": 3,
+      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=159",
+      "conversion": "Minimum slot 3. Current item line geometry and ignition, completed by SRD 5.1 baseline dice and components; no item attunement or rest-use limit."
+    },
+    {
+      "source_spell": "blight",
+      "source_level": 4,
+      "name": "Wither",
+      "minimum_current_slot": 2,
+      "source": "draft-spells/lvl-2-arcane-spells.yaml",
+      "conversion": "Minimum slot 2 at the current level, replacing source preparation tier 4. No special plant clauses or automatic upgrades. Current higher-level phrase all damage is ambiguous, so no upcast option is selected."
+    },
+    {
+      "source_spell": "phantasmal killer",
+      "source_level": 4,
+      "name": "Enchant: Fear",
+      "minimum_current_slot": 5,
+      "source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "conversion": "Minimum slot 5 at the current level, replacing source preparation tier 4. Current fear replaces damaging nightmares; no sixth-level area upgrade selected."
+    },
+    {
+      "source_spell": "contagion",
+      "source_level": 5,
+      "name": "Bestow affliction",
+      "minimum_current_slot": 3,
+      "source": "draft-spells/lvl-3-occult-spells.yaml",
+      "conversion": "Minimum slot 3 at the current level, replacing source preparation tier 5. Touch overrides contradictory header. All ordinary victims share the one-minute concentration limit, including ordinary undead. Contact spread only occurs during that casting; corpse/specially raised-undead persistence does not create later infections. Permanent-undead save and removal procedures are declared completions."
+    },
+    {
+      "source_spell": "destructive wave",
+      "source_level": 5,
+      "name": "Earthshatter",
+      "minimum_current_slot": 5,
+      "source": "draft-spells/lvl-5-oath-spells.yaml",
+      "conversion": "Minimum slot 5. Current terrain-breaking procedure replaces selective sonic/necrotic wave. Full-round cost, durable ground, force collision and sixth-level radius are explicit completions."
+    },
+    {
+      "source_spell": "eyebite",
+      "source_level": 6,
+      "name": "Withering Gaze",
+      "minimum_current_slot": 6,
+      "source": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=141",
+      "conversion": "Minimum slot 6. Creature-only SRD 5.1 donor. Current Afraid replaces frightened, sleep is self-contained because there is no Unconscious entry, and the donor attack/check penalty is retained explicitly. Continuing actions spend no new slots. The Cursecaster chooses; sleep ends concentration and Retching affects every ability check."
+    }
+  ],
+  "spell_attribution": "docs/mistfolk-spell-attribution.md"
+}

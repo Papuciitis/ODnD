@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 116 profiles are added across twelve incremental batches, and 211 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 119 profiles are added across thirteen incremental batches, and 208 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -678,10 +678,11 @@
       "existing_name_matches": [],
       "source_page": "21",
       "family_file": "data/monsters/mistfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "naming_reason": "One-eyed swamp humanoid trained for melee in fens and fog.",
       "rename_reason": "One-eyed swamp humanoid trained for melee in fens and fog.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mistfolk-clans"
     },
     {
       "name": "Fimir Balefiend",
@@ -704,10 +705,11 @@
       "existing_name_matches": [],
       "source_page": "22",
       "family_file": "data/monsters/mistfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "naming_reason": "Arcane Mistfolk specialist with a staff and a repertoire of curses and attack spells.",
       "rename_reason": "Arcane Mistfolk specialist with a staff and a repertoire of curses and attack spells.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mistfolk-clans"
     },
     {
       "name": "Fimir Noble",
@@ -730,10 +732,11 @@
       "existing_name_matches": [],
       "source_page": "22",
       "family_file": "data/monsters/mistfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "naming_reason": "Heavily armored Mistfolk aristocrat who fights with a mace-staff and tail.",
       "rename_reason": "Heavily armored Mistfolk aristocrat who fights with a mace-staff and tail.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mistfolk-clans"
     },
     {
       "name": "Ghorgon",
@@ -9638,7 +9641,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 513,
+  "current_creature_count": 516,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9713,9 +9716,15 @@
       "label": "Mutants and deep-dungeon horrors",
       "order": 14,
       "count": 6
+    },
+    {
+      "id": "2026-12-06-mistfolk-clans",
+      "label": "Mistfolk marsh clans",
+      "order": 15,
+      "count": 3
     }
   ],
-  "added_count": 116,
-  "queued_candidate_count": 211,
+  "added_count": 119,
+  "queued_candidate_count": 208,
   "pre_batch_creature_count": 397
 }

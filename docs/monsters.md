@@ -117,3 +117,5 @@ The eleventh reviewed source step adds six complete monstrosity profiles. The [a
 ## Mutants and deep-dungeon horrors
 
 The twelfth reviewed source step adds six profiles across Fiends, Aberrations, Monstrosities, Humanoid Horrors and Dragons. The [addition guide](creature-source-additions.md#mutants-and-deep-dungeon-horrors) records exact source cores, corrosion/swallowing, random movement/control, shield formation/weapon regeneration, hold restrictions and dragon defenses/burrowing.
+
+The [Mistfolk marsh-clan batch](creature-source-additions.md#mistfolk-marsh-clans) activates the Mistfolk family with Warrior, Cursecaster and Noble; its 17 spell mappings and source evidence remain with those profiles.

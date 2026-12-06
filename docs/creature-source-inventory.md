@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 6 December 2026 after the horror additions. **116 profiles are added** across twelve incremental batches, most recently **Mutants and deep-dungeon horrors**. The other **211 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 6 December 2026 after the Mistfolk additions. **119 profiles are added** across thirteen incremental batches, most recently **Mistfolk marsh clans**. The other **208 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -10,15 +10,15 @@ Proposed names identify species, anatomy, role or equipment. Named characters, g
 
 Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk Lich**, Daiel → **Butterfly Fey Sovereign**, X → **Unseen Claw Horror**, and River Troll → **Bilefen Troll**. The complete [naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) covers all 329 records, including the two cross-references. Titles are checked for collisions against the 397 creatures that preceded these batches and against one another.
 
-A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts is now active; Mistfolk, Bogfolk and Grovefolk remain proposed families.
+A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts and Mistfolk are now active; Bogfolk and Grovefolk remain proposed families.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 116 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 119 currently integrated profiles.
 
 ## Source coverage
 
 | Source | Full statblocks | Defined variants | Contents only | Lore only | Added now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 64 |
+| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 67 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
 | [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
 | [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
@@ -55,7 +55,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Humanoid Horrors](#humanoid-horrors) | 6 | 1 | [data/monsters/humanoid-horrors.yaml](../data/monsters/humanoid-horrors.yaml) |
 | [Lizardfolk](#lizardfolk) (proposed) | 1 | 0 | `data/monsters/lizardfolk.yaml` |
 | [Minotaurs](#minotaurs) | 1 | 0 | [data/monsters/minotaurs.yaml](../data/monsters/minotaurs.yaml) |
-| [Mistfolk](#mistfolk) (proposed) | 3 | 0 | `data/monsters/mistfolk.yaml` |
+| [Mistfolk](#mistfolk) | 3 | 3 | [data/monsters/mistfolk.yaml](../data/monsters/mistfolk.yaml) |
 | [Monstrosities](#monstrosities) | 73 | 33 | [data/monsters/monstrosities.yaml](../data/monsters/monstrosities.yaml) |
 | [Ogres](#ogres) | 10 | 9 | [data/monsters/ogres.yaml](../data/monsters/ogres.yaml) |
 | [Oozes](#oozes) | 8 | 7 | [data/monsters/oozes.yaml](../data/monsters/oozes.yaml) |
@@ -340,9 +340,9 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Mistfolk Cursecaster | Fimir Balefiend | Mistfolk | Waters & shores; Magic & artifice; Fiends & cults | [S1](#s1-ionus-compendium) p. 22 | Full statblock |
-| Mistfolk Noble | Fimir Noble | Mistfolk | Waters & shores; Dungeons & lairs; Fiends & cults | [S1](#s1-ionus-compendium) p. 22 | Full statblock |
-| Mistfolk Warrior | Fimir Warrior | Mistfolk | Waters & shores; Dungeons & lairs; Fiends & cults | [S1](#s1-ionus-compendium) p. 21 | Full statblock |
+| Mistfolk Cursecaster | Fimir Balefiend | Mistfolk | Waters & shores; Magic & artifice; Fiends & cults | [S1](#s1-ionus-compendium) p. 22 | **Added** — Full statblock |
+| Mistfolk Noble | Fimir Noble | Mistfolk | Waters & shores; Dungeons & lairs; Fiends & cults | [S1](#s1-ionus-compendium) p. 22 | **Added** — Full statblock |
+| Mistfolk Warrior | Fimir Warrior | Mistfolk | Waters & shores; Dungeons & lairs; Fiends & cults | [S1](#s1-ionus-compendium) p. 21 | **Added** — Full statblock |
 
 ### Monstrosities
 

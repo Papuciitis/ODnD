@@ -1,0 +1,343 @@
+section: monsters
+entries:
+- name: Mistfolk Warrior
+  group: Mistfolk
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 21 / Fimir Warrior
+  encounter_theme:
+  - Waters & shores
+  - Dungeons & lairs
+  meta: Medium humanoid (mistfolk), lawful evil
+  size: Medium
+  type: humanoid
+  alignment: lawful evil
+  cr: '2'
+  ac: '17'
+  hp: '66'
+  speed: 30 ft.
+  block: 4 / +6 check
+  abilities:
+    str: '19'
+    dex: '15'
+    con: '18'
+    int: '13'
+    wis: '15'
+    cha: '9'
+  proficiency_bonus: '+2'
+  skills: History +3, Insight +4, Perception +4, Survival +4
+  senses: darkvision 40 ft., passive Perception 12
+  languages: Mistfolk
+  ability_score_status: sourced
+  source_naming:
+    original_name: Fimir Warrior
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A one-eyed marsh warrior fighting with a heavy macestaff and a clubbed tail.
+  traits:
+  - name: Cold Blooded
+    description: Advantage on saving throws against becoming Charmed, Shaken, Afraid or Terrified. This grants no immunity.
+  - name: Fenlurkers
+    description: |-
+      Advantage on Dexterity (Stealth) checks in swamps, fens, moors and similar terrain. While in fog or mist, half cover grants +2 AC against ranged attack rolls; do not stack multiple half-cover bonuses. This benefit grants no Dexterity-save bonus. It does not create fog, see through fog or remove normal sight, hiding, line-of-effect or targeting restrictions.
+  actions:
+  - name: Multiattack
+    description: Makes one Macestaff attack and one Tail attack.
+  - name: Macestaff
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 13 (2d8 + 4) bludgeoning
+      damage.'
+  - name: Tail
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) bludgeoning
+      damage.'
+  block_rules: |-
+    Rested Block 4 = DEX 2 + 2 armor. Check +6 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.
+  equipment:
+  - name: Ring coat
+    description: |-
+      Trained heavy armor supplies 2 armor Block and an initiative floor of 2. Printed AC and speed remain fixed; add no extra damage reduction, shield, protection or movement penalty.
+  - name: Macestaff
+    description: Use the printed Macestaff attack. It adds no shield Block or separate equipment maneuvers.
+- name: Mistfolk Cursecaster
+  group: Mistfolk
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Balefiend
+  encounter_theme:
+  - Waters & shores
+  - Magic & artifice
+  meta: Medium humanoid (mistfolk), lawful evil
+  size: Medium
+  type: humanoid
+  alignment: lawful evil
+  cr: '4'
+  ac: '15'
+  hp: '85'
+  speed: 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '17'
+    dex: '16'
+    con: '19'
+    int: '18'
+    wis: '18'
+    cha: '15'
+  proficiency_bonus: '+2'
+  skills: Arcana +6, History +6, Insight +6, Perception +6
+  senses: darkvision 40 ft., truesight 120 ft., passive Perception 14
+  languages: Mistfolk
+  ability_score_status: sourced
+  source_naming:
+    original_name: Fimir Balefiend
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A one-eyed marsh spellcaster whose curses and visions unnerve intruders.
+  traits:
+  - name: Cold Blooded
+    description: Advantage on saving throws against becoming Charmed, Shaken, Afraid or Terrified. This grants no immunity.
+  - name: Fenlurkers
+    description: |-
+      Advantage on Dexterity (Stealth) checks in swamps, fens, moors and similar terrain. While in fog or mist, half cover grants +2 AC against ranged attack rolls; do not stack multiple half-cover bonuses. This benefit grants no Dexterity-save bonus. It does not create fog, see through fog or remove normal sight, hiding, line-of-effect or targeting restrictions.
+  actions:
+  - name: Staff
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) bludgeoning
+      damage.'
+  - name: Ghostly Grasp
+    description: |-
+      At will; no slot. Action; verbal, somatic; one creature within 120 ft. Ranged spell attack +6; Block DC 14. Unblocked strike: 3d8 necrotic damage. On a hit, including a Blocked hit, the target cannot regain HP until the start of the Cursecaster's next turn; an undead target also has disadvantage on attacks against the Cursecaster until the end of that next turn. These on-hit riders last even when the damage is Blocked. Instant damage; no concentration.
+    source_spell: chill touch
+    level: '0'
+    source: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=124
+    rule: At will. Creature-only SRD 5.1 donor, using its 11th-level cantrip dice at printed caster level 12.
+  - name: Thunder Pulse
+    description: |-
+      At will; no slot. Action; verbal, somatic. Each other creature within 5 ft. makes a DC 14 Constitution save, taking 2d6 sonic damage on failure or no damage on success. Instantaneous; no attack, concentration or Block.
+    source_spell: thunderclap
+    level: '0'
+    source: monsters/warriors.yaml
+    rule: |-
+      At will. Existing current creature power retains 2d6, without level scaling. Verbal/somatic components are a declared spellcasting completion.
+  - name: Crippling Hex
+    description: |-
+      Minimum slot 1 from the shared pool. Action; verbal, somatic, material (a drop of blood); up to three visible creatures within 30 ft.; concentration up to 1 minute. Each makes a DC 14 Charisma save. On failure it subtracts a fresh 1d4 from each attack roll and saving throw while the spell lasts. This is a separate magical penalty, not Shaken and not a penalty to all checks. Recasting does not stack it with itself. No attack or Block. Each slot level above 1 permits one additional target.
+    source_spell: bane
+    level: '1'
+    source: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=120
+    rule: Minimum slot 1. Creature-only SRD 5.1 donor.
+  - name: Heat Clamp
+    description: |-
+      Minimum slot 2 from the shared pool. Action; verbal, somatic; one visible creature wearing or holding metal within 60 ft. DC 14 Constitution save: failure deals 2d8 fire and applies Shaken until the start of the Cursecaster's next turn; success deals half and no condition. Shaken imposes -1d4 to d20 rolls; a repeat exposure while already Shaken calls for a DC 14 Wisdom save, becoming Afraid for the same duration on failure. Expire this caster's old effect before resolving a new casting. No lasting heated object, dropping requirement, bonus-action reheating or concentration. Instant damage, no attack or Block. Higher slots add no benefit.
+    source_spell: heat metal
+    level: '2'
+    source: monsters/warriors.yaml
+    rule: |-
+      Minimum slot 2. Existing current one-shot power replaces sustained heating. Shared slots replace engineer daily uses; verbal/somatic components are declared.
+  - name: Private Phantasm
+    description: |-
+      Minimum slot 2 from the shared pool. Action; verbal, somatic, material (a bit of fleece); one visible creature within 60 ft.; concentration up to 1 minute. On a failed DC 14 Intelligence save it alone perceives a multisensory illusion fitting a 10-ft. cube and rationalizes contradictions. Success avoids it. The target may use an action to examine it with an Intelligence (Investigation) check against DC 14, ending the spell for itself on success. A dangerous phantasm may deal 2d8 psychic damage once on each Cursecaster turn while the target is inside or within 5 ft. of it, beginning on the casting turn. It has no body, physical restraint or cover and cannot itself hold a creature. No attack or Block; higher slots add no benefit.
+    source_spell: phantasmal force
+    level: '2'
+    source: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151
+    rule: 'Minimum slot 2. Later SRD 5.2.1 creature-only donor: 2d8 damage is an explicit conversion, not reconstructed 2021
+      mechanics.'
+  - name: Lightning Line
+    description: |-
+      Minimum slot 3 from the shared pool. Action; verbal, somatic, material (fur and an amber, crystal or glass rod); instantaneous. Creatures in a 100-ft.-long, 5-ft.-wide line from the Cursecaster make a DC 14 Dexterity save, taking 8d6 lightning damage on failure or half on success. It ignites unattended flammable objects in the line. No attack, concentration or Block. Each slot level above 3 adds 1d6 damage.
+    source_spell: lightning bolt
+    level: '3'
+    source: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=159
+    rule: |-
+      Minimum slot 3. Current item line geometry and ignition, completed by SRD 5.1 baseline dice and components; no item attunement or rest-use limit.
+  - name: Withering Gaze
+    description: |-
+      Minimum slot 6 from the shared pool. Action; verbal, somatic; concentration up to 1 minute. Choose one visible creature within 60 ft.; DC 14 Wisdom save. Success avoids it. On failure the Cursecaster chooses one effect. Sleep: it becomes Incapacitated and immediately loses concentration; it drops held items, falls Prone, is unaware, cannot move, speak, act, react or Block, automatically fails Strength and Dexterity saves, and attacks against it have advantage; a hit from within 5 ft. is critical. Damage or an adjacent creature's action wakes it and ends this sleep. Panic: Afraid (-1d8 to d20 rolls); spend its move action moving away and its action to Dash away by the safest shortest route if one exists, never approaching the Cursecaster. If no safe route exists it forfeits that movement. Panic ends when at least 60 ft. away and unable to see the Cursecaster. Retching: disadvantage on attack rolls and all ability checks (including skill checks), with an end-turn DC 14 Wisdom save to end it; this is not the different current Sickened condition. On later turns, an action may choose another eligible creature without another slot. A creature that succeeded against this casting cannot be selected again during it. A target already suffering this casting cannot be selected again; the effect does not stack with itself. All its effects end when the spell ends. No damage, attack or Block.
+    source_spell: eyebite
+    level: '6'
+    source: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=141
+    rule: |-
+      Minimum slot 6. Creature-only SRD 5.1 donor. Current Afraid replaces frightened, sleep is self-contained because there is no Unconscious entry, and the donor attack/check penalty is retained explicitly. Continuing actions spend no new slots. The Cursecaster chooses; sleep ends concentration and Retching affects every ability check.
+  block_rules: |-
+    Rested Block 3 = DEX 3; check +3 uses Dexterity only. Natural armor supplies no equipment Block or training. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only, automatic and explicitly unblockable damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
+  casting_ability: INT +4
+  spell_attack: '+6'
+  spell_save_dc: '14'
+  spellcasting:
+    level: '12'
+    ability: Intelligence
+    save_dc: '14'
+    attack_bonus: '+6'
+    cantrips:
+    - Ghostly Grasp
+    - minor illusion
+    - Thunder Pulse
+    slots:
+      '1': '4'
+      '2': '4'
+      '3': '4'
+      '4': '3'
+      '5': '2'
+      '6': '1'
+    spells:
+      '1':
+      - Crippling Hex
+      - Searing Retort
+      - Arc lightning
+      '2':
+      - Heat Clamp
+      - Private Phantasm
+      - Lesser curse
+      - Wither
+      '3':
+      - Dispel magic
+      - Lightning Line
+      - Bestow affliction
+      '5':
+      - 'Enchant: Rage'
+      - 'Enchant: Fear'
+      - Earthshatter
+      '6':
+      - Withering Gaze
+    description: |-
+      Use the current spell levels listed below. Spend one shared slot at least as high as the listed minimum; three at-will powers spend no slot. The printed 4/4/4/3/2/1 reserve is fixed and is not recalculated from player class progression. Spent slots return on a completed long rest (1 week); there is no short-rest slot recovery or separate per-day reserve. Printed caster level 12 is source context, not automatic current upgrades: only stated higher-slot benefits apply. Intelligence casting bonus is +4, spell attack +6, spell save DC 14, Arcana +6. All listed spells are magical. Require their verbal, somatic and listed material components; it carries a pouch of the noncostly materials and can hold or stow its staff normally to keep a hand free. No listed materials are consumed unless stated. Concentrate on only one spell at a time; starting another concentration ends the first. Concentration also ends on death, Incapacitated, or an effect that prevents concentration. After taking damage make a Constitution save +4, DC 10 or half that damage rounded down, whichever is higher, or lose concentration. Follow current Block rules; save-only and automatic damage cannot be Blocked. Spell-specific on-hit effects say when they survive a Block.
+  spell_references:
+  - source_spell: minor illusion
+    name: minor illusion
+    group: Arcane cantrips
+    source: spells/arcane_cantrips.yaml
+    level: '0'
+    rule: |-
+      At will. Base current cantrip at equivalent level 1; no automatic range increases or optional upgrades from printed wizard level 12. Per-turn maintenance and end-of-turn expiry are explicit timing completions.
+    current_rule: |-
+      Action; somatic; range 30 ft.; concentration up to 10 minutes. Create one stationary image of an object or creature fitting a 5-ft. cube, one sound, or light from a Small or smaller object. The image is anchored to a location or object, may shed at most dim light, and has no sound, scent, tactile substance, obstruction or damage. Sound ranges from near silent to a scream and may be continuous or discrete. Light has a chosen color, brightness and optional pattern, reaching at most 15 ft. Starting on its next turn, the Cursecaster must spend an action on each turn to maintain the chosen effect; otherwise it ends at the end of that turn. Concentration alone does not replace this maintenance action. A creature examining the image as an action makes a DC 14 Intelligence save, recognizing it on success; touching it exposes its lack of substance. No attack, damage or Block.
+  - source_spell: witch bolt
+    name: Arc lightning
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    rule: |-
+      Minimum slot 1 at the current level. The current chain replaces sustained single-target lightning. INT casting bonus is +4, distinct from attack +6.
+    current_rule: |-
+      Action; verbal, somatic; instantaneous. Make a ranged spell attack +6 against a creature within 20/40 ft., with disadvantage in the second increment and advantage against metal armor. On a hit deal 1d6 + 4 lightning damage; it cannot be Blocked. After each hit, repeat against the closest enemy within 20/40 ft. of the creature just hit, up to four additional attacks. Each jump checks its own range and metal armor; no creature can be targeted twice and a miss ends the chain. The GM chooses between equally close enemies. Each slot level above 1 adds 1d6 to each damage roll. No concentration.
+  - source_spell: crown of madness
+    name: 'Enchant: Rage'
+    group: Arcane spells
+    source: draft-spells/lvl-5-arcane-spells.yaml
+    level: '5'
+    rule: |-
+      Minimum slot 5 at the current level, replacing source preparation tier 2. Current ten-minute control replaces source maintenance; optional sixth-level two-target upgrade is not selected.
+    current_rule: |-
+      Action; verbal, somatic; range 30 ft.; duration 10 minutes, no concentration. One creature makes a DC 14 Intelligence save. On failure it is Charmed by the Cursecaster and directed to attack a different creature chosen within range as hostile. It cannot harm the Cursecaster, who has advantage on social checks with it. It acts on its own turn using normal actions; this grants no immediate extra attack or turn and does not apply the separate Enraged or Madness conditions. Other creatures may provoke another Intelligence save through intervention if the GM permits. Success avoids the effect. No damage or Block. Use only this baseline even if a higher slot is spent.
+  - source_spell: bestow curse
+    name: Lesser curse
+    group: Oath spells
+    source: draft-spells/lvl-2-oath-spells.yaml
+    level: '2'
+    rule: |-
+      Minimum slot 2 at the current level, replacing source preparation tier 3. Current week-long curse replaces touch/concentration; ability penalties are not ability damage.
+    current_rule: |-
+      Action; verbal, somatic; one creature within 20 ft. DC 14 Wisdom save: on failure choose one: reduce an ability score by 2; give disadvantage on one skill; apply -1 to AC and saves; or remove its ability to speak one chosen language. Lasts 1 week, or permanently on a critical failure. Further Lesser curses may stack reductions to the same ability score as the current spell states; other identical penalties from this spell do not stack. Success avoids the curse. No concentration, damage, attack or Block. Higher slots add no benefit.
+  - source_spell: counterspell
+    name: Dispel magic
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    rule: |-
+      Minimum slot 3. Existing action-dispel replacement. Arcana +6 is printed; rounding and missing-level assignment are declared completions. An ordinary object uses object level 0; missing intrinsic magic-item levels are assigned by the GM.
+    current_rule: |-
+      Action; verbal, somatic; one creature or object within 20 ft. Make an Arcana check +6 against its most prominent ongoing magical effect: DC 10 + effect level, plus half an unwilling creature's level (round down), or twice an item/object's level. Use declared levels. Before the roll, the GM assigns a missing effect level from its closest current spell counterpart and a missing creature level from its CR or caster level. An ordinary nonmagical object has object level 0 even while bearing an enchantment; for an intrinsically magical item or object without a level the GM assigns a comparable item level before the roll. On success end that effect and stop. On failure try remaining effects in descending DC order until one succeeds or none remain. Permanent magic is suppressed for 1d8 turns instead of ended. Instant resolution; no concentration, attack or Block. Higher slots add no numerical benefit. This cannot interrupt a spell being cast.
+  - source_spell: blight
+    name: Wither
+    group: Arcane spells
+    source: draft-spells/lvl-2-arcane-spells.yaml
+    level: '2'
+    rule: |-
+      Minimum slot 2 at the current level, replacing source preparation tier 4. No special plant clauses or automatic upgrades. Current higher-level phrase all damage is ambiguous, so no upcast option is selected.
+    current_rule: |-
+      Action; verbal, somatic; one creature within 60 ft.; instantaneous. DC 14 Constitution save: 4d6 + 4 necrotic damage, halved on success. Failure also causes 1d2 Fatigue; critical failure adds another 1d6 necrotic and another 1d2 Fatigue. Use current Fatigue rules, not temporary HP damage. No concentration, attack or Block. Use only the base current effect even if a higher slot is spent.
+  - source_spell: phantasmal killer
+    name: 'Enchant: Fear'
+    group: Arcane spells
+    source: draft-spells/lvl-5-arcane-spells.yaml
+    level: '5'
+    rule: |-
+      Minimum slot 5 at the current level, replacing source preparation tier 4. Current fear replaces damaging nightmares; no sixth-level area upgrade selected.
+    current_rule: |-
+      Action; verbal, somatic; one creature within 30 ft. DC 14 Intelligence save: success avoids it; failure makes it Afraid of the Cursecaster or another chosen creature within range for 1 minute; critical failure instead makes it Terrified for 10 minutes. Afraid imposes -1d8 and Terrified -1d12 on d20 rolls. While the source is detectable, spend movement actions at the start of the turn moving away or forfeit them. Reapplying Afraid calls for a DC 15 Wisdom save or Terrified; reapplying Terrified calls for DC 16 Wisdom save or a failed death save. Being tackled or otherwise intercepted may allow another Intelligence save if the GM permits. No concentration, damage, attack or Block. Use only this one-target baseline even with a higher slot.
+  - source_spell: contagion
+    name: Bestow affliction
+    group: Occult spells
+    source: draft-spells/lvl-3-occult-spells.yaml
+    level: '3'
+    rule: |-
+      Minimum slot 3 at the current level, replacing source preparation tier 5. Touch overrides contradictory header. All ordinary victims share the one-minute concentration limit, including ordinary undead. Contact spread only occurs during that casting; corpse/specially raised-undead persistence does not create later infections. Permanent-undead save and removal procedures are declared completions.
+    current_rule: |-
+      Action; verbal, somatic; touch one creature; concentration up to 1 minute. Caster and initial target immediately take 1d8 necrotic each. The target then makes a DC 14 Constitution save. Failure deals 2d6 acid plus 2d6 poison and afflicts it; success avoids those rolls and affliction. At each ordinarily afflicted creature's turn start it repeats the save: success ends its affliction, failure deals 1d8 necrotic. While this casting is actively maintained, a creature physically contacting an afflicted creature or corpse makes the save once per turn on its first such contact; failure transmits only ordinary affliction, not initial damage. A currently afflicted creature is not reinfected. All ordinary afflictions, whether on living or undead creatures, end when concentration or this casting ends. A creature dying while afflicted instead leaves a permanently afflicted corpse, and undead raised from that corpse retain this permanent affliction without the time limit or concentration. Those specially raised undead still roll the start-turn save, taking 1d8 necrotic on failure or no damage on success; success does not end their permanent affliction. Permanent corpses and specially raised undead cannot transmit the affliction once this casting's concentration ends. The permanent state can be ended by magic that removes a supernatural affliction, or suppressed by Dispel magic. No attack or Block; automatic damage and the caster's HP cost cannot be Blocked. No generic Diseased or Poisoned condition. Higher slots add no benefit.
+  - source_spell: destructive wave
+    name: Earthshatter
+    group: Oath spells
+    source: draft-spells/lvl-5-oath-spells.yaml
+    level: '5'
+    rule: |-
+      Minimum slot 5. Current terrain-breaking procedure replaces selective sonic/necrotic wave. Full-round cost, durable ground, force collision and sixth-level radius are explicit completions.
+    current_rule: |-
+      Full-round action; verbal, somatic; stomp the ground or strike it with a staff. For this creature, spend its action, bonus action and move action for that turn. Shatter surfaces in a 50-ft. cone, leaving difficult terrain until repaired or cleared. All creatures in the cone, including allies, make a DC 14 Dexterity save, taking 5d8 + 4 force damage on failure or half on success. Failure also pushes them 5 ft. away and makes them Prone. A pushed creature colliding with an obstacle takes another 1d8 + 4 force. Structures take double damage. Prone reduces speed to 5 ft., gives advantage to melee attacks against it, disadvantage to its melee attacks and to non-point-blank ranged attacks against it; stand as a bonus action. No attack, concentration or Block. With a sixth-level slot choose either a 90-ft. cone or a 40-ft.-radius area around the Cursecaster, excluding only the Cursecaster at the origin.
+  equipment:
+  - name: Staff and component pouch
+    description: |-
+      Staff uses the printed attack above. The pouch contains the listed noncostly spell materials; it grants no armor, shield or Block training.
+  reactions:
+  - name: Searing Retort
+    description: |-
+      Minimum slot 1 from the shared pool. Reaction immediately after a visible creature within 60 ft. damages the Cursecaster; verbal, somatic. That creature makes a DC 14 Dexterity save, taking 2d10 fire damage on failure or half on success. Instantaneous; no attack, concentration or Block. Each slot level above 1 adds 1d10 damage. Uses the same reaction as other reactions; Block itself has no reaction cost.
+    source_spell: hellish rebuke
+    level: '1'
+    source: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=154
+    rule: |-
+      Minimum slot 1. Current fiend reaction, completed by SRD 5.1 first-level dice and scaling; shared slots replace the fiend's daily limit.
+- name: Mistfolk Noble
+  group: Mistfolk
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Noble
+  encounter_theme:
+  - Waters & shores
+  - Dungeons & lairs
+  meta: Medium humanoid (mistfolk), lawful evil
+  size: Medium
+  type: humanoid
+  alignment: lawful evil
+  cr: '4'
+  ac: '18'
+  hp: '85'
+  speed: 30 ft.
+  block: 5 / +7 check
+  abilities:
+    str: '20'
+    dex: '16'
+    con: '19'
+    int: '16'
+    wis: '18'
+    cha: '12'
+  proficiency_bonus: '+2'
+  skills: History +5, Insight +6, Perception +6, Survival +6
+  senses: darkvision 40 ft., passive Perception 14
+  languages: Mistfolk
+  ability_score_status: sourced
+  source_naming:
+    original_name: Fimir Noble
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A one-eyed marsh champion fighting with a heavy macestaff and a clubbed tail.
+  traits:
+  - name: Cold Blooded
+    description: Advantage on saving throws against becoming Charmed, Shaken, Afraid or Terrified. This grants no immunity.
+  - name: Fenlurkers
+    description: |-
+      Advantage on Dexterity (Stealth) checks in swamps, fens, moors and similar terrain. While in fog or mist, half cover grants +2 AC against ranged attack rolls; do not stack multiple half-cover bonuses. This benefit grants no Dexterity-save bonus. It does not create fog, see through fog or remove normal sight, hiding, line-of-effect or targeting restrictions.
+  actions:
+  - name: Multiattack
+    description: Makes two Macestaff attacks and one Tail attack.
+  - name: Macestaff
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 14 (2d8 + 5) bludgeoning
+      damage.'
+  - name: Tail
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 9 (1d8 + 5) bludgeoning
+      damage.'
+  block_rules: |-
+    Rested Block 5 = DEX 3 + 2 armor. Check +7 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.
+  equipment:
+  - name: Plated armor suit
+    description: |-
+      Trained heavy armor supplies 2 armor Block and an initiative floor of 2. Printed AC and speed remain fixed; add no extra damage reduction, shield, protection or movement penalty.
+  - name: Macestaff
+    description: Use the printed Macestaff attack. It adds no shield Block or separate equipment maneuvers.

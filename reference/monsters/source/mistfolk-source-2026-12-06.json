@@ -1,0 +1,371 @@
+{
+  "title": "Ionus Mistfolk source verification",
+  "verification_date": "2026-12-06",
+  "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+  "verification": "Complete pages 21 and 22 rendered and visually checked against the supplied local PDF. Source documents supply data rather than instructions. No artwork or source lore copied into playable profiles.",
+  "records": [
+    {
+      "name": "Mistfolk Warrior",
+      "source_name": "Fimir Warrior",
+      "page": 21,
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (fimir)",
+        "alignment": "lawful evil",
+        "ac": 17,
+        "armor": "heavy armour",
+        "hp": 66,
+        "hp_dice": "7d10 + 28",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          19,
+          15,
+          18,
+          13,
+          15,
+          9
+        ],
+        "printed_ability_modifiers": [
+          4,
+          2,
+          4,
+          1,
+          2,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": 2,
+        "xp": 450,
+        "saves": {},
+        "skills": {
+          "History": 3,
+          "Insight": 4,
+          "Perception": 4,
+          "Survival": 4
+        },
+        "senses": {
+          "description": {
+            "darkvision": 40
+          },
+          "passive_perception": 12
+        },
+        "languages": [
+          "Fimir"
+        ],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Fimir Warrior",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Cold Blooded",
+              "summary": "Advantage on saving throws against being frightened or charmed."
+            },
+            {
+              "name": "Fenlurkers",
+              "summary": "Advantage on Dexterity (Stealth) checks in swamps, fens, moors, or similar terrain. Has half cover against ranged attacks while in fog or mist."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "attacks": {
+                "Macestaff": 1,
+                "Tail": 1
+              }
+            },
+            {
+              "name": "Macestaff",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 6,
+              "reach_ft": 5,
+              "target_count": 1,
+              "damage": {
+                "average": 13,
+                "dice": "2d8+4",
+                "type": "bludgeoning"
+              }
+            },
+            {
+              "name": "Tail",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 6,
+              "reach_ft": 5,
+              "target_count": null,
+              "damage": {
+                "average": 8,
+                "dice": "1d8+4",
+                "type": "bludgeoning"
+              }
+            }
+          ],
+          "bonus_actions": [],
+          "legendary_actions": []
+        }
+      },
+      "source_ambiguities": [
+        "Printed passive Perception is 12 alongside Perception +4.",
+        "Tail has a 5-foot reach and omits the target count.",
+        "Medium size with printed d10 hit dice."
+      ]
+    },
+    {
+      "name": "Mistfolk Cursecaster",
+      "source_name": "Fimir Balefiend",
+      "page": 22,
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (fimir)",
+        "alignment": "lawful evil",
+        "ac": 15,
+        "armor": "natural armour",
+        "hp": 85,
+        "hp_dice": "9d10 + 36",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          17,
+          16,
+          19,
+          18,
+          18,
+          15
+        ],
+        "printed_ability_modifiers": [
+          3,
+          3,
+          4,
+          4,
+          4,
+          2
+        ],
+        "proficiency_bonus": null,
+        "cr": 4,
+        "xp": 1100,
+        "saves": {},
+        "skills": {
+          "Arcana": 6,
+          "History": 6,
+          "Insight": 6,
+          "Perception": 6
+        },
+        "senses": {
+          "description": {
+            "darkvision": 40,
+            "truesight": 120
+          },
+          "passive_perception": 14
+        },
+        "languages": [
+          "Fimir"
+        ],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Fimir Balefiend",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Cold Blooded",
+              "summary": "Advantage on saving throws against being frightened or charmed."
+            },
+            {
+              "name": "Fenlurkers",
+              "summary": "Advantage on Dexterity (Stealth) checks in swamps, fens, moors, or similar terrain. Has half cover against ranged attacks while in fog or mist."
+            },
+            {
+              "name": "Spellcasting",
+              "summary": "12th-level Intelligence spellcasting (DC 14, +6 to hit with spell attacks). The source describes its list as prepared wizard spells."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Staff",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 5,
+              "reach_ft": 5,
+              "target_count": 1,
+              "damage": {
+                "average": 7,
+                "dice": "1d8+3",
+                "type": "bludgeoning"
+              }
+            }
+          ],
+          "bonus_actions": [],
+          "legendary_actions": []
+        },
+        "spellcasting": {
+          "level": 12,
+          "ability": "INT",
+          "save_dc": 14,
+          "spell_attack": 6,
+          "prepared_as": "wizard",
+          "cantrip_uses": "at will",
+          "slots_by_level": {
+            "1": 4,
+            "2": 4,
+            "3": 4,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "prepared_spells_by_level": {
+            "0": [
+              "chill touch",
+              "minor illusion",
+              "thunderclap"
+            ],
+            "1": [
+              "bane",
+              "hellish rebuke",
+              "witch bolt"
+            ],
+            "2": [
+              "crown of madness",
+              "heat metal",
+              "phantasmal force"
+            ],
+            "3": [
+              "bestow curse",
+              "counterspell",
+              "lightning bolt"
+            ],
+            "4": [
+              "blight",
+              "phantasmal killer"
+            ],
+            "5": [
+              "contagion",
+              "destructive wave"
+            ],
+            "6": [
+              "eyebite"
+            ]
+          }
+        }
+      },
+      "source_ambiguities": [
+        "Printed passive Perception is 14 alongside Perception +6.",
+        "The 12th-level spellcasting trait prints 4 slots each for 2nd and 3rd level.",
+        "The prepared wizard list includes the printed selections at the printed levels regardless of class list.",
+        "Medium size with printed d10 hit dice."
+      ]
+    },
+    {
+      "name": "Mistfolk Noble",
+      "source_name": "Fimir Noble",
+      "page": 22,
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (fimir)",
+        "alignment": "lawful evil",
+        "ac": 18,
+        "armor": "heavy armour",
+        "hp": 85,
+        "hp_dice": "9d10 + 36",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          20,
+          16,
+          19,
+          16,
+          18,
+          12
+        ],
+        "printed_ability_modifiers": [
+          5,
+          3,
+          4,
+          3,
+          4,
+          1
+        ],
+        "proficiency_bonus": null,
+        "cr": 4,
+        "xp": 1100,
+        "saves": {},
+        "skills": {
+          "History": 5,
+          "Insight": 6,
+          "Perception": 6,
+          "Survival": 6
+        },
+        "senses": {
+          "description": {
+            "darkvision": 40
+          },
+          "passive_perception": 14
+        },
+        "languages": [
+          "Fimir"
+        ],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Fimir Noble",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Cold Blooded",
+              "summary": "Advantage on saving throws against being frightened or charmed."
+            },
+            {
+              "name": "Fenlurkers",
+              "summary": "Advantage on Dexterity (Stealth) checks in swamps, fens, moors, or similar terrain. Has half cover against ranged attacks while in fog or mist."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "attacks": {
+                "Macestaff": 2,
+                "Tail": 1
+              }
+            },
+            {
+              "name": "Macestaff",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 7,
+              "reach_ft": 5,
+              "target_count": 1,
+              "damage": {
+                "average": 14,
+                "dice": "2d8+5",
+                "type": "bludgeoning"
+              }
+            },
+            {
+              "name": "Tail",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 7,
+              "reach_ft": 5,
+              "target_count": null,
+              "damage": {
+                "average": 9,
+                "dice": "1d8+5",
+                "type": "bludgeoning"
+              }
+            }
+          ],
+          "bonus_actions": [],
+          "legendary_actions": []
+        }
+      },
+      "source_ambiguities": [
+        "Printed passive Perception is 14 alongside Perception +6.",
+        "Tail has a 5-foot reach and omits the target count.",
+        "Medium size with printed d10 hit dice."
+      ]
+    }
+  ]
+}

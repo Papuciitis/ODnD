@@ -642,3 +642,7 @@ Added six visually checked Ionus full profiles in monstrosities.yaml: Temple Sau
 ## 2026-12-06 Mutants and deep-dungeon horrors
 
 Added Many-Eyed Maw Demon in fiends.yaml, Unstable Flesh Mutant in aberrations.yaml, Madness Chimera and Pike Slime in monstrosities.yaml, Tentacled Guardian in humanoid-horrors.yaml and Shardscale Dragon in dragons.yaml. Retained all printed numerical cores, defense lists and type/family distinctions. Completed current Block/conditions, equipment corrosion, swallow/escape, exact random movement and control, shield formation and pike replacement, grapple/pull, legendary budgets and physical burrow endpoints. Archived source facts/gaps, attached order 14 and updated inventory/naming counts. No player equipment, spell or class grants are added.
+
+## 6 December 2026 — Mistfolk marsh clans
+
+Added three profiles in data/monsters/mistfolk.yaml: Mistfolk Warrior, Cursecaster and Noble, from visually verified Ionus pages 21–22. Retained printed cores, passive discrepancies, senses, attacks, caster level and unusual slot array; public subtype/language use Mistfolk. Declared heavy-armor Block donors, current fear advantage, ranged-only mist cover and 17 complete spell mappings with current slot costs and bounded procedures. Added original-source snapshots, source/provenance joins, inventory activation, attribution and docs. No prior creature or player spell changed. Manual 513 → 516; source additions 116 → 119; queue 211 → 208.

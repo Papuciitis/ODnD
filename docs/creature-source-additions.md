@@ -1,8 +1,8 @@
 # Creature source additions
 
-Twelve incremental source batches add **116 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, and six mutant/dungeon horrors. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Thirteen incremental source batches add **119 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, and three Mistfolk. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **513 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 211 ideas and their readiness.
+The current manual has **516 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 208 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 198 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 169 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -424,3 +424,51 @@ Shardscale Dragon retains no printed damage/condition defenses. Razor Scales app
 The queue now contains 211 ideas: 172 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas. Rat-Flesh Amalgam remains queued until its ordinary rat-swarm death-spawn dependency is available.
 
 Verification for the twelfth batch passed 50 targeted Python tests, the four batch checks repeated after corrections, and 81 JavaScript catalog/editor/view checks. The build contains 513 creatures. Exact comparisons preserve all 507 prior native profiles, compiled profiles/IDs/links, build source records and provenance entries (plus the separate conversion-rule helper). Fresh independent review visually checked all six pages and found two Important control/source-archive issues and two Minor grapple/pull ambiguities; all were resolved in one correction pass. The independent printed legendary-budget assertion was observed failing before archive completion and passing afterward. The final build, JavaScript checks and full preservation comparison passed after the corrections.
+
+## Mistfolk marsh clans
+
+The thirteenth incremental batch activates [Mistfolk](../data/monsters/mistfolk.yaml), with three profiles from Ionus pages 21–22. It appears first in Newest additions as batch order 15.
+
+| Creature | Source identity | CR | Source page |
+| --- | --- | ---: | ---: |
+| Mistfolk Warrior | Fimir Warrior | 2 | 21 |
+| Mistfolk Cursecaster | Fimir Balefiend | 4 | 22 |
+| Mistfolk Noble | Fimir Noble | 4 | 22 |
+
+Printed AC, fixed HP, all six scores, skills, passive Perception, senses, movement, weapon dice and CR/XP remain. All three are Medium humanoids despite their printed d10 hit dice and fiend-related lore. The public subtype and language become Mistfolk; original names and language remain in [source evidence](../reference/monsters/source/mistfolk-source-2026-12-06.json). Printed passive Perception is 12/14/14 despite skills +4/+6/+6. PB is unprinted and derives to current +2. Tail's missing target count is completed as one target.
+
+Warrior and Noble use Ring coat and Plated armor suit as declared heavy-armor Block/training equivalents only: rested Block 4/check +6 and 5/check +7, with armor floor 2. Cursecaster has natural-armor Block 3/check +3. No shield, additional protection/reduction or armor movement penalty is added. Ordinary attacks state Block DC = bonus +8. Cold Blooded grants advantage against all current fear stages and Charmed; it is not immunity. Fenlurkers keeps swamp/fen/moor Stealth advantage and half cover only against ranged attacks while in fog/mist, completed as nonstacking +2 AC. It neither creates fog nor bypasses sight restrictions.
+
+The Cursecaster retains printed caster level 12, Intelligence DC 14, spell attack +6, Arcana +6, all 17 source preparations and the unusual shared slot pools **4/4/4/3/2/1**. The archive retains original preparation tiers. Playable replacements instead cost at least their current level below, following existing creature spellcasting conventions. Long-rest recovery is one week. All entries include complete timing, range, components, outcomes and concentration, with no imported independent daily reserve or unselected class upgrades.
+
+| Source preparation | Playable spell | Minimum current slot |
+| --- | --- | ---: |
+| chill touch | Ghostly Grasp | at will |
+| minor illusion | minor illusion | at will |
+| thunderclap | Thunder Pulse | at will |
+| bane | Crippling Hex | 1 |
+| hellish rebuke | Searing Retort | 1 |
+| witch bolt | Arc lightning | 1 |
+| crown of madness | Enchant: Rage | 5 |
+| heat metal | Heat Clamp | 2 |
+| phantasmal force | Private Phantasm | 2 |
+| bestow curse | Lesser curse | 2 |
+| counterspell | Dispel magic | 3 |
+| lightning bolt | Lightning Line | 3 |
+| blight | Wither | 2 |
+| phantasmal killer | Enchant: Fear | 5 |
+| contagion | Bestow affliction | 3 |
+| destructive wave | Earthshatter | 5 |
+| eyebite | Withering Gaze | 6 |
+
+These replacements change procedures openly: action Dispel magic replaces reactive Counterspell; Heat Clamp is one-shot; Enchant: Rage retains the current ten-minute control at current slot 5; Lesser curse uses its current week-long duration; Wither and Bestow affliction use current Fatigue/affliction procedures; Earthshatter is a full-round cone affecting allies, with a stated sixth-level option. It consumes action, bonus action and move action for this creature. No source damaging nightmare, sustained heat or selective wave is implied.
+
+Creature-only Ghostly Grasp, Crippling Hex, Searing Retort baseline, Lightning Line and Withering Gaze use SRD 5.1 donors. Private Phantasm explicitly uses the later SRD 5.2.1 2d8 damaging private illusion. [Required attribution and adaptation notices](mistfolk-spell-attribution.md) identify these donors; no player spell entries are added. Minor illusion uses base equivalent level 1; Thunder Pulse keeps the current 2d6. Higher-slot benefits apply only where stated.
+
+Declared completions cover ordinary concentration damage checks, component handling, Dispel's missing-level/rounding procedure, ordinary affliction's one-minute cap for living and undead victims, contact transmission only during active concentration, permanent corpse/raised-undead affliction behavior/removal, Earthshatter's full-round cost/collision damage/area radius, and self-contained sleep because the current conditions contain no Unconscious entry. The current player spell entries remain unchanged. The [batch manifest](../reference/monsters/source/mistfolk-batch-2026-12-06.json) records every mapping and completion separately from printed source facts.
+
+The manual now contains **516 creatures**, including **119 source-added profiles**. The queue contains **208 ideas**: 169 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas.
+
+The eight local spell powers are seven actual actions plus the Searing Retort reaction; only the nine genuine current player spells use spell-reference links. Shared costs, recovery and concentration appear in the visible casting description. Withering Gaze names the Cursecaster as chooser, sleep imposes Incapacitated and ends concentration, and Retching affects all ability checks. Minor illusion requires an action on each subsequent turn or ends at that turn end. Dispel uses object level 0 for an ordinary enchanted host and a GM-assigned comparable item level for intrinsic magic. All ordinary afflictions end with concentration; permanent corpses/specially raised undead cannot transmit after that casting ends.
+
+Verification for the thirteenth batch passed **50 targeted Python tests**, **82 JavaScript checks** and the build. The new renderer regression was observed failing on hidden casting rules and passing after correction. Exact comparisons preserve all **513 prior creatures**, compiled IDs/links, build source records and provenance entries, plus the separate conversion-rule helper. All 516 built source records equal their native definitions. One fresh review verified both PDF pages and all 17 preparations; four Important and two Minor findings were resolved in one correction pass, followed by the final suite/build/preservation runs.

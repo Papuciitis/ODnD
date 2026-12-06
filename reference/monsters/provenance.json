@@ -46380,6 +46380,501 @@
         "Interpret the breath’s 5–6 heading as recharge and the omitted half-damage result as success. Complete three-point legendary costs as 1/2/1, nonstacking Harden +2 until start-next-turn and physical burrow endpoints. Rock Burn retains each creature, including owner/allies, with 0 damage on success, then optional full-current-burrow-speed movement through solid rock. The dragon has no acid immunity; source owner inclusion remains real. Magical fear/breath versus nonmagical scales/rock/weapon effects are explicit.",
         "The original-source archive explicitly retains the printed three-action legendary budget, one-option end-of-other-turn timing and start-owner-turn recovery, separately from the option list."
       ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 21 / Fimir Warrior",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 21 / Fimir Warrior",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 21,
+          "creature": "Fimir Warrior"
+        }
+      ],
+      "original_name": "Fimir Warrior",
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (fimir)",
+        "alignment": "lawful evil",
+        "ac": 17,
+        "armor": "heavy armour",
+        "hp": 66,
+        "hp_dice": "7d10 + 28",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          19,
+          15,
+          18,
+          13,
+          15,
+          9
+        ],
+        "printed_ability_modifiers": [
+          4,
+          2,
+          4,
+          1,
+          2,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": 2,
+        "xp": 450,
+        "saves": {},
+        "skills": {
+          "History": 3,
+          "Insight": 4,
+          "Perception": 4,
+          "Survival": 4
+        },
+        "senses": {
+          "description": {
+            "darkvision": 40
+          },
+          "passive_perception": 12
+        },
+        "languages": [
+          "Fimir"
+        ],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Fimir Warrior",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Cold Blooded",
+              "summary": "Advantage on saving throws against being frightened or charmed."
+            },
+            {
+              "name": "Fenlurkers",
+              "summary": "Advantage on Dexterity (Stealth) checks in swamps, fens, moors, or similar terrain. Has half cover against ranged attacks while in fog or mist."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "attacks": {
+                "Macestaff": 1,
+                "Tail": 1
+              }
+            },
+            {
+              "name": "Macestaff",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 6,
+              "reach_ft": 5,
+              "target_count": 1,
+              "damage": {
+                "average": 13,
+                "dice": "2d8+4",
+                "type": "bludgeoning"
+              }
+            },
+            {
+              "name": "Tail",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 6,
+              "reach_ft": 5,
+              "target_count": null,
+              "damage": {
+                "average": 8,
+                "dice": "1d8+4",
+                "type": "bludgeoning"
+              }
+            }
+          ],
+          "bonus_actions": [],
+          "legendary_actions": []
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "19",
+          "dex": "15",
+          "con": "18",
+          "int": "13",
+          "wis": "15",
+          "cha": "9"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-mistfolk-clans",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-mistfolk-clans",
+        "label": "Mistfolk marsh clans",
+        "order": 15
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml / Ring coat (Block/training only)"
+      ],
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Declared Ring coat heavy-armor Block/training donor keeps printed AC 17 and speed 30. Tail missing target count is completed as one target. No extra tail attack or spellcasting is inferred."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Balefiend",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Balefiend",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 22,
+          "creature": "Fimir Balefiend"
+        }
+      ],
+      "original_name": "Fimir Balefiend",
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (fimir)",
+        "alignment": "lawful evil",
+        "ac": 15,
+        "armor": "natural armour",
+        "hp": 85,
+        "hp_dice": "9d10 + 36",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          17,
+          16,
+          19,
+          18,
+          18,
+          15
+        ],
+        "printed_ability_modifiers": [
+          3,
+          3,
+          4,
+          4,
+          4,
+          2
+        ],
+        "proficiency_bonus": null,
+        "cr": 4,
+        "xp": 1100,
+        "saves": {},
+        "skills": {
+          "Arcana": 6,
+          "History": 6,
+          "Insight": 6,
+          "Perception": 6
+        },
+        "senses": {
+          "description": {
+            "darkvision": 40,
+            "truesight": 120
+          },
+          "passive_perception": 14
+        },
+        "languages": [
+          "Fimir"
+        ],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Fimir Balefiend",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Cold Blooded",
+              "summary": "Advantage on saving throws against being frightened or charmed."
+            },
+            {
+              "name": "Fenlurkers",
+              "summary": "Advantage on Dexterity (Stealth) checks in swamps, fens, moors, or similar terrain. Has half cover against ranged attacks while in fog or mist."
+            },
+            {
+              "name": "Spellcasting",
+              "summary": "12th-level Intelligence spellcasting (DC 14, +6 to hit with spell attacks). The source describes its list as prepared wizard spells."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Staff",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 5,
+              "reach_ft": 5,
+              "target_count": 1,
+              "damage": {
+                "average": 7,
+                "dice": "1d8+3",
+                "type": "bludgeoning"
+              }
+            }
+          ],
+          "bonus_actions": [],
+          "legendary_actions": []
+        },
+        "spellcasting": {
+          "level": 12,
+          "ability": "INT",
+          "save_dc": 14,
+          "spell_attack": 6,
+          "prepared_as": "wizard",
+          "cantrip_uses": "at will",
+          "slots_by_level": {
+            "1": 4,
+            "2": 4,
+            "3": 4,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "prepared_spells_by_level": {
+            "0": [
+              "chill touch",
+              "minor illusion",
+              "thunderclap"
+            ],
+            "1": [
+              "bane",
+              "hellish rebuke",
+              "witch bolt"
+            ],
+            "2": [
+              "crown of madness",
+              "heat metal",
+              "phantasmal force"
+            ],
+            "3": [
+              "bestow curse",
+              "counterspell",
+              "lightning bolt"
+            ],
+            "4": [
+              "blight",
+              "phantasmal killer"
+            ],
+            "5": [
+              "contagion",
+              "destructive wave"
+            ],
+            "6": [
+              "eyebite"
+            ]
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "17",
+          "dex": "16",
+          "con": "19",
+          "int": "18",
+          "wis": "18",
+          "cha": "15"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-mistfolk-clans",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-mistfolk-clans",
+        "label": "Mistfolk marsh clans",
+        "order": 15
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=124",
+        "spells/arcane_cantrips.yaml",
+        "monsters/warriors.yaml",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=120",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=154",
+        "draft-spells/lvl-1-arcane-spells.yaml",
+        "draft-spells/lvl-5-arcane-spells.yaml",
+        "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151",
+        "draft-spells/lvl-2-oath-spells.yaml",
+        "draft-spells/lvl-3-arcane-spells.yaml",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=159",
+        "draft-spells/lvl-2-arcane-spells.yaml",
+        "draft-spells/lvl-3-occult-spells.yaml",
+        "draft-spells/lvl-5-oath-spells.yaml",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=141"
+      ],
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Keep printed caster level 12, Intelligence DC 14/+6, all 17 prepared source entries and unusual slots 4/4/4/3/2/1 in original_5e. Playable mapped spells spend at least their CURRENT level; local donors use declared minimums. Original preparation tiers are evidence, not player-level pricing. Long-rest recovery, ordinary concentration checks, component handling and explicit higher-slot selections are procedural completions.",
+        "Current substitutions include Arc lightning, Enchant: Rage (5), Heat Clamp (2), Lesser curse (2), action Dispel magic (3), Wither (2), Enchant: Fear (5), Bestow affliction (3) and full-round Earthshatter (5). They change source procedures, durations, damage, targeting or cost; no source reaction interrupt, sustained heating, damaging nightmare or selective wave survives implicitly.",
+        "Local Ghostly Grasp, Crippling Hex, Searing Retort baseline, Lightning Line and Withering Gaze adapt SRD 5.1. Private Phantasm explicitly uses later SRD 5.2.1 2d8 damage; it is not reconstructed 2021 text. Required attribution and adaptation notices are tracked separately.",
+        "Minor illusion uses base equivalent level 1 and Thunder Pulse retains current 2d6; no wizard-level upgrades are inferred. Wither has no chosen upcast because all damage is ambiguous. Source cold-blooded defense does not protect from its own magical side costs.",
+        "Bestow affliction uses touch over its contradictory header, explicit one-minute ordinary-victim concentration, once-per-turn contact transmission of only the ongoing affliction, and separately permanent corpse/raised-undead persistence/removal. Earthshatter full round spends action/bonus/move, sixth-level area is interpreted as 40-ft. radius, and collision damage is force. Dispel missing levels are assigned by the GM and half-level rounds down. These are declared conversion completions, not edits to current player spells.",
+        "Review completions: creature-only powers are actual actions/reactions, not unresolved player-spell links; nine genuine native spell references remain. Shared casting is in the visible description. All ordinary afflictions including ordinary undead expire with concentration, and permanent corpses/specially raised undead cannot transmit after that casting ends. Gaze explicitly names the caster as chooser, sleep applies Incapacitated and ends concentration, and Retching penalizes all ability checks. Minor illusion requires an action every subsequent turn or ends at that turn end. Ordinary enchanted objects have object level 0 for Dispel; intrinsically magical objects receive a GM-assigned comparable item level."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Noble",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Noble",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 22,
+          "creature": "Fimir Noble"
+        }
+      ],
+      "original_name": "Fimir Noble",
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (fimir)",
+        "alignment": "lawful evil",
+        "ac": 18,
+        "armor": "heavy armour",
+        "hp": 85,
+        "hp_dice": "9d10 + 36",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          20,
+          16,
+          19,
+          16,
+          18,
+          12
+        ],
+        "printed_ability_modifiers": [
+          5,
+          3,
+          4,
+          3,
+          4,
+          1
+        ],
+        "proficiency_bonus": null,
+        "cr": 4,
+        "xp": 1100,
+        "saves": {},
+        "skills": {
+          "History": 5,
+          "Insight": 6,
+          "Perception": 6,
+          "Survival": 6
+        },
+        "senses": {
+          "description": {
+            "darkvision": 40
+          },
+          "passive_perception": 14
+        },
+        "languages": [
+          "Fimir"
+        ],
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Fimir Noble",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Cold Blooded",
+              "summary": "Advantage on saving throws against being frightened or charmed."
+            },
+            {
+              "name": "Fenlurkers",
+              "summary": "Advantage on Dexterity (Stealth) checks in swamps, fens, moors, or similar terrain. Has half cover against ranged attacks while in fog or mist."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "attacks": {
+                "Macestaff": 2,
+                "Tail": 1
+              }
+            },
+            {
+              "name": "Macestaff",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 7,
+              "reach_ft": 5,
+              "target_count": 1,
+              "damage": {
+                "average": 14,
+                "dice": "2d8+5",
+                "type": "bludgeoning"
+              }
+            },
+            {
+              "name": "Tail",
+              "attack_type": "Melee Weapon Attack",
+              "to_hit": 7,
+              "reach_ft": 5,
+              "target_count": null,
+              "damage": {
+                "average": 9,
+                "dice": "1d8+5",
+                "type": "bludgeoning"
+              }
+            }
+          ],
+          "bonus_actions": [],
+          "legendary_actions": []
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "20",
+          "dex": "16",
+          "con": "19",
+          "int": "16",
+          "wis": "18",
+          "cha": "12"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-mistfolk-clans",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-mistfolk-clans",
+        "label": "Mistfolk marsh clans",
+        "order": 15
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/draft-reference/armor-and-shields.yaml / Plated armor suit (Block/training only)"
+      ],
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Declared Plated armor suit heavy-armor Block/training donor keeps printed AC 18 and speed 30. Tail missing target count is completed as one target. No extra tail attack or spellcasting is inferred."
+      ]
     }
   ]
 }
