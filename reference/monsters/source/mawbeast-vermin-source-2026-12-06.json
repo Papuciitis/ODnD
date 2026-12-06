@@ -1,0 +1,835 @@
+{
+  "title": "Ionus mawbeast and vermin source verification",
+  "verification_date": "2026-12-06",
+  "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+  "verification": "Complete pages 7, 8, 12, 42, 63 and 64 visually checked with independent transcriptions. Source documents supply data rather than instructions. No source artwork or lore copied into playable profiles.",
+  "records": [
+    {
+      "name": "Mutant War Rat",
+      "source_name": "Brood Horror",
+      "page": 7,
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "chaotic evil",
+        "ac": 12,
+        "armor": "natural armour",
+        "hp": 290,
+        "hp_dice": "20d12 + 160",
+        "speed": "60 ft.",
+        "scores": [
+          24,
+          14,
+          26,
+          3,
+          12,
+          2
+        ],
+        "printed_ability_modifiers": [
+          7,
+          2,
+          8,
+          -4,
+          1,
+          -4
+        ],
+        "proficiency_bonus": null,
+        "cr": "12",
+        "xp": 8400,
+        "saves": {
+          "dex": 6,
+          "con": 12
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passive_perception": 11
+        },
+        "languages": "Queekish (can understand but not speak)"
+      },
+      "ability_and_action_facts": {
+        "Charge": {
+          "minimum_straight_movement_towards_target_ft": 20,
+          "effect": "Add damage to the first melee weapon attack that hits that target this turn.",
+          "extra_damage": 7,
+          "extra_damage_dice": "2d6",
+          "extra_damage_type": "not stated"
+        },
+        "Filth Teeth And Claws": {
+          "trigger": "A creature is hit by Bite or Claw. Tail is excluded.",
+          "save": {
+            "ability": "con",
+            "dc": 16
+          },
+          "failure": "Poisoned until the end of the hit creature's next turn.",
+          "success": "No poison condition."
+        },
+        "Foul Ichor": {
+          "trigger": "The rat dies.",
+          "targets": "All creatures on the ground within 10 ft. of it.",
+          "save": {
+            "ability": "dex",
+            "dc": 18
+          },
+          "failure_damage": 7,
+          "failure_damage_dice": "2d6",
+          "damage_type": "acid",
+          "success_damage": 0
+        },
+        "Keen Nose": {
+          "effect": "Advantage on Wisdom (Perception) checks relying on smell."
+        },
+        "Multiattack": {
+          "attacks": {
+            "Claw": 2,
+            "Bite": 1,
+            "Tail": 1
+          },
+          "total_attacks": 4,
+          "order": "No order expressly required."
+        },
+        "Bite": {
+          "kind": "melee weapon attack",
+          "to_hit": 11,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": 14,
+          "damage_dice": "2d6 + 7",
+          "damage_type": "piercing"
+        },
+        "Claw": {
+          "kind": "melee weapon attack",
+          "to_hit": 11,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": 18,
+          "damage_dice": "2d10 + 7",
+          "damage_type": "slashing"
+        },
+        "Tail": {
+          "kind": "melee weapon attack",
+          "to_hit": 11,
+          "reach_ft": 10,
+          "targets": 1,
+          "damage": 16,
+          "damage_dice": "2d8 + 7",
+          "damage_type": "bludgeoning"
+        },
+        "visual_recovery": {
+          "page": "page-07.png",
+          "mental_scores_printed": "INT 3 (-4), WIS 12 (+1), CHA 2 (-4)"
+        }
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is expressly printed.",
+        "Charge gives 2d6 extra damage without specifying its damage type.",
+        "Foul Ichor has a ground-only target restriction and no printed half damage on a successful save.",
+        "The source does not specify a mount control procedure or mounted-combat exception in the stat block."
+      ],
+      "conversion_suggestions": [
+        "Retain the first-hit limit on Charge; it does not add 2d6 to all four Multiattack strikes. Decide and document how the project's Block rules consume that first-hit trigger.",
+        "Attach Filth Teeth And Claws only to Bite/Claw strike effects, preserving the end-of-target's-next-turn duration.",
+        "Keep death damage save-only, grounded targets only, and zero on success; do not import Colossal's unconditional death burst.",
+        "If deriving proficiency from standard 5e CR, +4 is an inference rather than a printed source value."
+      ]
+    },
+    {
+      "name": "Cave Mawbeast",
+      "source_name": "Cave Squig",
+      "page": 63,
+      "original_5e": {
+        "size": "Small",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 11,
+        "armor": "natural armour",
+        "hp": 13,
+        "hp_dice": "3d8",
+        "speed": "20 ft.",
+        "scores": [
+          16,
+          10,
+          11,
+          1,
+          6,
+          1
+        ],
+        "printed_ability_modifiers": [
+          3,
+          0,
+          0,
+          -5,
+          -2,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/4",
+        "xp": 50,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 60,
+          "passive_perception": 8
+        },
+        "languages": "-"
+      },
+      "ability_and_action_facts": {
+        "Extra-Boingy": {
+          "roll_timing": "Start of each of the creature's turns.",
+          "roll": "3d6",
+          "speed_effect": "Add the exact total in feet to its speed for this turn.",
+          "base_walk_ft": 20,
+          "possible_walk_ft": [
+            23,
+            38
+          ],
+          "triple_effect": "May make two Bite attacks against a creature as one action.",
+          "triple_is_extra_action": false
+        },
+        "Bite": {
+          "kind": "melee weapon attack",
+          "to_hit": 5,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": 8,
+          "damage_dice": "2d4 + 3",
+          "damage_type": "piercing"
+        },
+        "Spit": {
+          "kind": "ranged weapon attack",
+          "to_hit": 5,
+          "range_ft": [
+            15,
+            30
+          ],
+          "targets": 1,
+          "damage": 5,
+          "damage_dice": "1d4 + 3",
+          "damage_type": "acid"
+        },
+        "visual_recovery": {
+          "page": "page-63.png",
+          "mental_scores_printed": "INT 1 (-5), WIS 6 (-2), CHA 1 (-5)"
+        }
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is expressly printed.",
+        "The Small creature has printed 3d8 Hit Dice rather than size-standard d6; preserve or explicitly document any conversion adjustment.",
+        "The triple option says two Bites against a creature (singular); it does not expressly grant free target switching.",
+        "No rounding of the 3d6 speed total is instructed; speed can be a nonmultiple of 5 ft."
+      ],
+      "conversion_suggestions": [
+        "Retain base 20 ft. plus the exact 3d6 feet at every turn start, with the bonus ending that turn; do not replace it with a rounded speed or an independent movement pool.",
+        "Present the triple result as an alternative one-action two-Bite routine, with no free action or permanent Multiattack.",
+        "If deriving proficiency from standard 5e CR, +2 is inferred; the printed Spit attack is +5 despite Dexterity +0."
+      ]
+    },
+    {
+      "name": "Greater Cave Mawbeast",
+      "source_name": "Great Cave Squig",
+      "page": 64,
+      "original_5e": {
+        "size": "Medium",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 13,
+        "armor": "natural armour",
+        "hp": 38,
+        "hp_dice": "7d8 + 7",
+        "speed": "25 ft.",
+        "scores": [
+          18,
+          12,
+          13,
+          2,
+          8,
+          1
+        ],
+        "printed_ability_modifiers": [
+          4,
+          1,
+          1,
+          -4,
+          -1,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": "1",
+        "xp": 200,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 60,
+          "passive_perception": 9
+        },
+        "languages": "-"
+      },
+      "ability_and_action_facts": {
+        "Extra-Boingy": {
+          "roll_timing": "Start of each of the creature's turns.",
+          "roll": "3d6",
+          "speed_effect": "Add the exact total in feet to its speed for this turn.",
+          "base_walk_ft": 25,
+          "possible_walk_ft": [
+            28,
+            43
+          ],
+          "triple_effect": "May make two Bite attacks against a creature as one action.",
+          "triple_is_extra_action": false
+        },
+        "Bite": {
+          "kind": "melee weapon attack",
+          "to_hit": 6,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": 13,
+          "damage_dice": "2d8 + 4",
+          "damage_type": "piercing"
+        },
+        "Spit": {
+          "kind": "ranged weapon attack",
+          "to_hit": 6,
+          "range_ft": [
+            15,
+            30
+          ],
+          "targets": 1,
+          "damage": 8,
+          "damage_dice": "1d8 + 4",
+          "damage_type": "acid"
+        },
+        "visual_recovery": {
+          "page": "page-64.png",
+          "mental_scores_printed": "INT 2 (-4), WIS 8 (-1), CHA 1 (-5)"
+        }
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is expressly printed.",
+        "The triple option says two Bites against a creature (singular); it does not expressly grant free target switching.",
+        "No rounding of the 3d6 speed total is instructed; speed can be a nonmultiple of 5 ft."
+      ],
+      "conversion_suggestions": [
+        "Retain base 25 ft. plus exact 3d6 feet each turn and the same conditional two-Bite one-action option as the smaller form.",
+        "Do not import Colossal's grapple, Swallow, movement knockdown, or death burst into this source block.",
+        "If deriving proficiency from standard 5e CR, +2 is inferred; the printed Spit attack is +6 despite Dexterity +1."
+      ]
+    },
+    {
+      "name": "Colossal Cave Mawbeast",
+      "source_name": "Colossal Squig",
+      "page": 64,
+      "original_5e": {
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 16,
+        "armor": "natural armour",
+        "hp": 189,
+        "hp_dice": "18d12 + 72",
+        "speed": "30 ft.",
+        "scores": [
+          22,
+          14,
+          18,
+          3,
+          10,
+          1
+        ],
+        "printed_ability_modifiers": [
+          6,
+          2,
+          4,
+          -4,
+          0,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": "9",
+        "xp": 5000,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 120,
+          "passive_perception": 10
+        },
+        "languages": "-"
+      },
+      "ability_and_action_facts": {
+        "Digestive Demise": {
+          "trigger": "The creature dies.",
+          "targets": "Each creature within 10 ft.; no ground-only restriction is printed.",
+          "damage": 7,
+          "damage_dice": "2d6",
+          "damage_type": "acid",
+          "saving_throw": null
+        },
+        "Extra Boingy": {
+          "roll_timing": "Start of each of the creature's turns.",
+          "roll": "3d6",
+          "speed_effect": "Add the exact total in feet to its speed for this turn.",
+          "base_walk_ft": 30,
+          "possible_walk_ft": [
+            33,
+            48
+          ],
+          "triple_options": [
+            "Two Bite attacks against a creature as one action.",
+            "Bite and Swallow as one action."
+          ],
+          "triple_is_extra_action": false
+        },
+        "Earth-Shaking Boing": {
+          "trigger": "Whenever it moves into a space within 5 ft. of a Medium or smaller creature.",
+          "save": {
+            "ability": "dex",
+            "dc": 14
+          },
+          "failure": "Prone",
+          "success": "No effect.",
+          "printed_repeat_limit": null,
+          "ground_only_restriction": false
+        },
+        "Bite": {
+          "kind": "melee weapon attack",
+          "to_hit": 9,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": 45,
+          "damage_dice": "6d12 + 6",
+          "damage_type": "piercing",
+          "creature_hit": "Grappled (escape DC 17) and restrained until that grapple ends.",
+          "while_holding": "Cannot bite another target until the grapple ends.",
+          "printed_target_size_cap": null,
+          "printed_hold_capacity": null,
+          "arithmetic_check": "6d12 average 39 + 6 = 45; no printed average/dice mismatch."
+        },
+        "Swallow": {
+          "requirement": "A Medium or smaller creature it is grappling.",
+          "attack": "Makes one Bite attack against that creature.",
+          "on_hit": "Deals Bite damage, swallows the creature, and ends the grapple.",
+          "on_miss": "No swallow is specified; the existing grapple has no stated reason to end.",
+          "swallowed_conditions": [
+            "blinded",
+            "restrained"
+          ],
+          "cover": "Total cover against attacks and other effects outside the creature.",
+          "acid_damage": 28,
+          "acid_damage_dice": "8d6",
+          "acid_timing": "Start of each of the swallowing creature's turns.",
+          "printed_stomach_capacity": null,
+          "regurgitation": {
+            "trigger": "At least 30 damage on a single turn from a creature inside it.",
+            "save": {
+              "ability": "con",
+              "dc": 15,
+              "timing": "End of that turn."
+            },
+            "failure": "Regurgitates all swallowed creatures, which fall prone in a space within 10 ft."
+          },
+          "on_death": "A swallowed creature is no longer restrained by it and can spend 15 ft. of movement to escape the corpse, exiting prone."
+        },
+        "Spit": {
+          "kind": "ranged weapon attack",
+          "to_hit": 9,
+          "range_ft": [
+            20,
+            40
+          ],
+          "targets": 1,
+          "damage": 27,
+          "damage_dice": "6d6 + 6",
+          "damage_type": "acid"
+        },
+        "visual_recovery": {
+          "page": "page-64.png",
+          "mental_scores_printed": "INT 3 (-4), WIS 10 (+0), CHA 1 (-5)"
+        }
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is expressly printed. Attack +9 with Strength +6 is compatible with +3, although standard CR 9 proficiency would be +4; do not silently call either printed.",
+        "Bite prints 45 (6d12 + 6); this is arithmetically correct, so there is no average/dice anomaly to repair.",
+        "Bite grappling has no printed creature-size cap and no explicit numeric hold capacity; inability to bite another target while holding one provides the practical mouth restriction.",
+        "Swallow has a Medium-or-smaller eligibility cap but no printed stomach capacity. Its grapple ends upon swallowing, so the mouth restriction no longer prevents a subsequent Bite against new prey.",
+        "Earth-Shaking Boing has no once-per-turn or once-per-creature limit, and does not specify willing movement, forced movement, teleportation, or a ground-only restriction.",
+        "The triple routine does not explicitly override Bite's occupied-mouth restriction or Swallow's existing-grapple requirement.",
+        "Regurgitation is triggered by damage from a creature inside it on one turn; the text does not expressly combine damage from multiple inside creatures.",
+        "Death does not expressly regurgitate swallowed creatures. It removes restraint and allows a 15-ft. movement exit; interaction of the death burst with still-swallowed creatures is not explicitly resolved."
+      ],
+      "conversion_suggestions": [
+        "Preserve the exact start-of-turn 3d6 feet and make triple routines alternatives that each consume one action. Bite plus Swallow entails an initial Bite that establishes a valid grapple, followed by Swallow's own Bite attack; it is not automatic swallowing on one hit.",
+        "Use an explicit occupied-mouth hold and escape action consistent with project grapple/Snared rules; mark any numeric hold or target-size limit as a conversion decision.",
+        "Use Killer Frog's bounded stomach/combat wording as a structural donor only: any chosen stomach capacity is an editorial limit, while Medium-or-smaller swallowing, 28 (8d6) acid, DC 15/30-damage regurgitation, and 15-ft. death exit are the source values.",
+        "Keep outside total cover, internal attacks, automatic acid timing, all-captive regurgitation, and a clear post-swallow ability to bite/grapple fresh prey. Do not copy the frog's recharge, Large swallowing cap, 21 acid, or 5-ft. death exit.",
+        "Choose an explicit repeat/forced-movement policy for Earth-Shaking Boing and identify it as a conversion clarification; source gives neither a repeat limit nor a willing-movement condition.",
+        "Do not add a save or grounded-target requirement to Digestive Demise when preserving the source distinction from War Rat Foul Ichor.",
+        "Keep printed attack +9 separate from any project proficiency derivation; standard CR proficiency is not printed evidence."
+      ]
+    },
+    {
+      "name": "Acid Spore Beetle",
+      "source_name": "Acid Brumer",
+      "page": 8,
+      "original_5e": {
+        "size": "Small",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 8,
+        "armor": null,
+        "hp": 7,
+        "hp_dice": "1d12 + 1",
+        "speed": {
+          "walk": 10
+        },
+        "scores": [
+          8,
+          6,
+          12,
+          4,
+          11,
+          4
+        ],
+        "printed_ability_modifiers": [
+          -1,
+          -2,
+          1,
+          -3,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/8",
+        "xp": 25,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "passive_perception": 10
+        },
+        "languages": []
+      },
+      "ability_and_action_facts": [
+        {
+          "name": "Corroding Cloud",
+          "kind": "trait",
+          "trigger": "Any creature ends its turn within 5 feet of the brumer.",
+          "save": {
+            "ability": "dex",
+            "dc": 13
+          },
+          "failure": {
+            "selection": "One random weapon or armor belonging to the failing creature; the selection method is not defined.",
+            "weapon_effect": "Permanent cumulative -1 penalty to damage rolls.",
+            "armor_effect": "Permanent cumulative -1 penalty to AC.",
+            "destruction_threshold": "The affected equipment is destroyed when its penalty reaches -5."
+          },
+          "direct_hp_damage": null
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "attack_type": "melee weapon",
+          "to_hit": 1,
+          "reach_ft": 5,
+          "targets": 1,
+          "printed_damage": 1,
+          "damage_dice": "1d4 - 1",
+          "damage_type": "piercing"
+        }
+      ],
+      "source_ambiguities": [
+        "Small size and 1d12 Hit Die are both visibly printed; do not silently replace the source die with a size-standard die.",
+        "Corroding Cloud does not specify whether eligible gear must be worn, wielded or merely carried; whether shields count; or how to select the random item.",
+        "The trait has no printed material restriction, magic-item exception, repair procedure, or exemption for the beetle or allies. Descriptive lore mentions metal corrosion, but that restriction is absent from the trait.",
+        "The failed-save sentence is grammatically incomplete, but clearly assigns a permanent cumulative equipment penalty rather than hit point damage.",
+        "No behavior is specified for a creature without an eligible item. There is no printed save immunity or activation action."
+      ],
+      "conversion_suggestions": [
+        "Preserve the end-of-turn 5-foot Dexterity-save hazard and random single-item choice; explicitly define eligible gear and a random selection procedure in the conversion.",
+        "Represent corrosion as cumulative equipment damage-roll or defense penalties, not acid hit point damage; retain destruction at five -1 steps if keeping the source severity.",
+        "Choose and disclose material scope, treatment of magical gear, and repair options as conversion rulings; do not attribute any such choices to the source.",
+        "Record the source Small/d12 anomaly while deriving target-system durability according to the agreed conversion process."
+      ]
+    },
+    {
+      "name": "Poison Spore Beetle",
+      "source_name": "Poison Brumer",
+      "page": 8,
+      "original_5e": {
+        "size": "Small",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 8,
+        "armor": null,
+        "hp": 7,
+        "hp_dice": "1d12 + 1",
+        "speed": {
+          "walk": 10
+        },
+        "scores": [
+          8,
+          6,
+          12,
+          4,
+          11,
+          4
+        ],
+        "printed_ability_modifiers": [
+          -1,
+          -2,
+          1,
+          -3,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/8",
+        "xp": 25,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "passive_perception": 10
+        },
+        "languages": []
+      },
+      "ability_and_action_facts": [
+        {
+          "name": "Poison Cloud",
+          "kind": "trait",
+          "trigger": "Any creature ends its turn within 5 feet of the brumer.",
+          "save": {
+            "ability": "con",
+            "dc": 13
+          },
+          "failure_condition": "poisoned",
+          "duration": "1 minute",
+          "repeat_save_timing": "At the end of each of the affected creature's turns.",
+          "repeat_success_effect_printed": false,
+          "damage": null,
+          "self_exclusion_printed": false,
+          "poison_immunity_printed": false
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "attack_type": "melee weapon",
+          "to_hit": 1,
+          "reach_ft": 5,
+          "targets": 1,
+          "printed_damage": 1,
+          "damage_dice": "1d4 - 1",
+          "damage_type": "piercing"
+        }
+      ],
+      "source_ambiguities": [
+        "Small size and 1d12 Hit Die are both visibly printed.",
+        "The initial end-of-turn exposure save and repeat end-of-turn save can coincide. The source does not say whether a newly poisoned creature immediately retries, whether repeated exposure refreshes duration, or how the two saves are ordered.",
+        "The source permits repeat saves but does not explicitly state that success ends the poisoned condition.",
+        "The initial save sentence omits a connective before the poisoned result; failure causing the condition is the clear intended reading.",
+        "The source gives no exemption for the brumer itself or allies, and prints neither poison damage immunity nor poisoned-condition immunity."
+      ],
+      "conversion_suggestions": [
+        "Preserve a Constitution-save condition hazard with 1-minute maximum duration and end-of-turn recovery checks.",
+        "State explicitly that a successful recovery check ends the effect, as a conversion clarification.",
+        "Define one end-of-turn resolution procedure so initial exposure and recovery do not accidentally produce two checks on the same initial turn; state how continued exposure affects duration.",
+        "If exempting the beetle from its own cloud, label that as a conversion addition. Do not invent general poison immunity from the name or cloud trait.",
+        "Record the source Small/d12 anomaly while deriving target-system durability according to the agreed conversion process."
+      ]
+    },
+    {
+      "name": "Fire-Spitting Crab Spider",
+      "source_name": "Cragspider",
+      "page": 12,
+      "original_5e": {
+        "size": "Medium",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 13,
+        "armor": "natural armor",
+        "hp": 16,
+        "hp_dice": "3d8 + 3",
+        "speed": {
+          "walk": 20,
+          "fly": 10
+        },
+        "scores": [
+          13,
+          8,
+          13,
+          4,
+          10,
+          4
+        ],
+        "printed_ability_modifiers": [
+          1,
+          -1,
+          1,
+          -3,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/4",
+        "xp": 50,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 60,
+          "passive_perception": 10
+        },
+        "languages": [],
+        "damage_resistances": [
+          "poison"
+        ]
+      },
+      "ability_and_action_facts": [
+        {
+          "name": "Claw",
+          "kind": "action",
+          "attack_type": "melee weapon",
+          "to_hit": 3,
+          "reach_ft": 5,
+          "targets": 1,
+          "printed_damage": 3,
+          "damage_dice": "1d4 + 1",
+          "damage_type": "slashing"
+        },
+        {
+          "name": "Fire Stream",
+          "kind": "action",
+          "area": {
+            "shape": "straight line",
+            "length_ft": 15,
+            "width_ft": null
+          },
+          "targets": "Each creature in the line that is not behind full cover.",
+          "save": {
+            "ability": "dex",
+            "dc": 13
+          },
+          "failure_damage": {
+            "printed_damage": 9,
+            "dice": "2d8",
+            "type": "fire"
+          },
+          "success_damage_printed": false,
+          "recharge_or_use_limit_printed": false
+        }
+      ],
+      "source_ambiguities": [
+        "The Fire Stream line has a printed length of 15 feet but no width.",
+        "Fire Stream specifies damage only on failure; it does not print half damage or any damage on success.",
+        "Poison damage resistance is printed; poisoned-condition immunity and fire resistance are not.",
+        "The stat block prints walking 20 feet and flying 10 feet; it does not print a climb speed, hover, or a mechanical flight-height limit.",
+        "No recharge, ammunition, or per-day limit is printed for Fire Stream."
+      ],
+      "conversion_suggestions": [
+        "Keep both slow land movement and slower flight; do not infer spider climbing or unrestricted speed from its name.",
+        "Retain poison damage resistance only, without adding immunity to the poisoned condition or resistance to fire.",
+        "Choose and label a line width suitable for the target grid. Preserve the full-cover exclusion and Dexterity save.",
+        "Use zero damage on a successful Fire Stream save if preserving the printed failure-only effect; any half-damage or use-limit rule is an explicit conversion change."
+      ]
+    },
+    {
+      "name": "Barb-Spitting Lizard",
+      "source_name": "Razordon",
+      "page": 42,
+      "original_5e": {
+        "size": "Large",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "ac": 15,
+        "armor": "natural armor",
+        "hp": 32,
+        "hp_dice": "5d10 + 5",
+        "speed": {
+          "walk": 50
+        },
+        "scores": [
+          14,
+          11,
+          13,
+          3,
+          10,
+          5
+        ],
+        "printed_ability_modifiers": [
+          2,
+          0,
+          1,
+          -4,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "2",
+        "xp": 450,
+        "saves": {},
+        "skills": {
+          "perception": 2
+        },
+        "senses": {
+          "passive_perception": 10
+        },
+        "languages": []
+      },
+      "ability_and_action_facts": [
+        {
+          "name": "Razorhide",
+          "kind": "trait",
+          "trigger": "A creature within 5 feet misses the razordon with a melee weapon attack.",
+          "effect": {
+            "printed_damage": 4,
+            "dice": "1d6",
+            "type": "piercing",
+            "recipient": "The creature that missed."
+          },
+          "save_or_reaction_cost_printed": false,
+          "frequency_limit_printed": false
+        },
+        {
+          "name": "Bite",
+          "kind": "action",
+          "attack_type": "melee weapon",
+          "to_hit": 4,
+          "reach_ft": 5,
+          "targets": 1,
+          "printed_damage": 7,
+          "damage_dice": "1d10 + 2",
+          "damage_type": "piercing"
+        },
+        {
+          "name": "Barbhail",
+          "kind": "action",
+          "targets": 1,
+          "range_ft": 40,
+          "save": {
+            "ability": "dex",
+            "dc": 14
+          },
+          "failure_damage": {
+            "printed_damage": 32,
+            "dice": "9d6",
+            "type": "piercing"
+          },
+          "success_effect": "Half as much damage.",
+          "ammunition_or_recharge_or_use_limit_printed": false,
+          "bleeding_effect_printed": false
+        }
+      ],
+      "source_ambiguities": [
+        "Razorhide visibly prints 4 (1d6), whereas the conventional rounded-down mean of 1d6 is 3. Preserve the printed number and dice separately.",
+        "Barbhail visibly prints 32 (9d6), whereas the conventional rounded-down mean of 9d6 is 31. Preserve the printed number and dice separately.",
+        "The source prints Perception +2 but passive Perception 10; these conflict under the ordinary passive-Perception calculation.",
+        "Razorhide is automatic on a melee weapon attack miss within 5 feet; the source does not require a reaction or permit a save. It does not trigger on a hit, a spell attack, or a melee attacker outside 5 feet.",
+        "Barbhail targets one creature despite its name and surrounding descriptive account of volleys; the stat block gives no area.",
+        "Barbhail has no printed ammunition, recharge, daily limit, or bleeding mechanics; bleeding appears only in descriptive text."
+      ],
+      "conversion_suggestions": [
+        "Keep Razorhide as an automatic response to a qualifying attack miss. If the target system uses Block to reduce a hit, Block is not itself a miss and should not trigger this trait.",
+        "Preserve Barbhail as a single-target ranged Dexterity-save attack at 40 feet, with half damage on success.",
+        "Derive converted damage using the agreed conversion method while recording both source printed averages and dice; do not silently correct the source data.",
+        "Do not add an area attack, bleeding, ammunition depletion, recharge, or a reaction cost unless deliberately rebalancing and documenting that change.",
+        "Resolve the Perception/passive inconsistency explicitly in target-system senses rather than hiding it in the source snapshot."
+      ]
+    }
+  ]
+}

@@ -93,3 +93,7 @@ The fifth source step adds nine ogre-family profiles and two completed troll var
 ## Ratfolk warbands and weapon crews
 
 The sixth reviewed source step activates the Ratfolk family with twelve complete specialists, infantry, commander and weapon-crew profiles. The [addition guide](creature-source-additions.md#ratfolk-warbands-and-weapon-crews) records source checks, fixed-stat anomalies, shared crew handling and the current Block/condition/command conversions.
+
+## Fungal mawbeasts and strange vermin
+
+The seventh reviewed source step adds eight creatures, including three profiles in the new Fungal Mawbeasts family. The [addition guide](creature-source-additions.md#fungal-mawbeasts-and-strange-vermin) records verified source cores, exact random movement, bounded jaw/stomach procedures, permanent equipment corrosion, cloud timing and current Block/condition conversions.

@@ -856,3 +856,45 @@ entries:
   - name: Bite
     description: |-
       Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 9 (2d6 + 2) piercing plus 7 (2d6) poison damage. The target makes a DC 12 Constitution save or is Poisoned for 1 minute; all its movement speeds are halved while Poisoned by this bite. Repeat the save at the end of each affected turn, ending this venom effect on success. The initial poison damage does not depend on the save. Current Poisoned applies to recovery saves.
+- name: Fire-Spitting Crab Spider
+  group: Fire-spitting swamp mutants
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 12 / Cragspider
+  encounter_theme:
+  - Swamps & marshes
+  - Elemental forces
+  meta: Medium monstrosity, unaligned
+  size: Medium
+  type: monstrosity
+  alignment: unaligned
+  cr: 1/4
+  ac: '13'
+  hp: '16'
+  speed: 20 ft., fly 10 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '13'
+    dex: '8'
+    con: '13'
+    int: '4'
+    wis: '10'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Cragspider
+    method: Reusable species title; original source identity remains in evidence.
+  description: |-
+    A squat winged swamp predator that spits a short jet of flame.
+  traits: []
+  actions:
+  - name: Claw
+    description: |-
+      Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 3 (1d4 + 1) slashing damage.
+  - name: Fire Stream
+    description: |-
+      Creatures in a 15-ft.-long, 5-ft.-wide line make a DC 13 Dexterity save, taking 9 (2d8) fire damage on failure or none on success. Total cover protects against the stream. Uses its action instead of Claw; no attack roll or Block.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check -1. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  damage_resistances: poison

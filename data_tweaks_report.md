@@ -618,3 +618,7 @@ Added eleven Ionus-source profiles: Storm Ogre, Elder Storm Ogre, Ratborn Ogre a
 ## 2026-12-06 Ratfolk warbands and weapon crews
 
 Added twelve visually checked Ionus full statblocks in the ordinary ratfolk.yaml family: Assassin, Night Scout, Infiltrator, Longrifle Sharpshooter, Poison Grenadier, Heavy Infantry, Warlord, Foot Soldier, Enslaved Laborer, Hellfire Crew, Rotary Gun Crew and Poison Mortar Crew. Retained all printed core stats and anomalous bonuses/types; archived source facts and explicit Block/equipment, smoke/net/stand, fear/legendary/command and shared-crew conversions. Attached addition order8, updated inventory/naming status and counts, and preserved previous profiles. No player equipment, spells or class grants are added.
+
+## 2026-12-06 Fungal mawbeasts and strange vermin
+
+Added eight visually checked Ionus full profiles: Mutant War Rat, Acid Spore Beetle, Poison Spore Beetle and Barb-Spitting Lizard in Monstrosities; Fire-Spitting Crab Spider in Spiders; Cave Mawbeast, Greater Cave Mawbeast and Colossal Cave Mawbeast in new fungal-mawbeasts.yaml. Retained printed cores, hit dice, bonuses and source averages, with explicit current Block, poison/corrosion, exact 3d6 movement, triple-action, jaw/stomach/escape, knockdown and death-effect completions. Archived original numeric/action evidence, attached order 9 and updated inventory/naming counts. No player equipment, spell or class grants are added.

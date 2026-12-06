@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 75 profiles are added across six incremental batches, and 252 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 83 profiles are added across seven incremental batches, and 244 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -306,7 +306,9 @@
       "new_family": false,
       "naming_reason": "Huge warped rat bred as a mount, with venomous attacks and caustic ichor.",
       "rename_reason": "Huge warped rat bred as a mount, with venomous attacks and caustic ichor.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 7 / Brood Horror",
+      "addition_batch": "2026-12-06-mawbeasts-vermin"
     },
     {
       "name": "Acid Brumer",
@@ -316,8 +318,7 @@
       "family": "monstrosities",
       "group": "Fungus-bearing beetles",
       "themes": [
-        "Dungeons & lairs",
-        "Waters & shores"
+        "Dungeons & lairs"
       ],
       "notes": "Distinct printed block; corrosive fungal cloud. Beetle/fungus symbiosis, not a plant type.",
       "source_id": "ionus-2021",
@@ -331,7 +332,9 @@
       "new_family": false,
       "naming_reason": "Fungus-bearing beetle that emits spores corrosive to weapons and armor.",
       "rename_reason": "Fungus-bearing beetle that emits spores corrosive to weapons and armor.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 8 / Acid Brumer",
+      "addition_batch": "2026-12-06-mawbeasts-vermin"
     },
     {
       "name": "Poison Brumer",
@@ -341,8 +344,7 @@
       "family": "monstrosities",
       "group": "Fungus-bearing beetles",
       "themes": [
-        "Dungeons & lairs",
-        "Waters & shores"
+        "Dungeons & lairs"
       ],
       "notes": "Distinct printed block; poisonous fungal cloud. Preserve separately from Acid Brumer.",
       "source_id": "ionus-2021",
@@ -356,7 +358,9 @@
       "new_family": false,
       "naming_reason": "Fungus-bearing beetle with a distinct poisonous cloud.",
       "rename_reason": "Fungus-bearing beetle with a distinct poisonous cloud.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 8 / Poison Brumer",
+      "addition_batch": "2026-12-06-mawbeasts-vermin"
     },
     {
       "name": "Cairn Wraith",
@@ -441,9 +445,8 @@
       "family": "spiders",
       "group": "Fire-spitting swamp mutants",
       "themes": [
-        "Waters & shores",
-        "Elemental forces",
-        "Fiends & cults"
+        "Swamps & marshes",
+        "Elemental forces"
       ],
       "notes": "Crab/spider hybrid descended from mutated fire cultists. Proposed spider family follows its body form, retaining printed monstrosity type.",
       "source_id": "ionus-2021",
@@ -457,7 +460,9 @@
       "new_family": false,
       "naming_reason": "Crablike swamp spider that attacks with claws and a stream of fire.",
       "rename_reason": "Crablike swamp spider that attacks with claws and a stream of fire.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 12 / Cragspider",
+      "addition_batch": "2026-12-06-mawbeasts-vermin"
     },
     {
       "name": "Crystal Golem",
@@ -1326,7 +1331,7 @@
       "family": "monstrosities",
       "group": "Reptilian predators",
       "themes": [
-        "Wilderness",
+        "Swamps & marshes",
         "Waters & shores"
       ],
       "notes": "Spined swamp/jungle reptile.",
@@ -1342,7 +1347,9 @@
       "source_type": "Large monstrosity, unaligned",
       "naming_reason": "Spiny reptilian predator that hurls a hail of barbs and injures attackers with its hide.",
       "rename_reason": "Spiny reptilian predator that hurls a hail of barbs and injures attackers with its hide.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 42 / Razordon",
+      "addition_batch": "2026-12-06-mawbeasts-vermin"
     },
     {
       "name": "Ripperdactyl",
@@ -2034,7 +2041,7 @@
       "group": "Fungal mawbeasts",
       "themes": [
         "Dungeons & lairs",
-        "Wilderness"
+        "Mountains & highlands"
       ],
       "notes": "Fungal/flesh hybrid; source type monstrosity. Proposed new Squigs family.",
       "source_id": "ionus-2021",
@@ -2045,11 +2052,13 @@
       "existing_name_matches": [],
       "source_page": "63",
       "family_file": "data/monsters/fungal-mawbeasts.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Small monstrosity, unaligned",
       "naming_reason": "Small subterranean fungus-flesh predator with a prominent maw.",
       "rename_reason": "Small subterranean fungus-flesh predator with a prominent maw.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 63 / Cave Squig",
+      "addition_batch": "2026-12-06-mawbeasts-vermin"
     },
     {
       "name": "Great Cave Squig",
@@ -2059,7 +2068,7 @@
       "group": "Fungal mawbeasts",
       "themes": [
         "Dungeons & lairs",
-        "Wilderness"
+        "Mountains & highlands"
       ],
       "notes": "Fungal/flesh hybrid; source type monstrosity. Proposed new Squigs family.",
       "source_id": "ionus-2021",
@@ -2070,11 +2079,13 @@
       "existing_name_matches": [],
       "source_page": "64",
       "family_file": "data/monsters/fungal-mawbeasts.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Medium monstrosity, unaligned",
       "naming_reason": "Larger and more aggressive cave form with tougher hide and longer fangs.",
       "rename_reason": "Larger and more aggressive cave form with tougher hide and longer fangs.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 64 / Great Cave Squig",
+      "addition_batch": "2026-12-06-mawbeasts-vermin"
     },
     {
       "name": "Colossal Squig",
@@ -2084,7 +2095,7 @@
       "group": "Fungal mawbeasts",
       "themes": [
         "Dungeons & lairs",
-        "Wilderness"
+        "Mountains & highlands"
       ],
       "notes": "Fungal/flesh hybrid; source type monstrosity. Proposed new Squigs family.",
       "source_id": "ionus-2021",
@@ -2095,11 +2106,13 @@
       "existing_name_matches": [],
       "source_page": "64",
       "family_file": "data/monsters/fungal-mawbeasts.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "Huge monstrosity, unaligned",
       "naming_reason": "Largest form, able to swallow prey and topple foes with its leaps.",
       "rename_reason": "Largest form, able to swallow prey and topple foes with its leaps.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 64 / Colossal Squig",
+      "addition_batch": "2026-12-06-mawbeasts-vermin"
     },
     {
       "name": "Stone Horse Knight",
@@ -9580,7 +9593,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 472,
+  "current_creature_count": 480,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9619,9 +9632,15 @@
       "label": "Ratfolk warbands and weapon crews",
       "order": 8,
       "count": 12
+    },
+    {
+      "id": "2026-12-06-mawbeasts-vermin",
+      "label": "Fungal mawbeasts and strange vermin",
+      "order": 9,
+      "count": 8
     }
   ],
-  "added_count": 75,
-  "queued_candidate_count": 252,
+  "added_count": 83,
+  "queued_candidate_count": 244,
   "pre_batch_creature_count": 397
 }

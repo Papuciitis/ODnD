@@ -1,8 +1,8 @@
 # Creature source additions
 
-Six incremental source batches add **75 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, and twelve ratfolk. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Seven incremental source batches add **83 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, and eight mawbeasts/vermin. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **472 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 252 ideas and their readiness.
+The current manual has **480 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 244 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 213 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 205 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -219,3 +219,34 @@ Each two-person crew is one Small entity with its printed 5×10-foot footprint a
 The queue now contains 252 ideas: 213 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas.
 
 Verification for the sixth batch passed 78 targeted Python tests and 81 JavaScript catalog/editor/view checks. The build contains 472 creatures. Exact comparisons preserve all 460 previous native profiles, compiled profiles/IDs/links, build source records and provenance entries. Independent review found no Critical or Important issues; its stale inventory-summary count finding was corrected. Printed CRs remain source encounter estimates.
+
+## Fungal mawbeasts and strange vermin
+
+The seventh source step adds eight full statblocks under batch order 9: four in [Monstrosities](../data/monsters/monstrosities.yaml), one in [Spiders](../data/monsters/spiders.yaml), and three in the new ordinary [Fungal Mawbeasts](../data/monsters/fungal-mawbeasts.yaml) family. The [source snapshot](../reference/monsters/source/mawbeast-vermin-source-2026-12-06.json) retains visually verified cores, modifiers, functional source facts and omissions. The [batch manifest](../reference/monsters/source/mawbeast-vermin-batch-2026-12-06.json) records the current conversions.
+
+| Creature | Original source identity | CR | Source page |
+| --- | --- | ---: | ---: |
+| Mutant War Rat | Brood Horror | 12 | 7 |
+| Cave Mawbeast | Cave Squig | 1/4 | 63 |
+| Greater Cave Mawbeast | Great Cave Squig | 1 | 64 |
+| Colossal Cave Mawbeast | Colossal Squig | 9 | 64 |
+| Acid Spore Beetle | Acid Brumer | 1/8 | 8 |
+| Poison Spore Beetle | Poison Brumer | 1/8 | 8 |
+| Fire-Spitting Crab Spider | Cragspider | 1/4 | 12 |
+| Barb-Spitting Lizard | Razordon | 2 | 42 |
+
+Source: the supplied Ionus compendium PDF, pages 7, 8, 12, 42, 63 and 64, rendered and visually checked through independent transcriptions. All printed six-score arrays, AC, fixed HP/dice, movement, saves, skills, attack bonuses and CR remain. Mutant War Rat has INT 3/WIS 12/CHA 2. Small spore beetles retain HP 7 (1d12 + 1), and Small Cave Mawbeast retains HP 13 (3d8). Colossal Cave Mawbeast keeps attacks +9 despite CR 9 deriving current PB +4. Its 45 (6d12 + 6) Bite is correct arithmetic. Barb-Spitting Lizard keeps printed 4 (1d6), 32 (9d6), Perception +2 and passive Perception 10. Natural defenses grant no equipment Block/training; negative checks remain negative even with a zero rested pool.
+
+All three mawbeasts gain the exact 3d6 feet rolled at their turn’s start, without rounding to grid increments. Every triple unlocks a replacement one-action routine, not another action or free attack. The Colossal’s Bite plus Swallow is two attack rolls because Swallow already includes a Bite. A blocked strike does not create a new hold or swallow, and does not end an existing hold.
+
+Colossal Jaw Hold retains the source’s creature-size scope, with one held creature; Medium-or-smaller prey can be carried, while larger prey anchor movement. Its one-creature stomach, internal AC using the body, legal placement, teleport escape and Regurgitate action use the completed Killer Frog donor. Source grapple escape DC 17, 28 (8d6) start-turn acid, 30-damage threshold, DC 15 regurgitation save and 15-foot corpse exit remain. No suffocation timer or extra internal escape check is inferred. Knockdown is bounded to once per target per turn on voluntary movement, excluding forced movement, teleportation and inside/carried captives. The automatic death burst includes its swallowed captive and resolves before corpse escape.
+
+Acid Spore Beetle’s cloud deals no HP damage. It preserves random permanent equipment corrosion, -1 weapon damage or armor AC per failed DC 13 Dexterity save, and destruction at -5. Exposed carried weapons and worn/wielded armor or shields form the random pool; packed items, bodies and ammunition are excluded. No metal-only or nonmagical-only restriction is invented. Marks change no attack bonus, Block DC or armor Block before destruction, and resting/cleaning does not cure permanent damage. Owner exclusion, shield eligibility, primary damage component and an empty-item-pool outcome are explicit completions.
+
+Poison Spore Beetle uses one end-turn roll per cloud to resolve exposure/recovery, avoiding an immediate duplicate retry. Success ends that beetle’s poison; a failed new exposure refreshes one minute, but an outside failed retry does not. Current Poisoned disadvantage applies to recovery saves. Both beetles’ own clouds exclude the host as a declared symbiosis completion, without granting general poison/corrosion immunity. No reproduction death burst or suffocation is added from lore.
+
+Mutant War Rat’s poison belongs only to Bite/Claw. Its death burst affects grounded targets with zero damage on a successful save. Fire-Spitting Crab Spider retains walk 20/fly 10 and poison damage resistance only; its 15-foot stream uses a disclosed 5-foot line width and zero successful-save damage. Barb-Spitting Lizard’s defensive damage triggers on each qualifying melee weapon miss, while a blocked hit remains a hit. Barb Hail targets one creature, with no imported area, Bleeding, ammo limit or recharge. All saving-throw-only and automatic damage is outside Block.
+
+The queue now contains 244 ideas: 205 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas. Colossal Siege Spider remains queued until its summon dependencies receive a complete conversion.
+
+Verification for the seventh batch passed 50 targeted Python tests and 81 JavaScript catalog/editor/view checks. The build contains 480 creatures. Exact comparisons preserve all 472 prior native profiles, compiled profiles/IDs/links, build source records and provenance entries. Independent review visually checked all six source pages and found no Critical, Important or Minor issues. Printed CRs remain source encounter estimates.

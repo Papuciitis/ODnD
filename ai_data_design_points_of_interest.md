@@ -323,3 +323,7 @@ The current Cleanse spell names a Constitution save in its header, while its eff
 ## 2026-12-06 Ratfolk source completions
 
 The Ionus Warlord prints CR13 but no PB line and incompatible +4-style saves, skill totals and passive Perception; retain them and derive PB+5 only for completed current Block rules. Mortar dagger+5/1d4+3 and Rotary23(5d8) remain. Source omissions include net bonus/capacity/escape/destruction, smoke endpoint, stand cover/relocation, crew action/damage sharing and legendary Command costs. The ratfolk batch guide/provenance distinguishes every bounded completion from printed facts; no indirect-fire bonus, class timing rewrite or unprinted player grant is inferred.
+
+## 2026-12-06 Mawbeast and vermin source completions
+
+The source omits corrosion item scope/selection details, Poison Cloud recovery success and duplicate end-turn handling, and Colossal Mawbeast capacity/transport/repeat-knockdown limits. Explicit completions preserve permanent random corrosion and the printed movement, attack and swallow numbers; they do not imply unprinted material/magic immunities or player repair rules. Owner-excluded beetle clouds, one stomach, regurgitation when no save can be made, death acid reaching a captive, and voluntary once-per-target-per-turn knockdown are declared choices. Retain Small creatures’ printed d12/d8 HP dice, negative Block checks, Colossal +9 attacks despite standard PB +4, and the lizard’s printed averages/passive Perception.

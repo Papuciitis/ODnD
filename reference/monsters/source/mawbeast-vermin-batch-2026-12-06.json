@@ -1,0 +1,147 @@
+{
+  "batch": {
+    "id": "2026-12-06-mawbeasts-vermin",
+    "label": "Fungal mawbeasts and strange vermin",
+    "order": 9
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Mutant War Rat",
+      "source_name": "Brood Horror",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        7
+      ],
+      "family": "monstrosities",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 7 / Brood Horror",
+      "cr": "12",
+      "conversion_notes": [
+        "All printed fixed AC, HP/dice, six scores, movement, attack bonuses, skills/saves and challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Unarmored/natural defenses grant no equipment Block or training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders require an unblocked strike; automatic or saving-throw-only effects have no Block. Current conditions and explicit timing/capacity completions replace incompatible or absent procedures.",
+        "Source Charge adds once to the first qualifying hit and is spent if that hit is Blocked. Its omitted extra-damage type uses the delivering weapon’s primary physical type. Bite/Claw poison requires an unblocked strike and does not apply to Tail.",
+        "Death ichor retains the grounded-target requirement, DC18, full failure damage and zero successful-save damage. Exclude the dead owner and respect total cover; no lingering hazard, disease, mount commands or additional lore mechanics are invented. The printed language is understood but cannot be spoken."
+      ]
+    },
+    {
+      "name": "Cave Mawbeast",
+      "source_name": "Cave Squig",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        63
+      ],
+      "family": "fungal-mawbeasts",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 63 / Cave Squig",
+      "cr": "1/4",
+      "conversion_notes": [
+        "All printed fixed AC, HP/dice, six scores, movement, attack bonuses, skills/saves and challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Unarmored/natural defenses grant no equipment Block or training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders require an unblocked strike; automatic or saving-throw-only effects have no Block. Current conditions and explicit timing/capacity completions replace incompatible or absent procedures.",
+        "Roll exact 3d6 feet at each turn start; all triples qualify. The conditional routine consumes the single action and does not stack with normal actions, grant another turn or round movement to grid increments. Two Bites in that routine target the same creature. Retain printed body size and HP dice even where conventional size-based dice differ."
+      ]
+    },
+    {
+      "name": "Greater Cave Mawbeast",
+      "source_name": "Great Cave Squig",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        64
+      ],
+      "family": "fungal-mawbeasts",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 64 / Great Cave Squig",
+      "cr": "1",
+      "conversion_notes": [
+        "All printed fixed AC, HP/dice, six scores, movement, attack bonuses, skills/saves and challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Unarmored/natural defenses grant no equipment Block or training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders require an unblocked strike; automatic or saving-throw-only effects have no Block. Current conditions and explicit timing/capacity completions replace incompatible or absent procedures.",
+        "Roll exact 3d6 feet at each turn start; all triples qualify. The conditional routine consumes the single action and does not stack with normal actions, grant another turn or round movement to grid increments. Two Bites in that routine target the same creature. Retain printed body size and HP dice even where conventional size-based dice differ."
+      ]
+    },
+    {
+      "name": "Colossal Cave Mawbeast",
+      "source_name": "Colossal Squig",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        64
+      ],
+      "family": "fungal-mawbeasts",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 64 / Colossal Squig",
+      "cr": "9",
+      "conversion_notes": [
+        "All printed fixed AC, HP/dice, six scores, movement, attack bonuses, skills/saves and challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Unarmored/natural defenses grant no equipment Block or training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders require an unblocked strike; automatic or saving-throw-only effects have no Block. Current conditions and explicit timing/capacity completions replace incompatible or absent procedures.",
+        "Printed CR9 derives PB+4, but Bite/Spit +9 remain; do not silently recalculate them to +10. Source 45(6d12+6) is correct arithmetic. Legacy Restrained becomes current Snared alongside source Grappled/Blinded.",
+        "Jaw capacity one retains the source’s unrestricted creature-size hold, but only Medium-or-smaller prey can be carried; larger held creatures anchor movement. Stomach capacity one, internal AC using the body, legal placement, teleport escape and the Regurgitate action use the completed Killer Frog donor. An impossible regurgitation save causes release.",
+        "On a triple, Bite plus Swallow means the initial Bite and the Bite already included in Swallow: two attack rolls, not three. A pre-existing hold survives a Block. Source acid, damage threshold, save, escape distance and timings remain. No suffocation or extra internal escape check is invented.",
+        "Knockdown has no printed repeat/forced-movement limit. Complete it as once per target per turn on voluntary movement, excluding teleportation and carried/inside victims. Death acid has no save; include swallowed prey and resolve it before corpse escape, with no persistent hazard.",
+        "Roll exact 3d6 feet at each turn start; all triples qualify. The conditional routine consumes the single action and does not stack with normal actions, grant another turn or round movement to grid increments. Two Bites in that routine target the same creature. Retain printed body size and HP dice even where conventional size-based dice differ."
+      ]
+    },
+    {
+      "name": "Acid Spore Beetle",
+      "source_name": "Acid Brumer",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        8
+      ],
+      "family": "monstrosities",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 8 / Acid Brumer",
+      "cr": "1/8",
+      "conversion_notes": [
+        "All printed fixed AC, HP/dice, six scores, movement, attack bonuses, skills/saves and challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Unarmored/natural defenses grant no equipment Block or training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders require an unblocked strike; automatic or saving-throw-only effects have no Block. Current conditions and explicit timing/capacity completions replace incompatible or absent procedures.",
+        "Source corrosion is permanent cumulative equipment damage, not acid HP damage. Preserve DC13, random item, -1 damage/AC per failure and -5 destruction. Complete random selection uniformly among exposed carried weapons and worn/wielded armor/shields, counting each item once and excluding packed gear/body/ammunition. Do not invent a metal-only or nonmagical-only restriction absent from the source.",
+        "Shield inclusion, primary weapon damage component, minimum zero damage, marks shared across beetles and the empty-item-pool outcome are explicit completions. No free rest/cleaning cure or new repair economy is added; no other equipment values change before destruction. Destruction removes the item’s usual benefits.",
+        "The owner’s own cloud excludes itself as a declared symbiotic-host completion, but not other beetles or allies; it gains no general poison/Poisoned/corrosion immunity. Clouds remain passive while alive, including while Incapacitated, and cannot reach through total cover. Death/reproduction lore adds no new burst or active hazard. Keep Small size and printed 1d12+1 HP dice."
+      ]
+    },
+    {
+      "name": "Poison Spore Beetle",
+      "source_name": "Poison Brumer",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        8
+      ],
+      "family": "monstrosities",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 8 / Poison Brumer",
+      "cr": "1/8",
+      "conversion_notes": [
+        "All printed fixed AC, HP/dice, six scores, movement, attack bonuses, skills/saves and challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Unarmored/natural defenses grant no equipment Block or training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders require an unblocked strike; automatic or saving-throw-only effects have no Block. Current conditions and explicit timing/capacity completions replace incompatible or absent procedures.",
+        "Source repeats the Constitution save at end of turn but omits an explicit success endpoint. Complete success as ending this beetle’s Poisoned effect. Combine exposure and recovery into one roll per end-turn against each beetle, avoiding an immediate duplicate retry; renewed failed exposure refreshes one minute, but an outside failed retry does not. Current Poisoned affects recovery saves normally. No poison damage or suffocation procedure is inferred from lore.",
+        "The owner’s own cloud excludes itself as a declared symbiotic-host completion, but not other beetles or allies; it gains no general poison/Poisoned/corrosion immunity. Clouds remain passive while alive, including while Incapacitated, and cannot reach through total cover. Death/reproduction lore adds no new burst or active hazard. Keep Small size and printed 1d12+1 HP dice."
+      ]
+    },
+    {
+      "name": "Fire-Spitting Crab Spider",
+      "source_name": "Cragspider",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        12
+      ],
+      "family": "spiders",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 12 / Cragspider",
+      "cr": "1/4",
+      "conversion_notes": [
+        "All printed fixed AC, HP/dice, six scores, movement, attack bonuses, skills/saves and challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Unarmored/natural defenses grant no equipment Block or training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders require an unblocked strike; automatic or saving-throw-only effects have no Block. Current conditions and explicit timing/capacity completions replace incompatible or absent procedures.",
+        "Keep walk20/fly10 and poison damage resistance only; no Poisoned immunity or added spider climb/web is inferred. Fire Stream’s unprinted line width is completed as5ft. using current line-weapon geometry. Preserve source failure-only damage (zero on success) and total-cover exception. No recharge, lingering burn or ammunition limit is invented."
+      ]
+    },
+    {
+      "name": "Barb-Spitting Lizard",
+      "source_name": "Razordon",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        42
+      ],
+      "family": "monstrosities",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 42 / Razordon",
+      "cr": "2",
+      "conversion_notes": [
+        "All printed fixed AC, HP/dice, six scores, movement, attack bonuses, skills/saves and challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Unarmored/natural defenses grant no equipment Block or training.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders require an unblocked strike; automatic or saving-throw-only effects have no Block. Current conditions and explicit timing/capacity completions replace incompatible or absent procedures.",
+        "Keep Razorhide’s melee-weapon-miss trigger within5ft.; blocked hits do not trigger it. It is an automatic effect, not a reaction and not limited to once per turn by the source. Printed4(1d6),32(9d6) and passive10 despite Perception+2 remain rather than being recalculated.",
+        "Barb Hail targets one creature at40ft. with its source save and half success. Do not infer area damage, Bleeding, a recharge/ammunition economy or swimming from prose. Replace broad Wilderness with the stated wetland/tidal habitats."
+      ]
+    }
+  ]
+}

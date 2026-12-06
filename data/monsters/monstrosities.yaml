@@ -1748,3 +1748,188 @@ entries:
   - name: Ember Breath (Recharge 5–6)
     description: |-
       Creatures in a 15-ft. cone make a DC 13 Dexterity save, taking 14 (4d6) fire damage on failure or half on success. Unattended flammable objects in the cone ignite. This grants no additional damage-over-time effect against creatures. No Block. Roll this action’s recharge at the start of its turn, separately from Wing Buffet.
+- name: Mutant War Rat
+  group: Warped rat beasts
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 7 / Brood Horror
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Huge monstrosity, chaotic evil
+  size: Huge
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '12'
+  ac: '12'
+  hp: '290'
+  speed: 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '24'
+    dex: '14'
+    con: '26'
+    int: '3'
+    wis: '12'
+    cha: '2'
+  proficiency_bonus: '+4'
+  senses: darkvision 90 ft., passive Perception 11
+  languages: Understands Ratfolk cant but cannot speak
+  ability_score_status: sourced
+  source_naming:
+    original_name: Brood Horror
+    method: Reusable species title; original source identity remains in evidence.
+  description: |-
+    A swollen war rat whose fouled teeth and claws spread poison as it charges through tunnels.
+  traits:
+  - name: Charge
+    description: |-
+      After moving at least 20 ft. straight toward a target, its first melee hit against that target this turn adds 7 (2d6) damage of the weapon’s primary physical type if unblocked. A Block on that first hit negates and expends this bonus; it does not carry to a later hit. Only one Charge bonus applies per turn.
+  - name: Filthy Teeth and Claws
+    description: |-
+      After an unblocked Bite or Claw strike, the victim makes a DC 16 Constitution save or is Poisoned until the end of its next turn. Tail does not carry this poison.
+  - name: Foul Ichor
+    description: |-
+      When it dies, every other creature touching the ground within 10 ft. makes a DC 18 Dexterity save, taking 7 (2d6) acid damage on failure or none on success. This occurs once, includes allies, and leaves no ongoing damaging pool. Airborne creatures and creatures behind total cover from the body are unaffected. No Block.
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Claw attacks, one Bite attack and one Tail attack, resolving every attack and Block separately.
+  - name: Bite
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 14 (2d6 + 7) piercing damage.
+  - name: Claw
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 18 (2d10 + 7) slashing damage.
+  - name: Tail
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: DEX +6, CON +12
+- name: Acid Spore Beetle
+  group: Fungus-bearing beetles
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 8 / Acid Brumer
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Small monstrosity, unaligned
+  size: Small
+  type: monstrosity
+  alignment: unaligned
+  cr: 1/8
+  ac: '8'
+  hp: '7'
+  speed: 10 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '8'
+    dex: '6'
+    con: '12'
+    int: '4'
+    wis: '11'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Acid Brumer
+    method: Reusable species title; original source identity remains in evidence.
+  description: |-
+    A slow cave beetle carrying a fungal growth that corrodes nearby equipment.
+  traits:
+  - name: Corroding Cloud
+    description: |-
+      While this beetle is alive, each other creature that ends its turn within 5 ft. and is not behind total cover from it makes a DC 13 Dexterity save. On failure, choose uniformly at random one exposed weapon it carries, or one armor suit/piece or shield it wears or wields. Packed-away items, natural armor, body parts and ammunition are not eligible. If none qualifies, nothing happens. The selected item gains one permanent corrosion mark: each mark gives -1 to that weapon’s primary damage roll (minimum 0), or -1 to the wearer’s AC while that armor/shield is used. At 5 marks (-5), the item is destroyed. Marks accumulate on the item across exposures and beetles. This affects magical and nonmagical items of any material unless an item explicitly prevents such damage/destruction. It deals no HP damage and cannot be Blocked. Before destruction, marks change no attack bonus, Block DC, armor Block or other equipment value. Destroyed items lose all their usual benefits. Resting and cleaning do not remove permanent marks; use only a repair/restoration rule that explicitly covers the damaged item, or replace it.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +1 to hit, reach 5 ft., one target; Block DC 9. Unblocked strike: 1 (1d4 - 1) piercing damage, minimum 0.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check -2. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+- name: Poison Spore Beetle
+  group: Fungus-bearing beetles
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 8 / Poison Brumer
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Small monstrosity, unaligned
+  size: Small
+  type: monstrosity
+  alignment: unaligned
+  cr: 1/8
+  ac: '8'
+  hp: '7'
+  speed: 10 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '8'
+    dex: '6'
+    con: '12'
+    int: '4'
+    wis: '11'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Poison Brumer
+    method: Reusable species title; original source identity remains in evidence.
+  description: |-
+    A slow cave beetle whose fungal growth releases a sickening spore cloud.
+  traits:
+  - name: Poison Cloud
+    description: |-
+      While this beetle is alive, each other creature ending its turn within 5 ft. and not behind total cover makes a DC 13 Constitution save. Failure applies Poisoned for 1 minute. A creature already Poisoned by this beetle makes only one save for this cloud at each turn’s end, even if it is still within 5 ft.; success ends this beetle’s poison and avoids that turn’s exposure. Failure within the cloud refreshes its 1-minute duration; failure outside it only leaves the remaining duration running. Outside the cloud the creature may repeat the save at each turn’s end to end this beetle’s Poisoned effect. No immediate second retry follows the initial exposure save. Current Poisoned disadvantage applies to recovery saves. This is a spore/gas effect with no HP damage, no blanket poison immunity and no Block.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +1 to hit, reach 5 ft., one target; Block DC 9. Unblocked strike: 1 (1d4 - 1) piercing damage, minimum 0.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check -2. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+- name: Barb-Spitting Lizard
+  group: Reptilian predators
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 42 / Razordon
+  encounter_theme:
+  - Swamps & marshes
+  - Waters & shores
+  meta: Large monstrosity, unaligned
+  size: Large
+  type: monstrosity
+  alignment: unaligned
+  cr: '2'
+  ac: '15'
+  hp: '32'
+  speed: 50 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '14'
+    dex: '11'
+    con: '13'
+    int: '3'
+    wis: '10'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Razordon
+    method: Reusable species title; original source identity remains in evidence.
+  description: |-
+    A spiny wetland reptile that sprays concentrated volleys of barbs at nearby prey.
+  traits:
+  - name: Razorhide
+    description: |-
+      When a creature within 5 ft. misses this lizard with a melee weapon attack, that attacker takes 4 (1d6) piercing damage automatically. Each qualifying miss triggers separately, without spending the lizard’s reaction. A successful Block is a hit, not a miss, and does not trigger this trait. This automatic damage cannot be Blocked.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (1d10 + 2) piercing damage.
+  - name: Barb Hail
+    description: |-
+      One creature within 40 ft. makes a DC 14 Dexterity save, taking 32 (9d6) piercing damage on failure or half on success. This is a single-target action, not an area volley or an attack roll. Normal cover applies. No Block.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check +0. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  skills: Perception +2
