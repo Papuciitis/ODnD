@@ -153,6 +153,57 @@ class SpreadsheetReviewTests(unittest.TestCase):
         self.assertEqual(card['details']['review_current_spells'], [{'name': 'Create moth', 'group': 'Arcane spells'}])
         self.assertEqual(card['details']['review_imported_spells'], [{'name': 'Animate moth', 'group': 'Arcane spells'}])
 
+    def test_imported_missing_effect_has_a_review_card_with_current_source_notes(self):
+        sections = fixture()
+        imported = spell('Unmatched blessing', 'Oath spells', '')
+        imported['details']['source_workbook'] = {'file': 'test.xlsx', 'sheet': 'spells', 'row': '5'}
+        note = 'The worksheet gives a name and level but no effect, casting time or range.'
+        imported['details']['draft_note'] = note
+        sections['spells']['entries'].append(imported)
+        originals = deepcopy(sections['spells'])
+        self.apply(sections)
+        report = sections['geomancy-review']['spreadsheet_review']
+        row = next(row for row in report['rows'] if row['row'] == 5)
+        self.assertEqual(row['source_issues'], [note])
+        self.assertEqual(report['source_issues'], 1)
+        self.assertEqual(row['matches'], [])
+        self.assertEqual(row['review']['name'], 'Unmatched blessing')
+        card = next(card for card in sections['geomancy-review']['entries'] if card['name'] == 'Unmatched blessing')
+        self.assertEqual(card['details']['review_source_issues'], [note])
+        self.assertEqual(card['details']['review_status'], 'source-missing')
+        self.assertEqual(card['details']['review_current_spells'], [{'name': 'Unmatched blessing', 'group': 'Oath spells'}])
+        self.assertEqual(sections['spells'], originals)
+
+    def test_placeholder_note_joins_the_existing_comparison_without_a_duplicate_card(self):
+        sections = fixture()
+        imported = spell('Animate moth')
+        imported['details']['source_workbook'] = {'file': 'test.xlsx', 'sheet': 'spells', 'row': '4'}
+        imported['details']['draft_note'] = 'Author TODO: this body was copied from another spell; the intended effect is missing.'
+        sections['spells']['entries'].append(imported)
+        matches = aliases()
+        matches[0]['certainty'] = 'possible'
+        self.apply(sections, matches=matches)
+        cards = [card for card in sections['geomancy-review']['entries'] if card['name'] == 'animate moth']
+        self.assertEqual(len(cards), 1)
+        details = cards[0]['details']
+        self.assertEqual(details['review_source_issues'], [imported['details']['draft_note']])
+        self.assertEqual(details['review_status'], 'needs-design')
+        self.assertEqual(details['review_match_certainty'], 'possible')
+        self.assertEqual(details['review_current_spells'], [{'name': 'Create moth', 'group': 'Arcane spells'}])
+
+    def test_resolving_a_source_note_removes_its_issue_only_card(self):
+        sections = fixture()
+        imported = spell('Unmatched blessing', 'Oath spells', 'Completed current effect.')
+        imported['details']['source_workbook'] = {'file': 'test.xlsx', 'sheet': 'spells', 'row': '5'}
+        imported['details']['draft_note'] = 'Supply the effect.'
+        sections['spells']['entries'].append(imported)
+        before = self.apply(deepcopy(sections))
+        del imported['details']['draft_note']
+        after = self.apply(sections)
+        self.assertEqual(before['geomancy-review']['spreadsheet_review']['source_issues'], 1)
+        self.assertEqual(after['geomancy-review']['spreadsheet_review']['source_issues'], 0)
+        self.assertFalse(any(card['name'] == 'Unmatched blessing' for card in after['geomancy-review']['entries']))
+
 
 class LiveSpreadsheetReviewTests(unittest.TestCase):
     @classmethod
@@ -181,7 +232,7 @@ class LiveSpreadsheetReviewTests(unittest.TestCase):
         self.assertEqual(report['named'], len(named))
         self.assertEqual(report['matched'] + report['unmatched'], len(named))
         self.assertEqual({card['details']['review_spreadsheet']['row'] for card in cards},
-                         {row['row'] for row in report['rows'] if row['matches']})
+                         {row['row'] for row in report['rows'] if row['matches'] or row.get('source_issues')})
         spells = {(entry['name'], entry['group']) for entry in self.sections['spells']['entries']}
         reviews = {(entry['name'], entry['group']) for entry in section['entries']}
         for card in cards:

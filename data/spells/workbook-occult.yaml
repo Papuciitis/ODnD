@@ -438,8 +438,11 @@ entries:
 
       The creature can reject the gift of knowledge and thereby not carry out your request (subject to GM.)
     draft_note: |-
-      Author TODO: the workbook name is "jackal spirits. todo", but its body is a copied critter-intelligence
-      placeholder. The supplied name and rules are preserved pending author completion.
+      Author TODO: Excel row 350 is titled "jackal spirits. todo", but its effect is copied verbatim from
+      "offer intelligence" in row 347 (the imported counterpart is Bestow insight). That text grants
+      intelligence to a small creature and does not describe the intended Jackal spirits spell.
+      Supply the actual effect and confirm the intended title, casting time, components, range and duration.
+      The copied body and supplied fields are retained as evidence, not an author-approved Jackal effect.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells

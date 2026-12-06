@@ -24,6 +24,7 @@ function card() { return {name: 'Paper light', group: 'Spreadsheet · Arcane', d
   review_related_reviews: [{name: 'Paper light', group: 'Hex spell drafts'}],
 }}; }
 const link = (text, route) => { const node = el('a', '', text); node.route = route; return node; };
+const collect = root => [root, ...root.children.flatMap(collect)];
 
 test('comparison renders complete spreadsheet and current spell versions with linked existing review', () => {
   const api = boot(), host = el('div'), seen = [];
@@ -76,7 +77,6 @@ test('coverage links added source spells and does not call them absent from the 
   assert.match(node.textContent, /1.*added.*spell list/i);
   assert.match(node.textContent, /0.*missing.*spell list/i);
   assert.doesNotMatch(node.textContent, /spreadsheet-only|No confirmed site match/);
-  const collect = root => [root, ...root.children.flatMap(collect)];
   assert.ok(collect(node).some(item => item.route?.section === 'spells' && item.route.entry === 'Paper light'));
 });
 
@@ -85,4 +85,70 @@ test('an existing comparison links the newly published spreadsheet version separ
   entry.details.review_imported_spells = [{name: 'Paper light', group: 'Arcane spells'}];
   api.renderEntry(entry, host, {el, link, resolveSpell: () => undefined, renderOriginal() {}});
   assert.match(host.textContent, /Open added spell/);
+});
+
+test('source issues remain visible literal notes before the source and current comparison', () => {
+  const api = boot(), host = el('div'), entry = card(), seen = [];
+  entry.details.review_source_issues = [
+    'The worksheet has no effect text. Resolve <literal> & missing wording before use.',
+    'The passive text is still TODO; the intended behavior needs an author decision.'
+  ];
+  entry.details.review_imported_spells = [{name: 'Paper light', group: 'Arcane cantrips'}];
+  const current = {name: 'Paper light', group: 'Arcane cantrips', details: {duration: '1 minute'}};
+  api.renderEntry(entry, host, {el, link, resolveSpell: () => current,
+    renderOriginal(spell, target) { seen.push(spell); target.append(el('p', '', JSON.stringify(spell.details))); }});
+  const wrap = host.children[0];
+  const notes = wrap.children.find(node => node.attributes['aria-label'] === 'Source issues to resolve');
+  assert.ok(notes, 'Source issues have their own visible author-note section');
+  assert.ok(notes.children.some(node => node.tag === 'h3' && node.textContent === 'Source issues to resolve'));
+  for (const note of entry.details.review_source_issues) {
+    assert.ok(collect(notes).some(node => node.tag === 'p' && node.text === note), 'Keep source note text literal and complete');
+  }
+  assert.ok(!collect(notes).some(node => node.tag === 'details'), 'Do not collapse source issues');
+  const columns = wrap.children.find(node => node.className === 'spreadsheet-comparison-columns');
+  assert.ok(wrap.children.indexOf(notes) < wrap.children.indexOf(columns));
+  assert.match(columns.textContent, /Spreadsheet version/);
+  assert.match(columns.textContent, /Current site version/);
+  assert.ok(seen.some(spell => spell === current), 'Show the current added spell even without an independent counterpart');
+  assert.ok(seen.every(spell => !Object.hasOwn(spell.details, 'review_source_issues')), 'Do not turn issue notes into spell rules');
+});
+
+test('source issues preserve one possible-overlap comparison with all alternative spell links', () => {
+  const api = boot(), host = el('div'), entry = card();
+  entry.details.review_match_certainty = 'possible';
+  entry.details.review_source_issues = ['A source field still says TODO.'];
+  entry.details.review_current_spells = [
+    {name: 'Paper light', group: 'Arcane cantrips'},
+    {name: 'Paper lantern', group: 'Arcane spells'}
+  ];
+  api.renderEntry(entry, host, {el, link, resolveSpell: reference => ({...reference, details: {effect: reference.name}}),
+    renderOriginal(spell, target) { target.append(el('p', '', spell.details.effect)); }});
+  assert.equal(host.children.length, 1, 'Keep the existing comparison as a single card');
+  assert.match(host.textContent, /Possible overlap — confirm spell identity/);
+  assert.match(host.textContent, /A source field still says TODO\./);
+  for (const name of ['Paper light', 'Paper lantern']) {
+    assert.ok(collect(host).some(node => node.route?.section === 'spells' && node.route.entry === name));
+  }
+});
+
+test('coverage marks source issues and links their review without an independent match', () => {
+  const api = boot();
+  const node = api.coverage({named: 2, matched: 0, unmatched: 2, imported: 2, missing: 0, source_issues: 1,
+    incomplete_rows: [], source: {file: 'test.xlsx'}, rows: [
+      {row: 2, name: 'Paper light', magic_class: 'arcane', level: '1', matches: [],
+        imported: [{name: 'Paper light', group: 'Arcane spells'}],
+        source_issues: ['The worksheet has no effect text.'],
+        review: {name: 'Paper light', group: 'Spreadsheet · Arcane'}},
+      {row: 3, name: 'Paper lantern', magic_class: 'arcane', level: '1', matches: [],
+        imported: [{name: 'Paper lantern', group: 'Arcane spells'}]}]}, {el, link});
+  assert.ok(collect(node).some(item => item.tag === 'p' && /^1\b/.test(item.text) && /source review/i.test(item.text)),
+    'Count source issues separately from imported and missing spells');
+  assert.match(node.textContent, /Source needs review/);
+  const cleanRow = collect(node).find(item => item.tag === 'tr' && item.textContent.includes('Paper lantern'));
+  assert.doesNotMatch(cleanRow.textContent, /Source needs review/);
+  assert.match(node.textContent, /2.*added.*spell list/i);
+  assert.match(node.textContent, /0.*missing.*spell list/i);
+  assert.ok(collect(node).some(item => item.route?.section === 'geomancy-review'
+    && item.route.entry === 'Paper light' && item.route.group === 'Spreadsheet · Arcane'));
+  assert.ok(collect(node).some(item => item.route?.section === 'spells' && item.route.entry === 'Paper light'));
 });

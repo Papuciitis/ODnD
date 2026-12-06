@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-06 - Track incomplete workbook spells in Pending reviews
+
+- Added missing-source review cards for Staff of thorns enchantment and Cloud-burst, explaining their absent effects and other unspecified fields.
+- Expanded the existing Jackal spirits TODO review with the copied Offer intelligence placeholder and the author decisions still needed. It remains one review, with its possible counterparts retained.
+- Source-issue notes stay visible on the review pages and worksheet coverage. All three keep their normal spell-list entries, decision checkboxes and editable reviewer notes. Game rules and character calculations are unchanged.
+
 ## 2026-12-06 - Add the missing Excel spells and cantrips
 
 - Added all 117 previously unrepresented named worksheet entries to the normal spell list: 5 cantrips and 112 levelled spells. Their rules, levels, tags, passives, higher-level effects and upgrades are authored in five readable YAML collections under `data/spells/`.

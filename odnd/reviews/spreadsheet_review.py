@@ -101,7 +101,7 @@ def apply_spreadsheet_review(sections, document, aliases):
             imports_by_origin.setdefault(key, []).append(spell)
     aliases = {record['row']: record for record in aliases}
     report = {'source': deepcopy(document['source']), 'named': 0, 'matched': 0, 'unmatched': 0, 'possible': 0,
-              'imported': 0, 'missing': 0,
+              'imported': 0, 'missing': 0, 'source_issues': 0,
               'rows': [], 'incomplete_rows': []}
     for record in document['rows']:
         row, cells = record['row'], record['cells']
@@ -111,6 +111,9 @@ def apply_spreadsheet_review(sections, document, aliases):
         name = cells['C']
         origin = (document['source']['file'], document['source']['sheet'], str(row))
         imported = imports_by_origin.get(origin, [])
+        source_issues = list(dict.fromkeys(
+            spell['details']['draft_note'].strip() for spell in imported
+            if isinstance(spell['details'].get('draft_note'), str) and spell['details']['draft_note'].strip()))
         own_versions = {id(spell) for spell in imported}
         candidates = [spell for spell in by_name.get(title_key(name), []) if id(spell) not in own_versions]
         direct = bool(candidates)
@@ -128,6 +131,9 @@ def apply_spreadsheet_review(sections, document, aliases):
         if imported:
             coverage['imported'] = [{'name': spell['name'], 'group': spell['group']} for spell in imported]
             report['imported'] += 1
+        if source_issues:
+            coverage['source_issues'] = source_issues
+            report['source_issues'] += 1
         if not matches and not imported:
             report['missing'] += 1
         if alias:
@@ -138,7 +144,7 @@ def apply_spreadsheet_review(sections, document, aliases):
         report['named'] += 1
         report['matched' if matches else 'unmatched'] += 1
         report['rows'].append(coverage)
-        if not matches:
+        if not matches and not source_issues:
             continue
         coverage['review'] = {'name': name, 'group': group}
         related = []
@@ -154,13 +160,21 @@ def apply_spreadsheet_review(sections, document, aliases):
             'review_spreadsheet': {**deepcopy(document['source']), 'row': row,
                                    'url': coverage['url'], 'headers': deepcopy(document['headers']),
                                    'cells': deepcopy(cells)},
-            'review_current_spells': matches,
+            'review_current_spells': matches or deepcopy(coverage.get('imported', [])),
         }
         if imported:
             details['review_imported_spells'] = deepcopy(coverage['imported'])
         if possible:
             details['review_match_certainty'] = 'possible'
             details['review_decision'] = 'Possible overlap: first confirm whether these are versions of the same spell or separate spells. Then choose a version or revision. No identity or replacement has been approved.'
+        if source_issues:
+            details['review_source_issues'] = source_issues
+            if not any(spell['details'].get('effect') for spell in imported):
+                details['review_status'] = 'source-missing'
+            if not matches:
+                details['review_decision'] = 'Complete the missing source rules described below before approving this spell. The incomplete spell-list entry and original worksheet text remain available for reference.'
+            else:
+                details['review_decision'] += ' Resolve the supplied source issues below before approving the intended spell.'
         if alias:
             details['review_match_note'] = alias['reason']
         if related:

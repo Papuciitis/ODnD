@@ -4,6 +4,8 @@ Find the spell in `data/spells/` or `data/draft-spells/`. Edit its rules and upg
 
 The added Excel entries live in `data/spells/workbook-*.yaml`, grouped by tradition and, for Oath, level range. They are normal spell-list entries. Edit their rules directly in those YAML files. `source_workbook` records the original file, sheet and row for comparison; it does not supply or override their current rules. The original workbook remains under `reference/spells/workbook/`, outside the site. Missing source effects and the copied Jackal TODO are marked with `draft_note` rather than invented rules.
 
+A workbook spell with a nonempty `draft_note` also appears in Pending reviews with that note shown openly. Missing effects use the missing-source status; copied placeholders retain their existing possible-counterpart review. Complete the source rules in the owning YAML and clear the draft note when resolved. An independent version comparison can remain pending afterward. No duplicate review file is needed.
+
 This is an illustrative entry, not an added game rule:
 
 ```yaml

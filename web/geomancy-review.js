@@ -205,9 +205,11 @@
       + unmatched + report.incomplete_rows.length + " incomplete unnamed row(s)."));
     if (report.imported) body.append(el("p", "geomancy-copy", report.imported + " worksheet spells added to the spell list. "
       + report.missing + " named worksheet spells missing from the spell list. Open an added spell below to read or use its current rules."));
+    if (report.source_issues) body.append(el("p", "geomancy-copy", report.source_issues
+      + (report.source_issues === 1 ? " named worksheet spell needs" : " named worksheet spells need") + " source review."));
     if (report.possible) body.append(el("p", "geomancy-copy", report.possible + " comparisons are possible overlaps requiring an author to confirm whether they are the same spell. They are marked below and on their review cards."));
     body.append(el("p", "geomancy-copy", report.imported
-      ? "Every named row is listed below. Added worksheet spells link to the spell list; independent existing versions still open a comparison. A spell is not compared with its own imported source as a new pending decision. Possible counterparts remain unresolved."
+      ? "Every named row is listed below. Added worksheet spells link to the spell list; independent existing versions and unresolved source issues open a pending review. Possible counterparts remain unresolved."
       : "Every named row is listed below. Overlapping spells open a comparison; unmatched rows remain source evidence and have not been added to the spell lists. Spelling and inspected title changes are included. No version has been chosen automatically."));
     const scroll = el("div", "geomancy-reference-scroll");
     const table = el("table", "geomancy-reference-table spreadsheet-coverage-table");
@@ -227,6 +229,7 @@
       for (const added of record.imported || []) matches.append(link("Added to spell list · " + added.name,
         {section: "spells", entry: added.name, group: added.group}, "text-link"));
       if (!record.matches.length && !record.imported?.length) matches.append(el("span", "", "No confirmed site match"));
+      if (record.source_issues?.length) matches.append(el("strong", "", "Source needs review"));
       if (record.possible) matches.append(el("strong", "", "Possible overlap — confirm spell identity"));
       if (record.match_note) matches.append(el("p", "spreadsheet-match-note", record.match_note));
       row.append(source, name, classification, matches); rows.append(row);
@@ -242,6 +245,7 @@
     wrap.append(badge(entry, el));
     if (data.review_match_certainty === "possible") wrap.append(el("p", "geomancy-copy", "Possible overlap — confirm spell identity before choosing a version."));
     appendCopy(wrap, data.review_decision, el);
+    authorNote(wrap, data.review_source_issues?.join("\n\n"), "Source issues to resolve", "geomancy-questions", el);
     if (data.review_match_note) copySection(wrap, "Why these versions are compared", data.review_match_note, "spreadsheet-match-note", el);
     const columns = el("div", "spreadsheet-comparison-columns");
     const original = el("section", "spreadsheet-version");
