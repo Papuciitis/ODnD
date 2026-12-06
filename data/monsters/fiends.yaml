@@ -802,3 +802,63 @@ entries:
     method: Reusable species or role title; original identity retained in evidence.
   damage_resistances: Fire; bludgeoning, piercing and slashing from nonmagical weapons
   condition_immunities: Shaken, Afraid, Terrified
+- name: Many-Eyed Maw Demon
+  group: Many-eyed maw demons
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 10 / Chaos Eater
+  encounter_theme:
+  - Dungeons & lairs
+  - Fiends & cults
+  meta: Large fiend (demon), chaotic evil
+  size: Large
+  type: fiend
+  alignment: chaotic evil
+  cr: '2'
+  xp: '450'
+  ac: '14'
+  hp: '52'
+  speed: 25 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '15'
+    dex: '11'
+    con: '14'
+    int: '10'
+    wis: '10'
+    cha: '6'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: passive Perception 10
+  languages: —
+  source_naming:
+    original_name: Chaos Eater
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A broad, many-eyed maw balanced on two grasping tentaclaws, guarding deep chambers and consuming captured prey.
+  traits:
+  - name: Multiple Eyes
+    description: |-
+      Has advantage on saving throws against Blinded and can see in all directions at once. This grants no darkvision, sight through cover, or detection of Invisible creatures.
+  - name: Two Tentaclaws
+    description: |-
+      Each tentaclaw can hold one creature, at most two total. A held creature is Grappled and can spend an action for a DC 14 Strength or Dexterity check to escape. Release without an action, the demon becoming Incapacitated or separation beyond 5 ft. ends that hold. A Tentaclaw attack needs a free tentaclaw or one already holding that target. The current Grappled move-action contested Strength option still applies. Captives occupy legal adjacent spaces; carrying any captive no larger than the demon halves speed once, and a larger captive anchors it until released.
+  - name: Gullet
+    description: |-
+      Can contain one Medium or smaller creature. A swallowed victim is Blinded and Snared, has total cover from outside attacks/effects and cannot target outside through that cover, but can act against the demon from inside using normal range and the demon’s normal AC/defenses. At the end of each demon turn, the victim takes 21 (6d6) acid damage automatically, without Block. Track actual damage the victim deals from inside during each turn. If it deals at least 20 damage in a single turn, the demon makes a DC 15 Constitution save at the end of that turn; failure regurgitates the victim Prone in unoccupied space within 5 ft. If the demon cannot make that save, it fails. Check this threshold at most once per turn; extra damage does not demand extra saves. As an action it may regurgitate its current victim or corpse using the same ejection procedure; a corpse continues to occupy its one gullet slot until removed. On the demon’s death the acid ticks stop, Snared from this gullet ends, and the victim can leave the corpse by spending 10 ft. of movement, exiting Prone; Blinded from the gullet ends on exit. An adjacent helper can spend an action to pull a victim from the dead demon. Ejection uses the nearest free space if no adjacent one exists, without granting an extra turn.
+  - name: Power Nature
+    description: |-
+      Its weapon attacks, corrosive spray and digestive acid are nonmagical creature effects.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make two Tentaclaw attacks. Resolve each attack and Block separately. Corroding Spray and Toss and Eat are separate actions and cannot replace or join this routine.
+  - name: Tentaclaw
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 11 (2d8 + 2) slashing damage. A creature struck is also held by that tentaclaw, without an initial save, if the limb is free or already holds that target. The hold and damage require an unblocked strike.
+  - name: Corroding Spray
+    description: |-
+      Each creature in a 15-ft. cone makes a DC 15 Dexterity save. On failure, choose uniformly at random one item among that creature’s worn armor and wielded weapons. If it has no eligible item, no effect. The chosen weapon gains a permanent cumulative −1 penalty to its damage rolls, or armor a permanent cumulative −1 AC penalty. Track corrosion separately from the item’s intrinsic bonuses; at five such penalties the item is destroyed. Weapon penalties change neither attack bonus nor Block DC; armor penalties do not reduce Block or other item benefits before destruction. Apply the weapon penalty once to its primary weapon-damage component per strike, not separately to every die or added damage rider; that component cannot become negative. Carried gear, bodies, ammunition and shields not being wielded as weapons are outside this item pool. No material or magic-item exception is inferred. Success has no effect. This causes no creature HP damage or Melting, uses no attack roll and cannot be Blocked; ordinary rest/cleaning does not remove permanent corrosion.
+  - name: Toss and Eat
+    description: |-
+      Spend an action to swallow one Medium or smaller creature already Grappled by one of its tentaclaws, if its gullet is empty. No new attack roll, save or Block is made. Every tentaclaw hold this demon has on that victim ends, freeing all those limbs; its holds on any different creature remain. Apply Gullet to the swallowed victim instead. This creates no second stomach and adds no immediate acid damage.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check +0. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.

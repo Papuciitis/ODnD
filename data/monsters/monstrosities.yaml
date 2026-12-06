@@ -2678,3 +2678,123 @@ entries:
     description: |-
       After spending an action to Dash on this turn, make one Gore attack. This spends the normal bonus action; it cannot also use the charge’s bonus Stomp on this turn.
   damage_immunities: cold
+- name: Madness Chimera
+  group: Madness-spreading chimeras
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 28 / Jabberslythe
+  encounter_theme:
+  - Forests
+  - Horror & hauntings
+  meta: Huge monstrosity, chaotic evil
+  size: Huge
+  type: monstrosity
+  alignment: chaotic evil
+  cr: '7'
+  xp: '2900'
+  ac: '13'
+  hp: '180'
+  speed: 30 ft., fly 30 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '19'
+    dex: '7'
+    con: '18'
+    int: '13'
+    wis: '16'
+    cha: '1'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  senses: passive Perception 13
+  languages: —
+  source_naming:
+    original_name: Jabberslythe
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A grotesque winged forest predator whose disturbing presence scrambles nearby minds and whose wounds spray corrosive bile.
+  traits:
+  - name: Aura of Madness
+    description: |-
+      Each other creature that starts its turn within 40 ft. and can see the chimera makes a DC 13 Wisdom save. Failure: Shocked until the start of its next turn, using the full current condition including its low-Constitution special rule; then roll 1d10 for this turn. 1–4: do nothing. 5–7: take no action or bonus action and spend available movement in a uniformly rolled compass direction (roll 1d8), stopping at an obstacle or an obviously deadly drop; normal movement and opportunity-attack rules apply. 8–9: make one legal melee attack against a uniformly selected other creature in that attack’s reach, or do nothing if none is legal. 10: make one melee attack against itself that hits automatically, without an attack roll or automatic critical; normal damage and Block apply. Use any legal available single melee attack, including an unarmed strike. For 8–9, choose an attack with at least one legal other-creature target if any such attack is available, then choose uniformly among that attack’s legal targets. These results replace voluntary actions, bonus actions and movement for that turn except the specifically required movement/attack; no Multiattack is granted. Automatic conditions/saves and defensive Block remain possible. If it cannot legally make the required attack, it does nothing. Success has no effect; there is no granted immunity. The chimera is excluded from its own aura. At the next turn start, the old Shocked expires before fresh exposure.
+  - name: Spurting Bile Blood
+    description: |-
+      Whenever a creature within 5 ft. actually deals piercing or slashing damage to the chimera, that dealer takes 5 (1d10) acid damage automatically, without a save, reaction or Block. Trigger once for each damage event, not per die or physical component. A miss, a Block preventing all such damage, or dealing 0 qualifying damage triggers none. Separate qualifying attacks each trigger. This does not require a weapon attack.
+  - name: Sly Tongue Hold
+    description: |-
+      Can hold one creature at a time with its tongue. The target is Grappled and can spend an action for a DC 15 Strength or Dexterity check to escape. Release without an action, the chimera becoming Incapacitated or separation beyond 5 ft. ends the hold. While holding one creature, Sly Tongue cannot attack another, but Claw and Tail can. The current Grappled move-action contested Strength option still applies. Captives occupy legal adjacent spaces; carrying a creature no larger than the chimera halves speed, and a larger creature anchors movement until released.
+  - name: Power Nature
+    description: |-
+      Aura of Madness is a magical creature effect, not a cast spell. Its weapon attacks, poison, tongue acid and bile blood are nonmagical.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make two Claw attacks, one Sly Tongue attack and one Tail attack, in any order. Resolve each attack and Block separately.
+  - name: Claw
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 11 (2d6 + 4) slashing damage. A creature struck makes a DC 14 Constitution save; failure: Poisoned until the end of that target’s next turn; success: no new poisoning. The poison requires an unblocked strike. A new failed-hit save refreshes that short duration without stacking; there is no extra recovery save.
+  - name: Sly Tongue
+    description: |-
+      Melee or ranged attack: +7 to hit, reach 5 ft. or range 30 ft., one target; Block DC 15. Unblocked strike: 11 (2d10) acid damage, and a creature struck is Grappled by Sly Tongue Hold without an initial save, if the tongue is free or already holds that target. If it is already within 5 ft. in a legal space, keep it in that space. Otherwise immediately pull it along a clear path to the nearest unoccupied space within 5 ft. of the chimera, up to 30 ft. Stop at an obstruction; if it cannot be brought within the hold’s 5-ft. reach, the hold ends at its last legal position. This has no longer range band. Damage, hold and pull require an unblocked strike.
+  - name: Tail
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 9 (1d10 + 4) bludgeoning damage.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check -2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+- name: Pike Slime
+  group: Slime guardians
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 38 / Phalanx
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Medium monstrosity, unaligned
+  size: Medium
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  xp: '200'
+  ac: '16'
+  hp: '30'
+  speed: 10 ft.
+  block: 1 / +5 check
+  abilities:
+    str: '17'
+    dex: '4'
+    con: '15'
+    int: '4'
+    wis: '8'
+    cha: '1'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: blindsight 90 ft., passive Perception 9
+  languages: —
+  source_naming:
+    original_name: Phalanx
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A slow, shield-bearing mass of purple slime that braces alongside its kin and grows new pikes from its body.
+  traits:
+  - name: Fused Loadout
+    description: |-
+      Its anatomy wields its body-grown pike and trained heavy Kite shield together. The listed AC 16 already includes the shield’s +2 AC, so do not add it again. The shield supplies 1 rested Block and permits Strength with proficiency for Block: +5. Natural armor supplies no extra Block or training. Without the shield, AC 14, rested Block 0 and check −3; Shieldwall and Bulwark require its wielded shield. Only the declared AC/Block benefits are used, without extra shield attacks/maneuvers.
+  - name: Regenerating Weapon
+    description: |-
+      If it starts its turn without a pike ready, it can create and ready one body-grown pike as a free action at that start. At most one creation is made at that start; it does not refresh after every attack or create a replacement mid-turn. This restores its listed Pike attack, not HP or a lost shield. No daily limit is added.
+  - name: Shieldwall
+    description: |-
+      While wielding its shield, gain +1 AC and +1 to Dexterity saving throws for each other allied Pike Slime within 5 ft., up to +5 total. Count creatures, not overlapping bonuses, and update as their positions change. This changes neither Block pool nor Block checks, and grants no bonus from unrelated allies.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make two melee Pike attacks. It cannot replace either with a ranged throw. A pike must be ready for each attack.
+  - name: Pike
+    description: |-
+      Melee or ranged attack: +5 to hit, reach 10 ft. or range 20/40 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) piercing damage. A ranged attack throws its ready pike, leaving it without that pike until it is retrieved or replaced by Regenerating Weapon. Normal long-range disadvantage applies.
+  block_rules: |-
+    Rested Block is max(0, DEX−3) +1 from its trained heavy Kite shield =1. Check uses STR+3 and PB+2 once =+5 while wielding that shield. Without it, rested Block0/check−3 and listed AC falls to14. Natural armor grants no further Block or training. Shieldwall modifies AC and Dexterity saves only. Spend1 Block after an attack hits and before damage; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage. Automatic/save-only effects cannot be Blocked. Temporary Block is spent first and never stacks; keep the higher grant. Spent Block returns after a rest.
+  reactions:
+  - name: Bulwark
+    description: |-
+      When it succeeds on a Dexterity save against an effect that would deal half damage on that success, and at least two other allied Pike Slimes are within 5 ft., spend its reaction to take no damage from that effect instead. It must wield its shield. This does not reduce a failed-save result or cancel nondamage effects, and uses no Block.
+  equipment:
+  - name: Kite shield
+    description: |-
+      Trained current heavy shield: its declared +2 AC and 1 rested Block are included in this profile. Shield-dependent features require it wielded.
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Exhausted, Shaken, Afraid, Terrified, Prone

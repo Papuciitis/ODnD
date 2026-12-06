@@ -1491,3 +1491,85 @@ entries:
   skills: Perception +14, Stealth +7
   damage_immunities: fire, lightning, sonic
   condition_immunities: Charmed, Afraid, Terrified
+- name: Shardscale Dragon
+  group: Subterranean dragons
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 45 / Shard Dragon
+  encounter_theme:
+  - Dungeons & lairs
+  - Mountains & highlands
+  - Horror & hauntings
+  meta: Gargantuan dragon, unaligned
+  size: Gargantuan
+  type: dragon
+  alignment: unaligned
+  cr: '20'
+  xp: '25000'
+  ac: '23'
+  hp: '337'
+  speed: 50 ft., burrow 30 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '25'
+    dex: '19'
+    con: '24'
+    int: '6'
+    wis: '16'
+    cha: '4'
+  proficiency_bonus: '+6'
+  ability_score_status: sourced
+  senses: darkvision 120 ft., blindsight 180 ft., passive Perception 13
+  languages: Understands Draconic but cannot speak
+  source_naming:
+    original_name: Shard Dragon
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A huge-scaled subterranean dragon that stalks deep rock, hardens its armor and exhales nightmares.
+  traits:
+  - name: Legendary Resistance (3/day)
+    description: |-
+      When it fails a saving throw, it can choose to succeed instead, without an action. Three uses, regained after 24 hours.
+  - name: Razor Scales
+    description: |-
+      Whenever a creature within 5 ft. misses it with a melee weapon attack, that attacker takes 5 (1d10) slashing damage automatically, without a reaction, save or Block. Each qualifying miss triggers separately. A hit that is Blocked remains a hit and does not trigger this trait.
+  - name: Burrowing
+    description: |-
+      Its ordinary burrowing speed moves through loose earth and rubble, not intact solid rock. Rock Burn specifically permits solid-rock travel during that option. Burrowing is physical movement, not Ethereal movement; it may end underground in its own body-sized excavated pocket. No stable traversable tunnel or sight through solid cover is granted.
+  - name: Legendary Actions
+    description: |-
+      Has 3 legendary points, regaining all spent points at the start of its turn. At the end of another creature’s turn it may use one listed option for its stated cost. It cannot use these options while Incapacitated or otherwise unable to take actions.
+  - name: Power Nature
+    description: |-
+      Frightful Presence and Breath of Nightmares are magical creature effects, not cast spells. Harden, Rock Burn and weapon damage are nonmagical creature effects.
+  actions:
+  - name: Multiattack
+    description: |-
+      May use Frightful Presence, then makes one Bite and two Claw attacks. Resolve each attack and Block separately. Tail and Breath of Nightmares cannot replace or join this routine.
+  - name: Bite
+    description: |-
+      Melee attack: +13 to hit, reach 15 ft., one target; Block DC 21. Unblocked strike: 34 (5d10 + 7) piercing damage.
+  - name: Claw
+    description: |-
+      Melee attack: +13 to hit, reach 10 ft., one target; Block DC 21. Unblocked strike: 14 (2d6 + 7) slashing damage.
+  - name: Tail
+    description: |-
+      Melee attack: +13 to hit, reach 20 ft., one target; Block DC 21. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+  - name: Frightful Presence
+    description: |-
+      Each creature of its choice within 120 ft. that is aware of it makes a DC 21 Wisdom save. Failure: Afraid of this dragon for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or the effect ending for any reason, grants immunity to this individual’s Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
+  - name: Breath of Nightmares (Recharge 5–6)
+    description: |-
+      Exhale a 60-ft. cone. Each creature in it makes a DC 22 Wisdom save, taking 70 (20d6) psychic damage on failure or half on success. This adds no Afraid or other condition. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 4; check +4. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  legendary_actions:
+  - name: Harden (1 point)
+    description: |-
+      Gain +2 AC until the start of its next turn, raising its listed AC 23 to 25 before other independent modifiers. Reapplying refreshes the same benefit without stacking another +2. No extra Block or armor training is granted.
+  - name: Rock Burn (2 points)
+    description: |-
+      Every creature within 10 ft., including the dragon and its allies, makes a DC 22 Dexterity save, taking 21 (6d6) acid damage on failure or 0 on success. This saving-throw-only burst cannot be Blocked. After resolving it, the dragon may move up to its current burrowing speed (base 30 ft.), even through solid rock, if still able to move. This movement is additional to its ordinary turn’s movement and does not refresh any action. Normal opportunity-attack rules and its physical burrow endpoints apply.
+  - name: Tail Attack (1 point)
+    description: |-
+      Make one Tail attack with its normal attack roll, reach and Block.
+  saving_throws: DEX +10, CON +13, INT +4, WIS +9
+  skills: Perception +9

@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 110 profiles are added across eleven incremental batches, and 217 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 116 profiles are added across twelve incremental batches, and 211 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -395,7 +395,7 @@
       "kind": "statblock",
       "source_type": "Large fiend (demon), chaotic evil",
       "family": "fiends",
-      "group": "Primordial fire demons",
+      "group": "Many-eyed maw demons",
       "themes": [
         "Dungeons & lairs",
         "Fiends & cults"
@@ -412,7 +412,8 @@
       "new_family": false,
       "naming_reason": "Many-eyed lower-domain guardian built around a fanged maw and jaw-tipped limbs.",
       "rename_reason": "Many-eyed lower-domain guardian built around a fanged maw and jaw-tipped limbs.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mutant-horrors"
     },
     {
       "name": "Chaos Spawn",
@@ -420,7 +421,7 @@
       "kind": "statblock",
       "source_type": "Large aberration, chaotic evil",
       "family": "aberrations",
-      "group": "Chaos mutations",
+      "group": "Unstable flesh mutants",
       "themes": [
         "Horror & hauntings",
         "Fiends & cults"
@@ -437,7 +438,8 @@
       "new_family": false,
       "naming_reason": "Former mortal remade into an aberration by uncontrolled physical mutation.",
       "rename_reason": "Former mortal remade into an aberration by uncontrolled physical mutation.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mutant-horrors"
     },
     {
       "name": "Cragspider",
@@ -870,9 +872,9 @@
       "kind": "statblock",
       "source_type": "Huge monstrosity, chaotic evil",
       "family": "monstrosities",
-      "group": "Madness-spreading forest horrors",
+      "group": "Madness-spreading chimeras",
       "themes": [
-        "Wilderness",
+        "Forests",
         "Horror & hauntings"
       ],
       "notes": "Winged hybrid forest predator with madness aura and acidic blood.",
@@ -887,7 +889,8 @@
       "new_family": false,
       "naming_reason": "Winged hybrid forest predator with a madness-inducing presence and acidic blood.",
       "rename_reason": "Winged hybrid forest predator with a madness-inducing presence and acidic blood.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mutant-horrors"
     },
     {
       "name": "Kharibdyss",
@@ -1265,10 +1268,11 @@
       "source_page": "38",
       "family_file": "data/monsters/monstrosities.yaml",
       "new_family": false,
-      "source_type": "A cluster of Phalanx are a fearsome sight to behold, a",
+      "source_type": "Medium monstrosity, unaligned",
       "naming_reason": "Guardian with a slime body fused to a shield and able to produce pikes.",
       "rename_reason": "Guardian with a slime body fused to a shield and able to produce pikes.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mutant-horrors"
     },
     {
       "name": "Pisaca",
@@ -1293,7 +1297,8 @@
       "source_type": "Medium monstrosity, unaligned",
       "naming_reason": "Transformed former captive that uses tentacles to seize prey and impale it on a hidden spike.",
       "rename_reason": "Transformed former captive that uses tentacles to seize prey and impale it on a hidden spike.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mutant-horrors"
     },
     {
       "name": "Preyton",
@@ -1431,7 +1436,9 @@
       "family": "dragons",
       "group": "Subterranean dragons",
       "themes": [
-        "Dungeons & lairs"
+        "Dungeons & lairs",
+        "Mountains & highlands",
+        "Horror & hauntings"
       ],
       "notes": "Burrowing mineral-scaled dragon.",
       "source_id": "ionus-2021",
@@ -1446,7 +1453,8 @@
       "source_type": "Gargantuan dragon, unaligned",
       "naming_reason": "Burrowing dragon whose mineral scales are sharp enough to cut attackers.",
       "rename_reason": "Burrowing dragon whose mineral scales are sharp enough to cut attackers.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-mutant-horrors"
     },
     {
       "name": "Skaven Assassin",
@@ -9630,7 +9638,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 507,
+  "current_creature_count": 513,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9699,9 +9707,15 @@
       "label": "Primeval behemoths and winged hunters",
       "order": 13,
       "count": 6
+    },
+    {
+      "id": "2026-12-06-mutant-horrors",
+      "label": "Mutants and deep-dungeon horrors",
+      "order": 14,
+      "count": 6
     }
   ],
-  "added_count": 110,
-  "queued_candidate_count": 217,
+  "added_count": 116,
+  "queued_candidate_count": 211,
   "pre_batch_creature_count": 397
 }

@@ -113,3 +113,7 @@ The tenth reviewed source step adds six complete monstrosity profiles. The [addi
 ## Primeval behemoths and winged hunters
 
 The eleventh reviewed source step adds six complete monstrosity profiles. The [addition guide](creature-source-additions.md#primeval-behemoths-and-winged-hunters) records the verified Etherealness timing reference, retained numerical exceptions, relic/charge/feeding procedures, self-hit/fear handling, physical damage reduction and frozen-orb targeting.
+
+## Mutants and deep-dungeon horrors
+
+The twelfth reviewed source step adds six profiles across Fiends, Aberrations, Monstrosities, Humanoid Horrors and Dragons. The [addition guide](creature-source-additions.md#mutants-and-deep-dungeon-horrors) records exact source cores, corrosion/swallowing, random movement/control, shield formation/weapon regeneration, hold restrictions and dragon defenses/burrowing.

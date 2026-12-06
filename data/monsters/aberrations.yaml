@@ -865,3 +865,55 @@ entries:
     original_name: Mesmerizing Benthid
     method: Reusable species or role title; original identity retained in evidence.
   skills: Stealth +5, Perception +3
+- name: Unstable Flesh Mutant
+  group: Unstable flesh mutants
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 11 / Chaos Spawn
+  encounter_theme:
+  - Horror & hauntings
+  - Fiends & cults
+  meta: Large aberration, chaotic evil
+  size: Large
+  type: aberration
+  alignment: chaotic evil
+  cr: '2'
+  xp: '450'
+  ac: '13'
+  hp: '76'
+  speed: 20 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '17'
+    dex: '16'
+    con: '18'
+    int: '4'
+    wis: '6'
+    cha: '2'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: blindsight 90 ft., passive Perception 8
+  languages: —
+  source_naming:
+    original_name: Chaos Spawn
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A constantly changing tangle of limbs and eyes, lurching unpredictably and unsettling every nearby creature.
+  traits:
+  - name: Amalgamation of Limbs
+    description: |-
+      At the start of each of its turns, roll 4d6 and add that exact number of feet to its base 20-ft. speed for that turn, before other movement modifiers. Do not multiply the roll by 5 or 10, replace the base speed, or carry the bonus into later turns. On a grid, retain the exact total and spend only complete movement squares.
+  - name: Disturbing Horror
+    description: |-
+      Each creature that starts its turn within 30 ft. makes a DC 13 Wisdom save. Failure: Afraid of this mutant until the start of that target’s next turn; success: no effect and immunity to this individual’s Disturbing Horror for 1 hour. No sight or hearing requirement is added. At a later turn start, the prior application expires before a fresh exposure save. Ending fear without a successful save grants no immunity. Reapplication from this mutant does not escalate fear. The owner’s listed fear immunity applies normally. This saving-throw-only effect cannot be Blocked.
+  - name: Power Nature
+    description: |-
+      Disturbing Horror is a magical creature effect, not a cast spell. Its bodily movement and weapon attacks are nonmagical.
+  actions:
+  - name: Multiattack
+    description: |-
+      Roll 1d4 when using this action and make that many Limb attacks. Resolve each attack and Block separately; this does not add attacks outside this action.
+  - name: Limb
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Before each attack roll, roll 1d3: 1 bludgeoning, 2 slashing, 3 piercing. Unblocked strike: 10 (2d6 + 3) damage of that rolled type. Roll the type independently for each Limb attack.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 3; check +3. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  condition_immunities: Shaken, Afraid, Terrified

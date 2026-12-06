@@ -638,3 +638,7 @@ Added six visually checked Ionus full profiles in monstrosities.yaml: Tar-Pool A
 ## 2026-12-06 Primeval behemoths and winged hunters
 
 Added six visually checked Ionus full profiles in monstrosities.yaml: Temple Saurian Titan, Four-Armed Bull Devourer, Winged Furnace Bull, Serrated-Antler Chimera, Stone-Skulled Behemoth and Frost Mammoth. Retained printed numerical cores, defense lists and attack anomalies. Completed current Block/conditions, SRD-timed current Ethereal innate spell, relic costs/endpoints, grapple/feeding, fire replacement, self-hit/execution fear, continuous charge, damage-reduction order and orb origin. Archived source/donor facts and gaps, attached order 13 and updated inventory/naming counts. No player equipment, spell or class grants are added.
+
+## 2026-12-06 Mutants and deep-dungeon horrors
+
+Added Many-Eyed Maw Demon in fiends.yaml, Unstable Flesh Mutant in aberrations.yaml, Madness Chimera and Pike Slime in monstrosities.yaml, Tentacled Guardian in humanoid-horrors.yaml and Shardscale Dragon in dragons.yaml. Retained all printed numerical cores, defense lists and type/family distinctions. Completed current Block/conditions, equipment corrosion, swallow/escape, exact random movement and control, shield formation and pike replacement, grapple/pull, legendary budgets and physical burrow endpoints. Archived source facts/gaps, attached order 14 and updated inventory/naming counts. No player equipment, spell or class grants are added.

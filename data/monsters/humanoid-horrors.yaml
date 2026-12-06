@@ -397,3 +397,51 @@ entries:
     description: After taking damage from an unblocked melee strike by a creature within 5 ft., deal 2d10 necrotic
       damage to that attacker. Automatic damage cannot be Blocked. Cannot trigger from reflected, retaliatory or
       self-inflicted damage, and this damage cannot trigger reflection or retaliation.
+- name: Tentacled Guardian
+  group: Transformed captives
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 39 / Pisaca
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Medium monstrosity, unaligned
+  size: Medium
+  type: monstrosity
+  alignment: unaligned
+  cr: 1/4
+  xp: '50'
+  ac: '10'
+  hp: '16'
+  speed: 30 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '13'
+    dex: '11'
+    con: '12'
+    int: '10'
+    wis: '10'
+    cha: '11'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: blindsight 30 ft. (blind beyond this radius), passive Perception 10
+  languages: Can understand any creature it knew in its previous life
+  source_naming:
+    original_name: Pisaca
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A transformed guardian with a hidden tentacle spike, sensing nearby intruders through its eyeless head.
+  traits:
+  - name: Blindsight
+    description: |-
+      Perceives without sight within 30 ft. and is blind beyond that radius. This grants no sight through solid cover or attack path through obstacles.
+  - name: Tentacle Hold
+    description: |-
+      Can hold one creature at a time. A held victim is Grappled and may spend an action for a DC 13 Strength or Dexterity check to escape. Release without an action, the guardian becoming Incapacitated or separation beyond 5 ft. ends the hold. While it holds a creature it cannot attack any other target, including with Water Jet. The current Grappled move-action contested Strength option still applies. Captives occupy legal adjacent spaces; carrying one no larger than the guardian halves speed, and a larger captive anchors it until released.
+  actions:
+  - name: Tentacle Spike
+    description: |-
+      Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 10 (2d8 + 1) piercing damage. A creature struck is also held by Tentacle Hold without an initial save, if the hold is free or already contains that target. The damage and hold require an unblocked strike.
+  - name: Water Jet
+    description: |-
+      Ranged attack: +2 to hit, range 15 ft., one target; Block DC 10. Unblocked strike: 5 (2d4) cold damage. This has no longer range band and grants no extra condition.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check +0. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
