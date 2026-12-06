@@ -626,3 +626,7 @@ Added eight visually checked Ionus full profiles: Mutant War Rat, Acid Spore Bee
 ## 2026-12-06 Tomb sentinels and living constructs
 
 Added seven complete Ionus profiles in constructs.yaml: Crystal Golem, Drowned-Soul Mud Construct, Funerary Titan, Scythewing Sphinx, Serpentine Tomb Sentinel, Burrowing Tomb Scorpion and Soulbound War Statue. Crystal inherits the verified official SRD Stone Golem base; the other six retain their full source cores and exact action/immunity differences. Completed current Block/conditions, magical-effect classifications, spell/force healing and slot drain, gaze/limb injury, gliding, legendary budgets and equipment/hold procedures. Archived donor/source evidence, attached order 10 and updated inventory/naming counts. No player equipment, spell or class grants are added.
+
+## 2026-12-06 Barrow spirits and vampiric horrors
+
+Added eight visually checked Ionus full profiles in undead.yaml: Wheelbound Skeleton, Barrow Wraith, Spectral Reaper Rider, Ghostborne Reliquary, Frostbound Famine Specter, Deathshriek Bat, Winged Feral Vampire and Vampire Ravager. Retained printed cores, irregular bonuses/dice and creature-specific immunity lists. Completed current Block/Ethereal/conditions, wheel and claw repeats, aura/wail/shriek timing, holds, maximum-HP drain and regeneration. Archived source facts/anomalies, attached order 11 and updated inventory/naming counts. No player equipment, spell or class grants are added.

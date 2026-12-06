@@ -101,3 +101,7 @@ The seventh reviewed source step adds eight creatures, including three profiles 
 ## Tomb sentinels and living constructs
 
 The eighth reviewed source step adds seven construct profiles. The [addition guide](creature-source-additions.md#tomb-sentinels-and-living-constructs) records the verified Stone Golem donor, retained source cores and creature-specific immunities, healing/slot drain, gaze injury, gliding, legendary budgets and current Block/condition conversions.
+
+## Barrow spirits and vampiric horrors
+
+The ninth reviewed source step adds eight complete undead profiles. The [addition guide](creature-source-additions.md#barrow-spirits-and-vampiric-horrors) records printed discrepancies, current Ethereal/Block/conditions, wheel and claw repeats, aura/wail/shriek differences, vampire drain/regeneration and explicit procedural completions.

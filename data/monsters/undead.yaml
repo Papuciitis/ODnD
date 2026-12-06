@@ -2777,3 +2777,495 @@ entries:
   - name: Shadow Skip (3/day)
     description: |-
       Teleport up to 30 ft. between two areas of dim light or darkness. It must see the unoccupied destination.
+- name: Wheelbound Skeleton
+  group: Wheelbound skeletons
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 6 / Bonewheel Skeleton
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Medium undead, neutral evil
+  size: Medium
+  type: undead
+  alignment: neutral evil
+  cr: 1/2
+  xp: '100'
+  ac: '12'
+  hp: '26'
+  speed: 45 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '8'
+    dex: '14'
+    con: '14'
+    int: '6'
+    wis: '8'
+    cha: '5'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 9
+  languages: —
+  source_naming:
+    original_name: Bonewheel Skeleton
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A skeleton lashed through a spiked cartwheel, hurtling along catacomb passages.
+  traits:
+  - name: Undead Nature
+    description: |-
+      Does not require air, food, drink or sleep.
+  actions:
+  - name: Rolling Pinwheel
+    description: |-
+      Spend an action after moving at least 15 ft. straight toward a creature and ending adjacent to it. That creature chooses one saving throw for the entire contact: DC 15 Dexterity or DC 18 Strength. Failure deals 5 (2d4) bludgeoning damage, then the creature immediately repeats the same chosen save; each further failure deals 5 (2d4) slashing damage. Repeat until it succeeds or reaches 0 HP. A Strength success stops the wheel. A Dexterity success or the target reaching 0 HP sends the wheel onward in the same straight direction, using only movement remaining from its current move action; no new movement is granted. Stop at an impassable obstacle or when that movement runs out. If that path reaches another creature, resolve this procedure against it without another 15-ft. run-up. The wheel cannot voluntarily turn during this action or pass through an occupied space before resolving contact. If a repeat cannot possibly damage the target and its chosen save cannot possibly succeed, stop against that target instead of repeating an irresolvable loop. This is one action and uses the same movement budget throughout; the repeated saves grant no extra turns or actions. It uses no attack roll and cannot be Blocked.
+  - name: Unarmed Strike
+    description: |-
+      Melee attack: +0 to hit, reach 5 ft., one creature; Block DC 8. Unblocked strike: 1 (1d4 - 1) bludgeoning damage, minimum 0.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  damage_vulnerabilities: bludgeoning
+  condition_immunities: Fatigue, Exhausted, Poisoned
+- name: Barrow Wraith
+  group: Restless death shrouds
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 9 / Cairn Wraith
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Medium undead, neutral evil
+  size: Medium
+  type: undead
+  alignment: neutral evil
+  cr: '3'
+  xp: '700'
+  ac: '11'
+  hp: '31'
+  speed: 30 ft., fly 45 ft. (hover)
+  block: 1 / +1 check
+  abilities:
+    str: '8'
+    dex: '13'
+    con: '11'
+    int: '7'
+    wis: '11'
+    cha: '4'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 10
+  languages: any languages it knew in life
+  source_naming:
+    original_name: Cairn Wraith
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A grave-bound spirit bearing a reaping blade and a terrifying death-shroud.
+  traits:
+  - name: Ethereal Sight
+    description: |-
+      Can see into the Border Ethereal from the Material Plane, and vice versa, within 60 ft. This sight does not allow attacks or effects across planes.
+  - name: Incorporeal Movement
+    description: |-
+      While not Ethereal, moves through creatures and objects as difficult terrain. If it ends its turn inside an object, it takes 5 (1d10) force damage and is moved to the nearest unoccupied space outside that object; this automatic damage cannot be Blocked. While Ethereal, use that condition’s movement and forced-exit rules instead. Incorporeal movement alone grants no extra damage immunity.
+  - name: Sunlight Sensitivity
+    description: |-
+      While in actual sunlight, has disadvantage on attack rolls and Wisdom (Perception) checks relying on sight. Ordinary bright light is not sunlight.
+  - name: Petrification Ward
+    description: |-
+      Immune to petrification and to effects that transform its body or limbs into stone or sand. This grants no general immunity to shapechanging, damage or Paralyzed beyond its listed defenses.
+  - name: Magical Powers
+    description: |-
+      Etherealness and Horrifying Visage are magical creature effects, not cast spells. The weapon damage of its listed attacks is nonmagical unless another effect changes it.
+  actions:
+  - name: Reaping Scythe
+    description: |-
+      Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 15 (4d6 + 1) psychic damage.
+  - name: Etherealness
+    description: |-
+      Spend an action to gain or end the current Ethereal condition; this changes its state, not its plane or position. While Ethereal it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material world, and has perfect darkvision. It can pass through solids at its fly speed and walk on solid surfaces. Ending this state inside a solid shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and fear actions cannot be used against material creatures while Ethereal. Other damage and effects follow their own rules; this state does not grant blanket immunity to magic.
+  - name: Horrifying Visage
+    description: |-
+      Each non-undead creature within 60 ft. that can see it makes a DC 13 Wisdom save. Failure: Afraid of this spirit for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or this effect ending for any reason, grants immunity to Horrifying Visage from any Barrow Wraith for 24 hours. Reapplication does not escalate fear.  This saving-throw-only effect cannot be Blocked.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  damage_resistances: acid; fire; lightning; thunder; bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: cold; necrotic; poison
+  condition_immunities: Fatigue, Exhausted, Shaken, Afraid, Terrified, Grappled, Paralyzed, Poisoned, Prone
+- name: Spectral Reaper Rider
+  group: Spectral reaper riders
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 26 / Hexwraith
+  encounter_theme:
+  - Horror & hauntings
+  meta: Large undead, neutral evil
+  size: Large
+  type: undead
+  alignment: neutral evil
+  cr: '5'
+  xp: '1800'
+  ac: '11'
+  hp: '60'
+  speed: 30 ft., fly 75 ft. (hover)
+  block: 2 / +2 check
+  abilities:
+    str: '10'
+    dex: '15'
+    con: '12'
+    int: '11'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 11
+  languages: any languages its summoner knew
+  source_naming:
+    original_name: Hexwraith
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    An armored deathly rider and its spectral steed moving as one apparition.
+  traits:
+  - name: One Apparition
+    description: |-
+      Rider and steed form one Large creature with one HP pool, Block pool, turn and set of actions. They cannot separate into additional creatures or supply another mounted turn.
+  - name: Ethereal Sight
+    description: |-
+      Can see into the Border Ethereal from the Material Plane, and vice versa, within 60 ft. This sight does not allow attacks or effects across planes.
+  - name: Incorporeal Movement
+    description: |-
+      While not Ethereal, moves through creatures and objects as difficult terrain and may end its turn inside an object without damage. It still needs a legal path and range to affect a target. While Ethereal, use that condition’s movement and forced-exit rules instead. This movement alone grants no extra damage immunity.
+  - name: Sunlight Sensitivity
+    description: |-
+      While in actual sunlight, has disadvantage on attack rolls and Wisdom (Perception) checks relying on sight. Ordinary bright light is not sunlight.
+  - name: Petrification Ward
+    description: |-
+      Immune to petrification and to effects that transform its body or limbs into stone or sand. This grants no general immunity to shapechanging, damage or Paralyzed beyond its listed defenses.
+  - name: Magical Powers
+    description: |-
+      Etherealness, Horrifying Visage and Spirit Scythe’s fear rider are magical creature effects, not cast spells. The weapon damage of its listed attacks is nonmagical unless another effect changes it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Use Horrifying Visage, then make two Spirit Scythe attacks. Resolve each attack and Block separately. Etherealness cannot replace a scythe in this routine.
+  - name: Spirit Scythe
+    description: |-
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 23 (6d6 + 2) psychic damage. A creature struck makes a DC 15 Wisdom save; failure: Afraid of the rider until the end of the target’s next turn; success: no fear. This strike fear has no repeated save and is separate from Horrifying Visage: Visage immunity does not prevent it, and it grants no Visage immunity. Reapplication refreshes this duration without escalating fear.
+  - name: Etherealness
+    description: |-
+      Spend an action to gain or end the current Ethereal condition; this changes its state, not its plane or position. While Ethereal it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material world, and has perfect darkvision. It can pass through solids at its fly speed and walk on solid surfaces. Ending this state inside a solid shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and fear actions cannot be used against material creatures while Ethereal. Other damage and effects follow their own rules; this state does not grant blanket immunity to magic.
+  - name: Horrifying Visage
+    description: |-
+      Each non-undead creature within 60 ft. that can see it makes a DC 15 Wisdom save. Failure: Afraid of this spirit for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or this effect ending for any reason, grants immunity to Horrifying Visage from any Spectral Reaper Rider for 24 hours. Reapplication does not escalate fear.  This saving-throw-only effect cannot be Blocked.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  skills: Perception +4
+  damage_resistances: acid; fire; lightning; thunder; bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: cold; necrotic; poison
+  condition_immunities: Grappled, Paralyzed, Prone
+- name: Ghostborne Reliquary
+  group: Spirit-borne reliquaries
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 33 / Mortis Engine
+  encounter_theme:
+  - Horror & hauntings
+  - Magic & artifice
+  meta: Huge undead, neutral evil
+  size: Huge
+  type: undead
+  alignment: neutral evil
+  cr: '13'
+  xp: '10000'
+  ac: '11'
+  hp: '178'
+  speed: 0 ft., fly 30 ft. (hover)
+  block: 1 / +1 check
+  abilities:
+    str: '12'
+    dex: '12'
+    con: '18'
+    int: '14'
+    wis: '16'
+    cha: '14'
+  proficiency_bonus: '+5'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 13
+  languages: any languages its summoner knew
+  source_naming:
+    original_name: Mortis Engine
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A floating reliquary carried by bound ghosts, lashing intruders while its unquiet aura feeds the dead.
+  traits:
+  - name: Aura of Dark Majesty
+    description: |-
+      At the start of its turn, roll 2d6 once, total N. Snapshot the reliquary and every creature within 5 × N ft. of it at that moment. Each undead in that set, including the reliquary and hostile undead, regains N HP up to its maximum; every non-undead in the set instead takes N necrotic damage. This is one pulse, not a continuous entry aura, and it cannot restore a dead creature. The automatic damage cannot be Blocked.
+  - name: Power Unbound
+    description: |-
+      When it dies, every other creature within 30 ft. takes 28 (8d6) necrotic damage. There is no save, Block, hearing requirement or undead exemption. The destroyed reliquary is the origin of the burst and does not receive its own death damage.
+  - name: Sunlight Sensitivity
+    description: |-
+      While in actual sunlight, has disadvantage on attack rolls and Wisdom (Perception) checks relying on sight. Ordinary bright light is not sunlight.
+  - name: Petrification Ward
+    description: |-
+      Immune to petrification and to effects that transform its body or limbs into stone or sand. This grants no general immunity to shapechanging, damage or Paralyzed beyond its listed defenses.
+  - name: One Reliquary
+    description: |-
+      The vehicle, bearer, wailing spirits and spirit hosts form one Huge creature with one HP pool, Block pool and turn. Spirit Host attacks do not create or summon independent creatures.
+  - name: Daily Wail
+    description: |-
+      Its Banshee Swarm Wail has one use, regained after 24 hours; rests do not independently refresh it.
+  - name: Magical Powers
+    description: |-
+      Aura of Dark Majesty, Power Unbound, Banshee Swarm Wail and Frightful Presence are magical creature effects, not cast spells. The weapon damage of its listed attacks is nonmagical unless another effect changes it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Use Frightful Presence, then make eight Spirit Host attacks and one Whip attack, in that order. Resolve each attack and Block separately. Banshee Swarm Wail is a separate action and cannot replace or join this routine.
+  - name: Spirit Host
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 3 (1d4 + 1) psychic damage.
+  - name: Whip
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 4 (1d6 + 1) slashing damage.
+  - name: Banshee Swarm Wail (1/day)
+    description: |-
+      Can be used only outside actual sunlight. Every creature within 30 ft. that can hear it, except constructs and undead, makes a DC 16 Constitution save. Failure: loses current HP equal to half its HP maximum, rounded down, to a minimum 0 current HP. This is HP loss, not typed damage or a reduction of maximum HP. Success: takes 10 (3d6) psychic damage instead. Reaching 0 HP follows the target’s ordinary dying rules; this adds no instant death. Neither outcome can be Blocked.
+  - name: Frightful Presence
+    description: |-
+      Each creature of its choice within 120 ft. that is aware of it makes a DC 16 Wisdom save. Failure: Afraid of the reliquary for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or this effect ending for any reason, grants immunity to this individual reliquary’s Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: DEX +6, WIS +7
+  skills: Arcana +5, Deception +7, History +5, Intimidation +7, Perception +6
+  damage_resistances: cold; fire; bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: poison
+  condition_immunities: Paralyzed, Poisoned, Prone
+- name: Frostbound Famine Specter
+  group: Famine revenants
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 34 / Mourngul
+  encounter_theme:
+  - Tundra & taiga
+  - Elemental forces
+  - Horror & hauntings
+  meta: Large undead, chaotic evil
+  size: Large
+  type: undead
+  alignment: chaotic evil
+  cr: '14'
+  xp: '11500'
+  ac: '16'
+  hp: '119'
+  speed: 0 ft., fly 30 ft. (hover)
+  block: 3 / +3 check
+  abilities:
+    str: '18'
+    dex: '17'
+    con: '17'
+    int: '9'
+    wis: '16'
+    cha: '1'
+  proficiency_bonus: '+5'
+  ability_score_status: sourced
+  senses: darkvision 120 ft., passive Perception 13
+  languages: —
+  source_naming:
+    original_name: Mourngul
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A gaunt, hovering corpse-spirit whose freezing presence and ravenous claws consume the living.
+  traits:
+  - name: Petrification Ward
+    description: |-
+      Immune to petrification and to effects that transform its body or limbs into stone or sand. This grants no general immunity to shapechanging, damage or Paralyzed beyond its listed defenses.
+  - name: Carnophage
+    description: |-
+      Whenever one of its unblocked melee weapon attacks deals damage, it regains HP equal to half the total damage actually taken by the target, rounded down, after resistance and immunity and including damage absorbed by temporary HP. It cannot exceed its HP maximum or return from death. Blocked attacks and attacks dealing 0 damage restore no HP.
+  - name: Ghastly Apparition
+    description: |-
+      Whenever an enemy enters a new 5-ft. space within 30 ft. of the specter by voluntary movement, forced movement or teleportation, it makes a DC 15 Wisdom save. Moving between spaces already inside the radius counts; starting there without moving, or the specter moving its aura around a stationary enemy, does not. Failure: Afraid of this specter for 1 minute. An affected creature repeats the save at the end of each of its turns, ending the effect on success. Any successful save against this trait grants immunity to this individual specter’s Ghastly Apparition for 24 hours. Ending fear without a successful save does not grant immunity. Further failures refresh one existing fear duration without escalation. No sight or hearing requirement is added. This saving-throw-only effect cannot be Blocked.
+  - name: Haunter of the Dark
+    description: |-
+      While the specter itself is in dim light or darkness, it has advantage on Dexterity saves and enemy ranged attack rolls against it have disadvantage. This affects attacks against the specter, not every ranged attack made by its enemies.
+  - name: Killing Cold
+    description: |-
+      An enemy that starts its turn within 5 ft. makes a DC 15 Constitution save. Failure: cannot use bonus actions or reactions for the rest of that turn (Dazed and Shocked; apply Shocked’s low-Constitution special rule normally); success: no effect. An enemy that ends its turn within 5 ft. takes 7 (2d6) cold damage, with no save. These are separate start/end triggers, not entry damage. Its immunity to cold-based effects prevents cold damage, Frostbite and explicitly freezing or cold-caused conditions/control. For a mixed effect, resolve unrelated non-cold damage and riders normally; a caster’s winter theme or an unrelated effect from a cold creature grants no immunity. Automatic and saving-throw-only effects cannot be Blocked.
+  - name: Legendary Resistance (2/day)
+    description: |-
+      When it fails a saving throw, it can choose to succeed instead, without an action. Two uses, regained after 24 hours.
+  - name: Magical Powers
+    description: |-
+      Carnophage, Ghastly Apparition, Haunter of the Dark and Killing Cold are magical creature effects, not cast spells. The weapon damage of its listed attacks is nonmagical unless another effect changes it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make three Claw attacks. Resolve each attack and any extra Claw it generates before the next base attack, with a separate attack roll and Block for every strike.
+  - name: Claw
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 11 (2d6 + 4) slashing plus 4 (1d6) cold damage. If at least one of the damage dice actually rolled for this unblocked strike shows 6, it may immediately make one additional Claw attack against a legal target in reach. Each such additional attack can generate one further Claw by the same rule. Several sixes on one strike still generate only one extra attack. Resolve this chain within the same action, without gaining movement, another turn or a new action; stop when no extra attack is generated, no legal target remains or the specter declines. A miss or Block generates none. Using fixed average damage or a maximized value without rolling dice does not count as rolling a six. Carnophage resolves on each damaging unblocked strike.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 3; check +3. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: DEX +8, CON +8
+  skills: Stealth +8
+  damage_resistances: necrotic; bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: cold
+  condition_immunities: Charmed, Fatigue, Exhausted, Poisoned
+- name: Deathshriek Bat
+  group: Undead beasts
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 67 / Terrorgheist
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Gargantuan undead, neutral evil
+  size: Gargantuan
+  type: undead
+  alignment: neutral evil
+  cr: '13'
+  xp: '10000'
+  ac: '14'
+  hp: '247'
+  speed: 25 ft., fly 100 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '25'
+    dex: '10'
+    con: '22'
+    int: '5'
+    wis: '10'
+    cha: '6'
+  proficiency_bonus: '+5'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 10
+  languages: —
+  source_naming:
+    original_name: Terrorgheist
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    An immense undead bat that pins prey with its claws and shatters nearby minds with a deathly shriek.
+  traits:
+  - name: Claw Hold
+    description: |-
+      Can hold one creature at a time with its paired claws. A held creature is Grappled and Snared until the hold ends. It can spend an action for a DC 18 Strength or Dexterity check to escape. Release without an action, the bat becoming Incapacitated or separation beyond 5 ft. also ends the hold. Claws cannot attack another target while holding one. A captive occupies a legal adjacent space; carrying a creature no larger than the bat halves its movement speeds, and a larger creature anchors it until released. The current Grappled move-action contested Strength option still applies; this grants no free flight movement.
+  - name: Magical Powers
+    description: |-
+      Death Shriek is a magical creature effect, not a cast spell. The weapon damage of its listed attacks is nonmagical unless another effect changes it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make one Bite and one Claws attack, then use Death Shriek if available. Resolve each strike and Block separately, then the shriek’s saves. This is one action and expends the shriek’s recharge normally.
+  - name: Bite
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 25 (4d8 + 7) piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 21 (4d6 + 7) slashing damage. A creature struck is also held by Claw Hold without an initial save, if the claws are free or already hold that target. The hold requires an unblocked strike.
+  - name: Death Shriek (Recharge 5–6)
+    description: |-
+      Every non-undead creature within 60 ft., including constructs, makes a DC 18 Constitution save. Failure: takes 21 (6d6) thunder plus 21 (6d6) psychic damage and is Stunned for 1d3 rounds. Roll the duration separately for each failed target; Stunned ends at the end of that target’s Nth following turn, where N is the roll. There is no repeated save. Success: takes half each damage component, rounded down separately, and is not Stunned. No hearing or sight requirement is added; being Deafened alone does not prevent this effect. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of the bat’s turns while expended; recharge on 5 or 6.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check +0. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: DEX +5, INT +2, WIS +5, CHA +3
+- name: Winged Feral Vampire
+  group: Feral vampires
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 74 / Vargheist
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Large undead, chaotic evil
+  size: Large
+  type: undead
+  alignment: chaotic evil
+  cr: '2'
+  xp: '450'
+  ac: '11'
+  hp: '52'
+  speed: 30 ft., fly 50 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '18'
+    dex: '13'
+    con: '16'
+    int: '6'
+    wis: '13'
+    cha: '6'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 11
+  languages: —
+  source_naming:
+    original_name: Vargheist
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A feral, winged blooddrinker that dives from ruined vaults to tear at living prey.
+  traits:
+  - name: Vampire Weaknesses
+    description: |-
+      If it ends its turn in a body of running water, it takes 20 acid damage. If it starts its turn in actual sunlight, it takes 20 radiant damage; while in sunlight it has disadvantage on attack rolls and ability/skill checks, including Block checks. Being Soaked or splashed is not being in running water, and ordinary bright light is not sunlight. This automatic damage cannot be Blocked.
+  - name: Magical Powers
+    description: |-
+      Bite’s maximum-HP reduction is a magical creature effect, not a cast spell. The weapon damage of its listed attacks is nonmagical unless another effect changes it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make one Bite and two Claws attacks. Resolve each strike and Block separately.
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) piercing damage. Reduce the target’s HP maximum by the piercing damage it actually takes from this strike after Block, resistance and immunity, including damage absorbed by temporary HP. Clamp its current HP to the reduced maximum. Each reduction lasts until that target finishes a long rest (one week); restoring the maximum does not itself heal current HP. A creature dies if its HP maximum reaches 0. A Block prevents both damage and this reduction. This bite grants no healing to the vampire.
+  - name: Claws
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one creature; Block DC 14. Unblocked strike: 9 (2d4 + 4) slashing damage.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: DEX +3, WIS +3
+  skills: Perception +3
+- name: Vampire Ravager
+  group: Feral vampires
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 75 / Varghulf
+  encounter_theme:
+  - Forests
+  - Horror & hauntings
+  meta: Huge undead, chaotic evil
+  size: Huge
+  type: undead
+  alignment: chaotic evil
+  cr: '8'
+  xp: '3900'
+  ac: '11'
+  hp: '172'
+  speed: 50 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '23'
+    dex: '14'
+    con: '21'
+    int: '5'
+    wis: '8'
+    cha: '3'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 9
+  languages: —
+  source_naming:
+    original_name: Varghulf
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A massive, ground-running vampire that pins prey in its claws and feeds through a crushing bite.
+  traits:
+  - name: Vampire Weaknesses
+    description: |-
+      If it ends its turn in a body of running water, it takes 20 acid damage. If it starts its turn in actual sunlight, it takes 20 radiant damage; while in sunlight it has disadvantage on attack rolls and ability/skill checks, including Block checks. Being Soaked or splashed is not being in running water, and ordinary bright light is not sunlight. This automatic damage cannot be Blocked.
+  - name: Regeneration
+    description: |-
+      At the start of its turn, regains 20 HP up to its maximum only if it has at least 1 HP and is outside actual sunlight and running water. It cannot revive from 0 HP or death. Taking positive radiant damage or positive damage from holy water suppresses this healing at its next turn’s start; several triggers before that start do not extend suppression beyond it. Resolve sunlight eligibility before any healing, so start-turn sunlight cannot be ordered after regeneration to permit healing. Sunlight’s radiant damage can also suppress the following start. A blocked or fully prevented hit does not suppress regeneration.
+  - name: Two Claws
+    description: |-
+      Each claw can hold one creature, at most two total. A held creature is Grappled, without Snared. It can spend an action for a DC 16 Strength or Dexterity check to escape that claw. Release without an action, the ravager becoming Incapacitated or separation beyond 5 ft. ends that hold. A Claws attack needs a free claw or a claw already holding that target. Captives occupy legal adjacent spaces. Carrying any captive no larger than the ravager halves movement speed, once; a larger captive anchors it until released. The current Grappled move-action contested Strength option still applies.
+  - name: Magical Powers
+    description: |-
+      Regeneration and Bite’s maximum-HP reduction are magical creature effects, not cast spells. The weapon damage of its listed attacks is nonmagical unless another effect changes it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make one Bite and two Claws attacks. Resolve each strike and Block separately.
+  - name: Bite
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 19 (3d8 + 6) piercing damage. Reduce the target’s HP maximum by the piercing damage it actually takes from this strike after Block, resistance and immunity, including damage absorbed by temporary HP. Clamp its current HP to the reduced maximum. Each reduction lasts until that target finishes a long rest (one week); restoring the maximum does not itself heal current HP. A creature dies if its HP maximum reaches 0. A Block prevents both damage and this reduction. This bite grants no healing to the vampire.
+  - name: Claws
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one creature; Block DC 17. Unblocked strike: choose either 15 (2d8 + 6) slashing damage or hold the target with that claw using Two Claws, dealing no damage. The choice is made on an unblocked strike. It cannot both damage and seize with the same strike, and a Block prevents either outcome.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: DEX +5, WIS +2
+  skills: Perception +2

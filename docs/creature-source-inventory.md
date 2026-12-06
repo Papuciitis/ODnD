@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 6 December 2026 after the construct additions. **90 profiles are added** across eight incremental batches, most recently **Tomb sentinels and living constructs**. The other **237 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 6 December 2026 after the undead additions. **98 profiles are added** across nine incremental batches, most recently **Barrow spirits and vampiric horrors**. The other **229 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -12,13 +12,13 @@ Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk
 
 A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts is now active; Mistfolk, Bogfolk and Grovefolk remain proposed families.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 90 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 98 currently integrated profiles.
 
 ## Source coverage
 
 | Source | Full statblocks | Defined variants | Contents only | Lore only | Added now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 38 |
+| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 46 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
 | [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
 | [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
@@ -66,7 +66,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Sharks](#sharks) | 1 | 1 | [data/monsters/sharks.yaml](../data/monsters/sharks.yaml) |
 | [Spiders](#spiders) | 9 | 7 | [data/monsters/spiders.yaml](../data/monsters/spiders.yaml) |
 | [Trolls](#trolls) | 2 | 2 | [data/monsters/trolls.yaml](../data/monsters/trolls.yaml) |
-| [Undead](#undead) | 32 | 1 | [data/monsters/undead.yaml](../data/monsters/undead.yaml) |
+| [Undead](#undead) | 32 | 9 | [data/monsters/undead.yaml](../data/monsters/undead.yaml) |
 
 The existing River Troll remains in Giants. Bilefen Troll is now a distinct addition in the Trolls family. No new dwarf statblocks were found in these sources.
 
@@ -528,12 +528,12 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | --- | --- | --- | --- | --- | --- |
 | Barrow Wight | Barrow Wight | Barrow wights | Dungeons & lairs; Horror & hauntings | [S10](#s10-monsters-unleashed) 1 | Full statblock |
 | Barrow Wight Spawn | Barrow Wight Spawn | Barrow wights | Dungeons & lairs; Horror & hauntings | [S10](#s10-monsters-unleashed) 1 | Defined variant |
-| Wheelbound Skeleton | Bonewheel Skeleton | Bonewheel skeletons | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 6 | Full statblock |
+| Wheelbound Skeleton | Bonewheel Skeleton | Wheelbound skeletons | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 6 | **Added** — Full statblock |
 | Chained Spirit | Chained One | Bound spirits | Horror & hauntings; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 8 | Full statblock |
 | Spectral Eye | Ghost Beholder | Eye tyrants and Eye tyrants-kin | Dungeons & lairs; Horror & hauntings | [S9](#s9-book-of-many-eyes) p. 24 (contents) | Contents only — provisional |
-| Frostbound Famine Specter | Mourngul | Famine revenants | Wilderness; Elemental forces; Horror & hauntings | [S1](#s1-ionus-compendium) p. 34 | Full statblock |
-| Vampire Ravager | Varghulf | Feral vampires | Horror & hauntings; Wilderness | [S1](#s1-ionus-compendium) p. 75 | Full statblock |
-| Winged Feral Vampire | Vargheist | Feral vampires | Horror & hauntings; Wilderness | [S1](#s1-ionus-compendium) p. 74 | Full statblock |
+| Frostbound Famine Specter | Mourngul | Famine revenants | Tundra & taiga; Elemental forces; Horror & hauntings | [S1](#s1-ionus-compendium) p. 34 | **Added** — Full statblock |
+| Vampire Ravager | Varghulf | Feral vampires | Forests; Horror & hauntings | [S1](#s1-ionus-compendium) p. 75 | **Added** — Full statblock |
+| Winged Feral Vampire | Vargheist | Feral vampires | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 74 | **Added** — Full statblock |
 | Screaming Skull | Screaming Skull | Floating skulls | Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Bedsheet Ghoul | Sheet Ghoul | Haunted linens | Settlements & roads; Horror & hauntings | [S2](#s2-five-weird-monsters-article) Sheet Phantoms paragraph | Lore only |
 | Bedsheet Phantom | Sheet Phantom | Haunted linens | Settlements & roads; Horror & hauntings | [S2](#s2-five-weird-monsters-article) article heading: Sheet Phantoms | Lore only |
@@ -544,15 +544,15 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 | Wailing Lantern Haunt | Warp Witch | Haze undead | Horror & hauntings; Magic & artifice | [S8](#s8-horrors-of-drakkenheim) PDF 32 | Full statblock |
 | Tidal Merfolk Lich | Abyssa | Liches | Waters & shores; Horror & hauntings; Magic & artifice | [S5](#s5-forgotten-bestiary-volume-iv) p. 5 | Full statblock |
 | Woodbound Axe Revenant | Jack | Revenants | Horror & hauntings; Wilderness; Settlements & roads | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Barrow Wraith | Cairn Wraith | Restless death shrouds | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 9 | Full statblock |
+| Barrow Wraith | Cairn Wraith | Restless death shrouds | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 9 | **Added** — Full statblock |
 | Ashbone Skeleton | Skeleton, Ashbone | Skeletons | Horror & hauntings; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 44 | Full statblock |
 | Dry Bones Skeleton | Skeleton, Dry Bones | Skeletons | Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Flaming Centaur Skeleton | Skeleton, Knightmare | Skeletons | Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
 | Slime Bones Skeleton | Skeleton, Slime Bones | Skeletons | Horror & hauntings; Dungeons & lairs | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |
-| Spectral Reaper Rider | Hexwraith | Spectral reaper riders | Wilderness; Horror & hauntings | [S1](#s1-ionus-compendium) p. 26 | Full statblock |
-| Ghostborne Reliquary | Mortis Engine | Spirit-borne reliquaries | Horror & hauntings; Magic & artifice | [S1](#s1-ionus-compendium) p. 33 | Full statblock |
+| Spectral Reaper Rider | Hexwraith | Spectral reaper riders | Horror & hauntings | [S1](#s1-ionus-compendium) p. 26 | **Added** — Full statblock |
+| Ghostborne Reliquary | Mortis Engine | Spirit-borne reliquaries | Horror & hauntings; Magic & artifice | [S1](#s1-ionus-compendium) p. 33 | **Added** — Full statblock |
 | Swarmcalling Undead Mantis | Necromantis | Undead arthropods | Wilderness; Horror & hauntings; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 39 | Full statblock |
-| Deathshriek Bat | Terrorgheist | Undead beasts | Horror & hauntings; Wilderness | [S1](#s1-ionus-compendium) p. 67 | Full statblock |
+| Deathshriek Bat | Terrorgheist | Undead beasts | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 67 | **Added** — Full statblock |
 | Dread Bat | Dread Bat | Undead beasts | Horror & hauntings; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 22 | Full statblock |
 | Wraith Dragon | Dragon, Wraith | Undead dragons | Horror & hauntings; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 21 | Full statblock |
 | Corpse Hag | Corpse Hag | Undead hags | Horror & hauntings | [S3](#s3-forgotten-bestiary); entry name (page not retained) | Full statblock |

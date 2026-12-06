@@ -1,8 +1,8 @@
 # Creature source additions
 
-Eight incremental source batches add **90 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, and seven constructs. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Nine incremental source batches add **98 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, and eight undead. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **487 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 237 ideas and their readiness.
+The current manual has **495 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 229 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -286,3 +286,40 @@ The queue now contains 237 ideas: 198 mechanically backed candidates, 24 content
 Verification for the eighth batch passed 50 targeted Python tests and 81 JavaScript catalog/editor/view checks. The build contains 487 creatures. Exact comparisons preserve all 480 prior native profiles, compiled profiles/IDs/links, build source records and provenance entries. Printed CRs remain source encounter estimates.
 
 Independent review visually checked all source/donor pages, confirmed inheritance, completion consistency and prior-record preservation, and found no Critical, Important or Minor issues.
+
+## Barrow spirits and vampiric horrors
+
+The ninth source step adds eight complete profiles under batch order 11 in [Undead](../data/monsters/undead.yaml). The [source snapshot](../reference/monsters/source/barrow-vampire-source-2026-12-06.json) retains printed cores, actions and anomalies; the [batch manifest](../reference/monsters/source/barrow-vampire-batch-2026-12-06.json) records current conversions.
+
+| Creature | Original source identity | CR | Source page |
+| --- | --- | ---: | ---: |
+| Wheelbound Skeleton | Bonewheel Skeleton | 1/2 | 6 |
+| Barrow Wraith | Cairn Wraith | 3 | 9 |
+| Spectral Reaper Rider | Hexwraith | 5 | 26 |
+| Ghostborne Reliquary | Mortis Engine | 13 | 33 |
+| Frostbound Famine Specter | Mourngul | 14 | 34 |
+| Deathshriek Bat | Terrorgheist | 13 | 67 |
+| Winged Feral Vampire | Vargheist | 2 | 74 |
+| Vampire Ravager | Varghulf | 8 | 75 |
+
+Source: the supplied Ionus compendium PDF, pages 6, 9, 26, 33, 34, 67, 74 and 75, rendered and visually checked. Preserve every printed core and irregular total: the rider's AC 11/DEX 15 and Large d8 Hit Dice, the reliquary's save/skill/passive mismatch, the winged vampire's HP 52 (5d10+25)/CON 16, and the vampires' passive Perception discrepancies. The reliquary's malformed Sunlight Sensitivity sentence is explicitly interpreted as sunlight from its heading and adjacent source context. No source prints PB; derive current PB from CR without changing printed bonuses.
+
+Current Block uses Dexterity only; source natural armor and unclassified armor scraps supply no invented equipment Block or training. Preserve each creature's actual defenses. The bat and both vampires have no generic undead immunity list; the wheel has Poisoned immunity without poison-damage immunity; the rider has poison-damage immunity without Poisoned/Fatigue immunity. Source petrification immunity becomes a narrow Petrification Ward. Source exhaustion maps to Fatigue/Exhausted and fear to current Afraid/fear-stage immunity.
+
+Wheelbound Skeleton spends one action and its remaining straight-line movement on Rolling Pinwheel. The victim chooses Dexterity 15 or Strength 18 once, repeats that save after failures, and takes the printed initial bludgeoning/follow-up slashing damage. Dexterity success or 0 HP permits continuation; Strength success stops it. The action/movement boundary, choice owner and irresolvable-loop stop are declared completions, without an invented damage/repeat cap.
+
+The two reapers' Etherealness uses the current Ethereal condition, rather than legacy blanket cross-plane isolation: physical immunity, visible image, inability to attack/interact materially, and current forced-exit damage apply. This is a declared rules conversion; other effects retain their normal targeting. Their separate Incorporeal Movement stays difficult terrain outside that state. Barrow retains its 1d10 end-object damage, with a completed immediate shunt; the rider may remain inside objects without damage. Ethereal Sight retains 60-foot cross-plane vision without granting cross-plane attacks. Both Visages share 24-hour immunity across their species; the rider's short scythe fear ends after the target's next turn and does not share Visage immunity. Rider/steed are one creature.
+
+The reliquary is one Huge creature, not a summon engine. At its turn start, one 2d6 total sets both the aura's 5-times-total radius and healing/damage; all undead, even hostile ones, heal once. It does not pulse on entry or resurrect the dead. Its death burst retains all other creatures, without an undead exemption. Frightful Presence plus eight Spirit Hosts and one Whip remains its nine-attack routine. Wail is separate, once per 24 hours, outside sunlight, and requires hearing; undead and constructs are exempt. Failure loses current HP equal to half maximum, rounded down, without damage typing or maximum-HP reduction. Success takes the printed psychic damage. Aura timing, one-target strikes, death-owner exclusion and HP-loss handling are declared completions.
+
+The famine specter keeps its optional recursive claw chain: one extra attack per unblocked strike rolling any damage die as 6, including cold, and further attacks may chain. Misses, Blocks and fixed/maximized values without a die roll generate none. Carnophage heals half actual post-defense melee-weapon damage, rounded down, including temporary-HP absorption, capped at maximum. Ghastly Apparition checks each entered 5-foot space within 30 feet, including movement between spaces inside the radius; a stationary enemy is not entering a space when the specter moves. Only successful saves grant its 24-hour immunity. Haunter of the Dark is explicitly completed to penalize enemy ranged attacks against the specter, rather than all unrelated ranged attacks. Killing Cold maps turn-long action denial to full current Dazed/Shocked rules (including Shocked's low-CON special rule); its separate end-turn damage has no save. Cold-effect immunity covers cold damage/Frostbite/freezing control, not unrelated components of mixed effects. No incorporeal movement or sunlight weakness is inferred.
+
+The bat's Multiattack includes Bite, Claws and an available rechargeable Shriek. Its Claws hold one target as current Grappled/Snared; escape/action, carrying and release procedures are explicit. Shriek targets non-undead, including constructs, without a hearing requirement. Retain both damage components and fixed 1d3-round Stunned, completed with per-target duration rolls and an end-of-target-turn endpoint, without new retry saves. This differs deliberately from the reliquary's hearing-dependent wail.
+
+Both vampires' bites reduce maximum HP by actual piercing damage taken after defenses, including temporary-HP absorption; Block prevents both. The reduction lasts until the target's current long rest (one week), clamps current HP, and kills a creature at maximum 0. Neither bite heals its user or requires a living/humanoid/grappled target. Running-water damage occurs at turn end; sunlight damage at turn start, with sunlight disadvantage applying to ability checks including Block. Only the ravager has regeneration:20 HP at turn start, at least 1 HP required, no sunlight/running water, and radiant/holy-water damage suppresses the next start. It never revives from 0 HP. Ravager Claws choose damage or Grappled, without Snared; two-claw capacity/carrying and turn-start ordering are declared completions. No flight/gliding is inferred for it, and no regeneration is added to the winged vampire.
+
+Etherealness and completed supernatural fear, aura, death-burst, wail/shriek, cold-apparition and vampiric powers are magical creature effects, not cast spells. Each affected profile lists them in its playable Magical Powers trait for current magical-effect defenses. This adds no Magic Weapons trait. Automatic/save-only effects remain outside Block. Daily uses recover after 24 hours; source CRs remain encounter estimates.
+
+The queue now contains 229 ideas: 190 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas.
+
+Verification for the ninth batch passed 50 targeted Python tests and 81 JavaScript catalog/editor/view checks. The build contains 495 creatures. Exact comparisons preserve all 487 prior native profiles, compiled profiles/IDs/links, build source records and provenance entries (plus the separate conversion-rule helper). Fresh independent review visually checked all eight pages and confirmed source, playability and preservation. Its one Important finding—magical-effect classifications appearing only in source notes—was resolved by adding a compact Magical Powers trait to each affected playable profile. No Critical or Minor findings were reported. The four batch checks, build, JavaScript checks and exact preservation comparison were repeated after that correction.

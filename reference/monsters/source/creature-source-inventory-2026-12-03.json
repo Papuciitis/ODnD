@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 90 profiles are added across eight incremental batches, and 237 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 98 profiles are added across nine incremental batches, and 229 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -264,7 +264,7 @@
       "kind": "statblock",
       "source_type": "Medium undead (undead), neutral evil",
       "family": "undead",
-      "group": "Bonewheel skeletons",
+      "group": "Wheelbound skeletons",
       "themes": [
         "Dungeons & lairs",
         "Horror & hauntings"
@@ -281,7 +281,8 @@
       "new_family": false,
       "naming_reason": "Undead skeleton fused to a cartwheel it uses to roll and strike.",
       "rename_reason": "Undead skeleton fused to a cartwheel it uses to roll and strike.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-barrow-vampires"
     },
     {
       "name": "Brood Horror",
@@ -385,7 +386,8 @@
       "new_family": false,
       "naming_reason": "Disembodied sorcerer that haunts burial mounds and drains the living.",
       "rename_reason": "Disembodied sorcerer that haunts burial mounds and drains the living.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-barrow-vampires"
     },
     {
       "name": "Chaos Eater",
@@ -811,7 +813,6 @@
       "family": "undead",
       "group": "Spectral reaper riders",
       "themes": [
-        "Wilderness",
         "Horror & hauntings"
       ],
       "notes": "Rider and incorporeal steed represented by a single printed block.",
@@ -826,7 +827,8 @@
       "new_family": false,
       "naming_reason": "Soul-hunting specter and incorporeal steed represented by a shared profile.",
       "rename_reason": "Soul-hunting specter and incorporeal steed represented by a shared profile.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-barrow-vampires"
     },
     {
       "name": "Hierotitan",
@@ -1003,7 +1005,8 @@
       "new_family": false,
       "naming_reason": "Floating funerary vessel borne by spirits and radiating necromantic power.",
       "rename_reason": "Floating funerary vessel borne by spirits and radiating necromantic power.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-barrow-vampires"
     },
     {
       "name": "Mourngul",
@@ -1013,7 +1016,7 @@
       "family": "undead",
       "group": "Famine revenants",
       "themes": [
-        "Wilderness",
+        "Tundra & taiga",
         "Elemental forces",
         "Horror & hauntings"
       ],
@@ -1029,7 +1032,8 @@
       "new_family": false,
       "naming_reason": "Cold-haunting specter of a former cannibal condemned to perpetual hunger.",
       "rename_reason": "Cold-haunting specter of a former cannibal condemned to perpetual hunger.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-barrow-vampires"
     },
     {
       "name": "Mutalith Vortex Beast",
@@ -2181,8 +2185,8 @@
       "family": "undead",
       "group": "Undead beasts",
       "themes": [
-        "Horror & hauntings",
-        "Wilderness"
+        "Dungeons & lairs",
+        "Horror & hauntings"
       ],
       "notes": "",
       "source_id": "ionus-2021",
@@ -2197,7 +2201,8 @@
       "source_type": "Gargantuan undead, neutral evil",
       "naming_reason": "Enormous undead cave bat that attacks with a supernatural scream.",
       "rename_reason": "Enormous undead cave bat that attacks with a supernatural scream.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-barrow-vampires"
     },
     {
       "name": "Thundertusk",
@@ -2396,8 +2401,8 @@
       "family": "undead",
       "group": "Feral vampires",
       "themes": [
-        "Horror & hauntings",
-        "Wilderness"
+        "Dungeons & lairs",
+        "Horror & hauntings"
       ],
       "notes": "",
       "source_id": "ionus-2021",
@@ -2412,7 +2417,8 @@
       "source_type": "Large undead, chaotic evil",
       "naming_reason": "Starved vampire transformed into a feral flier with leathery wings.",
       "rename_reason": "Starved vampire transformed into a feral flier with leathery wings.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-barrow-vampires"
     },
     {
       "name": "Varghulf",
@@ -2421,8 +2427,8 @@
       "family": "undead",
       "group": "Feral vampires",
       "themes": [
-        "Horror & hauntings",
-        "Wilderness"
+        "Forests",
+        "Horror & hauntings"
       ],
       "notes": "",
       "source_id": "ionus-2021",
@@ -2437,7 +2443,8 @@
       "source_type": "Varghulfs are those powerful yet devolved vampire lords",
       "naming_reason": "Powerful vampire that embraces a muscular beast form and hunts in gliding leaps.",
       "rename_reason": "Powerful vampire that embraces a muscular beast form and hunts in gliding leaps.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-06-barrow-vampires"
     },
     {
       "name": "Zoat",
@@ -9610,7 +9617,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 487,
+  "current_creature_count": 495,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9661,9 +9668,15 @@
       "label": "Tomb sentinels and living constructs",
       "order": 10,
       "count": 7
+    },
+    {
+      "id": "2026-12-06-barrow-vampires",
+      "label": "Barrow spirits and vampiric horrors",
+      "order": 11,
+      "count": 8
     }
   ],
-  "added_count": 90,
-  "queued_candidate_count": 237,
+  "added_count": 98,
+  "queued_candidate_count": 229,
   "pre_batch_creature_count": 397
 }

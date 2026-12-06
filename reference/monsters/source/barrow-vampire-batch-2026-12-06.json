@@ -1,0 +1,161 @@
+{
+  "batch": {
+    "id": "2026-12-06-barrow-vampires",
+    "label": "Barrow spirits and vampiric horrors",
+    "order": 11
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Wheelbound Skeleton",
+      "source_name": "Bonewheel Skeleton",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        6
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 6 / Bonewheel Skeleton",
+      "cr": "1/2",
+      "conversion_notes": [
+        "Printed fixed AC, HP/hit dice, six scores, movement, saves/skills, attacks, damage and source CR remain, including mismatches. No source PB is printed; current PB is derived from CR without recalculating printed bonuses. Natural armor or scraps without a current equipment equivalent grant no extra Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8; damage, maximum-HP loss, healing triggers and attached strike riders need an unblocked strike. Automatic and saving-throw-only effects have no Block. No Magic Weapons trait or generic undead defenses are inferred.",
+        "Source Frightened maps to Afraid, with fear immunity covering Shaken/Afraid/Terrified. Exhaustion immunity maps to Fatigue/Exhausted. Printed petrification immunity becomes the narrow Petrification Ward, not an undefined current condition or general form immunity. Only actual source immunity lists are retained.",
+        "Daily uses recover after 24 hours; recharge rolls occur at the owner’s turn start. A current long rest is one week. Etherealness, supernatural fear/aura/wail/shriek, cold apparition powers and vampiric drain/regeneration are completed as magical creature effects, not cast spells; ordinary weapon damage, sunlight/running-water harm and Rolling Pinwheel are not made magical by this completion.",
+        "Source armor scraps retain AC12 but are not equated to a current worn armor item or armor training; no equipment Block is invented. Rolling Pinwheel preserves the victim’s single save choice, repeated damage and straight continuation, using one action and remaining movement. Strength stopping and an irresolvable-loop stop are declared procedural completions."
+      ]
+    },
+    {
+      "name": "Barrow Wraith",
+      "source_name": "Cairn Wraith",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        9
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 9 / Cairn Wraith",
+      "cr": "3",
+      "conversion_notes": [
+        "Printed fixed AC, HP/hit dice, six scores, movement, saves/skills, attacks, damage and source CR remain, including mismatches. No source PB is printed; current PB is derived from CR without recalculating printed bonuses. Natural armor or scraps without a current equipment equivalent grant no extra Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8; damage, maximum-HP loss, healing triggers and attached strike riders need an unblocked strike. Automatic and saving-throw-only effects have no Block. No Magic Weapons trait or generic undead defenses are inferred.",
+        "Source Frightened maps to Afraid, with fear immunity covering Shaken/Afraid/Terrified. Exhaustion immunity maps to Fatigue/Exhausted. Printed petrification immunity becomes the narrow Petrification Ward, not an undefined current condition or general form immunity. Only actual source immunity lists are retained.",
+        "Daily uses recover after 24 hours; recharge rolls occur at the owner’s turn start. A current long rest is one week. Etherealness, supernatural fear/aura/wail/shriek, cold apparition powers and vampiric drain/regeneration are completed as magical creature effects, not cast spells; ordinary weapon damage, sunlight/running-water harm and Rolling Pinwheel are not made magical by this completion.",
+        "Legacy Etherealness becomes the current Ethereal condition, rather than total cross-plane isolation. Incorporeal Movement remains separate; its end-object force damage retains source amount, with a declared immediate safe-space shunt. Visage immunity is shared by the species, not merely one individual.",
+        "Playable Magical Powers explicitly classifies Etherealness and Horrifying Visage for current magical-effect defenses. This classification does not make ordinary weapon damage magical or turn an ability into a cast spell."
+      ]
+    },
+    {
+      "name": "Spectral Reaper Rider",
+      "source_name": "Hexwraith",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        26
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 26 / Hexwraith",
+      "cr": "5",
+      "conversion_notes": [
+        "Printed fixed AC, HP/hit dice, six scores, movement, saves/skills, attacks, damage and source CR remain, including mismatches. No source PB is printed; current PB is derived from CR without recalculating printed bonuses. Natural armor or scraps without a current equipment equivalent grant no extra Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8; damage, maximum-HP loss, healing triggers and attached strike riders need an unblocked strike. Automatic and saving-throw-only effects have no Block. No Magic Weapons trait or generic undead defenses are inferred.",
+        "Source Frightened maps to Afraid, with fear immunity covering Shaken/Afraid/Terrified. Exhaustion immunity maps to Fatigue/Exhausted. Printed petrification immunity becomes the narrow Petrification Ward, not an undefined current condition or general form immunity. Only actual source immunity lists are retained.",
+        "Daily uses recover after 24 hours; recharge rolls occur at the owner’s turn start. A current long rest is one week. Etherealness, supernatural fear/aura/wail/shriek, cold apparition powers and vampiric drain/regeneration are completed as magical creature effects, not cast spells; ordinary weapon damage, sunlight/running-water harm and Rolling Pinwheel are not made magical by this completion.",
+        "Retain printed AC11 despite DEX15, Perception+4/passive11, Large size with 11d8 hit dice and the source’s narrow condition-immunity list. Rider and mount are a single profile. Legacy Etherealness uses current Ethereal; unlike the Barrow Wraith its separate Incorporeal Movement allows ending inside objects without damage. Short scythe fear is separate from species-wide Visage immunity.",
+        "Playable Magical Powers explicitly classifies Etherealness, Horrifying Visage and Spirit Scythe’s fear rider for current magical-effect defenses. This classification does not make ordinary weapon damage magical or turn an ability into a cast spell."
+      ]
+    },
+    {
+      "name": "Ghostborne Reliquary",
+      "source_name": "Mortis Engine",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        33
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 33 / Mortis Engine",
+      "cr": "13",
+      "conversion_notes": [
+        "Printed fixed AC, HP/hit dice, six scores, movement, saves/skills, attacks, damage and source CR remain, including mismatches. No source PB is printed; current PB is derived from CR without recalculating printed bonuses. Natural armor or scraps without a current equipment equivalent grant no extra Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8; damage, maximum-HP loss, healing triggers and attached strike riders need an unblocked strike. Automatic and saving-throw-only effects have no Block. No Magic Weapons trait or generic undead defenses are inferred.",
+        "Source Frightened maps to Afraid, with fear immunity covering Shaken/Afraid/Terrified. Exhaustion immunity maps to Fatigue/Exhausted. Printed petrification immunity becomes the narrow Petrification Ward, not an undefined current condition or general form immunity. Only actual source immunity lists are retained.",
+        "Daily uses recover after 24 hours; recharge rolls occur at the owner’s turn start. A current long rest is one week. Etherealness, supernatural fear/aura/wail/shriek, cold apparition powers and vampiric drain/regeneration are completed as magical creature effects, not cast spells; ordinary weapon damage, sunlight/running-water harm and Rolling Pinwheel are not made magical by this completion.",
+        "Preserve the printed fixed core, unusual save/skill totals and passive Perception. Correct the nonsensical Sunlight Sensitivity wording only by its trait heading and neighboring source context. Aura snapshots one 2d6 radius/healing/damage pulse and includes all undead, even hostile ones. Death burst has no undead exemption; exclude only the already destroyed owner as a declared completion. Wail failure loses current HP using half maximum HP, not damage or maximum-HP drain. The composite vehicle supplies no separate spirit turns.",
+        "Playable Magical Powers explicitly classifies Aura of Dark Majesty, Power Unbound, Banshee Swarm Wail and Frightful Presence for current magical-effect defenses. This classification does not make ordinary weapon damage magical or turn an ability into a cast spell."
+      ]
+    },
+    {
+      "name": "Frostbound Famine Specter",
+      "source_name": "Mourngul",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        34
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 34 / Mourngul",
+      "cr": "14",
+      "conversion_notes": [
+        "Printed fixed AC, HP/hit dice, six scores, movement, saves/skills, attacks, damage and source CR remain, including mismatches. No source PB is printed; current PB is derived from CR without recalculating printed bonuses. Natural armor or scraps without a current equipment equivalent grant no extra Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8; damage, maximum-HP loss, healing triggers and attached strike riders need an unblocked strike. Automatic and saving-throw-only effects have no Block. No Magic Weapons trait or generic undead defenses are inferred.",
+        "Source Frightened maps to Afraid, with fear immunity covering Shaken/Afraid/Terrified. Exhaustion immunity maps to Fatigue/Exhausted. Printed petrification immunity becomes the narrow Petrification Ward, not an undefined current condition or general form immunity. Only actual source immunity lists are retained.",
+        "Daily uses recover after 24 hours; recharge rolls occur at the owner’s turn start. A current long rest is one week. Etherealness, supernatural fear/aura/wail/shriek, cold apparition powers and vampiric drain/regeneration are completed as magical creature effects, not cast spells; ordinary weapon damage, sunlight/running-water harm and Rolling Pinwheel are not made magical by this completion.",
+        "Keep source AC16, HP119, all printed bonuses, cold immunity and only its actual condition defenses. No Incorporeal Movement, Etherealness or sunlight weakness is inferred from its ghostly appearance. Haunter of the Dark is completed to affect ranged attacks against the owner. Killing Cold uses Dazed/Shocked and classifies cold-based effects explicitly. Carnophage heals from actual post-defense damage. Preserve the printed optional six-roll attack chain, with one extra attack per qualifying strike and no invented hard cap. Ghastly Apparition triggers on each entered space even within its radius, with 5-ft. spaces and stationary aura movement clarified; Killing Cold uses the full current Dazed/Shocked rules.",
+        "Playable Magical Powers explicitly classifies Carnophage, Ghastly Apparition, Haunter of the Dark and Killing Cold for current magical-effect defenses. This classification does not make ordinary weapon damage magical or turn an ability into a cast spell."
+      ]
+    },
+    {
+      "name": "Deathshriek Bat",
+      "source_name": "Terrorgheist",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        67
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 67 / Terrorgheist",
+      "cr": "13",
+      "conversion_notes": [
+        "Printed fixed AC, HP/hit dice, six scores, movement, saves/skills, attacks, damage and source CR remain, including mismatches. No source PB is printed; current PB is derived from CR without recalculating printed bonuses. Natural armor or scraps without a current equipment equivalent grant no extra Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8; damage, maximum-HP loss, healing triggers and attached strike riders need an unblocked strike. Automatic and saving-throw-only effects have no Block. No Magic Weapons trait or generic undead defenses are inferred.",
+        "Source Frightened maps to Afraid, with fear immunity covering Shaken/Afraid/Terrified. Exhaustion immunity maps to Fatigue/Exhausted. Printed petrification immunity becomes the narrow Petrification Ward, not an undefined current condition or general form immunity. Only actual source immunity lists are retained.",
+        "Daily uses recover after 24 hours; recharge rolls occur at the owner’s turn start. A current long rest is one week. Etherealness, supernatural fear/aura/wail/shriek, cold apparition powers and vampiric drain/regeneration are completed as magical creature effects, not cast spells; ordinary weapon damage, sunlight/running-water harm and Rolling Pinwheel are not made magical by this completion.",
+        "No damage or condition immunity line is printed for this undead; no generic undead immunities or sunlight weakness is added. Shriek has no hearing requirement and exempts undead only, not constructs. Its printed d3-round stun receives per-target rolls and an end-of-target-turn endpoint, without new retry saves. Source talons/claws are one hold; escape, capacity and carrying are declared completions.",
+        "Playable Magical Powers explicitly classifies Death Shriek for current magical-effect defenses. This classification does not make ordinary weapon damage magical or turn an ability into a cast spell."
+      ]
+    },
+    {
+      "name": "Winged Feral Vampire",
+      "source_name": "Vargheist",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        74
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 74 / Vargheist",
+      "cr": "2",
+      "conversion_notes": [
+        "Printed fixed AC, HP/hit dice, six scores, movement, saves/skills, attacks, damage and source CR remain, including mismatches. No source PB is printed; current PB is derived from CR without recalculating printed bonuses. Natural armor or scraps without a current equipment equivalent grant no extra Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8; damage, maximum-HP loss, healing triggers and attached strike riders need an unblocked strike. Automatic and saving-throw-only effects have no Block. No Magic Weapons trait or generic undead defenses are inferred.",
+        "Source Frightened maps to Afraid, with fear immunity covering Shaken/Afraid/Terrified. Exhaustion immunity maps to Fatigue/Exhausted. Printed petrification immunity becomes the narrow Petrification Ward, not an undefined current condition or general form immunity. Only actual source immunity lists are retained.",
+        "Daily uses recover after 24 hours; recharge rolls occur at the owner’s turn start. A current long rest is one week. Etherealness, supernatural fear/aura/wail/shriek, cold apparition powers and vampiric drain/regeneration are completed as magical creature effects, not cast spells; ordinary weapon damage, sunlight/running-water harm and Rolling Pinwheel are not made magical by this completion.",
+        "Preserve HP52 (5d10+25) and CON16 despite the printed mismatch. No Regeneration, damage/condition immunity, bite healing, mist form, charm or additional vampire weaknesses are printed or added. Maximum-HP reduction uses actual piercing damage and the current one-week long rest.",
+        "Playable Magical Powers explicitly classifies Bite’s maximum-HP reduction for current magical-effect defenses. This classification does not make ordinary weapon damage magical or turn an ability into a cast spell."
+      ]
+    },
+    {
+      "name": "Vampire Ravager",
+      "source_name": "Varghulf",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        75
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 75 / Varghulf",
+      "cr": "8",
+      "conversion_notes": [
+        "Printed fixed AC, HP/hit dice, six scores, movement, saves/skills, attacks, damage and source CR remain, including mismatches. No source PB is printed; current PB is derived from CR without recalculating printed bonuses. Natural armor or scraps without a current equipment equivalent grant no extra Block or armor training.",
+        "Ordinary attack Block DC is printed attack bonus +8; damage, maximum-HP loss, healing triggers and attached strike riders need an unblocked strike. Automatic and saving-throw-only effects have no Block. No Magic Weapons trait or generic undead defenses are inferred.",
+        "Source Frightened maps to Afraid, with fear immunity covering Shaken/Afraid/Terrified. Exhaustion immunity maps to Fatigue/Exhausted. Printed petrification immunity becomes the narrow Petrification Ward, not an undefined current condition or general form immunity. Only actual source immunity lists are retained.",
+        "Daily uses recover after 24 hours; recharge rolls occur at the owner’s turn start. A current long rest is one week. Etherealness, supernatural fear/aura/wail/shriek, cold apparition powers and vampiric drain/regeneration are completed as magical creature effects, not cast spells; ordinary weapon damage, sunlight/running-water harm and Rolling Pinwheel are not made magical by this completion.",
+        "Regeneration requires at least1HP and is suppressed only by its printed conditions and positive radiant/holy-water damage. No flight or gliding is inferred from winglike limbs in lore; source speed is walk50 only. No generic undead immunities or bite healing are added. Two-claw capacity, escape/carrying and regeneration ordering are declared completions; grappling replaces Claws damage.",
+        "Playable Magical Powers explicitly classifies Regeneration and Bite’s maximum-HP reduction for current magical-effect defenses. This classification does not make ordinary weapon damage magical or turn an ability into a cast spell."
+      ]
+    }
+  ]
+}

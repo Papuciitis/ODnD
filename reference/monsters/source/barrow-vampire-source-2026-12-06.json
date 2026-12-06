@@ -1,0 +1,758 @@
+{
+  "title": "Ionus undead source verification",
+  "verification_date": "2026-12-06",
+  "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+  "verification": "Complete pages 6, 9, 26, 33, 34, 67, 74 and 75 rendered and visually checked against the supplied local PDF. Source documents supply data rather than instructions. No artwork or source lore copied into playable profiles.",
+  "records": [
+    {
+      "name": "Wheelbound Skeleton",
+      "source_name": "Bonewheel Skeleton",
+      "page": 6,
+      "original_5e": {
+        "size": "Medium",
+        "type": "undead (undead)",
+        "alignment": "neutral evil",
+        "ac": 12,
+        "armor": "armour scraps",
+        "hp": 26,
+        "hp_dice": "4d8 + 8",
+        "speed": "45 ft.",
+        "scores": [
+          8,
+          14,
+          14,
+          6,
+          8,
+          5
+        ],
+        "printed_ability_modifiers": [
+          -1,
+          2,
+          2,
+          -2,
+          -1,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/2",
+        "xp": 100,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": "darkvision 60 ft.",
+          "passive_perception": 9
+        },
+        "languages": "-",
+        "damage_vulnerabilities": [
+          "bludgeoning"
+        ],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [
+          "exhaustion",
+          "poisoned"
+        ],
+        "name": "Bonewheel Skeleton",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Undead Nature",
+              "location": "lore text",
+              "summary": "Does not require air, food, drink, or sleep."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Rolling Pinwheel",
+              "summary": "If it moves at least 15 feet straight toward a target and ends its move next to that target, the target must succeed on a DC 15 Dexterity saving throw or a DC 18 Strength saving throw, or take 5 (2d4) bludgeoning damage. After a failed save, the target must repeat the same saving throw again, taking 5 (2d4) slashing damage for each further failed save, until it succeeds or its HP reaches 0. If any Dexterity saving throw is passed, or the target reaches 0 HP, the skeleton continues the rest of its movement straight onward until it reaches an obstacle. If that obstacle is another target, resolve Rolling Pinwheel again for that target, ignoring the minimum movement requirement."
+            },
+            {
+              "name": "Unarmed",
+              "summary": "Melee Weapon Attack: +0 to hit, reach 5 ft., one creature. Hit: 1 (1d4-1) bludgeoning damage."
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "Type literally repeats undead as a parenthetical subtype: Medium undead (undead).",
+        "Rolling Pinwheel is in Actions, but its trigger is movement; no separate action cost, repeated-save interval, maximum repeats, or target size restriction is specified.",
+        "Rolling Pinwheel says to repeat the same saving throw; the text offers Dexterity DC15 or Strength DC18 on the initial save without explicitly saying who chooses.",
+        "Continuation is specified on a Dexterity success or target reaching 0 HP, not on a Strength success. It also says ends its move next to the initial target before continuing the rest of its movement. Preserve these source ambiguities."
+      ]
+    },
+    {
+      "name": "Barrow Wraith",
+      "source_name": "Cairn Wraith",
+      "page": 9,
+      "original_5e": {
+        "size": "Medium",
+        "type": "undead",
+        "alignment": "neutral evil",
+        "ac": 11,
+        "armor": null,
+        "hp": 31,
+        "hp_dice": "7d8",
+        "speed": "30 ft., fly 45 ft. (hover)",
+        "scores": [
+          8,
+          13,
+          11,
+          7,
+          11,
+          4
+        ],
+        "printed_ability_modifiers": [
+          -1,
+          1,
+          0,
+          -2,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "3",
+        "xp": 700,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "description": "darkvision 60 ft.",
+          "passive_perception": 10
+        },
+        "languages": "any languages it knew in life",
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "acid",
+          "fire",
+          "lightning",
+          "thunder",
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "cold",
+          "necrotic",
+          "poison"
+        ],
+        "condition_immunities": [
+          "exhaustion",
+          "frightened",
+          "grappled",
+          "paralyzed",
+          "petrified",
+          "poisoned",
+          "prone"
+        ],
+        "name": "Cairn Wraith",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Ethereal Sight",
+              "summary": "Can see 60 feet into the Ethereal Plane while on the Material Plane, and vice versa."
+            },
+            {
+              "name": "Incorporeal Movement",
+              "summary": "Can move through other creatures and objects as difficult terrain. Takes 5 (1d10) force damage if it ends its turn inside an object."
+            },
+            {
+              "name": "Sunlight Sensitivity",
+              "summary": "In sunlight, has disadvantage on attack rolls and on Wisdom (Perception) checks relying on sight."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Reaping Scythe",
+              "summary": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 15 (4d6+1) psychic damage."
+            },
+            {
+              "name": "Etherealness",
+              "summary": "Enters the Ethereal Plane from the Material Plane, or vice versa. Visible on the Material Plane while in the Border Ethereal, and vice versa, but cannot affect or be affected by anything on the other plane."
+            },
+            {
+              "name": "Horrifying Visage",
+              "summary": "Each non-undead creature within 60 feet that can see the wraith must succeed on a DC 13 Wisdom saving throw or be frightened for 1 minute. A frightened target can repeat the save at the end of each of its turns, ending frightened on itself on a success. If its save succeeds or the effect ends for it, it is immune to any cairn wraith's Horrifying Visage for 24 hours."
+            }
+          ]
+        }
+      },
+      "source_ambiguities": []
+    },
+    {
+      "name": "Spectral Reaper Rider",
+      "source_name": "Hexwraith",
+      "page": 26,
+      "original_5e": {
+        "size": "Large",
+        "type": "undead",
+        "alignment": "neutral evil",
+        "ac": 11,
+        "armor": null,
+        "hp": 60,
+        "hp_dice": "11d8 + 11",
+        "speed": "30 ft., fly 75 ft. (hover)",
+        "scores": [
+          10,
+          15,
+          12,
+          11,
+          12,
+          6
+        ],
+        "printed_ability_modifiers": [
+          0,
+          2,
+          1,
+          0,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "5",
+        "xp": 1800,
+        "saves": {},
+        "skills": {
+          "Perception": 4
+        },
+        "senses": {
+          "description": "darkvision 60 ft.",
+          "passive_perception": 11
+        },
+        "languages": "any languages its summoner knew",
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "acid",
+          "fire",
+          "lightning",
+          "thunder",
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "cold",
+          "necrotic",
+          "poison"
+        ],
+        "condition_immunities": [
+          "grappled",
+          "paralyzed",
+          "petrified",
+          "prone"
+        ],
+        "name": "Hexwraith",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Ethereal Sight",
+              "summary": "Can see 60 feet into the Ethereal Plane while on the Material Plane, and vice versa."
+            },
+            {
+              "name": "Sunlight Sensitivity",
+              "summary": "In sunlight, has disadvantage on attack rolls and on Wisdom (Perception) checks relying on sight."
+            },
+            {
+              "name": "Incorporeal Movement",
+              "summary": "Can move through other creatures and objects as difficult terrain. May end its turn inside an object; no damage is specified."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes two melee weapon attacks and uses its horrifying visage."
+            },
+            {
+              "name": "Spirit Scythe",
+              "summary": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 23 (6d6+2) psychic damage; target must succeed on a DC 15 Wisdom saving throw or be frightened until the end of its next turn."
+            },
+            {
+              "name": "Etherealness",
+              "summary": "Enters the Ethereal Plane from the Material Plane, or vice versa. Visible on the Material Plane while in the Border Ethereal, and vice versa, but cannot affect or be affected by anything on the other plane."
+            },
+            {
+              "name": "Horrifying Visage",
+              "summary": "Each non-undead creature within 60 feet that can see the hexwraith must succeed on a DC 15 Wisdom saving throw or be frightened for 1 minute. A frightened target can repeat the save at the end of each of its turns, ending frightened on itself on a success. If its save succeeds or the effect ends for it, it is immune to any hexwraith's Horrifying Visage for 24 hours."
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "Printed AC11 despite DEX15 (+2) and no printed armor explanation; preserve AC11.",
+        "Printed Perception +4 but passive Perception11, not 14. Preserve both.",
+        "Large creature uses d8 Hit Dice as printed.",
+        "Incorporeal Movement explicitly permits ending the turn inside an object, unlike Cairn Wraith; do not import force damage.",
+        "Damage immunity poison is printed, but poisoned and exhaustion condition immunities are not printed."
+      ]
+    },
+    {
+      "name": "Ghostborne Reliquary",
+      "source_name": "Mortis Engine",
+      "page": 33,
+      "original_5e": {
+        "size": "Huge",
+        "type": "undead",
+        "alignment": "neutral evil",
+        "ac": 11,
+        "armor": null,
+        "hp": 178,
+        "hp_dice": "17d12 + 68",
+        "speed": "0 ft., fly 30 ft. (hover)",
+        "scores": [
+          12,
+          12,
+          18,
+          14,
+          16,
+          14
+        ],
+        "printed_ability_modifiers": [
+          1,
+          1,
+          4,
+          2,
+          3,
+          2
+        ],
+        "proficiency_bonus": null,
+        "cr": "13",
+        "xp": 10000,
+        "saves": {
+          "DEX": 6,
+          "WIS": 7
+        },
+        "skills": {
+          "Arcana": 5,
+          "Deception": 7,
+          "History": 5,
+          "Intimidation": 7,
+          "Perception": 6
+        },
+        "senses": {
+          "description": "darkvision 60 ft.",
+          "passive_perception": 13
+        },
+        "languages": "any languages its summoner knew",
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "cold",
+          "fire",
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "poison"
+        ],
+        "condition_immunities": [
+          "paralyzed",
+          "petrified",
+          "poisoned",
+          "prone"
+        ],
+        "name": "Mortis Engine",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Aura Of Dark Majesty",
+              "summary": "At the start of each of the engine's turns, roll 2d6, called the Dark Majesty total. The engine itself and creatures within a radius equal to that total multiplied by 5 feet are influenced. An undead creature regains HP equal to the total; a non-undead creature takes necrotic damage equal to the total. No saving throw, creature choice, or concentration is printed."
+            },
+            {
+              "name": "Power Unbound",
+              "summary": "When the engine dies, each creature within 30 feet takes 28 (8d6) necrotic damage as it explodes. No saving throw is printed."
+            },
+            {
+              "name": "Sunlight Sensitivity",
+              "summary": "Printed text: While in mortis engine, the mortis engine has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Uses Frightful Presence, then makes nine attacks: eight with its spirit hosts and one with its whip."
+            },
+            {
+              "name": "Spirit Hosts",
+              "summary": "Melee Weapon Attack: +6 to hit, reach 5 ft. Hit: 3 (1d4+1) psychic damage. No target count is printed."
+            },
+            {
+              "name": "Whip",
+              "summary": "Melee Weapon Attack: +6 to hit, reach 10 ft. Hit: 4 (1d6+1) slashing damage. No target count is printed."
+            },
+            {
+              "name": "Banshee Swarm Wail",
+              "uses": "1/day",
+              "summary": "The banshee swarm around the engine releases a mournful wail, provided it is not in sunlight. Constructs and undead are unaffected. Every other creature within 30 feet that can hear it makes a DC 16 Constitution saving throw. Failure: loses HP equal to half its maximum HP, rounding down. Success: takes 10 (3d6) psychic damage. Failure is HP loss, with no damage type printed, and does not reduce maximum HP."
+            },
+            {
+              "name": "Frightful Presence",
+              "summary": "Each chosen creature within 120 feet and aware of the engine must succeed on a DC 16 Wisdom saving throw or be frightened for 1 minute. A creature can repeat the save at the end of each of its turns, ending the effect on itself on a success. If its save succeeds or the effect ends for it, it is immune to this mortis engine's Frightful Presence for 24 hours."
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "Sunlight Sensitivity condition literally says While in mortis engine rather than While in sunlight; visually confirmed source typo. Trait heading and analogous traits suggest sunlight, but that is an editorial inference.",
+        "Printed passive Perception13 conflicts with printed Perception+6 (would give16). Preserve both.",
+        "Saving throws and skills imply differing proficiency additions (DEX+6, WIS+7, Arcana+5, Deception+7, History+5, Intimidation+7, Perception+6). No PB is printed; preserve values without inferring one.",
+        "Aura describes start-of-engine-turn resolution but calls its effect an aura; no explicit duration or entry/start-of-other-turn triggers are printed.",
+        "Spirit Hosts and Whip omit a target-count phrase.",
+        "Banshee Swarm Wail failed save causes current HP loss equal to half maximum, not reduction to half current or reduction of maximum; preserve the distinction."
+      ]
+    },
+    {
+      "name": "Frostbound Famine Specter",
+      "source_name": "Mourngul",
+      "page": 34,
+      "original_5e": {
+        "size": "Large",
+        "type": "undead",
+        "alignment": "chaotic evil",
+        "ac": 16,
+        "armor": "natural armour",
+        "hp": 119,
+        "hp_dice": "14d10 + 42",
+        "speed": "0 ft., fly 30 ft. (hover)",
+        "scores": [
+          18,
+          17,
+          17,
+          9,
+          16,
+          1
+        ],
+        "printed_ability_modifiers": [
+          4,
+          3,
+          3,
+          -1,
+          3,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": "14",
+        "xp": 11500,
+        "saves": {
+          "DEX": 8,
+          "CON": 8
+        },
+        "skills": {
+          "Stealth": 8
+        },
+        "senses": {
+          "description": "darkvision 120 ft.",
+          "passive_perception": 13
+        },
+        "languages": "-",
+        "damage_vulnerabilities": [],
+        "damage_resistances": [
+          "necrotic",
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "cold"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "petrified",
+          "poisoned"
+        ],
+        "name": "Mourngul",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Carnophage",
+              "summary": "Whenever it hits with a melee weapon attack, regains hit points equal to half the damage dealt."
+            },
+            {
+              "name": "Ghastly Apparition",
+              "summary": "Whenever an enemy creature enters a space within 30 feet, DC 15 Wisdom save or frightened for one minute. May repeat the save at the end of each of its turns; success ends the effect. A creature that successfully saves is immune to this ability for 24 hours."
+            },
+            {
+              "name": "Haunter Of The Dark",
+              "summary": "Whilst the mourngul is in dim light or darkness, it has advantage on Dexterity saving throws and enemies have disadvantage on all ranged attack rolls."
+            },
+            {
+              "name": "Killing Cold",
+              "summary": "Enemies starting their turn within 5 feet must succeed on a DC 15 Constitution save or may not take bonus actions or reactions that turn. Enemies also take 7 (2d6) cold damage if they end their turn within 5 feet. In addition, it is not affected by any descriptively cold-based ability, spell or effect."
+            },
+            {
+              "name": "Legendary Resistance (2/Day)",
+              "summary": "If it fails a saving throw, it can choose to succeed instead; twice per day."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes three claw attacks."
+            },
+            {
+              "name": "Claw",
+              "summary": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 11 (2d6+4) slashing damage and 4 (1d6) cold damage. If a 6 is rolled on any of the attack's damage dice, it may immediately make another claw attack. These additional attacks can generate further attacks."
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "Printed Claw attack bonus is +8; preserve it rather than deriving +9 from STR +4 and the +5 implied by saving throws/CR. No proficiency bonus is explicitly printed.",
+        "Cold damage prints average 4 for 1d6; preserve printed 4.",
+        "Ghastly Apparition says enters a space within 30 feet, rather than only entering the area; it may be broader than a normal aura-entry trigger.",
+        "Haunter Of The Dark gives enemies disadvantage on all ranged attack rolls; no target restriction is printed.",
+        "Killing Cold's broad cold-based-effect immunity is distinct from ordinary cold damage immunity.",
+        "Claw chain has no printed cap. Trigger applies to any damage die, including the cold d6. Wording says if a 6 is rolled on any dice, make another attack; it does not explicitly award one attack per separate six. Additional attacks may chain recursively.",
+        "Carnophage has no printed living-target restriction, healing ceiling, per-turn limit, or damage-type restriction."
+      ]
+    },
+    {
+      "name": "Deathshriek Bat",
+      "source_name": "Terrorgheist",
+      "page": 67,
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "undead",
+        "alignment": "neutral evil",
+        "ac": 14,
+        "armor": "natural armor",
+        "hp": 247,
+        "hp_dice": "15d20 + 90",
+        "speed": "25 ft., fly 100 ft.",
+        "scores": [
+          25,
+          10,
+          22,
+          5,
+          10,
+          6
+        ],
+        "printed_ability_modifiers": [
+          7,
+          0,
+          6,
+          -3,
+          0,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "13",
+        "xp": 10000,
+        "saves": {
+          "DEX": 5,
+          "INT": 2,
+          "WIS": 5,
+          "CHA": 3
+        },
+        "skills": {},
+        "senses": {
+          "description": "darkvision 60 ft.",
+          "passive_perception": 10
+        },
+        "languages": "-",
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Terrorgheist",
+        "ability_and_action_facts": {
+          "traits": [],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes two attacks, one with its bite and one with its claws. It can also use its death shriek if it can."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 25 (4d8+7) piercing damage."
+            },
+            {
+              "name": "Claws",
+              "summary": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 21 (4d6+7) slashing damage and the target is grappled (escape DC 18). Until this grapple ends, the target is restrained, and it cannot use its talons on another target."
+            },
+            {
+              "name": "Death Shriek (Recharge 5-6)",
+              "summary": "Each non-undead creature within 60 feet must make a DC 18 Constitution saving throw. Failure: 21 (6d6) thunder damage and 21 (6d6) psychic damage and stunned for d3 rounds. Success: half of each damage and not stunned. No hearing requirement, repeated saving throw, or per-target immunity is printed."
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "Claws refers to talons in its grapple rider; no separate Talons action is printed.",
+        "Death Shriek targets non-undead creatures, without a requirement that they hear it. Do not silently add an audible-target restriction.",
+        "Death Shriek's d3-round stun has no repeat save or explicit timing convention for counting rounds. Preserve d3 rounds.",
+        "No regeneration, damage resistance, damage immunity, condition immunity, or special hearing/echolocation trait is printed. Lore describes poor vision, but the only printed sense is darkvision 60 ft."
+      ]
+    },
+    {
+      "name": "Winged Feral Vampire",
+      "source_name": "Vargheist",
+      "page": 74,
+      "original_5e": {
+        "size": "Large",
+        "type": "undead",
+        "alignment": "chaotic evil",
+        "ac": 11,
+        "armor": "natural armor",
+        "hp": 52,
+        "hp_dice": "5d10 + 25",
+        "speed": "30 ft., fly 50 ft.",
+        "scores": [
+          18,
+          13,
+          16,
+          6,
+          13,
+          6
+        ],
+        "printed_ability_modifiers": [
+          4,
+          1,
+          3,
+          -2,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "2",
+        "xp": 450,
+        "saves": {
+          "DEX": 3,
+          "WIS": 3
+        },
+        "skills": {
+          "Perception": 3
+        },
+        "senses": {
+          "description": "darkvision 60 ft.",
+          "passive_perception": 11
+        },
+        "languages": "-",
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Vargheist",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Vampire Weaknesses",
+              "summary": "Two printed flaws: Harmed by Running Water and Sunlight Hypersensitivity."
+            },
+            {
+              "name": "Harmed by Running Water",
+              "summary": "Takes 20 acid damage if it ends its turn in running water."
+            },
+            {
+              "name": "Sunlight Hypersensitivity",
+              "summary": "Takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, disadvantage on attack rolls and ability checks."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes one bite and two claw attacks."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6+4) piercing damage. Target's hit point maximum is reduced by the damage taken, until it finishes a long rest. Target dies if this reduces its hit point maximum to 0."
+            },
+            {
+              "name": "Claws",
+              "summary": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 9 (2d4+4) slashing damage."
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "Hit points print 52 (5d10 + 25), although CON 16 has printed modifier +3, normally +15 for five hit dice. Preserve printed HP and dice.",
+        "Passive Perception is printed 11 although Perception skill is +3; preserve 11 rather than recalculating 13.",
+        "No Regeneration trait is printed, unlike Varghulf. No Forbiddance or Stake to the Heart weakness is printed.",
+        "Bite targets one target, while Claws targets one creature. Bite's maximum-HP drain is attached directly to piercing damage and supplies no healing, necrotic damage, save, living/humanoid restriction, grapple prerequisite, or per-turn limit. Claws has no grapple rider."
+      ]
+    },
+    {
+      "name": "Vampire Ravager",
+      "source_name": "Varghulf",
+      "page": 75,
+      "original_5e": {
+        "size": "Huge",
+        "type": "undead",
+        "alignment": "chaotic evil",
+        "ac": 11,
+        "armor": "natural armor",
+        "hp": 172,
+        "hp_dice": "15d12 + 75",
+        "speed": "50 ft.",
+        "scores": [
+          23,
+          14,
+          21,
+          5,
+          8,
+          3
+        ],
+        "printed_ability_modifiers": [
+          6,
+          2,
+          5,
+          -3,
+          -1,
+          -4
+        ],
+        "proficiency_bonus": null,
+        "cr": "8",
+        "xp": 3900,
+        "saves": {
+          "DEX": 5,
+          "WIS": 2
+        },
+        "skills": {
+          "Perception": 2
+        },
+        "senses": {
+          "description": "darkvision 60 ft.",
+          "passive_perception": 9
+        },
+        "languages": "-",
+        "damage_vulnerabilities": [],
+        "damage_resistances": [],
+        "damage_immunities": [],
+        "condition_immunities": [],
+        "name": "Varghulf",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Regeneration",
+              "summary": "Regains 20 hit points at the start of its turn if it has at least 1 hit point and is not in sunlight or running water. Taking radiant damage or damage from holy water suppresses this trait at the start of its next turn."
+            },
+            {
+              "name": "Vampire Weaknesses",
+              "summary": "Two printed flaws: Harmed by Running Water and Sunlight Hypersensitivity."
+            },
+            {
+              "name": "Harmed by Running Water",
+              "summary": "Takes 20 acid damage if it ends its turn in running water."
+            },
+            {
+              "name": "Sunlight Hypersensitivity",
+              "summary": "Takes 20 radiant damage when it starts its turn in sunlight. While in sunlight, disadvantage on attack rolls and ability checks."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "summary": "Makes one bite and two claw attacks."
+            },
+            {
+              "name": "Bite",
+              "summary": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 19 (3d8+6) piercing damage. Target's hit point maximum is reduced by the damage taken, until it finishes a long rest. Target dies if this reduces its hit point maximum to 0."
+            },
+            {
+              "name": "Claws",
+              "summary": "Melee Weapon Attack: +9 to hit, reach 5 ft., one creature. Hit: 15 (2d8+6) slashing damage. Instead of dealing damage, it can grapple the target (escape DC 16)."
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "Passive Perception is printed 9 although Perception skill is +2; preserve 9 rather than recalculating 12.",
+        "Armor Class is printed 11 (natural armor) despite DEX +2. Preserve 11.",
+        "Claws' optional grapple replaces damage; it is not additional to the 15 (2d8+6) damage. No restrained condition or limit on concurrent grapples is printed. Creature reference in the printed rider is misspelled vargulf.",
+        "No Forbiddance or Stake to the Heart weakness is printed.",
+        "Lore describes wingflaps and gliding leaps, but no fly or climb speed is printed.",
+        "Bite targets one target, while Claws targets one creature. Bite's maximum-HP drain is attached directly to piercing damage and supplies no healing, necrotic damage, save, living/humanoid restriction, grapple prerequisite, or per-turn limit."
+      ]
+    }
+  ]
+}
