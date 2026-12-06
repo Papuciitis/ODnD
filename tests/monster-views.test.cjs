@@ -18,6 +18,36 @@ function setup(kind='fixture'){
 }
 const entry=(details={})=>({name:'Steel wyrmling',group:'Dragons',source:'monsters/steel-dragons.yaml',details:{meta:'Medium dragon, lawful neutral',cr:'1/2',ac:'16 (natural armor)',hp:'30 (4d8 + 12)',block:'2 / +4',speed:'30 ft., fly 60 ft.',abilities:{str:'15',dex:'10',con:'16',int:'12',wis:'11',cha:'13'},...details}});
 
+test('named ability options render as real bullets with separate shared rules',()=>{
+  const {views,helpers}=setup();
+  const description='Action; choose two different rays.\n\n* Freeze: DC 16 Dexterity save; 22 (5d8) cold damage.\n* Ice: DC 16 Constitution save or Snared.\n  Repeat the check before acting.\n\nThese save-only rays cannot be Blocked.';
+  const source=entry({actions:[{name:'Eye Rays',description}]}),before=JSON.stringify(source);
+  const row=views.statblock(source,helpers).byClass('monster-named-rule')[0];
+  assert.equal(row.all('ul').length,1);
+  assert.deepEqual(row.all('li').map(li=>li.textContent),[
+    'Freeze: DC 16 Dexterity save; 22 (5d8) cold damage.',
+    'Ice: DC 16 Constitution save or Snared. Repeat the check before acting.'
+  ]);
+  assert.deepEqual(row.all('li').map(li=>li.all('strong')[0].textContent),['Freeze: ','Ice: ']);
+  assert.equal(row.all('p').at(-1).textContent,'These save-only rays cannot be Blocked.');
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('ability lists retain spell links and literal markup without interpreting inline prose as a list',()=>{
+  const {views,helpers}=setup();
+  const description='Use Shield first.\n\n- <script>Choice</script>: Cast Shield.\n• Other: Keep <img src=x onerror=alert(1)> literal.\n* Unweave: Use Dispel\n  magic against one effect.\n\nThen use Shield normally.';
+  const block=views.statblock(entry({actions:[{name:'Options',description},{name:'Plain',description:'On 1–3, take 2 damage; otherwise move - 5 ft.'}],spell_references:[{name:'Shield',group:'Arcane spells'},{name:'Dispel magic',group:'Arcane spells'}]}),helpers);
+  const [options,plain]=block.byClass('monster-named-rule');
+  assert.equal(options.all('li').length,3);
+  assert.equal(options.byClass('monster-spell-link').length,4);
+  assert.equal(options.all('li')[2].byClass('monster-spell-link')[0].textContent,'Dispel magic');
+  assert.equal(options.all('script').length,0);
+  assert.equal(options.all('img').length,0);
+  assert.match(options.all('li')[0].textContent,/<script>Choice<\/script>:/);
+  assert.equal(plain.all('ul').length,0);
+  assert.equal(plain.byClass('monster-rule-description')[0].tag,'span');
+});
+
 test('addition groups use explicit membership newest first and preserve the selected row order',()=>{
   const {views}=setup(),section={key:'monsters'},row=(name,batch,extra={})=>({section,entry:{...entry({source_addition_batch:batch,...extra}),name}});
   const old={id:'old',label:'Earlier creature conversions',order:'1'},latest={id:'latest',label:'Elven creatures & other monsters',order:2};

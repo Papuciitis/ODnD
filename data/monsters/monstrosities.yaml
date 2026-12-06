@@ -2713,7 +2713,26 @@ entries:
   traits:
   - name: Aura of Madness
     description: |-
-      Each other creature that starts its turn within 40 ft. and can see the chimera makes a DC 13 Wisdom save. Failure: Shocked until the start of its next turn, using the full current condition including its low-Constitution special rule; then roll 1d10 for this turn. 1–4: do nothing. 5–7: take no action or bonus action and spend available movement in a uniformly rolled compass direction (roll 1d8), stopping at an obstacle or an obviously deadly drop; normal movement and opportunity-attack rules apply. 8–9: make one legal melee attack against a uniformly selected other creature in that attack’s reach, or do nothing if none is legal. 10: make one melee attack against itself that hits automatically, without an attack roll or automatic critical; normal damage and Block apply. Use any legal available single melee attack, including an unarmed strike. For 8–9, choose an attack with at least one legal other-creature target if any such attack is available, then choose uniformly among that attack’s legal targets. These results replace voluntary actions, bonus actions and movement for that turn except the specifically required movement/attack; no Multiattack is granted. Automatic conditions/saves and defensive Block remain possible. If it cannot legally make the required attack, it does nothing. Success has no effect; there is no granted immunity. The chimera is excluded from its own aura. At the next turn start, the old Shocked expires before fresh exposure.
+      Each other creature that starts its turn within 40 ft. and can see the chimera makes a DC 13 Wisdom
+      save. Failure: Shocked until the start of its next turn, using the full current condition including its
+      low-Constitution special rule; then roll 1d10 for this turn.
+
+      * 1–4: do nothing.
+      * 5–7: take no action or bonus action and spend available movement in a uniformly rolled compass
+        direction (roll 1d8), stopping at an obstacle or an obviously deadly drop; normal movement and
+        opportunity-attack rules apply.
+      * 8–9: make one legal melee attack against a uniformly selected other creature in that attack’s reach,
+        or do nothing if none is legal.
+      * 10: make one melee attack against itself that hits automatically, without an attack roll or automatic
+        critical; normal damage and Block apply.
+
+      Use any legal available single melee attack, including an unarmed strike. For 8–9, choose an attack with
+      at least one legal other-creature target if any such attack is available, then choose uniformly among
+      that attack’s legal targets. These results replace voluntary actions, bonus actions and movement for
+      that turn except the specifically required movement/attack; no Multiattack is granted. Automatic
+      conditions/saves and defensive Block remain possible. If it cannot legally make the required attack, it
+      does nothing. Success has no effect; there is no granted immunity. The chimera is excluded from its own
+      aura. At the next turn start, the old Shocked expires before fresh exposure.
   - name: Spurting Bile Blood
     description: |-
       Whenever a creature within 5 ft. actually deals piercing or slashing damage to the chimera, that dealer takes 5 (1d10) acid damage automatically, without a save, reaction or Block. Trigger once for each damage event, not per die or physical component. A miss, a Block preventing all such damage, or dealing 0 qualifying damage triggers none. Separate qualifying attacks each trigger. This does not require a weapon attack.
@@ -3276,18 +3295,26 @@ entries:
       first 20 ft. of its own fall for fall-damage calculation when making this descent. This grants no extra action, automatic
       hit or automatic surprise.
   - name: Armor Feeding
-    description: After Destructive Claws deals positive damage to an unblocked target wearing armor or wielding a shield,
-      the target chooses one such item and makes a DC 12 Dexterity save. Success prevents all item damage. Failure gives that
-      item one feeding mark and grants the bear +1 AC until the start of its next turn. This bonus never exceeds +1 regardless
-      of marks, items or attacks and does not grant Block. Magical and nonmagical armor/shields are eligible, but artifacts,
-      natural armor, body parts, packed gear and other magic items are not. An item whose own rules explicitly prevent this
-      damage remains protected. Each feeding mark reduces the AC that item contributes by 1, to a minimum contribution of
-      0; marks do not alter its Block, training, attacks or other properties. At five feeding marks the item is destroyed
-      and loses all its benefits. Marks remain with the physical item across different bears. Until destruction, 1 hour of
-      work with suitable smith's or leatherworking tools and a DC 12 Intelligence check repairs one mark, including physical damage to
-      a magical item without changing its magic. A failed repair consumes the hour but causes no further damage. Ordinary
-      cleaning and rest do not remove marks. Destroyed equipment must be replaced or restored by an existing effect explicitly
-      capable of restoring that item; this power supplies no automatic magic-item restoration.
+    description: |-
+      After Destructive Claws deals positive damage to an unblocked target wearing armor or wielding a shield,
+      the target chooses one such item and makes a DC 12 Dexterity save.
+
+      * Success prevents all item damage.
+      * Failure gives that item one feeding mark and grants the bear +1 AC until the start of its next turn.
+        This bonus never exceeds +1 regardless of marks, items or attacks and does not grant Block.
+      * Magical and nonmagical armor/shields are eligible, but artifacts, natural armor, body parts, packed
+        gear and other magic items are not. An item whose own rules explicitly prevent this damage remains
+        protected.
+      * Each feeding mark reduces the AC that item contributes by 1, to a minimum contribution of 0; marks do
+        not alter its Block, training, attacks or other properties.
+      * At five feeding marks the item is destroyed and loses all its benefits. Marks remain with the physical
+        item across different bears.
+      * Until destruction, 1 hour of work with suitable smith's or leatherworking tools and a DC 12
+        Intelligence check repairs one mark, including physical damage to a magical item without changing its
+        magic. A failed repair consumes the hour but causes no further damage. Ordinary cleaning and rest do
+        not remove marks.
+      * Destroyed equipment must be replaced or restored by an existing effect explicitly capable of restoring
+        that item; this power supplies no automatic magic-item restoration.
   actions:
   - name: Destructive Claws
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 6 (1d8 + 2) slashing damage.

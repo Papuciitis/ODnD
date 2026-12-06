@@ -3205,13 +3205,17 @@ entries:
       target. Very inaccurate gives disadvantage if it moved since the start of its previous turn. Two hands, no
       shield; Reload III costs a separate action after firing; bow must already be loaded for reaction shots.'
   - name: 'Grow Arrow: choose rider when preparing'
-    description: 'Moonglove Resin: unblocked strike adds 2d6 poison damage. Bramble Trail: unblocked strike forces
-      DC 15 Strength save; failure: Snared for 1 minute and takes 1d8 piercing at the end of each of its turns while
-      Snared. Target or an adjacent helper may use an action for Athletics/Acrobatics DC 15 to tear away brambles,
-      ending the effect; also ends if brambles take 5 slashing or fire damage (AC 10). Alarm Pheromone: for 1 minute,
-      willing allied beasts/plants within 30 ft. of the struck target know its direction and have advantage on checks
-      to follow its trail; grants no attack, control or involuntary hostility. No rider activates on a successful
-      Block.'
+    description: |-
+      * Moonglove Resin: unblocked strike adds 2d6 poison damage.
+      * Bramble Trail: unblocked strike forces DC 15 Strength save; failure: Snared for 1 minute and takes 1d8
+        piercing at the end of each of its turns while Snared. Target or an adjacent helper may use an action
+        for Athletics/Acrobatics DC 15 to tear away brambles, ending the effect; also ends if brambles take 5
+        slashing or fire damage (AC 10).
+      * Alarm Pheromone: for 1 minute, willing allied beasts/plants within 30 ft. of the struck target know
+        its direction and have advantage on checks to follow its trail; grants no attack, control or
+        involuntary hostility.
+
+      No rider activates on a successful Block.
   ability_score_status: sourced
   block_rules: 'Rested Block maximum 5: Dexterity 4 + equipment 1. Block check +8 (Dexterity +4, trained armor proficiency
     +3, Protection +1). After an attack hits, spend one Block as a free action before damage and check against its
@@ -3554,21 +3558,28 @@ entries:
   saves: Con +9, Cha +10
   reactions:
   - name: Catch and Redirect (5/day)
-    description: 'When it sees a caster within 60 ft. begin a single-target hostile spell targeting the spellcatcher
-      or one visible creature within 15 ft. of it, spend one use before the spell resolves and make Arcana +12 against
-      that spell’s current effect save DC. The caster and threatened target must be in clear line of effect. If
-      no current effect DC can be determined, this reaction cannot be used. Only a non-area spell with exactly one
-      creature target is eligible; self-only, beneficial, willing-only, multi-target, already-resolved and already-redirected/reflected
-      spells are ineligible. On failure the original spell resolves normally. On success choose one legal hostile
-      target, including the original caster, that the spellcatcher sees with a clear legal route within the original
-      spell’s range measured from the spellcatcher; if none exists, the original target remains and no redirection
-      occurs. Resolve the original one effect once at its originally paid level and components, using the spellcatcher’s
-      CHA 5, spell attack +10, save DC 18 where an attack/save is required. Keep its original damage, duration and
-      concentration responsibility with original caster; if caster cannot legally maintain it, it ends normally.
-      Gain no copied targets, free optional upgrades, slots or second spell. Mark it redirected: it cannot trigger
-      any reflection/redirect ability again, including another spellcatcher. A redirected attack uses Block DC 18
-      unless the current effect explicitly modifies Block or cannot be Blocked; a save-only effect remains unblockable.
-      This spends the normal single reaction and one use even on failure; recover uses after 24 hours.'
+    description: |-
+      When it sees a caster within 60 ft. begin a single-target hostile spell targeting the spellcatcher or
+      one visible creature within 15 ft. of it, spend one use before the spell resolves and make Arcana +12
+      against that spell’s current effect save DC. The caster and threatened target must be in clear line of
+      effect. If no current effect DC can be determined, this reaction cannot be used.
+
+      * Only a non-area spell with exactly one creature target is eligible; self-only, beneficial,
+        willing-only, multi-target, already-resolved and already-redirected/reflected spells are ineligible.
+      * On failure the original spell resolves normally.
+      * On success choose one legal hostile target, including the original caster, that the spellcatcher sees
+        with a clear legal route within the original spell’s range measured from the spellcatcher; if none
+        exists, the original target remains and no redirection occurs.
+      * Resolve the original one effect once at its originally paid level and components, using the
+        spellcatcher’s CHA 5, spell attack +10, save DC 18 where an attack/save is required. Keep its original
+        damage, duration and concentration responsibility with original caster; if caster cannot legally
+        maintain it, it ends normally. Gain no copied targets, free optional upgrades, slots or second spell.
+      * Mark it redirected: it cannot trigger any reflection/redirect ability again, including another
+        spellcatcher.
+      * A redirected attack uses Block DC 18 unless the current effect explicitly modifies Block or cannot be
+        Blocked; a save-only effect remains unblockable.
+
+      This spends the normal single reaction and one use even on failure; recover uses after 24 hours.
 - name: Swamp Elf Charmwright
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Swamp Elf Charmwright

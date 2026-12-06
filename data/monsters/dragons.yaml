@@ -203,7 +203,17 @@ entries:
       Each creature the dragon chooses within 120 feet that is aware of it makes a DC 21 Wisdom save. On failure, it becomes Afraid for 1 minute: subtract 1d8 from its d20 rolls; while it can detect the dragon, it must use movement actions at the start of its turn to move away or forfeit those actions. It repeats the save at the end of each of its turns, ending the effect on success. Success or the effect ending grants immunity to this dragon's Frightful Presence for 24 hours. Use the current Afraid condition, including its repeated-fear escalation. This saving-throw effect cannot be Blocked.
   - name: Breath Attack (Recharge 5-6)
     description: |-
-      Choose acid or poison gas; both share one recharge. Acid fills a 90-foot line 10 feet wide: each creature in it makes a DC 22 Dexterity save, taking 67 (15d8) acid damage on failure or half on success. Poison fills a 90-foot cone: each creature in it makes a DC 22 Constitution save, taking 77 (22d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
+      Choose acid or poison gas; both share one recharge.
+
+      * Acid fills a 90-foot line 10 feet wide: each creature in it makes a DC 22 Dexterity save, taking 67
+        (15d8) acid damage on failure or half on success.
+      * Poison fills a 90-foot cone: each creature in it makes a DC 22 Constitution save, taking 77 (22d6)
+        poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage
+        immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the
+        Poisoned condition.
+
+      Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on
+      5-6, regain this action. A short or long rest also restores the breath.
   - name: Change Shape
     description: |-
       The dragon takes the shape of a humanoid or beast of Large size or smaller, choosing its physical appearance. A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size. The form lasts until it uses this action to change again or return to its true form, drops to 0 HP, or dies. Using a breath weapon or natural attack immediately ends the transformation.
@@ -307,7 +317,17 @@ entries:
       Each creature the dragon chooses within 120 feet that is aware of it makes a DC 19 Wisdom save. On failure, it becomes Afraid for 1 minute: subtract 1d8 from its d20 rolls; while it can detect the dragon, it must use movement actions at the start of its turn to move away or forfeit those actions. It repeats the save at the end of each of its turns, ending the effect on success. Success or the effect ending grants immunity to this dragon's Frightful Presence for 24 hours. Use the current Afraid condition, including its repeated-fear escalation. This saving-throw effect cannot be Blocked.
   - name: Breath Attack (Recharge 5-6)
     description: |-
-      Choose acid or poison gas; both share one recharge. Acid fills a 60-foot line 5 feet wide: each creature in it makes a DC 18 Dexterity save, taking 54 (12d8) acid damage on failure or half on success. Poison fills a 60-foot cone: each creature in it makes a DC 18 Constitution save, taking 56 (16d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
+      Choose acid or poison gas; both share one recharge.
+
+      * Acid fills a 60-foot line 5 feet wide: each creature in it makes a DC 18 Dexterity save, taking 54
+        (12d8) acid damage on failure or half on success.
+      * Poison fills a 60-foot cone: each creature in it makes a DC 18 Constitution save, taking 56 (16d6)
+        poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage
+        immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the
+        Poisoned condition.
+
+      Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on
+      5-6, regain this action. A short or long rest also restores the breath.
   - name: Change Shape
     description: |-
       The dragon takes the shape of a humanoid or beast of Huge size or smaller, choosing its physical appearance. A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size. The form lasts until it uses this action to change again or return to its true form, drops to 0 HP, or dies. Using a breath weapon or natural attack immediately ends the transformation.
@@ -402,7 +422,17 @@ entries:
       Melee attack: +10 to hit; reach 5 ft.; one target; Block DC 18. On an unblocked strike, deal 13 (2d6 + 6) slashing damage.
   - name: Breath Attack (Recharge 5-6)
     description: |-
-      Choose acid or poison gas; both share one recharge. Acid fills a 30-foot line 5 feet wide: each creature in it makes a DC 14 Dexterity save, taking 49 (11d8) acid damage on failure or half on success. Poison fills a 30-foot cone: each creature in it makes a DC 14 Constitution save, taking 42 (12d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
+      Choose acid or poison gas; both share one recharge.
+
+      * Acid fills a 30-foot line 5 feet wide: each creature in it makes a DC 14 Dexterity save, taking 49
+        (11d8) acid damage on failure or half on success.
+      * Poison fills a 30-foot cone: each creature in it makes a DC 14 Constitution save, taking 42 (12d6)
+        poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage
+        immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the
+        Poisoned condition.
+
+      Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on
+      5-6, regain this action. A short or long rest also restores the breath.
   - name: Change Shape
     description: |-
       The dragon takes the shape of a humanoid or beast of Large size or smaller, choosing its physical appearance. A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size. The form lasts until it uses this action to change again or return to its true form, drops to 0 HP, or dies. Using a breath weapon or natural attack immediately ends the transformation.
@@ -455,7 +485,17 @@ entries:
       Melee attack: +6 to hit; reach 5 ft.; one creature; Block DC 14. On an unblocked strike, deal 9 (1d10 + 4) piercing damage plus 3 (1d6) acid damage. The acid rider is part of the blockable attack.
   - name: Breath Attack (Recharge 5-6)
     description: |-
-      Choose acid or poison gas; both share one recharge. Acid fills a 15-foot line 5 feet wide: each creature in it makes a DC 11 Dexterity save, taking 22 (5d8) acid damage on failure or half on success. Poison fills a 15-foot cone: each creature in it makes a DC 11 Constitution save, taking 21 (6d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
+      Choose acid or poison gas; both share one recharge.
+
+      * Acid fills a 15-foot line 5 feet wide: each creature in it makes a DC 11 Dexterity save, taking 22
+        (5d8) acid damage on failure or half on success.
+      * Poison fills a 15-foot cone: each creature in it makes a DC 11 Constitution save, taking 21 (6d6)
+        poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage
+        immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the
+        Poisoned condition.
+
+      Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on
+      5-6, regain this action. A short or long rest also restores the breath.
   - name: Change Shape
     description: |-
       The dragon takes the shape of a humanoid or beast of Medium size or smaller, choosing its physical appearance. A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size. The form lasts until it uses this action to change again or return to its true form, drops to 0 HP, or dies. Using a breath weapon or natural attack immediately ends the transformation.

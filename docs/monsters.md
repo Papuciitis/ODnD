@@ -4,6 +4,22 @@ The manual keeps its creature profiles in canonical family files, including spel
 
 Each creature has one complete current definition. Original imports are reference evidence under `reference/monsters/`, outside published rules. The old shared `custom.yaml` replacement layer is retired. See [source organization](monster-organization.md) and [adding creatures](../data/monsters/README.md).
 
+## Ability lists
+
+For abilities with several rays, breath types, riders or roll outcomes, keep the shared action/targeting rules first, then put each option on its own bullet line in a literal description. Use `*`, `-` or `•` followed by a space. An option's label before a colon appears in bold; indent wrapped lines by two spaces to keep them in the same option. A blank line ends the list, so shared restrictions can follow as their own paragraph. The normal monster editor and complete-family YAML export retain this formatting. Ordinary descriptions remain ordinary prose.
+
+```yaml
+  - name: Eye Rays
+    description: |-
+      Action; choose two different rays against different visible creatures within 60 ft.
+
+      * Freeze: Resolve the printed save and cold damage.
+      * Ice: Resolve the printed save and Snared procedure.
+        Keep the escape checks with this option.
+
+      These save-only rays cannot be Blocked.
+```
+
 ## Conversion conventions
 
 For compatible 5e imports, printed creature AC, HP, speed, attacks and six abilities remain fixed monster statistics. Other systems require explicit conversions: see [Mixed-system conversions](cross-system-monsters.md) for eight-attribute ratings, legacy d20 level/BAB bonuses, equipment and legacy conditions. Block follows the current combat rules; natural armor alone does not grant armor training or additional Block. Ordinary proficient attacks show Block DC equal to their attack bonus plus 8, subject to explicit weapon or feature exceptions. Damage and attached on-strike effects require an unblocked strike; effects resolved solely by saving throws cannot be Blocked.

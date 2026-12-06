@@ -2816,7 +2816,23 @@ entries:
   actions:
   - name: Rolling Pinwheel
     description: |-
-      Spend an action after moving at least 15 ft. straight toward a creature and ending adjacent to it. That creature chooses one saving throw for the entire contact: DC 15 Dexterity or DC 18 Strength. Failure deals 5 (2d4) bludgeoning damage, then the creature immediately repeats the same chosen save; each further failure deals 5 (2d4) slashing damage. Repeat until it succeeds or reaches 0 HP. A Strength success stops the wheel. A Dexterity success or the target reaching 0 HP sends the wheel onward in the same straight direction, using only movement remaining from its current move action; no new movement is granted. Stop at an impassable obstacle or when that movement runs out. If that path reaches another creature, resolve this procedure against it without another 15-ft. run-up. The wheel cannot voluntarily turn during this action or pass through an occupied space before resolving contact. If a repeat cannot possibly damage the target and its chosen save cannot possibly succeed, stop against that target instead of repeating an irresolvable loop. This is one action and uses the same movement budget throughout; the repeated saves grant no extra turns or actions. It uses no attack roll and cannot be Blocked.
+      Spend an action after moving at least 15 ft. straight toward a creature and ending adjacent to it. That
+      creature chooses one saving throw for the entire contact: DC 15 Dexterity or DC 18 Strength.
+
+      * Failure deals 5 (2d4) bludgeoning damage, then the creature immediately repeats the same chosen save;
+        each further failure deals 5 (2d4) slashing damage. Repeat until it succeeds or reaches 0 HP.
+      * A Strength success stops the wheel.
+      * A Dexterity success or the target reaching 0 HP sends the wheel onward in the same straight direction,
+        using only movement remaining from its current move action; no new movement is granted. Stop at an
+        impassable obstacle or when that movement runs out.
+      * If that path reaches another creature, resolve this procedure against it without another 15-ft.
+        run-up. The wheel cannot voluntarily turn during this action or pass through an occupied space before
+        resolving contact.
+      * If a repeat cannot possibly damage the target and its chosen save cannot possibly succeed, stop
+        against that target instead of repeating an irresolvable loop.
+
+      This is one action and uses the same movement budget throughout; the repeated saves grant no extra turns
+      or actions. It uses no attack roll and cannot be Blocked.
   - name: Unarmed Strike
     description: |-
       Melee attack: +0 to hit, reach 5 ft., one creature; Block DC 8. Unblocked strike: 1 (1d4 - 1) bludgeoning damage, minimum 0.
@@ -3599,32 +3615,48 @@ entries:
     description: 'Action; Dexterity-based magical melee attack: +5 to hit, reach 5 ft., one creature; Block DC 13. Unblocked
       strike: 12 (3d6 + 2) necrotic damage.'
   - name: Eye Ray
-    description: 'Action; spend one ray use and choose one visible creature within 60 ft. Chill of the Grave: DC 15 Constitution
-      save; failure takes 9 (2d8) cold plus 9 (2d8) necrotic damage and has all speeds halved until the end of its next turn;
-      success takes half of each damage component without the speed change. Killing Thought: DC 15 Wisdom save; failure takes
-      13 (3d8) psychic damage and, if its reaction is available, must spend it to make one ordinary melee weapon attack against
-      another creature the eye chooses within its reach. The target chooses which currently held melee weapon to use, or an
-      unarmed strike if it holds none; it draws no weapon, gains no movement and spends no spell, charge or limited resource.
-      The ordinary attack roll and target''s Block apply. Success takes half psychic damage without the compelled attack.
-      The ray itself is save-only and cannot be Blocked.'
+    description: |-
+      Action; spend one ray use and choose one visible creature within 60 ft.
+
+      * Chill of the Grave: DC 15 Constitution save; failure takes 9 (2d8) cold plus 9 (2d8) necrotic damage
+        and has all speeds halved until the end of its next turn; success takes half of each damage component
+        without the speed change.
+      * Killing Thought: DC 15 Wisdom save; failure takes 13 (3d8) psychic damage and, if its reaction is
+        available, must spend it to make one ordinary melee weapon attack against another creature the eye
+        chooses within its reach. The target chooses which currently held melee weapon to use, or an unarmed
+        strike if it holds none; it draws no weapon, gains no movement and spends no spell, charge or limited
+        resource. The ordinary attack roll and target's Block apply. Success takes half psychic damage without
+        the compelled attack.
+
+      The ray itself is save-only and cannot be Blocked.
   - name: Ghostly Possession (1/24 hours)
-    description: 'Action; one visible Medium or smaller humanoid within 30 ft. makes a DC 15 Wisdom save. Success: no effect.
-      Failure: the eye enters that host and disappears from separate targeting for up to 1 minute; this is possession, not
-      the Ethereal condition. The host remains present, conscious and aware. At the start of every host turn, before any commanded
-      activity, the host may make a free DC 15 Charisma check to end the possession, even if a condition prevents actions
-      or saves. The host may also make that check whenever it takes damage. During the host''s turn the eye chooses how its
-      normal move action is spent and may use its normal action for one ordinary melee weapon attack with a currently held
-      weapon or unarmed strike. It cannot force additional actions, a Multiattack, spellcasting, charges, voluntary falling
-      or other directly destructive movement; the host controls any remaining bonus action or reaction. The host uses its
-      own statistics and obeys its own conditions, costs and movement limits. While inside, the eye cannot take independent
-      actions, bonus actions, movement or reactions, including Withering Bite, rays, central-eye powers and Etherealness.
-      On its own turn it may only use the printed no-action release and resolve automatic possession administration, durations
-      or required recovery. Directing the host uses only the host’s printed turn and resources. The eye retains its own HP
-      and gains no host defenses. An effect that turns undead can target this possessing eye through the host, using its own
-      statistics; successful turning ends possession. Antimagic affecting the host ends possession. It also ends at 1 minute,
-      if the host reaches 0 HP, the eye is Incapacitated, or the eye releases it at the start of its own turn without an action.
-      On ending, the eye appears in the nearest free space within 5 ft. of the host, or the nearest free space beyond that
-      if necessary. No damage automatically transfers between host and eye. A failed free check never prevents a later check.'
+    description: |-
+      Action; one visible Medium or smaller humanoid within 30 ft. makes a DC 15 Wisdom save. Success: no
+      effect. Failure: the eye enters that host and disappears from separate targeting for up to 1 minute;
+      this is possession, not the Ethereal condition. The host remains present, conscious and aware.
+
+      * At the start of every host turn, before any commanded activity, the host may make a free DC 15
+        Charisma check to end the possession, even if a condition prevents actions or saves. The host may also
+        make that check whenever it takes damage.
+      * During the host's turn the eye chooses how its normal move action is spent and may use its normal
+        action for one ordinary melee weapon attack with a currently held weapon or unarmed strike. It cannot
+        force additional actions, a Multiattack, spellcasting, charges, voluntary falling or other directly
+        destructive movement; the host controls any remaining bonus action or reaction. The host uses its own
+        statistics and obeys its own conditions, costs and movement limits.
+      * While inside, the eye cannot take independent actions, bonus actions, movement or reactions, including
+        Withering Bite, rays, central-eye powers and Etherealness. On its own turn it may only use the printed
+        no-action release and resolve automatic possession administration, durations or required recovery.
+        Directing the host uses only the host’s printed turn and resources.
+      * The eye retains its own HP and gains no host defenses.
+      * An effect that turns undead can target this possessing eye through the host, using its own statistics;
+        successful turning ends possession. Antimagic affecting the host ends possession.
+      * It also ends at 1 minute, if the host reaches 0 HP, the eye is Incapacitated, or the eye releases it
+        at the start of its own turn without an action.
+      * On ending, the eye appears in the nearest free space within 5 ft. of the host, or the nearest free
+        space beyond that if necessary.
+
+      No damage automatically transfers between host and eye. A failed free check never prevents a later
+      check.
   - name: Etherealness
     description: Action; gain or end the current Ethereal condition, changing state rather than plane or position. While Ethereal
       it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material
@@ -3716,25 +3748,35 @@ entries:
       strike: 15 (3d8 + 2) necrotic damage. A living target also makes a DC 17 Constitution save, becoming Weakened until
       the end of its next turn on failure. A successful Block prevents damage and the attached save.'
   - name: Eye Rays
-    description: 'Action; choose up to three different rays below, each once, and assign each to one visible creature within
-      120 ft. A creature may be targeted by at most two rays from this action. Resolve rays separately in the chosen order,
-      checking sight, range and antimagic for each. All ray effects are saving-throw-only and cannot be Blocked. Vitality
-      Chill: a living creature makes a DC 17 Constitution save, taking 18 (4d8) necrotic damage on failure or half on success;
-      undead and constructs are ineligible. Withering: DC 17 Constitution save; failure takes 13 (3d8) necrotic damage and
-      is Weakened until the end of its next turn; success takes half without Weakened. Boneshatter: a creature with bones
-      or an external rigid shell makes a DC 17 Constitution save; failure takes 18 (4d8) force damage and has all speeds halved
-      until the end of its next turn; success takes half without slowing. Gaseous or Ethereal creatures and creatures without
-      bones or a rigid shell are ineligible. Flesh Sear: DC 17 Dexterity save, taking 18 (4d8) acid damage on failure or half
-      on success. Undeath Assault: DC 17 Strength save; failure takes 13 (3d8) force damage, is pushed up to 10 ft. directly
-      away along a legal path and falls Prone; success takes half without movement or Prone. Fear: DC 17 Wisdom save or Afraid
-      of the sphere for up to 1 minute; repeat the save at the end of each affected turn to end it. Any successful fear save
-      or that fear ending grants immunity to this sphere''s Fear ray for 24 hours; reapplication never escalates fear. Hold
-      Being: DC 17 Wisdom save or Paralyzed until the end of that target''s next turn; success has no effect. This duration
-      ends automatically with no repeat-save requirement. Enervation: DC 17 Constitution save, taking 18 (4d8) necrotic damage
-      on failure or half on success; on failure also reduce HP maximum by the necrotic damage actually taken after resistance/immunity,
-      including damage absorbed by temporary HP. Clamp current HP to the new maximum. This reduction lasts until the target
-      finishes a short or long rest and does not itself heal when removed; reductions from this sphere do not stack, retaining
-      only the largest. A creature dies if its HP maximum reaches 0. No ray creates undead or casts a player spell.'
+    description: |-
+      Action; choose up to three different rays below, each once, and assign each to one visible creature
+      within 120 ft. A creature may be targeted by at most two rays from this action. Resolve rays separately
+      in the chosen order, checking sight, range and antimagic for each. All ray effects are saving-throw-only
+      and cannot be Blocked.
+
+      * Vitality Chill: a living creature makes a DC 17 Constitution save, taking 18 (4d8) necrotic damage on
+        failure or half on success; undead and constructs are ineligible.
+      * Withering: DC 17 Constitution save; failure takes 13 (3d8) necrotic damage and is Weakened until the
+        end of its next turn; success takes half without Weakened.
+      * Boneshatter: a creature with bones or an external rigid shell makes a DC 17 Constitution save; failure
+        takes 18 (4d8) force damage and has all speeds halved until the end of its next turn; success takes
+        half without slowing. Gaseous or Ethereal creatures and creatures without bones or a rigid shell are
+        ineligible.
+      * Flesh Sear: DC 17 Dexterity save, taking 18 (4d8) acid damage on failure or half on success.
+      * Undeath Assault: DC 17 Strength save; failure takes 13 (3d8) force damage, is pushed up to 10 ft.
+        directly away along a legal path and falls Prone; success takes half without movement or Prone.
+      * Fear: DC 17 Wisdom save or Afraid of the sphere for up to 1 minute; repeat the save at the end of each
+        affected turn to end it. Any successful fear save or that fear ending grants immunity to this sphere's
+        Fear ray for 24 hours; reapplication never escalates fear.
+      * Hold Being: DC 17 Wisdom save or Paralyzed until the end of that target's next turn; success has no
+        effect. This duration ends automatically with no repeat-save requirement.
+      * Enervation: DC 17 Constitution save, taking 18 (4d8) necrotic damage on failure or half on success; on
+        failure also reduce HP maximum by the necrotic damage actually taken after resistance/immunity,
+        including damage absorbed by temporary HP. Clamp current HP to the new maximum. This reduction lasts
+        until the target finishes a short or long rest and does not itself heal when removed; reductions from
+        this sphere do not stack, retaining only the largest. A creature dies if its HP maximum reaches 0.
+
+      No ray creates undead or casts a player spell.
   - name: Etherealness
     description: Action; gain or end the current Ethereal condition, changing state rather than plane or position. While Ethereal
       it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material

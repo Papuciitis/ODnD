@@ -420,6 +420,12 @@ td p + p { margin-top: .4rem !important; }
 .monster-named-rule { margin: 0 0 .55rem; break-inside: avoid; }
 .monster-rule-name { font-weight: 750; }
 .monster-rule-description { white-space: pre-line; }
+.monster-named-rule.monster-rule-with-options { break-inside: auto; }
+.monster-rule-content { overflow-wrap: anywhere; }
+.monster-rule-content > p { margin: .3rem 0; }
+.monster-rule-options { margin: .35rem 0 .45rem; padding-left: 1.35rem; list-style: disc; }
+.monster-rule-options > li { margin: .3rem 0; padding-left: .1rem; break-inside: avoid; }
+.monster-rule-options .monster-rule-description { white-space: normal; }
 .monster-rule-extra { margin-top: .15rem; }
 .monster-additional-rule :is(p,ul,ol,dl) { margin-top: .3rem; margin-bottom: .45rem; }
 .monster-additional-rule .field { margin-top: .5rem; }
@@ -783,6 +789,7 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
 .many-dudes-sheet-panels, .many-dudes-sheet-panel, .many-dudes-sheet-panel-content { min-width: 0; }
 .many-dudes-sheet-panel-content > :first-child { margin-top: 0; }
 .many-dudes-sheet-panel-content .monster-named-rule { break-inside: avoid-column; }
+.many-dudes-sheet-panel-content .monster-rule-with-options { break-inside: auto; }
 .many-dudes-sheet-panel-content .many-dudes-explanation { column-span: all; }
 .many-dudes-preview .monster-score-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem .35rem; }
 .many-dudes-score-controls { display: grid; grid-template-columns: 1.65rem minmax(0, 1fr) 1.65rem; align-items: center; gap: .12rem; }

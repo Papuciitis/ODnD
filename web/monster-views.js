@@ -240,6 +240,29 @@
         span.append(helpers.link(text.slice(best.at,best.at+best.name.length),{section:"spells",entry:ref.name,group:ref.group},"monster-spell-link"));cursor=best.at+best.name.length;
       }return span;
     }
+    function ruleText(text){
+      // Only explicit author-written list lines change layout; never guess options from rule prose.
+      if(!/^[\t ]*[-*•]\s+\S/m.test(text))return linked(text);
+      const content=el("div","monster-rule-content");let list=null,optionLines=[],lines=[];
+      function paragraph(){if(lines.length){const p=el("p");p.append(linked(lines.join(" ")));content.append(p);lines=[];}}
+      function option(){
+        if(!optionLines.length)return;
+        const text=optionLines.join(" "),item=el("li"),label=text.match(/^([^:]{1,120}:)\s*(.*)$/);
+        if(label){const title=el("strong","monster-option-name");title.append(linked(label[1]+" "));item.append(title,linked(label[2]));}
+        else item.append(linked(text));
+        list.append(item);optionLines=[];
+      }
+      for(const line of text.split(/\r?\n/)){
+        const bullet=line.match(/^[\t ]*[-*•]\s+(.+)/);
+        if(bullet){
+          paragraph();option();
+          if(!list){list=el("ul","monster-rule-options");content.append(list);}
+          optionLines=[bullet[1]];
+        }else if(optionLines.length&&/^[\t ]+\S/.test(line))optionLines.push(line.trim());
+        else{option();list=null;if(line.trim())lines.push(line.trim());else paragraph();}
+      }
+      option();paragraph();return content;
+    }
     for(const key of ["traits","actions","bonus_actions","reactions"]){
       d[key]=(d[key]||[]).filter(row=>{
         const match=String(row.description||"").match(/^Spell: (.+?) \(([^)]+)\)\./);
@@ -279,7 +302,10 @@
       for(const record of records){if(!object(record)){section.append(renderValue(record,title));continue;}const row=el("div","monster-named-rule"),name=record.name??"",description=record.description??record.desc;
         if(name)row.setAttribute("data-action-name",String(name));row.setAttribute("data-action-field",key);
         if(name){const strong=el("strong","monster-rule-name");strong.append(el("em","",String(name).replace(/\.$/,"")+". "));row.append(strong);}
-        if(present(description))row.append(typeof description==="string"?linked(description):renderValue(description,title));
+        if(present(description)){
+          const text=typeof description==="string"?ruleText(description):renderValue(description,title);row.append(text);
+          if(text.className==="monster-rule-content")row.className+=" monster-rule-with-options";
+        }
         for(const[field,value]of Object.entries(record))if(!["name","description","desc"].includes(field)&&present(value))compact(row,label(field),value,"monster-rule-extra");section.append(row);
       }body.append(section);
     }
@@ -340,7 +366,7 @@
       if(key==="source_addition_batch")continue;
       if(provenance(key)){known.add(key);fold(sourceNotes,key==="original_5e"?"Original source statblock":label(key),value,"monster-provenance");}
       if(known.has(key)||!present(value))continue;
-      const section=el("section","monster-stat-section monster-additional-rule");section.setAttribute("data-field",key);section.append(el(heading(depth+1),"monster-section-heading",label(key)),(typeof value==="string"?linked(value):renderValue(value,label(key))));body.append(section);
+      const section=el("section","monster-stat-section monster-additional-rule");section.setAttribute("data-field",key);section.append(el(heading(depth+1),"monster-section-heading",label(key)),(typeof value==="string"?ruleText(value):renderValue(value,label(key))));body.append(section);
     }
     if(sourceNotes.children.length>1)notes.append(sourceNotes);
     if(Array.isArray(d.spell_references)&&d.spell_references.length){const spells=el("details","monster-stat-note monster-spell-references");spells.append(el("summary","","Current spell rules"));const list=el("ul","monster-spell-list");for(const reference of d.spell_references){const row=el("li");if(helpers.link)row.append(helpers.link(reference.name,{section:"spells",entry:reference.name,group:reference.group},"monster-spell-link"));else row.append(el("strong","",reference.name));if(reference.source_spell&&normalize(reference.source_spell)!==normalize(reference.name))row.append(el("span",""," (replaces "+reference.source_spell+")"));for(const[key,value]of Object.entries(reference))if(!["name","group","source_spell"].includes(key)&&present(value))fold(row,label(key),value);list.append(row);}spells.append(list);notes.append(spells);}

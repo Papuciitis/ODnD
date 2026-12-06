@@ -212,7 +212,15 @@ entries:
       Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d10 + 4 slashing plus 3d6 psychic damage.
   - name: Eye Rays (recharge 5-6)
     description: |-
-      Choose 3 rays, each targeting one visible creature within 60 ft.; a target can be selected more than once. Flame: DC 17 Dexterity, 8d6 fire, half on success. Ruin: DC 17 Constitution, 6d8 necrotic, half on success. Unraveling: DC 17 Wisdom or Confused until the end of its next turn. Prophetic Light: DC 17 Wisdom or Charmed and Prone until the end of its next turn. These save-only rays cannot be Blocked.
+      Choose 3 rays, each targeting one visible creature within 60 ft.; a target can be selected more than
+      once.
+
+      * Flame: DC 17 Dexterity, 8d6 fire, half on success.
+      * Ruin: DC 17 Constitution, 6d8 necrotic, half on success.
+      * Unraveling: DC 17 Wisdom or Confused until the end of its next turn.
+      * Prophetic Light: DC 17 Wisdom or Charmed and Prone until the end of its next turn.
+
+      These save-only rays cannot be Blocked.
   - name: Open All Eyes (recharge 6)
     description: |-
       Chosen creatures within 60 ft.; DC 17 Wisdom save. Failure: 10d8 psychic damage; Blinded for 1 minute; repeat the save at the end of each affected turn, ending blindness on success. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
@@ -722,7 +730,28 @@ entries:
       At the end of its turn, choose one creature, object or active spell effect sharing its space. List the ongoing spells currently affecting that target and randomly choose one; that one nonpermanent spell ends. This is the source-specific aura, not a casting of Dispel magic and not a suppression of a class feature, ancestry trait, innate body property or permanent magic item. It can end a cantrip effect, but gains 2d4 temporary HP lasting 1 hour only if that particular spell was funded by an expended finite casting resource or limited use; at-will, free or resource-refunded effects provide no feeding. It ends at most one spell and makes at most one such feeding grant each turn. Nothing is gained if no eligible spell ends, the effect cannot be dispelled, or only a permanent enchantment is present. This automatic effect cannot be Blocked.
   - name: Feeding and Magic Reserves
     description: |-
-      All temporary HP from this swarm's feeding are ordinary, nonstacking one-hour grants: keep the larger pool, to a feeding maximum of 30, and never convert them into actual HP or new creatures. Draining Bite can consume one real finite spellcasting opportunity, not just standard slots. Eligible reserves include ordinary, occult, graymage and dream spell slots, a limited innate noncantrip spell use, or a pool explicitly allowed to pay the whole cost of a known noncantrip spell, such as Evoker Dice, Ki or a spell-funding rest-die pool. Determine the highest spell level the target could fund from an eligible remaining reserve, ignoring only current action availability, range, targets and components. Consume one slot or one innate use at that level; if only a pool funds that level, consume the minimum complete pool cost required by its existing feature. The target chooses among equally high-level eligible methods, and no balance may fall below 0. For mixed costs, every required finite spell-funding component must be available and is spent together. Do not spend items, HP, Fatigue, generic martial resources, a pool that only modifies attacks/metamagic, or rest dice used only to recover slots. A cantrip or resource-free/at-will spell is ineligible. Expenditure is resource loss, not an actual casting: it creates no spell, casting trigger, recovery roll or refund. Lost resources recover only by their normal class/feature rules. If no eligible funded noncantrip remains, the bite deals its piercing damage only. Treat spell levels above 6 as level 6 solely for the temporary-HP grant; the actual highest-level reserve is still consumed.
+      All temporary HP from this swarm's feeding are ordinary, nonstacking one-hour grants: keep the larger
+      pool, to a feeding maximum of 30, and never convert them into actual HP or new creatures. Draining Bite
+      can consume one real finite spellcasting opportunity, not just standard slots.
+
+      * Eligible reserves include ordinary, occult, graymage and dream spell slots, a limited innate
+        noncantrip spell use, or a pool explicitly allowed to pay the whole cost of a known noncantrip spell,
+        such as Evoker Dice, Ki or a spell-funding rest-die pool.
+      * Determine the highest spell level the target could fund from an eligible remaining reserve, ignoring
+        only current action availability, range, targets and components.
+      * Consume one slot or one innate use at that level; if only a pool funds that level, consume the minimum
+        complete pool cost required by its existing feature. The target chooses among equally high-level
+        eligible methods, and no balance may fall below 0. For mixed costs, every required finite
+        spell-funding component must be available and is spent together.
+      * Do not spend items, HP, Fatigue, generic martial resources, a pool that only modifies
+        attacks/metamagic, or rest dice used only to recover slots. A cantrip or resource-free/at-will spell
+        is ineligible.
+      * Expenditure is resource loss, not an actual casting: it creates no spell, casting trigger, recovery
+        roll or refund. Lost resources recover only by their normal class/feature rules.
+      * If no eligible funded noncantrip remains, the bite deals its piercing damage only.
+
+      Treat spell levels above 6 as level 6 solely for the temporary-HP grant; the actual highest-level
+      reserve is still consumed.
   actions:
   - name: Multiattack
     description: |-
@@ -1967,19 +1996,25 @@ entries:
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d8 + 3 piercing damage.'
   - name: Six-Eye Volley
     description: |-
-      Action; choose two different powers below and resolve each once, in either order. These are creature powers with the printed ranges. Save-only powers cannot be Blocked.
+      Action; choose two different powers below and resolve each once, in either order. These are creature
+      powers with the printed ranges. Save-only powers cannot be Blocked.
 
-      Force Bolts: one visible creature within 60 ft. makes a DC 14 Dexterity save, taking 3d6 force damage on failure or half on success.
-
-      Flame Fan: creatures in a 15-ft. cone make DC 14 Dexterity saves, taking 3d6 fire damage on failure or half on success.
-
-      Ice Barrier: create a wall in an unoccupied space on a supporting surface within 60 ft., up to 15 ft. long, 10 ft. high and 1 ft. thick. It lasts up to 1 minute with concentration, has AC 13 and 20 HP, and is vulnerable to fire. It blocks movement and sight; 0 HP destroys it. It cannot appear through a creature or object.
-
-      Slowing Eye: one visible creature within 60 ft. makes a DC 14 Wisdom save. Failure halves its speed and prevents reactions until the end of its next turn; success avoids both effects.
-
-      Withering Eye: one visible creature within 60 ft. makes a DC 14 Constitution save, taking 3d6 necrotic damage on failure or half on success.
-
-      Mirage: create a moving visual image with quiet sounds in one 5-ft. cube within 60 ft., lasting up to 1 minute with concentration. It deals no damage or physical cover. A creature examining it as an action makes a DC 14 Intelligence save, recognizing the illusion on success; physical interaction also reveals it.
+      * Force Bolts: one visible creature within 60 ft. makes a DC 14 Dexterity save, taking 3d6 force damage
+        on failure or half on success.
+      * Flame Fan: creatures in a 15-ft. cone make DC 14 Dexterity saves, taking 3d6 fire damage on failure or
+        half on success.
+      * Ice Barrier: create a wall in an unoccupied space on a supporting surface within 60 ft., up to 15 ft.
+        long, 10 ft. high and 1 ft. thick. It lasts up to 1 minute with concentration, has AC 13 and 20 HP,
+        and is vulnerable to fire. It blocks movement and sight; 0 HP destroys it. It cannot appear through a
+        creature or object.
+      * Slowing Eye: one visible creature within 60 ft. makes a DC 14 Wisdom save. Failure halves its speed
+        and prevents reactions until the end of its next turn; success avoids both effects.
+      * Withering Eye: one visible creature within 60 ft. makes a DC 14 Constitution save, taking 3d6 necrotic
+        damage on failure or half on success.
+      * Mirage: create a moving visual image with quiet sounds in one 5-ft. cube within 60 ft., lasting up to
+        1 minute with concentration. It deals no damage or physical cover. A creature examining it as an
+        action makes a DC 14 Intelligence save, recognizing the illusion on success; physical interaction also
+        reveals it.
   reactions:
   - name: Deflection Eye
     description: When hit by an attack made by a visible creature within 60 ft., impose a -2 penalty on that attack roll,
@@ -2046,19 +2081,21 @@ entries:
     description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 3d8 + 3 piercing damage.'
   - name: Eye Rays
     description: |-
-      Action; choose three different rays below, each against one visible creature within 90 ft. A creature may be targeted by more than one different ray. Resolve each separately. Save-only rays cannot be Blocked and obey the Antimagic Cone restrictions.
+      Action; choose three different rays below, each against one visible creature within 90 ft. A creature
+      may be targeted by more than one different ray. Resolve each separately. Save-only rays cannot be
+      Blocked and obey the Antimagic Cone restrictions.
 
-      Flame: DC 19 Dexterity save; 6d6 fire damage on failure or half on success.
-
-      Ruin: DC 19 Constitution save; 6d6 necrotic damage on failure or half on success. At 0 HP use ordinary dying and death rules.
-
-      Dread: DC 19 Wisdom save. Failure: Afraid of the orb for up to 1 minute; repeat at the end of each affected turn, ending on success. The condition also ends if the orb dies.
-
-      Arresting: DC 19 Constitution save. Failure: Stunned until the end of the target's next turn; success avoids it.
-
-      Gravitic: DC 19 Strength save. Failure: Snared until the end of the target's next turn. The target can spend an action for a DC 19 Strength (Athletics) check to end it early; initial success avoids it.
-
-      Shattering: DC 19 Dexterity save; 8d6 force damage on failure or half on success. This damages creatures through HP and does not automatically slay or turn them to dust.
+      * Flame: DC 19 Dexterity save; 6d6 fire damage on failure or half on success.
+      * Ruin: DC 19 Constitution save; 6d6 necrotic damage on failure or half on success. At 0 HP use ordinary
+        dying and death rules.
+      * Dread: DC 19 Wisdom save. Failure: Afraid of the orb for up to 1 minute; repeat at the end of each
+        affected turn, ending on success. The condition also ends if the orb dies.
+      * Arresting: DC 19 Constitution save. Failure: Stunned until the end of the target's next turn; success
+        avoids it.
+      * Gravitic: DC 19 Strength save. Failure: Snared until the end of the target's next turn. The target can
+        spend an action for a DC 19 Strength (Athletics) check to end it early; initial success avoids it.
+      * Shattering: DC 19 Dexterity save; 8d6 force damage on failure or half on success. This damages
+        creatures through HP and does not automatically slay or turn them to dust.
   - name: Spellcasting
     description: 'Cast one listed current spell, paying its listed action and one matching shared slot unless it is a cantrip.
       Intelligence casting modifier +6, spell attack +11 (ordinary Block DC 19), spell save DC 19, Arcana check +11. Attack
@@ -2284,12 +2321,16 @@ entries:
   - name: Bite
     description: 'Melee attack: +2 to hit, reach 5 ft., one target; Block DC 10. Unblocked strike: 1d4 piercing damage.'
   - name: Resize Eye (1/24h)
-    description: Action; choose one visible creature or unattended object within 60 ft. An unwilling creature makes a DC 14
-      Constitution save, resisting on success. On failure or if willing, increase or reduce its size by one category, no smaller
-      than Tiny or larger than Huge, for up to 1 minute with concentration. Enlarged creatures gain advantage on Strength
-      checks and deal +1d4 melee damage; reduced creatures have disadvantage on Strength checks and deal 1d4 less melee damage,
-      minimum 0. An unwilling creature repeats the save at each turn's end to end the effect. Incapacitation, death or lost
-      concentration also ends it. Recover the use after 24 hours.
+    description: |-
+      Action; choose one visible creature or unattended object within 60 ft. An unwilling creature makes a DC
+      14 Constitution save, resisting on success. On failure or if willing, increase or reduce its size by one
+      category, no smaller than Tiny or larger than Huge, for up to 1 minute with concentration.
+
+      * Enlarged creatures gain advantage on Strength checks and deal +1d4 melee damage;
+      * reduced creatures have disadvantage on Strength checks and deal 1d4 less melee damage, minimum 0.
+
+      An unwilling creature repeats the save at each turn's end to end the effect. Incapacitation, death or
+      lost concentration also ends it. Recover the use after 24 hours.
   - name: Appraisal Eye
     description: Study one held object for 1 minute, then make an Intelligence (Arcana) check at +6 against DC 15. Success
       reveals one ordinary magical property and its activation method, chosen by the GM; failure reveals no magical property.
@@ -2374,14 +2415,20 @@ entries:
     description: 'Action; melee attack: +4 to hit, reach 5 ft., one creature; Block DC 12. Unblocked strike: 8 (2d6 + 1) piercing
       damage.'
   - name: Eye Rays
-    description: 'Action; spend up to two ray uses and choose that many rays, each aimed at a different visible creature within
-      60 ft. At least one must be Fire; Fire may be chosen twice, while each other ray may be chosen once. Fire: DC 15 Dexterity
-      save, 18 (4d8) fire damage on failure, half on success. Telekinesis: DC 15 Strength save; failure moves the target up
-      to 15 ft. along a route the eye chooses, entirely within range and without passing through solids or occupied spaces;
-      success causes no movement. It cannot lift a target more than 5 ft. from a supporting surface. Fear: DC 15 Wisdom save
-      or Afraid of this eye for 1 minute; repeat the save at the end of each affected turn, ending on success. A successful
-      fear save or that fear ending grants immunity to this eye''s Fear ray for 24 hours; reapplication does not escalate
-      fear. These saving-throw-only rays cannot be Blocked.'
+    description: |-
+      Action; spend up to two ray uses and choose that many rays, each aimed at a different visible creature
+      within 60 ft. At least one must be Fire; Fire may be chosen twice, while each other ray may be chosen
+      once.
+
+      * Fire: DC 15 Dexterity save, 18 (4d8) fire damage on failure, half on success.
+      * Telekinesis: DC 15 Strength save; failure moves the target up to 15 ft. along a route the eye chooses,
+        entirely within range and without passing through solids or occupied spaces; success causes no
+        movement. It cannot lift a target more than 5 ft. from a supporting surface.
+      * Fear: DC 15 Wisdom save or Afraid of this eye for 1 minute; repeat the save at the end of each
+        affected turn, ending on success. A successful fear save or that fear ending grants immunity to this
+        eye's Fear ray for 24 hours; reapplication does not escalate fear.
+
+      These saving-throw-only rays cannot be Blocked.
   bonus_actions:
   - name: Kindling Gaze
     description: 'Choose one visible creature within 60 ft. It makes a DC 15 Constitution save. On failure it is kindled until
@@ -2458,15 +2505,21 @@ entries:
     description: 'Action; melee attack: +6 to hit, reach 5 ft., one creature; Block DC 14. Unblocked strike: 11 (2d8 + 2)
       piercing damage.'
   - name: Eye Rays
-    description: 'Action; spend up to two ray uses and choose that many different rays, each targeting a different visible
-      creature within 60 ft. Freeze: DC 16 Dexterity save, taking 22 (5d8) cold damage on failure or half on success. Telekinesis:
-      DC 16 Strength save; failure moves the creature up to 20 ft. along a legal route entirely within range without passing
-      through solids or occupied spaces, never more than 5 ft. above a supporting surface; success means no movement. Ice:
-      DC 16 Constitution save, taking 13 (3d8) cold damage and becoming Snared by ice for up to 1 minute on failure, or half
-      damage without Snared on success. At the start of each affected turn, the creature makes a free DC 16 Strength check
-      to break the ice before acting; it or an ally within 5 ft. can also spend an action for this check, ending Snared on
-      success. Snared also ends when this eye dies or uses Ice on a new target; at most one creature is held by its Ice ray.
-      These save-only rays cannot be Blocked.'
+    description: |-
+      Action; spend up to two ray uses and choose that many different rays, each targeting a different visible
+      creature within 60 ft.
+
+      * Freeze: DC 16 Dexterity save, taking 22 (5d8) cold damage on failure or half on success.
+      * Telekinesis: DC 16 Strength save; failure moves the creature up to 20 ft. along a legal route entirely
+        within range without passing through solids or occupied spaces, never more than 5 ft. above a
+        supporting surface; success means no movement.
+      * Ice: DC 16 Constitution save, taking 13 (3d8) cold damage and becoming Snared by ice for up to 1
+        minute on failure, or half damage without Snared on success. At the start of each affected turn, the
+        creature makes a free DC 16 Strength check to break the ice before acting; it or an ally within 5 ft.
+        can also spend an action for this check, ending Snared on success. Snared also ends when this eye dies
+        or uses Ice on a new target; at most one creature is held by its Ice ray.
+
+      These save-only rays cannot be Blocked.
   bonus_actions:
   - name: Numbing Central Eye
     description: 'One visible creature within 40 ft. makes a DC 16 Constitution save. Failure: Weakened until the end of the
@@ -2545,16 +2598,23 @@ entries:
     description: 'Action; Dexterity-based melee attack: +7 to hit, reach 5 ft., one creature; Block DC 15. Unblocked strike:
       13 (2d8 + 4) piercing damage.'
   - name: Eye Rays
-    description: 'Action; spend up to two ray uses and choose that many different rays, each targeting a different visible
-      creature within 60 ft. Blinding: DC 15 Dexterity save; failure takes 13 (3d8) radiant damage and is Blinded until the
-      end of its next turn; success takes half without blindness. Resounding: DC 15 Constitution save; failure takes 18 (4d8)
-      sonic damage and is Deafened until the end of its next turn; success takes half without deafness. Shadowbond: DC 15
-      Wisdom save; failure takes 13 (3d8) necrotic damage and is Snared for up to 1 minute; success takes half without Snared.
-      At the start of each affected turn, make a free DC 15 Charisma check to break the bond before acting; the target or
-      an ally within 5 ft. can also spend an action for a DC 15 Strength check to tear it free. Shadowbond ends on a successful
-      check, when this eye dies or becomes Incapacitated, or when it affects a new target with Shadowbond; only one bond can
-      persist. While within 20 ft. of that bound target, this eye has advantage on Dexterity (Stealth) checks in dim light
-      or darkness, but does not become Invisible. These save-only rays cannot be Blocked.'
+    description: |-
+      Action; spend up to two ray uses and choose that many different rays, each targeting a different visible
+      creature within 60 ft.
+
+      * Blinding: DC 15 Dexterity save; failure takes 13 (3d8) radiant damage and is Blinded until the end of
+        its next turn; success takes half without blindness.
+      * Resounding: DC 15 Constitution save; failure takes 18 (4d8) sonic damage and is Deafened until the end
+        of its next turn; success takes half without deafness.
+      * Shadowbond: DC 15 Wisdom save; failure takes 13 (3d8) necrotic damage and is Snared for up to 1
+        minute; success takes half without Snared. At the start of each affected turn, make a free DC 15
+        Charisma check to break the bond before acting; the target or an ally within 5 ft. can also spend an
+        action for a DC 15 Strength check to tear it free. Shadowbond ends on a successful check, when this
+        eye dies or becomes Incapacitated, or when it affects a new target with Shadowbond; only one bond can
+        persist. While within 20 ft. of that bound target, this eye has advantage on Dexterity (Stealth)
+        checks in dim light or darkness, but does not become Invisible.
+
+      These save-only rays cannot be Blocked.
   bonus_actions:
   - name: Dread Central Eye
     description: 'One visible creature within 40 ft. makes a DC 15 Wisdom save. Failure: Afraid of this eye until the end
@@ -2727,16 +2787,22 @@ entries:
     description: 'Action; melee attack: +0 to hit, reach 5 ft., one creature; Block DC 8. Unblocked strike: 1d4 - 2 piercing
       damage, minimum 0.'
   - name: Eye Ray
-    description: 'Action; choose exactly one ray and one visible target within 30 ft., subject to Small Ray Reserve. Fear:
-      one creature makes a DC 10 Wisdom save; failure is Afraid of the globe for up to 1 minute, repeating the save at the
-      end of each affected turn and ending on success. A successful save or the fear ending grants immunity to that globe''s
-      Fear ray for 24 hours; this ray never escalates fear. Daze: one creature makes a DC 10 Intelligence save, becoming Dazed
-      and Shocked until the end of its next turn on failure; success has no effect. Use Shocked''s low-Constitution special
-      rule normally. Frost: one creature makes a DC 10 Dexterity save, taking 3 (1d6) cold damage on failure or half on success.
-      Manipulation: move one unattended object weighing no more than 5 pounds up to 15 ft., keeping it within range and without
-      passing through solids or occupied spaces. Manipulation cannot make an attack, activate a magic item, manipulate a worn/carried
-      item or perform a precise task such as picking a lock. All four are magical creature powers; the save-only effects cannot
-      be Blocked.'
+    description: |-
+      Action; choose exactly one ray and one visible target within 30 ft., subject to Small Ray Reserve.
+
+      * Fear: one creature makes a DC 10 Wisdom save; failure is Afraid of the globe for up to 1 minute,
+        repeating the save at the end of each affected turn and ending on success. A successful save or the
+        fear ending grants immunity to that globe's Fear ray for 24 hours; this ray never escalates fear.
+      * Daze: one creature makes a DC 10 Intelligence save, becoming Dazed and Shocked until the end of its
+        next turn on failure; success has no effect. Use Shocked's low-Constitution special rule normally.
+      * Frost: one creature makes a DC 10 Dexterity save, taking 3 (1d6) cold damage on failure or half on
+        success.
+      * Manipulation: move one unattended object weighing no more than 5 pounds up to 15 ft., keeping it
+        within range and without passing through solids or occupied spaces. Manipulation cannot make an
+        attack, activate a magic item, manipulate a worn/carried item or perform a precise task such as
+        picking a lock.
+
+      All four are magical creature powers; the save-only effects cannot be Blocked.
   reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Eyeball
 - name: Bursting Claw Globe
   group: Balloon eye kin
@@ -2975,17 +3041,36 @@ entries:
       Save-only; cannot be Blocked.
   - name: Eye Rays
     description: |-
-      Action; use up to three different available lesser eyes, each against one visible eligible creature within 90 ft. outside its suppressing cone. Each activation spends one use of the shared Three-Ray Budget. Resolve each ray separately.
-      1. Mortal Charm: a humanoid makes a DC 18 Wisdom save or is Charmed for 1 minute; repeat the save at the end of each affected turn and whenever it takes damage, ending on success. This gives no orders or allegiance.
-      2. Alien Charm: the same procedure against a nonhumanoid creature.
-      3. Lull: DC 18 Constitution save or Incapacitated and Prone until the end of the target's next turn; taking damage ends Incapacitated early.
-      4. Kinesis: a Large or smaller target makes a DC 18 Strength save or is moved up to 20 ft. horizontally to an unoccupied space the Ocular Hive Sovereign can see and is Pinned until the start of the Ocular Hive Sovereign's next turn. Movement stops before solid obstacles and cannot move it into a damaging space or unsupported air.
-      5. Calcification: DC 18 Constitution save or Snared for up to 1 minute; repeat the save at each affected turn's end, ending on success. It also ends if the Ocular Hive Sovereign is Incapacitated. The creature remains living flesh and stone does not permanently replace its body.
-      6. Ruin: DC 18 Dexterity save; 27 (6d8) force damage on failure, half on success.
-      7. Dread: DC 18 Wisdom save or Afraid for up to 1 minute; repeat the save at each affected turn's end, ending on success. A success or any ending grants immunity to this creature's Dread for 24 hours; reapplying this ray never escalates a fear stage.
-      8. Burden: DC 18 Constitution save or Hobbled for up to 1 minute; repeat the save at each affected turn's end, ending on success.
-      9. Pain: DC 18 Constitution save; 22 (5d8) necrotic damage on failure, half on success.
-      10. Withering: DC 18 Constitution save; 27 (6d8) necrotic damage on failure, half on success. On failure the target also cannot regain HP until the start of the Ocular Hive Sovereign's next turn. Reaching 0 HP follows the normal dying rules. A successful save against either charm ray, or the end of either ray's charm for any reason, grants immunity to both charm rays from this creature for 24 hours.
+      Action; use up to three different available lesser eyes, each against one visible eligible creature
+      within 90 ft. outside its suppressing cone. Each activation spends one use of the shared Three-Ray
+      Budget. Resolve each ray separately.
+
+      * 1. Mortal Charm: a humanoid makes a DC 18 Wisdom save or is Charmed for 1 minute; repeat the save at
+        the end of each affected turn and whenever it takes damage, ending on success. This gives no orders or
+        allegiance.
+      * 2. Alien Charm: the same procedure against a nonhumanoid creature.
+      * 3. Lull: DC 18 Constitution save or Incapacitated and Prone until the end of the target's next turn;
+        taking damage ends Incapacitated early.
+      * 4. Kinesis: a Large or smaller target makes a DC 18 Strength save or is moved up to 20 ft.
+        horizontally to an unoccupied space the Ocular Hive Sovereign can see and is Pinned until the start of
+        the Ocular Hive Sovereign's next turn. Movement stops before solid obstacles and cannot move it into a
+        damaging space or unsupported air.
+      * 5. Calcification: DC 18 Constitution save or Snared for up to 1 minute; repeat the save at each
+        affected turn's end, ending on success. It also ends if the Ocular Hive Sovereign is Incapacitated.
+        The creature remains living flesh and stone does not permanently replace its body.
+      * 6. Ruin: DC 18 Dexterity save; 27 (6d8) force damage on failure, half on success.
+      * 7. Dread: DC 18 Wisdom save or Afraid for up to 1 minute; repeat the save at each affected turn's end,
+        ending on success. A success or any ending grants immunity to this creature's Dread for 24 hours;
+        reapplying this ray never escalates a fear stage.
+      * 8. Burden: DC 18 Constitution save or Hobbled for up to 1 minute; repeat the save at each affected
+        turn's end, ending on success.
+      * 9. Pain: DC 18 Constitution save; 22 (5d8) necrotic damage on failure, half on success.
+      * 10. Withering: DC 18 Constitution save; 27 (6d8) necrotic damage on failure, half on success. On
+        failure the target also cannot regain HP until the start of the Ocular Hive Sovereign's next turn.
+        Reaching 0 HP follows the normal dying rules.
+
+      A successful save against either charm ray, or the end of either ray's charm for any reason, grants
+      immunity to both charm rays from this creature for 24 hours.
   bonus_actions:
   - name: Direct the Hive
     description: Give one brief telepathic order to any number of currently linked creatures within 120 ft. The order can
@@ -3074,13 +3159,29 @@ entries:
     description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 3 (1d4 + 1) slashing damage.'
   - name: Lens Power (3/24 hours)
     description: |-
-      Action; expend one use to activate only the chosen chest-eye specialty. Affected targets or points must be visible within 30 ft. Save-only and automatic effects cannot be Blocked.
-      1. Feeling: one creature makes a DC 12 Wisdom save or is Charmed until the end of its next turn; this grants no order or allegiance. Alternatively, end one current fear-stage condition on one willing creature.
-      2. Mending (default): one willing creature, including itself, regains 11 (2d8 + 2) HP, up to its HP maximum. Apply current Diseased or other healing restrictions.
-      3. Unweaving: choose one ongoing spell or magical creature-power effect on one creature or a point in range. Roll 1d20 + 4 against that effect's printed save DC, or DC 18 if it has no DC. On success that one effect ends on the chosen creature or point; an area effect elsewhere continues. This does not remove curses, diseases, innate anatomy, magic-item properties or instantaneous consequences.
-      4. Interpretation: for 10 minutes with concentration, it can speak and understand one spoken language known by a willing creature present when this power starts. It gains no reading, code-breaking, telepathy or knowledge beyond the words spoken.
-      5. Mirage: create one silent image in a 10-foot cube for up to 1 minute with concentration. It emits no light and has no physical body or actions. On later turns the Lens-Eyed Drone must spend an action to move the image up to 20 ft. or change its appearance, keeping it in range. Physical interaction reveals it as insubstantial; an observer can spend an action to examine it and make a DC 12 Intelligence save, recognizing the illusion on success.
-      6. Ward: one willing creature gains resistance to one selected damage type—acid, cold, fire, lightning or sonic—for up to 1 minute with concentration. One creature and one type only; a new ward replaces the old one.
+      Action; expend one use to activate only the chosen chest-eye specialty. Affected targets or points must
+      be visible within 30 ft. Save-only and automatic effects cannot be Blocked.
+
+      * 1. Feeling: one creature makes a DC 12 Wisdom save or is Charmed until the end of its next turn; this
+        grants no order or allegiance. Alternatively, end one current fear-stage condition on one willing
+        creature.
+      * 2. Mending (default): one willing creature, including itself, regains 11 (2d8 + 2) HP, up to its HP
+        maximum. Apply current Diseased or other healing restrictions.
+      * 3. Unweaving: choose one ongoing spell or magical creature-power effect on one creature or a point in
+        range. Roll 1d20 + 4 against that effect's printed save DC, or DC 18 if it has no DC. On success that
+        one effect ends on the chosen creature or point; an area effect elsewhere continues. This does not
+        remove curses, diseases, innate anatomy, magic-item properties or instantaneous consequences.
+      * 4. Interpretation: for 10 minutes with concentration, it can speak and understand one spoken language
+        known by a willing creature present when this power starts. It gains no reading, code-breaking,
+        telepathy or knowledge beyond the words spoken.
+      * 5. Mirage: create one silent image in a 10-foot cube for up to 1 minute with concentration. It emits
+        no light and has no physical body or actions. On later turns the Lens-Eyed Drone must spend an action
+        to move the image up to 20 ft. or change its appearance, keeping it in range. Physical interaction
+        reveals it as insubstantial; an observer can spend an action to examine it and make a DC 12
+        Intelligence save, recognizing the illusion on success.
+      * 6. Ward: one willing creature gains resistance to one selected damage type—acid, cold, fire, lightning
+        or sonic—for up to 1 minute with concentration. One creature and one type only; a new ward replaces
+        the old one.
   reference: https://www.scribd.com/document/524727600/The-Book-of-Many-Eyes / Lensman
 - name: Triple-Mouthed Observer
   group: Eye tyrants and eye-kin
@@ -3161,20 +3262,40 @@ entries:
       If the chosen mouth is free, a Medium or smaller creature struck makes a DC 16 Strength save or is held in its Blood-Draining
       Holds. A Block prevents the damage and hold.'
   - name: Kinetic Gaze
-    description: 'One available main eye projects one of these two effects at a visible target within 90 ft., spending one
-      focus. Force Blow: ranged magical attack, +8 to hit; Block DC 16; unblocked strike deals 15 (2d10 + 4) force damage.
-      Push: a Large or smaller creature makes a DC 16 Strength save or moves up to 20 ft. horizontally directly away, stopping
-      in the last unoccupied supported space before any obstacle or hazard; success prevents movement. Push is save-only and
-      cannot be Blocked. The third use of a main eye, Deflecting Gaze, is a reaction listed separately.'
+    description: |-
+      One available main eye projects one of these two effects at a visible target within 90 ft., spending one
+      focus.
+
+      * Force Blow: ranged magical attack, +8 to hit; Block DC 16; unblocked strike deals 15 (2d10 + 4) force
+        damage.
+      * Push: a Large or smaller creature makes a DC 16 Strength save or moves up to 20 ft. horizontally
+        directly away, stopping in the last unoccupied supported space before any obstacle or hazard; success
+        prevents movement. Push is save-only and cannot be Blocked.
+
+      The third use of a main eye, Deflecting Gaze, is a reaction listed separately.
   - name: Lesser Ray
     description: |-
-      Activate one available lesser eye against one visible eligible creature within 90 ft., spending one focus. These effects use saves or automatic damage and cannot be Blocked.
-      1. Dominion: a creature not under another creature's compulsion makes a DC 16 Wisdom save. Failure applies Charmed and compulsion for up to 1 minute with concentration. It obeys one brief telepathic order issued when the ray starts, using only its own ordinary movement and actions. It cannot be ordered to harm itself, enter an obvious hazard or spend a limited-use resource. With no valid order it defends itself. Repeat the save at each affected turn's end and whenever it takes damage, ending on success; damage from the Triple-Mouthed Observer or its allies gives advantage. A creature immune to Charmed is unaffected. Any successful save or any ending of the effect grants immunity to unwilling Dominion from any Triple-Mouthed Observer for 24 hours.
-      2. Enervation: DC 16 Constitution save; 18 (4d8) necrotic damage on failure, half on success. No ability-score or maximum-HP loss.
-      3. Fear: DC 16 Wisdom save or Afraid for up to 1 minute; repeat at each affected turn's end, ending on success. A successful save or any ending grants immunity to this creature's Fear ray for 24 hours; reapplying this ray never escalates a fear stage.
-      4. Deathly Ray: DC 16 Constitution save; 27 (6d8) necrotic damage on failure, half on success. At 0 HP use normal dying rules.
-      5. Force Darts: three darts strike the one chosen target for a combined 10 (3d4 + 3) force damage, automatically. Total cover prevents all darts. This is one activation, not three attacks.
-      6. Freezing Ray: DC 16 Dexterity save; 21 (6d6) cold damage on failure, half on success.
+      Activate one available lesser eye against one visible eligible creature within 90 ft., spending one
+      focus. These effects use saves or automatic damage and cannot be Blocked.
+
+      * 1. Dominion: a creature not under another creature's compulsion makes a DC 16 Wisdom save. Failure
+        applies Charmed and compulsion for up to 1 minute with concentration. It obeys one brief telepathic
+        order issued when the ray starts, using only its own ordinary movement and actions. It cannot be
+        ordered to harm itself, enter an obvious hazard or spend a limited-use resource. With no valid order
+        it defends itself. Repeat the save at each affected turn's end and whenever it takes damage, ending on
+        success; damage from the Triple-Mouthed Observer or its allies gives advantage. A creature immune to
+        Charmed is unaffected. Any successful save or any ending of the effect grants immunity to unwilling
+        Dominion from any Triple-Mouthed Observer for 24 hours.
+      * 2. Enervation: DC 16 Constitution save; 18 (4d8) necrotic damage on failure, half on success. No
+        ability-score or maximum-HP loss.
+      * 3. Fear: DC 16 Wisdom save or Afraid for up to 1 minute; repeat at each affected turn's end, ending on
+        success. A successful save or any ending grants immunity to this creature's Fear ray for 24 hours;
+        reapplying this ray never escalates a fear stage.
+      * 4. Deathly Ray: DC 16 Constitution save; 27 (6d8) necrotic damage on failure, half on success. At 0 HP
+        use normal dying rules.
+      * 5. Force Darts: three darts strike the one chosen target for a combined 10 (3d4 + 3) force damage,
+        automatically. Total cover prevents all darts. This is one activation, not three attacks.
+      * 6. Freezing Ray: DC 16 Dexterity save; 21 (6d6) cold damage on failure, half on success.
   - name: Mental Probe
     description: Action; spend one focus. One visible creature within 60 ft. makes a DC 16 Intelligence save, taking 14 (4d6)
       psychic damage on failure or half on success. On failure it is also Confused until the end of its next turn. This recovers

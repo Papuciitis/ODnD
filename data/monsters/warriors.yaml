@@ -462,7 +462,13 @@ entries:
   reactions:
   - name: Parry and Riposte
     description: |-
-      Choose one trigger and spend the duelist's reaction. Parry: after a melee attack hits and any Block has been resolved, but before damage, reduce damage from that attack by 1d10 +4, to a minimum of 0; this does not change a hit into a miss. Riposte: when a melee attack against the duelist misses, make one Dueling Saber attack against that attacker if it is within 5 ft. and a legal target. A successful Block alone is not a miss and does not trigger Riposte. The reaction attack uses its normal attack roll, Block DC, damage and disarm rider.
+      Choose one trigger and spend the duelist's reaction.
+
+      * Parry: after a melee attack hits and any Block has been resolved, but before damage, reduce damage
+        from that attack by 1d10 +4, to a minimum of 0; this does not change a hit into a miss.
+      * Riposte: when a melee attack against the duelist misses, make one Dueling Saber attack against that
+        attacker if it is within 5 ft. and a legal target. A successful Block alone is not a miss and does not
+        trigger Riposte. The reaction attack uses its normal attack roll, Block DC, damage and disarm rider.
   legendary_actions:
   - name: Relentless Duelist (once per round)
     description: |-
