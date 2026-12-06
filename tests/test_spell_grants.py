@@ -1,7 +1,7 @@
 """Spell grant declarations reject ambiguous or unusable mechanics at build time."""
 import unittest
 from copy import deepcopy
-from character_automation import apply, mechanics
+from odnd.character.character_automation import apply, mechanics
 
 
 def spell(**changes):

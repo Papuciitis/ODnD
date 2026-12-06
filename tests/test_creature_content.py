@@ -6,9 +6,9 @@ import re
 import tempfile
 import unittest
 
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
-from monster_names import apply_monster_reference_names
+from odnd.monsters.monster_names import apply_monster_reference_names
 
 ROOT = Path(__file__).resolve().parents[1]
 

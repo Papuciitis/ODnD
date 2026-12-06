@@ -5,8 +5,8 @@ import unittest
 
 import yaml
 
-from compiler import compile_data
-from monster_themes import normalize_theme
+from odnd.catalog.compiler import compile_data
+from odnd.monsters.monster_themes import normalize_theme
 from catalog_expectations import (authored_monster_inventory, authored_monster_records,
                                   compiled_monster_inventory)
 

@@ -5,8 +5,8 @@ import tempfile
 import unittest
 import yaml
 
-from character_automation import mechanics
-from compiler import compile_data
+from odnd.character.character_automation import mechanics
+from odnd.catalog.compiler import compile_data
 
 
 def readable_grants():

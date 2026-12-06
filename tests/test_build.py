@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import build as builder
-from build import build
+from odnd import build as builder
+from odnd.build import build
 
 
 class Assets(HTMLParser):
@@ -88,7 +88,7 @@ class BuildTests(unittest.TestCase):
         manifest = json.loads((self.output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
         self.assertRegex(manifest["version"], r"^catalog-[a-f0-9]{12}$")
         self.assertRegex(manifest["clientVersion"], r"^client-[a-f0-9]{12}$")
-        from rules_configuration import load_configuration
+        from odnd.catalog.rules_configuration import load_configuration
         self.assertEqual(json.loads((self.output / manifest['definitions']).read_text(encoding='utf-8')), load_configuration())
         self.assertIn('rules-config.', manifest['configuration'])
         self.assertIn('globalThis.DND_CLIENT_VERSION=' + json.dumps(manifest['clientVersion']), (self.output / manifest['configuration']).read_text(encoding='utf-8'))
@@ -107,7 +107,7 @@ class BuildTests(unittest.TestCase):
     def test_browser_only_changes_update_the_catalog_fingerprint_without_changing_rules_payloads(self):
         original = json.loads((self.output / 'data/catalog-manifest.json').read_text(encoding='utf-8'))
         output = self.output / 'changed-client'
-        with patch('build.browser_version', return_value='client-changed'):
+        with patch('odnd.build.browser_version', return_value='client-changed'):
             build(output)
         changed = json.loads((output / 'data/catalog-manifest.json').read_text(encoding='utf-8'))
         self.assertNotEqual(original['version'], changed['version'])

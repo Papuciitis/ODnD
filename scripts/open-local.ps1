@@ -50,10 +50,10 @@ function Invoke-PythonStep {
 
 try {
     $repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-    $buildScript = Join-Path $repoRoot 'build.py'
+    $buildScript = Join-Path $repoRoot 'odnd/build.py'
     $requirements = Join-Path $repoRoot 'requirements.txt'
     if (-not (Test-Path -LiteralPath $buildScript -PathType Leaf) -or -not (Test-Path -LiteralPath $requirements -PathType Leaf)) {
-        throw 'The launcher must stay inside the ODnD repository, with build.py and requirements.txt beside its scripts folder.'
+        throw 'The launcher must stay inside the ODnD repository, with odnd/build.py and requirements.txt beside its scripts folder.'
     }
 
     $venvDirectory = Join-Path $repoRoot '.venv'
@@ -97,7 +97,13 @@ for line in Path(sys.argv[1]).read_text(encoding='utf-8').splitlines():
     }
 
     Write-Host 'Building the rules compendium and character sheet...'
-    Invoke-PythonStep -Executable $python -Arguments @($buildScript) -FailureMessage 'The site build failed; review the error above and fix the source before retrying'
+    Push-Location -LiteralPath $repoRoot
+    try {
+        Invoke-PythonStep -Executable $python -Arguments @('-m', 'odnd.build') -FailureMessage 'The site build failed; review the error above and fix the source before retrying'
+    }
+    finally {
+        Pop-Location
+    }
     $sheet = Join-Path $repoRoot 'site/character.html'
     if (-not (Test-Path -LiteralPath $sheet -PathType Leaf)) {
         throw 'The build completed without site/character.html. Check that this checkout includes the character sheet sources.'

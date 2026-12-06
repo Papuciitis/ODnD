@@ -12,7 +12,7 @@ import unittest
 import yaml
 
 from catalog_expectations import authored_monster_inventory
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 
 
 ROOT = Path(__file__).resolve().parents[1]

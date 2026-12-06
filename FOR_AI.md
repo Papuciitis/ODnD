@@ -19,6 +19,8 @@ The final planned authoring cleanup is the fixed 225-declaration inventory and f
 
 ## Source locations
 
+- Python implementation lives under `odnd/`: `catalog/` compiles collections and shared definitions, `character/` derives character mechanics, `sources/` reads authoring formats, `monsters/` handles creature references and evidence, and `reviews/` builds review metadata. Build from the repository root with `python -m odnd.build`, or use the root CMD launcher. Tests and import scripts use these package paths; there are no root-level Python module aliases.
+
 - Spells use V's entry format in their existing collections: bare tradition and level, tag arrays, local `upgrades.meta` / `items`, and `summon_links` to canonical creatures. Do not embed monster definitions or base statblocks in spell effects/helper fields. See `docs/spell-yaml.md`. V's annotated template is documentation under `docs/examples/`, outside published data.
 - Classes use `data/classes/<class>/base.yaml`, with each subclass in the same folder in its own YAML. Existing archetype groups link them; no includes or registration files are needed.
 - Each creature, including spell summons and pending-review creatures, has one current definition in a named family file under `data/monsters/`. Keep orcs, gnolls and goblins separate. Preserve printed spell profiles and differing converted reference values together on that creature without inventing a ruling.

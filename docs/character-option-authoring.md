@@ -43,7 +43,7 @@ All 156 feats in `data/feats.yaml` start with `name` and separate `rules`, follo
 
 Ordinary bonus fields include `hpFlat`, `hpPerLevel`, `restDice`, `speed`, `ac`, `abilities`, `saveBonuses`, `skillBonuses`, `resistances` and `immunities`. Copy an existing matching rule and consult the [field reference](character-automation-reference.md). Preserve any existing conditions and minimums.
 
-Run `Open-ODnD.cmd` or `python build.py`, then refresh the page and check an affected character. `Open-ODnD-Tabletop.cmd` opens the separately installed prototype. Generated files under `site/` are output; edit the YAML source.
+Run `Open-ODnD.cmd` or `python -m odnd.build`, then refresh the page and check an affected character. `Open-ODnD-Tabletop.cmd` opens the separately installed prototype. Generated files under `site/` are output; edit the YAML source.
 
 The five source files and both original launchers from immediately before this conversion are preserved byte-for-byte at [reference/character-options/before-name-first-2026-12-05](../reference/character-options/before-name-first-2026-12-05/README.md). Its manifest records the original commit and SHA-256 of every file. This folder is outside `data/`, never loaded and never published on the site. To restore a file, copy its recorded relative path over the matching repository path, then rebuild. Preserve newer edits before restoring. Earlier backups remain available.
 

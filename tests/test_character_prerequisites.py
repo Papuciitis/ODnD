@@ -7,8 +7,8 @@ import unittest
 
 class PrerequisiteSchemaTests(unittest.TestCase):
     def validate(self, value):
-        self.assertIsNotNone(importlib.util.find_spec("character_prerequisites"), "source prerequisite validator is required")
-        return importlib.import_module("character_prerequisites").validate_requirements(value, ["arcane", "mystic", "oath", "occult"], "Renamed fixture.requirements")
+        self.assertIsNotNone(importlib.util.find_spec("odnd.character.character_prerequisites"), "source prerequisite validator is required")
+        return importlib.import_module("odnd.character.character_prerequisites").validate_requirements(value, ["arcane", "mystic", "oath", "occult"], "Renamed fixture.requirements")
 
     def test_readable_source_tree_is_validated_without_rewriting(self):
         source = [{"text": "Original printed sentence.", "all": ["13 Intelligence", {"any": [{"confirm": "One qualifying ability."}, {"casting": {"kind": "either", "traditions": ["arcane", "occult"]}}]}]}, {"text": "upgradeable cantrip", "nativeUpgrade": "cantrip"}]

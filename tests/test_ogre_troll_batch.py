@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import unittest
 import yaml
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 
 ROOT=Path(__file__).resolve().parents[1]
 # Independent transcription of the eleven printed source statblocks.

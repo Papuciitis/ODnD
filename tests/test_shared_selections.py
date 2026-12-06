@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 
-from character_automation import mechanics, apply
+from odnd.character.character_automation import mechanics, apply
 
 
 def core(**changes):

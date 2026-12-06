@@ -244,8 +244,8 @@ test('a renamed inline allowance reaches the native list and the same borrowed f
  const python=process.env.VARA_TEST_PYTHON || interpreters.find(file=>fs.existsSync(file)) || 'python3';
  const script=`
 import json
-from character_automation import apply, attach
-from feat_source import normalize as normalize_feat
+from odnd.character.character_automation import apply, attach
+from odnd.sources.feat_source import normalize as normalize_feat
 
 foreign = ["classes", "Base class", "Renamed host"]
 source = {"feature": "Renamed entry", "group": "Preparations"}

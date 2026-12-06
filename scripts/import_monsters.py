@@ -164,7 +164,7 @@ def _canonical_spells(data_dir):
     root = Path(__file__).resolve().parents[1]
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
-    from spell_source import catalog_spell_records
+    from odnd.sources.spell_source import catalog_spell_records
 
     return {(name.strip().casefold(), group.casefold()): (name, group)
             for _, group, name, _ in catalog_spell_records(data_dir)}
@@ -177,7 +177,7 @@ def retain_encounter_themes(document, path):
     root = Path(__file__).resolve().parents[1]
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
-    from monster_themes import normalize_theme
+    from odnd.monsters.monster_themes import normalize_theme
 
     previous = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
     themes = {}

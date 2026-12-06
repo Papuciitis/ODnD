@@ -6,7 +6,7 @@ import unittest
 
 import yaml
 
-from compiler import compile_data, source_records
+from odnd.catalog.compiler import compile_data, source_records
 
 
 class MagicItemSourceTests(unittest.TestCase):

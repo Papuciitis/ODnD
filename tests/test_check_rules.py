@@ -1,6 +1,6 @@
 """Context facts and operations reject unsupported or ambiguous declarations."""
 import unittest
-from check_rules import context_rule, fields, rules
+from odnd.character.check_rules import context_rule, fields, rules
 
 
 class CheckRuleTests(unittest.TestCase):

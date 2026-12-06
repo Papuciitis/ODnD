@@ -6,9 +6,9 @@ import unittest
 
 import yaml
 
-from character_rules import compile_character_rules
-from compiler import compile_data
-from creature_review_pages import ABILITY
+from odnd.character.character_rules import compile_character_rules
+from odnd.catalog.compiler import compile_data
+from odnd.reviews.creature_review_pages import ABILITY
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -1,6 +1,6 @@
 """Build-time contracts for hex, sacrifice and selected-target mechanics."""
 import unittest
-from character_automation import apply, condition, mechanics, selector
+from odnd.character.character_automation import apply, condition, mechanics, selector
 
 
 def choice(key, kind="select", **changes):

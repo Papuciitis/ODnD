@@ -8,8 +8,8 @@ import unittest
 
 import yaml
 
-from character_rules import compile_character_rules
-from compiler import RulesLoader, compile_data
+from odnd.character.character_rules import compile_character_rules
+from odnd.catalog.compiler import RulesLoader, compile_data
 from catalog_expectations import authored_review_records
 
 

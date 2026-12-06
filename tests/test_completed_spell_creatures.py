@@ -5,7 +5,7 @@ import json
 import re
 import unittest
 
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
 CREATORS = {

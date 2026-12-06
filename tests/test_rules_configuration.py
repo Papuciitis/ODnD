@@ -7,14 +7,14 @@ import unittest
 
 import yaml
 
-from compiler import compile_data
-from character_rules import compile_character_rules
+from odnd.catalog.compiler import compile_data
+from odnd.character.character_rules import compile_character_rules
 from tests.test_class_mechanics import document
 
 
 class RulesConfigurationTests(unittest.TestCase):
     def defaults(self):
-        from rules_configuration import load_configuration
+        from odnd.catalog.rules_configuration import load_configuration
         return load_configuration()
 
     def test_existing_defaults_are_preserved(self):
@@ -43,8 +43,8 @@ class RulesConfigurationTests(unittest.TestCase):
             self.assertIn('Astronomy', cls['skillChoice']['options'])
             self.assertEqual(sections.configuration['skills']['Astronomy'], 'int')
             self.assertIsInstance(json.loads(json.dumps(sections)), list)
-        from geomancy_review import validate_conversion
-        from rules_configuration import configuration, using
+        from odnd.reviews.geomancy_review import validate_conversion
+        from odnd.catalog.rules_configuration import configuration, using
         conversion = dict(name='New draft', magic_class='Astral', level='1', casting='Action',
                           components='V', range='Touch', duration='Instant', effect='Test fixture')
         with using(config):
@@ -54,7 +54,7 @@ class RulesConfigurationTests(unittest.TestCase):
         self.assertNotIn('Astronomy', configuration()['skills'], 'configuration scopes must not leak into later builds')
 
     def test_unsupported_fields_and_invalid_parameters_fail_early(self):
-        from rules_configuration import validate
+        from odnd.catalog.rules_configuration import validate
         cases = []
         config = self.defaults(); config['execute'] = 'anything'; cases.append(config)
         config = self.defaults(); config['proficiency']['levelsPerIncrease'] = 0; cases.append(config)
@@ -74,7 +74,7 @@ class RulesConfigurationTests(unittest.TestCase):
                 validate(config)
 
     def test_duplicate_yaml_fields_are_rejected(self):
-        from rules_configuration import load_configuration
+        from odnd.catalog.rules_configuration import load_configuration
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'rules-config.yaml'
             path.write_text('version: 1\nversion: 1\n', encoding='utf-8')
@@ -82,7 +82,7 @@ class RulesConfigurationTests(unittest.TestCase):
                 load_configuration(path)
 
     def test_equipment_conditions_are_validated_declarations(self):
-        from character_automation import effects
+        from odnd.character.character_automation import effects
         rule = {'equipmentRules': [{'when': 'armor', 'effects': {'ac': 3}, 'upgrades': [{'level': 5, 'effects': {'ac': 1}}]}]}
         self.assertEqual(effects(rule, 'test')['equipmentRules'][0]['effects']['ac'], 3)
         for invalid in [

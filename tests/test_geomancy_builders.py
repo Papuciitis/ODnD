@@ -5,8 +5,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-import compiler
-from geomancy_review import apply_geomancy_review, resolve_review_builders, validate_review_builder
+from odnd.catalog import compiler
+from odnd.reviews.geomancy_review import apply_geomancy_review, resolve_review_builders, validate_review_builder
 
 
 ROOT = Path(__file__).resolve().parents[1]

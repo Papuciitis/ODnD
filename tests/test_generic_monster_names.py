@@ -8,7 +8,7 @@ import yaml
 
 from catalog_expectations import MONSTER_REFERENCE, authored_monster_inventory, compiled_monster_inventory
 
-from compiler import compile_data, RulesLoader
+from odnd.catalog.compiler import compile_data, RulesLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 PROVENANCE = re.compile(r'^(?:original_|source_|conversion_|replacement_sources$|fallback_reference$|ability_score_sources$)')

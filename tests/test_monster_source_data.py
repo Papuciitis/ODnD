@@ -6,10 +6,10 @@ import tempfile
 from textwrap import dedent
 import unittest
 
-from build import json_text
+from odnd.build import json_text
 from catalog_expectations import authored_monster_records
-from compiler import compile_data
-from monster_source_data import attach_monster_source_records
+from odnd.catalog.compiler import compile_data
+from odnd.monsters.monster_source_data import attach_monster_source_records
 
 
 ROOT = Path(__file__).resolve().parents[1]

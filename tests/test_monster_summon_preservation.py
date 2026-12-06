@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-from compiler import RulesLoader, compile_data
+from odnd.catalog.compiler import RulesLoader, compile_data
 
 
 ROOT = Path(__file__).resolve().parents[1]

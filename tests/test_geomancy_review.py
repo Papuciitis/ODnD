@@ -7,9 +7,9 @@ import unittest
 
 import yaml
 
-from compiler import RulesLoader, compile_data
+from odnd.catalog.compiler import RulesLoader, compile_data
 from catalog_expectations import authored_monster_records, authored_review_records
-from character_rules import compile_character_rules
+from odnd.character.character_rules import compile_character_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 

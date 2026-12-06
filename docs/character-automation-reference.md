@@ -224,7 +224,7 @@ Retrain, Symbiosis, Warpath, Dwarven veteran, Weapon prowess, Mastered maneuver 
 
 ## Validation and editing
 
-Run `python build.py` after editing and refresh the sheet. The build catches malformed supported fields, duplicate current entries, missing explicit references and invalid fixed choice relationships.
+Run `python -m odnd.build` after editing and refresh the sheet. The build catches malformed supported fields, duplicate current entries, missing explicit references and invalid fixed choice relationships.
 
 Choice keys distinguish controls within the current rule. Before version 1 they are not a save-compatibility contract. Renaming or reorganizing content may reset prior selections; no alias, retirement or migration files are required.
 

@@ -4,7 +4,7 @@ import unittest
 
 from catalog_expectations import (ARCHIVED_ORIGINAL_MONSTER_SOURCES, archived_monster_records,
                                   original_monster_name)
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_CREATURE_NAMES = {'Resilient Plant', 'Geochemical Golem'}

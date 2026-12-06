@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const vm=require('./helpers/context.cjs'),root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
 const localPython=path.join(root,'.venv','Scripts','python.exe'),python=process.env.PYTHON||(fs.existsSync(localPython)?localPython:'python');
 const fixture=JSON.parse(cp.execFileSync(python,['-c',[
-  'import json', 'from pathlib import Path', 'from compiler import compile_data',
+  'import json', 'from pathlib import Path', 'from odnd.catalog.compiler import compile_data',
   "c={s['key']:s['entries'] for s in compile_data(Path('data'))}",
   "d=next((x['details']['builder'] for x in c['rules'] if x['name']=='Many Dudes — Dwarf builder'),None)",
   "print(json.dumps({'definition':d,'catalog':{k:c[k] for k in ['items','races','spells','monsters']}}))"

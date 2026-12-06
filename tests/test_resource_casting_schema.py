@@ -1,6 +1,6 @@
 """Shared storage, casting choices and history effects are validated before use."""
 import unittest
-from character_automation import mechanics
+from odnd.character.character_automation import mechanics
 
 
 def select(key, options, **extra):

@@ -36,13 +36,33 @@ Workbook creature imports are staging material: `python scripts/import_monsters.
 
 On this machine, **Documents\Vara-DnD** is the canonical Git repository. The Codex app folder **Documents\ChatGPT\Vara DnD** is a Windows directory junction pointing to that same repository. Editing either path edits the same files. The junction is a machine-local arrangement; Git does not store it, and another computer only needs an ordinary clone.
 
-The tracked sources are `data/` for the rules, `web/` for the interface, and `build.py` / `compiler.py` / `character_rules.py` for the build and character metadata. Generated `site/`, local `.venv/`, and Python caches are ignored by Git. Edit the sources rather than `site/`, because rebuilding replaces the generated pages and data. Character saves live in the browser, outside this repository.
+The tracked sources are `data/` for the rules, `web/` for the interface, and `odnd/` for the Python build and character calculations. Generated `site/`, local `.venv/`, and Python caches are ignored by Git. Edit the sources rather than `site/`, because rebuilding replaces the generated pages and data. Character saves live in the browser, outside this repository.
+
+## Repository folders
+
+| Folder or file | Purpose |
+| --- | --- |
+| `data/` | Editable game rules and their local stat effects. |
+| `web/` | Compendium, character sheet and browser interface. |
+| `odnd/catalog/` | YAML compilation, shared rule definitions and content links. |
+| `odnd/character/` | Character calculations, choices, training, actions and class mechanics. |
+| `odnd/sources/` | Readers for class, race, background, feat, spell and item YAML formats. |
+| `odnd/monsters/` | Creature names, themes, source evidence and provenance. |
+| `odnd/reviews/` | Elf, hex and geomancy review metadata and retired-page redirects. |
+| `odnd/build.py` | Static-site build, run with `python -m odnd.build` from the repository root. |
+| `scripts/` | Windows opening helper, creature importers and other command-line tools. |
+| `scripts/excel/` | Standalone Excel workbook scripts; the former `testest` is `material-traceability.ts`. |
+| `docs/` | Authoring and technical guides, including [source coverage](docs/coverage.md). |
+| `reference/` | Original evidence, imports and backups outside the published site. |
+| `tests/` | Python and browser regression checks. |
+
+The launchers, README, patch notes, AI instructions, AI findings, minor-change notes and data-change report stay at the root for easy access. The Python package runs directly from this checkout; no package installation step is needed.
 
 ## How rules reach the pages
 
 1. **YAML:** `data/` holds the authoritative rule text, tables, ordinary stat fields and canonical creature families.
-2. **Compiler:** `compiler.py` validates and combines the collections. `character_rules.py` derives builder metadata from that same catalog; `character_automation.py` and `class_mechanics.py` validate declarations and resolve their source entries, choices and tables.
-3. **Build:** `build.py` writes `site/data/catalog-manifest.json`, a versioned JSON file for each section, and a separate builder metadata JSON file. Styles, scripts, and JSON payloads have content hashes in their filenames.
+2. **Compiler:** `odnd/catalog/compiler.py` validates and combines the collections. `odnd/character/character_rules.py` derives builder metadata from that same catalog; `odnd/character/character_automation.py` and `odnd/character/class_mechanics.py` validate declarations and resolve their source entries, choices and tables.
+3. **Build:** `odnd/build.py` writes `site/data/catalog-manifest.json`, a versioned JSON file for each section, and a separate builder metadata JSON file. Styles, scripts, and JSON payloads have content hashes in their filenames.
 4. **Reader and builder:** the hosted reader requests a section when it is needed; **Search all rules** loads the full catalog. The character sheet loads its builder metadata separately. Direct disk use of the root pages loads the generated portable catalog script, which supplies the same catalog and metadata. The optional standalone pages embed the catalog, metadata, styles, and scripts.
 
 Both outputs use the same rule definitions. The JSON and HTML are generated views of YAML.
@@ -118,7 +138,7 @@ The YAML is the sole rules source used by the site. The original Git rules take 
 
 The workbook review adds 20 creature reference drafts and links 11 existing spells to them through 15 summon references. Workbook variants do not replace current spell mechanics or statistics. Existing backgrounds were reconciled without overwriting their YAML definitions. That workbook import did not change cantrips.
 
-See [the coverage comparison](COVERAGE.md) for counts and source reconciliation, [rules review decisions](docs/rules-review.md) for unresolved mechanics and balance topics, and [the workbook source review](docs/workbook-source-review.md) for import provenance and variant differences. The original sources are [varisvconsulting/open-dnd at 6a4053a](https://github.com/varisvconsulting/open-dnd/tree/6a4053a7c6bbff82cce60334cab715f8b092682f/data) and the [D&D 5e+ draft](https://sites.google.com/view/dnd5plus/home).
+See [the coverage comparison](docs/coverage.md) for counts and source reconciliation, [rules review decisions](docs/rules-review.md) for unresolved mechanics and balance topics, and [the workbook source review](docs/workbook-source-review.md) for import provenance and variant differences. The original sources are [varisvconsulting/open-dnd at 6a4053a](https://github.com/varisvconsulting/open-dnd/tree/6a4053a7c6bbff82cce60334cab715f8b092682f/data) and the [D&D 5e+ draft](https://sites.google.com/view/dnd5plus/home).
 
 The Spells section contains 486 entries, including 35 author-approved review spells. The normal Arcane, Oath, Occult and Mystic lists and character spell picker include those approvals. **Pending reviews** is the single review page, linked from both Spells and the Monster manual: 110 elf proposals, 31 hex spell drafts, 97 hex-dependent abilities and two geomancy spells. It opens with all 240 records; kind, group and status filters are optional. Both former elf reference URLs redirect there. Their original extraction documents remain under `docs/`, outside the published site.
 
@@ -159,10 +179,10 @@ The Windows launcher handles rebuilding. For a manual build with Python 3.12 or 
 
 ```sh
 python -m pip install -r requirements.txt
-python build.py
+python -m odnd.build
 ```
 
-Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file under `data/` with a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `compiler.py`. Keep an entry's optional client fields with its rules, and use `summon_links` for spell creature references. Build directly after editing; pre-version-1 references may change when content is renamed or reorganized.
+Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file under `data/` with a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `odnd/catalog/compiler.py`. Keep an entry's optional client fields with its rules, and use `summon_links` for spell creature references. Build directly after editing; pre-version-1 references may change when content is renamed or reorganized.
 
 ## Update and contribute with Git
 

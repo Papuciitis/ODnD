@@ -5,8 +5,8 @@ import tempfile
 import unittest
 
 import yaml
-from compiler import compile_data
-from character_rules import compile_character_rules
+from odnd.catalog.compiler import compile_data
+from odnd.character.character_rules import compile_character_rules
 from tests.test_class_mechanics import document
 
 

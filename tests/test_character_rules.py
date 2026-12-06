@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,9 +19,9 @@ class CharacterRulesTests(unittest.TestCase):
         cls.sections = compile_data(ROOT / "data")
 
     def catalog(self, sections=None):
-        self.assertIsNotNone(importlib.util.find_spec("character_rules"),
+        self.assertIsNotNone(importlib.util.find_spec("odnd.character.character_rules"),
                              "The build needs a source-derived character metadata compiler")
-        return importlib.import_module("character_rules").compile_character_rules(sections or self.sections)
+        return importlib.import_module("odnd.character.character_rules").compile_character_rules(sections or self.sections)
 
     def entry(self, kind, name):
         return next(item for item in self.catalog()[kind] if item["name"] == name)

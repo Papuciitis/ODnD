@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 import yaml
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED={
  'Wheelbound Skeleton':(12,26,'1/2',[8,14,14,6,8,5],100,2),

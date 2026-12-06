@@ -4,7 +4,7 @@ import re
 import unittest
 
 from catalog_expectations import MONSTER_REFERENCE, authored_relocated_monsters
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
 

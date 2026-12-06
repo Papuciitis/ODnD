@@ -1,7 +1,7 @@
 """Declared actions validate data without registering source names."""
 import unittest
 
-from character_actions import actions, resources
+from odnd.character.character_actions import actions, resources
 
 
 class ActionSchemaTests(unittest.TestCase):

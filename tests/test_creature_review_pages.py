@@ -24,7 +24,7 @@ class ReviewHTML(HTMLParser):
 
 class CreatureReviewPageTests(unittest.TestCase):
     def renderer(self):
-        return importlib.import_module('creature_review_pages')
+        return importlib.import_module('odnd.reviews.creature_review_pages')
 
     def test_ability_details_keep_nested_versions_and_use_working_reader_links(self):
         source = '''# Review

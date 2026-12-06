@@ -18,7 +18,7 @@ The inventory scans current `.yaml` and `.yml` rules. Technical automation label
 
 ## Authoring
 
-Edit each hex's `spell_review` mapping in `data/draft-spells/hex-magic.yaml`. Its `conversion`, `decision` and `questions` stay beside the original rules. `hex_review.py` validates these proposed spell fields and derives review cards without adding normal spells or fabricating author verdicts.
+Edit each hex's `spell_review` mapping in `data/draft-spells/hex-magic.yaml`. Its `conversion`, `decision` and `questions` stay beside the original rules. `odnd/reviews/hex_review.py` validates these proposed spell fields and derives review cards without adding normal spells or fabricating author verdicts.
 
 Dependency cards are generated from their owning abilities on each build; they are not second maintained rule definitions. Edit the original ability when implementing a reviewed decision, then rebuild. A changed ability that no longer depends on hexes leaves the generated inventory automatically. For a decision to retain a dependency temporarily, keep its existing rules and track the decision with the author until the active migration is requested.
 

@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 import unittest
 
-from character_automation import apply, mechanics
+from odnd.character.character_automation import apply, mechanics
 
 
 def rule(**changes):

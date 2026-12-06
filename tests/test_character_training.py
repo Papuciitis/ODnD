@@ -3,11 +3,11 @@ from copy import deepcopy
 import unittest
 
 try:
-    from character_training import training_progressions
+    from odnd.character.character_training import training_progressions
 except ImportError:
     training_progressions = None
 
-from character_automation import effects
+from odnd.character.character_automation import effects
 
 
 def progression(**changes):

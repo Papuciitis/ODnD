@@ -8,8 +8,8 @@ import unittest
 
 import yaml
 
-from compiler import compile_data, source_records
-from character_rules import compile_character_rules
+from odnd.catalog.compiler import compile_data, source_records
+from odnd.character.character_rules import compile_character_rules
 from scripts import import_monsters
 
 

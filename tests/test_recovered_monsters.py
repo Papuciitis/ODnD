@@ -7,7 +7,7 @@ import unittest
 from catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
                                   authored_monster_inventory, compiled_monster_inventory)
 
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 
 ROOT = Path(__file__).resolve().parents[1]
 ABILITIES = ('str', 'dex', 'con', 'int', 'wis', 'cha')

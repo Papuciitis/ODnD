@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from compiler import RulesLoader
+from odnd.catalog.compiler import RulesLoader
 
 
 MONSTER_REFERENCE = Path(__file__).resolve().parents[1] / 'reference/monsters'

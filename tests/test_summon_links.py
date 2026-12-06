@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import yaml
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 
 class EmbeddedSummonTests(unittest.TestCase):
     def compile(self, summons, monsters=None):

@@ -44,7 +44,7 @@ The two Hex training III entries retain their existing advanced `automation` con
 
 ## Rebuild and restore
 
-Run `Open-ODnD.cmd` or `python build.py`, then refresh the page. Check the tree and an affected character. Generated files under `site/` are build output; the class YAML remains the source.
+Run `Open-ODnD.cmd` or `python -m odnd.build`, then refresh the page. Check the tree and an affected character. Generated files under `site/` are build output; the class YAML remains the source.
 
 The complete old source is preserved at [reference/classes/fighter-before-local-skills-2026-12-05.yaml](../reference/classes/fighter-before-local-skills-2026-12-05.yaml). Its companion text file records the original commit and SHA-256. It is outside `data/`, is not loaded by the compiler and does not appear on the site.
 

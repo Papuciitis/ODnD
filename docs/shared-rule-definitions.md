@@ -1,6 +1,6 @@
 # Shared rule definitions
 
-`data/rules-config.yaml` supplies validated defaults to the compiler, compendium and character sheet. Change the data and rebuild with `python build.py`; an open page offers a reload when the published configuration changes. Configuration changes use the same compatibility boundary as browser code, so an open character does not silently switch formulas. Initial hosted manifests must also match the loaded browser client; cached page code cannot silently adopt a newer configuration.
+`data/rules-config.yaml` supplies validated defaults to the compiler, compendium and character sheet. Change the data and rebuild with `python -m odnd.build`; an open page offers a reload when the published configuration changes. Configuration changes use the same compatibility boundary as browser code, so an open character does not silently switch formulas. Initial hosted manifests must also match the loaded browser client; cached page code cannot silently adopt a newer configuration.
 
 ## Settings and their consumers
 

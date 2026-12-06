@@ -105,7 +105,7 @@ Use optional `choice_layout:` beside the owning class or subclass feature for pr
 ## Rebuild
 
 ```powershell
-.\.venv\Scripts\python.exe build.py
+.\.venv\Scripts\python.exe -m odnd.build
 ```
 
 Refresh the open page afterward. Edit `data/` and `web/`, not generated `site/` files. Keep unrelated imports and archived source evidence separate from the current authored rules.

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 import yaml
-from compiler import compile_data
+from odnd.catalog.compiler import compile_data
 ROOT=Path(__file__).resolve().parents[1]
 # Independent visual transcription; fixed values are not recomputed from modifiers.
 EXPECTED={

@@ -1,6 +1,6 @@
 """Validate literal dependent controls and scoped weapon mechanics."""
 import unittest
-from character_automation import mechanics
+from odnd.character.character_automation import mechanics
 
 
 def field(key, kind="ability", **changes):

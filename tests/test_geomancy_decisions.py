@@ -8,9 +8,9 @@ import unittest
 
 import yaml
 
-from compiler import RulesLoader, compile_data
-from character_rules import compile_character_rules
-from geomancy_review import apply_geomancy_review
+from odnd.catalog.compiler import RulesLoader, compile_data
+from odnd.character.character_rules import compile_character_rules
+from odnd.reviews.geomancy_review import apply_geomancy_review
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -1,6 +1,6 @@
 """Validate generic training controls and source-defined extra spell counts."""
 import unittest
-from character_automation import mechanics
+from odnd.character.character_automation import mechanics
 
 
 def field(key, kind="skill", **changes):

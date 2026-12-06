@@ -6,8 +6,8 @@ import unittest
 
 import yaml
 
-from compiler import compile_data
-from monster_source_data import attach_monster_source_records
+from odnd.catalog.compiler import compile_data
+from odnd.monsters.monster_source_data import attach_monster_source_records
 
 
 class MonsterProvenanceTests(unittest.TestCase):

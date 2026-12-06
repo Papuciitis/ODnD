@@ -4,8 +4,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from character_rules import compile_character_rules
-from compiler import compile_data
+from odnd.character.character_rules import compile_character_rules
+from odnd.catalog.compiler import compile_data
 
 
 ROOT = Path(__file__).resolve().parents[1]
